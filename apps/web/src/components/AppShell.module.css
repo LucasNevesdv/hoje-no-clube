@@ -1,0 +1,69 @@
+.app { min-height: 100vh; background: #0f1511; color: #e8ede6; }
+.topbar { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; height: 72px; padding: 0 36px; border-bottom: 1px solid #273129; background: rgba(15,21,17,.96); backdrop-filter: blur(16px); }
+.brand { display: flex; align-items: center; gap: 11px; width: 230px; color: inherit; text-decoration: none; }
+.brandMark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 8px 8px 8px 2px; background: #b6ed52; color: #11180e; font-family: 'Barlow Condensed', sans-serif; font-size: 25px; font-weight: 800; line-height: 1; }
+.brandName { display: flex; flex-direction: column; font-size: 12px; font-weight: 800; letter-spacing: .15em; line-height: 1.05; }
+.brandName span { margin-top: 4px; color: #778277; font-size: 8px; letter-spacing: .25em; }
+.topClub { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
+.division { margin-left: 5px; padding: 5px 7px; border: 1px solid #39463a; border-radius: 4px; color: #9da99d; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+.topDate { display: flex; align-items: center; gap: 9px; margin-left: auto; color: #a7b3a7; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.liveDot { width: 7px; height: 7px; border-radius: 50%; background: #b6ed52; box-shadow: 0 0 10px #b6ed5266; }
+.menuButton { display: none; }
+.frame { display: flex; min-height: calc(100vh - 72px); }
+.sidebar { position: fixed; top: 72px; bottom: 0; display: flex; width: 246px; flex-direction: column; padding: 27px 15px 18px 20px; border-right: 1px solid #273129; background: #111813; }
+.sidebarLabel { margin: 0 10px 14px; color: #687568; font-size: 9px; font-weight: 800; letter-spacing: .19em; }
+.sidebar nav { display: grid; gap: 3px; overflow: auto; scrollbar-width: thin; scrollbar-color: #384439 transparent; }
+.navLink { position: relative; display: flex; min-height: 39px; align-items: center; gap: 12px; padding: 0 11px; border: 1px solid transparent; border-radius: 6px; color: #a6b0a6; font-size: 12px; font-weight: 600; text-decoration: none; transition: color .15s ease, background .15s ease, border .15s ease; }
+.navLink:hover { background: #1b241d; color: #f0f4ee; }
+.navLink:focus-visible, .mobileLink:focus-visible, .brand:focus-visible { outline: 2px solid #b6ed52; outline-offset: 2px; }
+.navActive { border-color: #344034; background: #202a21; color: #f3f6ef; }
+.navActive svg { color: #b6ed52; }
+.navLink small { display: block; margin-top: 2px; color: #828f82; font-size: 9px; font-weight: 600; }
+.matchNav { min-height: 45px; margin-top: 5px; border-color: #3b472f; background: #1e281a; color: #e8f5d5; }
+.navDot { width: 6px; height: 6px; margin-left: auto; border-radius: 50%; background: #b6ed52; }
+.seasonBox { margin: auto 4px 16px; padding: 15px; border: 1px solid #303c31; border-radius: 8px; background: linear-gradient(145deg,#1b261c,#151d17); }
+.seasonKicker { display: block; color: #8b9889; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+.seasonBox strong { display: inline-block; margin: 5px 9px 3px 0; color: #f1f6ed; font-family: 'Barlow Condensed',sans-serif; font-size: 25px; font-weight: 700; }
+.seasonBox > span:nth-of-type(2) { color: #8a9888; font-size: 9px; }
+.seasonTrack { height: 3px; overflow: hidden; margin: 7px 0; border-radius: 4px; background: #354136; }
+.seasonTrack i { display: block; width: 21%; height: 100%; background: #b6ed52; }
+.seasonBox small { color: #9aa69a; font-size: 9px; }
+.sidebarFoot { margin: 0 10px; color: #596558; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+.main { width: calc(100% - 246px); min-width: 0; margin-left: 246px; padding: 38px 48px 0; }
+.footer { display: flex; justify-content: space-between; gap: 14px; margin-top: 50px; padding: 17px 0 22px; border-top: 1px solid #273129; color: #657064; font-size: 9px; letter-spacing: .08em; }
+.footer b { color: #b6ed52; }
+.mobileMenu { display: none; }
+
+@media (max-width: 1100px) {
+  .topbar { padding: 0 24px; }
+  .sidebar { width: 220px; }
+  .main { width: calc(100% - 220px); margin-left: 220px; padding: 32px 28px 0; }
+}
+
+@media (max-width: 760px) {
+  .topbar { height: 62px; padding: 0 16px; }
+  .brand { width: auto; gap: 8px; }
+  .brandMark { width: 30px; height: 30px; font-size: 22px; }
+  .brandName { font-size: 10px; }
+  .brandName span { font-size: 7px; }
+  .topClub { gap: 7px; margin-left: auto; font-size: 11px; }
+  .topClub .crest { width: 27px; height: 27px; }
+  .division { display: none; }
+  .topDate { display: none; }
+  .menuButton { display: flex; align-items: center; gap: 7px; margin-left: 14px; padding: 8px 9px; border: 1px solid #354236; border-radius: 5px; background: #182119; color: #e6eee3; font: inherit; font-size: 11px; font-weight: 700; }
+  .menuButton:focus-visible { outline: 2px solid #b6ed52; outline-offset: 2px; }
+  .chevronOpen { transform: rotate(180deg); }
+  .mobileMenu { position: sticky; z-index: 15; top: 62px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; max-height: min(65vh,520px); overflow-y: auto; padding: 12px 14px 15px; border-bottom: 1px solid #39463a; background: #141c16; box-shadow: 0 14px 28px #0008; }
+  .mobileLink { display: flex; min-height: 42px; align-items: center; gap: 8px; padding: 8px; border: 1px solid #29352b; border-radius: 5px; color: #b2bdb1; font-size: 10px; font-weight: 650; text-decoration: none; }
+  .mobileLink svg { flex: none; color: #91a08f; }
+  .mobileActive { border-color: #607348; background: #212e20; color: #eef6e5; }
+  .mobileActive svg { color: #b6ed52; }
+  .frame { min-height: calc(100vh - 62px); }
+  .sidebar { display: none; }
+  .main { width: 100%; margin: 0; padding: 24px 16px 0; }
+  .footer { flex-direction: column; margin-top: 34px; padding: 14px 0 18px; font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

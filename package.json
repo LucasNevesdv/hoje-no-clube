@@ -1,0 +1,14 @@
+{
+  "name": "futebas",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "dev": "pnpm --filter @futebas/web dev",
+    "build": "pnpm --filter @futebas/web build",
+    "typecheck": "pnpm --filter @futebas/web typecheck",
+    "lint": "pnpm --filter @futebas/web lint",
+    "test": "pnpm --filter @futebas/web test",
+    "preview": "pnpm --filter @futebas/web preview"
+  }
+}
