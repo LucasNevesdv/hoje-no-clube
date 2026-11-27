@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { UserRound } from 'lucide-react';
-import type { DemoPlayer } from '../data/scenario';
 import styles from './PlayerAvatar.module.css';
 
-type PlayerAvatarProps = { player: Pick<DemoPlayer, 'name' | 'photo'>; size?: 'small' | 'medium' | 'large' };
+type PlayerAvatarProps = { player: { name: string; photo?: string }; size?: 'small' | 'medium' | 'large' };
 
 export function PlayerAvatar({ player, size = 'medium' }: PlayerAvatarProps) {
   const [failed, setFailed] = useState(false);

@@ -1,0 +1,119 @@
+{
+  "asOf": "2026-11-26",
+  "assetMethod": "Fotos incorporadas na página de atleta CBF e capturadas para o pacote local; cortes 320 x 400 revisados visualmente e verificados no navegador.",
+  "source": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026/20001",
+  "portraits": [
+    {
+      "id": "corinthians-kaue-camargo",
+      "name": "Kauê Camargo",
+      "path": null,
+      "source": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/637364",
+      "status": "technical-crop-error-removed"
+    },
+    {
+      "id": "corinthians-matheuzinho",
+      "name": "Matheuzinho",
+      "path": "/assets/players/corinthians/matheuzinho.png",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/565578",
+      "status": "verified-local-crop"
+    },
+    {
+      "id": "corinthians-matheus-bidu",
+      "name": "Matheus Bidu",
+      "path": null,
+      "source": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/502230",
+      "status": "technical-crop-error-removed"
+    },
+    {
+      "id": "corinthians-breno-bidon",
+      "name": "Breno Bidon",
+      "path": null,
+      "source": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/660172",
+      "status": "technical-crop-error-removed"
+    },
+    {
+      "id": "corinthians-charles",
+      "name": "Charles",
+      "path": "/assets/players/corinthians/charles.png",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/407683",
+      "status": "verified-local-crop"
+    },
+    {
+      "id": "corinthians-matheus-pereira",
+      "name": "Matheus Pereira",
+      "path": "/assets/players/corinthians/matheus-pereira.png",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/337270",
+      "status": "verified-local-crop"
+    },
+    {
+      "id": "corinthians-guilherme",
+      "name": "Guilherme",
+      "path": null,
+      "source": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/710356",
+      "status": "technical-crop-error-removed"
+    },
+    {
+      "id": "corinthians-memphis-depay",
+      "name": "Memphis Depay",
+      "path": "/assets/players/corinthians/memphis-depay.png",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/883905",
+      "status": "verified-local-crop"
+    },
+    {
+      "id": "corinthians-pedro-raul",
+      "name": "Pedro Raul",
+      "path": "/assets/players/corinthians/pedro-raul.png",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/502361",
+      "status": "verified-local-crop"
+    },
+    {
+      "id": "corinthians-vitinho",
+      "name": "Vitinho",
+      "path": "/assets/players/corinthians/vitinho.png",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/atletas/campeonato-brasileiro/serie-a/2026/307245",
+      "status": "verified-local-crop"
+    },
+    {
+      "id": "corinthians-andre-carrillo",
+      "name": "André Carrillo",
+      "path": null,
+      "source": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026/20001",
+      "status": "technical-crop-error-removed"
+    },
+    {
+      "id": "corinthians-hugo-farias",
+      "name": "Hugo Ferreira de Farias",
+      "path": null,
+      "source": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026/20001",
+      "status": "technical-crop-error-removed"
+    },
+    {
+      "id": "corinthians-kayke",
+      "name": "Kayke",
+      "path": null,
+      "source": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026/20001",
+      "status": "technical-crop-error-removed"
+    },
+    {
+      "id": "corinthians-bahia",
+      "name": "Luiz Gustavo Lemos Carvalho (Bahia)",
+      "path": null,
+      "source": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026/20001",
+      "status": "technical-crop-error-removed"
+    },
+    {
+      "id": "corinthians-nicollas-melo",
+      "name": "Nícollas Melo",
+      "path": null,
+      "source": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026/20001",
+      "status": "technical-crop-error-removed"
+    },
+    {
+      "id": "corinthians-yago",
+      "name": "Yago",
+      "path": "/assets/players/corinthians/yago.png",
+      "source": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026/20001",
+      "status": "verified-local-crop"
+    }
+  ]
+}

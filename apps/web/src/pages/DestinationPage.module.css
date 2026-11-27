@@ -264,6 +264,112 @@
 .foreignRow > strong { color: #dbe8ce; }
 .clubMini { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 50%; background: #2c3c2c; color: #c7e6a4; font-family: 'Barlow Condensed',sans-serif; font-size: 11px; }
 .foreignFoot { display: flex; justify-content: space-between; gap: 9px; padding: 11px 20px; color: #778475; font-size: 7px; }
+
+.controlButton { display: inline-flex; min-height: 34px; align-items: center; justify-content: center; gap: 7px; padding: 8px 12px; border: 1px solid #40513b; border-radius: 5px; background: #b6ed52; color: #111910; font-size: 9px; font-weight: 800; line-height: 1.2; cursor: pointer; }
+.controlButton:hover { background: #c8f878; }
+.controlButton:disabled { border-color: #42513c; background: #283228; color: #7c8877; cursor: default; }
+.secondaryAction { border-color: #39443b; background: #202922; color: #bdc8b8; }
+.secondaryAction:hover { background: #29362c; }
+.controlTabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 13px; }
+.controlTabs button { min-height: 31px; padding: 7px 10px; border: 1px solid #344034; border-radius: 5px; background: #1c251e; color: #9dab98; font-size: 8px; font-weight: 700; cursor: pointer; }
+.controlTabs button[aria-pressed='true'] { border-color: #6e9147; background: #25331f; color: #d5f4a4; }
+.controlRow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 0 18px 14px; }
+.periodLabel { min-width: 170px; color: #dce6d8; font-size: 10px; text-align: center; text-transform: capitalize; }
+.detailGrid { display: grid; gap: 9px; padding: 0 18px 18px; }
+.detailPanel { margin: 12px 18px 17px; padding: 13px; border: 1px solid #3a4937; border-radius: 6px; background: #1d291d; color: #c3d0be; font-size: 9px; line-height: 1.55; }
+.detailPanel strong { color: #e8f0e4; font-size: 10px; }
+.detailPanel p { margin: 5px 0; }
+.detailPanel small { color: #8b9a87; font-size: 8px; }
+.fullAction { width: 100%; justify-content: space-between; background: #1d271f; color: #dce7d8; }
+.field { display: flex; min-width: 0; flex-direction: column; gap: 6px; color: #aab7a5; font-size: 8px; font-weight: 700; }
+.textInput { width: 100%; min-height: 36px; padding: 8px 10px; border: 1px solid #3a493a; border-radius: 5px; outline: 0; background: #111813; color: #e6eee1; font: inherit; font-size: 10px; }
+.textInput:focus-visible { border-color: #b6ed52; box-shadow: 0 0 0 2px #b6ed5233; }
+.formGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding: 0 18px 15px; }
+.emptyState { padding: 22px 18px; color: #8b9987; font-size: 9px; line-height: 1.55; }
+.resultList { display: grid; max-height: 430px; overflow: auto; border-top: 1px solid #2b352c; }
+.resultRow { display: flex; width: 100%; min-width: 0; align-items: center; gap: 10px; padding: 10px 16px; border: 0; border-bottom: 1px solid #2b352c; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.resultRow:hover { background: #202b21; }
+.resultRow > span:nth-child(2) { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }
+.resultRow b { overflow: hidden; color: #e3ebdf; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.resultRow small { color: #879585; font-size: 7px; }
+.resultRow > svg { color: #96a48f; }
+.inlineForm { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; padding: 14px 18px; border-top: 1px solid #2b352c; }
+.inlineForm .field { min-width: 155px; flex: 1; }
+.rateInfo { display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 9px 11px; border: 1px solid #334034; border-radius: 5px; background: #1a231c; }
+.rateInfo span,.quoteSummary span { color: #829180; font-size: 7px; font-weight: 800; letter-spacing: .12em; }
+.rateInfo strong { color: #d7eca7; font-size: 10px; }
+.rateInfo small { color: #879485; font-size: 7px; }
+.bankPanel { overflow: visible; }
+.quotePanel { margin: 0 18px 18px; padding: 13px; border: 1px solid #46583e; border-radius: 6px; background: #1c281d; }
+.quoteSummary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin-bottom: 14px; }
+.quoteSummary > div { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
+.quoteSummary b { color: #e7f0e2; font-size: 12px; }
+.scheduleHead { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid #364337; color: #dce5d8; font-size: 9px; }
+.scheduleHead span { color: #8a9986; font-size: 7px; }
+.installmentList { max-height: 400px; overflow: auto; margin-bottom: 12px; }
+.installmentList > div { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 10px; padding: 7px 2px; border-bottom: 1px solid #2c392d; color: #c4d0bf; font-size: 8px; }
+.installmentList small { color: #869481; font-size: 7px; }
+.installmentList b { color: #e5eee0; font-size: 8px; }
+.validationError { margin: 0 18px 12px; padding: 10px; border: 1px solid #805044; border-radius: 5px; background: #301f1b; color: #ffc4b4; font-size: 8px; }
+.activeLoans { padding: 0 18px 14px; }
+.activeLoans .scheduleHead { padding-top: 12px; }
+.activeLoans > p { margin: 0; color: #899686; font-size: 8px; line-height: 1.5; }
+.loanRow { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #2b352c; }
+.loanRow > span { display: flex; flex-direction: column; gap: 4px; }
+.loanRow b,.loanRow strong { color: #e3eadf; font-size: 9px; }
+.loanRow small { color: #879485; font-size: 7px; }
+.projectionNote { margin: 8px 0 0 !important; color: #a8b69f !important; }
+.priceRowButton { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 18px; border: 0; border-top: 1px solid #2b352c; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.priceRowButton:hover,.sponsorRowButton:hover { background: #1d281f; }
+.priceRowButton > span { display: flex; min-width: 0; align-items: center; gap: 10px; }
+.priceRowButton svg { width: 16px; color: #aab79f; }
+.priceRowButton > span > span { display: flex; flex-direction: column; gap: 4px; }
+.priceRowButton b { color: #e1e9dd; font-size: 9px; }
+.priceRowButton small { color: #849181; font-size: 7px; }
+.priceRowButton > strong { color: #e7eee4; font-family: 'Barlow Condensed',sans-serif; font-size: 19px; }
+.rosterAudit { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 18px 13px; padding: 10px; border: 1px solid #3b4939; border-radius: 5px; background: #1c271d; color: #a9b69f; font-size: 7px; }
+.rosterAudit b { color: #dbe9d3; }
+.rosterGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid #2b352c; }
+.rosterCard { display: flex; min-width: 0; align-items: center; gap: 9px; padding: 9px 12px; border: 0; border-bottom: 1px solid #2b352c; background: transparent; color: #c7d2c2; text-align: left; cursor: pointer; }
+.rosterCard:nth-child(odd) { border-right: 1px solid #2b352c; }
+.rosterCard:hover,.rosterSelected { background: #202b21; }
+.rosterCard > span:nth-child(2) { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 3px; }
+.rosterCard b { overflow: hidden; color: #e4ece1; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.rosterCard small { overflow: hidden; color: #8b9987; font-size: 6px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.rosterCard > svg { flex: none; color: #73816f; }
+.playerDetailTop { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.playerDetailTop > div { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+.playerDetailTop strong { color: #ecf2e8; font-family: 'Barlow Condensed',sans-serif; font-size: 20px; }
+.playerDetailTop small { color: #93a18e; font-size: 7px; }
+.sponsorRowButton { display: flex; width: 100%; align-items: center; gap: 11px; padding: 12px 18px; border: 0; border-top: 1px solid #2b352c; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.sponsorRowButton > span:nth-child(2) { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }
+.sponsorRowButton small,.sponsorRowButton i { color: #849181; font-size: 7px; font-style: normal; }
+.sponsorRowButton b { color: #e2eadf; font-size: 9px; }
+.sponsorRowButton > strong { color: #e1ecd9; font-family: 'Barlow Condensed',sans-serif; font-size: 17px; white-space: nowrap; }
+.sponsorRowButton .sponsorMark { display: grid; flex: none; width: 34px; height: 34px; place-items: center; border: 1px solid #43503e; border-radius: 6px; color: #d5edaa; font-weight: 800; }
+.rosterCard :global(img) { object-fit: cover; }
+
+@media (max-width: 700px) {
+  .content { max-width: none; }
+  .formGrid { grid-template-columns: minmax(0,1fr); padding-right: 14px; padding-left: 14px; }
+  .controlTabs,.controlRow { padding-right: 14px; padding-left: 14px; }
+  .periodLabel { min-width: 0; flex: 1; }
+  .rosterGrid { grid-template-columns: minmax(0,1fr); }
+  .rosterCard:nth-child(odd) { border-right: 0; }
+  .rosterCard { padding: 9px 14px; }
+  .quoteSummary b { font-size: 10px; }
+  .installmentList > div { grid-template-columns: minmax(0,1fr) auto; }
+  .installmentList small { display: none; }
+  .priceRowButton { padding: 12px 14px; }
+  .detailPanel,.quotePanel { margin-right: 14px; margin-left: 14px; }
+  .activeLoans { padding-right: 14px; padding-left: 14px; }
+  .employee { flex-wrap: wrap; }
+  .employee > button { margin-left: 54px; }
+  .preMatchTeams { grid-template-columns: minmax(0,1fr) 44px minmax(0,1fr); }
+  .preMatchTeams > div { min-width: 0; }
+  .preMatchTeams strong { font-size: clamp(16px,5.3vw,21px); text-align: center; }
+  .sponsorRowButton { padding: 12px 14px; }
+}
 .notFound { padding: 0 20px; color: #98a595; font-size: 10px; }
 .backHome { display: inline-flex; align-items: center; gap: 7px; margin: 0 20px 18px; color: #c1e894; font-size: 9px; font-weight: 700; text-decoration: none; }
 

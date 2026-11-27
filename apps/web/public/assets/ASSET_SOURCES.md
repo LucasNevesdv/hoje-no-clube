@@ -1,11 +1,27 @@
-# Recursos visuais locais da T01
+# Procedência dos recursos visuais — T01
 
-Os arquivos são distribuídos localmente pelo Vite em `/assets`; a interface não busca retratos ou escudos em serviços externos.
+Os recursos são servidos do pacote local; a interface não depende de imagens remotas.
 
-| Arquivo | Recurso | Procedência e crédito | Licença / observação |
-|---|---|---|---|
-| `clubs/palmeiras.svg` | Escudo da Sociedade Esportiva Palmeiras | [Palmeiras logo.svg — Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Palmeiras_logo.svg). Vetor extraído do manual de identidade visual do clube; autor indicado: Sociedade Esportiva Palmeiras. | Commons classifica o desenho geométrico como domínio público; a página também identifica a marca como registrada. Usado apenas para identificar o clube neste protótipo local. |
-| `clubs/corinthians-2026.png` | Escudo do Sport Club Corinthians Paulista | [Official Logo of Sport Club Corinthians Paulista crest 2026.png — Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Official_Logo_of_Sport_Club_Corinthians_Paulista_crest_2026.png). Autor/uploader indicado: Fratino.koko; 7 set. 2026. | CC BY-SA 4.0 segundo a página do arquivo. A imagem foi mantida sem alterações. |
-| `players/raphinha.jpg` | Retrato do futebolista Raphinha | [Raphinha.jpg — Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raphinha.jpg). Foto de Rccousins; 14 ago. 2021. | CC BY-SA 4.0. Arquivo mantido sem alterações; crédito e link preservados aqui. |
+## Escudos
 
-O retrato é usado no cartão demonstrativo de observação de mercado. Caio Nascimento é um atleta sintético do cenário e aparece com o ícone genérico de perfil; a interface também troca qualquer foto que falhe pelo mesmo ícone.
+| Arquivo | Fonte/crédito | Observação |
+|---|---|---|
+| `clubs/palmeiras.svg` | [Palmeiras logo.svg — Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Palmeiras_logo.svg), identidade visual da Sociedade Esportiva Palmeiras. | Marca do clube usada para identificá-lo no protótipo. |
+| `clubs/corinthians-2026.png` | [Official Logo of Sport Club Corinthians Paulista crest 2026.png — Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Official_Logo_of_Sport_Club_Corinthians_Paulista_crest_2026.png), Fratino.koko, 7 set. 2026. | CC BY-SA 4.0; a arte é preservada integralmente e sem máscara circular. |
+
+## Retratos
+
+| Clube | Fonte/crédito | Arquivos e situação |
+|---|---|---|
+| Palmeiras | Sociedade Esportiva Palmeiras, [página oficial do elenco profissional](https://www.palmeiras.com.br/elenco/) e imagens de perfil ligadas nessa página. | 25 retratos recortados localmente. Os endereços individuais, nomes, IDs e arquivos estão em `apps/web/src/data/palmeiras-portraits.json`. |
+| Corinthians | Confederação Brasileira de Futebol, [cadastro do Corinthians na Série A de 2026](https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026/20001) e perfis individuais indicados no manifesto. | 7 retratos locais aprovados visualmente; fontes individuais, nomes e resultados da revisão estão em `apps/web/src/data/corinthians-portraits.json`. |
+
+Os PNGs de atletas são recortes locais das imagens oficiais listadas nos manifestos; nenhum rosto foi gerado. As fotografias não confirmadas não são substituídas por imagens de outro atleta. A utilização no protótipo local segue a premissa de conteúdo licenciado fornecida pelo responsável pelo projeto; o crédito e a fonte permanecem registrados por atleta para o tratamento de direitos previsto no produto.
+
+## Ausência e integridade
+
+- O retrato antigo de Raphinha não representa atleta dos elencos e foi removido do pacote público e dos dados de T01.
+- Palmeiras: 25/25 profissionais têm retrato; os 9 emprestados ainda não passaram por busca individual de retrato.
+- Corinthians: 7/39 registros têm retrato verificado no pacote. Nove recortes ficaram fora por erro técnico de enquadramento e 23 imagens ainda não foram revisadas/adquiridas; ambos os casos aparecem com ícone genérico e identificadores distintos no catálogo/manifesto. Não há ausência genuína confirmada.
+- Corinthians: os 5 emprestados para fora também não passaram por busca individual de retrato.
+- Nenhuma das 7 imagens locais aprovadas apresentou erro de arquivo/formato. O fallback genérico também foi validado em isolamento para um erro de carregamento.

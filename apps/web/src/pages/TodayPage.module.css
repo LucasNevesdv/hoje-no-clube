@@ -97,6 +97,8 @@
 .formDots i:nth-child(5) { background: #452a27; color: #ee9380; }
 .money { margin-top: 5px; color: #e8efe4; font-family: 'Barlow Condensed',sans-serif; font-size: 24px; line-height: .95; white-space: nowrap; }
 .money span { color: #a0ad9d; font-size: 13px; }
+.cashShortcut { display: inline-flex; align-items: center; gap: 3px; margin-top: 8px; color: #c3e892; font-size: 8px; font-weight: 750; text-decoration: none; }
+.cashShortcut:hover { color: #dfffac; text-decoration: underline; text-underline-offset: 2px; }
 .moodScore { display: flex; align-items: center; gap: 6px; margin-top: 5px; color: #d8e8c6; font-family: 'Barlow Condensed',sans-serif; font-size: 24px; line-height: .95; }
 .moodScore svg { color: #b6ed52; }
 .moodScore span { color: #839080; font-size: 11px; }
@@ -152,6 +154,7 @@
   .newsCard { order: 4; }
   .snapshot { order: 5; }
   .matchCard { order: 0; }
+  .cashShortcut { font-size: 7px; }
   .matchCard + .rightColumn { display: contents; }
   .sectionHeading { padding: 15px 15px 10px; }
   .noticeList { padding: 0 8px; }

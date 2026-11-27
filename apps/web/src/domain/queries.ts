@@ -39,7 +39,7 @@ export function getWeeklyNews(): NewsItem[] {
 }
 
 export function getSuspendedPlayers(): DemoPlayer[] {
-  return scenario.players.filter((player) => player.id === 'caio-nascimento');
+  return scenario.players.filter((player) => player.id === 'palmeiras-marlon-freitas');
 }
 
 export function getDestination(slug: string): Destination | undefined {

@@ -1,6 +1,6 @@
-.crest { display: inline-grid; flex: none; place-items: center; overflow: hidden; border-radius: 50%; background: #f8f7f2; }
+.crest { display: inline-grid; flex: none; place-items: center; overflow: visible; border-radius: 0; background: transparent; }
 .crest img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.crest span { color: #132018; font-size: .55em; font-weight: 800; }
+.crest span { color: #d8e6d6; font-size: .55em; font-weight: 800; }
 .small { width: 30px; height: 30px; }
 .medium { width: 44px; height: 44px; }
 .large { width: 74px; height: 74px; }

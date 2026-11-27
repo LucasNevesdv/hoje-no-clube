@@ -8,6 +8,7 @@ import { controlledClub, nextOpponent, scenario } from '../data/scenario';
 import { getNotices, getWeeklyNews } from '../domain/queries';
 import { ClubCrest } from '../components/ClubCrest';
 import { PlayerAvatar } from '../components/PlayerAvatar';
+import { useSession } from '../state/SessionProvider';
 import styles from './TodayPage.module.css';
 
 type ReadState = 'loading' | 'ready' | 'error';
@@ -142,13 +143,15 @@ function NewsPeek() {
 }
 
 function Snapshot() {
+  const { cashCents } = useSession();
+  const cash = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(cashCents / 100);
   return (
     <section className={styles.snapshot} aria-label="Resumo da temporada">
       <div className={styles.snapshotHeading}><span className={styles.eyebrow}>RETRATO DA TEMPORADA</span><span>BRASILEIRÃO · RODADA 8</span></div>
       <div className={styles.snapshotGrid}>
         <div><span>POSIÇÃO</span><strong className={styles.bigNumber}>2<span>º</span></strong><small>na tabela</small></div>
         <div><span>FORMA</span><strong className={styles.formDots}><i>V</i><i>V</i><i>E</i><i>V</i><i>D</i></strong><small>últimos 5 jogos</small></div>
-        <div><span>CAIXA DISPONÍVEL</span><strong className={styles.money}>R$ 24,8<span>mi</span></strong><small>projeção estável</small></div>
+        <div><span>CAIXA DISPONÍVEL</span><strong className={styles.money}>{cash}</strong><small>saldo disponível na sessão</small><Link className={styles.cashShortcut} to="/financeiro?panel=emprestimos">Empréstimos bancários <ChevronRight size={12} /></Link></div>
         <div><span>CLIMA DO GRUPO</span><strong className={styles.moodScore}><HeartPulse size={19} /> 76<span>/100</span></strong><small>bom momento</small></div>
       </div>
     </section>

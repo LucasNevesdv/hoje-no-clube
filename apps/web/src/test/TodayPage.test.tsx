@@ -4,12 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { TodayPage } from '../pages/TodayPage';
 import { PlayerAvatar } from '../components/PlayerAvatar';
 import { destinations } from '../domain/queries';
+import { SessionProvider } from '../state/SessionProvider';
 
 function renderToday(url = '/') {
   return render(
-    <MemoryRouter initialEntries={[url]}>
+    <SessionProvider><MemoryRouter initialEntries={[url]}>
       <Routes><Route path="*" element={<TodayPage />} /></Routes>
-    </MemoryRouter>,
+    </MemoryRouter></SessionProvider>,
   );
 }
 
@@ -23,8 +24,9 @@ describe('Hoje no clube', () => {
   it('offers the next opponent and routes the suspension alert to the lineup', async () => {
     renderToday();
     expect(await screen.findByRole('link', { name: /Próxima partida · Corinthians/i })).toHaveAttribute('href', '/partida');
-    expect(screen.getByRole('link', { name: /Titular suspenso/ })).toHaveAttribute('href', '/elenco?view=escalacao');
+    expect(screen.getByRole('link', { name: /Titular suspenso/ })).toHaveAttribute('href', '/elenco?view=escalacao&player=palmeiras-marlon-freitas');
     expect(screen.getByText(/18 MAR · 2026/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Empréstimos bancários' })).toHaveAttribute('href', '/financeiro?panel=emprestimos');
   });
 
   it('shows an explicit empty alert state', async () => {
