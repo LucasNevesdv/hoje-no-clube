@@ -61,6 +61,11 @@ export interface EventStore {
   list(context: SaveContext): Promise<StoredEvent[]>;
 }
 
+export interface InitializationTransitionStore {
+  publishReady(context: SaveContext): Promise<void>;
+  recordFailure(context: SaveContext, failureCode: string): Promise<void>;
+}
+
 export interface SaveTransaction {
   saves: SaveStore;
   lifecycle: SaveLifecycleStore;
@@ -68,6 +73,7 @@ export interface SaveTransaction {
   catalogReferences: CatalogSaveReferenceStore;
   commandReceipts: CommandReceiptStore;
   events: EventStore;
+  initialization: InitializationTransitionStore;
 }
 
 export interface UnitOfWork {

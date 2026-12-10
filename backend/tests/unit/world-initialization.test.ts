@@ -1,0 +1,57 @@
+import { describe, expect, it } from "vitest";
+import { assignChosenClubContracts, drawOtherClubContractYears } from "../../src/modules/world-initialization/domain/initial-contracts.js";
+import { calculatePlayerAgeAtWorldDate } from "../../src/modules/world-initialization/domain/player-age.js";
+import { describeDivisionCalendar, divisionTemporalState, resolveSelectedWorldDate } from "../../src/modules/world-initialization/domain/world-calendar.js";
+
+describe("calendário inicial do mundo", () => {
+  it("inicia temporada anual em janeiro de 2027", () => {
+    const annual = { competitionSeason: "2027", extraFields: { tipo_calendario_teste: "annual" } };
+    const referenceAnnual = { competitionSeason: "2026", extraFields: { tipo_calendario_teste: "annual" } };
+    expect(resolveSelectedWorldDate(annual)).toBe("2027-01-01");
+    expect(resolveSelectedWorldDate(referenceAnnual)).toBe("2027-01-01");
+    expect(divisionTemporalState(annual, "2027-01-01").temporalState).toBe("in_progress");
+  });
+
+  it("usa o mês cruzado fornecido e preserva estados temporais da mesma data", () => {
+    const crossed = { competitionSeason: "2026/2027", extraFields: { tipo_calendario_teste: "crossed", mes_inicio_temporada: 7 } };
+    expect(resolveSelectedWorldDate(crossed)).toBe("2026-07-01");
+    expect(divisionTemporalState(crossed, "2026-07-01").temporalState).toBe("in_progress");
+    expect(describeDivisionCalendar({ competitionSeason: "2026/2027", extraFields: {} }).startDate).toBeNull();
+    expect(() => resolveSelectedWorldDate({ competitionSeason: "2026/2027", extraFields: {} })).toThrow("CALENDAR_START_MONTH_MISSING");
+  });
+});
+
+describe("idade na data mundial", () => {
+  it("calcula idade exata pela data e mantém base estimada quando não há nascimento", () => {
+    expect(calculatePlayerAgeAtWorldDate("2000-12-30", 26, "2027-01-01")).toEqual({ ageYears: 26, basis: "birth_date" });
+    expect(calculatePlayerAgeAtWorldDate(null, 26, "2026-07-01")).toEqual({ ageYears: 26, basis: "base_age_2026_estimate" });
+    expect(calculatePlayerAgeAtWorldDate(null, null, "2027-01-01")).toEqual({ ageYears: null, basis: "unknown" });
+  });
+});
+
+describe("sorteio determinístico de contratos", () => {
+  it("divide elenco par igualmente e distribui o jogador extra em ambos os grupos", () => {
+    const even = assignChosenClubContracts("seed", "club", ["a", "b", "c", "d"]);
+    expect(assignChosenClubContracts("seed", "club", ["a", "b", "c", "d"])).toEqual(even);
+    expect(even.filter((row) => row.yearsRemaining === 1)).toHaveLength(2);
+    expect(even.filter((row) => row.yearsRemaining === 2)).toHaveLength(2);
+
+    const oddAssignments = new Set<number>();
+    for (let seed = 0; seed < 100; seed += 1) {
+      const odd = assignChosenClubContracts(`seed-${seed}`, "club", ["a", "b", "c"]);
+      const oneYear = odd.filter((row) => row.yearsRemaining === 1).length;
+      const twoYears = odd.filter((row) => row.yearsRemaining === 2).length;
+      expect(Math.abs(oneYear - twoYears)).toBe(1);
+      oddAssignments.add(oneYear);
+    }
+    expect(oddAssignments).toEqual(new Set([1, 2]));
+  });
+
+  it("mantém os contratos dos demais clubes entre dois e quatro anos", () => {
+    const distribution = new Set<number>();
+    for (let seed = 0; seed < 100; seed += 1) {
+      distribution.add(drawOtherClubContractYears(`seed-${seed}`, "club", `player-${seed}`));
+    }
+    expect(distribution).toEqual(new Set([2, 3, 4]));
+  });
+});

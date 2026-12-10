@@ -47,7 +47,8 @@ export class PostgresCatalogStore implements CatalogImportStore {
 
   constructor(
     private readonly importPool: Pool,
-    private readonly queryPool: Pool = importPool
+    private readonly queryPool: Pool = importPool,
+    private readonly activateOnPublish = true
   ) {}
 
   async beginImport(metadata: CatalogImportMetadata): Promise<boolean> {
@@ -365,15 +366,17 @@ export class PostgresCatalogStore implements CatalogImportStore {
           `Contagem armazenada diverge antes da publicação: esperado ${JSON.stringify(metadata.counts)}; armazenado ${JSON.stringify(actual)}.`
         );
       }
-      await client.query(
-        "UPDATE catalog_import_versions SET is_active = false WHERE is_active"
-      );
+      if (this.activateOnPublish) {
+        await client.query(
+          "UPDATE catalog_import_versions SET is_active = false WHERE is_active"
+        );
+      }
       const updated = await client.query(
         `UPDATE catalog_import_versions
-         SET status = 'complete', is_active = true, imported_counts = $2::jsonb,
+         SET status = 'complete', is_active = $3, imported_counts = $2::jsonb,
              failure_detail = NULL, completed_at = clock_timestamp()
          WHERE source_sha256 = $1 AND status = 'importing'`,
-        [metadata.sourceSha256, JSON.stringify(actual)]
+        [metadata.sourceSha256, JSON.stringify(actual), this.activateOnPublish]
       );
       if (updated.rowCount !== 1) {
         throw new Error("A versão não estava em estado importing no momento da publicação.");

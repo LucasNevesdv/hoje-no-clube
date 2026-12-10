@@ -4,6 +4,7 @@ export default defineConfig({
   test: {
     include: ["backend/tests/**/*.test.ts"],
     environment: "node",
+    fileParallelism: false,
     coverage: {
       enabled: false
     }

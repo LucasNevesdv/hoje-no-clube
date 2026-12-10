@@ -82,13 +82,15 @@ export interface SaveLifecycleApplication {
     context: SaveContext,
     idempotencyKey: string,
     expectedRevision: bigint,
-    worldDate: string
+    worldDate: string,
+    inTransaction?: (transaction: SaveTransaction) => Promise<void>
   ): Promise<CommandExecution<SaveView>>;
   markFailed(
     context: SaveContext,
     idempotencyKey: string,
     expectedRevision: bigint,
-    failureCode: string
+    failureCode: string,
+    inTransaction?: (transaction: SaveTransaction) => Promise<void>
   ): Promise<CommandExecution<SaveView>>;
 }
 
@@ -248,7 +250,7 @@ export function createSaveLifecycleApplication(
         });
     },
 
-    markReady(context, idempotencyKey, expectedRevision, worldDate) {
+    markReady(context, idempotencyKey, expectedRevision, worldDate, inTransaction) {
       validateKey(idempotencyKey);
       if (!isValidCalendarDate(worldDate)) {
         throw new SaveInputValidationError("A data do mundo deve ser uma data de calendário válida no formato AAAA-MM-DD.");
@@ -262,6 +264,7 @@ export function createSaveLifecycleApplication(
           }
           const revision = await transaction.saves.advanceRevision(context, expectedRevision);
           await transaction.lifecycle.markReady(context, worldDate, revision);
+          await inTransaction?.(transaction);
           await appendSaveEvent(transaction, context, commandId, revision, "save.initialization-completed", {
             status: "ready",
             worldDate
@@ -272,7 +275,7 @@ export function createSaveLifecycleApplication(
         });
     },
 
-    markFailed(context, idempotencyKey, expectedRevision, failureCode) {
+    markFailed(context, idempotencyKey, expectedRevision, failureCode, inTransaction) {
       validateKey(idempotencyKey);
       if (!failureCodePattern.test(failureCode)) {
         throw new SaveInputValidationError("O código da falha deve usar de 1 a 100 letras, números, hífens ou sublinhados.");
@@ -286,6 +289,7 @@ export function createSaveLifecycleApplication(
           }
           const revision = await transaction.saves.advanceRevision(context, expectedRevision);
           await transaction.lifecycle.markFailed(context, failureCode, revision);
+          await inTransaction?.(transaction);
           await appendSaveEvent(transaction, context, commandId, revision, "save.initialization-failed", {
             status: "failed",
             failureCode

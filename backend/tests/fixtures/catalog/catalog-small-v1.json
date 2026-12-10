@@ -43,7 +43,7 @@
                   "nome": "Alex Example",
                   "clube_id": "fixture-club-northvale",
                   "indice_origem": 0,
-                  "data_nascimento": "2000-01-02",
+                  "data_nascimento": "2000-12-30",
                   "idade_base_2026": 26,
                   "altura_cm": 180,
                   "peso_kg": 75,
@@ -428,7 +428,8 @@
             "currency": "BRL_JOGO",
             "fixture": true
           },
-          "tipo_calendario_teste": "crossed"
+          "tipo_calendario_teste": "crossed",
+          "mes_inicio_temporada": 7
         }
       ],
       "id": "fixture-country-testland",

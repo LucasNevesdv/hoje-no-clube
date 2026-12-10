@@ -10,10 +10,13 @@ import {
   nodePayloadHasher
 } from "../modules/save-context/infrastructure/postgres/node-runtime-services.js";
 import { PostgresUnitOfWork } from "../modules/save-context/infrastructure/postgres/postgres-unit-of-work.js";
-import { readRuntimeDatabaseUrl } from "./config/database-config.js";
+import { readRuntimeDatabaseUrl, type DatabaseTarget } from "./config/database-config.js";
+import { PostgresWorldInitializationStore } from "../modules/world-initialization/infrastructure/postgres/postgres-world-initialization-store.js";
+import { RunWorldInitializationStep } from "../modules/world-initialization/application/run-world-initialization-step.js";
+import { verifyDatabaseIdentity } from "../modules/save-context/infrastructure/postgres/migration-runner.js";
 
-export function createBackendComposition() {
-  const runtimeDatabaseUrl = readRuntimeDatabaseUrl();
+export function createBackendComposition(target: DatabaseTarget = "development") {
+  const runtimeDatabaseUrl = readRuntimeDatabaseUrl(target);
   const pool = createPostgresPool(runtimeDatabaseUrl);
   const unitOfWork = new PostgresUnitOfWork(pool);
   const application = createSaveContextApplication(unitOfWork, {
@@ -25,6 +28,15 @@ export function createBackendComposition() {
     saveIds: nodeIdempotentSaveIdGenerator,
     payloadHasher: nodePayloadHasher
   });
+  const worldInitializationStore = new PostgresWorldInitializationStore(pool, {
+    async ready(context, revision, worldDate, inTransaction) {
+      await savesApplication.markReady(context, `world-init-ready:${context.saveId}`, revision, worldDate, inTransaction);
+    },
+    async failed(context, revision, failureCode, inTransaction) {
+      await savesApplication.markFailed(context, `world-init-failed:${context.saveId}:${failureCode}`, revision, failureCode, inTransaction);
+    }
+  });
+  const worldInitializationWorker = new RunWorldInitializationStep(worldInitializationStore);
   const authApplication = createAuthApplication(
     new PostgresAuthStore(pool),
     nodePasswordHasher,
@@ -38,7 +50,9 @@ export function createBackendComposition() {
   return {
     application,
     savesApplication,
+    worldInitializationWorker,
     authApplication,
+    verifyRuntimeDatabase: () => verifyDatabaseIdentity(pool, target, "futebas_app"),
     close: () => pool.end()
   };
 }

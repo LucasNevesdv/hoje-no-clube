@@ -1,6 +1,6 @@
 # Estado do projeto
 
-TASK-001 a TASK-010 foram aprovadas por Lucas. TASK-011 está PRONTA_PARA_REVISAO, com aceite em aberto. As demais 170 tasks permanecem NAO_INICIADA. TASK-076 não autorizada até pedido de publicação.
+TASK-001 a TASK-011 foram aprovadas por Lucas. TASK-012 está PRONTA_PARA_REVISAO, com aceite em aberto. As demais 169 tasks permanecem NAO_INICIADA. TASK-076 não está autorizada até pedido de publicação.
 
 | Task | Estado | Evidência | Aceite Lucas |
 |---|---|---|---|
@@ -14,8 +14,8 @@ TASK-001 a TASK-010 foram aprovadas por Lucas. TASK-011 está PRONTA_PARA_REVISA
 | TASK-008 | APROVADA | docs/entregas/TASK-008.md; docs/decisoes/2026-12-10-aceite-task-008.md | Aprovada por Lucas em 10/12/2026 |
 | TASK-009 | APROVADA | docs/entregas/TASK-009.md; docs/decisoes/2026-12-10-aceite-task-009.md | Aprovada por Lucas em 10/12/2026 |
 | TASK-010 | APROVADA | docs/entregas/TASK-010.md; docs/decisoes/2026-12-10-aceite-task-010.md | Aprovada por Lucas em 10/12/2026 |
-| TASK-011 | PRONTA_PARA_REVISAO | docs/entregas/TASK-011.md | — |
-| TASK-012 | NAO_INICIADA | — | — |
+| TASK-011 | APROVADA | docs/entregas/TASK-011.md; docs/decisoes/2026-12-10-aceite-task-011.md | Aprovada por Lucas em 10/12/2026 |
+| TASK-012 | PRONTA_PARA_REVISAO | docs/entregas/TASK-012.md | — |
 | TASK-013 | NAO_INICIADA | — | — |
 | TASK-014 | NAO_INICIADA | — | — |
 | TASK-015 | NAO_INICIADA | — | — |

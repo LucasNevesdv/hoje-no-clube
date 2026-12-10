@@ -285,12 +285,12 @@
       "Falha de criação não deixa vaga fantasma irrecuperável"
     ],
     "excluded": "Inicializar todos os sistemas do mundo nesta task; excluir arquivos antigos.",
-    "extra": "D04 aprovada. Entrega e evidências em docs/entregas/TASK-011.md; registro técnico de pronto para revisão em 2026-12-10. Aceite de Lucas permanece em aberto.",
+    "extra": "D04 aprovada. Entrega e evidências em docs/entregas/TASK-011.md. Aceite explícito de Lucas em 2026-12-10; registro em docs/decisoes/2026-12-10-aceite-task-011.md.",
     "deps": [
       "TASK-004",
       "TASK-009"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-011"
   },
@@ -298,7 +298,7 @@
     "id": "TASK-012",
     "title": "Inicialização do mundo e contratos por save",
     "refs": "3, 6, 10.9, 28",
-    "paths": "apps/worker/src/world-init/, packages/domain/world/",
+    "paths": "backend/src/modules/world-initialization/, backend/src/workers/, backend/migrations/, backend/tests/integration/",
     "goal": "Materializar um mundo isolado a partir de uma versão do catálogo.",
     "work": [
       "Escolha de clube e calendário: anual janeiro/2027; cruzado mês de 2026 definido no catálogo",
@@ -312,12 +312,12 @@
       "Carregar ou mudar de clube não reinicializa contratos; falha não publica mundo parcial"
     ],
     "excluded": "Simular temporadas completas; maquiar conflitos de dados; frontend.",
-    "extra": "Usar fixtures para provar componente; inicialização pública dos 96 países só é liberada em TASK-069. D03 precisa estar definida.",
+    "extra": "Implementação e evidências em docs/entregas/TASK-012.md; calendário anual e cruzado, contratos por semente, retomada e isolamento verificados com PostgreSQL real em gestor_futebol_test. A cobertura do mundo completo e os meses ausentes no catálogo oficial permanecem documentados como limitações. Aceite de Lucas em aberto.",
     "deps": [
       "TASK-005",
       "TASK-011"
     ],
-    "status": "NAO_INICIADA",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-012"
   },

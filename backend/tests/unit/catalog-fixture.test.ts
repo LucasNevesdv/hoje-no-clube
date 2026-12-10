@@ -43,8 +43,10 @@ it("mantém um catálogo sintético fixo, identificável e menor que o catálogo
   expect(annual?.tipo_calendario_teste).toBe("annual");
   expect(crossed?.temporada_competicao).toBe("2026/2027");
   expect(crossed?.tipo_calendario_teste).toBe("crossed");
+  expect(crossed?.mes_inicio_temporada).toBe(7);
   expect(homonyms).toHaveLength(2);
   expect(homonyms[0]?.id).not.toBe(homonyms[1]?.id);
+  expect((homonyms.find((player) => player.id === "fixture-player-homonym-a"))?.data_nascimento).toBe("2000-12-30");
 });
 
 it("calcula o hash do JSON original ao ler uma cópia gzip", async () => {

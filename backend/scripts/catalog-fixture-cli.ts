@@ -111,7 +111,8 @@ async function loadAndVerify(): Promise<void> {
       annual.competitionSeason !== "2027" ||
       annualFields.tipo_calendario_teste !== "annual" ||
       crossed.competitionSeason !== "2026/2027" ||
-      crossedFields.tipo_calendario_teste !== "crossed"
+      crossedFields.tipo_calendario_teste !== "crossed" ||
+      crossedFields.mes_inicio_temporada !== 7
     ) {
       throw new Error("Os metadados sintéticos dos calendários anual e cruzado não foram consultados.");
     }

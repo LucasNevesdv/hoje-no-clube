@@ -2,6 +2,7 @@ import type { PoolClient, QueryResult, QueryResultRow } from "pg";
 import type {
   CommandReceiptStore,
   EventStore,
+  InitializationTransitionStore,
   SaveStore,
   SaveTransaction
 } from "../../application/ports.js";
@@ -26,6 +27,7 @@ export class PostgresTransaction implements SaveTransaction, PostgresQueryExecut
   readonly catalogReferences: PostgresCatalogSaveReferenceStore;
   readonly commandReceipts: CommandReceiptStore;
   readonly events: EventStore;
+  readonly initialization: InitializationTransitionStore;
   private active = true;
 
   constructor(private readonly client: PoolClient) {
@@ -35,6 +37,32 @@ export class PostgresTransaction implements SaveTransaction, PostgresQueryExecut
     this.catalogReferences = new PostgresCatalogSaveReferenceStore(this);
     this.commandReceipts = new PostgresCommandReceiptStore(this);
     this.events = new PostgresEventStore(this);
+    this.initialization = {
+      publishReady: async (context) => {
+        const world = await this.query(
+          `UPDATE save_worlds SET status = 'ready', initialized_at = clock_timestamp()
+           WHERE account_id = $1 AND save_id = $2 AND status = 'building'`,
+          [context.accountId, context.saveId]
+        );
+        if (world.rowCount !== 1) throw new Error("O snapshot do mundo não está building para publicação.");
+        const job = await this.query(
+          `UPDATE save_world_initializations SET status = 'completed', stage = 'done', cursor_id = NULL,
+             failure_code = NULL, lease_owner = NULL, lease_expires_at = NULL, updated_at = clock_timestamp()
+           WHERE account_id = $1 AND save_id = $2`,
+          [context.accountId, context.saveId]
+        );
+        if (job.rowCount !== 1) throw new Error("O job de inicialização não está disponível para concluir a publicação.");
+      },
+      recordFailure: async (context, failureCode) => {
+        const result = await this.query(
+          `UPDATE save_world_initializations SET status = 'failed', failure_code = $3,
+             lease_owner = NULL, lease_expires_at = NULL, updated_at = clock_timestamp()
+           WHERE account_id = $1 AND save_id = $2`,
+          [context.accountId, context.saveId, failureCode]
+        );
+        if (result.rowCount !== 1) throw new Error("O job de inicialização não está disponível para registrar a falha.");
+      }
+    };
   }
 
   async query<Row extends QueryResultRow = QueryResultRow>(

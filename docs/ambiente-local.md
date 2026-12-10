@@ -95,15 +95,15 @@ npm run dev:backend
 npm run dev:frontend
 ~~~
 
-O worker continua independente e pode ser iniciado em outro terminal com `npm run dev:worker`.
+O worker continua independente e pode ser iniciado em outro terminal com `npm run dev:worker`. Ele consome a solicitação persistida da TASK-011 e prepara a carreira em etapas retomáveis. Use `npm run dev:worker -- --once` para processar pedidos pendentes e sair; acrescente `--save-id=<UUID>` para limitar uma carreira. A opção `--target=test` existe para verificações automatizadas e exige `gestor_futebol_test`.
 
 | Processo | Endereço | Papel atual |
 |---|---|---|
 | Backend/API | http://127.0.0.1:3000/healthz | Healthcheck HTTP e composição com as portas de aplicação e adaptador PostgreSQL. |
 | Frontend | http://127.0.0.1:5173 | Tela de login e área protegida inicial; usa cookie de sessão do backend. Não carrega `.env`. |
-| Worker | sem porta | Processo independente; reutiliza a composição da aplicação e aguarda jobs futuros. Não executa jobs de negócio nesta etapa. |
+| Worker | sem porta | Processo independente; materializa o estado inicial por save e publica pronto somente após conferência de integridade. |
 
-O endpoint `/healthz` responde `status: ok`; ele é liveness e não verifica a disponibilidade do banco. Use `npm run db:verify:dev` para testar a conexão PostgreSQL com o papel de runtime. Ao usar `npm run dev`, Ctrl+C encerra backend e frontend. O worker encerra com Ctrl+C no terminal em que foi iniciado.
+O endpoint `/healthz` responde `status: ok`; ele é liveness e não verifica a disponibilidade do banco. Use `npm run db:verify:dev` para testar a conexão PostgreSQL com o papel de runtime. Ao usar `npm run dev`, Ctrl+C encerra backend e frontend. O worker encerra com Ctrl+C no terminal em que foi iniciado. Se for interrompido, o lease expira e outra execução retoma da última etapa confirmada.
 
 ## Verificações
 

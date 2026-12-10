@@ -4,9 +4,9 @@ Projeto de um jogo de gestão de clubes de futebol para navegador. **Gestor de F
 
 ## Estado atual
 
-TASK-001 a TASK-010 foram aprovadas por Lucas. A TASK-011 está PRONTA_PARA_REVISAO, com aceite em aberto. Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
+TASK-001 a TASK-011 foram aprovadas por Lucas. TASK-012 está PRONTA_PARA_REVISAO, com aceite em aberto; as demais tarefas permanecem sem início. Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
 
-O frontend oferece login conectado à API, consulta da sessão do servidor e uma área protegida inicial chamada “Meus saves”, com saída. O backend oferece healthcheck, autenticação por sessão no servidor, guarda central de propriedade de saves e registro/ciclo de vida dos saves com cinco vagas por conta. A inicialização do mundo e as funcionalidades de gestão e lógica esportiva ainda não foram implementadas.
+O frontend oferece login conectado à API, consulta da sessão do servidor e uma área protegida inicial chamada “Meus saves”, com saída. O backend oferece healthcheck, autenticação por sessão, autorização central de saves, limite de cinco vagas e inicialização retomável do mundo com estado próprio por save. Gestão esportiva e progressão de competições pertencem a tarefas futuras.
 
 ## Organização
 
@@ -16,7 +16,8 @@ O frontend oferece login conectado à API, consulta da sessão do servidor e uma
 - `backend/src/modules/catalog/`: importação versionada e consultas do catálogo PostgreSQL.
 - `backend/src/modules/identity-reconciliation/`: detecção de candidatos e decisões auditáveis entre occurrence_id e person_id.
 - `backend/src/presentation/http/`: configuração HTTP, healthcheck e resposta HTTP.
-- `backend/src/workers/`: processo separado do worker, sem jobs de negócio nesta etapa.
+- `backend/src/modules/world-initialization/`: regras puras de calendário, idade e contratos, caso de uso e adaptador PostgreSQL para inicialização retomável.
+- `backend/src/workers/`: processo separado que consome eventos de inicializacao e atualiza o ciclo de vida do save.
 - `backend/src/shared/`: configuração compartilhada e composition root que injeta adaptadores.
 - `backend/migrations/`, `backend/tests/` e `backend/scripts/`: migrations, testes e ferramentas locais.
 - `frontend/src/api/` e `frontend/src/features/auth/`: cliente HTTP de autenticação e fluxo de login/sessão.
@@ -61,7 +62,7 @@ npm run dev
 
 Os logs recebem prefixos `[backend]` e `[frontend]`. Um Ctrl+C encerra os dois processos; se um falhar, o outro também é encerrado e o comando termina com erro. Frontend: http://127.0.0.1:5173. Healthcheck da API: http://127.0.0.1:3000/healthz. A API compõe a aplicação com o adaptador PostgreSQL, mas `/healthz` é liveness e não substitui `db:verify:dev`.
 
-Os scripts individuais `npm run dev:backend` e `npm run dev:frontend` continuam disponíveis. Para iniciar o worker separado, use `npm run dev:worker`.
+Os scripts individuais `npm run dev:backend` e `npm run dev:frontend` continuam disponíveis. Inicie o worker separado com `npm run dev:worker`; para processar pedidos pendentes e sair, use `npm run dev:worker -- --once`, ou acrescente `--save-id=<UUID>` para limitar a uma carreira.
 
 Comandos de banco para um novo ambiente:
 
@@ -89,7 +90,7 @@ npm run build
 
 A criação segura da conta, a verificação local de login, sessão e logout e o uso da tela do navegador estão em [docs/autenticacao-local.md](docs/autenticacao-local.md).
 
-A tela de login e a área protegida inicial foram entregues na TASK-010; o relatório e roteiro de conferência estão em [docs/entregas/TASK-010.md](docs/entregas/TASK-010.md). O registro e o ciclo de vida dos saves estão em [docs/entregas/TASK-011.md](docs/entregas/TASK-011.md); a criação e inicialização do mundo continuam reservadas à TASK-012.
+A tela de login e a área protegida inicial foram entregues na TASK-010; o registro e o ciclo de vida dos saves estão documentados em [docs/entregas/TASK-011.md](docs/entregas/TASK-011.md). A inicialização da carreira está descrita em [docs/entregas/TASK-012.md](docs/entregas/TASK-012.md).
 
 ## Histórico do projeto
 
