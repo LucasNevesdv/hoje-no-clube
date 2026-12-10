@@ -769,7 +769,7 @@ Recuperação por e-mail, OAuth social, cobrança, tela de login.
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-009.  
 **Referência funcional:** seções 3, 4 do Escopo Oficial.  
-**Área autorizada:** apps/web/src/features/auth/ e testes diretamente relacionados.  
+**Área autorizada:** frontend/src/api/, frontend/src/features/auth/, frontend/src/features/saves/, frontend/src/app.tsx, frontend/src/main.tsx, frontend/src/styles.css, frontend/vite.config.ts, frontend/tests/e2e/ e infraestrutura de teste diretamente relacionada.
 
 **Resultado esperado:** Entrar e sair com interface real conectada.
 

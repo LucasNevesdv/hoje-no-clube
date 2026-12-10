@@ -1,6 +1,6 @@
 # Autenticação local
 
-A TASK-009 entrega somente autenticação e a guarda de autorização no backend. Não existe cadastro público, tela de login nem gerenciamento de saves nesta etapa.
+A TASK-009 entrega autenticação e a guarda de autorização no backend. A TASK-010 acrescenta a tela de login e a área protegida inicial “Meus saves”; ainda não há gerenciamento de carreiras. Não existe cadastro público.
 
 ## Criar a conta inicial
 
@@ -22,13 +22,16 @@ O comando não usa `DATABASE_ADMIN_URL` nem a conta PostgreSQL `postgres`. Uma c
 
 ## Conferir login, sessão e logout
 
-Em um terminal PowerShell, inicie a API na raiz:
+Para usar a interface local, inicie a API e o frontend em terminais separados:
 
 ~~~powershell
 npm run dev:backend
+npm run dev:frontend
 ~~~
 
-Em outro terminal, também na raiz, rode o verificador local:
+Abra `http://127.0.0.1:5173/`. A tela envia as operações à API em `http://127.0.0.1:3000`, usa o cookie HttpOnly do servidor e não grava senha ou token no armazenamento do navegador. A rota “Meus saves” contém somente a saída nesta etapa.
+
+Com a API ainda ativa, o cliente de linha de comando também pode conferir a sessão e revogação:
 
 ~~~powershell
 npm run auth:verify-local

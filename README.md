@@ -4,9 +4,9 @@ Projeto de um jogo de gestão de clubes de futebol para navegador. **Gestor de F
 
 ## Estado atual
 
-TASK-001 a TASK-008 foram aprovadas por Lucas. A TASK-009 está PRONTA_PARA_REVISAO, sem aceite registrado. Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
+TASK-001 a TASK-009 foram aprovadas por Lucas. A TASK-010 está PRONTA_PARA_REVISAO, com aceite em aberto. Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
 
-O frontend mostra somente a página inicial neutra. O backend oferece healthcheck, autenticação por sessão no servidor e guarda central de propriedade de saves, além da fundação PostgreSQL para contas, revisões, recibos idempotentes, eventos e outbox. Ainda não há tela de login nem ciclo de vida de saves para o usuário ou funcionalidades de gestão e lógica esportiva.
+O frontend oferece login conectado à API, consulta da sessão do servidor e uma área protegida inicial chamada “Meus saves”, com saída. O backend oferece healthcheck, autenticação por sessão no servidor e guarda central de propriedade de saves, além da fundação PostgreSQL para contas, revisões, recibos idempotentes, eventos e outbox. O gerenciamento do ciclo de vida de saves e as funcionalidades de gestão e lógica esportiva ainda não foram implementados.
 
 ## Organização
 
@@ -19,7 +19,9 @@ O frontend mostra somente a página inicial neutra. O backend oferece healthchec
 - `backend/src/workers/`: processo separado do worker, sem jobs de negócio nesta etapa.
 - `backend/src/shared/`: configuração compartilhada e composition root que injeta adaptadores.
 - `backend/migrations/`, `backend/tests/` e `backend/scripts/`: migrations, testes e ferramentas locais.
-- `frontend/src/` e `frontend/tests/`: interface React/Vite e teste de navegador.
+- `frontend/src/api/` e `frontend/src/features/auth/`: cliente HTTP de autenticação e fluxo de login/sessão.
+- `frontend/src/features/saves/`: área protegida mínima, sem gerenciamento de carreiras.
+- `frontend/tests/e2e/`: verificações do fluxo de autenticação no navegador real.
 - `docs/`, `data/`, `upload/` e `work_enrichment/`: documentação e insumos preservados.
 
 O ADR em [docs/adr/0001-arquitetura-e-contratos.md](docs/adr/0001-arquitetura-e-contratos.md) explica os limites entre as camadas. Não há pacotes vazios para módulos futuros.
@@ -85,7 +87,9 @@ npm run build
 
 `npm test` usa PostgreSQL real. A suíte remove somente fixtures geradas por ela em `gestor_futebol_test`, após verificar nome, marcador e papel da conexão; nunca configure esse papel para uma base com dados a preservar.
 
-A criação segura da conta e a verificação local de login, sessão e logout estão em [docs/autenticacao-local.md](docs/autenticacao-local.md).
+A criação segura da conta, a verificação local de login, sessão e logout e o uso da tela do navegador estão em [docs/autenticacao-local.md](docs/autenticacao-local.md).
+
+A tela de login e a área protegida inicial foram entregues na TASK-010; o relatório e roteiro de conferência estão em [docs/entregas/TASK-010.md](docs/entregas/TASK-010.md). A gestão dos saves segue para a TASK-011.
 
 ## Histórico do projeto
 

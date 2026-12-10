@@ -233,11 +233,11 @@
       "Trocar IDs na URL não acessa conta/save alheio"
     ],
     "excluded": "Recuperação por e-mail, OAuth social, cobrança, tela de login.",
-    "extra": "Implementação segue a estrutura backend/ e Clean Architecture aprovadas após a reorganização; evidências em docs/entregas/TASK-009.md.",
+    "extra": "Implementação segue a estrutura backend/ e Clean Architecture aprovadas após a reorganização; evidências em docs/entregas/TASK-009.md. Aceite explícito de Lucas em 2026-12-10; registro em docs/decisoes/2026-12-10-aceite-task-009.md.",
     "deps": [
       "TASK-004"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-009"
   },
@@ -245,7 +245,7 @@
     "id": "TASK-010",
     "title": "Tela de login e sessão",
     "refs": "3, 4",
-    "paths": "apps/web/src/features/auth/",
+    "paths": "frontend/src/api/, frontend/src/features/auth/, frontend/src/features/saves/, frontend/src/app.tsx, frontend/src/main.tsx, frontend/src/styles.css, frontend/vite.config.ts, frontend/tests/e2e/, infraestrutura de teste relacionada",
     "goal": "Entrar e sair com interface real conectada.",
     "work": [
       "Formulário acessível, erros e estado de envio",
@@ -259,11 +259,11 @@
       "Fluxo funciona por teclado e em tela estreita"
     ],
     "excluded": "Painel completo de jogo, cadastro público não aprovado, autenticação fictícia em localStorage.",
-    "extra": "",
+    "extra": "Entrega e evidências em docs/entregas/TASK-010.md; aceite do usuário em aberto.",
     "deps": [
       "TASK-009"
     ],
-    "status": "NAO_INICIADA",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-010"
   },

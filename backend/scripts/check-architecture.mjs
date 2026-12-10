@@ -113,11 +113,12 @@ for (const file of workerFiles) {
 const frontendFiles = await sourceFiles(resolve(repositoryRoot, "frontend/src"));
 for (const file of frontendFiles) {
   const source = await readFile(file, "utf8");
+  const frontendPath = relative(repositoryRoot, file).replaceAll("\\", "/");
   if (/@futebas\/backend|(?:\.\.\/)+backend\/|backend\/src\//.test(source)) {
     report(file, "frontend importa implementação do backend");
   }
-  if (/\bfetch\s*\(|axios\./.test(source)) {
-    report(file, "componente visual concentra acesso HTTP");
+  if (!frontendPath.startsWith("frontend/src/api/") && /\bfetch\s*\(|axios\./.test(source)) {
+    report(file, "componente visual concentra acesso HTTP fora do adaptador de API");
   }
 }
 
