@@ -39,6 +39,7 @@ Os comandos executados a partir da raiz carregam esse mesmo arquivo com a opçã
 | `FUTEBAS_MIGRATOR_PASSWORD` | papel `futebas_migrator` | Senha do papel de migrations nos dois bancos. |
 | `FUTEBAS_RUNTIME_PASSWORD` | papel `futebas_app` | Senha do papel de runtime nos dois bancos. |
 | `API_HOST`, `API_PORT`, `API_LOG_LEVEL` | configuração HTTP | Interface e log da API. |
+| `AUTH_ALLOWED_ORIGIN` | proteção de origem das rotas mutáveis | Origem web permitida; padrão local `http://127.0.0.1:5173`. |
 
 URLs devem usar o mesmo host e porta. Senhas contendo caracteres reservados precisam ser codificadas como componentes de URL; `.env.example` contém placeholders, nunca credenciais reais. Não use o usuário `postgres` como papel de runtime.
 
@@ -110,6 +111,10 @@ npm run build
 ~~~
 
 `npm test` executa testes unitários e integração contra PostgreSQL real. `npm run verify:architecture` verifica que o domínio é puro, a aplicação não importa adaptadores, presentation não contém SQL e o frontend não importa o backend.
+
+## Conta e autenticação local
+
+Aplique a migration em `gestor_futebol_dev` com `npm run db:migrate:dev`; crie a conta com `npm run account:create`. O comando solicita a senha sem eco e recusa login existente. Inicie a API com `npm run dev:backend` e use `npm run auth:verify-local` para conferir login, sessão e logout sem gravar o cookie em disco. Consulte [autenticação local](autenticacao-local.md) para os detalhes.
 
 ## Fixture de catálogo para desenvolvimento
 

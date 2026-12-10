@@ -110,6 +110,16 @@ Eventos só são publicados depois de as invariantes passarem. Estado mutável, 
 5. Consultas de estado sempre filtram pela conta e save autorizados. Catálogo compartilhado é leitura para saves.
 6. O usuário de runtime do banco não é dono das tabelas nem superusuário. Row-Level Security do PostgreSQL pode ser defesa adicional, com políticas testadas e FORCE ROW LEVEL SECURITY quando aplicável; não substitui autorização de aplicação, pois donos/superusuários podem contorná-la.
 
+### 6.1 Autenticação no servidor
+
+A conta é identificada por login normalizado e credencial armazenada separadamente da tabela `accounts`. Senhas são derivadas com scrypt, salt aleatório por conta e comparação de digest em tempo constante; texto puro nunca é persistido. O comando local de criação usa o papel `futebas_migrator` somente em `gestor_futebol_dev` e solicita a senha em terminal oculto.
+
+Após login válido, o servidor gera um token opaco aleatório de 256 bits. Somente o SHA-256 do token é persistido em `auth_sessions`; o valor original existe apenas no cookie `HttpOnly`, `SameSite=Strict`, com expiração. O atributo `Secure` acompanha requisições HTTPS e é omitido no HTTP local. Logout define `revoked_at` no servidor, tornando inválida a reutilização do cookie.
+
+Login limita tentativas por hash de login normalizado e endereço cliente, sem persistir endereço ou login bruto na fila de limitação. Respostas para login inexistente e senha incorreta são idênticas. Toda rota mutável exige `Origin` igual à origem configurada em `AUTH_ALLOWED_ORIGIN`; cookies `SameSite=Strict` são uma camada adicional contra CSRF.
+
+O contexto `accountId` é obtido exclusivamente da sessão carregada do banco. `requireSaveAccess` consulta a propriedade do save usando essa identidade e `saveId`; negações não revelam se um save alheio existe. Rotas futuras devem usar `requireSaveAccess`; sua variante de mutação também aplica a validação de origem. Login e logout usam a mesma validação de origem.
+
 ## 7. Dinheiro exato
 
 Persistir dinheiro como centavos inteiros em BIGINT e usar bigint no domínio TypeScript. PostgreSQL NUMERIC também é exato, mas para a moeda com duas casas o centavo é a unidade indivisível. Não usar float, double precision ou number JavaScript como valor autoritativo. JSON não representa bigint: serializar centavos como string decimal e converter explicitamente na borda.

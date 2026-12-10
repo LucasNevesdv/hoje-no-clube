@@ -206,12 +206,12 @@
       "Relatório informa fixtures, usos, verificações e limitações."
     ],
     "excluded": "Reimplementar validação/importação do arquivo oficial ou gerar/corrigir dados reais; iniciar competições, saves, motor ou telas.",
-    "extra": "A validação necessária e a importação inicial da antiga TASK-008 foram absorvidas pela TASK-005; permanecem somente as fixtures de desenvolvimento. Fixture sintetica importada e consultada em gestor_futebol_test; SHA 0fad15fedb9c0751ec3b0266ea830cb3ec651db5a783c4db0a6250dad8ebfd4a; evidencias em docs/entregas/TASK-008.md. Aceite do usuario em aberto.",
+    "extra": "A validação necessária e a importação inicial da antiga TASK-008 foram absorvidas pela TASK-005; permanecem somente as fixtures de desenvolvimento. Fixture sintetica importada e consultada em gestor_futebol_test; SHA 0fad15fedb9c0751ec3b0266ea830cb3ec651db5a783c4db0a6250dad8ebfd4a; evidencias em docs/entregas/TASK-008.md. Aceite explícito de Lucas em 2026-12-10; registro em docs/decisoes/2026-12-10-aceite-task-008.md; evidências preservadas em docs/entregas/TASK-008.md.",
     "deps": [
       "TASK-005",
       "TASK-007"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-008"
   },
@@ -219,7 +219,7 @@
     "id": "TASK-009",
     "title": "Autenticação e autorização no servidor",
     "refs": "3",
-    "paths": "apps/api/src/auth/, migrations/auth/",
+    "paths": "backend/src/modules/auth/, backend/src/presentation/http/auth-routes.ts, backend/migrations/, backend/tests/",
     "goal": "Proteger contas e todos os acessos a saves.",
     "work": [
       "Conta inicial por comando local seguro e autenticação por senha com hash resistente; cadastro público não está presumido",
@@ -233,11 +233,11 @@
       "Trocar IDs na URL não acessa conta/save alheio"
     ],
     "excluded": "Recuperação por e-mail, OAuth social, cobrança, tela de login.",
-    "extra": "",
+    "extra": "Implementação segue a estrutura backend/ e Clean Architecture aprovadas após a reorganização; evidências em docs/entregas/TASK-009.md.",
     "deps": [
       "TASK-004"
     ],
-    "status": "NAO_INICIADA",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-009"
   },

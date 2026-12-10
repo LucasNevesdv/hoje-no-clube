@@ -4,9 +4,9 @@ Projeto de um jogo de gestão de clubes de futebol para navegador. **Gestor de F
 
 ## Estado atual
 
-TASK-001 a TASK-007 foram aprovadas por Lucas. A TASK-008 está PRONTA_PARA_REVISAO, sem aceite registrado. Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
+TASK-001 a TASK-008 foram aprovadas por Lucas. A TASK-009 está PRONTA_PARA_REVISAO, sem aceite registrado. Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
 
-O frontend mostra somente a página inicial neutra. O backend oferece healthcheck e a fundação de persistência PostgreSQL para contas, contexto de saves, revisões, recibos idempotentes, eventos e outbox. Ainda não há autenticação, ciclo de vida de saves para o usuário nem funcionalidades de gestão ou lógica esportiva.
+O frontend mostra somente a página inicial neutra. O backend oferece healthcheck, autenticação por sessão no servidor e guarda central de propriedade de saves, além da fundação PostgreSQL para contas, revisões, recibos idempotentes, eventos e outbox. Ainda não há tela de login nem ciclo de vida de saves para o usuário ou funcionalidades de gestão e lógica esportiva.
 
 ## Organização
 
@@ -84,6 +84,8 @@ npm run build
 ~~~
 
 `npm test` usa PostgreSQL real. A suíte remove somente fixtures geradas por ela em `gestor_futebol_test`, após verificar nome, marcador e papel da conexão; nunca configure esse papel para uma base com dados a preservar.
+
+A criação segura da conta e a verificação local de login, sessão e logout estão em [docs/autenticacao-local.md](docs/autenticacao-local.md).
 
 ## Histórico do projeto
 

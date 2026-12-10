@@ -4,7 +4,7 @@ import { buildServer } from "./presentation/http/server.js";
 
 const config = parseApiConfig(process.env);
 const composition = createBackendComposition();
-const server = buildServer(config, composition.application);
+const server = buildServer(config, composition.application, composition.authApplication);
 let closing = false;
 
 async function close(signal: NodeJS.Signals): Promise<void> {

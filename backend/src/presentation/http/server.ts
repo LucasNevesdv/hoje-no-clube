@@ -1,8 +1,14 @@
 import Fastify from "fastify";
 import type { SaveContextApplication } from "../../modules/save-context/application/index.js";
+import type { AuthApplication } from "../../modules/auth/application/index.js";
 import type { ApiConfig } from "./api-config.js";
+import { registerAuthRoutes } from "./auth-routes.js";
 
-export function buildServer(config: ApiConfig, application?: SaveContextApplication) {
+export function buildServer(
+  config: ApiConfig,
+  application?: SaveContextApplication,
+  authApplication?: AuthApplication
+) {
   const server = Fastify({
     logger: {
       level: config.logLevel
@@ -14,6 +20,10 @@ export function buildServer(config: ApiConfig, application?: SaveContextApplicat
   }
 
   server.get("/healthz", async () => ({ status: "ok" }));
+
+  if (authApplication) {
+    registerAuthRoutes(server, authApplication, config);
+  }
 
   return server;
 }

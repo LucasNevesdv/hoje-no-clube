@@ -735,7 +735,7 @@ Reimplementar validação ou importação do arquivo oficial; gerar ou corrigir 
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-004.  
 **Referência funcional:** seções 3 do Escopo Oficial.  
-**Área autorizada:** apps/api/src/auth/, migrations/auth/ e testes diretamente relacionados.  
+**Área autorizada:** backend/src/modules/auth/, backend/src/presentation/http/auth-routes.ts, backend/migrations/ e testes diretamente relacionados.
 
 **Resultado esperado:** Proteger contas e todos os acessos a saves.
 

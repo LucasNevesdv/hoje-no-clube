@@ -30,6 +30,8 @@
     "db:verify:dev": "node --env-file-if-exists=.env --import tsx backend/scripts/database-cli.ts verify-dev",
     "db:migrate:dev": "node --env-file-if-exists=.env --import tsx backend/scripts/database-cli.ts dev",
     "db:migrate:test": "node --env-file-if-exists=.env --import tsx backend/scripts/database-cli.ts test",
+    "account:create": "node --env-file-if-exists=.env --import tsx backend/scripts/account-create-cli.ts",
+    "auth:verify-local": "node --env-file-if-exists=.env --import tsx backend/scripts/auth-smoke-cli.ts",
     "catalog:import": "node --env-file-if-exists=.env --import tsx backend/scripts/catalog-cli.ts import",
     "catalog:verify": "node --env-file-if-exists=.env --import tsx backend/scripts/catalog-cli.ts verify",
     "catalog:fixture:verify": "node --env-file-if-exists=.env --import tsx backend/scripts/catalog-fixture-cli.ts verify",
