@@ -206,12 +206,12 @@
       "Relatório informa fixtures, usos, verificações e limitações."
     ],
     "excluded": "Reimplementar validação/importação do arquivo oficial ou gerar/corrigir dados reais; iniciar competições, saves, motor ou telas.",
-    "extra": "A validação necessária e a importação inicial da antiga TASK-008 foram absorvidas pela TASK-005; permanecem somente as fixtures de desenvolvimento.",
+    "extra": "A validação necessária e a importação inicial da antiga TASK-008 foram absorvidas pela TASK-005; permanecem somente as fixtures de desenvolvimento. Fixture sintetica importada e consultada em gestor_futebol_test; SHA 0fad15fedb9c0751ec3b0266ea830cb3ec651db5a783c4db0a6250dad8ebfd4a; evidencias em docs/entregas/TASK-008.md. Aceite do usuario em aberto.",
     "deps": [
       "TASK-005",
       "TASK-007"
     ],
-    "status": "NAO_INICIADA",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-008"
   },

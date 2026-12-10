@@ -1,0 +1,512 @@
+{
+  "formato": "futebas-paises-enriquecidos-v2",
+  "_fixture": {
+    "id": "catalog-small-v1",
+    "kind": "synthetic-test-only",
+    "fullCatalogEligible": false,
+    "purpose": "Queries de divisao, perfil de clube, atletas livres e homonimos por ID.",
+    "omitted": [
+      "Regulamentos reais",
+      "historico de temporadas",
+      "resultados",
+      "dados financeiros de carreira"
+    ]
+  },
+  "paises": [
+    {
+      "pais": "Testland",
+      "temporada_origem": "2026/2027",
+      "arquivo_origem": "synthetic-fixture:catalog-small-v1",
+      "divisoes": [
+        {
+          "nome": "Annual Test League",
+          "clubes": [
+            {
+              "treinador": "Coach Northvale FC",
+              "estadio": {
+                "id": "fixture-stadium-fixture-club-northvale",
+                "nome": "Ground Northvale FC",
+                "capacidade_estimada": 12000,
+                "conforto": 55,
+                "ocupacao_base_estimada": 0.6,
+                "preco_ingresso_base": 25,
+                "ingressos_por_categoria": {
+                  "league": 25
+                },
+                "melhorias": {
+                  "custo_por_assento_adicional": 1000
+                }
+              },
+              "jogadores": [
+                {
+                  "id": "fixture-player-homonym-a",
+                  "nome": "Alex Example",
+                  "clube_id": "fixture-club-northvale",
+                  "indice_origem": 0,
+                  "data_nascimento": "2000-01-02",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "CM",
+                  "posicoes_secundarias": [
+                    "RB"
+                  ],
+                  "overall": 60,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "CM": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                },
+                {
+                  "id": "fixture-player-keeper",
+                  "nome": "Morgan Keeper",
+                  "clube_id": "fixture-club-northvale",
+                  "indice_origem": 1,
+                  "data_nascimento": "2000-01-02",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "GK",
+                  "posicoes_secundarias": [],
+                  "overall": 60,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "GK": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                }
+              ],
+              "clube": "Northvale FC",
+              "id": "fixture-club-northvale",
+              "pais_id": "fixture-country-testland",
+              "divisao_id": "fixture-division-annual",
+              "perfil_treinador": {
+                "id": "fixture-coach-fixture-club-northvale",
+                "nome": "Coach Northvale FC",
+                "overall": 58,
+                "estrelas": 3,
+                "estilo_preferido": "balanced",
+                "formacao_preferida": "4-3-3",
+                "dominio_estilos": {
+                  "balanced": 58
+                },
+                "atributos": {
+                  "tactical_reading": 60
+                },
+                "salario_mensal": 5000,
+                "origem_perfil": "synthetic_test_fixture"
+              },
+              "reputacao": 30,
+              "forca_elenco_top18": 55.5,
+              "financeiro": {
+                "moeda": "BRL_JOGO",
+                "caixa_inicial": 50000
+              },
+              "base_inicial": {
+                "jogadores": [],
+                "capacidade_maxima": 30
+              },
+              "cidade": "Test City 0",
+              "estado": "TS",
+              "ordem_fonte_fixture": 0,
+              "limites_teste": {
+                "max_elenco": 18,
+                "max_inscritos": 16
+              }
+            },
+            {
+              "treinador": "Coach Eastfield United",
+              "estadio": {
+                "id": "fixture-stadium-fixture-club-eastfield",
+                "nome": "Ground Eastfield United",
+                "capacidade_estimada": 42000,
+                "conforto": 55,
+                "ocupacao_base_estimada": 0.6,
+                "preco_ingresso_base": 25,
+                "ingressos_por_categoria": {
+                  "league": 25
+                },
+                "melhorias": {
+                  "custo_por_assento_adicional": 1000
+                }
+              },
+              "jogadores": [
+                {
+                  "id": "fixture-player-homonym-b",
+                  "nome": "Alex Example",
+                  "clube_id": "fixture-club-eastfield",
+                  "indice_origem": 0,
+                  "data_nascimento": "2000-01-02",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "ST",
+                  "posicoes_secundarias": [],
+                  "overall": 60,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "ST": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                }
+              ],
+              "clube": "Eastfield United",
+              "id": "fixture-club-eastfield",
+              "pais_id": "fixture-country-testland",
+              "divisao_id": "fixture-division-annual",
+              "perfil_treinador": {
+                "id": "fixture-coach-fixture-club-eastfield",
+                "nome": "Coach Eastfield United",
+                "overall": 58,
+                "estrelas": 3,
+                "estilo_preferido": "balanced",
+                "formacao_preferida": "4-3-3",
+                "dominio_estilos": {
+                  "balanced": 58
+                },
+                "atributos": {
+                  "tactical_reading": 60
+                },
+                "salario_mensal": 5000,
+                "origem_perfil": "synthetic_test_fixture"
+              },
+              "reputacao": 31,
+              "forca_elenco_top18": 56.5,
+              "financeiro": {
+                "moeda": "BRL_JOGO",
+                "caixa_inicial": 8000000
+              },
+              "base_inicial": {
+                "jogadores": [],
+                "capacidade_maxima": 30
+              },
+              "cidade": "Test City 1",
+              "estado": "TS",
+              "ordem_fonte_fixture": 1,
+              "limites_teste": {
+                "max_elenco": 25,
+                "max_inscritos": 22
+              }
+            }
+          ],
+          "temporada_competicao": "2027",
+          "nivel_piramide": 1,
+          "id": "fixture-division-annual",
+          "parametros_financeiros_competicoes": {
+            "currency": "BRL_JOGO",
+            "fixture": true
+          },
+          "tipo_calendario_teste": "annual"
+        },
+        {
+          "nome": "Crossed Test League",
+          "clubes": [
+            {
+              "treinador": "Coach Lakeside Rovers",
+              "estadio": {
+                "id": "fixture-stadium-fixture-club-lakeside",
+                "nome": "Ground Lakeside Rovers",
+                "capacidade_estimada": 8000,
+                "conforto": 55,
+                "ocupacao_base_estimada": 0.6,
+                "preco_ingresso_base": 25,
+                "ingressos_por_categoria": {
+                  "league": 25
+                },
+                "melhorias": {
+                  "custo_por_assento_adicional": 1000
+                }
+              },
+              "jogadores": [
+                {
+                  "id": "fixture-player-crossed",
+                  "nome": "Casey Midfielder",
+                  "clube_id": "fixture-club-lakeside",
+                  "indice_origem": 0,
+                  "data_nascimento": "2000-01-02",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "CM",
+                  "posicoes_secundarias": [],
+                  "overall": 60,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "CM": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                }
+              ],
+              "clube": "Lakeside Rovers",
+              "id": "fixture-club-lakeside",
+              "pais_id": "fixture-country-testland",
+              "divisao_id": "fixture-division-crossed",
+              "perfil_treinador": {
+                "id": "fixture-coach-fixture-club-lakeside",
+                "nome": "Coach Lakeside Rovers",
+                "overall": 58,
+                "estrelas": 3,
+                "estilo_preferido": "balanced",
+                "formacao_preferida": "4-3-3",
+                "dominio_estilos": {
+                  "balanced": 58
+                },
+                "atributos": {
+                  "tactical_reading": 60
+                },
+                "salario_mensal": 5000,
+                "origem_perfil": "synthetic_test_fixture"
+              },
+              "reputacao": 32,
+              "forca_elenco_top18": 57.5,
+              "financeiro": {
+                "moeda": "BRL_JOGO",
+                "caixa_inicial": 320000
+              },
+              "base_inicial": {
+                "jogadores": [],
+                "capacidade_maxima": 30
+              },
+              "cidade": "Test City 2",
+              "estado": "TS",
+              "ordem_fonte_fixture": 2,
+              "limites_teste": {
+                "max_elenco": 20,
+                "max_inscritos": 18
+              }
+            }
+          ],
+          "temporada_competicao": "2026/2027",
+          "nivel_piramide": 2,
+          "id": "fixture-division-crossed",
+          "parametros_financeiros_competicoes": {
+            "currency": "BRL_JOGO",
+            "fixture": true
+          },
+          "tipo_calendario_teste": "crossed"
+        }
+      ],
+      "id": "fixture-country-testland",
+      "parametros_economicos": {
+        "influence": 0.5,
+        "fixture": true
+      }
+    }
+  ],
+  "jogadores_livres": [
+    {
+      "id": "fixture-player-free",
+      "nome": "Riley Free",
+      "clube_id": null,
+      "clube_anterior_id": "fixture-club-lakeside",
+      "indice_origem": 0,
+      "data_nascimento": "2000-01-02",
+      "idade_base_2026": 26,
+      "altura_cm": 180,
+      "peso_kg": 75,
+      "pe_preferido": "right",
+      "perna_ruim": 3,
+      "habilidade_drible_estrelas": 3,
+      "posicao": "RW",
+      "posicoes_secundarias": [],
+      "overall": 60,
+      "atributos": {
+        "short_pass": 62,
+        "pace": 58
+      },
+      "resumo_atributos": {
+        "pace": 58,
+        "passing": 62
+      },
+      "overall_por_posicao": {
+        "RW": 60
+      },
+      "potencial": {
+        "intervalo": {
+          "min": 60,
+          "max": 67
+        },
+        "dinamico": true,
+        "confianca": 0.5
+      },
+      "perfil": {
+        "reputacao": 20
+      },
+      "estado_inicial": {
+        "moral": 70,
+        "condicao_fisica": 100
+      },
+      "financeiro": {
+        "valor_mercado": 100000,
+        "salario_mensal": 0
+      },
+      "contrato": {
+        "situacao": "livre",
+        "anos_restantes_padrao": 2
+      },
+      "origem_dados": {
+        "tipo": "synthetic_test_fixture",
+        "fixture_id": "catalog-small-v1"
+      }
+    }
+  ],
+  "metadados_preparacao": {
+    "fixture": true,
+    "fixture_id": "catalog-small-v1"
+  },
+  "regras_inicializacao": {
+    "fixture": true
+  },
+  "catalogo_patrocinadores": [],
+  "parametros_mercado": {
+    "fixture": true
+  },
+  "parametros_continentais_financeiros": {
+    "fixture": true
+  }
+}

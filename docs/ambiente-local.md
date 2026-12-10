@@ -110,3 +110,13 @@ npm run build
 ~~~
 
 `npm test` executa testes unitários e integração contra PostgreSQL real. `npm run verify:architecture` verifica que o domínio é puro, a aplicação não importa adaptadores, presentation não contém SQL e o frontend não importa o backend.
+
+## Fixture de catálogo para desenvolvimento
+
+O cenário sintético de clubes, elencos, estádio, treinador, atleta livre e homônimos está documentado em [fixtures do catálogo](dados/fixtures-catalogo.md). Para carregá-lo e consultar os registros no banco exclusivo de teste:
+
+~~~powershell
+npm run catalog:fixture:verify
+~~~
+
+O comando valida banco, marcador e papéis antes de gravar; não limpa dados. Ele não conecta nem grava no banco de desenvolvimento.

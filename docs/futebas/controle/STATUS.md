@@ -1,6 +1,6 @@
 # Estado do projeto
 
-TASK-001 a TASK-007 foram aprovadas por Lucas. TASK-008 permanece NAO_INICIADA. As demais 172 tasks permanecem NAO_INICIADA. TASK-076 não autorizada até pedido de publicação.
+TASK-001 a TASK-007 foram aprovadas por Lucas. TASK-008 está PRONTA_PARA_REVISAO, sem aceite do usuário. As demais 171 tasks permanecem NAO_INICIADA. TASK-076 não autorizada até pedido de publicação.
 
 | Task | Estado | Evidência | Aceite Lucas |
 |---|---|---|---|
@@ -11,7 +11,7 @@ TASK-001 a TASK-007 foram aprovadas por Lucas. TASK-008 permanece NAO_INICIADA. 
 | TASK-005 | APROVADA | docs/entregas/TASK-005.md; docs/decisoes/2026-12-09-aceite-task-005.md | Aprovada por Lucas em 09/12/2026 |
 | TASK-006 | APROVADA | docs/entregas/TASK-006.md; docs/decisoes/2026-12-09-aceite-task-006-e-diretriz-identidades.md | Aprovada por Lucas em 09/12/2026 |
 | TASK-007 | APROVADA | docs/entregas/TASK-007.md; docs/decisoes/2026-12-10-aceite-task-007.md | Aprovada por Lucas em 10/12/2026 |
-| TASK-008 | NAO_INICIADA | — | — |
+| TASK-008 | PRONTA_PARA_REVISAO | docs/entregas/TASK-008.md | — |
 | TASK-009 | NAO_INICIADA | — | — |
 | TASK-010 | NAO_INICIADA | — | — |
 | TASK-011 | NAO_INICIADA | — | — |

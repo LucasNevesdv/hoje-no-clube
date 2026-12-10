@@ -4,7 +4,7 @@ Projeto de um jogo de gestão de clubes de futebol para navegador. **Gestor de F
 
 ## Estado atual
 
-TASK-001 a TASK-007 foram aprovadas por Lucas. A TASK-008 permanece não iniciada. Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
+TASK-001 a TASK-007 foram aprovadas por Lucas. A TASK-008 está PRONTA_PARA_REVISAO, sem aceite registrado. Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
 
 O frontend mostra somente a página inicial neutra. O backend oferece healthcheck e a fundação de persistência PostgreSQL para contas, contexto de saves, revisões, recibos idempotentes, eventos e outbox. Ainda não há autenticação, ciclo de vida de saves para o usuário nem funcionalidades de gestão ou lógica esportiva.
 
@@ -33,7 +33,7 @@ O ADR em [docs/adr/0001-arquitetura-e-contratos.md](docs/adr/0001-arquitetura-e-
 - `docs/entregas/`: relatórios das tasks.
 - `docs/futebas/controle/STATUS.md` e `tasks.json`: estado das tarefas.
 
-A base enriquecida em `data/source/` contém 96 países, 200 divisões/grupos, 3.326 clubes, 78.405 ocorrências de atletas e 57 jogadores livres. Ela foi importada para PostgreSQL como catálogo versionado e as consultas de aplicação leem o banco; o arquivo original permanece imutável. Para distribuição no GitHub, a cópia de 138 MB é armazenada comprimida como `.json.gz`; o importador calcula o mesmo hash após descompactar e prefere o original quando ele está presente localmente. Atributos estimados são tratados como estimativas; nomes iguais isoladamente não justificam unificar ou excluir atletas. A ferramenta da TASK-006 preserva candidatos sem confirmar identidades; não há revisão em massa pendente. A TASK-007 define os contratos esportivos e o inventário regulatório sem substituir o trabalho futuro de DAT/CON. Veja [mapeamento do catálogo](docs/dados/catalogo-json-v2.md), [cobertura esportiva](data/catalog/schema/coverage-inventory-v1.json), [contrato do catálogo esportivo](docs/dados/contrato-catalogo-esportivo.md), [reconciliação de identidades](docs/dados/reconciliacao-identidades.md), [consultas para pgAdmin](docs/dados/catalogo-consultas-pgadmin.sql) e as entregas em `docs/entregas/`.
+A base enriquecida em `data/source/` contém 96 países, 200 divisões/grupos, 3.326 clubes, 78.405 ocorrências de atletas e 57 jogadores livres. Ela foi importada para PostgreSQL como catálogo versionado e as consultas de aplicação leem o banco; o arquivo original permanece imutável. Para distribuição no GitHub, a cópia de 138 MB é armazenada comprimida como `.json.gz`; o importador calcula o mesmo hash após descompactar e prefere o original quando ele está presente localmente. Atributos estimados são tratados como estimativas; nomes iguais isoladamente não justificam unificar ou excluir atletas. A ferramenta da TASK-006 preserva candidatos sem confirmar identidades; não há revisão em massa pendente. A TASK-007 define os contratos esportivos e o inventário regulatório sem substituir o trabalho futuro de DAT/CON. Veja [mapeamento do catálogo](docs/dados/catalogo-json-v2.md), [cobertura esportiva](data/catalog/schema/coverage-inventory-v1.json), [contrato do catálogo esportivo](docs/dados/contrato-catalogo-esportivo.md), [reconciliação de identidades](docs/dados/reconciliacao-identidades.md), [fixtures de catálogo](docs/dados/fixtures-catalogo.md), [consultas para pgAdmin](docs/dados/catalogo-consultas-pgadmin.sql) e as entregas em `docs/entregas/`.
 
 ## Ambiente local
 
@@ -87,4 +87,4 @@ npm run build
 
 ## Histórico do projeto
 
-O aceite da TASK-003 está em `docs/decisoes/2026-12-07-aceite-task-003.md`. A organização atual preserva a entrega aprovada e seus registros históricos; não recupera a implementação antiga. Nenhum commit, push, PR ou deploy foi feito nesta correção.
+O aceite da TASK-003 está em `docs/decisoes/2026-12-07-aceite-task-003.md`. A organização atual preserva a entrega aprovada e seus registros históricos; não recupera a implementação antiga. A branch `homologação` mantém os commits anteriores e recebe as entregas aprovadas em commits separados. Veja também o [cenário de fixtures do catálogo](docs/dados/fixtures-catalogo.md) e o [relatório da TASK-008](docs/entregas/TASK-008.md).

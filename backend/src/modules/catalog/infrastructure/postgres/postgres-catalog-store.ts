@@ -554,6 +554,31 @@ export class PostgresCatalogStore implements CatalogImportStore {
     return result.rows[0] ?? null;
   }
 
+  async getPlayerById(playerId: string): Promise<
+    Awaited<ReturnType<CatalogQueryStore["getPlayerById"]>>
+  > {
+    const active = await this.activeVersion();
+    if (!active) return null;
+    const result = await this.queryPool.query(
+      `SELECT p.id, p.id AS "occurrenceId", identity.person_id AS "personId",
+         p.name, p.club_id AS "clubId", origin.country_id AS "countryId",
+         origin.division_id AS "divisionId", p.is_free AS "isFree", p.source_index AS "sourceIndex",
+         p.base_age_2026 AS "baseAge2026", p.primary_position AS "primaryPosition",
+         p.secondary_positions AS "secondaryPositions", p.overall, p.attributes,
+         p.summary_attributes AS "summaryAttributes", p.overall_by_position AS "overallByPosition",
+         p.potential, p.financial_data AS "financialData"
+       FROM catalog_players p
+       LEFT JOIN catalog_clubs origin
+         ON origin.source_sha256 = p.source_sha256
+        AND origin.id = COALESCE(p.club_id, p.previous_club_id)
+       LEFT JOIN identity_occurrence_assignments identity
+         ON identity.source_sha256 = p.source_sha256 AND identity.occurrence_id = p.id
+       WHERE p.source_sha256 = $1 AND p.id = $2`,
+      [active, playerId]
+    );
+    return result.rows[0] ?? null;
+  }
+
   async searchPlayers(
     filters: Parameters<CatalogQueryStore["searchPlayers"]>[0]
   ): ReturnType<CatalogQueryStore["searchPlayers"]> {

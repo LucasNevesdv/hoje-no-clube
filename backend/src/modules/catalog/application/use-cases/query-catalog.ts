@@ -51,6 +51,11 @@ export class QueryCatalog {
     return this.store.getClubProfile(clubId);
   }
 
+  getPlayerById(playerId: string): Promise<CatalogPlayerSummary | null> {
+    if (!playerId.trim()) throw new Error("playerId é obrigatório.");
+    return this.store.getPlayerById(playerId);
+  }
+
   searchPlayers(
     filters: PlayerSearchFilters
   ): Promise<Page<CatalogPlayerSummary>> {

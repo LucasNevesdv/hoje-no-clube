@@ -10,6 +10,7 @@ import {
 import { ImportCatalog, QueryCatalog } from "../../src/modules/catalog/application/index.js";
 import type { CatalogDocument, SourceObject } from "../../src/modules/catalog/domain/model.js";
 import { validateCatalog } from "../../src/modules/catalog/domain/validate-catalog.js";
+import { readCatalogJson } from "../../src/modules/catalog/infrastructure/json/read-catalog-json.js";
 import { PostgresCatalogStore } from "../../src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
 import { createPostgresPool } from "../../src/modules/save-context/infrastructure/postgres/database-pool.js";
 import {
@@ -29,6 +30,7 @@ import { PostgresCatalogCoverageReader } from "../../src/modules/competition-cat
 import type { Pool } from "pg";
 
 const migrationDirectory = resolve(process.cwd(), "backend/migrations");
+const developmentFixtureFile = "backend/tests/fixtures/catalog/catalog-small-v1.json";
 const fixtureHashes: string[] = [];
 let runtimePool: Pool;
 let migratorPool: Pool;
@@ -522,5 +524,146 @@ describe("catalog import and PostgreSQL queries", () => {
       { id: "player-a2", name: "Alex Silva", club_id: "club-a1" },
       { id: "player-a3", name: "Alex Silva", club_id: "club-a2" }
     ]);
+  });
+
+  it("imports the fixed development fixture, queries its relations, and rejects it as the official full catalog", async () => {
+    const read = await readCatalogJson(resolve(developmentFixtureFile));
+    const { document, counts } = validateCatalog(read.document);
+    const marker = document._fixture as SourceObject;
+    expect(marker).toMatchObject({
+      id: "catalog-small-v1",
+      kind: "synthetic-test-only",
+      fullCatalogEligible: false
+    });
+    fixtureHashes.push(read.sourceSha256);
+
+    await verifyDatabaseIdentity(migratorPool, "test", "futebas_migrator");
+    const existing = await migratorPool.query<{ source_file: string }>(
+      "SELECT source_file FROM catalog_import_versions WHERE source_sha256 = $1",
+      [read.sourceSha256]
+    );
+    expect(existing.rows.every((row) => row.source_file === developmentFixtureFile)).toBe(true);
+    if (existing.rowCount) {
+      await migratorPool.query(
+        "DELETE FROM catalog_players WHERE source_sha256 = $1",
+        [read.sourceSha256]
+      );
+      await migratorPool.query(
+        "DELETE FROM catalog_import_versions WHERE source_sha256 = $1 AND source_file = $2",
+        [read.sourceSha256, developmentFixtureFile]
+      );
+    }
+    const cleared = await migratorPool.query(
+      "SELECT source_sha256 FROM catalog_import_versions WHERE source_sha256 = $1",
+      [read.sourceSha256]
+    );
+    expect(cleared.rowCount).toBe(0);
+
+    const metadata = {
+      sourceSha256: read.sourceSha256,
+      sourceFile: developmentFixtureFile,
+      sourceBytes: read.sourceBytes,
+      format: document.formato,
+      counts
+    };
+    const importer = new ImportCatalog(catalogStore);
+    await expect(importer.execute(metadata, document)).rejects.toThrow(/Contagem oficial divergente/);
+    const afterRejectedOfficialImport = await migratorPool.query(
+      "SELECT source_sha256 FROM catalog_import_versions WHERE source_sha256 = $1",
+      [read.sourceSha256]
+    );
+    expect(afterRejectedOfficialImport.rowCount).toBe(0);
+
+    const firstImport = await importer.execute(metadata, document, false);
+    expect(firstImport.alreadyImported).toBe(false);
+    expect(firstImport.counts).toMatchObject({
+      countries: 1,
+      divisions: 2,
+      clubs: 3,
+      coaches: 3,
+      stadiums: 3,
+      linkedPlayers: 4,
+      freePlayers: 1,
+      playerOccurrences: 5,
+      playerPositions: 6
+    });
+
+    const identities = new DetectIdentityCandidates(
+      new PostgresIdentityReconciliationStore(migratorPool)
+    );
+    const firstIdentityScan = await identities.execute();
+    expect(firstIdentityScan.sourceSha256).toBe(read.sourceSha256);
+    expect(firstIdentityScan.initializedOccurrences).toBe(5);
+    expect(firstIdentityScan.detectedCandidates).toBe(1);
+
+    const queries = new QueryCatalog(catalogStore);
+    const countries = await queries.listCountriesWithDivisions();
+    expect(countries).toHaveLength(1);
+    const country = countries[0];
+    expect(country?.divisions).toHaveLength(2);
+    expect(country?.divisions.find((item) => item.id === "fixture-division-annual"))
+      .toMatchObject({ competitionSeason: "2027", extraFields: { tipo_calendario_teste: "annual" } });
+    expect(country?.divisions.find((item) => item.id === "fixture-division-crossed"))
+      .toMatchObject({ competitionSeason: "2026/2027", extraFields: { tipo_calendario_teste: "crossed" } });
+
+    const annualClubs = await queries.listClubs({
+      countryId: "fixture-country-testland",
+      divisionId: "fixture-division-annual",
+      page: 1,
+      pageSize: 10
+    });
+    expect(annualClubs.total).toBe(2);
+    expect(annualClubs.items.map((item) => item.id).sort()).toEqual([
+      "fixture-club-eastfield",
+      "fixture-club-northvale"
+    ]);
+
+    const profile = await queries.getClubProfile("fixture-club-northvale");
+    expect(profile).not.toBeNull();
+    const profileData = profile as SourceObject;
+    const stadium = profileData.stadium as SourceObject;
+    const coach = profileData.coach as SourceObject;
+    const clubData = profileData.club as SourceObject;
+    const clubFinancial = clubData.financial_data as SourceObject;
+    const clubExtra = clubData.extra_fields as SourceObject;
+    expect(stadium).toMatchObject({ name: "Ground Northvale FC", estimated_capacity: 12000 });
+    expect(coach).toMatchObject({ id: "fixture-coach-fixture-club-northvale", name: "Coach Northvale FC" });
+    expect(profileData.roster).toHaveLength(2);
+    expect(clubFinancial.caixa_inicial).toBe(50000);
+    expect(clubExtra.limites_teste).toEqual({ max_elenco: 18, max_inscritos: 16 });
+
+    const eastfieldProfile = await queries.getClubProfile("fixture-club-eastfield") as SourceObject;
+    const lakesideProfile = await queries.getClubProfile("fixture-club-lakeside") as SourceObject;
+    const eastfieldClub = eastfieldProfile.club as SourceObject;
+    const lakesideClub = lakesideProfile.club as SourceObject;
+    expect((eastfieldClub.financial_data as SourceObject).caixa_inicial).toBe(8000000);
+    expect((lakesideClub.financial_data as SourceObject).caixa_inicial).toBe(320000);
+
+    const freePlayers = await queries.listFreePlayers({ page: 1, pageSize: 10 });
+    expect(freePlayers.total).toBe(1);
+    expect(freePlayers.items[0]).toMatchObject({
+      id: "fixture-player-free",
+      occurrenceId: "fixture-player-free",
+      clubId: null,
+      isFree: true
+    });
+
+    const homonymA = await queries.getPlayerById("fixture-player-homonym-a");
+    const homonymB = await queries.getPlayerById("fixture-player-homonym-b");
+    expect(homonymA).toMatchObject({ id: "fixture-player-homonym-a", name: "Alex Example" });
+    expect(homonymB).toMatchObject({ id: "fixture-player-homonym-b", name: "Alex Example" });
+    expect(homonymA?.occurrenceId).not.toBe(homonymB?.occurrenceId);
+    expect(homonymA?.personId).toBeTruthy();
+    expect(homonymB?.personId).toBeTruthy();
+    expect(homonymA?.personId).not.toBe(homonymB?.personId);
+
+    const secondImport = await importer.execute(metadata, document, false);
+    expect(secondImport.alreadyImported).toBe(true);
+    expect(secondImport.counts).toEqual(firstImport.counts);
+    const active = await catalogStore.getActiveImportSummary();
+    expect(active).toMatchObject({ sourceSha256: read.sourceSha256, counts: firstImport.counts });
+    const secondIdentityScan = await identities.execute();
+    expect(secondIdentityScan.initializedOccurrences).toBe(0);
+    expect(secondIdentityScan.occurrenceCount).toBe(5);
   });
 });

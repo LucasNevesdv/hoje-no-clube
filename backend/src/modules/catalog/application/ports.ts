@@ -76,6 +76,7 @@ export interface CatalogQueryStore {
   listCountriesWithDivisions(): Promise<CatalogCountrySummary[]>;
   listClubs(filters: ClubListFilters): Promise<Page<CatalogClubSummary>>;
   getClubProfile(clubId: string): Promise<SourceObject | null>;
+  getPlayerById(playerId: string): Promise<CatalogPlayerSummary | null>;
   searchPlayers(filters: CatalogPlayerSearch): Promise<Page<CatalogPlayerSummary>>;
 }
 
