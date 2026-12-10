@@ -47,7 +47,7 @@ As operações disponíveis para clientes HTTP são:
 | Sessão atual | `GET /auth/session` | Retorna a conta da sessão; sem sessão válida responde `401`. |
 | Sair | `POST /auth/logout` | Revoga a sessão no servidor e expira o cookie. |
 
-Os pedidos de login e logout precisam enviar `Origin: http://127.0.0.1:5173` no ambiente local. A origem exata vem de `AUTH_ALLOWED_ORIGIN`; preflight CORS aceita somente essa origem, credenciais e métodos GET/POST. As operações mutáveis recusam origem ausente ou diferente. O cookie é `HttpOnly`, `SameSite=Strict`, usa `Secure` em HTTPS e expira após 12 horas. O limite padrão é oito tentativas em quinze minutos por login e endereço cliente; senha inválida e login inexistente compartilham a mesma resposta `401`.
+Os pedidos mutáveis precisam enviar `Origin: http://127.0.0.1:5173` no ambiente local. A origem exata vem de `AUTH_ALLOWED_ORIGIN`; preflight CORS aceita somente essa origem, credenciais, métodos GET/POST/PATCH/DELETE e os cabeçalhos `content-type` e `idempotency-key`. As operações mutáveis recusam origem ausente ou diferente. O cookie é `HttpOnly`, `SameSite=Strict`, usa `Secure` em HTTPS e expira após 12 horas. O limite padrão é oito tentativas em quinze minutos por login e endereço cliente; senha inválida e login inexistente compartilham a mesma resposta `401`.
 
 ## Limites desta entrega
 

@@ -28,11 +28,11 @@ export function registerAuthRoutes(
           return reply.code(403).send({ error: "untrusted_request_origin" });
         }
         const method = request.headers["access-control-request-method"];
-        if (method !== "GET" && method !== "POST") {
+        if (method !== "GET" && method !== "POST" && method !== "PATCH" && method !== "DELETE") {
           return reply.code(405).send({ error: "preflight_method_not_allowed" });
         }
-        reply.header("access-control-allow-methods", "GET, POST, OPTIONS");
-        reply.header("access-control-allow-headers", "content-type");
+        reply.header("access-control-allow-methods", "GET, POST, PATCH, DELETE, OPTIONS");
+        reply.header("access-control-allow-headers", "content-type, idempotency-key");
         reply.header("access-control-max-age", "600");
         return;
       }
@@ -116,6 +116,20 @@ export function requireTrustedOrigin(config: ApiConfig): preHandlerHookHandler {
     if (request.headers.origin !== config.authAllowedOrigin) {
       return reply.code(403).send({ error: "untrusted_request_origin" });
     }
+  };
+}
+
+export function requireAuthenticatedPrincipal(
+  application: AuthApplication
+): preHandlerHookHandler {
+  return async (request, reply) => {
+    const token = readSessionCookie(request.headers.cookie);
+    const principal = token ? await application.resolveSession(token) : null;
+    if (!principal) {
+      reply.code(401).send({ error: "authentication_required" });
+      return;
+    }
+    request.authPrincipal = principal;
   };
 }
 

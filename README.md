@@ -4,9 +4,9 @@ Projeto de um jogo de gestão de clubes de futebol para navegador. **Gestor de F
 
 ## Estado atual
 
-TASK-001 a TASK-009 foram aprovadas por Lucas. A TASK-010 está PRONTA_PARA_REVISAO, com aceite em aberto. Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
+TASK-001 a TASK-010 foram aprovadas por Lucas. A TASK-011 está PRONTA_PARA_REVISAO, com aceite em aberto. Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
 
-O frontend oferece login conectado à API, consulta da sessão do servidor e uma área protegida inicial chamada “Meus saves”, com saída. O backend oferece healthcheck, autenticação por sessão no servidor e guarda central de propriedade de saves, além da fundação PostgreSQL para contas, revisões, recibos idempotentes, eventos e outbox. O gerenciamento do ciclo de vida de saves e as funcionalidades de gestão e lógica esportiva ainda não foram implementados.
+O frontend oferece login conectado à API, consulta da sessão do servidor e uma área protegida inicial chamada “Meus saves”, com saída. O backend oferece healthcheck, autenticação por sessão no servidor, guarda central de propriedade de saves e registro/ciclo de vida dos saves com cinco vagas por conta. A inicialização do mundo e as funcionalidades de gestão e lógica esportiva ainda não foram implementadas.
 
 ## Organização
 
@@ -53,15 +53,15 @@ O provisionamento administrativo usa `DATABASE_ADMIN_URL` somente nos comandos `
 
 Os bancos `gestor_futebol_dev` e `gestor_futebol_test` já existem neste PostgreSQL. O catálogo oficial está persistido em `gestor_futebol_dev`; para importar novamente de forma idempotente use `npm run catalog:import`, e para conferir versão, contagens e consultas use `npm run catalog:verify`. `gestor_futebol_test` é reservado aos testes automatizados. Para conferir a conexão do papel de runtime, use `npm run db:verify:dev`.
 
-Inicie cada processo em um terminal PowerShell na raiz:
+Para iniciar API e frontend juntos em um terminal PowerShell na raiz:
 
 ~~~powershell
-npm run dev:backend
-npm run dev:frontend
-npm run dev:worker
+npm run dev
 ~~~
 
-Frontend: http://127.0.0.1:5173. Healthcheck da API: http://127.0.0.1:3000/healthz. A API compõe a aplicação com o adaptador PostgreSQL, mas `/healthz` é liveness e não substitui `db:verify:dev`. O worker inicia e encerra sem jobs de negócio. Use Ctrl+C para encerrar os processos.
+Os logs recebem prefixos `[backend]` e `[frontend]`. Um Ctrl+C encerra os dois processos; se um falhar, o outro também é encerrado e o comando termina com erro. Frontend: http://127.0.0.1:5173. Healthcheck da API: http://127.0.0.1:3000/healthz. A API compõe a aplicação com o adaptador PostgreSQL, mas `/healthz` é liveness e não substitui `db:verify:dev`.
+
+Os scripts individuais `npm run dev:backend` e `npm run dev:frontend` continuam disponíveis. Para iniciar o worker separado, use `npm run dev:worker`.
 
 Comandos de banco para um novo ambiente:
 
@@ -89,7 +89,7 @@ npm run build
 
 A criação segura da conta, a verificação local de login, sessão e logout e o uso da tela do navegador estão em [docs/autenticacao-local.md](docs/autenticacao-local.md).
 
-A tela de login e a área protegida inicial foram entregues na TASK-010; o relatório e roteiro de conferência estão em [docs/entregas/TASK-010.md](docs/entregas/TASK-010.md). A gestão dos saves segue para a TASK-011.
+A tela de login e a área protegida inicial foram entregues na TASK-010; o relatório e roteiro de conferência estão em [docs/entregas/TASK-010.md](docs/entregas/TASK-010.md). O registro e o ciclo de vida dos saves estão em [docs/entregas/TASK-011.md](docs/entregas/TASK-011.md); a criação e inicialização do mundo continuam reservadas à TASK-012.
 
 ## Histórico do projeto
 

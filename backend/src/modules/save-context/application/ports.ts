@@ -2,6 +2,8 @@ import type {
   EventDraft,
   JsonValue,
   SaveContext,
+  SaveLifecycleRecord,
+  NewSaveLifecycleRecord,
   SaveRecord,
   StoredEvent
 } from "../domain/model.js";
@@ -25,6 +27,28 @@ export interface SaveStore {
   advanceRevision(context: SaveContext, expectedRevision: bigint): Promise<bigint>;
 }
 
+export interface SaveLifecycleStore {
+  insert(record: NewSaveLifecycleRecord): Promise<void>;
+  find(context: SaveContext, includeDeleted?: boolean): Promise<SaveLifecycleRecord | null>;
+  list(accountId: string): Promise<SaveLifecycleRecord[]>;
+  rename(context: SaveContext, name: string, revision: bigint): Promise<void>;
+  markReady(context: SaveContext, worldDate: string, revision: bigint): Promise<void>;
+  markFailed(context: SaveContext, failureCode: string, revision: bigint): Promise<void>;
+  retry(context: SaveContext, revision: bigint): Promise<void>;
+  markDeleted(context: SaveContext, revision: bigint): Promise<void>;
+}
+
+export interface SaveSlotStore {
+  tryReserve(context: SaveContext, slotNumber: number): Promise<boolean>;
+  release(context: SaveContext): Promise<boolean>;
+  getSlotNumber(context: SaveContext): Promise<number | null>;
+  count(accountId: string): Promise<number>;
+}
+
+export interface CatalogSaveReferenceStore {
+  containsCompleteClub(catalogVersion: string, clubId: string): Promise<boolean>;
+}
+
 export interface CommandReceiptStore {
   lockKey(context: SaveContext, idempotencyKey: string): Promise<void>;
   findByKey(context: SaveContext, idempotencyKey: string): Promise<CommandReceipt | null>;
@@ -39,6 +63,9 @@ export interface EventStore {
 
 export interface SaveTransaction {
   saves: SaveStore;
+  lifecycle: SaveLifecycleStore;
+  slots: SaveSlotStore;
+  catalogReferences: CatalogSaveReferenceStore;
   commandReceipts: CommandReceiptStore;
   events: EventStore;
 }
@@ -49,6 +76,10 @@ export interface UnitOfWork {
 
 export interface IdGenerator {
   next(): string;
+}
+
+export interface IdempotentSaveIdGenerator {
+  forAccountKey(accountId: string, idempotencyKey: string): string;
 }
 
 export interface PayloadHasher {

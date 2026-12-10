@@ -1,0 +1,148 @@
+import { SaveLifecycleConflictError } from "../../../application/errors.js";
+import type { SaveContext, SaveLifecycleRecord, NewSaveLifecycleRecord } from "../../../domain/model.js";
+import type { SaveLifecycleStore } from "../../../application/ports.js";
+import type { PostgresQueryExecutor } from "../postgres-transaction.js";
+
+interface SaveLifecycleRow {
+  account_id: string;
+  id: string;
+  name: string;
+  catalog_version_sha256: string;
+  club_id: string;
+  club_name: string;
+  lifecycle_state: SaveLifecycleRecord["state"];
+  revision: string;
+  world_date: string | null;
+  initialization_completed_at: Date | null;
+  last_persisted_at: Date;
+  failure_code: string | null;
+  deleted_at: Date | null;
+  slot_number: number | null;
+  created_at: Date;
+}
+
+export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
+  constructor(private readonly executor: PostgresQueryExecutor) {}
+
+  async insert(record: NewSaveLifecycleRecord): Promise<void> {
+    await this.executor.query(
+      `INSERT INTO saves
+        (id, account_id, revision, name, catalog_version_sha256, club_id, lifecycle_state, last_persisted_at)
+       VALUES ($1, $2, 1, $3, $4, $5, 'initializing', clock_timestamp())`,
+      [record.saveId, record.accountId, record.name, record.catalogVersion, record.clubId]
+    );
+  }
+
+  async find(context: SaveContext, includeDeleted = false): Promise<SaveLifecycleRecord | null> {
+    const result = await this.executor.query<SaveLifecycleRow>(
+      `${this.selectColumns()}
+       WHERE s.account_id = $1 AND s.id = $2 AND s.lifecycle_state IS NOT NULL
+         AND ($3::boolean OR s.lifecycle_state <> 'deleted')`,
+      [context.accountId, context.saveId, includeDeleted]
+    );
+    return result.rows[0] ? toRecord(result.rows[0]) : null;
+  }
+
+  async list(accountId: string): Promise<SaveLifecycleRecord[]> {
+    const result = await this.executor.query<SaveLifecycleRow>(
+      `${this.selectColumns()}
+       WHERE s.account_id = $1 AND s.lifecycle_state IS NOT NULL AND s.lifecycle_state <> 'deleted'
+       ORDER BY s.created_at DESC, s.id`,
+      [accountId]
+    );
+    return result.rows.map(toRecord);
+  }
+
+  async rename(context: SaveContext, name: string, revision: bigint): Promise<void> {
+    const result = await this.executor.query(
+      `UPDATE saves SET name = $3, last_persisted_at = clock_timestamp(), updated_at = clock_timestamp()
+       WHERE account_id = $1 AND id = $2 AND revision = $4
+         AND lifecycle_state IS NOT NULL AND lifecycle_state <> 'deleted'`,
+      [context.accountId, context.saveId, name, revision.toString()]
+    );
+    this.requireUpdated(result.rowCount);
+  }
+
+  async markReady(context: SaveContext, worldDate: string, revision: bigint): Promise<void> {
+    const result = await this.executor.query(
+      `UPDATE saves
+       SET lifecycle_state = 'ready', world_date = $3,
+           initialization_completed_at = clock_timestamp(), failure_code = NULL,
+           last_persisted_at = clock_timestamp(), updated_at = clock_timestamp()
+       WHERE account_id = $1 AND id = $2 AND revision = $4 AND lifecycle_state = 'initializing'`,
+      [context.accountId, context.saveId, worldDate, revision.toString()]
+    );
+    this.requireUpdated(result.rowCount);
+  }
+
+  async markFailed(context: SaveContext, failureCode: string, revision: bigint): Promise<void> {
+    const result = await this.executor.query(
+      `UPDATE saves
+       SET lifecycle_state = 'failed', failure_code = $3, world_date = NULL,
+           initialization_completed_at = NULL, last_persisted_at = clock_timestamp(),
+           updated_at = clock_timestamp()
+       WHERE account_id = $1 AND id = $2 AND revision = $4 AND lifecycle_state = 'initializing'`,
+      [context.accountId, context.saveId, failureCode, revision.toString()]
+    );
+    this.requireUpdated(result.rowCount);
+  }
+
+  async retry(context: SaveContext, revision: bigint): Promise<void> {
+    const result = await this.executor.query(
+      `UPDATE saves
+       SET lifecycle_state = 'initializing', failure_code = NULL, world_date = NULL,
+           initialization_completed_at = NULL, last_persisted_at = clock_timestamp(),
+           updated_at = clock_timestamp()
+       WHERE account_id = $1 AND id = $2 AND revision = $3 AND lifecycle_state = 'failed'`,
+      [context.accountId, context.saveId, revision.toString()]
+    );
+    this.requireUpdated(result.rowCount);
+  }
+
+  async markDeleted(context: SaveContext, revision: bigint): Promise<void> {
+    const result = await this.executor.query(
+      `UPDATE saves
+       SET lifecycle_state = 'deleted', deleted_at = clock_timestamp(),
+           last_persisted_at = clock_timestamp(), updated_at = clock_timestamp()
+       WHERE account_id = $1 AND id = $2 AND revision = $3 AND lifecycle_state <> 'deleted'`,
+      [context.accountId, context.saveId, revision.toString()]
+    );
+    this.requireUpdated(result.rowCount);
+  }
+
+  private selectColumns(): string {
+    return `SELECT s.account_id, s.id, s.name, s.catalog_version_sha256, s.club_id,
+       c.name AS club_name, s.lifecycle_state, s.revision, s.world_date::text AS world_date,
+       s.initialization_completed_at, s.last_persisted_at, s.failure_code,
+       s.deleted_at, slots.slot_number, s.created_at
+     FROM saves s
+     JOIN catalog_clubs c ON c.source_sha256 = s.catalog_version_sha256 AND c.id = s.club_id
+     LEFT JOIN account_save_slots slots ON slots.account_id = s.account_id AND slots.save_id = s.id`;
+  }
+
+  private requireUpdated(rowCount: number | null): void {
+    if (rowCount !== 1) {
+      throw new SaveLifecycleConflictError();
+    }
+  }
+}
+
+function toRecord(row: SaveLifecycleRow): SaveLifecycleRecord {
+  return {
+    accountId: row.account_id,
+    saveId: row.id,
+    name: row.name,
+    catalogVersion: row.catalog_version_sha256,
+    clubId: row.club_id,
+    clubName: row.club_name,
+    state: row.lifecycle_state,
+    revision: BigInt(row.revision),
+    worldDate: row.world_date,
+    initializationCompletedAt: row.initialization_completed_at,
+    lastPersistedAt: row.last_persisted_at,
+    failureCode: row.failure_code,
+    deletedAt: row.deleted_at,
+    slotNumber: row.slot_number,
+    createdAt: row.created_at
+  };
+}

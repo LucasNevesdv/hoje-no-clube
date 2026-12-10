@@ -12,6 +12,7 @@
     "frontend"
   ],
   "scripts": {
+    "dev": "node --env-file-if-exists=.env scripts/dev-supervisor.mjs",
     "dev:frontend": "npm run dev --workspace=@futebas/frontend",
     "dev:web": "npm run dev:frontend",
     "dev:backend": "node --env-file-if-exists=.env --import tsx backend/src/main.ts",

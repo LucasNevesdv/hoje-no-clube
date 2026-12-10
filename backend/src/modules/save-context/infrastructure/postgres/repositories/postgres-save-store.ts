@@ -47,7 +47,7 @@ export class PostgresSaveStore implements SaveStore {
     }
 
     const result = await this.executor.query<{ revision: string }>(
-      "UPDATE saves SET revision = revision + 1, updated_at = clock_timestamp() WHERE account_id = $1 AND id = $2 AND revision = $3 RETURNING revision",
+      "UPDATE saves SET revision = revision + 1, last_persisted_at = clock_timestamp(), updated_at = clock_timestamp() WHERE account_id = $1 AND id = $2 AND revision = $3 RETURNING revision",
       [context.accountId, context.saveId, expectedRevision.toString()]
     );
     const updated = result.rows[0];

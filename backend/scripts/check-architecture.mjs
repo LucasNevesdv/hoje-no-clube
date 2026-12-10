@@ -85,7 +85,7 @@ for (const file of presentationFiles) {
       report(file, "presentation depende do driver PostgreSQL");
     }
   }
-  if (/\b(?:SELECT|INSERT|UPDATE|DELETE|CREATE TABLE)\b/i.test(source)) {
+  if (/\b(?:SELECT\s+(?:\*|[A-Za-z_(])|INSERT\s+INTO\b|UPDATE\s+[\w.]+\s+SET\b|DELETE\s+FROM\b|CREATE\s+TABLE\b)/i.test(source)) {
     report(file, "presentation contém SQL");
   }
 }

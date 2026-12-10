@@ -82,21 +82,28 @@ npm run catalog:verify
 
 ## Processos
 
-Execute os comandos na raiz do projeto, em terminais PowerShell separados:
+Na raiz do projeto, use este comando para iniciar backend e frontend juntos no mesmo terminal PowerShell:
+
+~~~powershell
+npm run dev
+~~~
+
+Os logs são identificados por `[backend]` e `[frontend]`. Um Ctrl+C encerra os dois processos e libera as portas; se um processo falhar, o outro é encerrado e o comando termina com código de falha. Os scripts individuais continuam disponíveis quando for útil iniciar um processo sozinho:
 
 ~~~powershell
 npm run dev:backend
 npm run dev:frontend
-npm run dev:worker
 ~~~
+
+O worker continua independente e pode ser iniciado em outro terminal com `npm run dev:worker`.
 
 | Processo | Endereço | Papel atual |
 |---|---|---|
 | Backend/API | http://127.0.0.1:3000/healthz | Healthcheck HTTP e composição com as portas de aplicação e adaptador PostgreSQL. |
-| Frontend | http://127.0.0.1:5173 | Página inicial neutra. Não carrega `.env` nem chama o backend. |
+| Frontend | http://127.0.0.1:5173 | Tela de login e área protegida inicial; usa cookie de sessão do backend. Não carrega `.env`. |
 | Worker | sem porta | Processo independente; reutiliza a composição da aplicação e aguarda jobs futuros. Não executa jobs de negócio nesta etapa. |
 
-O endpoint `/healthz` responde `status: ok`; ele é liveness e não verifica a disponibilidade do banco. Use `npm run db:verify:dev` para testar a conexão PostgreSQL com o papel de runtime. Ctrl+C encerra a API e o worker, incluindo o pool configurado.
+O endpoint `/healthz` responde `status: ok`; ele é liveness e não verifica a disponibilidade do banco. Use `npm run db:verify:dev` para testar a conexão PostgreSQL com o papel de runtime. Ao usar `npm run dev`, Ctrl+C encerra backend e frontend. O worker encerra com Ctrl+C no terminal em que foi iniciado.
 
 ## Verificações
 

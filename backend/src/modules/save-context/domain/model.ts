@@ -12,6 +12,34 @@ export interface SaveRecord {
   revision: bigint;
 }
 
+export type SaveLifecycleState = "initializing" | "ready" | "failed" | "deleted";
+
+export interface SaveLifecycleRecord {
+  accountId: string;
+  saveId: string;
+  name: string;
+  catalogVersion: string;
+  clubId: string;
+  clubName: string;
+  state: SaveLifecycleState;
+  revision: bigint;
+  worldDate: string | null;
+  initializationCompletedAt: Date | null;
+  lastPersistedAt: Date;
+  failureCode: string | null;
+  deletedAt: Date | null;
+  slotNumber: number | null;
+  createdAt: Date;
+}
+
+export interface NewSaveLifecycleRecord {
+  accountId: string;
+  saveId: string;
+  name: string;
+  catalogVersion: string;
+  clubId: string;
+}
+
 export interface EventDraft {
   eventType: string;
   schemaVersion: number;

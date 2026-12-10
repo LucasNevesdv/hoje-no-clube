@@ -259,11 +259,11 @@
       "Fluxo funciona por teclado e em tela estreita"
     ],
     "excluded": "Painel completo de jogo, cadastro público não aprovado, autenticação fictícia em localStorage.",
-    "extra": "Entrega e evidências em docs/entregas/TASK-010.md; aceite do usuário em aberto.",
+    "extra": "Entrega e evidências em docs/entregas/TASK-010.md. Aceite explícito de Lucas em 2026-12-10; registro em docs/decisoes/2026-12-10-aceite-task-010.md.",
     "deps": [
       "TASK-009"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-010"
   },
@@ -271,7 +271,7 @@
     "id": "TASK-011",
     "title": "Registro de saves e limite de cinco",
     "refs": "3",
-    "paths": "apps/api/src/saves/, migrations/saves/",
+    "paths": "backend/src/modules/save-context/, backend/src/presentation/http/, backend/migrations/, backend/tests/integration/",
     "goal": "Controlar vagas de carreira de forma transacional.",
     "work": [
       "Criar estados inicializando, pronto, falhou e arquivado/excluído somente conforme D04",
@@ -285,12 +285,12 @@
       "Falha de criação não deixa vaga fantasma irrecuperável"
     ],
     "excluded": "Inicializar todos os sistemas do mundo nesta task; excluir arquivos antigos.",
-    "extra": "Depende da decisão D04 sobre ações e salvamento.",
+    "extra": "D04 aprovada. Entrega e evidências em docs/entregas/TASK-011.md; registro técnico de pronto para revisão em 2026-12-10. Aceite de Lucas permanece em aberto.",
     "deps": [
       "TASK-004",
       "TASK-009"
     ],
-    "status": "NAO_INICIADA",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-011"
   },

@@ -3,11 +3,14 @@ import type { SaveContextApplication } from "../../modules/save-context/applicat
 import type { AuthApplication } from "../../modules/auth/application/index.js";
 import type { ApiConfig } from "./api-config.js";
 import { registerAuthRoutes } from "./auth-routes.js";
+import type { SaveLifecycleApplication } from "../../modules/save-context/application/use-cases/manage-saves.js";
+import { registerSaveRoutes } from "./save-routes.js";
 
 export function buildServer(
   config: ApiConfig,
   application?: SaveContextApplication,
-  authApplication?: AuthApplication
+  authApplication?: AuthApplication,
+  savesApplication?: SaveLifecycleApplication
 ) {
   const server = Fastify({
     logger: {
@@ -23,6 +26,10 @@ export function buildServer(
 
   if (authApplication) {
     registerAuthRoutes(server, authApplication, config);
+  }
+
+  if (authApplication && savesApplication) {
+    registerSaveRoutes(server, savesApplication, authApplication, config);
   }
 
   return server;

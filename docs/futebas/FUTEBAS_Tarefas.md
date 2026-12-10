@@ -803,7 +803,7 @@ Painel completo de jogo, cadastro público não aprovado, autenticação fictíc
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-004, TASK-009.  
 **Referência funcional:** seções 3 do Escopo Oficial.  
-**Área autorizada:** apps/api/src/saves/, migrations/saves/ e testes diretamente relacionados.  
+  **Área autorizada:** backend/src/modules/save-context/, backend/src/presentation/http/, backend/migrations/ e testes diretamente relacionados.
 
 **Resultado esperado:** Controlar vagas de carreira de forma transacional.
 
