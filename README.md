@@ -1,38 +1,90 @@
-# Futebas Manager · T01
+# Gestor de Futebol
 
-Protótipo local da central **Hoje no clube**, com as 15 rotas de navegação e um cenário demonstrativo determinístico.
+Projeto de um jogo de gestão de clubes de futebol para navegador. **Gestor de Futebol** é o nome público; FUTEBAS permanece nos identificadores técnicos e nos documentos recebidos.
 
-## Requisitos
+## Estado atual
 
-- Node.js 20 ou superior
-- pnpm 9
+TASK-001 a TASK-007 foram aprovadas por Lucas. A TASK-008 permanece não iniciada. Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
 
-## Comandos na raiz
+O frontend mostra somente a página inicial neutra. O backend oferece healthcheck e a fundação de persistência PostgreSQL para contas, contexto de saves, revisões, recibos idempotentes, eventos e outbox. Ainda não há autenticação, ciclo de vida de saves para o usuário nem funcionalidades de gestão ou lógica esportiva.
 
-```powershell
-pnpm install
-pnpm dev
-pnpm typecheck
-pnpm lint
-pnpm test
-pnpm build
-pnpm --filter @futebas/web test:e2e
-```
+## Organização
 
-O servidor local abre em `http://127.0.0.1:5173`. As capturas e o fluxo Playwright de aceite usam o build de produção no preview `http://127.0.0.1:4173`.
+- `backend/src/modules/save-context/domain/`: modelos e validação pura de contexto.
+- `backend/src/modules/save-context/application/`: casos de uso e portas de repositórios/unidade de trabalho.
+- `backend/src/modules/save-context/infrastructure/postgres/`: pool, migrations, repositórios e transações PostgreSQL.
+- `backend/src/modules/catalog/`: importação versionada e consultas do catálogo PostgreSQL.
+- `backend/src/modules/identity-reconciliation/`: detecção de candidatos e decisões auditáveis entre occurrence_id e person_id.
+- `backend/src/presentation/http/`: configuração HTTP, healthcheck e resposta HTTP.
+- `backend/src/workers/`: processo separado do worker, sem jobs de negócio nesta etapa.
+- `backend/src/shared/`: configuração compartilhada e composition root que injeta adaptadores.
+- `backend/migrations/`, `backend/tests/` e `backend/scripts/`: migrations, testes e ferramentas locais.
+- `frontend/src/` e `frontend/tests/`: interface React/Vite e teste de navegador.
+- `docs/`, `data/`, `upload/` e `work_enrichment/`: documentação e insumos preservados.
 
-## Dados demonstrativos
+O ADR em [docs/adr/0001-arquitetura-e-contratos.md](docs/adr/0001-arquitetura-e-contratos.md) explica os limites entre as camadas. Não há pacotes vazios para módulos futuros.
 
-O cenário esportivo, os tipos e as projeções de tela ficam em `apps/web/src/data/scenario.ts`; consultas ficam em `apps/web/src/domain/queries.ts`. Resultados, finanças, notícias, tabelas, negociações e efeitos de moral são exemplos sintéticos e não são gravados. Os escudos e o retrato estão incluídos em `apps/web/public/assets`, com créditos e procedência em [ASSET_SOURCES.md](apps/web/public/assets/ASSET_SOURCES.md). Fontes Inter e Barlow Condensed são empacotadas durante o build.
+## Documentos e dados
 
-Na central, a seção recolhível “Prévia de estados da central” expõe os modos `?estado=sem-alertas` e `?estado=erro`; a falha pode ser recuperada pelo botão de nova leitura. O dia esportivo permanece fixo em 18/03/2026 neste protótipo.
+- `AGENTS.md`: regras de execução, uma task por vez e entrega de evidências.
+- `docs/futebas/FUTEBAS_Tarefas.md`: protocolo e fichas integrais das TASK, DAT e CON.
+- `docs/futebas/referencias/`: escopo funcional, origem e limitações dos dados e levantamento de regulamentos.
+- `docs/decisoes/`: decisões e aceites registrados por Lucas.
+- `docs/entregas/`: relatórios das tasks.
+- `docs/futebas/controle/STATUS.md` e `tasks.json`: estado das tarefas.
 
-## Estrutura
+A base enriquecida em `data/source/` contém 96 países, 200 divisões/grupos, 3.326 clubes, 78.405 ocorrências de atletas e 57 jogadores livres. Ela foi importada para PostgreSQL como catálogo versionado e as consultas de aplicação leem o banco; o arquivo original permanece imutável. Para distribuição no GitHub, a cópia de 138 MB é armazenada comprimida como `.json.gz`; o importador calcula o mesmo hash após descompactar e prefere o original quando ele está presente localmente. Atributos estimados são tratados como estimativas; nomes iguais isoladamente não justificam unificar ou excluir atletas. A ferramenta da TASK-006 preserva candidatos sem confirmar identidades; não há revisão em massa pendente. A TASK-007 define os contratos esportivos e o inventário regulatório sem substituir o trabalho futuro de DAT/CON. Veja [mapeamento do catálogo](docs/dados/catalogo-json-v2.md), [cobertura esportiva](data/catalog/schema/coverage-inventory-v1.json), [contrato do catálogo esportivo](docs/dados/contrato-catalogo-esportivo.md), [reconciliação de identidades](docs/dados/reconciliacao-identidades.md), [consultas para pgAdmin](docs/dados/catalogo-consultas-pgadmin.sql) e as entregas em `docs/entregas/`.
 
-- `apps/web/src/data`: cenário local imutável
-- `apps/web/src/domain`: consultas e destinos tipados
-- `apps/web/src/components`: shell, escudos e retratos com fallback
-- `apps/web/src/pages`: central e recortes por destino
-- `apps/web/src/test`: testes de componente e estados da central
-- `apps/web/e2e`: verificação de rotas, histórico, teclado, larguras e fluxos da T01
-- `artifacts/t01`: capturas da central em 390 px e 1366 px
+## Ambiente local
+
+Pré-requisitos: Windows com PowerShell, Node.js 26.14.0, npm 11.21.3 e PostgreSQL 18 local. Docker não é necessário.
+
+O arquivo de configuração fica na raiz em `.env` e é ignorado pelo Git. Neste workspace ele já está configurado. Para uma cópia nova, crie-o somente se ainda não existir:
+
+~~~powershell
+npm ci
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+notepad .env
+~~~
+
+O provisionamento administrativo usa `DATABASE_ADMIN_URL` somente nos comandos `db:provision*`. Migrations usam `futebas_migrator`; backend e worker usam `futebas_app`; os testes apontam exclusivamente para `gestor_futebol_test`. Consulte [docs/ambiente-local.md](docs/ambiente-local.md) para variáveis, papéis, adoção segura de bancos vazios e comandos.
+
+Os bancos `gestor_futebol_dev` e `gestor_futebol_test` já existem neste PostgreSQL. O catálogo oficial está persistido em `gestor_futebol_dev`; para importar novamente de forma idempotente use `npm run catalog:import`, e para conferir versão, contagens e consultas use `npm run catalog:verify`. `gestor_futebol_test` é reservado aos testes automatizados. Para conferir a conexão do papel de runtime, use `npm run db:verify:dev`.
+
+Inicie cada processo em um terminal PowerShell na raiz:
+
+~~~powershell
+npm run dev:backend
+npm run dev:frontend
+npm run dev:worker
+~~~
+
+Frontend: http://127.0.0.1:5173. Healthcheck da API: http://127.0.0.1:3000/healthz. A API compõe a aplicação com o adaptador PostgreSQL, mas `/healthz` é liveness e não substitui `db:verify:dev`. O worker inicia e encerra sem jobs de negócio. Use Ctrl+C para encerrar os processos.
+
+Comandos de banco para um novo ambiente:
+
+~~~powershell
+npm run db:provision
+npm run db:migrate:dev
+npm run db:migrate:test
+~~~
+
+Se os dois bancos tiverem sido criados manualmente, ainda estiverem vazios e sem marcador FUTEBAS, `npm run db:provision:adopt-empty` pode marcá-los e atribuir a propriedade ao migrator sem apagá-los ou recriá-los. A adoção recusa objetos de aplicação e só considera os dois nomes configurados.
+
+Verificações:
+
+~~~powershell
+npm run lint
+npm run typecheck
+npm run verify:architecture
+npm test
+npx playwright install chromium
+npm run test:e2e
+npm run build
+~~~
+
+`npm test` usa PostgreSQL real. A suíte remove somente fixtures geradas por ela em `gestor_futebol_test`, após verificar nome, marcador e papel da conexão; nunca configure esse papel para uma base com dados a preservar.
+
+## Histórico do projeto
+
+O aceite da TASK-003 está em `docs/decisoes/2026-12-07-aceite-task-003.md`. A organização atual preserva a entrega aprovada e seus registros históricos; não recupera a implementação antiga. Nenhum commit, push, PR ou deploy foi feito nesta correção.

@@ -1,0 +1,20 @@
+{
+  "docs/futebas/FUTEBAS_Tarefas.md": "32ada70f7b4e4888b41772e91a520c7811fb60058f15f22df7ca86b1e647d9a6",
+  "docs/futebas/referencias/Jogo_Futebol_Escopo_Oficial.md": "c3c95b45e7f64cf15c161c66a2193bb044226e6e44cbdddaa9f99b4468da0682",
+  "docs/futebas/referencias/LEIA_ME_DADOS.md": "41a406d64063c6333f62fa46a7b24fea15000eb65806d1e0adc486f8d5208df7",
+  "docs/futebas/controle/STATUS.md": "de660b0aa953ae11a5183247f873326f0dc54ebcbdb9d608faf68bdeaf8a729e",
+  "docs/futebas/controle/tasks.json": "08b1e10c561425ce6c3637cb282c67d067e3ddce24bc9bf046b687bccfa4ea53",
+  "docs/futebas/controle/MODELO_ENTREGA.md": "ef22d43b85561b25113c440273bc3106ec013301fa1b1bfb30d84e06fa05c399",
+  "AGENTS_FUTEBAS.md": "4e265488bdfb0054fe1becfe0f8abe25a840d5ba0468e9f497c0e72d1c79cc70",
+  "PROMPT_TASK_001.txt": "7d6afcba23c8a85e5475c04c993639439f65fed9e66252d666539861e488f8a2",
+  "LEIA_PRIMEIRO.md": "dd161bf3733bceb48a9c390a37d0155b985816afa9a9ded5e51a2d353ff084f2",
+  "upload/futebas_paises_unificados.json": "1c78e1b3ca46fcb94a175394139b8bbc16d4e8f1b8f967536df7f27a8beb69d7",
+  "data/source/futebas_base_completa.json": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "data/source/futebas_auditoria_enriquecimento.json": "59f12dc735aed417f3355ff82d546fafe5df6c0d8bb7920f91f7d2e158a0fa41",
+  "data/source/futebas_parametros_preparacao.json": "6e670f86947612d9cf5f0bc75b37568696c936d60fdc22cfcd354ca4d64b544b",
+  "data/source/futebas_jogadores_livres.csv": "8ed25b9d4807b68c9facb95d0893962750ce631fa7bbd0313665df7862e45e8a",
+  "work_enrichment/preparar_base.py": "63f29f8acdda8e2219edde0f48d76c7ee7821775854ce4061330ef5c69a4b5b3",
+  "work_enrichment/match_reference.py": "11c5358c77bc2be83941cf9d25c02b41cd45ae50ec38efe1f831f7f28c2446d9",
+  "work_enrichment/validar_entrega.py": "004ca3c47db773a59f201157cf6c8d7f3c93de8c351fa66717c8a00b69b1043f",
+  "work_enrichment/fc26_reference.csv": "cb46c2a57eff44f3c7e098a8a7e807113d0524fee3c1737c39262dcfd4e9824d"
+}

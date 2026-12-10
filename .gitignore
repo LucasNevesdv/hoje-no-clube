@@ -3,5 +3,10 @@ dist/
 coverage/
 playwright-report/
 test-results/
-.DS_Store
+.env
+.env.*
+!.env.example
 *.tsbuildinfo
+.DS_Store
+# Keep the supplied 138 MB source in place locally; GitHub receives its gzip copy.
+data/source/futebas_base_completa.json

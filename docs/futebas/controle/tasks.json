@@ -1,0 +1,3712 @@
+[
+  {
+    "id": "TASK-001",
+    "title": "Preparação do projeto novo e instalação do contexto",
+    "refs": "1, 25, 27, 28",
+    "paths": "README.md, docs/, data/source/, AGENTS.md",
+    "goal": "Organizar um projeto vazio com o contexto completo e os dados fornecidos.",
+    "work": [
+      "Inspecionar a pasta atual e os insumos disponíveis; a implementação anterior já foi apagada pelo usuário",
+      "Usar a pasta vazia escolhida pelo usuário; copiar documentação e manifestos sem criar checkouts ou procurar a implementação apagada",
+      "Inventariar insumos, tamanho e hash; identificar a versão enriquecida v2",
+      "Instalar o protocolo de uma task por execução e o quadro de status; registrar o local do projeto novo"
+    ],
+    "checks": [
+      "A organização do projeto novo preserva os insumos e eventuais arquivos atuais do usuário",
+      "Todos os documentos referenciados são acessíveis por caminhos relativos",
+      "Nenhum componente de jogo, autenticação ou banco foi implementado"
+    ],
+    "excluded": "Recuperar a implementação apagada, procurar backup antigo, instalar o jogo ou executar TASK-002.",
+    "extra": "Aceite explícito de Lucas em 2026-12-07; relatório preservado em docs/entregas/TASK-001.md; decisão em docs/decisoes/2026-12-07-aceite-task-001.md.",
+    "deps": [],
+    "status": "APROVADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-001"
+  },
+  {
+    "id": "TASK-002",
+    "title": "Arquitetura e decisões de fronteira",
+    "refs": "3, 6, 20, 22, 25",
+    "paths": "docs/adr/, docs/decisoes/",
+    "goal": "Fechar contratos técnicos e explicitar as decisões de produto ainda abertas.",
+    "work": [
+      "Documentar monólito modular, fronteiras e stack proposta neste plano; fixar versões suportadas após consulta oficial",
+      "Definir contrato de comandos, eventos, dinheiro em centavos, datas de jogo e isolamento por save",
+      "Transformar D01–D12 do plano em decisões: resolver escolhas técnicas; apresentar alternativas concretas somente para regras funcionais pendentes",
+      "Registrar quais tasks cada pendência bloqueia; não tornar uma sugestão requisito aprovado"
+    ],
+    "checks": [
+      "Existe diagrama de dependências sem domínio importando HTTP ou banco",
+      "Há uma tabela de decisões com aprovado/proposto/pendente e origem",
+      "Nenhuma pendência é resolvida silenciosamente nem impede trabalho independente"
+    ],
+    "excluded": "Implementar módulos; inventar regras de cartões, acesso a divisões externas ou quantidade de propostas de emprego.",
+    "extra": "Aceite explícito de Lucas em 2026-12-07; decisões finais em docs/decisoes/2026-12-07-decisoes-finais-revisao-task-002.md; registro em docs/decisoes/2026-12-07-aceite-task-002.md.",
+    "deps": [
+      "TASK-001"
+    ],
+    "status": "APROVADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-002"
+  },
+  {
+    "id": "TASK-003",
+    "title": "Estrutura executável e verificações básicas",
+    "refs": "25",
+    "paths": "apps/web/, apps/api/, apps/worker/, packages/, configuração CI",
+    "goal": "Subir uma aplicação vazia e verificável.",
+    "work": [
+      "Criar workspace TypeScript com web, API e worker; dependências mínimas e lockfile",
+      "Criar scripts de desenvolvimento, lint, tipos, testes e build; CI apenas desses comandos",
+      "Configurar variáveis de ambiente por exemplo sem segredos; healthcheck e conexão de desenvolvimento documentados",
+      "Tela inicial neutra e acessível, sem catálogo fictício de funcionalidades prontas"
+    ],
+    "checks": [
+      "Instalação limpa, lint, tipos e builds passam",
+      "API responde healthcheck e web abre",
+      "Domínio pode ser importado por teste sem iniciar servidor"
+    ],
+    "excluded": "Autenticação, saves, lógica futebolística, migrations de todos os módulos futuros.",
+    "extra": "Aceite explícito de Lucas em 2026-12-07; registro docs/decisoes/2026-12-07-aceite-task-003.md; relatório original preservado.",
+    "deps": [
+      "TASK-002"
+    ],
+    "status": "APROVADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-003"
+  },
+  {
+    "id": "TASK-004",
+    "title": "Persistência, transações e contexto de save",
+    "refs": "3, 25.1",
+    "paths": "packages/persistence/, apps/api/src/shared/, migrations/",
+    "goal": "Estabelecer a unidade transacional reutilizada pelas próximas etapas.",
+    "work": [
+      "Migrations versionadas e banco exclusivo de desenvolvimento/testes",
+      "Implementar UnitOfWork usando a mesma conexão da transação, revisão otimista e bloqueio por save",
+      "Estruturar contas, saves e registro de comandos/eventos sem criar tabelas de funcionalidades futuras",
+      "Utilitários de isolamento e erros padronizados; save_id em chaves e consultas mutáveis"
+    ],
+    "checks": [
+      "Duas mutações concorrentes não sobrescrevem estado",
+      "Rollback remove todas as escritas de um comando",
+      "Consulta com save de outra conta falha; teste usa PostgreSQL real"
+    ],
+    "excluded": "Persistir mundo completo, implantar event sourcing integral ou microserviços.",
+    "extra": "Aprovada por Lucas em 2026-12-09; docs/decisoes/2026-12-09-aceite-task-004.md; entrega docs/entregas/TASK-004.md.",
+    "deps": [
+      "TASK-003"
+    ],
+    "status": "APROVADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-004"
+  },
+  {
+    "id": "TASK-005",
+    "title": "Importação do catálogo JSON para PostgreSQL e consultas básicas",
+    "refs": "6.3, 8.1, 28",
+    "paths": "backend/src/modules/catalog/, backend/migrations/, backend/tests/, backend/scripts/, docs/entregas/",
+    "goal": "Validar a integridade estrutural do JSON oficial v2, armazenar integralmente o catálogo inicial em tabelas relacionais PostgreSQL e disponibilizar consultas de aplicação sobre a versão ativa.",
+    "work": [
+      "Ler sem modificar data/source/futebas_base_completa.json, conferir seu SHA-256 e reaproveitar a auditoria existente.",
+      "Validar somente tipos, campos obrigatórios, IDs e referências; manter a origem oficial imutável e não fundir atletas por nome.",
+      "Criar migrations aditivas para catálogo versionado, países, divisões/grupos, clubes, estádios, treinadores, jogadores vinculados/livres, posições e vínculos, preservando os campos recebidos.",
+      "Importar em lotes com identificação por hash; reexecução idempotente; publicar somente após conferência de contagens, mantendo versões incompletas invisíveis.",
+      "Disponibilizar consultas de aplicação/persistência para países/divisões, clubes e perfil com estádio/treinador/elenco, livres e busca paginada de atletas.",
+      "Importar a base completa em gestor_futebol_dev; testar amostra, relacionamentos, homônimos, reexecução e falha em gestor_futebol_test."
+    ],
+    "checks": [
+      "A entrada oficial conserva o hash; total de 96 países, 200 divisões/grupos, 3.326 clubes e 78.405 ocorrências (78.348 vinculadas e 57 livres) conferido.",
+      "Estádios, capacidades, treinadores, atributos, finanças e demais campos estão persistidos com mapeamento documentado.",
+      "Mesmo hash não duplica registros; interrupção não publica catálogo parcial nem substitui versão ativa anterior.",
+      "Consultas leem PostgreSQL e mantêm IDs distintos para ocorrências com nomes iguais.",
+      "Testes PostgreSQL reais, lint, tipos e build aprovados; comandos e resultados registrados."
+    ],
+    "excluded": "Pesquisar ou corrigir atletas/competições; fundir ou excluir jogadores; recalibrar estimativas; implementar autenticação, saves, telas, transferências ou simulação; concluir TASK-006, TASK-007 ou TASK-008.",
+    "extra": "Aceite explícito de Lucas em 2026-12-09; evidências em docs/entregas/TASK-005.md; decisão em docs/decisoes/2026-12-09-aceite-task-005.md.",
+    "deps": [
+      "TASK-001",
+      "TASK-002",
+      "TASK-003",
+      "TASK-004"
+    ],
+    "status": "APROVADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-005"
+  },
+  {
+    "id": "TASK-006",
+    "title": "Ferramenta de reconciliação de identidades",
+    "refs": "6.3, 23, 28",
+    "paths": "backend/src/modules/identity-reconciliation/, backend/migrations/, backend/tests/, backend/scripts/, docs/entregas/",
+    "goal": "Identificar candidatos e persistir decisões auditáveis de identidade sem alterar as ocorrências originais do catálogo.",
+    "work": [
+      "Distinguir occurrence_id de person_id; preservar todas as ocorrências e vínculos do catálogo publicado",
+      "Detectar possíveis duplicidades com normalização de nome e evidências disponíveis; nome, posição, atributos estimados ou idade aproximada não confirmam identidade",
+      "Disponibilizar comandos para gerar/listar candidatos por país ou clube, consultar um caso e consultar o resultado reconciliado",
+      "Persistir decisões de mesma pessoa, pessoas diferentes/homônimos, referência incorreta ou pendente, com justificativa, evidência e data",
+      "Registrar explicitamente conflitos de vínculos por período e preservar decisões anteriores ao corrigi-las"
+    ],
+    "checks": [
+      "Dois homônimos legítimos permanecem diferentes",
+      "Uma mesma pessoa confirmada não atua por dois clubes profissionais na mesma data",
+      "Fusão não apaga história nem altera ocorrências; casos sem evidência continuam pendentes",
+      "Reaplicação é idempotente, correção mantém histórico e conflito de vínculos não é escolhido silenciosamente"
+    ],
+    "excluded": "Confirmar identidade somente por nome, atributos estimados, posição ou idade aproximada; alterar atributos, finanças, vínculos do catálogo ou arquivos de origem; reconciliar manualmente todos os candidatos; concluir DAT ou iniciar TASK-007.",
+    "extra": "Aceite explícito de Lucas em 2026-12-09, registrado em docs/decisoes/2026-12-09-aceite-task-006-e-diretriz-identidades.md. Os 14.120 candidatos não são duplicidades confirmadas; não fazer revisão em massa; os registros permanecem sem decisão e a ferramenta fica disponível para casos concretos. Evidências em docs/entregas/TASK-006.md.",
+    "deps": [
+      "TASK-005"
+    ],
+    "status": "APROVADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-006"
+  },
+  {
+    "id": "TASK-007",
+    "title": "Contrato do catálogo esportivo e histórico",
+    "refs": "6, 19, 20, 21",
+    "paths": "backend/src/modules/competition-catalog/domain/, backend/src/modules/competition-catalog/application/, backend/src/modules/competition-catalog/infrastructure/postgres/, backend/scripts/sports-catalog-cli.ts, backend/tests/unit/ e backend/tests/integration/ diretamente relacionados, data/catalog/schema/, docs/dados/",
+    "goal": "Definir o formato em que as tarefas DAT e CON entregarão dados pesquisados.",
+    "work": [
+      "Schema de competição, edição, fases, grupo, nível, participantes, desempate, classificação e datas",
+      "Campos para janela, mando, prorrogação, pênaltis, substituições, premiação e passagem de temporada",
+      "Schema de histórico pré-save e fonte com URL, edição, data consultada e confiança; desconhecido difere de zero",
+      "Inventário de 96 países e 200 divisões/grupos; mapear confederação por associação, não só geografia"
+    ],
+    "checks": [
+      "Validador aceita grupos paralelos sem inventar nível adicional",
+      "Copa nacional contém todos os clubes cadastrados do país; continental usa elegibilidade própria",
+      "Catálogo declara lacuna em vez de inventar torneio real"
+    ],
+    "excluded": "Pesquisar os 96 países de uma vez; motor de competições.",
+    "extra": "Escopo operacional concretizado em 2026-12-09 na camada backend Clean Architecture e no inventário lido do PostgreSQL. Evidências em docs/entregas/TASK-007.md. O MD de regulamentos continua parcial; DAT/CON não foram iniciadas. Aceite de TASK-007 não registrado. Conclusão da task libera execução individual de DAT/CON, sem execução automática. Aceite explícito de Lucas em 2026-12-10, registrado em docs/decisoes/2026-12-10-aceite-task-007.md.",
+    "deps": [
+      "TASK-002",
+      "TASK-005"
+    ],
+    "status": "APROVADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-007"
+  },
+  {
+    "id": "TASK-008",
+    "title": "Fixtures de desenvolvimento do catálogo",
+    "refs": "6.3, 28",
+    "paths": "backend/tests/fixtures/catalog/, testes relacionados",
+    "goal": "Fornecer fixtures pequenas, identificadas como teste, para cenários de tarefas posteriores sem confundi-las com o catálogo completo de 96 países.",
+    "work": [
+      "Criar fixtures reproduzíveis para calendários anual/cruzado, portes financeiros e limites de elenco/inscrição.",
+      "Impedir que fixtures sejam publicadas ou selecionadas como catálogo completo/mundo inicial.",
+      "Documentar sua origem sintética e campos omitidos."
+    ],
+    "checks": [
+      "Fixtures passam pelos contratos da TASK-007 e cobrem cenários previstos sem substituir o JSON oficial.",
+      "Testes demonstram que fixture não pode ser publicada como catálogo completo.",
+      "Relatório informa fixtures, usos, verificações e limitações."
+    ],
+    "excluded": "Reimplementar validação/importação do arquivo oficial ou gerar/corrigir dados reais; iniciar competições, saves, motor ou telas.",
+    "extra": "A validação necessária e a importação inicial da antiga TASK-008 foram absorvidas pela TASK-005; permanecem somente as fixtures de desenvolvimento.",
+    "deps": [
+      "TASK-005",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-008"
+  },
+  {
+    "id": "TASK-009",
+    "title": "Autenticação e autorização no servidor",
+    "refs": "3",
+    "paths": "apps/api/src/auth/, migrations/auth/",
+    "goal": "Proteger contas e todos os acessos a saves.",
+    "work": [
+      "Conta inicial por comando local seguro e autenticação por senha com hash resistente; cadastro público não está presumido",
+      "Sessão de servidor com cookie HttpOnly, Secure em HTTPS, expiração e logout",
+      "Proteções de requisições mutáveis, origem/CSRF e limitação de tentativas conforme mecanismo escolhido",
+      "Autorização central: usuário autenticado só lê e altera seus saves; logs sem credenciais"
+    ],
+    "checks": [
+      "Senha incorreta não revela existência da conta",
+      "Logout invalida sessão; expiração exige novo login",
+      "Trocar IDs na URL não acessa conta/save alheio"
+    ],
+    "excluded": "Recuperação por e-mail, OAuth social, cobrança, tela de login.",
+    "extra": "",
+    "deps": [
+      "TASK-004"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-009"
+  },
+  {
+    "id": "TASK-010",
+    "title": "Tela de login e sessão",
+    "refs": "3, 4",
+    "paths": "apps/web/src/features/auth/",
+    "goal": "Entrar e sair com interface real conectada.",
+    "work": [
+      "Formulário acessível, erros e estado de envio",
+      "Manter sessão após recarregar e redirecionar para painel de saves",
+      "Tratar expiração durante navegação sem perder contexto já persistido",
+      "Remover acesso a rotas protegidas sem autenticação"
+    ],
+    "checks": [
+      "Login válido abre painel; inválido mantém formulário com erro",
+      "Sessão expirada não mostra dados privados em cache",
+      "Fluxo funciona por teclado e em tela estreita"
+    ],
+    "excluded": "Painel completo de jogo, cadastro público não aprovado, autenticação fictícia em localStorage.",
+    "extra": "",
+    "deps": [
+      "TASK-009"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-010"
+  },
+  {
+    "id": "TASK-011",
+    "title": "Registro de saves e limite de cinco",
+    "refs": "3",
+    "paths": "apps/api/src/saves/, migrations/saves/",
+    "goal": "Controlar vagas de carreira de forma transacional.",
+    "work": [
+      "Criar estados inicializando, pronto, falhou e arquivado/excluído somente conforme D04",
+      "Contar reserva de vaga em inicializações concorrentes; máximo cinco por conta",
+      "Metadados: nome, clube atual, data mundial, versão da base, revisão e última persistência",
+      "Listar, criar e carregar com autorização; recuperação/liberação de vaga após falha definida"
+    ],
+    "checks": [
+      "Com quatro saves, duas criações simultâneas não geram seis",
+      "Um save de outra conta não pode ser carregado",
+      "Falha de criação não deixa vaga fantasma irrecuperável"
+    ],
+    "excluded": "Inicializar todos os sistemas do mundo nesta task; excluir arquivos antigos.",
+    "extra": "Depende da decisão D04 sobre ações e salvamento.",
+    "deps": [
+      "TASK-004",
+      "TASK-009"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-011"
+  },
+  {
+    "id": "TASK-012",
+    "title": "Inicialização do mundo e contratos por save",
+    "refs": "3, 6, 10.9, 28",
+    "paths": "apps/worker/src/world-init/, packages/domain/world/",
+    "goal": "Materializar um mundo isolado a partir de uma versão do catálogo.",
+    "work": [
+      "Escolha de clube e calendário: anual janeiro/2027; cruzado mês de 2026 definido no catálogo",
+      "Aplicar D03 para estado temporal de outras ligas e registrar data única do mundo",
+      "Sortear contratos 2/3/4 nos outros clubes e metade 1/metade 2 no clube escolhido, ímpar sorteado",
+      "Criar livres sem vínculo; copiar estados mutáveis; sementes independentes por save; job retomável com progresso"
+    ],
+    "checks": [
+      "Dois saves não compartilham dinheiro, contratos ou evolução",
+      "Idades derivam da data; não reutilizar idade_base_2026 como idade eterna",
+      "Carregar ou mudar de clube não reinicializa contratos; falha não publica mundo parcial"
+    ],
+    "excluded": "Simular temporadas completas; maquiar conflitos de dados; frontend.",
+    "extra": "Usar fixtures para provar componente; inicialização pública dos 96 países só é liberada em TASK-069. D03 precisa estar definida.",
+    "deps": [
+      "TASK-005",
+      "TASK-011"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-012"
+  },
+  {
+    "id": "TASK-013",
+    "title": "Retomada consistente e recuperação de save",
+    "refs": "3, 25.1",
+    "paths": "packages/persistence/saves/, apps/api/src/saves/",
+    "goal": "Recuperar exatamente o último estado confirmado.",
+    "work": [
+      "Persistência após comandos e checkpoints de jobs; versão de schema do save",
+      "Chaves idempotentes, revisão do estado e proteção de duas abas",
+      "Separar evento confirmado, projeção reconstituível e tarefa em andamento",
+      "Procedimento de migração/recuperação em cópia, sem apagar save incompatível"
+    ],
+    "checks": [
+      "Fechar navegador após confirmação conserva operação",
+      "Queda entre gravações não deixa metade da transferência ou do resultado",
+      "Repetir mesma requisição devolve mesma operação sem novo efeito"
+    ],
+    "excluded": "Exportação pública, nuvem externa, botão de rerrolar partida.",
+    "extra": "",
+    "deps": [
+      "TASK-011",
+      "TASK-012"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-013"
+  },
+  {
+    "id": "TASK-014",
+    "title": "Painel de saves e criação de carreira",
+    "refs": "3, 6",
+    "paths": "apps/web/src/features/saves/",
+    "goal": "Entregar novo jogo e carregar jogo conectados ao servidor.",
+    "work": [
+      "Cinco espaços com estado real; escolher país, divisão e clube com busca paginada",
+      "Mostrar início da carreira, progresso e falha recuperável de inicialização",
+      "Carregar carreira existente e refletir dados persistidos",
+      "Ações adicionais somente conforme D04; confirmação para exclusão autorizada pelo produto"
+    ],
+    "checks": [
+      "Sexta vaga indisponível também no servidor",
+      "Navegar para trás e retornar não duplica job",
+      "Dados pendentes não aparecem como mundo validado"
+    ],
+    "excluded": "Menu inteiro, modos extras de simulação, importar base pelo navegador.",
+    "extra": "",
+    "deps": [
+      "TASK-010",
+      "TASK-012",
+      "TASK-013"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-014"
+  },
+  {
+    "id": "TASK-015",
+    "title": "Sistema visual e menu em catálogo",
+    "refs": "4",
+    "paths": "apps/web/src/ui/, apps/web/src/features/home/",
+    "goal": "Fixar navegação e padrões visuais antes de multiplicar telas.",
+    "work": [
+      "Tokens de cor, tipografia, espaçamento, tabelas, cartões, formulários e avisos",
+      "Página rolável com os 13 painéis do escopo; sem sidebar lateral",
+      "Cabeçalho de clube, data, caixa e navegação de retorno",
+      "Áreas ainda indisponíveis identificadas com honestidade; dados fictícios apenas em ambiente de desenvolvimento"
+    ],
+    "checks": [
+      "Catálogo utilizável em 390, 768 e 1440 px",
+      "Foco visível, contraste e nomes acessíveis nos controles",
+      "Nenhum cartão promete funcionalidade implementada sem endpoint real"
+    ],
+    "excluded": "Recriar identidade de EA/FIFA; telas futuras; polimento escondendo falhas funcionais.",
+    "extra": "",
+    "deps": [
+      "TASK-014"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-015"
+  },
+  {
+    "id": "TASK-016",
+    "title": "Consultas de clubes e jogadores",
+    "refs": "8, 9, 10.1, 21",
+    "paths": "apps/api/src/queries/, packages/persistence/read-models/",
+    "goal": "Expor consultas eficientes e isoladas para os módulos visuais.",
+    "work": [
+      "Paginação e filtros por país, clube, nome, posição, overall, idade e situação de mercado",
+      "Perfil com atributos, posições, intervalo/confiança de potencial e contrato",
+      "Histórico pré-save separado do simulado e ausência de dado explícita",
+      "DTOs próprios sem enviar JSON de 138 MB nem estados internos privados ao navegador"
+    ],
+    "checks": [
+      "Filtros combinados não vazam outro save",
+      "Consulta de livre não exige clube atual",
+      "Histórico desconhecido não vira zero partidas fictício"
+    ],
+    "excluded": "Criar estatísticas históricas inventadas, alterar atributos ou negociar.",
+    "extra": "",
+    "deps": [
+      "TASK-005",
+      "TASK-009",
+      "TASK-012"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-016"
+  },
+  {
+    "id": "TASK-017",
+    "title": "Elenco e perfil do atleta",
+    "refs": "8, 10.1, 21",
+    "paths": "apps/web/src/features/squad/",
+    "goal": "Permitir avaliar os jogadores reais do save.",
+    "work": [
+      "Lista profissional com 16–50 atletas, contrato, estado físico e função",
+      "Ficha com atributos, potencial em intervalo, salário e histórico disponível",
+      "Filtros/ordenação mantidos ao voltar da ficha; estado vazio e erro",
+      "Distinguir qualidade, forma, moral e condição sem misturar overall base com efeito temporário"
+    ],
+    "checks": [
+      "Atleta lesionado continua contando no elenco",
+      "Perfil de goleiro apresenta atributos próprios",
+      "Recarregar conserva filtros pertinentes e dados do servidor"
+    ],
+    "excluded": "Arraste tático, configuração de treino ou alteração manual de atributo.",
+    "extra": "",
+    "deps": [
+      "TASK-015",
+      "TASK-016"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-017"
+  },
+  {
+    "id": "TASK-018",
+    "title": "Formações, posicionamento e elegibilidade",
+    "refs": "5, 8, 20",
+    "paths": "packages/domain/tactics/, apps/api/src/tactics/",
+    "goal": "Validar escalação e tática no servidor.",
+    "work": [
+      "Formações com setores e coordenadas normalizadas; 4-3-3 tem exatamente três meias",
+      "Eleger 11 titulares e até 26 relacionados, sem jogador repetido",
+      "Adaptabilidade por posição, atributos relevantes e compatibilidade treinador/elenco",
+      "Persistir estilo, postura e ritmo em dimensões coerentes; verificar elegibilidade por competição e data"
+    ],
+    "checks": [
+      "Não transformar 4-3-3 em cinco meias por arraste",
+      "Jogador suspenso na liga pode ser elegível na copa",
+      "Atacante no gol sofre perda coerente sem alterar permanentemente o atributo-base"
+    ],
+    "excluded": "Motor de partidas, escalação automática gerencial do usuário.",
+    "extra": "",
+    "deps": [
+      "TASK-012",
+      "TASK-016"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-018"
+  },
+  {
+    "id": "TASK-019",
+    "title": "Campo tático com arraste e alternativas acessíveis",
+    "refs": "4, 5, 8",
+    "paths": "apps/web/src/features/tactics/",
+    "goal": "Dar controle manual sobre formação e posicionamento.",
+    "work": [
+      "Campo, titulares, banco e relacionados conectados a TASK-018",
+      "Arraste limitado por setor e alternativa por toque/teclado",
+      "Mostrar perda por improvisação e compatibilidade de estilo",
+      "Sugestão do treinador só aplica se o usuário escolher; salvar e tratar revisão conflitante"
+    ],
+    "checks": [
+      "Arraste inválido reverte com explicação",
+      "Onze titulares e banco sobrevivem a recarga",
+      "Mudar sugestão não substitui silenciosamente decisão manual"
+    ],
+    "excluded": "Interferência durante a partida, drag sem validação de servidor.",
+    "extra": "",
+    "deps": [
+      "TASK-017",
+      "TASK-018"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-019"
+  },
+  {
+    "id": "TASK-020",
+    "title": "Livro financeiro e movimentos atômicos",
+    "refs": "17",
+    "paths": "packages/domain/finance/ledger/, apps/api/src/finance/, migrations/finance/",
+    "goal": "Ter uma única origem confiável do caixa.",
+    "work": [
+      "Lançamentos em centavos, origem, data de jogo, clube, evento e contrapartida",
+      "Saldo inicial e transferências entre dois clubes do mesmo save em transação",
+      "Movimentos imutáveis com estorno vinculado, nunca edição silenciosa do passado",
+      "Identificar financiamento como caixa com dívida, separado de receita operacional"
+    ],
+    "checks": [
+      "Receber parcela duas vezes não duplica caixa",
+      "Débito e crédito entre clubes fecham o mesmo valor",
+      "Reconciliar saldo inicial mais movimentos com saldo corrente"
+    ],
+    "excluded": "Reservar dinheiro para contas futuras; dashboard; inventar novo tipo de receita.",
+    "extra": "",
+    "deps": [
+      "TASK-004",
+      "TASK-012"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-020"
+  },
+  {
+    "id": "TASK-021",
+    "title": "Obrigações, vencimentos e inadimplência",
+    "refs": "10, 16, 17",
+    "paths": "packages/domain/finance/obligations/, apps/worker/src/finance/",
+    "goal": "Separar dinheiro disponível de compromissos futuros.",
+    "work": [
+      "Agenda de contas a pagar e receber com parcela, credor, origem, vencimento e situação",
+      "Processar pagamentos conforme D02; registrar vencido e responsabilidade sem criar dinheiro",
+      "Previsão de compromissos futuros e alertas sem bloquear gasto por reserva fictícia",
+      "Cada obrigação liquida no máximo uma vez, inclusive após reinício"
+    ],
+    "checks": [
+      "Com 20 milhões e 15 a vencer depois, gastar 20 é permitido",
+      "No vencimento sem caixa surge dívida/atraso segundo D02",
+      "Pagar dívida reduz passivo e caixa uma vez; retomar não quita novamente"
+    ],
+    "excluded": "Demissão, cobrança bancária punitiva não aprovada ou proteção automática contra risco.",
+    "extra": "D02 precisa estar definida; os valores econômicos podem ser calibrados pelo assistente.",
+    "deps": [
+      "TASK-020"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-021"
+  },
+  {
+    "id": "TASK-022",
+    "title": "Folha, TV e receitas contratuais iniciais",
+    "refs": "10.9, 11, 17.8, 18",
+    "paths": "apps/worker/src/finance-recurring/, packages/domain/finance/",
+    "goal": "Executar contratos existentes na data correta.",
+    "work": [
+      "Folha de jogadores/funcionários com responsabilidade efetiva e proporcionalidade definida",
+      "Cota televisiva diferenciada por porte, divisão e país; agenda de crédito",
+      "Patrocínios iniciais com vencimentos mensais/anuais; evitar receita duplicada por projeção",
+      "Eventos de salário em atraso para consumidores futuros, sem motor de moral aqui"
+    ],
+    "checks": [
+      "Fim de vínculo interrompe a folha no corte correto",
+      "Cinco anos não repetem crédito de mesmo vencimento",
+      "Receita anual informativa não é paga além das parcelas"
+    ],
+    "excluded": "Negociar novos patrocínios, empréstimos de atleta ou gerar crise completa.",
+    "extra": "",
+    "deps": [
+      "TASK-021"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-022"
+  },
+  {
+    "id": "TASK-023",
+    "title": "Extrato e projeções financeiras",
+    "refs": "17",
+    "paths": "apps/api/src/finance/queries/, apps/web/src/features/finance/",
+    "goal": "Mostrar passado, situação atual e consequências futuras.",
+    "work": [
+      "Caixa, despesas e receitas categorizadas, contas vencidas e futuras",
+      "Médias com janela explícita; mês e ano do calendário do clube",
+      "Cenários conservador/provável/otimista separando contratado e estimado",
+      "Componente reutilizável de impacto de contratação/obra/financiamento, informativo"
+    ],
+    "checks": [
+      "Extrato totaliza exatamente o livro financeiro",
+      "Venda parcelada não mostra total como dinheiro já recebido",
+      "Cenários exibem hipóteses e alerta não vira bloqueio de gasto"
+    ],
+    "excluded": "Criar lançamentos só para a tela; prometer lucro garantido.",
+    "extra": "",
+    "deps": [
+      "TASK-015",
+      "TASK-021",
+      "TASK-022"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-023"
+  },
+  {
+    "id": "TASK-024",
+    "title": "Relógio mundial e processamento de eventos",
+    "refs": "6, 25.1",
+    "paths": "packages/domain/world-time/, apps/worker/src/world-time/",
+    "goal": "Avançar o mundo sem pular vencimentos ou duplicar acontecimentos.",
+    "work": [
+      "Relógio de jogo separado do relógio do computador",
+      "Agenda ordenada por instante e precedência explícita: vencimentos, entradas/saídas, elegibilidade, partida e efeitos",
+      "Jobs por save com retomada por lotes; evento único e outbox transacional quando necessário",
+      "Comando avançar até próximo compromisso; parar diante de decisão manual impeditiva; avisos por cruzamento de limiar"
+    ],
+    "checks": [
+      "Avançar 20 dias não perde alerta de contrato a seis meses",
+      "Reinício no meio do dia retoma sem crédito duplicado",
+      "Duas abas não avançam o mesmo save duas vezes; sem ciclo de eventos infinito"
+    ],
+    "excluded": "Autogerenciar o clube do usuário; manter mundo correndo em tempo real fora do save.",
+    "extra": "",
+    "deps": [
+      "TASK-013",
+      "TASK-021",
+      "TASK-022"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-024"
+  },
+  {
+    "id": "TASK-025",
+    "title": "Motor de ligas e classificação",
+    "refs": "19, 21",
+    "paths": "packages/domain/competitions/league/",
+    "goal": "Processar ligas a partir de regras declaradas.",
+    "work": [
+      "Participantes, turnos e partidas, pontuação e critérios de desempate configurados",
+      "Resultados válidos atualizam classificação por eventos",
+      "Classificação final e evento de encerramento, sem ainda virar temporada",
+      "Separar grupos paralelos, fase e edição; não hardcodar todos como Brasileirão"
+    ],
+    "checks": [
+      "Vitória/empate/derrota produzem tabela conciliada com jogos",
+      "Desempates em cascata seguem catálogo",
+      "Último resultado encerra liga uma vez; junho é tão válido quanto dezembro"
+    ],
+    "excluded": "Copas, catálogo de todos os países, sorteio de campeão sem partidas.",
+    "extra": "",
+    "deps": [
+      "TASK-007",
+      "TASK-024"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-025"
+  },
+  {
+    "id": "TASK-026",
+    "title": "Motor de copas e fases combinadas",
+    "refs": "19",
+    "paths": "packages/domain/competitions/cup/",
+    "goal": "Representar formatos reais sem impor chave única ao mundo.",
+    "work": [
+      "Eliminação simples/ida e volta, grupos, playoffs, byes e distribuição de classificados",
+      "Agregado, prorrogação e pênaltis parametrizados conforme edição",
+      "Copa nacional com todos os clubes cadastrados; supercopa usa participantes próprios",
+      "Eventos distintos de vitória, avanço e título para premiação e história"
+    ],
+    "checks": [
+      "Número ímpar de participantes não gera clube fantasma",
+      "Empate decisivo resolve vencedor conforme regra",
+      "Participante não joga duas vagas na mesma fase; fase seguinte só abre após predecessoras"
+    ],
+    "excluded": "Inventar regra do gol fora universal; simular partidas ou cadastrar torneios sem fonte.",
+    "extra": "",
+    "deps": [
+      "TASK-007",
+      "TASK-025"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-026"
+  },
+  {
+    "id": "TASK-027",
+    "title": "Calendário integrado nacional e internacional",
+    "refs": "6, 19",
+    "paths": "packages/domain/calendar/, apps/worker/src/scheduler/",
+    "goal": "Construir datas coerentes para clubes em várias competições.",
+    "work": [
+      "Calendário anual da UI e temporada cruzada do domínio",
+      "Restrições de datas, descanso, mandos, estádios compartilhados e janelas de competição",
+      "Reagendar com rastreabilidade; conflito insolúvel retorna diagnóstico",
+      "Calendários parciais publicados só quando consistentes; integrar prioridades do catálogo"
+    ],
+    "checks": [
+      "Clube e estádio não têm duas partidas incompatíveis no mesmo horário",
+      "Calendário anual/cruzado e copa continental coexistem",
+      "Fase adiada não inventa resultado para liberar agenda"
+    ],
+    "excluded": "Resolver todos os conflitos com maratona artificial; partidas de seleções ou de juniores.",
+    "extra": "",
+    "deps": [
+      "TASK-024",
+      "TASK-025",
+      "TASK-026"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-027"
+  },
+  {
+    "id": "TASK-028",
+    "title": "Calendário e navegação de competições",
+    "refs": "4, 6, 19",
+    "paths": "apps/web/src/features/calendar/, apps/web/src/features/competitions/",
+    "goal": "Consultar agenda, tabelas e torneios existentes.",
+    "work": [
+      "Calendário anual com jogos passados/futuros e ligação para relatório",
+      "País, divisão/grupo, edição e competição; classificação, fases e resultados",
+      "Acesso separado a continentais/intercontinentais e fases secundárias",
+      "Filtros, paginação, loading/erro e continuidade de navegação"
+    ],
+    "checks": [
+      "Torneio continental secundário não some do menu",
+      "Liga cruzada aparece nos dois anos civis corretos",
+      "Tabela vista no navegador corresponde aos resultados persistidos"
+    ],
+    "excluded": "Apresentar competição apenas pelo nome como se estivesse implementada.",
+    "extra": "",
+    "deps": [
+      "TASK-015",
+      "TASK-027"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-028"
+  },
+  {
+    "id": "TASK-029",
+    "title": "Núcleo probabilístico da partida",
+    "refs": "7, 8",
+    "paths": "packages/simulation/match/, packages/domain/match/",
+    "goal": "Gerar acontecimentos de futebol coerentes, ainda sem apresentação visual.",
+    "work": [
+      "Entrada imutável com escalações, atributos, táticas, mando e contexto",
+      "Gerador aleatório injetável; semente por tentativa nova e persistida para retomar a mesma tentativa",
+      "Sequência minuto a minuto de posse, chances, finalizações, gols e assistências elegíveis",
+      "Estatísticas derivadas dos eventos; placares podem coincidir naturalmente; qualidade altera probabilidades"
+    ],
+    "checks": [
+      "Com a mesma semente de teste reproduz eventos; sementes novas geram distribuição variada",
+      "Goleador está em campo; gols nunca excedem finalizações correspondentes",
+      "Time superior vence mais em amostra, sem ganhar obrigatoriamente toda partida"
+    ],
+    "excluded": "Cartões/lesões completos, modo interativo, placar independente das ações, ajustes secretos para favorecer usuário.",
+    "extra": "",
+    "deps": [
+      "TASK-018",
+      "TASK-025",
+      "TASK-026"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-029"
+  },
+  {
+    "id": "TASK-030",
+    "title": "Condição física, lesões e disciplina",
+    "refs": "7, 20",
+    "paths": "packages/simulation/physical/, packages/domain/discipline/",
+    "goal": "Integrar desgaste e punições sem misturar competições.",
+    "work": [
+      "Desgaste por minutos, recuperação por tempo de jogo e risco contextual de lesão",
+      "Faltas, amarelos e vermelhos dentro da sequência da partida; expulsão retira atleta",
+      "Três amarelos ou um vermelho: um jogo na mesma competição; aplicar D01 para contagem e zeramentos",
+      "Lesão com início, diagnóstico simulado e previsão; fisioterapia influencia recuperação por contrato"
+    ],
+    "checks": [
+      "Dois amarelos na X e um na Y não suspendem",
+      "Suspenso na liga atua na copa e segue suspenso na liga",
+      "Atleta expulso/lesionado retirado não marca depois; sobrecarga aumenta risco em amostra"
+    ],
+    "excluded": "Punições reais diferentes da regra do usuário; cartão sem evento; antecipar a UI de funcionários.",
+    "extra": "D01 precisa estar aprovada. Quantidade de substituições vem de regra esportiva aplicável, não do limite de 26 relacionados.",
+    "deps": [
+      "TASK-024",
+      "TASK-029"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-030"
+  },
+  {
+    "id": "TASK-031",
+    "title": "Substituições automáticas do treinador",
+    "refs": "5, 7, 11",
+    "paths": "packages/simulation/coach/",
+    "goal": "Fazer o treinador gerir somente a partida em andamento.",
+    "work": [
+      "Selecionar substituições conforme banco, lesão, desgaste, placar, função e estilo",
+      "Respeitar janelas/quantidades de substituição da competição",
+      "Reorganizar campo após expulsão sem inventar jogador adicional",
+      "Prorrogação e contingência de goleiro conforme regras; usuário acompanha até o fim"
+    ],
+    "checks": [
+      "Reserva não relacionado jamais entra",
+      "Lesão sem substituições disponíveis não gera atleta novo",
+      "Substituto tem minutos e estatísticas coerentes; não alterar tática manual salva para futuras partidas sem consentimento"
+    ],
+    "excluded": "Delegar contratações ou gestão diária ao treinador; botão de trocar atleta durante a partida.",
+    "extra": "",
+    "deps": [
+      "TASK-018",
+      "TASK-030"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-031"
+  },
+  {
+    "id": "TASK-032",
+    "title": "Confirmação de partida e efeitos esportivos/financeiros",
+    "refs": "7, 17, 19, 21",
+    "paths": "apps/api/src/matches/, apps/worker/src/matches/",
+    "goal": "Transformar uma partida simulada em resultado oficial uma única vez.",
+    "work": [
+      "Preparar contexto e congelar escalações; executar motor fora da transação longa",
+      "Confirmar resultado, tabela, estatísticas, disciplina e obrigações em transação curta com revisão",
+      "Prêmios de vitória/avanço e liga encerrada por evento único; liga paga no encerramento",
+      "Persistir tentativa antes de execução; retry e reconexão retomam a mesma; eventos para moral/notícias posteriores"
+    ],
+    "checks": [
+      "Duplo clique confirma um resultado e um conjunto de prêmios",
+      "Queda após resultado não perde nem repete salário/prêmio",
+      "Cancelar resposta HTTP não permite rerrolar a mesma partida oficial"
+    ],
+    "excluded": "Modalidade de ressimular resultado confirmado; bilheteria duplicada; longas transações durante animação.",
+    "extra": "",
+    "deps": [
+      "TASK-020",
+      "TASK-024",
+      "TASK-025",
+      "TASK-026",
+      "TASK-031"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-032"
+  },
+  {
+    "id": "TASK-033",
+    "title": "Próxima partida e acompanhamento de cerca de dez segundos",
+    "refs": "4, 7",
+    "paths": "apps/web/src/features/match/",
+    "goal": "Entregar o único modo de simulação pedido.",
+    "work": [
+      "Pré-jogo com adversário, contexto, escalação/elegibilidade e leitura do preço-base quando mandante; edição por competição/jogo será integrada nas TASK-057 e TASK-060",
+      "Um botão inicia; linha do tempo minuto a minuto até o fim, aproximadamente dez segundos",
+      "Separar cálculo do motor, transmissão de eventos e apresentação; informar eventual processamento real",
+      "Relatório pós-jogo com estatísticas e explicação sustentada nos eventos; recarga retoma mesmo resultado"
+    ],
+    "checks": [
+      "Não há modo rápido separado nem pausa para tática",
+      "Gol, substituição, expulsão e lesão aparecem na ordem do log",
+      "Reconectar não reinicia cronômetro como uma nova partida nem duplica efeitos"
+    ],
+    "excluded": "Fingir processamento concluído; esconder erro; sacrificar prorrogação/pênaltis para caber em dez segundos.",
+    "extra": "",
+    "deps": [
+      "TASK-019",
+      "TASK-028",
+      "TASK-032"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-033"
+  },
+  {
+    "id": "TASK-034",
+    "title": "Estatísticas, troféus e memória da carreira",
+    "refs": "21",
+    "paths": "packages/domain/history/, apps/web/src/features/statistics/",
+    "goal": "Consultar o que de fato aconteceu para todos os clubes.",
+    "work": [
+      "Agregações de partidas, vitórias/empates/derrotas e gols pró/contra",
+      "Jogadores: partidas, minutos, gols, assistências, cartões, lesões e temporadas",
+      "Galeria pré-save separada de títulos simulados, com deduplicação de período",
+      "Recordes, maiores vendas e história da carreira derivados de eventos; reconstrução de projeções"
+    ],
+    "checks": [
+      "Campeão controlado pela IA também ganha troféu",
+      "Totals individuais reconciliam com eventos de partidas",
+      "Histórico real ausente aparece como indisponível, não como zero nem conquista inventada"
+    ],
+    "excluded": "Pesquisar todo o histórico mundial nesta task; misturar assistências de clube ao indicador solicitado.",
+    "extra": "",
+    "deps": [
+      "TASK-016",
+      "TASK-032"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-034"
+  },
+  {
+    "id": "TASK-035",
+    "title": "Calibração estatística do motor",
+    "refs": "7, 8, 20",
+    "paths": "tests/simulation/, tools/bench/, config/balance/match/",
+    "goal": "Medir qualidade e variedade antes de ampliar os sistemas humanos.",
+    "work": [
+      "Bateria offline de ao menos 10 mil jogos, com sementes registradas e cenários de força/mando/tática/desgaste",
+      "Estabelecer faixas de aceitação antes de olhar resultados: gols, empates, zebras, cartões e lesões",
+      "Comparar amostras e intervalos de confiança; sensibilidade de cada fator e interações",
+      "Documentar desvios e corrigir apenas parâmetros ou defeitos do motor dentro da task"
+    ],
+    "checks": [
+      "Favorito tem vantagem estatística sem determinismo",
+      "Placares repetidos são permitidos, mas eventos não repetem roteiro fixo",
+      "Cartões/lesões não explodem; mudanças de semente e retomada atendem funções distintas"
+    ],
+    "excluded": "Ajustar testes para aprovar qualquer distribuição; alegar realismo universal por poucos exemplos.",
+    "extra": "",
+    "deps": [
+      "TASK-029",
+      "TASK-030",
+      "TASK-031",
+      "TASK-032"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-035"
+  },
+  {
+    "id": "TASK-036",
+    "title": "Modelo de contratos e compromissos de atleta",
+    "refs": "10",
+    "paths": "packages/domain/contracts/, migrations/contracts/",
+    "goal": "Definir estados e invariantes compartilhados por todo o mercado.",
+    "work": [
+      "Contrato vigente, proposta, aceite, assinatura, vigência e encerramento com datas explícitas",
+      "Duração futura 1–5 anos; salário, papel e promessas opcionais",
+      "Um único destino futuro firmado por pessoa; restrições de operações concorrentes",
+      "Calendário de responsabilidade salarial, janelas e serviços de validação compartilhados"
+    ],
+    "checks": [
+      "Dois compradores concorrentes não assinam o mesmo atleta",
+      "Contrato futuro não torna atleta imediatamente elegível",
+      "Fim do vínculo não prorroga à força para manter 16"
+    ],
+    "excluded": "Compras completas, interfaces e renovação automática do usuário.",
+    "extra": "",
+    "deps": [
+      "TASK-012",
+      "TASK-021",
+      "TASK-024"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-036"
+  },
+  {
+    "id": "TASK-037",
+    "title": "Negociação com clube vendedor",
+    "refs": "10.3–10.5, 10.8",
+    "paths": "packages/domain/transfers/club-negotiation/, apps/api/src/transfers/",
+    "goal": "Negociar taxa e datas considerando o conjunto da oferta.",
+    "work": [
+      "Listar/não listar; proposta por atleta vinculado com janela conforme regra definida",
+      "Entrada, parcelas, vencimentos e data de saída como valores explícitos",
+      "Avaliar necessidade, caixa, orçamento, posição, importância e custo de reposição",
+      "Contrapropostas com motivo; aceite do clube segue aguardando acordo com jogador"
+    ],
+    "checks": [
+      "Clube sem caixa pode preferir parcelamento plausível",
+      "Oferta nominal maior pode ser pior por recebimento tardio",
+      "Aceite entre clubes sozinho não move atleta nem credita toda receita"
+    ],
+    "excluded": "Concluir contrato pessoal automaticamente; comprador com caixa infinito.",
+    "extra": "",
+    "deps": [
+      "TASK-036"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-037"
+  },
+  {
+    "id": "TASK-038",
+    "title": "Condições pessoais, renovação, livres e pré-contratos",
+    "refs": "10.4, 10.9–10.12",
+    "paths": "packages/domain/contracts/negotiation/, apps/api/src/contracts/",
+    "goal": "Negociar com o atleta e respeitar idade, prazo e modalidade.",
+    "work": [
+      "Aceite contextual por salário, duração, papel, reputação, espaço, adaptação e contatos",
+      "Renovar 1–5 anos e contratar livres de qualquer idade fora da janela",
+      "Pré-contrato apenas idade completa >=24 e até seis meses restantes; chegada no término sem taxa",
+      "Alerta ao cruzar seis meses para todos do usuário, inclusive inelegíveis por idade; sem renovação automática"
+    ],
+    "checks": [
+      "23 anos e 364 dias não satisfaz >=24",
+      "Livre de 21 anos pode assinar e atuar fora da janela",
+      "Assinar pré-contrato bloqueia segundo destino e renovação incompatível; alerta não é perdido por salto de dias"
+    ],
+    "excluded": "Aceite pessoal obrigatório fora da venda imediata; pagamento antecipado de salário de vínculo futuro.",
+    "extra": "",
+    "deps": [
+      "TASK-016",
+      "TASK-036"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-038"
+  },
+  {
+    "id": "TASK-039",
+    "title": "Execução de movimentos e limites futuros",
+    "refs": "8.1, 10.5, 10.10",
+    "paths": "packages/domain/transfers/execution/, apps/worker/src/transfers/",
+    "goal": "Aplicar entradas e saídas na data correta sem corromper elencos.",
+    "work": [
+      "Processar operações futuras ordenadas; contar vagas por data incluindo compromissos",
+      "Efetivar vínculo, elegibilidade, folha e parcelas sem cobrança dupla",
+      "Se clube cair abaixo de 16, promover jovens aleatórios; se insuficientes, gerar só os necessários",
+      "Promover emergencialmente com vínculo/salário coerente; usar serviço mínimo reutilizado depois pela base"
+    ],
+    "checks": [
+      "50 atletas e chegada futura sem saída compatível é rejeitada",
+      "Saída e chegada no mesmo dia respeitam a ordem aprovada",
+      "Clube com 14 e base com um gera apenas um jovem extra; regra vale para IA e usuário"
+    ],
+    "excluded": "Completar todos até 50; usar ausência temporária por lesão/suspensão para gerar atletas.",
+    "extra": "D05 sobre contagem e precedência de movimentos precisa estar definida.",
+    "deps": [
+      "TASK-024",
+      "TASK-036",
+      "TASK-037",
+      "TASK-038"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-039"
+  },
+  {
+    "id": "TASK-040",
+    "title": "Empréstimos e retorno",
+    "refs": "10.6",
+    "paths": "packages/domain/transfers/loans/, apps/api/src/loans/",
+    "goal": "Emprestar com 100% do salário no destino.",
+    "work": [
+      "Proposta, duração, datas e eventual taxa; titularidade separada da inscrição no elenco",
+      "Destino paga 100% durante vigência; origem cessa pagamento no corte exato",
+      "Retorno com reserva de vaga futura e tratamento aprovado de teto",
+      "Integrar compromissos, lesões, disciplina e possível opção de compra futura"
+    ],
+    "checks": [
+      "Não existe divisão salarial 50/50 ou campo equivalente",
+      "No mês de ida/volta não há salário duplicado",
+      "Retorno contratado não cria 51 atletas silenciosamente"
+    ],
+    "excluded": "Opção de compra exercida sem decisão; remoção de histórico do atleta.",
+    "extra": "",
+    "deps": [
+      "TASK-039"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-040"
+  },
+  {
+    "id": "TASK-041",
+    "title": "Cláusulas, bônus e percentuais futuros",
+    "refs": "10.7, 17",
+    "paths": "packages/domain/contracts/clauses/",
+    "goal": "Executar cláusulas opcionais sem duplicidade.",
+    "work": [
+      "Percentual de venda futura com base de cálculo explícita aprovada em D06",
+      "Bônus por partidas e outras cláusulas previstas acionados por evento",
+      "Opção de compra de empréstimo exercida manualmente no clube do usuário",
+      "Criar obrigações com origem rastreável; impedir ciclos e cálculo duplicado"
+    ],
+    "checks": [
+      "Venda subsequente dispara percentual uma vez para credor correto",
+      "Retry de partida não paga bônus de novo",
+      "Opção vencida não vira compra obrigatória"
+    ],
+    "excluded": "Impostos, agentes, luvas obrigatórias ou regras contratuais novas não aprovadas.",
+    "extra": "D06 define semântica econômica de cláusulas; não perguntar ao usuário cada valor numérico.",
+    "deps": [
+      "TASK-032",
+      "TASK-040"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-041"
+  },
+  {
+    "id": "TASK-042",
+    "title": "Venda imediata por 80%",
+    "refs": "10.2, 8.1",
+    "paths": "packages/domain/transfers/immediate/, apps/api/src/transfers/",
+    "goal": "Entregar a conveniência aprovada mantendo consistência do mundo.",
+    "work": [
+      "Somente janela aberta e operação elegível; comprador escolhido pelo jogo",
+      "Crédito/debito instantâneos de 80% do valor de mercado e saída imediata",
+      "Aceite pessoal obrigatório exclusivamente nesta modalidade",
+      "Selecionar comprador com vaga e capacidade; aplicar D07 caso nenhum seja elegível; preservar destino já firmado"
+    ],
+    "checks": [
+      "Janela fechada rejeita sem efeitos",
+      "Atleta não recusa a proposta pessoal nessa modalidade",
+      "Uma execução muda vínculo e caixa uma vez; limites e pré-contrato existente continuam válidos"
+    ],
+    "excluded": "Criar comprador fictício infinito ou leilão; abrir exceção à janela sem aprovação.",
+    "extra": "D07 deve conciliar garantia de conveniência com mundo financeiramente limitado.",
+    "deps": [
+      "TASK-039",
+      "TASK-041"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-042"
+  },
+  {
+    "id": "TASK-043",
+    "title": "Busca e listas de transferências na interface",
+    "refs": "10.1",
+    "paths": "apps/web/src/features/market/",
+    "goal": "Permitir encontrar e analisar atletas antes de negociar.",
+    "work": [
+      "Filtros combinados posição/overall/idade/status: transferência, empréstimo, não listado e livre",
+      "Busca com paginação; ficha e histórico de temporadas anteriores",
+      "Ações de colocar/retirar atleta próprio das listas, observando contrato futuro",
+      "Exibir salário, valor estimado, situação contratual e indisponibilidade justificada"
+    ],
+    "checks": [
+      "Não listado continua consultável e negociável quando elegível",
+      "Livre não exibe taxa de transferência exigida",
+      "Lista usa fonte do save; filtros não baixam todos os 78 mil perfis"
+    ],
+    "excluded": "Implementar negociação inteira na tabela; criar filtro enganoso de jogador importante.",
+    "extra": "",
+    "deps": [
+      "TASK-017",
+      "TASK-037",
+      "TASK-038",
+      "TASK-040",
+      "TASK-042"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-043"
+  },
+  {
+    "id": "TASK-044",
+    "title": "Interface de negociação e acompanhamento",
+    "refs": "10, 17.6",
+    "paths": "apps/web/src/features/negotiations/",
+    "goal": "Concluir compras/vendas/empréstimos com termos compreensíveis.",
+    "work": [
+      "Etapas distintas clube/atleta; modalidade livre/renovação/pré-contrato/empréstimo/imediata",
+      "Termos editáveis, contraproposta, motivos, vigência e chegada/saída",
+      "Impacto em caixa, folha, parcelas e vagas futuras antes de confirmar",
+      "Inbox de propostas recebidas, contratos firmados e operações agendadas; alertas de vencimento"
+    ],
+    "checks": [
+      "Parcelamento soma exatamente o total e mostra datas",
+      "Oferta recusada não cria dívida nem vínculo",
+      "Usuário escolhe promessas; confirmação duplicada é idempotente"
+    ],
+    "excluded": "Assinar automaticamente porque usuário abriu proposta; veto por reserva de caixa futura.",
+    "extra": "",
+    "deps": [
+      "TASK-023",
+      "TASK-041",
+      "TASK-042",
+      "TASK-043"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-044"
+  },
+  {
+    "id": "TASK-045",
+    "title": "Decisões de mercado dos demais clubes",
+    "refs": "6.2, 10.8",
+    "paths": "packages/ai/market/, apps/worker/src/ai/",
+    "goal": "Dar necessidades e orçamento aos clubes do mundo.",
+    "work": [
+      "Detectar carências e riscos de vencimento; procurar reforços, renovar e vender por critérios explícitos",
+      "Usar os mesmos comandos de mercado/contratos e limites do usuário",
+      "Aceite e contraproposta consideram caixa imediato e obrigações futuras sem dinheiro criado",
+      "Agendar decisões em cadência controlada e distribuir busca para desempenho"
+    ],
+    "checks": [
+      "IA pode contratar por pré-contrato e perder atleta por não renovar",
+      "IA não cria 51 inscritos nem duas destinações",
+      "Clube sem necessidade rejeita contratação mesmo com overall alto; registrar razão"
+    ],
+    "excluded": "Autogerenciar o clube atual do usuário; equilibrar com créditos secretos.",
+    "extra": "",
+    "deps": [
+      "TASK-039",
+      "TASK-040",
+      "TASK-041",
+      "TASK-042"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-045"
+  },
+  {
+    "id": "TASK-046",
+    "title": "Funcionários: contratação, contratos e efeitos",
+    "refs": "5, 11",
+    "paths": "packages/domain/staff/, apps/api/src/staff/",
+    "goal": "Contratar os quatro cargos aprovados com efeitos mensuráveis.",
+    "work": [
+      "Treinador, treinador de goleiros, fisioterapeuta e diretor de futebol, 1–5 estrelas",
+      "Salário, vigência e limite por cargo conforme D08; candidatos e negociação",
+      "Contatos do diretor por rede/afinidade, não bônus universal para qualquer atleta",
+      "Efeitos em tática, goleiros e recuperação por serviços; substituições continuam do treinador"
+    ],
+    "checks": [
+      "Melhor profissional custa mais em distribuição e melhora efeito sem garanti-lo",
+      "Duas contratações concorrentes respeitam limite do cargo",
+      "Trocar treinador altera compatibilidade sem apagar tática manual"
+    ],
+    "excluded": "Olheiro contratável separado; staff com efeito só cosmético.",
+    "extra": "D08 precisa resolver quantidades e termos funcionais; valores são calibráveis.",
+    "deps": [
+      "TASK-022",
+      "TASK-031",
+      "TASK-038"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-046"
+  },
+  {
+    "id": "TASK-047",
+    "title": "Tela de funcionários",
+    "refs": "4, 11",
+    "paths": "apps/web/src/features/staff/",
+    "goal": "Comparar, contratar e acompanhar comissão.",
+    "work": [
+      "Lista atual e mercado de profissionais; estrelas, salário, estilo e efeito esperado",
+      "Treinador com sugestão de formação que usuário pode aceitar ou ignorar",
+      "Negociação e substituição conforme contrato; impacto financeiro antes do aceite",
+      "Erros de limite/vigência legíveis e dados persistidos"
+    ],
+    "checks": [
+      "Contratação aparece na folha e no serviço de efeito correto",
+      "Sugestão não muda escalação sem aceite",
+      "Não aparece opção de contratar olheiro separado"
+    ],
+    "excluded": "Delegação geral, clube gerido pelo treinador.",
+    "extra": "",
+    "deps": [
+      "TASK-015",
+      "TASK-046"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-047"
+  },
+  {
+    "id": "TASK-048",
+    "title": "Peneiras e relatório mensal de base",
+    "refs": "15.1, 23",
+    "paths": "packages/domain/youth/scouting/, apps/worker/src/youth/",
+    "goal": "Gerar candidatos variados no começo de cada mês.",
+    "work": [
+      "Relatório único por clube/mês com idade, atributos, overall e intervalo de potencial",
+      "Candidatos não integram automaticamente o elenco júnior",
+      "Qualidade/estrutura influencia distribuição sem garantir craques",
+      "IDs duráveis e semente por evento; política de expiração do relatório em D09"
+    ],
+    "checks": [
+      "Recarregar o relatório não sorteia novos talentos",
+      "Aceitar candidato não cobra taxa de transferência",
+      "Clube pequeno pode revelar talento raro; estrutura cara não garante"
+    ],
+    "excluded": "Olheiro separado, torneio sub-20 ou incorporação automática do usuário.",
+    "extra": "",
+    "deps": [
+      "TASK-024",
+      "TASK-046"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-048"
+  },
+  {
+    "id": "TASK-049",
+    "title": "Juniores, promoção e saída aos 20",
+    "refs": "8.1, 15",
+    "paths": "packages/domain/youth/roster/, apps/api/src/youth/",
+    "goal": "Manter base de 0–30 e transição para profissional.",
+    "work": [
+      "Entrada gratuita de candidato respeitando 30; promoção voluntária negocia contrato/salário",
+      "Ao completar 20 sem promoção sai dos juniores, preservando identidade/história",
+      "Reutilizar reposição emergencial de TASK-039; integrar candidatos e base ao mesmo ciclo",
+      "Não apagar dispensados: continuar no mercado conforme elegibilidade"
+    ],
+    "checks": [
+      "Base vazia é válida; 31º candidato rejeitado",
+      "Promoção com profissional cheio respeita vagas futuras",
+      "Aniversário de 20 anos ocorre pela data e não só pela virada do ano"
+    ],
+    "excluded": "Competições de base, taxa de contratação de candidato ou promoção de todos automaticamente.",
+    "extra": "",
+    "deps": [
+      "TASK-039",
+      "TASK-048"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-049"
+  },
+  {
+    "id": "TASK-050",
+    "title": "Subtelas de base e ficha do jovem",
+    "refs": "4, 15",
+    "paths": "apps/web/src/features/youth/",
+    "goal": "Separar candidatos observados dos juniores já contratados.",
+    "work": [
+      "Subtela comissão com relatórios mensais e aceite de candidatos",
+      "Subtela juniores com lista, evolução e opção de promoção",
+      "Negociação profissional com impacto na folha e limite",
+      "Exibir saídas, datas e trajetória de jovem dispensado quando consultável"
+    ],
+    "checks": [
+      "Candidato rejeitado não conta entre os 30",
+      "Promovido aparece no profissional e sai da lista júnior",
+      "Nenhum botão leva a calendário de juniores inexistente"
+    ],
+    "excluded": "Criar tarefas de treino ou torneios da base.",
+    "extra": "",
+    "deps": [
+      "TASK-015",
+      "TASK-049"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-050"
+  },
+  {
+    "id": "TASK-051",
+    "title": "Evolução, regressão e potencial dinâmico",
+    "refs": "8.4, 9, 23",
+    "paths": "packages/domain/development/, apps/worker/src/development/",
+    "goal": "Fazer atributos e estimativas mudarem de forma plausível.",
+    "work": [
+      "Ciclos de evolução por idade, uso, comissão, condição, lesões, estabilidade e perfil",
+      "Atributos evoluem diferentemente; adaptação gradual por posição dentro de características",
+      "Intervalo de potencial revisável e confiança; trajetórias diversas por save",
+      "Snapshots mensais e na contratação; reavaliar valor de mercado por critérios econômicos"
+    ],
+    "checks": [
+      "Alto potencial pode estagnar e estimativa modesta pode surpreender",
+      "Veterano pode perder velocidade sem perder todo passe",
+      "Base evolui sem minutos de competição inexistente; mesma pessoa não muda atributos em outro save"
+    ],
+    "excluded": "Escolher treinos manualmente; usar potencial como teto fixo ou crescimento garantido.",
+    "extra": "",
+    "deps": [
+      "TASK-030",
+      "TASK-046",
+      "TASK-049"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-051"
+  },
+  {
+    "id": "TASK-052",
+    "title": "Relatórios de treinamento e investimento em atletas",
+    "refs": "9",
+    "paths": "apps/web/src/features/development/",
+    "goal": "Ajudar a avaliar contratação e evolução sem comandar treino.",
+    "work": [
+      "Profissional/base com atributos atuais e delta mensal",
+      "Histórico de 3/6/12 meses, qualidade na chegada, evolução e valor",
+      "Potencial em intervalo e confiança, sem precisão artificial",
+      "Separar falta de histórico de evolução zero; filtros por idade/função"
+    ],
+    "checks": [
+      "Zero crescimento em um mês não é rotulado automaticamente como fracasso",
+      "Comparação usa snapshots persistidos",
+      "Não existe formulário de exercícios, intensidade ou rotina de treino"
+    ],
+    "excluded": "Novo simulador de treinamento ou campeonato de juniores.",
+    "extra": "",
+    "deps": [
+      "TASK-017",
+      "TASK-050",
+      "TASK-051"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-052"
+  },
+  {
+    "id": "TASK-053",
+    "title": "Moral, torcida, direção e expectativas",
+    "refs": "12",
+    "paths": "packages/domain/morale/, config/balance/morale/",
+    "goal": "Calcular reações por contexto e destinatário.",
+    "work": [
+      "Estados separados de moral, satisfação, forma, ambiente, apoio e confiança",
+      "Expectativas pré-jogo, objetivos cumpridos, rivalidade, escalação alternativa e importância",
+      "Impacto limitado, decaimento/recuperação e deduplicação por evento causal",
+      "Crise salarial produz eventos proporcionais à persistência; integrar como fator limitado ao desempenho"
+    ],
+    "checks": [
+      "Campeão perde 3–0 poupando antes da Libertadores sem punição automática grande",
+      "Lanterna valoriza vitória conforme luta contra queda",
+      "Mesmo resultado não provoca loop de notícia/moral/notícia"
+    ],
+    "excluded": "Demissão automática por toda derrota; reputação como vitória garantida.",
+    "extra": "",
+    "deps": [
+      "TASK-032",
+      "TASK-045",
+      "TASK-051"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-053"
+  },
+  {
+    "id": "TASK-054",
+    "title": "Relações, hierarquia e promessas",
+    "refs": "12.3, 10.7",
+    "paths": "packages/domain/relationships/, apps/api/src/relationships/",
+    "goal": "Representar vínculos humanos sem reações universais.",
+    "work": [
+      "Capitão, líderes, recém-chegados, mentoria e relações registradas",
+      "Venda de líder, disputa por espaço e contratação do rival geram avaliações individuais",
+      "Promessas apenas voluntárias com condição, prazo e evidência de cumprimento",
+      "Conflitos podem surgir por eventos e gerar consequências limitadas; sem biografia ofensiva inventada como real"
+    ],
+    "checks": [
+      "Contratar rival pode agradar uns e desagradar outros",
+      "Promessa não aceita não gera cobrança",
+      "Vender capitão registra evento uma vez e não derruba todos igualmente"
+    ],
+    "excluded": "Brigas reais atribuídas a atletas fora do save; simulador social separado.",
+    "extra": "",
+    "deps": [
+      "TASK-038",
+      "TASK-053"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-054"
+  },
+  {
+    "id": "TASK-055",
+    "title": "Notícias e repercussão baseadas em eventos",
+    "refs": "13, 12.4",
+    "paths": "packages/domain/news/, apps/worker/src/news/",
+    "goal": "Gerar matérias coerentes com o mundo persistido.",
+    "work": [
+      "Templates variados para rodada, jogador, treinador, mercado, crise, revelação e recorde",
+      "Toda afirmação factual aponta para evento/estado; rumor identificado e sem efeito factual inventado",
+      "Relevância, alcance, cobertura e reações da torcida com efeito causal limitado",
+      "Textos em português e referência ao universo fictício da carreira; não exigir API de IA paga"
+    ],
+    "checks": [
+      "Notícia não anuncia lesão ou dívida inexistente",
+      "Reprocessamento não publica mesma matéria infinitamente",
+      "Repercussão não duplica integralmente a punição do acontecimento original"
+    ],
+    "excluded": "Chat social com pessoas reais, publicação externa ou uso obrigatório de LLM.",
+    "extra": "",
+    "deps": [
+      "TASK-034",
+      "TASK-053",
+      "TASK-054"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-055"
+  },
+  {
+    "id": "TASK-056",
+    "title": "Painel de notícias e ambiente do clube",
+    "refs": "4, 12, 13",
+    "paths": "apps/web/src/features/news/, apps/web/src/features/club-context/",
+    "goal": "Mostrar contexto e causas sem transformar gestão em planilha opaca.",
+    "work": [
+      "Feed com matérias, rodada, rumores e reações da torcida",
+      "Indicadores distintos de elenco, torcida e direção com motivos recentes",
+      "Consulta de hierarquia, capitão e promessas aceitas; ações manuais previstas",
+      "Links para jogador, partida, contrato e financeiro causadores"
+    ],
+    "checks": [
+      "Texto e indicador referenciam o mesmo acontecimento",
+      "Rumor aparece como rumor",
+      "Usuário entende por que pressão mudou e qual obrigação está pendente"
+    ],
+    "excluded": "Botões de resolver crise automaticamente; conteúdo real sobre vida privada.",
+    "extra": "",
+    "deps": [
+      "TASK-015",
+      "TASK-055"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-056"
+  },
+  {
+    "id": "TASK-057",
+    "title": "Público e bilheteria por partida",
+    "refs": "14.1–14.3, 17",
+    "paths": "packages/domain/stadium/attendance/, apps/api/src/tickets/",
+    "goal": "Gerar pagantes e arrecadação conforme preço e contexto.",
+    "work": [
+      "Preço padrão por competição e override específico de jogo em casa",
+      "Demanda contextual com capacidade/conforto, torcida, fase, adversário e importância",
+      "Sorteio limitado à capacidade disponível; ingresso multiplicado pelos pagantes",
+      "Receita única no evento da partida; separar custos; explicar estimativa sem prometer público exato"
+    ],
+    "checks": [
+      "Elevar muito o preço em estádio desconfortável reduz demanda esperada",
+      "Final ou visita de clube grande aumenta interesse em amostra comparável",
+      "Público nunca excede capacidade; visitante não recebe bilheteria como mandante"
+    ],
+    "excluded": "Bilheteria fixa em todo jogo; receita garantida antes de disputar.",
+    "extra": "",
+    "deps": [
+      "TASK-020",
+      "TASK-027",
+      "TASK-032",
+      "TASK-053"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-057"
+  },
+  {
+    "id": "TASK-058",
+    "title": "Obras, capacidade e estádio temporário",
+    "refs": "14.4, 15.1",
+    "paths": "packages/domain/infrastructure/, apps/api/src/infrastructure/",
+    "goal": "Executar obras com custo, prazo e consequências reais.",
+    "work": [
+      "Projetos de ampliação/conforto do estádio e melhorias da estrutura de base",
+      "Fechamento total, interdição parcial e aluguel temporário com capacidade/custo e calendário",
+      "Cronograma, custo e conclusão por evento; impedir sobreposição incompatível",
+      "Tratar estádio compartilhado e posse conforme D10; manter configuração original antes de concluir"
+    ],
+    "checks": [
+      "Fechamento total sem alternativa gera zero bilheteria no estádio fechado",
+      "Obra não libera capacidade futura no dia da contratação",
+      "Conclusão não cobra tudo de novo; custo de aluguel aparece separado"
+    ],
+    "excluded": "Aumentar estádio instantaneamente; financiamento genérico ou invasão de estádio alheio.",
+    "extra": "D10 precisa definir uso compartilhado e alternativas sem transformar nomes iguais em estádio único automaticamente.",
+    "deps": [
+      "TASK-024",
+      "TASK-049",
+      "TASK-057"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-058"
+  },
+  {
+    "id": "TASK-059",
+    "title": "Financiamento de infraestrutura",
+    "refs": "16, 17",
+    "paths": "packages/domain/finance/loans/, apps/api/src/financing/",
+    "goal": "Financiar projetos com condições claras e capacidade limitada.",
+    "work": [
+      "Oferta vinculada à obra, principal, taxa, prazo, custo total e vencimentos",
+      "Parâmetros da base como ponto inicial; prazo maior com juros mais onerosos",
+      "Agenda de amortização/juros conciliada, dívida e caixa registrados separadamente",
+      "Limite por projeto/capacidade de pagamento; inadimplência conforme D02/D11"
+    ],
+    "checks": [
+      "Soma das amortizações quita principal com ajuste de centavos final",
+      "Receber crédito aumenta caixa e dívida, não receita operacional",
+      "Clube não recebe empréstimo ilimitado nem reserva obrigatória do caixa existente"
+    ],
+    "excluded": "Crédito pessoal livre para contratar atleta; punições inéditas por inadimplência.",
+    "extra": "",
+    "deps": [
+      "TASK-021",
+      "TASK-058"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-059"
+  },
+  {
+    "id": "TASK-060",
+    "title": "Estádio, obras e financiamento na interface",
+    "refs": "4, 14, 16",
+    "paths": "apps/web/src/features/stadium/, apps/web/src/features/infrastructure/",
+    "goal": "Permitir comparar decisões de infraestrutura antes de contratar.",
+    "work": [
+      "Capacidade/conforto atuais, ingressos por competição e estimativas de público",
+      "Opções de projeto, fechamento, aluguel, prazo e efeito previsto de receita",
+      "Simular condições financeiras sem assinar; confirmação com custo total",
+      "Progresso de obras e obrigações efetivas; entrada também pela área de base"
+    ],
+    "checks": [
+      "Simulação de proposta não credita dinheiro",
+      "Prazo/capacidade da interface correspondem ao servidor",
+      "Em jogo em casa, preço específico prevalece claramente sobre padrão"
+    ],
+    "excluded": "Checkout externo, financiamento sem contrato ou obras decorativas.",
+    "extra": "",
+    "deps": [
+      "TASK-023",
+      "TASK-033",
+      "TASK-058",
+      "TASK-059"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-060"
+  },
+  {
+    "id": "TASK-061",
+    "title": "Negociação e ciclo de patrocinadores",
+    "refs": "18, 17",
+    "paths": "packages/domain/sponsorship/, apps/api/src/sponsorship/",
+    "goal": "Gerar ofertas comerciais coerentes e contratos executáveis.",
+    "work": [
+      "Catálogos de pelo menos 50 empresas por categoria; um master e um comum ativos",
+      "Três ofertas por categoria em oportunidade de negociação, variação por reputação/fase/títulos/elenco/moral",
+      "Negociar valor, anos, mensal/anual e bônus; contraproposta e recusa",
+      "Renovação, vencimento e eventual substituição/rescisão conforme D11; receitas por contrato"
+    ],
+    "checks": [
+      "Quarta assinatura concorrente não cria dois masters ativos",
+      "Oferta não assinada não vira receita certa",
+      "Bônus depende do evento e não é pago duas vezes"
+    ],
+    "excluded": "Parcerias reais alegadas, receitas sem contrato ou patrocínio ilimitado.",
+    "extra": "D11 define rescisão e cláusulas funcionais; cifras continuam delegadas.",
+    "deps": [
+      "TASK-022",
+      "TASK-053"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-061"
+  },
+  {
+    "id": "TASK-062",
+    "title": "Tela de patrocínios",
+    "refs": "4, 18",
+    "paths": "apps/web/src/features/sponsorship/",
+    "goal": "Comparar propostas, negociar e acompanhar vigência.",
+    "work": [
+      "Contratos atuais master/comum com termos, pagamentos e vencimentos",
+      "Três alternativas por categoria quando ofertadas e comparação de fixo/bônus/prazo",
+      "Fluxo de proposta, contraproposta, recusa e assinatura",
+      "Impacto financeiro antes de aceitar e estado sem patrocinador"
+    ],
+    "checks": [
+      "Maior número nominal não esconde prazo ou bônus condicionais",
+      "Assinatura aparece na agenda financeira",
+      "Categoria com contrato ativo respeita regra de substituição aprovada"
+    ],
+    "excluded": "Assinar automaticamente proposta mais alta; mostrar empresa fictícia como real.",
+    "extra": "",
+    "deps": [
+      "TASK-023",
+      "TASK-061"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-062"
+  },
+  {
+    "id": "TASK-063",
+    "title": "Avaliação do gestor, demissão e ofertas",
+    "refs": "22, 12, 17",
+    "paths": "packages/domain/career/, apps/worker/src/career/",
+    "goal": "Continuar a carreira no mesmo mundo após demissão contextual.",
+    "work": [
+      "Risco por resultados, crise financeira e rejeição/pressão com expectativas e persistência",
+      "Demissão automática ao cair para divisão não jogável, nunca só por estar na última",
+      "Gerar propostas de faixa semelhante ou pouco inferior, preferência mesmo país e possibilidade externa",
+      "Aceite muda clube controlado, preservando mundo, contratos, história e IA do antigo clube"
+    ],
+    "checks": [
+      "Demissão do Barcelona não produz oferta arbitrária de clube muito inferior",
+      "Troca de clube não reseta contratos para metade um/metade dois",
+      "Não há game over sem continuidade; tratar falta de candidatos conforme D12"
+    ],
+    "excluded": "Pedir demissão ou procurar emprego voluntariamente; três propostas fixas sem aprovação.",
+    "extra": "D12 fixa quantidade/faixa de propostas e D03/borda define destino fora das divisões jogáveis.",
+    "deps": [
+      "TASK-024",
+      "TASK-053",
+      "TASK-054"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-063"
+  },
+  {
+    "id": "TASK-064",
+    "title": "Interface de carreira e propostas de emprego",
+    "refs": "4, 22",
+    "paths": "apps/web/src/features/career/",
+    "goal": "Explicar demissão e permitir retomar a gestão.",
+    "work": [
+      "Histórico do gestor e avaliação/objetivos disponíveis",
+      "Demissão com motivos sustentados por eventos",
+      "Comparação dos clubes ofertantes e confirmação de escolha",
+      "Transição atualiza cabeçalho, próximos jogos, permissões e dados do clube"
+    ],
+    "checks": [
+      "Antigo clube permanece no mundo com seu histórico",
+      "Usuário não continua editando clube anterior após aceitar oferta",
+      "Nova equipe mantém seus contratos e restrições vigentes"
+    ],
+    "excluded": "Ofertas de emprego reais; reiniciar save para esconder problemas.",
+    "extra": "",
+    "deps": [
+      "TASK-014",
+      "TASK-056",
+      "TASK-063"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-064"
+  },
+  {
+    "id": "TASK-065",
+    "title": "Gestão completa dos clubes controlados pelo jogo",
+    "refs": "6.2, 11, 14–18",
+    "paths": "packages/ai/management/, apps/worker/src/ai/",
+    "goal": "Completar a vida dos demais clubes além do mercado.",
+    "work": [
+      "Políticas de escalação/tática, comissão, ingressos, patrocínio, obras, financiamento e base",
+      "Usar comandos dos mesmos domínios, com recursos e limites reais",
+      "Cadências diárias/mensais/sazonais e orçamento computacional por clube",
+      "Clube do usuário excluído dessas decisões, exceto substituições e reposição emergencial"
+    ],
+    "checks": [
+      "Clube IA sem patrocinador busca oferta e mantém folha coerente",
+      "IA pode ter crise, mas não ignora vencimentos nem cria caixa",
+      "Retomar decisão em job não assina duas obras ou dois contratos"
+    ],
+    "excluded": "Motor simplificado que só calcula resultados para o resto do mundo; gestores do usuário automáticos.",
+    "extra": "",
+    "deps": [
+      "TASK-045",
+      "TASK-046",
+      "TASK-049",
+      "TASK-058",
+      "TASK-059",
+      "TASK-061"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-065"
+  },
+  {
+    "id": "TASK-066",
+    "title": "Encerramento de temporadas e continuidade competitiva",
+    "refs": "6, 19, 20, 22",
+    "paths": "packages/domain/seasons/, apps/worker/src/seasons/",
+    "goal": "Virar competições sem reiniciar o mundo.",
+    "work": [
+      "Premiar liga no encerramento, arquivar classificação e registrar títulos",
+      "Acesso/rebaixamento, vagas continentais, supercopas e desempates conforme catálogo",
+      "Participantes da próxima edição pelo save; nunca reimportar classificados reais todo ano",
+      "Atualizar calendários, TV futura e disciplina conforme política; fronteira não jogável de D03"
+    ],
+    "checks": [
+      "Liga encerrada em maio paga em maio e não novamente em dezembro",
+      "Participantes continuam únicos; duas ligas podem encerrar em meses diferentes",
+      "Rebaixamento fora do mundo dispara demissão do usuário e reposição de clubes conforme regra"
+    ],
+    "excluded": "Reset anual de salários, elencos ou campeões; geração de liga fictícia não aprovada.",
+    "extra": "",
+    "deps": [
+      "TASK-025",
+      "TASK-026",
+      "TASK-027",
+      "TASK-034",
+      "TASK-063",
+      "TASK-065"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-066"
+  },
+  {
+    "id": "TASK-067",
+    "title": "Aposentadorias e renovação de gerações",
+    "refs": "23, 9, 15",
+    "paths": "packages/domain/generation/, apps/worker/src/generation/",
+    "goal": "Manter jogadores e treinadores suficientes ao longo das décadas.",
+    "work": [
+      "Aposentadoria contextual por idade/perfil, encerrando vínculos e obrigações corretamente",
+      "Gerar novos jogadores/treinadores com identidade, nacionalidade e distribuições por função/qualidade",
+      "Integrar peneiras, livres, reposição mínima e IA sem injeção descontrolada de craques",
+      "Monitorar equilíbrio populacional e raridade de talentos históricos; arquivos históricos preservados"
+    ],
+    "checks": [
+      "Mundo não termina após aposentadoria dos atletas reais",
+      "Goleiros e treinadores não desaparecem após décadas",
+      "Emergência gera somente o necessário; lendas permanecem raras e possíveis"
+    ],
+    "excluded": "Reutilizar identidade do aposentado como clone; apagar histórias antigas para economizar espaço.",
+    "extra": "",
+    "deps": [
+      "TASK-049",
+      "TASK-051",
+      "TASK-065",
+      "TASK-066"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-067"
+  },
+  {
+    "id": "TASK-068",
+    "title": "Consolidação de dados reais e históricos",
+    "refs": "6.3, 19, 21, 28",
+    "paths": "tools/data/consolidate/, data/release/",
+    "goal": "Preparar a versão definitiva dos dados usando as entregas DAT/CON.",
+    "work": [
+      "Conferir matriz dos 96 países, todas divisões/grupos e modalidades exigidas",
+      "Aplicar reconciliação de identidades e histórico com fontes; manter versão original auditável",
+      "Consolidar títulos reais pré-save, estatísticas disponíveis e fronteiras temporais",
+      "Validar referências entre países/continentes, classificações e catálogo de clubes fronteiriços aprovado"
+    ],
+    "checks": [
+      "Nenhum país desaparece; zero conflito bloqueante de identidade ou inscrição",
+      "Nenhuma competição exigida consta apenas como nome sem regras",
+      "Lacunas históricas sem fonte ficam explícitas e não viram números inventados"
+    ],
+    "excluded": "Pesquisar 96 países dentro desta task; reduzir países para fazer teste passar.",
+    "extra": "Requer todas as DAT e CON concluídas ou lacunas funcionais formalmente decididas por Lucas. Ausência de dado histórico não bloqueante deve ser documentada; títulos prometidos continuam na matriz de cobertura.",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007",
+      "DAT-001?DAT-096",
+      "CON-001?CON-007"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-068"
+  },
+  {
+    "id": "TASK-069",
+    "title": "Mundo completo dos 96 países",
+    "refs": "3, 6, 19, 28",
+    "paths": "apps/worker/src/world-init/, tests/world-integration/",
+    "goal": "Integrar a base definitiva sem deixar a cobertura só no catálogo.",
+    "work": [
+      "Criar saves completos anual e cruzado usando versão consolidada",
+      "Exercitar importação, cronograma inicial, clubes, contratos, receitas e competições regionais",
+      "Verificar cada divisão/grupo, torneio principal/secundário e liga/copa/supercopa aplicável",
+      "Resolver apenas incompatibilidades de integração e ligar seleção pública da base validada"
+    ],
+    "checks": [
+      "96 países continuam presentes e funcionalmente ativos",
+      "Criar save não deixa referências sem clube/fase/temporada",
+      "Carreira no Brasil e na Europa inicia na data correta e resto do mundo tem estado coerente"
+    ],
+    "excluded": "Afirmar cobertura completa testando só Brasil/Inglaterra; substituir torneios secundários por texto.",
+    "extra": "Requer TASK-068 e todos os sistemas anteriores. Validar contagens pós-reconciliação pelo manifesto, sem exigir contagem original de pessoas únicas.",
+    "deps": [
+      "TASK-013",
+      "TASK-033",
+      "TASK-040",
+      "TASK-041",
+      "TASK-046",
+      "TASK-050",
+      "TASK-052",
+      "TASK-056",
+      "TASK-060",
+      "TASK-062",
+      "TASK-064",
+      "TASK-065",
+      "TASK-066",
+      "TASK-067",
+      "TASK-068"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-069"
+  },
+  {
+    "id": "TASK-070",
+    "title": "Equilíbrio econômico em várias temporadas",
+    "refs": "17.7–17.9, 23",
+    "paths": "tools/bench/economy/, config/balance/, reports/balance/",
+    "goal": "Demonstrar que boa gestão pode poupar e investir no mundo integrado.",
+    "work": [
+      "Matriz de portes, divisões e confederações; ao menos 30 clubes representativos, 10 sementes, 10 temporadas em execução sem UI",
+      "Gestor prudente e gastador com decisões reproduzíveis; usar todos os fluxos econômicos, não só projeção estática",
+      "Medir caixa por vencimento, atrasos, reservas, investimentos, preços, salários e distribuição de crises",
+      "Fixar metas e tolerâncias antes da rodada final; recalibrar números com evidência e versionar"
+    ],
+    "checks": [
+      "Gestão prudente permite trajetória sustentável sem exigir títulos/vendas salvadoras sistemáticos",
+      "Gastador enfrenta risco real; não existe resgate secreto",
+      "Inflação, enriquecimento automático e falência generalizada são detectados por relatório"
+    ],
+    "excluded": "Garantir lucro em todos os meses; considerar projeção anterior de 60 meses prova definitiva.",
+    "extra": "Teste longo pode ser retomado por checkpoint; não reduzir silenciosamente amostra se custar tempo.",
+    "deps": [
+      "TASK-069"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-070"
+  },
+  {
+    "id": "TASK-071",
+    "title": "Desempenho e volume real",
+    "refs": "3, 6, 7, 25",
+    "paths": "tools/bench/performance/, apps/worker/, índices/",
+    "goal": "Medir custo do mundo completo e preservar a experiência.",
+    "work": [
+      "Registrar hardware de referência, RAM, banco e tamanho de cinco saves",
+      "Medir inicialização, consultas, um dia normal, rodada mundial, fechamento mensal e virada de temporada",
+      "P95 de consulta e fluidez da apresentação; meta inicial consulta <=500 ms local e partida visível ~10 s, sujeitas ao hardware documentado",
+      "Otimizar consultas/lotes/índices e execução CPU fora do loop HTTP; preservar eventos e fidelidade em todos os países"
+    ],
+    "checks": [
+      "UI não baixa JSON completo; páginas paginadas",
+      "CPU de simulação não congela login e consultas",
+      "Comparação antes/depois preserva resultado com seed fixa e não desativa países"
+    ],
+    "excluded": "Atalho de congelar ligas distantes; prometer metas sem medição; trocar arquitetura inteira.",
+    "extra": "",
+    "deps": [
+      "TASK-069"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-071"
+  },
+  {
+    "id": "TASK-072",
+    "title": "Falhas, concorrência e segurança de ponta a ponta",
+    "refs": "3, 10, 17, 25.1",
+    "paths": "tests/integration/, tests/e2e/, reports/reliability/",
+    "goal": "Provar continuidade sob interrupções e requisições simultâneas.",
+    "work": [
+      "Injetar falhas na confirmação de partida, assinatura, vencimento, obra e virada de temporada",
+      "Concorrência de quinto save, dupla compra, teto 50 e duas abas",
+      "Revisar autenticação, isolamento, validação de entrada, SQL parametrizado e segredos",
+      "Verificar restauração de backup em banco separado e migração de save"
+    ],
+    "checks": [
+      "Nenhuma partida ou parcela duplica após retry",
+      "Conta A não consulta nenhum recurso mutável de B",
+      "Restauração retoma com saldos, contratos e eventos conciliados"
+    ],
+    "excluded": "Testes só com mocks; apagar banco do usuário; auditoria de segurança fictícia.",
+    "extra": "",
+    "deps": [
+      "TASK-069",
+      "TASK-070",
+      "TASK-071"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-072"
+  },
+  {
+    "id": "TASK-073",
+    "title": "Revisão visual e acessibilidade de todos os fluxos",
+    "refs": "4",
+    "paths": "apps/web/, tests/e2e/visual/, reports/ui/",
+    "goal": "Entregar uma interface consistente, sem telas apenas parcialmente funcionais.",
+    "work": [
+      "Revisar todos os 13 painéis, formulários e estados vazios/loading/erro",
+      "Verificar teclado, foco, contraste, toque, tabela extensa e arraste alternativo",
+      "Capturas e teste real em 390/768/1440 px; corrigir cortes/rolagem acidental",
+      "Confirmar textos financeiros e futebolísticos claros sem detalhes técnicos desnecessários"
+    ],
+    "checks": [
+      "Não há sidebar, botões sem ação ou números de demonstração em produção",
+      "Ação importante apresenta sucesso/erro real",
+      "Fluxo entre salvar, simular, negociar e consultar mantém orientação do usuário"
+    ],
+    "excluded": "Redesenhar regras do produto; cosmética sem corrigir usabilidade.",
+    "extra": "",
+    "deps": [
+      "TASK-069"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-073"
+  },
+  {
+    "id": "TASK-074",
+    "title": "Instalação local, backup e operação",
+    "refs": "3, 25",
+    "paths": "docs/operacao/, scripts/, configuração/",
+    "goal": "Permitir Lucas instalar e manter o projeto novo.",
+    "work": [
+      "Guia Windows com Node LTS e PostgreSQL local; Docker opcional, não obrigatório",
+      "Instalar dependências, configurar ambiente, migrar, importar base e criar conta com comandos exatos",
+      "Rotina de backup/restore e localização dos dados; atualizações sem resetar saves",
+      "Scripts de desenvolvimento/produção local e diagnóstico de erro sem segredos"
+    ],
+    "checks": [
+      "Instalação limpa em ambiente compatível segue o guia sem passos implícitos",
+      "Backup é restaurado e um save carregado",
+      "Banco de testes separado e nenhum comando destrutivo como solução padrão"
+    ],
+    "excluded": "Publicar na internet, criar serviços pagos ou alterar computador antigo sem solicitação.",
+    "extra": "",
+    "deps": [
+      "TASK-072"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-074"
+  },
+  {
+    "id": "TASK-075",
+    "title": "Homologação integrada e versão candidata",
+    "refs": "Todas",
+    "paths": "reports/homologacao/, controle/, docs/",
+    "goal": "Conferir o escopo inteiro com evidências de funcionamento.",
+    "work": [
+      "Percorrer matriz de requisitos, 40 sugestões e exemplos da seção 26",
+      "Roteiro real: conta, save, tática, partida, finanças, mercado, base, obras, patrocinador, crise e demissão",
+      "Auditar países/torneios, longevidade, dados e limitações aceitas; classificar defeitos bloqueantes",
+      "Preparar versão candidata, inventário de arquivos e instruções para Lucas avaliar; sem publicação automática"
+    ],
+    "checks": [
+      "Cada requisito tem task, evidência e situação, sem caixa marcada apenas por código existente",
+      "Zero falha bloqueante em integridade, acesso ou funcionalidades obrigatórias",
+      "Relatório distingue pronto para avaliação de aprovado por Lucas"
+    ],
+    "excluded": "Declarar produto concluído com mocks/países incompletos; aprovar em nome do usuário.",
+    "extra": "",
+    "deps": [
+      "TASK-070",
+      "TASK-071",
+      "TASK-072",
+      "TASK-073",
+      "TASK-074"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-075"
+  },
+  {
+    "id": "TASK-076",
+    "title": "Publicação opcional após solicitação",
+    "refs": "25",
+    "paths": "deploy/, docs/operacao/",
+    "goal": "Preparar e executar publicação somente quando Lucas pedir essa etapa.",
+    "work": [
+      "Antes de custos, produzir configuração concreta do host, banco, HTTPS, variáveis e backup",
+      "Separar ambiente público e local; migração ensaiada com cópia",
+      "Publicar apenas no destino autorizado, com healthcheck e rollback definido",
+      "Verificar login, save, operação transacional e política de recuperação no destino"
+    ],
+    "checks": [
+      "Sem solicitação de deploy esta task permanece não autorizada",
+      "Segredos não entram no cliente nem no git",
+      "Falha de publicação permite rollback sem perder save confirmado"
+    ],
+    "excluded": "Comprar domínio/plano, publicar ou migrar dados do usuário por iniciativa automática.",
+    "extra": "TASK-075 deve estar aprovada. A autorização deste plano não é autorização de publicação.",
+    "deps": [
+      "TASK-075"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-076"
+  },
+  {
+    "id": "DAT-001",
+    "title": "Albânia",
+    "country": "Albânia",
+    "divisions": 2,
+    "clubs": 22,
+    "players": 464,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-001"
+  },
+  {
+    "id": "DAT-002",
+    "title": "Alemanha",
+    "country": "Alemanha",
+    "divisions": 3,
+    "clubs": 56,
+    "players": 1215,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-002"
+  },
+  {
+    "id": "DAT-003",
+    "title": "Armênia",
+    "country": "Armênia",
+    "divisions": 2,
+    "clubs": 26,
+    "players": 493,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-003"
+  },
+  {
+    "id": "DAT-004",
+    "title": "Áustria",
+    "country": "Áustria",
+    "divisions": 2,
+    "clubs": 28,
+    "players": 560,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-004"
+  },
+  {
+    "id": "DAT-005",
+    "title": "Azerbaijão",
+    "country": "Azerbaijão",
+    "divisions": 2,
+    "clubs": 22,
+    "players": 400,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-005"
+  },
+  {
+    "id": "DAT-006",
+    "title": "Bélgica",
+    "country": "Bélgica",
+    "divisions": 2,
+    "clubs": 33,
+    "players": 593,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-006"
+  },
+  {
+    "id": "DAT-007",
+    "title": "Bielorrússia",
+    "country": "Bielorrússia",
+    "divisions": 2,
+    "clubs": 34,
+    "players": 610,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-007"
+  },
+  {
+    "id": "DAT-008",
+    "title": "Bolivia",
+    "country": "Bolivia",
+    "divisions": 1,
+    "clubs": 16,
+    "players": 399,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-008"
+  },
+  {
+    "id": "DAT-009",
+    "title": "Bósnia e Herzegovina",
+    "country": "Bósnia e Herzegovina",
+    "divisions": 3,
+    "clubs": 40,
+    "players": 660,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-009"
+  },
+  {
+    "id": "DAT-010",
+    "title": "Brasil",
+    "country": "Brasil",
+    "divisions": 4,
+    "clubs": 160,
+    "players": 3459,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-010"
+  },
+  {
+    "id": "DAT-011",
+    "title": "Bulgária",
+    "country": "Bulgária",
+    "divisions": 2,
+    "clubs": 32,
+    "players": 596,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-011"
+  },
+  {
+    "id": "DAT-012",
+    "title": "Angola",
+    "country": "Angola",
+    "divisions": 2,
+    "clubs": 41,
+    "players": 825,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-012"
+  },
+  {
+    "id": "DAT-013",
+    "title": "Argélia",
+    "country": "Argélia",
+    "divisions": 2,
+    "clubs": 48,
+    "players": 1335,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-013"
+  },
+  {
+    "id": "DAT-014",
+    "title": "Argentina",
+    "country": "Argentina",
+    "divisions": 4,
+    "clubs": 125,
+    "players": 2021,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-014"
+  },
+  {
+    "id": "DAT-015",
+    "title": "Austrália",
+    "country": "Austrália",
+    "divisions": 2,
+    "clubs": 28,
+    "players": 671,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-015"
+  },
+  {
+    "id": "DAT-016",
+    "title": "Camarões",
+    "country": "Camarões",
+    "divisions": 2,
+    "clubs": 26,
+    "players": 697,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-016"
+  },
+  {
+    "id": "DAT-017",
+    "title": "Catar",
+    "country": "Catar",
+    "divisions": 2,
+    "clubs": 24,
+    "players": 631,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-017"
+  },
+  {
+    "id": "DAT-018",
+    "title": "China",
+    "country": "China",
+    "divisions": 2,
+    "clubs": 32,
+    "players": 1040,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-018"
+  },
+  {
+    "id": "DAT-019",
+    "title": "Costa Rica",
+    "country": "Costa Rica",
+    "divisions": 2,
+    "clubs": 25,
+    "players": 694,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-019"
+  },
+  {
+    "id": "DAT-020",
+    "title": "Egito",
+    "country": "Egito",
+    "divisions": 2,
+    "clubs": 40,
+    "players": 1111,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-020"
+  },
+  {
+    "id": "DAT-021",
+    "title": "Emirados Árabes Unidos",
+    "country": "Emirados Árabes Unidos",
+    "divisions": 2,
+    "clubs": 29,
+    "players": 976,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-021"
+  },
+  {
+    "id": "DAT-022",
+    "title": "Estados Unidos",
+    "country": "Estados Unidos",
+    "divisions": 2,
+    "clubs": 55,
+    "players": 1602,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-022"
+  },
+  {
+    "id": "DAT-023",
+    "title": "Filipinas",
+    "country": "Filipinas",
+    "divisions": 1,
+    "clubs": 10,
+    "players": 270,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-023"
+  },
+  {
+    "id": "DAT-024",
+    "title": "País de Gales",
+    "country": "País de Gales",
+    "divisions": 1,
+    "clubs": 16,
+    "players": 390,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-024"
+  },
+  {
+    "id": "DAT-025",
+    "title": "Gana",
+    "country": "Gana",
+    "divisions": 1,
+    "clubs": 18,
+    "players": 669,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-025"
+  },
+  {
+    "id": "DAT-026",
+    "title": "Índia",
+    "country": "Índia",
+    "divisions": 2,
+    "clubs": 23,
+    "players": 571,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-026"
+  },
+  {
+    "id": "DAT-027",
+    "title": "Indonésia",
+    "country": "Indonésia",
+    "divisions": 2,
+    "clubs": 38,
+    "players": 969,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-027"
+  },
+  {
+    "id": "DAT-028",
+    "title": "Inglaterra",
+    "country": "Inglaterra",
+    "divisions": 7,
+    "clubs": 164,
+    "players": 4163,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-028"
+  },
+  {
+    "id": "DAT-029",
+    "title": "Irã",
+    "country": "Irã",
+    "divisions": 2,
+    "clubs": 34,
+    "players": 866,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-029"
+  },
+  {
+    "id": "DAT-030",
+    "title": "Iraque",
+    "country": "Iraque",
+    "divisions": 2,
+    "clubs": 40,
+    "players": 894,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-030"
+  },
+  {
+    "id": "DAT-031",
+    "title": "Itália",
+    "country": "Itália",
+    "divisions": 5,
+    "clubs": 100,
+    "players": 3119,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-031"
+  },
+  {
+    "id": "DAT-032",
+    "title": "Japão",
+    "country": "Japão",
+    "divisions": 2,
+    "clubs": 40,
+    "players": 998,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-032"
+  },
+  {
+    "id": "DAT-033",
+    "title": "Jordânia",
+    "country": "Jordânia",
+    "divisions": 2,
+    "clubs": 22,
+    "players": 551,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-033"
+  },
+  {
+    "id": "DAT-034",
+    "title": "Kuwait",
+    "country": "Kuwait",
+    "divisions": 2,
+    "clubs": 19,
+    "players": 461,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-034"
+  },
+  {
+    "id": "DAT-035",
+    "title": "Líbano",
+    "country": "Líbano",
+    "divisions": 2,
+    "clubs": 24,
+    "players": 561,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-035"
+  },
+  {
+    "id": "DAT-036",
+    "title": "Lituânia",
+    "country": "Lituânia",
+    "divisions": 2,
+    "clubs": 26,
+    "players": 579,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-036"
+  },
+  {
+    "id": "DAT-037",
+    "title": "Costa do Marfim",
+    "country": "Costa do Marfim",
+    "divisions": 2,
+    "clubs": 44,
+    "players": 857,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-037"
+  },
+  {
+    "id": "DAT-038",
+    "title": "Marrocos",
+    "country": "Marrocos",
+    "divisions": 2,
+    "clubs": 32,
+    "players": 890,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-038"
+  },
+  {
+    "id": "DAT-039",
+    "title": "Nigéria",
+    "country": "Nigéria",
+    "divisions": 2,
+    "clubs": 54,
+    "players": 1350,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-039"
+  },
+  {
+    "id": "DAT-040",
+    "title": "Arábia Saudita",
+    "country": "Arábia Saudita",
+    "divisions": 2,
+    "clubs": 36,
+    "players": 1084,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-040"
+  },
+  {
+    "id": "DAT-041",
+    "title": "Senegal",
+    "country": "Senegal",
+    "divisions": 1,
+    "clubs": 16,
+    "players": 400,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-041"
+  },
+  {
+    "id": "DAT-042",
+    "title": "Sérvia",
+    "country": "Sérvia",
+    "divisions": 2,
+    "clubs": 30,
+    "players": 900,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-042"
+  },
+  {
+    "id": "DAT-043",
+    "title": "Síria",
+    "country": "Síria",
+    "divisions": 2,
+    "clubs": 51,
+    "players": 1024,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-043"
+  },
+  {
+    "id": "DAT-044",
+    "title": "Suécia",
+    "country": "Suécia",
+    "divisions": 2,
+    "clubs": 32,
+    "players": 824,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-044"
+  },
+  {
+    "id": "DAT-045",
+    "title": "Suíça",
+    "country": "Suíça",
+    "divisions": 2,
+    "clubs": 22,
+    "players": 612,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-045"
+  },
+  {
+    "id": "DAT-046",
+    "title": "África do Sul",
+    "country": "África do Sul",
+    "divisions": 2,
+    "clubs": 32,
+    "players": 745,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-046"
+  },
+  {
+    "id": "DAT-047",
+    "title": "Coreia do Sul",
+    "country": "Coreia do Sul",
+    "divisions": 2,
+    "clubs": 29,
+    "players": 1015,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-047"
+  },
+  {
+    "id": "DAT-048",
+    "title": "Tailândia",
+    "country": "Tailândia",
+    "divisions": 2,
+    "clubs": 34,
+    "players": 706,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-048"
+  },
+  {
+    "id": "DAT-049",
+    "title": "Tunísia",
+    "country": "Tunísia",
+    "divisions": 2,
+    "clubs": 44,
+    "players": 1100,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-049"
+  },
+  {
+    "id": "DAT-050",
+    "title": "Turquia",
+    "country": "Turquia",
+    "divisions": 2,
+    "clubs": 38,
+    "players": 1095,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-050"
+  },
+  {
+    "id": "DAT-051",
+    "title": "Ucrânia",
+    "country": "Ucrânia",
+    "divisions": 2,
+    "clubs": 32,
+    "players": 857,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-051"
+  },
+  {
+    "id": "DAT-052",
+    "title": "Uzbequistão",
+    "country": "Uzbequistão",
+    "divisions": 2,
+    "clubs": 30,
+    "players": 591,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-052"
+  },
+  {
+    "id": "DAT-053",
+    "title": "Cazaquistão",
+    "country": "Cazaquistão",
+    "divisions": 2,
+    "clubs": 30,
+    "players": 677,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-053"
+  },
+  {
+    "id": "DAT-054",
+    "title": "Chile",
+    "country": "Chile",
+    "divisions": 2,
+    "clubs": 32,
+    "players": 675,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-054"
+  },
+  {
+    "id": "DAT-055",
+    "title": "Chipre",
+    "country": "Chipre",
+    "divisions": 2,
+    "clubs": 30,
+    "players": 668,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-055"
+  },
+  {
+    "id": "DAT-056",
+    "title": "Colômbia",
+    "country": "Colômbia",
+    "divisions": 2,
+    "clubs": 36,
+    "players": 637,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-056"
+  },
+  {
+    "id": "DAT-057",
+    "title": "Croácia",
+    "country": "Croácia",
+    "divisions": 2,
+    "clubs": 26,
+    "players": 655,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-057"
+  },
+  {
+    "id": "DAT-058",
+    "title": "Dinamarca",
+    "country": "Dinamarca",
+    "divisions": 2,
+    "clubs": 24,
+    "players": 524,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-058"
+  },
+  {
+    "id": "DAT-059",
+    "title": "El Salvador",
+    "country": "El Salvador",
+    "divisions": 1,
+    "clubs": 12,
+    "players": 343,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-059"
+  },
+  {
+    "id": "DAT-060",
+    "title": "Equador",
+    "country": "Equador",
+    "divisions": 2,
+    "clubs": 28,
+    "players": 478,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-060"
+  },
+  {
+    "id": "DAT-061",
+    "title": "Escócia",
+    "country": "Escócia",
+    "divisions": 2,
+    "clubs": 22,
+    "players": 704,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-061"
+  },
+  {
+    "id": "DAT-062",
+    "title": "Eslováquia",
+    "country": "Eslováquia",
+    "divisions": 2,
+    "clubs": 28,
+    "players": 759,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-062"
+  },
+  {
+    "id": "DAT-063",
+    "title": "Eslovênia",
+    "country": "Eslovênia",
+    "divisions": 2,
+    "clubs": 26,
+    "players": 641,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-063"
+  },
+  {
+    "id": "DAT-064",
+    "title": "Espanha",
+    "country": "Espanha",
+    "divisions": 4,
+    "clubs": 82,
+    "players": 1691,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-064"
+  },
+  {
+    "id": "DAT-065",
+    "title": "Estônia",
+    "country": "Estônia",
+    "divisions": 2,
+    "clubs": 20,
+    "players": 641,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-065"
+  },
+  {
+    "id": "DAT-066",
+    "title": "Finlândia",
+    "country": "Finlândia",
+    "divisions": 2,
+    "clubs": 22,
+    "players": 511,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-066"
+  },
+  {
+    "id": "DAT-067",
+    "title": "França",
+    "country": "França",
+    "divisions": 3,
+    "clubs": 54,
+    "players": 1097,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-067"
+  },
+  {
+    "id": "DAT-068",
+    "title": "Geórgia",
+    "country": "Geórgia",
+    "divisions": 2,
+    "clubs": 20,
+    "players": 441,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-068"
+  },
+  {
+    "id": "DAT-069",
+    "title": "Grécia",
+    "country": "Grécia",
+    "divisions": 2,
+    "clubs": 30,
+    "players": 687,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-069"
+  },
+  {
+    "id": "DAT-070",
+    "title": "Haiti",
+    "country": "Haiti",
+    "divisions": 1,
+    "clubs": 12,
+    "players": 323,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-070"
+  },
+  {
+    "id": "DAT-071",
+    "title": "Holanda (Países Baixos)",
+    "country": "Holanda (Países Baixos)",
+    "divisions": 2,
+    "clubs": 38,
+    "players": 867,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-071"
+  },
+  {
+    "id": "DAT-072",
+    "title": "Hungria",
+    "country": "Hungria",
+    "divisions": 2,
+    "clubs": 28,
+    "players": 601,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-072"
+  },
+  {
+    "id": "DAT-073",
+    "title": "Ilhas Faroé",
+    "country": "Ilhas Faroé",
+    "divisions": 2,
+    "clubs": 20,
+    "players": 413,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-073"
+  },
+  {
+    "id": "DAT-074",
+    "title": "Irlanda",
+    "country": "Irlanda",
+    "divisions": 2,
+    "clubs": 20,
+    "players": 484,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-074"
+  },
+  {
+    "id": "DAT-075",
+    "title": "Irlanda do Norte",
+    "country": "Irlanda do Norte",
+    "divisions": 2,
+    "clubs": 28,
+    "players": 534,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-075"
+  },
+  {
+    "id": "DAT-076",
+    "title": "Islândia",
+    "country": "Islândia",
+    "divisions": 2,
+    "clubs": 24,
+    "players": 491,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-076"
+  },
+  {
+    "id": "DAT-077",
+    "title": "Israel",
+    "country": "Israel",
+    "divisions": 2,
+    "clubs": 30,
+    "players": 612,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-077"
+  },
+  {
+    "id": "DAT-078",
+    "title": "Kosovo",
+    "country": "Kosovo",
+    "divisions": 2,
+    "clubs": 28,
+    "players": 559,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-078"
+  },
+  {
+    "id": "DAT-079",
+    "title": "Letônia",
+    "country": "Letônia",
+    "divisions": 2,
+    "clubs": 24,
+    "players": 625,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-079"
+  },
+  {
+    "id": "DAT-080",
+    "title": "Luxemburgo",
+    "country": "Luxemburgo",
+    "divisions": 2,
+    "clubs": 32,
+    "players": 709,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-080"
+  },
+  {
+    "id": "DAT-081",
+    "title": "Macedônia do Norte",
+    "country": "Macedônia do Norte",
+    "divisions": 2,
+    "clubs": 24,
+    "players": 488,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-081"
+  },
+  {
+    "id": "DAT-082",
+    "title": "Malta",
+    "country": "Malta",
+    "divisions": 2,
+    "clubs": 28,
+    "players": 620,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-082"
+  },
+  {
+    "id": "DAT-083",
+    "title": "México",
+    "country": "México",
+    "divisions": 2,
+    "clubs": 34,
+    "players": 1087,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-083"
+  },
+  {
+    "id": "DAT-084",
+    "title": "Moldávia",
+    "country": "Moldávia",
+    "divisions": 2,
+    "clubs": 19,
+    "players": 447,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-084"
+  },
+  {
+    "id": "DAT-085",
+    "title": "Montenegro",
+    "country": "Montenegro",
+    "divisions": 2,
+    "clubs": 20,
+    "players": 396,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-085"
+  },
+  {
+    "id": "DAT-086",
+    "title": "Noruega",
+    "country": "Noruega",
+    "divisions": 2,
+    "clubs": 32,
+    "players": 674,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-086"
+  },
+  {
+    "id": "DAT-087",
+    "title": "Nova Zelândia",
+    "country": "Nova Zelândia",
+    "divisions": 1,
+    "clubs": 12,
+    "players": 380,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-087"
+  },
+  {
+    "id": "DAT-088",
+    "title": "Panamá",
+    "country": "Panamá",
+    "divisions": 1,
+    "clubs": 12,
+    "players": 423,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-088"
+  },
+  {
+    "id": "DAT-089",
+    "title": "Paraguai",
+    "country": "Paraguai",
+    "divisions": 2,
+    "clubs": 28,
+    "players": 502,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-089"
+  },
+  {
+    "id": "DAT-090",
+    "title": "Peru",
+    "country": "Peru",
+    "divisions": 2,
+    "clubs": 36,
+    "players": 642,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-090"
+  },
+  {
+    "id": "DAT-091",
+    "title": "Polônia",
+    "country": "Polônia",
+    "divisions": 2,
+    "clubs": 36,
+    "players": 811,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-091"
+  },
+  {
+    "id": "DAT-092",
+    "title": "Portugal",
+    "country": "Portugal",
+    "divisions": 2,
+    "clubs": 36,
+    "players": 858,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-092"
+  },
+  {
+    "id": "DAT-093",
+    "title": "República Tcheca",
+    "country": "República Tcheca",
+    "divisions": 2,
+    "clubs": 32,
+    "players": 707,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-093"
+  },
+  {
+    "id": "DAT-094",
+    "title": "Romênia",
+    "country": "Romênia",
+    "divisions": 2,
+    "clubs": 38,
+    "players": 829,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-094"
+  },
+  {
+    "id": "DAT-095",
+    "title": "Uruguai",
+    "country": "Uruguai",
+    "divisions": 2,
+    "clubs": 30,
+    "players": 572,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-095"
+  },
+  {
+    "id": "DAT-096",
+    "title": "Venezuela",
+    "country": "Venezuela",
+    "divisions": 2,
+    "clubs": 31,
+    "players": 759,
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-005",
+      "TASK-006",
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "DAT-096"
+  },
+  {
+    "id": "CON-001",
+    "title": "UEFA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "CON-001"
+  },
+  {
+    "id": "CON-002",
+    "title": "CONMEBOL",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "CON-002"
+  },
+  {
+    "id": "CON-003",
+    "title": "CONCACAF",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "CON-003"
+  },
+  {
+    "id": "CON-004",
+    "title": "CAF",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "CON-004"
+  },
+  {
+    "id": "CON-005",
+    "title": "AFC",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "CON-005"
+  },
+  {
+    "id": "CON-006",
+    "title": "OFC",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "CON-006"
+  },
+  {
+    "id": "CON-007",
+    "title": "INTERCONTINENTAL",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "deps": [
+      "TASK-007"
+    ],
+    "status": "NAO_INICIADA",
+    "section": "CON-007"
+  }
+]

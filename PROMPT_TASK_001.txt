@@ -1,0 +1,46 @@
+Execute SOMENTE a TASK-001 — Preparação do projeto novo e instalação do contexto do FUTEBAS.
+
+Eu já apaguei a implementação antiga. Começaremos do zero na pasta atual. Não procure nem recupere código antigo.
+
+O arquivo FUTEBAS_Arquivos_Para_Codex.zip contém todos os materiais necessários. Extraia-o na pasta do projeto, preservando a estrutura e sem sobrescrever arquivos diferentes silenciosamente. Se ele já estiver extraído, utilize os arquivos existentes.
+
+LEITURA OBRIGATÓRIA
+1. docs/futebas/FUTEBAS_Tarefas.md: protocolo, decisões pendentes, contexto funcional e seção TASK-001.
+2. docs/futebas/referencias/Jogo_Futebol_Escopo_Oficial.md.
+3. docs/futebas/referencias/LEIA_ME_DADOS.md.
+4. AGENTS_FUTEBAS.md e eventual AGENTS.md existente.
+
+Todas as fichas TASK, DAT e CON estão no documento único FUTEBAS_Tarefas.md. Não procure arquivos individuais de tarefas em outros pacotes.
+
+OBJETIVO DESTA EXECUÇÃO
+Deixar os documentos, dados e instruções organizados no projeto, sem implementar funcionalidades ainda. Arquitetura pertence à TASK-002; aplicação executável pertence à TASK-003.
+
+FAZER
+1. Inspecionar a pasta e identificar se Git já está configurado. Não criar repositório aninhado nem inventar um remoto.
+2. Conferir a presença do documento único, do escopo e dos dados em data/source/. Registrar o caminho final de cada insumo.
+3. Conferir os hashes do MANIFESTO_SHA256.json antes de modificar os arquivos fornecidos. Relatar divergências.
+4. Criar ou incorporar AGENTS.md na raiz usando AGENTS_FUTEBAS.md. Preservar eventuais instruções existentes.
+5. Registrar expressamente: uma task por execução; verificar dependências; não avançar automaticamente; não apresentar mocks como funcionalidades; entregar evidências e parar.
+6. Criar README.md explicando o projeto, onde estão os documentos e qual é o estado atual. Não anunciar comandos de uma aplicação que ainda não existe.
+7. Criar docs/entregas/TASK-001.md com inventário, verificações, arquivos organizados e eventuais bloqueios.
+8. Atualizar somente a TASK-001 em docs/futebas/controle/STATUS.md e tasks.json; as demais permanecem não iniciadas.
+9. Preservar os JSONs. A base enriquecida é futebas-paises-enriquecidos-v2, com 96 países, 3.326 clubes, 78.405 ocorrências de atletas e 57 livres. Atributos estimados, possíveis duplicidades e pesquisa de competições continuam com as limitações documentadas.
+
+NÃO FAZER
+- Não executar TASK-002, TASK-003, DAT ou CON.
+- Não instalar dependências, criar frontend/backend, banco ou migrations.
+- Não implementar login, saves, partidas, mercado, finanças ou telas.
+- Não pesquisar países, corrigir jogadores ou regenerar a base.
+- Não executar os scripts de preparação dos dados nesta task.
+- Não fazer commit, push, PR ou deploy.
+- Não apagar insumos.
+
+ACEITE
+Contexto completo acessível; dados preservados e hashes conferidos; AGENTS.md com execução de uma task por vez; README fiel ao estado real; relatório da TASK-001; nenhuma funcionalidade futura implementada.
+
+Se faltar algum arquivo indispensável, diga exatamente qual. Não invente contexto. Continue apenas o que for possível dentro desta task.
+
+AO TERMINAR
+Informe o que concluiu, arquivos criados, verificações e resultados, pendências e se a TASK-001 está PRONTA_PARA_REVISAO ou incompleta.
+
+Depois PARE. Não marque minha aprovação e não comece a próxima task.

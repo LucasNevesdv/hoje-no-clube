@@ -1,14 +1,65 @@
 {
-  "name": "futebas",
-  "private": true,
+  "name": "gestor-de-futebol",
   "version": "0.1.0",
-  "packageManager": "pnpm@9.15.4",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": ">=26.14.0 <27"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
   "scripts": {
-    "dev": "pnpm --filter @futebas/web dev",
-    "build": "pnpm --filter @futebas/web build",
-    "typecheck": "pnpm --filter @futebas/web typecheck",
-    "lint": "pnpm --filter @futebas/web lint",
-    "test": "pnpm --filter @futebas/web test",
-    "preview": "pnpm --filter @futebas/web preview"
+    "dev:frontend": "npm run dev --workspace=@futebas/frontend",
+    "dev:web": "npm run dev:frontend",
+    "dev:backend": "node --env-file-if-exists=.env --import tsx backend/src/main.ts",
+    "dev:api": "npm run dev:backend",
+    "dev:worker": "node --env-file-if-exists=.env --import tsx backend/src/workers/main.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "verify:architecture": "node backend/scripts/check-architecture.mjs",
+    "test": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run",
+    "test:e2e": "playwright test",
+    "build:backend": "tsc -p backend/tsconfig.build.json",
+    "build:frontend": "npm run build --workspace=@futebas/frontend",
+    "build": "npm run build:backend && npm run build:frontend",
+    "db:provision": "node --env-file-if-exists=.env --import tsx backend/scripts/database-cli.ts provision",
+    "db:provision:adopt-empty": "node --env-file-if-exists=.env --import tsx backend/scripts/database-cli.ts provision --adopt-empty-databases",
+    "db:verify:dev": "node --env-file-if-exists=.env --import tsx backend/scripts/database-cli.ts verify-dev",
+    "db:migrate:dev": "node --env-file-if-exists=.env --import tsx backend/scripts/database-cli.ts dev",
+    "db:migrate:test": "node --env-file-if-exists=.env --import tsx backend/scripts/database-cli.ts test",
+    "catalog:import": "node --env-file-if-exists=.env --import tsx backend/scripts/catalog-cli.ts import",
+    "catalog:verify": "node --env-file-if-exists=.env --import tsx backend/scripts/catalog-cli.ts verify",
+    "sports-catalog:inventory": "node --env-file-if-exists=.env --import tsx backend/scripts/sports-catalog-cli.ts inventory",
+    "sports-catalog:validate": "node --env-file-if-exists=.env --import tsx backend/scripts/sports-catalog-cli.ts validate",
+    "test:competition-contract": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run backend/tests/unit/competition-catalog.test.ts",
+    "identity:scan": "node --env-file-if-exists=.env --import tsx backend/scripts/identity-cli.ts scan",
+    "identity:candidates": "node --env-file-if-exists=.env --import tsx backend/scripts/identity-cli.ts candidates",
+    "identity:case": "node --env-file-if-exists=.env --import tsx backend/scripts/identity-cli.ts case",
+    "identity:decide": "node --env-file-if-exists=.env --import tsx backend/scripts/identity-cli.ts decide",
+    "identity:result": "node --env-file-if-exists=.env --import tsx backend/scripts/identity-cli.ts result",
+    "identity:history": "node --env-file-if-exists=.env --import tsx backend/scripts/identity-cli.ts history",
+    "start:api": "node --env-file-if-exists=.env dist/backend/main.js",
+    "start:worker": "node --env-file-if-exists=.env dist/backend/workers/main.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.0",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.16.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.0",
+    "vitest": "5.1.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }

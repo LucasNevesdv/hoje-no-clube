@@ -1,8 +1,0 @@
-.avatar { display: inline-grid; flex: none; place-items: center; overflow: hidden; border: 1px solid #39483c; border-radius: 7px; background: #263329; color: #d0ddcf; }
-.avatar img { width: 100%; height: 100%; object-fit: cover; }
-.small { width: 30px; height: 38px; }
-.medium { width: 42px; height: 52px; }
-.large { width: 72px; height: 90px; }
-.small svg { width: 17px; height: 17px; }
-.medium svg { width: 23px; height: 23px; }
-.large svg { width: 38px; height: 38px; }

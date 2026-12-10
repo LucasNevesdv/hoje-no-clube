@@ -1,0 +1,44 @@
+name: Verificações do workspace
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18.6
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_ADMIN_URL: postgresql://postgres@127.0.0.1:5432/postgres
+      MIGRATOR_DATABASE_URL: postgresql://futebas_migrator@127.0.0.1:5432/gestor_futebol_dev
+      DATABASE_URL: postgresql://futebas_app@127.0.0.1:5432/gestor_futebol_dev
+      TEST_MIGRATOR_DATABASE_URL: postgresql://futebas_migrator@127.0.0.1:5432/gestor_futebol_test
+      TEST_DATABASE_URL: postgresql://futebas_app@127.0.0.1:5432/gestor_futebol_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.14.0
+          cache: npm
+      - run: npm ci
+      - run: npm run db:provision
+      - run: npm run db:migrate:dev
+      - run: npm run db:migrate:test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run verify:architecture
+      - run: npm test
+      - run: npm run test:e2e
+      - run: npm run build
