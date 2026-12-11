@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import { diagnoseSnapshot, loadSaveSnapshot, upgradeRecoveryCopy, type RecoverySnapshot, type SnapshotRow } from "../../domain/recovery-snapshot.js";
 
-const worldTables = ["save_world_initializations","save_worlds","save_world_division_states","save_world_clubs","save_world_players","save_world_player_contracts","save_world_editions","save_world_matches","save_world_standings","command_receipts","events"] as const;
+const worldTables = ["save_world_initializations","save_worlds","save_world_division_states","save_world_clubs","save_world_players","save_world_player_contracts","save_world_player_overrides","save_world_player_contract_overrides","save_world_club_overrides","save_world_editions","save_world_matches","save_world_standings","command_receipts","events"] as const;
 const catalogTables = ["catalog_import_versions","catalog_root_data","catalog_countries","catalog_divisions","catalog_clubs","catalog_stadiums","catalog_coaches","catalog_players","catalog_player_positions","identity_occurrence_assignments","catalog_alignment_editions"] as const;
 
 export class PostgresSaveRecovery {
@@ -47,13 +47,59 @@ export class PostgresSaveRecovery {
     const source=result.rows[0];if(!source)throw new Error("Save não encontrado neste banco.");
     const tables: Record<string,SnapshotRow[]>={};
     for (const table of worldTables) {
-      const override=table==="save_world_clubs"?"||jsonb_build_object('balance_cents',t.balance_cents::text)":table==="save_world_player_contracts"?"||jsonb_build_object('monthly_salary_cents',t.monthly_salary_cents::text)":table==="events"?"||jsonb_build_object('aggregate_revision',t.aggregate_revision::text)":table==="command_receipts"?"||jsonb_build_object('expected_revision',t.expected_revision::text)":"";
+      const override=table==="save_world_clubs"?"||jsonb_build_object('balance_cents',t.balance_cents::text)":table==="save_world_player_contracts"||table==="save_world_player_contract_overrides"?"||jsonb_build_object('monthly_salary_cents',t.monthly_salary_cents::text)":table==="events"?"||jsonb_build_object('aggregate_revision',t.aggregate_revision::text)":table==="command_receipts"?"||jsonb_build_object('expected_revision',t.expected_revision::text)":"";
       const rows=await client.query<{row:SnapshotRow}>(`SELECT to_jsonb(t)${override} AS row FROM ${table} t WHERE account_id=$1 AND save_id=$2`,[source.row.account_id,saveId]);tables[table]=rows.rows.map(row=>row.row);
     }
-    for (const table of catalogTables) {
+    const world = tables.save_worlds?.[0];
+    let sharedWorldBase: RecoverySnapshot["sharedWorldBase"];
+    if (world?.storage_model === "catalog_base_v2") {
+      const reference = await client.query<Record<string, unknown>>(
+        `SELECT b.source_sha256,b.projection_version,b.rules_version,b.player_count,b.club_count,b.division_count,
+           b.calendar_row_count,b.edition_count,b.match_count,b.prepared_bytes::text,b.preparation_ms,
+           (SELECT count(*) FROM catalog_world_player_base p WHERE p.source_sha256=b.source_sha256 AND p.projection_version=b.projection_version) AS actual_player_count,
+           (SELECT count(*) FROM catalog_world_club_base c WHERE c.source_sha256=b.source_sha256 AND c.projection_version=b.projection_version) AS actual_club_count,
+           (SELECT count(*) FROM catalog_world_calendar_templates d WHERE d.source_sha256=b.source_sha256 AND d.projection_version=b.projection_version) AS actual_calendar_row_count,
+           EXISTS(SELECT 1 FROM catalog_clubs c WHERE c.source_sha256=b.source_sha256 AND c.id=$3) AS selected_club_exists,
+           (SELECT count(*) FROM save_world_player_overrides o LEFT JOIN catalog_world_player_base p
+             ON p.source_sha256=b.source_sha256 AND p.projection_version=b.projection_version AND p.occurrence_id=o.occurrence_id
+             WHERE o.account_id=$1 AND o.save_id=$2 AND p.occurrence_id IS NULL) AS invalid_player_overrides,
+           (SELECT count(*) FROM save_world_player_contract_overrides o LEFT JOIN catalog_world_player_base p
+             ON p.source_sha256=b.source_sha256 AND p.projection_version=b.projection_version AND p.occurrence_id=o.occurrence_id
+             LEFT JOIN save_world_player_overrides po ON po.account_id=o.account_id AND po.save_id=o.save_id AND po.occurrence_id=o.occurrence_id
+             WHERE o.account_id=$1 AND o.save_id=$2 AND (p.occurrence_id IS NULL OR
+               (o.state='released' AND (CASE WHEN COALESCE(po.club_override_present,false) THEN po.club_id ELSE p.original_club_id END IS NOT NULL)) OR
+               (o.state='active' AND CASE WHEN COALESCE(po.club_override_present,false) THEN po.club_id ELSE p.original_club_id END IS DISTINCT FROM o.club_id))
+           ) AS invalid_contract_overrides,
+           (SELECT count(*) FROM save_world_club_overrides o LEFT JOIN catalog_world_club_base c
+             ON c.source_sha256=b.source_sha256 AND c.projection_version=b.projection_version AND c.club_id=o.club_id
+             WHERE o.account_id=$1 AND o.save_id=$2 AND c.club_id IS NULL) AS invalid_club_overrides
+         FROM catalog_world_base_versions b
+         WHERE b.source_sha256=$4 AND b.projection_version=$5 AND b.rules_version=$6`,
+        [source.row.account_id,saveId,source.row.club_id,source.row.catalog_version_sha256,world.world_base_version,world.rules_version]
+      );
+      const row=reference.rows[0];
+      if(row) sharedWorldBase={
+        sourceSha256:String(row.source_sha256),projectionVersion:Number(row.projection_version),rulesVersion:Number(row.rules_version),
+        playerCount:Number(row.player_count),clubCount:Number(row.club_count),divisionCount:Number(row.division_count),
+        calendarRowCount:Number(row.calendar_row_count),editionCount:Number(row.edition_count),matchCount:Number(row.match_count),
+        preparedBytes:String(row.prepared_bytes),preparationMs:Number(row.preparation_ms),
+        actualPlayerCount:Number(row.actual_player_count),actualClubCount:Number(row.actual_club_count),
+        actualCalendarRowCount:Number(row.actual_calendar_row_count),selectedClubExists:Boolean(row.selected_club_exists),
+        invalidPlayerOverrides:Number(row.invalid_player_overrides),invalidContractOverrides:Number(row.invalid_contract_overrides),
+        invalidClubOverrides:Number(row.invalid_club_overrides)
+      };
+    }
+    const selectedCatalogTables=world?.storage_model === "catalog_base_v2"
+      ? ["catalog_import_versions"] as const
+      : catalogTables;
+    for (const table of selectedCatalogTables) {
       const rows=await client.query<{row:SnapshotRow}>(`SELECT to_jsonb(t) AS row FROM ${table} t WHERE source_sha256=$1`,[source.row.catalog_version_sha256]);tables[table]=rows.rows.map(row=>row.row);
     }
-    return {database:source.database,formatVersion:Number(source.row.save_schema_version),sourceFormatVersion:Number(source.row.save_schema_version),transformations:[],save:source.row,tables};
+    if(world?.storage_model === "catalog_base_v2") {
+      const versions=await client.query<{row:SnapshotRow}>(`SELECT to_jsonb(t) AS row FROM catalog_world_base_versions t WHERE source_sha256=$1 AND projection_version=$2`,[source.row.catalog_version_sha256,world.world_base_version]);
+      tables.catalog_world_base_versions=versions.rows.map(row=>row.row);
+    }
+    return {database:source.database,formatVersion:Number(source.row.save_schema_version),sourceFormatVersion:Number(source.row.save_schema_version),transformations:[],save:source.row,tables,...(sharedWorldBase?{sharedWorldBase}:{})};
   }
 
   private async transaction<T>(operation:(client:PoolClient)=>Promise<T>):Promise<T>{

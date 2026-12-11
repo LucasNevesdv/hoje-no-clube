@@ -9,6 +9,8 @@ interface SaveLifecycleRow {
   id: string;
   manager_name: string;
   catalog_version_sha256: string;
+  world_base_version: number;
+  rules_version: number;
   club_id: string;
   club_name: string;
   club_cash_cents: string | null;
@@ -30,9 +32,11 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
   async insert(record: NewSaveLifecycleRecord): Promise<void> {
     await this.executor.query(
       `INSERT INTO saves
-        (id, account_id, revision, name, manager_name, catalog_version_sha256, club_id, lifecycle_state, last_persisted_at)
-       VALUES ($1, $2, 1, $3, $3, $4, $5, 'initializing', clock_timestamp())`,
-      [record.saveId, record.accountId, record.managerName, record.catalogVersion, record.clubId]
+        (id, account_id, revision, name, manager_name, catalog_version_sha256, club_id, world_date,
+         world_base_version, rules_version, random_seed, world_model, lifecycle_state, last_persisted_at)
+       VALUES ($1, $2, 1, $3, $3, $4, $5, $6, $7, $8, $9, $10, 'initializing', clock_timestamp())`,
+      [record.saveId, record.accountId, record.managerName, record.catalogVersion, record.clubId,
+        record.worldDate, record.worldBaseVersion, record.rulesVersion, record.randomSeed, record.worldModel]
     );
   }
 
@@ -89,7 +93,7 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
   async markFailed(context: SaveContext, failureCode: string, revision: bigint): Promise<void> {
     const result = await this.executor.query(
       `UPDATE saves
-       SET lifecycle_state = 'failed', failure_code = $3, world_date = NULL,
+       SET lifecycle_state = 'failed', failure_code = $3,
            initialization_completed_at = NULL, last_persisted_at = clock_timestamp(),
            updated_at = clock_timestamp()
        WHERE account_id = $1 AND id = $2 AND revision = $4 AND lifecycle_state = 'initializing'`,
@@ -101,7 +105,7 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
   async retry(context: SaveContext, revision: bigint): Promise<void> {
     const result = await this.executor.query(
       `UPDATE saves
-       SET lifecycle_state = 'initializing', failure_code = NULL, world_date = NULL,
+       SET lifecycle_state = 'initializing', failure_code = NULL,
            initialization_completed_at = NULL, last_persisted_at = clock_timestamp(),
            updated_at = clock_timestamp()
        WHERE account_id = $1 AND id = $2 AND revision = $3 AND lifecycle_state = 'failed'`,
@@ -123,13 +127,18 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
 
   private selectColumns(includeClubCash = false): string {
     return `SELECT s.save_schema_version, s.account_id, s.id, COALESCE(s.manager_name, s.name) AS manager_name, s.catalog_version_sha256, s.club_id,
-       c.name AS club_name, ${includeClubCash ? "world_club.balance_cents::text" : "NULL::text"} AS club_cash_cents,
+       c.name AS club_name, ${includeClubCash ? `CASE WHEN s.world_model = 2
+         THEN CASE WHEN club_override.field_overrides ? 'balanceCents' THEN club_override.field_overrides->>'balanceCents' ELSE base_club.balance_cents::text END
+         ELSE world_club.balance_cents::text END` : "NULL::text"} AS club_cash_cents,
+       s.world_base_version, s.rules_version,
        s.lifecycle_state, s.revision, s.world_date::text AS world_date,
        s.initialization_completed_at, s.last_persisted_at, s.failure_code,
        s.deleted_at, slots.slot_number, jobs.stage AS initialization_stage, s.created_at
      FROM saves s
      JOIN catalog_clubs c ON c.source_sha256 = s.catalog_version_sha256 AND c.id = s.club_id
      ${includeClubCash ? "LEFT JOIN save_world_clubs world_club ON world_club.account_id = s.account_id AND world_club.save_id = s.id AND world_club.club_id = s.club_id AND s.lifecycle_state = 'ready'" : ""}
+     ${includeClubCash ? "LEFT JOIN catalog_world_club_base base_club ON base_club.source_sha256 = s.catalog_version_sha256 AND base_club.projection_version = s.world_base_version AND base_club.club_id = s.club_id AND s.lifecycle_state = 'ready'" : ""}
+     ${includeClubCash ? "LEFT JOIN save_world_club_overrides club_override ON club_override.account_id = s.account_id AND club_override.save_id = s.id AND club_override.club_id = s.club_id AND s.lifecycle_state = 'ready'" : ""}
      LEFT JOIN account_save_slots slots ON slots.account_id = s.account_id AND slots.save_id = s.id
      LEFT JOIN save_world_initializations jobs ON jobs.account_id = s.account_id AND jobs.save_id = s.id`;
   }
@@ -148,6 +157,8 @@ function toRecord(row: SaveLifecycleRow): SaveLifecycleRecord {
     saveId: row.id,
     managerName: row.manager_name,
     catalogVersion: row.catalog_version_sha256,
+    worldBaseVersion: row.world_base_version,
+    rulesVersion: row.rules_version,
     clubId: row.club_id,
     clubName: row.club_name,
     clubCashCents: row.club_cash_cents,

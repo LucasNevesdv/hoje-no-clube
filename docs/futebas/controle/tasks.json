@@ -395,11 +395,11 @@
       "Nenhum cartão promete funcionalidade implementada sem endpoint real"
     ],
     "excluded": "Recriar identidade de EA/FIFA; telas futuras; polimento escondendo falhas funcionais.",
-    "extra": "Padrão permanente em docs/design/guia-visual.md; aceite visual aguardando. Relato e capturas anteriores (não aprovadas) e novas capturas desktop, telefone em paisagem/retrato e resposta do mouse em docs/entregas/TASK-015.md; status técnico PRONTA_PARA_REVISAO, TASK-016 não iniciada.",
+    "extra": "Padrão permanente em docs/design/guia-visual.md; aceite visual aguardando. Correção de inicialização publicada e medida em docs/entregas/TASK-015.md; TASK-015 BLOQUEADA enquanto as 200 divisões oficiais não tiverem regulamentos, participantes confirmados e partidas datadas. TASK-016 não iniciada.",
     "deps": [
       "TASK-014"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "BLOQUEADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-015"
   },

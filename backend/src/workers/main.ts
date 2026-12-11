@@ -33,19 +33,29 @@ function readArguments(args: string[]): WorkerArguments {
 const options = readArguments(process.argv.slice(2));
 const composition = createBackendComposition(options.target);
 let stopping = false;
-let stepRunning = false;
+let runningStep: Promise<boolean> | null = null;
+let closing: Promise<void> | null = null;
 let pollTimer: NodeJS.Timeout | undefined;
 
 async function close(signal: string): Promise<void> {
-  if (stopping) return;
+  if (closing) return closing;
   stopping = true;
-  if (pollTimer) clearInterval(pollTimer);
-  await composition.close();
-  console.info(`Worker encerrado (${signal}).`);
+  if (pollTimer) clearTimeout(pollTimer);
+  closing = (async () => {
+    if (runningStep) await runningStep.catch(() => false);
+    await composition.close();
+    console.info(`Worker encerrado (${signal}).`);
+  })();
+  return closing;
 }
 
 process.once("SIGINT", () => { void close("SIGINT"); });
 process.once("SIGTERM", () => { void close("SIGTERM"); });
+process.on("message", (message: unknown) => {
+  if (message && typeof message === "object" && "type" in message && message.type === "shutdown") {
+    void close("supervisor");
+  }
+});
 
 try {
   await composition.verifyRuntimeDatabase();
@@ -67,18 +77,23 @@ try {
     while (worked && !stopping) worked = await run();
     await close("execução única");
   } else {
+    const schedule = (delayMs: number) => {
+      if (stopping) return;
+      pollTimer = setTimeout(() => { void poll(); }, delayMs);
+    };
     const poll = async () => {
-      if (stepRunning || stopping) return;
-      stepRunning = true;
+      if (runningStep || stopping) return;
+      runningStep = run();
+      let worked = false;
       try {
-        await run();
+        worked = await runningStep;
       } catch {
         console.error("Falha transitória no worker; a inicialização permanecerá retomável.");
       } finally {
-        stepRunning = false;
+        runningStep = null;
       }
+      schedule(worked ? 0 : 1000);
     };
-    pollTimer = setInterval(() => { void poll(); }, 1000);
     await poll();
   }
 } catch (error) {

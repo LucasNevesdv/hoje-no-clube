@@ -15,6 +15,8 @@ import {
   readRuntimeDatabaseUrl
 } from "../src/shared/config/database-config.js";
 import { OFFICIAL_CATALOG_COUNTS } from "../src/modules/catalog/domain/model.js";
+import { PostgresWorldBasePreparation } from "../src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js";
+import { PostgresIdentityReconciliationStore } from "../src/modules/identity-reconciliation/infrastructure/postgres/postgres-identity-reconciliation-store.js";
 
 const sourceFile = existsSync("data/source/futebas_base_completa.json")
   ? "data/source/futebas_base_completa.json"
@@ -107,10 +109,40 @@ async function importOfficialCatalog(): Promise<void> {
       },
       read.document
     );
+    await new PostgresIdentityReconciliationStore(pool).initializeAssignments(result.sourceSha256);
+    const prepared = await new PostgresWorldBasePreparation(pool).prepare(result.sourceSha256);
     console.info(
       `${result.alreadyImported ? "Catálogo já importado" : "Catálogo importado e publicado"}: ${result.sourceSha256}`
     );
     console.info(JSON.stringify(result.counts));
+    console.info(`Base do mundo ${prepared.reused ? "reutilizada" : "preparada e publicada"}: ${JSON.stringify(prepared)}`);
+  } finally {
+    await pool.end();
+  }
+}
+
+async function prepareWorldBase(): Promise<void> {
+  const pool = createPostgresPool(readMigratorDatabaseUrl("development"), 1);
+  try {
+    await verifyDatabaseIdentity(pool, "development", "futebas_migrator");
+    await runMigrations(pool, "development", resolve("backend/migrations"));
+    const active = await pool.query<{ source_sha256: string }>(
+      "SELECT source_sha256 FROM catalog_import_versions WHERE is_active AND status='complete'"
+    );
+    const sourceSha256 = active.rows[0]?.source_sha256;
+    if (!sourceSha256) throw new Error("Não há catálogo completo ativo em gestor_futebol_dev.");
+    const preparedTableBytes = async () => Number((await pool.query<{ bytes: string }>(
+      `SELECT (pg_total_relation_size('public.catalog_world_player_base'::regclass)+
+               pg_total_relation_size('public.catalog_world_club_base'::regclass)+
+               pg_total_relation_size('public.catalog_world_calendar_templates'::regclass)+
+               pg_total_relation_size('public.catalog_world_edition_templates'::regclass)+
+               pg_total_relation_size('public.catalog_world_match_templates'::regclass))::text AS bytes`
+    )).rows[0]?.bytes ?? "0");
+    const bytesBefore = await preparedTableBytes();
+    const prepared = await new PostgresWorldBasePreparation(pool).prepare(sourceSha256);
+    const bytesAfter = await preparedTableBytes();
+    console.info(JSON.stringify({ database: "gestor_futebol_dev", preparedTableBytesBefore: bytesBefore,
+      preparedTableBytesAfter: bytesAfter, preparedTableBytesDelta: bytesAfter-bytesBefore, ...prepared }, null, 2));
   } finally {
     await pool.end();
   }
@@ -179,8 +211,9 @@ async function verifyOfficialCatalog(): Promise<void> {
 const operation = process.argv[2];
 try {
   if (operation === "import") await importOfficialCatalog();
+  else if (operation === "prepare-world") await prepareWorldBase();
   else if (operation === "verify") await verifyOfficialCatalog();
-  else throw new Error("Uso: catalog-cli.ts <import|verify>.");
+  else throw new Error("Uso: catalog-cli.ts <import|prepare-world|verify>.");
 } catch (error) {
   const detail = error instanceof Error ? error.message : "Erro não identificado.";
   console.error(`Operação de catálogo interrompida: ${detail}`);

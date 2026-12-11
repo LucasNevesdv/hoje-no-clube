@@ -11,9 +11,10 @@ import { ImportCatalog } from "../../src/modules/catalog/application/use-cases/i
 import { validateCatalog } from "../../src/modules/catalog/domain/validate-catalog.js";
 import { PostgresCatalogStore } from "../../src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
 import { PostgresIdentityReconciliationStore } from "../../src/modules/identity-reconciliation/infrastructure/postgres/postgres-identity-reconciliation-store.js";
-import { nodeIdGenerator, nodeIdempotentSaveIdGenerator, nodePayloadHasher } from "../../src/modules/save-context/infrastructure/postgres/node-runtime-services.js";
+import { nodeIdGenerator, nodeIdempotentSaveIdGenerator, nodeInitializationSeedGenerator, nodePayloadHasher } from "../../src/modules/save-context/infrastructure/postgres/node-runtime-services.js";
 import { PostgresUnitOfWork } from "../../src/modules/save-context/infrastructure/postgres/postgres-unit-of-work.js";
 import { readTestDatabaseSettings } from "../../src/shared/config/database-config.js";
+import { PostgresWorldBasePreparation } from "../../src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js";
 
 const migrationDirectory = resolve("backend/migrations");
 const fixturePath = resolve("backend/tests/fixtures/catalog/catalog-small-v1.json");
@@ -42,6 +43,10 @@ async function importCatalogVariant(label: string, activate: boolean): Promise<s
 }
 
 async function removeCatalogVersion(sourceSha256: string): Promise<void> {
+  for (const table of ["catalog_world_match_templates","catalog_world_edition_templates","catalog_world_calendar_templates","catalog_world_club_base","catalog_world_player_base"]) {
+    await migratorPool.query(`DELETE FROM ${table} WHERE source_sha256=$1`,[sourceSha256]);
+  }
+  await migratorPool.query("DELETE FROM catalog_world_base_versions WHERE source_sha256=$1",[sourceSha256]);
   await migratorPool.query("DELETE FROM catalog_players WHERE source_sha256 = $1", [sourceSha256]);
   await migratorPool.query("DELETE FROM catalog_clubs WHERE source_sha256 = $1", [sourceSha256]);
   await migratorPool.query("DELETE FROM catalog_divisions WHERE source_sha256 = $1", [sourceSha256]);
@@ -72,6 +77,8 @@ async function createSave(clubId: string, suffix: string): Promise<string> {
     catalogVersion,
     clubId
   });
+  // These legacy pipeline tests exercise resumable snapshot_v1 saves.
+  await pool.query("UPDATE saves SET world_model=1 WHERE id=$1", [created.save.id]);
   return created.save.id;
 }
 
@@ -97,7 +104,8 @@ describe("inicialização retomável de mundo em PostgreSQL", () => {
       await runMigrations(migratorPool, "test", migrationDirectory);
     } catch (error) { await migratorPool.end(); await pool.end(); throw error; }
     saves = createSaveLifecycleApplication(new PostgresUnitOfWork(pool), {
-      ids: nodeIdGenerator, saveIds: nodeIdempotentSaveIdGenerator, payloadHasher: nodePayloadHasher
+      ids: nodeIdGenerator, saveIds: nodeIdempotentSaveIdGenerator, payloadHasher: nodePayloadHasher,
+      initializationSeeds: nodeInitializationSeedGenerator
     });
     const fixtureBytes = await readFile(fixturePath);
     const fixtureDocument = JSON.parse(fixtureBytes.toString("utf8")) as Record<string, unknown>;
@@ -110,6 +118,7 @@ describe("inicialização retomável de mundo em PostgreSQL", () => {
       format: validatedFixture.document.formato
     }, validatedFixture.document, false);
     await new PostgresIdentityReconciliationStore(migratorPool).initializeAssignments(catalogVersion);
+    await new PostgresWorldBasePreparation(migratorPool).prepare(catalogVersion);
     await pool.query("INSERT INTO accounts (id) VALUES ($1)", [accountId]);
   }, 30_000);
 
@@ -314,16 +323,18 @@ describe("inicialização retomável de mundo em PostgreSQL", () => {
     }, validated.document, false);
     const identities = new PostgresIdentityReconciliationStore(migratorPool);
     await identities.initializeAssignments(failureCatalogVersion);
+    await new PostgresWorldBasePreparation(migratorPool).prepare(failureCatalogVersion);
     const failureSave = await saves.create(accountId, `world-init-recover-${randomUUID()}`, {
       name: "Fixture recuperável", catalogVersion: failureCatalogVersion, clubId: "fixture-club-lakeside"
     });
     const saveId = failureSave.save.id;
+    await pool.query("UPDATE saves SET world_model=1 WHERE id=$1", [saveId]);
     await migratorPool.query(
       "DELETE FROM identity_occurrence_assignments WHERE source_sha256 = $1 AND occurrence_id = 'fixture-player-homonym-a'",
       [failureCatalogVersion]
     );
     await runRealWorker(["--target=test", `--save-id=${saveId}`, "--once"]);
-    expect(await lifecycle(saveId)).toMatchObject({ state: "failed", slot: null, worldDate: null });
+    expect(await lifecycle(saveId)).toMatchObject({ state: "failed", slot: null, worldDate: "2027-07-01" });
     const failedJob = await pool.query<{ status: string; failure_code: string; random_seed: Buffer }>(
       "SELECT status, failure_code, random_seed FROM save_world_initializations WHERE account_id = $1 AND save_id = $2", [accountId, saveId]
     );

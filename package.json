@@ -34,6 +34,7 @@
     "account:create": "node --env-file-if-exists=.env --import tsx backend/scripts/account-create-cli.ts",
     "auth:verify-local": "node --env-file-if-exists=.env --import tsx backend/scripts/auth-smoke-cli.ts",
     "catalog:import": "node --env-file-if-exists=.env --import tsx backend/scripts/catalog-cli.ts import",
+    "world:prepare": "node --env-file-if-exists=.env --import tsx backend/scripts/catalog-cli.ts prepare-world",
     "catalog:verify": "node --env-file-if-exists=.env --import tsx backend/scripts/catalog-cli.ts verify",
     "catalog:fixture:verify": "node --env-file-if-exists=.env --import tsx backend/scripts/catalog-fixture-cli.ts verify",
     "sports-catalog:inventory": "node --env-file-if-exists=.env --import tsx backend/scripts/sports-catalog-cli.ts inventory",

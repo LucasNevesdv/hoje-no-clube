@@ -225,14 +225,21 @@ afterAll(async () => {
       ...fixtureHashes,
       ...stale.rows.map((row) => row.source_sha256)
     ])];
-    if (cleanupHashes.length > 0) {
+    const retained=await migratorPool.query<{source_sha256:string}>(
+      `SELECT source_sha256 FROM catalog_world_base_versions WHERE source_sha256=ANY($1::text[])
+       UNION SELECT catalog_version_sha256 AS source_sha256 FROM saves WHERE catalog_version_sha256=ANY($1::text[])`,
+      [cleanupHashes]
+    );
+    const retainedHashes=new Set(retained.rows.map(row=>row.source_sha256));
+    const removable=cleanupHashes.filter(hash=>!retainedHashes.has(hash));
+    if (removable.length > 0) {
       await migratorPool.query(
         "DELETE FROM catalog_players WHERE source_sha256 = ANY($1::text[])",
-        [cleanupHashes]
+        [removable]
       );
       await migratorPool.query(
         "DELETE FROM catalog_import_versions WHERE source_sha256 = ANY($1::text[])",
-        [cleanupHashes]
+        [removable]
       );
     }
   }
@@ -528,41 +535,35 @@ describe("catalog import and PostgreSQL queries", () => {
 
   it("imports the fixed development fixture, queries its relations, and rejects it as the official full catalog", async () => {
     const read = await readCatalogJson(resolve(developmentFixtureFile));
-    const { document, counts } = validateCatalog(read.document);
+    const parsed = read.document as SourceObject;
+    const source = { ...parsed, _fixture: { ...(parsed._fixture as SourceObject), variant: `catalog-integration-${randomUUID()}` } };
+    const sourceBytes = Buffer.from(JSON.stringify(source));
+    const sourceSha256 = createHash("sha256").update(sourceBytes).digest("hex");
+    const { document, counts } = validateCatalog(source);
     const marker = document._fixture as SourceObject;
     expect(marker).toMatchObject({
       id: "catalog-small-v1",
       kind: "synthetic-test-only",
       fullCatalogEligible: false
     });
-    fixtureHashes.push(read.sourceSha256);
+    fixtureHashes.push(sourceSha256);
 
     await verifyDatabaseIdentity(migratorPool, "test", "futebas_migrator");
     const existing = await migratorPool.query<{ source_file: string }>(
       "SELECT source_file FROM catalog_import_versions WHERE source_sha256 = $1",
-      [read.sourceSha256]
+      [sourceSha256]
     );
     expect(existing.rows.every((row) => row.source_file === developmentFixtureFile)).toBe(true);
-    if (existing.rowCount) {
-      await migratorPool.query(
-        "DELETE FROM catalog_players WHERE source_sha256 = $1",
-        [read.sourceSha256]
-      );
-      await migratorPool.query(
-        "DELETE FROM catalog_import_versions WHERE source_sha256 = $1 AND source_file = $2",
-        [read.sourceSha256, developmentFixtureFile]
-      );
-    }
     const cleared = await migratorPool.query(
       "SELECT source_sha256 FROM catalog_import_versions WHERE source_sha256 = $1",
-      [read.sourceSha256]
+      [sourceSha256]
     );
-    expect(cleared.rowCount).toBe(0);
+    expect(cleared.rowCount).toBe(existing.rowCount);
 
     const metadata = {
-      sourceSha256: read.sourceSha256,
+      sourceSha256,
       sourceFile: developmentFixtureFile,
-      sourceBytes: read.sourceBytes,
+      sourceBytes: sourceBytes.length,
       format: document.formato,
       counts
     };
@@ -570,7 +571,7 @@ describe("catalog import and PostgreSQL queries", () => {
     await expect(importer.execute(metadata, document)).rejects.toThrow(/Contagem oficial divergente/);
     const afterRejectedOfficialImport = await migratorPool.query(
       "SELECT source_sha256 FROM catalog_import_versions WHERE source_sha256 = $1",
-      [read.sourceSha256]
+      [sourceSha256]
     );
     expect(afterRejectedOfficialImport.rowCount).toBe(0);
 
@@ -592,7 +593,7 @@ describe("catalog import and PostgreSQL queries", () => {
       new PostgresIdentityReconciliationStore(migratorPool)
     );
     const firstIdentityScan = await identities.execute();
-    expect(firstIdentityScan.sourceSha256).toBe(read.sourceSha256);
+    expect(firstIdentityScan.sourceSha256).toBe(sourceSha256);
     expect(firstIdentityScan.initializedOccurrences).toBe(5);
     expect(firstIdentityScan.detectedCandidates).toBe(1);
 
@@ -661,7 +662,7 @@ describe("catalog import and PostgreSQL queries", () => {
     expect(secondImport.alreadyImported).toBe(true);
     expect(secondImport.counts).toEqual(firstImport.counts);
     const active = await catalogStore.getActiveImportSummary();
-    expect(active).toMatchObject({ sourceSha256: read.sourceSha256, counts: firstImport.counts });
+    expect(active).toMatchObject({ sourceSha256, counts: firstImport.counts });
     const secondIdentityScan = await identities.execute();
     expect(secondIdentityScan.initializedOccurrences).toBe(0);
     expect(secondIdentityScan.occurrenceCount).toBe(5);

@@ -47,7 +47,11 @@ export interface SaveSlotStore {
 }
 
 export interface CatalogSaveReferenceStore {
-  containsCompleteClub(catalogVersion: string, clubId: string): Promise<boolean>;
+  getWorldCreationContext(catalogVersion: string, clubId: string): Promise<{
+    worldDate: string;
+    worldBaseVersion: number;
+    rulesVersion: number;
+  } | null>;
 }
 
 export interface CommandReceiptStore {
@@ -91,4 +95,8 @@ export interface IdempotentSaveIdGenerator {
 
 export interface PayloadHasher {
   hash(value: JsonValue): string;
+}
+
+export interface InitializationSeedGenerator {
+  next(): Buffer;
 }

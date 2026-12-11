@@ -9,6 +9,26 @@ export interface RecoverySnapshot {
   transformations: string[];
   save: SnapshotRow;
   tables: Record<string, SnapshotRow[]>;
+  sharedWorldBase?: {
+    sourceSha256: string;
+    projectionVersion: number;
+    rulesVersion: number;
+    playerCount: number;
+    clubCount: number;
+    divisionCount: number;
+    calendarRowCount: number;
+    editionCount: number;
+    matchCount: number;
+    preparedBytes: string;
+    preparationMs: number;
+    actualPlayerCount: number;
+    actualClubCount: number;
+    actualCalendarRowCount: number;
+    selectedClubExists: boolean;
+    invalidPlayerOverrides: number;
+    invalidContractOverrides: number;
+    invalidClubOverrides: number;
+  };
 }
 
 export function upgradeRecoveryCopy(source: RecoverySnapshot): RecoverySnapshot {
@@ -33,6 +53,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   if (save.lifecycle_state !== "ready") issues.push("WORLD_IN_PROGRESS: uma construção ou falha não é uma carreira pronta.");
   if (save.lifecycle_state !== null && (typeof save.manager_name !== "string" || !save.manager_name.trim())) issues.push("MANAGER_NAME_MISSING");
   const world = rows("save_worlds")[0];
+  const preparedBase = world?.storage_model === "catalog_base_v2";
   if (!world || world.status !== "ready" || world.world_date !== save.world_date || world.source_sha256 !== save.catalog_version_sha256) issues.push("WORLD_STATE_INVALID");
   for (const [table, records] of Object.entries(snapshot.tables)) {
     if (table.startsWith("save_world") || ["events","command_receipts"].includes(table)) {
@@ -46,27 +67,53 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   const catalogDivisions=new Set(rows("catalog_divisions").map(row=>row.id));
   const catalogCountries=new Set(rows("catalog_countries").map(row=>row.id));
   if (!/^\d+$/.test(String(save.revision))) issues.push("REVISION_INVALID");
-  if (!clubs.has(save.club_id) || world?.selected_club_id!==save.club_id) issues.push("SELECTED_CLUB_MISSING");
-  if (rows("catalog_clubs").some(row=>!catalogDivisions.has(row.division_id)||!catalogCountries.has(row.country_id))) issues.push("CATALOG_REFERENCE_INVALID");
+  if (world?.selected_club_id!==save.club_id || (preparedBase
+    ? !snapshot.sharedWorldBase?.selectedClubExists
+    : !clubs.has(save.club_id))) issues.push("SELECTED_CLUB_MISSING");
+  if (!preparedBase && rows("catalog_clubs").some(row=>!catalogDivisions.has(row.division_id)||!catalogCountries.has(row.country_id))) issues.push("CATALOG_REFERENCE_INVALID");
   for (const [table,records] of Object.entries(snapshot.tables)) if(table.startsWith("catalog_") && records.some(row=>row.source_sha256!==save.catalog_version_sha256)) issues.push("CATALOG_VERSION_MISMATCH");
-  if (rows("save_world_clubs").some(row=>!catalogClubs.has(row.club_id)||!/^-?\d+$/.test(String(row.balance_cents)))) issues.push("WORLD_CLUB_INVALID");
+  if (!preparedBase && rows("save_world_clubs").some(row=>!catalogClubs.has(row.club_id)||!/^-?\d+$/.test(String(row.balance_cents)))) issues.push("WORLD_CLUB_INVALID");
   if ([...players.values()].some(row=>!catalogPlayers.has(row.occurrence_id)||typeof row.person_id!=="string")) issues.push("WORLD_PLAYER_INVALID");
-  if (clubs.size !== rows("catalog_clubs").length || players.size !== rows("catalog_players").length) issues.push("CATALOG_WORLD_COUNTS_INVALID");
+  if (!preparedBase && (clubs.size !== rows("catalog_clubs").length || players.size !== rows("catalog_players").length)) issues.push("CATALOG_WORLD_COUNTS_INVALID");
   if (rows("catalog_import_versions")[0]?.source_sha256 !== save.catalog_version_sha256) issues.push("CATALOG_VERSION_MISSING");
   for (const player of players.values()) if (player.club_id !== null && !clubs.has(player.club_id)) issues.push("PLAYER_CLUB_MISSING");
   const contracts = rows("save_world_player_contracts");
   if(new Set(contracts.map(row=>row.occurrence_id)).size!==contracts.length)issues.push("DUPLICATE_CONTRACT");
-  if (contracts.length !== [...players.values()].filter(row=>row.club_id!==null).length) issues.push("CONTRACT_COUNT_INVALID");
+  if (!preparedBase && contracts.length !== [...players.values()].filter(row=>row.club_id!==null).length) issues.push("CONTRACT_COUNT_INVALID");
   for (const contract of contracts) {
-    if (!players.has(contract.occurrence_id) || !clubs.has(contract.club_id) || players.get(contract.occurrence_id)?.club_id !== contract.club_id) issues.push("CONTRACT_REFERENCE_INVALID");
+    if (!preparedBase && (!players.has(contract.occurrence_id) || !clubs.has(contract.club_id) || players.get(contract.occurrence_id)?.club_id !== contract.club_id)) issues.push("CONTRACT_REFERENCE_INVALID");
     if (!/^\d+$/.test(String(contract.monthly_salary_cents))) issues.push("CONTRACT_MONEY_INVALID");
+  }
+  if (preparedBase) {
+    const base=snapshot.sharedWorldBase;
+    const version=rows("catalog_world_base_versions")[0];
+    if (!base || !version || base.sourceSha256!==save.catalog_version_sha256 || base.sourceSha256!==version.source_sha256 ||
+      base.projectionVersion!==Number(save.world_base_version) || base.projectionVersion!==Number(world?.world_base_version) ||
+      base.rulesVersion!==Number(save.rules_version) || base.rulesVersion!==Number(world?.rules_version) ||
+      Number(version.player_count)!==base.playerCount || Number(version.club_count)!==base.clubCount ||
+      Number(version.division_count)!==base.divisionCount || base.playerCount!==base.actualPlayerCount ||
+      base.clubCount!==base.actualClubCount || base.calendarRowCount!==base.actualCalendarRowCount ||
+      base.calendarRowCount!==base.divisionCount*12 || !base.selectedClubExists ||
+      base.invalidPlayerOverrides!==0 || base.invalidContractOverrides!==0 || base.invalidClubOverrides!==0) issues.push("SHARED_WORLD_BASE_INVALID");
+    if (rows("save_world_players").length || rows("save_world_player_contracts").length || rows("save_world_clubs").length) issues.push("PREPARED_WORLD_HAS_DUPLICATED_SNAPSHOT");
+    if (rows("save_world_division_states").length!==base?.divisionCount) issues.push("WORLD_CALENDAR_COUNT_INVALID");
+    for(const override of rows("save_world_player_overrides")) {
+      if(typeof override.occurrence_id!=="string" || typeof override.club_override_present!=="boolean" ||
+        (!override.club_override_present && override.club_id!==null) || typeof override.state_overrides!=="object" || override.state_overrides===null || Array.isArray(override.state_overrides)) issues.push("PLAYER_OVERRIDE_INVALID");
+    }
+    for(const override of rows("save_world_player_contract_overrides")) {
+      if(typeof override.occurrence_id!=="string" || !["active","released"].includes(String(override.state))) issues.push("PLAYER_CONTRACT_OVERRIDE_INVALID");
+      if(override.state==="released" && (override.club_id!==null || override.years_remaining!==null || override.monthly_salary_cents!==null)) issues.push("PLAYER_RELEASE_OVERRIDE_INVALID");
+      if(override.state==="active" && (typeof override.club_id!=="string" || !Number.isInteger(Number(override.years_remaining)) || Number(override.years_remaining)<1 || Number(override.years_remaining)>4 || !/^\d+$/.test(String(override.monthly_salary_cents)))) issues.push("PLAYER_ACTIVE_CONTRACT_OVERRIDE_INVALID");
+    }
   }
   const matches = rows("save_world_matches");
   const editions=new Map(rows("save_world_editions").map(row=>[row.edition_id,row.definition as unknown as AlignmentDefinition]));
   const confrontations=new Set<string>();
   const ids = new Set<JsonValue>();
   for (const match of matches) {
-    if (ids.has(match.match_id!) || !clubs.has(match.home_club_id) || !clubs.has(match.away_club_id)) issues.push("MATCH_REFERENCE_INVALID");
+    if (ids.has(match.match_id!) || (!preparedBase && (!clubs.has(match.home_club_id) || !clubs.has(match.away_club_id))) ||
+      (preparedBase && match.source_sha256!==save.catalog_version_sha256)) issues.push("MATCH_REFERENCE_INVALID");
     ids.add(match.match_id!);
     const confrontation=JSON.stringify([match.edition_id,match.phase_id,match.group_id,match.round_number,...[match.home_club_id,match.away_club_id].map(String).sort()]);
     if(confrontations.has(confrontation))issues.push("DUPLICATE_FIXTURE");confrontations.add(confrontation);

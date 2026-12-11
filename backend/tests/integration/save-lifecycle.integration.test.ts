@@ -10,12 +10,13 @@ import { createNodeAuthCrypto, nodePasswordHasher } from "../../src/modules/auth
 import { createSaveContextApplication } from "../../src/modules/save-context/application/index.js";
 import { createSaveLifecycleApplication } from "../../src/modules/save-context/application/use-cases/manage-saves.js";
 import { createPostgresPool } from "../../src/modules/save-context/infrastructure/postgres/database-pool.js";
-import { nodeIdGenerator, nodeIdempotentSaveIdGenerator, nodePayloadHasher } from "../../src/modules/save-context/infrastructure/postgres/node-runtime-services.js";
+import { nodeIdGenerator, nodeIdempotentSaveIdGenerator, nodeInitializationSeedGenerator, nodePayloadHasher } from "../../src/modules/save-context/infrastructure/postgres/node-runtime-services.js";
 import { PostgresUnitOfWork } from "../../src/modules/save-context/infrastructure/postgres/postgres-unit-of-work.js";
 import { runMigrations, verifyDatabaseIdentity } from "../../src/modules/save-context/infrastructure/postgres/migration-runner.js";
 import { parseApiConfig } from "../../src/presentation/http/api-config.js";
 import { buildServer } from "../../src/presentation/http/server.js";
 import { readTestDatabaseSettings } from "../../src/shared/config/database-config.js";
+import { PostgresWorldBasePreparation } from "../../src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js";
 
 const migrationDirectory = resolve(process.cwd(), "backend/migrations");
 const trustedOrigin = "http://127.0.0.1:5173";
@@ -133,7 +134,7 @@ beforeAll(async () => {
       `INSERT INTO catalog_import_versions
         (source_sha256, source_file, source_bytes, format, status, is_active, expected_counts, imported_counts, completed_at)
        VALUES ($1, 'integration-test/task011-save-lifecycle.json', $2, 'futebas-paises-enriquecidos-v2', 'complete', false,
-         '{"countries":1,"divisions":1,"clubs":1}'::jsonb, '{"countries":1,"divisions":1,"clubs":1}'::jsonb, clock_timestamp())`,
+         '{"countries":1,"divisions":1,"clubs":1}'::jsonb, '{"countries":1,"divisions":1,"clubs":1,"playerOccurrences":0}'::jsonb, clock_timestamp())`,
       [fixtureCatalogVersion, Buffer.byteLength(fixtureMarker)]
     );
     await migratorPool.query(
@@ -151,7 +152,7 @@ beforeAll(async () => {
     await migratorPool.query(
       `INSERT INTO catalog_clubs
         (source_sha256, id, country_id, division_id, name, source_order, reputation, top18_roster_strength, financial_data, initial_academy_data, extra_fields)
-       VALUES ($1, 'fixture-club-northvale', 'task011-country', 'task011-division', 'Northvale FC', 0, NULL, NULL, '{}'::jsonb, '{}'::jsonb, '{}'::jsonb)`,
+       VALUES ($1, 'fixture-club-northvale', 'task011-country', 'task011-division', 'Northvale FC', 0, NULL, NULL, '{"caixa_inicial":"0"}'::jsonb, '{}'::jsonb, '{}'::jsonb)`,
       [fixtureCatalogVersion]
     );
     await migratorPool.query("COMMIT");
@@ -159,6 +160,7 @@ beforeAll(async () => {
     await migratorPool.query("ROLLBACK");
     throw error;
   }
+  await new PostgresWorldBasePreparation(migratorPool).prepare(fixtureCatalogVersion);
 
   const authCrypto = createNodeAuthCrypto(settings.runtimeUrl);
   accountCreator = createAuthApplication(
@@ -175,7 +177,8 @@ beforeAll(async () => {
   savesApplication = createSaveLifecycleApplication(unitOfWork, {
     ids: nodeIdGenerator,
     saveIds: nodeIdempotentSaveIdGenerator,
-    payloadHasher: nodePayloadHasher
+    payloadHasher: nodePayloadHasher,
+    initializationSeeds: nodeInitializationSeedGenerator
   });
   const authApplication = createAuthApplication(
     new PostgresAuthStore(runtimePool),
@@ -200,6 +203,10 @@ afterAll(async () => {
   await server?.close();
   if (migratorPool && fixtureCatalogVersion) {
     await verifyDatabaseIdentity(migratorPool, "test", "futebas_migrator");
+    for (const table of ["catalog_world_match_templates","catalog_world_edition_templates","catalog_world_calendar_templates","catalog_world_club_base","catalog_world_player_base"]) {
+      await migratorPool.query(`DELETE FROM ${table} WHERE source_sha256=$1`,[fixtureCatalogVersion]);
+    }
+    await migratorPool.query("DELETE FROM catalog_world_base_versions WHERE source_sha256=$1",[fixtureCatalogVersion]);
     await migratorPool.query(
       "DELETE FROM catalog_import_versions WHERE source_sha256 = $1 AND source_file = 'integration-test/task011-save-lifecycle.json'",
       [fixtureCatalogVersion]
@@ -402,7 +409,7 @@ describe("API de ciclo de vida de saves no PostgreSQL", () => {
     const initial = (created.body as unknown as SaveResponse).save;
     expect(initial.status).toBe("initializing");
     expect(initial.canLoadAsReady).toBe(false);
-    expect(initial.worldDate).toBeNull();
+    expect(initial.worldDate).toBe("2027-01-01");
     expect(initial.initializationCompletedAt).toBeNull();
     expect(initial.slotNumber).not.toBeNull();
     const initialLoad = await callApi(user, `/saves/${initial.id}`);
@@ -437,7 +444,7 @@ describe("API de ciclo de vida de saves no PostgreSQL", () => {
     expect(retry.response.status).toBe(202);
     const retried = (retry.body as unknown as SaveResponse).save;
     expect(retried.status).toBe("initializing");
-    expect(retried.worldDate).toBeNull();
+    expect(retried.worldDate).toBe("2027-01-01");
     expect(retried.slotNumber).not.toBeNull();
 
     const ready = await savesApplication.markReady(context, "init-complete", BigInt(retried.revision), "2027-01-01");

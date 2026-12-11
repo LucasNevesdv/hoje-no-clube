@@ -20,6 +20,8 @@ export interface SaveLifecycleRecord {
   saveId: string;
   managerName: string;
   catalogVersion: string;
+  worldBaseVersion: number;
+  rulesVersion: number;
   clubId: string;
   clubName: string;
   clubCashCents: string | null;
@@ -41,6 +43,11 @@ export interface NewSaveLifecycleRecord {
   managerName: string;
   catalogVersion: string;
   clubId: string;
+  worldDate: string;
+  worldBaseVersion: number;
+  rulesVersion: number;
+  randomSeed: Buffer;
+  worldModel: number;
 }
 
 export interface EventDraft {

@@ -1,4 +1,4 @@
-import { randomBytes, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import type { SaveContext } from "../../../save-context/domain/model.js";
 import type { SaveInitializationTransitions, WorkerOptions, WorkerStepResult, WorldInitializationWorkStore } from "../../application/ports.js";
@@ -13,7 +13,7 @@ import {
   resolveSelectedWorldDate
 } from "../../domain/world-calendar.js";
 import { DefinitiveWorldInitializationError } from "../../domain/errors.js";
-import { prepareNextDivision, simulatePastBatch, verifyAlignment } from "./pre-entry-alignment-store.js";
+import { prepareNextDivision, rebuildStandings, simulatePastBatch, verifyAlignment } from "./pre-entry-alignment-store.js";
 
 type Stage = "world" | "clubs" | "players" | "chosen_contracts" | "other_contracts" | "prepare_schedule" | "simulate_past" | "verify" | "publish" | "done";
 type Job = {
@@ -21,9 +21,12 @@ type Job = {
   requested_event_id: string; random_seed: Buffer; stage: Stage; cursor_id: string | null;
   lifecycle_state: string; revision: string; world_date: string | null; lease_owner: string;
   initialization_version: number;
+  world_base_version: number;
+  rules_version: number;
+  world_model: number;
 };
 
-const BATCH_SIZE = 500;
+const BATCH_SIZE = 5000;
 const LEASE_SECONDS = 60;
 
 export class PostgresWorldInitializationStore implements WorldInitializationWorkStore {
@@ -80,11 +83,11 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
       await client.query(
         `INSERT INTO save_world_initializations
           (account_id, save_id, source_sha256, selected_club_id, requested_event_id, random_seed)
-         SELECT s.account_id, s.id, s.catalog_version_sha256, s.club_id, $3, $4
+         SELECT s.account_id, s.id, s.catalog_version_sha256, s.club_id, $3, s.random_seed
          FROM saves s
          WHERE s.account_id = $1 AND s.id = $2 AND s.lifecycle_state = 'initializing'
          ON CONFLICT (account_id, save_id) DO NOTHING`,
-        [event.account_id, event.save_id, event.event_id, randomBytes(32)]
+        [event.account_id, event.save_id, event.event_id]
       );
     }
     await client.query("UPDATE event_outbox SET dispatched_at = clock_timestamp(), attempts = attempts + 1 WHERE event_id = $1", [event.event_id]);
@@ -112,18 +115,19 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
          AND s.account_id = j.account_id AND s.id = j.save_id
        RETURNING j.account_id, j.save_id, j.source_sha256, j.selected_club_id,
          j.requested_event_id, j.random_seed, j.stage, j.cursor_id,
-         s.lifecycle_state, s.revision::text, s.world_date::text, j.lease_owner, j.initialization_version`,
+         s.lifecycle_state, s.revision::text, s.world_date::text, j.lease_owner, j.initialization_version,
+         s.world_base_version, s.rules_version, s.world_model`,
       [saveId ?? null, owner, LEASE_SECONDS]
     );
     return result.rows[0] ?? null;
   }
 
   private async performStage(job: Job, batchSize: number): Promise<"continue" | "publish"> {
-    if (job.stage === "world") return this.initializeWorld(job);
-    if (job.stage === "clubs") return this.copyClubs(job);
-    if (job.stage === "players") return this.copyPlayers(job);
+    if (job.stage === "world") return job.world_model === 2 ? this.initializePreparedWorld(job) : this.initializeWorld(job);
+    if (job.stage === "clubs") return this.copyClubs(job, batchSize);
+    if (job.stage === "players") return this.copyPlayers(job, batchSize);
     if (job.stage === "chosen_contracts") return this.createChosenContracts(job);
-    if (job.stage === "other_contracts") return this.createOtherContracts(job);
+    if (job.stage === "other_contracts") return this.createOtherContracts(job, batchSize);
     if (job.stage === "prepare_schedule" || job.stage === "simulate_past") {
       await this.inTransaction(async (client) => {
         if (job.stage === "prepare_schedule") {
@@ -139,6 +143,80 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
     if (job.stage === "verify") return this.verifyWorld(job);
     if (job.stage === "publish") return this.publishWorld(job);
     await this.settleTerminal(job);
+    return "continue";
+  }
+
+  private async initializePreparedWorld(job: Job): Promise<"continue"> {
+    await this.inTransaction(async (client) => {
+      if (job.world_model !== 2 || job.world_base_version < 1 || job.rules_version < 1 || !job.world_date) {
+        throw new DefinitiveWorldInitializationError("WORLD_CREATION_METADATA_INVALID", "A versão da base, das regras ou a data mundial não foi persistida na criação.");
+      }
+      const base = await client.query<{
+        player_count: number; club_count: number; division_count: number; calendar_row_count: number;
+      }>(
+        `SELECT player_count, club_count, division_count, calendar_row_count
+         FROM catalog_world_base_versions WHERE source_sha256=$1 AND projection_version=$2 AND rules_version=$3`,
+        [job.source_sha256, job.world_base_version, job.rules_version]
+      );
+      const prepared = base.rows[0];
+      if (!prepared || prepared.player_count < 1 || prepared.club_count < 1 || prepared.division_count < 1 ||
+          prepared.calendar_row_count !== prepared.division_count * 12) {
+        throw new DefinitiveWorldInitializationError("WORLD_BASE_INCOMPLETE", "A projeção publicada não contém jogadores, clubes e calendários completos.");
+      }
+      const defaultCalendar = await client.query<{ world_date: string }>(
+        `SELECT t.world_date::text FROM catalog_clubs c
+         JOIN catalog_world_calendar_templates t ON t.source_sha256=c.source_sha256
+          AND t.projection_version=$3 AND t.division_id=c.division_id AND t.is_default
+         WHERE c.source_sha256=$1 AND c.id=$2`, [job.source_sha256, job.selected_club_id, job.world_base_version]
+      );
+      if (defaultCalendar.rows[0]?.world_date !== job.world_date) {
+        throw new DefinitiveWorldInitializationError("WORLD_CALENDAR_DEFAULT_MISMATCH", "A data persistida não corresponde ao calendário de entrada do clube.");
+      }
+      await client.query(
+        `INSERT INTO save_worlds
+          (account_id, save_id, source_sha256, selected_club_id, world_date, world_date_precision, random_seed,
+           status, storage_model, world_base_version, rules_version)
+         VALUES ($1,$2,$3,$4,$5,'month_anchor',$6,'building','catalog_base_v2',$7,$8)
+         ON CONFLICT (account_id, save_id) DO NOTHING`,
+        [job.account_id, job.save_id, job.source_sha256, job.selected_club_id, job.world_date,
+          job.random_seed, job.world_base_version, job.rules_version]
+      );
+      const calendars = await client.query(
+        `INSERT INTO save_world_division_states
+          (account_id,save_id,division_id,source_sha256,competition_season,calendar_type,season_start_date,
+           world_date,temporal_state,active_season_label,season_end_date,start_month_origin,alignment_missing)
+         SELECT $1,$2,division_id,source_sha256,competition_season,calendar_type,season_start_date,world_date,
+           temporal_state,active_season_label,season_end_date,start_month_origin,alignment_missing
+         FROM catalog_world_calendar_templates
+         WHERE source_sha256=$3 AND projection_version=$4 AND world_date=$5
+         ON CONFLICT (account_id,save_id,division_id) DO NOTHING`,
+        [job.account_id, job.save_id, job.source_sha256, job.world_base_version, job.world_date]
+      );
+      if (calendars.rowCount !== prepared.division_count) {
+        throw new DefinitiveWorldInitializationError("WORLD_CALENDAR_TEMPLATE_MISSING", "A estrutura preparada não contém o calendário de todas as divisões para a data mundial.");
+      }
+      await client.query(
+        `INSERT INTO save_world_editions(account_id,save_id,edition_id,division_id,definition)
+         SELECT $1,$2,edition_id,division_id,definition FROM catalog_world_edition_templates
+         WHERE source_sha256=$3 AND projection_version=$4 AND world_date=$5
+         ON CONFLICT (account_id,save_id,edition_id) DO NOTHING`,
+        [job.account_id, job.save_id, job.source_sha256, job.world_base_version, job.world_date]
+      );
+      await client.query(
+        `INSERT INTO save_world_matches
+          (account_id,save_id,match_id,edition_id,phase_id,group_id,round_number,match_date,home_club_id,away_club_id,source_sha256)
+         SELECT $1,$2,match_id,edition_id,phase_id,group_id,round_number,match_date,home_club_id,away_club_id,source_sha256
+         FROM catalog_world_match_templates
+         WHERE source_sha256=$3 AND projection_version=$4 AND world_date=$5
+         ON CONFLICT (account_id,save_id,match_id) DO NOTHING`,
+        [job.account_id, job.save_id, job.source_sha256, job.world_base_version, job.world_date]
+      );
+      const editions = await client.query<{ definition: import("../../domain/pre-entry-sport.js").AlignmentDefinition }>(
+        `SELECT definition FROM save_world_editions WHERE account_id=$1 AND save_id=$2`, [job.account_id, job.save_id]
+      );
+      for (const { definition } of editions.rows) await rebuildStandings(client, jobContext(job), definition);
+      await this.advance(client, job, "simulate_past", null);
+    });
     return "continue";
   }
 
@@ -229,12 +307,12 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
     return "continue";
   }
 
-  private async copyClubs(job: Job): Promise<"continue"> {
+  private async copyClubs(job: Job, batchSize: number): Promise<"continue"> {
     await this.inTransaction(async (client) => {
       const rows = await client.query<{ id: string; financial_data: Record<string, unknown> }>(
         `SELECT id, financial_data FROM catalog_clubs
          WHERE source_sha256 = $1 AND ($2::text IS NULL OR id > $2)
-         ORDER BY id LIMIT $3`, [job.source_sha256, job.cursor_id, BATCH_SIZE]
+         ORDER BY id LIMIT $3`, [job.source_sha256, job.cursor_id, batchSize]
       );
       if (rows.rows.length === 0) { await this.advance(client, job, "players", null); return null; }
       const clubs = rows.rows.map((row) => ({ club_id: row.id, source_sha256: job.source_sha256, balance_cents: moneyCents(row.financial_data.caixa_inicial, "club balance") }));
@@ -251,7 +329,7 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
     return "continue";
   }
 
-  private async copyPlayers(job: Job): Promise<"continue"> {
+  private async copyPlayers(job: Job, batchSize: number): Promise<"continue"> {
     await this.inTransaction(async (client) => {
       const rows = await client.query<{
         id: string; person_id: string | null; club_id: string | null; is_free: boolean; birth_date: string | null;
@@ -266,7 +344,7 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
          LEFT JOIN identity_occurrence_assignments identity
            ON identity.source_sha256 = p.source_sha256 AND identity.occurrence_id = p.id
          WHERE p.source_sha256 = $1 AND ($2::text IS NULL OR p.id > $2)
-         ORDER BY p.id LIMIT $3`, [job.source_sha256, job.cursor_id, BATCH_SIZE]
+         ORDER BY p.id LIMIT $3`, [job.source_sha256, job.cursor_id, batchSize]
       );
       if (rows.rows.length === 0) { await this.advance(client, job, "chosen_contracts", null); return; }
       const worldDateResult = await client.query<{ world_date: string }>("SELECT world_date::text FROM save_worlds WHERE account_id = $1 AND save_id = $2", [job.account_id, job.save_id]);
@@ -329,14 +407,14 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
     return "continue";
   }
 
-  private async createOtherContracts(job: Job): Promise<"continue"> {
+  private async createOtherContracts(job: Job, batchSize: number): Promise<"continue"> {
     await this.inTransaction(async (client) => {
       const players = await client.query<{ occurrence_id: string; club_id: string; salary: unknown }>(
         `SELECT p.id AS occurrence_id, p.club_id, p.financial_data->>'salario_mensal' AS salary
          FROM catalog_players p
          WHERE p.source_sha256 = $1 AND p.club_id IS NOT NULL AND p.club_id <> $2
            AND NOT p.is_free AND ($3::text IS NULL OR p.id > $3)
-         ORDER BY p.id LIMIT $4`, [job.source_sha256, job.selected_club_id, job.cursor_id, BATCH_SIZE]
+         ORDER BY p.id LIMIT $4`, [job.source_sha256, job.selected_club_id, job.cursor_id, batchSize]
       );
       if (players.rows.length === 0) { await this.advance(client, job, job.initialization_version >= 2 ? "prepare_schedule" : "verify", null); return; }
       const contracts = players.rows.map((player) => ({
@@ -360,6 +438,73 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
   private async verifyWorld(job: Job): Promise<"continue"> {
     await this.inTransaction(async (client) => {
       if (job.initialization_version >= 2) await verifyAlignment(client, jobContext(job));
+      if (job.world_model === 2) {
+        const integrity = await client.query<{
+          prepared_players: string; catalog_players: string; prepared_clubs: string; catalog_clubs: string;
+          prepared_divisions: string; catalog_divisions: string; calendar_states: string;
+          base_player_rows: string; copied_player_rows: string; copied_contract_rows: string; copied_club_rows: string;
+          template_editions: string; saved_editions: string; template_matches: string; saved_matches: string;
+          world_status: string | null; world_date: string | null; world_seed: Buffer | null; save_seed: Buffer | null;
+          world_base_version: number | null; rules_version: number | null;
+        }>(
+          `SELECT
+             (SELECT player_count::text FROM catalog_world_base_versions WHERE source_sha256=$1 AND projection_version=$4) prepared_players,
+             (SELECT count(*)::text FROM catalog_players WHERE source_sha256=$1) catalog_players,
+             (SELECT club_count::text FROM catalog_world_base_versions WHERE source_sha256=$1 AND projection_version=$4) prepared_clubs,
+             (SELECT count(*)::text FROM catalog_clubs WHERE source_sha256=$1) catalog_clubs,
+             (SELECT division_count::text FROM catalog_world_base_versions WHERE source_sha256=$1 AND projection_version=$4) prepared_divisions,
+             (SELECT count(*)::text FROM catalog_divisions WHERE source_sha256=$1) catalog_divisions,
+             (SELECT count(*)::text FROM save_world_division_states WHERE account_id=$2 AND save_id=$3 AND world_date=$5) calendar_states,
+             (SELECT count(*)::text FROM catalog_world_player_base WHERE source_sha256=$1 AND projection_version=$4) base_player_rows,
+             (SELECT count(*)::text FROM save_world_players WHERE account_id=$2 AND save_id=$3) copied_player_rows,
+             (SELECT count(*)::text FROM save_world_player_contracts WHERE account_id=$2 AND save_id=$3) copied_contract_rows,
+             (SELECT count(*)::text FROM save_world_clubs WHERE account_id=$2 AND save_id=$3) copied_club_rows,
+             (SELECT count(*)::text FROM catalog_world_edition_templates WHERE source_sha256=$1 AND projection_version=$4 AND world_date=$5) template_editions,
+             (SELECT count(*)::text FROM save_world_editions WHERE account_id=$2 AND save_id=$3) saved_editions,
+             (SELECT count(*)::text FROM catalog_world_match_templates WHERE source_sha256=$1 AND projection_version=$4 AND world_date=$5) template_matches,
+             (SELECT count(*)::text FROM save_world_matches WHERE account_id=$2 AND save_id=$3) saved_matches,
+             w.status AS world_status,w.world_date::text,w.random_seed AS world_seed,s.random_seed AS save_seed,
+             w.world_base_version,w.rules_version
+           FROM save_worlds w JOIN saves s ON s.account_id=w.account_id AND s.id=w.save_id
+           WHERE w.account_id=$2 AND w.save_id=$3 AND w.storage_model='catalog_base_v2'`,
+          [job.source_sha256, job.account_id, job.save_id, job.world_base_version, job.world_date]
+        );
+        const prepared = integrity.rows[0];
+        if (!prepared || prepared.world_status !== "building" || prepared.world_date !== job.world_date ||
+            prepared.world_base_version !== job.world_base_version || prepared.rules_version !== job.rules_version ||
+            !prepared.world_seed?.equals(prepared.save_seed ?? Buffer.alloc(0)) ||
+            prepared.prepared_players !== prepared.catalog_players || prepared.prepared_clubs !== prepared.catalog_clubs ||
+            prepared.prepared_divisions !== prepared.catalog_divisions || prepared.base_player_rows !== prepared.catalog_players ||
+            prepared.calendar_states !== prepared.catalog_divisions || prepared.copied_player_rows !== "0" ||
+            prepared.copied_contract_rows !== "0" || prepared.copied_club_rows !== "0" ||
+            prepared.template_editions !== prepared.saved_editions || prepared.template_matches !== prepared.saved_matches) {
+          throw new DefinitiveWorldInitializationError("WORLD_BASE_INTEGRITY_CHECK_FAILED", "A base, calendário, semente ou projeção da carreira não corresponde à versão publicada.");
+        }
+        const roster = await client.query<{ occurrence_id: string }>(
+          `SELECT occurrence_id FROM catalog_world_player_base
+           WHERE source_sha256=$1 AND projection_version=$2 AND original_club_id=$3 ORDER BY occurrence_id`,
+          [job.source_sha256, job.world_base_version, job.selected_club_id]
+        );
+        const assignments = assignChosenClubContracts(job.random_seed.toString("hex"), job.selected_club_id, roster.rows.map((row) => row.occurrence_id));
+        const oneYears = assignments.filter((entry) => entry.yearsRemaining === 1).length;
+        const twoYears = assignments.filter((entry) => entry.yearsRemaining === 2).length;
+        if (oneYears + twoYears !== roster.rowCount ||
+            (roster.rowCount % 2 === 0 ? oneYears !== twoYears : Math.abs(oneYears - twoYears) !== 1)) {
+          throw new DefinitiveWorldInitializationError("CHOSEN_CLUB_CONTRACT_SPLIT_INVALID", "A divisão determinística dos contratos do clube escolhido é inconsistente.");
+        }
+        const overrides = await client.query<{ invalid: string }>(
+          `SELECT count(*)::text AS invalid FROM save_world_player_overrides o
+           LEFT JOIN catalog_world_player_base p ON p.source_sha256=$1 AND p.projection_version=$4 AND p.occurrence_id=o.occurrence_id
+           LEFT JOIN catalog_clubs c ON c.source_sha256=$1 AND c.id=o.club_id
+           WHERE o.account_id=$2 AND o.save_id=$3 AND (p.occurrence_id IS NULL OR (o.club_override_present AND o.club_id IS NOT NULL AND c.id IS NULL))`,
+          [job.source_sha256, job.account_id, job.save_id, job.world_base_version]
+        );
+        if (overrides.rows[0]?.invalid !== "0") {
+          throw new DefinitiveWorldInitializationError("WORLD_OVERRIDE_REFERENCE_INVALID", "Uma alteração da carreira aponta para ocorrência ou clube inexistente.");
+        }
+        await this.advance(client, job, "publish", null);
+        return;
+      }
       const counts = await client.query<{ clubs: string; players: string; linked: string; contracts: string; free_with_contracts: string }>(
         `SELECT
           (SELECT count(*) FROM catalog_clubs WHERE source_sha256 = $1) AS clubs,

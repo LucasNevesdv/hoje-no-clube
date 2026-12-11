@@ -44,15 +44,35 @@ export async function simulatePastBatch(client: PoolClient, context: SaveContext
      WHERE m.account_id=$1 AND m.save_id=$2 AND m.state='scheduled' AND m.match_date<w.world_date
      ORDER BY m.match_date,m.match_id LIMIT $3`, [...params(context),batchSize]);
   if (!matches.rows.length) return null;
-  const strength = await client.query<{ club_id: string; strength: string }>(
-    `SELECT club_id,avg((base_state->>'overall')::numeric)::text AS strength FROM save_world_players WHERE account_id=$1 AND save_id=$2 AND club_id IS NOT NULL GROUP BY club_id`, params(context));
+  const model = await client.query<{ storage_model: string; source_sha256: string; world_base_version: number }>(
+    "SELECT storage_model,source_sha256,world_base_version FROM save_worlds WHERE account_id=$1 AND save_id=$2", params(context));
+  const world = model.rows[0];
+  if (!world) throw new DefinitiveWorldInitializationError("WORLD_SNAPSHOT_MISSING", "O snapshot do mundo não foi persistido.");
+  const strength = world.storage_model === "catalog_base_v2"
+    ? await client.query<{ club_id: string; strength: string }>(
+      `SELECT base.original_club_id AS club_id,avg(player.overall)::text AS strength
+       FROM catalog_world_player_base base JOIN catalog_players player
+         ON player.source_sha256=base.source_sha256 AND player.id=base.occurrence_id
+       WHERE base.source_sha256=$1 AND base.projection_version=$2 AND base.original_club_id IS NOT NULL
+       GROUP BY base.original_club_id`, [world.source_sha256,world.world_base_version])
+    : await client.query<{ club_id: string; strength: string }>(
+      `SELECT club_id,avg((base_state->>'overall')::numeric)::text AS strength
+       FROM save_world_players WHERE account_id=$1 AND save_id=$2 AND club_id IS NOT NULL GROUP BY club_id`, params(context));
   const byClub = new Map(strength.rows.map((row) => [row.club_id,Number(row.strength)]));
+  const results: Array<{ match_id: string; home_goals: number; away_goals: number }> = [];
   for (const match of matches.rows) {
     const home = byClub.get(match.home_club_id); const away = byClub.get(match.away_club_id);
     if (home === undefined || away === undefined) throw new DefinitiveWorldInitializationError("CLUB_STRENGTH_MISSING", "Faltam atributos materializados de um participante.");
     const score = simulateScore(home,away,0.25,matchRandom(seed,match.match_id));
-    await client.query(`UPDATE save_world_matches SET state='confirmed',home_goals=$4,away_goals=$5,result_origin='pre_entry_simulation_v1' WHERE account_id=$1 AND save_id=$2 AND match_id=$3 AND state='scheduled'`, [...params(context),match.match_id,score.homeGoals,score.awayGoals]);
+    results.push({match_id:match.match_id,home_goals:score.homeGoals,away_goals:score.awayGoals});
   }
+  const updated=await client.query(
+    `UPDATE save_world_matches m SET state='confirmed',home_goals=r.home_goals,away_goals=r.away_goals,result_origin='pre_entry_simulation_v1'
+     FROM jsonb_to_recordset($3::jsonb) AS r(match_id text,home_goals integer,away_goals integer)
+     WHERE m.account_id=$1 AND m.save_id=$2 AND m.match_id=r.match_id AND m.state='scheduled'`,
+    [...params(context),JSON.stringify(results)]
+  );
+  if(updated.rowCount!==results.length) throw new Error("PRE_ENTRY_BATCH_WRITE_DIVERGED");
   const affected = [...new Set(matches.rows.map((row) => row.edition_id))];
   const editions = await client.query<{ definition: AlignmentDefinition; division_id: string }>(`SELECT definition,division_id FROM save_world_editions WHERE account_id=$1 AND save_id=$2 AND edition_id=ANY($3::text[])`, [...params(context),affected]);
   for (const edition of editions.rows) {
@@ -70,7 +90,7 @@ async function standings(client: PoolClient, context: SaveContext, definition: A
     rows: calculateStandings(group.participantClubIds ?? [],results.rows.filter((row) => row.phase_id === phase.id && row.group_id === group.id).map(asResult),phase.roundRobin!)
   })));
 }
-async function rebuildStandings(client: PoolClient, context: SaveContext, definition: AlignmentDefinition): Promise<void> {
+export async function rebuildStandings(client: PoolClient, context: SaveContext, definition: AlignmentDefinition): Promise<void> {
   for (const table of await standings(client,context,definition)) await client.query(
     `INSERT INTO save_world_standings(account_id,save_id,edition_id,phase_id,group_id,table_rows) VALUES($1,$2,$3,$4,$5,$6)
      ON CONFLICT(account_id,save_id,edition_id,phase_id,group_id) DO UPDATE SET table_rows=excluded.table_rows`,

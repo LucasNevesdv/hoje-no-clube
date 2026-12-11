@@ -1,6 +1,6 @@
 # TASK-015 — Central da carreira e sistema visual
 
-**Estado técnico:** PRONTA_PARA_REVISAO.
+**Estado técnico:** BLOQUEADA — correção de inicialização publicada; dados oficiais de competições ainda ausentes.
 **Aceite de Lucas:** em aberto.
 **Data:** 11/12/2026.
 
@@ -146,3 +146,56 @@ Os testes automatizados usam o PostgreSQL `gestor_futebol_test`; o caminho real 
 O relatório e o guia mantêm o aceite visual como **aguardando Lucas**. As capturas desta revisão permanecem evidência para avaliação; nenhuma foi vinculada como exemplo aprovado.
 
 TASK-016 não foi iniciada.
+
+## Correção bloqueante — inicialização antecipada do mundo
+
+**Estado desta correção:** publicada na branch `homologação`; TASK-015 permanece aberta até existir cobertura oficial de edições, participantes e partidas. O aceite visual continua **aguardando Lucas**. Não houve alteração de interface nesta correção.
+
+### Diagnóstico da vaga 1 e do fluxo antigo
+
+Medi o caminho real no PC 2 com `npm run dev`, Chromium, PostgreSQL `gestor_futebol_dev` e o catálogo ativo `d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987`.
+
+- A primeira etapa apareceu 691 ms após o clique. A carreira ficou pronta em 534.444 ms e a central em 534.732 ms; “Continuar jogo” levou 498 ms.
+- O job terminou com 530 tentativas, estágio `done` e cursor final nulo. No commit `2a81bb9`, o worker esperava um segundo depois de cada passo bem-sucedido e `copyPlayers` copiava 500 ocorrências. Os 78.405 jogadores exigiam 157 lotes de dados mais a consulta final vazia. Os 3.326 clubes exigiam 7 lotes mais a consulta vazia. Os 78.326 contratos de outros clubes exigiam 157 lotes mais a consulta vazia. O calendário visitava 200 divisões mais a consulta final vazia. Somados `world`, `chosen_contracts`, `simulate_past`, `verify` e `publish`, esses passos explicam as 530 tentativas.
+- A cadência conhecida acrescentava 529 esperas de um segundo entre tentativas, aproximadamente 529 s. O intervalo restante até `ready` foi 5,444 s, incluindo execução do worker, consultas e comunicação da aplicação. O worker antigo não registrava duração SQL por etapa nem histórico dos cursores intermediários; portanto, não há medição retrospectiva de SQL puro ou dos valores intermediários do cursor. Não trato esse intervalo agregado como tempo SQL.
+- A vaga 1 já estava **pronta**, não em andamento: ID `2b0feaad-341d-5d87-881f-ad9ed1046ad`, slot 1, gestor `teste`, Novorizontino (`c_958561530db5b3b2`), data `2027-01-01`, seed de 32 bytes, catálogo acima, 78.405 snapshots de jogadores, 78.348 contratos e zero partidas. Era o único save ativo na conta local. A migração não trocou seu ID, slot, gestor, clube, data, seed, estágio, tentativas ou conteúdo. A leitura antiga continuou retornando os 22 jogadores do Novorizontino pelo caminho compatível `snapshot_v1`; nenhum save foi reinicializado ou removido.
+
+### Preparação e modelo persistente
+
+- `catalog:import` agora atribui identidades e prepara a projeção depois de importar o catálogo. `world:prepare` é idempotente, usa lock transacional e publica uma versão somente depois de validar jogadores, clubes e calendários. Mudanças nas atribuições de identidade ou alinhamentos invalidam a versão corrente. `npm run dev`, login e “Meus jogos” não fazem essa preparação.
+- A preparação única da base oficial levou **19.606 ms**. As tabelas e índices preparados passaram de 114.688 para 41.607.168 bytes: **41.492.480 bytes adicionais** (39,57 MiB físicos); as linhas da projeção somaram 12.387.804 bytes. Foram publicados 78.405 jogadores, 3.326 clubes, 200 divisões e 2.400 âncoras de calendário (12 datas por divisão).
+- A preparação foi repetida antes e depois de reiniciar os serviços: **162 ms** e **288 ms**, ambas com `reused=true` e zero bytes novos. Depois da reinicialização, o primeiro save consultou a versão 1 existente; o startup normal dos serviços não refez a preparação.
+- Uma carreira nova grava referência de catálogo, versão 1 da projeção, regras versão 2, data e seed de 32 bytes. O worker percorre `world → simulate_past → verify → publish → done` em quatro tentativas e não usa cursor. Ele executa imediatamente enquanto há trabalho, aguarda um segundo apenas quando ocioso e aceita pedido IPC do supervisor para encerrar após o passo ativo, sem deixar transação parcial. O `npm run dev` real foi parado por Ctrl+C; o log confirmou `Worker encerrado (supervisor)` antes de “Backend, frontend e worker encerrados”.
+- A leitura é resolvida pela base versionada e por diferenças esparsas do save. Não são copiadas linhas de jogadores, contratos ou clubes. A integração também verificou transferência com salário zero, liberação explícita ao mercado, saldo explícito zero, dois saves do mesmo clube isolados e recuperação pela base referenciada.
+- Para o Novorizontino oficial, o elenco retornou 22 atletas: 11 contratos de um ano e 11 de dois anos. Testes PostgreSQL cobrem elenco ímpar, sorteio determinístico para outros clubes entre dois, três e quatro anos, jogadores livres sem contrato, ordem de consulta, retomada e cópia de recuperação.
+
+### Calendários: projeção correta, cobertura esportiva incompleta
+
+A base contém 12 âncoras para cada uma das 200 divisões. As 58 anuais usam janeiro de 2027; as 142 cruzadas usam julho de 2027 por convenção no catálogo atual. O teste de integração cobre mês informado diferente de julho e início cruzado em `2027-09-01`. A versão oficial ativa não tem meses informados (`start_month_origin='informed'` aparece zero vezes); seu arquivo de cobertura registra apenas convenções de janeiro e julho.
+
+Há um bloqueio funcional separado da criação rápida: `data/catalog/schema/world-calendar-coverage-v1.json` registra **zero edições oficiais alinhadas** e aponta, nas **200 divisões**, a falta de regulamento, confirmação de participantes e partidas/períodos datados. Na Série A do Novorizontino, a primeira consulta de classificação respondeu HTTP 200 em 15–22 ms, mas corretamente com `available=false`, `reason="alignment_data_missing"` e nenhuma tabela. Não existem resultados anteriores à entrada do gestor para simular na base oficial: o estágio `simulate_past` encontrou zero partidas e não executou resultados. Não inventei partidas nem classificações para completar a tela. As tarefas DAT responsáveis por esses dados continuam fora do escopo iniciado aqui; enquanto isso não for suprido, TASK-015 fica **BLOQUEADA** para aceite completo.
+
+### Medição real no navegador após a correção
+
+Usei duas séries com conta descartável, slots 1–3 e o mesmo clube oficial; as contas e carreiras foram removidas ao final. A primeira série começou após reiniciar os serviços.
+
+| Medida | Série 1 | Série 2 | Resultado |
+|---|---:|---:|---|
+| “Iniciar jogo” → central utilizável | 1.509 / 1.620 / 1.646 ms | 1.716 / 1.612 / 1.497 ms | pior: **1.716 ms** |
+| “Continuar jogo” → central | 136 ms | 127 ms | pior: **136 ms** |
+| Primeira consulta de elenco | 727 / 345 / 264 ms | 700 / 282 / 352 ms | pior: **727 ms**, 22 atletas |
+| Primeira consulta de classificação | 21 / 22 / 16 ms | 21 / 15 / 15 ms | pior: **22 ms**, mas sem edição disponível |
+
+Cada carreira ocupou 210 linhas relacionadas (202 de mundo: job, mundo e 200 estados de divisão; mais save, slot, dois recibos, dois eventos e dois registros de outbox). A soma `pg_column_size` foi **58.952 bytes por carreira**; nenhuma linha de atleta, contrato, clube, edição, partida ou classificação foi copiada. O crescimento físico das relações `save_world_*`, que varia conforme páginas de índice/dados já alocadas, foi 73.728 / 81.920 / 81.920 bytes na primeira série e 57.344 / 81.920 / 81.920 bytes na segunda.
+
+As três carreiras de cada série ficaram prontas com o mesmo clube, seeds distintas, data e versões corretas. As linhas de seed, revisão, estado, data, tentativas e partidas permaneceram idênticas antes/depois de continuar e recarregar. Ao liberar um atleta no primeiro save, ele saiu daquele elenco e entrou no mercado sem contrato; o segundo save ainda o manteve no Novorizontino. Nenhuma conta de teste ou save temporário permaneceu no banco.
+
+### Validação e arquivos
+
+- `npm test -- --run`: **17 arquivos e 73 testes passaram** no PostgreSQL `gestor_futebol_test`. Inclui publicação atômica/idempotente, falha de preparação sem linhas parciais, retomada, datas anual/cruzada, resultados por carreira, contratos, alterações esparsas, independência e recuperação.
+- Chromium real no caminho `npm run dev → login → Meus jogos → Novo jogo → Iniciar jogo → central`, em seis carreiras oficiais; também medi “Continuar jogo”, primeiro elenco e primeira classificação. Sem erros de navegador.
+- `npm run db:migrate:dev` aplicou migrations `0015_prepared_world_base` e `0016_prepared_world_current_version`; `npm run db:verify:dev` passou. O snapshot da vaga 1 antes e depois da migration permaneceu igual.
+- O encerramento por Ctrl+C foi exercitado com `npm run dev`; o supervisor pediu parada IPC ao worker, que fechou depois do passo ativo.
+- Alterações incluem as migrations 0015/0016, preparação e leitura da base versionada, overrides esparsos, compatibilidade de saves antigos, rotas de estado, worker/supervisor, CLI do catálogo e testes PostgreSQL. Não houve alteração de frontend nem de capturas aprovadas. O guia visual continua **aguardando aceite visual**.
+
+TASK-015 permanece aberta até que a cobertura oficial de competições permita produzir e consultar classificações e resultados anteriores corretamente. TASK-016 não foi iniciada.

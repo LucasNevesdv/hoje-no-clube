@@ -7,7 +7,12 @@ const isWindows = process.platform === "win32";
 const processSpecs = [
   { name: "backend", script: "dev:backend" },
   { name: "frontend", script: "dev:frontend" },
-  { name: "worker", script: "dev:worker" }
+  {
+    name: "worker",
+    command: process.execPath,
+    args: ["--env-file-if-exists=.env", "--import", "tsx", "backend/src/workers/main.ts"],
+    gracefulShutdown: true
+  }
 ];
 const children = new Map();
 let shuttingDown = false;
@@ -19,7 +24,14 @@ function logLines(stream, output, name) {
 }
 
 function start(spec) {
-  const child = isWindows
+  const child = spec.command
+    ? spawn(spec.command, spec.args, {
+        cwd: process.cwd(),
+        env: process.env,
+        stdio: spec.gracefulShutdown ? ["ignore", "pipe", "pipe", "ipc"] : ["ignore", "pipe", "pipe"],
+        windowsHide: true
+      })
+    : isWindows
     ? spawn(process.env.ComSpec || "cmd.exe", ["/d", "/s", "/c", `npm run ${spec.script}`], {
         cwd: process.cwd(),
         env: process.env,
@@ -48,47 +60,58 @@ function start(spec) {
     );
     void shutdown(failureCode);
   });
-  process.stdout.write(`[${spec.name}] Iniciando com npm run ${spec.script}.\n`);
+  process.stdout.write(spec.command
+    ? `[${spec.name}] Iniciando worker.\n`
+    : `[${spec.name}] Iniciando com npm run ${spec.script}.\n`);
 }
 
-function terminate(child) {
-  if (child.exitCode !== null || child.signalCode !== null) return Promise.resolve();
-
-  return new Promise((resolve) => {
+async function waitForExit(child, timeoutMs) {
+  if (child.exitCode !== null || child.signalCode !== null) return true;
+  return await new Promise((resolve) => {
     let finished = false;
-    const finish = () => {
+    const finish = (exited) => {
       if (finished) return;
       finished = true;
-      resolve();
+      clearTimeout(timer);
+      child.removeListener("exit", onExit);
+      resolve(exited);
     };
-    child.once("exit", finish);
-
-    if (!isWindows) {
-      child.kill("SIGTERM");
-      const forceTimer = setTimeout(() => child.kill("SIGKILL"), 3_000);
-      forceTimer.unref();
-      child.once("exit", () => clearTimeout(forceTimer));
-      const finishTimer = setTimeout(finish, 5_000);
-      finishTimer.unref();
-      return;
-    }
-
-    if (child.pid === undefined) {
-      child.kill();
-      finish();
-      return;
-    }
-    const killer = spawn("taskkill", ["/PID", String(child.pid), "/T", "/F"], {
-      stdio: "ignore",
-      windowsHide: true
-    });
-    killer.once("error", () => child.kill());
-    killer.once("close", () => {
-      if (child.exitCode === null && child.signalCode === null) child.kill();
-      const finishTimer = setTimeout(finish, 5_000);
-      finishTimer.unref();
-    });
+    const onExit = () => finish(true);
+    const timer = setTimeout(() => finish(false), timeoutMs);
+    timer.unref();
+    child.once("exit", onExit);
   });
+}
+
+async function terminate(name, child) {
+  if (child.exitCode !== null || child.signalCode !== null) return;
+
+  if (name === "worker" && child.connected) {
+    child.send({ type: "shutdown" });
+    if (await waitForExit(child, 5_000)) return;
+  }
+
+  if (!isWindows) {
+    child.kill("SIGTERM");
+    if (await waitForExit(child, 3_000)) return;
+    child.kill("SIGKILL");
+    await waitForExit(child, 5_000);
+    return;
+  }
+
+  if (child.pid === undefined) {
+    child.kill();
+    await waitForExit(child, 5_000);
+    return;
+  }
+  const killer = spawn("taskkill", ["/PID", String(child.pid), "/T", "/F"], {
+    stdio: "ignore",
+    windowsHide: true
+  });
+  killer.once("error", () => child.kill());
+  await new Promise((resolve) => killer.once("close", resolve));
+  if (child.exitCode === null && child.signalCode === null) child.kill();
+  await waitForExit(child, 5_000);
 }
 
 async function shutdown(code) {
@@ -99,7 +122,7 @@ async function shutdown(code) {
     process.stdin.pause();
   }
   exitCode = code;
-  await Promise.all([...children.values()].map(terminate));
+  await Promise.all([...children.entries()].map(([name, child]) => terminate(name, child)));
   process.stdout.write("[dev] Backend, frontend e worker encerrados.\n");
   process.exitCode = exitCode;
 }

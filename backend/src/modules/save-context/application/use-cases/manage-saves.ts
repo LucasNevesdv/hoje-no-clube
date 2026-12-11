@@ -13,6 +13,7 @@ import { assertSaveContext, type JsonValue, type SaveContext, type SaveLifecycle
 import type {
   IdGenerator,
   IdempotentSaveIdGenerator,
+  InitializationSeedGenerator,
   PayloadHasher,
   SaveTransaction,
   UnitOfWork
@@ -62,6 +63,7 @@ export interface ManageSavesServices {
   ids: IdGenerator;
   saveIds: IdempotentSaveIdGenerator;
   payloadHasher: PayloadHasher;
+  initializationSeeds: InitializationSeedGenerator;
 }
 
 export interface SaveLifecycleApplication {
@@ -148,9 +150,12 @@ export function createSaveLifecycleApplication(
           return { save: asSaveView(prior.result), replayed: true };
         }
 
-        if (!(await transaction.catalogReferences.containsCompleteClub(normalized.catalogVersion, normalized.clubId))) {
+        const creation = await transaction.catalogReferences.getWorldCreationContext(normalized.catalogVersion, normalized.clubId);
+        if (!creation) {
           throw new CatalogReferenceNotFoundError();
         }
+        const randomSeed = services.initializationSeeds.next();
+        if (!Buffer.isBuffer(randomSeed) || randomSeed.length !== 32) throw new Error("INITIALIZATION_SEED_INVALID");
         if (await transaction.lifecycle.find(context, true)) {
           throw new IdempotencyConflictError();
         }
@@ -160,7 +165,12 @@ export function createSaveLifecycleApplication(
           saveId: context.saveId,
           managerName: normalized.managerName,
           catalogVersion: normalized.catalogVersion,
-          clubId: normalized.clubId
+          clubId: normalized.clubId,
+          worldDate: creation.worldDate,
+          worldBaseVersion: creation.worldBaseVersion,
+          rulesVersion: creation.rulesVersion,
+          randomSeed,
+          worldModel: 2
         });
         const slotNumber = await reserveSlot(transaction, context, normalized.slotNumber);
         if (slotNumber === null) {
@@ -189,6 +199,9 @@ export function createSaveLifecycleApplication(
             managerName: normalized.managerName,
             catalogVersion: normalized.catalogVersion,
             clubId: normalized.clubId,
+            worldDate: creation.worldDate,
+            worldBaseVersion: creation.worldBaseVersion,
+            rulesVersion: creation.rulesVersion,
             slotNumber,
             status: "initializing"
           },
@@ -451,6 +464,8 @@ function toSaveView(record: SaveLifecycleRecord): SaveView {
     club: { id: record.clubId, name: record.clubName },
     clubCashCents: record.clubCashCents,
     catalogVersion: record.catalogVersion,
+    worldBaseVersion: record.worldBaseVersion,
+    rulesVersion: record.rulesVersion,
     status: record.state,
     revision: record.revision.toString(),
     worldDate: record.worldDate,

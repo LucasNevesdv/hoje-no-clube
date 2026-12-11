@@ -7,13 +7,16 @@ import type { SaveLifecycleApplication } from "../../modules/save-context/applic
 import { registerSaveRoutes } from "./save-routes.js";
 import type { QueryCatalog } from "../../modules/catalog/application/use-cases/query-catalog.js";
 import { registerCatalogSelectionRoutes } from "./catalog-selection-routes.js";
+import { registerWorldStateRoutes } from "./world-state-routes.js";
+import type { WorldStateReader } from "../../modules/world-initialization/application/world-state-reader.js";
 
 export function buildServer(
   config: ApiConfig,
   application?: SaveContextApplication,
   authApplication?: AuthApplication,
   savesApplication?: SaveLifecycleApplication,
-  catalogApplication?: QueryCatalog
+  catalogApplication?: QueryCatalog,
+  worldStateReader?: WorldStateReader
 ) {
   const server = Fastify({
     logger: {
@@ -37,6 +40,10 @@ export function buildServer(
 
   if (authApplication && catalogApplication) {
     registerCatalogSelectionRoutes(server, catalogApplication, authApplication);
+  }
+
+  if (authApplication && worldStateReader) {
+    registerWorldStateRoutes(server, worldStateReader, authApplication, config);
   }
 
   return server;

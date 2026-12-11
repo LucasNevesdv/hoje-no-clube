@@ -7,7 +7,8 @@ import { createNodeAuthCrypto, nodePasswordHasher } from "../modules/auth/infras
 import {
   nodeIdGenerator,
   nodeIdempotentSaveIdGenerator,
-  nodePayloadHasher
+  nodePayloadHasher,
+  nodeInitializationSeedGenerator
 } from "../modules/save-context/infrastructure/postgres/node-runtime-services.js";
 import { PostgresUnitOfWork } from "../modules/save-context/infrastructure/postgres/postgres-unit-of-work.js";
 import { readRuntimeDatabaseUrl, type DatabaseTarget } from "./config/database-config.js";
@@ -16,6 +17,7 @@ import { RunWorldInitializationStep } from "../modules/world-initialization/appl
 import { verifyDatabaseIdentity } from "../modules/save-context/infrastructure/postgres/migration-runner.js";
 import { QueryCatalog } from "../modules/catalog/application/index.js";
 import { PostgresCatalogStore } from "../modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
+import { PostgresWorldStateReader } from "../modules/world-initialization/infrastructure/postgres/postgres-world-state-reader.js";
 
 export function createBackendComposition(target: DatabaseTarget = "development") {
   const runtimeDatabaseUrl = readRuntimeDatabaseUrl(target);
@@ -28,7 +30,8 @@ export function createBackendComposition(target: DatabaseTarget = "development")
   const savesApplication = createSaveLifecycleApplication(unitOfWork, {
     ids: nodeIdGenerator,
     saveIds: nodeIdempotentSaveIdGenerator,
-    payloadHasher: nodePayloadHasher
+    payloadHasher: nodePayloadHasher,
+    initializationSeeds: nodeInitializationSeedGenerator
   });
   const worldInitializationStore = new PostgresWorldInitializationStore(pool, {
     async ready(context, revision, worldDate, inTransaction) {
@@ -50,11 +53,13 @@ export function createBackendComposition(target: DatabaseTarget = "development")
     }
   );
   const catalogApplication = new QueryCatalog(new PostgresCatalogStore(pool));
+  const worldStateReader = new PostgresWorldStateReader(pool);
   return {
     application,
     savesApplication,
     worldInitializationWorker,
     catalogApplication,
+    worldStateReader,
     authApplication,
     verifyRuntimeDatabase: () => verifyDatabaseIdentity(pool, target, "futebas_app"),
     close: () => pool.end()

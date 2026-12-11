@@ -1,6 +1,6 @@
-import { createHash, randomUUID } from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { canonicalJson } from "../../application/canonical-json.js";
-import type { IdGenerator, IdempotentSaveIdGenerator, PayloadHasher } from "../../application/ports.js";
+import type { IdGenerator, IdempotentSaveIdGenerator, InitializationSeedGenerator, PayloadHasher } from "../../application/ports.js";
 
 export const nodeIdGenerator: IdGenerator = {
   next: randomUUID
@@ -9,6 +9,12 @@ export const nodeIdGenerator: IdGenerator = {
 export const nodePayloadHasher: PayloadHasher = {
   hash(value) {
     return createHash("sha256").update(canonicalJson(value)).digest("hex");
+  }
+};
+
+export const nodeInitializationSeedGenerator: InitializationSeedGenerator = {
+  next() {
+    return randomBytes(32);
   }
 };
 

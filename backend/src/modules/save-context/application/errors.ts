@@ -55,6 +55,15 @@ export class CatalogReferenceNotFoundError extends Error {
   }
 }
 
+export class CatalogWorldBaseNotReadyError extends Error {
+  readonly code = "CATALOG_WORLD_BASE_NOT_READY";
+
+  constructor() {
+    super("A preparação publicada desta versão do catálogo ainda não está disponível.");
+    this.name = new.target.name;
+  }
+}
+
 export class SaveLifecycleConflictError extends Error {
   readonly code = "SAVE_LIFECYCLE_CONFLICT";
 

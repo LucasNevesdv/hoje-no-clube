@@ -2,6 +2,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { AuthApplication } from "../../modules/auth/application/index.js";
 import {
   CatalogReferenceNotFoundError,
+  CatalogWorldBaseNotReadyError,
   IdempotencyConflictError,
   SaveDeleteConfirmationRequiredError,
   SaveInputValidationError,
@@ -264,6 +265,7 @@ function sendSaveError(error: unknown, reply: FastifyReply) {
   if (error instanceof SaveRevisionConflictError) return reply.code(409).send({ error: "revision_conflict" });
   if (error instanceof SaveLifecycleConflictError) return reply.code(409).send({ error: "save_state_conflict", message: error.message });
   if (error instanceof CatalogReferenceNotFoundError) return reply.code(422).send({ error: "catalog_reference_invalid" });
+  if (error instanceof CatalogWorldBaseNotReadyError) return reply.code(503).send({ error: "catalog_world_base_not_ready" });
   if (error instanceof SaveDeleteConfirmationRequiredError) return reply.code(400).send({ error: "delete_confirmation_required" });
   if (error instanceof SaveInputValidationError) return reply.code(400).send({ error: "save_request_invalid", message: error.message });
   throw error;
