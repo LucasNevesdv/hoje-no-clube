@@ -13,12 +13,14 @@ import {
   resolveSelectedWorldDate
 } from "../../domain/world-calendar.js";
 import { DefinitiveWorldInitializationError } from "../../domain/errors.js";
+import { prepareNextDivision, simulatePastBatch, verifyAlignment } from "./pre-entry-alignment-store.js";
 
-type Stage = "world" | "clubs" | "players" | "chosen_contracts" | "other_contracts" | "verify" | "publish" | "done";
+type Stage = "world" | "clubs" | "players" | "chosen_contracts" | "other_contracts" | "prepare_schedule" | "simulate_past" | "verify" | "publish" | "done";
 type Job = {
   account_id: string; save_id: string; source_sha256: string; selected_club_id: string;
   requested_event_id: string; random_seed: Buffer; stage: Stage; cursor_id: string | null;
   lifecycle_state: string; revision: string; world_date: string | null; lease_owner: string;
+  initialization_version: number;
 };
 
 const BATCH_SIZE = 500;
@@ -28,6 +30,7 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
   constructor(private readonly pool: Pool, private readonly transitions: SaveInitializationTransitions) {}
 
   async runStep(options: WorkerOptions = {}): Promise<WorkerStepResult> {
+    if (options.batchSize !== undefined && (!Number.isInteger(options.batchSize) || options.batchSize < 1 || options.batchSize > 5000)) throw new Error("INVALID_BATCH_SIZE");
     const job = await this.inTransaction(async (client) => {
       await this.consumeRequest(client, options.saveId);
       return this.claimJob(client, options.saveId);
@@ -38,7 +41,7 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
       return { claimed: true, saveId: job.save_id, stage: job.stage, terminal: "ignored" };
     }
     try {
-      const completed = await this.performStage(job);
+      const completed = await this.performStage(job, options.batchSize ?? BATCH_SIZE);
       if (completed === "publish") return { claimed: true, saveId: job.save_id, stage: "publish", terminal: "ready" };
       return { claimed: true, saveId: job.save_id, stage: job.stage };
     } catch (error) {
@@ -109,18 +112,30 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
          AND s.account_id = j.account_id AND s.id = j.save_id
        RETURNING j.account_id, j.save_id, j.source_sha256, j.selected_club_id,
          j.requested_event_id, j.random_seed, j.stage, j.cursor_id,
-         s.lifecycle_state, s.revision::text, s.world_date::text, j.lease_owner`,
+         s.lifecycle_state, s.revision::text, s.world_date::text, j.lease_owner, j.initialization_version`,
       [saveId ?? null, owner, LEASE_SECONDS]
     );
     return result.rows[0] ?? null;
   }
 
-  private async performStage(job: Job): Promise<"continue" | "publish"> {
+  private async performStage(job: Job, batchSize: number): Promise<"continue" | "publish"> {
     if (job.stage === "world") return this.initializeWorld(job);
     if (job.stage === "clubs") return this.copyClubs(job);
     if (job.stage === "players") return this.copyPlayers(job);
     if (job.stage === "chosen_contracts") return this.createChosenContracts(job);
     if (job.stage === "other_contracts") return this.createOtherContracts(job);
+    if (job.stage === "prepare_schedule" || job.stage === "simulate_past") {
+      await this.inTransaction(async (client) => {
+        if (job.stage === "prepare_schedule") {
+          const cursor = await prepareNextDivision(client, jobContext(job), job.source_sha256, job.cursor_id);
+          await this.advance(client, job, cursor === null ? "simulate_past" : "prepare_schedule", cursor);
+        } else {
+          const cursor = await simulatePastBatch(client, jobContext(job), job.random_seed.toString("hex"), batchSize);
+          await this.advance(client, job, cursor === null ? "verify" : "simulate_past", cursor);
+        }
+      });
+      return "continue";
+    }
     if (job.stage === "verify") return this.verifyWorld(job);
     if (job.stage === "publish") return this.publishWorld(job);
     await this.settleTerminal(job);
@@ -139,7 +154,8 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
       if (!selected) throw new DefinitiveWorldInitializationError("SELECTED_CLUB_MISSING", "O clube escolhido não existe na versão gravada no save.");
       let worldDate: string;
       try {
-        worldDate = resolveSelectedWorldDate({ competitionSeason: selected.season, extraFields: selected.extra_fields });
+        const existing = await client.query<{ world_date: string }>("SELECT world_date::text FROM save_worlds WHERE account_id=$1 AND save_id=$2", [job.account_id,job.save_id]);
+        worldDate = existing.rows[0]?.world_date ?? resolveSelectedWorldDate({ competitionSeason: selected.season, extraFields: selected.extra_fields });
       } catch (error) {
         const code = error instanceof Error && error.message === "CALENDAR_START_MONTH_MISSING"
           ? "CALENDAR_START_MONTH_MISSING" : "CALENDAR_TYPE_UNSUPPORTED";
@@ -156,7 +172,7 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
         `SELECT id, competition_season, extra_fields FROM catalog_divisions WHERE source_sha256 = $1 ORDER BY id`, [job.source_sha256]
       );
       const rows = divisions.rows.map((division) => {
-        const calendar = describeDivisionCalendar({ competitionSeason: division.competition_season, extraFields: division.extra_fields });
+        const calendar = describeDivisionCalendar({ competitionSeason: division.competition_season, extraFields: division.extra_fields }, worldDate);
         const state = divisionTemporalState({ competitionSeason: division.competition_season, extraFields: division.extra_fields }, worldDate);
         return {
           division_id: division.id,
@@ -166,13 +182,14 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
           season_start_date: state.calendar.startDate,
           world_date: worldDate,
           temporal_state: state.temporalState
+          , active_season_label: calendar.seasonLabel, season_end_date: calendar.endDate, start_month_origin: calendar.monthOrigin
         };
       });
       await client.query(
         `INSERT INTO save_world_division_states
-          (account_id, save_id, division_id, source_sha256, competition_season, calendar_type, season_start_date, world_date, temporal_state)
-         SELECT $1, $2, division_id, source_sha256, competition_season, calendar_type, season_start_date::date, world_date::date, temporal_state
-         FROM jsonb_to_recordset($3::jsonb) AS x(division_id text, source_sha256 text, competition_season text, calendar_type text, season_start_date text, world_date text, temporal_state text)
+          (account_id, save_id, division_id, source_sha256, competition_season, calendar_type, season_start_date, world_date, temporal_state, active_season_label, season_end_date, start_month_origin)
+         SELECT $1, $2, division_id, source_sha256, competition_season, calendar_type, season_start_date::date, world_date::date, temporal_state, active_season_label, season_end_date::date, start_month_origin
+         FROM jsonb_to_recordset($3::jsonb) AS x(division_id text, source_sha256 text, competition_season text, calendar_type text, season_start_date text, world_date text, temporal_state text, active_season_label text, season_end_date text, start_month_origin text)
          ON CONFLICT (account_id, save_id, division_id) DO NOTHING`,
         [job.account_id, job.save_id, JSON.stringify(rows)]
       );
@@ -290,7 +307,7 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
            AND NOT p.is_free AND ($3::text IS NULL OR p.id > $3)
          ORDER BY p.id LIMIT $4`, [job.source_sha256, job.selected_club_id, job.cursor_id, BATCH_SIZE]
       );
-      if (players.rows.length === 0) { await this.advance(client, job, "verify", null); return; }
+      if (players.rows.length === 0) { await this.advance(client, job, job.initialization_version >= 2 ? "prepare_schedule" : "verify", null); return; }
       const contracts = players.rows.map((player) => ({
         occurrence_id: player.occurrence_id, club_id: player.club_id,
         years_remaining: drawOtherClubContractYears(job.random_seed.toString("hex"), player.club_id, player.occurrence_id),
@@ -311,6 +328,7 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
 
   private async verifyWorld(job: Job): Promise<"continue"> {
     await this.inTransaction(async (client) => {
+      if (job.initialization_version >= 2) await verifyAlignment(client, jobContext(job));
       const counts = await client.query<{ clubs: string; players: string; linked: string; contracts: string; free_with_contracts: string }>(
         `SELECT
           (SELECT count(*) FROM catalog_clubs WHERE source_sha256 = $1) AS clubs,
@@ -361,7 +379,7 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
     const context: SaveContext = { accountId: job.account_id, saveId: job.save_id };
     // Assigned by the application service in the worker; a stored transition hook is installed by setReadyTransition.
     await this.transitions.ready(context, BigInt(save.rows[0].revision), worldDate,
-      (transaction) => transaction.initialization.publishReady(context));
+      (transaction) => transaction.initialization.publishReady(context, job.lease_owner));
     return "publish";
   }
 
@@ -369,14 +387,14 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
     const save = await this.pool.query<{ revision: string; lifecycle_state: string }>("SELECT revision::text, lifecycle_state FROM saves WHERE account_id = $1 AND id = $2", [job.account_id, job.save_id]);
     if (save.rows[0]?.lifecycle_state !== "initializing") { await this.settleTerminal(job); return; }
     await this.transitions.failed({ accountId: job.account_id, saveId: job.save_id }, BigInt(save.rows[0].revision), failureCode,
-      (transaction) => transaction.initialization.recordFailure(jobContext(job), failureCode));
+      (transaction) => transaction.initialization.recordFailure(jobContext(job), failureCode, job.lease_owner));
   }
 
   private async advance(client: PoolClient, job: Job, stage: Stage, cursorId: string | null): Promise<void> {
     const result = await client.query(
       `UPDATE save_world_initializations SET stage = $3, cursor_id = $4, status = 'pending',
         lease_owner = NULL, lease_expires_at = NULL, failure_code = NULL, updated_at = clock_timestamp()
-       WHERE account_id = $1 AND save_id = $2 AND lease_owner = $5 AND status = 'running'`,
+       WHERE account_id = $1 AND save_id = $2 AND lease_owner = $5 AND status = 'running' AND lease_expires_at > clock_timestamp()`,
       [job.account_id, job.save_id, stage, cursorId, job.lease_owner]
     );
     if (result.rowCount !== 1) throw new Error("O lease de inicializacao mudou antes de confirmar a etapa.");

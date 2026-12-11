@@ -14,10 +14,10 @@ describe("calendário inicial do mundo", () => {
 
   it("usa o mês cruzado fornecido e preserva estados temporais da mesma data", () => {
     const crossed = { competitionSeason: "2026/2027", extraFields: { tipo_calendario_teste: "crossed", mes_inicio_temporada: 7 } };
-    expect(resolveSelectedWorldDate(crossed)).toBe("2026-07-01");
+    expect(resolveSelectedWorldDate(crossed)).toBe("2027-07-01");
     expect(divisionTemporalState(crossed, "2026-07-01").temporalState).toBe("in_progress");
-    expect(describeDivisionCalendar({ competitionSeason: "2026/2027", extraFields: {} }).startDate).toBeNull();
-    expect(() => resolveSelectedWorldDate({ competitionSeason: "2026/2027", extraFields: {} })).toThrow("CALENDAR_START_MONTH_MISSING");
+    expect(describeDivisionCalendar({ competitionSeason: "2026/2027", extraFields: {} }).monthOrigin).toBe("game_convention");
+    expect(resolveSelectedWorldDate({ competitionSeason: "2026/2027", extraFields: {} })).toBe("2027-07-01");
   });
 });
 

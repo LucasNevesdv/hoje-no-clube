@@ -1,0 +1,1391 @@
+{
+  "formato": "futebas-paises-enriquecidos-v2",
+  "_fixture": {
+    "id": "catalog-alignment-v1",
+    "kind": "synthetic-test-only",
+    "fullCatalogEligible": false
+  },
+  "paises": [
+    {
+      "pais": "Testland",
+      "temporada_origem": "2026/2027",
+      "arquivo_origem": "synthetic-fixture:catalog-small-v1",
+      "divisoes": [
+        {
+          "nome": "Annual Test League",
+          "clubes": [
+            {
+              "treinador": "Coach Northvale FC",
+              "estadio": {
+                "id": "stadium-alignment-0-0",
+                "nome": "Ground Northvale FC",
+                "capacidade_estimada": 12000,
+                "conforto": 55,
+                "ocupacao_base_estimada": 0.6,
+                "preco_ingresso_base": 25,
+                "ingressos_por_categoria": {
+                  "league": 25
+                },
+                "melhorias": {
+                  "custo_por_assento_adicional": 1000
+                }
+              },
+              "jogadores": [
+                {
+                  "id": "player-alignment-0-0-0",
+                  "nome": "Alex Example",
+                  "clube_id": "alignment-0-0",
+                  "indice_origem": 0,
+                  "data_nascimento": "2000-12-30",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "CM",
+                  "posicoes_secundarias": [
+                    "RB"
+                  ],
+                  "overall": 50,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "CM": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                },
+                {
+                  "id": "player-alignment-0-0-1",
+                  "nome": "Morgan Keeper",
+                  "clube_id": "alignment-0-0",
+                  "indice_origem": 1,
+                  "data_nascimento": "2000-01-02",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "GK",
+                  "posicoes_secundarias": [],
+                  "overall": 50,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "GK": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                }
+              ],
+              "clube": "alignment-0-0",
+              "id": "alignment-0-0",
+              "pais_id": "fixture-country-testland",
+              "divisao_id": "fixture-division-annual",
+              "perfil_treinador": {
+                "id": "coach-alignment-0-0",
+                "nome": "Coach Northvale FC",
+                "overall": 58,
+                "estrelas": 3,
+                "estilo_preferido": "balanced",
+                "formacao_preferida": "4-3-3",
+                "dominio_estilos": {
+                  "balanced": 58
+                },
+                "atributos": {
+                  "tactical_reading": 60
+                },
+                "salario_mensal": 5000,
+                "origem_perfil": "synthetic_test_fixture"
+              },
+              "reputacao": 30,
+              "forca_elenco_top18": 55.5,
+              "financeiro": {
+                "moeda": "BRL_JOGO",
+                "caixa_inicial": 50000
+              },
+              "base_inicial": {
+                "jogadores": [],
+                "capacidade_maxima": 30
+              },
+              "cidade": "Test City 0",
+              "estado": "TS",
+              "ordem_fonte_fixture": 0,
+              "limites_teste": {
+                "max_elenco": 18,
+                "max_inscritos": 16
+              }
+            },
+            {
+              "treinador": "Coach Northvale FC",
+              "estadio": {
+                "id": "stadium-alignment-0-1",
+                "nome": "Ground Northvale FC",
+                "capacidade_estimada": 12000,
+                "conforto": 55,
+                "ocupacao_base_estimada": 0.6,
+                "preco_ingresso_base": 25,
+                "ingressos_por_categoria": {
+                  "league": 25
+                },
+                "melhorias": {
+                  "custo_por_assento_adicional": 1000
+                }
+              },
+              "jogadores": [
+                {
+                  "id": "player-alignment-0-1-0",
+                  "nome": "Alex Example",
+                  "clube_id": "alignment-0-1",
+                  "indice_origem": 0,
+                  "data_nascimento": "2000-12-30",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "CM",
+                  "posicoes_secundarias": [
+                    "RB"
+                  ],
+                  "overall": 58,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "CM": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                },
+                {
+                  "id": "player-alignment-0-1-1",
+                  "nome": "Morgan Keeper",
+                  "clube_id": "alignment-0-1",
+                  "indice_origem": 1,
+                  "data_nascimento": "2000-01-02",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "GK",
+                  "posicoes_secundarias": [],
+                  "overall": 58,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "GK": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                }
+              ],
+              "clube": "alignment-0-1",
+              "id": "alignment-0-1",
+              "pais_id": "fixture-country-testland",
+              "divisao_id": "fixture-division-annual",
+              "perfil_treinador": {
+                "id": "coach-alignment-0-1",
+                "nome": "Coach Northvale FC",
+                "overall": 58,
+                "estrelas": 3,
+                "estilo_preferido": "balanced",
+                "formacao_preferida": "4-3-3",
+                "dominio_estilos": {
+                  "balanced": 58
+                },
+                "atributos": {
+                  "tactical_reading": 60
+                },
+                "salario_mensal": 5000,
+                "origem_perfil": "synthetic_test_fixture"
+              },
+              "reputacao": 30,
+              "forca_elenco_top18": 55.5,
+              "financeiro": {
+                "moeda": "BRL_JOGO",
+                "caixa_inicial": 50000
+              },
+              "base_inicial": {
+                "jogadores": [],
+                "capacidade_maxima": 30
+              },
+              "cidade": "Test City 0",
+              "estado": "TS",
+              "ordem_fonte_fixture": 0,
+              "limites_teste": {
+                "max_elenco": 18,
+                "max_inscritos": 16
+              }
+            },
+            {
+              "treinador": "Coach Northvale FC",
+              "estadio": {
+                "id": "stadium-alignment-0-2",
+                "nome": "Ground Northvale FC",
+                "capacidade_estimada": 12000,
+                "conforto": 55,
+                "ocupacao_base_estimada": 0.6,
+                "preco_ingresso_base": 25,
+                "ingressos_por_categoria": {
+                  "league": 25
+                },
+                "melhorias": {
+                  "custo_por_assento_adicional": 1000
+                }
+              },
+              "jogadores": [
+                {
+                  "id": "player-alignment-0-2-0",
+                  "nome": "Alex Example",
+                  "clube_id": "alignment-0-2",
+                  "indice_origem": 0,
+                  "data_nascimento": "2000-12-30",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "CM",
+                  "posicoes_secundarias": [
+                    "RB"
+                  ],
+                  "overall": 66,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "CM": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                },
+                {
+                  "id": "player-alignment-0-2-1",
+                  "nome": "Morgan Keeper",
+                  "clube_id": "alignment-0-2",
+                  "indice_origem": 1,
+                  "data_nascimento": "2000-01-02",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "GK",
+                  "posicoes_secundarias": [],
+                  "overall": 66,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "GK": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                }
+              ],
+              "clube": "alignment-0-2",
+              "id": "alignment-0-2",
+              "pais_id": "fixture-country-testland",
+              "divisao_id": "fixture-division-annual",
+              "perfil_treinador": {
+                "id": "coach-alignment-0-2",
+                "nome": "Coach Northvale FC",
+                "overall": 58,
+                "estrelas": 3,
+                "estilo_preferido": "balanced",
+                "formacao_preferida": "4-3-3",
+                "dominio_estilos": {
+                  "balanced": 58
+                },
+                "atributos": {
+                  "tactical_reading": 60
+                },
+                "salario_mensal": 5000,
+                "origem_perfil": "synthetic_test_fixture"
+              },
+              "reputacao": 30,
+              "forca_elenco_top18": 55.5,
+              "financeiro": {
+                "moeda": "BRL_JOGO",
+                "caixa_inicial": 50000
+              },
+              "base_inicial": {
+                "jogadores": [],
+                "capacidade_maxima": 30
+              },
+              "cidade": "Test City 0",
+              "estado": "TS",
+              "ordem_fonte_fixture": 0,
+              "limites_teste": {
+                "max_elenco": 18,
+                "max_inscritos": 16
+              }
+            },
+            {
+              "treinador": "Coach Northvale FC",
+              "estadio": {
+                "id": "stadium-alignment-0-3",
+                "nome": "Ground Northvale FC",
+                "capacidade_estimada": 12000,
+                "conforto": 55,
+                "ocupacao_base_estimada": 0.6,
+                "preco_ingresso_base": 25,
+                "ingressos_por_categoria": {
+                  "league": 25
+                },
+                "melhorias": {
+                  "custo_por_assento_adicional": 1000
+                }
+              },
+              "jogadores": [
+                {
+                  "id": "player-alignment-0-3-0",
+                  "nome": "Alex Example",
+                  "clube_id": "alignment-0-3",
+                  "indice_origem": 0,
+                  "data_nascimento": "2000-12-30",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "CM",
+                  "posicoes_secundarias": [
+                    "RB"
+                  ],
+                  "overall": 74,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "CM": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                },
+                {
+                  "id": "player-alignment-0-3-1",
+                  "nome": "Morgan Keeper",
+                  "clube_id": "alignment-0-3",
+                  "indice_origem": 1,
+                  "data_nascimento": "2000-01-02",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "GK",
+                  "posicoes_secundarias": [],
+                  "overall": 74,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "GK": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                }
+              ],
+              "clube": "alignment-0-3",
+              "id": "alignment-0-3",
+              "pais_id": "fixture-country-testland",
+              "divisao_id": "fixture-division-annual",
+              "perfil_treinador": {
+                "id": "coach-alignment-0-3",
+                "nome": "Coach Northvale FC",
+                "overall": 58,
+                "estrelas": 3,
+                "estilo_preferido": "balanced",
+                "formacao_preferida": "4-3-3",
+                "dominio_estilos": {
+                  "balanced": 58
+                },
+                "atributos": {
+                  "tactical_reading": 60
+                },
+                "salario_mensal": 5000,
+                "origem_perfil": "synthetic_test_fixture"
+              },
+              "reputacao": 30,
+              "forca_elenco_top18": 55.5,
+              "financeiro": {
+                "moeda": "BRL_JOGO",
+                "caixa_inicial": 50000
+              },
+              "base_inicial": {
+                "jogadores": [],
+                "capacidade_maxima": 30
+              },
+              "cidade": "Test City 0",
+              "estado": "TS",
+              "ordem_fonte_fixture": 0,
+              "limites_teste": {
+                "max_elenco": 18,
+                "max_inscritos": 16
+              }
+            }
+          ],
+          "temporada_competicao": "2027",
+          "nivel_piramide": 1,
+          "id": "fixture-division-annual",
+          "parametros_financeiros_competicoes": {
+            "currency": "BRL_JOGO",
+            "fixture": true
+          },
+          "tipo_calendario_teste": "annual"
+        },
+        {
+          "nome": "Crossed Test League",
+          "clubes": [
+            {
+              "treinador": "Coach Northvale FC",
+              "estadio": {
+                "id": "stadium-alignment-1-0",
+                "nome": "Ground Northvale FC",
+                "capacidade_estimada": 12000,
+                "conforto": 55,
+                "ocupacao_base_estimada": 0.6,
+                "preco_ingresso_base": 25,
+                "ingressos_por_categoria": {
+                  "league": 25
+                },
+                "melhorias": {
+                  "custo_por_assento_adicional": 1000
+                }
+              },
+              "jogadores": [
+                {
+                  "id": "player-alignment-1-0-0",
+                  "nome": "Alex Example",
+                  "clube_id": "alignment-1-0",
+                  "indice_origem": 0,
+                  "data_nascimento": "2000-12-30",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "CM",
+                  "posicoes_secundarias": [
+                    "RB"
+                  ],
+                  "overall": 50,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "CM": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                },
+                {
+                  "id": "player-alignment-1-0-1",
+                  "nome": "Morgan Keeper",
+                  "clube_id": "alignment-1-0",
+                  "indice_origem": 1,
+                  "data_nascimento": "2000-01-02",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "GK",
+                  "posicoes_secundarias": [],
+                  "overall": 50,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "GK": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                }
+              ],
+              "clube": "alignment-1-0",
+              "id": "alignment-1-0",
+              "pais_id": "fixture-country-testland",
+              "divisao_id": "fixture-division-crossed",
+              "perfil_treinador": {
+                "id": "coach-alignment-1-0",
+                "nome": "Coach Northvale FC",
+                "overall": 58,
+                "estrelas": 3,
+                "estilo_preferido": "balanced",
+                "formacao_preferida": "4-3-3",
+                "dominio_estilos": {
+                  "balanced": 58
+                },
+                "atributos": {
+                  "tactical_reading": 60
+                },
+                "salario_mensal": 5000,
+                "origem_perfil": "synthetic_test_fixture"
+              },
+              "reputacao": 30,
+              "forca_elenco_top18": 55.5,
+              "financeiro": {
+                "moeda": "BRL_JOGO",
+                "caixa_inicial": 50000
+              },
+              "base_inicial": {
+                "jogadores": [],
+                "capacidade_maxima": 30
+              },
+              "cidade": "Test City 0",
+              "estado": "TS",
+              "ordem_fonte_fixture": 0,
+              "limites_teste": {
+                "max_elenco": 18,
+                "max_inscritos": 16
+              }
+            },
+            {
+              "treinador": "Coach Northvale FC",
+              "estadio": {
+                "id": "stadium-alignment-1-1",
+                "nome": "Ground Northvale FC",
+                "capacidade_estimada": 12000,
+                "conforto": 55,
+                "ocupacao_base_estimada": 0.6,
+                "preco_ingresso_base": 25,
+                "ingressos_por_categoria": {
+                  "league": 25
+                },
+                "melhorias": {
+                  "custo_por_assento_adicional": 1000
+                }
+              },
+              "jogadores": [
+                {
+                  "id": "player-alignment-1-1-0",
+                  "nome": "Alex Example",
+                  "clube_id": "alignment-1-1",
+                  "indice_origem": 0,
+                  "data_nascimento": "2000-12-30",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "CM",
+                  "posicoes_secundarias": [
+                    "RB"
+                  ],
+                  "overall": 58,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "CM": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                },
+                {
+                  "id": "player-alignment-1-1-1",
+                  "nome": "Morgan Keeper",
+                  "clube_id": "alignment-1-1",
+                  "indice_origem": 1,
+                  "data_nascimento": "2000-01-02",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "GK",
+                  "posicoes_secundarias": [],
+                  "overall": 58,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "GK": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                }
+              ],
+              "clube": "alignment-1-1",
+              "id": "alignment-1-1",
+              "pais_id": "fixture-country-testland",
+              "divisao_id": "fixture-division-crossed",
+              "perfil_treinador": {
+                "id": "coach-alignment-1-1",
+                "nome": "Coach Northvale FC",
+                "overall": 58,
+                "estrelas": 3,
+                "estilo_preferido": "balanced",
+                "formacao_preferida": "4-3-3",
+                "dominio_estilos": {
+                  "balanced": 58
+                },
+                "atributos": {
+                  "tactical_reading": 60
+                },
+                "salario_mensal": 5000,
+                "origem_perfil": "synthetic_test_fixture"
+              },
+              "reputacao": 30,
+              "forca_elenco_top18": 55.5,
+              "financeiro": {
+                "moeda": "BRL_JOGO",
+                "caixa_inicial": 50000
+              },
+              "base_inicial": {
+                "jogadores": [],
+                "capacidade_maxima": 30
+              },
+              "cidade": "Test City 0",
+              "estado": "TS",
+              "ordem_fonte_fixture": 0,
+              "limites_teste": {
+                "max_elenco": 18,
+                "max_inscritos": 16
+              }
+            },
+            {
+              "treinador": "Coach Northvale FC",
+              "estadio": {
+                "id": "stadium-alignment-1-2",
+                "nome": "Ground Northvale FC",
+                "capacidade_estimada": 12000,
+                "conforto": 55,
+                "ocupacao_base_estimada": 0.6,
+                "preco_ingresso_base": 25,
+                "ingressos_por_categoria": {
+                  "league": 25
+                },
+                "melhorias": {
+                  "custo_por_assento_adicional": 1000
+                }
+              },
+              "jogadores": [
+                {
+                  "id": "player-alignment-1-2-0",
+                  "nome": "Alex Example",
+                  "clube_id": "alignment-1-2",
+                  "indice_origem": 0,
+                  "data_nascimento": "2000-12-30",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "CM",
+                  "posicoes_secundarias": [
+                    "RB"
+                  ],
+                  "overall": 66,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "CM": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                },
+                {
+                  "id": "player-alignment-1-2-1",
+                  "nome": "Morgan Keeper",
+                  "clube_id": "alignment-1-2",
+                  "indice_origem": 1,
+                  "data_nascimento": "2000-01-02",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "GK",
+                  "posicoes_secundarias": [],
+                  "overall": 66,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "GK": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                }
+              ],
+              "clube": "alignment-1-2",
+              "id": "alignment-1-2",
+              "pais_id": "fixture-country-testland",
+              "divisao_id": "fixture-division-crossed",
+              "perfil_treinador": {
+                "id": "coach-alignment-1-2",
+                "nome": "Coach Northvale FC",
+                "overall": 58,
+                "estrelas": 3,
+                "estilo_preferido": "balanced",
+                "formacao_preferida": "4-3-3",
+                "dominio_estilos": {
+                  "balanced": 58
+                },
+                "atributos": {
+                  "tactical_reading": 60
+                },
+                "salario_mensal": 5000,
+                "origem_perfil": "synthetic_test_fixture"
+              },
+              "reputacao": 30,
+              "forca_elenco_top18": 55.5,
+              "financeiro": {
+                "moeda": "BRL_JOGO",
+                "caixa_inicial": 50000
+              },
+              "base_inicial": {
+                "jogadores": [],
+                "capacidade_maxima": 30
+              },
+              "cidade": "Test City 0",
+              "estado": "TS",
+              "ordem_fonte_fixture": 0,
+              "limites_teste": {
+                "max_elenco": 18,
+                "max_inscritos": 16
+              }
+            },
+            {
+              "treinador": "Coach Northvale FC",
+              "estadio": {
+                "id": "stadium-alignment-1-3",
+                "nome": "Ground Northvale FC",
+                "capacidade_estimada": 12000,
+                "conforto": 55,
+                "ocupacao_base_estimada": 0.6,
+                "preco_ingresso_base": 25,
+                "ingressos_por_categoria": {
+                  "league": 25
+                },
+                "melhorias": {
+                  "custo_por_assento_adicional": 1000
+                }
+              },
+              "jogadores": [
+                {
+                  "id": "player-alignment-1-3-0",
+                  "nome": "Alex Example",
+                  "clube_id": "alignment-1-3",
+                  "indice_origem": 0,
+                  "data_nascimento": "2000-12-30",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "CM",
+                  "posicoes_secundarias": [
+                    "RB"
+                  ],
+                  "overall": 74,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "CM": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                },
+                {
+                  "id": "player-alignment-1-3-1",
+                  "nome": "Morgan Keeper",
+                  "clube_id": "alignment-1-3",
+                  "indice_origem": 1,
+                  "data_nascimento": "2000-01-02",
+                  "idade_base_2026": 26,
+                  "altura_cm": 180,
+                  "peso_kg": 75,
+                  "pe_preferido": "right",
+                  "perna_ruim": 3,
+                  "habilidade_drible_estrelas": 3,
+                  "posicao": "GK",
+                  "posicoes_secundarias": [],
+                  "overall": 74,
+                  "atributos": {
+                    "short_pass": 62,
+                    "pace": 58
+                  },
+                  "resumo_atributos": {
+                    "pace": 58,
+                    "passing": 62
+                  },
+                  "overall_por_posicao": {
+                    "GK": 60
+                  },
+                  "potencial": {
+                    "intervalo": {
+                      "min": 60,
+                      "max": 67
+                    },
+                    "dinamico": true,
+                    "confianca": 0.5
+                  },
+                  "perfil": {
+                    "reputacao": 20
+                  },
+                  "estado_inicial": {
+                    "moral": 70,
+                    "condicao_fisica": 100
+                  },
+                  "financeiro": {
+                    "valor_mercado": 100000,
+                    "salario_mensal": 4000
+                  },
+                  "contrato": {
+                    "situacao": "vinculado",
+                    "anos_restantes_padrao": 2
+                  },
+                  "origem_dados": {
+                    "tipo": "synthetic_test_fixture",
+                    "fixture_id": "catalog-small-v1"
+                  }
+                }
+              ],
+              "clube": "alignment-1-3",
+              "id": "alignment-1-3",
+              "pais_id": "fixture-country-testland",
+              "divisao_id": "fixture-division-crossed",
+              "perfil_treinador": {
+                "id": "coach-alignment-1-3",
+                "nome": "Coach Northvale FC",
+                "overall": 58,
+                "estrelas": 3,
+                "estilo_preferido": "balanced",
+                "formacao_preferida": "4-3-3",
+                "dominio_estilos": {
+                  "balanced": 58
+                },
+                "atributos": {
+                  "tactical_reading": 60
+                },
+                "salario_mensal": 5000,
+                "origem_perfil": "synthetic_test_fixture"
+              },
+              "reputacao": 30,
+              "forca_elenco_top18": 55.5,
+              "financeiro": {
+                "moeda": "BRL_JOGO",
+                "caixa_inicial": 50000
+              },
+              "base_inicial": {
+                "jogadores": [],
+                "capacidade_maxima": 30
+              },
+              "cidade": "Test City 0",
+              "estado": "TS",
+              "ordem_fonte_fixture": 0,
+              "limites_teste": {
+                "max_elenco": 18,
+                "max_inscritos": 16
+              }
+            }
+          ],
+          "temporada_competicao": "2026/2027",
+          "nivel_piramide": 2,
+          "id": "fixture-division-crossed",
+          "parametros_financeiros_competicoes": {
+            "currency": "BRL_JOGO",
+            "fixture": true
+          },
+          "tipo_calendario_teste": "crossed"
+        }
+      ],
+      "id": "fixture-country-testland",
+      "parametros_economicos": {
+        "influence": 0.5,
+        "fixture": true
+      }
+    }
+  ],
+  "jogadores_livres": [],
+  "metadados_preparacao": {
+    "fixture": true,
+    "fixture_id": "catalog-small-v1"
+  },
+  "regras_inicializacao": {
+    "fixture": true
+  },
+  "catalogo_patrocinadores": [],
+  "parametros_mercado": {
+    "fixture": true
+  },
+  "parametros_continentais_financeiros": {
+    "fixture": true
+  }
+}

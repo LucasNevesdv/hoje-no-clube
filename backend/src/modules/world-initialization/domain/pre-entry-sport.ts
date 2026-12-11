@@ -1,0 +1,140 @@
+import type { CompetitionEdition, RoundRobinFormat } from "../../competition-catalog/domain/model.js";
+import { seededIndex } from "./initial-contracts.js";
+
+export interface ScheduledMatch {
+  id: string;
+  editionId: string;
+  phaseId: string;
+  groupId: string;
+  round: number;
+  date: string;
+  home: string;
+  away: string;
+}
+export interface MatchResult extends ScheduledMatch { homeGoals: number; awayGoals: number }
+export interface AlignmentDefinition { edition: CompetitionEdition; datedMatches?: ScheduledMatch[] }
+export interface Standing {
+  clubId: string; played: number; wins: number; draws: number; losses: number;
+  goalsFor: number; goalsAgainst: number; goalDifference: number; points: number;
+}
+export class AlignmentDataMissing extends Error {
+  constructor(readonly missing: string[]) { super(missing.join(", ")); }
+}
+
+export function prepareSchedule(definition: AlignmentDefinition): ScheduledMatch[] {
+  const { edition } = definition;
+  if (!edition.phases.length) throw new AlignmentDataMissing(["phases"]);
+  const schedule: ScheduledMatch[] = [];
+  for (const phase of edition.phases) {
+    if (phase.format !== "round_robin" || !phase.roundRobin) throw new AlignmentDataMissing([`phase:${phase.id}:round_robin_regulation`]);
+    const regulation = phase.roundRobin;
+    if (!Number.isInteger(regulation.legsPerPairing) || regulation.legsPerPairing < 1) throw new AlignmentDataMissing([`phase:${phase.id}:legs`]);
+    if (!phase.groups.length) throw new AlignmentDataMissing([`phase:${phase.id}:groups`]);
+    for (const group of phase.groups) {
+      const teams = [...(group.participantClubIds ?? [])].sort();
+      if (teams.length < 2 || new Set(teams).size !== teams.length) throw new AlignmentDataMissing([`group:${group.id}:participants`]);
+      const rotation: Array<string | null> = [...teams];
+      if (rotation.length % 2) rotation.push(null);
+      const roundsPerLeg = rotation.length - 1;
+      const totalRounds = roundsPerLeg * regulation.legsPerPairing;
+      const periods = edition.calendar.phasePeriods;
+      const period = "value" in periods ? periods.value.find((entry) => entry.phaseId === phase.id)?.period : undefined;
+      const dated = definition.datedMatches?.filter((match) => match.phaseId === phase.id && match.groupId === group.id);
+      if (!dated?.length && !period) throw new AlignmentDataMissing([`phase:${phase.id}:dates`]);
+      if (dated?.length) {
+        const seen = new Set<string>();
+        const appearances = new Set<string>();
+        const pairings = new Map<string, number>();
+        for (const match of dated) {
+          const key = `${match.round}:${match.home}:${match.away}`;
+          if (match.editionId !== edition.id || !teams.includes(match.home) || !teams.includes(match.away) || match.home === match.away || seen.has(key)) throw new Error("INVALID_DATED_MATCH");
+          assertDate(match.date); seen.add(key); schedule.push(match);
+          if (!Number.isInteger(match.round) || match.round < 1 || match.round > totalRounds) throw new Error("INVALID_MATCH_ROUND");
+          for (const club of [match.home,match.away]) {
+            const appearance = `${match.round}:${club}`;
+            if (appearances.has(appearance)) throw new Error("DUPLICATE_ROUND_APPEARANCE");
+            appearances.add(appearance);
+          }
+          const pair = JSON.stringify([match.home,match.away].sort());
+          pairings.set(pair,(pairings.get(pair) ?? 0)+1);
+        }
+        if (dated.length !== teams.length * (teams.length - 1) / 2 * regulation.legsPerPairing) throw new AlignmentDataMissing([`group:${group.id}:complete_schedule`]);
+        if (pairings.size !== teams.length*(teams.length-1)/2 || [...pairings.values()].some(count=>count!==regulation.legsPerPairing)) throw new Error("INVALID_PAIRING_COUNT");
+        continue;
+      }
+      assertDate(period!.startDate); assertDate(period!.endDate);
+      if (period!.endDate < period!.startDate) throw new Error("INVALID_PHASE_PERIOD");
+      const start = Date.parse(`${period!.startDate}T00:00:00Z`);
+      const days = (Date.parse(`${period!.endDate}T00:00:00Z`) - start) / 86400000;
+      for (let leg = 0; leg < regulation.legsPerPairing; leg += 1) {
+        const order = [...rotation];
+        for (let round = 0; round < roundsPerLeg; round += 1) {
+          const ordinal = leg * roundsPerLeg + round + 1;
+          const date = new Date(start + Math.floor(days * (ordinal - 1) / Math.max(1, totalRounds - 1)) * 86400000).toISOString().slice(0, 10);
+          for (let pair = 0; pair < order.length / 2; pair += 1) {
+            let home = order[pair]; let away = order[order.length - 1 - pair];
+            if (!home || !away) continue;
+            if ((round + leg) % 2) [home, away] = [away, home];
+            schedule.push({ id: JSON.stringify([edition.id, phase.id, group.id, ordinal, home, away]), editionId: edition.id, phaseId: phase.id, groupId: group.id, round: ordinal, date, home, away });
+          }
+          order.splice(1, 0, order.pop()!);
+        }
+      }
+    }
+  }
+  if (new Set(schedule.map((match) => match.id)).size !== schedule.length) throw new Error("DUPLICATE_MATCH_ID");
+  return schedule.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+}
+
+export function matchRandom(seed: string, matchId: string): () => number {
+  let state = seededIndex(seed, `pre-entry-v1:${matchId}`, 0xffffffff) || 1;
+  return () => {
+    state ^= state << 13; state ^= state >>> 17; state ^= state << 5;
+    return ((state >>> 0) + 0.5) / 4294967296;
+  };
+}
+
+/** Replaceable score model; callers own the saved seed and stable match identity. */
+export function simulateScore(homeStrength: number, awayStrength: number, homeAdvantage: number, random: () => number): { homeGoals: number; awayGoals: number } {
+  if (![homeStrength, awayStrength, homeAdvantage].every(Number.isFinite)) throw new Error("INVALID_CLUB_STRENGTH");
+  const difference = (homeStrength - awayStrength) / 40;
+  const poisson = (mean: number): number => {
+    let probability = 1; let count = 0;
+    do { probability *= random(); count += 1; } while (probability > Math.exp(-mean) && count < 20);
+    return count - 1;
+  };
+  return { homeGoals: poisson(Math.max(0.15, Math.min(4, 1.2 + difference + homeAdvantage))), awayGoals: poisson(Math.max(0.15, Math.min(4, 1.2 - difference))) };
+}
+
+export function calculateStandings(clubIds: string[], results: MatchResult[], regulation: RoundRobinFormat): Standing[] {
+  const table = new Map(clubIds.map((clubId) => [clubId, { clubId, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 }]));
+  const ids = new Set<string>();
+  for (const match of results) {
+    if (ids.has(match.id)) throw new Error("DUPLICATE_RESULT");
+    ids.add(match.id);
+    const home = table.get(match.home); const away = table.get(match.away);
+    if (!home || !away || home === away) throw new Error("INVALID_RESULT_PARTICIPANTS");
+    for (const [row, scored, conceded] of [[home, match.homeGoals, match.awayGoals], [away, match.awayGoals, match.homeGoals]] as const) {
+      if (!Number.isInteger(scored) || scored < 0) throw new Error("INVALID_RESULT_SCORE");
+      row.played += 1; row.goalsFor += scored; row.goalsAgainst += conceded; row.goalDifference += scored - conceded;
+      if (scored > conceded) { row.wins += 1; row.points += regulation.pointsForWin; }
+      else if (scored === conceded) { row.draws += 1; row.points += regulation.pointsForDraw; }
+      else { row.losses += 1; row.points += regulation.pointsForLoss; }
+    }
+  }
+  const supported = new Set(["wins", "goal_difference", "goals_for"]);
+  if (regulation.tiebreakers.some((criterion) => !supported.has(criterion))) throw new AlignmentDataMissing(["supported_tiebreakers"]);
+  return [...table.values()].sort((a, b) => {
+    if (a.points !== b.points) return b.points - a.points;
+    for (const criterion of regulation.tiebreakers) {
+      const field = criterion === "wins" ? "wins" : criterion === "goal_difference" ? "goalDifference" : "goalsFor";
+      if (a[field] !== b[field]) return b[field] - a[field];
+    }
+    return a.clubId.localeCompare(b.clubId);
+  });
+}
+
+function assertDate(date: string): void {
+  const parsed = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== date) throw new Error("INVALID_MATCH_DATE");
+}

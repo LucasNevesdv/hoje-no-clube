@@ -161,7 +161,7 @@ describe("inicialização retomável de mundo em PostgreSQL", () => {
     }
     expect(await lifecycle(annualA)).toMatchObject({ state: "ready", worldDate: "2027-01-01" });
     expect(await lifecycle(annualB)).toMatchObject({ state: "ready", worldDate: "2027-01-01" });
-    expect(await lifecycle(crossed)).toMatchObject({ state: "ready", worldDate: "2026-07-01" });
+    expect(await lifecycle(crossed)).toMatchObject({ state: "ready", worldDate: "2027-07-01" });
     expect(await lifecycle(oddRoster)).toMatchObject({ state: "ready", worldDate: "2027-01-01" });
     const alignedDivisions = await pool.query<{ save_id: string; division_id: string; world_date: string; temporal_state: string; history_origin: string; played_matches: number }>(
       `SELECT save_id, division_id, world_date::text, temporal_state, history_origin, played_matches
@@ -170,7 +170,7 @@ describe("inicialização retomável de mundo em PostgreSQL", () => {
     );
     expect(alignedDivisions.rows).toHaveLength(4);
     expect(alignedDivisions.rows.filter((row) => row.save_id === annualA).every((row) => row.world_date === "2027-01-01")).toBe(true);
-    expect(alignedDivisions.rows.filter((row) => row.save_id === crossed).every((row) => row.world_date === "2026-07-01")).toBe(true);
+    expect(alignedDivisions.rows.filter((row) => row.save_id === crossed).every((row) => row.world_date === "2027-07-01")).toBe(true);
     expect(alignedDivisions.rows.every((row) => row.history_origin === "catalog_reference" && row.played_matches === 0)).toBe(true);
     const pinnedVersion = await pool.query<{ source_sha256: string }>(
       "SELECT source_sha256 FROM save_worlds WHERE account_id = $1 AND save_id = $2", [accountId, annualA]
@@ -228,7 +228,7 @@ describe("inicialização retomável de mundo em PostgreSQL", () => {
        WHERE annual.account_id = $1 AND annual.save_id = $2 AND crossed.save_id = $3
          AND annual.occurrence_id = 'fixture-player-homonym-a'`, [accountId, annualA, crossed]
     );
-    expect(ageProgress.rows[0]).toEqual({ annual_age: 26, crossed_age: 25 });
+    expect(ageProgress.rows[0]).toEqual({ annual_age: 26, crossed_age: 26 });
 
     const beforeCatalog = await pool.query<{ balance: string; salary: string }>(
       `SELECT (c.financial_data->>'caixa_inicial')::numeric::text AS balance,
@@ -274,7 +274,7 @@ describe("inicialização retomável de mundo em PostgreSQL", () => {
     console.info("TASK-012 fixture evidence " + JSON.stringify({
       interruption: { saveState: afterInterruption.rows[0]?.save_state, worldState: afterInterruption.rows[0]?.world_state, persistedStage: afterInterruption.rows[0]?.stage, persistedClubs: persistedClubBatch.rows[0]?.count },
       catalogVersionPinned: pinnedVersion.rows[0]?.source_sha256 === catalogVersion,
-      worldDates: { annual: "2027-01-01", crossed: "2026-07-01" },
+      worldDates: { annual: "2027-01-01", crossed: "2027-07-01" },
       otherDivisionsShareSaveDate: true,
       selectedClubEvenSplit: { oneYear: annualContracts.rows[0]?.one, twoYears: annualContracts.rows[0]?.two },
       selectedClubOddSplit: oddContracts.rows[0]?.years_remaining === 1 ? { oneYear: 1, twoYears: 0 } : { oneYear: 0, twoYears: 1 },
@@ -335,7 +335,7 @@ describe("inicialização retomável de mundo em PostgreSQL", () => {
     const failed = await lifecycle(saveId);
     await saves.retryInitialization({ accountId, saveId }, `retry-${randomUUID()}`, BigInt(failed.revision));
     await runRealWorker(["--target=test", `--save-id=${saveId}`, "--once"]);
-    expect(await lifecycle(saveId)).toMatchObject({ state: "ready", slot: 5, worldDate: "2026-07-01" });
+    expect(await lifecycle(saveId)).toMatchObject({ state: "ready", slot: 5, worldDate: "2027-07-01" });
     const retriedJob = await pool.query<{ status: string; random_seed: Buffer }>(
       "SELECT status, random_seed FROM save_world_initializations WHERE account_id = $1 AND save_id = $2", [accountId, saveId]
     );

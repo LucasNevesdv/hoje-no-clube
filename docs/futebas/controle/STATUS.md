@@ -1,6 +1,6 @@
 # Estado do projeto
 
-TASK-001 a TASK-011 foram aprovadas por Lucas. TASK-012 está PRONTA_PARA_REVISAO, com aceite em aberto. As demais 169 tasks permanecem NAO_INICIADA. TASK-076 não está autorizada até pedido de publicação.
+TASK-001 a TASK-012 foram aprovadas por Lucas. O aceite da correção segue a autorização expressa do roteiro do PC 2 e as evidências do complemento. As demais 169 tasks permanecem NAO_INICIADA. TASK-076 não está autorizada até pedido de publicação.
 
 | Task | Estado | Evidência | Aceite Lucas |
 |---|---|---|---|
@@ -15,7 +15,7 @@ TASK-001 a TASK-011 foram aprovadas por Lucas. TASK-012 está PRONTA_PARA_REVISA
 | TASK-009 | APROVADA | docs/entregas/TASK-009.md; docs/decisoes/2026-12-10-aceite-task-009.md | Aprovada por Lucas em 10/12/2026 |
 | TASK-010 | APROVADA | docs/entregas/TASK-010.md; docs/decisoes/2026-12-10-aceite-task-010.md | Aprovada por Lucas em 10/12/2026 |
 | TASK-011 | APROVADA | docs/entregas/TASK-011.md; docs/decisoes/2026-12-10-aceite-task-011.md | Aprovada por Lucas em 10/12/2026 |
-| TASK-012 | PRONTA_PARA_REVISAO | docs/entregas/TASK-012.md | — |
+| TASK-012 | APROVADA | docs/entregas/TASK-012.md; docs/entregas/TASK-012-complemento-calendario.md | Aceite autorizado no roteiro do PC 2, critérios verificados em 11/12/2026 |
 | TASK-013 | NAO_INICIADA | — | — |
 | TASK-014 | NAO_INICIADA | — | — |
 | TASK-015 | NAO_INICIADA | — | — |

@@ -1,7 +1,7 @@
 import type { SaveContext } from "../../save-context/domain/model.js";
 import type { SaveTransaction } from "../../save-context/application/ports.js";
 
-export interface WorkerOptions { saveId?: string }
+export interface WorkerOptions { saveId?: string; batchSize?: number }
 export interface WorkerStepResult { claimed: boolean; saveId?: string; stage?: string; terminal?: "ready" | "failed" | "ignored" }
 
 export interface WorldInitializationWorkStore {

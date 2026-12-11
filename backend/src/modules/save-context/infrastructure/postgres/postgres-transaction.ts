@@ -38,7 +38,7 @@ export class PostgresTransaction implements SaveTransaction, PostgresQueryExecut
     this.commandReceipts = new PostgresCommandReceiptStore(this);
     this.events = new PostgresEventStore(this);
     this.initialization = {
-      publishReady: async (context) => {
+      publishReady: async (context, leaseOwner) => {
         const world = await this.query(
           `UPDATE save_worlds SET status = 'ready', initialized_at = clock_timestamp()
            WHERE account_id = $1 AND save_id = $2 AND status = 'building'`,
@@ -48,17 +48,17 @@ export class PostgresTransaction implements SaveTransaction, PostgresQueryExecut
         const job = await this.query(
           `UPDATE save_world_initializations SET status = 'completed', stage = 'done', cursor_id = NULL,
              failure_code = NULL, lease_owner = NULL, lease_expires_at = NULL, updated_at = clock_timestamp()
-           WHERE account_id = $1 AND save_id = $2`,
-          [context.accountId, context.saveId]
+           WHERE account_id = $1 AND save_id = $2 AND lease_owner=$3 AND status='running' AND stage='publish' AND lease_expires_at>clock_timestamp()`,
+          [context.accountId, context.saveId, leaseOwner]
         );
         if (job.rowCount !== 1) throw new Error("O job de inicialização não está disponível para concluir a publicação.");
       },
-      recordFailure: async (context, failureCode) => {
+      recordFailure: async (context, failureCode, leaseOwner) => {
         const result = await this.query(
           `UPDATE save_world_initializations SET status = 'failed', failure_code = $3,
              lease_owner = NULL, lease_expires_at = NULL, updated_at = clock_timestamp()
-           WHERE account_id = $1 AND save_id = $2`,
-          [context.accountId, context.saveId, failureCode]
+           WHERE account_id = $1 AND save_id = $2 AND lease_owner=$4 AND status='running' AND lease_expires_at>clock_timestamp()`,
+          [context.accountId, context.saveId, failureCode, leaseOwner]
         );
         if (result.rowCount !== 1) throw new Error("O job de inicialização não está disponível para registrar a falha.");
       }

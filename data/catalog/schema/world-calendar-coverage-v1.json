@@ -1,0 +1,3007 @@
+{
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "decision": "docs/decisoes/2026-12-11-calendario-2027.md",
+  "crossedDivisions": 142,
+  "divisions": [
+    {
+      "country": "África do Sul",
+      "divisionId": "d_21c3198cea0a0ba7",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-046",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "África do Sul",
+      "divisionId": "d_776e61f69479e98f",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-046",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Albânia",
+      "divisionId": "d_14287862b24bb4bf",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-001",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Albânia",
+      "divisionId": "d_f32a2132c0b76839",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-001",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Alemanha",
+      "divisionId": "d_4f446a568f4f0b80",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-002",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Alemanha",
+      "divisionId": "d_0f290b5b02ac97d9",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-002",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Alemanha",
+      "divisionId": "d_eac38da1c8bbb475",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-002",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Angola",
+      "divisionId": "d_c89ff647a2803664",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-012",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Angola",
+      "divisionId": "d_071ce15d1c49b26c",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-012",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Arábia Saudita",
+      "divisionId": "d_1584118f778d732f",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-040",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Arábia Saudita",
+      "divisionId": "d_65d42f33e89958cd",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-040",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Argélia",
+      "divisionId": "d_1848882e5515710a",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-013",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Argélia",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-013",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Argentina",
+      "divisionId": "d_ae6ab69989b327ff",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-014",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Argentina",
+      "divisionId": "d_88cf8ae8e88a2261",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-014",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Argentina",
+      "divisionId": "d_2c25b5fbb4985575",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-014",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Argentina",
+      "divisionId": "d_765dfca27d069c83",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-014",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Armênia",
+      "divisionId": "d_6b10a6d133ab50e0",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-003",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Armênia",
+      "divisionId": "d_28d8f9f31ae723b7",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-003",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Austrália",
+      "divisionId": "d_bdc0487d78e814eb",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-015",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Austrália",
+      "divisionId": "d_cfa1d1fbf835cef4",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-015",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Áustria",
+      "divisionId": "d_b4a3f661a2817fde",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-004",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Áustria",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-004",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Azerbaijão",
+      "divisionId": "d_07a293ce39be120b",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-005",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Azerbaijão",
+      "divisionId": "d_397996a15510e688",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-005",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Bélgica",
+      "divisionId": "d_f47c84a14e74f845",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-006",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Bélgica",
+      "divisionId": "d_f4eb3dcaccd603ab",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-006",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Bielorrússia",
+      "divisionId": "d_c21dd1933c30d1bf",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-007",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Bielorrússia",
+      "divisionId": "d_c760f38c04e71821",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-007",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Bolivia",
+      "divisionId": "d_5467305187beb067",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-008",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Bósnia e Herzegovina",
+      "divisionId": "d_81829b3bc75bca5b",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-009",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Bósnia e Herzegovina",
+      "divisionId": "d_aa555b91d2214e2f",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-009",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Bósnia e Herzegovina",
+      "divisionId": "d_395bdb27a70903a7",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-009",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Brasil",
+      "divisionId": "d_c283d95199dd85d7",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-010",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Brasil",
+      "divisionId": "d_529c06b7a77335e4",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-010",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Brasil",
+      "divisionId": "d_63d187412d537275",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-010",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Brasil",
+      "divisionId": "d_f10768a18af9848f",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-010",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Bulgária",
+      "divisionId": "d_a0c411d8f58dd81d",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-011",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Bulgária",
+      "divisionId": "d_ce4c5f325b071592",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-011",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Camarões",
+      "divisionId": "d_3676d8d5bb9ad899",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-016",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Camarões",
+      "divisionId": "d_940bf5cf868ccb65",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-016",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Catar",
+      "divisionId": "d_a8e2814db2408475",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-017",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Catar",
+      "divisionId": "d_d3a2c3ce88a59a59",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-017",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Cazaquistão",
+      "divisionId": "d_b3a3ce346ec61e1b",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-053",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Cazaquistão",
+      "divisionId": "d_4d012c9839397e5c",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-053",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Chile",
+      "divisionId": "d_218d313322e3abbe",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-054",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Chile",
+      "divisionId": "d_2709a29d581b1d53",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-054",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "China",
+      "divisionId": "d_237e1f24d82c726d",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-018",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "China",
+      "divisionId": "d_94ec49117bd9ee4a",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-018",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Chipre",
+      "divisionId": "d_4618a20189a91dea",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-055",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Chipre",
+      "divisionId": "d_b78670727c8b09da",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-055",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Colômbia",
+      "divisionId": "d_407384d7b51b47f4",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-056",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Colômbia",
+      "divisionId": "d_08aa55bab58e90dc",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-056",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Coreia do Sul",
+      "divisionId": "d_e5f42df8071e17c3",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-047",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Coreia do Sul",
+      "divisionId": "d_b1fb5f65176206ea",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-047",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Costa do Marfim",
+      "divisionId": "d_79f019be7f1c1bb8",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-037",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Costa do Marfim",
+      "divisionId": "d_cea042547b7a1102",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-037",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Costa Rica",
+      "divisionId": "d_bc610d764d218a3a",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-019",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Costa Rica",
+      "divisionId": "d_7c922f850f4bb060",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-019",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Croácia",
+      "divisionId": "d_cac1203e1dd75b17",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-057",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Croácia",
+      "divisionId": "d_ff5ff6dd924e0ba1",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-057",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Dinamarca",
+      "divisionId": "d_2eaaa37e14ffd354",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-058",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Dinamarca",
+      "divisionId": "d_b5ba8085a7cb06c6",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-058",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Egito",
+      "divisionId": "d_9dd1caf4c48a62c9",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-020",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Egito",
+      "divisionId": "d_5d39d4f02e832da5",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-020",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "El Salvador",
+      "divisionId": "d_76811bd3470335b5",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-059",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Emirados Árabes Unidos",
+      "divisionId": "d_728ba4a24f28ce46",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-021",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Emirados Árabes Unidos",
+      "divisionId": "d_15b18ad004af561e",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-021",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Equador",
+      "divisionId": "d_b3bc68bc0d5d8df5",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-060",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Equador",
+      "divisionId": "d_1241d6418824ad30",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-060",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Escócia",
+      "divisionId": "d_15a1f14de0fd4078",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-061",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Escócia",
+      "divisionId": "d_43a147457573d7dd",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-061",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Eslováquia",
+      "divisionId": "d_ffdb8aa5cd78fc93",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-062",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Eslováquia",
+      "divisionId": "d_1c989286b6b05ba0",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-062",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Eslovênia",
+      "divisionId": "d_24ce7dcf4bc72d98",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-063",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Eslovênia",
+      "divisionId": "d_eafe25bc096974ba",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-063",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Espanha",
+      "divisionId": "d_23cca08ee0927b69",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-064",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Espanha",
+      "divisionId": "d_b91884d5d2a5b5cc",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-064",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Espanha",
+      "divisionId": "d_6a2e5af306e0191e",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-064",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Espanha",
+      "divisionId": "d_ac1a5ad544920195",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-064",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Estados Unidos",
+      "divisionId": "d_d549f4206e35b379",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-022",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Estados Unidos",
+      "divisionId": "d_030db2e781e86fcd",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-022",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Estônia",
+      "divisionId": "d_c9516d4bd983f742",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-065",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Estônia",
+      "divisionId": "d_21842991d9bfcb79",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-065",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Filipinas",
+      "divisionId": "d_bcd7056efde08f5a",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-023",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Finlândia",
+      "divisionId": "d_3751a5187c324c1f",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-066",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Finlândia",
+      "divisionId": "d_7f6fa5c5ede9d0c9",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-066",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "França",
+      "divisionId": "d_e5f8d3b43631ecff",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-067",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "França",
+      "divisionId": "d_10dffd9f6d698790",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-067",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "França",
+      "divisionId": "d_88c0c0d592b9a074",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-067",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Gana",
+      "divisionId": "d_2cb9659e6b7642a4",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-025",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Geórgia",
+      "divisionId": "d_a8cedeeb752fc25c",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-068",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Geórgia",
+      "divisionId": "d_da1158b514563483",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-068",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Grécia",
+      "divisionId": "d_1ad368659fa47afc",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-069",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Grécia",
+      "divisionId": "d_0e24772fb1aae14e",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-069",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Haiti",
+      "divisionId": "d_b20925eb6366627f",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-070",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Holanda (Países Baixos)",
+      "divisionId": "d_3aa14883d5be755a",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-071",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Holanda (Países Baixos)",
+      "divisionId": "d_06c8fca0f9cb40b6",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-071",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Hungria",
+      "divisionId": "d_3b8080847e17f06c",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-072",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Hungria",
+      "divisionId": "d_aa5550a569a89c98",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-072",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Ilhas Faroé",
+      "divisionId": "d_88725c2bcdba390b",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-073",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Ilhas Faroé",
+      "divisionId": "d_9d22271c01773aa9",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-073",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Índia",
+      "divisionId": "d_0bcff586c644299b",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-026",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Índia",
+      "divisionId": "d_56f8008b4f4e05e7",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-026",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Indonésia",
+      "divisionId": "d_cc7768594f5cab09",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-027",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Indonésia",
+      "divisionId": "d_282813353012539f",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-027",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Inglaterra",
+      "divisionId": "d_c0a89ee41fcf249d",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-028",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Inglaterra",
+      "divisionId": "d_d8fabd9ff836456a",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-028",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Inglaterra",
+      "divisionId": "d_d521bea583ee102c",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-028",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Inglaterra",
+      "divisionId": "d_966add8ce4443609",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-028",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Inglaterra",
+      "divisionId": "d_3e935164fbb0cdc2",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-028",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Inglaterra",
+      "divisionId": "d_5001c6ccd415687c",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-028",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Inglaterra",
+      "divisionId": "d_0bbb19ea1d9676ca",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-028",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Irã",
+      "divisionId": "d_405d767a14da8767",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-029",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Irã",
+      "divisionId": "d_f3fc4d607930acdd",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-029",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Iraque",
+      "divisionId": "d_f95e4835c3e8fb55",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-030",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Iraque",
+      "divisionId": "d_3ccf7c0b30966e7c",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-030",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Irlanda",
+      "divisionId": "d_cad98b1c52242472",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-074",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Irlanda",
+      "divisionId": "d_951b22228c2858b7",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-074",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Irlanda do Norte",
+      "divisionId": "d_ebf56655de6e365f",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-075",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Irlanda do Norte",
+      "divisionId": "d_13e0f4945c71547a",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-075",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Islândia",
+      "divisionId": "d_e327df95b6ea0653",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-076",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Islândia",
+      "divisionId": "d_6d0a9f999b847cd9",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-076",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Israel",
+      "divisionId": "d_047f0a7b343d3962",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-077",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Israel",
+      "divisionId": "d_a4657d7da6a115a4",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-077",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Itália",
+      "divisionId": "d_696c8b4e58df0c1d",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-031",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Itália",
+      "divisionId": "d_7659caf4965574aa",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-031",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Itália",
+      "divisionId": "d_409c367ca5c499c1",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-031",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Itália",
+      "divisionId": "d_17e85bda1051c007",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-031",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Itália",
+      "divisionId": "d_67f88dec64f96773",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-031",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Japão",
+      "divisionId": "d_206a13166afe2c47",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-032",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Japão",
+      "divisionId": "d_fa9e3e24a5724a56",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-032",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Jordânia",
+      "divisionId": "d_7d2228ce61f58d0c",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-033",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Jordânia",
+      "divisionId": "d_2d7512c745c99963",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-033",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Kosovo",
+      "divisionId": "d_b2df16dc9ab2537e",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-078",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Kosovo",
+      "divisionId": "d_64bbf0d3d0b36edd",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-078",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Kuwait",
+      "divisionId": "d_677fa3852de7cc53",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-034",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Kuwait",
+      "divisionId": "d_e4dfb3220c12b516",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-034",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Letônia",
+      "divisionId": "d_c8a8f0a93c644982",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-079",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Letônia",
+      "divisionId": "d_5b7c7b6ba525e209",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-079",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Líbano",
+      "divisionId": "d_bbf83e4d96de7c77",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-035",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Líbano",
+      "divisionId": "d_b90e4fb2075e15c3",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-035",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Lituânia",
+      "divisionId": "d_2912c338608757d8",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-036",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Lituânia",
+      "divisionId": "d_c0214ea6a56b2f25",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-036",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Luxemburgo",
+      "divisionId": "d_15335e032308b91b",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-080",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Luxemburgo",
+      "divisionId": "d_7c02780195bb89bd",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-080",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Macedônia do Norte",
+      "divisionId": "d_e71cd7deb4ef8cf8",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-081",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Macedônia do Norte",
+      "divisionId": "d_9ebf72c8ea4e7b3a",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-081",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Malta",
+      "divisionId": "d_f394793bed797f51",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-082",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Malta",
+      "divisionId": "d_cb722239f34cdf7f",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-082",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Marrocos",
+      "divisionId": "d_7005a63bd3348d9a",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-038",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Marrocos",
+      "divisionId": "d_0949feb4e033b773",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-038",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "México",
+      "divisionId": "d_6b86611409366168",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-083",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "México",
+      "divisionId": "d_de393fb8b19bfd9a",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-083",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Moldávia",
+      "divisionId": "d_839b2eb6622ee64d",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-084",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Moldávia",
+      "divisionId": "d_d961b2e8aa005685",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-084",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Montenegro",
+      "divisionId": "d_be522c0f6351aa24",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-085",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Montenegro",
+      "divisionId": "d_3f256f34c3c1b55e",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-085",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Nigéria",
+      "divisionId": "d_a478336de969e845",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-039",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Nigéria",
+      "divisionId": "d_e2faf7c65a3c926d",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-039",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Noruega",
+      "divisionId": "d_449e94c60a3aa63a",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-086",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Noruega",
+      "divisionId": "d_8e8e69ef22d5e821",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-086",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Nova Zelândia",
+      "divisionId": "d_368c315764f84314",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-087",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "País de Gales",
+      "divisionId": "d_5b89639c33cd3d0a",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-024",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Panamá",
+      "divisionId": "d_5cd231f7623ba879",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-088",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Paraguai",
+      "divisionId": "d_af5bb5cabe42fb1e",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-089",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Paraguai",
+      "divisionId": "d_8a19639a53cbcca4",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-089",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Peru",
+      "divisionId": "d_1b0958212d72e7b3",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-090",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Peru",
+      "divisionId": "d_f6c3f440643d6b25",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-090",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Polônia",
+      "divisionId": "d_6c1116d70266f059",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-091",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Polônia",
+      "divisionId": "d_f6ffd4f816a5c9df",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-091",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Portugal",
+      "divisionId": "d_4b4deb444e982dc6",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-092",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Portugal",
+      "divisionId": "d_eeba74eb8837f982",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-092",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "República Tcheca",
+      "divisionId": "d_3e09f0fa0e69234e",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-093",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "República Tcheca",
+      "divisionId": "d_2f7b48e62e3c2790",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-093",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Romênia",
+      "divisionId": "d_7aab6937f38e3ce7",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-094",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Romênia",
+      "divisionId": "d_2c4ebd570c903bd2",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-094",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Senegal",
+      "divisionId": "d_665006b9b72fd2b6",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-041",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Sérvia",
+      "divisionId": "d_1087b52e3cc199a8",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-042",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Sérvia",
+      "divisionId": "d_aa9997a93bc0090f",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-042",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Síria",
+      "divisionId": "d_3dff9a9cbd3ab3d9",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-043",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Síria",
+      "divisionId": "d_b1a08246e2942bf0",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-043",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Suécia",
+      "divisionId": "d_b74f1686c97c8ef1",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-044",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Suécia",
+      "divisionId": "d_ba16adf2cf7de2a8",
+      "sourceSeason": 2027,
+      "ownerTask": "DAT-044",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Suíça",
+      "divisionId": "d_10829de36ec39747",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-045",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Suíça",
+      "divisionId": "d_4870593ccc50199a",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-045",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Tailândia",
+      "divisionId": "d_0178299464779e78",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-048",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Tailândia",
+      "divisionId": "d_4360cd8adfdbc1dd",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-048",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Tunísia",
+      "divisionId": "d_dfa9daf61bace994",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-049",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Tunísia",
+      "divisionId": "d_546d762e480774a1",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-049",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Turquia",
+      "divisionId": "d_ccade3aa59b5b89a",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-050",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Turquia",
+      "divisionId": "d_413cdc430e08af5c",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-050",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Ucrânia",
+      "divisionId": "d_e07616820d6f050a",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-051",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Ucrânia",
+      "divisionId": "d_a7a0f0e9c97a6c64",
+      "sourceSeason": "2026/27",
+      "ownerTask": "DAT-051",
+      "monthOrigin": "game_convention",
+      "openingMonth": 7,
+      "editionAtAnnualEntry": "2026/27",
+      "editionAtJulyEntry": "2027/28",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Uruguai",
+      "divisionId": "d_d944293c2c119285",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-095",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Uruguai",
+      "divisionId": "d_751b23aae719db09",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-095",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Uzbequistão",
+      "divisionId": "d_d0cc0804956bdc48",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-052",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Uzbequistão",
+      "divisionId": "d_7e1d131b28699519",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-052",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Venezuela",
+      "divisionId": "d_42fdf0e5f4db0399",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-096",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    },
+    {
+      "country": "Venezuela",
+      "divisionId": "d_6b6cfef250e53cb3",
+      "sourceSeason": 2026,
+      "ownerTask": "DAT-096",
+      "monthOrigin": "game_convention",
+      "openingMonth": 1,
+      "editionAtAnnualEntry": "2027",
+      "editionAtJulyEntry": "2027",
+      "missing": [
+        "competition_edition_regulation",
+        "edition_participants_confirmation",
+        "dated_matches_or_phase_periods"
+      ]
+    }
+  ]
+}

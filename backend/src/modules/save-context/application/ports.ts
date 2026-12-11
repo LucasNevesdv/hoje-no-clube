@@ -62,8 +62,8 @@ export interface EventStore {
 }
 
 export interface InitializationTransitionStore {
-  publishReady(context: SaveContext): Promise<void>;
-  recordFailure(context: SaveContext, failureCode: string): Promise<void>;
+  publishReady(context: SaveContext, leaseOwner: string): Promise<void>;
+  recordFailure(context: SaveContext, failureCode: string, leaseOwner: string): Promise<void>;
 }
 
 export interface SaveTransaction {

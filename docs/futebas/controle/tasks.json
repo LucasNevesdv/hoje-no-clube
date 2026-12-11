@@ -301,7 +301,7 @@
     "paths": "backend/src/modules/world-initialization/, backend/src/workers/, backend/migrations/, backend/tests/integration/",
     "goal": "Materializar um mundo isolado a partir de uma versão do catálogo.",
     "work": [
-      "Escolha de clube e calendário: anual janeiro/2027; cruzado mês de 2026 definido no catálogo",
+      "Entrada anual em janeiro/2027; cruzada no primeiro dia do mes informado em 2027, ou julho por convencao identificada.",
       "Aplicar D03 para estado temporal de outras ligas e registrar data única do mundo",
       "Sortear contratos 2/3/4 nos outros clubes e metade 1/metade 2 no clube escolhido, ímpar sorteado",
       "Criar livres sem vínculo; copiar estados mutáveis; sementes independentes por save; job retomável com progresso"
@@ -312,12 +312,12 @@
       "Carregar ou mudar de clube não reinicializa contratos; falha não publica mundo parcial"
     ],
     "excluded": "Simular temporadas completas; maquiar conflitos de dados; frontend.",
-    "extra": "Implementação e evidências em docs/entregas/TASK-012.md; calendário anual e cruzado, contratos por semente, retomada e isolamento verificados com PostgreSQL real em gestor_futebol_test. A cobertura do mundo completo e os meses ausentes no catálogo oficial permanecem documentados como limitações. Aceite de Lucas em aberto.",
+    "extra": "Correcao e aceite autorizado no roteiro do PC 2: docs/entregas/TASK-012-complemento-calendario.md. Doze testes focados aprovados, com PostgreSQL real, interrupcao e recuperacao normal do lease. Cobertura DAT/CON em data/catalog/schema/world-calendar-coverage-v1.json. TASK-069 continua pendente.",
     "deps": [
       "TASK-005",
       "TASK-011"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-012"
   },
