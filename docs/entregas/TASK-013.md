@@ -1,6 +1,6 @@
 # TASK-013 — Retomada consistente e recuperação
 
-Data: 11/12/2026. Estado técnico: PRONTA_PARA_REVISAO. Aceite de Lucas: em aberto.
+Data: 11/12/2026. Estado técnico: APROVADA por Lucas em 11/12/2026. Decisão: [aceite da TASK-013](../decisoes/2026-12-11-aceite-task-013.md).
 
 ## Caminho transacional
 
@@ -46,4 +46,4 @@ O lockfile não mudou. `.env` permanece ignorado. A conta pessoal de Lucas não 
 
 Node 26.14.0, npm 11.21.3 e PostgreSQL 18.6 na porta 5432. O catálogo de desenvolvimento mantém o hash oficial e suas contagens. O primeiro marco está no commit `55286de94191687645ed75501b09f477fd50e5a4`.
 
-A cópia utilizável é lida pelo carregador administrativo; não é publicada como uma sexta carreira. O snapshot completo é materializado em memória. A alimentação esportiva real permanece nas DAT/CON; não houve pesquisa de elencos, abertura pública dos países ou implementação da TASK-014.
+A cópia utilizável é lida pelo carregador administrativo; não é publicada como uma sexta carreira. O snapshot completo é materializado em memória. A alimentação esportiva real permanece nas DAT/CON; esta entrega não pesquisou elencos nem abriu publicamente os 96 países.

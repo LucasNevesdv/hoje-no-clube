@@ -6,7 +6,8 @@ import { clearTimeout, setTimeout } from "node:timers";
 const isWindows = process.platform === "win32";
 const processSpecs = [
   { name: "backend", script: "dev:backend" },
-  { name: "frontend", script: "dev:frontend" }
+  { name: "frontend", script: "dev:frontend" },
+  { name: "worker", script: "dev:worker" }
 ];
 const children = new Map();
 let shuttingDown = false;
@@ -99,7 +100,7 @@ async function shutdown(code) {
   }
   exitCode = code;
   await Promise.all([...children.values()].map(terminate));
-  process.stdout.write("[dev] Backend e frontend encerrados.\n");
+  process.stdout.write("[dev] Backend, frontend e worker encerrados.\n");
   process.exitCode = exitCode;
 }
 

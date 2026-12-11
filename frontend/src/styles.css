@@ -35,12 +35,14 @@ body::before {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
 }
 
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible {
   outline: 3px solid #8be39b;
   outline-offset: 3px;
 }
@@ -259,6 +261,601 @@ h1 {
   margin-top: 24px;
 }
 
+.game-shell {
+  width: min(100%, 1480px);
+  min-width: 0;
+  margin: auto;
+}
+
+.game-panel {
+  min-width: 0;
+  padding: clamp(20px, 3.4vw, 48px);
+  border: 1px solid rgb(191 227 198 / 15%);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgb(25 38 29 / 97%), rgb(17 27 21 / 98%));
+  box-shadow: 0 28px 100px rgb(0 0 0 / 35%);
+}
+
+.game-topline,
+.account-actions,
+.page-heading,
+.new-save-heading,
+.save-card-title-row,
+.save-card-actions,
+.form-actions,
+.pagination-controls,
+.inline-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.game-topline {
+  margin-bottom: 42px;
+}
+
+.game-topline .brand-lockup {
+  margin: 0;
+}
+
+.account-actions {
+  justify-content: flex-end;
+}
+
+.account-login,
+.muted-copy,
+.inline-help {
+  color: #aab9ad;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.page-heading {
+  align-items: flex-end;
+  margin-bottom: 28px;
+}
+
+.page-heading .muted-copy {
+  margin: 10px 0 0;
+}
+
+.new-game-button {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 150px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+.game-panel .form-message {
+  margin-top: 14px;
+}
+
+.panel-state {
+  display: flex;
+  min-height: 120px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #bdcbbf;
+  text-align: center;
+}
+
+.panel-state p {
+  max-width: 640px;
+  margin: 0;
+  line-height: 1.55;
+}
+
+.state-error {
+  color: #ffd2c3;
+}
+
+.limit-notice {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border: 1px solid rgb(232 190 113 / 32%);
+  border-radius: 12px;
+  background: rgb(130 90 33 / 16%);
+  color: #f6ddb1;
+  line-height: 1.55;
+}
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.slot-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 265px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  overflow-wrap: anywhere;
+  border: 1px solid rgb(181 209 185 / 16%);
+  border-radius: 17px;
+  background: linear-gradient(150deg, rgb(30 45 34 / 88%), rgb(18 29 22 / 96%));
+}
+
+.slot-card h2 {
+  margin: 15px 0 5px;
+  color: #f0f6f1;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.slot-number {
+  color: #93d99e;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.slot-empty {
+  border-style: dashed;
+  background: rgb(17 28 21 / 58%);
+}
+
+.slot-empty h2 {
+  margin-top: 20px;
+}
+
+.slot-empty p,
+.failure-copy,
+.save-card-state p,
+.save-world-date,
+.save-club {
+  margin: 8px 0 0;
+  color: #b3c1b6;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.slot-empty .secondary-button {
+  margin-top: auto;
+}
+
+.save-card-title-row {
+  width: 100%;
+  justify-content: flex-start;
+  margin-top: 9px;
+}
+
+.status-pill {
+  display: inline-flex;
+  min-height: 25px;
+  align-items: center;
+  padding: 0 9px;
+  border: 1px solid rgb(158 184 162 / 26%);
+  border-radius: 999px;
+  color: #d0ded2;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-pill-initializing {
+  border-color: rgb(126 192 138 / 42%);
+  background: rgb(46 114 63 / 20%);
+  color: #a8e8b2;
+}
+
+.status-pill-ready {
+  border-color: rgb(146 213 154 / 42%);
+  background: rgb(46 114 63 / 25%);
+  color: #b7f0be;
+}
+
+.status-pill-failed {
+  border-color: rgb(235 155 130 / 35%);
+  background: rgb(114 48 34 / 18%);
+  color: #ffd2c3;
+}
+
+.save-club {
+  margin-top: 2px;
+  color: #e1e9e2;
+  font-weight: 620;
+}
+
+.save-world-date {
+  margin-top: 13px;
+  color: #a7e1af;
+}
+
+.save-card-state {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.save-card-state p {
+  margin: 0;
+}
+
+.small-spinner {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  border: 2px solid rgb(151 215 160 / 30%);
+  border-top-color: #9be3a9;
+  border-radius: 50%;
+  animation: spin 850ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.save-card-actions {
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 9px 14px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.game-panel .primary-button {
+  width: auto;
+  padding: 0 15px;
+}
+
+.card-primary-action {
+  width: 100% !important;
+  min-height: 44px;
+  margin-bottom: 2px;
+}
+
+.text-button {
+  min-height: 40px;
+  padding: 5px 2px;
+  border: 0;
+  background: transparent;
+  color: #b8dfbd;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: rgb(184 223 189 / 35%);
+  text-underline-offset: 3px;
+}
+
+.text-button:hover {
+  color: #e4ffe8;
+}
+
+.danger-text {
+  color: #e9aaa0;
+}
+
+.attention-section {
+  margin-top: 36px;
+}
+
+.attention-section > h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+.attention-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+
+.new-save-view,
+.detail-view {
+  width: min(100%, 900px);
+  margin: 0 auto;
+}
+
+.back-link {
+  margin: 0 0 20px;
+}
+
+.new-save-heading {
+  align-items: flex-end;
+  margin-bottom: 26px;
+}
+
+.new-save-heading .muted-copy {
+  max-width: 300px;
+  margin: 0;
+  text-align: right;
+}
+
+.new-save-form {
+  display: grid;
+  gap: 20px;
+}
+
+.selection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.new-save-form select,
+.new-save-form input,
+.inline-edit-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0 13px;
+  border: 1px solid #435549;
+  border-radius: 11px;
+  background: #111a14;
+  color: #f4f8f4;
+}
+
+.new-save-form select:disabled,
+.new-save-form input:disabled {
+  color: #809084;
+}
+
+.club-search-field {
+  max-width: 560px;
+}
+
+.inline-help {
+  margin: -8px 0 0;
+}
+
+.club-picker {
+  display: grid;
+  gap: 8px;
+  max-height: 300px;
+  overflow: auto;
+  padding: 2px;
+}
+
+.club-option {
+  display: flex;
+  min-width: 0;
+  min-height: 50px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid #3b4c3f;
+  border-radius: 11px;
+  background: #121c15;
+  color: #e3ece4;
+  cursor: pointer;
+  text-align: left;
+}
+
+.club-option:hover,
+.club-option.selected {
+  border-color: #7dca89;
+  background: #1a3020;
+}
+
+.club-option span:first-child {
+  overflow-wrap: anywhere;
+}
+
+.club-option span:last-child {
+  flex: 0 0 auto;
+  color: #a7edb5;
+  font-weight: 800;
+}
+
+.pagination-controls {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  color: #acbbaf;
+  font-size: 13px;
+}
+
+.creation-preview {
+  padding: 20px;
+  border: 1px solid rgb(133 201 145 / 30%);
+  border-radius: 16px;
+  background: rgb(28 69 39 / 20%);
+}
+
+.creation-preview h2 {
+  margin: 0;
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+
+.creation-preview > p:not(.auth-eyebrow) {
+  margin: 8px 0 0;
+  color: #c6d4c8;
+  line-height: 1.5;
+}
+
+.creation-preview .auth-eyebrow {
+  margin-bottom: 8px;
+}
+
+.creation-preview .preview-date {
+  margin-top: 16px !important;
+  color: #dcf3df !important;
+}
+
+.coverage-note {
+  font-size: 12px;
+}
+
+.form-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.form-actions .primary-button {
+  min-height: 50px;
+}
+
+.form-actions .primary-button:disabled {
+  cursor: not-allowed;
+}
+
+.preparing-card,
+.career-card {
+  max-width: 680px;
+  margin: 10px auto 0;
+  padding: clamp(22px, 5vw, 42px);
+  border: 1px solid rgb(133 201 145 / 25%);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgb(28 53 34 / 83%), rgb(16 27 20 / 96%));
+}
+
+.preparing-card h1,
+.career-card h1 {
+  overflow-wrap: anywhere;
+}
+
+.detail-club {
+  margin: 11px 0 0;
+  color: #c8d6ca;
+  font-size: 17px;
+}
+
+.stage-confirmation {
+  margin: 0;
+  color: #c8f1ce;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.preparing-card > .muted-copy {
+  margin: 14px 0 22px;
+}
+
+.preparing-card .secondary-button,
+.career-card .primary-button {
+  margin-top: 22px;
+}
+
+.career-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 28px 0;
+}
+
+.career-facts div {
+  padding: 14px;
+  border: 1px solid rgb(181 209 185 / 16%);
+  border-radius: 12px;
+  background: rgb(9 16 11 / 28%);
+}
+
+.career-facts dt {
+  color: #98b09b;
+  font-size: 12px;
+}
+
+.career-facts dd {
+  margin: 7px 0 0;
+  color: #e8f2e9;
+  font-weight: 650;
+}
+
+.inline-edit-form {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgb(181 209 185 / 16%);
+}
+
+.inline-edit-form label {
+  color: #d9e7db;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.inline-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.inline-actions .secondary-button {
+  min-height: 40px;
+}
+
+.confirm-overlay {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(3 8 5 / 78%);
+}
+
+.confirm-dialog {
+  width: min(100%, 440px);
+  padding: 24px;
+  border: 1px solid #566e5a;
+  border-radius: 18px;
+  background: #17231a;
+  box-shadow: 0 25px 90px rgb(0 0 0 / 50%);
+}
+
+.confirm-dialog h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.confirm-dialog > p {
+  margin: 12px 0 22px;
+  color: #c1cec3;
+  line-height: 1.55;
+}
+
+.danger-button {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid #bf7468;
+  border-radius: 10px;
+  background: #702f28;
+  color: #fff1ee;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.danger-button:hover:not(:disabled) {
+  background: #8c3b31;
+}
+
+.danger-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+@media (max-width: 1180px) {
+  .slots-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .slots-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .game-topline {
+    margin-bottom: 32px;
+  }
+}
+
 @media (max-width: 380px) {
   #root {
     padding: 20px 16px;
@@ -270,6 +867,66 @@ h1 {
 
   .saves-heading-row {
     align-items: flex-start;
+  }
+
+  .game-panel {
+    padding: 18px 15px;
+    border-radius: 19px;
+  }
+
+  .game-topline,
+  .account-actions {
+    align-items: flex-start;
+  }
+
+  .account-actions {
+    flex-direction: column-reverse;
+    gap: 7px;
+  }
+
+  .account-login {
+    max-width: 135px;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+
+  .page-heading,
+  .new-save-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .page-heading .new-game-button {
+    width: 100%;
+  }
+
+  .new-save-heading .muted-copy {
+    max-width: none;
+    text-align: left;
+  }
+
+  .slots-grid,
+  .selection-grid,
+  .career-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .slot-card {
+    min-height: 230px;
+    padding: 18px;
+  }
+
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .form-actions > button {
+    width: 100% !important;
+  }
+
+  .pagination-controls {
+    justify-content: space-between;
   }
 }
 

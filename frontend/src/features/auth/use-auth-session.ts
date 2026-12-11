@@ -45,7 +45,10 @@ export function useAuthSession(): AuthSessionController {
         return;
       }
       if (session) {
-        window.history.replaceState({}, "", "/saves");
+        const path = window.location.pathname;
+        const privatePath = path === "/saves" || path === "/saves/new" ||
+          /^\/saves\/[0-9a-f-]+\/preparing$/i.test(path) || /^\/career\/[0-9a-f-]+$/i.test(path);
+        if (!privatePath) window.history.replaceState({}, "", "/saves");
         setView({ kind: "authenticated", session, message: null });
         return;
       }
@@ -70,12 +73,15 @@ export function useAuthSession(): AuthSessionController {
     void verifySession(true);
     const onPopState = () => void verifySession(true);
     const onFocus = () => void verifySession(true);
+    const onExpiredSession = () => void verifySession(true);
     window.addEventListener("popstate", onPopState);
     window.addEventListener("focus", onFocus);
+    window.addEventListener("futebas:session-expired", onExpiredSession);
     return () => {
       verificationSequence.current += 1;
       window.removeEventListener("popstate", onPopState);
       window.removeEventListener("focus", onFocus);
+      window.removeEventListener("futebas:session-expired", onExpiredSession);
     };
   }, [verifySession]);
 

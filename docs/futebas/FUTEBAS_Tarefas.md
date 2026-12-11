@@ -905,7 +905,7 @@ Exportação pública, nuvem externa, botão de rerrolar partida.
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-010, TASK-012, TASK-013.  
 **Referência funcional:** seções 3, 6 do Escopo Oficial.  
-**Área autorizada:** apps/web/src/features/saves/ e testes diretamente relacionados.  
+**Área autorizada:** `frontend/src/features/saves/`, `frontend/src/api/`, `frontend/src/app.tsx`, `frontend/src/features/auth/use-auth-session.ts`, `frontend/src/styles.css`, `frontend/tests/e2e/`; exposição HTTP de leitura do catálogo e etapa do save em `backend/src/modules/catalog/`, `backend/src/modules/save-context/`, `backend/src/presentation/http/` e composição/worker diretamente relacionados. Sem migration nesta task.
 
 **Resultado esperado:** Entregar novo jogo e carregar jogo conectados ao servidor.
 

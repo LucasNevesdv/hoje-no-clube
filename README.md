@@ -4,9 +4,9 @@ Projeto de um jogo de gestão de clubes de futebol para navegador. **Gestor de F
 
 ## Estado atual
 
-TASK-001 a TASK-012 foram aprovadas por Lucas, incluindo a correção de calendário no complemento da TASK-012. A TASK-013 está PRONTA_PARA_REVISAO, com aceite em aberto; veja [a entrega](docs/entregas/TASK-013.md). Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
+TASK-001 a TASK-013 foram aprovadas por Lucas, incluindo a correção de calendário no complemento da TASK-012. A TASK-014 está PRONTA_PARA_REVISAO, com aceite em aberto; veja [a entrega](docs/entregas/TASK-014.md). Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
 
-O frontend oferece login conectado à API, consulta da sessão do servidor e uma área protegida inicial chamada “Meus saves”, com saída. O backend oferece healthcheck, autenticação por sessão, autorização central de saves, limite de cinco vagas e inicialização retomável do mundo com estado próprio por save. Gestão esportiva e progressão de competições pertencem a tarefas futuras.
+O frontend oferece login conectado à API, sessão do servidor e o painel protegido “Meus saves”, com cinco vagas, criação a partir do catálogo, preparação, carregamento, renomeação e exclusão confirmados. O backend oferece healthcheck, autorização por sessão e proprietário, limite transacional de cinco vagas e inicialização retomável com estado próprio por save. Gestão esportiva e progressão de competições pertencem a tarefas futuras.
 
 ## Organização
 
@@ -15,14 +15,14 @@ O frontend oferece login conectado à API, consulta da sessão do servidor e uma
 - `backend/src/modules/save-context/infrastructure/postgres/`: pool, migrations, repositórios e transações PostgreSQL.
 - `backend/src/modules/catalog/`: importação versionada e consultas do catálogo PostgreSQL.
 - `backend/src/modules/identity-reconciliation/`: detecção de candidatos e decisões auditáveis entre occurrence_id e person_id.
-- `backend/src/presentation/http/`: configuração HTTP, healthcheck e resposta HTTP.
+- `backend/src/presentation/http/`: configuração HTTP, healthcheck, saves e consulta autenticada do catálogo para seleção.
 - `backend/src/modules/world-initialization/`: regras puras de calendário, idade e contratos, caso de uso e adaptador PostgreSQL para inicialização retomável.
 - `backend/src/workers/`: processo separado que consome eventos de inicializacao e atualiza o ciclo de vida do save.
 - `backend/src/shared/`: configuração compartilhada e composition root que injeta adaptadores.
 - `backend/migrations/`, `backend/tests/` e `backend/scripts/`: migrations, testes e ferramentas locais.
-- `frontend/src/api/` e `frontend/src/features/auth/`: cliente HTTP de autenticação e fluxo de login/sessão.
-- `frontend/src/features/saves/`: área protegida mínima, sem gerenciamento de carreiras.
-- `frontend/tests/e2e/`: verificações do fluxo de autenticação no navegador real.
+- `frontend/src/api/` e `frontend/src/features/auth/`: clientes HTTP e fluxo de login/sessão.
+- `frontend/src/features/saves/`: painel de vagas, criação, progresso, carregamento e ações de save.
+- `frontend/tests/e2e/`: verificações de autenticação e do ciclo de vida de carreira no Chromium real.
 - `docs/`, `data/`, `upload/` e `work_enrichment/`: documentação e insumos preservados.
 
 O ADR em [docs/adr/0001-arquitetura-e-contratos.md](docs/adr/0001-arquitetura-e-contratos.md) explica os limites entre as camadas. Não há pacotes vazios para módulos futuros.
@@ -60,9 +60,9 @@ Para iniciar API e frontend juntos em um terminal PowerShell na raiz:
 npm run dev
 ~~~
 
-Os logs recebem prefixos `[backend]` e `[frontend]`. Um Ctrl+C encerra os dois processos; se um falhar, o outro também é encerrado e o comando termina com erro. Frontend: http://127.0.0.1:5173. Healthcheck da API: http://127.0.0.1:3000/healthz. A API compõe a aplicação com o adaptador PostgreSQL, mas `/healthz` é liveness e não substitui `db:verify:dev`.
+Os logs recebem prefixos `[backend]`, `[frontend]` e `[worker]`. Ctrl+C encerra os três processos; se um falhar, os demais também são encerrados e o comando termina com erro. Frontend: http://127.0.0.1:5173. Healthcheck da API: http://127.0.0.1:3000/healthz. A API compõe a aplicação com o adaptador PostgreSQL, mas `/healthz` é liveness e não substitui `db:verify:dev`.
 
-Os scripts individuais `npm run dev:backend` e `npm run dev:frontend` continuam disponíveis. Inicie o worker separado com `npm run dev:worker`; para processar pedidos pendentes e sair, use `npm run dev:worker -- --once`, ou acrescente `--save-id=<UUID>` para limitar a uma carreira.
+Os scripts individuais `npm run dev:backend`, `npm run dev:frontend` e `npm run dev:worker` continuam disponíveis. O worker separado pode processar pedidos pendentes e sair com `npm run dev:worker -- --once`, ou limitar a uma carreira com `--save-id=<UUID>`.
 
 Comandos de banco para um novo ambiente:
 
@@ -90,7 +90,7 @@ npm run build
 
 A criação segura da conta, a verificação local de login, sessão e logout e o uso da tela do navegador estão em [docs/autenticacao-local.md](docs/autenticacao-local.md).
 
-A tela de login e a área protegida inicial foram entregues na TASK-010; o registro e o ciclo de vida dos saves estão documentados em [docs/entregas/TASK-011.md](docs/entregas/TASK-011.md). A inicialização da carreira está descrita em [docs/entregas/TASK-012.md](docs/entregas/TASK-012.md).
+A tela de login e a sessão foram entregues na TASK-010; o registro e o ciclo de vida dos saves estão documentados em [docs/entregas/TASK-011.md](docs/entregas/TASK-011.md). A inicialização está descrita em [docs/entregas/TASK-012.md](docs/entregas/TASK-012.md), e o roteiro do painel em [docs/entregas/TASK-014.md](docs/entregas/TASK-014.md).
 
 ## Histórico do projeto
 

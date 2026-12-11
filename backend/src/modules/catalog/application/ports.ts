@@ -32,8 +32,20 @@ export interface CatalogCountrySummary extends SourceObject {
 export interface ClubListFilters {
   countryId: string;
   divisionId?: string;
+  nameContains?: string;
   page: number;
   pageSize: number;
+}
+
+export interface CatalogClubCalendarReference {
+  clubId: string;
+  clubName: string;
+  countryId: string;
+  countryName: string;
+  divisionId: string;
+  divisionName: string;
+  competitionSeason: string;
+  extraFields: SourceObject;
 }
 
 export interface CatalogClubSummary extends SourceObject {
@@ -73,8 +85,10 @@ export interface CatalogPlayerSearch extends PlayerSearchFilters {
 }
 
 export interface CatalogQueryStore {
+  getActiveCatalogVersion(): Promise<string | null>;
   listCountriesWithDivisions(): Promise<CatalogCountrySummary[]>;
   listClubs(filters: ClubListFilters): Promise<Page<CatalogClubSummary>>;
+  getClubCalendarReference(clubId: string): Promise<CatalogClubCalendarReference | null>;
   getClubProfile(clubId: string): Promise<SourceObject | null>;
   getPlayerById(playerId: string): Promise<CatalogPlayerSummary | null>;
   searchPlayers(filters: CatalogPlayerSearch): Promise<Page<CatalogPlayerSummary>>;

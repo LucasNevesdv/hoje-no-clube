@@ -33,6 +33,7 @@ function readArguments(args: string[]): WorkerArguments {
 const options = readArguments(process.argv.slice(2));
 const composition = createBackendComposition(options.target);
 let stopping = false;
+let stepRunning = false;
 let pollTimer: NodeJS.Timeout | undefined;
 
 async function close(signal: string): Promise<void> {
@@ -66,12 +67,19 @@ try {
     while (worked && !stopping) worked = await run();
     await close("execução única");
   } else {
-    pollTimer = setInterval(() => {
-      void run().catch(async () => {
+    const poll = async () => {
+      if (stepRunning || stopping) return;
+      stepRunning = true;
+      try {
+        await run();
+      } catch {
         console.error("Falha transitória no worker; a inicialização permanecerá retomável.");
-      });
-    }, 1000);
-    await run();
+      } finally {
+        stepRunning = false;
+      }
+    };
+    pollTimer = setInterval(() => { void poll(); }, 1000);
+    await poll();
   }
 } catch (error) {
   console.error("O worker não pôde iniciar ou processar a inicialização. Confira o banco de destino, as migrations e o log de serviço PostgreSQL.");

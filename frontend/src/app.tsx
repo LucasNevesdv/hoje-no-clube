@@ -35,6 +35,7 @@ export function App() {
   if (auth.view.kind === "authenticated") {
     return (
       <SavesScreen
+        session={auth.view.session}
         notice={auth.view.message}
         logoutPending={auth.logoutPending}
         onLogout={() => void auth.logout()}

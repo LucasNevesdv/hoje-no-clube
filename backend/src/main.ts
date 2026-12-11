@@ -8,7 +8,8 @@ const server = buildServer(
   config,
   composition.application,
   composition.authApplication,
-  composition.savesApplication
+  composition.savesApplication,
+  composition.catalogApplication
 );
 let closing = false;
 

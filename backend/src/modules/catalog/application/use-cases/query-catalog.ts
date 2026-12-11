@@ -1,4 +1,5 @@
 import type {
+  CatalogClubCalendarReference,
   CatalogCountrySummary,
   CatalogPlayerSearch,
   CatalogPlayerSummary,
@@ -26,6 +27,10 @@ function pagination(filters: PlayerSearchFilters): { page: number; pageSize: num
 export class QueryCatalog {
   constructor(private readonly store: CatalogQueryStore) {}
 
+  getActiveCatalogVersion(): Promise<string | null> {
+    return this.store.getActiveCatalogVersion();
+  }
+
   listCountriesWithDivisions(): Promise<CatalogCountrySummary[]> {
     return this.store.listCountriesWithDivisions();
   }
@@ -33,6 +38,7 @@ export class QueryCatalog {
   listClubs(filters: {
     countryId: string;
     divisionId?: string;
+    nameContains?: string;
     page?: number;
     pageSize?: number;
   }): Promise<Page<CatalogClubSummary>> {
@@ -41,9 +47,18 @@ export class QueryCatalog {
     const request: ClubListFilters = {
       countryId: filters.countryId,
       divisionId: filters.divisionId,
+      nameContains: filters.nameContains?.trim() || undefined,
       ...paging
     };
+    if (request.nameContains && request.nameContains.length > 80) {
+      throw new Error("search não pode exceder 80 caracteres.");
+    }
     return this.store.listClubs(request);
+  }
+
+  getClubCalendarReference(clubId: string): Promise<CatalogClubCalendarReference | null> {
+    if (!clubId.trim()) throw new Error("clubId é obrigatório.");
+    return this.store.getClubCalendarReference(clubId);
   }
 
   getClubProfile(clubId: string): Promise<SourceObject | null> {

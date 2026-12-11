@@ -30,6 +30,7 @@ export interface SaveLifecycleRecord {
   failureCode: string | null;
   deletedAt: Date | null;
   slotNumber: number | null;
+  initializationStage: string | null;
   createdAt: Date;
 }
 

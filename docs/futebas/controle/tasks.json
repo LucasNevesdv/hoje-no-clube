@@ -339,12 +339,12 @@
       "Repetir mesma requisição devolve mesma operação sem novo efeito"
     ],
     "excluded": "Exportação pública, nuvem externa, botão de rerrolar partida.",
-    "extra": "Implementacao e evidencias em docs/entregas/TASK-013.md; procedimento em docs/recuperacao-save.md. API reiniciada em processo novo, resposta perdida, concorrencia, rollback na outbox e recuperacao em copia verificados em PostgreSQL real. npm test: 63 testes; E2E: 4 testes. Aceite de Lucas em aberto. TASK-014 nao iniciada.",
+    "extra": "Implementacao e evidencias em docs/entregas/TASK-013.md; procedimento em docs/recuperacao-save.md. API reiniciada em processo novo, resposta perdida, concorrencia, rollback na outbox e recuperacao em copia verificados em PostgreSQL real. npm test: 63 testes; E2E: 4 testes. Aprovada por Lucas em 11/12/2026; aceite registrado em docs/decisoes/2026-12-11-aceite-task-013.md.",
     "deps": [
       "TASK-011",
       "TASK-012"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-013"
   },
@@ -352,7 +352,7 @@
     "id": "TASK-014",
     "title": "Painel de saves e criação de carreira",
     "refs": "3, 6",
-    "paths": "apps/web/src/features/saves/",
+    "paths": "frontend/src/features/saves/, frontend/src/api/, frontend/src/app.tsx, frontend/src/features/auth/use-auth-session.ts, frontend/src/styles.css, frontend/tests/e2e/, backend/src/modules/catalog/, backend/src/modules/save-context/, backend/src/presentation/http/, backend/src/shared/composition.ts, backend/src/workers/, testes diretamente relacionados",
     "goal": "Entregar novo jogo e carregar jogo conectados ao servidor.",
     "work": [
       "Cinco espaços com estado real; escolher país, divisão e clube com busca paginada",
@@ -366,13 +366,13 @@
       "Dados pendentes não aparecem como mundo validado"
     ],
     "excluded": "Menu inteiro, modos extras de simulação, importar base pelo navegador.",
-    "extra": "",
+    "extra": "Entrega e roteiro em docs/entregas/TASK-014.md. E2E Chromium 7/7 com frontend, API, worker separado e PostgreSQL gestor_futebol_test; npm test 63/63 em 14 arquivos; lint, tipos, arquitetura e build aprovados. Catálogo oficial de desenvolvimento preservado; E2E usa catalog-small-v1 apenas em gestor_futebol_test. Aceite de Lucas em aberto; TASK-015 não iniciada.",
     "deps": [
       "TASK-010",
       "TASK-012",
       "TASK-013"
     ],
-    "status": "NAO_INICIADA",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-014"
   },

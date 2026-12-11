@@ -14,6 +14,8 @@ import { readRuntimeDatabaseUrl, type DatabaseTarget } from "./config/database-c
 import { PostgresWorldInitializationStore } from "../modules/world-initialization/infrastructure/postgres/postgres-world-initialization-store.js";
 import { RunWorldInitializationStep } from "../modules/world-initialization/application/run-world-initialization-step.js";
 import { verifyDatabaseIdentity } from "../modules/save-context/infrastructure/postgres/migration-runner.js";
+import { QueryCatalog } from "../modules/catalog/application/index.js";
+import { PostgresCatalogStore } from "../modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
 
 export function createBackendComposition(target: DatabaseTarget = "development") {
   const runtimeDatabaseUrl = readRuntimeDatabaseUrl(target);
@@ -47,10 +49,12 @@ export function createBackendComposition(target: DatabaseTarget = "development")
       loginMaxFailures: 8
     }
   );
+  const catalogApplication = new QueryCatalog(new PostgresCatalogStore(pool));
   return {
     application,
     savesApplication,
     worldInitializationWorker,
+    catalogApplication,
     authApplication,
     verifyRuntimeDatabase: () => verifyDatabaseIdentity(pool, target, "futebas_app"),
     close: () => pool.end()

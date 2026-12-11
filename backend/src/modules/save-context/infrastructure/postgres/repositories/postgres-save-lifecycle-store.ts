@@ -19,6 +19,7 @@ interface SaveLifecycleRow {
   failure_code: string | null;
   deleted_at: Date | null;
   slot_number: number | null;
+  initialization_stage: string | null;
   created_at: Date;
 }
 
@@ -115,10 +116,11 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
     return `SELECT s.save_schema_version, s.account_id, s.id, s.name, s.catalog_version_sha256, s.club_id,
        c.name AS club_name, s.lifecycle_state, s.revision, s.world_date::text AS world_date,
        s.initialization_completed_at, s.last_persisted_at, s.failure_code,
-       s.deleted_at, slots.slot_number, s.created_at
+       s.deleted_at, slots.slot_number, jobs.stage AS initialization_stage, s.created_at
      FROM saves s
      JOIN catalog_clubs c ON c.source_sha256 = s.catalog_version_sha256 AND c.id = s.club_id
-     LEFT JOIN account_save_slots slots ON slots.account_id = s.account_id AND slots.save_id = s.id`;
+     LEFT JOIN account_save_slots slots ON slots.account_id = s.account_id AND slots.save_id = s.id
+     LEFT JOIN save_world_initializations jobs ON jobs.account_id = s.account_id AND jobs.save_id = s.id`;
   }
 
   private requireUpdated(rowCount: number | null): void {
@@ -145,6 +147,7 @@ function toRecord(row: SaveLifecycleRow): SaveLifecycleRecord {
     failureCode: row.failure_code,
     deletedAt: row.deleted_at,
     slotNumber: row.slot_number,
+    initializationStage: row.initialization_stage,
     createdAt: row.created_at
   };
 }

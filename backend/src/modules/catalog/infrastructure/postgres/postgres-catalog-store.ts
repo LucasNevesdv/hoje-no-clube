@@ -41,7 +41,7 @@ function errorText(error: unknown): string {
   return error instanceof Error ? error.message.slice(0, 2000) : "Erro não identificado.";
 }
 
-export class PostgresCatalogStore implements CatalogImportStore {
+export class PostgresCatalogStore implements CatalogImportStore, CatalogQueryStore {
   private importClient: PoolClient | null = null;
   private lockedHash: string | null = null;
 
@@ -480,6 +480,10 @@ export class PostgresCatalogStore implements CatalogImportStore {
     return result.rows;
   }
 
+  async getActiveCatalogVersion(): Promise<string | null> {
+    return this.activeVersion();
+  }
+
   async listClubs(
     filters: Parameters<CatalogQueryStore["listClubs"]>[0]
   ): ReturnType<CatalogQueryStore["listClubs"]> {
@@ -490,6 +494,10 @@ export class PostgresCatalogStore implements CatalogImportStore {
     if (filters.divisionId) {
       values.push(filters.divisionId);
       clauses.push(`division_id = $${values.length}`);
+    }
+    if (filters.nameContains) {
+      values.push(filters.nameContains.replace(/[!%_]/g, "!$&"));
+      clauses.push(`lower(name) LIKE '%' || lower($${values.length}) || '%' ESCAPE '!'`);
     }
     const where = clauses.join(" AND ");
     const count = await this.queryPool.query<{ total: string }>(
@@ -510,6 +518,27 @@ export class PostgresCatalogStore implements CatalogImportStore {
       pageSize: filters.pageSize,
       total: countFromRow(count.rows[0]?.total ?? 0)
     };
+  }
+
+  async getClubCalendarReference(
+    clubId: string
+  ): Promise<Awaited<ReturnType<CatalogQueryStore["getClubCalendarReference"]>>> {
+    const active = await this.activeVersion();
+    if (!active) return null;
+    const result = await this.queryPool.query(
+      `SELECT c.id AS "clubId", c.name AS "clubName", country.id AS "countryId",
+         country.name AS "countryName", d.id AS "divisionId", d.name AS "divisionName",
+         d.competition_season AS "competitionSeason", d.extra_fields AS "extraFields"
+       FROM catalog_clubs c
+       JOIN catalog_countries country
+         ON country.source_sha256 = c.source_sha256 AND country.id = c.country_id
+       JOIN catalog_divisions d
+         ON d.source_sha256 = c.source_sha256 AND d.id = c.division_id
+       WHERE c.source_sha256 = $1 AND c.id = $2`,
+      [active, clubId]
+    );
+    const row = result.rows[0] as Awaited<ReturnType<CatalogQueryStore["getClubCalendarReference"]>> | undefined;
+    return row ?? null;
   }
 
   async getClubProfile(clubId: string): Promise<Record<string, unknown> | null> {

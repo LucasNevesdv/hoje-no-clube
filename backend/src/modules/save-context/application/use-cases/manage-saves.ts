@@ -40,6 +40,7 @@ export interface SaveView extends Record<string, JsonValue> {
   lastPersistedAt: string;
   failureCode: string | null;
   slotNumber: number | null;
+  initializationStage: string | null;
   createdAt: string;
   canLoadAsReady: boolean;
 }
@@ -417,6 +418,7 @@ function toSaveView(record: SaveLifecycleRecord): SaveView {
     lastPersistedAt: record.lastPersistedAt.toISOString(),
     failureCode: record.failureCode,
     slotNumber: record.slotNumber,
+    initializationStage: record.initializationStage,
     createdAt: record.createdAt.toISOString(),
     canLoadAsReady: record.state === "ready" && [1,2].includes(record.saveSchemaVersion)
   };
