@@ -91,7 +91,7 @@ async function main(): Promise<void> {
       if (activated.rowCount !== 1) throw new Error("Não foi possível ativar a fixture E2E no banco de teste.");
     }
 
-    const runtimeConfig = parseApiConfig({ ...process.env, API_LOG_LEVEL: "silent" });
+    const runtimeConfig = parseApiConfig({ ...process.env, API_LOG_LEVEL: process.env.API_LOG_LEVEL ?? "silent" });
     server = buildServer(
       runtimeConfig,
       composition.application,

@@ -98,9 +98,13 @@ export type Tiebreaker =
   | "wins"
   | "goal_difference"
   | "goals_for"
+  | "away_goals"
   | "head_to_head_points"
   | "head_to_head_goal_difference"
   | "head_to_head_goals_for"
+  | "head_to_head_away_goals"
+  | "red_cards"
+  | "yellow_cards"
   | "fair_play"
   | "playoff_match"
   | "draw_lots"
@@ -120,6 +124,8 @@ export interface RoundRobinFormat {
   pointsForDraw: number;
   pointsForLoss: number;
   tiebreakers: Tiebreaker[];
+  headToHeadPolicy?: "all_tied_clubs" | "exactly_two_clubs";
+  incompleteHeadToHead?: "continue_other_tiebreakers" | "share_position_after_preceding";
 }
 
 export interface KnockoutFormat {

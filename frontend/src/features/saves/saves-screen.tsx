@@ -102,6 +102,7 @@ function apiMessage(error: unknown): string {
   if (error.code === "save_slot_taken") return "Essa vaga foi ocupada em outra aba. Atualizamos seus jogos; escolha outra vaga para continuar.";
   if (error.code === "revision_conflict") return "Esta carreira foi alterada em outra aba. O estado atualizado foi carregado; confira e envie novamente.";
   if (error.code === "catalog_reference_invalid") return "Essa opção não está mais disponível. Atualize a seleção e tente novamente.";
+  if (error.code === "catalog_world_base_not_ready") return error.serverMessage ?? "A base do mundo está indisponível no momento. Nenhuma vaga foi ocupada; tente novamente depois da preparação.";
   if (error.code === "calendar_type_unavailable") return "Não há dados suficientes para calcular a data inicial desta divisão.";
   if (error.code === "calendar_data_invalid") return "Os dados de calendário desta competição precisam ser corrigidos antes de iniciar o jogo.";
   if (error.code === "catalog_club_not_found") return "O clube não está mais disponível. Atualize a lista.";

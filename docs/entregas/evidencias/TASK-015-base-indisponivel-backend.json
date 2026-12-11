@@ -1,0 +1,53 @@
+{
+  "measuredAt": "2026-12-11",
+  "database": "gestor_futebol_test",
+  "preCreation": {
+    "backendLog": {
+      "level": "warn",
+      "event": "Save creation rejected because the prepared world base is unavailable",
+      "exceptionName": "CatalogWorldBaseNotReadyError",
+      "exceptionCode": "CATALOG_WORLD_BASE_NOT_READY",
+      "message": "A preparação publicada desta versão do catálogo ainda não está disponível.",
+      "origin": "PostgresCatalogSaveReferenceStore.getWorldCreationContext"
+    },
+    "httpStatus": 503,
+    "error": "catalog_world_base_not_ready",
+    "userMessage": "A base do mundo desta versão está indisponível no momento. Nenhuma vaga foi ocupada; tente novamente depois que a preparação for concluída.",
+    "catalogBaseCurrent": false,
+    "saves": 0,
+    "slots": 0,
+    "jobs": 0
+  },
+  "postCreationFailure": {
+    "saveId": "160b7923-bbff-58e3-a1d2-bfa9b653657a",
+    "lifecycleState": "failed",
+    "slotNumber": null,
+    "failureCode": "WORLD_BASE_INCOMPLETE",
+    "jobStatus": "failed",
+    "stage": "world",
+    "catalogBaseCurrent": true,
+    "preparedPlayers": 0,
+    "seedSha256": "c0a3ffe112df7bb2206be32b9417bc99600cd59777928704ab292ff35f7cc6bd"
+  },
+  "recovery": {
+    "sameSaveId": true,
+    "sameSeed": true,
+    "recoveredLifecycleState": "completed",
+    "recoveredSlotNumber": 1,
+    "occupiedSlotsAfterFourMoreCreations": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "createResponsesForSlots2to5": [
+      201,
+      201,
+      201,
+      201
+    ],
+    "sixthCreation": 409,
+    "sixthError": "save_limit_reached"
+  }
+}

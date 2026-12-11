@@ -1,6 +1,6 @@
 import type { PoolClient } from "pg";
 import type { SaveContext } from "../../../save-context/domain/model.js";
-import { AlignmentDataMissing, prepareSchedule, calculateStandings, simulateScore, matchRandom, type AlignmentDefinition, type MatchResult } from "../../domain/pre-entry-sport.js";
+import { AlignmentDataMissing, prepareSchedule, calculateStandings, simulateScore, simulateDiscipline, matchRandom, type AlignmentDefinition, type MatchResult } from "../../domain/pre-entry-sport.js";
 import { DefinitiveWorldInitializationError } from "../../domain/errors.js";
 
 const params = (context: SaveContext) => [context.accountId, context.saveId];
@@ -32,10 +32,13 @@ export async function prepareNextDivision(client: PoolClient, context: SaveConte
 interface MatchRow {
   match_id: string; edition_id: string; phase_id: string; group_id: string; round_number: number;
   match_date: string; home_club_id: string; away_club_id: string; home_goals: number; away_goals: number;
+  home_red_cards: number; away_red_cards: number; home_yellow_cards: number; away_yellow_cards: number;
 }
 function asResult(row: MatchRow): MatchResult {
   return { id: row.match_id, editionId: row.edition_id, phaseId: row.phase_id, groupId: row.group_id, round: row.round_number,
-    date: row.match_date, home: row.home_club_id, away: row.away_club_id, homeGoals: row.home_goals, awayGoals: row.away_goals };
+    date: row.match_date, home: row.home_club_id, away: row.away_club_id, homeGoals: row.home_goals, awayGoals: row.away_goals,
+    homeRedCards: row.home_red_cards, awayRedCards: row.away_red_cards,
+    homeYellowCards: row.home_yellow_cards, awayYellowCards: row.away_yellow_cards };
 }
 
 export async function simulatePastBatch(client: PoolClient, context: SaveContext, seed: string, batchSize: number): Promise<string | null> {
@@ -59,16 +62,22 @@ export async function simulatePastBatch(client: PoolClient, context: SaveContext
       `SELECT club_id,avg((base_state->>'overall')::numeric)::text AS strength
        FROM save_world_players WHERE account_id=$1 AND save_id=$2 AND club_id IS NOT NULL GROUP BY club_id`, params(context));
   const byClub = new Map(strength.rows.map((row) => [row.club_id,Number(row.strength)]));
-  const results: Array<{ match_id: string; home_goals: number; away_goals: number }> = [];
+  const results: Array<{ match_id: string; home_goals: number; away_goals: number; home_red_cards: number; away_red_cards: number; home_yellow_cards: number; away_yellow_cards: number }> = [];
   for (const match of matches.rows) {
     const home = byClub.get(match.home_club_id); const away = byClub.get(match.away_club_id);
     if (home === undefined || away === undefined) throw new DefinitiveWorldInitializationError("CLUB_STRENGTH_MISSING", "Faltam atributos materializados de um participante.");
-    const score = simulateScore(home,away,0.25,matchRandom(seed,match.match_id));
-    results.push({match_id:match.match_id,home_goals:score.homeGoals,away_goals:score.awayGoals});
+    const random = matchRandom(seed,match.match_id);
+    const score = simulateScore(home,away,0.25,random);
+    const discipline = simulateDiscipline(random);
+    results.push({match_id:match.match_id,home_goals:score.homeGoals,away_goals:score.awayGoals,
+      home_red_cards:discipline.homeRedCards,away_red_cards:discipline.awayRedCards,
+      home_yellow_cards:discipline.homeYellowCards,away_yellow_cards:discipline.awayYellowCards});
   }
   const updated=await client.query(
-    `UPDATE save_world_matches m SET state='confirmed',home_goals=r.home_goals,away_goals=r.away_goals,result_origin='pre_entry_simulation_v1'
-     FROM jsonb_to_recordset($3::jsonb) AS r(match_id text,home_goals integer,away_goals integer)
+    `UPDATE save_world_matches m SET state='confirmed',home_goals=r.home_goals,away_goals=r.away_goals,
+       home_red_cards=r.home_red_cards,away_red_cards=r.away_red_cards,
+       home_yellow_cards=r.home_yellow_cards,away_yellow_cards=r.away_yellow_cards,result_origin='pre_entry_simulation_v1'
+     FROM jsonb_to_recordset($3::jsonb) AS r(match_id text,home_goals integer,away_goals integer,home_red_cards integer,away_red_cards integer,home_yellow_cards integer,away_yellow_cards integer)
      WHERE m.account_id=$1 AND m.save_id=$2 AND m.match_id=r.match_id AND m.state='scheduled'`,
     [...params(context),JSON.stringify(results)]
   );
@@ -84,10 +93,12 @@ export async function simulatePastBatch(client: PoolClient, context: SaveContext
 }
 
 async function standings(client: PoolClient, context: SaveContext, definition: AlignmentDefinition) {
+  const seedResult = await client.query<{ random_seed: Buffer }>("SELECT random_seed FROM save_worlds WHERE account_id=$1 AND save_id=$2", params(context));
+  const tieSeed = seedResult.rows[0]?.random_seed.toString("hex") ?? "standing-v1";
   const results = await client.query<MatchRow>(`SELECT m.*,m.match_date::text FROM save_world_matches m WHERE account_id=$1 AND save_id=$2 AND edition_id=$3 AND state='confirmed' ORDER BY m.match_date,m.match_id`, [...params(context),definition.edition.id]);
   return definition.edition.phases.flatMap((phase) => phase.groups.map((group) => ({
     phaseId: phase.id, groupId: group.id,
-    rows: calculateStandings(group.participantClubIds ?? [],results.rows.filter((row) => row.phase_id === phase.id && row.group_id === group.id).map(asResult),phase.roundRobin!)
+    rows: calculateStandings(group.participantClubIds ?? [],results.rows.filter((row) => row.phase_id === phase.id && row.group_id === group.id).map(asResult),phase.roundRobin!,tieSeed)
   })));
 }
 export async function rebuildStandings(client: PoolClient, context: SaveContext, definition: AlignmentDefinition): Promise<void> {

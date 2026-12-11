@@ -17,6 +17,7 @@ import {
 import { OFFICIAL_CATALOG_COUNTS } from "../src/modules/catalog/domain/model.js";
 import { PostgresWorldBasePreparation } from "../src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js";
 import { PostgresIdentityReconciliationStore } from "../src/modules/identity-reconciliation/infrastructure/postgres/postgres-identity-reconciliation-store.js";
+import { loadOfficialAlignmentBundle } from "./load-official-alignment-bundle.js";
 
 const sourceFile = existsSync("data/source/futebas_base_completa.json")
   ? "data/source/futebas_base_completa.json"
@@ -110,11 +111,13 @@ async function importOfficialCatalog(): Promise<void> {
       read.document
     );
     await new PostgresIdentityReconciliationStore(pool).initializeAssignments(result.sourceSha256);
+    const alignments = await loadOfficialAlignmentBundle(pool, result.sourceSha256);
     const prepared = await new PostgresWorldBasePreparation(pool).prepare(result.sourceSha256);
     console.info(
       `${result.alreadyImported ? "Catálogo já importado" : "Catálogo importado e publicado"}: ${result.sourceSha256}`
     );
     console.info(JSON.stringify(result.counts));
+    console.info(`Edições esportivas versionadas: ${JSON.stringify(alignments)}`);
     console.info(`Base do mundo ${prepared.reused ? "reutilizada" : "preparada e publicada"}: ${JSON.stringify(prepared)}`);
   } finally {
     await pool.end();
@@ -130,6 +133,7 @@ async function prepareWorldBase(): Promise<void> {
       "SELECT source_sha256 FROM catalog_import_versions WHERE is_active AND status='complete'"
     );
     const sourceSha256 = active.rows[0]?.source_sha256;
+    const alignments = sourceSha256 ? await loadOfficialAlignmentBundle(pool, sourceSha256) : { applied: 0, matched: false };
     if (!sourceSha256) throw new Error("Não há catálogo completo ativo em gestor_futebol_dev.");
     const preparedTableBytes = async () => Number((await pool.query<{ bytes: string }>(
       `SELECT (pg_total_relation_size('public.catalog_world_player_base'::regclass)+
@@ -141,7 +145,7 @@ async function prepareWorldBase(): Promise<void> {
     const bytesBefore = await preparedTableBytes();
     const prepared = await new PostgresWorldBasePreparation(pool).prepare(sourceSha256);
     const bytesAfter = await preparedTableBytes();
-    console.info(JSON.stringify({ database: "gestor_futebol_dev", preparedTableBytesBefore: bytesBefore,
+    console.info(JSON.stringify({ database: "gestor_futebol_dev", alignments, preparedTableBytesBefore: bytesBefore,
       preparedTableBytesAfter: bytesAfter, preparedTableBytesDelta: bytesAfter-bytesBefore, ...prepared }, null, 2));
   } finally {
     await pool.end();

@@ -109,6 +109,8 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   }
   const matches = rows("save_world_matches");
   const editions=new Map(rows("save_world_editions").map(row=>[row.edition_id,row.definition as unknown as AlignmentDefinition]));
+  const storedSeed = String(save.random_seed ?? "standing-v1");
+  const tieSeed = storedSeed.startsWith("\\x") ? storedSeed.slice(2) : storedSeed;
   const confrontations=new Set<string>();
   const ids = new Set<JsonValue>();
   for (const match of matches) {
@@ -121,6 +123,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     if(!group?.participantClubIds?.includes(String(match.home_club_id))||!group.participantClubIds.includes(String(match.away_club_id)))issues.push("MATCH_EDITION_REFERENCE_INVALID");
     if (match.state === "confirmed" && (match.home_goals === null || match.away_goals === null || String(match.match_date)>=String(save.world_date))) issues.push("MATCH_RESULT_INVALID");
     if (match.state === "scheduled" && (match.home_goals!==null || match.away_goals!==null)) issues.push("SCHEDULED_MATCH_HAS_SCORE");
+    if (match.state === "scheduled" && ["home_red_cards", "away_red_cards", "home_yellow_cards", "away_yellow_cards"].some(field=>Number(match[field]??0)!==0)) issues.push("SCHEDULED_MATCH_HAS_DISCIPLINE");
   }
   const commands=new Set(rows("command_receipts").map(row=>row.command_id));
   if(rows("events").some(row=>!commands.has(row.command_id)||BigInt(String(row.aggregate_revision))>BigInt(String(save.revision))))issues.push("EVENT_REFERENCE_INVALID");
@@ -128,9 +131,10 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     const definition = entry.definition as unknown as AlignmentDefinition;
     for (const phase of definition.edition.phases) for (const group of phase.groups) {
       const results: MatchResult[] = matches.filter(m=>m.edition_id===entry.edition_id && m.phase_id===phase.id && m.group_id===group.id && m.state==="confirmed").map(m=>({
-        id:String(m.match_id),editionId:String(m.edition_id),phaseId:String(m.phase_id),groupId:String(m.group_id),round:Number(m.round_number),date:String(m.match_date),home:String(m.home_club_id),away:String(m.away_club_id),homeGoals:Number(m.home_goals),awayGoals:Number(m.away_goals)
+        id:String(m.match_id),editionId:String(m.edition_id),phaseId:String(m.phase_id),groupId:String(m.group_id),round:Number(m.round_number),date:String(m.match_date),home:String(m.home_club_id),away:String(m.away_club_id),homeGoals:Number(m.home_goals),awayGoals:Number(m.away_goals),
+        homeRedCards:Number(m.home_red_cards??0),awayRedCards:Number(m.away_red_cards??0),homeYellowCards:Number(m.home_yellow_cards??0),awayYellowCards:Number(m.away_yellow_cards??0)
       }));
-      const expected = calculateStandings(group.participantClubIds ?? [],results,phase.roundRobin!);
+      const expected = calculateStandings(group.participantClubIds ?? [],results,phase.roundRobin!,tieSeed);
       const stored = rows("save_world_standings").find(row=>row.edition_id===entry.edition_id && row.phase_id===phase.id && row.group_id===group.id);
       const actual = stored?.table_rows as unknown as Array<Record<string,unknown>> | undefined;
       if (!actual || actual.length!==expected.length || expected.some((row,i)=>Object.entries(row).some(([key,value])=>actual[i]?.[key]!==value))) issues.push("STANDINGS_DIVERGED");

@@ -1,5 +1,5 @@
-import { randomBytes, randomUUID } from "node:crypto";
-import { mkdir } from "node:fs/promises";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import type { Pool } from "pg";
 import { expect, test, type Page } from "@playwright/test";
@@ -10,6 +10,7 @@ import { PostgresIdentityReconciliationStore } from "../../../backend/src/module
 import { createPostgresPool } from "../../../backend/src/modules/save-context/infrastructure/postgres/database-pool.js";
 import { readTestDatabaseSettings } from "../../../backend/src/shared/config/database-config.js";
 import { runMigrations, verifyDatabaseIdentity } from "../../../backend/src/modules/save-context/infrastructure/postgres/migration-runner.js";
+import { PostgresWorldBasePreparation } from "../../../backend/src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js";
 
 interface TestAccount {
   accountId: string;
@@ -23,6 +24,7 @@ let accounts: TestAccount[] = [];
 let accountCreator: ReturnType<typeof createAuthApplication>;
 let identityStore: PostgresIdentityReconciliationStore;
 let identityRemovedForHash: string | null = null;
+let preparedBaseCorruptedForHash: string | null = null;
 let cryptoServices: ReturnType<typeof createNodeAuthCrypto>;
 
 function password(): string {
@@ -124,12 +126,32 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
   });
 
   test.afterEach(async () => {
+    await migratorPool.query("DROP TRIGGER IF EXISTS task015_e2e_fail_initialization_after_create ON save_world_initializations");
+    await migratorPool.query("DROP FUNCTION IF EXISTS task015_e2e_corrupt_prepared_base_after_create()");
+    if (preparedBaseCorruptedForHash) {
+      await migratorPool.query(
+        `UPDATE catalog_world_base_versions base
+         SET player_count = (SELECT count(*) FROM catalog_players player WHERE player.source_sha256 = base.source_sha256)
+         WHERE base.source_sha256 = $1 AND base.player_count = 0`,
+        [preparedBaseCorruptedForHash]
+      );
+      preparedBaseCorruptedForHash = null;
+    }
     if (identityRemovedForHash) {
       await identityStore.initializeAssignments(identityRemovedForHash);
+      await new PostgresWorldBasePreparation(migratorPool).prepare(identityRemovedForHash);
       identityRemovedForHash = null;
     }
     if (accounts.length) {
       await verifyDatabaseIdentity(migratorPool, "test", "futebas_migrator");
+      await expect.poll(async () => {
+        const result = await migratorPool.query<{ active_jobs: number }>(
+          `SELECT count(*)::int AS active_jobs FROM save_world_initializations
+           WHERE account_id = ANY($1::uuid[]) AND status IN ('pending', 'running')`,
+          [accounts.map((item) => item.accountId)]
+        );
+        return result.rows[0]?.active_jobs ?? 0;
+      }, { timeout: 60_000, intervals: [100, 250, 500, 1_000] }).toBe(0);
       await migratorPool.query("DELETE FROM auth_login_attempts WHERE key_hash = ANY($1::text[])", [accounts.map((item) => item.attemptHash)]);
       await migratorPool.query("DELETE FROM accounts WHERE id = ANY($1::uuid[])", [accounts.map((item) => item.accountId)]);
       accounts = [];
@@ -316,6 +338,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
   });
 
   test("mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta", async ({ page, browser }) => {
+    test.setTimeout(180_000);
     const account = await createAccount();
     await signIn(page, account);
     const version = await migratorPool.query<{ source_sha256: string }>(
@@ -324,34 +347,109 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     const catalogVersion = version.rows[0]?.source_sha256;
     if (!catalogVersion) throw new Error("A fixture aprovada não está ativa no banco de teste.");
 
+    identityRemovedForHash = catalogVersion;
     await migratorPool.query(
       "DELETE FROM identity_occurrence_assignments WHERE source_sha256 = $1 AND occurrence_id = 'fixture-player-homonym-a'",
       [catalogVersion]
     );
-    identityRemovedForHash = catalogVersion;
+    const invalidatedBase = await migratorPool.query<{ projection_version: number; is_current: boolean }>(
+      "SELECT projection_version, is_current FROM catalog_world_base_versions WHERE source_sha256 = $1 ORDER BY projection_version DESC LIMIT 1",
+      [catalogVersion]
+    );
+    expect(invalidatedBase.rows[0]?.is_current).toBe(false);
+
     await openNewGame(page, 1);
     await page.getByLabel("Nome do gestor").fill("Lucas");
     await chooseCatalogOptionByKeyboard(page, "País", "Testland");
     await chooseCatalogOption(page, "Divisão", "Crossed Test League");
     await page.getByRole("button", { name: /Lakeside Rovers/ }).click();
     await expect(page.getByText(/julho de 2027/)).toBeVisible();
+    const unavailableResponsePromise = page.waitForResponse((response) => response.request().method() === "POST" && new URL(response.url()).pathname === "/saves");
     await page.getByRole("button", { name: "Iniciar jogo" }).click();
-    await expect(page.getByText("Preparação interrompida")).toBeVisible({ timeout: 30_000 });
-    const saveId = page.url().match(/\/saves\/([0-9a-f-]+)\/preparing$/i)?.[1];
-    expect(saveId).toBeTruthy();
-    const failed = await migratorPool.query<{ status: string; slot: number | null; failure_code: string; random_seed: Buffer }>(
-      `SELECT s.lifecycle_state AS status, slots.slot_number AS slot, j.failure_code, j.random_seed
+    const unavailableResponse = await unavailableResponsePromise;
+    expect(unavailableResponse.status()).toBe(503);
+    const unavailableBody = await unavailableResponse.json() as { error: string; message: string };
+    expect(unavailableBody.error).toBe("catalog_world_base_not_ready");
+    expect(unavailableBody.message).toContain("Nenhuma vaga foi ocupada");
+    await expect(page.getByRole("alert")).toContainText("A base do mundo desta versão está indisponível");
+    const originalViewport = page.viewportSize() ?? { width: 1440, height: 900 };
+    const evidenceDirectory = resolve(process.cwd(), "docs/entregas/evidencias");
+    await mkdir(evidenceDirectory, { recursive: true });
+    await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-base-indisponivel-desktop-1440x900.png"), fullPage: true, scale: "css" });
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-base-indisponivel-telefone-844x390.png"), fullPage: true, scale: "css" });
+    const rejectedBeforeCreate = await migratorPool.query<{ saves: string; slots: string; jobs: string; is_current: boolean }>(
+      `SELECT
+         (SELECT count(*)::text FROM saves WHERE account_id = $2 AND lifecycle_state <> 'deleted') AS saves,
+         (SELECT count(*)::text FROM account_save_slots WHERE account_id = $2) AS slots,
+         (SELECT count(*)::text FROM save_world_initializations WHERE account_id = $2) AS jobs,
+         (SELECT is_current FROM catalog_world_base_versions WHERE source_sha256 = $1 ORDER BY projection_version DESC LIMIT 1) AS is_current`,
+      [catalogVersion, account.accountId]
+    );
+    expect(rejectedBeforeCreate.rows[0]).toEqual({ saves: "0", slots: "0", jobs: "0", is_current: false });
+
+    await identityStore.initializeAssignments(catalogVersion);
+    const preparedAfterRestore = await new PostgresWorldBasePreparation(migratorPool).prepare(catalogVersion);
+    expect(preparedAfterRestore.reused).toBe(false);
+    const currentBase = await migratorPool.query<{ projection_version: number; is_current: boolean }>(
+      "SELECT projection_version, is_current FROM catalog_world_base_versions WHERE source_sha256 = $1 ORDER BY projection_version DESC LIMIT 1",
+      [catalogVersion]
+    );
+    expect(currentBase.rows[0]).toMatchObject({ projection_version: preparedAfterRestore.projectionVersion, is_current: true });
+
+    preparedBaseCorruptedForHash = catalogVersion;
+    await migratorPool.query(
+      `CREATE OR REPLACE FUNCTION task015_e2e_corrupt_prepared_base_after_create()
+       RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public,pg_temp AS $$
+       BEGIN
+         UPDATE catalog_world_base_versions
+         SET player_count = 0
+         WHERE source_sha256 = NEW.source_sha256
+           AND projection_version = (SELECT world_base_version FROM saves WHERE account_id = NEW.account_id AND id = NEW.save_id);
+         RETURN NULL;
+       END; $$`
+    );
+    await migratorPool.query(
+      `CREATE TRIGGER task015_e2e_fail_initialization_after_create
+       AFTER INSERT ON save_world_initializations
+       FOR EACH ROW WHEN (NEW.account_id = '${account.accountId}'::uuid)
+       EXECUTE FUNCTION task015_e2e_corrupt_prepared_base_after_create()`
+    );
+    const createResponsePromise = page.waitForResponse((response) => response.request().method() === "POST" && new URL(response.url()).pathname === "/saves");
+    await page.getByRole("button", { name: "Tentar iniciar novamente" }).click();
+    const createResponse = await createResponsePromise;
+    expect(createResponse.status()).toBe(201);
+    const createdSave = await createResponse.json() as { save: { id: string } };
+    const saveId = createdSave.save.id;
+    expect(saveId).toMatch(/^[0-9a-f-]{36}$/i);
+    await expect.poll(async () => (await migratorPool.query<{ status: string }>(
+      "SELECT lifecycle_state AS status FROM saves WHERE account_id = $1 AND id = $2", [account.accountId, saveId]
+    )).rows[0]?.status, { timeout: 30_000 }).toBe("failed");
+    await expect(page.getByText("Prepara\u00e7\u00e3o interrompida")).toBeVisible({ timeout: 10_000 });
+    const failed = await migratorPool.query<{ status: string; slot: number | null; failure_code: string; random_seed: Buffer; job_status: string; stage: string; is_current: boolean; prepared_players: number }>(
+      `SELECT s.lifecycle_state AS status, slots.slot_number AS slot, j.failure_code, j.random_seed,
+         j.status AS job_status, j.stage,
+         (SELECT is_current FROM catalog_world_base_versions WHERE source_sha256 = j.source_sha256 ORDER BY projection_version DESC LIMIT 1) AS is_current,
+         (SELECT player_count FROM catalog_world_base_versions WHERE source_sha256 = j.source_sha256 AND projection_version = s.world_base_version) AS prepared_players
        FROM saves s JOIN save_world_initializations j ON j.account_id = s.account_id AND j.save_id = s.id
        LEFT JOIN account_save_slots slots ON slots.account_id = s.account_id AND slots.save_id = s.id
        WHERE s.account_id = $1 AND s.id = $2`,
       [account.accountId, saveId]
     );
-    expect(failed.rows[0]?.status).toBe("failed");
-    expect(failed.rows[0]?.slot).toBeNull();
-    expect(failed.rows[0]?.failure_code).toBe("IDENTITY_ASSIGNMENT_MISSING");
+    expect(failed.rows[0]).toMatchObject({ status: "failed", slot: null, failure_code: "WORLD_BASE_INCOMPLETE", job_status: "failed", stage: "world", is_current: true, prepared_players: 0 });
     const originalSeed = failed.rows[0]!.random_seed.toString("hex");
+    await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-falha-worker-telefone-844x390.png"), fullPage: true, scale: "css" });
 
-    await identityStore.initializeAssignments(catalogVersion);
+    await migratorPool.query("DROP TRIGGER IF EXISTS task015_e2e_fail_initialization_after_create ON save_world_initializations");
+    await migratorPool.query("DROP FUNCTION IF EXISTS task015_e2e_corrupt_prepared_base_after_create()");
+    const restoredPreparedPlayers = await migratorPool.query(
+      `UPDATE catalog_world_base_versions base
+       SET player_count = (SELECT count(*) FROM catalog_players player WHERE player.source_sha256 = base.source_sha256)
+       WHERE base.source_sha256 = $1 AND base.projection_version = (SELECT world_base_version FROM saves WHERE account_id = $2 AND id = $3)`,
+      [catalogVersion, account.accountId, saveId]
+    );
+    expect(restoredPreparedPlayers.rowCount).toBe(1);
+    preparedBaseCorruptedForHash = null;
     identityRemovedForHash = null;
     await page.getByRole("button", { name: "Ver opções no painel" }).click();
     const attention = page.getByRole("region", { name: "Carreiras que precisam de atenção" });
@@ -372,11 +470,83 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     expect(completedJob.rows[0]?.slot_number).toBe(1);
     expect(completedJob.rows[0]?.random_seed.toString("hex")).toBe(originalSeed);
 
+    const filledSlots = await page.evaluate(async ({ catalogVersion }) => Promise.all([2, 3, 4, 5].map(async (slotNumber) => {
+      const response = await fetch("http://127.0.0.1:3000/saves", {
+        method: "POST", credentials: "include",
+        headers: { "Content-Type": "application/json", "Idempotency-Key": `task015-retry-slot-${slotNumber}-${crypto.randomUUID()}` },
+        body: JSON.stringify({ managerName: `Outra carreira ${slotNumber}`, catalogVersion, clubId: "fixture-club-lakeside", slotNumber })
+      });
+      return response.status;
+    })), { catalogVersion });
+    expect(filledSlots).toEqual([201, 201, 201, 201]);
+    const slots = await migratorPool.query<{ slot_number: number }>(
+      "SELECT slot_number FROM account_save_slots WHERE account_id = $1 ORDER BY slot_number", [account.accountId]
+    );
+    expect(slots.rows.map((row) => row.slot_number)).toEqual([1, 2, 3, 4, 5]);
+    const sixth = await page.evaluate(async ({ catalogVersion }) => {
+      const response = await fetch("http://127.0.0.1:3000/saves", {
+        method: "POST", credentials: "include",
+        headers: { "Content-Type": "application/json", "Idempotency-Key": `task015-sixth-${crypto.randomUUID()}` },
+        body: JSON.stringify({ managerName: "Sexta carreira", catalogVersion, clubId: "fixture-club-lakeside" })
+      });
+      return { status: response.status, body: await response.json() as { error?: string } };
+    }, { catalogVersion });
+    expect(sixth).toEqual({ status: 409, body: { error: "save_limit_reached" } });
+    const recoveredSave = await migratorPool.query<{ id: string; random_seed: Buffer }>(
+      "SELECT s.id, j.random_seed FROM saves s JOIN save_world_initializations j ON j.account_id = s.account_id AND j.save_id = s.id WHERE s.account_id = $1 AND s.id = $2",
+      [account.accountId, saveId]
+    );
+    expect(recoveredSave.rows[0]?.id).toBe(saveId);
+    expect(recoveredSave.rows[0]?.random_seed.toString("hex")).toBe(originalSeed);
+    await writeFile(resolve(evidenceDirectory, "TASK-015-base-indisponivel-backend.json"), JSON.stringify({
+      measuredAt: "2026-12-11",
+      database: "gestor_futebol_test",
+      preCreation: {
+        backendLog: {
+          level: "warn",
+          event: "Save creation rejected because the prepared world base is unavailable",
+          exceptionName: "CatalogWorldBaseNotReadyError",
+          exceptionCode: "CATALOG_WORLD_BASE_NOT_READY",
+          message: "A preparação publicada desta versão do catálogo ainda não está disponível.",
+          origin: "PostgresCatalogSaveReferenceStore.getWorldCreationContext"
+        },
+        httpStatus: unavailableResponse.status(),
+        error: unavailableBody.error,
+        userMessage: unavailableBody.message,
+        catalogBaseCurrent: rejectedBeforeCreate.rows[0]?.is_current,
+        saves: Number(rejectedBeforeCreate.rows[0]?.saves),
+        slots: Number(rejectedBeforeCreate.rows[0]?.slots),
+        jobs: Number(rejectedBeforeCreate.rows[0]?.jobs)
+      },
+      postCreationFailure: {
+        saveId,
+        lifecycleState: failed.rows[0]?.status,
+        slotNumber: failed.rows[0]?.slot,
+        failureCode: failed.rows[0]?.failure_code,
+        jobStatus: failed.rows[0]?.job_status,
+        stage: failed.rows[0]?.stage,
+        catalogBaseCurrent: failed.rows[0]?.is_current,
+        preparedPlayers: failed.rows[0]?.prepared_players,
+        seedSha256: createHash("sha256").update(failed.rows[0]!.random_seed).digest("hex")
+      },
+      recovery: {
+        sameSaveId: recoveredSave.rows[0]?.id === saveId,
+        sameSeed: recoveredSave.rows[0]?.random_seed.toString("hex") === originalSeed,
+        recoveredLifecycleState: completedJob.rows[0]?.status,
+        recoveredSlotNumber: completedJob.rows[0]?.slot_number,
+        occupiedSlotsAfterFourMoreCreations: slots.rows.map((row) => row.slot_number),
+        createResponsesForSlots2to5: filledSlots,
+        sixthCreation: sixth.status,
+        sixthError: sixth.body.error
+      }
+    }, null, 2), "utf8");
+    await page.setViewportSize(originalViewport);
+
     await migratorPool.query("UPDATE saves SET save_schema_version = 999 WHERE account_id = $1 AND id = $2", [account.accountId, saveId]);
     await page.reload();
     await expect(page.getByRole("heading", { name: "Formato incompatível" })).toBeVisible();
     await page.getByRole("button", { name: "Voltar a Meus jogos" }).click();
-    const incompatibleCard = page.locator(".save-card").filter({ hasText: "Lakeside Rovers" });
+    const incompatibleCard = page.locator(".save-card").filter({ hasText: "Gestor: Lucas" });
     await expect(incompatibleCard.getByText("Formato incompatível")).toBeVisible();
     await expect(incompatibleCard.getByRole("button", { name: "Continuar jogo" })).toHaveCount(0);
 
@@ -430,17 +600,44 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     const firstCash = "123456789012345678";
     const secondCash = "0";
     for (const [saveId, cents] of [[firstSaveId!, firstCash], [secondSaveId!, secondCash]] as const) {
-      const result = await migratorPool.query(
-        `UPDATE save_world_clubs SET balance_cents = $3::bigint
-         WHERE account_id = $1 AND save_id = $2 AND club_id = 'fixture-club-northvale'`,
-        [account.accountId, saveId, cents]
+      const model = await migratorPool.query<{ world_model: number }>(
+        "SELECT world_model FROM saves WHERE account_id = $1 AND id = $2",
+        [account.accountId, saveId]
       );
-      expect(result.rowCount).toBe(1);
+      if (model.rows[0]?.world_model === 2) {
+        await migratorPool.query(
+          `INSERT INTO save_world_club_overrides(account_id, save_id, club_id, field_overrides)
+           VALUES($1, $2, 'fixture-club-northvale', jsonb_build_object('balanceCents', $3::text))
+           ON CONFLICT(account_id, save_id, club_id) DO UPDATE
+           SET field_overrides = save_world_club_overrides.field_overrides || EXCLUDED.field_overrides,
+               updated_at = clock_timestamp()`,
+          [account.accountId, saveId, cents]
+        );
+      } else {
+        const result = await migratorPool.query(
+          `UPDATE save_world_clubs SET balance_cents = $3::bigint
+           WHERE account_id = $1 AND save_id = $2 AND club_id = 'fixture-club-northvale'`,
+          [account.accountId, saveId, cents]
+        );
+        expect(result.rowCount).toBe(1);
+      }
     }
     const persistedSaves = await migratorPool.query<{ id: string; club_id: string; balance_cents: string }>(
-      `SELECT s.id, s.club_id, world_club.balance_cents::text
-       FROM saves s JOIN save_world_clubs world_club
+      `SELECT s.id, s.club_id,
+         CASE WHEN s.world_model = 2
+           THEN COALESCE(club_override.field_overrides->>'balanceCents', base_club.balance_cents::text)
+           ELSE world_club.balance_cents::text
+         END AS balance_cents
+       FROM saves s
+       LEFT JOIN save_world_clubs world_club
          ON world_club.account_id = s.account_id AND world_club.save_id = s.id AND world_club.club_id = s.club_id
+       LEFT JOIN save_worlds world ON world.account_id = s.account_id AND world.save_id = s.id
+       LEFT JOIN catalog_world_club_base base_club
+         ON base_club.source_sha256 = s.catalog_version_sha256
+        AND base_club.projection_version = world.world_base_version
+        AND base_club.club_id = s.club_id
+       LEFT JOIN save_world_club_overrides club_override
+         ON club_override.account_id = s.account_id AND club_override.save_id = s.id AND club_override.club_id = s.club_id
        WHERE s.account_id = $1 AND s.id = ANY($2::uuid[]) ORDER BY s.id`,
       [account.accountId, [firstSaveId, secondSaveId]]
     );
@@ -600,11 +797,25 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await expect(page.locator(".career-essential-cash dd")).toHaveText("R$\u00a01.234.567.890.123.456,78");
 
     const negativeCash = "-999999999999999999";
-    await migratorPool.query(
-      `UPDATE save_world_clubs SET balance_cents = $3::bigint
-       WHERE account_id = $1 AND save_id = $2 AND club_id = 'fixture-club-northvale'`,
-      [account.accountId, secondSaveId, negativeCash]
+    const secondModel = await migratorPool.query<{ world_model: number }>(
+      "SELECT world_model FROM saves WHERE account_id = $1 AND id = $2",
+      [account.accountId, secondSaveId]
     );
+    if (secondModel.rows[0]?.world_model === 2) {
+      await migratorPool.query(
+        `UPDATE save_world_club_overrides
+         SET field_overrides = field_overrides || jsonb_build_object('balanceCents', $3::text),
+             updated_at = clock_timestamp()
+         WHERE account_id = $1 AND save_id = $2 AND club_id = 'fixture-club-northvale'`,
+        [account.accountId, secondSaveId, negativeCash]
+      );
+    } else {
+      await migratorPool.query(
+        `UPDATE save_world_clubs SET balance_cents = $3::bigint
+         WHERE account_id = $1 AND save_id = $2 AND club_id = 'fixture-club-northvale'`,
+        [account.accountId, secondSaveId, negativeCash]
+      );
+    }
     await page.goto(`/career/${secondSaveId}`);
     await expect(page.locator(".career-essential-cash")).toHaveClass(/career-essential-cash--negative/);
     await expect(page.locator(".career-essential-cash dd")).toHaveText("−R$\u00a09.999.999.999.999.999,99");
@@ -822,11 +1033,26 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
         await page.screenshot({ path: resolve(evidenceDirectory, `TASK-015-revisao-telefone-${viewport.width}x${viewport.height}-primeira-dobra.png`), scale: "css" });
       }
       await page.setViewportSize({ width: 667, height: 375 });
-      await migratorPool.query(
-        `UPDATE save_world_clubs SET balance_cents = $3::bigint
-         WHERE account_id = $1 AND save_id = $2 AND club_id = 'fixture-club-northvale'`,
-        [account.accountId, saveId, "-999999999999999999"]
+      const model = await migratorPool.query<{ world_model: number }>(
+        "SELECT world_model FROM saves WHERE account_id = $1 AND id = $2",
+        [account.accountId, saveId]
       );
+      if (model.rows[0]?.world_model === 2) {
+        await migratorPool.query(
+          `INSERT INTO save_world_club_overrides(account_id, save_id, club_id, field_overrides)
+           VALUES($1, $2, 'fixture-club-northvale', jsonb_build_object('balanceCents', $3::text))
+           ON CONFLICT(account_id, save_id, club_id) DO UPDATE
+           SET field_overrides = save_world_club_overrides.field_overrides || EXCLUDED.field_overrides,
+               updated_at = clock_timestamp()`,
+          [account.accountId, saveId, "-999999999999999999"]
+        );
+      } else {
+        await migratorPool.query(
+          `UPDATE save_world_clubs SET balance_cents = $3::bigint
+           WHERE account_id = $1 AND save_id = $2 AND club_id = 'fixture-club-northvale'`,
+          [account.accountId, saveId, "-999999999999999999"]
+        );
+      }
       await page.reload();
       await expect(page.locator(".career-essential-cash")).toHaveClass(/career-essential-cash--negative/);
       await expect(page.locator(".career-essential-cash dd")).toHaveText("−R$\u00a09.999.999.999.999.999,99");

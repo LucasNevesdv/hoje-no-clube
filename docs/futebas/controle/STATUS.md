@@ -1,6 +1,6 @@
 # Estado do projeto
 
-TASK-001 a TASK-014 foram aprovadas por Lucas. TASK-015 está BLOQUEADA para aceite integral: o seletor de vagas foi corrigido e conferido no navegador com Novorizontino na vaga 1, mas ainda não há edições esportivas validadas para provar partidas anteriores e classificações nos cenários solicitados. O aceite visual continua aguardando Lucas. TASK-016 não foi iniciada. As demais 164 tasks permanecem NAO_INICIADA. TASK-076 não está autorizada até pedido de publicação.
+TASK-001 a TASK-014 foram aprovadas por Lucas. TASK-015 está PRONTA PARA REVISÃO: o seletor de vagas já passou na conferência do Lucas, a indisponibilidade pré-criação tem erro tratado e a prova de Brasil/Alemanha foi concluída no Chromium com catálogo oficial. O aceite de Lucas continua em aberto; o aceite visual também aguarda Lucas. TASK-016 não foi iniciada. As demais 164 tasks permanecem NAO_INICIADA. TASK-076 não está autorizada até pedido de publicação.
 
 | Task | Estado | Evidência | Aceite Lucas |
 |---|---|---|---|
@@ -18,7 +18,7 @@ TASK-001 a TASK-014 foram aprovadas por Lucas. TASK-015 está BLOQUEADA para ace
 | TASK-012 | APROVADA | docs/entregas/TASK-012.md; docs/entregas/TASK-012-complemento-calendario.md | Aceite autorizado no roteiro do PC 2, critérios verificados em 11/12/2026 |
 | TASK-013 | APROVADA | docs/entregas/TASK-013.md; docs/recuperacao-save.md; docs/decisoes/2026-12-11-aceite-task-013.md | Aprovada por Lucas em 11/12/2026 |
 | TASK-014 | APROVADA | docs/entregas/TASK-014.md; docs/decisoes/2026-12-11-aceite-task-014.md | Aprovada por Lucas em 11/12/2026 |
-| TASK-015 | BLOQUEADA | docs/entregas/TASK-015.md; capturas do seletor em docs/entregas/evidencias/ | Cobertura oficial de competições pendente; aceite visual também aguarda Lucas |
+| TASK-015 | PRONTA_PARA_REVISAO | docs/entregas/TASK-015.md; data/catalog/alignments/README.md; capturas de prova em docs/entregas/evidencias/ | Aceite de Lucas em aberto; aceite visual aguarda Lucas |
 | TASK-016 | NAO_INICIADA | — | — |
 | TASK-017 | NAO_INICIADA | — | — |
 | TASK-018 | NAO_INICIADA | — | — |

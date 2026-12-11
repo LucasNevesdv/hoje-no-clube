@@ -112,6 +112,9 @@ export function registerSaveRoutes(
         reply.header("idempotency-replayed", String(result.replayed));
         return reply.code(201).send({ save: result.save });
       } catch (error) {
+        if (error instanceof CatalogWorldBaseNotReadyError) {
+          request.log.warn({ err: error, catalogVersion: request.body.catalogVersion }, "Save creation rejected because the prepared world base is unavailable");
+        }
         return sendSaveError(error, reply);
       }
     }
@@ -265,7 +268,10 @@ function sendSaveError(error: unknown, reply: FastifyReply) {
   if (error instanceof SaveRevisionConflictError) return reply.code(409).send({ error: "revision_conflict" });
   if (error instanceof SaveLifecycleConflictError) return reply.code(409).send({ error: "save_state_conflict", message: error.message });
   if (error instanceof CatalogReferenceNotFoundError) return reply.code(422).send({ error: "catalog_reference_invalid" });
-  if (error instanceof CatalogWorldBaseNotReadyError) return reply.code(503).send({ error: "catalog_world_base_not_ready" });
+  if (error instanceof CatalogWorldBaseNotReadyError) return reply.code(503).send({
+    error: "catalog_world_base_not_ready",
+    message: "A base do mundo desta versão está indisponível no momento. Nenhuma vaga foi ocupada; tente novamente depois que a preparação for concluída."
+  });
   if (error instanceof SaveDeleteConfirmationRequiredError) return reply.code(400).send({ error: "delete_confirmation_required" });
   if (error instanceof SaveInputValidationError) return reply.code(400).send({ error: "save_request_invalid", message: error.message });
   throw error;

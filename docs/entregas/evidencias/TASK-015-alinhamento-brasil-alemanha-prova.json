@@ -1,0 +1,241 @@
+{
+  "measuredAt": "2026-12-11",
+  "database": "gestor_futebol_dev",
+  "browser": "Chromium through npm run dev (first career after services started)",
+  "catalogVersion": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "disposableCareers": [
+    {
+      "saveId": "aa4ea57e-64f1-5a3a-b519-895f06f2ff6a",
+      "slotNumber": 1,
+      "managerName": "Prova Brasil janeiro",
+      "clubId": "c_958561530db5b3b2",
+      "clubName": "Novorizontino",
+      "expectedWorldDate": "2027-01-01",
+      "worldBaseVersion": 2,
+      "rulesVersion": 2,
+      "startMs": 2809.62,
+      "initialQueries": {
+        "roster": {
+          "elapsedMs": 577.5,
+          "status": 200,
+          "players": 22
+        },
+        "standingsFirst": {
+          "elapsedMs": 17.9,
+          "status": 200,
+          "available": true,
+          "rows": 20
+        },
+        "standingsSecond": {
+          "elapsedMs": 10.1,
+          "status": 200,
+          "available": true,
+          "rows": 18
+        }
+      },
+      "calendar": [
+        {
+          "edition_id": "de-bundesliga-2026-27-dfl-v1",
+          "division_id": "d_4f446a568f4f0b80",
+          "season": "2026/27",
+          "matches": 306,
+          "confirmed": 126,
+          "scheduled": 180,
+          "invalid_states": 0
+        },
+        {
+          "edition_id": "br-serie-a-2027-cbf-v1",
+          "division_id": "d_c283d95199dd85d7",
+          "season": "2027",
+          "matches": 380,
+          "confirmed": 0,
+          "scheduled": 380,
+          "invalid_states": 0
+        }
+      ]
+    },
+    {
+      "saveId": "87590742-b964-5a7f-95dc-4635430936d5",
+      "slotNumber": 2,
+      "managerName": "Prova Alemanha julho",
+      "clubId": "c_0fd83f65af3938e6",
+      "clubName": "FC Bayern München",
+      "expectedWorldDate": "2027-07-01",
+      "worldBaseVersion": 2,
+      "rulesVersion": 2,
+      "startMs": 1448.12,
+      "initialQueries": {
+        "roster": {
+          "elapsedMs": 295.6,
+          "status": 200,
+          "players": 26
+        },
+        "standingsFirst": {
+          "elapsedMs": 23.5,
+          "status": 200,
+          "available": true,
+          "rows": 18
+        },
+        "standingsSecond": {
+          "elapsedMs": 12.8,
+          "status": 200,
+          "available": true,
+          "rows": 20
+        }
+      },
+      "calendar": [
+        {
+          "edition_id": "de-bundesliga-2027-28-dfl-framework-v1",
+          "division_id": "d_4f446a568f4f0b80",
+          "season": "2027/28",
+          "matches": 306,
+          "confirmed": 0,
+          "scheduled": 306,
+          "invalid_states": 0
+        },
+        {
+          "edition_id": "br-serie-a-2027-cbf-v1",
+          "division_id": "d_c283d95199dd85d7",
+          "season": "2027",
+          "matches": 380,
+          "confirmed": 190,
+          "scheduled": 190,
+          "invalid_states": 0
+        }
+      ]
+    },
+    {
+      "saveId": "31e507c0-7f32-513f-98b1-383f73ea95e8",
+      "slotNumber": 3,
+      "managerName": "Prova Brasil independente",
+      "clubId": "c_958561530db5b3b2",
+      "clubName": "Novorizontino",
+      "expectedWorldDate": "2027-01-01",
+      "worldBaseVersion": 2,
+      "rulesVersion": 2,
+      "startMs": 2678.03,
+      "initialQueries": {
+        "roster": {
+          "elapsedMs": 300.7,
+          "status": 200,
+          "players": 22
+        },
+        "standingsFirst": {
+          "elapsedMs": 22.8,
+          "status": 200,
+          "available": true,
+          "rows": 20
+        },
+        "standingsSecond": {
+          "elapsedMs": 15.5,
+          "status": 200,
+          "available": true,
+          "rows": 18
+        }
+      },
+      "calendar": [
+        {
+          "edition_id": "de-bundesliga-2026-27-dfl-v1",
+          "division_id": "d_4f446a568f4f0b80",
+          "season": "2026/27",
+          "matches": 306,
+          "confirmed": 126,
+          "scheduled": 180,
+          "invalid_states": 0
+        },
+        {
+          "edition_id": "br-serie-a-2027-cbf-v1",
+          "division_id": "d_c283d95199dd85d7",
+          "season": "2027",
+          "matches": 380,
+          "confirmed": 0,
+          "scheduled": 380,
+          "invalid_states": 0
+        }
+      ]
+    }
+  ],
+  "continueTimes": [
+    {
+      "saveId": "aa4ea57e-64f1-5a3a-b519-895f06f2ff6a",
+      "managerName": "Prova Brasil janeiro",
+      "elapsedMs": 187.63
+    },
+    {
+      "saveId": "87590742-b964-5a7f-95dc-4635430936d5",
+      "managerName": "Prova Alemanha julho",
+      "elapsedMs": 295.98
+    },
+    {
+      "saveId": "31e507c0-7f32-513f-98b1-383f73ea95e8",
+      "managerName": "Prova Brasil independente",
+      "elapsedMs": 277.32
+    }
+  ],
+  "pointChecks": {
+    "brazilAtJulyEntry": {
+      "played": 19,
+      "wins": 4,
+      "draws": 6,
+      "losses": 9,
+      "goalsFor": 19,
+      "goalsAgainst": 25,
+      "points": 18
+    },
+    "germanyAtJanuaryEntry": {
+      "played": 14,
+      "wins": 5,
+      "draws": 3,
+      "losses": 6,
+      "goalsFor": 20,
+      "goalsAgainst": 26,
+      "points": 18
+    }
+  },
+  "personalCareerPreserved": {
+    "before": {
+      "id": "2b0feaad-341d-5d87-881d-fad9ed1046ad",
+      "managerName": "teste",
+      "clubId": "c_958561530db5b3b2",
+      "slotNumber": 1,
+      "status": "ready",
+      "worldDate": "2027-01-01",
+      "catalogVersion": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+      "worldBaseVersion": 0,
+      "seedSha256": "d82ddcfde48525aeca9d5b29697293420e6ca36393db38c02445f8da82587a64",
+      "matchCount": 0
+    },
+    "after": {
+      "id": "2b0feaad-341d-5d87-881d-fad9ed1046ad",
+      "managerName": "teste",
+      "clubId": "c_958561530db5b3b2",
+      "slotNumber": 1,
+      "status": "ready",
+      "worldDate": "2027-01-01",
+      "catalogVersion": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+      "worldBaseVersion": 0,
+      "seedSha256": "d82ddcfde48525aeca9d5b29697293420e6ca36393db38c02445f8da82587a64",
+      "matchCount": 0
+    },
+    "unchanged": true
+  },
+  "sameClubIndependence": {
+    "distinctSeeds": true,
+    "seedSha256": [
+      "b747dfd401ef04110ead1d95fae413266d25233ecf45ad771476686a7584e683",
+      "9a373cf111b79c2dd02fd9dded23f7ddf72283d1daa7419a7663e1ea4f09e6aa"
+    ],
+    "distinctCompletedBundesligaScoreHistory": true,
+    "completedScoreHistoryMd5": [
+      "ad2e186d1dc4412e698e67abb298d46a",
+      "89a407a906507ebdf6c7a66977c82e31"
+    ]
+  },
+  "historyPreservedAfterContinue": true,
+  "snapshotsSha256": {
+    "aa4ea57e-64f1-5a3a-b519-895f06f2ff6a": "457db544975bbc76e0895c5a6a4afca8981df823f7b6ac75c8f5cf32a3668f54",
+    "87590742-b964-5a7f-95dc-4635430936d5": "dca96768225a22df1882314566c28053cb754576152164a358f49e64f6236fbc",
+    "31e507c0-7f32-513f-98b1-383f73ea95e8": "aa255eda1d5f1d2822c6dff5416c3cf6012d6e68f28f9c988007240902468f35"
+  },
+  "browserErrors": []
+}

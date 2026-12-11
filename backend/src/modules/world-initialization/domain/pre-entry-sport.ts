@@ -11,12 +11,14 @@ export interface ScheduledMatch {
   home: string;
   away: string;
 }
-export interface MatchResult extends ScheduledMatch { homeGoals: number; awayGoals: number }
 export interface AlignmentDefinition { edition: CompetitionEdition; datedMatches?: ScheduledMatch[] }
 export interface Standing {
-  clubId: string; played: number; wins: number; draws: number; losses: number;
-  goalsFor: number; goalsAgainst: number; goalDifference: number; points: number;
+  clubId: string; position?: number; played: number; wins: number; draws: number; losses: number;
+  goalsFor: number; goalsAgainst: number; awayGoals?: number; goalDifference: number; points: number;
+  redCards?: number; yellowCards?: number;
 }
+export interface MatchDiscipline { homeRedCards: number; awayRedCards: number; homeYellowCards: number; awayYellowCards: number }
+export interface MatchResult extends ScheduledMatch, Partial<MatchDiscipline> { homeGoals: number; awayGoals: number }
 export class AlignmentDataMissing extends Error {
   constructor(readonly missing: string[]) { super(missing.join(", ")); }
 }
@@ -106,33 +108,148 @@ export function simulateScore(homeStrength: number, awayStrength: number, homeAd
   return { homeGoals: poisson(Math.max(0.15, Math.min(4, 1.2 + difference + homeAdvantage))), awayGoals: poisson(Math.max(0.15, Math.min(4, 1.2 - difference))) };
 }
 
-export function calculateStandings(clubIds: string[], results: MatchResult[], regulation: RoundRobinFormat): Standing[] {
-  const table = new Map(clubIds.map((clubId) => [clubId, { clubId, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, points: 0 }]));
+export function simulateDiscipline(random: () => number): MatchDiscipline {
+  return {
+    homeRedCards: random() < 0.055 ? 1 : 0,
+    awayRedCards: random() < 0.055 ? 1 : 0,
+    homeYellowCards: Math.floor(random() * 4),
+    awayYellowCards: Math.floor(random() * 4)
+  };
+}
+
+type H2HCriterion = "head_to_head_points" | "head_to_head_goal_difference" | "head_to_head_goals_for" | "head_to_head_away_goals";
+const h2hCriteria = new Set<H2HCriterion>(["head_to_head_points", "head_to_head_goal_difference", "head_to_head_goals_for", "head_to_head_away_goals"]);
+
+export function calculateStandings(clubIds: string[], results: MatchResult[], regulation: RoundRobinFormat, tieSeed = "standing-v1"): Standing[] {
+  const table = new Map(clubIds.map((clubId) => [clubId, { clubId, position: 0, played: 0, wins: 0, draws: 0, losses: 0, goalsFor: 0, goalsAgainst: 0, awayGoals: 0, goalDifference: 0, points: 0, redCards: 0, yellowCards: 0 }]));
   const ids = new Set<string>();
   for (const match of results) {
     if (ids.has(match.id)) throw new Error("DUPLICATE_RESULT");
     ids.add(match.id);
     const home = table.get(match.home); const away = table.get(match.away);
     if (!home || !away || home === away) throw new Error("INVALID_RESULT_PARTICIPANTS");
-    for (const [row, scored, conceded] of [[home, match.homeGoals, match.awayGoals], [away, match.awayGoals, match.homeGoals]] as const) {
+    for (const [row, scored, conceded, redCards, yellowCards, isAway] of [
+      [home, match.homeGoals, match.awayGoals, match.homeRedCards ?? 0, match.homeYellowCards ?? 0, false],
+      [away, match.awayGoals, match.homeGoals, match.awayRedCards ?? 0, match.awayYellowCards ?? 0, true]
+    ] as const) {
       if (!Number.isInteger(scored) || scored < 0) throw new Error("INVALID_RESULT_SCORE");
+      if (!Number.isInteger(redCards) || redCards < 0 || !Number.isInteger(yellowCards) || yellowCards < 0) throw new Error("INVALID_RESULT_DISCIPLINE");
       row.played += 1; row.goalsFor += scored; row.goalsAgainst += conceded; row.goalDifference += scored - conceded;
+      if (isAway) row.awayGoals += scored;
+      row.redCards += redCards; row.yellowCards += yellowCards;
       if (scored > conceded) { row.wins += 1; row.points += regulation.pointsForWin; }
       else if (scored === conceded) { row.draws += 1; row.points += regulation.pointsForDraw; }
       else { row.losses += 1; row.points += regulation.pointsForLoss; }
     }
   }
-  const supported = new Set(["wins", "goal_difference", "goals_for"]);
+  const supported = new Set(["wins", "goal_difference", "goals_for", "away_goals", "head_to_head_points", "head_to_head_goal_difference", "head_to_head_goals_for", "head_to_head_away_goals", "red_cards", "yellow_cards", "fair_play", "playoff_match", "draw_lots"]);
   if (regulation.tiebreakers.some((criterion) => !supported.has(criterion))) throw new AlignmentDataMissing(["supported_tiebreakers"]);
-  return [...table.values()].sort((a, b) => {
-    if (a.points !== b.points) return b.points - a.points;
-    for (const criterion of regulation.tiebreakers) {
-      const field = criterion === "wins" ? "wins" : criterion === "goal_difference" ? "goalDifference" : "goalsFor";
-      if (a[field] !== b[field]) return b[field] - a[field];
+  const advanced = regulation.headToHeadPolicy !== undefined || regulation.tiebreakers.some((criterion) =>
+    h2hCriteria.has(criterion as H2HCriterion) || ["away_goals", "red_cards", "yellow_cards", "fair_play", "playoff_match", "draw_lots"].includes(criterion)
+  );
+  if (!advanced) {
+    return [...table.values()].sort((a, b) => {
+      if (a.points !== b.points) return b.points - a.points;
+      for (const criterion of regulation.tiebreakers) {
+        const field = criterion === "wins" ? "wins" : criterion === "goal_difference" ? "goalDifference" : "goalsFor";
+        if (a[field] !== b[field]) return b[field] - a[field];
+      }
+      return a.clubId.localeCompare(b.clubId);
+    }).map((row) => {
+      const { position, awayGoals, redCards, yellowCards, ...legacy } = row;
+      void position; void awayGoals; void redCards; void yellowCards;
+      return legacy;
+    });
+  }
+  const h2hIndex = regulation.tiebreakers.findIndex((criterion) => h2hCriteria.has(criterion as H2HCriterion));
+  const beforeH2H = h2hIndex < 0 ? regulation.tiebreakers : regulation.tiebreakers.slice(0, h2hIndex);
+  const afterH2H = h2hIndex < 0 ? [] : regulation.tiebreakers.slice(h2hIndex).filter((criterion) => !h2hCriteria.has(criterion as H2HCriterion));
+  const compareCriterion = (left: Standing, right: Standing, criterion: string, h2h?: Map<string, H2HStanding>): number => {
+    const leftDirect = h2h?.get(left.clubId); const rightDirect = h2h?.get(right.clubId);
+    const directFields: Record<H2HCriterion, keyof H2HStanding> = {
+      head_to_head_points: "points", head_to_head_goal_difference: "goalDifference",
+      head_to_head_goals_for: "goalsFor", head_to_head_away_goals: "awayGoals"
+    };
+    if (criterion in directFields) {
+      const field = directFields[criterion as H2HCriterion];
+      return (rightDirect?.[field] ?? 0) - (leftDirect?.[field] ?? 0);
     }
-    return a.clubId.localeCompare(b.clubId);
-  });
+    if (criterion === "red_cards") return (left.redCards ?? 0) - (right.redCards ?? 0);
+    if (criterion === "yellow_cards") return (left.yellowCards ?? 0) - (right.yellowCards ?? 0);
+    if (criterion === "fair_play") return ((left.redCards ?? 0) * 3 + (left.yellowCards ?? 0)) - ((right.redCards ?? 0) * 3 + (right.yellowCards ?? 0));
+    if (criterion === "draw_lots") return seededIndex(tieSeed, `standing-lot:${left.clubId}`, 2 ** 32) - seededIndex(tieSeed, `standing-lot:${right.clubId}`, 2 ** 32);
+    if (criterion === "playoff_match") return 0;
+    const field: Record<string, keyof Standing> = { wins: "wins", goal_difference: "goalDifference", goals_for: "goalsFor", away_goals: "awayGoals" };
+    const key = field[criterion];
+    if (!key) throw new AlignmentDataMissing(["supported_tiebreakers"]);
+    return Number(right[key]) - Number(left[key]);
+  };
+  const compareBy = (left: Standing, right: Standing, criteria: string[], h2h?: Map<string, H2HStanding>, useTablePoints = true): number => {
+    if (useTablePoints && left.points !== right.points) return right.points - left.points;
+    for (const criterion of criteria) {
+      const compared = compareCriterion(left, right, criterion, h2h);
+      if (compared) return compared;
+    }
+    return 0;
+  };
+  const groupBy = (rows: Standing[], criteria: string[], h2h?: Map<string, H2HStanding>, useTablePoints = true): Standing[][] => {
+    const sorted = [...rows].sort((a, b) => compareBy(a, b, criteria, h2h, useTablePoints) || a.clubId.localeCompare(b.clubId));
+    const groups: Standing[][] = [];
+    for (const row of sorted) {
+      const prior = groups.at(-1);
+      if (!prior || compareBy(prior[0]!, row, criteria, h2h, useTablePoints) !== 0) groups.push([row]);
+      else prior.push(row);
+    }
+    return groups;
+  };
+  const directTable = (clubGroup: Standing[], requireCompleteSeason: boolean): Map<string, H2HStanding> | null => {
+    const groupIds = new Set(clubGroup.map((row) => row.clubId));
+    const directResults = results.filter((match) => groupIds.has(match.home) && groupIds.has(match.away));
+    const expected = clubGroup.length * (clubGroup.length - 1) / 2 * regulation.legsPerPairing;
+    if (requireCompleteSeason && directResults.length !== expected) return null;
+    const direct = new Map<string, H2HStanding>(clubGroup.map((row) => [row.clubId, { points: 0, goalsFor: 0, goalsAgainst: 0, goalDifference: 0, awayGoals: 0 }]));
+    for (const match of directResults) {
+      const homeDirect = direct.get(match.home)!; const awayDirect = direct.get(match.away)!;
+      homeDirect.goalsFor += match.homeGoals; homeDirect.goalsAgainst += match.awayGoals;
+      awayDirect.goalsFor += match.awayGoals; awayDirect.goalsAgainst += match.homeGoals; awayDirect.awayGoals += match.awayGoals;
+      if (match.homeGoals > match.awayGoals) { homeDirect.points += regulation.pointsForWin; awayDirect.points += regulation.pointsForLoss; }
+      else if (match.homeGoals < match.awayGoals) { awayDirect.points += regulation.pointsForWin; homeDirect.points += regulation.pointsForLoss; }
+      else { homeDirect.points += regulation.pointsForDraw; awayDirect.points += regulation.pointsForDraw; }
+    }
+    for (const row of direct.values()) row.goalDifference = row.goalsFor - row.goalsAgainst;
+    return direct;
+  };
+
+  const rows = [...table.values()];
+  const resolved: Array<{ row: Standing; rank: number }> = [];
+  let position = 1;
+  for (const pointsGroup of groupBy(rows, beforeH2H)) {
+    let subsequentGroups: Standing[][];
+    if (h2hIndex < 0) {
+      subsequentGroups = groupBy(pointsGroup, []);
+    } else {
+      const policy = regulation.headToHeadPolicy ?? "exactly_two_clubs";
+      const direct = pointsGroup.length > 1 && (policy === "all_tied_clubs" || pointsGroup.length === 2)
+        ? directTable(pointsGroup, policy === "all_tied_clubs")
+        : null;
+      if (direct) {
+        subsequentGroups = groupBy(pointsGroup, regulation.tiebreakers.slice(h2hIndex).filter((criterion) => h2hCriteria.has(criterion as H2HCriterion)), direct, false)
+          .flatMap((h2hGroup) => groupBy(h2hGroup, afterH2H));
+      } else if (regulation.incompleteHeadToHead === "share_position_after_preceding") {
+        subsequentGroups = [pointsGroup];
+      } else {
+        subsequentGroups = groupBy(pointsGroup, afterH2H);
+      }
+    }
+    for (const finalGroup of subsequentGroups) {
+      for (const row of finalGroup) resolved.push({ row, rank: position });
+      position += finalGroup.length;
+    }
+  }
+  return resolved.map(({ row, rank }) => ({ ...row, position: rank }));
 }
+
+interface H2HStanding { points: number; goalsFor: number; goalsAgainst: number; goalDifference: number; awayGoals: number }
 
 function assertDate(date: string): void {
   const parsed = new Date(`${date}T00:00:00Z`);

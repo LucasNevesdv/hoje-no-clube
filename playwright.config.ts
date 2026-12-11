@@ -16,7 +16,8 @@ export default defineConfig({
       url: "http://127.0.0.1:3000/healthz",
       reuseExistingServer: false,
       timeout: 30_000,
-      env: { API_HOST: "127.0.0.1", API_PORT: "3000", API_LOG_LEVEL: "silent" }
+      stdout: "pipe",
+      env: { API_HOST: "127.0.0.1", API_PORT: "3000", API_LOG_LEVEL: "warn" }
     },
     {
       command: "npm run dev:frontend",

@@ -1,6 +1,6 @@
 # TASK-015 — Central da carreira e sistema visual
 
-**Estado técnico:** BLOQUEADA — correção de inicialização publicada; dados oficiais de competições ainda ausentes.
+**Estado técnico:** PRONTA PARA REVISÃO — as duas pendências desta rodada foram corrigidas e provadas com o catálogo oficial.
 **Aceite de Lucas:** em aberto.
 **Data:** 11/12/2026.
 
@@ -149,9 +149,9 @@ TASK-016 não foi iniciada.
 
 ## Correção bloqueante — inicialização antecipada do mundo
 
-**Estado desta correção:** publicada na branch `homologação`; TASK-015 permanece aberta até existir cobertura oficial de edições, participantes e partidas. O aceite visual continua **aguardando Lucas**. Não houve alteração de interface nesta correção.
+**Estado desta correção:** a base oficial de carreira permanece preparada e agora inclui alinhamentos de Brasil e Alemanha. A TASK-015 está pronta para revisão; o aceite visual continua **aguardando Lucas**. O tratamento da indisponibilidade foi ajustado na interface e conferido em desktop e telefone em paisagem.
 
-**Commit da correção:** `09d4b33`.
+**Commit da base de inicialização:** `09d4b33`. Este complemento foi publicado na branch `homologação`.
 
 ### Diagnóstico da vaga 1 e do fluxo antigo
 
@@ -165,21 +165,21 @@ Medi o caminho real no PC 2 com `npm run dev`, Chromium, PostgreSQL `gestor_fute
 ### Preparação e modelo persistente
 
 - `catalog:import` agora atribui identidades e prepara a projeção depois de importar o catálogo. `world:prepare` é idempotente, usa lock transacional e publica uma versão somente depois de validar jogadores, clubes e calendários. Mudanças nas atribuições de identidade ou alinhamentos invalidam a versão corrente. `npm run dev`, login e “Meus jogos” não fazem essa preparação.
-- A preparação única da base oficial levou **19.606 ms**. As tabelas e índices preparados passaram de 114.688 para 41.607.168 bytes: **41.492.480 bytes adicionais** (39,57 MiB físicos); as linhas da projeção somaram 12.387.804 bytes. Foram publicados 78.405 jogadores, 3.326 clubes, 200 divisões e 2.400 âncoras de calendário (12 datas por divisão).
-- A preparação foi repetida antes e depois de reiniciar os serviços: **162 ms** e **288 ms**, ambas com `reused=true` e zero bytes novos. Depois da reinicialização, o primeiro save consultou a versão 1 existente; o startup normal dos serviços não refez a preparação.
-- Uma carreira nova grava referência de catálogo, versão 1 da projeção, regras versão 2, data e seed de 32 bytes. O worker percorre `world → simulate_past → verify → publish → done` em quatro tentativas e não usa cursor. Ele executa imediatamente enquanto há trabalho, aguarda um segundo apenas quando ocioso e aceita pedido IPC do supervisor para encerrar após o passo ativo, sem deixar transação parcial. O `npm run dev` real foi parado por Ctrl+C; o log confirmou `Worker encerrado (supervisor)` antes de “Backend, frontend e worker encerrados”.
+- A primeira preparação sem alinhamentos levou **19.606 ms** e gerou a projeção v1, preservada para saves que a referenciam. Depois de adicionar os calendários versionados, a projeção oficial v2 levou **22.518 ms de parede** (**18.807 ms** no banco). A v2 contém 78.405 ocorrências de atletas, 3.326 clubes, 2.400 âncoras, 24 edições e 8.232 partidas, com 14.901.834 bytes preparados.
+- Repetir `world:prepare` com o mesmo bundle reutilizou a v2, aplicou zero alterações e levou **1.878 ms de parede** (158 ms internos). A versão persistida foi reutilizada após reiniciar os serviços; `npm run dev`, login e “Meus jogos” não executam a preparação.
+- Uma carreira nova grava referência ao catálogo, projeção v2, regras versão 2, data e seed de 32 bytes. O worker percorre `world → simulate_past → verify → publish → done` sem copiar o catálogo e aguarda somente quando ocioso. O `npm run dev` real foi parado por Ctrl+C após cada prova; o worker encerrou depois do passo ativo.
 - A leitura é resolvida pela base versionada e por diferenças esparsas do save. Não são copiadas linhas de jogadores, contratos ou clubes. A integração também verificou transferência com salário zero, liberação explícita ao mercado, saldo explícito zero, dois saves do mesmo clube isolados e recuperação pela base referenciada.
 - Para o Novorizontino oficial, o elenco retornou 22 atletas: 11 contratos de um ano e 11 de dois anos. Testes PostgreSQL cobrem elenco ímpar, sorteio determinístico para outros clubes entre dois, três e quatro anos, jogadores livres sem contrato, ordem de consulta, retomada e cópia de recuperação.
 
-### Calendários: projeção correta, cobertura esportiva incompleta
+### Calendários da projeção anterior aos alinhamentos
 
 A base contém 12 âncoras para cada uma das 200 divisões. As 58 anuais usam janeiro de 2027; as 142 cruzadas usam julho de 2027 por convenção no catálogo atual. O teste de integração cobre mês informado diferente de julho e início cruzado em `2027-09-01`. A versão oficial ativa não tem meses informados (`start_month_origin='informed'` aparece zero vezes); seu arquivo de cobertura registra apenas convenções de janeiro e julho.
 
-Há um bloqueio funcional separado da criação rápida: `data/catalog/schema/world-calendar-coverage-v1.json` registra **zero edições oficiais alinhadas** e aponta, nas **200 divisões**, a falta de regulamento, confirmação de participantes e partidas/períodos datados. Na Série A do Novorizontino, a primeira consulta de classificação respondeu HTTP 200 em 15–22 ms, mas corretamente com `available=false`, `reason="alignment_data_missing"` e nenhuma tabela. Não existem resultados anteriores à entrada do gestor para simular na base oficial: o estágio `simulate_past` encontrou zero partidas e não executou resultados. Não inventei partidas nem classificações para completar a tela. As tarefas DAT responsáveis por esses dados continuam fora do escopo iniciado aqui; enquanto isso não for suprido, TASK-015 fica **BLOQUEADA** para aceite completo.
+Na medição inicial, antes da publicação dos alinhamentos documentados abaixo, havia um bloqueio funcional separado da criação rápida: `data/catalog/schema/world-calendar-coverage-v1.json` registra **zero edições oficiais alinhadas** e aponta, nas **200 divisões**, a falta de regulamento, confirmação de participantes e partidas/períodos datados. Na Série A do Novorizontino, a primeira consulta de classificação respondeu HTTP 200 em 15–22 ms, mas corretamente com `available=false`, `reason="alignment_data_missing"` e nenhuma tabela. Não existem resultados anteriores à entrada do gestor para simular na base oficial: o estágio `simulate_past` encontrou zero partidas e não executou resultados. Não inventei partidas nem classificações para completar a tela. As tarefas DAT responsáveis por esses dados continuam fora do escopo iniciado aqui; esse registro descreve o estado anterior ao complemento de alinhamentos desta revisão.
 
-### Medição real no navegador após a correção
+### Medição histórica da abertura antes dos alinhamentos
 
-Usei duas séries com conta descartável, slots 1–3 e o mesmo clube oficial; as contas e carreiras foram removidas ao final. A primeira série começou após reiniciar os serviços.
+Esta linha de base foi medida antes de existirem calendários alinhados e não representa os números com competições em andamento apresentados abaixo. Usei duas séries com conta descartável, slots 1–3 e o mesmo clube oficial; as contas e carreiras foram removidas ao final.
 
 | Medida | Série 1 | Série 2 | Resultado |
 |---|---:|---:|---|
@@ -192,19 +192,19 @@ Cada carreira ocupou 210 linhas relacionadas (202 de mundo: job, mundo e 200 est
 
 As três carreiras de cada série ficaram prontas com o mesmo clube, seeds distintas, data e versões corretas. As linhas de seed, revisão, estado, data, tentativas e partidas permaneceram idênticas antes/depois de continuar e recarregar. Ao liberar um atleta no primeiro save, ele saiu daquele elenco e entrou no mercado sem contrato; o segundo save ainda o manteve no Novorizontino. Nenhuma conta de teste ou save temporário permaneceu no banco.
 
-### Validação e arquivos
+### Validação da projeção inicial (histórico)
 
-- `npm test -- --run`: **17 arquivos e 73 testes passaram** no PostgreSQL `gestor_futebol_test`. Inclui publicação atômica/idempotente, falha de preparação sem linhas parciais, retomada, datas anual/cruzada, resultados por carreira, contratos, alterações esparsas, independência e recuperação.
-- Chromium real no caminho `npm run dev → login → Meus jogos → Novo jogo → Iniciar jogo → central`, em seis carreiras oficiais; também medi “Continuar jogo”, primeiro elenco e primeira classificação. Sem erros de navegador.
+- Na validação anterior, `npm test -- --run` passou em **17 arquivos e 73 testes**. Essa contagem foi atualizada pela execução completa desta revisão, registrada abaixo.
+- Chromium real no caminho `npm run dev → login → Meus jogos → Novo jogo → Iniciar jogo → central`, em seis carreiras oficiais, ainda sem edições alinhadas; os tempos daquela medição estão acima como linha de base histórica.
 - `npm run db:migrate:dev` aplicou migrations `0015_prepared_world_base` e `0016_prepared_world_current_version`; `npm run db:verify:dev` passou. O snapshot da vaga 1 antes e depois da migration permaneceu igual.
 - O encerramento por Ctrl+C foi exercitado com `npm run dev`; o supervisor pediu parada IPC ao worker, que fechou depois do passo ativo.
-- Alterações incluem as migrations 0015/0016, preparação e leitura da base versionada, overrides esparsos, compatibilidade de saves antigos, rotas de estado, worker/supervisor, CLI do catálogo e testes PostgreSQL. Não houve alteração de frontend nem de capturas aprovadas. O guia visual continua **aguardando aceite visual**.
+- O código da projeção inicial usou as migrations 0015/0016, leitura da base versionada, overrides esparsos e compatibilidade de saves antigos. O complemento desta revisão acrescenta a migration 0017 e o alinhamento de competições; o guia visual continua **aguardando aceite visual**.
 
-TASK-015 permanece aberta até que a cobertura oficial de competições permita produzir e consultar classificações e resultados anteriores corretamente. TASK-016 não foi iniciada.
+A condição registrada nesta seção foi resolvida pelo complemento de alinhamentos abaixo. TASK-016 não foi iniciada.
 
 ## Complemento — rótulos de vagas, prévias e prova de competições
 
-**Estado:** TASK-015 continua **BLOQUEADA** para aceite integral. O seletor de vagas foi corrigido e conferido no navegador real. O aceite visual continua **aguardando Lucas**. TASK-016 não foi iniciada.
+**Estado:** TASK-015 **PRONTA PARA REVISÃO**; aceite de Lucas em aberto. O seletor de vagas já havia passado na conferência do Lucas e foi preservado. O aceite visual continua **aguardando Lucas**. TASK-016 não foi iniciada.
 
 ### Seletor “Vaga do jogo”
 
@@ -227,24 +227,44 @@ A matriz das 13 prévias compactas e suas tasks responsáveis foi registrada no 
 
 O guia continua marcado **aguardando aceite visual**. As novas capturas são evidência da revisão e não foram vinculadas como exemplos aprovados.
 
-### Prova esportiva e bloqueios restantes
+### Causa do erro de criação e recuperação real
 
-O preparador já tem o caminho de leitura em `catalog_alignment_editions`: `pre-entry-alignment-store.ts` procura uma edição pela versão do catálogo, divisão e temporada ativa; `PostgresWorldBasePreparation` publica calendários e modelos preparados. Não encontrei um arquivo versionado de entrada no repositório que publique esses alinhamentos. Sem dados validados, a inicialização registra `alignment_data_missing` e não simula partidas. Não criei inserções locais nem um calendário sintético para mascarar a lacuna.
+O terceiro cenário do E2E remove o vínculo de identidade de `fixture-player-homonym-a`. A migration de invalidação marca a projeção do catálogo como não corrente. `getWorldCreationContext` detecta que a base preparada deixou de ser válida e lança `CatalogWorldBaseNotReadyError` **antes** da transação que cria o save. Portanto, naquele momento não existe save nem job para o worker recuperar, e nenhuma vaga deve ser consumida. Embora o relato inicial aparecesse como HTTP 500 genérico, a reprodução controlada confirma a exceção de domínio e o tratamento correto nesta revisão: `503 catalog_world_base_not_ready`, com explicação visível na tela. PostgreSQL confirma projeção inválida e zero saves, slots ou jobs. A captura estruturada do logger e os estados pré-criação, falha posterior e recuperação estão em [evidência backend JSON](evidencias/TASK-015-base-indisponivel-backend.json).
 
-Os materiais oficiais encontrados não bastam, junto das regras implementadas e aprovadas, para uma tabela correta nos dois cenários:
+O mesmo E2E separa a falha de inicialização: após restaurar o vínculo e criar a carreira, um gatilho de teste corrompe a projeção e faz o worker falhar na etapa `world` com `WORLD_BASE_INCOMPLETE`. A interface oferece nova tentativa. Depois do reparo, o mesmo save conclui mantendo ID e seed; a vaga 1 continua ocupada, as vagas 2–5 podem ser usadas e uma sexta criação recebe `409 save_limit_reached`. O caso ainda cobre formato incompatível e acesso de outra conta. As capturas reais são [erro da base — desktop](evidencias/TASK-015-base-indisponivel-desktop-1440x900.png), [erro da base — telefone em paisagem](evidencias/TASK-015-base-indisponivel-telefone-844x390.png) e [erro recuperável do worker — telefone em paisagem](evidencias/TASK-015-falha-worker-telefone-844x390.png).
 
-- A DFL publicou o calendário de confrontos da Bundesliga 2026/27 e informa que a lista inicial está sujeita a mudanças; as janelas de rodada não definem todas as datas individuais, que são escalonadas depois ([lista oficial DFL](https://media.dfl.de/sites/3/2026/07/EN_eFyJmg6k_Bundesliga_Fixture-List_2026_27.pdf), [nota sobre publicação e datas exatas](https://www.bundesliga.com/en/bundesliga/news/2026-27-fixture-lists-now-available-38068)). A regra oficial de desempate inclui critérios de confronto direto, gols fora de casa e decisão adicional ([tabela oficial Bundesliga](https://www.bundesliga.com/de/bundesliga/tabellenrechner)); o motor atual de classificação só implementa vitórias, saldo e gols marcados. Portanto, carregar as partidas sem ampliar e validar essa regra poderia produzir uma classificação incorreta.
-- A CBF confirmou para a Série A 2027 o início em 27 de janeiro, término em 1.º de dezembro, turnos em semestres diferentes, pausa de 41 dias e ausência de rodadas em Datas FIFA ([calendário oficial](https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027)). A lista oficial apresenta 20 clubes, mas está sujeita à assinatura de confirmação e requisitos ([documento CBF de classificados](https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Copa_do_Brasil_2027_Classificados_por_Federacao_565d6d2abc.pdf)). Até esta conferência, não há tabela detalhada de rodadas da Série A 2027 nem REC de 2027 que confirme os regulamentos e desempates necessários; as datas de início e fim não autorizam inventar os confrontos ou os dias das rodadas.
-- Para 2027/28, a DFL publicou somente as datas estruturais (estreia em 20 de agosto de 2027, retorno em 7 de janeiro de 2028 e rodada final em 13 de maio de 2028); participantes e confrontos da edição não estão publicados ([calendário estrutural 2027/28](https://www.bundesliga.com/en/bundesliga/news/calendar-schedule-2027-28-season-39776)).
+### Edições esportivas versionadas e regras
 
-Assim, **não foi possível demonstrar** partida passada, partida futura e classificação calculada para os dois cenários. As medições anteriores de abertura (pior 1.716 ms) pertencem ao caminho sem edições esportivas alinhadas e não provam desempenho com competições em andamento. Não medi agora `simulate_past`, primeira classificação com linhas reais, “Continuar jogo” dentro dessas edições ou o segundo cenário; não havia um mundo esportivo válido para consultar. A preparação única e os custos por edição também não foram medidos nesta etapa.
+O bundle [`official-2027-v1.json`](../../data/catalog/alignments/official-2027-v1.json) está vinculado ao catálogo oficial SHA-256 `d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987`, cujos elencos são de 2026. As fontes, edição de referência, critérios de desempate e a separação entre dados publicados e elementos gerados estão em [`README.md`](../../data/catalog/alignments/README.md).
+
+- **Bundesliga 2026/27:** participantes, confrontos e janelas vêm da [lista oficial DFL 2026/27](https://media.dfl.de/sites/3/2026/07/EN_eFyJmg6k_Bundesliga_Fixture-List_2026_27.pdf). O PDF fornece janelas para alguns jogos; nesses casos o primeiro dia da janela é a data-base estável usada pelo jogo. O desempate segue a [Spielordnung DFL, §2](https://media.dfl.de/sites/2/2026/03/Spielordnung-SpOL-2026-03-06-Stand.pdf): pontos, saldo, gols pró, pontos no confronto ida/volta, gols fora nesse confronto, gols fora totais e playoff neutro. Enquanto ida e volta não estão ambas concluídas, a tabela em andamento usa os critérios confirmados disponíveis e mantém posição compartilhada quando necessário.
+- **Bundesliga 2027/28:** em 11/12/2026 a [DFL havia publicado o calendário estrutural](https://www.bundesliga.com/en/bundesliga/news/calendar-schedule-2027-28-season-39776), não a lista final de clubes e confrontos. Como adaptação gerada para a carreira, o jogo usa os 18 participantes da divisão Bundesliga no catálogo 2026/27, cria ida e volta por ID estável e encaixa as rodadas nas janelas oficiais; esse calendário não é apresentado como tabela publicada.
+- **Série A 2027:** a divisão do catálogo tem 20 clubes, com acessos confirmados de Novorizontino, Juventude, Fortaleza e Vila Nova e sem Botafogo, Internacional, Remo e Chapecoense, rebaixados da Série A 2026. Como a tabela detalhada de 2027 ainda não está publicada, os confrontos são gerados para a carreira a partir dos 20 participantes. As datas-base seguem o [calendário CBF 2027](https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027), incluindo a pausa entre 17/06 e 28/07. Como o REC 2027 ainda não estava publicado, a referência é o [REC Série A 2026, arts. 14–15](https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/REC_Brasileiro_SA_rie_A_2026_v15_12_2025_final_02692c1077.pdf): turno e returno, vitórias, saldo, gols pró, confronto direto em empate de exatamente dois clubes, menos vermelhos, menos amarelos e sorteio. O relatório de catálogo registra como o motor trata confronto direto incompleto durante a temporada.
+
+Placares e cartões das partidas anteriores à data mundial são determinados pela seed da carreira e pelo ID estável da partida. Partidas com data igual ou posterior à entrada permanecem agendadas e sem placar. A classificação é derivada dos resultados persistidos, respeitando os desempates aplicáveis; reabrir o save não volta a sortear partidas nem tabela.
+
+### Prova no Chromium e medições
+
+Medi com Chromium real no fluxo `npm run dev → login → Meus jogos → Novo jogo → Iniciar jogo → central`, usando uma conta descartável em `gestor_futebol_dev`. Esta série começou logo depois de reiniciar os serviços. A preparação oficial v2 levou **22.518 ms de parede** (**18.807 ms** medidos no banco). Repetir `world:prepare` com os mesmos dados reutilizou a versão, aplicou zero alterações e levou **1.878 ms de parede** (158 ms internos); login, `npm run dev` e clique de criação não disparam a preparação. A projeção corrente contém 78.405 ocorrências de atletas, 3.326 clubes, 2.400 âncoras de calendário, 24 edições e 8.232 partidas, totalizando 14.901.834 bytes preparados. A projeção anterior continua guardada para saves que a referenciam.
+
+| Cenário (slot e clube) | Iniciar jogo → central | Primeira consulta de elenco | Primeira classificação | Calendário na data de entrada |
+|---|---:|---:|---:|---|
+| Brasil, 01/01/2027 (slot 1, Novorizontino) — primeira carreira após reiniciar serviços | 2.810 ms | 578 ms, 22 atletas | Série A: 18 ms, 20 clubes; Bundesliga: 10 ms, 18 clubes | Bundesliga 2026/27: 126 confirmadas, 180 futuras. Série A 2027: 0 confirmadas, 380 futuras; primeira rodada em 27/01. |
+| Alemanha, 01/07/2027 (slot 2, Bayern) | 1.448 ms | 296 ms, 26 atletas | Bundesliga: 24 ms, 18 clubes; Série A: 13 ms, 20 clubes | Bundesliga 2027/28: 0 confirmadas, 306 futuras. Série A 2027: 190 confirmadas, 190 futuras. |
+| Brasil, 01/01/2027 (slot 3, segundo Novorizontino) | 2.678 ms | 301 ms, 22 atletas | Série A: 23 ms, 20 clubes; Bundesliga: 16 ms, 18 clubes | Mesma cobertura temporal do primeiro cenário; resultados são independentes por seed. |
+
+“Continuar jogo” levou **188 ms**, **296 ms** e **277 ms**, respectivamente. Na entrada de janeiro, Bayern tinha 14 jogos disputados, 5 vitórias, 3 empates, 6 derrotas, 20 gols pró, 26 contra e 18 pontos; o cálculo foi reconciliado com a soma dos resultados persistidos. Na entrada de julho, Novorizontino tinha 19 jogos, 4 vitórias, 6 empates, 9 derrotas, 19 gols pró, 25 contra e 18 pontos; a soma das partidas também coincidiu com a tabela persistida. Não houve estado inválido entre data e resultado. Os três saves novos referenciaram `worldBaseVersion=2` e `rulesVersion=2`.
+
+As duas carreiras descartáveis do Novorizontino têm seeds e históricos confirmados da Bundesliga distintos. Para cada uma das três carreiras, o snapshot de placares, cartões e classificação antes/depois de “Continuar jogo” permaneceu idêntico. A prova também capturou a tela de criação e a central de cada carreira: [início Brasil](evidencias/TASK-015-alinhamento-brasil-novo-jogo-1440x900.png), [central Brasil](evidencias/TASK-015-alinhamento-brasil-central-1440x900.png), [início Alemanha](evidencias/TASK-015-alinhamento-alemanha-novo-jogo-1440x900.png), [central Alemanha](evidencias/TASK-015-alinhamento-alemanha-central-1440x900.png) e [relatório JSON completo](evidencias/TASK-015-alinhamento-brasil-alemanha-prova.json). A conta e os três saves de prova foram removidos.
+
+Comparei a carreira pessoal antes e depois da prova: ID `2b0feaad-341d-5d87-881d-fad9ed1046ad`, vaga 1, gestor `teste`, Novorizontino, data `2027-01-01`, status `ready`, catálogo e seed inalterados, zero partidas. O save legado continua na versão de base 0, que permanece compatível; não foi reinicializado nem excluído.
 
 ### Verificações desta execução
 
-- `npm run typecheck`: passou.
-- `npm run lint`: passou.
-- `npm run test:world-initialization`: **4 arquivos e 14 testes passaram**, incluindo as integrações PostgreSQL de calendário, resultados e retomada.
-- `npm run test:e2e -- frontend/tests/e2e/saves.spec.ts`: **2 testes passaram**; o terceiro, “mostra falha recuperável...”, falhou porque o `POST /saves` recebeu HTTP 500 antes de criar a carreira esperada. Os quatro testes seguintes foram pulados pelo modo serial. O primeiro teste, que contém os asserts dos rótulos de vaga, passou.
-- Navegador Chromium real em `npm run dev`, catálogo oficial e conta descartável: seletor em desktop e em telefone em paisagem passou; sem conta descartável remanescente e com a vaga pessoal 1 preservada.
+- `npm run test:e2e -- frontend/tests/e2e/saves.spec.ts`: **7/7 passaram**, incluindo recuperação, cinco vagas, formato incompatível e outra conta; nenhum caso pulado.
+- `npm run test:e2e`: **11/11 passaram**.
+- `npm test -- --run`: **17 arquivos e 75 testes passaram** no PostgreSQL `gestor_futebol_test`.
+- `npm run lint`, `npm run typecheck` e `npm run verify:architecture`: passaram.
+- Migrations `0015`, `0016` e `0017` aplicadas em desenvolvimento e teste; catálogo validado e projeção preparada por publicação atômica.
 
-O bloqueio restante é específico: falta uma fonte versionada e validada para as edições Brasil 2027 e Alemanha 2026/27, suporte às regras de desempate alemãs no motor e participantes/calendário/regulamento confirmado para Alemanha 2027/28. TASK-015 continua aberta; não avanço a TASK-016 nem marco DAT-002/DAT-010 como concluídas.
+**Estado final:** TASK-015 pronta para revisão; aceite de Lucas em aberto. O guia visual permanece **aguardando aceite visual** e estas capturas não foram vinculadas como exemplos aprovados. TASK-016 não foi iniciada. As demais competições seguem nas DAT/CON, e as telas completas permanecem nas tasks correspondentes. A diretriz de prévias em todos os cards continua registrada para implementação conforme cada módulo for entregue.
