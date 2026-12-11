@@ -151,6 +151,8 @@ TASK-016 não foi iniciada.
 
 **Estado desta correção:** publicada na branch `homologação`; TASK-015 permanece aberta até existir cobertura oficial de edições, participantes e partidas. O aceite visual continua **aguardando Lucas**. Não houve alteração de interface nesta correção.
 
+**Commit da correção:** `09d4b33`.
+
 ### Diagnóstico da vaga 1 e do fluxo antigo
 
 Medi o caminho real no PC 2 com `npm run dev`, Chromium, PostgreSQL `gestor_futebol_dev` e o catálogo ativo `d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987`.
