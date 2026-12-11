@@ -4,6 +4,7 @@ export interface SaveView {
   id: string;
   name: string;
   club: { id: string; name: string };
+  clubCashCents: string | null;
   catalogVersion: string;
   status: "initializing" | "ready" | "failed" | "deleted";
   revision: string;

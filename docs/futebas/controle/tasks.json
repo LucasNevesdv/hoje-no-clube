@@ -366,13 +366,13 @@
       "Dados pendentes não aparecem como mundo validado"
     ],
     "excluded": "Menu inteiro, modos extras de simulação, importar base pelo navegador.",
-    "extra": "Entrega e roteiro em docs/entregas/TASK-014.md. E2E Chromium 7/7 com frontend, API, worker separado e PostgreSQL gestor_futebol_test; npm test 63/63 em 14 arquivos; lint, tipos, arquitetura e build aprovados. Catálogo oficial de desenvolvimento preservado; E2E usa catalog-small-v1 apenas em gestor_futebol_test. Aceite de Lucas em aberto; TASK-015 não iniciada.",
+    "extra": "Entrega e roteiro em docs/entregas/TASK-014.md. E2E Chromium 7/7 com frontend, API, worker separado e PostgreSQL gestor_futebol_test; npm test 63/63 em 14 arquivos; lint, tipos, arquitetura e build aprovados. Catálogo oficial de desenvolvimento preservado; E2E usa catalog-small-v1 apenas em gestor_futebol_test. Aprovada por Lucas em 11/12/2026; aceite registrado em docs/decisoes/2026-12-11-aceite-task-014.md.",
     "deps": [
       "TASK-010",
       "TASK-012",
       "TASK-013"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-014"
   },
@@ -394,11 +394,11 @@
       "Nenhum cartão promete funcionalidade implementada sem endpoint real"
     ],
     "excluded": "Recriar identidade de EA/FIFA; telas futuras; polimento escondendo falhas funcionais.",
-    "extra": "",
+    "extra": "Implementação e evidências em docs/entregas/TASK-015.md; capturas completas em docs/entregas/evidencias/TASK-015-central-390.png e docs/entregas/evidencias/TASK-015-central-1440.png. E2E real com dois saves do mesmo clube e saldos isolados; aceite de Lucas em aberto.",
     "deps": [
       "TASK-014"
     ],
-    "status": "NAO_INICIADA",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-015"
   },

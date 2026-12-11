@@ -11,6 +11,7 @@ interface SaveLifecycleRow {
   catalog_version_sha256: string;
   club_id: string;
   club_name: string;
+  club_cash_cents: string | null;
   lifecycle_state: SaveLifecycleRecord["state"];
   revision: string;
   world_date: string | null;
@@ -36,8 +37,16 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
   }
 
   async find(context: SaveContext, includeDeleted = false): Promise<SaveLifecycleRecord | null> {
+    return this.findOne(context, includeDeleted, false);
+  }
+
+  async findForCareer(context: SaveContext): Promise<SaveLifecycleRecord | null> {
+    return this.findOne(context, false, true);
+  }
+
+  private async findOne(context: SaveContext, includeDeleted: boolean, includeClubCash: boolean): Promise<SaveLifecycleRecord | null> {
     const result = await this.executor.query<SaveLifecycleRow>(
-      `${this.selectColumns()}
+      `${this.selectColumns(includeClubCash)}
        WHERE s.account_id = $1 AND s.id = $2 AND s.lifecycle_state IS NOT NULL
          AND ($3::boolean OR s.lifecycle_state <> 'deleted')`,
       [context.accountId, context.saveId, includeDeleted]
@@ -112,13 +121,15 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
     this.requireUpdated(result.rowCount);
   }
 
-  private selectColumns(): string {
+  private selectColumns(includeClubCash = false): string {
     return `SELECT s.save_schema_version, s.account_id, s.id, s.name, s.catalog_version_sha256, s.club_id,
-       c.name AS club_name, s.lifecycle_state, s.revision, s.world_date::text AS world_date,
+       c.name AS club_name, ${includeClubCash ? "world_club.balance_cents::text" : "NULL::text"} AS club_cash_cents,
+       s.lifecycle_state, s.revision, s.world_date::text AS world_date,
        s.initialization_completed_at, s.last_persisted_at, s.failure_code,
        s.deleted_at, slots.slot_number, jobs.stage AS initialization_stage, s.created_at
      FROM saves s
      JOIN catalog_clubs c ON c.source_sha256 = s.catalog_version_sha256 AND c.id = s.club_id
+     ${includeClubCash ? "LEFT JOIN save_world_clubs world_club ON world_club.account_id = s.account_id AND world_club.save_id = s.id AND world_club.club_id = s.club_id AND s.lifecycle_state = 'ready'" : ""}
      LEFT JOIN account_save_slots slots ON slots.account_id = s.account_id AND slots.save_id = s.id
      LEFT JOIN save_world_initializations jobs ON jobs.account_id = s.account_id AND jobs.save_id = s.id`;
   }
@@ -139,6 +150,7 @@ function toRecord(row: SaveLifecycleRow): SaveLifecycleRecord {
     catalogVersion: row.catalog_version_sha256,
     clubId: row.club_id,
     clubName: row.club_name,
+    clubCashCents: row.club_cash_cents,
     state: row.lifecycle_state,
     revision: BigInt(row.revision),
     worldDate: row.world_date,

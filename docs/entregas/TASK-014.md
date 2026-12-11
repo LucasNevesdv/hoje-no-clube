@@ -1,7 +1,7 @@
 # TASK-014 — Painel de saves e criação de carreira
 
-**Estado técnico:** PRONTA_PARA_REVISAO.
-**Aceite de Lucas:** em aberto.
+**Estado técnico:** APROVADA.
+**Aceite de Lucas:** aprovado em 11/12/2026; registrado em [2026-12-11-aceite-task-014.md](../decisoes/2026-12-11-aceite-task-014.md).
 **Data:** 11/12/2026.
 
 ## Resultado
@@ -81,4 +81,4 @@ Os bancos não são sincronizados entre computadores; conta e carreira permanece
 - `backend/scripts/auth-e2e-server.ts`, `backend/src/workers/main.ts`, `scripts/dev-supervisor.mjs`, `frontend/tests/e2e/saves.spec.ts` e configuração do script E2E.
 - Registros de aceite e estado em `docs/decisoes/2026-12-11-aceite-task-013.md`, `docs/futebas/controle/STATUS.md` e `docs/futebas/controle/tasks.json`.
 
-O hash do commit publicado consta no resumo de entrega. A TASK-015 não foi iniciada.
+O commit publicado foi `64e32c0aa6fcb1cda34517ad70f5bc8fda42df28`. A TASK-015 começou após o aceite explícito de Lucas.

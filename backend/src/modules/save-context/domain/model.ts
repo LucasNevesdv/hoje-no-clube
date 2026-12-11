@@ -22,6 +22,7 @@ export interface SaveLifecycleRecord {
   catalogVersion: string;
   clubId: string;
   clubName: string;
+  clubCashCents: string | null;
   state: SaveLifecycleState;
   revision: bigint;
   worldDate: string | null;

@@ -30,6 +30,7 @@ export interface SaveStore {
 export interface SaveLifecycleStore {
   insert(record: NewSaveLifecycleRecord): Promise<void>;
   find(context: SaveContext, includeDeleted?: boolean): Promise<SaveLifecycleRecord | null>;
+  findForCareer(context: SaveContext): Promise<SaveLifecycleRecord | null>;
   list(accountId: string): Promise<SaveLifecycleRecord[]>;
   rename(context: SaveContext, name: string, revision: bigint): Promise<void>;
   markReady(context: SaveContext, worldDate: string, revision: bigint): Promise<void>;

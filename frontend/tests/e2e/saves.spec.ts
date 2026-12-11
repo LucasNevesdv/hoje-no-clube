@@ -1,4 +1,6 @@
 import { randomBytes, randomUUID } from "node:crypto";
+import { mkdir } from "node:fs/promises";
+import { resolve } from "node:path";
 import type { Pool } from "pg";
 import { expect, test, type Page } from "@playwright/test";
 import { createAuthApplication } from "../../../backend/src/modules/auth/application/index.js";
@@ -170,15 +172,15 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await expect(page.locator(".status-pill-ready")).toHaveText("Pronta", { timeout: 15_000 });
     await page.getByRole("button", { name: "Carregar" }).click();
     await expect(page).toHaveURL(new RegExp(`/career/${saveId}$`));
-    await expect(page.getByRole("heading", { name: careerName })).toBeVisible();
+    await expect(page.locator(".career-save-name")).toHaveText(careerName);
     await expect(page.getByText("Northvale FC")).toBeVisible();
     await expect(page.getByText(/1 de janeiro de 2027/)).toBeVisible();
     await page.setViewportSize({ width: 1440, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
 
     await page.reload();
-    await expect(page.getByRole("heading", { name: careerName })).toBeVisible();
-    await page.getByRole("button", { name: "Voltar a Meus saves" }).click();
+    await expect(page.locator(".career-save-name")).toHaveText(careerName);
+    await page.getByRole("button", { name: "Meus saves" }).click();
     const card = page.locator(".save-card").filter({ hasText: careerName });
     await card.getByRole("button", { name: "Renomear" }).click();
     await card.getByLabel("Novo nome da carreira").fill("Northvale carreira renomeada");
@@ -339,5 +341,181 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     } finally {
       await context.close();
     }
+  });
+
+  test("abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas", async ({ page }) => {
+    test.setTimeout(150_000);
+    const account = await createAccount();
+    await signIn(page, account);
+
+    await startAnnualCareer(page, "Northvale primeira carreira");
+    const firstSaveId = page.url().match(/\/saves\/([0-9a-f-]+)\/preparing$/i)?.[1];
+    expect(firstSaveId).toBeTruthy();
+    await expect.poll(async () => {
+      const result = await migratorPool.query<{ status: string }>("SELECT lifecycle_state AS status FROM saves WHERE account_id = $1 AND id = $2", [account.accountId, firstSaveId]);
+      return result.rows[0]?.status;
+    }, { timeout: 50_000 }).toBe("ready");
+    await expect(page).toHaveURL(new RegExp(`/career/${firstSaveId}$`), { timeout: 15_000 });
+
+    const secondCreation = await page.evaluate(async () => {
+      const catalogResponse = await fetch("http://127.0.0.1:3000/catalog/selection/countries", { credentials: "include", cache: "no-store" });
+      const catalog = await catalogResponse.json() as { catalogVersion: string };
+      const response = await fetch("http://127.0.0.1:3000/saves", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json", "Idempotency-Key": `career-home-${crypto.randomUUID()}` },
+        body: JSON.stringify({ name: "Northvale segunda carreira", catalogVersion: catalog.catalogVersion, clubId: "fixture-club-northvale" })
+      });
+      return { status: response.status, body: await response.json() as { save?: { id?: string } } };
+    });
+    expect(secondCreation.status).toBe(201);
+    const secondSaveId = secondCreation.body.save?.id;
+    expect(secondSaveId).toBeTruthy();
+    await expect.poll(async () => {
+      const result = await migratorPool.query<{ status: string }>("SELECT lifecycle_state AS status FROM saves WHERE account_id = $1 AND id = $2", [account.accountId, secondSaveId]);
+      return result.rows[0]?.status;
+    }, { timeout: 70_000 }).toBe("ready");
+
+    const firstCash = "123456789012345678";
+    const secondCash = "0";
+    for (const [saveId, cents] of [[firstSaveId!, firstCash], [secondSaveId!, secondCash]] as const) {
+      const result = await migratorPool.query(
+        `UPDATE save_world_clubs SET balance_cents = $3::bigint
+         WHERE account_id = $1 AND save_id = $2 AND club_id = 'fixture-club-northvale'`,
+        [account.accountId, saveId, cents]
+      );
+      expect(result.rowCount).toBe(1);
+    }
+    const persistedSaves = await migratorPool.query<{ id: string; club_id: string; balance_cents: string }>(
+      `SELECT s.id, s.club_id, world_club.balance_cents::text
+       FROM saves s JOIN save_world_clubs world_club
+         ON world_club.account_id = s.account_id AND world_club.save_id = s.id AND world_club.club_id = s.club_id
+       WHERE s.account_id = $1 AND s.id = ANY($2::uuid[]) ORDER BY s.id`,
+      [account.accountId, [firstSaveId, secondSaveId]]
+    );
+    expect(persistedSaves.rows).toHaveLength(2);
+    expect(new Set(persistedSaves.rows.map((row) => row.club_id))).toEqual(new Set(["fixture-club-northvale"]));
+    expect(new Set(persistedSaves.rows.map((row) => row.balance_cents))).toEqual(new Set([firstCash, secondCash]));
+
+    await page.goto(`/career/${firstSaveId}`);
+    await expect(page.getByRole("heading", { name: "Northvale FC", exact: true, level: 1 })).toBeVisible();
+    await expect(page.locator(".career-essential-date dd")).toHaveText("1 de janeiro de 2027");
+    await expect(page.locator(".career-essential-cash dd")).toHaveText("R$\u00a01.234.567.890.123.456,78");
+    await expect(page.locator('[data-panel-id="finances"] .career-panel-cash strong')).toHaveText("R$\u00a01.234.567.890.123.456,78");
+    await page.reload();
+    await expect(page.locator(".career-essential-cash dd")).toHaveText("R$\u00a01.234.567.890.123.456,78");
+
+    const officialPanelTitles = [
+      "Próxima partida", "Calendário", "Elenco e táticas", "Transferências", "Funcionários",
+      "Treinamento e evolução", "Redes sociais e notícias", "Estádio", "Categorias de base",
+      "Financeiro", "Patrocínios", "Competições", "Estatísticas do clube"
+    ];
+    await expect(page.locator(".career-panel")).toHaveCount(13);
+    for (const title of officialPanelTitles) {
+      await expect(page.getByRole("heading", { name: title, exact: true })).toHaveCount(1);
+    }
+    await expect(page.locator('[data-panel-id="next-match"]')).toBeVisible();
+    await expect(page.locator('[data-panel-id="club-statistics"]')).toBeVisible();
+    await expect(page.locator(".career-panel a, .career-panel button")).toHaveCount(0);
+
+    const evidenceDirectory = resolve(process.cwd(), "docs/entregas/evidencias");
+    await mkdir(evidenceDirectory, { recursive: true });
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: width === 1440 ? 960 : 844 });
+      const overflow = await page.evaluate(() => ({
+        extra: document.documentElement.scrollWidth - window.innerWidth,
+        elements: Array.from(document.querySelectorAll<HTMLElement>("body *"))
+          .map((element) => ({
+            tag: element.tagName,
+            className: typeof element.className === "string" ? element.className : "",
+            text: element.innerText.slice(0, 64),
+            right: Math.round(element.getBoundingClientRect().right),
+            width: Math.round(element.getBoundingClientRect().width),
+            scrollWidth: element.scrollWidth,
+            clientWidth: element.clientWidth
+          }))
+          .filter((element) => element.right > window.innerWidth + 2 || element.width > element.clientWidth + 2)
+          .slice(0, 8)
+      }));
+      expect(overflow.extra, `rolagem horizontal em ${width}px: ${JSON.stringify(overflow.elements)}`).toBe(0);
+      expect(await page.locator(".career-identity h1").evaluate((element) => element.scrollWidth <= element.clientWidth), `título do clube excede em ${width}px`).toBe(true);
+    }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-central-390.png"), fullPage: true });
+    await page.setViewportSize({ width: 1440, height: 960 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-central-1440.png"), fullPage: true });
+
+    const matchBox = await page.locator('[data-panel-id="next-match"]').boundingBox();
+    const calendarBox = await page.locator('[data-panel-id="calendar"]').boundingBox();
+    expect(matchBox).not.toBeNull();
+    expect(calendarBox).not.toBeNull();
+    expect(matchBox!.y).toBe(calendarBox!.y);
+    expect(matchBox!.x).toBeLessThan(calendarBox!.x);
+
+    const lastPanel = page.locator('[data-panel-id="club-statistics"]');
+    await lastPanel.scrollIntoViewIfNeeded();
+    const lastPanelBox = await lastPanel.boundingBox();
+    expect(lastPanelBox).not.toBeNull();
+    expect(lastPanelBox!.y).toBeGreaterThanOrEqual(0);
+    expect(lastPanelBox!.y + lastPanelBox!.height).toBeLessThanOrEqual(960);
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.locator("body").press("Tab");
+    const savesButton = page.getByRole("button", { name: "Meus saves" });
+    await expect(savesButton).toBeFocused();
+    expect(await savesButton.evaluate((element) => getComputedStyle(element).outlineWidth)).toBe("3px");
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name: "Sair" })).toBeFocused();
+
+    await page.getByRole("button", { name: "Meus saves" }).click();
+    await expect(page).toHaveURL(/\/saves$/);
+    const secondCard = page.locator(".save-card").filter({ hasText: "Northvale segunda carreira" });
+    await expect(secondCard).toBeVisible();
+    const secondDetailUrl = `http://127.0.0.1:3000/saves/${secondSaveId}`;
+    await page.route(secondDetailUrl, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      const response = await route.fetch();
+      const payload = await response.json() as { save: Record<string, unknown> };
+      await route.fulfill({ response, json: { ...payload, save: { ...payload.save, clubCashCents: null } } });
+    });
+    await secondCard.getByRole("button", { name: "Carregar" }).click();
+    await expect(page.getByText("Consultando a carreira no servidor…")).toBeVisible({ timeout: 1_000 });
+    await expect(page).toHaveURL(new RegExp(`/career/${secondSaveId}$`));
+    await expect(page.getByRole("heading", { name: "Northvale FC", exact: true, level: 1 })).toBeVisible();
+    await expect(page.locator(".career-essential-cash dd")).toContainText("Saldo indisponível");
+    await expect(page.getByRole("button", { name: "Atualizar dados da carreira" })).toBeVisible();
+    await page.unroute(secondDetailUrl);
+
+    let failBalanceRetryOnce = true;
+    await page.route(secondDetailUrl, async (route) => {
+      if (failBalanceRetryOnce) {
+        failBalanceRetryOnce = false;
+        await route.fulfill({
+          status: 503,
+          contentType: "application/json",
+          body: JSON.stringify({ error: "temporarily_unavailable" })
+        });
+        return;
+      }
+      await route.continue();
+    });
+    await page.getByRole("button", { name: "Atualizar dados da carreira" }).click();
+    await expect(page.getByRole("alert")).toContainText("O serviço não conseguiu concluir esta solicitação.");
+    await page.getByRole("button", { name: "Tentar novamente" }).click();
+    await expect(page.locator(".career-essential-cash dd")).toHaveText("R$\u00a00,00");
+    await page.unroute(secondDetailUrl);
+    await expect(page.locator(".career-essential-date dd")).toHaveText("1 de janeiro de 2027");
+
+    await page.reload();
+    await expect(page.locator(".career-essential-cash dd")).toHaveText("R$\u00a00,00");
+    await page.goBack();
+    await expect(page).toHaveURL(/\/saves$/);
+    await expect(page.getByRole("heading", { name: "Meus saves" })).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`/career/${firstSaveId}$`));
+    await expect(page.locator(".career-essential-cash dd")).toHaveText("R$\u00a01.234.567.890.123.456,78");
   });
 });

@@ -16,6 +16,7 @@ import {
 } from "../../api/saves-api.js";
 import type { AuthSession } from "../../api/auth-api.js";
 import { Brand } from "../auth/login-screen.js";
+import { CareerHome } from "../home/career-home.js";
 
 interface SavesScreenProps {
   session: AuthSession;
@@ -105,8 +106,12 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
   const [detail, setDetail] = useState<SaveView | null>(null);
   const [detailState, setDetailState] = useState<"loading" | "loaded" | "error">("loading");
   const [detailError, setDetailError] = useState<string | null>(null);
+  const [detailAttempt, setDetailAttempt] = useState(0);
   const refreshSequence = useRef(0);
   const route = parseRoute(pathname);
+  const routeDetail = detail?.id === (route.kind === "preparing" || route.kind === "career" ? route.saveId : null)
+    ? detail
+    : null;
 
   useEffect(() => {
     const onPopState = () => setPathname(window.location.pathname);
@@ -155,6 +160,7 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
     }
     const controller = new AbortController();
     let current = true;
+    setDetail(null);
     setDetailState("loading");
     setDetailError(null);
 
@@ -186,7 +192,7 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
       current = false;
       controller.abort();
     };
-  }, [route.kind === "preparing" || route.kind === "career" ? route.saveId : null, route.kind]);
+  }, [route.kind === "preparing" || route.kind === "career" ? route.saveId : null, route.kind, detailAttempt]);
 
   const occupiedSlots = new Set(saves.flatMap((save) => save.slotNumber === null ? [] : [save.slotNumber]));
   const freeSlots = 5 - occupiedSlots.size;
@@ -211,18 +217,25 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
 
   return (
     <main className="game-shell">
-      <section className="game-panel" aria-labelledby="saves-heading">
-        <div className="game-topline">
-          <Brand />
-          <div className="account-actions">
-            <span className="account-login">{session.login}</span>
-            <button className="secondary-button" type="button" onClick={onLogout} disabled={logoutPending}>
-              {logoutPending ? "Saindo…" : "Sair"}
-            </button>
-          </div>
-        </div>
-
-        {notice && <p className="form-message" role="alert">{notice}</p>}
+      <section
+        className={route.kind === "career" ? "career-route" : "game-panel"}
+        aria-labelledby={route.kind === "career" ? undefined : "saves-heading"}
+        aria-label={route.kind === "career" ? "Carreira" : undefined}
+      >
+        {route.kind !== "career" && (
+          <>
+            <div className="game-topline">
+              <Brand />
+              <div className="account-actions">
+                <span className="account-login">{session.login}</span>
+                <button className="secondary-button" type="button" onClick={onLogout} disabled={logoutPending}>
+                  {logoutPending ? "Saindo…" : "Sair"}
+                </button>
+              </div>
+            </div>
+            {notice && <p className="form-message" role="alert">{notice}</p>}
+          </>
+        )}
 
         {route.kind === "list" && (
           <>
@@ -298,55 +311,70 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
           />
         )}
 
-        {(route.kind === "preparing" || route.kind === "career") && (
+        {route.kind === "career" && routeDetail && detailState === "loaded" && routeDetail.canLoadAsReady && (
+          <CareerHome
+            save={routeDetail}
+            login={session.login}
+            notice={notice}
+            logoutPending={logoutPending}
+            onLogout={onLogout}
+            onMySaves={() => goTo("/saves")}
+            onRetry={() => setDetailAttempt((attempt) => attempt + 1)}
+          />
+        )}
+
+        {(route.kind === "preparing" || (route.kind === "career" && !(routeDetail && detailState === "loaded" && routeDetail.canLoadAsReady))) && (
           <section className="detail-view" aria-labelledby="detail-heading">
             <button className="text-button back-link" type="button" onClick={() => goTo("/saves")}>← Meus saves</button>
             {detailState === "loading" && <p className="panel-state" role="status">Consultando a carreira no servidor…</p>}
             {detailState === "error" && (
               <div className="panel-state state-error" role="alert">
                 <p>{detailError}</p>
-                <button className="secondary-button" type="button" onClick={() => setPathname(window.location.pathname)}>Tentar novamente</button>
+                <button className="secondary-button" type="button" onClick={() => setDetailAttempt((attempt) => attempt + 1)}>Tentar novamente</button>
               </div>
             )}
-            {detail && detailState === "loaded" && route.kind === "preparing" && detail.status === "initializing" && (
+            {routeDetail && detailState === "loaded" && route.kind === "preparing" && routeDetail.status === "initializing" && (
               <div className="preparing-card" aria-live="polite">
-                <p className="auth-eyebrow">Vaga {detail.slotNumber ?? "—"} · preparação em andamento</p>
-                <h1 id="detail-heading">{detail.name}</h1>
-                <p className="detail-club">{detail.club.name}</p>
-                <p className="stage-confirmation" role="status">{stageLabel(detail.initializationStage)}</p>
+                <p className="auth-eyebrow">Vaga {routeDetail.slotNumber ?? "—"} · preparação em andamento</p>
+                <h1 id="detail-heading">{routeDetail.name}</h1>
+                <p className="detail-club">{routeDetail.club.name}</p>
+                <p className="stage-confirmation" role="status">{stageLabel(routeDetail.initializationStage)}</p>
                 <p className="muted-copy">A etapa é atualizada pelo worker e recuperada do servidor. Você pode voltar ao painel; a preparação continua.</p>
                 <button className="secondary-button" type="button" onClick={() => goTo("/saves")}>Voltar ao painel</button>
               </div>
             )}
-            {detail && detailState === "loaded" && route.kind === "preparing" && detail.status === "failed" && (
+            {routeDetail && detailState === "loaded" && route.kind === "preparing" && routeDetail.status === "failed" && (
               <div className="preparing-card state-error">
                 <p className="auth-eyebrow">Preparação interrompida</p>
-                <h1 id="detail-heading">{detail.name}</h1>
-                <p>{failureMessage(detail.failureCode)}</p>
+                <h1 id="detail-heading">{routeDetail.name}</h1>
+                <p>{failureMessage(routeDetail.failureCode)}</p>
                 <button className="secondary-button" type="button" onClick={() => goTo("/saves")}>Ver opções no painel</button>
               </div>
             )}
-            {detail && detailState === "loaded" && route.kind === "career" && (
-              detail.canLoadAsReady ? (
-                <div className="career-card">
-                  <p className="auth-eyebrow">Carreira carregada · vaga {detail.slotNumber ?? "—"}</p>
-                  <h1 id="detail-heading">{detail.name}</h1>
-                  <p className="detail-club">{detail.club.name}</p>
-                  <dl className="career-facts">
-                    <div><dt>Data mundial</dt><dd>{formatDate(detail.worldDate)}</dd></div>
-                    <div><dt>Última gravação</dt><dd>{formatDate(detail.lastPersistedAt.slice(0, 10))}</dd></div>
-                  </dl>
-                  <p className="muted-copy">Esta página inicial lê o estado persistido da carreira. Os painéis de gestão serão apresentados em uma etapa posterior.</p>
-                  <button className="primary-button" type="button" onClick={() => goTo("/saves")}>Voltar a Meus saves</button>
-                </div>
-              ) : (
-                <div className="preparing-card state-error" role="alert">
-                  <p className="auth-eyebrow">Carreira preservada</p>
-                  <h1 id="detail-heading">Formato incompatível</h1>
-                  <p>{compatibilityMessage(detail)}</p>
-                  <button className="secondary-button" type="button" onClick={() => goTo("/saves")}>Voltar a Meus saves</button>
-                </div>
-              )
+            {routeDetail && detailState === "loaded" && route.kind === "career" && !routeDetail.canLoadAsReady && routeDetail.status === "initializing" && (
+              <div className="preparing-card" aria-live="polite">
+                <p className="auth-eyebrow">Vaga {routeDetail.slotNumber ?? "—"} · preparação em andamento</p>
+                <h1 id="detail-heading">Carreira em preparação</h1>
+                <p className="detail-club">{routeDetail.club.name}</p>
+                <p className="stage-confirmation" role="status">{stageLabel(routeDetail.initializationStage)}</p>
+                <button className="secondary-button" type="button" onClick={() => goTo("/saves")}>Meus saves</button>
+              </div>
+            )}
+            {routeDetail && detailState === "loaded" && route.kind === "career" && !routeDetail.canLoadAsReady && routeDetail.status === "failed" && (
+              <div className="preparing-card state-error" role="alert">
+                <p className="auth-eyebrow">Carreira preservada</p>
+                <h1 id="detail-heading">Preparação interrompida</h1>
+                <p>{failureMessage(routeDetail.failureCode)}</p>
+                <button className="secondary-button" type="button" onClick={() => goTo("/saves")}>Ver opções em Meus saves</button>
+              </div>
+            )}
+            {routeDetail && detailState === "loaded" && route.kind === "career" && !routeDetail.canLoadAsReady && routeDetail.status === "ready" && (
+              <div className="preparing-card state-error" role="alert">
+                <p className="auth-eyebrow">Carreira preservada</p>
+                <h1 id="detail-heading">Formato incompatível</h1>
+                <p>{compatibilityMessage(routeDetail)}</p>
+                <button className="secondary-button" type="button" onClick={() => goTo("/saves")}>Voltar a Meus saves</button>
+              </div>
             )}
           </section>
         )}

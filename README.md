@@ -4,7 +4,7 @@ Projeto de um jogo de gestão de clubes de futebol para navegador. **Gestor de F
 
 ## Estado atual
 
-TASK-001 a TASK-013 foram aprovadas por Lucas, incluindo a correção de calendário no complemento da TASK-012. A TASK-014 está PRONTA_PARA_REVISAO, com aceite em aberto; veja [a entrega](docs/entregas/TASK-014.md). Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
+TASK-001 a TASK-014 foram aprovadas por Lucas, incluindo a correção de calendário no complemento da TASK-012. A TASK-015 está PRONTA_PARA_REVISAO, com aceite em aberto; veja [a entrega](docs/entregas/TASK-015.md). Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
 
 O frontend oferece login conectado à API, sessão do servidor e o painel protegido “Meus saves”, com cinco vagas, criação a partir do catálogo, preparação, carregamento, renomeação e exclusão confirmados. O backend oferece healthcheck, autorização por sessão e proprietário, limite transacional de cinco vagas e inicialização retomável com estado próprio por save. Gestão esportiva e progressão de competições pertencem a tarefas futuras.
 
@@ -90,7 +90,7 @@ npm run build
 
 A criação segura da conta, a verificação local de login, sessão e logout e o uso da tela do navegador estão em [docs/autenticacao-local.md](docs/autenticacao-local.md).
 
-A tela de login e a sessão foram entregues na TASK-010; o registro e o ciclo de vida dos saves estão documentados em [docs/entregas/TASK-011.md](docs/entregas/TASK-011.md). A inicialização está descrita em [docs/entregas/TASK-012.md](docs/entregas/TASK-012.md), e o roteiro do painel em [docs/entregas/TASK-014.md](docs/entregas/TASK-014.md).
+A tela de login e a sessão foram entregues na TASK-010; o registro e o ciclo de vida dos saves estão documentados em [docs/entregas/TASK-011.md](docs/entregas/TASK-011.md). A inicialização está descrita em [docs/entregas/TASK-012.md](docs/entregas/TASK-012.md), o painel de saves em [docs/entregas/TASK-014.md](docs/entregas/TASK-014.md) e a central da carreira em [docs/entregas/TASK-015.md](docs/entregas/TASK-015.md).
 
 ## Histórico do projeto
 

@@ -32,6 +32,7 @@ export interface SaveView extends Record<string, JsonValue> {
   id: string;
   name: string;
   club: Record<string, JsonValue> & { id: string; name: string };
+  clubCashCents: string | null;
   catalogVersion: string;
   status: SaveLifecycleRecord["state"];
   revision: string;
@@ -196,7 +197,7 @@ export function createSaveLifecycleApplication(
     async get(context) {
       assertSaveContext(context);
       return unitOfWork.execute(async (transaction) => {
-        const record = await transaction.lifecycle.find(context);
+        const record = await transaction.lifecycle.findForCareer(context);
         return record ? toSaveView(record) : null;
       });
     },
@@ -410,6 +411,7 @@ function toSaveView(record: SaveLifecycleRecord): SaveView {
     id: record.saveId,
     name: record.name,
     club: { id: record.clubId, name: record.clubName },
+    clubCashCents: record.clubCashCents,
     catalogVersion: record.catalogVersion,
     status: record.state,
     revision: record.revision.toString(),
