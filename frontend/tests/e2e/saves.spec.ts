@@ -54,17 +54,37 @@ async function signIn(page: Page, account: TestAccount): Promise<void> {
   await page.getByLabel("Login").fill(account.login);
   await page.getByLabel("Senha").fill(account.password);
   await page.getByRole("button", { name: "Entrar" }).click();
-  await expect(page.getByRole("heading", { name: "Meus saves" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Meus jogos" })).toBeVisible();
 }
 
-async function startAnnualCareer(page: Page, name: string): Promise<void> {
-  await page.getByRole("button", { name: "Novo jogo", exact: true }).first().click();
-  await page.getByLabel("Nome da carreira").fill(name);
-  await page.getByLabel("Nome da carreira").focus();
+async function chooseCatalogOption(page: Page, label: string, value: string): Promise<void> {
+  await catalogPickerInput(page, label).fill(value);
+  await page.getByRole("option", { name: value, exact: true }).click();
+}
+
+function catalogPickerInput(page: Page, label: string) {
+  return page.getByRole("combobox", { name: label, exact: true });
+}
+
+async function chooseCatalogOptionByKeyboard(page: Page, label: string, value: string): Promise<void> {
+  const input = catalogPickerInput(page, label);
+  await input.fill(value);
+  await input.press("Enter");
+  await expect(input).toHaveValue(value);
+}
+
+async function openNewGame(page: Page, slotNumber = 1): Promise<void> {
+  await page.locator(".slot-empty").filter({ hasText: `Vaga ${slotNumber}` }).getByRole("button", { name: "Novo jogo" }).click();
+}
+
+async function startAnnualCareer(page: Page, managerName: string, slotNumber = 1): Promise<void> {
+  await openNewGame(page, slotNumber);
+  await page.getByLabel("Nome do gestor").fill(managerName);
+  await page.getByLabel("Nome do gestor").focus();
   await page.keyboard.press("Tab");
-  await expect(page.getByLabel("País")).toBeFocused();
-  await page.getByLabel("País").selectOption({ label: "Testland" });
-  await page.getByLabel("Divisão").selectOption({ label: "Annual Test League" });
+  await expect(catalogPickerInput(page, "País")).toBeFocused();
+  await chooseCatalogOption(page, "País", "Testland");
+  await chooseCatalogOption(page, "Divisão", "Annual Test League");
   await page.getByLabel("Buscar clube").fill("Northvale");
   await expect(page.getByRole("button", { name: /Eastfield/ })).toHaveCount(0);
   const secondPage = await page.evaluate(async () => {
@@ -75,7 +95,7 @@ async function startAnnualCareer(page: Page, name: string): Promise<void> {
   expect(secondPage).toMatchObject({ page: 2, total: 2, items: [] });
   await page.getByRole("button", { name: /Northvale FC/ }).click();
   await expect(page.getByText(/janeiro de 2027/)).toBeVisible();
-  await page.getByRole("button", { name: "Confirmar e criar carreira" }).click();
+  await page.getByRole("button", { name: "Iniciar jogo" }).click();
   await expect(page).toHaveURL(/\/saves\/[0-9a-f-]+\/preparing$/i);
 }
 
@@ -120,7 +140,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await migratorPool.end();
   });
 
-  test("cria pela interface, volta e atualiza sem duplicar, carrega a data persistida e permite renomear/excluir", async ({ page }) => {
+  test("cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir", async ({ page }) => {
     const account = await createAccount();
     await page.setViewportSize({ width: 320, height: 780 });
     await signIn(page, account);
@@ -131,32 +151,32 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await mkdir(evidenceDirectory, { recursive: true });
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-saves-vazios-1440x900.png") });
-    await page.getByRole("button", { name: "Novo jogo", exact: true }).first().click();
+    await openNewGame(page, 1);
     await expect(page.getByRole("heading", { name: "Novo jogo" })).toBeVisible();
-    await expect(page.getByLabel("Nome da carreira")).toBeVisible();
+    await expect(page.getByLabel("Nome do gestor")).toBeVisible();
     await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-nova-carreira-1440x900.png") });
     await page.goto("/saves");
-    await expect(page.getByRole("heading", { name: "Meus saves" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Meus jogos" })).toBeVisible();
 
-    const careerName = "Northvale primeira carreira";
-    await startAnnualCareer(page, careerName);
-    await expect(page.getByRole("heading", { name: careerName })).toBeVisible();
-    await expect(page.getByText(/A etapa é atualizada pelo worker/)).toBeVisible();
+    const managerName = "Lucas";
+    await startAnnualCareer(page, managerName, 4);
+    await expect(page.getByText(`Gestor: ${managerName}`, { exact: true })).toBeVisible({ timeout: 30_000 });
 
     await page.goBack();
-    await expect(page).toHaveURL(/\/saves\/new$/);
+    await expect(page).toHaveURL(/\/saves\/new\?slot=4$/);
     await expect(page.getByRole("heading", { name: "Novo jogo" })).toBeVisible();
     await page.reload();
     await expect(page.getByRole("heading", { name: "Novo jogo" })).toBeVisible();
-    await page.getByRole("button", { name: "Meus saves" }).click();
+    await page.getByRole("button", { name: "Meus jogos" }).click();
     await expect(page).toHaveURL(/\/saves$/);
 
     const saves = await migratorPool.query<{ id: string; count: string }>(
-      `SELECT s.id, (SELECT count(*)::text FROM save_world_initializations j WHERE j.account_id = s.account_id AND j.save_id = s.id) AS count
+      `SELECT s.id, s.manager_name, s.name, (SELECT count(*)::text FROM save_world_initializations j WHERE j.account_id = s.account_id AND j.save_id = s.id) AS count
        FROM saves s WHERE s.account_id = $1 AND s.lifecycle_state <> 'deleted'`,
       [account.accountId]
     );
     expect(saves.rows).toHaveLength(1);
+    expect(saves.rows[0]).toMatchObject({ manager_name: managerName, name: managerName });
     const saveId = saves.rows[0]!.id;
     await expect.poll(async () => {
       const result = await migratorPool.query<{ count: string }>(
@@ -180,26 +200,29 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       [saveId, account.accountId]
     );
     expect(persisted.rows[0]).toEqual({ world_date: "2027-01-01", club_id: "fixture-club-northvale", status: "ready" });
-    await expect(page.locator(".status-pill-ready")).toHaveText("Pronta", { timeout: 15_000 });
-    await page.getByRole("button", { name: "Carregar" }).click();
+    await expect(page.locator(".status-pill-ready")).toHaveText("Pronto", { timeout: 15_000 });
+    await expect(page.locator(".save-card").filter({ hasText: "Northvale FC" }).getByRole("heading", { name: "Northvale FC · 2027" })).toBeVisible();
+    await expect(page.locator(".save-card").filter({ hasText: "Northvale FC" }).getByRole("button", { name: "Continuar jogo" })).toBeVisible();
+    await expect(page.locator(".slot-empty").filter({ hasText: "Vaga 1" }).getByRole("button", { name: "Novo jogo" })).toBeVisible();
+    await page.getByRole("button", { name: "Continuar jogo" }).click();
     await expect(page).toHaveURL(new RegExp(`/career/${saveId}$`));
-    await expect(page.locator(".career-save-name")).toHaveText(careerName);
+    await expect(page.locator(".career-save-name")).toHaveText(`Gestor: ${managerName}`);
     await expect(page.getByText("Northvale FC")).toBeVisible();
     await expect(page.getByText(/1 de janeiro de 2027/)).toBeVisible();
     await page.setViewportSize({ width: 1440, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
 
     await page.reload();
-    await expect(page.locator(".career-save-name")).toHaveText(careerName);
-    await page.getByRole("button", { name: "Meus saves" }).click();
-    const card = page.locator(".save-card").filter({ hasText: careerName });
-    await card.getByRole("button", { name: "Renomear" }).click();
-    await card.getByLabel("Novo nome da carreira").fill("Northvale carreira renomeada");
+    await expect(page.locator(".career-save-name")).toHaveText(`Gestor: ${managerName}`);
+    await page.getByRole("button", { name: "Meus jogos" }).click();
+    const card = page.locator(".save-card").filter({ hasText: managerName });
+    await card.getByRole("button", { name: "Editar gestor" }).click();
+    await card.getByLabel("Nome do gestor").fill("Lucas atualizado");
     await card.getByRole("button", { name: "Salvar nome" }).click();
-    const renamedCard = page.locator(".save-card").filter({ hasText: "Northvale carreira renomeada" });
-    await expect(renamedCard.getByRole("heading", { name: "Northvale carreira renomeada" })).toBeVisible();
+    const renamedCard = page.locator(".save-card").filter({ hasText: "Lucas atualizado" });
+    await expect(renamedCard.getByText("Gestor: Lucas atualizado")).toBeVisible();
     await page.reload();
-    await expect(page.getByRole("heading", { name: "Northvale carreira renomeada" })).toBeVisible();
+    await expect(page.getByText("Gestor: Lucas atualizado")).toBeVisible();
 
     let deleteRequests = 0;
     page.on("request", (request) => {
@@ -207,7 +230,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     });
     await renamedCard.getByRole("button", { name: "Excluir" }).click();
     const confirmation = page.getByRole("alertdialog");
-    await expect(confirmation).toContainText("Northvale carreira renomeada");
+    await expect(confirmation).toContainText("Northvale FC");
     await confirmation.getByRole("button", { name: "Cancelar" }).click();
     expect(deleteRequests).toBe(0);
     await expect(renamedCard).toBeVisible();
@@ -215,7 +238,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     const deletion = page.waitForResponse((response) => response.request().method() === "DELETE" && response.url().endsWith(`/saves/${saveId}`));
     await page.getByRole("alertdialog").getByRole("button", { name: "Confirmar exclusão" }).click();
     expect((await deletion).status()).toBe(200);
-    await expect(page.locator(".slot-empty").filter({ hasText: "Vaga 1" })).toBeVisible();
+    await expect(page.locator(".slot-empty").filter({ hasText: "Vaga 4" })).toBeVisible();
     const deleted = await migratorPool.query<{ status: string; slots: string }>(
       `SELECT lifecycle_state AS status,
          (SELECT count(*)::text FROM account_save_slots WHERE account_id = s.account_id AND save_id = s.id) AS slots
@@ -253,7 +276,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await expect(page.locator(".save-card")).toHaveCount(5);
     expect(await page.locator(".save-card .slot-number").allTextContents()).toEqual(["Vaga 1", "Vaga 2", "Vaga 3", "Vaga 4", "Vaga 5"]);
     await expect(page.getByText(/Você já está usando as cinco vagas/)).toBeVisible();
-    await expect(page.getByRole("button", { name: "Novo jogo", exact: true }).first()).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Novo jogo", exact: true })).toHaveCount(0);
 
     const slotRows = await migratorPool.query<{ slot_number: number }>(
       "SELECT slot_number FROM account_save_slots WHERE account_id = $1 ORDER BY slot_number",
@@ -289,13 +312,13 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       [catalogVersion]
     );
     identityRemovedForHash = catalogVersion;
-    await page.getByRole("button", { name: "Novo jogo", exact: true }).first().click();
-    await page.getByLabel("Nome da carreira").fill("Carreira que pode ser retomada");
-    await page.getByLabel("País").selectOption({ label: "Testland" });
-    await page.getByLabel("Divisão").selectOption({ label: "Crossed Test League" });
+    await openNewGame(page, 1);
+    await page.getByLabel("Nome do gestor").fill("Lucas");
+    await chooseCatalogOptionByKeyboard(page, "País", "Testland");
+    await chooseCatalogOption(page, "Divisão", "Crossed Test League");
     await page.getByRole("button", { name: /Lakeside Rovers/ }).click();
     await expect(page.getByText(/julho de 2027/)).toBeVisible();
-    await page.getByRole("button", { name: "Confirmar e criar carreira" }).click();
+    await page.getByRole("button", { name: "Iniciar jogo" }).click();
     await expect(page.getByText("Preparação interrompida")).toBeVisible({ timeout: 30_000 });
     const saveId = page.url().match(/\/saves\/([0-9a-f-]+)\/preparing$/i)?.[1];
     expect(saveId).toBeTruthy();
@@ -315,9 +338,9 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     identityRemovedForHash = null;
     await page.getByRole("button", { name: "Ver opções no painel" }).click();
     const attention = page.getByRole("region", { name: "Carreiras que precisam de atenção" });
-    const failedCard = attention.locator(".save-card").filter({ hasText: "Carreira que pode ser retomada" });
+    const failedCard = attention.locator(".save-card").filter({ hasText: "Gestor: Lucas" });
     await expect(failedCard).toBeVisible();
-    await expect(failedCard.getByText(/A vaga foi liberada/)).toBeVisible();
+    await expect(failedCard.getByText(/Uma vaga está livre no painel/)).toBeVisible();
     await failedCard.getByRole("button", { name: "Tentar novamente" }).click();
     await expect(page).toHaveURL(new RegExp(`/career/${saveId}$`), { timeout: 40_000 });
     await expect(page.getByText(/1 de julho de 2027/)).toBeVisible();
@@ -335,10 +358,10 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await migratorPool.query("UPDATE saves SET save_schema_version = 999 WHERE account_id = $1 AND id = $2", [account.accountId, saveId]);
     await page.reload();
     await expect(page.getByRole("heading", { name: "Formato incompatível" })).toBeVisible();
-    await page.getByRole("button", { name: "Voltar a Meus saves" }).click();
-    const incompatibleCard = page.locator(".save-card").filter({ hasText: "Carreira que pode ser retomada" });
+    await page.getByRole("button", { name: "Voltar a Meus jogos" }).click();
+    const incompatibleCard = page.locator(".save-card").filter({ hasText: "Lakeside Rovers" });
     await expect(incompatibleCard.getByText("Formato incompatível")).toBeVisible();
-    await expect(incompatibleCard.getByRole("button", { name: "Carregar" })).toHaveCount(0);
+    await expect(incompatibleCard.getByRole("button", { name: "Continuar jogo" })).toHaveCount(0);
 
     const otherAccount = await createAccount();
     const context = await browser.newContext({ viewport: { width: 320, height: 780 } });
@@ -347,7 +370,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       await signIn(otherPage, otherAccount);
       await otherPage.goto(`/career/${saveId}`);
       await expect(otherPage.getByRole("alert")).toContainText("Esta carreira não existe ou não pertence à sua conta.");
-      await expect(otherPage.getByRole("heading", { name: "Carreira que pode ser retomada" })).toHaveCount(0);
+      await expect(otherPage.getByRole("heading", { name: "Lakeside Rovers" })).toHaveCount(0);
       expect(await otherPage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
     } finally {
       await context.close();
@@ -505,13 +528,13 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
 
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.locator("body").press("Tab");
-    const savesButton = page.getByRole("button", { name: "Meus saves" });
+    const savesButton = page.getByRole("button", { name: "Meus jogos" });
     await expect(savesButton).toBeFocused();
     expect(await savesButton.evaluate((element) => getComputedStyle(element).outlineWidth)).toBe("3px");
     await page.keyboard.press("Tab");
     await expect(page.getByRole("button", { name: "Sair" })).toBeFocused();
 
-    await page.getByRole("button", { name: "Meus saves" }).click();
+    await page.getByRole("button", { name: "Meus jogos" }).click();
     await expect(page).toHaveURL(/\/saves$/);
     const secondCard = page.locator(".save-card").filter({ hasText: "Northvale segunda carreira" });
     await expect(secondCard).toBeVisible();
@@ -522,8 +545,8 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       const payload = await response.json() as { save: Record<string, unknown> };
       await route.fulfill({ response, json: { ...payload, save: { ...payload.save, clubCashCents: null } } });
     });
-    await secondCard.getByRole("button", { name: "Carregar" }).click();
-    await expect(page.getByText("Consultando a carreira no servidor…")).toBeVisible({ timeout: 1_000 });
+    await secondCard.getByRole("button", { name: "Continuar jogo" }).click();
+    await expect(page.getByText("Carregando o jogo…")).toBeVisible({ timeout: 1_000 });
     await expect(page).toHaveURL(new RegExp(`/career/${secondSaveId}$`));
     await expect(page.getByRole("heading", { name: "Northvale FC", exact: true, level: 1 })).toBeVisible();
     await expect(page.locator(".career-essential-cash dd")).toContainText("Saldo indisponível");
@@ -554,7 +577,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await expect(page.locator(".career-essential-cash dd")).toHaveText("R$\u00a00,00");
     await page.goBack();
     await expect(page).toHaveURL(/\/saves$/);
-    await expect(page.getByRole("heading", { name: "Meus saves" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Meus jogos" })).toBeVisible();
     await page.goBack();
     await expect(page).toHaveURL(new RegExp(`/career/${firstSaveId}$`));
     await expect(page.locator(".career-essential-cash dd")).toHaveText("R$\u00a01.234.567.890.123.456,78");
@@ -569,6 +592,115 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await expect(page.locator(".career-essential-cash")).toHaveClass(/career-essential-cash--negative/);
     await expect(page.locator(".career-essential-cash dd")).toHaveText("−R$\u00a09.999.999.999.999.999,99");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+  });
+
+  test("preserva o rascunho entre abas e só envia uma criação ao confirmar", async ({ page }) => {
+    const account = await createAccount();
+    await signIn(page, account);
+    await openNewGame(page, 4);
+    await page.getByLabel("Nome do gestor").fill("Lucas");
+    await chooseCatalogOptionByKeyboard(page, "País", "Testland");
+    await expect(catalogPickerInput(page, "País")).toHaveValue("Testland");
+
+    let sessionChecks = 0;
+    let createRequests = 0;
+    page.on("request", (request) => {
+      const path = new URL(request.url()).pathname;
+      if (request.method() === "GET" && path === "/auth/session") sessionChecks += 1;
+      if (request.method() === "POST" && path === "/saves") createRequests += 1;
+    });
+    const switchTabsAndRevalidate = async () => {
+      const priorChecks = sessionChecks;
+      const otherTab = await page.context().newPage();
+      await otherTab.goto("about:blank");
+      await otherTab.bringToFront();
+      await page.bringToFront();
+      await expect.poll(() => page.evaluate(() => document.hasFocus())).toBe(true);
+      // Headless Chromium activates the real second page but does not synthesize an OS focus event.
+      await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+      await expect.poll(() => sessionChecks).toBe(priorChecks + 1);
+      await otherTab.close();
+    };
+
+    await switchTabsAndRevalidate();
+    await expect(page.getByLabel("Nome do gestor")).toHaveValue("Lucas");
+    await expect(catalogPickerInput(page, "País")).toHaveValue("Testland");
+    await chooseCatalogOptionByKeyboard(page, "Divisão", "Annual Test League");
+    await expect(catalogPickerInput(page, "Divisão")).toHaveValue("Annual Test League");
+
+    await switchTabsAndRevalidate();
+    await expect(page.getByLabel("Nome do gestor")).toHaveValue("Lucas");
+    await expect(catalogPickerInput(page, "País")).toHaveValue("Testland");
+    await expect(catalogPickerInput(page, "Divisão")).toHaveValue("Annual Test League");
+    expect(createRequests).toBe(0);
+
+    await page.getByLabel("Buscar clube").fill("Northvale");
+    await page.getByRole("button", { name: /Northvale FC/ }).click();
+    await expect(page.getByText(/janeiro de 2027/)).toBeVisible();
+    expect(createRequests).toBe(0);
+    await page.getByRole("button", { name: "Iniciar jogo" }).click();
+    await expect(page).toHaveURL(/\/saves\/[0-9a-f-]+\/preparing$/i);
+    expect(createRequests).toBe(1);
+    const saveId = page.url().match(/\/saves\/([0-9a-f-]+)\/preparing$/i)?.[1];
+    expect(saveId).toBeTruthy();
+    await expect.poll(async () => {
+      const result = await migratorPool.query<{ slot_number: number }>(
+        "SELECT slot_number FROM account_save_slots WHERE account_id = $1 AND save_id = $2",
+        [account.accountId, saveId]
+      );
+      return result.rows[0]?.slot_number;
+    }).toBe(4);
+  });
+
+  test("atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo", async ({ page }) => {
+    const account = await createAccount();
+    await signIn(page, account);
+    await openNewGame(page, 4);
+    await page.getByLabel("Nome do gestor").fill("Lucas");
+    await chooseCatalogOption(page, "País", "Testland");
+    await chooseCatalogOption(page, "Divisão", "Annual Test League");
+    await page.getByLabel("Buscar clube").fill("Northvale");
+    await page.getByRole("button", { name: /Northvale FC/ }).click();
+    await expect(page.getByText(/janeiro de 2027/)).toBeVisible();
+
+    const secondTab = await page.context().newPage();
+    await secondTab.goto("/");
+    const occupiedSlot = await secondTab.evaluate(async () => {
+      const catalogResponse = await fetch("http://127.0.0.1:3000/catalog/selection/countries", { credentials: "include", cache: "no-store" });
+      const catalog = await catalogResponse.json() as { catalogVersion: string };
+      const response = await fetch("http://127.0.0.1:3000/saves", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json", "Idempotency-Key": `tab-b-${crypto.randomUUID()}` },
+        body: JSON.stringify({ managerName: "Outra aba", catalogVersion: catalog.catalogVersion, clubId: "fixture-club-northvale", slotNumber: 4 })
+      });
+      return { status: response.status, body: await response.json() as { save?: { slotNumber?: number } } };
+    });
+    expect(occupiedSlot.status).toBe(201);
+    expect(occupiedSlot.body.save?.slotNumber).toBe(4);
+    await secondTab.close();
+
+    const collisionResponse = page.waitForResponse(response => response.request().method() === "POST" && new URL(response.url()).pathname === "/saves");
+    await page.getByRole("button", { name: "Iniciar jogo" }).click();
+    expect((await collisionResponse).status()).toBe(409);
+    await expect(page.getByText(/Essa vaga foi ocupada em outra aba/)).toBeVisible();
+    await expect(page.locator("#slot-choice")).toHaveValue("4");
+    await expect(page.locator("#slot-choice option[value='4']")).toBeDisabled();
+    await page.locator("#slot-choice").selectOption("3");
+    await expect(page.locator("#slot-choice")).toHaveValue("3");
+
+    const alternativeResponse = page.waitForResponse(response => response.request().method() === "POST" && new URL(response.url()).pathname === "/saves");
+    await page.getByRole("button", { name: "Iniciar jogo" }).click();
+    const created = await alternativeResponse;
+    expect(created.status()).toBe(201);
+    const body = await created.json() as { save: { slotNumber: number } };
+    expect(body.save.slotNumber).toBe(3);
+    await expect(page).toHaveURL(/\/saves\/[0-9a-f-]+\/preparing$/i);
+    const slots = await migratorPool.query<{ slot_number: number }>(
+      "SELECT slot_number FROM account_save_slots WHERE account_id = $1 ORDER BY slot_number",
+      [account.accountId]
+    );
+    expect(slots.rows.map(row => row.slot_number)).toEqual([3, 4]);
   });
 
   test("orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem", async ({ browser }) => {
@@ -609,18 +741,18 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       await signIn(page, account);
       await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-saves-telefone-844x390.png"), scale: "css" });
 
-      await page.getByRole("button", { name: "Novo jogo", exact: true }).first().tap();
-      await expect(page.getByLabel("Nome da carreira")).toBeVisible();
+      await openNewGame(page, 1);
+      await expect(page.getByLabel("Nome do gestor")).toBeVisible();
       await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-nova-carreira-telefone-844x390.png"), scale: "css" });
       const careerName = "Northvale — revisão de rotação no celular com nome extenso";
-      await page.getByLabel("Nome da carreira").fill(careerName);
-      await page.getByLabel("Nome da carreira").focus();
-      await page.getByLabel("País").selectOption({ label: "Testland" });
-      await expect(page.getByLabel("País")).toHaveValue("fixture-country-testland");
-      await expect(page.getByLabel("Divisão")).toBeEnabled();
-      await page.getByLabel("Divisão").selectOption({ label: "Annual Test League" });
-      await expect(page.getByLabel("Divisão")).toHaveValue("fixture-division-annual");
-      await page.getByLabel("Nome da carreira").focus();
+      await page.getByLabel("Nome do gestor").fill(careerName);
+      await page.getByLabel("Nome do gestor").focus();
+      await chooseCatalogOption(page, "País", "Testland");
+      await expect(catalogPickerInput(page, "País")).toHaveValue("Testland");
+      await expect(catalogPickerInput(page, "Divisão")).toBeEnabled();
+      await chooseCatalogOption(page, "Divisão", "Annual Test League");
+      await expect(catalogPickerInput(page, "Divisão")).toHaveValue("Annual Test League");
+      await page.getByLabel("Nome do gestor").focus();
       await page.setViewportSize({ width: 390, height: 844 });
       await expect(page.getByRole("dialog")).toBeVisible();
       await expect(page.getByRole("dialog")).toBeFocused();
@@ -629,11 +761,11 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       await page.setViewportSize({ width: 844, height: 390 });
       await expect(page.getByRole("dialog")).toHaveCount(0);
       await expect(page.locator(".orientation-content")).not.toHaveAttribute("inert", "");
-      await expect(page.getByLabel("Nome da carreira")).toBeVisible();
-      await expect(page.getByLabel("Nome da carreira")).toHaveValue(careerName);
-      await expect(page.getByLabel("Nome da carreira")).toBeFocused();
-      await expect(page.getByLabel("País")).toHaveValue("fixture-country-testland");
-      await expect(page.getByLabel("Divisão")).toHaveValue("fixture-division-annual");
+      await expect(page.getByLabel("Nome do gestor")).toBeVisible();
+      await expect(page.getByLabel("Nome do gestor")).toHaveValue(careerName);
+      await expect(page.getByLabel("Nome do gestor")).toBeFocused();
+      await expect(catalogPickerInput(page, "País")).toHaveValue("Testland");
+      await expect(catalogPickerInput(page, "Divisão")).toHaveValue("Annual Test League");
       expect(createRequests).toBe(0);
 
       await page.getByLabel("Buscar clube").fill("Northvale");
@@ -641,7 +773,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       await expect(northvale).toBeVisible();
       await northvale.tap();
       await expect(page.getByText(/janeiro de 2027/)).toBeVisible();
-      await page.getByRole("button", { name: "Confirmar e criar carreira" }).tap();
+      await page.getByRole("button", { name: "Iniciar jogo" }).tap();
       await expect(page).toHaveURL(/\/saves\/[0-9a-f-]+\/preparing$/i);
       expect(createRequests).toBe(1);
       const saveId = page.url().match(/\/saves\/([0-9a-f-]+)\/preparing$/i)?.[1];
@@ -651,7 +783,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
         return result.rows[0]?.status;
       }, { timeout: 70_000 }).toBe("ready");
       await expect(page).toHaveURL(new RegExp(`/career/${saveId}$`), { timeout: 20_000 });
-      await expect(page.locator(".career-save-name")).toHaveText(careerName);
+      await expect(page.locator(".career-save-name")).toHaveText(`Gestor: ${careerName}`);
       await expect(page.locator('[data-panel-id="next-match"]')).toBeVisible();
       const firstPanel = await page.locator('[data-panel-id="next-match"]').boundingBox();
       expect(firstPanel).not.toBeNull();
@@ -683,7 +815,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       await expect(page.locator(".career-essential-cash dd")).toHaveText("−R$\u00a09.999.999.999.999.999,99");
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
       await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-telefone-667x375-saldo-negativo.png"), scale: "css" });
-      await page.getByRole("button", { name: "Meus saves" }).tap();
+      await page.getByRole("button", { name: "Meus jogos" }).tap();
       await expect(page).toHaveURL(/\/saves$/);
     } finally {
       await context.close();

@@ -1,4 +1,5 @@
 import type { Pool, PoolClient } from "pg";
+import { normalizeCompetitionSeason } from "../../domain/calendar-season.js";
 import type {
   CatalogCounts,
   CatalogDocument,
@@ -537,8 +538,11 @@ export class PostgresCatalogStore implements CatalogImportStore, CatalogQuerySto
        WHERE c.source_sha256 = $1 AND c.id = $2`,
       [active, clubId]
     );
-    const row = result.rows[0] as Awaited<ReturnType<CatalogQueryStore["getClubCalendarReference"]>> | undefined;
-    return row ?? null;
+    const row = result.rows[0] as (Omit<NonNullable<Awaited<ReturnType<CatalogQueryStore["getClubCalendarReference"]>>>, "competitionSeason"> & {
+      competitionSeason: unknown;
+    }) | undefined;
+    if (!row) return null;
+    return { ...row, competitionSeason: normalizeCompetitionSeason(row.competitionSeason) };
   }
 
   async getClubProfile(clubId: string): Promise<Record<string, unknown> | null> {

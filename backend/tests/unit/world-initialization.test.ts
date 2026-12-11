@@ -12,12 +12,28 @@ describe("calendário inicial do mundo", () => {
     expect(divisionTemporalState(annual, "2027-01-01").temporalState).toBe("in_progress");
   });
 
+  it("normaliza ano numérico e textual sem alterar a data anual de 2027", () => {
+    const numeric = { competitionSeason: 2027, extraFields: {} };
+    const textual = { competitionSeason: "2027", extraFields: {} };
+    expect(describeDivisionCalendar(numeric).type).toBe("annual");
+    expect(resolveSelectedWorldDate(numeric)).toBe("2027-01-01");
+    expect(resolveSelectedWorldDate(textual)).toBe("2027-01-01");
+  });
+
   it("usa o mês cruzado fornecido e preserva estados temporais da mesma data", () => {
     const crossed = { competitionSeason: "2026/2027", extraFields: { tipo_calendario_teste: "crossed", mes_inicio_temporada: 7 } };
     expect(resolveSelectedWorldDate(crossed)).toBe("2027-07-01");
     expect(divisionTemporalState(crossed, "2026-07-01").temporalState).toBe("in_progress");
     expect(describeDivisionCalendar({ competitionSeason: "2026/2027", extraFields: {} }).monthOrigin).toBe("game_convention");
     expect(resolveSelectedWorldDate({ competitionSeason: "2026/2027", extraFields: {} })).toBe("2027-07-01");
+    expect(resolveSelectedWorldDate({ competitionSeason: 2026, extraFields: { calendar_type: "crossed" } })).toBe("2027-07-01");
+  });
+
+  it("rejeita temporada, mês e metadados de calendário malformados", () => {
+    expect(() => resolveSelectedWorldDate({ competitionSeason: null, extraFields: {} })).toThrow("CALENDAR_SEASON_INVALID");
+    expect(() => resolveSelectedWorldDate({ competitionSeason: "2026/2027", extraFields: { calendar_type: "crossed", calendar_start_month: 13 } })).toThrow("CALENDAR_START_MONTH_INVALID");
+    expect(() => resolveSelectedWorldDate({ competitionSeason: 2027, extraFields: { calendar_start_month: 13 } })).toThrow("CALENDAR_START_MONTH_INVALID");
+    expect(() => resolveSelectedWorldDate({ competitionSeason: 2027, extraFields: [] })).toThrow("CALENDAR_METADATA_INVALID");
   });
 });
 

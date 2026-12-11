@@ -8,7 +8,8 @@ import {
   SaveLifecycleConflictError,
   SaveLimitReachedError,
   SaveNotFoundError,
-  SaveRevisionConflictError
+  SaveRevisionConflictError,
+  SaveSlotAlreadyTakenError
 } from "../../modules/save-context/application/errors.js";
 import type { SaveLifecycleApplication } from "../../modules/save-context/application/use-cases/manage-saves.js";
 import {
@@ -20,9 +21,12 @@ import {
 import type { ApiConfig } from "./api-config.js";
 
 interface CreateSaveBody {
-  name: string;
+  managerName?: string;
+  /** Legacy API input, interpreted as managerName. */
+  name?: string;
   catalogVersion: string;
   clubId: string;
+  slotNumber?: number;
 }
 
 interface RevisionBody {
@@ -30,7 +34,9 @@ interface RevisionBody {
 }
 
 interface RenameBody extends RevisionBody {
-  name: string;
+  managerName?: string;
+  /** Legacy API input, interpreted as managerName. */
+  name?: string;
 }
 
 interface DeleteBody extends RevisionBody {
@@ -80,11 +86,14 @@ export function registerSaveRoutes(
         body: {
           type: "object",
           additionalProperties: false,
-          required: ["name", "catalogVersion", "clubId"],
+          required: ["catalogVersion", "clubId"],
+          anyOf: [{ required: ["managerName"] }, { required: ["name"] }],
           properties: {
+            managerName: { type: "string", minLength: 1, maxLength: 80 },
             name: { type: "string", minLength: 1, maxLength: 80 },
             catalogVersion: { type: "string", pattern: "^[0-9a-f]{64}$" },
-            clubId: { type: "string", minLength: 1, maxLength: 200 }
+            clubId: { type: "string", minLength: 1, maxLength: 200 },
+            slotNumber: { type: "integer", minimum: 1, maximum: 5 }
           }
         }
       }
@@ -137,8 +146,13 @@ export function registerSaveRoutes(
         headers: idempotencyHeaderSchema,
         params: { type: "object", required: ["saveId"], properties: { saveId: { type: "string", format: "uuid" } } },
         body: {
-          type: "object", additionalProperties: false, required: ["name", "expectedRevision"],
-          properties: { name: { type: "string", minLength: 1, maxLength: 80 }, expectedRevision: revisionSchema }
+          type: "object", additionalProperties: false, required: ["expectedRevision"],
+          anyOf: [{ required: ["managerName"] }, { required: ["name"] }],
+          properties: {
+            managerName: { type: "string", minLength: 1, maxLength: 80 },
+            name: { type: "string", minLength: 1, maxLength: 80 },
+            expectedRevision: revisionSchema
+          }
         }
       }
     },
@@ -150,7 +164,7 @@ export function registerSaveRoutes(
           context,
           requiredIdempotencyKey(request),
           parseExpectedRevision(request.body.expectedRevision),
-          request.body.name
+          request.body.managerName ?? request.body.name ?? ""
         );
         reply.header("cache-control", "no-store");
         reply.header("idempotency-replayed", String(result.replayed));
@@ -242,6 +256,10 @@ function parseExpectedRevision(value: string): bigint {
 function sendSaveError(error: unknown, reply: FastifyReply) {
   if (error instanceof SaveNotFoundError) return reply.code(404).send({ error: "save_not_found" });
   if (error instanceof SaveLimitReachedError) return reply.code(409).send({ error: "save_limit_reached" });
+  if (error instanceof SaveSlotAlreadyTakenError) return reply.code(409).send({
+    error: "save_slot_taken",
+    slotNumber: error.slotNumber
+  });
   if (error instanceof IdempotencyConflictError) return reply.code(409).send({ error: "idempotency_conflict" });
   if (error instanceof SaveRevisionConflictError) return reply.code(409).send({ error: "revision_conflict" });
   if (error instanceof SaveLifecycleConflictError) return reply.code(409).send({ error: "save_state_conflict", message: error.message });

@@ -37,6 +37,15 @@ export class SaveLimitReachedError extends Error {
   }
 }
 
+export class SaveSlotAlreadyTakenError extends Error {
+  readonly code = "SAVE_SLOT_ALREADY_TAKEN";
+
+  constructor(public readonly slotNumber: number) {
+    super(`A vaga ${slotNumber} acabou de ser ocupada. Escolha outra vaga.`);
+    this.name = new.target.name;
+  }
+}
+
 export class CatalogReferenceNotFoundError extends Error {
   readonly code = "CATALOG_REFERENCE_NOT_FOUND";
 

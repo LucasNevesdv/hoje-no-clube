@@ -1,7 +1,10 @@
 import type { FastifyInstance } from "fastify";
 import type { AuthApplication } from "../../modules/auth/application/index.js";
 import type { QueryCatalog } from "../../modules/catalog/application/use-cases/query-catalog.js";
-import { resolveSelectedWorldDate } from "../../modules/world-initialization/domain/world-calendar.js";
+import {
+  describeDivisionCalendar,
+  resolveSelectedWorldDate
+} from "../../modules/world-initialization/domain/world-calendar.js";
 import { requireAuthenticatedPrincipal } from "./auth-routes.js";
 
 export function registerCatalogSelectionRoutes(
@@ -74,10 +77,16 @@ export function registerCatalogSelectionRoutes(
     },
     async (request, reply) => {
       reply.header("cache-control", "no-store");
-      const reference = await catalog.getClubCalendarReference(request.params.clubId);
-      const catalogVersion = await catalog.getActiveCatalogVersion();
-      if (!reference || !catalogVersion) return reply.code(404).send({ error: "catalog_club_not_found" });
       try {
+        const reference = await catalog.getClubCalendarReference(request.params.clubId);
+        const catalogVersion = await catalog.getActiveCatalogVersion();
+        if (!reference || !catalogVersion) return reply.code(404).send({ error: "catalog_club_not_found" });
+        const calendarReference = {
+          competitionSeason: reference.competitionSeason,
+          extraFields: reference.extraFields
+        };
+        const calendar = describeDivisionCalendar(calendarReference);
+        if (calendar.type === "unknown") return reply.code(422).send({ error: "calendar_type_unavailable" });
         return reply.send({
           catalogVersion,
           club: {
@@ -88,16 +97,16 @@ export function registerCatalogSelectionRoutes(
             divisionId: reference.divisionId,
             divisionName: reference.divisionName
           },
-          calendarType: /^\d{4}$/.test(reference.competitionSeason.trim()) ? "annual" : "crossed",
-          worldDate: resolveSelectedWorldDate({
-            competitionSeason: reference.competitionSeason,
-            extraFields: reference.extraFields
-          }),
+          calendarType: calendar.type,
+          worldDate: resolveSelectedWorldDate(calendarReference),
           availability: "calendar_available_sports_coverage_may_be_incomplete"
         });
       } catch (error) {
         if (error instanceof Error && error.message === "CALENDAR_TYPE_UNSUPPORTED") {
           return reply.code(422).send({ error: "calendar_type_unavailable" });
+        }
+        if (error instanceof Error && ["CALENDAR_START_MONTH_INVALID", "CALENDAR_SEASON_INVALID", "CALENDAR_METADATA_INVALID"].includes(error.message)) {
+          return reply.code(422).send({ error: "calendar_data_invalid" });
         }
         throw error;
       }

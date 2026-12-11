@@ -31,6 +31,7 @@ interface TestUser {
 interface SaveResponse {
   save: {
     id: string;
+    managerName: string;
     name: string;
     status: "initializing" | "ready" | "failed" | "deleted";
     revision: string;
@@ -305,6 +306,46 @@ describe("API de ciclo de vida de saves no PostgreSQL", () => {
     );
     expect(occupied.rows[0]?.count).toBe("5");
   }, 30_000);
+
+  it("reserva a vaga solicitada e inclui o slot e o nome do gestor na intenção idempotente", async () => {
+    const user = await createUser();
+    const body = {
+      managerName: "Lucas",
+      catalogVersion: fixtureCatalogVersion,
+      clubId: "fixture-club-northvale",
+      slotNumber: 4
+    };
+    const first = await callApi(user, "/saves", { method: "POST", idempotencyKey: "chosen-slot-4", body });
+    expect(first.response.status).toBe(201);
+    expect(first.body.save).toMatchObject({ managerName: "Lucas", name: "Lucas", slotNumber: 4 });
+    const saveId = (first.body.save as SaveResponse["save"]).id;
+
+    const replay = await callApi(user, "/saves", { method: "POST", idempotencyKey: "chosen-slot-4", body });
+    expect(replay.response.status).toBe(201);
+    expect(replay.response.headers.get("idempotency-replayed")).toBe("true");
+    expect(replay.body.save).toMatchObject({ id: saveId, slotNumber: 4, managerName: "Lucas" });
+
+    const changedSlot = await callApi(user, "/saves", {
+      method: "POST", idempotencyKey: "chosen-slot-4",
+      body: { ...body, slotNumber: 3 }
+    });
+    expect(changedSlot.response.status).toBe(409);
+    expect(changedSlot.body).toMatchObject({ error: "idempotency_conflict" });
+
+    const collision = await callApi(user, "/saves", {
+      method: "POST", idempotencyKey: "chosen-slot-4-again",
+      body: { ...body, managerName: "Outra tentativa" }
+    });
+    expect(collision.response.status).toBe(409);
+    expect(collision.body).toMatchObject({ error: "save_slot_taken", slotNumber: 4 });
+    const persisted = await runtimePool.query<{ manager_name: string; name: string; slot_number: number }>(
+      `SELECT s.manager_name, s.name, slot.slot_number
+       FROM saves s JOIN account_save_slots slot ON slot.account_id = s.account_id AND slot.save_id = s.id
+       WHERE s.account_id = $1 AND s.id = $2`,
+      [user.accountId, saveId]
+    );
+    expect(persisted.rows).toEqual([{ manager_name: "Lucas", name: "Lucas", slot_number: 4 }]);
+  });
 
   it("isola os limites por conta e recusa listar, carregar ou alterar saves alheios", async () => {
     const owner = await createUser();

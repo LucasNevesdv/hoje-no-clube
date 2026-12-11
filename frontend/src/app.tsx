@@ -44,6 +44,7 @@ function AppContent() {
   if (auth.view.kind === "authenticated") {
     return (
       <SavesScreen
+        key={auth.view.session.accountId}
         session={auth.view.session}
         notice={auth.view.message}
         logoutPending={auth.logoutPending}

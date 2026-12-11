@@ -2,6 +2,8 @@ export interface SaveView {
   saveSchemaVersion: number;
   compatibilityDiagnostic: string | null;
   id: string;
+  managerName: string;
+  /** Legacy read alias preserved for older clients. */
   name: string;
   club: { id: string; name: string };
   clubCashCents: string | null;
@@ -110,7 +112,7 @@ export async function previewClubCalendar(clubId: string, signal?: AbortSignal):
 }
 
 export async function createSave(
-  body: { name: string; catalogVersion: string; clubId: string },
+  body: { managerName: string; catalogVersion: string; clubId: string; slotNumber: number },
   idempotencyKey: string
 ): Promise<SaveView> {
   const value = await request<{ save: SaveView }>("/saves", {
@@ -123,7 +125,7 @@ export async function createSave(
 
 export async function renameSave(
   saveId: string,
-  body: { name: string; expectedRevision: string },
+  body: { managerName: string; expectedRevision: string },
   idempotencyKey: string
 ): Promise<SaveView> {
   const value = await request<{ save: SaveView }>(`/saves/${encodeURIComponent(saveId)}`, {

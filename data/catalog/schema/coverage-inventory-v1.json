@@ -2,7 +2,7 @@
   "schemaVersion": "futebas-catalog-coverage-v1",
   "databaseName": "gestor_futebol_dev",
   "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
-  "sourceFile": "data/source/futebas_base_completa.json",
+  "sourceFile": "data/source/futebas_base_completa.json.gz",
   "format": "futebas-paises-enriquecidos-v2",
   "counts": {
     "countries": 96,

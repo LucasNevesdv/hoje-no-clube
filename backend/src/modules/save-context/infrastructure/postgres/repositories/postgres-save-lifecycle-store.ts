@@ -7,7 +7,7 @@ interface SaveLifecycleRow {
   save_schema_version: number;
   account_id: string;
   id: string;
-  name: string;
+  manager_name: string;
   catalog_version_sha256: string;
   club_id: string;
   club_name: string;
@@ -30,9 +30,9 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
   async insert(record: NewSaveLifecycleRecord): Promise<void> {
     await this.executor.query(
       `INSERT INTO saves
-        (id, account_id, revision, name, catalog_version_sha256, club_id, lifecycle_state, last_persisted_at)
-       VALUES ($1, $2, 1, $3, $4, $5, 'initializing', clock_timestamp())`,
-      [record.saveId, record.accountId, record.name, record.catalogVersion, record.clubId]
+        (id, account_id, revision, name, manager_name, catalog_version_sha256, club_id, lifecycle_state, last_persisted_at)
+       VALUES ($1, $2, 1, $3, $3, $4, $5, 'initializing', clock_timestamp())`,
+      [record.saveId, record.accountId, record.managerName, record.catalogVersion, record.clubId]
     );
   }
 
@@ -64,12 +64,12 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
     return result.rows.map(toRecord);
   }
 
-  async rename(context: SaveContext, name: string, revision: bigint): Promise<void> {
+  async rename(context: SaveContext, managerName: string, revision: bigint): Promise<void> {
     const result = await this.executor.query(
-      `UPDATE saves SET name = $3, last_persisted_at = clock_timestamp(), updated_at = clock_timestamp()
+      `UPDATE saves SET name = $3, manager_name = $3, last_persisted_at = clock_timestamp(), updated_at = clock_timestamp()
        WHERE account_id = $1 AND id = $2 AND revision = $4
          AND lifecycle_state IS NOT NULL AND lifecycle_state <> 'deleted'`,
-      [context.accountId, context.saveId, name, revision.toString()]
+      [context.accountId, context.saveId, managerName, revision.toString()]
     );
     this.requireUpdated(result.rowCount);
   }
@@ -122,7 +122,7 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
   }
 
   private selectColumns(includeClubCash = false): string {
-    return `SELECT s.save_schema_version, s.account_id, s.id, s.name, s.catalog_version_sha256, s.club_id,
+    return `SELECT s.save_schema_version, s.account_id, s.id, COALESCE(s.manager_name, s.name) AS manager_name, s.catalog_version_sha256, s.club_id,
        c.name AS club_name, ${includeClubCash ? "world_club.balance_cents::text" : "NULL::text"} AS club_cash_cents,
        s.lifecycle_state, s.revision, s.world_date::text AS world_date,
        s.initialization_completed_at, s.last_persisted_at, s.failure_code,
@@ -146,7 +146,7 @@ function toRecord(row: SaveLifecycleRow): SaveLifecycleRecord {
     saveSchemaVersion: row.save_schema_version,
     accountId: row.account_id,
     saveId: row.id,
-    name: row.name,
+    managerName: row.manager_name,
     catalogVersion: row.catalog_version_sha256,
     clubId: row.club_id,
     clubName: row.club_name,

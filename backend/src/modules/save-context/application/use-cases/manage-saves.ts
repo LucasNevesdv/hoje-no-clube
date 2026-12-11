@@ -5,7 +5,8 @@ import {
   SaveInputValidationError,
   SaveLifecycleConflictError,
   SaveLimitReachedError,
-  SaveNotFoundError
+  SaveNotFoundError,
+  SaveSlotAlreadyTakenError
 } from "../errors.js";
 import { executeIdempotentCommand, type CommandExecution } from "./execute-idempotent-command.js";
 import { assertSaveContext, type JsonValue, type SaveContext, type SaveLifecycleRecord } from "../../domain/model.js";
@@ -21,15 +22,20 @@ const catalogHashPattern = /^[0-9a-f]{64}$/;
 const failureCodePattern = /^[A-Za-z0-9_-]{1,100}$/;
 
 export interface CreateSaveInput {
-  name: string;
+  managerName?: string;
+  /** Legacy API field, interpreted as the manager's name. */
+  name?: string;
   catalogVersion: string;
   clubId: string;
+  slotNumber?: number;
 }
 
 export interface SaveView extends Record<string, JsonValue> {
   saveSchemaVersion: number;
   compatibilityDiagnostic: string | null;
   id: string;
+  managerName: string;
+  /** Legacy response alias; it contains managerName, not a career title. */
   name: string;
   club: Record<string, JsonValue> & { id: string; name: string };
   clubCashCents: string | null;
@@ -114,7 +120,12 @@ export function createSaveLifecycleApplication(
       const commandType = "save.create";
       const schemaVersion = 1;
       const expectedRevision = 0n;
-      const payload = asJson(normalized);
+      const payload = asJson({
+        name: normalized.managerName,
+        catalogVersion: normalized.catalogVersion,
+        clubId: normalized.clubId,
+        ...(normalized.slotNumber === undefined ? {} : { slotNumber: normalized.slotNumber })
+      });
       const payloadHash = services.payloadHasher.hash({
         commandType,
         schemaVersion,
@@ -147,9 +158,11 @@ export function createSaveLifecycleApplication(
         await transaction.lifecycle.insert({
           accountId,
           saveId: context.saveId,
-          ...normalized
+          managerName: normalized.managerName,
+          catalogVersion: normalized.catalogVersion,
+          clubId: normalized.clubId
         });
-        const slotNumber = await reserveSlot(transaction, context);
+        const slotNumber = await reserveSlot(transaction, context, normalized.slotNumber);
         if (slotNumber === null) {
           throw new SaveLimitReachedError();
         }
@@ -172,7 +185,8 @@ export function createSaveLifecycleApplication(
           eventIndex: 0,
           effectiveGameDate: null,
           payload: {
-            name: normalized.name,
+            name: normalized.managerName,
+            managerName: normalized.managerName,
             catalogVersion: normalized.catalogVersion,
             clubId: normalized.clubId,
             slotNumber,
@@ -204,12 +218,16 @@ export function createSaveLifecycleApplication(
 
     rename(context, idempotencyKey, expectedRevision, name) {
       const normalizedName = validateName(name);
+      // Keep the original receipt payload stable for clients that still send `name`.
       return executeCommand(unitOfWork, services, context, idempotencyKey, "save.rename", expectedRevision,
         { name: normalizedName }, async ({ transaction, commandId }) => {
           await requireActiveSave(transaction, context);
           const revision = await transaction.saves.advanceRevision(context, expectedRevision);
           await transaction.lifecycle.rename(context, normalizedName, revision);
-          await appendSaveEvent(transaction, context, commandId, revision, "save.renamed", { name: normalizedName });
+          await appendSaveEvent(transaction, context, commandId, revision, "save.renamed", {
+            name: normalizedName,
+            managerName: normalizedName
+          });
           const updated = await transaction.lifecycle.find(context);
           if (!updated) throw new SaveNotFoundError();
           return toSaveView(updated);
@@ -331,8 +349,15 @@ function executeCommand<Result extends JsonValue>(
 
 async function reserveSlot(
   transaction: SaveTransaction,
-  context: SaveContext
+  context: SaveContext,
+  requestedSlot?: number
 ): Promise<number | null> {
+  if (requestedSlot !== undefined) {
+    if (!(await transaction.slots.tryReserve(context, requestedSlot))) {
+      throw new SaveSlotAlreadyTakenError(requestedSlot);
+    }
+    return requestedSlot;
+  }
   for (let slot = 1; slot <= 5; slot += 1) {
     if (await transaction.slots.tryReserve(context, slot)) return slot;
   }
@@ -369,8 +394,12 @@ async function appendSaveEvent(
   });
 }
 
-function validateCreateInput(input: CreateSaveInput): CreateSaveInput {
-  const name = validateName(input.name);
+function validateCreateInput(input: CreateSaveInput): Required<Pick<CreateSaveInput, "managerName" | "catalogVersion" | "clubId">> & Pick<CreateSaveInput, "slotNumber"> {
+  if (input.managerName !== undefined && input.name !== undefined &&
+    input.managerName.normalize("NFC").trim() !== input.name.normalize("NFC").trim()) {
+    throw new SaveInputValidationError("managerName e o campo legado name precisam conter o mesmo texto.");
+  }
+  const managerName = validateName(input.managerName ?? input.name ?? "");
   const catalogVersion = typeof input.catalogVersion === "string" ? input.catalogVersion.trim() : "";
   const clubId = typeof input.clubId === "string" ? input.clubId.trim() : "";
   if (!catalogHashPattern.test(catalogVersion)) {
@@ -379,14 +408,22 @@ function validateCreateInput(input: CreateSaveInput): CreateSaveInput {
   if (clubId.length < 1 || clubId.length > 200) {
     throw new SaveInputValidationError("O identificador do clube deve ter de 1 a 200 caracteres.");
   }
-  return { name, catalogVersion, clubId };
+  if (input.slotNumber !== undefined && (!Number.isInteger(input.slotNumber) || input.slotNumber < 1 || input.slotNumber > 5)) {
+    throw new SaveInputValidationError("O número da vaga deve ser um inteiro entre 1 e 5.");
+  }
+  return {
+    managerName,
+    catalogVersion,
+    clubId,
+    ...(input.slotNumber === undefined ? {} : { slotNumber: input.slotNumber })
+  };
 }
 
 function validateName(value: string): string {
-  if (typeof value !== "string") throw new SaveInputValidationError("O nome do save é obrigatório.");
+  if (typeof value !== "string") throw new SaveInputValidationError("O nome do gestor é obrigatório.");
   const name = value.normalize("NFC").trim();
   if (name.length < 1 || name.length > 80) {
-    throw new SaveInputValidationError("O nome do save deve ter de 1 a 80 caracteres.");
+    throw new SaveInputValidationError("O nome do gestor deve ter de 1 a 80 caracteres.");
   }
   return name;
 }
@@ -409,7 +446,8 @@ function toSaveView(record: SaveLifecycleRecord): SaveView {
     saveSchemaVersion: record.saveSchemaVersion,
     compatibilityDiagnostic: [1,2].includes(record.saveSchemaVersion) ? null : `Formato ${record.saveSchemaVersion} incompatível; preserve o original e execute save:recover diagnose.`,
     id: record.saveId,
-    name: record.name,
+    managerName: record.managerName,
+    name: record.managerName,
     club: { id: record.clubId, name: record.clubName },
     clubCashCents: record.clubCashCents,
     catalogVersion: record.catalogVersion,
@@ -434,5 +472,10 @@ function asSaveView(value: JsonValue): SaveView {
   if (typeof value !== "object" || value === null || Array.isArray(value) || !("id" in value)) {
     throw new SaveLifecycleConflictError("O recibo idempotente não contém o resultado original do save.");
   }
-  return value as unknown as SaveView;
+  const stored = value as Record<string, JsonValue>;
+  const managerName = typeof stored.managerName === "string"
+    ? stored.managerName
+    : typeof stored.name === "string" ? stored.name : null;
+  if (!managerName) throw new SaveLifecycleConflictError("O recibo idempotente não contém o nome do gestor.");
+  return { ...stored, managerName, name: managerName } as unknown as SaveView;
 }

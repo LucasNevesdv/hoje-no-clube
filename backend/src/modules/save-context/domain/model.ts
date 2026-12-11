@@ -18,7 +18,7 @@ export interface SaveLifecycleRecord {
   saveSchemaVersion: number;
   accountId: string;
   saveId: string;
-  name: string;
+  managerName: string;
   catalogVersion: string;
   clubId: string;
   clubName: string;
@@ -38,7 +38,7 @@ export interface SaveLifecycleRecord {
 export interface NewSaveLifecycleRecord {
   accountId: string;
   saveId: string;
-  name: string;
+  managerName: string;
   catalogVersion: string;
   clubId: string;
 }

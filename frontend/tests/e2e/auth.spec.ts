@@ -76,7 +76,7 @@ test("protege a rota direta, entra pelo teclado, mantém sessão ao atualizar, s
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto("/saves");
   await expect(page.getByRole("heading", { name: "Entrar no Gestor de Futebol" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Meus saves" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Meus jogos" })).toHaveCount(0);
   await expect(page).toHaveURL(/\/login$/);
 
   const loginField = page.getByRole("textbox", { name: "Login" });
@@ -96,7 +96,7 @@ test("protege a rota direta, entra pelo teclado, mantém sessão ao atualizar, s
   const submit = page.getByRole("button", { name: "Entrando…" });
   await expect(submit).toBeDisabled();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { name: "Meus saves" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Meus jogos" })).toBeVisible();
   await page.unroute("**/auth/login");
 
   const sessions = await migratorPool.query<{ count: string }>(
@@ -113,7 +113,7 @@ test("protege a rota direta, entra pelo teclado, mantém sessão ao atualizar, s
   await page.setViewportSize({ width: 1440, height: 900 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
   await page.reload();
-  await expect(page.getByRole("heading", { name: "Meus saves" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Meus jogos" })).toBeVisible();
 
   await page.getByRole("button", { name: "Sair" }).click();
   await expect(page.getByRole("heading", { name: "Entrar no Gestor de Futebol" })).toBeVisible();
@@ -134,7 +134,7 @@ test("protege a rota direta, entra pelo teclado, mantém sessão ao atualizar, s
   expect(replayStatus).toBe(401);
   await page.goBack();
   await expect(page).toHaveURL(/\/login$/);
-  await expect(page.getByRole("heading", { name: "Meus saves" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Meus jogos" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Entrar no Gestor de Futebol" })).toBeVisible();
 });
 
@@ -178,7 +178,7 @@ test("remove a área protegida quando a sessão expira no PostgreSQL", async ({ 
   await page.getByLabel("Login").fill(account.login);
   await page.getByLabel("Senha").fill(account.password);
   await page.getByRole("button", { name: "Entrar" }).click();
-  await expect(page.getByRole("heading", { name: "Meus saves" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Meus jogos" })).toBeVisible();
 
   await migratorPool.query(
     "UPDATE auth_sessions SET created_at = clock_timestamp() - interval '2 minutes', expires_at = clock_timestamp() - interval '1 second' WHERE account_id = $1 AND revoked_at IS NULL",
@@ -187,5 +187,5 @@ test("remove a área protegida quando a sessão expira no PostgreSQL", async ({ 
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
   await expect(page.getByRole("heading", { name: "Entrar no Gestor de Futebol" })).toBeVisible();
   await expect(page.getByRole("alert")).toHaveText("Sua sessão expirou. Entre novamente.");
-  await expect(page.getByRole("heading", { name: "Meus saves" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Meus jogos" })).toHaveCount(0);
 });

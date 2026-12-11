@@ -7,6 +7,7 @@ import type {
   ClubListFilters,
   CatalogClubSummary
 } from "../ports.js";
+import { formatDivisionDisplayName } from "../../domain/display-names.js";
 import type { Page, PlayerSearchFilters, SourceObject } from "../../domain/model.js";
 
 function pageValue(value: number | undefined, fallback: number, label: string): number {
@@ -32,7 +33,13 @@ export class QueryCatalog {
   }
 
   listCountriesWithDivisions(): Promise<CatalogCountrySummary[]> {
-    return this.store.listCountriesWithDivisions();
+    return this.store.listCountriesWithDivisions().then((countries) => countries.map((country) => ({
+      ...country,
+      divisions: country.divisions.map((division) => ({
+        ...division,
+        name: formatDivisionDisplayName(division.name)
+      }))
+    })));
   }
 
   listClubs(filters: {
@@ -58,7 +65,9 @@ export class QueryCatalog {
 
   getClubCalendarReference(clubId: string): Promise<CatalogClubCalendarReference | null> {
     if (!clubId.trim()) throw new Error("clubId é obrigatório.");
-    return this.store.getClubCalendarReference(clubId);
+    return this.store.getClubCalendarReference(clubId).then((reference) => reference
+      ? { ...reference, divisionName: formatDivisionDisplayName(reference.divisionName) }
+      : null);
   }
 
   getClubProfile(clubId: string): Promise<SourceObject | null> {

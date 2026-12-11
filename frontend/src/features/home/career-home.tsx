@@ -166,7 +166,7 @@ export function CareerHome({ save, login, notice, logoutPending, onLogout, onMyS
         <Brand />
         <div className="career-actions">
           <span className="career-login">{login}</span>
-          <button className="secondary-button career-saves-button" type="button" onClick={onMySaves}>Meus saves</button>
+          <button className="secondary-button career-saves-button" type="button" onClick={onMySaves}>Meus jogos</button>
           <button className="secondary-button career-logout-button" type="button" onClick={onLogout} disabled={logoutPending}>{logoutPending ? "Saindo…" : "Sair"}</button>
         </div>
       </header>
@@ -175,8 +175,8 @@ export function CareerHome({ save, login, notice, logoutPending, onLogout, onMyS
 
       <section className="career-hero" aria-label="Identidade da carreira">
         <div className="career-identity">
-          <p className="career-eyebrow"><span aria-hidden="true" className="career-live-dot" />Carreira pronta · vaga {save.slotNumber ?? "—"}</p>
-          <p className="career-save-name">{save.name}</p>
+          <p className="career-eyebrow"><span aria-hidden="true" className="career-live-dot" />Jogo pronto · vaga {save.slotNumber ?? "—"}</p>
+          <p className="career-save-name">Gestor: {save.managerName}</p>
           <div className="career-club-lockup">
             <span className="career-club-monogram" aria-hidden="true">{clubMonogram(save.club.name)}</span>
             <h1 id="career-club-heading">{save.club.name}</h1>

@@ -144,7 +144,7 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
 
   private async initializeWorld(job: Job): Promise<"continue"> {
     await this.inTransaction(async (client) => {
-      const saveResult = await client.query<{ season: string; extra_fields: Record<string, unknown> }>(
+      const saveResult = await client.query<{ season: unknown; extra_fields: Record<string, unknown> }>(
         `SELECT d.competition_season AS season, d.extra_fields
          FROM catalog_clubs c JOIN catalog_divisions d
            ON d.source_sha256 = c.source_sha256 AND d.id = c.division_id
@@ -157,8 +157,13 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
         const existing = await client.query<{ world_date: string }>("SELECT world_date::text FROM save_worlds WHERE account_id=$1 AND save_id=$2", [job.account_id,job.save_id]);
         worldDate = existing.rows[0]?.world_date ?? resolveSelectedWorldDate({ competitionSeason: selected.season, extraFields: selected.extra_fields });
       } catch (error) {
-        const code = error instanceof Error && error.message === "CALENDAR_START_MONTH_MISSING"
-          ? "CALENDAR_START_MONTH_MISSING" : "CALENDAR_TYPE_UNSUPPORTED";
+        const code = error instanceof Error && [
+          "CALENDAR_START_MONTH_MISSING",
+          "CALENDAR_START_MONTH_INVALID",
+          "CALENDAR_SEASON_INVALID",
+          "CALENDAR_METADATA_INVALID",
+          "CALENDAR_TYPE_UNSUPPORTED"
+        ].includes(error.message) ? error.message : "CALENDAR_TYPE_UNSUPPORTED";
         throw new DefinitiveWorldInitializationError(code, "O catálogo não contém um calendário suficiente para datar o save.");
       }
       await client.query(
@@ -168,23 +173,49 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
          ON CONFLICT (account_id, save_id) DO NOTHING`,
         [job.account_id, job.save_id, job.source_sha256, job.selected_club_id, worldDate, job.random_seed]
       );
-      const divisions = await client.query<{ id: string; competition_season: string; extra_fields: Record<string, unknown> }>(
+      const divisions = await client.query<{ id: string; competition_season: unknown; extra_fields: Record<string, unknown> }>(
         `SELECT id, competition_season, extra_fields FROM catalog_divisions WHERE source_sha256 = $1 ORDER BY id`, [job.source_sha256]
       );
-      const rows = divisions.rows.map((division) => {
-        const calendar = describeDivisionCalendar({ competitionSeason: division.competition_season, extraFields: division.extra_fields }, worldDate);
-        const state = divisionTemporalState({ competitionSeason: division.competition_season, extraFields: division.extra_fields }, worldDate);
-        return {
-          division_id: division.id,
-          source_sha256: job.source_sha256,
-          competition_season: division.competition_season,
-          calendar_type: calendar.type,
-          season_start_date: state.calendar.startDate,
-          world_date: worldDate,
-          temporal_state: state.temporalState
-          , active_season_label: calendar.seasonLabel, season_end_date: calendar.endDate, start_month_origin: calendar.monthOrigin
-        };
-      });
+      let rows: Array<{
+        division_id: string;
+        source_sha256: string;
+        competition_season: string;
+        calendar_type: string;
+        season_start_date: string | null;
+        world_date: string;
+        temporal_state: string;
+        active_season_label: string | null;
+        season_end_date: string | null;
+        start_month_origin: string;
+      }>;
+      try {
+        rows = divisions.rows.map((division) => {
+          const reference = { competitionSeason: division.competition_season, extraFields: division.extra_fields };
+          const calendar = describeDivisionCalendar(reference, worldDate);
+          const state = divisionTemporalState(reference, worldDate);
+          return {
+            division_id: division.id,
+            source_sha256: job.source_sha256,
+            competition_season: String(division.competition_season).trim(),
+            calendar_type: calendar.type,
+            season_start_date: state.calendar.startDate,
+            world_date: worldDate,
+            temporal_state: state.temporalState,
+            active_season_label: calendar.seasonLabel,
+            season_end_date: calendar.endDate,
+            start_month_origin: calendar.monthOrigin
+          };
+        });
+      } catch (error) {
+        const code = error instanceof Error && [
+          "CALENDAR_START_MONTH_MISSING",
+          "CALENDAR_START_MONTH_INVALID",
+          "CALENDAR_SEASON_INVALID",
+          "CALENDAR_METADATA_INVALID",
+          "CALENDAR_TYPE_UNSUPPORTED"
+        ].includes(error.message) ? error.message : "CALENDAR_TYPE_UNSUPPORTED";
+        throw new DefinitiveWorldInitializationError(code, "O catálogo contém uma divisão com dados de calendário inválidos.");
+      }
       await client.query(
         `INSERT INTO save_world_division_states
           (account_id, save_id, division_id, source_sha256, competition_season, calendar_type, season_start_date, world_date, temporal_state, active_season_label, season_end_date, start_month_origin)

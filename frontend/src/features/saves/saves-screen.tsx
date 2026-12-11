@@ -17,6 +17,7 @@ import {
 import type { AuthSession } from "../../api/auth-api.js";
 import { Brand } from "../auth/login-screen.js";
 import { CareerHome } from "../home/career-home.js";
+import { CatalogPicker } from "./catalog-picker.js";
 
 interface SavesScreenProps {
   session: AuthSession;
@@ -26,10 +27,13 @@ interface SavesScreenProps {
 }
 
 type ListState = "loading" | "loaded" | "error";
-type SaveRoute = { kind: "list" } | { kind: "new" } | { kind: "preparing" | "career"; saveId: string };
+type SaveRoute = { kind: "list" } | { kind: "new"; requestedSlot: number | null } | { kind: "preparing" | "career"; saveId: string };
 
-function parseRoute(pathname: string): SaveRoute {
-  if (pathname === "/saves/new") return { kind: "new" };
+function parseRoute(pathname: string, search = window.location.search): SaveRoute {
+  if (pathname === "/saves/new") {
+    const requestedSlot = Number(new URLSearchParams(search).get("slot"));
+    return { kind: "new", requestedSlot: Number.isInteger(requestedSlot) && requestedSlot >= 1 && requestedSlot <= 5 ? requestedSlot : null };
+  }
   const preparing = pathname.match(/^\/saves\/([0-9a-f-]+)\/preparing$/i);
   if (preparing) return { kind: "preparing", saveId: preparing[1]! };
   const career = pathname.match(/^\/career\/([0-9a-f-]+)$/i);
@@ -50,6 +54,10 @@ function formatDate(value: string | null): string {
   return new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "UTC" }).format(parsed);
 }
 
+function worldYear(value: string | null): string | null {
+  return value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value.slice(0, 4) : null;
+}
+
 function stageLabel(value: string | null): string {
   const labels: Record<string, string> = {
     world: "Preparando o mundo",
@@ -63,18 +71,21 @@ function stageLabel(value: string | null): string {
     publish: "Finalizando a carreira",
     done: "Carreira pronta"
   };
-  return value ? labels[value] ?? "Preparação em andamento" : "Aguardando o worker confirmar a etapa";
+  return value ? labels[value] ?? "Preparação em andamento" : "Preparando o jogo";
 }
 
 function failureMessage(code: string | null): string {
-  if (!code) return "A preparação foi interrompida. Você pode tentar novamente.";
+  if (!code) return "Não foi possível concluir a preparação. Você pode tentar novamente.";
   const messages: Record<string, string> = {
-    IDENTITY_ASSIGNMENT_MISSING: "Faltam vínculos de identidade necessários para completar este elenco.",
-    CALENDAR_START_MONTH_MISSING: "O catálogo não informa o mês de abertura deste calendário.",
-    CALENDAR_TYPE_UNSUPPORTED: "O calendário desta divisão ainda não pode ser usado para uma carreira.",
+    IDENTITY_ASSIGNMENT_MISSING: "Não foi possível concluir a preparação do elenco.",
+    CALENDAR_START_MONTH_MISSING: "O calendário desta competição não informa o mês de início.",
+    CALENDAR_START_MONTH_INVALID: "O calendário desta competição tem um mês de início inválido.",
+    CALENDAR_SEASON_INVALID: "O calendário desta competição tem uma temporada inválida.",
+    CALENDAR_METADATA_INVALID: "Os dados do calendário desta competição estão incompletos.",
+    CALENDAR_TYPE_UNSUPPORTED: "O calendário desta competição ainda não pode iniciar um jogo.",
     INITIALIZATION_INTEGRITY_FAILED: "A conferência dos dados da carreira encontrou uma inconsistência."
   };
-  return messages[code] ?? "O servidor não conseguiu concluir esta preparação. Seus dados foram preservados.";
+  return messages[code] ?? "Não foi possível concluir a preparação. Seus dados foram preservados.";
 }
 
 function compatibilityMessage(save: SaveView): string {
@@ -88,13 +99,15 @@ function apiMessage(error: unknown): string {
   if (!(error instanceof SavesApiError)) return "Não foi possível concluir a solicitação. Tente novamente.";
   if (error.code === "network_unavailable") return "Não foi possível conectar ao serviço. Confira a conexão e tente novamente.";
   if (error.code === "save_limit_reached") return "As cinco vagas já estão ocupadas. Libere uma vaga antes de criar ou tentar novamente uma carreira.";
+  if (error.code === "save_slot_taken") return "Essa vaga foi ocupada em outra aba. Atualizamos seus jogos; escolha outra vaga para continuar.";
   if (error.code === "revision_conflict") return "Esta carreira foi alterada em outra aba. O estado atualizado foi carregado; confira e envie novamente.";
-  if (error.code === "catalog_reference_invalid") return "A opção selecionada deixou de estar disponível no catálogo. Atualize a seleção e tente novamente.";
+  if (error.code === "catalog_reference_invalid") return "Essa opção não está mais disponível. Atualize a seleção e tente novamente.";
   if (error.code === "calendar_type_unavailable") return "Não há dados suficientes para calcular a data inicial desta divisão.";
-  if (error.code === "catalog_club_not_found") return "O clube não está mais disponível na versão ativa do catálogo. Atualize a lista.";
+  if (error.code === "calendar_data_invalid") return "Os dados de calendário desta competição precisam ser corrigidos antes de iniciar o jogo.";
+  if (error.code === "catalog_club_not_found") return "O clube não está mais disponível. Atualize a lista.";
   if (error.code === "save_state_conflict") return error.serverMessage ?? "O estado atual da carreira não permite esta ação.";
   if (error.status === 404) return "Esta carreira não existe ou não pertence à sua conta.";
-  if (error.status === 409) return error.serverMessage ?? "O servidor recusou a alteração porque o estado mudou.";
+  if (error.status === 409) return "O estado deste jogo mudou em outra aba. Atualizamos as informações; confira antes de tentar novamente.";
   return "O serviço não conseguiu concluir esta solicitação. Tente novamente.";
 }
 
@@ -108,7 +121,7 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
   const [detailError, setDetailError] = useState<string | null>(null);
   const [detailAttempt, setDetailAttempt] = useState(0);
   const refreshSequence = useRef(0);
-  const route = parseRoute(pathname);
+  const route = parseRoute(pathname, window.location.search);
   const routeDetail = detail?.id === (route.kind === "preparing" || route.kind === "career" ? route.saveId : null)
     ? detail
     : null;
@@ -241,21 +254,12 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
           <>
             <div className="page-heading">
               <div>
-                <p className="auth-eyebrow">Sua área</p>
-                <h1 id="saves-heading">Meus saves</h1>
-                <p className="muted-copy">{listState === "loaded" ? `${occupiedSlots.size} de 5 vagas em uso` : "Suas carreiras aparecem aqui."}</p>
+                <h1 id="saves-heading">Meus jogos</h1>
+                <p className="muted-copy">{listState === "loaded" ? `${occupiedSlots.size} de 5 vagas em uso` : "Seus jogos aparecem aqui."}</p>
               </div>
-              <button
-                className="primary-button new-game-button"
-                type="button"
-                onClick={() => goTo("/saves/new")}
-                disabled={listState !== "loaded" || freeSlots === 0}
-              >
-                Novo jogo
-              </button>
             </div>
 
-            {listState === "loading" && <p className="panel-state" role="status" aria-live="polite">Carregando suas carreiras…</p>}
+            {listState === "loading" && <p className="panel-state" role="status" aria-live="polite">Carregando seus jogos…</p>}
             {listState === "error" && (
               <div className="panel-state state-error" role="alert">
                 <p>{listError ?? "Não foi possível consultar suas carreiras."}</p>
@@ -277,8 +281,7 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
                       : <article key={slotNumber} className="slot-card slot-empty">
                           <span className="slot-number">Vaga {slotNumber}</span>
                           <h2>Vaga livre</h2>
-                          <p>O servidor escolhe a próxima vaga disponível quando a criação for confirmada.</p>
-                          <button className="secondary-button" type="button" onClick={() => goTo("/saves/new")}>Novo jogo</button>
+                          <button className="primary-button" type="button" onClick={() => goTo(`/saves/new?slot=${slotNumber}`)}>Novo jogo</button>
                         </article>;
                   })}
                 </section>
@@ -294,7 +297,6 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
                   </section>
                 )}
 
-                {saves.length === 0 && <p className="panel-state">Você ainda não tem carreiras. Escolha “Novo jogo” para começar.</p>}
               </>
             )}
           </>
@@ -303,6 +305,8 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
         {route.kind === "new" && (
           <NewSaveForm
             canCreate={listState === "loaded" && freeSlots > 0}
+            requestedSlot={route.requestedSlot}
+            occupiedSlots={[...occupiedSlots]}
             slotMessage={listState === "loaded" && freeSlots === 0 ? "As cinco vagas foram ocupadas. Volte ao painel para liberar uma vaga." : null}
             availabilityMessage={listState === "loading" ? "Confirmando as vagas da sua conta…" : listState === "error" ? "Não foi possível confirmar suas vagas. Volte ao painel e tente consultar novamente." : null}
             onBack={() => goTo("/saves")}
@@ -325,8 +329,8 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
 
         {(route.kind === "preparing" || (route.kind === "career" && !(routeDetail && detailState === "loaded" && routeDetail.canLoadAsReady))) && (
           <section className="detail-view" aria-labelledby="detail-heading">
-            <button className="text-button back-link" type="button" onClick={() => goTo("/saves")}>← Meus saves</button>
-            {detailState === "loading" && <p className="panel-state" role="status">Consultando a carreira no servidor…</p>}
+            <button className="text-button back-link" type="button" onClick={() => goTo("/saves")}>← Meus jogos</button>
+            {detailState === "loading" && <p className="panel-state" role="status">Carregando o jogo…</p>}
             {detailState === "error" && (
               <div className="panel-state state-error" role="alert">
                 <p>{detailError}</p>
@@ -336,17 +340,18 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
             {routeDetail && detailState === "loaded" && route.kind === "preparing" && routeDetail.status === "initializing" && (
               <div className="preparing-card" aria-live="polite">
                 <p className="auth-eyebrow">Vaga {routeDetail.slotNumber ?? "—"} · preparação em andamento</p>
-                <h1 id="detail-heading">{routeDetail.name}</h1>
-                <p className="detail-club">{routeDetail.club.name}</p>
+                <h1 id="detail-heading">{routeDetail.club.name}</h1>
+                <p className="detail-club">Gestor: {routeDetail.managerName}</p>
                 <p className="stage-confirmation" role="status">{stageLabel(routeDetail.initializationStage)}</p>
-                <p className="muted-copy">A etapa é atualizada pelo worker e recuperada do servidor. Você pode voltar ao painel; a preparação continua.</p>
-                <button className="secondary-button" type="button" onClick={() => goTo("/saves")}>Voltar ao painel</button>
+                <p className="muted-copy">Você pode voltar ao painel enquanto o jogo fica pronto.</p>
+                <button className="secondary-button" type="button" onClick={() => goTo("/saves")}>Voltar a Meus jogos</button>
               </div>
             )}
             {routeDetail && detailState === "loaded" && route.kind === "preparing" && routeDetail.status === "failed" && (
               <div className="preparing-card state-error">
                 <p className="auth-eyebrow">Preparação interrompida</p>
-                <h1 id="detail-heading">{routeDetail.name}</h1>
+                <h1 id="detail-heading">{routeDetail.club.name}</h1>
+                <p className="detail-club">Gestor: {routeDetail.managerName}</p>
                 <p>{failureMessage(routeDetail.failureCode)}</p>
                 <button className="secondary-button" type="button" onClick={() => goTo("/saves")}>Ver opções no painel</button>
               </div>
@@ -357,7 +362,7 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
                 <h1 id="detail-heading">Carreira em preparação</h1>
                 <p className="detail-club">{routeDetail.club.name}</p>
                 <p className="stage-confirmation" role="status">{stageLabel(routeDetail.initializationStage)}</p>
-                <button className="secondary-button" type="button" onClick={() => goTo("/saves")}>Meus saves</button>
+                <button className="secondary-button" type="button" onClick={() => goTo("/saves")}>Meus jogos</button>
               </div>
             )}
             {routeDetail && detailState === "loaded" && route.kind === "career" && !routeDetail.canLoadAsReady && routeDetail.status === "failed" && (
@@ -365,7 +370,7 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
                 <p className="auth-eyebrow">Carreira preservada</p>
                 <h1 id="detail-heading">Preparação interrompida</h1>
                 <p>{failureMessage(routeDetail.failureCode)}</p>
-                <button className="secondary-button" type="button" onClick={() => goTo("/saves")}>Ver opções em Meus saves</button>
+                <button className="secondary-button" type="button" onClick={() => goTo("/saves")}>Ver opções em Meus jogos</button>
               </div>
             )}
             {routeDetail && detailState === "loaded" && route.kind === "career" && !routeDetail.canLoadAsReady && routeDetail.status === "ready" && (
@@ -373,7 +378,7 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
                 <p className="auth-eyebrow">Carreira preservada</p>
                 <h1 id="detail-heading">Formato incompatível</h1>
                 <p>{compatibilityMessage(routeDetail)}</p>
-                <button className="secondary-button" type="button" onClick={() => goTo("/saves")}>Voltar a Meus saves</button>
+                <button className="secondary-button" type="button" onClick={() => goTo("/saves")}>Voltar a Meus jogos</button>
               </div>
             )}
           </section>
@@ -385,6 +390,8 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
 
 interface NewSaveFormProps {
   canCreate: boolean;
+  requestedSlot: number | null;
+  occupiedSlots: number[];
   slotMessage: string | null;
   availabilityMessage: string | null;
   onBack(): void;
@@ -394,11 +401,12 @@ interface NewSaveFormProps {
 
 interface CreateIntent {
   key: string;
-  body: { name: string; catalogVersion: string; clubId: string };
+  body: { managerName: string; catalogVersion: string; clubId: string; slotNumber: number };
 }
 
-function NewSaveForm({ canCreate, slotMessage, availabilityMessage, onBack, onCreated, onRefreshSaves }: NewSaveFormProps) {
-  const [name, setName] = useState("");
+function NewSaveForm({ canCreate, requestedSlot, occupiedSlots, slotMessage, availabilityMessage, onBack, onCreated, onRefreshSaves }: NewSaveFormProps) {
+  const [managerName, setManagerName] = useState("");
+  const [slotNumber, setSlotNumber] = useState(() => requestedSlot ?? ([1, 2, 3, 4, 5].find((slot) => !occupiedSlots.includes(slot)) ?? 1));
   const [countries, setCountries] = useState<CatalogCountry[]>([]);
   const [catalogVersion, setCatalogVersion] = useState<string | null>(null);
   const [countryId, setCountryId] = useState("");
@@ -412,13 +420,21 @@ function NewSaveForm({ canCreate, slotMessage, availabilityMessage, onBack, onCr
   const [selectedClub, setSelectedClub] = useState<{ id: string; name: string } | null>(null);
   const [preview, setPreview] = useState<ClubCalendarPreview | null>(null);
   const [previewError, setPreviewError] = useState<string | null>(null);
+  const [previewAttempt, setPreviewAttempt] = useState(0);
   const [countriesState, setCountriesState] = useState<"loading" | "loaded" | "error">("loading");
   const [countriesAttempt, setCountriesAttempt] = useState(0);
   const [formError, setFormError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const sendingRef = useRef(false);
   const [intent, setIntent] = useState<CreateIntent | null>(null);
+  const [slotConflict, setSlotConflict] = useState(false);
   const clubQuerySequence = useRef(0);
+
+  useEffect(() => {
+    if (requestedSlot !== null || !occupiedSlots.includes(slotNumber)) return;
+    const nextFreeSlot = [1, 2, 3, 4, 5].find((slot) => !occupiedSlots.includes(slot));
+    if (nextFreeSlot !== undefined) setSlotNumber(nextFreeSlot);
+  }, [requestedSlot, occupiedSlots, slotNumber]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -427,7 +443,7 @@ function NewSaveForm({ canCreate, slotMessage, availabilityMessage, onBack, onCr
       setCountries(result.countries);
       setCatalogVersion(result.catalogVersion);
       setCountriesState("loaded");
-      if (!result.catalogVersion) setFormError("Ainda não há um catálogo completo ativo neste ambiente.");
+      if (!result.catalogVersion) setFormError("As opções de jogo ainda não estão disponíveis.");
     }).catch((error: unknown) => {
       if (controller.signal.aborted) return;
       setCountriesState("error");
@@ -453,7 +469,7 @@ function NewSaveForm({ canCreate, slotMessage, availabilityMessage, onBack, onCr
           if (controller.signal.aborted || sequence !== clubQuerySequence.current) return;
           if (catalogVersion && result.catalogVersion !== catalogVersion) {
             setClubsState("error");
-            setClubsError("O catálogo mudou enquanto você escolhia. Volte e abra “Novo jogo” novamente.");
+            setClubsError("As opções mudaram enquanto você escolhia. Volte e abra “Novo jogo” novamente.");
             setClubs([]);
             return;
           }
@@ -486,7 +502,7 @@ function NewSaveForm({ canCreate, slotMessage, availabilityMessage, onBack, onCr
     void previewClubCalendar(selectedClub.id, controller.signal).then((result) => {
       if (controller.signal.aborted) return;
       if (catalogVersion && result.catalogVersion !== catalogVersion) {
-        setPreviewError("O catálogo mudou. Atualize a seleção antes de criar a carreira.");
+        setPreviewError("As opções mudaram. Atualize a seleção antes de iniciar o jogo.");
         return;
       }
       setPreview(result);
@@ -495,30 +511,34 @@ function NewSaveForm({ canCreate, slotMessage, availabilityMessage, onBack, onCr
       setPreviewError(apiMessage(error));
     });
     return () => controller.abort();
-  }, [selectedClub, catalogVersion]);
+  }, [selectedClub, catalogVersion, previewAttempt]);
 
   const selectedCountry = countries.find((country) => country.id === countryId);
   const selectedDivision = selectedCountry?.divisions.find((division) => division.id === divisionId);
   const maxPage = Math.max(1, Math.ceil(clubsTotal / 20));
-  const canSubmit = canCreate && countriesState === "loaded" && Boolean(name.trim()) && Boolean(selectedClub) &&
+  const slotOccupied = occupiedSlots.includes(slotNumber);
+  const canSubmit = canCreate && !slotOccupied && countriesState === "loaded" && Boolean(managerName.trim()) && Boolean(selectedClub) &&
     Boolean(preview) && !previewError && !sending && catalogVersion === preview?.catalogVersion;
 
   const updateIntentFields = () => {
     setIntent(null);
     setFormError(null);
+    setSlotConflict(false);
   };
 
   const submit = async () => {
     if (sendingRef.current || !canSubmit || !preview || !selectedClub) return;
     const body = {
-      name: name.trim(),
+      managerName: managerName.trim(),
       catalogVersion: preview.catalogVersion,
-      clubId: selectedClub.id
+      clubId: selectedClub.id,
+      slotNumber
     };
     const currentIntent = intent &&
-      intent.body.name === body.name &&
+      intent.body.managerName === body.managerName &&
       intent.body.catalogVersion === body.catalogVersion &&
-      intent.body.clubId === body.clubId
+      intent.body.clubId === body.clubId &&
+      intent.body.slotNumber === body.slotNumber
       ? intent
       : { key: crypto.randomUUID(), body };
     sendingRef.current = true;
@@ -532,6 +552,10 @@ function NewSaveForm({ canCreate, slotMessage, availabilityMessage, onBack, onCr
     } catch (error) {
       setFormError(apiMessage(error));
       if (error instanceof SavesApiError && error.code === "save_limit_reached") onRefreshSaves();
+      if (error instanceof SavesApiError && error.code === "save_slot_taken") {
+        setSlotConflict(true);
+        onRefreshSaves();
+      }
       if (error instanceof SavesApiError && error.status !== null && error.status < 500 && error.code !== "network_unavailable") {
         setIntent(null);
       }
@@ -543,13 +567,12 @@ function NewSaveForm({ canCreate, slotMessage, availabilityMessage, onBack, onCr
 
   return (
     <section className="new-save-view" aria-labelledby="new-save-heading">
-      <button className="text-button back-link" type="button" onClick={onBack}>← Meus saves</button>
+      <button className="text-button back-link" type="button" onClick={onBack}>← Meus jogos</button>
       <div className="new-save-heading">
         <div>
-          <p className="auth-eyebrow">Nova carreira</p>
+          <p className="auth-eyebrow">Vaga {slotNumber}</p>
           <h1 id="new-save-heading">Novo jogo</h1>
         </div>
-        <p className="muted-copy">A carreira usará uma vaga escolhida pelo servidor.</p>
       </div>
 
       {slotMessage && <p className="limit-notice" role="alert">{slotMessage}</p>}
@@ -565,38 +588,59 @@ function NewSaveForm({ canCreate, slotMessage, availabilityMessage, onBack, onCr
       {countriesState === "loaded" && (
         <form className="new-save-form" onSubmit={(event) => { event.preventDefault(); void submit(); }}>
           <div className="form-field">
-            <label htmlFor="career-name">Nome da carreira</label>
-            <input id="career-name" maxLength={80} value={name} onChange={(event) => { setName(event.target.value); updateIntentFields(); }} autoComplete="off" />
+            <label htmlFor="manager-name">Nome do gestor</label>
+            <input id="manager-name" maxLength={80} value={managerName} onChange={(event) => { setManagerName(event.target.value); updateIntentFields(); }} autoComplete="off" />
           </div>
 
           <div className="selection-grid">
-            <div className="form-field">
-              <label htmlFor="country-choice">País</label>
-              <select id="country-choice" value={countryId} onChange={(event) => {
-                setCountryId(event.target.value);
+            <CatalogPicker
+              id="country-choice"
+              label="País"
+              placeholder="Escolha um país"
+              options={countries.map((country) => ({ id: country.id, name: country.name }))}
+              selectedId={countryId}
+              disabled={false}
+              showFlags
+              onChange={(value) => {
+                setCountryId(value);
                 setDivisionId("");
                 setPage(1);
                 setSearch("");
                 setSelectedClub(null);
                 updateIntentFields();
-              }}>
-                <option value="">Escolha um país</option>
-                {countries.map((country) => <option key={country.id} value={country.id}>{country.name}</option>)}
-              </select>
-            </div>
-            <div className="form-field">
-              <label htmlFor="division-choice">Divisão</label>
-              <select id="division-choice" value={divisionId} disabled={!selectedCountry} onChange={(event) => {
-                setDivisionId(event.target.value);
+              }}
+            />
+            <CatalogPicker
+              id="division-choice"
+              label="Divisão"
+              placeholder="Escolha uma divisão"
+              options={selectedCountry?.divisions.map((division) => ({ id: division.id, name: division.name })) ?? []}
+              selectedId={divisionId}
+              disabled={!selectedCountry}
+              onChange={(value) => {
+                setDivisionId(value);
                 setPage(1);
                 setSearch("");
                 setSelectedClub(null);
                 updateIntentFields();
-              }}>
-                <option value="">Escolha uma divisão</option>
-                {selectedCountry?.divisions.map((division) => <option key={division.id} value={division.id}>{division.name}</option>)}
-              </select>
-            </div>
+              }}
+            />
+          </div>
+
+          <div className="form-field slot-choice-field">
+            <label htmlFor="slot-choice">Vaga do jogo</label>
+            <select id="slot-choice" value={slotNumber} onChange={(event) => {
+              setSlotNumber(Number(event.target.value));
+              updateIntentFields();
+            }}>
+              {[1, 2, 3, 4, 5].map((slot) => (
+                <option key={slot} value={slot} disabled={occupiedSlots.includes(slot)}>
+                  Vaga {slot}{occupiedSlots.includes(slot) ? " · ocupada" : " · livre"}
+                </option>
+              ))}
+            </select>
+            {slotOccupied && <p className="form-message" role="alert">Essa vaga está ocupada. Escolha uma vaga livre para iniciar o jogo.</p>}
+            {slotConflict && <p className="inline-help" role="status">Atualizamos os jogos da sua conta. Confira as vagas livres acima.</p>}
           </div>
 
           <div className="form-field club-search-field">
@@ -634,14 +678,16 @@ function NewSaveForm({ canCreate, slotMessage, availabilityMessage, onBack, onCr
           {selectedClub && (
             <section className="creation-preview" aria-labelledby="preview-heading">
               <p className="auth-eyebrow">Confirme sua escolha</p>
-              <h2 id="preview-heading">{name.trim() || "Nova carreira"}</h2>
-              <p>{selectedClub.name} · {selectedCountry?.name ?? "País"} · {selectedDivision?.name ?? "Divisão"}</p>
-              {!preview && !previewError && <p className="inline-help" role="status">Calculando a data inicial no servidor…</p>}
+              <h2 id="preview-heading">{selectedClub.name}</h2>
+              <p>Gestor: {managerName.trim() || "—"}</p>
+              <p>{selectedCountry?.name ?? "País"} · {selectedDivision?.name ?? "Divisão"}</p>
+              {!preview && !previewError && <p className="inline-help" role="status">Calculando a data de início…</p>}
               {previewError && <p className="form-message" role="alert">{previewError}</p>}
+              {previewError && <button className="secondary-button" type="button" onClick={() => setPreviewAttempt((attempt) => attempt + 1)}>Tentar prévia novamente</button>}
               {preview && (
                 <>
-                  <p className="preview-date">Início da carreira: <strong>{formatDate(preview.worldDate)}</strong></p>
-                  <p className="coverage-note">A data segue o calendário do catálogo. Regulamentos e cobertura esportiva ainda podem estar incompletos para algumas opções.</p>
+                  <p className="preview-date">Início: <strong>{formatDate(preview.worldDate)}</strong></p>
+                  <p className="coverage-note">A cobertura esportiva pode variar entre as competições.</p>
                 </>
               )}
             </section>
@@ -651,7 +697,7 @@ function NewSaveForm({ canCreate, slotMessage, availabilityMessage, onBack, onCr
           <div className="form-actions">
             <button className="secondary-button" type="button" onClick={onBack}>Cancelar</button>
             <button className="primary-button" type="submit" disabled={!canSubmit}>
-              {sending ? "Criando carreira…" : intent ? "Repetir criação com segurança" : "Confirmar e criar carreira"}
+              {sending ? "Iniciando jogo…" : intent ? "Tentar iniciar novamente" : "Iniciar jogo"}
             </button>
           </div>
         </form>
@@ -671,7 +717,7 @@ interface SaveCardProps {
 
 function SaveCard({ save, onChange, onReplace, onRefreshList, onLoad, onPreparing }: SaveCardProps) {
   const [editing, setEditing] = useState(false);
-  const [renameValue, setRenameValue] = useState(save.name);
+  const [renameValue, setRenameValue] = useState(save.managerName);
   const [renameBusy, setRenameBusy] = useState(false);
   const [renameError, setRenameError] = useState<string | null>(null);
   const [renameIntent, setRenameIntent] = useState<{ name: string; revision: string; key: string } | null>(null);
@@ -683,13 +729,13 @@ function SaveCard({ save, onChange, onReplace, onRefreshList, onLoad, onPreparin
   const [deleteIntent, setDeleteIntent] = useState<{ revision: string; key: string } | null>(null);
 
   useEffect(() => {
-    if (!editing) setRenameValue(save.name);
-  }, [save.name, editing]);
+    if (!editing) setRenameValue(save.managerName);
+  }, [save.managerName, editing]);
 
-  const statusLabel = save.status === "initializing" ? "Em preparação"
-    : save.status === "ready" && save.canLoadAsReady ? "Pronta"
+  const statusLabel = save.status === "initializing" ? "Preparando jogo"
+    : save.status === "ready" && save.canLoadAsReady ? "Pronto"
       : save.status === "ready" ? "Formato incompatível"
-        : "Falhou";
+        : "Preparação falhou";
 
   const submitRename = async () => {
     if (renameBusy || !renameValue.trim()) return;
@@ -700,7 +746,7 @@ function SaveCard({ save, onChange, onReplace, onRefreshList, onLoad, onPreparin
     setRenameError(null);
     setRenameIntent(intent);
     try {
-      const updated = await renameSave(save.id, { name: intent.name, expectedRevision: intent.revision }, intent.key);
+      const updated = await renameSave(save.id, { managerName: intent.name, expectedRevision: intent.revision }, intent.key);
       onReplace(updated);
       setRenameIntent(null);
       setEditing(false);
@@ -775,13 +821,13 @@ function SaveCard({ save, onChange, onReplace, onRefreshList, onLoad, onPreparin
   };
 
   return (
-    <article className={`slot-card save-card status-${save.status}`} aria-label={`Carreira ${save.name}, ${statusLabel}`}>
+    <article className={`slot-card save-card status-${save.status}`} aria-label={`Jogo ${save.club.name}, gestor ${save.managerName}, ${statusLabel}`}>
       {save.slotNumber !== null && <span className="slot-number">Vaga {save.slotNumber}</span>}
       <div className="save-card-title-row">
         <span className={`status-pill status-pill-${save.status}`}>{statusLabel}</span>
       </div>
-      <h2>{save.name}</h2>
-      <p className="save-club">{save.club.name}</p>
+      <h2>{save.club.name}{worldYear(save.worldDate) ? ` · ${worldYear(save.worldDate)}` : ""}</h2>
+      <p className="save-manager">Gestor: {save.managerName}</p>
 
       {save.status === "initializing" && (
         <div className="save-card-state">
@@ -796,16 +842,17 @@ function SaveCard({ save, onChange, onReplace, onRefreshList, onLoad, onPreparin
       )}
 
       <div className="save-card-actions">
-        {save.canLoadAsReady && <button className="primary-button card-primary-action" type="button" onClick={() => onLoad(save.id)}>Carregar</button>}
+        {save.canLoadAsReady && <button className="primary-button card-primary-action" type="button" onClick={() => onLoad(save.id)}>Continuar jogo</button>}
+        {save.status === "initializing" && <button className="primary-button card-primary-action" type="button" onClick={() => onPreparing(save.id)}>Acompanhar preparação</button>}
         {save.status === "failed" && [1, 2].includes(save.saveSchemaVersion) && <button className="primary-button card-primary-action" type="button" onClick={() => void retry()} disabled={retryBusy}>{retryBusy ? "Solicitando…" : "Tentar novamente"}</button>}
-        {save.status === "failed" && save.slotNumber === null && <p className="inline-help">A vaga foi liberada. O retry precisa reservar uma das cinco vagas disponíveis.</p>}
-        {[1, 2].includes(save.saveSchemaVersion) && <button className="text-button" type="button" onClick={() => { setEditing((value) => !value); setRenameError(null); }} aria-expanded={editing}>Renomear</button>}
+        {save.status === "failed" && save.slotNumber === null && <p className="inline-help">Uma vaga está livre no painel. Você também pode tentar novamente este jogo.</p>}
+        {[1, 2].includes(save.saveSchemaVersion) && <button className="text-button" type="button" onClick={() => { setEditing((value) => !value); setRenameError(null); }} aria-expanded={editing}>Editar gestor</button>}
         {[1, 2].includes(save.saveSchemaVersion) && <button className="text-button danger-text" type="button" onClick={() => setDeletePrompt(true)}>Excluir</button>}
       </div>
 
       {editing && (
         <form className="inline-edit-form" onSubmit={(event) => { event.preventDefault(); void submitRename(); }}>
-          <label htmlFor={`rename-${save.id}`}>Novo nome da carreira</label>
+          <label htmlFor={`rename-${save.id}`}>Nome do gestor</label>
           <input id={`rename-${save.id}`} maxLength={80} value={renameValue} onChange={(event) => {
             setRenameValue(event.target.value);
             setRenameIntent(null);
@@ -823,8 +870,8 @@ function SaveCard({ save, onChange, onReplace, onRefreshList, onLoad, onPreparin
       {deletePrompt && (
         <div className="confirm-overlay">
           <section className="confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby={`delete-title-${save.id}`} aria-describedby={`delete-copy-${save.id}`}>
-            <h3 id={`delete-title-${save.id}`}>Excluir carreira?</h3>
-            <p id={`delete-copy-${save.id}`}>A carreira “{save.name}” será removida do painel e sua vaga ficará disponível.</p>
+            <h3 id={`delete-title-${save.id}`}>Excluir jogo?</h3>
+            <p id={`delete-copy-${save.id}`}>O jogo de {save.club.name} será removido do painel e sua vaga ficará disponível.</p>
             {cardError && <p className="form-message" role="alert">{cardError}</p>}
             <div className="inline-actions">
               <button className="secondary-button" type="button" autoFocus onClick={() => { setDeletePrompt(false); setCardError(null); }}>Cancelar</button>

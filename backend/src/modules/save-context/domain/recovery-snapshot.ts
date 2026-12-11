@@ -13,6 +13,10 @@ export interface RecoverySnapshot {
 
 export function upgradeRecoveryCopy(source: RecoverySnapshot): RecoverySnapshot {
   const copy = structuredClone(source);
+  if ((typeof copy.save.manager_name !== "string" || !copy.save.manager_name.trim()) && typeof copy.save.name === "string") {
+    copy.save.manager_name = copy.save.name;
+    copy.transformations.push("legacy-save-name-to-manager-name: preserve the player's original text; do not derive it from login");
+  }
   if (copy.formatVersion === 1) {
     copy.formatVersion = 2;
     copy.save.save_schema_version = 2;
@@ -27,6 +31,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   const rows = (table: string) => snapshot.tables[table] ?? [];
   const save = snapshot.save;
   if (save.lifecycle_state !== "ready") issues.push("WORLD_IN_PROGRESS: uma construção ou falha não é uma carreira pronta.");
+  if (save.lifecycle_state !== null && (typeof save.manager_name !== "string" || !save.manager_name.trim())) issues.push("MANAGER_NAME_MISSING");
   const world = rows("save_worlds")[0];
   if (!world || world.status !== "ready" || world.world_date !== save.world_date || world.source_sha256 !== save.catalog_version_sha256) issues.push("WORLD_STATE_INVALID");
   for (const [table, records] of Object.entries(snapshot.tables)) {

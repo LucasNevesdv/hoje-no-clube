@@ -44,7 +44,7 @@ export interface CatalogClubCalendarReference {
   countryName: string;
   divisionId: string;
   divisionName: string;
-  competitionSeason: string;
+  competitionSeason: string | number;
   extraFields: SourceObject;
 }
 

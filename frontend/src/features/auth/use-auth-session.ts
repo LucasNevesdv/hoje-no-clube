@@ -36,7 +36,7 @@ export function useAuthSession(): AuthSessionController {
     }
     const sequence = ++verificationSequence.current;
     const wasAuthenticated = viewRef.current.kind === "authenticated" || previouslyAuthenticated.current;
-    if (hidePrivateContent) {
+    if (hidePrivateContent && !wasAuthenticated) {
       setView({ kind: "checking" });
     }
 
@@ -64,7 +64,7 @@ export function useAuthSession(): AuthSessionController {
         return;
       }
       const message = "Não foi possível confirmar a sessão. Tente novamente.";
-      if (wasAuthenticated && !hidePrivateContent && viewRef.current.kind === "authenticated") {
+      if (wasAuthenticated && viewRef.current.kind === "authenticated") {
         setView({ ...viewRef.current, message });
       } else {
         setView({ kind: "unavailable", message: authErrorMessage(error) });
