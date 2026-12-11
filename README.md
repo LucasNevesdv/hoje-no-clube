@@ -4,7 +4,7 @@ Projeto de um jogo de gestão de clubes de futebol para navegador. **Gestor de F
 
 ## Estado atual
 
-TASK-001 a TASK-011 foram aprovadas por Lucas. TASK-012 está PRONTA_PARA_REVISAO, com aceite em aberto; as demais tarefas permanecem sem início. Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
+TASK-001 a TASK-012 foram aprovadas por Lucas, incluindo a correção de calendário no complemento da TASK-012. A TASK-013 está PRONTA_PARA_REVISAO, com aceite em aberto; veja [a entrega](docs/entregas/TASK-013.md). Os candidatos de identidade não foram confirmados como duplicidades e não exigem revisão em massa.
 
 O frontend oferece login conectado à API, consulta da sessão do servidor e uma área protegida inicial chamada “Meus saves”, com saída. O backend oferece healthcheck, autenticação por sessão, autorização central de saves, limite de cinco vagas e inicialização retomável do mundo com estado próprio por save. Gestão esportiva e progressão de competições pertencem a tarefas futuras.
 
@@ -95,3 +95,7 @@ A tela de login e a área protegida inicial foram entregues na TASK-010; o regis
 ## Histórico do projeto
 
 O aceite da TASK-003 está em `docs/decisoes/2026-12-07-aceite-task-003.md`. A organização atual preserva a entrega aprovada e seus registros históricos; não recupera a implementação antiga. A branch `homologação` mantém os commits anteriores e recebe as entregas aprovadas em commits separados. Veja também o [cenário de fixtures do catálogo](docs/dados/fixtures-catalogo.md) e o [relatório da TASK-008](docs/entregas/TASK-008.md).
+
+## Recuperação local
+
+Consulte [o procedimento executável](docs/recuperacao-save.md). Use `npm run save:recover -- diagnose --save-id=UUID` para diagnóstico e `npm run save:recover -- copy --save-id=UUID --destination=NOME` para criar uma cópia isolada. A cópia não substitui o original nem ocupa vaga.

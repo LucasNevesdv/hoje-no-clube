@@ -18,7 +18,7 @@ Use Node.js `v26.14.0` e npm `11.21.3`, conforme `.node-version` e `package.json
 
 ## Arquivo de ambiente único
 
-A configuração fica em `C:\Users\Suporte4\FUTEBAS\.env`, na raiz do projeto. Esse arquivo é ignorado pelo Git. Neste workspace ele já contém as URLs locais; seus valores não devem ser copiados para relatórios ou exemplos.
+A configuração fica em `.env`, na raiz do projeto. Esse arquivo é ignorado pelo Git. Neste workspace ele já contém as URLs locais; seus valores não devem ser copiados para relatórios ou exemplos.
 
 Em uma cópia nova, crie `.env` apenas se ele ainda não existir e substitua os placeholders do exemplo:
 
@@ -132,3 +132,18 @@ npm run catalog:fixture:verify
 ~~~
 
 O comando valida banco, marcador e papéis antes de gravar; não limpa dados. Ele não conecta nem grava no banco de desenvolvimento.
+
+## PC 2 — configuração de 11/12/2026
+
+Raiz: `C:\Users\Inclu\Projetos\FUTEBAS`. PostgreSQL 18.6 na porta 5432, com os bancos dedicados verificados pelo provisionador. Node 26.14.0 e npm 11.21.3 estão disponíveis em uma instalação local do usuário. Para selecioná-la no terminal do PC 2:
+
+```powershell
+$env:Path = "$env:LOCALAPPDATA\Futebas\tooling\node-v26.14.0-win-x64;$env:Path"
+node --version
+npm --version
+npm run dev
+```
+
+O worker continua separado: `npm run dev:worker -- --once`. A recuperação administrativa está em [recuperacao-save.md](recuperacao-save.md).
+
+No PC 1, atualize a branch `homologação` com `git pull --ff-only`, aplique `npm run db:migrate:dev` e `npm run db:migrate:test`. Execute `npm ci` se o lockfile mudou. O Git sincroniza código e migrations; saves pessoais permanecem no PostgreSQL de cada computador.

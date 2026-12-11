@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { createInterface } from "node:readline";
+import { createInterface, emitKeypressEvents } from "node:readline";
 import process from "node:process";
 import { clearTimeout, setTimeout } from "node:timers";
 
@@ -93,6 +93,10 @@ function terminate(child) {
 async function shutdown(code) {
   if (shuttingDown) return;
   shuttingDown = true;
+  if (process.stdin.isTTY) {
+    process.stdin.setRawMode(false);
+    process.stdin.pause();
+  }
   exitCode = code;
   await Promise.all([...children.values()].map(terminate));
   process.stdout.write("[dev] Backend e frontend encerrados.\n");
@@ -101,5 +105,14 @@ async function shutdown(code) {
 
 process.once("SIGINT", () => void shutdown(0));
 process.once("SIGTERM", () => void shutdown(0));
+
+// Windows terminal hosts may pass Ctrl+C as a key instead of a console signal.
+if (process.stdin.isTTY) {
+  emitKeypressEvents(process.stdin);
+  process.stdin.setRawMode(true);
+  process.stdin.on("keypress", (_text, key) => {
+    if (key?.ctrl && key.name === "c") void shutdown(0);
+  });
+}
 
 for (const spec of processSpecs) start(spec);

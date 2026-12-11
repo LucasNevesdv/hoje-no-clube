@@ -325,7 +325,7 @@
     "id": "TASK-013",
     "title": "Retomada consistente e recuperação de save",
     "refs": "3, 25.1",
-    "paths": "packages/persistence/saves/, apps/api/src/saves/",
+    "paths": "backend/src/modules/save-context/, backend/src/presentation/http/save-routes.ts, backend/scripts/save-recovery-cli.ts, backend/migrations/, backend/tests/",
     "goal": "Recuperar exatamente o último estado confirmado.",
     "work": [
       "Persistência após comandos e checkpoints de jobs; versão de schema do save",
@@ -339,12 +339,12 @@
       "Repetir mesma requisição devolve mesma operação sem novo efeito"
     ],
     "excluded": "Exportação pública, nuvem externa, botão de rerrolar partida.",
-    "extra": "",
+    "extra": "Implementacao e evidencias em docs/entregas/TASK-013.md; procedimento em docs/recuperacao-save.md. API reiniciada em processo novo, resposta perdida, concorrencia, rollback na outbox e recuperacao em copia verificados em PostgreSQL real. npm test: 63 testes; E2E: 4 testes. Aceite de Lucas em aberto. TASK-014 nao iniciada.",
     "deps": [
       "TASK-011",
       "TASK-012"
     ],
-    "status": "NAO_INICIADA",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-013"
   },

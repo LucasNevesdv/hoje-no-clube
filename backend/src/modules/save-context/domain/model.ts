@@ -15,6 +15,7 @@ export interface SaveRecord {
 export type SaveLifecycleState = "initializing" | "ready" | "failed" | "deleted";
 
 export interface SaveLifecycleRecord {
+  saveSchemaVersion: number;
   accountId: string;
   saveId: string;
   name: string;

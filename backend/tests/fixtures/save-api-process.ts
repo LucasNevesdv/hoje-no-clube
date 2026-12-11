@@ -1,0 +1,12 @@
+import { createBackendComposition } from "../../src/shared/composition.js";
+import { buildServer } from "../../src/presentation/http/server.js";
+import { parseApiConfig } from "../../src/presentation/http/api-config.js";
+const composition=createBackendComposition("test");
+await composition.verifyRuntimeDatabase();
+const config=parseApiConfig({...process.env,API_LOG_LEVEL:"silent"});
+const server=buildServer(config,composition.application,composition.authApplication,composition.savesApplication);
+const address=await server.listen({host:"127.0.0.1",port:0});
+console.info(`API_URL=${address}`);
+let closing=false;
+const close=async()=>{if(closing)return;closing=true;await server.close();await composition.close();};
+process.once("SIGTERM",()=>{void close();});process.once("SIGINT",()=>{void close();});

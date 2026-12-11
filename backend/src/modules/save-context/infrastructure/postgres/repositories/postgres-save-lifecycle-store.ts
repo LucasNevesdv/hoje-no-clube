@@ -4,6 +4,7 @@ import type { SaveLifecycleStore } from "../../../application/ports.js";
 import type { PostgresQueryExecutor } from "../postgres-transaction.js";
 
 interface SaveLifecycleRow {
+  save_schema_version: number;
   account_id: string;
   id: string;
   name: string;
@@ -111,7 +112,7 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
   }
 
   private selectColumns(): string {
-    return `SELECT s.account_id, s.id, s.name, s.catalog_version_sha256, s.club_id,
+    return `SELECT s.save_schema_version, s.account_id, s.id, s.name, s.catalog_version_sha256, s.club_id,
        c.name AS club_name, s.lifecycle_state, s.revision, s.world_date::text AS world_date,
        s.initialization_completed_at, s.last_persisted_at, s.failure_code,
        s.deleted_at, slots.slot_number, s.created_at
@@ -129,6 +130,7 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
 
 function toRecord(row: SaveLifecycleRow): SaveLifecycleRecord {
   return {
+    saveSchemaVersion: row.save_schema_version,
     accountId: row.account_id,
     saveId: row.id,
     name: row.name,

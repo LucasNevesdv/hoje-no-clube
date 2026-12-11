@@ -27,6 +27,8 @@ export interface CreateSaveInput {
 }
 
 export interface SaveView extends Record<string, JsonValue> {
+  saveSchemaVersion: number;
+  compatibilityDiagnostic: string | null;
   id: string;
   name: string;
   club: Record<string, JsonValue> & { id: string; name: string };
@@ -341,6 +343,7 @@ async function requireActiveSave(
 ): Promise<SaveLifecycleRecord> {
   const current = await transaction.lifecycle.find(context, true);
   if (!current || current.state === "deleted") throw new SaveNotFoundError();
+  if (![1,2].includes(current.saveSchemaVersion)) throw new SaveLifecycleConflictError(`Formato de save ${current.saveSchemaVersion} incompatível. Preserve o original e use save:recover diagnose.`);
   return current;
 }
 
@@ -401,6 +404,8 @@ function isValidCalendarDate(value: string): boolean {
 
 function toSaveView(record: SaveLifecycleRecord): SaveView {
   return {
+    saveSchemaVersion: record.saveSchemaVersion,
+    compatibilityDiagnostic: [1,2].includes(record.saveSchemaVersion) ? null : `Formato ${record.saveSchemaVersion} incompatível; preserve o original e execute save:recover diagnose.`,
     id: record.saveId,
     name: record.name,
     club: { id: record.clubId, name: record.clubName },
@@ -413,7 +418,7 @@ function toSaveView(record: SaveLifecycleRecord): SaveView {
     failureCode: record.failureCode,
     slotNumber: record.slotNumber,
     createdAt: record.createdAt.toISOString(),
-    canLoadAsReady: record.state === "ready"
+    canLoadAsReady: record.state === "ready" && [1,2].includes(record.saveSchemaVersion)
   };
 }
 

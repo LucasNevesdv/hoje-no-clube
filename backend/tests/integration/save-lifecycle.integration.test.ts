@@ -1,4 +1,5 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { spawn } from "node:child_process";
 import { resolve } from "node:path";
 import type { AddressInfo } from "node:net";
 import type { Pool } from "pg";
@@ -207,6 +208,63 @@ afterAll(async () => {
 });
 
 describe("API de ciclo de vida de saves no PostgreSQL", () => {
+  it("mantém comandos após reinício, resposta perdida, disputa real e rollback entre escritas", async () => {
+    const owner=await createUser(); const other=await createUser();
+    const initial=(await createSave(owner,1)).body as unknown as SaveResponse;
+    const saveId=initial.save.id;
+    const originalBase=apiBaseUrl;
+    const launch=async()=>{
+      const child=spawn(process.execPath,["--env-file=.env","--import","tsx","backend/tests/fixtures/save-api-process.ts"],{windowsHide:true,stdio:["ignore","pipe","pipe"]});
+      let output="";
+      const url=await new Promise<string>((resolve,reject)=>{
+        const timer=setTimeout(()=>{child.kill();reject(new Error("Timeout da API filha"));},10000);
+        child.once("error",error=>{clearTimeout(timer);reject(error);});
+        child.stdout.on("data",(chunk:Buffer)=>{output+=chunk.toString();const match=/API_URL=(http:\/\/[^\s]+)/.exec(output);if(match){clearTimeout(timer);resolve(match[1]!);}});
+        child.once("exit",code=>{clearTimeout(timer);reject(new Error(`API encerrou ${code}`));});
+      });
+      return {url,stop:async()=>{if(child.exitCode!==null)return;await new Promise<void>(resolve=>{child.once("exit",()=>resolve());child.kill();});}};
+    };
+    let processApi=await launch();apiBaseUrl=processApi.url;
+    const persisted=async()=> (await runtimePool.query(`SELECT s.name,s.revision::text,
+      (SELECT count(*)::int FROM command_receipts WHERE save_id=s.id) receipts,
+      (SELECT count(*)::int FROM events WHERE save_id=s.id) events,
+      (SELECT count(*)::int FROM event_outbox WHERE save_id=s.id) outbox
+      FROM saves s WHERE s.account_id=$1 AND s.id=$2`,[owner.accountId,saveId])).rows[0];
+    const patch=(name:string,revision:string,key:string)=>callApi(owner,`/saves/${saveId}`,{method:"PATCH",idempotencyKey:key,body:{name,expectedRevision:revision}});
+    try {
+      // Read success headers then deliberately discard the response body.
+      const lost=await fetch(`${apiBaseUrl}/saves/${saveId}`,{method:"PATCH",headers:{origin:trustedOrigin,cookie:owner.cookie,"content-type":"application/json","idempotency-key":"lost"},body:JSON.stringify({name:"Confirmed",expectedRevision:"1"})});
+      expect(lost.status).toBe(200);await lost.body?.cancel();
+      const committed=await persisted();const replay=await patch("Confirmed","1","lost");
+      expect(replay.response.status).toBe(200);expect(replay.response.headers.get("idempotency-replayed")).toBe("true");expect(await persisted()).toEqual(committed);
+      expect((await patch("Later","2","later")).response.status).toBe(200);
+      const old=await patch("Confirmed","1","lost");expect(old.body.save).toMatchObject({name:"Confirmed",revision:"2"});expect((await persisted()).revision).toBe("3");
+      expect((await patch("Different","1","lost")).response.status).toBe(409);
+      const race=await Promise.all([patch("Tab A","3","tab-a"),patch("Tab B","3","tab-b")]);
+      expect(race.map(r=>r.response.status).sort()).toEqual([200,409]);
+      const winner=race.find(r=>r.response.status===200)!.body.save as SaveResponse["save"];
+      expect(await persisted()).toMatchObject({name:winner.name,revision:"4"});
+      expect((await callApi(other,`/saves/${saveId}`)).response.status).toBe(404);
+      expect((await callApi(other,`/saves/${saveId}`,{method:"PATCH",idempotencyKey:"lost",body:{name:"Confirmed",expectedRevision:"1"}})).response.status).toBe(404);
+      const before=await persisted();
+      const trigger=`test_fail_outbox_${randomUUID().replaceAll("-","")}`;
+      await migratorPool.query(`CREATE FUNCTION ${trigger}() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.account_id='${owner.accountId}'::uuid THEN RAISE EXCEPTION 'deterministic fixture failure'; END IF; RETURN NEW; END $$`);
+      await migratorPool.query(`CREATE TRIGGER ${trigger} BEFORE INSERT ON event_outbox FOR EACH ROW EXECUTE FUNCTION ${trigger}()`);
+      try {expect((await patch("Atomic retry","4","rollback")).response.status).toBe(500);expect(await persisted()).toEqual(before);}
+      finally {await migratorPool.query(`DROP TRIGGER ${trigger} ON event_outbox`);await migratorPool.query(`DROP FUNCTION ${trigger}()`);}
+      expect((await patch("Atomic retry","4","rollback")).response.status).toBe(200);
+      const last=await persisted();await processApi.stop();processApi=await launch();apiBaseUrl=processApi.url;
+      const reopened=await callApi(owner,`/saves/${saveId}`);expect(reopened.response.status).toBe(200);expect(reopened.body.save).toMatchObject({name:"Atomic retry",revision:"5"});expect(await persisted()).toEqual(last);
+      await migratorPool.query("UPDATE saves SET save_schema_version=999 WHERE id=$1",[saveId]);
+      try {
+        const incompatible=await callApi(owner,`/saves/${saveId}`);
+        expect(incompatible.body.save).toMatchObject({saveSchemaVersion:999,canLoadAsReady:false});
+        expect((incompatible.body.save as {compatibilityDiagnostic:string}).compatibilityDiagnostic).toContain("incompatível");
+        expect((await patch("Unsupported","5","unsupported")).response.status).toBe(409);expect(await persisted()).toEqual(last);
+      } finally {await migratorPool.query("UPDATE saves SET save_schema_version=2 WHERE id=$1",[saveId]);}
+      console.info("TASK013_API: response lost replay unchanged; old receipt survived later revision; concurrent 200/409; full rollback then retry; fresh API process restored revision 5.");
+    } finally {await processApi.stop();apiBaseUrl=originalBase;}
+  },30000);
   it("serializa duas criações simultâneas no limite e repete a mesma criação idempotente", async () => {
     const user = await createUser();
     const unauthenticated = await callApi(null, "/saves", { origin: "" });

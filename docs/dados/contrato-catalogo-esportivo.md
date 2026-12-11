@@ -30,7 +30,7 @@ A referência à associação nacional é registrada por país. A confederação
 
 O contrato representa, com origem rastreável:
 
-- Elencos/vínculos de referência de 2026; competição anual inicia em 2027, enquanto calendário cruzado parte de 2026 para uma edição 2026/27. Datas exatas permanecem pesquisáveis por edição.
+- Elencos/vínculos de referência de 2026; a carreira entra em 2027. Calendário anual usa janeiro e cruzado usa o mês informado, ou julho por convenção identificada. Cada liga resolve sua edição na data mundial. A decisão vigente é `docs/decisoes/2026-12-11-calendario-2027.md`; os rótulos de origem continuam preservados.
 - A copa nacional pode receber todos os clubes do respectivo país no catálogo, pela regra aprovada no Escopo Oficial §19.1. Supercopas e competições continentais usam elegibilidade própria.
 - O 4/4 é uma adaptação apenas para interface realmente fechada e precisa ser marcado como D03; formatos abertos mantêm as quotas reais. O selector pode expressar tabela geral, semifinalistas, acumulada anual ou comparação configurada de grupos.
 - Premiação de liga vence no encerramento da própria edição. Copa pode declarar prêmio por vitória e avanço; valores podem permanecer pendentes de calibração.

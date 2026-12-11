@@ -843,7 +843,7 @@ Inicializar todos os sistemas do mundo nesta task; excluir arquivos antigos.
 
 ### Fazer nesta task
 
-- Escolha de clube e calendário: anual janeiro/2027; cruzado mês de 2026 definido no catálogo
+- Escolha de clube e calendário: anual janeiro/2027; cruzado mês informado em 2027, ou julho por convenção identificada, conforme decisão de Lucas de 11/12/2026.
 - Aplicar D03 para estado temporal de outras ligas e registrar data única do mundo
 - Sortear contratos 2/3/4 nos outros clubes e metade 1/metade 2 no clube escolhido, ímpar sorteado
 - Criar livres sem vínculo; copiar estados mutáveis; sementes independentes por save; job retomável com progresso
