@@ -4,6 +4,33 @@
 **Aceite de Lucas:** em aberto.
 **Data:** 11/12/2026.
 
+## Complemento da revisão visual
+
+**Estado do aceite visual:** aguardando aceite visual de Lucas. As capturas novas abaixo são evidências para esta revisão; não são exemplos aprovados. A diretriz permanente e a especificação visual versionada estão em [`../design/guia-visual.md`](../design/guia-visual.md), vinculadas também pelo `AGENTS.md` da raiz. A documentação de execução em [FUTEBAS_Tarefas.md](../futebas/FUTEBAS_Tarefas.md) exige conferência em desktop e telefone em paisagem, interação principal e capturas para cada task de interface; tasks só de backend ficam excluídas.
+
+A central agora usa azul grafite como base, superfícies verdes e âmbar pontual; Barlow Condensed e IBM Plex Sans estão locais em WOFF2, com licenças SIL OFL incluídas, Latin/Latin Extended e `font-display: swap`. O E2E confirmou que o navegador carregou ambas as famílias. O nome do clube usa monograma derivado do nome, sem escudo oficial inventado. Os treze painéis ganharam ilustrações vetoriais reconhecíveis, sem dados decorativos apresentados como dados da carreira.
+
+A tela de retrato bloqueia teclado e toque no conteúdo por baixo e pede para girar o telefone, sem tela cheia, trava de orientação, navegação ou perda de estado. O foco vai para a instrução e retorna ao campo anterior quando volta à paisagem. A rotação preserva o nome parcialmente digitado; a criação por toque acontece uma vez. Em paisagem, caixa e data continuam na faixa do clube, ações ficam acessíveis e a partida ocupa a primeira dobra nos tamanhos conferidos. O efeito do mouse muda somente o ponto de luz do cartão sob o ponteiro fino; o teste também conferiu movimento reduzido.
+
+A execução E2E também expôs uma corrida em verificações de foco concorrentes: a sessão expirada removia a área protegida, mas podia perder o aviso. A camada de sessão agora preserva o estado autenticado até a resposta da verificação; autorização, cookie e endpoints permanecem iguais. O teste de expiração voltou a passar.
+
+Capturas reais do Chromium, com dimensões em pixels CSS:
+
+- [Desktop — 1440 × 900, primeira dobra](evidencias/TASK-015-revisao-desktop-1440-primeira-dobra.png)
+- [Desktop — 1440 px, página inteira](evidencias/TASK-015-revisao-desktop-1440-pagina-inteira.png)
+- [Meus saves vazio — desktop 1440 × 900](evidencias/TASK-015-revisao-saves-vazios-1440x900.png) · [nova carreira — desktop 1440 × 900](evidencias/TASK-015-revisao-nova-carreira-1440x900.png)
+- [Login — telefone 844 × 390](evidencias/TASK-015-revisao-login-telefone-844x390.png) · [Meus saves — telefone 844 × 390](evidencias/TASK-015-revisao-saves-telefone-844x390.png) · [nova carreira — telefone 844 × 390](evidencias/TASK-015-revisao-nova-carreira-telefone-844x390.png)
+- [Telefone — 390 × 844, orientação em retrato](evidencias/TASK-015-revisao-telefone-390x844-orientacao.png)
+- [Telefone — 844 × 390, primeira dobra](evidencias/TASK-015-revisao-telefone-844x390-primeira-dobra.png)
+- [Telefone — 667 × 375, primeira dobra](evidencias/TASK-015-revisao-telefone-667x375-primeira-dobra.png)
+- [Telefone — 667 × 375, saldo negativo longo](evidencias/TASK-015-revisao-telefone-667x375-saldo-negativo.png)
+- [Mesmo cartão — luz à esquerda](evidencias/TASK-015-revisao-desktop-hover-esquerda.png) · [luz à direita](evidencias/TASK-015-revisao-desktop-hover-direita.png)
+- [Largura 390 px — página inteira](evidencias/TASK-015-revisao-mobile-390-pagina-inteira.png)
+
+As capturas anteriores [390 px](evidencias/TASK-015-central-390.png) e [1440 px](evidencias/TASK-015-central-1440.png) permanecem preservadas como registro da direção anterior à revisão; não foram substituídas e não indicam aceite visual.
+
+Na validação atual, `npm run typecheck`, `npm run lint`, `npm run verify:architecture`, `npm run build`, `git diff --check` e `npm run test:e2e -- --workers=1` passaram. O E2E completo teve 9 testes aprovados com interface, API, worker e PostgreSQL reais. Após o último ajuste de foco do gate, `npm run test:e2e -- --grep "orienta telefone" --workers=1` também passou. A cobertura da revisão criou uma carreira pela interface; girou a tela durante o formulário e validou que não houve POST até confirmar; usou toque para selecionar o clube e criar uma vez; percorreu as dimensões móveis; verificou caixa grande, negativa e zero em saves distintos; comprovou carregamento das fontes e foco sem conteúdo oculto alcançável. A execução inicial em cinco workers encontrou timeouts durante inicialização simultânea e no breakpoint estreito; depois das correções visuais, a suíte completa passou com `--workers=1`.
+
 ## Resultado
 
 A rota protegida `/career/:saveId` agora apresenta a central da carreira. O clube é o título principal; nome da carreira, data mundial e caixa aparecem no cabeçalho. “Meus saves” e “Sair” continuam acessíveis nessa tela. A navegação permanece no catálogo vertical, sem sidebar.
@@ -32,11 +59,11 @@ Os 13 títulos abaixo vêm de uma única definição tipada e aparecem uma vez c
 12. Competições
 13. Estatísticas do clube
 
-Nesta entrega, nenhum desses módulos tem uma tela funcional de destino. Por isso, os cartões não são controles de teclado e mostram “Indisponível nesta versão”. Financeiro apresenta somente o saldo atual da carreira, com indicação de resumo somente leitura; não simula extratos ou outras informações. “Meus saves” navega para `/saves`; “Sair” encerra a sessão. Não há indicação de ausência de partida, adversário, placar, notícia, receita ou patrocinador sem consulta válida.
+Nesta entrega, nenhum desses módulos tem uma tela funcional de destino. Por isso, os cartões são conteúdo, não controles de navegação; uma nota comum explica que serão liberados em etapas futuras, e a indisponibilidade individual permanece acessível a leitores de tela. Financeiro apresenta somente o saldo atual da carreira, com indicação de resumo somente leitura; não simula extratos ou outras informações. “Meus saves” navega para `/saves`; “Sair” encerra a sessão. Não há indicação de adversário, placar, notícia, receita ou patrocinador sem consulta válida.
 
 ## Sistema visual e roteiro de revisão
 
-Foram definidos tokens CSS de superfícies, bordas, texto, verde, foco, erro, aviso, espaçamento, tipografia e tabelas. Login e saves conservam a composição existente e reutilizam os tokens e controles compartilhados. A central tem fundo escuro, superfícies verdes, contraste alto, títulos que quebram sem corte e dinheiro em algarismos tabulares.
+O sistema visual compartilhado segue o guia acima. Login e saves reutilizam as novas cores, tipografia, foco e controles. A central combina grafite, superfícies gramadas e âmbar, usa tipografia esportiva local, preserva contraste e quebra títulos e valores longos sem rolagem horizontal.
 
 Para abrir no computador local:
 
@@ -66,7 +93,7 @@ As imagens usam conta temporária e `catalog-small-v1` no banco exclusivo `gesto
 | `npm run typecheck` | Aprovado |
 | `npm run verify:architecture` | Aprovado; apresentação não acessa SQL e a aplicação usa o port do módulo |
 | `npm test` | 63 testes aprovados em 14 arquivos, com PostgreSQL de teste real |
-| `npm run test:e2e` | 8 testes Chromium aprovados com frontend, API Fastify, worker real e `gestor_futebol_test` |
+| `npm run test:e2e -- --workers=1` | 9 testes Chromium aprovados com frontend, API Fastify, worker real e `gestor_futebol_test` |
 | `npm run build` | Build TypeScript do backend e build Vite aprovados |
 | `npm run db:verify:dev` | Conexão de runtime ao banco local verificada, sem alteração de dados |
 | `npm run dev` | Supervisor iniciou backend, frontend e worker; `/healthz` e `/` responderam HTTP 200; Ctrl+C encerrou os três processos |
@@ -78,10 +105,11 @@ A suíte usou `America/Sao_Paulo` e verificou `1 de janeiro de 2027`. Conferiu a
 
 ## Arquivos
 
-- Central visual e tokens: `frontend/src/features/home/`, `frontend/src/features/saves/saves-screen.tsx`, `frontend/src/styles.css`.
+- Central visual, portão de orientação, fontes, tokens e aviso de sessão: `frontend/src/features/home/`, `frontend/src/features/orientation/`, `frontend/src/features/saves/saves-screen.tsx`, `frontend/src/features/auth/use-auth-session.ts`, `frontend/src/styles.css`, `frontend/src/assets/fonts/`.
 - DTO e leitura pelo módulo/adaptador: `frontend/src/api/saves-api.ts`, `backend/src/modules/save-context/`.
 - Cobertura de navegador: `frontend/tests/e2e/saves.spec.ts`, `playwright.config.ts`.
+- Diretriz compartilhada, critério e status: `AGENTS.md`, `docs/design/guia-visual.md`, `docs/futebas/FUTEBAS_Tarefas.md`, `docs/futebas/controle/tasks.json`, `docs/futebas/controle/STATUS.md`.
 - Aceite da TASK-014: `docs/decisoes/2026-12-11-aceite-task-014.md`.
-- Capturas: `docs/entregas/evidencias/TASK-015-central-390.png` e `docs/entregas/evidencias/TASK-015-central-1440.png`.
+- Capturas: lista completa e status de aceite no complemento desta entrega; as capturas `TASK-015-central-*` são históricas.
 
 TASK-016 não foi iniciada.

@@ -380,7 +380,7 @@
     "id": "TASK-015",
     "title": "Sistema visual e menu em catálogo",
     "refs": "4",
-    "paths": "apps/web/src/ui/, apps/web/src/features/home/",
+    "paths": "frontend/src/features/home/, frontend/src/features/orientation/, frontend/src/app.tsx, frontend/src/styles.css, frontend/src/assets/fonts/, frontend/tests/e2e/, AGENTS.md, docs/design/, docs/futebas/FUTEBAS_Tarefas.md, docs/futebas/controle/, docs/entregas/",
     "goal": "Fixar navegação e padrões visuais antes de multiplicar telas.",
     "work": [
       "Tokens de cor, tipografia, espaçamento, tabelas, cartões, formulários e avisos",
@@ -389,12 +389,13 @@
       "Áreas ainda indisponíveis identificadas com honestidade; dados fictícios apenas em ambiente de desenvolvimento"
     ],
     "checks": [
-      "Catálogo utilizável em 390, 768 e 1440 px",
-      "Foco visível, contraste e nomes acessíveis nos controles",
+      "Tela conferida em desktop 1440x900 e telefone em paisagem 844x390 e 667x375, com interação por toque e capturas reais",
+      "Telefone em retrato mostra orientação, preserva formulário e rota ao girar, sem bloquear desktop estreito nem duplicar envio",
+      "Foco visível, movimento reduzido, contraste, alvos de toque e nomes acessíveis nos controles",
       "Nenhum cartão promete funcionalidade implementada sem endpoint real"
     ],
     "excluded": "Recriar identidade de EA/FIFA; telas futuras; polimento escondendo falhas funcionais.",
-    "extra": "Implementação e evidências em docs/entregas/TASK-015.md; capturas completas em docs/entregas/evidencias/TASK-015-central-390.png e docs/entregas/evidencias/TASK-015-central-1440.png. E2E real com dois saves do mesmo clube e saldos isolados; aceite de Lucas em aberto.",
+    "extra": "Padrão permanente em docs/design/guia-visual.md; aceite visual aguardando. Relato e capturas anteriores (não aprovadas) e novas capturas desktop, telefone em paisagem/retrato e resposta do mouse em docs/entregas/TASK-015.md; status técnico PRONTA_PARA_REVISAO, TASK-016 não iniciada.",
     "deps": [
       "TASK-014"
     ],

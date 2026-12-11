@@ -24,6 +24,13 @@ Não presumir acesso ao chat anterior. Ler o contexto necessário antes da imple
 - Ao entregar, parar. Não iniciar outra task até novo pedido.
 - Nunca marcar aprovação de Lucas por conta própria. Distinguir pronta para revisão de aprovada.
 
+## Padrão visual e experiência do Gestor de Futebol
+
+- Toda interface nova ou alterada deve seguir o guia versionado [`docs/design/guia-visual.md`](docs/design/guia-visual.md). Esse padrão vale para a experiência inteira do jogo, incluindo partidas, calendário, elenco, táticas, transferências, negociações, financeiro, estádio, base, notícias, competições, estatísticas, tabelas, filtros, gráficos, formulários, modais e estados de carregamento, vazio e erro.
+- Preserve uma identidade visual comum e adapte a composição à tarefa da tela. Em táticas, campo e posições dos atletas têm prioridade; no financeiro, valores, vencimentos e comparação de receitas e despesas; em negociações, proposta, contraproposta e impacto no caixa antes da confirmação.
+- Use emojis, ilustrações, gráficos e efeitos de mouse quando ajudarem a reconhecer uma função ou entender dados reais. Não invente resultados, tendências, manchetes, partidas ou marcas em ilustrações.
+- Para cada task que alterar interface, conferir a tela renderizada em desktop e telefone em paisagem, testar a interação principal e entregar capturas reais para revisão. O critério não se aplica a tasks exclusivamente de backend. Até Lucas aprovar explicitamente a revisão visual da TASK-015, o guia deve manter o estado **“aguardando aceite visual”** e não pode citar capturas como exemplos aprovados.
+
 ## Qualidade e integridade
 
 Não entregar mocks como funcionalidade. Não usar localStorage como persistência do mundo. Não colocar regras econômicas/esportivas autoritativas no frontend. Não gerar histórico real fictício. Não cortar elenco pela posição do jogador na lista.

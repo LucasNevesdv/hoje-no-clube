@@ -127,6 +127,17 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await expect(page.locator(".slot-empty")).toHaveCount(5);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
 
+    const evidenceDirectory = resolve(process.cwd(), "docs/entregas/evidencias");
+    await mkdir(evidenceDirectory, { recursive: true });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-saves-vazios-1440x900.png") });
+    await page.getByRole("button", { name: "Novo jogo", exact: true }).first().click();
+    await expect(page.getByRole("heading", { name: "Novo jogo" })).toBeVisible();
+    await expect(page.getByLabel("Nome da carreira")).toBeVisible();
+    await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-nova-carreira-1440x900.png") });
+    await page.goto("/saves");
+    await expect(page.getByRole("heading", { name: "Meus saves" })).toBeVisible();
+
     const careerName = "Northvale primeira carreira";
     await startAnnualCareer(page, careerName);
     await expect(page.getByRole("heading", { name: careerName })).toBeVisible();
@@ -402,6 +413,14 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await expect(page.locator(".career-essential-date dd")).toHaveText("1 de janeiro de 2027");
     await expect(page.locator(".career-essential-cash dd")).toHaveText("R$\u00a01.234.567.890.123.456,78");
     await expect(page.locator('[data-panel-id="finances"] .career-panel-cash strong')).toHaveText("R$\u00a01.234.567.890.123.456,78");
+    const loadedFonts = await page.evaluate(async () => {
+      await document.fonts.ready;
+      return {
+        headings: document.fonts.check('700 24px "Barlow Condensed"'),
+        interface: document.fonts.check('400 16px "IBM Plex Sans"')
+      };
+    });
+    expect(loadedFonts).toEqual({ headings: true, interface: true });
     await page.reload();
     await expect(page.locator(".career-essential-cash dd")).toHaveText("R$\u00a01.234.567.890.123.456,78");
 
@@ -421,14 +440,14 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     const evidenceDirectory = resolve(process.cwd(), "docs/entregas/evidencias");
     await mkdir(evidenceDirectory, { recursive: true });
     for (const width of [320, 390, 768, 1440]) {
-      await page.setViewportSize({ width, height: width === 1440 ? 960 : 844 });
+      await page.setViewportSize({ width, height: width === 1440 ? 900 : 844 });
       const overflow = await page.evaluate(() => ({
         extra: document.documentElement.scrollWidth - window.innerWidth,
         elements: Array.from(document.querySelectorAll<HTMLElement>("body *"))
           .map((element) => ({
             tag: element.tagName,
             className: typeof element.className === "string" ? element.className : "",
-            text: element.innerText.slice(0, 64),
+            text: (element.innerText ?? "").slice(0, 64),
             right: Math.round(element.getBoundingClientRect().right),
             width: Math.round(element.getBoundingClientRect().width),
             scrollWidth: element.scrollWidth,
@@ -439,14 +458,16 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       }));
       expect(overflow.extra, `rolagem horizontal em ${width}px: ${JSON.stringify(overflow.elements)}`).toBe(0);
       expect(await page.locator(".career-identity h1").evaluate((element) => element.scrollWidth <= element.clientWidth), `título do clube excede em ${width}px`).toBe(true);
+      if (width === 320) await expect(page.getByRole("dialog")).toHaveCount(0);
     }
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-central-390.png"), fullPage: true });
-    await page.setViewportSize({ width: 1440, height: 960 });
+    await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-mobile-390-pagina-inteira.png"), fullPage: true, scale: "css" });
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-central-1440.png"), fullPage: true });
+    await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-desktop-1440-primeira-dobra.png"), fullPage: false });
+    await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-desktop-1440-pagina-inteira.png"), fullPage: true });
 
     const matchBox = await page.locator('[data-panel-id="next-match"]').boundingBox();
     const calendarBox = await page.locator('[data-panel-id="calendar"]').boundingBox();
@@ -460,7 +481,27 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     const lastPanelBox = await lastPanel.boundingBox();
     expect(lastPanelBox).not.toBeNull();
     expect(lastPanelBox!.y).toBeGreaterThanOrEqual(0);
-    expect(lastPanelBox!.y + lastPanelBox!.height).toBeLessThanOrEqual(960);
+    expect(lastPanelBox!.y + lastPanelBox!.height).toBeLessThanOrEqual(900);
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const matchPanel = page.locator('[data-panel-id="next-match"]');
+    const matchPanelBox = await matchPanel.boundingBox();
+    expect(matchPanelBox).not.toBeNull();
+    expect(await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches)).toBe(true);
+    await page.mouse.move(matchPanelBox!.x + matchPanelBox!.width * 0.18, matchPanelBox!.y + matchPanelBox!.height * 0.36);
+    await expect.poll(() => matchPanel.evaluate((element) => element.style.getPropertyValue("--pointer-x"))).toBe("18%");
+    const leftHover = await matchPanel.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-desktop-hover-esquerda.png") });
+    const leftPointer = await matchPanel.evaluate((element) => ({ x: element.style.getPropertyValue("--pointer-x"), y: element.style.getPropertyValue("--pointer-y") }));
+    await page.mouse.move(matchPanelBox!.x + matchPanelBox!.width * 0.82, matchPanelBox!.y + matchPanelBox!.height * 0.65);
+    await expect.poll(() => matchPanel.evaluate((element) => element.style.getPropertyValue("--pointer-x"))).toBe("82%");
+    const rightHover = await matchPanel.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-desktop-hover-direita.png") });
+    const rightPointer = await matchPanel.evaluate((element) => ({ x: element.style.getPropertyValue("--pointer-x"), y: element.style.getPropertyValue("--pointer-y") }));
+    expect(leftPointer).not.toEqual(rightPointer);
+    expect(Buffer.compare(leftHover, rightHover)).not.toBe(0);
+    await page.mouse.move(2, 2);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    expect(await matchPanel.locator(".career-illustration").evaluate((element) => getComputedStyle(element).transitionDuration)).toBe("0s");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
 
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.locator("body").press("Tab");
@@ -517,5 +558,135 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await page.goBack();
     await expect(page).toHaveURL(new RegExp(`/career/${firstSaveId}$`));
     await expect(page.locator(".career-essential-cash dd")).toHaveText("R$\u00a01.234.567.890.123.456,78");
+
+    const negativeCash = "-999999999999999999";
+    await migratorPool.query(
+      `UPDATE save_world_clubs SET balance_cents = $3::bigint
+       WHERE account_id = $1 AND save_id = $2 AND club_id = 'fixture-club-northvale'`,
+      [account.accountId, secondSaveId, negativeCash]
+    );
+    await page.goto(`/career/${secondSaveId}`);
+    await expect(page.locator(".career-essential-cash")).toHaveClass(/career-essential-cash--negative/);
+    await expect(page.locator(".career-essential-cash dd")).toHaveText("−R$\u00a09.999.999.999.999.999,99");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+  });
+
+  test("orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem", async ({ browser }) => {
+    test.setTimeout(120_000);
+    const account = await createAccount();
+    const context = await browser.newContext({
+      baseURL: "http://127.0.0.1:5173",
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+      deviceScaleFactor: 2,
+      locale: "pt-BR",
+      timezoneId: "America/Sao_Paulo"
+    });
+    try {
+      const page = await context.newPage();
+      let createRequests = 0;
+      page.on("request", (request) => {
+        if (request.method() === "POST" && new URL(request.url()).pathname === "/saves") createRequests += 1;
+      });
+      await page.goto("/login");
+      await expect(page.getByRole("dialog")).toContainText("Gire o celular para jogar");
+      await expect(page.getByRole("dialog")).toBeFocused();
+      expect(await page.locator(".orientation-content").getAttribute("inert")).not.toBeNull();
+      expect(await page.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(0);
+      expect(await page.evaluate(() => matchMedia("(orientation: portrait)").matches)).toBe(true);
+      const evidenceDirectory = resolve(process.cwd(), "docs/entregas/evidencias");
+      await mkdir(evidenceDirectory, { recursive: true });
+      await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-telefone-390x844-orientacao.png"), scale: "css" });
+      await page.keyboard.press("Tab");
+      expect(await page.locator(".orientation-content").evaluate((element) => element.contains(document.activeElement))).toBe(false);
+
+      await page.setViewportSize({ width: 844, height: 390 });
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(page.getByLabel("Login")).toBeVisible();
+      expect(await page.evaluate(() => matchMedia("(orientation: landscape)").matches)).toBe(true);
+      await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-login-telefone-844x390.png"), scale: "css" });
+      await signIn(page, account);
+      await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-saves-telefone-844x390.png"), scale: "css" });
+
+      await page.getByRole("button", { name: "Novo jogo", exact: true }).first().tap();
+      await expect(page.getByLabel("Nome da carreira")).toBeVisible();
+      await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-nova-carreira-telefone-844x390.png"), scale: "css" });
+      const careerName = "Northvale — revisão de rotação no celular com nome extenso";
+      await page.getByLabel("Nome da carreira").fill(careerName);
+      await page.getByLabel("Nome da carreira").focus();
+      await page.getByLabel("País").selectOption({ label: "Testland" });
+      await expect(page.getByLabel("País")).toHaveValue("fixture-country-testland");
+      await expect(page.getByLabel("Divisão")).toBeEnabled();
+      await page.getByLabel("Divisão").selectOption({ label: "Annual Test League" });
+      await expect(page.getByLabel("Divisão")).toHaveValue("fixture-division-annual");
+      await page.getByLabel("Nome da carreira").focus();
+      await page.setViewportSize({ width: 390, height: 844 });
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await expect(page.getByRole("dialog")).toBeFocused();
+      expect(await page.locator(".orientation-content").evaluate((element) => element.contains(document.activeElement))).toBe(false);
+      expect(createRequests).toBe(0);
+      await page.setViewportSize({ width: 844, height: 390 });
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(page.locator(".orientation-content")).not.toHaveAttribute("inert", "");
+      await expect(page.getByLabel("Nome da carreira")).toBeVisible();
+      await expect(page.getByLabel("Nome da carreira")).toHaveValue(careerName);
+      await expect(page.getByLabel("Nome da carreira")).toBeFocused();
+      await expect(page.getByLabel("País")).toHaveValue("fixture-country-testland");
+      await expect(page.getByLabel("Divisão")).toHaveValue("fixture-division-annual");
+      expect(createRequests).toBe(0);
+
+      await page.getByLabel("Buscar clube").fill("Northvale");
+      const northvale = page.getByRole("button", { name: /Northvale FC/ });
+      await expect(northvale).toBeVisible();
+      await northvale.tap();
+      await expect(page.getByText(/janeiro de 2027/)).toBeVisible();
+      await page.getByRole("button", { name: "Confirmar e criar carreira" }).tap();
+      await expect(page).toHaveURL(/\/saves\/[0-9a-f-]+\/preparing$/i);
+      expect(createRequests).toBe(1);
+      const saveId = page.url().match(/\/saves\/([0-9a-f-]+)\/preparing$/i)?.[1];
+      expect(saveId).toBeTruthy();
+      await expect.poll(async () => {
+        const result = await migratorPool.query<{ status: string }>("SELECT lifecycle_state AS status FROM saves WHERE account_id = $1 AND id = $2", [account.accountId, saveId]);
+        return result.rows[0]?.status;
+      }, { timeout: 70_000 }).toBe("ready");
+      await expect(page).toHaveURL(new RegExp(`/career/${saveId}$`), { timeout: 20_000 });
+      await expect(page.locator(".career-save-name")).toHaveText(careerName);
+      await expect(page.locator('[data-panel-id="next-match"]')).toBeVisible();
+      const firstPanel = await page.locator('[data-panel-id="next-match"]').boundingBox();
+      expect(firstPanel).not.toBeNull();
+      expect(firstPanel!.y + firstPanel!.height).toBeLessThanOrEqual(390);
+
+      for (const viewport of [{ width: 844, height: 390 }, { width: 667, height: 375 }]) {
+        await page.setViewportSize(viewport);
+        const layout = await page.evaluate(() => ({
+          overflow: document.documentElement.scrollWidth - window.innerWidth,
+          touchPoints: navigator.maxTouchPoints,
+          coarse: matchMedia("(pointer: coarse)").matches,
+          firstPanelBottom: document.querySelector('[data-panel-id="next-match"]')?.getBoundingClientRect().bottom ?? Infinity
+        }));
+        expect(layout.overflow).toBe(0);
+        expect(layout.touchPoints).toBeGreaterThan(0);
+        expect(layout.coarse).toBe(true);
+        expect(layout.firstPanelBottom).toBeLessThanOrEqual(viewport.height);
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.screenshot({ path: resolve(evidenceDirectory, `TASK-015-revisao-telefone-${viewport.width}x${viewport.height}-primeira-dobra.png`), scale: "css" });
+      }
+      await page.setViewportSize({ width: 667, height: 375 });
+      await migratorPool.query(
+        `UPDATE save_world_clubs SET balance_cents = $3::bigint
+         WHERE account_id = $1 AND save_id = $2 AND club_id = 'fixture-club-northvale'`,
+        [account.accountId, saveId, "-999999999999999999"]
+      );
+      await page.reload();
+      await expect(page.locator(".career-essential-cash")).toHaveClass(/career-essential-cash--negative/);
+      await expect(page.locator(".career-essential-cash dd")).toHaveText("−R$\u00a09.999.999.999.999.999,99");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+      await page.screenshot({ path: resolve(evidenceDirectory, "TASK-015-revisao-telefone-667x375-saldo-negativo.png"), scale: "css" });
+      await page.getByRole("button", { name: "Meus saves" }).tap();
+      await expect(page).toHaveURL(/\/saves$/);
+    } finally {
+      await context.close();
+    }
   });
 });

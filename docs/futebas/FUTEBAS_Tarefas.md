@@ -26,7 +26,7 @@ Lucas informou que já apagou a implementação anterior. A reconstrução come�
 4. Não implementar telas, endpoints ou regras futuras “aproveitando o embalo”. Contratos tipados e interfaces de extensão são permitidos quando necessários, com status de não implementados. Não preencher serviço futuro com retorno falso de sucesso.
 5. Não substituir persistência por localStorage, dados de produção por mocks, nem código funcional por telas estáticas para declarar conclusão.
 6. Testar o comportamento relevante: domínio, integração PostgreSQL quando houver estado e navegador quando houver UI. Usar amostras determinísticas em testes, sem eliminar aleatoriedade das partidas novas.
-7. Entregar evidências, arquivos alterados, comandos/resultados, limitações e roteiro para Lucas conferir. Dizer claramente o que não pôde ser executado.
+7. Entregar evidências, arquivos alterados, comandos/resultados, limitações e roteiro para Lucas conferir. Dizer claramente o que não pôde ser executado. Para toda task que alterar interface, conferir a tela renderizada em desktop e telefone em paisagem, testar a interação principal e apresentar capturas reais para revisão. Este critério não se aplica a tasks exclusivamente de backend. Seguir [`docs/design/guia-visual.md`](../design/guia-visual.md).
 8. Atualizar status e relatório da task. Encerrar o turno. Não executar a próxima task, abrir PR, fazer push ou publicar sem instrução correspondente. Commit local por task pode ser feito quando o repositório e a instrução de trabalho o autorizarem; registrar hash se existir.
 9. Não marcar APROVADA em nome de Lucas. A entrega técnica passa a PRONTA_PARA_REVISAO. O pedido explícito para iniciar a próxima pode registrar o aceite anterior, desde que não haja bloqueio escondido.
 10. Se uma task não couber em uma execução, produzir checkpoint e manter EM_ANDAMENTO. Não considerar tempo gasto, tela bonita, build ou quantidade de arquivos como prova de aceite.
@@ -939,7 +939,7 @@ Menu inteiro, modos extras de simulação, importar base pelo navegador.
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-014.  
 **Referência funcional:** seções 4 do Escopo Oficial.  
-**Área autorizada:** apps/web/src/ui/, apps/web/src/features/home/ e testes diretamente relacionados.  
+**Área autorizada:** frontend/src/features/home/, frontend/src/features/orientation/, frontend/src/app.tsx, frontend/src/styles.css, frontend/src/assets/fonts/, frontend/tests/e2e/ e documentação da diretriz visual, do status e da entrega.
 
 **Resultado esperado:** Fixar navegação e padrões visuais antes de multiplicar telas.
 
@@ -952,8 +952,11 @@ Menu inteiro, modos extras de simulação, importar base pelo navegador.
 
 ### Critérios de aceite verificáveis
 
-- Catálogo utilizável em 390, 768 e 1440 px
-- Foco visível, contraste e nomes acessíveis nos controles
+- Tela conferida em desktop 1440 × 900 e telefone em paisagem 844 × 390 e 667 × 375, sem rolagem horizontal e com a primeira ação principal visível
+- Telefone em retrato 390 × 844 mostra a orientação; girar preserva login, formulário, seleções e rota, sem envio duplicado; desktop estreito não recebe o bloqueio
+- Interação principal testada com teclado e toque; foco, alvos de toque, redução de movimento e nomes acessíveis conferidos
+- Capturas reais da primeira dobra e página inteira em desktop, primeira dobra em paisagem, orientação em retrato e resposta do mouse no mesmo cartão
+- Catálogo rolável em larguras pequenas, médias e desktop, mantendo os 13 painéis em ordem
 - Nenhum cartão promete funcionalidade implementada sem endpoint real
 - As regras transversais de persistência, autorização, datas, dinheiro e idempotência aplicáveis foram verificadas.
 - O relatório docs/entregas/TASK-015.md informa os testes realmente executados e um roteiro de conferência.

@@ -1,18 +1,115 @@
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/ibm-plex-sans-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/ibm-plex-sans-latin-ext-400.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/fonts/ibm-plex-sans-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/fonts/ibm-plex-sans-latin-ext-500.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./assets/fonts/ibm-plex-sans-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./assets/fonts/ibm-plex-sans-latin-ext-600.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/ibm-plex-sans-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/ibm-plex-sans-latin-ext-700.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/barlow-condensed-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/barlow-condensed-latin-ext-700.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("./assets/fonts/barlow-condensed-latin-800.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("./assets/fonts/barlow-condensed-latin-ext-800.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
 :root {
   color-scheme: dark;
-  --color-page: #0c1410;
-  --color-surface: #111b15;
-  --color-surface-raised: linear-gradient(145deg, rgb(25 38 29 / 97%), rgb(17 27 21 / 98%));
-  --color-surface-input: #111a14;
-  --color-border: rgb(191 227 198 / 15%);
-  --color-border-control: #435549;
-  --color-text: #f1f6f1;
-  --color-text-secondary: #b6c5b9;
-  --color-text-muted: #90a093;
-  --color-green: #9be3a9;
-  --color-green-strong: #28703d;
-  --color-green-hover: #32834a;
-  --color-focus: #8be39b;
+  --color-page: #111920;
+  --color-surface: #172129;
+  --color-surface-raised: linear-gradient(145deg, #202c35, #172129 74%);
+  --color-surface-input: #103d32;
+  --color-border: rgb(196 211 218 / 15%);
+  --color-border-control: #55716a;
+  --color-text: #f4f0e6;
+  --color-text-secondary: #b7c1c4;
+  --color-text-muted: #96a3a8;
+  --color-green: #83c2a8;
+  --color-green-strong: #176349;
+  --color-green-hover: #1d795b;
+  --color-focus: #ffc15a;
   --color-error-bg: rgb(114 48 34 / 18%);
   --color-error-border: rgb(235 155 130 / 35%);
   --color-error-text: #ffd2c3;
@@ -29,10 +126,10 @@
   --font-label: 12px;
   --font-body: 15px;
   --font-heading: clamp(27px, 7vw, 34px);
-  --table-surface: rgb(13 23 16 / 72%);
-  --table-header-surface: rgb(40 72 48 / 48%);
-  --table-border: rgb(161 199 168 / 18%);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --table-surface: rgb(16 61 50 / 56%);
+  --table-header-surface: rgb(23 99 73 / 42%);
+  --table-border: rgb(167 194 184 / 20%);
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -52,15 +149,15 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 50% 40%, rgb(33 84 50 / 25%), transparent 48%),
-    linear-gradient(145deg, var(--color-surface), #0b120e 70%);
+    radial-gradient(ellipse at 50% 42%, rgb(23 99 73 / 18%), transparent 52%),
+    linear-gradient(145deg, var(--color-surface), #111920 72%);
 }
 
 body::before {
   position: fixed;
   z-index: 0;
   inset: 0;
-  background-image: linear-gradient(rgb(237 255 241 / 2%) 1px, transparent 1px);
+  background-image: linear-gradient(rgb(233 239 239 / 2%) 1px, transparent 1px);
   background-size: 100% 72px;
   content: "";
   pointer-events: none;
@@ -100,7 +197,7 @@ a:focus-visible {
 .auth-card {
   width: 100%;
   padding: clamp(24px, 6vw, 52px);
-  border: 1px solid rgb(191 227 198 / 15%);
+  border: 1px solid var(--color-border);
   border-radius: 24px;
   background: var(--color-surface-raised);
   box-shadow: 0 28px 100px rgb(0 0 0 / 35%);
@@ -119,10 +216,12 @@ a:focus-visible {
   width: 48px;
   height: 48px;
   place-items: center;
-  border: 1px solid rgb(130 218 151 / 45%);
+  border: 1px solid rgb(255 193 90 / 52%);
   border-radius: 14px;
-  background: rgb(50 117 68 / 24%);
-  color: #a7edb5;
+  background: rgb(23 99 73 / 38%);
+  color: #ffc15a;
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: 20px;
   font-size: 15px;
   font-weight: 750;
   letter-spacing: 0.08em;
@@ -137,7 +236,7 @@ a:focus-visible {
 
 .auth-eyebrow {
   margin: 0 0 10px;
-  color: #9be3a9;
+  color: #ffc15a;
   font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.15em;
@@ -147,7 +246,9 @@ a:focus-visible {
 h1 {
   margin: 0;
   color: #f1f6f1;
-  font-size: clamp(27px, 7vw, 34px);
+  font-family: "Barlow Condensed", Impact, sans-serif;
+  font-size: clamp(32px, 7vw, 42px);
+  font-weight: 700;
   font-weight: 680;
   letter-spacing: -0.04em;
   line-height: 1.16;
@@ -187,7 +288,7 @@ h1 {
   border-radius: 11px;
   background: var(--color-surface-input);
   color: #f4f8f4;
-  caret-color: #9be3a9;
+  caret-color: #ffc15a;
 }
 
 .form-field input:hover:not(:disabled) {
@@ -212,13 +313,13 @@ h1 {
 
 .primary-button {
   width: 100%;
-  border: 1px solid #78cc88;
+  border: 1px solid #ffc15a;
   background: var(--color-green-strong);
-  color: #f6fff7;
+  color: #fff9ec;
 }
 
 .primary-button:hover:not(:disabled) {
-  border-color: #a1edac;
+  border-color: #ffda92;
   background: var(--color-green-hover);
 }
 
@@ -282,16 +383,16 @@ h1 {
 
 .secondary-button {
   min-width: 76px;
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 14px;
-  border: 1px solid #55705b;
-  background: #18251b;
-  color: #dce9de;
+  border: 1px solid #55716a;
+  background: #202c35;
+  color: #e7e8df;
 }
 
 .secondary-button:hover:not(:disabled) {
-  border-color: #8be39b;
-  background: #203527;
+  border-color: #ffc15a;
+  background: #26383c;
 }
 
 .saves-card .form-message {
@@ -419,15 +520,17 @@ h1 {
   align-items: flex-start;
   padding: 20px;
   overflow-wrap: anywhere;
-  border: 1px solid rgb(181 209 185 / 16%);
+  border: 1px solid rgb(196 211 218 / 15%);
   border-radius: 17px;
-  background: linear-gradient(150deg, rgb(30 45 34 / 88%), rgb(18 29 22 / 96%));
+  background: linear-gradient(150deg, #202c35, #172129 86%);
 }
 
 .slot-card h2 {
   margin: 15px 0 5px;
   color: #f0f6f1;
+  font-family: "Barlow Condensed", Impact, sans-serif;
   font-size: 18px;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.3;
 }
@@ -442,7 +545,7 @@ h1 {
 
 .slot-empty {
   border-style: dashed;
-  background: rgb(17 28 21 / 58%);
+  background: rgb(23 33 41 / 66%);
 }
 
 .slot-empty h2 {
@@ -508,7 +611,7 @@ h1 {
 
 .save-world-date {
   margin-top: 13px;
-  color: #a7e1af;
+  color: #ffdda0;
 }
 
 .save-card-state {
@@ -557,11 +660,11 @@ h1 {
 }
 
 .text-button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 5px 2px;
   border: 0;
   background: transparent;
-  color: #b8dfbd;
+  color: #b8d7c7;
   cursor: pointer;
   font-size: 13px;
   font-weight: 650;
@@ -571,7 +674,7 @@ h1 {
 }
 
 .text-button:hover {
-  color: #e4ffe8;
+  color: #ffdda0;
 }
 
 .danger-text {
@@ -862,7 +965,7 @@ h1 {
 }
 
 .inline-actions .secondary-button {
-  min-height: 40px;
+  min-height: 44px;
 }
 
 .confirm-overlay {
@@ -886,6 +989,7 @@ h1 {
 
 .confirm-dialog h3 {
   margin: 0;
+  font-family: "Barlow Condensed", Impact, sans-serif;
   font-size: 22px;
 }
 
@@ -896,7 +1000,7 @@ h1 {
 }
 
 .danger-button {
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 14px;
   border: 1px solid #bf7468;
   border-radius: 10px;
@@ -914,6 +1018,97 @@ h1 {
 .danger-button:disabled {
   cursor: wait;
   opacity: 0.7;
+}
+
+.orientation-shell {
+  display: grid;
+  width: min(100%, 1480px);
+  min-height: calc(100dvh - 64px);
+  place-items: center;
+}
+
+.orientation-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.orientation-content--blocked {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.orientation-gate {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+  background:
+    radial-gradient(ellipse at 50% 22%, rgb(23 99 73 / 39%), transparent 48%),
+    #111920;
+}
+
+.orientation-gate-card {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 450px);
+  padding: 26px 22px;
+  text-align: center;
+}
+
+.orientation-phone-art {
+  width: 112px;
+  height: 98px;
+  margin-bottom: 18px;
+}
+
+.orientation-phone rect {
+  fill: #103d32;
+  stroke: #f4f0e6;
+  stroke-width: 3;
+}
+
+.orientation-phone path {
+  fill: #176349;
+  stroke: #83c2a8;
+  stroke-width: 1.5;
+}
+
+.orientation-phone circle {
+  fill: #ffc15a;
+}
+
+.orientation-turn-arrow,
+.orientation-field-line {
+  fill: none;
+  stroke: #ffc15a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.orientation-eyebrow {
+  margin: 0 0 7px;
+  color: #ffc15a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.orientation-gate h1 {
+  font-size: clamp(34px, 8vw, 44px);
+  line-height: 1;
+}
+
+.orientation-gate-card > p:last-child {
+  max-width: 33ch;
+  margin: 12px 0 0;
+  color: #b7c1c4;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 @media (max-width: 1180px) {
@@ -1003,6 +1198,19 @@ h1 {
 
   .pagination-controls {
     justify-content: space-between;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 960px) and (pointer: coarse) {
+  #root {
+    min-height: 100dvh;
+    padding: 8px 10px;
+    place-items: start center;
+  }
+
+  .orientation-shell {
+    min-height: calc(100dvh - 16px);
+    place-items: start center;
   }
 }
 

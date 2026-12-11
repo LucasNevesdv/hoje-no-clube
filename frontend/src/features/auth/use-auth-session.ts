@@ -25,6 +25,7 @@ export function useAuthSession(): AuthSessionController {
   const [view, setView] = useState<AuthView>({ kind: "checking" });
   const [logoutPending, setLogoutPending] = useState(false);
   const viewRef = useRef(view);
+  const previouslyAuthenticated = useRef(false);
   const verificationSequence = useRef(0);
   const actionInProgress = useRef(false);
   viewRef.current = view;
@@ -34,7 +35,7 @@ export function useAuthSession(): AuthSessionController {
       return;
     }
     const sequence = ++verificationSequence.current;
-    const wasAuthenticated = viewRef.current.kind === "authenticated";
+    const wasAuthenticated = viewRef.current.kind === "authenticated" || previouslyAuthenticated.current;
     if (hidePrivateContent) {
       setView({ kind: "checking" });
     }
@@ -45,6 +46,7 @@ export function useAuthSession(): AuthSessionController {
         return;
       }
       if (session) {
+        previouslyAuthenticated.current = true;
         const path = window.location.pathname;
         const privatePath = path === "/saves" || path === "/saves/new" ||
           /^\/saves\/[0-9a-f-]+\/preparing$/i.test(path) || /^\/career\/[0-9a-f-]+$/i.test(path);
@@ -54,6 +56,7 @@ export function useAuthSession(): AuthSessionController {
       }
 
       const message = wasAuthenticated ? "Sua sessão expirou. Entre novamente." : null;
+      previouslyAuthenticated.current = false;
       window.history.replaceState({}, "", "/login");
       setView({ kind: "anonymous", message });
     } catch (error) {
@@ -102,6 +105,7 @@ export function useAuthSession(): AuthSessionController {
     try {
       const session = await loginRequest(loginName, password);
       verificationSequence.current += 1;
+      previouslyAuthenticated.current = true;
       window.history.pushState({}, "", "/saves");
       setView({ kind: "authenticated", session, message: null });
       return null;
@@ -123,6 +127,7 @@ export function useAuthSession(): AuthSessionController {
     try {
       await logoutRequest();
       verificationSequence.current += 1;
+      previouslyAuthenticated.current = false;
       window.history.pushState({}, "", "/login");
       setView({ kind: "anonymous", message: "Você saiu com segurança." });
     } catch (error) {

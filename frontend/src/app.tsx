@@ -1,8 +1,17 @@
 import { LoginScreen } from "./features/auth/login-screen.js";
 import { useAuthSession } from "./features/auth/use-auth-session.js";
 import { SavesScreen } from "./features/saves/saves-screen.js";
+import { OrientationGate } from "./features/orientation/orientation-gate.js";
 
 export function App() {
+  return (
+    <OrientationGate>
+      <AppContent />
+    </OrientationGate>
+  );
+}
+
+function AppContent() {
   const auth = useAuthSession();
 
   if (auth.view.kind === "checking") {
