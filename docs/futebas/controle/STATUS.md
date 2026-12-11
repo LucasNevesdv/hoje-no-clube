@@ -1,6 +1,6 @@
 # Estado do projeto
 
-TASK-001 a TASK-014 foram aprovadas por Lucas. TASK-015 está BLOQUEADA: a correção da inicialização foi publicada na homologação e validada no navegador, mas as 200 divisões do catálogo oficial não têm regulamentos, participantes confirmados ou partidas datadas para disponibilizar classificações e histórico. O aceite visual continua aguardando Lucas. TASK-016 não foi iniciada. As demais 164 tasks permanecem NAO_INICIADA. TASK-076 não está autorizada até pedido de publicação.
+TASK-001 a TASK-014 foram aprovadas por Lucas. TASK-015 está BLOQUEADA para aceite integral: o seletor de vagas foi corrigido e conferido no navegador com Novorizontino na vaga 1, mas ainda não há edições esportivas validadas para provar partidas anteriores e classificações nos cenários solicitados. O aceite visual continua aguardando Lucas. TASK-016 não foi iniciada. As demais 164 tasks permanecem NAO_INICIADA. TASK-076 não está autorizada até pedido de publicação.
 
 | Task | Estado | Evidência | Aceite Lucas |
 |---|---|---|---|
@@ -18,7 +18,7 @@ TASK-001 a TASK-014 foram aprovadas por Lucas. TASK-015 está BLOQUEADA: a corre
 | TASK-012 | APROVADA | docs/entregas/TASK-012.md; docs/entregas/TASK-012-complemento-calendario.md | Aceite autorizado no roteiro do PC 2, critérios verificados em 11/12/2026 |
 | TASK-013 | APROVADA | docs/entregas/TASK-013.md; docs/recuperacao-save.md; docs/decisoes/2026-12-11-aceite-task-013.md | Aprovada por Lucas em 11/12/2026 |
 | TASK-014 | APROVADA | docs/entregas/TASK-014.md; docs/decisoes/2026-12-11-aceite-task-014.md | Aprovada por Lucas em 11/12/2026 |
-| TASK-015 | BLOQUEADA | docs/entregas/TASK-015.md | Cobertura oficial de competições pendente; aceite visual também aguarda Lucas |
+| TASK-015 | BLOQUEADA | docs/entregas/TASK-015.md; capturas do seletor em docs/entregas/evidencias/ | Cobertura oficial de competições pendente; aceite visual também aguarda Lucas |
 | TASK-016 | NAO_INICIADA | — | — |
 | TASK-017 | NAO_INICIADA | — | — |
 | TASK-018 | NAO_INICIADA | — | — |

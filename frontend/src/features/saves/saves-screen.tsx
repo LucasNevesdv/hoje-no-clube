@@ -307,6 +307,8 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
             canCreate={listState === "loaded" && freeSlots > 0}
             requestedSlot={route.requestedSlot}
             occupiedSlots={[...occupiedSlots]}
+            saves={saves}
+            savesListState={listState}
             slotMessage={listState === "loaded" && freeSlots === 0 ? "As cinco vagas foram ocupadas. Volte ao painel para liberar uma vaga." : null}
             availabilityMessage={listState === "loading" ? "Confirmando as vagas da sua conta…" : listState === "error" ? "Não foi possível confirmar suas vagas. Volte ao painel e tente consultar novamente." : null}
             onBack={() => goTo("/saves")}
@@ -392,6 +394,8 @@ interface NewSaveFormProps {
   canCreate: boolean;
   requestedSlot: number | null;
   occupiedSlots: number[];
+  saves: SaveView[];
+  savesListState: ListState;
   slotMessage: string | null;
   availabilityMessage: string | null;
   onBack(): void;
@@ -404,7 +408,7 @@ interface CreateIntent {
   body: { managerName: string; catalogVersion: string; clubId: string; slotNumber: number };
 }
 
-function NewSaveForm({ canCreate, requestedSlot, occupiedSlots, slotMessage, availabilityMessage, onBack, onCreated, onRefreshSaves }: NewSaveFormProps) {
+function NewSaveForm({ canCreate, requestedSlot, occupiedSlots, saves, savesListState, slotMessage, availabilityMessage, onBack, onCreated, onRefreshSaves }: NewSaveFormProps) {
   const [managerName, setManagerName] = useState("");
   const [slotNumber, setSlotNumber] = useState(() => requestedSlot ?? ([1, 2, 3, 4, 5].find((slot) => !occupiedSlots.includes(slot)) ?? 1));
   const [countries, setCountries] = useState<CatalogCountry[]>([]);
@@ -633,11 +637,24 @@ function NewSaveForm({ canCreate, requestedSlot, occupiedSlots, slotMessage, ava
               setSlotNumber(Number(event.target.value));
               updateIntentFields();
             }}>
-              {[1, 2, 3, 4, 5].map((slot) => (
-                <option key={slot} value={slot} disabled={occupiedSlots.includes(slot)}>
-                  Vaga {slot}{occupiedSlots.includes(slot) ? " · ocupada" : " · livre"}
-                </option>
-              ))}
+              {[1, 2, 3, 4, 5].map((slot) => {
+                const save = saves.find((item) => item.slotNumber === slot);
+                const year = save ? worldYear(save.worldDate) : null;
+                const saveStatus = savesListState === "loaded"
+                  ? save
+                    ? year
+                      ? `${save.club.name} - ANO ${year}`
+                      : save.status === "initializing"
+                        ? `${save.club.name} - Preparando`
+                        : `${save.club.name} - Data indisponível`
+                    : "Livre"
+                  : savesListState === "loading" ? "Consultando" : "Indisponível";
+                return (
+                  <option key={slot} value={slot} disabled={savesListState !== "loaded" || Boolean(save)}>
+                    Vaga {slot} · {saveStatus}
+                  </option>
+                );
+              })}
             </select>
             {slotOccupied && <p className="form-message" role="alert">Essa vaga está ocupada. Escolha uma vaga livre para iniciar o jogo.</p>}
             {slotConflict && <p className="inline-help" role="status">Atualizamos os jogos da sua conta. Confira as vagas livres acima.</p>}

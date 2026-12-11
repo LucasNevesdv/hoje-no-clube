@@ -1,6 +1,6 @@
 # Guia visual e de experiência — Gestor de Futebol
 
-**Versão:** 1.0.0
+**Versão:** 1.1.0
 **Estado:** aguardando aceite visual da revisão da TASK-015.
 **Referência de implementação:** `frontend/src/styles.css` e `frontend/src/features/home/career-home.css`.
 
@@ -29,6 +29,18 @@ Este guia define a identidade visual compartilhada do jogo. Cada tela adapta sua
 - Composição muda de acordo com a tarefa: campo e posições dominam em táticas; valores, vencimentos e comparação de receitas/despesas dominam em financeiro; proposta, contraproposta e impacto no caixa ficam claros antes de confirmar negociação.
 - Calendário destaca datas confirmadas pela carreira. Gráficos, resultados, manchetes, patrocinadores e tendências só aparecem quando houver dados correspondentes.
 - Uma explicação curta pode apresentar módulos ainda indisponíveis. Evitar repetir selos de indisponibilidade em todos os cartões.
+
+## Prévia compacta da central
+
+Os 13 cartões mostram dados reais do save antes do clique e abrem o detalhe da mesma carreira. Ao retornar, exibem as mudanças confirmadas pelo gestor. O cartão não tem rolagem interna; a página mantém rolagem vertical e deve funcionar por toque no telefone em paisagem. Use a matriz do [Escopo Oficial, seção 4.1](../futebas/referencias/Jogo_Futebol_Escopo_Oficial.md#41-pr%C3%A9via-compacta-na-central) como contrato de conteúdo e task responsável.
+
+Finanças priorizam caixa, movimento líquido mensal e a próxima obrigação ou atraso. Treinamento mostra nível e a evolução mais recente de um atleta. Competições mostram classificação com o clube do gestor destacado, ou a chave da fase. Próxima partida apresenta escudos válidos, mando, adversário, posições e forças de defesa, meio-campo e ataque. Os demais cartões antecipam calendário; tamanho e disponibilidade do elenco; formação; janela e negociações; cargos e vencimentos da comissão; notícia e estado da torcida; capacidade, público e obras do estádio; relatórios e candidatos da base; contratos e parcelas de patrocínio; e campanha, gols, recordes e títulos.
+
+Valores, partidas, posições, evolução e notícias vêm do save. Ausência de informação deve ser rotulada como indisponível; não apresentar zero, escudo, placar, manchete ou tendência inventados. A prévia e o módulo completo usam o mesmo contexto de carreira.
+
+## Fluxo esportivo
+
+O pré-jogo permite comparar os 11 titulares de cada lado antes da confirmação **Simular partida**. Depois da confirmação, a simulação minuto a minuto leva aos resultados da rodada, à classificação ou chave atualizada e ao retorno à central. Mostrar cada etapa e o estado salvo; não substituir a ação do gestor por um resultado silencioso.
 
 ## Ilustrações e ícones
 

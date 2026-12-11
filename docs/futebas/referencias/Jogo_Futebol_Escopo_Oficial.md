@@ -80,6 +80,32 @@ O menu principal não usará uma sidebar lateral. Será uma página com rolagem 
 
 A organização visual detalhada poderá ser refinada depois, preservando a navegação por catálogo e todas as funções. Não se presume uma tela de partida com controle direto nem um editor de sessões de treinamento.
 
+### 4.1. Prévia compacta na central
+
+Os 13 painéis da central devem mostrar uma prévia compacta com informações reais do save antes do clique. A prévia abre o módulo no mesmo contexto de carreira e, ao voltar, reflete as alterações que o gestor confirmou. Nenhum cartão tem rolagem interna; a página da central tem rolagem vertical e funciona por toque no telefone em paisagem. Dado ausente, saldo zero e resultado indisponível são estados diferentes; a prévia não inventa valores ou acontecimentos.
+
+| Painel | Informação antes do clique | Task do módulo |
+| --- | --- | --- |
+| Próxima partida | Escudos válidos, mando, adversário, posições na liga e forças de defesa, meio-campo e ataque | TASK-033 |
+| Calendário | Data mundial, próxima partida e situação dos compromissos próximos | TASK-028 |
+| Elenco e táticas | Tamanho do elenco, disponibilidade para a próxima partida e formação salva | TASK-017, TASK-018 e TASK-019 |
+| Transferências | Janela atual, negociações abertas e lista de atletas acompanhados | TASK-043 e TASK-044 |
+| Funcionários | Quatro cargos, ocupação e próximo contrato a vencer | TASK-047 |
+| Treinamento e evolução | Nível atual e a evolução mais recente de um atleta | TASK-052, com evolução de TASK-051 |
+| Redes sociais e notícias | Notícia ou evento mais recente do save e situação da torcida | TASK-056 |
+| Estádio | Capacidade disponível, público recente e situação de obras | TASK-060 |
+| Categorias de base | Nível da estrutura, próximo relatório e candidatos que aguardam decisão | TASK-050 |
+| Financeiro | Caixa, movimento líquido do mês e próxima obrigação ou obrigação em atraso | TASK-023 |
+| Patrocínios | Contratos ativos, próxima parcela e prazo para renovação | TASK-062 |
+| Competições | Recorte da classificação com o clube do gestor destacado ou chave da fase | TASK-028 |
+| Estatísticas do clube | Campanha da temporada, gols, recorde relevante e títulos do histórico | TASK-034 |
+
+Quando a informação necessária ainda não existir, o cartão explica esse estado e mantém a navegação honesta. A implementação da prévia pertence à task do módulo indicado na tabela; TASK-015 fixa o comportamento visual compartilhado.
+
+### 4.2. Fluxo de partida
+
+Antes de confirmar a simulação, o gestor compara os 11 titulares de cada lado. Em seguida confirma **Simular partida**; a partida acontece minuto a minuto, mostra os resultados da rodada e atualiza a classificação ou a chave da fase antes de retornar à central. Escalações e resultados continuam vinculados ao mesmo save.
+
 ## 5. Papel do usuário e do treinador
 
 O usuário é o gestor com decisão final sobre formação e tática, mesmo com um treinador contratado.

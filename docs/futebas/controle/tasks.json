@@ -392,7 +392,8 @@
       "Tela conferida em desktop 1440x900 e telefone em paisagem 844x390 e 667x375, com interação por toque e capturas reais",
       "Telefone em retrato mostra orientação, preserva formulário e rota ao girar, sem bloquear desktop estreito nem duplicar envio",
       "Foco visível, movimento reduzido, contraste, alvos de toque e nomes acessíveis nos controles",
-      "Nenhum cartão promete funcionalidade implementada sem endpoint real"
+      "Nenhum cartão promete funcionalidade implementada sem endpoint real",
+      "A matriz de prévias dos 13 painéis, seu fluxo e suas tasks responsáveis estão documentados sem declarar módulos futuros implementados"
     ],
     "excluded": "Recriar identidade de EA/FIFA; telas futuras; polimento escondendo falhas funcionais.",
     "extra": "Padrão permanente em docs/design/guia-visual.md; aceite visual aguardando. Correção de inicialização publicada e medida em docs/entregas/TASK-015.md; TASK-015 BLOQUEADA enquanto as 200 divisões oficiais não tiverem regulamentos, participantes confirmados e partidas datadas. TASK-016 não iniciada.",
@@ -446,7 +447,8 @@
     "checks": [
       "Atleta lesionado continua contando no elenco",
       "Perfil de goleiro apresenta atributos próprios",
-      "Recarregar conserva filtros pertinentes e dados do servidor"
+      "Recarregar conserva filtros pertinentes e dados do servidor",
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Arraste tático, configuração de treino ou alteração manual de atributo.",
     "extra": "",
@@ -473,7 +475,8 @@
     "checks": [
       "Não transformar 4-3-3 em cinco meias por arraste",
       "Jogador suspenso na liga pode ser elegível na copa",
-      "Atacante no gol sofre perda coerente sem alterar permanentemente o atributo-base"
+      "Atacante no gol sofre perda coerente sem alterar permanentemente o atributo-base",
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Motor de partidas, escalação automática gerencial do usuário.",
     "extra": "",
@@ -500,7 +503,8 @@
     "checks": [
       "Arraste inválido reverte com explicação",
       "Onze titulares e banco sobrevivem a recarga",
-      "Mudar sugestão não substitui silenciosamente decisão manual"
+      "Mudar sugestão não substitui silenciosamente decisão manual",
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Interferência durante a partida, drag sem validação de servidor.",
     "extra": "",
@@ -606,7 +610,8 @@
     "checks": [
       "Extrato totaliza exatamente o livro financeiro",
       "Venda parcelada não mostra total como dinheiro já recebido",
-      "Cenários exibem hipóteses e alerta não vira bloqueio de gasto"
+      "Cenários exibem hipóteses e alerta não vira bloqueio de gasto",
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Criar lançamentos só para a tela; prometer lucro garantido.",
     "extra": "",
@@ -744,7 +749,8 @@
     "checks": [
       "Torneio continental secundário não some do menu",
       "Liga cruzada aparece nos dois anos civis corretos",
-      "Tabela vista no navegador corresponde aos resultados persistidos"
+      "Tabela vista no navegador corresponde aos resultados persistidos",
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Apresentar competição apenas pelo nome como se estivesse implementada.",
     "extra": "",
@@ -883,7 +889,8 @@
     "checks": [
       "Não há modo rápido separado nem pausa para tática",
       "Gol, substituição, expulsão e lesão aparecem na ordem do log",
-      "Reconectar não reinicia cronômetro como uma nova partida nem duplica efeitos"
+      "Reconectar não reinicia cronômetro como uma nova partida nem duplica efeitos",
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Fingir processamento concluído; esconder erro; sacrificar prorrogação/pênaltis para caber em dez segundos.",
     "extra": "",
@@ -911,7 +918,8 @@
     "checks": [
       "Campeão controlado pela IA também ganha troféu",
       "Totals individuais reconciliam com eventos de partidas",
-      "Histórico real ausente aparece como indisponível, não como zero nem conquista inventada"
+      "Histórico real ausente aparece como indisponível, não como zero nem conquista inventada",
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Pesquisar todo o histórico mundial nesta task; misturar assistências de clube ao indicador solicitado.",
     "extra": "",
@@ -1157,7 +1165,8 @@
     "checks": [
       "Não listado continua consultável e negociável quando elegível",
       "Livre não exibe taxa de transferência exigida",
-      "Lista usa fonte do save; filtros não baixam todos os 78 mil perfis"
+      "Lista usa fonte do save; filtros não baixam todos os 78 mil perfis",
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Implementar negociação inteira na tabela; criar filtro enganoso de jogador importante.",
     "extra": "",
@@ -1187,7 +1196,8 @@
     "checks": [
       "Parcelamento soma exatamente o total e mostra datas",
       "Oferta recusada não cria dívida nem vínculo",
-      "Usuário escolhe promessas; confirmação duplicada é idempotente"
+      "Usuário escolhe promessas; confirmação duplicada é idempotente",
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Assinar automaticamente porque usuário abriu proposta; veto por reserva de caixa futura.",
     "extra": "",
@@ -1273,7 +1283,8 @@
     "checks": [
       "Contratação aparece na folha e no serviço de efeito correto",
       "Sugestão não muda escalação sem aceite",
-      "Não aparece opção de contratar olheiro separado"
+      "Não aparece opção de contratar olheiro separado",
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Delegação geral, clube gerido pelo treinador.",
     "extra": "",
@@ -1354,7 +1365,8 @@
     "checks": [
       "Candidato rejeitado não conta entre os 30",
       "Promovido aparece no profissional e sai da lista júnior",
-      "Nenhum botão leva a calendário de juniores inexistente"
+      "Nenhum botão leva a calendário de juniores inexistente",
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Criar tarefas de treino ou torneios da base.",
     "extra": "",
@@ -1409,7 +1421,8 @@
     "checks": [
       "Zero crescimento em um mês não é rotulado automaticamente como fracasso",
       "Comparação usa snapshots persistidos",
-      "Não existe formulário de exercícios, intensidade ou rotina de treino"
+      "Não existe formulário de exercícios, intensidade ou rotina de treino",
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Novo simulador de treinamento ou campeonato de juniores.",
     "extra": "",
@@ -1520,7 +1533,8 @@
     "checks": [
       "Texto e indicador referenciam o mesmo acontecimento",
       "Rumor aparece como rumor",
-      "Usuário entende por que pressão mudou e qual obrigação está pendente"
+      "Usuário entende por que pressão mudou e qual obrigação está pendente",
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Botões de resolver crise automaticamente; conteúdo real sobre vida privada.",
     "extra": "",
@@ -1631,7 +1645,8 @@
     "checks": [
       "Simulação de proposta não credita dinheiro",
       "Prazo/capacidade da interface correspondem ao servidor",
-      "Em jogo em casa, preço específico prevalece claramente sobre padrão"
+      "Em jogo em casa, preço específico prevalece claramente sobre padrão",
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Checkout externo, financiamento sem contrato ou obras decorativas.",
     "extra": "",
@@ -1687,7 +1702,8 @@
     "checks": [
       "Maior número nominal não esconde prazo ou bônus condicionais",
       "Assinatura aparece na agenda financeira",
-      "Categoria com contrato ativo respeita regra de substituição aprovada"
+      "Categoria com contrato ativo respeita regra de substituição aprovada",
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Assinar automaticamente proposta mais alta; mostrar empresa fictícia como real.",
     "extra": "",

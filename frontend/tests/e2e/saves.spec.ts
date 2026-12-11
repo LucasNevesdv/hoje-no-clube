@@ -204,6 +204,23 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await expect(page.locator(".save-card").filter({ hasText: "Northvale FC" }).getByRole("heading", { name: "Northvale FC · 2027" })).toBeVisible();
     await expect(page.locator(".save-card").filter({ hasText: "Northvale FC" }).getByRole("button", { name: "Continuar jogo" })).toBeVisible();
     await expect(page.locator(".slot-empty").filter({ hasText: "Vaga 1" }).getByRole("button", { name: "Novo jogo" })).toBeVisible();
+
+    await openNewGame(page, 1);
+    await expect(page.locator("#slot-choice option[value='4']"))
+      .toHaveText("Vaga 4 · Northvale FC - ANO 2027");
+    await expect(page.locator("#slot-choice option[value='4']")).toBeDisabled();
+    for (const freeSlot of [1, 2, 3, 5]) {
+      await expect(page.locator(`#slot-choice option[value='${freeSlot}']`))
+        .toHaveText(`Vaga ${freeSlot} · Livre`);
+      await expect(page.locator(`#slot-choice option[value='${freeSlot}']`)).toBeEnabled();
+    }
+    await chooseCatalogOption(page, "País", "Testland");
+    await chooseCatalogOption(page, "Divisão", "Annual Test League");
+    await expect(page.locator("#slot-choice option[value='4']"))
+      .toHaveText("Vaga 4 · Northvale FC - ANO 2027");
+    await page.locator(".back-link").click();
+    await expect(page.getByRole("heading", { name: "Meus jogos" })).toBeVisible();
+
     await page.getByRole("button", { name: "Continuar jogo" }).click();
     await expect(page).toHaveURL(new RegExp(`/career/${saveId}$`));
     await expect(page.locator(".career-save-name")).toHaveText(`Gestor: ${managerName}`);

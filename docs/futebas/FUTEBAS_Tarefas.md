@@ -45,6 +45,12 @@ Jogo de gestão de clubes no navegador, uso pessoal, login/senha e até cinco sa
 
 A partida tem um único modo, minuto a minuto, aproximadamente dez segundos, até o fim; o treinador substitui. Qualidade e contexto alteram probabilidades, sem garantir vitória nem forçar placares inéditos. Eventos e estatísticas precisam concordar. As demais ligas e todos os clubes têm vida esportiva, financeira e gerencial.
 
+### 3.1. Contrato das prévias da central
+
+Todos os 13 painéis antecipam dados reais do save antes do clique, abrem o módulo no mesmo contexto da carreira e refletem mudanças confirmadas quando o gestor volta. Cartões não têm rolagem interna; a central usa rolagem vertical e funciona por toque no telefone em paisagem. Conteúdo e task responsável estão na matriz vinculante da [seção 4.1 do Escopo Oficial](referencias/Jogo_Futebol_Escopo_Oficial.md#41-pr%C3%A9via-compacta-na-central). As tasks do módulo entregam e verificam sua própria prévia; TASK-015 estabelece o padrão visual compartilhado.
+
+O fluxo de partida é comparar os 11 titulares de cada lado, confirmar **Simular partida**, acompanhar a simulação minuto a minuto, conferir os resultados da rodada, ver classificação ou chave atualizada e voltar à central.
+
 São 96 países. Os elencos são os de 2026 fornecidos; calendário anual começa em janeiro de 2027 com divisões correspondentes; cruzado começa em 2026 na temporada 2026/27. Atualizar divisão não troca elenco automaticamente. O estado temporal das outras ligas deve ser definido expressamente.
 
 Profissional: 16–50; relacionados: até 26; juniores: 0–30 e sem campeonatos. Abaixo de 16, promover jovens aleatórios, gerando só a quantidade faltante. Aos 20 sem promoção, sair dos juniores. Potencial é intervalo dinâmico e treinamento é relatório, não comando de exercícios.
@@ -952,6 +958,7 @@ Menu inteiro, modos extras de simulação, importar base pelo navegador.
 
 ### Critérios de aceite verificáveis
 
+- A decisão das 13 prévias compactas, o fluxo de partida e os vínculos com as tasks dos módulos estão registrados no Escopo Oficial e no guia visual; esta task fixa o padrão compartilhado e não declara módulos futuros implementados.
 - Tela conferida em desktop 1440 × 900 e telefone em paisagem 844 × 390 e 667 × 375, sem rolagem horizontal e com a primeira ação principal visível
 - Telefone em retrato 390 × 844 mostra a orientação; girar preserva login, formulário, seleções e rota, sem envio duplicado; desktop estreito não recebe o bloqueio
 - Interação principal testada com teclado e toque; foco, alvos de toque, redução de movimento e nomes acessíveis conferidos
@@ -1023,6 +1030,7 @@ Criar estatísticas históricas inventadas, alterar atributos ou negociar.
 
 ### Critérios de aceite verificáveis
 
+- A prévia Elenco e táticas mostra tamanho do elenco e disponibilidade reais do save e abre esse mesmo elenco; alterações confirmadas aparecem quando o gestor volta.
 - Atleta lesionado continua contando no elenco
 - Perfil de goleiro apresenta atributos próprios
 - Recarregar conserva filtros pertinentes e dados do servidor
@@ -1057,6 +1065,7 @@ Arraste tático, configuração de treino ou alteração manual de atributo.
 
 ### Critérios de aceite verificáveis
 
+- A prévia Elenco e táticas mostra a formação salva e disponibilidade real para a próxima partida, no mesmo save.
 - Não transformar 4-3-3 em cinco meias por arraste
 - Jogador suspenso na liga pode ser elegível na copa
 - Atacante no gol sofre perda coerente sem alterar permanentemente o atributo-base
@@ -1091,6 +1100,7 @@ Motor de partidas, escalação automática gerencial do usuário.
 
 ### Critérios de aceite verificáveis
 
+- A prévia Elenco e táticas apresenta a formação e os titulares salvos; a navegação ao campo tático mantém o mesmo contexto da carreira.
 - Arraste inválido reverte com explicação
 - Onze titulares e banco sobrevivem a recarga
 - Mudar sugestão não substitui silenciosamente decisão manual
@@ -1227,6 +1237,7 @@ Negociar novos patrocínios, empréstimos de atleta ou gerar crise completa.
 
 ### Critérios de aceite verificáveis
 
+- A prévia Financeiro mostra caixa, movimento líquido do mês e próxima obrigação ou atraso do mesmo save; ao voltar, reflete lançamentos confirmados.
 - Extrato totaliza exatamente o livro financeiro
 - Venda parcelada não mostra total como dinheiro já recebido
 - Cenários exibem hipóteses e alerta não vira bloqueio de gasto
@@ -1397,6 +1408,7 @@ Resolver todos os conflitos com maratona artificial; partidas de seleções ou d
 
 ### Critérios de aceite verificáveis
 
+- A prévia Calendário mostra data mundial e próximo compromisso; a prévia Competições mostra tabela ou chave real com o clube do gestor destacado, ambas no mesmo save.
 - Torneio continental secundário não some do menu
 - Liga cruzada aparece nos dois anos civis corretos
 - Tabela vista no navegador corresponde aos resultados persistidos
@@ -1567,6 +1579,7 @@ Modalidade de ressimular resultado confirmado; bilheteria duplicada; longas tran
 
 ### Critérios de aceite verificáveis
 
+- A prévia Próxima partida usa confronto e escudos válidos, mando, posições na liga e forças reais de defesa, meio-campo e ataque do save.
 - Não há modo rápido separado nem pausa para tática
 - Gol, substituição, expulsão e lesão aparecem na ordem do log
 - Reconectar não reinicia cronômetro como uma nova partida nem duplica efeitos
@@ -1601,6 +1614,7 @@ Fingir processamento concluído; esconder erro; sacrificar prorrogação/pênalt
 
 ### Critérios de aceite verificáveis
 
+- A prévia Estatísticas do clube mostra campanha, gols, recordes e títulos do mesmo save; ausência de histórico aparece como indisponível, não como zero.
 - Campeão controlado pela IA também ganha troféu
 - Totals individuais reconciliam com eventos de partidas
 - Histórico real ausente aparece como indisponível, não como zero nem conquista inventada
@@ -1907,6 +1921,7 @@ Criar comprador fictício infinito ou leilão; abrir exceção à janela sem apr
 
 ### Critérios de aceite verificáveis
 
+- A prévia Transferências mostra janela, negociações abertas e atletas acompanhados do save; retornar do módulo reflete mudanças confirmadas.
 - Não listado continua consultável e negociável quando elegível
 - Livre não exibe taxa de transferência exigida
 - Lista usa fonte do save; filtros não baixam todos os 78 mil perfis
@@ -1941,6 +1956,7 @@ Implementar negociação inteira na tabela; criar filtro enganoso de jogador imp
 
 ### Critérios de aceite verificáveis
 
+- A prévia Transferências reflete proposta, contraproposta e contratação confirmadas no mesmo save.
 - Parcelamento soma exatamente o total e mostra datas
 - Oferta recusada não cria dívida nem vínculo
 - Usuário escolhe promessas; confirmação duplicada é idempotente
@@ -2043,6 +2059,7 @@ Olheiro contratável separado; staff com efeito só cosmético.
 
 ### Critérios de aceite verificáveis
 
+- A prévia Funcionários mostra os quatro cargos, sua ocupação e o contrato mais próximo do vencimento.
 - Contratação aparece na folha e no serviço de efeito correto
 - Sugestão não muda escalação sem aceite
 - Não aparece opção de contratar olheiro separado
@@ -2145,6 +2162,7 @@ Competições de base, taxa de contratação de candidato ou promoção de todos
 
 ### Critérios de aceite verificáveis
 
+- A prévia Categorias de base mostra nível da estrutura, próximo relatório e candidatos aguardando decisão.
 - Candidato rejeitado não conta entre os 30
 - Promovido aparece no profissional e sai da lista júnior
 - Nenhum botão leva a calendário de juniores inexistente
@@ -2213,6 +2231,7 @@ Escolher treinos manualmente; usar potencial como teto fixo ou crescimento garan
 
 ### Critérios de aceite verificáveis
 
+- A prévia Treinamento e evolução mostra nível atual e o registro mais recente de evolução de um atleta do save.
 - Zero crescimento em um mês não é rotulado automaticamente como fracasso
 - Comparação usa snapshots persistidos
 - Não existe formulário de exercícios, intensidade ou rotina de treino
@@ -2349,6 +2368,7 @@ Chat social com pessoas reais, publicação externa ou uso obrigatório de LLM.
 
 ### Critérios de aceite verificáveis
 
+- A prévia Redes sociais e notícias mostra o evento mais recente e a situação da torcida do save; rumor permanece identificado como rumor.
 - Texto e indicador referenciam o mesmo acontecimento
 - Rumor aparece como rumor
 - Usuário entende por que pressão mudou e qual obrigação está pendente
@@ -2485,6 +2505,7 @@ Crédito pessoal livre para contratar atleta; punições inéditas por inadimpl�
 
 ### Critérios de aceite verificáveis
 
+- A prévia Estádio mostra capacidade disponível, público recente e obras do mesmo save.
 - Simulação de proposta não credita dinheiro
 - Prazo/capacidade da interface correspondem ao servidor
 - Em jogo em casa, preço específico prevalece claramente sobre padrão
@@ -2553,6 +2574,7 @@ Parcerias reais alegadas, receitas sem contrato ou patrocínio ilimitado.
 
 ### Critérios de aceite verificáveis
 
+- A prévia Patrocínios mostra contratos ativos, próxima parcela e prazo para renovação do mesmo save.
 - Maior número nominal não esconde prazo ou bônus condicionais
 - Assinatura aparece na agenda financeira
 - Categoria com contrato ativo respeita regra de substituição aprovada

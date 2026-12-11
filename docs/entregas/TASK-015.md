@@ -201,3 +201,50 @@ As três carreiras de cada série ficaram prontas com o mesmo clube, seeds disti
 - Alterações incluem as migrations 0015/0016, preparação e leitura da base versionada, overrides esparsos, compatibilidade de saves antigos, rotas de estado, worker/supervisor, CLI do catálogo e testes PostgreSQL. Não houve alteração de frontend nem de capturas aprovadas. O guia visual continua **aguardando aceite visual**.
 
 TASK-015 permanece aberta até que a cobertura oficial de competições permita produzir e consultar classificações e resultados anteriores corretamente. TASK-016 não foi iniciada.
+
+## Complemento — rótulos de vagas, prévias e prova de competições
+
+**Estado:** TASK-015 continua **BLOQUEADA** para aceite integral. O seletor de vagas foi corrigido e conferido no navegador real. O aceite visual continua **aguardando Lucas**. TASK-016 não foi iniciada.
+
+### Seletor “Vaga do jogo”
+
+O formulário usa a lista de saves já consultada pelo painel. Para cada `slotNumber`, deriva o nome do clube atual e o ano da `worldDate` persistida. Uma carreira em preparação sem data mostra “Preparando”; uma vaga livre aparece como “Livre”. As cinco opções ficam na ordem de 1 a 5. Saves ocupados e estados em que a lista ainda não pode ser confirmada ficam visíveis e desabilitados para criação. Alterar o país, a divisão ou o clube do formulário não altera o rótulo do save que ocupa a vaga.
+
+Conferi com o catálogo oficial ativo, usando uma conta descartável e o percurso real do navegador. Criei uma carreira pronta do Novorizontino na vaga 1, abri “Novo jogo”, escolhi Alemanha → Bundesliga e conferi a lista aberta. A vaga 1 manteve “Vaga 1 · Novorizontino - ANO 2027” e estava desabilitada; as vagas 2–5 estavam livres e habilitadas. Após selecionar outra vaga, o rótulo da vaga 1 permaneceu igual. Repeti a interação em telefone em paisagem por toque. A conta e a carreira descartáveis foram removidas. Uma consulta de integridade confirmou zero contas `task015_slot_*` e uma carreira pronta do gestor `teste`, Novorizontino, na vaga 1; nenhum dado pessoal foi alterado.
+
+Capturas reais da interação:
+
+- [Seletor aberto — desktop 1440 × 900](evidencias/TASK-015-seletor-vagas-alemanha-1440x900.png)
+- [País e divisão selecionados — desktop 1440 × 900](evidencias/TASK-015-seletor-vagas-alemanha-1440x900-contexto.png)
+- [Seletor aberto por toque — telefone em paisagem 844 × 390](evidencias/TASK-015-seletor-vagas-alemanha-844x390.png)
+- [País e divisão selecionados — telefone em paisagem 844 × 390](evidencias/TASK-015-seletor-vagas-alemanha-844x390-contexto.png)
+
+O E2E de saves também verifica com a API e o PostgreSQL reais que a vaga ocupada continua identificada corretamente depois de selecionar país e divisão, enquanto somente as vagas livres podem ser escolhidas.
+
+### Decisão de produto da central
+
+A matriz das 13 prévias compactas e suas tasks responsáveis foi registrada no [Escopo Oficial, seção 4.1](../futebas/referencias/Jogo_Futebol_Escopo_Oficial.md#41-pr%C3%A9via-compacta-na-central), no [guia visual v1.1.0](../design/guia-visual.md) e no escopo operativo. A regra determina dados reais do mesmo save, retorno que reflete alterações confirmadas, cartões sem rolagem interna, central com rolagem vertical e suporte a toque em paisagem. Os critérios foram vinculados às tasks dos respectivos módulos. O fluxo de partida aprovado — comparar os 11 titulares, confirmar “Simular partida”, assistir à simulação minuto a minuto, conferir resultados, classificação/chave e voltar à central — também está documentado. Isso registra o contrato de produto; não declara os módulos futuros implementados.
+
+O guia continua marcado **aguardando aceite visual**. As novas capturas são evidência da revisão e não foram vinculadas como exemplos aprovados.
+
+### Prova esportiva e bloqueios restantes
+
+O preparador já tem o caminho de leitura em `catalog_alignment_editions`: `pre-entry-alignment-store.ts` procura uma edição pela versão do catálogo, divisão e temporada ativa; `PostgresWorldBasePreparation` publica calendários e modelos preparados. Não encontrei um arquivo versionado de entrada no repositório que publique esses alinhamentos. Sem dados validados, a inicialização registra `alignment_data_missing` e não simula partidas. Não criei inserções locais nem um calendário sintético para mascarar a lacuna.
+
+Os materiais oficiais encontrados não bastam, junto das regras implementadas e aprovadas, para uma tabela correta nos dois cenários:
+
+- A DFL publicou o calendário de confrontos da Bundesliga 2026/27 e informa que a lista inicial está sujeita a mudanças; as janelas de rodada não definem todas as datas individuais, que são escalonadas depois ([lista oficial DFL](https://media.dfl.de/sites/3/2026/07/EN_eFyJmg6k_Bundesliga_Fixture-List_2026_27.pdf), [nota sobre publicação e datas exatas](https://www.bundesliga.com/en/bundesliga/news/2026-27-fixture-lists-now-available-38068)). A regra oficial de desempate inclui critérios de confronto direto, gols fora de casa e decisão adicional ([tabela oficial Bundesliga](https://www.bundesliga.com/de/bundesliga/tabellenrechner)); o motor atual de classificação só implementa vitórias, saldo e gols marcados. Portanto, carregar as partidas sem ampliar e validar essa regra poderia produzir uma classificação incorreta.
+- A CBF confirmou para a Série A 2027 o início em 27 de janeiro, término em 1.º de dezembro, turnos em semestres diferentes, pausa de 41 dias e ausência de rodadas em Datas FIFA ([calendário oficial](https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro/a/cbf-oficializa-calendario-do-futebol-profissional-masculino-de-2027)). A lista oficial apresenta 20 clubes, mas está sujeita à assinatura de confirmação e requisitos ([documento CBF de classificados](https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Copa_do_Brasil_2027_Classificados_por_Federacao_565d6d2abc.pdf)). Até esta conferência, não há tabela detalhada de rodadas da Série A 2027 nem REC de 2027 que confirme os regulamentos e desempates necessários; as datas de início e fim não autorizam inventar os confrontos ou os dias das rodadas.
+- Para 2027/28, a DFL publicou somente as datas estruturais (estreia em 20 de agosto de 2027, retorno em 7 de janeiro de 2028 e rodada final em 13 de maio de 2028); participantes e confrontos da edição não estão publicados ([calendário estrutural 2027/28](https://www.bundesliga.com/en/bundesliga/news/calendar-schedule-2027-28-season-39776)).
+
+Assim, **não foi possível demonstrar** partida passada, partida futura e classificação calculada para os dois cenários. As medições anteriores de abertura (pior 1.716 ms) pertencem ao caminho sem edições esportivas alinhadas e não provam desempenho com competições em andamento. Não medi agora `simulate_past`, primeira classificação com linhas reais, “Continuar jogo” dentro dessas edições ou o segundo cenário; não havia um mundo esportivo válido para consultar. A preparação única e os custos por edição também não foram medidos nesta etapa.
+
+### Verificações desta execução
+
+- `npm run typecheck`: passou.
+- `npm run lint`: passou.
+- `npm run test:world-initialization`: **4 arquivos e 14 testes passaram**, incluindo as integrações PostgreSQL de calendário, resultados e retomada.
+- `npm run test:e2e -- frontend/tests/e2e/saves.spec.ts`: **2 testes passaram**; o terceiro, “mostra falha recuperável...”, falhou porque o `POST /saves` recebeu HTTP 500 antes de criar a carreira esperada. Os quatro testes seguintes foram pulados pelo modo serial. O primeiro teste, que contém os asserts dos rótulos de vaga, passou.
+- Navegador Chromium real em `npm run dev`, catálogo oficial e conta descartável: seletor em desktop e em telefone em paisagem passou; sem conta descartável remanescente e com a vaga pessoal 1 preservada.
+
+O bloqueio restante é específico: falta uma fonte versionada e validada para as edições Brasil 2027 e Alemanha 2026/27, suporte às regras de desempate alemãs no motor e participantes/calendário/regulamento confirmado para Alemanha 2027/28. TASK-015 continua aberta; não avanço a TASK-016 nem marco DAT-002/DAT-010 como concluídas.
