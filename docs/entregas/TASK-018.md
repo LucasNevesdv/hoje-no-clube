@@ -127,4 +127,6 @@ O aceite técnico da TASK-017.1 foi registrado conforme a mensagem explícita de
 
 ## Fechamento
 
-TASK-018 **PRONTA_PARA_REVISAO**, aceite de Lucas em aberto. TASK-019 **NAO_INICIADA**. Testes, evidências HTTP/PostgreSQL e capturas reais concluídos; Novorizontino preservado. A publicação normal em `origin/homologação` e a conferência do hash serão registradas no complemento documental deste commit.
+TASK-018 **PRONTA_PARA_REVISAO**, aceite de Lucas em aberto. TASK-019 **NAO_INICIADA**. Testes, evidências HTTP/PostgreSQL e capturas reais concluídos; Novorizontino preservado.
+
+Commit de implementação: **`b29e5a1afe46dc435c4125d45254a97f3952de75`**. Publicado com `git push origin homologação`, sem força. Antes deste complemento documental, `git rev-parse HEAD` e `git ls-remote origin refs/heads/homologação` retornaram exatamente esse hash. Este complemento registra a conferência da publicação; não altera a implementação verificada. A pasta `.vscode/` preexistente foi preservada fora dos commits.
