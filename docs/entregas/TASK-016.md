@@ -112,4 +112,6 @@ Leitura adicional, sem escrita, no catálogo oficial de `gestor_futebol_dev` pel
 
 Verificações desta revisão: `npm test -- backend/tests/integration/world-queries.integration.test.ts --reporter=verbose` passou; `npm run lint`, `npm run typecheck`, `npm run verify:architecture`, `npm test` (18 arquivos, 78 testes, sem skips na execução final), `npm run build` e `npm run test:e2e` (11/11) passaram. A primeira execução integral teve timeout transitório no hook de `prepared-world.integration` e em um teste de autenticação; ambos passaram isoladamente antes da execução integral final aprovada.
 
+**Correção publicada em `origin/homologação`:** `ed714da` (`fix(task-016): align career ages and division names`).
+
 **Estado da revisão:** TASK-016 PRONTA_PARA_REVISAO; aceite de Lucas em aberto. TASK-017 permanece NAO_INICIADA.
