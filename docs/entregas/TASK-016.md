@@ -87,3 +87,29 @@ O aceite técnico explícito da TASK-015 por Lucas, em 11/12/2026, está registr
 As fichas TASK-029 e TASK-035 e seus registros em `tasks.json` agora dizem que força, mando e contexto devem aparecer nas jogadas; o placar decorre dos eventos. Não há cota de placares, meta de sete em dez, compensação de frequência nem mecanismo para forçar variedade. TASK-053 (moral/crise), TASK-054 (relações/promessas) e TASK-055 (repercussão de eventos) estão vinculadas como futuras fontes contextuais e continuam NAO_INICIADA.
 
 **Estado final:** TASK-016 PRONTA_PARA_REVISAO, aceite de Lucas em aberto. TASK-017 continua NAO_INICIADA.
+
+## Revisão TASK-016 — consistência da idade e nomes de divisão
+
+`readSnapshotRoster` agora recalcula a idade com `calculatePlayerAgeAtWorldDate`, usando nascimento/idade-base presentes no snapshot e recorrendo ao registro do catálogo fixado quando os campos não existem no snapshot legado. No modelo `catalog_base_v2`, o elenco calcula a idade depois de resolver os overrides por save. Busca e perfil mantêm o cálculo SQL no PostgreSQL; a integração HTTP confirma que o filtro de idade, o elenco e o perfil retornam a mesma idade na mesma data. A presença de `birthDate`/`baseAge2026` com valor `null` representa remoção explícita e não cai de volta para o catálogo.
+
+| Modelo e carreira | Data mundial | Elenco | Busca filtrada | Perfil |
+|---|---|---:|---:|---:|
+| `snapshot_v1`, nascimento `2000-12-30` | 2027-12-29 | 26 | 26 | 26 |
+| `snapshot_v1`, nascimento `2000-12-30` | 2027-12-30 | 27 | 27 | 27 |
+| `snapshot_v1`, nascimento corrigido no snapshot para `2001-01-02` | 2027-01-01 | 25 | 25 | 25 |
+| `snapshot_v1`, nascimento corrigido no snapshot | 2027-01-02 | 26 | 26 | 26 |
+| `catalog_base_v2`, save A com nascimento corrigido para `2001-01-02` | 2027-01-01 | 25 | 25 | 25 |
+| `catalog_base_v2`, save A corrigido | 2027-01-02 | 26 | 26 | 26 |
+| `catalog_base_v2`, save A remove nascimento e conserva idade-base estimada | 2027-01-02 | 27 | 27 | 27 |
+| `catalog_base_v2`, save B original `2000-01-02` | 2027-01-01 | 26 | 26 | 26 |
+| `catalog_base_v2`, save B original | 2027-01-02 | 27 | 27 | 27 |
+
+Também foram conferidos idade estimada (`baseAge2026=26` resulta em 27 na carreira em 2027), idade desconhecida e filtro numérico que não inclui idade desconhecida. No save A, remover explicitamente só `birthDate` usa a idade-base efetiva (27); remover também `baseAge2026` resulta em idade desconhecida. O save B mantém a data original. Para compatibilidade com snapshots antigos, o teste retirou `birthDate` e `baseAge2026` da projeção de uma ocorrência e confirmou fallback para os dados disponíveis no catálogo fixado. Outra ocorrência confirmou que `birthDate` presente no snapshot tem precedência sobre o catálogo e sobre `age_years` persistido.
+
+Todas as quatro respostas novas passam `divisionName` por `formatDivisionDisplayName`: lista e perfil de clube, lista de jogadores e perfil individual. No PostgreSQL de teste, a divisão armazenada como `serie_a` retornou `Série A` nas quatro respostas, mantendo `divisionId`; `Bundesliga`, já pronta para exibição, permaneceu igual. Atleta livre continuou com `club: null`.
+
+Leitura adicional, sem escrita, no catálogo oficial de `gestor_futebol_dev` pelo leitor da aplicação: Novorizontino, `divisionId=d_c283d95199dd85d7`, retornou `divisionName=Série A` na lista e no perfil em `2027-01-01`. A carreira pessoal permaneceu intacta.
+
+Verificações desta revisão: `npm test -- backend/tests/integration/world-queries.integration.test.ts --reporter=verbose` passou; `npm run lint`, `npm run typecheck`, `npm run verify:architecture`, `npm test` (18 arquivos, 78 testes, sem skips na execução final), `npm run build` e `npm run test:e2e` (11/11) passaram. A primeira execução integral teve timeout transitório no hook de `prepared-world.integration` e em um teste de autenticação; ambos passaram isoladamente antes da execução integral final aprovada.
+
+**Estado da revisão:** TASK-016 PRONTA_PARA_REVISAO; aceite de Lucas em aberto. TASK-017 permanece NAO_INICIADA.

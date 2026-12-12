@@ -1,4 +1,5 @@
 import type { Pool } from "pg";
+import { formatDivisionDisplayName } from "../../../catalog/domain/display-names.js";
 import type { SaveContext } from "../../../save-context/domain/model.js";
 import {
   WorldQueryError, type WorldClubProfile, type WorldClubSearchFilters, type WorldClubSummary,
@@ -275,11 +276,7 @@ export class PostgresWorldStateReader implements WorldStateReader {
       }
     }
     if ((contract?.clubId ?? null) !== row.current_club_id) throw new WorldQueryError("ROSTER_CONTRACT_STATE_INVALID");
-    const club = row.current_club_id === null ? null : {
-      id: row.current_club_id, name: requireString(row.club_name), countryId: requireString(row.country_id),
-      countryName: requireString(row.country_name), divisionId: requireString(row.division_id),
-      divisionName: requireString(row.division_name)
-    };
+    const club = mapPlayerClub(row);
     let marketStatus;
     try { marketStatus = resolvePlayerMarketStatus(row.current_club_id, row.market_status_override); }
     catch { throw new WorldQueryError("PLAYER_MARKET_STATUS_INVALID"); }
@@ -310,10 +307,13 @@ export class PostgresWorldStateReader implements WorldStateReader {
 
   private async readSnapshotRoster(context: SaveContext, clubId: string | null, header: WorldHeader): Promise<WorldRosterResult> {
     const rows = await this.pool.query<{
-      occurrence_id: string; person_id: string; name: string; age_years: number | null; age_basis: string;
+      occurrence_id: string; person_id: string; name: string; birth_date: string | null; base_age_2026: number | null;
       base_state: Record<string, unknown>; club_id: string | null; contract_years: number | null; salary_cents: string | null; assignment_kind: string | null;
     }>(
-      `SELECT p.occurrence_id,p.person_id::text,c.name,p.age_years,p.age_basis,p.base_state,p.club_id,
+      `SELECT p.occurrence_id,p.person_id::text,c.name,
+        CASE WHEN p.base_state ? 'birthDate' THEN NULLIF(p.base_state->>'birthDate','')::date ELSE c.birth_date END::text AS birth_date,
+        CASE WHEN p.base_state ? 'baseAge2026' THEN NULLIF(p.base_state->>'baseAge2026','')::integer ELSE c.base_age_2026 END AS base_age_2026,
+        p.base_state,p.club_id,
         k.years_remaining AS contract_years,k.monthly_salary_cents::text AS salary_cents,k.assignment_kind
        FROM save_world_players p
        JOIN catalog_players c ON c.source_sha256=p.source_sha256 AND c.id=p.occurrence_id
@@ -324,20 +324,23 @@ export class PostgresWorldStateReader implements WorldStateReader {
     return {
       saveId: context.saveId, clubId, worldDate: header.world_date, catalogVersion: header.source_sha256,
       worldBaseVersion: header.world_base_version ?? 0, rulesVersion: header.rules_version,
-      players: rows.rows.map((row) => ({
-        occurrenceId: row.occurrence_id, personId: row.person_id, name: row.name, clubId: row.club_id,
-        ageYears: row.age_years, ageBasis: row.age_basis, overall: Number(row.base_state.overall),
-        primaryPosition: String(row.base_state.primaryPosition ?? ""),
-        secondaryPositions: Array.isArray(row.base_state.secondaryPositions) ? row.base_state.secondaryPositions.map(String) : [],
-        attributes: row.base_state.attributes, summaryAttributes: row.base_state.summaryAttributes,
-        overallByPosition: row.base_state.overallByPosition, potential: row.base_state.potential,
-        profile: row.base_state.profile, initialState: row.base_state.initialState,
-        financialData: row.base_state.financialData, contractData: row.base_state.contractData,
-        contract: row.club_id === null ? assertNoContract(row) : {
-          yearsRemaining: requireContractNumber(row.contract_years), monthlySalaryCents: requireContractSalary(row.salary_cents),
-          assignmentKind: requireAssignmentKind(row.assignment_kind)
-        }
-      }))
+      players: rows.rows.map((row) => {
+        const age = calculatePlayerAgeAtWorldDate(row.birth_date, row.base_age_2026, header.world_date);
+        return {
+          occurrenceId: row.occurrence_id, personId: row.person_id, name: row.name, clubId: row.club_id,
+          ageYears: age.ageYears, ageBasis: age.basis, overall: Number(row.base_state.overall),
+          primaryPosition: String(row.base_state.primaryPosition ?? ""),
+          secondaryPositions: Array.isArray(row.base_state.secondaryPositions) ? row.base_state.secondaryPositions.map(String) : [],
+          attributes: row.base_state.attributes, summaryAttributes: row.base_state.summaryAttributes,
+          overallByPosition: row.base_state.overallByPosition, potential: row.base_state.potential,
+          profile: row.base_state.profile, initialState: row.base_state.initialState,
+          financialData: row.base_state.financialData, contractData: row.base_state.contractData,
+          contract: row.club_id === null ? assertNoContract(row) : {
+            yearsRemaining: requireContractNumber(row.contract_years), monthlySalaryCents: requireContractSalary(row.salary_cents),
+            assignmentKind: requireAssignmentKind(row.assignment_kind)
+          }
+        };
+      })
     };
   }
 
@@ -389,7 +392,9 @@ export class PostgresWorldStateReader implements WorldStateReader {
         stateOverrides: row.state_overrides ?? {}
       };
       const currentState = resolvePlayerState(initialState, row.original_club_id, patch);
-      const age = calculatePlayerAgeAtWorldDate(row.birth_date, row.base_age_2026, header.world_date);
+      const age = calculatePlayerAgeAtWorldDate(
+        nullableBirthDate(currentState.birthDate), nullableBaseAge2026(currentState.baseAge2026), header.world_date
+      );
       const contractOverride: PlayerContractOverride | null = row.contract_override_state ? {
         state: row.contract_override_state, clubId: row.override_club_id,
         yearsRemaining: row.override_years, monthlySalaryCents: row.override_salary
@@ -477,7 +482,19 @@ function mapClubSummary(row: {
 }): WorldClubSummary {
   return {
     id: row.id, name: row.name, countryId: row.country_id, countryName: row.country_name,
-    divisionId: row.division_id, divisionName: row.division_name
+    divisionId: row.division_id, divisionName: formatDivisionDisplayName(row.division_name)
+  };
+}
+
+function mapPlayerClub(row: {
+  current_club_id: string | null; club_name: string | null; country_id: string | null; country_name: string | null;
+  division_id: string | null; division_name: string | null;
+}): WorldPlayerSummary["club"] {
+  if (row.current_club_id === null) return null;
+  return {
+    id: row.current_club_id, name: requireString(row.club_name), countryId: requireString(row.country_id),
+    countryName: requireString(row.country_name), divisionId: requireString(row.division_id),
+    divisionName: formatDivisionDisplayName(requireString(row.division_name))
   };
 }
 
@@ -490,11 +507,7 @@ function mapPlayerSummary(row: {
   let marketStatus;
   try { marketStatus = resolvePlayerMarketStatus(row.current_club_id, row.market_status_override); }
   catch { throw new WorldQueryError("PLAYER_MARKET_STATUS_INVALID"); }
-  const club = row.current_club_id === null ? null : {
-    id: row.current_club_id, name: requireString(row.club_name), countryId: requireString(row.country_id),
-    countryName: requireString(row.country_name), divisionId: requireString(row.division_id),
-    divisionName: requireString(row.division_name)
-  };
+  const club = mapPlayerClub(row);
   return {
     occurrenceId: row.occurrence_id, personId: row.person_id, name: row.name, club,
     ageYears: row.age_years, ageBasis: row.age_basis, primaryPosition: row.primary_position,
@@ -504,6 +517,18 @@ function mapPlayerSummary(row: {
 
 function requireString(value: string | null): string {
   if (value === null) throw new WorldQueryError("CAREER_CLUB_REFERENCE_INVALID");
+  return value;
+}
+
+function nullableBirthDate(value: unknown): string | null {
+  if (value === null || value === undefined) return null;
+  if (typeof value !== "string") throw new WorldQueryError("PLAYER_BIRTH_DATE_INVALID");
+  return value;
+}
+
+function nullableBaseAge2026(value: unknown): number | null {
+  if (value === null || value === undefined) return null;
+  if (typeof value !== "number" || !Number.isInteger(value)) throw new WorldQueryError("PLAYER_BASE_AGE_INVALID");
   return value;
 }
 
