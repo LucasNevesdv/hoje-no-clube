@@ -1,3 +1,4 @@
+import { crestScenario } from "../manual/crest-scenario.js";
 import { ImportCatalog } from "../../../backend/src/modules/catalog/application/use-cases/import-catalog.js";
 import { PostgresCatalogStore } from "../../../backend/src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
 import { validateCatalog } from "../../../backend/src/modules/catalog/domain/validate-catalog.js";
@@ -1190,6 +1191,15 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await page.getByText("Central da carreira",{exact:false}).click();
     await expect(page.locator(".squad-preview")).toHaveText("0 profissionais");
     expect(pageErrors).toEqual([]);
+  });
+
+  test("TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco", async ({page,browser}) => {
+    // First run provisions the official catalog only in the test database.
+    test.setTimeout(1_200_000);
+    const account = await createAccount(); await signIn(page,account);
+    await page.setViewportSize({width:1440,height:900});
+    await crestScenario(page,browser,migratorPool,account.accountId);
+    if (process.env.TASK0171_RESTART_PROOF === "keep") accounts = accounts.filter(a=>a.accountId!==account.accountId);
   });
 
 });

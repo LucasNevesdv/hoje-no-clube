@@ -1059,6 +1059,8 @@ Cada clube do catálogo exibe o escudo real correto por uma associação persist
 
 ### Implementação
 
+Diretriz posterior de 12/12/2026: integrar o pacote fornecido; a pesquisa prevista abaixo fica dispensada para os 21 adiados. Preservar bytes e procedência do manifesto.
+
 - Inventariar os 3.326 clubes do catálogo oficial por ID e versão e manter um manifesto de associações, ativos e fontes verificáveis. Resolver identidade por país/federação, nome/aliases e evidência complementar quando houver ambiguidade.
 - Pesquisar por país, divisão e clube em lotes retomáveis. Usar fontes primárias para confirmar a identidade e mídia com condições de uso compatíveis. Registrar página de referência, origem do arquivo, atribuição quando aplicável e hash dos bytes aprovados.
 - Versionar o ativo por conteúdo e ligar o clube a ele fora do JSON original. Reutilizar o mesmo vínculo na API e em um componente visual comum. Servir arquivos do próprio jogo com cache, preservando proporção, transparência e legibilidade.
@@ -1067,7 +1069,7 @@ Cada clube do catálogo exibe o escudo real correto por uma associação persist
 
 ### Critérios de aceite
 
-- A auditoria parte da lista inteira do banco: soma dos estados igual ao total de clubes distintos. A entrega integral requer um vínculo real verificado por clube, com ativo decodificável e recuperável. Recurso genérico de contingência não entra na cobertura.
+- Critério vigente de Lucas (12/12/2026): integrar os 3.305 escudos fornecidos e registrar as 21 pendências adiadas em [escudos-pendentes.md](../dados/escudos-pendentes.md). As listas devem cobrir exatamente os 3.326 IDs oficiais em 96 países. Conferir bytes, formato, dimensões e hashes; monogramas não contam como escudos. Investigar divergências adicionais.
 - Troca de save, reinício, rotação da tela, mudança de divisão e reordenação da tabela conservam o escudo pelo ID. Homônimos e equipes B são desambiguados; duas equipes só compartilham o mesmo ativo quando há evidência de que o usam.
 - A consulta de uma página de clubes ou de classificação resolve as referências em lote. O navegador baixa os escudos visíveis e reutiliza o cache; abrir a carreira não baixa o acervo inteiro. Uma imagem indisponível não quebra a tela.
 - PostgreSQL e navegador reais comprovam clube, nome e escudo corretos, inclusive Novorizontino e um clube estrangeiro, em carreira antiga e nova. Relatório de cobertura, pendências, testes e capturas desktop/paisagem acompanham a entrega.

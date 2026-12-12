@@ -1,0 +1,26 @@
+{
+  "stagedAssetsAndMetadataIdentical": 3309,
+  "coreAutocrlf": "true",
+  "freshCheckout": [
+    {
+      "path": "data/catalog/crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a.json",
+      "sha256": "095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a"
+    },
+    {
+      "path": "frontend/public/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/index.json",
+      "sha256": "8fe832e692a20b697c6be9a5f356ce8d56dee459ed907f50a637745705231433"
+    },
+    {
+      "path": "frontend/public/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Brasil/c_958561530db5b3b2.webp",
+      "sha256": "b624168bbd7b808889a32562c81fd16dd5c8b4cc66d56fc52d52576c31609927"
+    },
+    {
+      "path": "frontend/src/features/club-crest/registry.json",
+      "sha256": "1de408fc008be1bc91585819df8d23ab53c98349fa5eaa6dac2ce38eb28ed34b"
+    },
+    {
+      "path": "docs/dados/escudos-pendentes.md",
+      "sha256": "5bee822403524d2b99cf1863c43eea82a267be26ea8c4afddbfe9bd08311e140"
+    }
+  ]
+}

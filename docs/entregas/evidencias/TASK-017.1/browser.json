@@ -1,0 +1,185 @@
+{
+  "models": [
+    {
+      "id": "c78375b7-a7bb-525f-b3b2-e822be16d1d6",
+      "world_model": 1,
+      "world_date": "2027-01-01",
+      "catalog_version_sha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987"
+    },
+    {
+      "id": "cc170d9d-fd2b-5702-a794-a36a01dde398",
+      "world_model": 2,
+      "world_date": "2027-07-01",
+      "catalog_version_sha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987"
+    },
+    {
+      "id": "d040f36b-22b2-5d75-b430-f647a1b545a3",
+      "world_model": 2,
+      "world_date": "2027-01-01",
+      "catalog_version_sha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987"
+    }
+  ],
+  "creationMs": 2950,
+  "centralTimes": [
+    155,
+    90,
+    166
+  ],
+  "images": [
+    "http://127.0.0.1:5173/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Brasil/c_958561530db5b3b2.webp",
+    "http://127.0.0.1:5173/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_0fd83f65af3938e6.webp"
+  ],
+  "requests": 23,
+  "table": {
+    "c_24e19815ab1bed5b": {
+      "points": 27,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_24e19815ab1bed5b.webp"
+      }
+    },
+    "c_0fd83f65af3938e6": {
+      "points": 27,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_0fd83f65af3938e6.webp"
+      }
+    },
+    "c_c1908e3a1d9034cb": {
+      "points": 24,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_c1908e3a1d9034cb.webp"
+      }
+    },
+    "c_7aae668510ae1ca0": {
+      "points": 23,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_7aae668510ae1ca0.webp"
+      }
+    },
+    "c_463ed163a5f66c06": {
+      "points": 20,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_463ed163a5f66c06.webp"
+      }
+    },
+    "c_6755e7a04deaf2ff": {
+      "points": 20,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_6755e7a04deaf2ff.webp"
+      }
+    },
+    "c_e405733ed82ddacd": {
+      "points": 19,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_e405733ed82ddacd.webp"
+      }
+    },
+    "c_dae5fb8dd9a1d780": {
+      "points": 19,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_dae5fb8dd9a1d780.webp"
+      }
+    },
+    "c_07df30c4f84d8497": {
+      "points": 17,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_07df30c4f84d8497.webp"
+      }
+    },
+    "c_1d2965c061e7dccd": {
+      "points": 17,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_1d2965c061e7dccd.webp"
+      }
+    },
+    "c_46cdf8492671c66f": {
+      "points": 17,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_46cdf8492671c66f.webp"
+      }
+    },
+    "c_069e5c42a4e15d31": {
+      "points": 17,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_069e5c42a4e15d31.webp"
+      }
+    },
+    "c_48e36bf86ea20152": {
+      "points": 17,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_48e36bf86ea20152.webp"
+      }
+    },
+    "c_4666900010f418af": {
+      "points": 16,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_4666900010f418af.webp"
+      }
+    },
+    "c_76af6537e1d0d653": {
+      "points": 16,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_76af6537e1d0d653.webp"
+      }
+    },
+    "c_4c4ba58c8de8f0f0": {
+      "points": 14,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_4c4ba58c8de8f0f0.webp"
+      }
+    },
+    "c_049469b97170172f": {
+      "points": 13,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_049469b97170172f.webp"
+      }
+    },
+    "c_664a769cf085c04c": {
+      "points": 12,
+      "crest": {
+        "status": "available",
+        "url": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_664a769cf085c04c.webp"
+      }
+    }
+  },
+  "twins": [
+    {
+      "id": "c_3da22baad980da21",
+      "name": "SK Rapid Wien II",
+      "division_id": "d_8e86f266ddd2ccfd"
+    },
+    {
+      "id": "c_ed25557bae05a919",
+      "name": "SK Rapid Wien",
+      "division_id": "d_b4a3f661a2817fde"
+    }
+  ],
+  "divisionChange": {
+    "clubId": "c_3da22baad980da21",
+    "before": "d_8e86f266ddd2ccfd",
+    "after": "d_b4a3f661a2817fde",
+    "rolledBack": true
+  },
+  "pending": {
+    "clubId": "c_0d3e36219f68c165",
+    "url": null,
+    "status": "pending"
+  },
+  "knownFailureRequests": 1
+}

@@ -1,0 +1,148 @@
+import { expect, type Browser, type Page } from "@playwright/test";
+import type { Pool } from "pg";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { prepareCrestTestCatalog, officialVersion } from "./crest-test-catalog.js";
+import { resolveCrest, type CrestIndex } from "../../src/features/club-crest/crest-index.js";
+import registry from "../../src/features/club-crest/registry.json" with { type: "json" };
+
+const novori = "c_958561530db5b3b2";
+const bayern = "c_0fd83f65af3938e6";
+const pending = "c_0d3e36219f68c165";
+const evidence = "docs/entregas/evidencias/TASK-017.1";
+export async function assertLoaded(page: Page, id: string, selector = ".club-crest") {
+  const crest = page.locator(`${selector}[data-club-id="${id}"]`).first();
+  await expect(crest).toHaveAttribute("data-crest-status","available");
+  await expect.poll(() => crest.locator("img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0 && img.naturalHeight > 0)).toBe(true);
+  const src = await crest.locator("img").getAttribute("src");
+  expect(src).toContain(`${id}.webp`);
+  expect(src).toMatch(/^\/club-crests\/[a-f0-9]{64}\//);
+  return src!;
+}
+export async function crestScenario(page: Page, browser: Browser, pool: Pool, accountId: string) {
+  await prepareCrestTestCatalog(pool);
+  const previous = (await pool.query("SELECT source_sha256 FROM catalog_import_versions WHERE is_active")).rows[0]?.source_sha256;
+  const requests: string[] = [];
+  page.on("request",request => { if(request.url().includes("/club-crests/")) requests.push(request.url()); });
+  await mkdir(evidence,{recursive:true});
+  try {
+    await pool.query("UPDATE catalog_import_versions SET is_active=false WHERE is_active");
+    await pool.query("UPDATE catalog_import_versions SET is_active=true WHERE source_sha256=$1",[officialVersion]);
+    await pool.query(`CREATE OR REPLACE FUNCTION task0171_legacy() RETURNS trigger LANGUAGE plpgsql AS $$
+      BEGIN IF NEW.manager_name='Escudos legado' THEN NEW.world_model=1; END IF; RETURN NEW; END $$`);
+    await pool.query("CREATE TRIGGER task0171_legacy BEFORE INSERT ON saves FOR EACH ROW EXECUTE FUNCTION task0171_legacy()");
+    const create = (slot: number, name: string, clubId = novori) => page.evaluate(async body => {
+      const response = await fetch("http://127.0.0.1:3000/saves",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()},body:JSON.stringify(body)});
+      if (!response.ok) throw new Error(`Create: ${response.status} ${await response.text()}`);
+      return (await response.json()).save.id as string;
+    },{managerName:name,catalogVersion:officialVersion,clubId,slotNumber:slot});
+    const ready = async (id:string) => expect.poll(async ()=>(await pool.query("SELECT lifecycle_state FROM saves WHERE id=$1 AND account_id=$2",[id,accountId])).rows[0]?.lifecycle_state,{timeout:180000}).toBe("ready");
+    const legacy = await create(1,"Escudos legado"); await ready(legacy);
+    await pool.query("DROP TRIGGER task0171_legacy ON saves");
+    await pool.query("DROP FUNCTION task0171_legacy()");
+    await page.goto("/saves"); await assertLoaded(page,novori);
+    await page.screenshot({path:`${evidence}/vagas-desktop.png`});
+    const choose = async (label:string,value:string) => {
+      await page.getByRole("combobox",{name:label,exact:true}).fill(value);
+      await page.getByRole("option",{name:value,exact:true}).click();
+    };
+    await page.locator(".slot-empty").filter({hasText:"Vaga 2"}).getByRole("button",{name:"Novo jogo"}).click();
+    await page.getByLabel("Nome do gestor").fill("Escudos Bayern");
+    await choose("País","Alemanha"); await choose("Divisão","Bundesliga");
+    await page.getByLabel("Buscar clube").fill("Bayern");
+    await assertLoaded(page,bayern);
+    await page.getByRole("button",{name:/Bayern/}).click();
+    await assertLoaded(page,bayern,".creation-preview .club-crest");
+    await expect(page.locator('select option[value="1"]')).toHaveText("Vaga 1 · Novorizontino - ANO 2027");
+    await expect(page.locator('select option[value="1"]')).toBeDisabled();
+    await expect(page.getByLabel("Nome do gestor")).toHaveValue("Escudos Bayern");
+    await page.screenshot({path:`${evidence}/novo-jogo-desktop.png`,fullPage:true});
+    const start = performance.now();
+    await page.getByRole("button",{name:"Iniciar jogo"}).click();
+    await expect(page).toHaveURL(/\/career\/[a-f0-9-]+$/,{timeout:30000});
+    const creationMs = Math.round(performance.now()-start);
+    const german = page.url().split("/").at(-1)!;
+    await assertLoaded(page,bayern);
+    const modern = await create(3,"Escudos base preparada"); await ready(modern);
+    const models = (await pool.query("SELECT s.id,s.world_model,s.world_date::text,s.catalog_version_sha256 FROM saves s JOIN account_save_slots slots ON slots.save_id=s.id AND slots.account_id=s.account_id WHERE s.account_id=$1 ORDER BY slots.slot_number",[accountId])).rows;
+    expect(models.find(r=>r.id===legacy).world_model).toBe(1);
+    expect(models.find(r=>r.id===modern).world_model).toBe(2);
+    const centralTimes: number[] = [];
+    for (const [id,club] of [[legacy,novori],[modern,novori],[german,bayern]]) {
+      await page.goto("/saves"); await assertLoaded(page,club);
+      const card = page.locator(".save-card").filter({hasText:id===legacy?"Escudos legado":id===modern?"Escudos base preparada":"Escudos Bayern"});
+      const before = performance.now(); await card.getByRole("button",{name:"Continuar jogo"}).click();
+      await assertLoaded(page,club); centralTimes.push(Math.round(performance.now()-before));
+      await page.locator('[data-panel-id="squad-tactics"]').click();
+      await assertLoaded(page,club); await page.reload(); await assertLoaded(page,club);
+      await page.getByText("Central da carreira",{exact:false}).click(); await assertLoaded(page,club);
+    }
+    await page.goto(`/career/${modern}`); await assertLoaded(page,novori);
+    await page.screenshot({path:`${evidence}/central-desktop.png`});
+    await page.locator('[data-panel-id="squad-tactics"]').focus(); await page.keyboard.press("Enter");
+    await assertLoaded(page,novori); await expect(page.locator(".squad-row").first()).toBeVisible();
+    await page.screenshot({path:`${evidence}/elenco-desktop.png`});
+    // The actual standings API supplies points; no invented competition or scores.
+    const division = (await pool.query("SELECT division_id FROM catalog_clubs WHERE source_sha256=$1 AND id=$2",[officialVersion,bayern])).rows[0].division_id;
+    const table = await page.evaluate(async ({legacy,division}) => (await (await fetch(`http://127.0.0.1:3000/saves/${legacy}/world/standings?divisionId=${division}`,{credentials:"include"})).json()),{legacy,division});
+    expect(table.available).toBe(true);
+    const index = JSON.parse(await readFile(`frontend/public/club-crests/${registry[officialVersion]}/index.json`,"utf8")) as CrestIndex;
+    const rows = table.tables[0].rows as Array<{clubId:string;points:number}>;
+    expect(rows.some(row=>row.points>0)).toBe(true);
+    const associate = (rows: Array<{clubId:string;points:number}>) => Object.fromEntries(rows.map(row=>[row.clubId,{points:row.points,crest:resolveCrest(index,officialVersion,row.clubId)}]));
+    expect(associate([...rows].sort((a,b)=>a.points-b.points))).toEqual(associate(rows));
+    const twins = (await pool.query("SELECT id,name,division_id FROM catalog_clubs WHERE source_sha256=$1 AND id=ANY($2::text[])",[officialVersion,["c_ed25557bae05a919","c_3da22baad980da21"]])).rows;
+    expect(twins).toHaveLength(2);
+    const transaction = await pool.connect();
+    let divisionChange;
+    try {
+      await transaction.query("BEGIN");
+      await transaction.query("UPDATE catalog_clubs SET division_id=$3 WHERE source_sha256=$1 AND id=$2",[officialVersion,twins[0].id,twins[1].division_id]);
+      const changed = (await transaction.query("SELECT id,division_id FROM catalog_clubs WHERE source_sha256=$1 AND id=$2",[officialVersion,twins[0].id])).rows[0];
+      expect(changed.division_id).not.toBe(twins[0].division_id);
+      expect(resolveCrest(index,officialVersion,changed.id)).toEqual(resolveCrest(index,officialVersion,twins[0].id));
+      divisionChange = {clubId:changed.id,before:twins[0].division_id,after:changed.division_id,rolledBack:true};
+    } finally { await transaction.query("ROLLBACK"); transaction.release(); }
+    const phoneContext = await browser.newContext({baseURL:"http://127.0.0.1:5173",viewport:{width:844,height:390},isMobile:true,hasTouch:true,storageState:await page.context().storageState()});
+    const phone = await phoneContext.newPage();
+    await phone.goto(`/career/${modern}`); await assertLoaded(phone,novori);
+    await phone.screenshot({path:`${evidence}/central-telefone.png`});
+    await phone.locator('[data-panel-id="squad-tactics"]').tap(); await assertLoaded(phone,novori);
+    await expect(phone.locator(".squad-row").first()).toBeVisible();
+    await phone.screenshot({path:`${evidence}/elenco-telefone.png`});
+    expect(await phone.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);
+    await phone.goto("/saves"); await assertLoaded(phone,novori); await assertLoaded(phone,bayern);
+    await phone.screenshot({path:`${evidence}/vagas-telefone.png`,fullPage:true});
+    await phone.goto(`/career/${modern}`);await assertLoaded(phone,novori);
+    await phone.setViewportSize({width:390,height:844});
+    await expect(phone.getByRole("heading",{name:"Gire o celular para jogar"})).toBeVisible();
+    await phone.setViewportSize({width:844,height:390});await assertLoaded(phone,novori);
+    await phoneContext.close();
+    await page.goto("/saves/new?slot=4"); await choose("País","Angola");
+    const countries = await page.evaluate(async ()=>(await (await fetch("http://127.0.0.1:3000/catalog/selection/countries",{credentials:"include"})).json()).countries);
+    const angola = countries.find((c:{name:string})=>c.name==="Angola");
+    await choose("Divisão",angola.divisions.find((d:{name:string})=>/segundona/i.test(d.name)).name);
+    await page.getByLabel("Buscar clube").fill("Kimbacom");
+    const neutral = page.locator(`.club-crest[data-club-id="${pending}"]`);
+    await expect(neutral).toHaveAttribute("data-crest-status","pending"); await expect(neutral.locator("img")).toHaveCount(0);
+    await page.screenshot({path:`${evidence}/pendente.png`});
+    let failures=0; await page.route(`**/${novori}.webp`,async route=>{failures++;await route.abort();});
+    await page.goto(`/career/${modern}`);
+    await expect(page.locator(`.club-crest[data-club-id="${novori}"]`)).toHaveAttribute("data-crest-status","error");
+    await expect(page.locator(`.club-crest img`)).toHaveCount(0);
+    await page.screenshot({path:`${evidence}/falha-rede.png`});
+    expect(failures).toBe(1); await page.unroute(`**/${novori}.webp`);
+    const images = [...new Set(requests.filter(url=>url.endsWith(".webp")))];
+    expect(images.length).toBeLessThan(80);
+    expect(images.every(url=>url.startsWith("http://127.0.0.1:5173/"))).toBe(true);
+    expect(images.some(url=>url.includes(pending))).toBe(false);
+    await writeFile(`${evidence}/browser.json`,JSON.stringify({models,creationMs,centralTimes,images,requests:requests.length,table:associate(rows),twins,divisionChange,pending:{clubId:pending,url:null,status:"pending"},knownFailureRequests:failures},null,2)+"\n");
+    if (process.env.TASK0171_RESTART_PROOF === "keep") {
+      await mkdir("test-results",{recursive:true});
+      await writeFile("test-results/crest-restart-private.json",JSON.stringify({accountId,models,storageState:await page.context().storageState()}));
+    }
+  } finally {
+    await pool.query("DROP TRIGGER IF EXISTS task0171_legacy ON saves"); await pool.query("DROP FUNCTION IF EXISTS task0171_legacy()");
+    await pool.query("UPDATE catalog_import_versions SET is_active=false WHERE is_active");
+    if(previous) await pool.query("UPDATE catalog_import_versions SET is_active=true WHERE source_sha256=$1",[previous]);
+  }
+}

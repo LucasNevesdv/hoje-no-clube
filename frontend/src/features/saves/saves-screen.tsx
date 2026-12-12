@@ -1,3 +1,4 @@
+import { ClubCrest } from "../club-crest/club-crest.js";
 import { useEffect, useRef, useState } from "react";
 import {
   createSave,
@@ -684,7 +685,7 @@ function NewSaveForm({ canCreate, requestedSlot, occupiedSlots, saves, savesList
                   aria-pressed={selectedClub?.id === club.id}
                   onClick={() => { setSelectedClub(club); updateIntentFields(); }}
                 >
-                  <span>{club.name}</span><span aria-hidden="true">{selectedClub?.id === club.id ? "✓" : "＋"}</span>
+                  <span className="club-identity"><ClubCrest catalogVersion={catalogVersion} clubId={club.id} name={club.name} /><span>{club.name}</span></span><span aria-hidden="true">{selectedClub?.id === club.id ? "✓" : "＋"}</span>
                 </button>
               ))}
             </div>
@@ -700,7 +701,7 @@ function NewSaveForm({ canCreate, requestedSlot, occupiedSlots, saves, savesList
           {selectedClub && (
             <section className="creation-preview" aria-labelledby="preview-heading">
               <p className="auth-eyebrow">Confirme sua escolha</p>
-              <h2 id="preview-heading">{selectedClub.name}</h2>
+              <div className="club-identity"><ClubCrest catalogVersion={catalogVersion} clubId={selectedClub.id} name={selectedClub.name} size={56} /><h2 id="preview-heading">{selectedClub.name}</h2></div>
               <p>Gestor: {managerName.trim() || "—"}</p>
               <p>{selectedCountry?.name ?? "País"} · {selectedDivision?.name ?? "Divisão"}</p>
               {!preview && !previewError && <p className="inline-help" role="status">Calculando a data de início…</p>}
@@ -848,7 +849,7 @@ function SaveCard({ save, onChange, onReplace, onRefreshList, onLoad, onPreparin
       <div className="save-card-title-row">
         <span className={`status-pill status-pill-${save.status}`}>{statusLabel}</span>
       </div>
-      <h2>{save.club.name}{worldYear(save.worldDate) ? ` · ${worldYear(save.worldDate)}` : ""}</h2>
+      <div className="club-identity"><ClubCrest catalogVersion={save.catalogVersion} clubId={save.club.id} name={save.club.name} size={48} /><h2>{save.club.name}{worldYear(save.worldDate) ? ` · ${worldYear(save.worldDate)}` : ""}</h2></div>
       <p className="save-manager">Gestor: {save.managerName}</p>
 
       {save.status === "initializing" && (

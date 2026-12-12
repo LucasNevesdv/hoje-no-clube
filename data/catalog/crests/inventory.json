@@ -1,0 +1,1485 @@
+{
+  "catalogVersion": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "manifestSha256": "095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a",
+  "clubs": 3326,
+  "countries": 96,
+  "integrated": 3305,
+  "pending": 21,
+  "totalBytes": 30782702,
+  "indexBytes": 215445,
+  "indexSha256": "8fe832e692a20b697c6be9a5f356ce8d56dee459ed907f50a637745705231433",
+  "groups": [
+    {
+      "country": "África do Sul",
+      "division": "betway_premiership",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "África do Sul",
+      "division": "motsepe_foundation_championship",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Albânia",
+      "division": "kategoria_e_pare",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Albânia",
+      "division": "kategoria_superiore",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Alemanha",
+      "division": "2_bundesliga",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Alemanha",
+      "division": "3_liga",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Alemanha",
+      "division": "bundesliga",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Angola",
+      "division": "girabola",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Angola",
+      "division": "segundona",
+      "total": 25,
+      "integrated": 15,
+      "pending": 10
+    },
+    {
+      "country": "Arábia Saudita",
+      "division": "saudi_pro_league",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Arábia Saudita",
+      "division": "yelo_league",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Argélia",
+      "division": "ligue_1",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Argélia",
+      "division": "ligue_2",
+      "total": 32,
+      "integrated": 31,
+      "pending": 1
+    },
+    {
+      "country": "Argentina",
+      "division": "primera_b_metropolitana",
+      "total": 22,
+      "integrated": 22,
+      "pending": 0
+    },
+    {
+      "country": "Argentina",
+      "division": "primera_division",
+      "total": 30,
+      "integrated": 30,
+      "pending": 0
+    },
+    {
+      "country": "Argentina",
+      "division": "primera_nacional",
+      "total": 36,
+      "integrated": 36,
+      "pending": 0
+    },
+    {
+      "country": "Argentina",
+      "division": "torneo_federal_a",
+      "total": 37,
+      "integrated": 37,
+      "pending": 0
+    },
+    {
+      "country": "Armênia",
+      "division": "first_league_2_divisao",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    },
+    {
+      "country": "Armênia",
+      "division": "premier_league_1_divisao",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Austrália",
+      "division": "a_league_men",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Austrália",
+      "division": "australian_championship",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Áustria",
+      "division": "2_liga",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Áustria",
+      "division": "bundesliga",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Azerbaijão",
+      "division": "Birinci Liqa (2ª Divisão)",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Azerbaijão",
+      "division": "Premyer Liqa (1ª Divisão)",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Bélgica",
+      "division": "primeira_divisao",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Bélgica",
+      "division": "segunda_divisao",
+      "total": 15,
+      "integrated": 15,
+      "pending": 0
+    },
+    {
+      "country": "Bielorrússia",
+      "division": "Pershaya Liha (2ª Divisão)",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Bielorrússia",
+      "division": "Vysshaya Liha (1ª Divisão)",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Bolivia",
+      "division": "Division Profesional (Serie A)",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Bósnia e Herzegovina",
+      "division": "Prva Liga FBiH (2a Divisao - Federacao)",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Bósnia e Herzegovina",
+      "division": "Prva Liga RS (2a Divisao - Republika Srpska)",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    },
+    {
+      "country": "Bósnia e Herzegovina",
+      "division": "WWin Liga BiH (1a Divisao)",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Brasil",
+      "division": "serie_a",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Brasil",
+      "division": "serie_b",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Brasil",
+      "division": "serie_c",
+      "total": 24,
+      "integrated": 24,
+      "pending": 0
+    },
+    {
+      "country": "Brasil",
+      "division": "serie_d",
+      "total": 96,
+      "integrated": 96,
+      "pending": 0
+    },
+    {
+      "country": "Bulgária",
+      "division": "primeira_divisao",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    },
+    {
+      "country": "Bulgária",
+      "division": "segunda_divisao",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Camarões",
+      "division": "elite_one",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    },
+    {
+      "country": "Camarões",
+      "division": "elite_two",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Catar",
+      "division": "qatar_stars_league",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Catar",
+      "division": "qatar_stars_league_2",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Cazaquistão",
+      "division": "Kazakhstan First Division (Pervaya Liga)",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    },
+    {
+      "country": "Cazaquistão",
+      "division": "Kazakhstan Premier League",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Chile",
+      "division": "liga_de_ascenso_primera_b",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Chile",
+      "division": "liga_de_primera",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "China",
+      "division": "china_league_one",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "China",
+      "division": "chinese_super_league",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Chipre",
+      "division": "primeira_divisao_cypriot_first_division",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    },
+    {
+      "country": "Chipre",
+      "division": "segunda_divisao_cypriot_second_division",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Colômbia",
+      "division": "categoría_primera_a",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Colômbia",
+      "division": "categoría_primera_b",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Coreia do Sul",
+      "division": "k_league_1",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Coreia do Sul",
+      "division": "k_league_2",
+      "total": 17,
+      "integrated": 17,
+      "pending": 0
+    },
+    {
+      "country": "Costa do Marfim",
+      "division": "ligue_1",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Costa do Marfim",
+      "division": "ligue_2",
+      "total": 28,
+      "integrated": 28,
+      "pending": 0
+    },
+    {
+      "country": "Costa Rica",
+      "division": "liga_de_ascenso",
+      "total": 15,
+      "integrated": 15,
+      "pending": 0
+    },
+    {
+      "country": "Costa Rica",
+      "division": "primera_division",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Croácia",
+      "division": "Prva NL (2ª Divisão)",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Croácia",
+      "division": "SuperSport HNL (1ª Divisão)",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Dinamarca",
+      "division": "3F_Superliga_1a_Divisao",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Dinamarca",
+      "division": "BetiniaLiga_1st_Division_2a_Divisao",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Egito",
+      "division": "premier_league",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Egito",
+      "division": "second_division_a",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "El Salvador",
+      "division": "primera_division",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Emirados Árabes Unidos",
+      "division": "uae_first_division_league",
+      "total": 15,
+      "integrated": 15,
+      "pending": 0
+    },
+    {
+      "country": "Emirados Árabes Unidos",
+      "division": "uae_pro_league",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    },
+    {
+      "country": "Equador",
+      "division": "serie_a",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Equador",
+      "division": "serie_b",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Escócia",
+      "division": "Scottish Championship (2ª Divisão)",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Escócia",
+      "division": "Scottish Premiership (1ª Divisão)",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Eslováquia",
+      "division": "MONACObet liga (2ª Divisão)",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Eslováquia",
+      "division": "Niké liga (1ª Divisão)",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Eslovênia",
+      "division": "2. SNL (2ª Divisão)",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Eslovênia",
+      "division": "PrvaLiga (1ª Divisão)",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Espanha",
+      "division": "primeira_divisao",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Espanha",
+      "division": "segunda_divisao",
+      "total": 22,
+      "integrated": 22,
+      "pending": 0
+    },
+    {
+      "country": "Espanha",
+      "division": "terceira_divisao/grupos/grupo_1",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Espanha",
+      "division": "terceira_divisao/grupos/grupo_2",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Estados Unidos",
+      "division": "mls",
+      "total": 30,
+      "integrated": 30,
+      "pending": 0
+    },
+    {
+      "country": "Estados Unidos",
+      "division": "usl_championship",
+      "total": 25,
+      "integrated": 25,
+      "pending": 0
+    },
+    {
+      "country": "Estônia",
+      "division": "1_divisao_meistriliiga",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Estônia",
+      "division": "2_divisao_esiliiga",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Filipinas",
+      "division": "philippines_football_league",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Finlândia",
+      "division": "Veikkausliiga (1ª Divisão)",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Finlândia",
+      "division": "Ykkösliiga (2ª Divisão)",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "França",
+      "division": "Ligue 1 (1ª Divisão)",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "França",
+      "division": "Ligue 2 (2ª Divisão)",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "França",
+      "division": "Ligue 3 (3ª Divisão)",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Gana",
+      "division": "premier_league",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Geórgia",
+      "division": "erovnuli_liga",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Geórgia",
+      "division": "erovnuli_liga_2",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Grécia",
+      "division": "super_league_greece",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    },
+    {
+      "country": "Grécia",
+      "division": "super_league_greece_2",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Haiti",
+      "division": "primeira_divisao",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Holanda (Países Baixos)",
+      "division": "Eerste Divisie / Keuken Kampioen Divisie (2ª Divisão)",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Holanda (Países Baixos)",
+      "division": "Eredivisie (1ª Divisão)",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Hungria",
+      "division": "nemzeti_bajnoksag_i",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Hungria",
+      "division": "nemzeti_bajnoksag_ii",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Ilhas Faroé",
+      "division": "1. deild (2ª Divisão)",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Ilhas Faroé",
+      "division": "Meistaradeildin (1ª Divisão)",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Índia",
+      "division": "indian_football_league",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Índia",
+      "division": "indian_super_league",
+      "total": 13,
+      "integrated": 13,
+      "pending": 0
+    },
+    {
+      "country": "Indonésia",
+      "division": "championship",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Indonésia",
+      "division": "super_league",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Inglaterra",
+      "division": "championship",
+      "total": 24,
+      "integrated": 24,
+      "pending": 0
+    },
+    {
+      "country": "Inglaterra",
+      "division": "league_one",
+      "total": 24,
+      "integrated": 24,
+      "pending": 0
+    },
+    {
+      "country": "Inglaterra",
+      "division": "league_two",
+      "total": 24,
+      "integrated": 24,
+      "pending": 0
+    },
+    {
+      "country": "Inglaterra",
+      "division": "national_league",
+      "total": 24,
+      "integrated": 24,
+      "pending": 0
+    },
+    {
+      "country": "Inglaterra",
+      "division": "premier_league",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Inglaterra",
+      "division": "sexta_divisao/national_league_north",
+      "total": 24,
+      "integrated": 24,
+      "pending": 0
+    },
+    {
+      "country": "Inglaterra",
+      "division": "sexta_divisao/national_league_south",
+      "total": 24,
+      "integrated": 24,
+      "pending": 0
+    },
+    {
+      "country": "Irã",
+      "division": "azadegan_league",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Irã",
+      "division": "persian_gulf_pro_league",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Iraque",
+      "division": "iraq_stars_league",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Iraque",
+      "division": "iraqi_premier_division_league",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Irlanda",
+      "division": "League of Ireland First Division (2a Divisao)",
+      "total": 8,
+      "integrated": 8,
+      "pending": 0
+    },
+    {
+      "country": "Irlanda",
+      "division": "League of Ireland Premier Division (1a Divisao)",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Irlanda do Norte",
+      "division": "nifl_championship",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Irlanda do Norte",
+      "division": "nifl_premiership",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Islândia",
+      "division": "besta_deild_karla_1_divisao",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Islândia",
+      "division": "lengjudeild_karla_1_deild_2_divisao",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Israel",
+      "division": "Liga_Leumit_2a_Divisao",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Israel",
+      "division": "Ligat_HaAl_1a_Divisao",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    },
+    {
+      "country": "Itália",
+      "division": "serie_a",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Itália",
+      "division": "serie_b",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Itália",
+      "division": "serie_c/girone_a",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Itália",
+      "division": "serie_c/girone_b",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Itália",
+      "division": "serie_c/girone_c",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Japão",
+      "division": "j1_league",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Japão",
+      "division": "j2_league",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Jordânia",
+      "division": "jordanian_first_division_league",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Jordânia",
+      "division": "jordanian_pro_league",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Kosovo",
+      "division": "ALBI MALL Superliga e Kosovës (1ª Divisão)",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Kosovo",
+      "division": "Raiffeisen Liga e Parë e Kosovës (2ª Divisão)",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Kuwait",
+      "division": "kuwaiti_division_one",
+      "total": 7,
+      "integrated": 7,
+      "pending": 0
+    },
+    {
+      "country": "Kuwait",
+      "division": "kuwaiti_premier_league",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Letônia",
+      "division": "primeira_divisao",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Letônia",
+      "division": "segunda_divisao",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    },
+    {
+      "country": "Líbano",
+      "division": "lebanese_premier_league",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Líbano",
+      "division": "lebanese_second_division",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Lituânia",
+      "division": "a_lyga",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Lituânia",
+      "division": "i_lyga",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Luxemburgo",
+      "division": "BGL_Ligue_1_Divisao",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Luxemburgo",
+      "division": "Ehrenpromotion_2_Divisao",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Macedônia do Norte",
+      "division": "prva_mfl_1_divisao",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Macedônia do Norte",
+      "division": "vtora_mfl_2_divisao",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    },
+    {
+      "country": "Malta",
+      "division": "primeira_divisao",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Malta",
+      "division": "segunda_divisao",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Marrocos",
+      "division": "botola_pro",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Marrocos",
+      "division": "botola_pro_2",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "México",
+      "division": "primeira_divisao",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "México",
+      "division": "segunda_divisao",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Moldávia",
+      "division": "Moldovan Liga / Super Liga (1ª Divisão)",
+      "total": 8,
+      "integrated": 8,
+      "pending": 0
+    },
+    {
+      "country": "Moldávia",
+      "division": "Moldovan Liga 1 / Divizia A (2ª Divisão)",
+      "total": 11,
+      "integrated": 11,
+      "pending": 0
+    },
+    {
+      "country": "Montenegro",
+      "division": "Druga CFL (Montenegrin Second League)",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Montenegro",
+      "division": "MeridianBet 1. CFL (Montenegrin First League)",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Nigéria",
+      "division": "nigeria_national_league",
+      "total": 34,
+      "integrated": 32,
+      "pending": 2
+    },
+    {
+      "country": "Nigéria",
+      "division": "nigeria_premier_football_league",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Noruega",
+      "division": "primeira_divisao",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Noruega",
+      "division": "segunda_divisao",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Nova Zelândia",
+      "division": "primeira_divisao",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "País de Gales",
+      "division": "cymru_premier",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Panamá",
+      "division": "primeira_divisao",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Paraguai",
+      "division": "Division Intermedia",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Paraguai",
+      "division": "Primera Division",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Peru",
+      "division": "Liga 1 (1ª Divisão)",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Peru",
+      "division": "Liga 2 (2ª Divisão)",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Polônia",
+      "division": "Betclic I liga",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Polônia",
+      "division": "PKO Bank Polski Ekstraklasa",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Portugal",
+      "division": "Liga Portugal Betclic (1ª Divisão)",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Portugal",
+      "division": "Liga Portugal Meu Super (2ª Divisão)",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "República Tcheca",
+      "division": "1_divisao",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "República Tcheca",
+      "division": "2_divisao",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Romênia",
+      "division": "Liga I (Superliga)",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Romênia",
+      "division": "Liga II (Liga 2 Casa Pariurilor)",
+      "total": 22,
+      "integrated": 22,
+      "pending": 0
+    },
+    {
+      "country": "Senegal",
+      "division": "ligue_1",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Sérvia",
+      "division": "prva_liga",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Sérvia",
+      "division": "superliga",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    },
+    {
+      "country": "Síria",
+      "division": "syrian_first_division",
+      "total": 37,
+      "integrated": 29,
+      "pending": 8
+    },
+    {
+      "country": "Síria",
+      "division": "syrian_premier_league",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    },
+    {
+      "country": "Suécia",
+      "division": "allsvenskan",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Suécia",
+      "division": "superettan",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Suíça",
+      "division": "challenge_league",
+      "total": 10,
+      "integrated": 10,
+      "pending": 0
+    },
+    {
+      "country": "Suíça",
+      "division": "super_league",
+      "total": 12,
+      "integrated": 12,
+      "pending": 0
+    },
+    {
+      "country": "Tailândia",
+      "division": "thai_league_1",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Tailândia",
+      "division": "thai_league_2",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Tunísia",
+      "division": "ligue_1",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Tunísia",
+      "division": "ligue_2",
+      "total": 28,
+      "integrated": 28,
+      "pending": 0
+    },
+    {
+      "country": "Turquia",
+      "division": "super_lig",
+      "total": 18,
+      "integrated": 18,
+      "pending": 0
+    },
+    {
+      "country": "Turquia",
+      "division": "tff_1_lig",
+      "total": 20,
+      "integrated": 20,
+      "pending": 0
+    },
+    {
+      "country": "Ucrânia",
+      "division": "persha_liga",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Ucrânia",
+      "division": "premier_liga",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Uruguai",
+      "division": "primera_division",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Uruguai",
+      "division": "segunda_division",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    },
+    {
+      "country": "Uzbequistão",
+      "division": "uzbekistan_pro_league",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    },
+    {
+      "country": "Uzbequistão",
+      "division": "uzbekistan_super_league",
+      "total": 16,
+      "integrated": 16,
+      "pending": 0
+    },
+    {
+      "country": "Venezuela",
+      "division": "Liga_FUTVE_2_Segunda_Divisao",
+      "total": 17,
+      "integrated": 17,
+      "pending": 0
+    },
+    {
+      "country": "Venezuela",
+      "division": "Liga_FUTVE_Primeira_Divisao",
+      "total": 14,
+      "integrated": 14,
+      "pending": 0
+    }
+  ],
+  "sharedContent": [
+    {
+      "hash": "c3481f30c474a4d24d03e63bbdcfdffda7ebec13fb867beae8a5d3766a436468",
+      "clubIds": [
+        "c_ed25557bae05a919",
+        "c_3da22baad980da21"
+      ]
+    },
+    {
+      "hash": "750fd5ce03c535a9fa247da323969c681ab6e7898150b07302202322fb7c4e62",
+      "clubIds": [
+        "c_f683a1a174762c4f",
+        "c_547ca821e5e8af13"
+      ]
+    },
+    {
+      "hash": "34ba9cc50d56af9128dac6b881bee125d21ed6d994042a6af1193112d1f47ad6",
+      "clubIds": [
+        "c_8f3fcc6c7aa97ae1",
+        "c_57bbda09736b07df"
+      ]
+    },
+    {
+      "hash": "2169c90d3603cc8fc4dfd6fcf1d73ce93d55d5d5a617b26d06dbaaccaf942354",
+      "clubIds": [
+        "c_bd8b30e82ebcfeb1",
+        "c_728a69fa2396f7d6"
+      ]
+    },
+    {
+      "hash": "4b54eab2b9765845f42ffcb2dedba361b85315a8a04824fb6488978f9a258e6a",
+      "clubIds": [
+        "c_3f64e2f07f1332b2",
+        "c_9f9be908539ada65"
+      ]
+    },
+    {
+      "hash": "6ccebc95671cfb169f02fc74386c86b62e2f7ab2714387685a0ccac8098d5b43",
+      "clubIds": [
+        "c_2098f5d85929913d",
+        "c_480d38a43bc41065"
+      ]
+    },
+    {
+      "hash": "13ff86f9d536dfd064cbbeabee2307ae5a1c525c7ea00f88bceb98ade9dd78cc",
+      "clubIds": [
+        "c_24bcd6308bf68a51",
+        "c_2027f6edb42b284e"
+      ]
+    },
+    {
+      "hash": "04456c68bfd1e8f1d7cbf55a3ef2cbd7ebc37451b7116b4da475628cc740813b",
+      "clubIds": [
+        "c_e9cd0de737f362de",
+        "c_e10ccf24d252d367"
+      ]
+    },
+    {
+      "hash": "77cd0300fa3a419399a9a5f26e9d4bf1231441b4e3424e42fe95467173e59503",
+      "clubIds": [
+        "c_952a4c2b8cb5038d",
+        "c_fc5adf9de2474f09"
+      ]
+    },
+    {
+      "hash": "74a5e818f056161f13ddc5de2d9a022cd2c3a9f2e0f88b3d1eb5f384f492df20",
+      "clubIds": [
+        "c_76c3eb64b4f7990d",
+        "c_a2ae408018ea369a"
+      ]
+    }
+  ]
+}

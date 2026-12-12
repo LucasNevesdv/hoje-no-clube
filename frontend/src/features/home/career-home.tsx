@@ -1,3 +1,4 @@
+import { ClubCrest } from "../club-crest/club-crest.js";
 import { SquadPreview, navigateCareer } from "../squad/squad-screen.js";
 import { Brand } from "../auth/login-screen.js";
 import type { SaveView } from "../../api/saves-api.js";
@@ -58,12 +59,6 @@ function formatClubCash(cents: string | null): string | null {
   const fractional = (absolute % 100n).toString().padStart(2, "0");
   const groupedWhole = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 }).format(whole);
   return `${amount < 0n ? "−" : ""}R$\u00a0${groupedWhole},${fractional}`;
-}
-
-function clubMonogram(clubName: string): string {
-  const words = clubName.trim().split(/\s+/).filter(Boolean);
-  if (words.length > 1) return `${words[0]![0]}${words.at(-1)![0]}`.toLocaleUpperCase("pt-BR");
-  return (words[0] ?? "FC").slice(0, 2).toLocaleUpperCase("pt-BR");
 }
 
 function updatePanelPointer(event: ReactPointerEvent<HTMLElement>): void {
@@ -179,7 +174,7 @@ export function CareerHome({ save, login, notice, logoutPending, onLogout, onMyS
           <p className="career-eyebrow"><span aria-hidden="true" className="career-live-dot" />Jogo pronto · vaga {save.slotNumber ?? "—"}</p>
           <p className="career-save-name">Gestor: {save.managerName}</p>
           <div className="career-club-lockup">
-            <span className="career-club-monogram" aria-hidden="true">{clubMonogram(save.club.name)}</span>
+            <ClubCrest catalogVersion={save.catalogVersion} clubId={save.club.id} name={save.club.name} size={64} />
             <h1 id="career-club-heading">{save.club.name}</h1>
           </div>
         </div>

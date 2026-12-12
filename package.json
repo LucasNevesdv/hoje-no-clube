@@ -51,7 +51,9 @@
     "start:api": "node --env-file-if-exists=.env dist/backend/main.js",
     "start:worker": "node --env-file-if-exists=.env dist/backend/workers/main.js",
     "save:recover": "node --env-file-if-exists=.env --import tsx backend/scripts/save-recovery-cli.ts",
-    "test:save-consistency": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run backend/tests/integration/save-lifecycle.integration.test.ts backend/tests/integration/pre-entry-alignment.integration.test.ts"
+    "test:save-consistency": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run backend/tests/integration/save-lifecycle.integration.test.ts backend/tests/integration/pre-entry-alignment.integration.test.ts",
+    "crests:prepare": "node --env-file-if-exists=.env --import tsx backend/scripts/crests-cli.ts prepare",
+    "crests:verify": "node --env-file-if-exists=.env --import tsx backend/scripts/crests-cli.ts verify"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

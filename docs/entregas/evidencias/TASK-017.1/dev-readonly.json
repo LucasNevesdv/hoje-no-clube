@@ -1,0 +1,112 @@
+{
+  "command": "npm run dev",
+  "database": "gestor_futebol_dev",
+  "saveId": "2b0feaad-341d-5d87-881d-fad9ed1046ad",
+  "worldUnchanged": true,
+  "before": {
+    "saves": {
+      "count": 1,
+      "hash": "74706769c76960cc2134063434e01367"
+    },
+    "save_worlds": {
+      "count": 1,
+      "hash": "de3d28508e0d6b4823654a2f67d86c84"
+    },
+    "save_world_initializations": {
+      "count": 1,
+      "hash": "90e3fcde725e44fc0289d64a9360bbca"
+    },
+    "save_world_players": {
+      "count": 78405,
+      "hash": "3b5afede141fe9d2612ece9a2b352d80"
+    },
+    "save_world_player_contracts": {
+      "count": 78348,
+      "hash": "91f34e7766c98bb8bed8c57a6c080b48"
+    },
+    "save_world_clubs": {
+      "count": 3326,
+      "hash": "af498f9d8d3e415d96d1e86ace41073e"
+    },
+    "save_world_matches": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_standings": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_player_overrides": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_player_contract_overrides": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_club_overrides": {
+      "count": 0,
+      "hash": null
+    }
+  },
+  "after": {
+    "saves": {
+      "count": 1,
+      "hash": "74706769c76960cc2134063434e01367"
+    },
+    "save_worlds": {
+      "count": 1,
+      "hash": "de3d28508e0d6b4823654a2f67d86c84"
+    },
+    "save_world_initializations": {
+      "count": 1,
+      "hash": "90e3fcde725e44fc0289d64a9360bbca"
+    },
+    "save_world_players": {
+      "count": 78405,
+      "hash": "3b5afede141fe9d2612ece9a2b352d80"
+    },
+    "save_world_player_contracts": {
+      "count": 78348,
+      "hash": "91f34e7766c98bb8bed8c57a6c080b48"
+    },
+    "save_world_clubs": {
+      "count": 3326,
+      "hash": "af498f9d8d3e415d96d1e86ace41073e"
+    },
+    "save_world_matches": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_standings": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_player_overrides": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_player_contract_overrides": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_club_overrides": {
+      "count": 0,
+      "hash": null
+    }
+  },
+  "centralMs": 410,
+  "centralImages": [
+    "http://127.0.0.1:5173/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Brasil/c_958561530db5b3b2.webp",
+    "http://127.0.0.1:5173/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_0fd83f65af3938e6.webp",
+    "http://127.0.0.1:5173/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/%C3%81ustria/c_9d38df4434d9c3aa.webp"
+  ],
+  "centralIndexRequests": 1,
+  "images": [
+    "http://127.0.0.1:5173/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Brasil/c_958561530db5b3b2.webp",
+    "http://127.0.0.1:5173/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_0fd83f65af3938e6.webp",
+    "http://127.0.0.1:5173/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/%C3%81ustria/c_9d38df4434d9c3aa.webp"
+  ],
+  "writeRequests": [],
+  "temporaryAuthSessionRemoved": true
+}

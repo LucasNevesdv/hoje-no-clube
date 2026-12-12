@@ -1,3 +1,4 @@
+import { ClubCrest } from "../club-crest/club-crest.js";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { SaveView } from "../../api/saves-api.js";
 import { getPlayer, getRoster, getSquadCount, type SquadPlayer, type PlayerProfile } from "./squad-api.js";
@@ -100,7 +101,7 @@ export function SquadScreen({ save, occurrenceId, search }: { save: SaveView; oc
   return <section className="squad-screen" aria-label="Elenco profissional">
     <nav className="squad-nav"><a href={occurrenceId ? `${base}${search}` : `/career/${save.id}`} onClick={navigateCareer}>{occurrenceId ? "← Voltar ao elenco" : "← Central da carreira"}</a><span>{save.club.name} · {save.worldDate}</span></nav>
     {!occurrenceId ? <>
-      <header className="squad-heading"><div><p className="career-eyebrow">{save.club.name}</p><h1>Elenco profissional</h1></div><strong>{players ? `${players.length} profissionais` : "Consultando elenco"}</strong></header>
+      <header className="squad-heading"><div className="club-identity"><ClubCrest catalogVersion={save.catalogVersion} clubId={save.club.id} name={save.club.name} size={56} /><div><p className="career-eyebrow">{save.club.name}</p><h1>Elenco profissional</h1></div></div><strong>{players ? `${players.length} profissionais` : "Consultando elenco"}</strong></header>
       <div className="squad-filters" onFocusCapture={() => { lastPlayer.current = null; }}><label>Buscar jogador<input value={name} onChange={e => update("name",e.target.value)} type="search" /></label><label>Posição<select aria-label="Posição" value={position} onChange={e => update("position",e.target.value)}><option value="">Todas as posições</option>{Object.entries(positions).map(([code,label]) => <option key={code} value={code}>{label}</option>)}</select></label><label>Ordenar por<select aria-label="Ordenar por" value={sort} onChange={e => update("sort",e.target.value)}><option value="name">Nome</option><option value="age">Idade</option><option value="overall">Overall</option></select></label></div>
       {error ? <div role="alert" className="panel-state"><p>Não foi possível consultar o elenco.</p>{retry}</div> : !players ? <p role="status" className="panel-state">Carregando elenco…</p> : <>
         <p className="squad-count" role="status">{filtered.length} de {players.length} atletas</p>

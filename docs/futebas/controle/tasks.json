@@ -470,24 +470,24 @@
     "goal": "Cada clube do catálogo exibe o escudo real correto por uma associação persistente que funciona nos saves existentes e nos novos.",
     "work": [
       "Inventariar os 3.326 clubes do catálogo oficial por ID e versão e manter um manifesto de associações, ativos e fontes verificáveis. Resolver identidade por país/federação, nome/aliases e evidência complementar quando houver ambiguidade.",
-      "Pesquisar por país, divisão e clube em lotes retomáveis. Usar fontes primárias para confirmar a identidade e mídia com condições de uso compatíveis. Registrar página de referência, origem do arquivo, atribuição quando aplicável e hash dos bytes aprovados.",
+      "Integrar o pacote fornecido, preservar bytes, manifesto e procedência. Os 21 clubes em pendentes ficam adiados por decisão de Lucas; divergências adicionais precisam ser investigadas.",
       "Versionar o ativo por conteúdo e ligar o clube a ele fora do JSON original. Reutilizar o mesmo vínculo na API e em um componente visual comum. Servir arquivos do próprio jogo com cache, preservando proporção, transparência e legibilidade.",
       "Integrar os escudos nas superfícies de clubes já entregues (escolha de clube, vagas ocupadas, central e elenco onde a identidade é mostrada). Preparar a referência leve para classificação e próximo adversário nas respectivas tasks.",
       "Auditar cobertura e correspondências ambíguas. Um problema de obtenção, origem, uso ou identidade fica pendente com evidências e próximo passo. Retomar do checkpoint sem revisar novamente associações já confirmadas e inalteradas."
     ],
     "checks": [
-      "A auditoria parte da lista inteira do banco: soma dos estados igual ao total de clubes distintos. A entrega integral requer um vínculo real verificado por clube, com ativo decodificável e recuperável. Recurso genérico de contingência não entra na cobertura.",
+      "Critério de cobertura autorizado por Lucas em 12/12/2026: 3.305 escudos integrados e 21 pendências identificadas, cobrindo exatamente 3.326 IDs oficiais em 96 países. As duas listas são disjuntas; arquivos, dimensões e hashes são conferidos. Monogramas não contam como escudos.",
       "Troca de save, reinício, rotação da tela, mudança de divisão e reordenação da tabela conservam o escudo pelo ID. Homônimos e equipes B são desambiguados; duas equipes só compartilham o mesmo ativo quando há evidência de que o usam.",
       "A consulta de uma página de clubes ou de classificação resolve as referências em lote. O navegador baixa os escudos visíveis e reutiliza o cache; abrir a carreira não baixa o acervo inteiro. Uma imagem indisponível não quebra a tela.",
       "PostgreSQL e navegador reais comprovam clube, nome e escudo corretos, inclusive Novorizontino e um clube estrangeiro, em carreira antiga e nova. Relatório de cobertura, pendências, testes e capturas desktop/paisagem acompanham a entrega."
     ],
     "excluded": "Redesenho geral do frontend, criação de escudos fictícios, reimportação destrutiva do catálogo, implementação antecipada das telas das TASK-018, TASK-028, TASK-033 ou TASK-043.",
-    "extra": "docs/decisoes/TASK-017.1-escudos-e-revisao-visual.md",
+    "extra": "docs/decisoes/TASK-017.1-escudos-e-revisao-visual.md; docs/dados/escudos-pendentes.md; docs/entregas/TASK-017.1.md",
     "deps": [
       "TASK-005",
       "TASK-016"
     ],
-    "status": "NAO_INICIADA",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-017.1"
   },

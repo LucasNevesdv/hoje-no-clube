@@ -1,0 +1,5 @@
+# Preserve supplied bytes and deterministic verification across Windows checkouts.
+/data/catalog/crests/*.json -text
+/frontend/public/club-crests/** -text
+/frontend/src/features/club-crest/registry.json text eol=lf
+/docs/dados/escudos-pendentes.md text eol=lf

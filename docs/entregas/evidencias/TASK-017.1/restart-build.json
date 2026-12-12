@@ -1,0 +1,28 @@
+{
+  "restartedApi": true,
+  "restartedFrontend": true,
+  "build": true,
+  "observations": [
+    {
+      "saveId": "c78375b7-a7bb-525f-b3b2-e822be16d1d6",
+      "clubId": "c_958561530db5b3b2",
+      "worldModel": 1,
+      "src": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Brasil/c_958561530db5b3b2.webp",
+      "elapsedMs": 802
+    },
+    {
+      "saveId": "cc170d9d-fd2b-5702-a794-a36a01dde398",
+      "clubId": "c_0fd83f65af3938e6",
+      "worldModel": 2,
+      "src": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Alemanha/c_0fd83f65af3938e6.webp",
+      "elapsedMs": 959
+    },
+    {
+      "saveId": "d040f36b-22b2-5d75-b430-f647a1b545a3",
+      "clubId": "c_958561530db5b3b2",
+      "worldModel": 2,
+      "src": "/club-crests/095c5587f01852f3da9b0186e5d56c18ced7b4a6abbfd6c7a6db702fc3f8bf1a/imagens/Brasil/c_958561530db5b3b2.webp",
+      "elapsedMs": 1485
+    }
+  ]
+}

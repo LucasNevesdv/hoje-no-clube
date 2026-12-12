@@ -1,5 +1,13 @@
 # Decisão de Lucas · escudos reais e revisão do frontend
 
+## Atualização vigente — 12/12/2026
+
+Lucas autorizou implementar e publicar a TASK-017.1 usando as quatro partes do pacote fornecido. A tarefa é de integração do acervo entregue; esta instrução substitui a pesquisa de imagens prevista abaixo para esta execução. O critério vigente é **3.305 escudos integrados e 21 pendências identificadas**, entre **3.326 clubes e 96 países**. Os 21 itens de `pendentes` ficam adiados como dados, sem necessidade de buscar ou desenhar imagens agora. Ausências adicionais não fazem parte desta exceção e precisam ser investigadas.
+
+O registro de acompanhamento é [escudos-pendentes.md](../dados/escudos-pendentes.md), gerado do manifesto com país, nome de catálogo, divisão, clubId, motivo e situação PENDENTE. Para concluir um item depois: conferir identidade/procedência, incluir os bytes pelo mesmo ID em acervo versionado, atualizar inventário e testar o vínculo. Não sobrescrever os ativos imutáveis vinculados a versões anteriores.
+
+Esta autorização não aprova a TASK-017, a TASK-017.1 nem o guia visual. A TASK-018 continua não iniciada. A revisão ampla de apresentação continua após o MVP.
+
 ## Ordem das entregas
 
 Inserir **TASK-017.1** antes da TASK-018. O aceite técnico da TASK-017 e o aceite visual continuam sob decisão de Lucas. A lista do elenco já permite consultar os atletas. Sua apresentação não atingiu o padrão desejado e volta à pauta após a última entrega funcional do MVP, quando Lucas revisará as telas com capturas e exemplos específicos. Preservar os testes e corrigir durante o MVP erros funcionais e de navegação. A etapa opcional de publicação continua sujeita à autorização já prevista.
