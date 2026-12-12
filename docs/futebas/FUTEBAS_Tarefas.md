@@ -3,7 +3,7 @@
 **Data:** 7 de dezembro de 2026.  
 **Autor das decisões de produto:** Lucas Marcelino Neves.  
 **Situação do documento:** planejamento e fichas de referência; o progresso vigente fica em docs/futebas/controle/STATUS.md e tasks.json.  
-**Abrangência:** 76 tasks principais, 96 tasks de dados nacionais e 7 tasks continentais/intercontinentais. São 179 unidades de trabalho, não 179 funcionalidades novas. A TASK-076 é opcional e depende de autorização de publicação.  
+**Abrangência:** 76 tasks principais numeradas de 001 a 076, a intermediária TASK-017.1, 96 tasks de dados nacionais e 7 tasks continentais/intercontinentais. São 180 unidades de trabalho. A TASK-076 é opcional e depende de autorização de publicação.  
 **Objetivo:** reconstruir o jogo do zero com uma entrega verificável por execução, preservando todo o escopo funcional.
 
 ## 1. Como usar este plano
@@ -199,7 +199,8 @@ A exigência de títulos reais é preservada: manter cobertura por clube e fonte
 | TASK-015 | Sistema visual e menu em catálogo | TASK-014 |
 | TASK-016 | Consultas de clubes e jogadores | TASK-005, TASK-009, TASK-012 |
 | TASK-017 | Elenco e perfil do atleta | TASK-015, TASK-016 |
-| TASK-018 | Formações, posicionamento e elegibilidade | TASK-012, TASK-016 |
+| TASK-017.1 | Escudos reais dos clubes por identidade estável | TASK-005, TASK-016 |
+| TASK-018 | Formações, posicionamento e elegibilidade | TASK-012, TASK-016, TASK-017.1 |
 | TASK-019 | Campo tático com arraste e alternativas acessíveis | TASK-017, TASK-018 |
 | TASK-020 | Livro financeiro e movimentos atômicos | TASK-004, TASK-012 |
 | TASK-021 | Obrigações, vencimentos e inadimplência | TASK-020 |
@@ -1050,10 +1051,37 @@ Arraste tático, configuração de treino ou alteração manual de atributo.
 
 ---
 
+## TASK-017.1 — Escudos reais dos clubes por identidade estável
+
+**Estado inicial** `NAO_INICIADA`. **Dependências** TASK-005, TASK-016. **Ordem de produto** após a entrega da TASK-017 e antes de iniciar a TASK-018.
+
+Cada clube do catálogo exibe o escudo real correto por uma associação persistente que funciona nos saves existentes e nos novos.
+
+### Implementação
+
+- Inventariar os 3.326 clubes do catálogo oficial por ID e versão e manter um manifesto de associações, ativos e fontes verificáveis. Resolver identidade por país/federação, nome/aliases e evidência complementar quando houver ambiguidade.
+- Pesquisar por país, divisão e clube em lotes retomáveis. Usar fontes primárias para confirmar a identidade e mídia com condições de uso compatíveis. Registrar página de referência, origem do arquivo, atribuição quando aplicável e hash dos bytes aprovados.
+- Versionar o ativo por conteúdo e ligar o clube a ele fora do JSON original. Reutilizar o mesmo vínculo na API e em um componente visual comum. Servir arquivos do próprio jogo com cache, preservando proporção, transparência e legibilidade.
+- Integrar os escudos nas superfícies de clubes já entregues (escolha de clube, vagas ocupadas, central e elenco onde a identidade é mostrada). Preparar a referência leve para classificação e próximo adversário nas respectivas tasks.
+- Auditar cobertura e correspondências ambíguas. Um problema de obtenção, origem, uso ou identidade fica pendente com evidências e próximo passo. Retomar do checkpoint sem revisar novamente associações já confirmadas e inalteradas.
+
+### Critérios de aceite
+
+- A auditoria parte da lista inteira do banco: soma dos estados igual ao total de clubes distintos. A entrega integral requer um vínculo real verificado por clube, com ativo decodificável e recuperável. Recurso genérico de contingência não entra na cobertura.
+- Troca de save, reinício, rotação da tela, mudança de divisão e reordenação da tabela conservam o escudo pelo ID. Homônimos e equipes B são desambiguados; duas equipes só compartilham o mesmo ativo quando há evidência de que o usam.
+- A consulta de uma página de clubes ou de classificação resolve as referências em lote. O navegador baixa os escudos visíveis e reutiliza o cache; abrir a carreira não baixa o acervo inteiro. Uma imagem indisponível não quebra a tela.
+- PostgreSQL e navegador reais comprovam clube, nome e escudo corretos, inclusive Novorizontino e um clube estrangeiro, em carreira antiga e nova. Relatório de cobertura, pendências, testes e capturas desktop/paisagem acompanham a entrega.
+
+**Fora do escopo** Redesenho geral do frontend, criação de escudos fictícios, reimportação destrutiva do catálogo, implementação antecipada das telas das TASK-018, TASK-028, TASK-033 ou TASK-043.
+
+[Decisão de produto e instruções de execução](../decisoes/TASK-017.1-escudos-e-revisao-visual.md)
+
+---
+
 ## TASK-018 — Formações, posicionamento e elegibilidade
 
 **Estado inicial:** NAO_INICIADA.  
-**Depende de:** TASK-012, TASK-016.  
+**Depende de:** TASK-012, TASK-016, TASK-017.1.  
 **Referência funcional:** seções 5, 8, 20 do Escopo Oficial.  
 **Área autorizada:** packages/domain/tactics/, apps/api/src/tactics/ e testes diretamente relacionados.  
 
@@ -1411,6 +1439,7 @@ Resolver todos os conflitos com maratona artificial; partidas de seleções ou d
 
 ### Critérios de aceite verificáveis
 
+- A linha da classificação e sua prévia mostram o escudo ligado ao mesmo clubId do nome e dos pontos do save. A ordem da tabela pode mudar sem trocar as imagens entre os clubes.
 - A prévia Calendário mostra data mundial e próximo compromisso; a prévia Competições mostra tabela ou chave real com o clube do gestor destacado, ambas no mesmo save.
 - Torneio continental secundário não some do menu
 - Liga cruzada aparece nos dois anos civis corretos
@@ -1588,6 +1617,7 @@ Modalidade de ressimular resultado confirmado; bilheteria duplicada; longas tran
 
 ### Critérios de aceite verificáveis
 
+- A prévia do próximo jogo e o pré-jogo resolvem os escudos dos dois clubes pelos IDs reais de mandante e visitante, usando o componente e o acervo da TASK-017.1.
 - A prévia Próxima partida usa confronto e escudos válidos, mando, posições na liga e forças reais de defesa, meio-campo e ataque do save.
 - Não há modo rápido separado nem pausa para tática
 - Gol, substituição, expulsão e lesão aparecem na ordem do log
@@ -1935,6 +1965,7 @@ Criar comprador fictício infinito ou leilão; abrir exceção à janela sem apr
 
 ### Critérios de aceite verificáveis
 
+- Abrir a ficha completa pelo occurrenceId a partir da compra e da venda, com os dados efetivos do save. Atletas rivais e livres podem ser analisados na compra; na venda, os atletas do próprio clube. Reutilizar o conteúdo do perfil e devolver o gestor ao contexto e filtros de origem.
 - A prévia Transferências mostra janela, negociações abertas e atletas acompanhados do save; retornar do módulo reflete mudanças confirmadas.
 - Não listado continua consultável e negociável quando elegível
 - Livre não exibe taxa de transferência exigida

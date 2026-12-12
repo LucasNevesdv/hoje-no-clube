@@ -463,6 +463,35 @@
     "section": "TASK-017"
   },
   {
+    "id": "TASK-017.1",
+    "title": "Escudos reais dos clubes por identidade estável",
+    "refs": "4.1, 8, 10.1, 21 e decisão TASK-017.1",
+    "paths": "data/catalog/, backend/src/modules/catalog/, backend/migrations/ se necessária, frontend/src/ e testes relacionados",
+    "goal": "Cada clube do catálogo exibe o escudo real correto por uma associação persistente que funciona nos saves existentes e nos novos.",
+    "work": [
+      "Inventariar os 3.326 clubes do catálogo oficial por ID e versão e manter um manifesto de associações, ativos e fontes verificáveis. Resolver identidade por país/federação, nome/aliases e evidência complementar quando houver ambiguidade.",
+      "Pesquisar por país, divisão e clube em lotes retomáveis. Usar fontes primárias para confirmar a identidade e mídia com condições de uso compatíveis. Registrar página de referência, origem do arquivo, atribuição quando aplicável e hash dos bytes aprovados.",
+      "Versionar o ativo por conteúdo e ligar o clube a ele fora do JSON original. Reutilizar o mesmo vínculo na API e em um componente visual comum. Servir arquivos do próprio jogo com cache, preservando proporção, transparência e legibilidade.",
+      "Integrar os escudos nas superfícies de clubes já entregues (escolha de clube, vagas ocupadas, central e elenco onde a identidade é mostrada). Preparar a referência leve para classificação e próximo adversário nas respectivas tasks.",
+      "Auditar cobertura e correspondências ambíguas. Um problema de obtenção, origem, uso ou identidade fica pendente com evidências e próximo passo. Retomar do checkpoint sem revisar novamente associações já confirmadas e inalteradas."
+    ],
+    "checks": [
+      "A auditoria parte da lista inteira do banco: soma dos estados igual ao total de clubes distintos. A entrega integral requer um vínculo real verificado por clube, com ativo decodificável e recuperável. Recurso genérico de contingência não entra na cobertura.",
+      "Troca de save, reinício, rotação da tela, mudança de divisão e reordenação da tabela conservam o escudo pelo ID. Homônimos e equipes B são desambiguados; duas equipes só compartilham o mesmo ativo quando há evidência de que o usam.",
+      "A consulta de uma página de clubes ou de classificação resolve as referências em lote. O navegador baixa os escudos visíveis e reutiliza o cache; abrir a carreira não baixa o acervo inteiro. Uma imagem indisponível não quebra a tela.",
+      "PostgreSQL e navegador reais comprovam clube, nome e escudo corretos, inclusive Novorizontino e um clube estrangeiro, em carreira antiga e nova. Relatório de cobertura, pendências, testes e capturas desktop/paisagem acompanham a entrega."
+    ],
+    "excluded": "Redesenho geral do frontend, criação de escudos fictícios, reimportação destrutiva do catálogo, implementação antecipada das telas das TASK-018, TASK-028, TASK-033 ou TASK-043.",
+    "extra": "docs/decisoes/TASK-017.1-escudos-e-revisao-visual.md",
+    "deps": [
+      "TASK-005",
+      "TASK-016"
+    ],
+    "status": "NAO_INICIADA",
+    "file": "docs/futebas/FUTEBAS_Tarefas.md",
+    "section": "TASK-017.1"
+  },
+  {
     "id": "TASK-018",
     "title": "Formações, posicionamento e elegibilidade",
     "refs": "5, 8, 20",
@@ -484,7 +513,8 @@
     "extra": "",
     "deps": [
       "TASK-012",
-      "TASK-016"
+      "TASK-016",
+      "TASK-017.1"
     ],
     "status": "NAO_INICIADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
@@ -752,7 +782,8 @@
       "Torneio continental secundário não some do menu",
       "Liga cruzada aparece nos dois anos civis corretos",
       "Tabela vista no navegador corresponde aos resultados persistidos",
-      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar",
+      "A linha da classificação e sua prévia mostram o escudo ligado ao mesmo clubId do nome e dos pontos do save. A ordem da tabela pode mudar sem trocar as imagens entre os clubes."
     ],
     "excluded": "Apresentar competição apenas pelo nome como se estivesse implementada.",
     "extra": "",
@@ -897,7 +928,8 @@
       "Não há modo rápido separado nem pausa para tática",
       "Gol, substituição, expulsão e lesão aparecem na ordem do log",
       "Reconectar não reinicia cronômetro como uma nova partida nem duplica efeitos",
-      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar",
+      "A prévia do próximo jogo e o pré-jogo resolvem os escudos dos dois clubes pelos IDs reais de mandante e visitante, usando o componente e o acervo da TASK-017.1."
     ],
     "excluded": "Fingir processamento concluído; esconder erro; sacrificar prorrogação/pênaltis para caber em dez segundos.",
     "extra": "",
@@ -1178,7 +1210,8 @@
       "Não listado continua consultável e negociável quando elegível",
       "Livre não exibe taxa de transferência exigida",
       "Lista usa fonte do save; filtros não baixam todos os 78 mil perfis",
-      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
+      "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar",
+      "Abrir a ficha completa pelo occurrenceId a partir da compra e da venda, com os dados efetivos do save. Atletas rivais e livres podem ser analisados na compra; na venda, os atletas do próprio clube. Reutilizar o conteúdo do perfil e devolver o gestor ao contexto e filtros de origem."
     ],
     "excluded": "Implementar negociação inteira na tabela; criar filtro enganoso de jogador importante.",
     "extra": "",

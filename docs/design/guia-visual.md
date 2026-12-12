@@ -87,3 +87,7 @@ O pré-jogo permite comparar os 11 titulares de cada lado antes da confirmação
 Toda task que alterar interface apresenta capturas reais da tela renderizada em desktop e telefone em paisagem, demonstra a interação principal e registra o resultado. A revisão também verifica teclado/foco, toque e redução de movimento pertinentes à tela. Tasks exclusivamente de backend não têm este requisito.
 
 **Aceite desta revisão:** aguardando aceite visual. As capturas da TASK-015 que forem aprovadas por Lucas serão vinculadas nesta seção após a aprovação; capturas de desenvolvimento não são exemplos aprovados.
+
+## Revisão com Lucas após o MVP
+
+A apresentação atual do elenco continua pendente de revisão estética. Concluir as funcionalidades do plano até a última entrega do MVP. Depois, Lucas enviará capturas por tela para orientar a revisão visual do sistema. Até lá, as tasks seguem testando funcionamento real, legibilidade, acessibilidade, uso por toque em paisagem e regressões que prejudiquem o jogo. A ficha de atleta também deve servir às telas de compra e venda, preservando o ponto de retorno do gestor. A identidade dos clubes tem prioridade imediata na TASK-017.1. [Decisão de produto](../decisoes/TASK-017.1-escudos-e-revisao-visual.md)
