@@ -97,4 +97,6 @@ A execução usa Windows, PostgreSQL local e Node v24.16.0 disponível neste PC.
 
 Na execução E2E final, a criação do Bayern levou **2.950 ms**. As aberturas da central foram **155 / 90 / 166 ms**, na ordem snapshot Novorizontino / base preparada Novorizontino / base preparada Bayern. No desenvolvimento, a primeira conferência mediu **482 ms** e a final, com o cabeçalho corrigido e sem outra suíte em execução, **410 ms**. A rede registrou somente os escudos pertinentes: 2 URLs distintas no percurso E2E e 3 no painel da conta pessoal (Novorizontino, Bayern e Salzburg), todas locais. Do painel até a central houve uma única busca do índice; o acervo inteiro não foi baixado. Os 21 pendentes não geraram requisição de imagem.
 
-**Estado:** TASK-017.1 PRONTA_PARA_REVISAO, aceite de Lucas em aberto. TASK-017 permanece PRONTA_PARA_REVISAO; guia aguardando aceite visual; TASK-018 NAO_INICIADA. Hash publicado será registrado após o push normal autorizado.
+**Estado:** TASK-017.1 PRONTA_PARA_REVISAO, aceite de Lucas em aberto. TASK-017 permanece PRONTA_PARA_REVISAO; guia aguardando aceite visual; TASK-018 NAO_INICIADA.
+
+Implementação publicada por push normal em `origin/homologação`: **`f8361c6b16cebc9c17b742a748bebaa1adefa693`**. `git rev-parse HEAD` e `git ls-remote origin refs/heads/homologação` retornaram o mesmo hash após o push. O commit posterior deste registro é exclusivamente documental. A árvore permanece na homologação, sem ZIPs, credenciais, bancos ou saves pessoais no commit.
