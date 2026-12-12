@@ -396,11 +396,11 @@
       "A matriz de prévias dos 13 painéis, seu fluxo e suas tasks responsáveis estão documentados sem declarar módulos futuros implementados"
     ],
     "excluded": "Recriar identidade de EA/FIFA; telas futuras; polimento escondendo falhas funcionais.",
-    "extra": "Padrão permanente em docs/design/guia-visual.md; aceite visual aguardando. Correção de inicialização publicada e medida em docs/entregas/TASK-015.md; TASK-015 BLOQUEADA enquanto as 200 divisões oficiais não tiverem regulamentos, participantes confirmados e partidas datadas. TASK-016 não iniciada.",
+    "extra": "Padrão permanente em docs/design/guia-visual.md; aceite visual aguardando. Correção de inicialização publicada e medida em docs/entregas/TASK-015.md. Aceite técnico explícito de Lucas em 11/12/2026, registrado em docs/decisoes/2026-12-11-aceite-tecnico-task-015.md; o aceite visual continua aguardando Lucas.",
     "deps": [
       "TASK-014"
     ],
-    "status": "BLOQUEADA",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-015"
   },
@@ -408,27 +408,29 @@
     "id": "TASK-016",
     "title": "Consultas de clubes e jogadores",
     "refs": "8, 9, 10.1, 21",
-    "paths": "apps/api/src/queries/, packages/persistence/read-models/",
+    "paths": "backend/src/modules/world-initialization/application/world-state-reader.ts, backend/src/modules/world-initialization/infrastructure/postgres/postgres-world-state-reader.ts, backend/src/presentation/http/world-state-routes.ts, backend/tests/integration/world-queries.integration.test.ts",
     "goal": "Expor consultas eficientes e isoladas para os módulos visuais.",
     "work": [
-      "Paginação e filtros por país, clube, nome, posição, overall, idade e situação de mercado",
-      "Perfil com atributos, posições, intervalo/confiança de potencial e contrato",
-      "Histórico pré-save separado do simulado e ausência de dado explícita",
-      "DTOs próprios sem enviar JSON de 138 MB nem estados internos privados ao navegador"
+      "Rotas HTTP autenticadas e paginadas para clubes, perfis de clube, jogadores e perfis de ocorrência no contexto de um save",
+      "Filtros combináveis por país do clube atual, clube, prefixo de nome, posição principal/secundária, overall efetivo, idade na data mundial e situação de mercado",
+      "Perfil com atributos efetivos, potencial conhecido, contrato em centavos e históricos pré-carreira e do save explicitamente desconhecidos quando sem cobertura",
+      "Leituras retrocompatíveis para snapshot_v1 e catalog_base_v2 com overrides restritos ao accountId/saveId e catálogo/projeção fixados"
     ],
     "checks": [
-      "Filtros combinados não vazam outro save",
-      "Consulta de livre não exige clube atual",
-      "Histórico desconhecido não vira zero partidas fictício"
+      "Filtros e perfis autorizados não vazam dados de outra conta ou carreira",
+      "Uma liberação com clube nulo retorna situação livre e contrato nulo sem alterar outro save; saldo/contrato preserva zero em centavos",
+      "Homônimos têm perfis separados por occurrenceId; paginação é estável e posição secundária encontra uma ocorrência uma vez",
+      "Idade usa data mundial e limites inclusivos; faixa inválida retorna 400 e idade desconhecida não entra em filtro numérico",
+      "Snapshot legado e base preparada devolvem clube e contrato corretos; histórico sem fonte individual não vira estatística zero"
     ],
     "excluded": "Criar estatísticas históricas inventadas, alterar atributos ou negociar.",
-    "extra": "",
+    "extra": "Relatório, rotas, evidência HTTP/PostgreSQL e consulta do catálogo oficial: docs/entregas/TASK-016.md.",
     "deps": [
       "TASK-005",
       "TASK-009",
       "TASK-012"
     ],
-    "status": "NAO_INICIADA",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-016"
   },
@@ -769,18 +771,23 @@
     "paths": "packages/simulation/match/, packages/domain/match/",
     "goal": "Gerar acontecimentos de futebol coerentes, ainda sem apresentação visual.",
     "work": [
-      "Entrada imutável com escalações, atributos, táticas, mando e contexto",
-      "Gerador aleatório injetável; semente por tentativa nova e persistida para retomar a mesma tentativa",
-      "Sequência minuto a minuto de posse, chances, finalizações, gols e assistências elegíveis",
-      "Estatísticas derivadas dos eventos; placares podem coincidir naturalmente; qualidade altera probabilidades"
+      "Entrada imutável com escalações efetivas, atributos, táticas, força por setor, mando e contexto verificável",
+      "Gerador aleatório injetável e independente por partida; semente da tentativa persistida para retomar os mesmos eventos, sem consultar resultados de outras partidas",
+      "Sequência minuto a minuto de posse, chances, finalizações, gols e assistências elegíveis; ocorrências em campo atualizam o contexto restante",
+      "Força, encaixe de estilos, treinador e mando alteram jogadas e oportunidades; moral, crise, rivalidade, importância, sequência, viagem e desgaste entram quando modelados com caminho causal identificável",
+      "Estatísticas e placar derivados dos acontecimentos; placares repetidos são legítimos, sem cota, percentual obrigatório de surpresa ou alternância para aparentar variedade"
     ],
     "checks": [
-      "Com a mesma semente de teste reproduz eventos; sementes novas geram distribuição variada",
+      "Com a mesma semente e contexto, os eventos são reproduzidos; sementes novas são independentes e podem produzir o mesmo placar",
       "Goleador está em campo; gols nunca excedem finalizações correspondentes",
-      "Time superior vence mais em amostra, sem ganhar obrigatoriamente toda partida"
+      "Força, mando e contexto produzem diferenças observáveis em jogadas e oportunidades; favorito vence mais em amostra sem vitória garantida",
+      "Gol cedo ou ocorrência que altere a escalação muda o contexto das jogadas seguintes da mesma partida",
+      "Nenhum resultado anterior é consultado para compensar frequência nem forçar placar ou variedade na partida seguinte",
+      "As regras transversais de persistência, autorização, datas, dinheiro e idempotência aplicáveis foram verificadas.",
+      "O relatório docs/entregas/TASK-029.md informa os testes realmente executados e um roteiro de conferência."
     ],
     "excluded": "Cartões/lesões completos, modo interativo, placar independente das ações, ajustes secretos para favorecer usuário.",
-    "extra": "",
+    "extra": "Contexto futuro: TASK-053 (moral, crise e expectativas), TASK-054 (relações, hierarquia e promessas assumidas) e TASK-055 (notícias e repercussão de eventos persistidos). Essas tasks continuam NAO_INICIADA e não fornecem cotas nem compensações de placar.",
     "deps": [
       "TASK-018",
       "TASK-025",
@@ -938,18 +945,23 @@
     "paths": "tests/simulation/, tools/bench/, config/balance/match/",
     "goal": "Medir qualidade e variedade antes de ampliar os sistemas humanos.",
     "work": [
-      "Bateria offline de ao menos 10 mil jogos, com sementes registradas e cenários de força/mando/tática/desgaste",
-      "Estabelecer faixas de aceitação antes de olhar resultados: gols, empates, zebras, cartões e lesões",
-      "Comparar amostras e intervalos de confiança; sensibilidade de cada fator e interações",
-      "Documentar desvios e corrigir apenas parâmetros ou defeitos do motor dentro da task"
+      "Bateria offline de ao menos 10 mil jogos com sementes registradas e cenários comparáveis de força, mando, tática e desgaste; variar um fator por vez e depois avaliar interações",
+      "Estabelecer faixas de diagnóstico antes de olhar resultados para gols, empates, vitórias do favorito, cartões e lesões; faixas detectam desvios e não impõem resultados",
+      "Comparar frequências observadas, amostras e intervalos de confiança; medir sensibilidade causal de cada fator e interações",
+      "Documentar desvios e corrigir apenas parâmetros ou defeitos do motor dentro da task",
+      "Reproduzir um cenário com a mesma semente/contexto; placar repetido é válido e frequências passadas não alteram a próxima partida"
     ],
     "checks": [
-      "Favorito tem vantagem estatística sem determinismo",
-      "Placares repetidos são permitidos, mas eventos não repetem roteiro fixo",
-      "Cartões/lesões não explodem; mudanças de semente e retomada atendem funções distintas"
+      "Favorito tem vantagem estatística explicável por jogadas e oportunidades, sem determinismo ou obrigação de vencer",
+      "Mudar isoladamente força, mando ou contexto muda eventos de modo observável conforme o fator modelado",
+      "Frequências e intervalos são diagnósticos; nenhum ajuste compensa resultados anteriores para atingir cota de placares ou aparência de variedade",
+      "Mesma semente e contexto reproduzem eventos; uma semente nova pode repetir legitimamente um placar",
+      "Cartões/lesões não explodem; mudanças de semente e retomada atendem funções distintas",
+      "As regras transversais de persistência, autorização, datas, dinheiro e idempotência aplicáveis foram verificadas.",
+      "O relatório docs/entregas/TASK-035.md informa os testes realmente executados e um roteiro de conferência."
     ],
     "excluded": "Ajustar testes para aprovar qualquer distribuição; alegar realismo universal por poucos exemplos.",
-    "extra": "",
+    "extra": "Contexto futuro: TASK-053 (moral/crise), TASK-054 (relações/promessas) e TASK-055 (repercussão baseada em eventos). Permanecem NAO_INICIADA; a bateria de calibração não define cota nem compensa placares anteriores.",
     "deps": [
       "TASK-029",
       "TASK-030",

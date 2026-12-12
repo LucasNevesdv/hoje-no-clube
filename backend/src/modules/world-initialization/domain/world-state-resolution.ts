@@ -1,5 +1,7 @@
 import { drawOtherClubContractYears, type ChosenClubContractAssignment } from "./initial-contracts.js";
 
+export type WorldPlayerMarketStatus = "free" | "contracted" | "listed_for_transfer" | "listed_for_loan";
+
 export interface PlayerStateOverride {
   clubOverridePresent: boolean;
   clubId: string | null;
@@ -18,6 +20,25 @@ export interface EffectiveContract {
   yearsRemaining: number;
   monthlySalaryCents: string;
   assignmentKind: "chosen-club-even-split" | "chosen-club-odd-split" | "other-club-draw" | "career-change";
+}
+
+const explicitMarketStatuses = new Set<WorldPlayerMarketStatus>(["listed_for_transfer", "listed_for_loan"]);
+
+export function resolvePlayerMarketStatus(
+  currentClubId: string | null,
+  explicitStatus: unknown
+): WorldPlayerMarketStatus {
+  if (currentClubId === null) {
+    if (explicitStatus !== undefined && explicitStatus !== null && explicitStatus !== "free") {
+      throw new Error("PLAYER_MARKET_STATUS_INVALID");
+    }
+    return "free";
+  }
+  if (explicitStatus === undefined || explicitStatus === null || explicitStatus === "contracted") return "contracted";
+  if (typeof explicitStatus === "string" && explicitMarketStatuses.has(explicitStatus as WorldPlayerMarketStatus)) {
+    return explicitStatus as WorldPlayerMarketStatus;
+  }
+  throw new Error("PLAYER_MARKET_STATUS_INVALID");
 }
 
 export function resolvePlayerState<T extends Record<string, unknown>>(

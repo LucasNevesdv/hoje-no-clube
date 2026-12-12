@@ -1,9 +1,17 @@
 import type { Pool } from "pg";
 import type { SaveContext } from "../../../save-context/domain/model.js";
-import { WorldQueryError, type WorldRosterPlayer, type WorldRosterResult, type WorldStandingsResult, type WorldStateReader } from "../../application/world-state-reader.js";
+import {
+  WorldQueryError, type WorldClubProfile, type WorldClubSearchFilters, type WorldClubSummary,
+  type WorldPage, type WorldPlayerProfile, type WorldPlayerSearchFilters, type WorldPlayerSummary,
+  type WorldPotentialEstimate, type WorldRosterPlayer, type WorldRosterResult,
+  type WorldStandingsResult, type WorldStateReader
+} from "../../application/world-state-reader.js";
 import { assignChosenClubContracts } from "../../domain/initial-contracts.js";
 import { calculatePlayerAgeAtWorldDate } from "../../domain/player-age.js";
-import { resolvePlayerContract, resolvePlayerState, type PlayerContractOverride, type PlayerStateOverride } from "../../domain/world-state-resolution.js";
+import {
+  resolvePlayerContract, resolvePlayerMarketStatus, resolvePlayerState,
+  type PlayerContractOverride, type PlayerStateOverride
+} from "../../domain/world-state-resolution.js";
 
 interface WorldHeader {
   source_sha256: string;
@@ -71,6 +79,233 @@ export class PostgresWorldStateReader implements WorldStateReader {
     }));
     if (!tables.length) throw new WorldQueryError("CAREER_STANDINGS_NOT_READY");
     return { saveId: context.saveId, divisionId, worldDate: header.world_date, available: true, reason: null, missing: [], tables };
+  }
+
+  async searchClubs(context: SaveContext, filters: WorldClubSearchFilters): Promise<WorldPage<WorldClubSummary>> {
+    const paging = normalizePagination(filters.page, filters.pageSize);
+    const header = await this.requireReadyWorld(context);
+    const values: unknown[] = [header.source_sha256];
+    const clauses = ["club.source_sha256 = $1"];
+    const add = (sql: (placeholder: string) => string, value: unknown): void => {
+      values.push(value);
+      clauses.push(sql(`$${values.length}`));
+    };
+    if (filters.countryId) add((p) => `club.country_id = ${p}`, filters.countryId);
+    if (filters.divisionId) add((p) => `club.division_id = ${p}`, filters.divisionId);
+    if (filters.name?.trim()) {
+      const escaped = filters.name.trim().replace(/[!%_]/g, "!$&");
+      add((p) => `lower(club.name) LIKE '%' || lower(${p}) || '%' ESCAPE '!'`, escaped);
+    }
+    const from = `FROM catalog_clubs club
+      JOIN catalog_countries country ON country.source_sha256=club.source_sha256 AND country.id=club.country_id
+      JOIN catalog_divisions division ON division.source_sha256=club.source_sha256 AND division.id=club.division_id
+      WHERE ${clauses.join(" AND ")}`;
+    const count = await this.pool.query<{ total: string }>(`SELECT count(*) AS total ${from}`, values);
+    const pageValues = [...values, paging.pageSize, (paging.page - 1) * paging.pageSize];
+    const rows = await this.pool.query<{
+      id: string; name: string; country_id: string; country_name: string; division_id: string; division_name: string;
+    }>(
+      `SELECT club.id,club.name,club.country_id,country.name AS country_name,
+         club.division_id,division.name AS division_name ${from}
+       ORDER BY lower(club.name),club.id LIMIT $${values.length + 1} OFFSET $${values.length + 2}`,
+      pageValues
+    );
+    return {
+      ...worldPageHeader(context, header),
+      items: rows.rows.map(mapClubSummary),
+      ...paging,
+      total: countFromRow(count.rows[0]?.total ?? 0)
+    };
+  }
+
+  async getClubProfile(context: SaveContext, clubId: string): Promise<WorldClubProfile> {
+    const header = await this.requireReadyWorld(context);
+    const result = await this.pool.query<{
+      id: string; name: string; country_id: string; country_name: string; division_id: string; division_name: string;
+      coach_name: string | null; coach_overall: number | null; coach_stars: number | null; coach_style: string | null;
+      coach_formation: string | null; coach_attributes: unknown; stadium_name: string | null;
+      stadium_capacity: number | null; stadium_comfort: number | null; stadium_occupancy: number | null;
+    }>(
+      `SELECT club.id,club.name,club.country_id,country.name AS country_name,
+         club.division_id,division.name AS division_name,
+         coach.name AS coach_name,coach.overall AS coach_overall,coach.stars AS coach_stars,
+         coach.preferred_style AS coach_style,coach.preferred_formation AS coach_formation,coach.attributes AS coach_attributes,
+         stadium.name AS stadium_name,stadium.estimated_capacity AS stadium_capacity,
+         stadium.comfort AS stadium_comfort,stadium.estimated_base_occupancy AS stadium_occupancy
+       FROM catalog_clubs club
+       JOIN catalog_countries country ON country.source_sha256=club.source_sha256 AND country.id=club.country_id
+       JOIN catalog_divisions division ON division.source_sha256=club.source_sha256 AND division.id=club.division_id
+       LEFT JOIN catalog_coaches coach ON coach.source_sha256=club.source_sha256 AND coach.club_id=club.id
+       LEFT JOIN catalog_stadiums stadium ON stadium.source_sha256=club.source_sha256 AND stadium.club_id=club.id
+       WHERE club.source_sha256=$1 AND club.id=$2`, [header.source_sha256, clubId]
+    );
+    const row = result.rows[0];
+    if (!row) throw new WorldQueryError("CLUB_NOT_FOUND_IN_CATALOG");
+    return {
+      ...mapClubSummary(row), saveId: context.saveId, worldDate: header.world_date, catalogVersion: header.source_sha256,
+      coach: row.coach_name === null ? null : {
+        name: row.coach_name, overall: Number(row.coach_overall), stars: Number(row.coach_stars),
+        preferredStyle: String(row.coach_style), preferredFormation: String(row.coach_formation), attributes: row.coach_attributes
+      },
+      stadium: row.stadium_name === null ? null : {
+        name: row.stadium_name, estimatedCapacity: Number(row.stadium_capacity),
+        comfort: row.stadium_comfort === null ? null : Number(row.stadium_comfort),
+        estimatedBaseOccupancy: row.stadium_occupancy === null ? null : Number(row.stadium_occupancy)
+      }
+    };
+  }
+
+  async searchPlayers(context: SaveContext, filters: WorldPlayerSearchFilters): Promise<WorldPage<WorldPlayerSummary>> {
+    const paging = normalizePagination(filters.page, filters.pageSize);
+    validatePlayerRanges(filters);
+    const header = await this.requireReadyWorld(context);
+    const cte = effectivePlayerCte(header.storage_model);
+    const values: unknown[] = [context.accountId, context.saveId, header.source_sha256,
+      header.world_base_version ?? 0, header.world_date];
+    const clauses = ["TRUE"];
+    const add = (sql: (placeholder: string) => string, value: unknown): void => {
+      values.push(value);
+      clauses.push(sql(`$${values.length}`));
+    };
+    if (filters.countryId) add((p) => `club.country_id = ${p}`, filters.countryId);
+    if (filters.clubId) add((p) => `players.current_club_id = ${p}`, filters.clubId);
+    if (filters.name?.trim()) {
+      const escaped = filters.name.trim().replace(/[!%_]/g, "!$&");
+      add((p) => `lower(players.name) LIKE lower(${p}) || '%' ESCAPE '!'`, escaped);
+    }
+    if (filters.position) {
+      add((p) => `(players.primary_position = ${p} OR players.secondary_positions @> ARRAY[${p}]::text[])`, filters.position);
+    }
+    if (filters.minimumOverall !== undefined) add((p) => `players.overall >= ${p}`, filters.minimumOverall);
+    if (filters.maximumOverall !== undefined) add((p) => `players.overall <= ${p}`, filters.maximumOverall);
+    if (filters.minimumAge !== undefined) add((p) => `players.age_years >= ${p}`, filters.minimumAge);
+    if (filters.maximumAge !== undefined) add((p) => `players.age_years <= ${p}`, filters.maximumAge);
+    if (filters.marketStatus) add((p) => `players.market_status = ${p}`, filters.marketStatus);
+    const from = `${cte}
+      SELECT players.occurrence_id,players.person_id,players.name,players.current_club_id,
+        players.age_years,players.age_basis,players.primary_position,players.overall,players.market_status,
+        players.market_status_override,club.name AS club_name,club.country_id, country.name AS country_name,
+        club.division_id,division.name AS division_name
+      FROM effective_players players
+      LEFT JOIN catalog_clubs club ON club.source_sha256=$3 AND club.id=players.current_club_id
+      LEFT JOIN catalog_countries country ON country.source_sha256=club.source_sha256 AND country.id=club.country_id
+      LEFT JOIN catalog_divisions division ON division.source_sha256=club.source_sha256 AND division.id=club.division_id
+      WHERE ${clauses.join(" AND ")}`;
+    const count = await this.pool.query<{ total: string }>(`SELECT count(*) AS total FROM (${from}) matched`, values);
+    const pageValues = [...values, paging.pageSize, (paging.page - 1) * paging.pageSize];
+    const rows = await this.pool.query<{
+      occurrence_id: string; person_id: string; name: string; current_club_id: string | null;
+      age_years: number | null; age_basis: string; primary_position: string; overall: number; market_status: string;
+      market_status_override: unknown; club_name: string | null; country_id: string | null; country_name: string | null;
+      division_id: string | null; division_name: string | null;
+    }>(
+      `${from} ORDER BY lower(players.name),players.occurrence_id LIMIT $${values.length + 1} OFFSET $${values.length + 2}`,
+      pageValues
+    );
+    return {
+      ...worldPageHeader(context, header),
+      items: rows.rows.map((row) => mapPlayerSummary(row)),
+      ...paging,
+      total: countFromRow(count.rows[0]?.total ?? 0)
+    };
+  }
+
+  async getPlayerProfile(context: SaveContext, occurrenceId: string): Promise<WorldPlayerProfile> {
+    const header = await this.requireReadyWorld(context);
+    const cte = effectivePlayerCte(header.storage_model);
+    const result = await this.pool.query<{
+      occurrence_id: string; person_id: string; name: string; current_club_id: string | null;
+      age_years: number | null; age_basis: string; primary_position: string; secondary_positions: string[]; overall: number;
+      market_status: string; market_status_override: unknown; attributes: unknown; summary_attributes: unknown;
+      overall_by_position: unknown; potential: unknown; initial_monthly_salary: string | null;
+      contract_years: number | null; salary_cents: string | null; assignment_kind: string | null;
+      contract_override_state: "active" | "released" | null; override_club_id: string | null;
+      override_years: number | null; override_salary: string | null;
+      club_name: string | null; country_id: string | null; country_name: string | null;
+      division_id: string | null; division_name: string | null;
+    }>(
+      `${cte}
+       SELECT players.occurrence_id,players.person_id,players.name,players.current_club_id,
+         players.age_years,players.age_basis,players.primary_position,players.secondary_positions,players.overall,
+         players.market_status,players.market_status_override,players.attributes,players.summary_attributes,
+         players.overall_by_position,players.potential,players.initial_monthly_salary,
+         players.contract_years,players.salary_cents,players.assignment_kind,
+         players.contract_override_state,players.override_club_id,players.override_years,players.override_salary,
+         club.name AS club_name,club.country_id,country.name AS country_name,club.division_id,division.name AS division_name
+       FROM effective_players players
+       LEFT JOIN catalog_clubs club ON club.source_sha256=$3 AND club.id=players.current_club_id
+       LEFT JOIN catalog_countries country ON country.source_sha256=club.source_sha256 AND country.id=club.country_id
+       LEFT JOIN catalog_divisions division ON division.source_sha256=club.source_sha256 AND division.id=club.division_id
+       WHERE players.occurrence_id=$6`,
+      [context.accountId, context.saveId, header.source_sha256, header.world_base_version ?? 0, header.world_date, occurrenceId]
+    );
+    const row = result.rows[0];
+    if (!row) throw new WorldQueryError("PLAYER_NOT_FOUND_IN_CAREER");
+    let contract: WorldPlayerProfile["contract"];
+    if (header.storage_model === "snapshot_v1") {
+      contract = row.current_club_id === null ? assertNoContract(row) : {
+        clubId: row.current_club_id, yearsRemaining: requireContractNumber(row.contract_years),
+        monthlySalaryCents: requireContractSalary(row.salary_cents), assignmentKind: requireAssignmentKind(row.assignment_kind)
+      };
+    } else {
+      let selectedClubAssignment: ReturnType<typeof assignChosenClubContracts>[number] | undefined;
+      if (row.current_club_id === header.selected_club_id) {
+        const chosenRows = await this.pool.query<{ occurrence_id: string }>(
+          `SELECT occurrence_id FROM catalog_world_player_base WHERE source_sha256=$1 AND projection_version=$2
+           AND original_club_id=$3 ORDER BY occurrence_id`, [header.source_sha256, header.world_base_version, header.selected_club_id]
+        );
+        selectedClubAssignment = assignChosenClubContracts(header.random_seed.toString("hex"), header.selected_club_id,
+          chosenRows.rows.map((chosen) => chosen.occurrence_id)).find((assignment) => assignment.occurrenceId === occurrenceId);
+      }
+      const salary = row.initial_monthly_salary === null ? "0" : moneyCents(row.initial_monthly_salary);
+      const override: PlayerContractOverride | null = row.contract_override_state ? {
+        state: row.contract_override_state, clubId: row.override_club_id,
+        yearsRemaining: row.override_years, monthlySalaryCents: row.override_salary
+      } : null;
+      try {
+        const resolved = resolvePlayerContract({
+          seed: header.random_seed.toString("hex"), selectedClubId: header.selected_club_id,
+          occurrenceId, originalClubId: await this.readOriginalClubId(header, occurrenceId),
+          currentClubId: row.current_club_id, initialMonthlySalaryCents: salary,
+          selectedClubAssignment, override
+        });
+        contract = resolved ? { ...resolved } : null;
+      } catch (error) {
+        throw new WorldQueryError(error instanceof Error ? error.message : "PLAYER_CONTRACT_STATE_INVALID");
+      }
+    }
+    if ((contract?.clubId ?? null) !== row.current_club_id) throw new WorldQueryError("ROSTER_CONTRACT_STATE_INVALID");
+    const club = row.current_club_id === null ? null : {
+      id: row.current_club_id, name: requireString(row.club_name), countryId: requireString(row.country_id),
+      countryName: requireString(row.country_name), divisionId: requireString(row.division_id),
+      divisionName: requireString(row.division_name)
+    };
+    let marketStatus;
+    try { marketStatus = resolvePlayerMarketStatus(row.current_club_id, row.market_status_override); }
+    catch { throw new WorldQueryError("PLAYER_MARKET_STATUS_INVALID"); }
+    return {
+      saveId: context.saveId, worldDate: header.world_date, catalogVersion: header.source_sha256,
+      worldBaseVersion: header.world_base_version ?? 0, rulesVersion: header.rules_version,
+      occurrenceId: row.occurrence_id, personId: row.person_id, name: row.name, club,
+      ageYears: row.age_years, ageBasis: row.age_basis, primaryPosition: row.primary_position,
+      secondaryPositions: row.secondary_positions.map(String), overall: row.overall, marketStatus,
+      attributes: row.attributes, summaryAttributes: row.summary_attributes, overallByPosition: row.overall_by_position,
+      potential: potentialEstimate(row.potential), contract,
+      history: {
+        preCareer: { status: "unknown", reason: "O catálogo não tem estatísticas históricas individuais verificadas para esta ocorrência; resultados de clubes não demonstram participações ou gols do atleta." },
+        career: { status: "unknown", reason: "O save ainda não persiste participações nem estatísticas individuais confirmadas por atleta." }
+      }
+    };
+  }
+
+  private async readOriginalClubId(header: WorldHeader, occurrenceId: string): Promise<string | null> {
+    const result = await this.pool.query<{ original_club_id: string | null }>(
+      `SELECT original_club_id FROM catalog_world_player_base
+       WHERE source_sha256=$1 AND projection_version=$2 AND occurrence_id=$3`,
+      [header.source_sha256, header.world_base_version, occurrenceId]
+    );
+    if (!result.rowCount) throw new WorldQueryError("PLAYER_NOT_FOUND_IN_CAREER");
+    return result.rows[0]!.original_club_id;
   }
 
   private async readSnapshotRoster(context: SaveContext, clubId: string | null, header: WorldHeader): Promise<WorldRosterResult> {
@@ -210,6 +445,176 @@ function moneyCents(value: unknown): string {
   if (!/^\d+(?:\.\d{1,2})?$/.test(text)) throw new WorldQueryError("PLAYER_SALARY_INVALID");
   const [whole, fraction = ""] = text.split(".");
   return (BigInt(whole!) * 100n + BigInt(fraction.padEnd(2, "0"))).toString();
+}
+
+function normalizePagination(page: number | undefined, pageSize: number | undefined): { page: number; pageSize: number } {
+  const normalizedPage = page ?? 1;
+  const normalizedSize = pageSize ?? 25;
+  if (!Number.isInteger(normalizedPage) || normalizedPage < 1 || !Number.isInteger(normalizedSize) || normalizedSize < 1 || normalizedSize > 100) {
+    throw new WorldQueryError("INVALID_PAGINATION");
+  }
+  return { page: normalizedPage, pageSize: normalizedSize };
+}
+
+function validatePlayerRanges(filters: WorldPlayerSearchFilters): void {
+  if (filters.minimumOverall !== undefined && filters.maximumOverall !== undefined && filters.minimumOverall > filters.maximumOverall) {
+    throw new WorldQueryError("INVALID_PLAYER_FILTER_RANGE");
+  }
+  if (filters.minimumAge !== undefined && filters.maximumAge !== undefined && filters.minimumAge > filters.maximumAge) {
+    throw new WorldQueryError("INVALID_PLAYER_FILTER_RANGE");
+  }
+}
+
+function worldPageHeader(context: SaveContext, header: WorldHeader) {
+  return {
+    saveId: context.saveId, worldDate: header.world_date, catalogVersion: header.source_sha256,
+    worldBaseVersion: header.world_base_version ?? 0, rulesVersion: header.rules_version
+  };
+}
+
+function mapClubSummary(row: {
+  id: string; name: string; country_id: string; country_name: string; division_id: string; division_name: string;
+}): WorldClubSummary {
+  return {
+    id: row.id, name: row.name, countryId: row.country_id, countryName: row.country_name,
+    divisionId: row.division_id, divisionName: row.division_name
+  };
+}
+
+function mapPlayerSummary(row: {
+  occurrence_id: string; person_id: string; name: string; current_club_id: string | null;
+  age_years: number | null; age_basis: string; primary_position: string; overall: number; market_status_override: unknown;
+  club_name: string | null; country_id: string | null; country_name: string | null;
+  division_id: string | null; division_name: string | null;
+}): WorldPlayerSummary {
+  let marketStatus;
+  try { marketStatus = resolvePlayerMarketStatus(row.current_club_id, row.market_status_override); }
+  catch { throw new WorldQueryError("PLAYER_MARKET_STATUS_INVALID"); }
+  const club = row.current_club_id === null ? null : {
+    id: row.current_club_id, name: requireString(row.club_name), countryId: requireString(row.country_id),
+    countryName: requireString(row.country_name), divisionId: requireString(row.division_id),
+    divisionName: requireString(row.division_name)
+  };
+  return {
+    occurrenceId: row.occurrence_id, personId: row.person_id, name: row.name, club,
+    ageYears: row.age_years, ageBasis: row.age_basis, primaryPosition: row.primary_position,
+    overall: Number(row.overall), marketStatus
+  };
+}
+
+function requireString(value: string | null): string {
+  if (value === null) throw new WorldQueryError("CAREER_CLUB_REFERENCE_INVALID");
+  return value;
+}
+
+function potentialEstimate(value: unknown): WorldPotentialEstimate {
+  if (!isObject(value)) {
+    return { status: "unknown", minimum: null, maximum: null, dynamic: null, confidence: null, reason: "O catálogo não informa uma estimativa de potencial." };
+  }
+  const intervalValue = isObject(value.intervalo) ? value.intervalo : isObject(value.interval) ? value.interval : null;
+  const minimum = intervalValue && isFiniteNumber(intervalValue.min) ? intervalValue.min : null;
+  const maximum = intervalValue && isFiniteNumber(intervalValue.max) ? intervalValue.max : null;
+  if (minimum === null || maximum === null || minimum > maximum) {
+    return { status: "unknown", minimum: null, maximum: null, dynamic: null, confidence: null, reason: "A fonte não fornece um intervalo de potencial válido." };
+  }
+  const dynamicValue = value.dinamico ?? value.dynamic;
+  const confidenceValue = value.confianca ?? value.confidence;
+  return {
+    status: "known", minimum, maximum,
+    dynamic: typeof dynamicValue === "boolean" ? dynamicValue : null,
+    confidence: isFiniteNumber(confidenceValue) ? confidenceValue : null
+  };
+}
+
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
+function countFromRow(value: string | number): number {
+  const count = Number(value);
+  if (!Number.isSafeInteger(count) || count < 0) throw new WorldQueryError("QUERY_COUNT_INVALID");
+  return count;
+}
+
+function effectivePlayerCte(storageModel: WorldHeader["storage_model"]): string {
+  const snapshot = storageModel === "snapshot_v1";
+  const source = snapshot
+    ? `SELECT snapshot.occurrence_id,snapshot.person_id::text AS person_id,player.name,
+         snapshot.club_id AS current_club_id,
+         CASE WHEN snapshot.base_state ? 'birthDate' THEN NULLIF(snapshot.base_state->>'birthDate','')::date ELSE player.birth_date END AS birth_date,
+         CASE WHEN snapshot.base_state ? 'baseAge2026' THEN NULLIF(snapshot.base_state->>'baseAge2026','')::integer ELSE player.base_age_2026 END AS base_age_2026,
+         CASE WHEN snapshot.base_state ? 'overall' THEN COALESCE((snapshot.base_state->>'overall')::integer,0) ELSE player.overall END AS overall,
+         CASE WHEN snapshot.base_state ? 'primaryPosition' THEN snapshot.base_state->>'primaryPosition' ELSE player.primary_position END AS primary_position,
+         CASE WHEN jsonb_typeof(snapshot.base_state->'secondaryPositions')='array'
+           THEN ARRAY(SELECT jsonb_array_elements_text(snapshot.base_state->'secondaryPositions')) ELSE player.secondary_positions END AS secondary_positions,
+         snapshot.base_state->>'marketStatus' AS market_status_override,
+         CASE WHEN snapshot.base_state ? 'attributes' THEN snapshot.base_state->'attributes' ELSE player.attributes END AS attributes,
+         CASE WHEN snapshot.base_state ? 'summaryAttributes' THEN snapshot.base_state->'summaryAttributes' ELSE player.summary_attributes END AS summary_attributes,
+         CASE WHEN snapshot.base_state ? 'overallByPosition' THEN snapshot.base_state->'overallByPosition' ELSE player.overall_by_position END AS overall_by_position,
+         CASE WHEN snapshot.base_state ? 'potential' THEN snapshot.base_state->'potential' ELSE player.potential END AS potential,
+         player.financial_data->>'salario_mensal' AS initial_monthly_salary,
+         contract.years_remaining AS contract_years,contract.monthly_salary_cents::text AS salary_cents,
+         contract.assignment_kind,NULL::text AS contract_override_state,NULL::text AS override_club_id,
+         NULL::smallint AS override_years,NULL::text AS override_salary
+       FROM save_world_players snapshot
+       JOIN catalog_players player ON player.source_sha256=snapshot.source_sha256 AND player.id=snapshot.occurrence_id
+       LEFT JOIN save_world_player_contracts contract
+         ON contract.account_id=snapshot.account_id AND contract.save_id=snapshot.save_id AND contract.occurrence_id=snapshot.occurrence_id
+       WHERE snapshot.account_id=$1 AND snapshot.save_id=$2 AND snapshot.source_sha256=$3 AND $4::smallint IS NOT NULL`
+    : `SELECT base.occurrence_id,base.person_id::text AS person_id,player.name,
+         CASE WHEN COALESCE(override.club_override_present,false) THEN override.club_id ELSE base.original_club_id END AS current_club_id,
+         CASE WHEN COALESCE(override.state_overrides,'{}'::jsonb) ? 'birthDate' THEN NULLIF(override.state_overrides->>'birthDate','')::date ELSE player.birth_date END AS birth_date,
+         CASE WHEN COALESCE(override.state_overrides,'{}'::jsonb) ? 'baseAge2026' THEN NULLIF(override.state_overrides->>'baseAge2026','')::integer ELSE player.base_age_2026 END AS base_age_2026,
+         CASE WHEN COALESCE(override.state_overrides,'{}'::jsonb) ? 'overall'
+           THEN COALESCE((override.state_overrides->>'overall')::integer,0) ELSE player.overall END AS overall,
+         CASE WHEN COALESCE(override.state_overrides,'{}'::jsonb) ? 'primaryPosition'
+           THEN override.state_overrides->>'primaryPosition' ELSE player.primary_position END AS primary_position,
+         CASE WHEN jsonb_typeof(override.state_overrides->'secondaryPositions')='array'
+           THEN ARRAY(SELECT jsonb_array_elements_text(override.state_overrides->'secondaryPositions')) ELSE player.secondary_positions END AS secondary_positions,
+         override.state_overrides->>'marketStatus' AS market_status_override,
+         CASE WHEN COALESCE(override.state_overrides,'{}'::jsonb) ? 'attributes' THEN override.state_overrides->'attributes' ELSE player.attributes END AS attributes,
+         CASE WHEN COALESCE(override.state_overrides,'{}'::jsonb) ? 'summaryAttributes' THEN override.state_overrides->'summaryAttributes' ELSE player.summary_attributes END AS summary_attributes,
+         CASE WHEN COALESCE(override.state_overrides,'{}'::jsonb) ? 'overallByPosition' THEN override.state_overrides->'overallByPosition' ELSE player.overall_by_position END AS overall_by_position,
+         CASE WHEN COALESCE(override.state_overrides,'{}'::jsonb) ? 'potential' THEN override.state_overrides->'potential' ELSE player.potential END AS potential,
+         player.financial_data->>'salario_mensal' AS initial_monthly_salary,
+         NULL::smallint AS contract_years,NULL::text AS salary_cents,NULL::text AS assignment_kind,
+         contract_override.state AS contract_override_state,contract_override.club_id AS override_club_id,
+         contract_override.years_remaining AS override_years,contract_override.monthly_salary_cents::text AS override_salary
+       FROM catalog_world_player_base base
+       JOIN catalog_players player ON player.source_sha256=base.source_sha256 AND player.id=base.occurrence_id
+       LEFT JOIN save_world_player_overrides override
+         ON override.account_id=$1 AND override.save_id=$2 AND override.occurrence_id=base.occurrence_id
+       LEFT JOIN save_world_player_contract_overrides contract_override
+         ON contract_override.account_id=$1 AND contract_override.save_id=$2 AND contract_override.occurrence_id=base.occurrence_id
+       WHERE base.source_sha256=$3 AND base.projection_version=$4`;
+  return `WITH player_source AS (${source}), effective_players AS (
+    SELECT source.*,
+      CASE
+        WHEN source.birth_date IS NOT NULL AND source.birth_date > $5::date THEN NULL
+        WHEN source.birth_date IS NOT NULL THEN
+          EXTRACT(YEAR FROM $5::date)::integer - EXTRACT(YEAR FROM source.birth_date)::integer
+            - CASE WHEN to_char($5::date,'MMDD') < to_char(source.birth_date,'MMDD') THEN 1 ELSE 0 END
+        WHEN source.base_age_2026 IS NOT NULL AND source.base_age_2026 >= 0
+          THEN source.base_age_2026 + EXTRACT(YEAR FROM $5::date)::integer - 2026
+        ELSE NULL
+      END AS age_years,
+      CASE
+        WHEN source.birth_date IS NOT NULL AND source.birth_date <= $5::date THEN 'birth_date'
+        WHEN source.birth_date IS NOT NULL THEN 'unknown'
+        WHEN source.base_age_2026 IS NOT NULL AND source.base_age_2026 >= 0 THEN 'base_age_2026_estimate'
+        ELSE 'unknown'
+      END AS age_basis,
+      CASE
+        WHEN source.current_club_id IS NULL THEN 'free'
+        WHEN source.market_status_override IS NULL OR source.market_status_override='contracted' THEN 'contracted'
+        ELSE source.market_status_override
+      END AS market_status
+    FROM player_source source
+  )`;
 }
 
 function requireContractNumber(value: number | null): number {

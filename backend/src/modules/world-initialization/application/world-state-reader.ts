@@ -1,4 +1,6 @@
 import type { SaveContext } from "../../save-context/domain/model.js";
+import type { WorldPlayerMarketStatus } from "../domain/world-state-resolution.js";
+export type { WorldPlayerMarketStatus } from "../domain/world-state-resolution.js";
 
 export class WorldQueryError extends Error {
   constructor(readonly code: string) { super(code); }
@@ -45,8 +47,116 @@ export interface WorldStandingsResult {
   tables: Array<{ editionId: string; phaseId: string; groupId: string; rows: unknown[] }>;
 }
 
+export interface WorldPage<T> {
+  saveId: string;
+  worldDate: string;
+  catalogVersion: string;
+  worldBaseVersion: number;
+  rulesVersion: number;
+  items: T[];
+  page: number;
+  pageSize: number;
+  total: number;
+}
+
+export interface WorldClubSearchFilters {
+  countryId?: string;
+  divisionId?: string;
+  name?: string;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface WorldPlayerSearchFilters {
+  countryId?: string;
+  clubId?: string;
+  name?: string;
+  position?: string;
+  minimumOverall?: number;
+  maximumOverall?: number;
+  minimumAge?: number;
+  maximumAge?: number;
+  marketStatus?: WorldPlayerMarketStatus;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface WorldClubSummary {
+  id: string;
+  name: string;
+  countryId: string;
+  countryName: string;
+  divisionId: string;
+  divisionName: string;
+}
+
+export interface WorldClubProfile extends WorldClubSummary {
+  saveId: string;
+  worldDate: string;
+  catalogVersion: string;
+  coach: {
+    name: string;
+    overall: number;
+    stars: number;
+    preferredStyle: string;
+    preferredFormation: string;
+    attributes: unknown;
+  } | null;
+  stadium: {
+    name: string;
+    estimatedCapacity: number;
+    comfort: number | null;
+    estimatedBaseOccupancy: number | null;
+  } | null;
+}
+
+export interface WorldPlayerSummary {
+  occurrenceId: string;
+  personId: string;
+  name: string;
+  club: { id: string; name: string; countryId: string; countryName: string; divisionId: string; divisionName: string } | null;
+  ageYears: number | null;
+  ageBasis: string;
+  primaryPosition: string;
+  overall: number;
+  marketStatus: WorldPlayerMarketStatus;
+}
+
+export interface WorldPotentialEstimate {
+  status: "known" | "unknown";
+  minimum: number | null;
+  maximum: number | null;
+  dynamic: boolean | null;
+  confidence: number | null;
+  reason?: string;
+}
+
+export interface WorldPlayerHistoryFact {
+  status: "unknown";
+  reason: string;
+}
+
+export interface WorldPlayerProfile extends WorldPlayerSummary {
+  saveId: string;
+  worldDate: string;
+  catalogVersion: string;
+  worldBaseVersion: number;
+  rulesVersion: number;
+  secondaryPositions: string[];
+  attributes: unknown;
+  summaryAttributes: unknown;
+  overallByPosition: unknown;
+  potential: WorldPotentialEstimate;
+  contract: { clubId: string; yearsRemaining: number; monthlySalaryCents: string; assignmentKind: string } | null;
+  history: { preCareer: WorldPlayerHistoryFact; career: WorldPlayerHistoryFact };
+}
+
 export interface WorldStateReader {
   getRoster(context: SaveContext, clubId: string | null): Promise<WorldRosterResult>;
   getFreeAgents(context: SaveContext): Promise<WorldRosterResult>;
   getStandings(context: SaveContext, divisionId: string): Promise<WorldStandingsResult>;
+  searchClubs(context: SaveContext, filters: WorldClubSearchFilters): Promise<WorldPage<WorldClubSummary>>;
+  getClubProfile(context: SaveContext, clubId: string): Promise<WorldClubProfile>;
+  searchPlayers(context: SaveContext, filters: WorldPlayerSearchFilters): Promise<WorldPage<WorldPlayerSummary>>;
+  getPlayerProfile(context: SaveContext, occurrenceId: string): Promise<WorldPlayerProfile>;
 }

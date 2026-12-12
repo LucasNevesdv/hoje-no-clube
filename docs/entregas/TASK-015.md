@@ -267,4 +267,8 @@ Comparei a carreira pessoal antes e depois da prova: ID `2b0feaad-341d-5d87-881d
 - `npm run lint`, `npm run typecheck` e `npm run verify:architecture`: passaram.
 - Migrations `0015`, `0016` e `0017` aplicadas em desenvolvimento e teste; catálogo validado e projeção preparada por publicação atômica.
 
-**Estado final:** TASK-015 pronta para revisão; aceite de Lucas em aberto. O guia visual permanece **aguardando aceite visual** e estas capturas não foram vinculadas como exemplos aprovados. TASK-016 não foi iniciada. As demais competições seguem nas DAT/CON, e as telas completas permanecem nas tasks correspondentes. A diretriz de prévias em todos os cards continua registrada para implementação conforme cada módulo for entregue.
+**Estado quando a entrega original foi submetida:** TASK-015 pronta para revisão; aceite de Lucas em aberto. O guia visual permanece **aguardando aceite visual** e estas capturas não foram vinculadas como exemplos aprovados. A TASK-016 ainda não tinha sido autorizada. As demais competições seguem nas DAT/CON, e as telas completas permanecem nas tasks correspondentes. A diretriz de prévias em todos os cards continua registrada para implementação conforme cada módulo for entregue.
+
+### Aceite técnico de Lucas
+
+Em 11/12/2026, Lucas autorizou explicitamente o aceite técnico da TASK-015 para iniciar a TASK-016. O registro está em [docs/decisoes/2026-12-11-aceite-tecnico-task-015.md](../decisoes/2026-12-11-aceite-tecnico-task-015.md), e os controles agora a marcam `APROVADA`. O aceite visual do guia continua **aguardando Lucas**; as capturas acima permanecem evidências da revisão, sem vínculo como exemplos visuais aprovados.

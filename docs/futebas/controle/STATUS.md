@@ -1,6 +1,6 @@
 # Estado do projeto
 
-TASK-001 a TASK-014 foram aprovadas por Lucas. TASK-015 está PRONTA PARA REVISÃO: o seletor de vagas já passou na conferência do Lucas, a indisponibilidade pré-criação tem erro tratado e a prova de Brasil/Alemanha foi concluída no Chromium com catálogo oficial. O aceite de Lucas continua em aberto; o aceite visual também aguarda Lucas. TASK-016 não foi iniciada. As demais 164 tasks permanecem NAO_INICIADA. TASK-076 não está autorizada até pedido de publicação.
+TASK-001 a TASK-014 foram aprovadas por Lucas. A TASK-015 recebeu aceite técnico explícito de Lucas em 11/12/2026 e está APROVADA; o guia visual permanece aguardando aceite visual. A TASK-016 está PRONTA_PARA_REVISAO, com aceite de Lucas em aberto. A TASK-017 e as demais tasks não autorizadas seguem NAO_INICIADA. TASK-076 não está autorizada até pedido de publicação.
 
 | Task | Estado | Evidência | Aceite Lucas |
 |---|---|---|---|
@@ -18,8 +18,8 @@ TASK-001 a TASK-014 foram aprovadas por Lucas. TASK-015 está PRONTA PARA REVIS�
 | TASK-012 | APROVADA | docs/entregas/TASK-012.md; docs/entregas/TASK-012-complemento-calendario.md | Aceite autorizado no roteiro do PC 2, critérios verificados em 11/12/2026 |
 | TASK-013 | APROVADA | docs/entregas/TASK-013.md; docs/recuperacao-save.md; docs/decisoes/2026-12-11-aceite-task-013.md | Aprovada por Lucas em 11/12/2026 |
 | TASK-014 | APROVADA | docs/entregas/TASK-014.md; docs/decisoes/2026-12-11-aceite-task-014.md | Aprovada por Lucas em 11/12/2026 |
-| TASK-015 | PRONTA_PARA_REVISAO | docs/entregas/TASK-015.md; data/catalog/alignments/README.md; capturas de prova em docs/entregas/evidencias/ | Aceite de Lucas em aberto; aceite visual aguarda Lucas |
-| TASK-016 | NAO_INICIADA | — | — |
+| TASK-015 | APROVADA | docs/entregas/TASK-015.md; docs/decisoes/2026-12-11-aceite-tecnico-task-015.md; data/catalog/alignments/README.md | Aceite técnico de Lucas em 11/12/2026; aceite visual aguarda Lucas |
+| TASK-016 | PRONTA_PARA_REVISAO | docs/entregas/TASK-016.md | Aceite de Lucas em aberto |
 | TASK-017 | NAO_INICIADA | — | — |
 | TASK-018 | NAO_INICIADA | — | — |
 | TASK-019 | NAO_INICIADA | — | — |

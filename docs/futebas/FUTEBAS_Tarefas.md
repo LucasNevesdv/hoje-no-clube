@@ -983,7 +983,7 @@ Recriar identidade de EA/FIFA; telas futuras; polimento escondendo falhas funcio
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-005, TASK-009, TASK-012.  
 **Referência funcional:** seções 8, 9, 10.1, 21 do Escopo Oficial.  
-**Área autorizada:** apps/api/src/queries/, packages/persistence/read-models/ e testes diretamente relacionados.  
+**Área autorizada:** backend/src/modules/world-initialization/application/world-state-reader.ts, backend/src/modules/world-initialization/infrastructure/postgres/postgres-world-state-reader.ts, backend/src/presentation/http/world-state-routes.ts e testes diretamente relacionados.
 
 **Resultado esperado:** Expor consultas eficientes e isoladas para os módulos visuais.
 
@@ -993,11 +993,14 @@ Recriar identidade de EA/FIFA; telas futuras; polimento escondendo falhas funcio
 - Perfil com atributos, posições, intervalo/confiança de potencial e contrato
 - Histórico pré-save separado do simulado e ausência de dado explícita
 - DTOs próprios sem enviar JSON de 138 MB nem estados internos privados ao navegador
+- Consultas e perfis autorizados pela conta, com data mundial e catálogo/projeção fixados em cada carreira
+- Compatibilidade de leitura para snapshot_v1 e catalog_base_v2, incluindo overrides esparsos por save
 
 ### Critérios de aceite verificáveis
 
 - Filtros combinados não vazam outro save
 - Consulta de livre não exige clube atual
+- Posição secundária, homônimos, limites inclusivos, aniversário na data mundial, paginação estável e lista explícita de mercado são verificados
 - Histórico desconhecido não vira zero partidas fictício
 - As regras transversais de persistência, autorização, datas, dinheiro e idempotência aplicáveis foram verificadas.
 - O relatório docs/entregas/TASK-016.md informa os testes realmente executados e um roteiro de conferência.
@@ -1437,21 +1440,27 @@ Apresentar competição apenas pelo nome como se estivesse implementada.
 ### Fazer nesta task
 
 - Entrada imutável com escalações, atributos, táticas, mando e contexto
-- Gerador aleatório injetável; semente por tentativa nova e persistida para retomar a mesma tentativa
+- Gerador aleatório injetável e independente por partida; semente da tentativa nova persistida para retomar os mesmos eventos. Resultados anteriores não alteram o sorteio de outra partida.
 - Sequência minuto a minuto de posse, chances, finalizações, gols e assistências elegíveis
-- Estatísticas derivadas dos eventos; placares podem coincidir naturalmente; qualidade altera probabilidades
+- Escalação efetiva, força por setor, encaixe de estilos, treinador, mando e contexto modelado alteram a criação e a consequência das jogadas. Durante a partida, gol, expulsão, lesão e demais ocorrências atualizam o cenário restante.
+- Estatísticas e placar derivados dos acontecimentos. Placares repetidos são legítimos; não há cota de placares, percentual obrigatório de surpresa ou alternância para aparentar variedade.
+- Moral, crise, rivalidade, importância, sequência de jogos, viagem e desgaste entram quando os módulos fornecerem estados verificáveis, com caminho causal identificável até a chance ou sua consequência.
 
 ### Critérios de aceite verificáveis
 
-- Com a mesma semente de teste reproduz eventos; sementes novas geram distribuição variada
+- Com a mesma semente de teste e o mesmo contexto, os eventos são reproduzidos; sementes novas são independentes e podem produzir o mesmo placar
 - Goleador está em campo; gols nunca excedem finalizações correspondentes
-- Time superior vence mais em amostra, sem ganhar obrigatoriamente toda partida
+- Força, mando e contexto produzem diferenças observáveis em jogadas e oportunidades; o favorito vence mais em amostras sem vitória garantida
+- Um gol cedo ou uma ocorrência que altere a escalação muda o contexto das jogadas seguintes da mesma partida
+- Nenhum resultado anterior é consultado para compensar frequências nem forçar placar ou variedade na partida seguinte
 - As regras transversais de persistência, autorização, datas, dinheiro e idempotência aplicáveis foram verificadas.
 - O relatório docs/entregas/TASK-029.md informa os testes realmente executados e um roteiro de conferência.
 
 ### Não fazer nesta task
 
 Cartões/lesões completos, modo interativo, placar independente das ações, ajustes secretos para favorecer usuário.
+
+**Integrações futuras:** TASK-053 fornece moral, crise e expectativas como estados contextuais; TASK-054 fornece relações, hierarquia e promessas apenas quando assumidas; TASK-055 noticia acontecimentos persistidos e suas repercussões sem inventar fatos nem retroalimentar o motor para compensar resultados. As três tasks mantêm seu estado atual.
 
 
 
@@ -1642,15 +1651,18 @@ Pesquisar todo o histórico mundial nesta task; misturar assistências de clube 
 
 ### Fazer nesta task
 
-- Bateria offline de ao menos 10 mil jogos, com sementes registradas e cenários de força/mando/tática/desgaste
-- Estabelecer faixas de aceitação antes de olhar resultados: gols, empates, zebras, cartões e lesões
-- Comparar amostras e intervalos de confiança; sensibilidade de cada fator e interações
+- Bateria offline de ao menos 10 mil jogos, com sementes registradas e cenários comparáveis de força, mando, tática e desgaste; variar um fator por vez e depois avaliar interações
+- Estabelecer faixas de diagnóstico antes de olhar resultados para gols, empates, vitórias do favorito, cartões e lesões; as faixas descrevem e detectam desvios, não impõem resultados
+- Comparar frequências observadas, amostras e intervalos de confiança; medir a sensibilidade causal de cada fator e interações
 - Documentar desvios e corrigir apenas parâmetros ou defeitos do motor dentro da task
+- Reproduzir um cenário com a mesma semente e contexto. Registrar placares repetidos como resultados válidos; não consultar frequências passadas para alterar a próxima partida nem forçar variedade
 
 ### Critérios de aceite verificáveis
 
-- Favorito tem vantagem estatística sem determinismo
-- Placares repetidos são permitidos, mas eventos não repetem roteiro fixo
+- Favorito tem vantagem estatística explicável por jogadas e oportunidades, sem determinismo ou obrigação de vencer
+- Mudar isoladamente força, mando ou contexto muda os eventos de modo observável, conforme o fator modelado
+- Frequências e intervalos são diagnósticos; nenhum ajuste compensa resultados anteriores para atingir cota de placares ou aparência de variedade
+- Mesma semente e contexto reproduzem eventos; uma semente nova pode repetir legitimamente um placar
 - Cartões/lesões não explodem; mudanças de semente e retomada atendem funções distintas
 - As regras transversais de persistência, autorização, datas, dinheiro e idempotência aplicáveis foram verificadas.
 - O relatório docs/entregas/TASK-035.md informa os testes realmente executados e um roteiro de conferência.
@@ -1658,6 +1670,8 @@ Pesquisar todo o histórico mundial nesta task; misturar assistências de clube 
 ### Não fazer nesta task
 
 Ajustar testes para aprovar qualquer distribuição; alegar realismo universal por poucos exemplos.
+
+**Integrações futuras:** usar os estados de moral e crise da TASK-053, relações e promessas da TASK-054 e repercussões de fatos persistidos da TASK-055 como fontes contextuais quando implementadas. Nenhuma delas fornece cota de resultados nem altera o estado atual dessas tasks.
 
 
 

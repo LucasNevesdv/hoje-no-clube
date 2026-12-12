@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { assignChosenClubContracts, drawOtherClubContractYears } from "../../src/modules/world-initialization/domain/initial-contracts.js";
 import { calculatePlayerAgeAtWorldDate } from "../../src/modules/world-initialization/domain/player-age.js";
+import { resolvePlayerMarketStatus } from "../../src/modules/world-initialization/domain/world-state-resolution.js";
 import { describeDivisionCalendar, divisionTemporalState, resolveSelectedWorldDate } from "../../src/modules/world-initialization/domain/world-calendar.js";
 
 describe("calendário inicial do mundo", () => {
@@ -42,6 +43,24 @@ describe("idade na data mundial", () => {
     expect(calculatePlayerAgeAtWorldDate("2000-12-30", 26, "2027-01-01")).toEqual({ ageYears: 26, basis: "birth_date" });
     expect(calculatePlayerAgeAtWorldDate(null, 26, "2026-07-01")).toEqual({ ageYears: 26, basis: "base_age_2026_estimate" });
     expect(calculatePlayerAgeAtWorldDate(null, null, "2027-01-01")).toEqual({ ageYears: null, basis: "unknown" });
+  });
+
+  it("muda a idade apenas no aniversário e interpreta 29 de fevereiro em 1º de março nos anos comuns", () => {
+    expect(calculatePlayerAgeAtWorldDate("2000-12-30", 26, "2027-12-29").ageYears).toBe(26);
+    expect(calculatePlayerAgeAtWorldDate("2000-12-30", 26, "2027-12-30").ageYears).toBe(27);
+    expect(calculatePlayerAgeAtWorldDate("2000-02-29", 26, "2027-02-28").ageYears).toBe(26);
+    expect(calculatePlayerAgeAtWorldDate("2000-02-29", 26, "2027-03-01").ageYears).toBe(27);
+  });
+});
+
+describe("situação efetiva de mercado", () => {
+  it("deriva livre/vinculado do clube e aceita listagem somente explícita", () => {
+    expect(resolvePlayerMarketStatus(null, null)).toBe("free");
+    expect(resolvePlayerMarketStatus("club-a", null)).toBe("contracted");
+    expect(resolvePlayerMarketStatus("club-a", "listed_for_transfer")).toBe("listed_for_transfer");
+    expect(resolvePlayerMarketStatus("club-a", "listed_for_loan")).toBe("listed_for_loan");
+    expect(() => resolvePlayerMarketStatus("club-a", "free")).toThrow("PLAYER_MARKET_STATUS_INVALID");
+    expect(() => resolvePlayerMarketStatus(null, "listed_for_loan")).toThrow("PLAYER_MARKET_STATUS_INVALID");
   });
 });
 
