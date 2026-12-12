@@ -1020,7 +1020,7 @@ Criar estatísticas históricas inventadas, alterar atributos ou negociar.
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-015, TASK-016.  
 **Referência funcional:** seções 8, 10.1, 21 do Escopo Oficial.  
-**Área autorizada:** apps/web/src/features/squad/ e testes diretamente relacionados.  
+**Área autorizada:** frontend/src/features/squad/, integração em frontend/src/features/home/career-home.tsx, frontend/src/features/saves/saves-screen.tsx, frontend/src/api/saves-api.ts e testes diretamente relacionados (autorização de Lucas em 11/12/2026).
 
 **Resultado esperado:** Permitir avaliar os jogadores reais do save.
 
@@ -1033,7 +1033,7 @@ Criar estatísticas históricas inventadas, alterar atributos ou negociar.
 
 ### Critérios de aceite verificáveis
 
-- A prévia Elenco e táticas mostra tamanho do elenco e disponibilidade reais do save e abre esse mesmo elenco; alterações confirmadas aparecem quando o gestor volta.
+- A prévia Elenco e táticas mostra o total real de profissionais e abre esse mesmo elenco; alterações confirmadas aparecem ao voltar. Disponibilidade e formação só entram quando houver fonte efetiva de elegibilidade e formação, nas tasks responsáveis (diretriz de Lucas em 11/12/2026).
 - Atleta lesionado continua contando no elenco
 - Perfil de goleiro apresenta atributos próprios
 - Recarregar conserva filtros pertinentes e dados do servidor

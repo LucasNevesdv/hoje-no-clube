@@ -97,7 +97,8 @@ async function main(): Promise<void> {
       composition.application,
       composition.authApplication,
       composition.savesApplication,
-      composition.catalogApplication
+      composition.catalogApplication,
+      composition.worldStateReader
     );
     await server.listen({ host: runtimeConfig.host, port: runtimeConfig.port });
     worker = spawn(process.execPath, [

@@ -1,6 +1,6 @@
 # TASK-016 — Consultas de clubes e jogadores
 
-**Estado:** PRONTA_PARA_REVISAO; aceite de Lucas em aberto. A TASK-017 permanece NAO_INICIADA.
+**Estado atual:** APROVADA por Lucas em 11/12/2026 ao autorizar a TASK-017; [decisão de aceite](../decisoes/2026-12-11-aceite-task-016.md). As referências a aceite em aberto abaixo descrevem a situação histórica da entrega. O guia visual continua aguardando aceite visual.
 **Escopo:** backend e leitura HTTP; não foram adicionadas telas.
 **Dados:** catálogo oficial SHA-256 `d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987`.
 

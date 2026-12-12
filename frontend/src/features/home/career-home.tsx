@@ -1,3 +1,4 @@
+import { SquadPreview, navigateCareer } from "../squad/squad-screen.js";
 import { Brand } from "../auth/login-screen.js";
 import type { SaveView } from "../../api/saves-api.js";
 import type { PointerEvent as ReactPointerEvent } from "react";
@@ -207,13 +208,14 @@ export function CareerHome({ save, login, notice, logoutPending, onLogout, onMyS
         </div>
 
         <div className="career-panel-grid" aria-label="Painéis da carreira">
-          {careerPanels.map((panel) => {
+          {careerPanels.map((definition) => {
+            const panel = definition.id === "squad-tactics" ? { ...definition, destination: { href: `/career/${save.id}/squad`, label: "Consultar elenco" } } : definition;
             const content = (
               <>
                 <div className="career-panel-copy">
                   <div className="career-panel-meta"><span className="career-panel-group">{panel.group}</span></div>
                   <h3>{panel.title}</h3>
-                  <p className="career-panel-description">{panel.description}</p>
+                  {panel.id === "squad-tactics" ? <SquadPreview save={save} /> : <p className="career-panel-description">{panel.description}</p>}
                   {panel.summary === "club-cash" && (
                     <p className="career-panel-cash"><span>Caixa atual</span><strong className="money-value">{clubCash ?? "Saldo indisponível"}</strong></p>
                   )}
@@ -228,7 +230,7 @@ export function CareerHome({ save, login, notice, logoutPending, onLogout, onMyS
             );
 
             if (panel.destination) {
-              return <a key={panel.id} className={`career-panel career-panel--${panel.featured ?? "standard"}`} data-panel-id={panel.id} href={panel.destination.href} aria-label={`${panel.title}: ${panel.destination.label}`} onPointerMove={updatePanelPointer}>{content}</a>;
+              return <a key={panel.id} className={`career-panel career-panel--${panel.featured ?? "standard"}`} data-panel-id={panel.id} href={panel.destination.href} onClick={navigateCareer} aria-label={`${panel.title}: ${panel.destination.label}`} onPointerMove={updatePanelPointer}>{content}</a>;
             }
 
             return <article key={panel.id} className={`career-panel career-panel--${panel.featured ?? "standard"}`} data-panel-id={panel.id} onPointerMove={updatePanelPointer}>{content}</article>;

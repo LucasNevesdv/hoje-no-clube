@@ -561,6 +561,12 @@
   transition: border-color 120ms ease, background-color 120ms ease;
 }
 
+.career-panel-destination {
+  color: #ffc15a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .career-panel[href]:hover {
   border-color: rgb(255 193 90 / 63%);
 }

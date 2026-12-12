@@ -36,7 +36,7 @@ export function useAuthSession(): AuthSessionController {
     }
     const sequence = ++verificationSequence.current;
     const wasAuthenticated = viewRef.current.kind === "authenticated" || previouslyAuthenticated.current;
-    if (hidePrivateContent && !wasAuthenticated) {
+    if (hidePrivateContent && !wasAuthenticated && viewRef.current.kind !== "anonymous") {
       setView({ kind: "checking" });
     }
 
@@ -49,13 +49,15 @@ export function useAuthSession(): AuthSessionController {
         previouslyAuthenticated.current = true;
         const path = window.location.pathname;
         const privatePath = path === "/saves" || path === "/saves/new" ||
-          /^\/saves\/[0-9a-f-]+\/preparing$/i.test(path) || /^\/career\/[0-9a-f-]+$/i.test(path);
+          /^\/saves\/[0-9a-f-]+\/preparing$/i.test(path) ||
+          /^\/career\/[0-9a-f-]+(?:\/squad(?:\/players\/[^/]+)?)?$/i.test(path);
         if (!privatePath) window.history.replaceState({}, "", "/saves");
         setView({ kind: "authenticated", session, message: null });
         return;
       }
 
-      const message = wasAuthenticated ? "Sua sessão expirou. Entre novamente." : null;
+      const message = wasAuthenticated ? "Sua sessão expirou. Entre novamente."
+        : viewRef.current.kind === "anonymous" ? viewRef.current.message : null;
       previouslyAuthenticated.current = false;
       window.history.replaceState({}, "", "/login");
       setView({ kind: "anonymous", message });

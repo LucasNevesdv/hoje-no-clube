@@ -430,7 +430,7 @@
       "TASK-009",
       "TASK-012"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-016"
   },
@@ -438,7 +438,7 @@
     "id": "TASK-017",
     "title": "Elenco e perfil do atleta",
     "refs": "8, 10.1, 21",
-    "paths": "apps/web/src/features/squad/",
+    "paths": "frontend/src/features/squad/, frontend/src/features/home/career-home.tsx, frontend/src/features/saves/saves-screen.tsx, frontend/src/api/saves-api.ts",
     "goal": "Permitir avaliar os jogadores reais do save.",
     "work": [
       "Lista profissional com 16–50 atletas, contrato, estado físico e função",
@@ -453,12 +453,12 @@
       "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Arraste tático, configuração de treino ou alteração manual de atributo.",
-    "extra": "",
+    "extra": "docs/entregas/TASK-017.md",
     "deps": [
       "TASK-015",
       "TASK-016"
     ],
-    "status": "NAO_INICIADA",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-017"
   },

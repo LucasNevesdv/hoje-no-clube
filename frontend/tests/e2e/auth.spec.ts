@@ -187,5 +187,9 @@ test("remove a área protegida quando a sessão expira no PostgreSQL", async ({ 
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
   await expect(page.getByRole("heading", { name: "Entrar no Gestor de Futebol" })).toBeVisible();
   await expect(page.getByRole("alert")).toHaveText("Sua sessão expirou. Entre novamente.");
+  const sessionRecheck = page.waitForResponse(response => response.url().endsWith("/auth/session"));
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await sessionRecheck;
+  await expect(page.getByRole("alert")).toHaveText("Sua sessão expirou. Entre novamente.");
   await expect(page.getByRole("heading", { name: "Meus jogos" })).toHaveCount(0);
 });

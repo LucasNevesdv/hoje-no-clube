@@ -1,0 +1,251 @@
+.squad-screen {
+  max-width:1440px;
+  margin:auto;
+  color:#f4f0e6;
+  padding:16px 24px 40px;
+}
+.squad-nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  position:sticky;
+  top:0;
+  background:#111920;
+  z-index:3;
+  padding:12px 0;
+  border-bottom:1px solid #34434a;
+}
+.squad-nav a {
+  color:#ffc15a;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+}
+.squad-nav span {
+  color:#aab5bb;
+  font-size:13px;
+}
+.squad-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:24px 0;
+  gap:16px;
+}
+.squad-heading h1,.player-hero h1 {
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:48px;
+  margin:0;
+}
+.squad-heading>strong {
+  color:#ffc15a;
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:28px;
+}
+.squad-filters {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:16px;
+  padding:16px;
+  background:#103d32;
+  border-radius:12px;
+}
+.squad-filters label {
+  display:grid;
+  gap:4px;
+  font-size:13px;
+}
+.squad-filters input,.squad-filters select {
+  min-height:44px;
+  width:100%;
+  background:#172129;
+  color:#f4f0e6;
+  border:1px solid #52685c;
+  border-radius:6px;
+  padding:8px;
+}
+.squad-count {
+  font-size:13px;
+  color:#aab5bb;
+  margin:16px 0;
+}
+.squad-row {
+  display:grid;
+  grid-template-columns:48px minmax(160px,2fr) minmax(140px,1fr) minmax(150px,1fr) 24px;
+  align-items:center;
+  gap:16px;
+  padding:14px 16px;
+  min-height:68px;
+  text-decoration:none;
+  color:inherit;
+  border-bottom:1px solid #34434a;
+  background:#172129;
+}
+.squad-table>div:nth-child(even) .squad-row {
+  background:#202c35;
+}
+.squad-row small {
+  display:block;
+  color:#aab5bb;
+  font-size:12px;
+  margin-top:4px;
+}
+.squad-overall {
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:28px;
+  text-align:center;
+  color:#ffc15a;
+  background:#103d32;
+  border-radius:8px;
+  padding:6px;
+}
+.squad-injured {
+  color:#ffb1a5;
+}
+.squad-screen a:focus-visible,.squad-screen input:focus-visible,.squad-screen select:focus-visible {
+  outline:3px solid #ffc15a;
+  outline-offset:3px;
+}
+.squad-preview {
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:28px!important;
+  color:#ffc15a!important;
+  margin:8px 0!important;
+}
+.player-hero {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:linear-gradient(110deg,#103d32,#172129);
+  padding:24px;
+  margin:20px 0;
+  border-radius:12px;
+}
+.player-quality {
+  display:grid;
+  text-align:center;
+  gap:4px;
+}
+.player-quality strong {
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:64px;
+  color:#ffc15a;
+}
+.player-quality span {
+  font-size:12px;
+}
+.player-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:16px;
+}
+.player-block {
+  background:#172129;
+  border:1px solid #34434a;
+  border-radius:12px;
+  padding:20px;
+}
+.player-block h2 {
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:28px;
+  margin:0 0 16px;
+}
+.player-block dt {
+  color:#aab5bb;
+  font-size:13px;
+}
+.player-block dd {
+  margin:4px 0 16px;
+}
+.player-attributes {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.player-attributes div {
+  border-bottom:1px solid #34434a;
+}
+.player-attributes dd {
+  font-size:24px;
+  font-weight:700;
+  color:#f4f0e6;
+}
+.player-potential {
+  font-size:36px;
+  color:#ffc15a;
+}
+.player-salary {
+  font-size:24px;
+}
+.player-salary small {
+  font-size:13px;
+  color:#aab5bb;
+}
+.squad-screen .panel-state {
+  margin-top:24px;
+}
+.squad-screen .panel-state a {
+  color:#ffc15a;
+}
+@media(hover:hover) {
+  .squad-row:hover {
+    background:#103d32;
+  }
+}
+@media(max-width:900px) {
+  .squad-screen {
+    padding:8px 16px 24px;
+  }
+  .squad-heading {
+    padding:12px 0;
+  }
+  .squad-heading h1,.player-hero h1 {
+    font-size:34px;
+  }
+  .squad-heading>strong {
+    font-size:22px;
+  }
+  .squad-filters {
+    padding:8px;
+    gap:8px;
+  }
+  .squad-row {
+    gap:8px;
+    padding:10px 8px;
+    grid-template-columns:38px minmax(140px,2fr) minmax(110px,1fr) minmax(130px,1fr) 16px;
+    font-size:13px;
+  }
+  .squad-nav {
+    padding:0;
+  }
+  .squad-count {
+    margin:10px 0;
+  }
+  .player-hero {
+    margin:12px 0;
+    padding:16px;
+  }
+  .player-quality strong {
+    font-size:44px;
+  }
+  .player-grid {
+    gap:12px;
+  }
+  .player-block {
+    padding:16px;
+  }
+  .player-attributes {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+.player-more-attributes summary {
+  color:#ffc15a;
+  cursor:pointer;
+  min-height:44px;
+  padding:12px 0;
+}
+.player-more-attributes summary:focus-visible {
+  outline:3px solid #ffc15a;
+  outline-offset:3px;
+}

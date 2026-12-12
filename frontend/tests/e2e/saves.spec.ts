@@ -1,5 +1,8 @@
+import { ImportCatalog } from "../../../backend/src/modules/catalog/application/use-cases/import-catalog.js";
+import { PostgresCatalogStore } from "../../../backend/src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
+import { validateCatalog } from "../../../backend/src/modules/catalog/domain/validate-catalog.js";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import type { Pool } from "pg";
 import { expect, test, type Page } from "@playwright/test";
@@ -672,7 +675,8 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     }
     await expect(page.locator('[data-panel-id="next-match"]')).toBeVisible();
     await expect(page.locator('[data-panel-id="club-statistics"]')).toBeVisible();
-    await expect(page.locator(".career-panel a, .career-panel button")).toHaveCount(0);
+    await expect(page.locator(".career-panel[href]")).toHaveCount(1);
+    await expect(page.locator('[data-panel-id="squad-tactics"]')).toHaveAttribute("href", `/career/${firstSaveId}/squad`);
 
     const evidenceDirectory = resolve(process.cwd(), "docs/entregas/evidencias");
     await mkdir(evidenceDirectory, { recursive: true });
@@ -1064,4 +1068,128 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       await context.close();
     }
   });
+  test("TASK-017: elenco completo, ficha, filtros, isolamento e toque", async ({ page, browser }) => {
+    page.setDefaultTimeout(10_000);
+    const pageErrors: string[] = [];
+    page.on("pageerror", error => { pageErrors.push(error.message); console.error("TASK-017 browser error:", error.message); });
+    const document = JSON.parse(await readFile("backend/tests/fixtures/catalog/catalog-small-v1.json", "utf8"));
+    const club = document.paises[0].divisoes[0].clubes[0];
+    const keeper = club.jogadores[1];
+    keeper.atributos = { gk_reflexos: 83, gk_manejo: 77, gk_elasticidade: 79, gk_posicionamento: 81, gk_reposicao: 68 };
+    keeper.financeiro.salario_mensal = 4321.09;
+    keeper.estado_inicial = { moral: 70, condicao_fisica: 64, lesionado: true };
+    for (let n = 2; n < 50; n++) club.jogadores.push({ ...structuredClone(club.jogadores[0]), id: `squad-player-${n}`, nome: n === 2 ? "Alex Example" : `Profissional ${String(n).padStart(2,"0")}`, indice_origem: n, overall: 50 + n % 30 });
+    document._fixture.variant = randomUUID();
+    const bytes = Buffer.from(JSON.stringify(document)); const hash = createHash("sha256").update(bytes).digest("hex");
+    const validated = validateCatalog(document);
+    await new ImportCatalog(new PostgresCatalogStore(migratorPool,migratorPool,false)).execute({ sourceSha256: hash, sourceFile: "task017-variant.json", sourceBytes: bytes.length, format: validated.document.formato },validated.document,false);
+    await identityStore.initializeAssignments(hash);
+    await new PostgresWorldBasePreparation(migratorPool).prepare(hash);
+    const account = await createAccount(); await signIn(page,account);
+    const create = async (slot: number) => page.evaluate(async ({hash,slot}) => {
+      const response = await fetch("http://127.0.0.1:3000/saves", { method:"POST", credentials:"include", headers:{"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()}, body:JSON.stringify({managerName:"Prova elenco",catalogVersion:hash,clubId:"fixture-club-northvale",slotNumber:slot}) });
+      const result = await response.json(); if (!response.ok) throw new Error(JSON.stringify(result)); return result.save.id as string;
+    },{hash,slot});
+    const a = await create(1); const b = await create(2);
+    await expect.poll(async () => (await migratorPool.query("SELECT count(*)::int AS n FROM saves WHERE id=ANY($1::uuid[]) AND lifecycle_state='ready'",[[a,b]])).rows[0].n).toBe(2);
+    await migratorPool.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,club_override_present,club_id) VALUES($1,$2,'squad-player-49',true,NULL)`,[account.accountId,b]);
+    await migratorPool.query(`INSERT INTO save_world_player_contract_overrides(account_id,save_id,occurrence_id,state) VALUES($1,$2,'squad-player-49','released')`,[account.accountId,b]);
+    const evidence = resolve("docs/entregas/evidencias"); await mkdir(evidence,{recursive:true});
+    await page.setViewportSize({width:1440,height:900}); await page.goto(`/career/${a}`);
+    await expect(page.locator(".squad-preview")).toHaveText("50 profissionais");
+    const total = await page.evaluate(async id => (await (await fetch(`http://127.0.0.1:3000/saves/${id}/world/players?clubId=fixture-club-northvale&pageSize=1`,{credentials:"include"})).json()).total,a);
+    expect(total).toBe(50);
+    await page.screenshot({path:resolve(evidence,"TASK-017-central-desktop.png"),fullPage:true});
+    await page.locator('[data-panel-id="squad-tactics"]').click(); await expect(page.locator(".squad-row")).toHaveCount(50);
+    await expect(page.locator(".squad-injured")).toContainText("Lesionado");
+    await page.screenshot({path:resolve(evidence,"TASK-017-elenco-desktop.png")});
+    await page.getByLabel("Buscar jogador").fill("Alex"); await expect(page.locator(".squad-row")).toHaveCount(2);
+    await page.getByLabel("Posição",{exact:true}).selectOption("RB");
+    await expect(page.locator(".squad-row")).toHaveCount(2); // Secondary position, both are CM.
+    await page.getByLabel("Posição",{exact:true}).selectOption("");
+    await page.locator(".squad-row").first().click(); await expect(page.locator(".player-quality strong")).toHaveText("60");
+    await page.getByText("Voltar ao elenco",{exact:false}).click(); await page.locator(".squad-row").nth(1).click(); await expect(page.locator(".player-quality strong")).toHaveText("52");
+    await page.getByText("Voltar ao elenco",{exact:false}).click(); await page.getByLabel("Buscar jogador").fill("");
+    await page.getByLabel("Posição",{exact:true}).selectOption("GK"); await page.getByLabel("Ordenar por").selectOption("overall");
+    await page.reload(); await expect(page.getByLabel("Posição",{exact:true})).toHaveValue("GK");
+    await expect(page.locator(".squad-row")).toHaveCount(1);
+    const tab = await page.context().newPage(); await tab.goto("about:blank"); await page.bringToFront(); await tab.close();
+    expect(pageErrors).toEqual([]);
+    await expect(page.getByLabel("Posição",{exact:true})).toHaveValue("GK");
+    await expect(page.locator(".squad-row")).toHaveCount(1);
+    await page.locator(".squad-row").focus(); await page.keyboard.press("Enter");
+    await expect(page.getByRole("heading",{name:"Fundamentos do goleiro"})).toBeVisible(); await expect(page.getByText("Reflexos",{exact:true})).toBeVisible();
+    await expect(page.locator(".player-salary")).toContainText("4.321,09");
+    await expect(page.getByText("Não há registros individuais",{exact:false})).toBeVisible();
+    await page.screenshot({path:resolve(evidence,"TASK-017-goleiro-desktop.png")});
+    await page.goBack(); await expect(page.getByLabel("Ordenar por")).toHaveValue("overall");
+    await expect(page.locator(".squad-row")).toBeFocused();
+    await page.goForward(); await expect(page.locator(".player-hero h1")).toHaveText("Morgan Keeper");
+    let finishRoster!: () => void;
+    const rosterGate = new Promise<void>(resolve => { finishRoster = resolve; });
+    let refreshedRoster = false;
+    await page.route("**/world/roster?*",async route => {
+      const response = await route.fetch();
+      await rosterGate;
+      await route.fulfill({response}); refreshedRoster = true;
+    });
+    await page.getByText("Voltar ao elenco",{exact:false}).click();
+    await page.getByLabel("Buscar jogador").fill("Morgan");
+    finishRoster(); await expect.poll(() => refreshedRoster).toBe(true);
+    await expect(page.locator(".squad-row")).toHaveCount(1);
+    await expect(page.getByLabel("Buscar jogador")).toBeFocused();
+    await page.unroute("**/world/roster?*");
+    await page.locator(".squad-row").click(); await expect(page.locator(".player-hero h1")).toHaveText("Morgan Keeper");
+    await page.getByText("Voltar ao elenco",{exact:false}).click(); await page.getByLabel("Buscar jogador").fill("inexistente");
+    await expect(page.getByText("Nenhum jogador corresponde aos filtros.")).toBeVisible(); await page.getByText("Limpar filtros").click();
+    await page.getByLabel("Buscar jogador").fill("Morgan");
+    await page.route("**/world/roster?*",route => route.abort()); await page.reload(); await expect(page.getByRole("button",{name:"Tentar novamente"})).toBeVisible();
+    await expect(page.getByText("0 profissionais",{exact:true})).toHaveCount(0);
+    await page.unroute("**/world/roster?*"); await page.getByRole("button",{name:"Tentar novamente"}).click(); await expect(page.getByLabel("Buscar jogador")).toHaveValue("Morgan"); await expect(page.locator(".squad-row")).toHaveCount(1);
+    await page.goto(`/career/${b}`); await expect(page.locator(".squad-preview")).toHaveText("49 profissionais");
+    await page.locator('[data-panel-id="squad-tactics"]').click(); await expect(page.locator(".squad-row")).toHaveCount(49);
+    await page.getByText("Central da carreira",{exact:false}).click();
+    await expect(page.locator(".squad-preview")).toHaveText("49 profissionais");
+    // Hold an actual HTTP response from A, switch careers without reloading the document,
+    // then deliver it late. A must never replace the roster from B.
+    let releaseOld!: () => void;
+    const oldGate = new Promise<void>(resolve => { releaseOld = resolve; });
+    let oldFetched = false;
+    let oldDelivered = false;
+    await page.route(`**/saves/${a}/world/roster?*`,async route => {
+      const response = await route.fetch(); oldFetched = true;
+      await oldGate;
+      await route.fulfill({response}).catch(() => {});
+      oldDelivered = true;
+    });
+    await page.goto(`/career/${a}/squad`);
+    await expect.poll(() => oldFetched).toBe(true);
+    await expect(page.getByText("Carregando elenco…")).toBeVisible();
+    await page.evaluate(id => { history.pushState({},"",`/career/${id}/squad`); dispatchEvent(new Event("futebas:navigate")); },b);
+    await expect(page.locator(".squad-row")).toHaveCount(49);
+    releaseOld(); await expect.poll(() => oldDelivered).toBe(true);
+    await expect(page.locator(".squad-row")).toHaveCount(49);
+    await page.unroute(`**/saves/${a}/world/roster?*`);
+    await page.goto(`/career/${b}/squad/players/squad-player-49`); await expect(page.getByText("Este jogador não faz mais parte do seu clube.")).toBeVisible();
+    const other = await createAccount(); const foreign = await browser.newContext(); const foreignPage = await foreign.newPage(); await signIn(foreignPage,other); await foreignPage.goto(`/career/${a}/squad/players/fixture-player-keeper`); await expect(foreignPage.getByText("Esta carreira não existe ou não pertence à sua conta.")).toBeVisible(); await foreign.close();
+    const touch = await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,storageState:await page.context().storageState()}); const phone = await touch.newPage();
+    await phone.goto(`/career/${a}`); await expect(phone.locator(".squad-preview")).toHaveText("50 profissionais"); await phone.screenshot({path:resolve(evidence,"TASK-017-central-telefone.png"),fullPage:true});
+    await phone.locator('[data-panel-id="squad-tactics"]').tap(); await expect(phone.locator(".squad-row")).toHaveCount(50); await phone.screenshot({path:resolve(evidence,"TASK-017-elenco-telefone.png")});
+    await phone.getByLabel("Posição",{exact:true}).selectOption("GK"); await phone.locator(".squad-row").tap(); await expect(phone.getByText("Reflexos",{exact:true})).toBeVisible(); await phone.screenshot({path:resolve(evidence,"TASK-017-goleiro-telefone.png"),fullPage:true});
+    await phone.getByText("Voltar ao elenco",{exact:false}).tap(); await expect(phone.getByLabel("Posição",{exact:true})).toHaveValue("GK");
+    expect(await phone.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+    await phone.setViewportSize({width:390,height:844});
+    await expect(phone.getByRole("heading",{name:"Gire o celular para jogar"})).toBeVisible();
+    await touch.close();
+    // A real empty roster is distinct from a failed request or a filter with no matches.
+    await migratorPool.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,club_override_present,club_id)
+      SELECT $1,$2,id,true,NULL FROM catalog_players WHERE source_sha256=$3 AND club_id='fixture-club-northvale'
+      ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET club_override_present=true,club_id=NULL`,[account.accountId,b,hash]);
+    await page.goto(`/career/${b}/squad`);
+    await expect(page.getByText("Este clube ainda não tem profissionais registrados.")).toBeVisible();
+    await page.getByText("Central da carreira",{exact:false}).click();
+    await expect(page.locator(".squad-preview")).toHaveText("0 profissionais");
+    expect(pageErrors).toEqual([]);
+  });
+
 });

@@ -16,6 +16,7 @@ import {
 } from "../../api/saves-api.js";
 import type { AuthSession } from "../../api/auth-api.js";
 import { Brand } from "../auth/login-screen.js";
+import { SquadScreen } from "../squad/squad-screen.js";
 import { CareerHome } from "../home/career-home.js";
 import { CatalogPicker } from "./catalog-picker.js";
 
@@ -27,7 +28,7 @@ interface SavesScreenProps {
 }
 
 type ListState = "loading" | "loaded" | "error";
-type SaveRoute = { kind: "list" } | { kind: "new"; requestedSlot: number | null } | { kind: "preparing" | "career"; saveId: string };
+type SaveRoute = { kind: "list" } | { kind: "new"; requestedSlot: number | null } | { kind: "preparing" | "career"; saveId: string; squad?: boolean; occurrenceId?: string };
 
 function parseRoute(pathname: string, search = window.location.search): SaveRoute {
   if (pathname === "/saves/new") {
@@ -36,6 +37,8 @@ function parseRoute(pathname: string, search = window.location.search): SaveRout
   }
   const preparing = pathname.match(/^\/saves\/([0-9a-f-]+)\/preparing$/i);
   if (preparing) return { kind: "preparing", saveId: preparing[1]! };
+  const squad = pathname.match(/^\/career\/([0-9a-f-]+)\/squad(?:\/players\/([^/]+))?$/i);
+  if (squad) return { kind: "career", saveId: squad[1]!, squad: true, occurrenceId: squad[2] ? decodeURIComponent(squad[2]) : undefined };
   const career = pathname.match(/^\/career\/([0-9a-f-]+)$/i);
   if (career) return { kind: "career", saveId: career[1]! };
   return { kind: "list" };
@@ -113,7 +116,8 @@ function apiMessage(error: unknown): string {
 }
 
 export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesScreenProps) {
-  const [pathname, setPathname] = useState(window.location.pathname);
+  const [location, setLocation] = useState(() => ({ pathname: window.location.pathname, search: window.location.search }));
+  const pathname = location.pathname;
   const [saves, setSaves] = useState<SaveView[]>([]);
   const [listState, setListState] = useState<ListState>("loading");
   const [listError, setListError] = useState<string | null>(null);
@@ -122,14 +126,14 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
   const [detailError, setDetailError] = useState<string | null>(null);
   const [detailAttempt, setDetailAttempt] = useState(0);
   const refreshSequence = useRef(0);
-  const route = parseRoute(pathname, window.location.search);
+  const route = parseRoute(pathname, location.search);
   const routeDetail = detail?.id === (route.kind === "preparing" || route.kind === "career" ? route.saveId : null)
     ? detail
     : null;
 
   useEffect(() => {
-    const onPopState = () => setPathname(window.location.pathname);
-    const onNavigate = () => setPathname(window.location.pathname);
+    const onPopState = () => setLocation({ pathname: window.location.pathname, search: window.location.search });
+    const onNavigate = () => setLocation({ pathname: window.location.pathname, search: window.location.search });
     window.addEventListener("popstate", onPopState);
     window.addEventListener("futebas:navigate", onNavigate);
     return () => {
@@ -319,7 +323,7 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
         )}
 
         {route.kind === "career" && routeDetail && detailState === "loaded" && routeDetail.canLoadAsReady && (
-          <CareerHome
+          route.squad ? <SquadScreen key={routeDetail.id} save={routeDetail} occurrenceId={route.occurrenceId} search={location.search} /> : <CareerHome
             save={routeDetail}
             login={session.login}
             notice={notice}

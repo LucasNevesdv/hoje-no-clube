@@ -1,0 +1,60 @@
+{
+  "catalogVersion": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "saveId": "2b72dbee-2c6c-5f48-ae07-b7efc9ed2d72",
+  "clubId": "c_958561530db5b3b2",
+  "professionals": 22,
+  "createToCentralMs": 3037,
+  "continueToCentralMs": 200,
+  "rosterMs": 418,
+  "goalkeeper": {
+    "id": "j_bc0bab000afe223d",
+    "name": "Airton",
+    "age": 33,
+    "overall": 75,
+    "attributes": {
+      "curva": 72,
+      "falta": 68,
+      "forca": 76,
+      "visao": 67,
+      "drible": 22,
+      "folego": 64,
+      "reacao": 49,
+      "voleio": 12,
+      "desarme": 63,
+      "penalti": 16,
+      "cabeceio": 67,
+      "carrinho": 72,
+      "impulsao": 65,
+      "marcacao": 65,
+      "agilidade": 49,
+      "gk_manejo": 74,
+      "aceleracao": 48,
+      "compostura": 69,
+      "cruzamento": 28,
+      "equilibrio": 78,
+      "velocidade": 60,
+      "chute_longe": 22,
+      "finalizacao": 8,
+      "forca_chute": 68,
+      "gk_reflexos": 72,
+      "passe_curto": 68,
+      "passe_longo": 66,
+      "gk_reposicao": 74,
+      "agressividade": 65,
+      "controle_bola": 79,
+      "interceptacao": 64,
+      "gk_elasticidade": 77,
+      "gk_posicionamento": 79,
+      "posicionamento_ataque": 71
+    },
+    "salaryCents": "48805000"
+  },
+  "personalSaveUnchanged": true,
+  "personalSaveFingerprints": [
+    {
+      "id": "2b0feaad-341d-5d87-881d-fad9ed1046ad",
+      "fingerprint": "c945ef05d1fc98558d5e75d7c584b50c"
+    }
+  ],
+  "disposableAccountRemoved": true
+}
