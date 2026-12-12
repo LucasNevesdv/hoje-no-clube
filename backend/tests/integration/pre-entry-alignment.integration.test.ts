@@ -26,7 +26,7 @@ let saves: ReturnType<typeof createSaveLifecycleApplication>;
 const children: ChildProcess[]=[];
 const delay=(ms:number)=>new Promise(resolve=>setTimeout(resolve,ms));
 function worker(saveId:string,args:string[]): ChildProcess {
- const child=spawn(process.execPath,["--env-file=.env","--import","tsx","backend/src/workers/main.ts","--target=test",`--save-id=${saveId}`,...args],{windowsHide:true,stdio:"inherit"});children.push(child);return child;
+ const child=spawn(process.execPath,["--env-file-if-exists=.env","--import","tsx","backend/src/workers/main.ts","--target=test",`--save-id=${saveId}`,...args],{windowsHide:true,stdio:"inherit"});children.push(child);return child;
 }
 async function run(saveId:string,args:string[]):Promise<void>{const child=worker(saveId,args);await new Promise<void>((resolve,reject)=>{child.on("error",reject);child.on("exit",code=>code===0?resolve():reject(new Error(`Worker: ${code}`)));});}
 async function state(saveId:string){return (await pool.query<{stage:string;status:string;cursor_id:string|null}>("SELECT stage,status,cursor_id FROM save_world_initializations WHERE account_id=$1 AND save_id=$2",[accountId,saveId])).rows[0]!;}
@@ -79,7 +79,7 @@ it("alinha os dois calendários, conserva corte estrito e retoma após perda rea
  const recovery=new PostgresSaveRecovery(admin);
  const destination=`recovery-${accountId}`;
  const original=(await admin.query("SELECT name,revision::text,(SELECT count(*) FROM account_save_slots WHERE account_id=$1) slots FROM saves WHERE id=$2",[accountId,annual])).rows[0];
- const cli=await promisify(execFile)(process.execPath,["--env-file=.env","--import","tsx","backend/scripts/save-recovery-cli.ts","copy","--target=test",`--save-id=${annual}`,`--destination=${destination}`],{windowsHide:true});
+ const cli=await promisify(execFile)(process.execPath,["--env-file-if-exists=.env","--import","tsx","backend/scripts/save-recovery-cli.ts","copy","--target=test",`--save-id=${annual}`,`--destination=${destination}`],{windowsHide:true});
  expect(JSON.parse(cli.stdout).usable).toBe(true);
  const copy=await recovery.loadCopy(destination);expect(copy.save.revision).toBe(original.revision);expect(copy.tables.save_world_matches).toHaveLength(annualState.matches.length);expect(Object.keys(copy.tables).some(name=>/auth|credential|session/.test(name))).toBe(false);
  await admin.query("UPDATE saves SET save_schema_version=999 WHERE id=$1",[annual]);

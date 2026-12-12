@@ -115,3 +115,7 @@ Verificações desta revisão: `npm test -- backend/tests/integration/world-quer
 **Correção publicada em `origin/homologação`:** `ed714da` (`fix(task-016): align career ages and division names`).
 
 **Estado da revisão:** TASK-016 PRONTA_PARA_REVISAO; aceite de Lucas em aberto. TASK-017 permanece NAO_INICIADA.
+
+### Verificação em checkout limpo
+
+Na [execução do GitHub Actions em `49962e5`](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/48909724279), a integração HTTP das quatro consultas passou com PostgreSQL. A suíte parou em dois testes de ciclo de vida e alinhamento porque os processos filhos exigiam um arquivo `.env` mesmo com as conexões fornecidas pelo ambiente. Os três lançamentos desses testes (API, worker e CLI de recuperação) agora usam a mesma opção `--env-file-if-exists=.env` do comando principal. As credenciais continuam vindo do ambiente ou do arquivo local de cada máquina. Nenhuma configuração de banco foi alterada.

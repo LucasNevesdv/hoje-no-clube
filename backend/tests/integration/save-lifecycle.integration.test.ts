@@ -222,7 +222,7 @@ describe("API de ciclo de vida de saves no PostgreSQL", () => {
     const saveId=initial.save.id;
     const originalBase=apiBaseUrl;
     const launch=async()=>{
-      const child=spawn(process.execPath,["--env-file=.env","--import","tsx","backend/tests/fixtures/save-api-process.ts"],{windowsHide:true,stdio:["ignore","pipe","pipe"]});
+      const child=spawn(process.execPath,["--env-file-if-exists=.env","--import","tsx","backend/tests/fixtures/save-api-process.ts"],{windowsHide:true,stdio:["ignore","pipe","pipe"]});
       let output="";
       const url=await new Promise<string>((resolve,reject)=>{
         const timer=setTimeout(()=>{child.kill();reject(new Error("Timeout da API filha"));},10000);
