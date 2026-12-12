@@ -68,7 +68,17 @@ it("alinha os dois calendários, conserva corte estrito e retoma após perda rea
  expect((await snapshot(resumed)).matches.filter(m=>m.state==='confirmed')).toHaveLength(1);
  const blocker=await admin.connect();await blocker.query("BEGIN");await blocker.query("SELECT 1 FROM save_world_matches WHERE account_id=$1 AND save_id=$2 AND state='scheduled' FOR UPDATE",[accountId,resumed]);
  const doomed=worker(resumed,["--once","--batch-size=1"]);
- try{for(let i=0;i<100&&(await state(resumed)).status!=='running';i++)await delay(50);expect((await state(resumed)).status).toBe('running');doomed.kill();await new Promise<void>(resolve=>doomed.once('exit',()=>resolve()));}finally{await blocker.query('ROLLBACK');blocker.release();}
+ try {
+  for (let i = 0; i < 100 && (await state(resumed)).status !== "running"; i++) await delay(50);
+  expect((await state(resumed)).status).toBe("running");
+  // The test holds the row lock until the process exits. Simulate a crash, bypassing graceful shutdown.
+  const exited = new Promise<void>((resolve) => doomed.once("exit", () => resolve()));
+  expect(doomed.kill("SIGKILL")).toBe(true);
+  await exited;
+ } finally {
+  await blocker.query("ROLLBACK");
+  blocker.release();
+ }
  expect((await state(resumed)).status).toBe('running');
  console.info("Worker interrompido após lote confirmado; aguardando lease normal de 60 segundos.");
  const replacement=worker(resumed,["--batch-size=3"]);
