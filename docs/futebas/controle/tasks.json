@@ -487,7 +487,7 @@
       "TASK-005",
       "TASK-016"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-017.1"
   },
@@ -495,13 +495,14 @@
     "id": "TASK-018",
     "title": "Formações, posicionamento e elegibilidade",
     "refs": "5, 8, 20",
-    "paths": "packages/domain/tactics/, apps/api/src/tactics/",
+    "paths": "backend/src/modules/tactics/, backend/src/presentation/http/, frontend/src/features/squad/",
     "goal": "Validar escalação e tática no servidor.",
     "work": [
       "Formações com setores e coordenadas normalizadas; 4-3-3 tem exatamente três meias",
       "Eleger 11 titulares e até 26 relacionados, sem jogador repetido",
       "Adaptabilidade por posição, atributos relevantes e compatibilidade treinador/elenco",
-      "Persistir estilo, postura e ritmo em dimensões coerentes; verificar elegibilidade por competição e data"
+      "Persistir estilo, postura e ritmo em dimensões coerentes; verificar elegibilidade por competição e data",
+      "Consultar/confirmar pela sessão HTTP com revisão e idempotência, usando estado efetivo em snapshot_v1 e catalog_base_v2. Sem escolha confirmada, retornar null; sem confronto, indicar pendência de elegibilidade específica."
     ],
     "checks": [
       "Não transformar 4-3-3 em cinco meias por arraste",
@@ -509,14 +510,14 @@
       "Atacante no gol sofre perda coerente sem alterar permanentemente o atributo-base",
       "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
-    "excluded": "Motor de partidas, escalação automática gerencial do usuário.",
-    "extra": "",
+    "excluded": "Motor de partidas, escalação automática gerencial do usuário; editor de campo/arraste/controles pertence à TASK-019.",
+    "extra": "docs/entregas/TASK-018.md; docs/decisoes/2026-12-12-aceite-task-017.1-e-diretrizes-task-018.md",
     "deps": [
       "TASK-012",
       "TASK-016",
       "TASK-017.1"
     ],
-    "status": "NAO_INICIADA",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-018"
   },
@@ -666,15 +667,19 @@
       "Relógio de jogo separado do relógio do computador",
       "Agenda ordenada por instante e precedência explícita: vencimentos, entradas/saídas, elegibilidade, partida e efeitos",
       "Jobs por save com retomada por lotes; evento único e outbox transacional quando necessário",
-      "Comando avançar até próximo compromisso; parar diante de decisão manual impeditiva; avisos por cruzamento de limiar"
+      "Comando avançar até próximo compromisso; parar diante de decisão manual impeditiva; avisos por cruzamento de limiar",
+      "Derivar vencimento e meses/dias restantes da data final do vínculo e da data mundial. Compatibilizar contratos iniciais/legados ancorando duração na data de origem; propagar a leitura para elenco, perfil e mercado.",
+      "Alertar ao cruzar seis meses para todos do clube do gestor, inclusive menores de 24 anos; idempotência por vínculo, saltos de dias e reabertura. Renovação atualiza prazo/alerta."
     ],
     "checks": [
       "Avançar 20 dias não perde alerta de contrato a seis meses",
       "Reinício no meio do dia retoma sem crédito duplicado",
-      "Duas abas não avançam o mesmo save duas vezes; sem ciclo de eventos infinito"
+      "Duas abas não avançam o mesmo save duas vezes; sem ciclo de eventos infinito",
+      "Até 01/07/2028: mostrar 12 meses em 01/07/2027, 11 em 01/08, 10 em 01/09 e 9 em 01/10; abaixo de um mês, dias. Definir o próprio dia final, cobrir fevereiro e fim do mês sem dividir dias por 30.",
+      "Cobrir duas carreiras em datas diferentes, salto de dias, reabertura e renovação; pré-contrato mantém 24 anos completos e até seis meses, separado do alerta universal."
     ],
     "excluded": "Autogerenciar o clube do usuário; manter mundo correndo em tempo real fora do save.",
-    "extra": "",
+    "extra": "docs/decisoes/2026-12-12-aceite-task-017.1-e-diretrizes-task-018.md",
     "deps": [
       "TASK-013",
       "TASK-021",
@@ -1014,15 +1019,17 @@
       "Contrato vigente, proposta, aceite, assinatura, vigência e encerramento com datas explícitas",
       "Duração futura 1–5 anos; salário, papel e promessas opcionais",
       "Um único destino futuro firmado por pessoa; restrições de operações concorrentes",
-      "Calendário de responsabilidade salarial, janelas e serviços de validação compartilhados"
+      "Calendário de responsabilidade salarial, janelas e serviços de validação compartilhados",
+      "Persistir datas acordadas de início e fim do vínculo, compatíveis com contratos iniciais/legados e sua data de origem. Expor vencimento e tempo restante pelo relógio mundial para elenco, perfil e mercado."
     ],
     "checks": [
       "Dois compradores concorrentes não assinam o mesmo atleta",
       "Contrato futuro não torna atleta imediatamente elegível",
-      "Fim do vínculo não prorroga à força para manter 16"
+      "Fim do vínculo não prorroga à força para manter 16",
+      "Conservar prazo ao recarregar e avançar: fevereiro, fim do mês, data final e menos de um mês em dias; nunca reancorar duração no dia da consulta."
     ],
     "excluded": "Compras completas, interfaces e renovação automática do usuário.",
-    "extra": "",
+    "extra": "docs/decisoes/2026-12-12-aceite-task-017.1-e-diretrizes-task-018.md",
     "deps": [
       "TASK-012",
       "TASK-021",
@@ -1068,15 +1075,17 @@
       "Aceite contextual por salário, duração, papel, reputação, espaço, adaptação e contatos",
       "Renovar 1–5 anos e contratar livres de qualquer idade fora da janela",
       "Pré-contrato apenas idade completa >=24 e até seis meses restantes; chegada no término sem taxa",
-      "Alerta ao cruzar seis meses para todos do usuário, inclusive inelegíveis por idade; sem renovação automática"
+      "Alerta ao cruzar seis meses para todos do usuário, inclusive inelegíveis por idade; sem renovação automática",
+      "Renovações propagam datas acordadas de vigência/vencimento para elenco, perfil e mercado. Alerta de seis meses é para todos os atletas do gestor e único por vínculo; salto temporal/reabertura não perde nem duplica; renovação atualiza o ciclo."
     ],
     "checks": [
       "23 anos e 364 dias não satisfaz >=24",
       "Livre de 21 anos pode assinar e atuar fora da janela",
-      "Assinar pré-contrato bloqueia segundo destino e renovação incompatível; alerta não é perdido por salto de dias"
+      "Assinar pré-contrato bloqueia segundo destino e renovação incompatível; alerta não é perdido por salto de dias",
+      "Separar alerta de elegibilidade ao pré-contrato (24 anos completos e até seis meses). Testar duas carreiras em datas distintas, renovação, fevereiro/fim de mês, avanço e reabertura."
     ],
     "excluded": "Aceite pessoal obrigatório fora da venda imediata; pagamento antecipado de salário de vínculo futuro.",
-    "extra": "",
+    "extra": "docs/decisoes/2026-12-12-aceite-task-017.1-e-diretrizes-task-018.md",
     "deps": [
       "TASK-016",
       "TASK-036"
@@ -1204,17 +1213,22 @@
       "Filtros combinados posição/overall/idade/status: transferência, empréstimo, não listado e livre",
       "Busca com paginação; ficha e histórico de temporadas anteriores",
       "Ações de colocar/retirar atleta próprio das listas, observando contrato futuro",
-      "Exibir salário, valor estimado, situação contratual e indisponibilidade justificada"
+      "Exibir salário, valor estimado, situação contratual e indisponibilidade justificada",
+      "Entregar coluna Valor de mercado em reais e ordenação no elenco, valor e salário mensal separados no perfil e o mesmo valor efetivo nas consultas do mercado. Não confundir valor com preço negociado: livre pode ter valor positivo e taxa zero.",
+      "Filtros independentes e opcionais: nome, nacionalidade do atleta, overall, idade, valor de mercado, posição e situação. Aplicar combinações no servidor antes de contar/paginar; faixas inclusivas aceitam só piso, só teto e zero; faixa invertida informa erro; sem filtros retorna página. Preservar filtros/página ao voltar da ficha.",
+      "Lacuna: fonte de 78.405 ocorrências tem valor de mercado, mas não nacionalidade própria. Enriquecer por identidade confirmada pessoa/ocorrência, fonte e cobertura versionadas; desambiguar homônimos. Nunca derivar nacionalidade do país do clube. Desconhecidos continuam nas consultas sem nacionalidade."
     ],
     "checks": [
       "Não listado continua consultável e negociável quando elegível",
       "Livre não exibe taxa de transferência exigida",
       "Lista usa fonte do save; filtros não baixam todos os 78 mil perfis",
       "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar",
-      "Abrir a ficha completa pelo occurrenceId a partir da compra e da venda, com os dados efetivos do save. Atletas rivais e livres podem ser analisados na compra; na venda, os atletas do próprio clube. Reutilizar o conteúdo do perfil e devolver o gestor ao contexto e filtros de origem."
+      "Abrir a ficha completa pelo occurrenceId a partir da compra e da venda, com os dados efetivos do save. Atletas rivais e livres podem ser analisados na compra; na venda, os atletas do próprio clube. Reutilizar o conteúdo do perfil e devolver o gestor ao contexto e filtros de origem.",
+      "Testar cada filtro sozinho, apenas teto de R$ 5 milhões, apenas piso, nenhum filtro, combinação com resultado conhecido, nacionalidade igual em clubes de dois países, nacionalidade desconhecida, limites exatos/zero e paginação estável.",
+      "Conferir unidades do catálogo e centavos; exemplo inicial Airton/Novorizontino: valor R$ 7.754.000, salário R$ 488.050 por mês. Mercado, elenco e perfil usam o mesmo valor efetivo do save."
     ],
     "excluded": "Implementar negociação inteira na tabela; criar filtro enganoso de jogador importante.",
-    "extra": "",
+    "extra": "docs/decisoes/2026-12-12-aceite-task-017.1-e-diretrizes-task-018.md",
     "deps": [
       "TASK-017",
       "TASK-037",
@@ -1433,7 +1447,8 @@
       "Ciclos de evolução por idade, uso, comissão, condição, lesões, estabilidade e perfil",
       "Atributos evoluem diferentemente; adaptação gradual por posição dentro de características",
       "Intervalo de potencial revisável e confiança; trajetórias diversas por save",
-      "Snapshots mensais e na contratação; reavaliar valor de mercado por critérios econômicos"
+      "Snapshots mensais e na contratação; reavaliar valor de mercado por critérios econômicos",
+      "Reavaliar o valor de mercado efetivo ao longo da carreira; as consultas da TASK-043, elenco e ficha compartilham esse valor, sem confundir salário mensal, preço negociado ou taxa zero de livre."
     ],
     "checks": [
       "Alto potencial pode estagnar e estimativa modesta pode surpreender",
@@ -1441,7 +1456,7 @@
       "Base evolui sem minutos de competição inexistente; mesma pessoa não muda atributos em outro save"
     ],
     "excluded": "Escolher treinos manualmente; usar potencial como teto fixo ou crescimento garantido.",
-    "extra": "",
+    "extra": "docs/decisoes/2026-12-12-aceite-task-017.1-e-diretrizes-task-018.md",
     "deps": [
       "TASK-030",
       "TASK-046",

@@ -238,6 +238,8 @@ Lesão ou suspensão, por si só, não encerra o vínculo nem retira o jogador d
 
 ### 8.2. Formação e posicionamento
 
+**Diretrizes adicionais de Lucas em 12/12/2026:** a [decisão versionada](../../decisoes/2026-12-12-aceite-task-017.1-e-diretrizes-task-018.md) vincula às TASK-043/051 o valor de mercado efetivo separado de salário e preço negociado, a coluna/ordenação no elenco e os filtros opcionais independentes (incluindo nacionalidade comprovada do atleta, nunca o país do clube). A falta de nacionalidade é uma lacuna a enriquecer com fonte e identidade auditáveis; desconhecidos permanecem nas buscas sem esse filtro. Às TASK-024/036/038 vincula vencimento pela data mundial, meses de calendário e dias abaixo de um mês, datas contratuais ancoradas na origem, renovação e alerta único ao cruzar seis meses para todos os atletas do gestor. Os exemplos e provas obrigatórias constam das fichas correspondentes; o pré-contrato mantém 24 anos completos e até seis meses restantes.
+
 O usuário escolhe a formação e pode arrastar os atletas, mantendo a estrutura por setores. Em um 4-3-3, por exemplo, ficam três jogadores no meio-campo, mas o usuário pode posicioná-los de maneiras diferentes dentro das áreas permitidas.
 
 O arraste não deve transformar a formação escolhida em uma quantidade arbitrária de jogadores por setor. Áreas, posições elegíveis e regras para formações alternativas serão detalhadas no desenho da tela.

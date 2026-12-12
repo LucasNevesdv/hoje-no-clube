@@ -1,4 +1,5 @@
 import { crestScenario } from "../manual/crest-scenario.js";
+import {tacticsScenario} from "../manual/tactics-scenario.js";
 import { ImportCatalog } from "../../../backend/src/modules/catalog/application/use-cases/import-catalog.js";
 import { PostgresCatalogStore } from "../../../backend/src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
 import { validateCatalog } from "../../../backend/src/modules/catalog/domain/validate-catalog.js";
@@ -1097,7 +1098,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await migratorPool.query(`INSERT INTO save_world_player_contract_overrides(account_id,save_id,occurrence_id,state) VALUES($1,$2,'squad-player-49','released')`,[account.accountId,b]);
     const evidence = resolve("docs/entregas/evidencias"); await mkdir(evidence,{recursive:true});
     await page.setViewportSize({width:1440,height:900}); await page.goto(`/career/${a}`);
-    await expect(page.locator(".squad-preview")).toHaveText("50 profissionais");
+    await expect(page.locator(".squad-preview")).toContainText("50 profissionais");
     const total = await page.evaluate(async id => (await (await fetch(`http://127.0.0.1:3000/saves/${id}/world/players?clubId=fixture-club-northvale&pageSize=1`,{credentials:"include"})).json()).total,a);
     expect(total).toBe(50);
     await page.screenshot({path:resolve(evidence,"TASK-017-central-desktop.png"),fullPage:true});
@@ -1147,10 +1148,10 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await page.route("**/world/roster?*",route => route.abort()); await page.reload(); await expect(page.getByRole("button",{name:"Tentar novamente"})).toBeVisible();
     await expect(page.getByText("0 profissionais",{exact:true})).toHaveCount(0);
     await page.unroute("**/world/roster?*"); await page.getByRole("button",{name:"Tentar novamente"}).click(); await expect(page.getByLabel("Buscar jogador")).toHaveValue("Morgan"); await expect(page.locator(".squad-row")).toHaveCount(1);
-    await page.goto(`/career/${b}`); await expect(page.locator(".squad-preview")).toHaveText("49 profissionais");
+    await page.goto(`/career/${b}`); await expect(page.locator(".squad-preview")).toContainText("49 profissionais");
     await page.locator('[data-panel-id="squad-tactics"]').click(); await expect(page.locator(".squad-row")).toHaveCount(49);
     await page.getByText("Central da carreira",{exact:false}).click();
-    await expect(page.locator(".squad-preview")).toHaveText("49 profissionais");
+    await expect(page.locator(".squad-preview")).toContainText("49 profissionais");
     // Hold an actual HTTP response from A, switch careers without reloading the document,
     // then deliver it late. A must never replace the roster from B.
     let releaseOld!: () => void;
@@ -1174,7 +1175,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await page.goto(`/career/${b}/squad/players/squad-player-49`); await expect(page.getByText("Este jogador não faz mais parte do seu clube.")).toBeVisible();
     const other = await createAccount(); const foreign = await browser.newContext(); const foreignPage = await foreign.newPage(); await signIn(foreignPage,other); await foreignPage.goto(`/career/${a}/squad/players/fixture-player-keeper`); await expect(foreignPage.getByText("Esta carreira não existe ou não pertence à sua conta.")).toBeVisible(); await foreign.close();
     const touch = await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,storageState:await page.context().storageState()}); const phone = await touch.newPage();
-    await phone.goto(`/career/${a}`); await expect(phone.locator(".squad-preview")).toHaveText("50 profissionais"); await phone.screenshot({path:resolve(evidence,"TASK-017-central-telefone.png"),fullPage:true});
+    await phone.goto(`/career/${a}`); await expect(phone.locator(".squad-preview")).toContainText("50 profissionais"); await phone.screenshot({path:resolve(evidence,"TASK-017-central-telefone.png"),fullPage:true});
     await phone.locator('[data-panel-id="squad-tactics"]').tap(); await expect(phone.locator(".squad-row")).toHaveCount(50); await phone.screenshot({path:resolve(evidence,"TASK-017-elenco-telefone.png")});
     await phone.getByLabel("Posição",{exact:true}).selectOption("GK"); await phone.locator(".squad-row").tap(); await expect(phone.getByText("Reflexos",{exact:true})).toBeVisible(); await phone.screenshot({path:resolve(evidence,"TASK-017-goleiro-telefone.png"),fullPage:true});
     await phone.getByText("Voltar ao elenco",{exact:false}).tap(); await expect(phone.getByLabel("Posição",{exact:true})).toHaveValue("GK");
@@ -1189,7 +1190,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await page.goto(`/career/${b}/squad`);
     await expect(page.getByText("Este clube ainda não tem profissionais registrados.")).toBeVisible();
     await page.getByText("Central da carreira",{exact:false}).click();
-    await expect(page.locator(".squad-preview")).toHaveText("0 profissionais");
+    await expect(page.locator(".squad-preview")).toContainText("0 profissionais");
     expect(pageErrors).toEqual([]);
   });
 
@@ -1200,6 +1201,11 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await page.setViewportSize({width:1440,height:900});
     await crestScenario(page,browser,migratorPool,account.accountId);
     if (process.env.TASK0171_RESTART_PROOF === "keep") accounts = accounts.filter(a=>a.accountId!==account.accountId);
+  });
+
+  test("TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque",async({page,browser})=>{
+    test.setTimeout(90000);const account=await createAccount();await signIn(page,account);
+    await page.setViewportSize({width:1440,height:900});await tacticsScenario(page,browser,migratorPool,account.accountId);
   });
 
 });

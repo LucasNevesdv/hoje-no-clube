@@ -17,6 +17,7 @@ export function registerAuthRoutes(
     if (request.headers.origin === config.authAllowedOrigin) {
       reply.header("access-control-allow-origin", config.authAllowedOrigin);
       reply.header("access-control-allow-credentials", "true");
+      reply.header("access-control-expose-headers", "idempotency-replayed");
       reply.header("vary", "Origin");
     }
   });
@@ -28,10 +29,10 @@ export function registerAuthRoutes(
           return reply.code(403).send({ error: "untrusted_request_origin" });
         }
         const method = request.headers["access-control-request-method"];
-        if (method !== "GET" && method !== "POST" && method !== "PATCH" && method !== "DELETE") {
+        if (method !== "GET" && method !== "POST" && method !== "PUT" && method !== "PATCH" && method !== "DELETE") {
           return reply.code(405).send({ error: "preflight_method_not_allowed" });
         }
-        reply.header("access-control-allow-methods", "GET, POST, PATCH, DELETE, OPTIONS");
+        reply.header("access-control-allow-methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
         reply.header("access-control-allow-headers", "content-type, idempotency-key");
         reply.header("access-control-max-age", "600");
         return;

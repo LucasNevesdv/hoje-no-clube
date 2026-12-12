@@ -1,0 +1,192 @@
+{
+  "source": "synthetic 50-player fixture",
+  "evidence": [
+    {
+      "saveId": "d8491151-bdb5-53c8-906c-028f1e0682c2",
+      "worldModel": 1,
+      "validRelated": [
+        11,
+        26
+      ],
+      "rejected": 6,
+      "revision": "5",
+      "confirmed": {
+        "lineup": {
+          "tactic": {
+            "style": "possession",
+            "tempo": "controlled",
+            "posture": "attacking"
+          },
+          "reserves": [],
+          "starters": [
+            {
+              "x": 0.5,
+              "y": 0.05,
+              "position": "GK",
+              "occurrenceId": "tactics-player-00"
+            },
+            {
+              "x": 0.28,
+              "y": 0.25,
+              "position": "CB",
+              "occurrenceId": "tactics-player-01"
+            },
+            {
+              "x": 0.45999999999999996,
+              "y": 0.25,
+              "position": "CB",
+              "occurrenceId": "tactics-player-02"
+            },
+            {
+              "x": 0.64,
+              "y": 0.25,
+              "position": "LB",
+              "occurrenceId": "tactics-player-03"
+            },
+            {
+              "x": 0.82,
+              "y": 0.25,
+              "position": "RB",
+              "occurrenceId": "tactics-player-04"
+            },
+            {
+              "x": 0.1,
+              "y": 0.55,
+              "position": "CDM",
+              "occurrenceId": "tactics-player-05"
+            },
+            {
+              "x": 0.28,
+              "y": 0.55,
+              "position": "CM",
+              "occurrenceId": "tactics-player-06"
+            },
+            {
+              "x": 0.45999999999999996,
+              "y": 0.55,
+              "position": "CAM",
+              "occurrenceId": "tactics-player-07"
+            },
+            {
+              "x": 0.64,
+              "y": 0.85,
+              "position": "LW",
+              "occurrenceId": "tactics-player-08"
+            },
+            {
+              "x": 0.82,
+              "y": 0.85,
+              "position": "RW",
+              "occurrenceId": "tactics-player-09"
+            },
+            {
+              "x": 0.1,
+              "y": 0.85,
+              "position": "ST",
+              "occurrenceId": "tactics-player-49"
+            }
+          ],
+          "formation": "4-3-3"
+        },
+        "matchId": null,
+        "revision": "5",
+        "confirmedWorldDate": "2027-01-01"
+      },
+      "events": 3
+    },
+    {
+      "saveId": "83df735c-53fc-5a06-8b3f-f2a9d4cb5e0e",
+      "worldModel": 2,
+      "validRelated": [
+        11,
+        26
+      ],
+      "rejected": 6,
+      "revision": "5",
+      "confirmed": {
+        "lineup": {
+          "tactic": {
+            "style": "possession",
+            "tempo": "controlled",
+            "posture": "attacking"
+          },
+          "reserves": [],
+          "starters": [
+            {
+              "x": 0.5,
+              "y": 0.05,
+              "position": "GK",
+              "occurrenceId": "tactics-player-00"
+            },
+            {
+              "x": 0.28,
+              "y": 0.25,
+              "position": "CB",
+              "occurrenceId": "tactics-player-01"
+            },
+            {
+              "x": 0.45999999999999996,
+              "y": 0.25,
+              "position": "CB",
+              "occurrenceId": "tactics-player-02"
+            },
+            {
+              "x": 0.64,
+              "y": 0.25,
+              "position": "LB",
+              "occurrenceId": "tactics-player-03"
+            },
+            {
+              "x": 0.82,
+              "y": 0.25,
+              "position": "RB",
+              "occurrenceId": "tactics-player-04"
+            },
+            {
+              "x": 0.1,
+              "y": 0.55,
+              "position": "CDM",
+              "occurrenceId": "tactics-player-05"
+            },
+            {
+              "x": 0.28,
+              "y": 0.55,
+              "position": "CM",
+              "occurrenceId": "tactics-player-06"
+            },
+            {
+              "x": 0.45999999999999996,
+              "y": 0.55,
+              "position": "CAM",
+              "occurrenceId": "tactics-player-07"
+            },
+            {
+              "x": 0.64,
+              "y": 0.85,
+              "position": "LW",
+              "occurrenceId": "tactics-player-08"
+            },
+            {
+              "x": 0.82,
+              "y": 0.85,
+              "position": "RW",
+              "occurrenceId": "tactics-player-09"
+            },
+            {
+              "x": 0.1,
+              "y": 0.85,
+              "position": "ST",
+              "occurrenceId": "tactics-player-49"
+            }
+          ],
+          "formation": "4-3-3"
+        },
+        "matchId": null,
+        "revision": "5",
+        "confirmedWorldDate": "2027-01-01"
+      },
+      "events": 3
+    }
+  ],
+  "independentSave": "731dfeb6-f9b1-50fb-8f92-d1d395d6c696"
+}

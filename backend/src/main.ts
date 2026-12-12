@@ -10,7 +10,8 @@ const server = buildServer(
   composition.authApplication,
   composition.savesApplication,
   composition.catalogApplication,
-  composition.worldStateReader
+  composition.worldStateReader,
+  composition.tacticsApplication
 );
 let closing = false;
 

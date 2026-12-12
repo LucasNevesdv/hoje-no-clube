@@ -29,7 +29,7 @@ interface WorldHeader {
 }
 
 export class PostgresWorldStateReader implements WorldStateReader {
-  constructor(private readonly pool: Pool) {}
+  constructor(private readonly pool: Pick<Pool,"query">) {}
 
   async getRoster(context: SaveContext, clubId: string | null): Promise<WorldRosterResult> {
     const header = await this.requireReadyWorld(context);

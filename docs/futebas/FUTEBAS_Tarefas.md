@@ -1085,7 +1085,7 @@ Diretriz posterior de 12/12/2026: integrar o pacote fornecido; a pesquisa previs
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-012, TASK-016, TASK-017.1.  
 **Referência funcional:** seções 5, 8, 20 do Escopo Oficial.  
-**Área autorizada:** packages/domain/tactics/, apps/api/src/tactics/ e testes diretamente relacionados.  
+**Área autorizada:** backend/src/modules/tactics/, backend/src/presentation/http/, integração mínima da prévia em frontend/src/features/squad/ e testes diretamente relacionados (caminhos atuais conforme roteiro autorizado em 12/12/2026).
 
 **Resultado esperado:** Validar escalação e tática no servidor.
 
@@ -1098,12 +1098,13 @@ Diretriz posterior de 12/12/2026: integrar o pacote fornecido; a pesquisa previs
 
 ### Critérios de aceite verificáveis
 
-- A prévia Elenco e táticas mostra a formação salva e disponibilidade real para a próxima partida, no mesmo save.
+- Conforme roteiro de 12/12/2026, a integração mínima da prévia preserva contagem, escudo e navegação e mostra a formação confirmada ao retornar. A API entrega disponibilidade por confronto/data para o editor da TASK-019; sem confronto, sinaliza a pendência explicitamente.
 - Não transformar 4-3-3 em cinco meias por arraste
 - Jogador suspenso na liga pode ser elegível na copa
 - Atacante no gol sofre perda coerente sem alterar permanentemente o atributo-base
 - As regras transversais de persistência, autorização, datas, dinheiro e idempotência aplicáveis foram verificadas.
 - O relatório docs/entregas/TASK-018.md informa os testes realmente executados e um roteiro de conferência.
+- Provar por HTTP e PostgreSQL os dois formatos de save, 50 atletas sem corte, 11/26 relacionados válidos e 27 inválidos, homônimos, lesão, suspensão liga/copa, integridade dos atributos, outra conta, saves independentes, retry e revisão concorrente. Contrato detalhado em docs/entregas/TASK-018.md.
 
 ### Não fazer nesta task
 
@@ -1288,6 +1289,14 @@ Criar lançamentos só para a tela; prometer lucro garantido.
 ---
 
 ## TASK-024 — Relógio mundial e processamento de eventos
+
+**Diretriz adicional de Lucas (12/12/2026), documentada na TASK-018:**
+
+- Derivar vencimento e meses/dias restantes da data final do vínculo e da data mundial. Compatibilizar contratos iniciais/legados ancorando duração na data de origem; propagar a leitura para elenco, perfil e mercado.
+- Alertar ao cruzar seis meses para todos do clube do gestor, inclusive menores de 24 anos; idempotência por vínculo, saltos de dias e reabertura. Renovação atualiza prazo/alerta.
+- Até 01/07/2028: mostrar 12 meses em 01/07/2027, 11 em 01/08, 10 em 01/09 e 9 em 01/10; abaixo de um mês, dias. Definir o próprio dia final, cobrir fevereiro e fim do mês sem dividir dias por 30.
+- Cobrir duas carreiras em datas diferentes, salto de dias, reabertura e renovação; pré-contrato mantém 24 anos completos e até seis meses, separado do alerta universal.
+
 
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-013, TASK-021, TASK-022.  
@@ -1713,6 +1722,12 @@ Ajustar testes para aprovar qualquer distribuição; alegar realismo universal p
 
 ## TASK-036 — Modelo de contratos e compromissos de atleta
 
+**Diretriz adicional de Lucas (12/12/2026), documentada na TASK-018:**
+
+- Persistir datas acordadas de início e fim do vínculo, compatíveis com contratos iniciais/legados e sua data de origem. Expor vencimento e tempo restante pelo relógio mundial para elenco, perfil e mercado.
+- Conservar prazo ao recarregar e avançar: fevereiro, fim do mês, data final e menos de um mês em dias; nunca reancorar duração no dia da consulta.
+
+
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-012, TASK-021, TASK-024.  
 **Referência funcional:** seções 10 do Escopo Oficial.  
@@ -1780,6 +1795,12 @@ Concluir contrato pessoal automaticamente; comprador com caixa infinito.
 ---
 
 ## TASK-038 — Condições pessoais, renovação, livres e pré-contratos
+
+**Diretriz adicional de Lucas (12/12/2026), documentada na TASK-018:**
+
+- Renovações propagam datas acordadas de vigência/vencimento para elenco, perfil e mercado. Alerta de seis meses é para todos os atletas do gestor e único por vínculo; salto temporal/reabertura não perde nem duplica; renovação atualiza o ciclo.
+- Separar alerta de elegibilidade ao pré-contrato (24 anos completos e até seis meses). Testar duas carreiras em datas distintas, renovação, fevereiro/fim de mês, avanço e reabertura.
+
 
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-016, TASK-036.  
@@ -1950,6 +1971,15 @@ Criar comprador fictício infinito ou leilão; abrir exceção à janela sem apr
 ---
 
 ## TASK-043 — Busca e listas de transferências na interface
+
+**Diretriz adicional de Lucas (12/12/2026), documentada na TASK-018:**
+
+- Entregar coluna Valor de mercado em reais e ordenação no elenco, valor e salário mensal separados no perfil e o mesmo valor efetivo nas consultas do mercado. Não confundir valor com preço negociado: livre pode ter valor positivo e taxa zero.
+- Filtros independentes e opcionais: nome, nacionalidade do atleta, overall, idade, valor de mercado, posição e situação. Aplicar combinações no servidor antes de contar/paginar; faixas inclusivas aceitam só piso, só teto e zero; faixa invertida informa erro; sem filtros retorna página. Preservar filtros/página ao voltar da ficha.
+- Lacuna: fonte de 78.405 ocorrências tem valor de mercado, mas não nacionalidade própria. Enriquecer por identidade confirmada pessoa/ocorrência, fonte e cobertura versionadas; desambiguar homônimos. Nunca derivar nacionalidade do país do clube. Desconhecidos continuam nas consultas sem nacionalidade.
+- Testar cada filtro sozinho, apenas teto de R$ 5 milhões, apenas piso, nenhum filtro, combinação com resultado conhecido, nacionalidade igual em clubes de dois países, nacionalidade desconhecida, limites exatos/zero e paginação estável.
+- Conferir unidades do catálogo e centavos; exemplo inicial Airton/Novorizontino: valor R$ 7.754.000, salário R$ 488.050 por mês. Mercado, elenco e perfil usam o mesmo valor efetivo do save.
+
 
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-017, TASK-037, TASK-038, TASK-040, TASK-042.  
@@ -2227,6 +2257,11 @@ Criar tarefas de treino ou torneios da base.
 ---
 
 ## TASK-051 — Evolução, regressão e potencial dinâmico
+
+**Diretriz adicional de Lucas (12/12/2026), documentada na TASK-018:**
+
+- Reavaliar o valor de mercado efetivo ao longo da carreira; as consultas da TASK-043, elenco e ficha compartilham esse valor, sem confundir salário mensal, preço negociado ou taxa zero de livre.
+
 
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-030, TASK-046, TASK-049.  

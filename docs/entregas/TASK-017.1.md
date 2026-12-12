@@ -1,6 +1,8 @@
 # TASK-017.1 — Escudos reais por identidade de clube
 
-PC 2 · 12/12/2026 · branch `homologação`. Integração do pacote fornecido por Lucas, sem busca ou desenho dos 21 escudos adiados. Aceites da TASK-017, desta entrega e do guia visual continuam em aberto. TASK-018 não iniciada.
+**Atualização de 12/12/2026:** Lucas concedeu o [aceite técnico desta entrega](../decisoes/2026-12-12-aceite-task-017.1-e-diretrizes-task-018.md) ao autorizar a TASK-018. O registro abaixo descreve o estado na publicação; TASK-017 e guia visual seguem aguardando aceite.
+
+PC 2 · 12/12/2026 · branch `homologação`. Integração do pacote fornecido por Lucas, sem busca ou desenho dos 21 escudos adiados. Na publicação original, os aceites da TASK-017, desta entrega e do guia visual estavam em aberto, e a TASK-018 não havia sido iniciada. O aceite posterior está registrado acima.
 
 ## Entrega e vínculo
 

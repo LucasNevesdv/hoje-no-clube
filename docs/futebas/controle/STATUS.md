@@ -1,6 +1,6 @@
 # Estado do projeto
 
-TASK-001 a TASK-016 foram aprovadas por Lucas; a TASK-015 tem aceite técnico e o guia visual permanece aguardando aceite visual. A TASK-016 recebeu aceite explícito em 11/12/2026 ao autorizar a TASK-017, que está PRONTA_PARA_REVISAO. A TASK-017.1 está PRONTA_PARA_REVISAO, com cobertura autorizada de 3.305 escudos e 21 pendências adiadas. A TASK-018 e as demais tasks não autorizadas seguem NAO_INICIADA. TASK-076 não está autorizada até pedido de publicação.
+TASK-001 a TASK-016 foram aprovadas por Lucas; a TASK-015 tem aceite técnico e o guia visual permanece aguardando aceite visual. A TASK-016 recebeu aceite explícito em 11/12/2026 ao autorizar a TASK-017, que está PRONTA_PARA_REVISAO. A TASK-017.1 recebeu aceite técnico de Lucas em 12/12/2026, com 3.305 escudos e 21 pendências adiadas. A TASK-018 está PRONTA_PARA_REVISAO, com validação/persistência de escalação e prévia real verificadas nos dois modelos de save. TASK-019 e demais tasks não autorizadas seguem NAO_INICIADA. TASK-076 não está autorizada até pedido de publicação.
 
 | Task | Estado | Evidência | Aceite Lucas |
 |---|---|---|---|
@@ -21,8 +21,8 @@ TASK-001 a TASK-016 foram aprovadas por Lucas; a TASK-015 tem aceite técnico e 
 | TASK-015 | APROVADA | docs/entregas/TASK-015.md; docs/decisoes/2026-12-11-aceite-tecnico-task-015.md; data/catalog/alignments/README.md | Aceite técnico de Lucas em 11/12/2026; aceite visual aguarda Lucas |
 | TASK-016 | APROVADA | docs/entregas/TASK-016.md; docs/decisoes/2026-12-11-aceite-task-016.md | Aprovada por Lucas em 11/12/2026 |
 | TASK-017 | PRONTA_PARA_REVISAO | docs/entregas/TASK-017.md | Aceite de Lucas em aberto |
-| TASK-017.1 | PRONTA_PARA_REVISAO | [Entrega e evidências](../../entregas/TASK-017.1.md); [21 pendências](../../dados/escudos-pendentes.md) | Aceite de Lucas em aberto |
-| TASK-018 | NAO_INICIADA | — | — |
+| TASK-017.1 | APROVADA | [Entrega e evidências](../../entregas/TASK-017.1.md); [Aceite técnico](../../decisoes/2026-12-12-aceite-task-017.1-e-diretrizes-task-018.md) | Aceite técnico de Lucas em 12/12/2026 |
+| TASK-018 | PRONTA_PARA_REVISAO | [Relatório e evidências](../../entregas/TASK-018.md) | Aceite de Lucas em aberto |
 | TASK-019 | NAO_INICIADA | — | — |
 | TASK-020 | NAO_INICIADA | — | — |
 | TASK-021 | NAO_INICIADA | — | — |

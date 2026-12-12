@@ -1,4 +1,5 @@
 import type { JsonValue } from "./model.js";
+import {validateLineup,type Lineup} from "../../tactics/domain/lineup.js";
 import { calculateStandings, type AlignmentDefinition, type MatchResult } from "../../world-initialization/domain/pre-entry-sport.js";
 
 export type SnapshotRow = Record<string, JsonValue>;
@@ -56,13 +57,20 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   const preparedBase = world?.storage_model === "catalog_base_v2";
   if (!world || world.status !== "ready" || world.world_date !== save.world_date || world.source_sha256 !== save.catalog_version_sha256) issues.push("WORLD_STATE_INVALID");
   for (const [table, records] of Object.entries(snapshot.tables)) {
-    if (table.startsWith("save_world") || ["events","command_receipts"].includes(table)) {
+    if (table.startsWith("save_world") || ["save_tactics","events","command_receipts"].includes(table)) {
       if (records.some(row=>row.account_id!==save.account_id || row.save_id!==save.id)) issues.push(`CROSS_SAVE_REFERENCE:${table}`);
     }
   }
   const clubs = new Set(rows("save_world_clubs").map(row=>row.club_id));
   const players = new Map(rows("save_world_players").map(row=>[row.occurrence_id,row]));
   const catalogClubs=new Set(rows("catalog_clubs").map(row=>row.id));
+  for(const row of rows("save_tactics")) {
+    try {
+      const confirmed=row.confirmed as Record<string,JsonValue>;
+      validateLineup(confirmed.lineup as unknown as Lineup);
+      if(row.club_id!==save.club_id||typeof confirmed.revision!=="string"||!/^[1-9][0-9]*$/.test(confirmed.revision)||BigInt(confirmed.revision)>BigInt(String(save.revision)))issues.push("TACTICS_REFERENCE_INVALID");
+    } catch {issues.push("TACTICS_LINEUP_INVALID");}
+  }
   const catalogPlayers=new Set(rows("catalog_players").map(row=>row.id));
   const catalogDivisions=new Set(rows("catalog_divisions").map(row=>row.id));
   const catalogCountries=new Set(rows("catalog_countries").map(row=>row.id));

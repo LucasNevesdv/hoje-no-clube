@@ -62,7 +62,7 @@ try {
   const keeper = roster.players.find(p => p.primaryPosition === "GK" && p.attributes?.gk_reflexos !== undefined);
   if (!keeper) throw new Error("Official goalkeeper with recognized attributes missing");
   await mkdir(evidence, { recursive: true });
-  await expect(page.locator(".squad-preview")).toHaveText(`${roster.players.length} profissionais`);
+  await expect(page.locator(".squad-preview")).toContainText(`${roster.players.length} profissionais`);
   await page.screenshot({ path: resolve(evidence, "TASK-017-oficial-central-desktop.png"), fullPage: true });
   const rosterStarted = performance.now();
   await page.locator('[data-panel-id="squad-tactics"]').click();
@@ -86,7 +86,7 @@ try {
   const phoneContext = await browser.newContext({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true, locale: "pt-BR", storageState: await context.storageState() });
   const phone = await phoneContext.newPage();
   await phone.goto(`http://127.0.0.1:5173/career/${saveId}`);
-  await expect(phone.locator(".squad-preview")).toHaveText(`${roster.players.length} profissionais`);
+  await expect(phone.locator(".squad-preview")).toContainText(`${roster.players.length} profissionais`);
   await phone.screenshot({ path: resolve(evidence, "TASK-017-oficial-central-telefone.png"), fullPage: true });
   await phone.locator('[data-panel-id="squad-tactics"]').tap();
   await expect(phone.locator(".squad-row")).toHaveCount(roster.players.length);

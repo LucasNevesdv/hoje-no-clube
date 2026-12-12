@@ -9,6 +9,8 @@ import type { QueryCatalog } from "../../modules/catalog/application/use-cases/q
 import { registerCatalogSelectionRoutes } from "./catalog-selection-routes.js";
 import { registerWorldStateRoutes } from "./world-state-routes.js";
 import type { WorldStateReader } from "../../modules/world-initialization/application/world-state-reader.js";
+import type {TacticsApplication} from "../../modules/tactics/application/manage-tactics.js";
+import {registerTacticsRoutes} from "./tactics-routes.js";
 
 export function buildServer(
   config: ApiConfig,
@@ -16,7 +18,8 @@ export function buildServer(
   authApplication?: AuthApplication,
   savesApplication?: SaveLifecycleApplication,
   catalogApplication?: QueryCatalog,
-  worldStateReader?: WorldStateReader
+  worldStateReader?: WorldStateReader,
+  tacticsApplication?: TacticsApplication
 ) {
   const server = Fastify({
     logger: {
@@ -45,6 +48,7 @@ export function buildServer(
   if (authApplication && worldStateReader) {
     registerWorldStateRoutes(server, worldStateReader, authApplication, config);
   }
+  if(authApplication && tacticsApplication)registerTacticsRoutes(server,tacticsApplication,authApplication,config);
 
   return server;
 }

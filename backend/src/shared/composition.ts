@@ -18,6 +18,9 @@ import { verifyDatabaseIdentity } from "../modules/save-context/infrastructure/p
 import { QueryCatalog } from "../modules/catalog/application/index.js";
 import { PostgresCatalogStore } from "../modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
 import { PostgresWorldStateReader } from "../modules/world-initialization/infrastructure/postgres/postgres-world-state-reader.js";
+import {PostgresTransaction} from "../modules/save-context/infrastructure/postgres/postgres-transaction.js";
+import {PostgresTacticsStore} from "../modules/tactics/infrastructure/postgres-tactics-store.js";
+import {createTacticsApplication} from "../modules/tactics/application/manage-tactics.js";
 
 export function createBackendComposition(target: DatabaseTarget = "development") {
   const runtimeDatabaseUrl = readRuntimeDatabaseUrl(target);
@@ -54,12 +57,17 @@ export function createBackendComposition(target: DatabaseTarget = "development")
   );
   const catalogApplication = new QueryCatalog(new PostgresCatalogStore(pool));
   const worldStateReader = new PostgresWorldStateReader(pool);
+  const tacticsUnit=new PostgresUnitOfWork(pool,client=>Object.assign(new PostgresTransaction(client),{
+    tactics:new PostgresTacticsStore(client),world:new PostgresWorldStateReader(client)
+  }));
+  const tacticsApplication=createTacticsApplication(tacticsUnit,nodeIdGenerator,nodePayloadHasher);
   return {
     application,
     savesApplication,
     worldInitializationWorker,
     catalogApplication,
     worldStateReader,
+    tacticsApplication,
     authApplication,
     verifyRuntimeDatabase: () => verifyDatabaseIdentity(pool, target, "futebas_app"),
     close: () => pool.end()

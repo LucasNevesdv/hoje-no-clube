@@ -12,7 +12,7 @@ import { assertLoaded } from "./crest-scenario.js";
 
 const input = JSON.parse(await readFile("test-results/crest-restart-private.json","utf8"));
 const composition = createBackendComposition("test");
-const server = buildServer(parseApiConfig({...process.env,API_LOG_LEVEL:"silent",AUTH_ALLOWED_ORIGIN:"http://127.0.0.1:4173"}),composition.application,composition.authApplication,composition.savesApplication,composition.catalogApplication,composition.worldStateReader);
+const server = buildServer(parseApiConfig({...process.env,API_LOG_LEVEL:"silent",AUTH_ALLOWED_ORIGIN:"http://127.0.0.1:4173"}),composition.application,composition.authApplication,composition.savesApplication,composition.catalogApplication,composition.worldStateReader,composition.tacticsApplication);
 const preview = spawn(process.execPath,["node_modules/vite/bin/vite.js","preview","--config","frontend/vite.config.ts","--outDir","frontend/dist","--host","127.0.0.1","--port","4173","--strictPort"],{windowsHide:true,stdio:"pipe"});
 const browser = await chromium.launch();
 const pool = createPostgresPool(readTestDatabaseSettings().migratorUrl,1);

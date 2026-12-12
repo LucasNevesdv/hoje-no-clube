@@ -81,8 +81,8 @@ export interface SaveTransaction {
   initialization: InitializationTransitionStore;
 }
 
-export interface UnitOfWork {
-  execute<Result>(operation: (transaction: SaveTransaction) => Promise<Result>): Promise<Result>;
+export interface UnitOfWork<Transaction extends SaveTransaction = SaveTransaction> {
+  execute<Result>(operation: (transaction: Transaction) => Promise<Result>): Promise<Result>;
 }
 
 export interface IdGenerator {

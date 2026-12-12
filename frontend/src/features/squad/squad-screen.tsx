@@ -1,7 +1,8 @@
 import { ClubCrest } from "../club-crest/club-crest.js";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { SaveView } from "../../api/saves-api.js";
-import { getPlayer, getRoster, getSquadCount, type SquadPlayer, type PlayerProfile } from "./squad-api.js";
+import { getPlayer, getRoster, type SquadPlayer, type PlayerProfile } from "./squad-api.js";
+import {getTacticsSummary} from "../../api/tactics-api.js";
 import "./squad.css";
 
 export function navigateCareer(event: MouseEvent<HTMLAnchorElement>) {
@@ -12,15 +13,15 @@ export function navigateCareer(event: MouseEvent<HTMLAnchorElement>) {
   window.scrollTo(0, 0);
 }
 export function SquadPreview({ save }: { save: SaveView }) {
-  const [result, setResult] = useState<{ saveId: string; total?: number; error?: boolean } | null>(null);
+  const [result, setResult] = useState<{ saveId: string; total?: number; formation?:string|null; error?: boolean } | null>(null);
   useEffect(() => {
     const controller = new AbortController();
-    getSquadCount(save.id, save.club.id, controller.signal).then(value => {
-      if (!controller.signal.aborted) setResult({ saveId: save.id, total: value.total });
+    getTacticsSummary(save.id, controller.signal).then(value => {
+      if (!controller.signal.aborted) setResult({ saveId: save.id, total: value.total,formation:value.formation });
     }).catch(() => { if (!controller.signal.aborted) setResult({ saveId: save.id, error: true }); });
     return () => controller.abort();
   }, [save.id, save.club.id]);
-  return <p className="squad-preview" role="status">{result?.saveId !== save.id ? "Consultando elenco…" : result.error ? "Prévia indisponível · abrir elenco" : `${result.total} profissionais`}</p>;
+  return <p className="squad-preview" role="status">{result?.saveId !== save.id ? "Consultando elenco…" : result.error ? "Prévia indisponível · abrir elenco" : <>{result.total} profissionais · {result.formation?<span className="squad-preview-formation">{result.formation}</span>:"Formação não confirmada"}</>}</p>;
 }
 export function money(cents: string) {
   const amount = BigInt(cents); const absolute = amount < 0n ? -amount : amount;

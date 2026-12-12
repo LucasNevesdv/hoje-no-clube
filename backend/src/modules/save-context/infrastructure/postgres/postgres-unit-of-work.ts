@@ -1,15 +1,15 @@
-import type { Pool } from "pg";
-import type { SaveTransaction, UnitOfWork } from "../../application/ports.js";
+import type { Pool, PoolClient } from "pg";
+import type { UnitOfWork } from "../../application/ports.js";
 import { PostgresTransaction } from "./postgres-transaction.js";
 
-export class PostgresUnitOfWork implements UnitOfWork {
-  constructor(private readonly pool: Pool) {}
+export class PostgresUnitOfWork<Transaction extends PostgresTransaction = PostgresTransaction> implements UnitOfWork<Transaction> {
+  constructor(private readonly pool: Pool,private readonly factory:(client:PoolClient)=>Transaction = client=>new PostgresTransaction(client) as Transaction) {}
 
   async execute<Result>(
-    operation: (transaction: SaveTransaction) => Promise<Result>
+    operation: (transaction: Transaction) => Promise<Result>
   ): Promise<Result> {
     const client = await this.pool.connect();
-    const transaction = new PostgresTransaction(client);
+    const transaction = this.factory(client);
     let active = false;
     let destroyClient = false;
 

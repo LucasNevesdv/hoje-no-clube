@@ -1,0 +1,215 @@
+{
+  "command": "npm run dev",
+  "database": "gestor_futebol_dev",
+  "save": {
+    "id": "2b0feaad-341d-5d87-881d-fad9ed1046ad",
+    "account_id": "c9fac828-76ba-40dc-9d17-4a71bdcdb547",
+    "club_id": "c_958561530db5b3b2",
+    "manager_name": "teste",
+    "world_date": "2027-01-01",
+    "revision": "2",
+    "catalog_version_sha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "slot_number": 1
+  },
+  "centralMs": 455,
+  "assessmentMs": 546,
+  "confirmed": null,
+  "context": {
+    "status": "competition_pending",
+    "match": null
+  },
+  "players": 22,
+  "officialFormations": [
+    "3-5-2",
+    "4-2-3-1",
+    "4-3-3",
+    "4-4-2",
+    "5-3-2"
+  ],
+  "compatibility": {
+    "advisoryOnly": true,
+    "coach": {
+      "sourceStyle": "proposicao_ofensiva",
+      "preferredStyle": "possession",
+      "alignment": "unknown"
+    },
+    "squad": {
+      "score": null,
+      "source": "effective_relevant_attributes",
+      "attributes": [
+        "velocidade",
+        "pace",
+        "aceleracao",
+        "folego"
+      ],
+      "observations": 66
+    },
+    "suggestion": {
+      "style": "possession",
+      "requiresConfirmation": true
+    }
+  },
+  "availabilityExample": {
+    "status": "competition_pending",
+    "reasons": [],
+    "date": "2027-01-01",
+    "competitionId": null,
+    "editionId": null,
+    "contract": {
+      "startsOn": "2027-01-01",
+      "endsOn": "2029-01-01",
+      "dateSource": "initial_duration_anchored"
+    }
+  },
+  "worldAndCatalogUnchanged": true,
+  "before": {
+    "saves": {
+      "count": 1,
+      "hash": "74706769c76960cc2134063434e01367"
+    },
+    "save_worlds": {
+      "count": 1,
+      "hash": "de3d28508e0d6b4823654a2f67d86c84"
+    },
+    "save_world_initializations": {
+      "count": 1,
+      "hash": "90e3fcde725e44fc0289d64a9360bbca"
+    },
+    "save_world_players": {
+      "count": 78405,
+      "hash": "3b5afede141fe9d2612ece9a2b352d80"
+    },
+    "save_world_player_contracts": {
+      "count": 78348,
+      "hash": "91f34e7766c98bb8bed8c57a6c080b48"
+    },
+    "save_world_clubs": {
+      "count": 3326,
+      "hash": "af498f9d8d3e415d96d1e86ace41073e"
+    },
+    "save_world_matches": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_standings": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_player_overrides": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_player_contract_overrides": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_club_overrides": {
+      "count": 0,
+      "hash": null
+    },
+    "save_tactics": {
+      "count": 0,
+      "hash": null
+    },
+    "events": {
+      "count": 2,
+      "hash": "af9751d335b815d8f152e669674c0392"
+    },
+    "command_receipts": {
+      "count": 2,
+      "hash": "34af59baf994e823c4a0ec0595047199"
+    },
+    "catalog_import_versions": {
+      "count": 1,
+      "hash": "c69efeab42d6df0e889d187729c9701e"
+    },
+    "catalog_players": {
+      "count": 78405,
+      "hash": "468a5d5fc9ad59132a3d55c493d32361"
+    },
+    "catalog_clubs": {
+      "count": 3326,
+      "hash": "ffb677f5c77519e01944cfbbf3980864"
+    },
+    "catalog_world_base_versions": {
+      "count": 2,
+      "hash": "1df716e68a1a75378005a93041ccadcf"
+    }
+  },
+  "after": {
+    "saves": {
+      "count": 1,
+      "hash": "74706769c76960cc2134063434e01367"
+    },
+    "save_worlds": {
+      "count": 1,
+      "hash": "de3d28508e0d6b4823654a2f67d86c84"
+    },
+    "save_world_initializations": {
+      "count": 1,
+      "hash": "90e3fcde725e44fc0289d64a9360bbca"
+    },
+    "save_world_players": {
+      "count": 78405,
+      "hash": "3b5afede141fe9d2612ece9a2b352d80"
+    },
+    "save_world_player_contracts": {
+      "count": 78348,
+      "hash": "91f34e7766c98bb8bed8c57a6c080b48"
+    },
+    "save_world_clubs": {
+      "count": 3326,
+      "hash": "af498f9d8d3e415d96d1e86ace41073e"
+    },
+    "save_world_matches": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_standings": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_player_overrides": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_player_contract_overrides": {
+      "count": 0,
+      "hash": null
+    },
+    "save_world_club_overrides": {
+      "count": 0,
+      "hash": null
+    },
+    "save_tactics": {
+      "count": 0,
+      "hash": null
+    },
+    "events": {
+      "count": 2,
+      "hash": "af9751d335b815d8f152e669674c0392"
+    },
+    "command_receipts": {
+      "count": 2,
+      "hash": "34af59baf994e823c4a0ec0595047199"
+    },
+    "catalog_import_versions": {
+      "count": 1,
+      "hash": "c69efeab42d6df0e889d187729c9701e"
+    },
+    "catalog_players": {
+      "count": 78405,
+      "hash": "468a5d5fc9ad59132a3d55c493d32361"
+    },
+    "catalog_clubs": {
+      "count": 3326,
+      "hash": "ffb677f5c77519e01944cfbbf3980864"
+    },
+    "catalog_world_base_versions": {
+      "count": 2,
+      "hash": "1df716e68a1a75378005a93041ccadcf"
+    }
+  },
+  "writeRequests": [],
+  "temporaryAuthSessionRemoved": true
+}
