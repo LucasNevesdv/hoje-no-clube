@@ -54,4 +54,4 @@ O guia visual segue **“aguardando aceite visual”**. Estas capturas são evid
 
 Durante as primeiras rodadas completas, a suíte apontou três expectativas antigas no harness: contagem de migrations fixada em 20, origem de escudos fixada na porta 5173 e preview inicial de tática que esperava ausência de escalação. Atualizei os testes para a migração 0021, a URL dinâmica do navegador e o padrão 4-3-3 solicitado; alinhei também a interceptação do endpoint de prévia à porta dinâmica. O E2E completo final passou sem cenários pulados.
 
-**Commit e hash conferido em `origin/homologação`:** pendentes.
+**Commit de implementação publicado em `origin/homologação`:** `8d7afa07474c007d8880e05edb2e1c1b96d9199d`.
