@@ -30,7 +30,7 @@ export function createTacticsApplication(unit:UnitOfWork<TacticsTransaction>,ids
         const save=await ready(tx,context);
         const confirmed=await tx.tactics.read(context,save.clubId);
         const match=await tx.tactics.match(context,save.clubId,save.worldDate,matchId);
-        const origin=await tx.tactics.originDate(context,save.worldDate);
+        const origin=await tx.tactics.originDate(context);
         const roster=await tx.world.getRoster(context,save.clubId);
         const club=await tx.world.getClubProfile(context,save.clubId);
         return {saveId:context.saveId,clubId:save.clubId,worldDate:save.worldDate,revision:save.revision.toString(),confirmed,
@@ -50,15 +50,15 @@ export function createTacticsApplication(unit:UnitOfWork<TacticsTransaction>,ids
         if(save.revision!==expectedRevision)throw new SaveRevisionConflictError(expectedRevision.toString(),save.revision.toString());
         validateLineup(lineup);
         const match=await tx.tactics.match(context,save.clubId,save.worldDate,matchId);
-        const origin=await tx.tactics.originDate(context,save.worldDate);
+        const origin=await tx.tactics.originDate(context);
         const roster=await tx.world.getRoster(context,save.clubId);
         const issues=[];
         for(const id of [...lineup.starters.map(p=>p.occurrenceId),...lineup.reserves]) {
           const player=roster.players.find(p=>p.occurrenceId===id);
           const assessment=player?eligibility(player,save.clubId,save.worldDate,origin,match):{status:"ineligible",reasons:["not_contracted_to_club"]};
-          if(assessment.status==="ineligible")issues.push({occurrenceId:id,reasons:assessment.reasons});
+          if(!["eligible","competition_pending"].includes(assessment.status))issues.push({occurrenceId:id,reasons:assessment.reasons});
         }
-        if(issues.length)throw new TacticsError("players_ineligible","Há atletas indisponíveis para esta escalação.",issues);
+        if(issues.length)throw new TacticsError("players_ineligible","Há atletas indisponíveis ou com elegibilidade não confirmada para esta escalação.",issues);
         const revision=await tx.saves.advanceRevision(context,expectedRevision);
         const confirmed={lineup,revision:revision.toString(),confirmedWorldDate:save.worldDate,matchId};
         await tx.tactics.write(context,save.clubId,confirmed);

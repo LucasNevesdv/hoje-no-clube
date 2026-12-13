@@ -1,0 +1,341 @@
+{
+  "database": "gestor_futebol_test",
+  "observations": [
+    {
+      "id": "bf15e54a-d6b6-5fc8-9d24-d9f5d3815608",
+      "model": 1,
+      "occurrenceId": "tactics-player-25",
+      "initial": {
+        "status": "competition_pending",
+        "reasons": [],
+        "date": "2027-01-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-01-01",
+          "dateSource": "initial_duration_anchored",
+          "startsOnSource": "initialization_event",
+          "endsOnSource": "initial_duration",
+          "origin": {
+            "date": "2027-01-01",
+            "source": "initialization_event",
+            "referenceId": "7a864f76-14bc-4a00-aa0a-ff3d3250e46f"
+          }
+        }
+      },
+      "january": {
+        "status": "competition_pending",
+        "reasons": [],
+        "date": "2027-01-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-01-01",
+          "dateSource": "initial_duration_anchored",
+          "startsOnSource": "creation_receipt",
+          "endsOnSource": "initial_duration",
+          "origin": {
+            "date": "2027-01-01",
+            "source": "creation_receipt",
+            "referenceId": "d5388e1b-a13a-407b-891f-35a7d9887f66"
+          }
+        }
+      },
+      "february": {
+        "status": "competition_pending",
+        "reasons": [],
+        "date": "2027-02-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-01-01",
+          "dateSource": "initial_duration_anchored",
+          "startsOnSource": "creation_receipt",
+          "endsOnSource": "initial_duration",
+          "origin": {
+            "date": "2027-01-01",
+            "source": "creation_receipt",
+            "referenceId": "d5388e1b-a13a-407b-891f-35a7d9887f66"
+          }
+        }
+      },
+      "completed": {
+        "status": "competition_pending",
+        "reasons": [],
+        "date": "2027-02-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-01-01",
+          "dateSource": "initial_duration_anchored",
+          "startsOnSource": "initialization_receipt",
+          "endsOnSource": "initial_duration",
+          "origin": {
+            "date": "2027-01-01",
+            "source": "initialization_receipt",
+            "referenceId": "1ccf1bd1-f508-4b17-ba87-6165efaa4be3"
+          }
+        }
+      },
+      "expired": {
+        "status": "ineligible",
+        "reasons": [
+          "contract_not_active_on_date"
+        ],
+        "date": "2028-01-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-01-01",
+          "dateSource": "initial_duration_anchored",
+          "startsOnSource": "initialization_receipt",
+          "endsOnSource": "initial_duration",
+          "origin": {
+            "date": "2027-01-01",
+            "source": "initialization_receipt",
+            "referenceId": "1ccf1bd1-f508-4b17-ba87-6165efaa4be3"
+          }
+        }
+      },
+      "unknownJanuary": {
+        "status": "eligibility_unknown",
+        "reasons": [
+          "contract_dates_unknown"
+        ],
+        "date": "2027-01-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": null,
+          "endsOn": null,
+          "dateSource": "unknown",
+          "startsOnSource": "unknown",
+          "endsOnSource": "unknown",
+          "origin": null
+        }
+      },
+      "unknownFebruary": {
+        "status": "eligibility_unknown",
+        "reasons": [
+          "contract_dates_unknown"
+        ],
+        "date": "2027-02-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": null,
+          "endsOn": null,
+          "dateSource": "unknown",
+          "startsOnSource": "unknown",
+          "endsOnSource": "unknown",
+          "origin": null
+        }
+      },
+      "explicitJanuary": {
+        "status": "competition_pending",
+        "reasons": [],
+        "date": "2027-01-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-07-01",
+          "dateSource": "effective_contract_dates",
+          "startsOnSource": "effective_contract_date",
+          "endsOnSource": "effective_contract_date",
+          "origin": null
+        }
+      },
+      "explicitFebruary": {
+        "status": "competition_pending",
+        "reasons": [],
+        "date": "2027-02-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-07-01",
+          "dateSource": "effective_contract_dates",
+          "startsOnSource": "effective_contract_date",
+          "endsOnSource": "effective_contract_date",
+          "origin": null
+        }
+      },
+      "readsUnchanged": true,
+      "recoveryPreservesOrigin": true
+    },
+    {
+      "id": "aa2aff63-b6e9-5e0c-9277-f8e058369250",
+      "model": 2,
+      "occurrenceId": "tactics-player-00",
+      "initial": {
+        "status": "competition_pending",
+        "reasons": [],
+        "date": "2027-01-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-01-01",
+          "dateSource": "initial_duration_anchored",
+          "startsOnSource": "initialization_event",
+          "endsOnSource": "initial_duration",
+          "origin": {
+            "date": "2027-01-01",
+            "source": "initialization_event",
+            "referenceId": "bee8aa2f-13ad-4840-b95f-9f2a9f338e29"
+          }
+        }
+      },
+      "january": {
+        "status": "competition_pending",
+        "reasons": [],
+        "date": "2027-01-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-01-01",
+          "dateSource": "initial_duration_anchored",
+          "startsOnSource": "creation_receipt",
+          "endsOnSource": "initial_duration",
+          "origin": {
+            "date": "2027-01-01",
+            "source": "creation_receipt",
+            "referenceId": "f5e8ff48-310a-419e-a5cd-8cf16f258cd4"
+          }
+        }
+      },
+      "february": {
+        "status": "competition_pending",
+        "reasons": [],
+        "date": "2027-02-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-01-01",
+          "dateSource": "initial_duration_anchored",
+          "startsOnSource": "creation_receipt",
+          "endsOnSource": "initial_duration",
+          "origin": {
+            "date": "2027-01-01",
+            "source": "creation_receipt",
+            "referenceId": "f5e8ff48-310a-419e-a5cd-8cf16f258cd4"
+          }
+        }
+      },
+      "completed": {
+        "status": "competition_pending",
+        "reasons": [],
+        "date": "2027-02-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-01-01",
+          "dateSource": "initial_duration_anchored",
+          "startsOnSource": "initialization_receipt",
+          "endsOnSource": "initial_duration",
+          "origin": {
+            "date": "2027-01-01",
+            "source": "initialization_receipt",
+            "referenceId": "fd250d42-c8ea-4371-aa6f-bb3326ed85b9"
+          }
+        }
+      },
+      "expired": {
+        "status": "ineligible",
+        "reasons": [
+          "contract_not_active_on_date"
+        ],
+        "date": "2028-01-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-01-01",
+          "dateSource": "initial_duration_anchored",
+          "startsOnSource": "initialization_receipt",
+          "endsOnSource": "initial_duration",
+          "origin": {
+            "date": "2027-01-01",
+            "source": "initialization_receipt",
+            "referenceId": "fd250d42-c8ea-4371-aa6f-bb3326ed85b9"
+          }
+        }
+      },
+      "unknownJanuary": {
+        "status": "eligibility_unknown",
+        "reasons": [
+          "contract_dates_unknown"
+        ],
+        "date": "2027-01-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": null,
+          "endsOn": null,
+          "dateSource": "unknown",
+          "startsOnSource": "unknown",
+          "endsOnSource": "unknown",
+          "origin": null
+        }
+      },
+      "unknownFebruary": {
+        "status": "eligibility_unknown",
+        "reasons": [
+          "contract_dates_unknown"
+        ],
+        "date": "2027-02-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": null,
+          "endsOn": null,
+          "dateSource": "unknown",
+          "startsOnSource": "unknown",
+          "endsOnSource": "unknown",
+          "origin": null
+        }
+      },
+      "explicitJanuary": {
+        "status": "competition_pending",
+        "reasons": [],
+        "date": "2027-01-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-07-01",
+          "dateSource": "effective_contract_dates",
+          "startsOnSource": "effective_contract_date",
+          "endsOnSource": "effective_contract_date",
+          "origin": null
+        }
+      },
+      "explicitFebruary": {
+        "status": "competition_pending",
+        "reasons": [],
+        "date": "2027-02-01",
+        "competitionId": null,
+        "editionId": null,
+        "contract": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-07-01",
+          "dateSource": "effective_contract_dates",
+          "startsOnSource": "effective_contract_date",
+          "endsOnSource": "effective_contract_date",
+          "origin": null
+        }
+      },
+      "readsUnchanged": true,
+      "recoveryPreservesOrigin": true
+    }
+  ]
+}

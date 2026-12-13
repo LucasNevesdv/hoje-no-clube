@@ -69,11 +69,11 @@ São exatamente onze titulares e zero a quinze reservas, sem ocorrência repetid
 
 Disponibilidade usa o leitor efetivo existente nos modelos `snapshot_v1` e `catalog_base_v2`. Vínculo liberado/transferido prevalece sobre o catálogo. Lesão ativa impede atuação; `initialState.injuryUntil`, quando presente, é o primeiro dia disponível. Sem data de recuperação, uma lesão ativa continua impedindo. Suspensão usa `initialState.suspensions[]` com `competitionId`, `editionId`, `remainingMatches` e `effectiveFrom` opcional. Liga e copa na mesma data são avaliadas separadamente; consultar/confirmar não decrementa suspensão. A produção/consumo esportivo dessas ocorrências pertence aos módulos futuros.
 
-Contrato usa `contractData.startsOn/endsOn` efetivos, quando presentes. Para contratos iniciais, a duração em anos é ancorada no evento de origem da carreira; não é reancorada a cada consulta. A compatibilidade de registros sem evento usa a data mundial disponível como fallback, explicitado no adaptador; os saves criados pelo fluxo existente têm evento de origem. Vigência: início inclusivo e fim exclusivo. Um contrato com fim em 01/02/2027 já impede escalação nesse dia. A consulta com confronto usa a data dele; sem confronto, usa a data mundial. Exibição em meses, relógio, alertas e renovações continuam nas tasks futuras.
+Contrato usa `contractData.startsOn/endsOn` efetivos, quando presentes. Para contratos iniciais sem datas explícitas, procura o evento de origem e, na falta de evento utilizável, os recibos imutáveis de criação/inicialização. Não usa a data mundial corrente como origem. Se nenhuma fonte confiável existir, retorna a data desconhecida e não confirma elegibilidade. A revisão abaixo detalha precedência, procedência e provas. Vigência: início inclusivo e fim exclusivo. Um contrato com fim em 01/02/2027 já impede escalação nesse dia. A consulta com confronto usa a data dele; sem confronto, usa a data mundial apenas para avaliar vigência. Exibição em meses, relógio, alertas e renovações continuam nas tasks futuras.
 
 Adaptação é derivada, versão 1: prioriza `overallByPosition` efetivo; na posição principal sem rating específico usa overall geral. Na secundária, estima com teto de 95% do overall; improvisação de linha usa 70%; troca entre goleiro e linha usa 20%. Com atributos pertinentes válidos, usa a média deles e do teto, limitada ao teto; sem atributos, usa só o teto. Arredonda para inteiro entre 0 e 100. A resposta informa fonte, atributos usados/ausentes, posição principal/secundária/improvisada e perda em relação ao overall geral. Não grava essa estimativa no atleta. Na fixture, atacante no gol = 8 e meia como volante secundário = 66, ambos pelos ratings próprios; os fallbacks também têm testes.
 
-Estilo (`reactive`, `counter_attack`, `possession`, `vertical`), postura (`defensive`, `balanced`, `attacking`) e ritmo (`controlled`, `balanced`, `fast`) são dimensões independentes. Treinador de contra-ataque permite escolha de posse/ataque. Compatibilidade informa alinhamento e média dos atributos efetivos pertinentes do elenco; é consultiva. Não simula partidas nem promete resultado.
+Estilo (`reactive`, `counter_attack`, `possession`, `vertical`, `offensive_proposition`, `balanced`), postura (`defensive`, `balanced`, `attacking`) e ritmo (`controlled`, `balanced`, `fast`) são dimensões independentes. Os quatro identificadores originais continuam válidos. Treinador permite escolha diferente da sua preferência; compatibilidade informa alinhamento e média dos atributos efetivos pertinentes do elenco e é consultiva. Não simula partidas nem promete resultado.
 
 ## Persistência e mudanças transversais
 
@@ -125,8 +125,71 @@ Durante a implementação, dois defeitos foram encontrados e corrigidos: PUT fal
 
 O aceite técnico da TASK-017.1 foi registrado conforme a mensagem explícita de Lucas; suas 21 pendências continuam documentadas. Não há aceite registrado para a TASK-018 nem para o guia visual.
 
+## Revisão de b23b858 — seis estilos e origem temporal dos vínculos
+
+Correção autorizada por Lucas em 12/12/2026. A TASK-018 permanece **PRONTA_PARA_REVISAO**, aceite em aberto; o aceite da TASK-017.1 permanece registrado. Esta revisão é de backend/contrato HTTP e não inicia o editor da TASK-019.
+
+### Preferência do treinador e escolha manual
+
+O caminho continua sendo `PostgresWorldStateReader.getClubProfile` → `coach.preferredStyle` → avaliação do domínio → `GET /saves/:id/tactics`. O perfil é lido do catálogo **fixado naquele save**, não de uma versão ativa mais recente. No estado atual do projeto, esse perfil é a fonte efetiva do treinador; gestão/troca de comissão não é antecipada nesta revisão. As fixtures importam versões distintas por estilo, sem alterar o catálogo oficial ou substituir um treinador na carreira pessoal.
+
+| Estilo oficial | Escolha persistida / sugestão | Atributos intencionais para a compatibilidade do elenco |
+|---|---|---|
+| `reativo_defensivo` | `reactive` | marcação, desarme, interceptação |
+| `contra_ataque` | `counter_attack` | velocidade (`velocidade`/`pace`), aceleração, fôlego |
+| `posse_controle` | `possession` | passe curto (`passe_curto`/`short_pass`), visão, controle de bola |
+| `proposicao_ofensiva` | `offensive_proposition` | visão, drible, posicionamento de ataque, finalização |
+| `vertical` | `vertical` | passe longo, visão, aceleração, posicionamento de ataque |
+| `equilibrado` | `balanced` | marcação, desarme, passe curto, controle de bola, posicionamento de ataque, finalização |
+
+`styleAttributes` é um `Record<TacticalChoice["style"], …>` exaustivo: um novo estilo exige uma entrada explícita. A estimativa é a média arredondada das observações numéricas válidas (0–100) desses campos efetivos, sem preencher atributos ausentes com zero. Sem escolha confirmada, lista de atributos vazia, zero observações e score nulo; sem atributos disponíveis, score nulo. Não há ramo genérico que direcione estilos novos para velocidade. O alinhamento com o treinador compara o identificador de estilo; não altera postura/ritmo nem impede uma escolha divergente.
+
+Comparação do treinador do Novorizontino (`proposicao_ofensiva`):
+
+| Resposta | Antes, b23b858 | Depois da correção |
+|---|---|---|
+| `coach.preferredStyle` | `possession` | `offensive_proposition` |
+| `suggestion.style` | `possession` | `offensive_proposition` |
+| Escolha pessoal | `confirmed: null` | Preservada; sugestão exige confirmação |
+| `equilibrado` em outros clubes | Preferência desconhecida | `balanced`, distinto da postura `balanced` |
+
+[Registro anterior de leitura](evidencias/TASK-018/dev-readonly.json) e [nova conferência somente de leitura](evidencias/TASK-018/revisao/dev-readonly.json). A prova [HTTP/PostgreSQL dos estilos](evidencias/TASK-018/revisao/styles-http-postgres.json) confirma os seis valores oficiais; em cada modelo de save, confirma `possession`, reabre, confirma `offensive_proposition` e reabre novamente. Com treinador de proposição, posse retorna `different_choice` e proposição retorna `aligned`; ambos os PUT retornam 200. A postura fica `balanced` nas duas escolhas. A leitura no banco e na cópia de recuperação coincide com a API. Nenhuma migração reescreve `possession` já salvo.
+
+### Origem temporal verificável
+
+`PostgresTacticsStore.originDate` deixou de receber `worldDate` como fallback. O resolvedor puro `contract-dates.ts` usa as mesmas evidências para o banco e para as cópias de recuperação:
+
+1. Datas efetivas do vínculo têm precedência. Início explícito permite calcular o fim pela duração inicial quando não há fim informado; fim explícito nunca é substituído por duração estimada.
+2. Para os contratos iniciais (`chosen-club-even-split`, `chosen-club-odd-split`, `other-club-draw`), procura data de calendário válida nos eventos `save.initialization-requested` / `save.initialization-completed`, em ordem de revisão; usa `payload.worldDate` ou `effective_game_date` válido.
+3. Sem evento utilizável, lê `result.worldDate` dos recibos `save.create` e `save.initialization-completed`, em ordem de revisão esperada, verificando que `result.id` corresponde ao save. Esses resultados são fixados pelo protocolo idempotente e já fazem parte das cópias de ambos os modelos.
+4. Sem origem verificável, não usa `saves.world_date`, `save_worlds.world_date`, calendário da temporada, timestamps do computador nem recibos posteriores de tática/edição. Um vínculo `career-change` também não herda a entrada original da carreira como se fosse o contrato inicial: precisa dos dados efetivos do próprio vínculo.
+
+A resposta inclui `startsOnSource`, `endsOnSource` e `origin` com data, tipo de fonte e ID do evento/recibo. Sem dados suficientes, preserva eventuais datas explícitas conhecidas, mantém as demais nulas e usa `dateSource: "unknown"`. Se a única pendência é essa, a disponibilidade é `eligibility_unknown`, motivo `contract_dates_unknown`. O PUT rejeita com 422 e mantém a última escalação válida. Uma inelegibilidade já demonstrável, como fim explícito atingido, continua sendo reconhecida mesmo que outra data esteja ausente.
+
+Comparação de **um mesmo vínculo inicial de um ano**, origem comprovada de 01/01/2027, sem evento utilizável:
+
+| Data consultada | Fallback anterior: fim calculado | Correção: fim pelo recibo imutável |
+|---|---|---|
+| 01/01/2027 | 01/01/2028 | 01/01/2028 |
+| 01/02/2027 | 01/02/2028, prorrogado indevidamente | **01/01/2028** |
+| 01/01/2028 | 01/01/2029, ainda prorrogado | **01/01/2028, inelegível** pelo fim exclusivo |
+
+Os valores da coluna anterior descrevem o cálculo removido. As respostas executadas depois estão em [prova HTTP/PostgreSQL de datas](evidencias/TASK-018/revisao/contract-dates-http-postgres.json), para `snapshot_v1` e `catalog_base_v2`, com `occurrenceId` e fontes identificados. Cada caso consulta/reabre em janeiro e fevereiro; remove utilidade dos eventos apenas no banco de teste, recupera pelo recibo de criação, depois pelo de inicialização. Ao retirar todas as fontes confiáveis, janeiro e fevereiro retornam início/fim nulos. Um vínculo explícito até 01/07/2028 conserva exatamente essa data nas duas consultas mesmo sem origem da carreira. A outra carreira permanece independente. Fingerprints antes/depois dos GET confirmam ausência de gravação; as cópias de recuperação mantêm tanto origem recuperável quanto desconhecimento explícito.
+
+Não há migration, backfill ou atualização de contratos/saves de desenvolvimento. Exibição em meses, relógio e alerta contratual continuam nas TASK-024/036/038. Sem fonte histórica suficiente, a revisão não inventa uma correção: mantém a pendência explícita.
+
+### Verificações desta revisão
+
+- Focados: 11 testes / 3 arquivos passaram; última execução em 23,32 s (`tactics.test.ts`, `tactics.integration.test.ts`, `tactics-review.integration.test.ts`), com as datas dos eventos explicitamente nulas para exercitar o fallback removido. Datas inválidas também têm cobertura unitária.
+- Lint, typecheck, arquitetura e build passaram; frontend compilado em 8,47 s.
+- `npm test`: 91 testes / 22 arquivos passaram em 177,04 s, sem pulados e sem builds concorrentes.
+- `npm run test:e2e`: 14 cenários passaram em 3,2 min, sem pulados. A primeira tentativa não iniciou cenários porque já havia desenvolvimento nas portas 3000/5173; a instância foi encerrada pelo supervisor antes da execução isolada e reaberta depois com o código corrigido.
+- `npm run dev` + `node --env-file-if-exists=.env --import tsx frontend/tests/manual/tactics-dev-proof.ts`: passou. Novorizontino continua na vaga 1, gestor `teste`, revisão 2, data 01/01/2027 e `confirmed: null`; a sugestão agora é `offensive_proposition`. Os fingerprints de mundo, contratos, escalações, eventos, recibos e catálogo (incluindo treinadores) coincidiram antes/depois. Nenhuma requisição de escrita no jogo; a sessão temporária foi removida. Observações desta leitura: central utilizável em 401 ms e consulta completa em 278 ms.
+- Capturas da conferência sem alteração de interface: [desktop](evidencias/TASK-018/revisao/dev-desktop.png) e [telefone deitado](evidencias/TASK-018/revisao/dev-landscape.png). Lint e typecheck repetidos após finalizar o script de leitura.
+- Os resultados e capturas da entrega original acima permanecem históricos; as novas evidências ficam em `evidencias/TASK-018/revisao/`.
+
 ## Fechamento
 
 TASK-018 **PRONTA_PARA_REVISAO**, aceite de Lucas em aberto. TASK-019 **NAO_INICIADA**. Testes, evidências HTTP/PostgreSQL e capturas reais concluídos; Novorizontino preservado.
 
-Commit de implementação: **`b29e5a1afe46dc435c4125d45254a97f3952de75`**. Publicado com `git push origin homologação`, sem força. Antes deste complemento documental, `git rev-parse HEAD` e `git ls-remote origin refs/heads/homologação` retornaram exatamente esse hash. Este complemento registra a conferência da publicação; não altera a implementação verificada. A pasta `.vscode/` preexistente foi preservada fora dos commits.
+Implementação original: **`b29e5a1afe46dc435c4125d45254a97f3952de75`**, seguida do complemento documental `b23b85835b80bd67a858a4512b6a0702f61438db`, referência desta revisão. A publicação da correção será registrada após conferir o novo hash em `origin/homologação`. A pasta `.vscode/` preexistente permanece fora dos commits.

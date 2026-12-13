@@ -22,7 +22,7 @@ TASK-001 a TASK-016 foram aprovadas por Lucas; a TASK-015 tem aceite técnico e 
 | TASK-016 | APROVADA | docs/entregas/TASK-016.md; docs/decisoes/2026-12-11-aceite-task-016.md | Aprovada por Lucas em 11/12/2026 |
 | TASK-017 | PRONTA_PARA_REVISAO | docs/entregas/TASK-017.md | Aceite de Lucas em aberto |
 | TASK-017.1 | APROVADA | [Entrega e evidências](../../entregas/TASK-017.1.md); [Aceite técnico](../../decisoes/2026-12-12-aceite-task-017.1-e-diretrizes-task-018.md) | Aceite técnico de Lucas em 12/12/2026 |
-| TASK-018 | PRONTA_PARA_REVISAO | [Relatório e evidências](../../entregas/TASK-018.md) | Aceite de Lucas em aberto |
+| TASK-018 | PRONTA_PARA_REVISAO | [Relatório e revisão: seis estilos e origem temporal dos vínculos](../../entregas/TASK-018.md) | Aceite de Lucas em aberto |
 | TASK-019 | NAO_INICIADA | — | — |
 | TASK-020 | NAO_INICIADA | — | — |
 | TASK-021 | NAO_INICIADA | — | — |

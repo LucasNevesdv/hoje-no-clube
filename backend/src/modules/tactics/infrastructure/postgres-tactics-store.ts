@@ -3,6 +3,7 @@ import type {SaveContext} from "../../save-context/domain/model.js";
 import type {TacticsStore,ConfirmedLineup} from "../application/ports.js";
 import {TacticsError} from "../domain/lineup.js";
 import type {MatchContext} from "../domain/player-assessment.js";
+import {resolveCareerOrigin,type CareerOrigin} from "../domain/contract-dates.js";
 
 export class PostgresTacticsStore implements TacticsStore {
   constructor(private readonly db:PostgresQueryExecutor) {}
@@ -28,11 +29,13 @@ export class PostgresTacticsStore implements TacticsStore {
     if(!row.competition_id)throw new TacticsError("competition_unavailable","A competição do confronto não está identificada.");
     return {matchId:row.match_id,competitionId:row.competition_id,editionId:row.edition_id,date:row.match_date,opponentClubId:row.opponent};
   }
-  async originDate(c:SaveContext,fallback:string):Promise<string> {
-    const r=await this.db.query<{origin:string|null}>(`SELECT COALESCE(payload->>'worldDate',effective_game_date::text) AS origin FROM events
-      WHERE account_id=$1 AND save_id=$2 AND event_type IN ('save.initialization-requested','save.initialization-completed')
-      AND COALESCE(payload->>'worldDate',effective_game_date::text) ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
-      ORDER BY aggregate_revision,event_index LIMIT 1`,[c.accountId,c.saveId]);
-    return r.rows[0]?.origin??fallback;
+  async originDate(c:SaveContext):Promise<CareerOrigin|null> {
+    const events=await this.db.query(`SELECT event_id,event_type,aggregate_revision::text,payload,effective_game_date::text FROM events
+      WHERE account_id=$1 AND save_id=$2 AND event_type IN ('save.initialization-requested','save.initialization-completed')`,[c.accountId,c.saveId]);
+    const eventOrigin=resolveCareerOrigin(c.saveId,events.rows,[]);
+    if(eventOrigin)return eventOrigin;
+    const receipts=await this.db.query(`SELECT command_id,command_type,expected_revision::text,result FROM command_receipts
+      WHERE account_id=$1 AND save_id=$2 AND command_type IN ('save.create','save.initialization-completed')`,[c.accountId,c.saveId]);
+    return resolveCareerOrigin(c.saveId,[],receipts.rows);
   }
 }

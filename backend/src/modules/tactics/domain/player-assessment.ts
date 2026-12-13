@@ -1,9 +1,10 @@
 import {object,positionSector,type Position,type TacticalChoice} from "./lineup.js";
+import {calendarDate as date,resolveContractDates,type CareerOrigin} from "./contract-dates.js";
 
 export interface AssessmentPlayer {
   occurrenceId:string;clubId:string|null;overall:number;primaryPosition:string;secondaryPositions:string[];
   attributes:unknown;overallByPosition:unknown;initialState:unknown;contractData:unknown;
-  contract:{yearsRemaining:number}|null;
+  contract:{yearsRemaining:number;assignmentKind:string}|null;
 }
 export interface MatchContext {matchId:string;competitionId:string;editionId:string;date:string;opponentClubId:string}
 const relevant:Record<string,string[]>={
@@ -31,30 +32,32 @@ export function adaptation(player:AssessmentPlayer,position:Position) {
   return {position,role,projectedOverall:projected,generalOverall:player.overall,loss:Math.max(0,player.overall-projected),source,
     attributesUsed:source==="effective_attributes_estimate"?used:[],missingAttributes:relevant[positionSector(position)].filter(key=>!rating(attrs[key])),modelVersion:1};
 }
-function date(value:unknown):string|null {
-  return typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value?value:null;
-}
-function addYears(origin:string,years:number):string {
-  const d=new Date(`${origin}T00:00:00Z`);const month=d.getUTCMonth();d.setUTCFullYear(d.getUTCFullYear()+years);
-  if(d.getUTCMonth()!==month)d.setUTCDate(0);return d.toISOString().slice(0,10);
-}
-export function eligibility(player:AssessmentPlayer,clubId:string,worldDate:string,originDate:string,match:MatchContext|null) {
-  const on=match?.date??worldDate;const reasons:string[]=[];const state=object(player.initialState);const contract=object(player.contractData);
-  const startsOn=date(contract.startsOn)??originDate;
-  const endsOn=date(contract.endsOn)??(player.contract?addYears(startsOn,player.contract.yearsRemaining):null);
+export function eligibility(player:AssessmentPlayer,clubId:string,worldDate:string,origin:CareerOrigin|null,match:MatchContext|null) {
+  const on=match?.date??worldDate;const reasons:string[]=[];const state=object(player.initialState);
+  const contract=resolveContractDates(player.contractData,player.contract,origin);
+  const {startsOn,endsOn}=contract;
   if(player.clubId!==clubId||!player.contract)reasons.push("not_contracted_to_club");
-  else if(on<startsOn || endsOn!==null&&on>=endsOn)reasons.push("contract_not_active_on_date");
+  else if(startsOn!==null&&on<startsOn || endsOn!==null&&on>=endsOn)reasons.push("contract_not_active_on_date");
+  else if(!startsOn||!endsOn)reasons.push("contract_dates_unknown");
   // injuryUntil is the first available date; absent recovery date keeps an active injury blocking.
   if(state.lesionado===true&&(!date(state.injuryUntil)||on<date(state.injuryUntil)!))reasons.push("injured");
   const suspensions=Array.isArray(state.suspensions)?state.suspensions.map(object):[];
   if(match&&suspensions.some(s=>s.competitionId===match.competitionId&&s.editionId===match.editionId&&typeof s.remainingMatches==="number"&&s.remainingMatches>0&&(!date(s.effectiveFrom)||on>=date(s.effectiveFrom)!)))reasons.push("suspended_in_competition");
-  return {status:reasons.length?"ineligible":match?"eligible":"competition_pending",reasons,date:on,competitionId:match?.competitionId??null,editionId:match?.editionId??null,
-    contract:{startsOn,endsOn,dateSource:date(contract.endsOn)?"effective_contract_dates":"initial_duration_anchored"}};
+  return {status:reasons.length?reasons.every(r=>r==="contract_dates_unknown")?"eligibility_unknown":"ineligible":match?"eligible":"competition_pending",reasons,date:on,competitionId:match?.competitionId??null,editionId:match?.editionId??null,contract};
 }
+// Exhaustive mapping: adding a style requires choosing its own attribute model.
+export const styleAttributes:Record<TacticalChoice["style"],readonly string[]>={
+  reactive:["marcacao","desarme","interceptacao"],
+  counter_attack:["velocidade","pace","aceleracao","folego"],
+  possession:["passe_curto","short_pass","visao","controle_bola"],
+  offensive_proposition:["visao","drible","posicionamento_ataque","finalizacao"],
+  vertical:["passe_longo","visao","aceleracao","posicionamento_ataque"],
+  balanced:["marcacao","desarme","passe_curto","controle_bola","posicionamento_ataque","finalizacao"]
+};
 export function compatibility(tactic:TacticalChoice|null,coachStyle:string|null,players:AssessmentPlayer[]) {
-  const mapping:Record<string,string>={contra_ataque:"counter_attack",posse_controle:"possession",reativo_defensivo:"reactive",vertical:"vertical",proposicao_ofensiva:"possession"};
+  const mapping:Record<string,TacticalChoice["style"]>={contra_ataque:"counter_attack",posse_controle:"possession",reativo_defensivo:"reactive",vertical:"vertical",proposicao_ofensiva:"offensive_proposition",equilibrado:"balanced"};
   const preferredStyle=coachStyle?mapping[coachStyle]??null:null;
-  const keys=tactic?.style==="possession"?["passe_curto","short_pass","visao","controle_bola"]:tactic?.style==="reactive"?["marcacao","desarme","interceptacao"]:["velocidade","pace","aceleracao","folego"];
+  const keys=tactic?styleAttributes[tactic.style]:[];
   const available=players.flatMap(p=>keys.map(k=>object(p.attributes)[k]).filter(rating));
   return {advisoryOnly:true,coach:{sourceStyle:coachStyle,preferredStyle,alignment:!tactic||!preferredStyle?"unknown":preferredStyle===tactic.style?"aligned":"different_choice"},
     squad:{score:tactic&&available.length?Math.round(available.reduce((a,b)=>a+b,0)/available.length):null,source:"effective_relevant_attributes",attributes:keys,observations:available.length},

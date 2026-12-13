@@ -16,7 +16,7 @@ export const formations = [
   {id:"4-2-3-1",counts:{goalkeeper:1,defence:4,midfield:5,attack:1},midfieldBands:[{minimumY:0.4,maximumY:0.55,count:2},{minimumY:0.55,maximumY:0.7,count:3}]}
 ] as const;
 export const tacticalDimensions = {
-  styles:["reactive","counter_attack","possession","vertical"],
+  styles:["reactive","counter_attack","possession","vertical","offensive_proposition","balanced"],
   postures:["defensive","balanced","attacking"],
   tempos:["controlled","balanced","fast"]
 } as const;

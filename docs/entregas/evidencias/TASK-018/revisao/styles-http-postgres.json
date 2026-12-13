@@ -1,0 +1,489 @@
+{
+  "source": "versioned synthetic fixtures in gestor_futebol_test",
+  "observations": [
+    {
+      "id": "bf15e54a-d6b6-5fc8-9d24-d9f5d3815608",
+      "model": 1,
+      "sourceStyle": "proposicao_ofensiva",
+      "possession": {
+        "lineup": {
+          "formation": "4-3-3",
+          "starters": [
+            {
+              "occurrenceId": "tactics-player-00",
+              "position": "GK",
+              "x": 0.5,
+              "y": 0.05
+            },
+            {
+              "occurrenceId": "tactics-player-01",
+              "position": "CB",
+              "x": 0.28,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-02",
+              "position": "CB",
+              "x": 0.45999999999999996,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-03",
+              "position": "LB",
+              "x": 0.64,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-04",
+              "position": "RB",
+              "x": 0.82,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-05",
+              "position": "CDM",
+              "x": 0.1,
+              "y": 0.55
+            },
+            {
+              "occurrenceId": "tactics-player-06",
+              "position": "CM",
+              "x": 0.28,
+              "y": 0.55
+            },
+            {
+              "occurrenceId": "tactics-player-07",
+              "position": "CAM",
+              "x": 0.45999999999999996,
+              "y": 0.55
+            },
+            {
+              "occurrenceId": "tactics-player-08",
+              "position": "LW",
+              "x": 0.64,
+              "y": 0.85
+            },
+            {
+              "occurrenceId": "tactics-player-09",
+              "position": "RW",
+              "x": 0.82,
+              "y": 0.85
+            },
+            {
+              "occurrenceId": "tactics-player-49",
+              "position": "ST",
+              "x": 0.1,
+              "y": 0.85
+            }
+          ],
+          "reserves": [],
+          "tactic": {
+            "style": "possession",
+            "posture": "balanced",
+            "tempo": "controlled"
+          }
+        },
+        "revision": "3",
+        "confirmedWorldDate": "2027-01-01",
+        "matchId": null
+      },
+      "proposition": {
+        "lineup": {
+          "formation": "4-3-3",
+          "starters": [
+            {
+              "occurrenceId": "tactics-player-00",
+              "position": "GK",
+              "x": 0.5,
+              "y": 0.05
+            },
+            {
+              "occurrenceId": "tactics-player-01",
+              "position": "CB",
+              "x": 0.28,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-02",
+              "position": "CB",
+              "x": 0.45999999999999996,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-03",
+              "position": "LB",
+              "x": 0.64,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-04",
+              "position": "RB",
+              "x": 0.82,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-05",
+              "position": "CDM",
+              "x": 0.1,
+              "y": 0.55
+            },
+            {
+              "occurrenceId": "tactics-player-06",
+              "position": "CM",
+              "x": 0.28,
+              "y": 0.55
+            },
+            {
+              "occurrenceId": "tactics-player-07",
+              "position": "CAM",
+              "x": 0.45999999999999996,
+              "y": 0.55
+            },
+            {
+              "occurrenceId": "tactics-player-08",
+              "position": "LW",
+              "x": 0.64,
+              "y": 0.85
+            },
+            {
+              "occurrenceId": "tactics-player-09",
+              "position": "RW",
+              "x": 0.82,
+              "y": 0.85
+            },
+            {
+              "occurrenceId": "tactics-player-49",
+              "position": "ST",
+              "x": 0.1,
+              "y": 0.85
+            }
+          ],
+          "reserves": [],
+          "tactic": {
+            "style": "offensive_proposition",
+            "posture": "balanced",
+            "tempo": "controlled"
+          }
+        },
+        "revision": "4",
+        "confirmedWorldDate": "2027-01-01",
+        "matchId": null
+      },
+      "alignment": [
+        "different_choice",
+        "aligned"
+      ]
+    },
+    {
+      "id": "aa2aff63-b6e9-5e0c-9277-f8e058369250",
+      "model": 2,
+      "sourceStyle": "proposicao_ofensiva",
+      "possession": {
+        "lineup": {
+          "formation": "4-3-3",
+          "starters": [
+            {
+              "occurrenceId": "tactics-player-00",
+              "position": "GK",
+              "x": 0.5,
+              "y": 0.05
+            },
+            {
+              "occurrenceId": "tactics-player-01",
+              "position": "CB",
+              "x": 0.28,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-02",
+              "position": "CB",
+              "x": 0.45999999999999996,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-03",
+              "position": "LB",
+              "x": 0.64,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-04",
+              "position": "RB",
+              "x": 0.82,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-05",
+              "position": "CDM",
+              "x": 0.1,
+              "y": 0.55
+            },
+            {
+              "occurrenceId": "tactics-player-06",
+              "position": "CM",
+              "x": 0.28,
+              "y": 0.55
+            },
+            {
+              "occurrenceId": "tactics-player-07",
+              "position": "CAM",
+              "x": 0.45999999999999996,
+              "y": 0.55
+            },
+            {
+              "occurrenceId": "tactics-player-08",
+              "position": "LW",
+              "x": 0.64,
+              "y": 0.85
+            },
+            {
+              "occurrenceId": "tactics-player-09",
+              "position": "RW",
+              "x": 0.82,
+              "y": 0.85
+            },
+            {
+              "occurrenceId": "tactics-player-49",
+              "position": "ST",
+              "x": 0.1,
+              "y": 0.85
+            }
+          ],
+          "reserves": [],
+          "tactic": {
+            "style": "possession",
+            "posture": "balanced",
+            "tempo": "controlled"
+          }
+        },
+        "revision": "3",
+        "confirmedWorldDate": "2027-01-01",
+        "matchId": null
+      },
+      "proposition": {
+        "lineup": {
+          "formation": "4-3-3",
+          "starters": [
+            {
+              "occurrenceId": "tactics-player-00",
+              "position": "GK",
+              "x": 0.5,
+              "y": 0.05
+            },
+            {
+              "occurrenceId": "tactics-player-01",
+              "position": "CB",
+              "x": 0.28,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-02",
+              "position": "CB",
+              "x": 0.45999999999999996,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-03",
+              "position": "LB",
+              "x": 0.64,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-04",
+              "position": "RB",
+              "x": 0.82,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-05",
+              "position": "CDM",
+              "x": 0.1,
+              "y": 0.55
+            },
+            {
+              "occurrenceId": "tactics-player-06",
+              "position": "CM",
+              "x": 0.28,
+              "y": 0.55
+            },
+            {
+              "occurrenceId": "tactics-player-07",
+              "position": "CAM",
+              "x": 0.45999999999999996,
+              "y": 0.55
+            },
+            {
+              "occurrenceId": "tactics-player-08",
+              "position": "LW",
+              "x": 0.64,
+              "y": 0.85
+            },
+            {
+              "occurrenceId": "tactics-player-09",
+              "position": "RW",
+              "x": 0.82,
+              "y": 0.85
+            },
+            {
+              "occurrenceId": "tactics-player-49",
+              "position": "ST",
+              "x": 0.1,
+              "y": 0.85
+            }
+          ],
+          "reserves": [],
+          "tactic": {
+            "style": "offensive_proposition",
+            "posture": "balanced",
+            "tempo": "controlled"
+          }
+        },
+        "revision": "4",
+        "confirmedWorldDate": "2027-01-01",
+        "matchId": null
+      },
+      "alignment": [
+        "different_choice",
+        "aligned"
+      ]
+    }
+  ],
+  "otherOfficialStyles": [
+    {
+      "source": "reativo_defensivo",
+      "style": "reactive",
+      "compatibility": {
+        "advisoryOnly": true,
+        "coach": {
+          "sourceStyle": "reativo_defensivo",
+          "preferredStyle": "reactive",
+          "alignment": "aligned"
+        },
+        "squad": {
+          "score": 62,
+          "source": "effective_relevant_attributes",
+          "attributes": [
+            "marcacao",
+            "desarme",
+            "interceptacao"
+          ],
+          "observations": 100
+        },
+        "suggestion": {
+          "style": "reactive",
+          "requiresConfirmation": true
+        }
+      }
+    },
+    {
+      "source": "contra_ataque",
+      "style": "counter_attack",
+      "compatibility": {
+        "advisoryOnly": true,
+        "coach": {
+          "sourceStyle": "contra_ataque",
+          "preferredStyle": "counter_attack",
+          "alignment": "aligned"
+        },
+        "squad": {
+          "score": null,
+          "source": "effective_relevant_attributes",
+          "attributes": [
+            "velocidade",
+            "pace",
+            "aceleracao",
+            "folego"
+          ],
+          "observations": 0
+        },
+        "suggestion": {
+          "style": "counter_attack",
+          "requiresConfirmation": true
+        }
+      }
+    },
+    {
+      "source": "posse_controle",
+      "style": "possession",
+      "compatibility": {
+        "advisoryOnly": true,
+        "coach": {
+          "sourceStyle": "posse_controle",
+          "preferredStyle": "possession",
+          "alignment": "aligned"
+        },
+        "squad": {
+          "score": 73,
+          "source": "effective_relevant_attributes",
+          "attributes": [
+            "passe_curto",
+            "short_pass",
+            "visao",
+            "controle_bola"
+          ],
+          "observations": 150
+        },
+        "suggestion": {
+          "style": "possession",
+          "requiresConfirmation": true
+        }
+      }
+    },
+    {
+      "source": "vertical",
+      "style": "vertical",
+      "compatibility": {
+        "advisoryOnly": true,
+        "coach": {
+          "sourceStyle": "vertical",
+          "preferredStyle": "vertical",
+          "alignment": "aligned"
+        },
+        "squad": {
+          "score": 71,
+          "source": "effective_relevant_attributes",
+          "attributes": [
+            "passe_longo",
+            "visao",
+            "aceleracao",
+            "posicionamento_ataque"
+          ],
+          "observations": 50
+        },
+        "suggestion": {
+          "style": "vertical",
+          "requiresConfirmation": true
+        }
+      }
+    },
+    {
+      "source": "equilibrado",
+      "style": "balanced",
+      "compatibility": {
+        "advisoryOnly": true,
+        "coach": {
+          "sourceStyle": "equilibrado",
+          "preferredStyle": "balanced",
+          "alignment": "aligned"
+        },
+        "squad": {
+          "score": 68,
+          "source": "effective_relevant_attributes",
+          "attributes": [
+            "marcacao",
+            "desarme",
+            "passe_curto",
+            "controle_bola",
+            "posicionamento_ataque",
+            "finalizacao"
+          ],
+          "observations": 200
+        },
+        "suggestion": {
+          "style": "balanced",
+          "requiresConfirmation": true
+        }
+      }
+    }
+  ]
+}
