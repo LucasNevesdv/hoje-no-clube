@@ -170,6 +170,7 @@ export class PostgresWorldStateReader implements WorldStateReader {
     };
     if (filters.countryId) add((p) => `club.country_id = ${p}`, filters.countryId);
     if (filters.clubId) add((p) => `players.current_club_id = ${p}`, filters.clubId);
+    if (filters.occurrenceIds) add((p) => `players.occurrence_id = ANY(${p}::text[])`, filters.occurrenceIds);
     if (filters.name?.trim()) {
       const escaped = filters.name.trim().replace(/[!%_]/g, "!$&");
       add((p) => `lower(players.name) LIKE lower(${p}) || '%' ESCAPE '!'`, escaped);

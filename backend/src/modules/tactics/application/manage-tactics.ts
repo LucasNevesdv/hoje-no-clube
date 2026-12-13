@@ -20,8 +20,10 @@ export function createTacticsApplication(unit:UnitOfWork<TacticsTransaction>,ids
         const save=await ready(tx,context);
         const confirmed=await tx.tactics.read(context,save.clubId);
         const roster=await tx.world.searchPlayers(context,{clubId:save.clubId,pageSize:1});
+        const named=confirmed?await tx.world.searchPlayers(context,{occurrenceIds:confirmed.lineup.starters.map(p=>p.occurrenceId),pageSize:11}):null;
         return {saveId:context.saveId,clubId:save.clubId,worldDate:save.worldDate,revision:save.revision.toString(),total:roster.total,
-          formation:confirmed?.lineup.formation??null,confirmation:confirmed?"confirmed":"not_confirmed"};
+          formation:confirmed?.lineup.formation??null,confirmation:confirmed?"confirmed":"not_confirmed",
+          starters:confirmed?.lineup.starters.map(p=>({...p,name:named?.items.find(n=>n.occurrenceId===p.occurrenceId)?.name??"Atleta indisponível"}))??[]};
       });
     },
     async read(context:SaveContext,matchId?:string|null) {

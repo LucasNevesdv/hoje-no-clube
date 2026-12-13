@@ -1,5 +1,8 @@
 # TASK-017 — Elenco e perfil do atleta
 
+**Aceite registrado em 13/12/2026:** APROVADA por Lucas quanto à entrega funcional de elenco e ficha. [Decisão explícita](../decisoes/2026-12-13-aceites-task-017-task-018.1-e-task-019.md). Os estados de revisão abaixo registram o histórico da entrega; o aceite visual geral continua em aberto.
+
+
 **Estado:** PRONTA_PARA_REVISAO; aceite de Lucas em aberto. TASK-018 não iniciada. O guia continua **aguardando aceite visual**.
 
 ## Roteiro no navegador

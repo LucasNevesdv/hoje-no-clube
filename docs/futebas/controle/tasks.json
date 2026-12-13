@@ -453,12 +453,12 @@
       "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Arraste tático, configuração de treino ou alteração manual de atributo.",
-    "extra": "docs/entregas/TASK-017.md",
+    "extra": "docs/entregas/TASK-017.md; aceite de Lucas em 13/12/2026: docs/decisoes/2026-12-13-aceites-task-017-task-018.1-e-task-019.md",
     "deps": [
       "TASK-015",
       "TASK-016"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-017"
   },
@@ -540,9 +540,12 @@
       "Lint, typecheck, arquitetura, testes, build, E2E e relatório com hash publicado"
     ],
     "excluded": "Backend, persistência de avatares no mundo e campo tático com arraste da TASK-019.",
-    "extra": "docs/decisoes/2026-12-13-aceite-task-018-e-retratos.md; docs/entregas/TASK-018.1.md",
-    "deps": ["TASK-017", "TASK-018"],
-    "status": "PRONTA_PARA_REVISAO",
+    "extra": "docs/decisoes/2026-12-13-aceite-task-018-e-retratos.md; docs/entregas/TASK-018.1.md; aceite de Lucas em 13/12/2026: docs/decisoes/2026-12-13-aceites-task-017-task-018.1-e-task-019.md",
+    "deps": [
+      "TASK-017",
+      "TASK-018"
+    ],
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-018.1"
   },
@@ -550,7 +553,7 @@
     "id": "TASK-019",
     "title": "Campo tático com arraste e alternativas acessíveis",
     "refs": "4, 5, 8",
-    "paths": "apps/web/src/features/tactics/",
+    "paths": "frontend/src/features/tactics/, frontend/src/features/squad/, frontend/src/api/, backend/src/modules/tactics/, consulta leve de nomes efetivos e testes",
     "goal": "Dar controle manual sobre formação e posicionamento.",
     "work": [
       "Campo, titulares, banco e relacionados conectados a TASK-018",
@@ -565,12 +568,12 @@
       "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Interferência durante a partida, drag sem validação de servidor.",
-    "extra": "",
+    "extra": "docs/decisoes/TASK-019-roteiro.md; docs/entregas/TASK-019.md; aceite de Lucas em aberto",
     "deps": [
       "TASK-017",
       "TASK-018"
     ],
-    "status": "NAO_INICIADA",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-019"
   },

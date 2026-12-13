@@ -68,6 +68,8 @@ export interface WorldClubSearchFilters {
 }
 
 export interface WorldPlayerSearchFilters {
+  /** Internal batch lookup (not exposed by the public search route). */
+  occurrenceIds?: string[];
   countryId?: string;
   clubId?: string;
   name?: string;

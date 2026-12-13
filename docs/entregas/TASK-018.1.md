@@ -1,5 +1,8 @@
 # TASK-018.1 — rostos dos jogadores e OVR no elenco
 
+**Aceite registrado em 13/12/2026:** APROVADA por Lucas tecnicamente, na revisão 98969237fd1bc3947fc3eb5bbaf4d6657a29e80c. [Decisão explícita](../decisoes/2026-12-13-aceites-task-017-task-018.1-e-task-019.md). Os estados de revisão abaixo registram o histórico da entrega; o aceite visual geral continua em aberto.
+
+
 Execução em 13/12/2026, PC 2, branch `homologação`, a partir de `3d3fbb825f568d736114f4c09bb2fac079893b0a`. **PRONTA_PARA_REVISAO**, aceite de Lucas em aberto; o guia geral permanece **aguardando aceite visual**. TASK-019 não iniciada.
 
 [Aceite técnico da TASK-018 e autorização desta execução](../decisoes/2026-12-13-aceite-task-018-e-retratos.md). Ficha intermediária incluída no plano e em `tasks.json`, sem renumerar as outras tasks. A pasta `.vscode/` preexistente foi preservada e fica fora da entrega.

@@ -1,5 +1,6 @@
 import { crestScenario } from "../manual/crest-scenario.js";
 import { portraitScenario } from "../manual/portrait-scenario.js";
+import {lineupEditorScenario} from "../manual/lineup-editor-scenario.js";
 import {tacticsScenario} from "../manual/tactics-scenario.js";
 import { ImportCatalog } from "../../../backend/src/modules/catalog/application/use-cases/import-catalog.js";
 import { PostgresCatalogStore } from "../../../backend/src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
@@ -1211,4 +1212,8 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await page.setViewportSize({width:1440,height:900});await tacticsScenario(page,browser,migratorPool,account.accountId);
   });
 
+  test("TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos",async({page,browser})=>{
+    test.setTimeout(240000);const account=await createAccount();await signIn(page,account);
+    await page.setViewportSize({width:1440,height:900});await lineupEditorScenario(page,browser,migratorPool,account.accountId);
+  });
 });

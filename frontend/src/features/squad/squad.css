@@ -4,6 +4,9 @@
   color:#f4f0e6;
   padding:16px 24px 40px;
 }
+.squad-tabs { display:flex; gap:8px; margin-top:16px; }
+.squad-tabs a,.squad-tabs span { min-height:44px; display:flex; align-items:center; padding:8px 20px; border-radius:8px; color:#ffc15a; border:1px solid #52685c; }
+.squad-tabs span { color:#f4f0e6; background:#103d32; }
 .squad-nav {
   display:flex;
   justify-content:space-between;
@@ -120,14 +123,16 @@
 }
 .squad-preview-formation { white-space:nowrap; }
 /* Reserve room for the illustration even when the saved formation wraps. */
-[data-panel-id="squad-tactics"] .career-panel-copy { max-width:60%; }
+[data-panel-id="squad-tactics"] .career-panel-copy { max-width:100%; width:100%; }
 .career-panel[data-panel-id="squad-tactics"] h3 { max-width:100%; }
 [data-panel-id="squad-tactics"] .career-illustration {
-  width:30%;
-  right:4%;
-  top:auto;
-  bottom:22px;
+  display:none;
 }
+.lineup-preview { position:relative; width:100%; height:190px; margin:8px 0; border:1px solid #76a58b; border-radius:8px; background:linear-gradient(0deg,transparent 49.5%,#76a58b 50%,transparent 50.5%),#103d32; }
+.lineup-preview-player { position:absolute; transform:translate(-50%,-50%); display:grid; justify-items:center; width:18%; color:#f4f0e6; font-size:9px; line-height:1.15; }
+.lineup-preview-player>span { max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; background:#111920e8; padding:2px; border-radius:3px; }
+.lineup-preview-player .player-portrait { width:20px; height:20px; border-radius:4px; }
+.lineup-preview-empty { display:inline-block; margin:8px 0; color:#ffc15a; font-weight:700; }
 .player-hero {
   display:flex;
   align-items:center;

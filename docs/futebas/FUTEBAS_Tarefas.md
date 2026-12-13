@@ -1144,7 +1144,7 @@ Motor de partidas, escalação automática gerencial do usuário.
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-017, TASK-018.  
 **Referência funcional:** seções 4, 5, 8 do Escopo Oficial.  
-**Área autorizada:** apps/web/src/features/tactics/ e testes diretamente relacionados.  
+**Área autorizada:** `frontend/src/features/tactics/`, navegação de elenco, cliente HTTP e testes; extensão mínima de `tactics/summary` e consulta em lote de nomes efetivos para a prévia da central, conforme autorização explícita de 13/12/2026.
 
 **Resultado esperado:** Dar controle manual sobre formação e posicionamento.
 
@@ -1154,6 +1154,8 @@ Motor de partidas, escalação automática gerencial do usuário.
 - Arraste limitado por setor e alternativa por toque/teclado
 - Mostrar perda por improvisação e compatibilidade de estilo
 - Sugestão do treinador só aplica se o usuário escolher; salvar e tratar revisão conflitante
+
+**Roteiro vigente de Lucas (13/12/2026):** [especificação integral e provas](../decisoes/TASK-019-roteiro.md). Time-base via `?base=true` e `matchId:null`; cinco formações, seis estilos independentes de postura/ritmo; arraste com mouse/dedo, toque e teclado; preservar rascunho em 422/falha de rede, retry com mesma chave/corpo, comparação explícita em conflito. Prévia leve com os onze confirmados e coordenadas. Prova de escrita pela UI em carreiras descartáveis dos dois modelos e leitura do Novorizontino; desktop, 844 × 390 e 667 × 375. Aceites das dependências em [decisão](../decisoes/2026-12-13-aceites-task-017-task-018.1-e-task-019.md).
 
 ### Critérios de aceite verificáveis
 

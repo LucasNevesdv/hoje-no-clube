@@ -64,7 +64,8 @@ export class SavesApiError extends Error {
   constructor(
     readonly code: string,
     readonly status: number | null,
-    readonly serverMessage?: string
+    readonly serverMessage?: string,
+    readonly details?: unknown
   ) {
     super(code);
     this.name = "SavesApiError";
@@ -184,7 +185,8 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
     throw new SavesApiError(
       typeof body.error === "string" ? body.error : "request_failed",
       response.status,
-      typeof body.message === "string" ? body.message : undefined
+      typeof body.message === "string" ? body.message : undefined,
+      body.details
     );
   }
   if (value === null || typeof value !== "object") throw new SavesApiError("invalid_response", response.status);

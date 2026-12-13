@@ -50,7 +50,7 @@ export function useAuthSession(): AuthSessionController {
         const path = window.location.pathname;
         const privatePath = path === "/saves" || path === "/saves/new" ||
           /^\/saves\/[0-9a-f-]+\/preparing$/i.test(path) ||
-          /^\/career\/[0-9a-f-]+(?:\/squad(?:\/players\/[^/]+)?)?$/i.test(path);
+          /^\/career\/[0-9a-f-]+(?:\/squad(?:\/players\/[^/]+|\/lineup)?)?$/i.test(path);
         if (!privatePath) window.history.replaceState({}, "", "/saves");
         setView({ kind: "authenticated", session, message: null });
         return;

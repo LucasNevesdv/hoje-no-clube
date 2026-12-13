@@ -11,6 +11,6 @@ export function PlayerPortrait({ occurrenceId, size = 56 }: { occurrenceId: stri
   const [failedPhoto, setFailedPhoto] = useState<string | null>(null);
   const src = photo && photo !== failedPhoto && !failedPhotos.has(photo) ? photo : avatar;
   return <img className="player-portrait" data-avatar-id={avatarId} data-player-id={occurrenceId}
-    src={src} alt="" width={size} height={size} decoding="async"
+    src={src} alt="" width={size} height={size} decoding="async" draggable={false}
     onError={src === photo ? () => { failedPhotos.add(src); setFailedPhoto(src); } : undefined} />;
 }

@@ -18,6 +18,7 @@ import {
 import type { AuthSession } from "../../api/auth-api.js";
 import { Brand } from "../auth/login-screen.js";
 import { SquadScreen } from "../squad/squad-screen.js";
+import { TacticsScreen } from "../tactics/tactics-screen.js";
 import { CareerHome } from "../home/career-home.js";
 import { CatalogPicker } from "./catalog-picker.js";
 
@@ -29,7 +30,7 @@ interface SavesScreenProps {
 }
 
 type ListState = "loading" | "loaded" | "error";
-type SaveRoute = { kind: "list" } | { kind: "new"; requestedSlot: number | null } | { kind: "preparing" | "career"; saveId: string; squad?: boolean; occurrenceId?: string };
+type SaveRoute = { kind: "list" } | { kind: "new"; requestedSlot: number | null } | { kind: "preparing" | "career"; saveId: string; squad?: boolean; tactics?:boolean; occurrenceId?: string };
 
 function parseRoute(pathname: string, search = window.location.search): SaveRoute {
   if (pathname === "/saves/new") {
@@ -38,6 +39,8 @@ function parseRoute(pathname: string, search = window.location.search): SaveRout
   }
   const preparing = pathname.match(/^\/saves\/([0-9a-f-]+)\/preparing$/i);
   if (preparing) return { kind: "preparing", saveId: preparing[1]! };
+  const tactics=pathname.match(/^\/career\/([0-9a-f-]+)\/squad\/lineup$/i);
+  if(tactics)return {kind:"career",saveId:tactics[1]!,tactics:true};
   const squad = pathname.match(/^\/career\/([0-9a-f-]+)\/squad(?:\/players\/([^/]+))?$/i);
   if (squad) return { kind: "career", saveId: squad[1]!, squad: true, occurrenceId: squad[2] ? decodeURIComponent(squad[2]) : undefined };
   const career = pathname.match(/^\/career\/([0-9a-f-]+)$/i);
@@ -324,7 +327,7 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
         )}
 
         {route.kind === "career" && routeDetail && detailState === "loaded" && routeDetail.canLoadAsReady && (
-          route.squad ? <SquadScreen key={routeDetail.id} save={routeDetail} occurrenceId={route.occurrenceId} search={location.search} /> : <CareerHome
+          route.tactics ? <TacticsScreen key={routeDetail.id} save={routeDetail} search={location.search}/> : route.squad ? <SquadScreen key={routeDetail.id} save={routeDetail} occurrenceId={route.occurrenceId} search={location.search} /> : <CareerHome
             save={routeDetail}
             login={session.login}
             notice={notice}

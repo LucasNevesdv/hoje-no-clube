@@ -80,6 +80,11 @@ it("confirms and rejects atomically through HTTP for snapshot and prepared world
     expect((await read(id)).confirmed.lineup).toEqual(valid);
     const full=await confirm(id,result.revision,validLineup(15));expect(full.status).toBe(200);const fullResult=await full.json();
     expect((await read(id,"/summary"))).toMatchObject({total:50,formation:"4-3-3",confirmation:"confirmed"});
+    const summary=await read(id,"/summary");
+    expect(summary.starters).toEqual(validLineup(15).starters.map(p=>({...p,name:p.occurrenceId===tacticPlayer(0)||p.occurrenceId===tacticPlayer(49)?"Alex Homonym":`Tactics Athlete ${p.occurrenceId.slice(-2)}`})));
+    expect(JSON.stringify(summary).length).toBeLessThan(4000);
+    expect(summary).not.toHaveProperty("players");
+    expect(summary).not.toHaveProperty("compatibility");
     const invalid:Lineup[]=[validLineup(16)];
     const repeated=validLineup(1);repeated.reserves[0]=repeated.starters[0].occurrenceId;invalid.push(repeated);
     const repeatedStarter=validLineup();repeatedStarter.starters[1].occurrenceId=repeatedStarter.starters[0].occurrenceId;invalid.push(repeatedStarter);

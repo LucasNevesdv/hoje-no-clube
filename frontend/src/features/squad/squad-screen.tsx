@@ -3,7 +3,7 @@ import { PlayerPortrait } from "../player-portrait/player-portrait.js";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { SaveView } from "../../api/saves-api.js";
 import { getPlayer, getRoster, type SquadPlayer, type PlayerProfile } from "./squad-api.js";
-import {getTacticsSummary} from "../../api/tactics-api.js";
+import {getTacticsSummary,type TacticsSummary} from "../../api/tactics-api.js";
 import "./squad.css";
 
 export function navigateCareer(event: MouseEvent<HTMLAnchorElement>) {
@@ -14,15 +14,17 @@ export function navigateCareer(event: MouseEvent<HTMLAnchorElement>) {
   window.scrollTo(0, 0);
 }
 export function SquadPreview({ save }: { save: SaveView }) {
-  const [result, setResult] = useState<{ saveId: string; total?: number; formation?:string|null; error?: boolean } | null>(null);
+  const [result, setResult] = useState<{ saveId: string; total?: number; formation?:string|null; starters?:TacticsSummary["starters"]; error?: boolean } | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     getTacticsSummary(save.id, controller.signal).then(value => {
-      if (!controller.signal.aborted) setResult({ saveId: save.id, total: value.total,formation:value.formation });
+      if (!controller.signal.aborted) setResult({ saveId: save.id, total: value.total,formation:value.formation,starters:value.starters });
     }).catch(() => { if (!controller.signal.aborted) setResult({ saveId: save.id, error: true }); });
     return () => controller.abort();
   }, [save.id, save.club.id]);
-  return <p className="squad-preview" role="status">{result?.saveId !== save.id ? "Consultando elenco…" : result.error ? "Prévia indisponível · abrir elenco" : <>{result.total} profissionais · {result.formation?<span className="squad-preview-formation">{result.formation}</span>:"Formação não confirmada"}</>}</p>;
+  return <><p className="squad-preview" role="status">{result?.saveId !== save.id ? "Consultando elenco…" : result.error ? "Prévia indisponível · abrir elenco" : <>{result.total} profissionais · {result.formation?<span className="squad-preview-formation">{result.formation}</span>:"Formação não confirmada"}</>}</p>
+    {result?.saveId===save.id&&!result.error&&(result.starters?.length?<div className="lineup-preview" aria-label="Titulares confirmados">{result.starters.map(p=><span key={p.occurrenceId} className="lineup-preview-player" data-player-id={p.occurrenceId} data-x={p.x} data-y={p.y} title={`${p.position} · ${p.name}`} style={{left:`${6+88*p.x}%`,top:`${8+84*(1-p.y)}%`}}><PlayerPortrait occurrenceId={p.occurrenceId} size={20}/><span>{p.position} · {p.name}</span></span>)}</div>:<span className="lineup-preview-empty">Definir escalação</span>)}
+  </>;
 }
 export function money(cents: string) {
   const amount = BigInt(cents); const absolute = amount < 0n ? -amount : amount;
@@ -103,6 +105,7 @@ export function SquadScreen({ save, occurrenceId, search }: { save: SaveView; oc
   return <section className="squad-screen" aria-label="Elenco profissional">
     <nav className="squad-nav"><a href={occurrenceId ? `${base}${search}` : `/career/${save.id}`} onClick={navigateCareer}>{occurrenceId ? "← Voltar ao elenco" : "← Central da carreira"}</a><span>{save.club.name} · {save.worldDate}</span></nav>
     {!occurrenceId ? <>
+      <nav className="squad-tabs" aria-label="Elenco e táticas"><span aria-current="page">Elenco</span><a href={`${base}/lineup${search}`} onClick={navigateCareer}>Escalação</a></nav>
       <header className="squad-heading"><div className="club-identity"><ClubCrest catalogVersion={save.catalogVersion} clubId={save.club.id} name={save.club.name} size={56} /><div><p className="career-eyebrow">{save.club.name}</p><h1>Elenco profissional</h1></div></div><strong>{players ? `${players.length} profissionais` : "Consultando elenco"}</strong></header>
       <div className="squad-filters" onFocusCapture={() => { lastPlayer.current = null; }}><label>Buscar jogador<input value={name} onChange={e => update("name",e.target.value)} type="search" /></label><label>Posição<select aria-label="Posição" value={position} onChange={e => update("position",e.target.value)}><option value="">Todas as posições</option>{Object.entries(positions).map(([code,label]) => <option key={code} value={code}>{label}</option>)}</select></label><label>Ordenar por<select aria-label="Ordenar por" value={sort} onChange={e => update("sort",e.target.value)}><option value="name">Nome</option><option value="age">Idade</option><option value="overall">Overall</option></select></label></div>
       {error ? <div role="alert" className="panel-state"><p>Não foi possível consultar o elenco.</p>{retry}</div> : !players ? <p role="status" className="panel-state">Carregando elenco…</p> : <>
