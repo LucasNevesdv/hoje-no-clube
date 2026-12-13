@@ -1,0 +1,16 @@
+{
+  "database": "development",
+  "account_id": "c9fac828-76ba-40dc-9d17-4a71bdcdb547",
+  "id": "2b0feaad-341d-5d87-881d-fad9ed1046ad",
+  "name": "teste",
+  "manager_name": "teste",
+  "club_id": "c_958561530db5b3b2",
+  "revision": "2",
+  "world_date": "2027-01-01",
+  "world_model": 1,
+  "slot_number": 1,
+  "club_cash_cents": "5609700000",
+  "snapshot_players": "78405",
+  "snapshot_contracts": "78348",
+  "confirmed_lineup": null
+}

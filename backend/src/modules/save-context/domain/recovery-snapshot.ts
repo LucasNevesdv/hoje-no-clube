@@ -57,7 +57,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   const preparedBase = world?.storage_model === "catalog_base_v2";
   if (!world || world.status !== "ready" || world.world_date !== save.world_date || world.source_sha256 !== save.catalog_version_sha256) issues.push("WORLD_STATE_INVALID");
   for (const [table, records] of Object.entries(snapshot.tables)) {
-    if (table.startsWith("save_world") || ["save_tactics","events","command_receipts"].includes(table)) {
+    if (table.startsWith("save_world") || table.startsWith("save_finance") || ["save_tactics","events","command_receipts"].includes(table)) {
       if (records.some(row=>row.account_id!==save.account_id || row.save_id!==save.id)) issues.push(`CROSS_SAVE_REFERENCE:${table}`);
     }
   }
@@ -135,6 +135,103 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   }
   const commands=new Set(rows("command_receipts").map(row=>row.command_id));
   if(rows("events").some(row=>!commands.has(row.command_id)||BigInt(String(row.aggregate_revision))>BigInt(String(save.revision))))issues.push("EVENT_REFERENCE_INVALID");
+  const openingsByClub = new Map<string, SnapshotRow>();
+  for (const opening of rows("save_finance_openings")) {
+    if (typeof opening.club_id !== "string" || openingsByClub.has(String(opening.club_id)) ||
+        opening.source_sha256 !== save.catalog_version_sha256 || !/^-?\d+$/.test(String(opening.opening_balance_cents)) ||
+        !["snapshot_v1", "legacy_snapshot_transition", "catalog_base_v2", "legacy_catalog_override_transition", "legacy_catalog_override"].includes(String(opening.opening_source))) {
+      issues.push("FINANCE_OPENING_INVALID");
+    } else {
+      openingsByClub.set(String(opening.club_id), opening);
+    }
+  }
+  const financeTransactions = rows("save_finance_transactions");
+  const financeById = new Map<string, SnapshotRow>();
+  const financeSources = new Set<string>();
+  const financeEvents = new Set(rows("events").map(event => String(event.event_id)));
+  for (const item of financeTransactions) {
+    const id = String(item.transaction_id);
+    const sourceIdentity = `${String(item.source_type)}\u0000${String(item.source_id)}`;
+    if (financeById.has(id) || financeSources.has(sourceIdentity) ||
+        !["club_transfer", "movement_reversal", "infrastructure_financing"].includes(String(item.transaction_type)) ||
+        item.source_sha256 !== save.catalog_version_sha256 || !/^[1-9]\d*$/.test(String(item.amount_cents)) ||
+        item.currency !== "BRL" || !/^[0-9a-f]{64}$/.test(String(item.source_fingerprint)) ||
+        !commands.has(item.command_id) || !financeEvents.has(String(item.event_id))) {
+      issues.push("FINANCE_TRANSACTION_INVALID");
+    }
+    financeById.set(id, item);
+    financeSources.add(sourceIdentity);
+  }
+  const entriesByTransaction = new Map<string, SnapshotRow[]>();
+  for (const entry of rows("save_finance_entries")) {
+    const txId = String(entry.transaction_id);
+    const tx = financeById.get(txId);
+    const clubId = String(entry.club_id);
+    const opening = openingsByClub.get(clubId);
+    const sourceExists = preparedBase || catalogClubs.has(clubId);
+    if (!tx || !opening || !sourceExists || entry.source_sha256 !== save.catalog_version_sha256 ||
+        !["cash", "infrastructure_debt", "operational_revenue"].includes(String(entry.account_code)) ||
+        !/^-?[1-9]\d*$/.test(String(entry.amount_cents))) {
+      issues.push("FINANCE_ENTRY_INVALID");
+    }
+    const collected = entriesByTransaction.get(txId) ?? [];
+    collected.push(entry);
+    entriesByTransaction.set(txId, collected);
+  }
+  const cashDeltaByClub = new Map<string, bigint>();
+  const reversals = new Set<string>();
+  for (const tx of financeTransactions) {
+    const id = String(tx.transaction_id);
+    const txEntries = entriesByTransaction.get(id) ?? [];
+    const total = txEntries.reduce((sum, entry) => sum + BigInt(String(entry.amount_cents)), 0n);
+    if (txEntries.length < 2 || total !== 0n) issues.push("FINANCE_TRANSACTION_UNBALANCED");
+    for (const entry of txEntries) if (entry.account_code === "cash") {
+      const club = String(entry.club_id);
+      cashDeltaByClub.set(club, (cashDeltaByClub.get(club) ?? 0n) + BigInt(String(entry.amount_cents)));
+    }
+    const amount = BigInt(String(tx.amount_cents));
+    if (tx.transaction_type === "club_transfer") {
+      const credits = txEntries.filter(entry => entry.account_code === "cash" && BigInt(String(entry.amount_cents)) === amount);
+      const debits = txEntries.filter(entry => entry.account_code === "cash" && BigInt(String(entry.amount_cents)) === -amount);
+      if (txEntries.length !== 2 || credits.length !== 1 || debits.length !== 1 ||
+          credits[0]?.club_id === debits[0]?.club_id || credits[0]?.counterparty_club_id !== debits[0]?.club_id ||
+          debits[0]?.counterparty_club_id !== credits[0]?.club_id) issues.push("FINANCE_TRANSFER_POSTINGS_INVALID");
+    } else if (tx.transaction_type === "infrastructure_financing") {
+      const cash = txEntries.filter(entry => entry.account_code === "cash" && BigInt(String(entry.amount_cents)) === amount);
+      const debt = txEntries.filter(entry => entry.account_code === "infrastructure_debt" && BigInt(String(entry.amount_cents)) === -amount);
+      if (txEntries.length !== 2 || cash.length !== 1 || debt.length !== 1 || cash[0]?.club_id !== debt[0]?.club_id) {
+        issues.push("FINANCE_FINANCING_POSTINGS_INVALID");
+      }
+    } else {
+      const originalId = String(tx.original_transaction_id ?? "");
+      const original = financeById.get(originalId);
+      if (!original || original.transaction_type === "movement_reversal" || reversals.has(originalId) ||
+          BigInt(String(original.amount_cents)) !== amount) {
+        issues.push("FINANCE_REVERSAL_REFERENCE_INVALID");
+      } else {
+        reversals.add(originalId);
+        const originalEntries = entriesByTransaction.get(originalId) ?? [];
+        const signature = (entries: SnapshotRow[], reverse: boolean) => entries.map(entry =>
+          [String(entry.entry_number), String(entry.club_id), String(entry.account_code),
+            (reverse ? -BigInt(String(entry.amount_cents)) : BigInt(String(entry.amount_cents))).toString(),
+            entry.counterparty_club_id === null ? null : String(entry.counterparty_club_id)].join("|")
+        ).sort().join("\n");
+        if (signature(txEntries, false) !== signature(originalEntries, true)) issues.push("FINANCE_REVERSAL_POSTINGS_INVALID");
+      }
+    }
+  }
+  for (const [clubId, opening] of openingsByClub) {
+    const openingCents = BigInt(String(opening.opening_balance_cents));
+    const cashMovements = cashDeltaByClub.get(clubId) ?? 0n;
+    if (opening.opening_source === "legacy_snapshot_transition" || opening.opening_source === "snapshot_v1") {
+      const snapshotClub = rows("save_world_clubs").find(row => row.club_id === clubId);
+      if (snapshotClub && BigInt(String(snapshotClub.balance_cents)) !== openingCents) issues.push("FINANCE_SNAPSHOT_OPENING_DIVERGED");
+    }
+    if (!Number.isSafeInteger(Number(openingCents + cashMovements)) &&
+        (openingCents + cashMovements < -9_223_372_036_854_775_808n || openingCents + cashMovements > 9_223_372_036_854_775_807n)) {
+      issues.push("FINANCE_BALANCE_OUT_OF_RANGE");
+    }
+  }
   for (const entry of rows("save_world_editions")) {
     const definition = entry.definition as unknown as AlignmentDefinition;
     for (const phase of definition.edition.phases) for (const group of phase.groups) {

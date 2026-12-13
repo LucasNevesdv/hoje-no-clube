@@ -21,6 +21,8 @@ import { PostgresWorldStateReader } from "../modules/world-initialization/infras
 import {PostgresTransaction} from "../modules/save-context/infrastructure/postgres/postgres-transaction.js";
 import {PostgresTacticsStore} from "../modules/tactics/infrastructure/postgres-tactics-store.js";
 import {createTacticsApplication} from "../modules/tactics/application/manage-tactics.js";
+import {createFinanceApplication} from "../modules/finance/application/index.js";
+import {PostgresFinanceStore} from "../modules/finance/infrastructure/postgres/postgres-finance-store.js";
 
 export function createBackendComposition(target: DatabaseTarget = "development") {
   const runtimeDatabaseUrl = readRuntimeDatabaseUrl(target);
@@ -61,6 +63,10 @@ export function createBackendComposition(target: DatabaseTarget = "development")
     tactics:new PostgresTacticsStore(client),world:new PostgresWorldStateReader(client)
   }));
   const tacticsApplication=createTacticsApplication(tacticsUnit,nodeIdGenerator,nodePayloadHasher);
+  const financeUnit=new PostgresUnitOfWork(pool,client=>Object.assign(new PostgresTransaction(client),{
+    finance:new PostgresFinanceStore(client)
+  }));
+  const financeApplication=createFinanceApplication(financeUnit,{ids:nodeIdGenerator,payloadHasher:nodePayloadHasher});
   return {
     application,
     savesApplication,
@@ -68,6 +74,7 @@ export function createBackendComposition(target: DatabaseTarget = "development")
     catalogApplication,
     worldStateReader,
     tacticsApplication,
+    financeApplication,
     authApplication,
     verifyRuntimeDatabase: () => verifyDatabaseIdentity(pool, target, "futebas_app"),
     close: () => pool.end()

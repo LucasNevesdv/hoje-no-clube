@@ -127,7 +127,9 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
 
   private selectColumns(includeClubCash = false): string {
     return `SELECT s.save_schema_version, s.account_id, s.id, COALESCE(s.manager_name, s.name) AS manager_name, s.catalog_version_sha256, s.club_id,
-       c.name AS club_name, ${includeClubCash ? `CASE WHEN s.world_model = 2
+       c.name AS club_name, ${includeClubCash ? `CASE WHEN finance_opening.club_id IS NOT NULL
+         THEN (finance_opening.opening_balance_cents::numeric + COALESCE(finance_cash.cash_delta, 0))::text
+         WHEN s.world_model = 2
          THEN CASE WHEN club_override.field_overrides ? 'balanceCents' THEN club_override.field_overrides->>'balanceCents' ELSE base_club.balance_cents::text END
          ELSE world_club.balance_cents::text END` : "NULL::text"} AS club_cash_cents,
        s.world_base_version, s.rules_version,
@@ -139,6 +141,8 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
      ${includeClubCash ? "LEFT JOIN save_world_clubs world_club ON world_club.account_id = s.account_id AND world_club.save_id = s.id AND world_club.club_id = s.club_id AND s.lifecycle_state = 'ready'" : ""}
      ${includeClubCash ? "LEFT JOIN catalog_world_club_base base_club ON base_club.source_sha256 = s.catalog_version_sha256 AND base_club.projection_version = s.world_base_version AND base_club.club_id = s.club_id AND s.lifecycle_state = 'ready'" : ""}
      ${includeClubCash ? "LEFT JOIN save_world_club_overrides club_override ON club_override.account_id = s.account_id AND club_override.save_id = s.id AND club_override.club_id = s.club_id AND s.lifecycle_state = 'ready'" : ""}
+     ${includeClubCash ? "LEFT JOIN save_finance_openings finance_opening ON finance_opening.account_id = s.account_id AND finance_opening.save_id = s.id AND finance_opening.club_id = s.club_id AND s.lifecycle_state = 'ready'" : ""}
+     ${includeClubCash ? "LEFT JOIN LATERAL (SELECT COALESCE(SUM(entry.amount_cents), 0) AS cash_delta FROM save_finance_entries entry WHERE entry.account_id = s.account_id AND entry.save_id = s.id AND entry.club_id = s.club_id AND entry.account_code = 'cash') finance_cash ON true" : ""}
      LEFT JOIN account_save_slots slots ON slots.account_id = s.account_id AND slots.save_id = s.id
      LEFT JOIN save_world_initializations jobs ON jobs.account_id = s.account_id AND jobs.save_id = s.id`;
   }

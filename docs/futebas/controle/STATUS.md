@@ -1,6 +1,6 @@
 # Estado do projeto
 
-TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite explícito de Lucas em 13/12/2026. Os aceites anteriores permanecem registrados. TASK-019 PRONTA_PARA_REVISAO, com aceite de Lucas em aberto; TASK-020 e seguintes não iniciadas. O guia visual geral permanece aguardando aceite visual, para revisão depois do MVP. TASK-076 depende de pedido de publicação.
+TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite explícito de Lucas em 13/12/2026. Os aceites anteriores permanecem registrados. TASK-019 APROVADA tecnicamente por Lucas em 13/12/2026 no commit 5ba5c5cca65cc9369b98eef4f3ea3ce0f59e4103; TASK-020 PRONTA_PARA_REVISAO, aceite de Lucas em aberto; TASK-021 e seguintes não iniciadas. O guia visual geral permanece aguardando aceite visual, para revisão depois do MVP. TASK-076 depende de pedido de publicação.
 
 | Task | Estado | Evidência | Aceite Lucas |
 |---|---|---|---|
@@ -24,8 +24,8 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-017.1 | APROVADA | [Entrega e evidências](../../entregas/TASK-017.1.md); [Aceite técnico](../../decisoes/2026-12-12-aceite-task-017.1-e-diretrizes-task-018.md) | Aceite técnico de Lucas em 12/12/2026 |
 | TASK-018 | APROVADA | [Relatório e revisão](../../entregas/TASK-018.md); [aceite técnico](../../decisoes/2026-12-13-aceite-task-018-e-retratos.md) | Aceite técnico de Lucas em 13/12/2026 |
 | TASK-018.1 | APROVADA | [Relatório, retratos e capturas](../../entregas/TASK-018.1.md) | Aceite funcional/técnico de Lucas em 13/12/2026 |
-| TASK-019 | PRONTA_PARA_REVISAO | [Relatório e capturas](../../entregas/TASK-019.md); [roteiro autorizado](../../decisoes/TASK-019-roteiro.md) | Aceite de Lucas em aberto |
-| TASK-020 | NAO_INICIADA | — | — |
+| TASK-019 | APROVADA | [Relatório e capturas](../../entregas/TASK-019.md); [aceite técnico](../../decisoes/2026-12-13-aceite-task-019-e-autorizacao-task-020.md) | Aprovada por Lucas em 13/12/2026 no commit 5ba5c5c |
+| TASK-020 | PRONTA_PARA_REVISAO | [Relatório e evidências](../../entregas/TASK-020.md); [autorização e aceite da TASK-019](../../decisoes/2026-12-13-aceite-task-019-e-autorizacao-task-020.md) | Revisão de Lucas em aberto |
 | TASK-021 | NAO_INICIADA | — | — |
 | TASK-022 | NAO_INICIADA | — | — |
 | TASK-023 | NAO_INICIADA | — | — |

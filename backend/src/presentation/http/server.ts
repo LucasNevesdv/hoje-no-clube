@@ -11,6 +11,8 @@ import { registerWorldStateRoutes } from "./world-state-routes.js";
 import type { WorldStateReader } from "../../modules/world-initialization/application/world-state-reader.js";
 import type {TacticsApplication} from "../../modules/tactics/application/manage-tactics.js";
 import {registerTacticsRoutes} from "./tactics-routes.js";
+import type { FinanceApplication } from "../../modules/finance/application/index.js";
+import { registerFinanceRoutes } from "./finance-routes.js";
 
 export function buildServer(
   config: ApiConfig,
@@ -19,7 +21,8 @@ export function buildServer(
   savesApplication?: SaveLifecycleApplication,
   catalogApplication?: QueryCatalog,
   worldStateReader?: WorldStateReader,
-  tacticsApplication?: TacticsApplication
+  tacticsApplication?: TacticsApplication,
+  financeApplication?: FinanceApplication
 ) {
   const server = Fastify({
     logger: {
@@ -49,6 +52,7 @@ export function buildServer(
     registerWorldStateRoutes(server, worldStateReader, authApplication, config);
   }
   if(authApplication && tacticsApplication)registerTacticsRoutes(server,tacticsApplication,authApplication,config);
+  if(authApplication && financeApplication)registerFinanceRoutes(server,financeApplication,authApplication,config);
 
   return server;
 }

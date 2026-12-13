@@ -1,0 +1,100 @@
+{
+  "database": "gestor_futebol_test",
+  "catalog": "synthetic fixture, version pinned to each disposable career",
+  "preparedWorld": {
+    "initial": {
+      "clubA": "100000",
+      "clubB": "20000",
+      "zeroClub": "0",
+      "untouchedClubReconciled": true
+    },
+    "transferCents": "12535",
+    "afterTransfer": {
+      "alignment-0-0": "87465",
+      "alignment-0-1": "32535"
+    },
+    "summedCashCents": "120000",
+    "sameKeyReplay": true,
+    "sameEconomicOriginNewKey": true,
+    "incompatibleOriginRejected": true,
+    "equalValueParcelAndReversal": {
+      "secondParcel": {
+        "alignment-0-0": "74930",
+        "alignment-0-2": "12535"
+      },
+      "reversedParcel": {
+        "alignment-0-0": "87465",
+        "alignment-0-2": "0"
+      }
+    },
+    "transferReversal": {
+      "alignment-0-0": "100000",
+      "alignment-0-1": "20000"
+    },
+    "duplicateReversal": true,
+    "financing": {
+      "cashAfterReceipt": "150000",
+      "debtCents": "50000",
+      "operationalRevenueCents": "0",
+      "afterReversal": "100000"
+    },
+    "openingsMaterializedAfterFirstTransfer": 2,
+    "recovery": {
+      "usable": true,
+      "transactionRows": 6,
+      "entryRows": 12
+    },
+    "paginatedHistory": {
+      "total": "6",
+      "pageLengths": [
+        2,
+        2,
+        2
+      ],
+      "originalAndReversalLinked": true
+    },
+    "eventsAndOutbox": {
+      "transactions": "6",
+      "events": "6",
+      "outbox": "6"
+    }
+  },
+  "rollback": {
+    "failedBetweenLegs": true,
+    "stateAfterFailure": {
+      "openings": "0",
+      "transactions": "0",
+      "entries": "0",
+      "receipts": "0",
+      "financeEvents": "0",
+      "revision": "2"
+    },
+    "retrySucceeded": true
+  },
+  "concurrency": {
+    "sameOriginSuccessfulWriters": 1,
+    "sameOriginRevisionConflicts": 1,
+    "distinctOperationSuccessfulWriters": 1,
+    "distinctOperationRevisionConflicts": 1
+  },
+  "snapshotWorld": {
+    "opening": "100000",
+    "afterTransfer": {
+      "alignment-0-0": "87465",
+      "alignment-0-1": "32535"
+    },
+    "afterReversal": {
+      "alignment-0-0": "100000",
+      "alignment-0-1": "20000"
+    }
+  },
+  "http": {
+    "centralClubCashCents": "87465",
+    "reconciled": true,
+    "otherAccountStatus": 404
+  },
+  "runtimeLedgerPrivileges": {
+    "can_update": false,
+    "can_delete": false
+  }
+}

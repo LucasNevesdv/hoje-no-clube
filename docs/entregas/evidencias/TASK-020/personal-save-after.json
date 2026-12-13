@@ -1,0 +1,18 @@
+{
+  "database": "development",
+  "id": "2b0feaad-341d-5d87-881d-fad9ed1046ad",
+  "manager": "teste",
+  "clubId": "c_958561530db5b3b2",
+  "slot": 1,
+  "revision": "2",
+  "worldDate": "2027-01-01",
+  "worldModel": 1,
+  "clubCashCents": "5609700000",
+  "players": "78405",
+  "contracts": "78348",
+  "lineup": null,
+  "openings": "3326",
+  "financeTransactions": "0",
+  "managerOpeningCents": "5609700000",
+  "managerOpeningSource": "legacy_snapshot_transition"
+}

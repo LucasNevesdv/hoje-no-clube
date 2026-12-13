@@ -17,12 +17,15 @@ export interface CommandExecution<Result extends JsonValue> {
   replayed: boolean;
 }
 
-export async function executeIdempotentCommand<Result extends JsonValue>(
-  transaction: SaveTransaction,
+export async function executeIdempotentCommand<
+  Result extends JsonValue,
+  Transaction extends SaveTransaction = SaveTransaction
+>(
+  transaction: Transaction,
   context: SaveContext,
   command: IdempotentCommand,
   perform: (input: {
-    transaction: SaveTransaction;
+    transaction: Transaction;
     context: SaveContext;
     commandId: string;
   }) => Promise<Result>,

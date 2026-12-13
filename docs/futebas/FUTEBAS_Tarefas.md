@@ -1178,10 +1178,10 @@ Interferência durante a partida, drag sem validação de servidor.
 
 ## TASK-020 — Livro financeiro e movimentos atômicos
 
-**Estado inicial:** NAO_INICIADA.  
+**Estado inicial:** NAO_INICIADA. **Estado atual:** PRONTA_PARA_REVISAO, aceite de Lucas em aberto.
 **Depende de:** TASK-004, TASK-012.  
 **Referência funcional:** seções 17 do Escopo Oficial.  
-**Área autorizada:** packages/domain/finance/ledger/, apps/api/src/finance/, migrations/finance/ e testes diretamente relacionados.  
+**Área autorizada:** backend/src/modules/finance/, backend/src/presentation/http/finance-routes.ts, backend/migrations/, backend/tests/integration/ e docs/entregas/.
 
 **Resultado esperado:** Ter uma única origem confiável do caixa.
 

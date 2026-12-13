@@ -11,7 +11,8 @@ const server = buildServer(
   composition.savesApplication,
   composition.catalogApplication,
   composition.worldStateReader,
-  composition.tacticsApplication
+  composition.tacticsApplication,
+  composition.financeApplication
 );
 let closing = false;
 
