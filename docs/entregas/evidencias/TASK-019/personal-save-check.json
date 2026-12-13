@@ -1,0 +1,19 @@
+{
+  "command": "Read-only PostgreSQL verification after tests",
+  "database": "gestor_futebol_dev",
+  "save": {
+    "id": "2b0feaad-341d-5d87-881d-fad9ed1046ad",
+    "clubName": "Novorizontino",
+    "managerName": "teste",
+    "slotNumber": 1,
+    "revision": "2",
+    "worldDate": "2027-01-01",
+    "lifecycleState": "ready",
+    "worldPlayers": 78405,
+    "contracts": 78348,
+    "matches": 0,
+    "tactics": 0
+  },
+  "writesToPersonalSave": 0,
+  "e2eDatabase": "gestor_futebol_test"
+}

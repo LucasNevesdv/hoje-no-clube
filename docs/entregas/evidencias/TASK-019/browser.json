@@ -1,8 +1,215 @@
 {
   "observations": [
     {
+      "saveId": "df2bc47c-ef8c-5221-932a-a050141c260b",
+      "formation": "4-2-3-1 → 4-3-3",
+      "desktop": [
+        {
+          "occurrenceId": "tactics-player-07",
+          "slotId": "attack-0-0",
+          "x": 0.25,
+          "y": 0.85,
+          "input": "mouse-click"
+        },
+        {
+          "occurrenceId": "tactics-player-10",
+          "slotId": "attack-0-1",
+          "x": 0.5,
+          "y": 0.85,
+          "input": "mouse-click"
+        },
+        {
+          "occurrenceId": "tactics-player-09",
+          "slotId": "attack-0-2",
+          "x": 0.75,
+          "y": 0.85,
+          "input": "mouse-click"
+        }
+      ],
+      "mobile": [
+        {
+          "occurrenceId": "tactics-player-07",
+          "slotId": "attack-0-0",
+          "x": 0.25,
+          "y": 0.85,
+          "input": "touchscreen-tap"
+        },
+        {
+          "occurrenceId": "tactics-player-10",
+          "slotId": "attack-0-1",
+          "x": 0.5,
+          "y": 0.85,
+          "input": "touchscreen-tap"
+        },
+        {
+          "occurrenceId": "tactics-player-09",
+          "slotId": "attack-0-2",
+          "x": 0.75,
+          "y": 0.85,
+          "input": "touchscreen-tap"
+        }
+      ],
+      "desktopSaved": {
+        "tactic": {
+          "style": "balanced",
+          "tempo": "balanced",
+          "posture": "balanced"
+        },
+        "reserves": [],
+        "starters": [
+          {
+            "x": 0.5,
+            "y": 0.075,
+            "position": "GK",
+            "occurrenceId": "tactics-player-00"
+          },
+          {
+            "x": 0.2,
+            "y": 0.275,
+            "position": "LB",
+            "occurrenceId": "tactics-player-03"
+          },
+          {
+            "x": 0.4,
+            "y": 0.275,
+            "position": "CB",
+            "occurrenceId": "tactics-player-01"
+          },
+          {
+            "x": 0.6,
+            "y": 0.275,
+            "position": "CB",
+            "occurrenceId": "tactics-player-02"
+          },
+          {
+            "x": 0.8,
+            "y": 0.275,
+            "position": "RB",
+            "occurrenceId": "tactics-player-04"
+          },
+          {
+            "x": 0.3333333333333333,
+            "y": 0.47500000000000003,
+            "position": "CDM",
+            "occurrenceId": "tactics-player-05"
+          },
+          {
+            "x": 0.5,
+            "y": 0.625,
+            "position": "CAM",
+            "occurrenceId": "tactics-player-08"
+          },
+          {
+            "x": 0.6666666666666666,
+            "y": 0.47500000000000003,
+            "position": "CDM",
+            "occurrenceId": "tactics-player-06"
+          },
+          {
+            "x": 0.25,
+            "y": 0.85,
+            "position": "LW",
+            "occurrenceId": "tactics-player-07"
+          },
+          {
+            "x": 0.5,
+            "y": 0.85,
+            "position": "ST",
+            "occurrenceId": "tactics-player-10"
+          },
+          {
+            "x": 0.75,
+            "y": 0.85,
+            "position": "RW",
+            "occurrenceId": "tactics-player-09"
+          }
+        ],
+        "formation": "4-3-3"
+      },
+      "mobileSaved": {
+        "tactic": {
+          "style": "balanced",
+          "tempo": "balanced",
+          "posture": "balanced"
+        },
+        "reserves": [],
+        "starters": [
+          {
+            "x": 0.5,
+            "y": 0.075,
+            "position": "GK",
+            "occurrenceId": "tactics-player-00"
+          },
+          {
+            "x": 0.2,
+            "y": 0.275,
+            "position": "LB",
+            "occurrenceId": "tactics-player-03"
+          },
+          {
+            "x": 0.4,
+            "y": 0.275,
+            "position": "CB",
+            "occurrenceId": "tactics-player-01"
+          },
+          {
+            "x": 0.6,
+            "y": 0.275,
+            "position": "CB",
+            "occurrenceId": "tactics-player-02"
+          },
+          {
+            "x": 0.8,
+            "y": 0.275,
+            "position": "RB",
+            "occurrenceId": "tactics-player-04"
+          },
+          {
+            "x": 0.3333333333333333,
+            "y": 0.47500000000000003,
+            "position": "CDM",
+            "occurrenceId": "tactics-player-05"
+          },
+          {
+            "x": 0.5,
+            "y": 0.625,
+            "position": "CAM",
+            "occurrenceId": "tactics-player-08"
+          },
+          {
+            "x": 0.6666666666666666,
+            "y": 0.47500000000000003,
+            "position": "CDM",
+            "occurrenceId": "tactics-player-06"
+          },
+          {
+            "x": 0.25,
+            "y": 0.85,
+            "position": "LW",
+            "occurrenceId": "tactics-player-07"
+          },
+          {
+            "x": 0.5,
+            "y": 0.85,
+            "position": "ST",
+            "occurrenceId": "tactics-player-10"
+          },
+          {
+            "x": 0.75,
+            "y": 0.85,
+            "position": "RW",
+            "occurrenceId": "tactics-player-09"
+          }
+        ],
+        "formation": "4-3-3"
+      },
+      "reopenedOnDesktop": true,
+      "reopenedOnMobile": true,
+      "manualAdjustmentBeforeProbes": false
+    },
+    {
       "model": 1,
-      "saveId": "84468f5b-705f-5bed-a67e-d2ca522d0409",
+      "saveId": "df2bc47c-ef8c-5221-932a-a050141c260b",
       "first": {
         "lineup": {
           "tactic": {
@@ -11,7 +218,7 @@
             "posture": "attacking"
           },
           "reserves": [
-            "tactics-player-10"
+            "tactics-player-49"
           ],
           "starters": [
             {
@@ -45,34 +252,34 @@
               "occurrenceId": "tactics-player-04"
             },
             {
-              "x": 0.25,
-              "y": 0.55,
-              "position": "CM",
+              "x": 0.3333333333333333,
+              "y": 0.47500000000000003,
+              "position": "CDM",
               "occurrenceId": "tactics-player-05"
             },
             {
               "x": 0.53,
               "y": 0.58,
-              "position": "CM",
-              "occurrenceId": "tactics-player-06"
+              "position": "CAM",
+              "occurrenceId": "tactics-player-08"
             },
             {
-              "x": 0.75,
-              "y": 0.55,
-              "position": "CM",
-              "occurrenceId": "tactics-player-07"
+              "x": 0.6666666666666666,
+              "y": 0.47500000000000003,
+              "position": "CDM",
+              "occurrenceId": "tactics-player-06"
             },
             {
               "x": 0.25,
               "y": 0.85,
               "position": "LW",
-              "occurrenceId": "tactics-player-08"
+              "occurrenceId": "tactics-player-07"
             },
             {
               "x": 0.5,
               "y": 0.85,
               "position": "ST",
-              "occurrenceId": "tactics-player-49"
+              "occurrenceId": "tactics-player-10"
             },
             {
               "x": 0.75,
@@ -84,7 +291,7 @@
           "formation": "4-3-3"
         },
         "matchId": null,
-        "revision": "3",
+        "revision": "5",
         "confirmedWorldDate": "2027-01-01"
       },
       "restored": {
@@ -122,30 +329,30 @@
           },
           {
             "occurrenceId": "tactics-player-05",
-            "position": "CM",
-            "x": 0.25,
-            "y": 0.55
+            "position": "CDM",
+            "x": 0.3333333333333333,
+            "y": 0.47500000000000003
           },
           {
-            "occurrenceId": "tactics-player-06",
-            "position": "CM",
+            "occurrenceId": "tactics-player-08",
+            "position": "CAM",
             "x": 0.53,
             "y": 0.58
           },
           {
-            "occurrenceId": "tactics-player-07",
-            "position": "CM",
-            "x": 0.75,
-            "y": 0.55
+            "occurrenceId": "tactics-player-06",
+            "position": "CDM",
+            "x": 0.6666666666666666,
+            "y": 0.47500000000000003
           },
           {
-            "occurrenceId": "tactics-player-08",
+            "occurrenceId": "tactics-player-07",
             "position": "LW",
             "x": 0.25,
             "y": 0.85
           },
           {
-            "occurrenceId": "tactics-player-49",
+            "occurrenceId": "tactics-player-10",
             "position": "ST",
             "x": 0.5,
             "y": 0.85
@@ -158,7 +365,7 @@
           }
         ],
         "reserves": [
-          "tactics-player-10"
+          "tactics-player-49"
         ],
         "tactic": {
           "style": "vertical",
@@ -168,13 +375,13 @@
       },
       "withoutScheduledMatch": true,
       "previewRequests": [
-        "http://127.0.0.1:3000/saves/84468f5b-705f-5bed-a67e-d2ca522d0409/tactics/summary",
-        "http://127.0.0.1:3000/saves/84468f5b-705f-5bed-a67e-d2ca522d0409/tactics/summary"
+        "http://127.0.0.1:3000/saves/df2bc47c-ef8c-5221-932a-a050141c260b/tactics/summary",
+        "http://127.0.0.1:3000/saves/df2bc47c-ef8c-5221-932a-a050141c260b/tactics/summary"
       ]
     },
     {
       "model": 2,
-      "saveId": "a19b9a77-11d7-5c8c-b84f-657e2844933e",
+      "saveId": "bb145853-0e31-5d4d-90a2-64077260e648",
       "first": {
         "lineup": {
           "tactic": {
@@ -340,9 +547,172 @@
       },
       "withoutScheduledMatch": true,
       "previewRequests": [
-        "http://127.0.0.1:3000/saves/a19b9a77-11d7-5c8c-b84f-657e2844933e/tactics/summary",
-        "http://127.0.0.1:3000/saves/a19b9a77-11d7-5c8c-b84f-657e2844933e/tactics/summary"
+        "http://127.0.0.1:3000/saves/bb145853-0e31-5d4d-90a2-64077260e648/tactics/summary",
+        "http://127.0.0.1:3000/saves/bb145853-0e31-5d4d-90a2-64077260e648/tactics/summary"
       ]
+    },
+    {
+      "legacy": {
+        "saveId": "b5ad8bc7-39fa-5fe3-884e-3f61c8e3cdc7",
+        "worldModel": 1,
+        "duplicateCoordinatesPreservedOnOpen": true,
+        "accessibleSelectionBySlot": true,
+        "manualCorrectionPersisted": true,
+        "before": {
+          "formation": "4-3-3",
+          "starters": [
+            {
+              "occurrenceId": "tactics-player-00",
+              "position": "GK",
+              "x": 0.5,
+              "y": 0.05
+            },
+            {
+              "occurrenceId": "tactics-player-01",
+              "position": "CB",
+              "x": 0.28,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-02",
+              "position": "CB",
+              "x": 0.45999999999999996,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-03",
+              "position": "LB",
+              "x": 0.64,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-04",
+              "position": "RB",
+              "x": 0.82,
+              "y": 0.25
+            },
+            {
+              "occurrenceId": "tactics-player-05",
+              "position": "CDM",
+              "x": 0.1,
+              "y": 0.55
+            },
+            {
+              "occurrenceId": "tactics-player-06",
+              "position": "CM",
+              "x": 0.28,
+              "y": 0.55
+            },
+            {
+              "occurrenceId": "tactics-player-07",
+              "position": "CAM",
+              "x": 0.45999999999999996,
+              "y": 0.55
+            },
+            {
+              "occurrenceId": "tactics-player-08",
+              "position": "LW",
+              "x": 0.5,
+              "y": 0.85
+            },
+            {
+              "occurrenceId": "tactics-player-09",
+              "position": "RW",
+              "x": 0.5,
+              "y": 0.85
+            },
+            {
+              "occurrenceId": "tactics-player-49",
+              "position": "ST",
+              "x": 0.1,
+              "y": 0.85
+            }
+          ],
+          "reserves": [],
+          "tactic": {
+            "style": "possession",
+            "posture": "attacking",
+            "tempo": "controlled"
+          }
+        },
+        "after": {
+          "tactic": {
+            "style": "possession",
+            "tempo": "controlled",
+            "posture": "attacking"
+          },
+          "reserves": [],
+          "starters": [
+            {
+              "x": 0.5,
+              "y": 0.05,
+              "position": "GK",
+              "occurrenceId": "tactics-player-00"
+            },
+            {
+              "x": 0.28,
+              "y": 0.25,
+              "position": "CB",
+              "occurrenceId": "tactics-player-01"
+            },
+            {
+              "x": 0.45999999999999996,
+              "y": 0.25,
+              "position": "CB",
+              "occurrenceId": "tactics-player-02"
+            },
+            {
+              "x": 0.64,
+              "y": 0.25,
+              "position": "LB",
+              "occurrenceId": "tactics-player-03"
+            },
+            {
+              "x": 0.82,
+              "y": 0.25,
+              "position": "RB",
+              "occurrenceId": "tactics-player-04"
+            },
+            {
+              "x": 0.1,
+              "y": 0.55,
+              "position": "CDM",
+              "occurrenceId": "tactics-player-05"
+            },
+            {
+              "x": 0.28,
+              "y": 0.55,
+              "position": "CM",
+              "occurrenceId": "tactics-player-06"
+            },
+            {
+              "x": 0.45999999999999996,
+              "y": 0.55,
+              "position": "CAM",
+              "occurrenceId": "tactics-player-07"
+            },
+            {
+              "x": 0.4,
+              "y": 0.85,
+              "position": "LW",
+              "occurrenceId": "tactics-player-08"
+            },
+            {
+              "x": 0.5,
+              "y": 0.85,
+              "position": "RW",
+              "occurrenceId": "tactics-player-09"
+            },
+            {
+              "x": 0.1,
+              "y": 0.85,
+              "position": "ST",
+              "occurrenceId": "tactics-player-49"
+            }
+          ],
+          "formation": "4-3-3"
+        }
+      }
     }
   ],
   "finalPrepared": {
@@ -354,7 +724,7 @@
       },
       "reserves": [
         "tactics-player-11",
-        "tactics-player-10",
+        "tactics-player-06",
         "tactics-player-12",
         "tactics-player-13",
         "tactics-player-14",
@@ -389,52 +759,52 @@
           "occurrenceId": "tactics-player-01"
         },
         {
-          "x": 0.6,
+          "x": 0.6666666666666666,
           "y": 0.275,
           "position": "CB",
           "occurrenceId": "tactics-player-02"
         },
         {
-          "x": 0.6666666666666666,
+          "x": 0.8,
           "y": 0.275,
-          "position": "CB",
-          "occurrenceId": "tactics-player-09"
+          "position": "RB",
+          "occurrenceId": "tactics-player-04"
         },
         {
           "x": 0.3333333333333333,
           "y": 0.47500000000000003,
           "position": "CDM",
-          "occurrenceId": "tactics-player-04"
+          "occurrenceId": "tactics-player-08"
         },
         {
           "x": 0.4944,
           "y": 0.5907,
-          "position": "CDM",
+          "position": "CM",
           "occurrenceId": "tactics-player-49"
         },
         {
-          "x": 0.25,
-          "y": 0.55,
+          "x": 0.6666666666666666,
+          "y": 0.47500000000000003,
           "position": "CM",
-          "occurrenceId": "tactics-player-05"
+          "occurrenceId": "tactics-player-07"
         },
         {
           "x": 0.25,
           "y": 0.85,
           "position": "LW",
-          "occurrenceId": "tactics-player-08"
+          "occurrenceId": "tactics-player-05"
         },
         {
           "x": 0.5,
           "y": 0.85,
           "position": "ST",
-          "occurrenceId": "tactics-player-06"
+          "occurrenceId": "tactics-player-10"
         },
         {
           "x": 0.75,
           "y": 0.85,
           "position": "RW",
-          "occurrenceId": "tactics-player-07"
+          "occurrenceId": "tactics-player-09"
         }
       ],
       "formation": "4-3-3"

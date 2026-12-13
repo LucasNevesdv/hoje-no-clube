@@ -37,6 +37,7 @@
 .field-rating { font-size:9px; color:#d9e6d7; }.empty-shirt { font-size:24px; height:30px; color:#b9d3c4; }
 .field-help { color:#aab5bb; font-size:12px; }
 .tactics-selection,.tactics-coach,.tactics-bench,.tactics-conflict { padding:16px; background:#172129; border:1px solid #34434a; border-radius:12px; }
+.slot-picker { margin:0 0 12px; }.slot-picker select { width:100%; }
 .selected-player { font-weight:700; }.adaptation { font-size:13px; line-height:1.6; }.adaptation strong { color:#ffc15a; }
 .availability { color:#ffdb9d; font-size:12px; }
 .slot-controls { border:1px solid #34434a; padding:8px; margin:12px 0; border-radius:8px; }

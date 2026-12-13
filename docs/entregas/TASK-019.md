@@ -75,3 +75,31 @@ Durante a validação foram corrigidos os nomes acessíveis dos seletores, a com
 Base: `98969237fd1bc3947fc3eb5bbaf4d6657a29e80c`, branch `homologação`. Implementação e evidências publicadas por push normal em `origin/homologação`: **`8dc4851a58b18e0d597db4a06d2a054a444887ad`**. `git ls-remote origin refs/heads/homologação` confirmou esse mesmo hash em 13/12/2026. O commit documental seguinte registra esta conferência.
 
 As evidências antigas regeneradas pela suíte foram restauradas. A pasta local preexistente `.vscode/` foi preservada e ficou fora do commit. TASK-019 pronta para revisão, aceite de Lucas em aberto; TASK-020 não iniciada.
+
+## Correção da revisão: troca de formação
+
+Na revisão baseada em `f58b2fa4270344987395fca1aeb36688d85e3ecc`, a distribuição anterior encaixava o primeiro atleta no primeiro espaço do setor e conservava sua coordenada. No 4-2-3-1 → 4-3-3, o centroavante podia ocupar nominalmente a vaga esquerda em `x=0.5`, enquanto outro atacante era colocado no centro também em `x=0.5`.
+
+`changeFormation` agora faz um pareamento determinístico de um para um entre titulares e vagas, considerando setor, posição e distância às posições padrão. Preserva posição e coordenadas quando continuam válidas no mesmo setor e subfaixa; atletas que mudam de setor recebem a posição e o ponto padrão da nova vaga. Ao trocar a formação, coordenadas que ainda cobririam o centro clicável de outro marcador são acomodadas no ponto legal mais próximo. Essa acomodação só ocorre na troca de esquema; o gestor continua livre para aproximar atletas manualmente.
+
+Na reprodução com p1–p11, p11 permanece como ST no centro (`x=0.5`, `y=0.85`); p8 e p10 ocupam LW (`x=0.25`) e RW (`x=0.75`). Os onze IDs, a ordem do banco e estilo/postura/ritmo são mantidos. Os testes percorrem todas as combinações das cinco formações e validam as subfaixas do 4-2-3-1, além de preservar uma posição manual compatível.
+
+`fromServer` não corrige nem grava coordenadas durante a leitura. Um seletor acessível lista cada vaga com número, posição, nome e ID do atleta, permitindo escolher individualmente marcadores antigos sobrepostos. No save legado descartável, a abertura manteve os dois atletas em `x=0.5`, `y=0.85` sem alterar o JSON do PostgreSQL; a correção manual pelas setas e o salvamento normal foram confirmados após reabrir.
+
+### Prova visual e persistência
+
+- [Troca 4-2-3-1 → 4-3-3 em desktop](evidencias/TASK-019/formation-switch-desktop.png).
+- [Troca em telefone paisagem 844 × 390](evidencias/TASK-019/formation-switch-844x390-viewport.png) e [tela completa](evidencias/TASK-019/formation-switch-844x390.png).
+- [Save antigo com dois marcadores sobrepostos, antes do ajuste](evidencias/TASK-019/legacy-overlap-before-manual.png) e [após correção manual e reabertura](evidencias/TASK-019/legacy-overlap-after-manual.png).
+- [Registro dos IDs, slots selecionados, coordenadas, saves e reaberturas](evidencias/TASK-019/browser.json).
+- A prova e os screenshots usam somente saves descartáveis em `gestor_futebol_test`. A consulta posterior à carreira pessoal foi somente leitura: save `2b0feaad-341d-5d87-881d-fad9ed1046ad`, vaga 1, gestor `teste`, revisão 2, data `2027-01-01`, 78.405 ocorrências, 78.348 contratos, nenhuma partida ou escalação confirmada. [Verificação PostgreSQL](evidencias/TASK-019/personal-save-check.json).
+
+### Verificações da correção
+
+- `npm test -- frontend/tests/unit/lineup-draft.test.ts`: **6 testes passaram**, incluindo centroavante central, lados distintos, transições entre as cinco formações, coordenada manual compatível e leitura de coordenadas duplicadas.
+- `npm run test:e2e -- --grep TASK-019`: **1 cenário passou** com API, worker e PostgreSQL reais; montagem e troca pelo navegador, cliques/toques físicos no centro dos três marcadores antes de ajuste, gravação e reabertura em desktop e em 844 × 390, além do save legado.
+- `npm test`: **99 testes em 24 arquivos passaram**.
+- `npm run test:e2e`: **17 cenários passaram**, sem pulados.
+- `npm run lint`, `npm run typecheck`, `npm run verify:architecture` e `npm run build`: passaram.
+
+TASK-019 permanece `PRONTA_PARA_REVISAO`, com aceite de Lucas em aberto. TASK-020 não iniciada.

@@ -1,7 +1,7 @@
 import {expect,type Page,type Browser,type Locator,type Request} from "@playwright/test";
 import type {Pool} from "pg";
 import {mkdir,writeFile} from "node:fs/promises";
-import {prepareTacticsFixture,tacticsClub,tacticPlayer} from "../../../backend/tests/fixtures/catalog/tactics-fixture.js";
+import {prepareTacticsFixture,tacticsClub,tacticPlayer,validLineup} from "../../../backend/tests/fixtures/catalog/tactics-fixture.js";
 import type {TacticsView,Lineup} from "../../src/api/tactics-api.js";
 
 const evidence="docs/entregas/evidencias/TASK-019";
@@ -12,6 +12,60 @@ async function open(page:Page,id:string){await page.goto(`/career/${id}`);await 
 async function pick(page:Page,slot:string,n:number){await fieldSlot(page,slot).click();await page.locator(`[data-candidate-id="${tacticPlayer(n)}"]`).getByRole("button",{name:/Escalar nesta vaga|Trocar com esta vaga/}).click();}
 async function persist(page:Page){await activate(page,page.getByRole("button",{name:"Salvar escala\u00e7\u00e3o",exact:true}));await expect(page.getByRole("status")).toContainText("Escala\u00e7\u00e3o salva");}
 async function snapshot(page:Page):Promise<Lineup>{return page.evaluate(()=>({formation:(document.querySelector('select') as HTMLSelectElement).value,starters:Array.from(document.querySelectorAll<HTMLButtonElement>('.field-player')).filter(e=>e.dataset.playerId).map(e=>({occurrenceId:e.dataset.playerId!,position:e.dataset.position!,x:Number(e.dataset.x),y:Number(e.dataset.y)})),reserves:Array.from(document.querySelectorAll<HTMLElement>('[data-reserve-id]')).map(e=>e.dataset.reserveId!),tactic:Object.fromEntries(["Estilo","Postura","Ritmo"].map((name,index)=>[["style","posture","tempo"][index],(Array.from(document.querySelectorAll("label")).find(l=>l.textContent?.startsWith(name))!.querySelector("select") as HTMLSelectElement).value]))})) as unknown as Promise<Lineup>;}
+const byOccurrence=(lineup:Lineup)=>[...lineup.starters].sort((a,b)=>a.occurrenceId.localeCompare(b.occurrenceId));
+const canonicalLineup=(lineup:Lineup)=>({...lineup,starters:byOccurrence(lineup)});
+async function probeMarker(page:Page,occurrenceId:string,touch=false){
+  const marker=page.locator(`.field-player[data-player-id="${occurrenceId}"]`);await marker.scrollIntoViewIfNeeded();
+  const box=await marker.boundingBox();if(!box)throw Error(`Marker ${occurrenceId} missing`);
+  const center={x:box.x+box.width/2,y:box.y+box.height/2};
+  expect(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest(".field-player")?.getAttribute("data-player-id"),center)).toBe(occurrenceId);
+  const slotId=await marker.getAttribute("data-slot-id");if(!slotId)throw Error(`Marker ${occurrenceId} has no slot`);
+  if(touch)await page.touchscreen.tap(center.x,center.y);else await page.mouse.click(center.x,center.y);
+  await expect(marker).toHaveAttribute("aria-pressed","true");
+  const selector=page.getByLabel("Selecionar vaga no campo",{exact:true});await expect(selector).toHaveValue(slotId);
+  await expect(selector.locator(`option[value="${slotId}"]`)).toContainText(occurrenceId);
+  return {occurrenceId,slotId,x:Number(await marker.getAttribute("data-x")),y:Number(await marker.getAttribute("data-y")),input:touch?"touchscreen-tap" as const:"mouse-click" as const};
+}
+async function reopenFromCentral(page:Page,id:string){
+  await activate(page,page.getByRole("link",{name:"Central da carreira",exact:true}));
+  await expect(page.locator(".lineup-preview-player")).toHaveCount(11);
+  await activate(page,page.locator('[data-panel-id="squad-tactics"]'));
+  await activate(page,page.getByRole("link",{name:"Escalação",exact:true}));
+  await expect(page.getByRole("heading",{name:"Escalação",exact:true})).toBeVisible();
+  await expect(page.locator(".field-player")).toHaveCount(11);
+  expect((await read(page,id)).confirmed).not.toBeNull();
+}
+async function proveFormationSwitch(page:Page,browser:Browser,id:string){
+  const ids=[tacticPlayer(7),tacticPlayer(10),tacticPlayer(9)];
+  const before=await snapshot(page),locate=(playerId:string)=>before.starters.find(p=>p.occurrenceId===playerId)!;
+  expect(locate(tacticPlayer(10))).toMatchObject({position:"ST",x:.5,y:.85});
+  expect(locate(tacticPlayer(7))).toMatchObject({position:"LW",x:.25,y:.85});
+  expect(locate(tacticPlayer(9))).toMatchObject({position:"RW",x:.75,y:.85});
+  const desktop=[];for(const playerId of ids)desktop.push(await probeMarker(page,playerId));
+  await page.locator(".tactics-field").scrollIntoViewIfNeeded();
+  await page.screenshot({path:`${evidence}/formation-switch-desktop.png`,fullPage:true});
+  await persist(page);
+  const desktopSaved=(await read(page,id)).confirmed!.lineup;
+  expect(byOccurrence(await snapshot(page))).toEqual(byOccurrence(desktopSaved));
+  await reopenFromCentral(page,id);expect(byOccurrence(await snapshot(page))).toEqual(byOccurrence(desktopSaved));
+
+  const context=await browser.newContext({baseURL:"http://127.0.0.1:5173",viewport:{width:844,height:390},hasTouch:true,isMobile:true,storageState:await page.context().storageState()});
+  try{
+    const phone=await context.newPage();await open(phone,id);
+    const restored=await snapshot(phone);expect(byOccurrence(restored)).toEqual(byOccurrence(desktopSaved));
+    const mobile=[];for(const playerId of ids)mobile.push(await probeMarker(phone,playerId,true));
+    await persist(phone);const mobileSaved=(await read(phone,id)).confirmed!.lineup;
+    expect(byOccurrence(await snapshot(phone))).toEqual(byOccurrence(mobileSaved));
+    expect(byOccurrence(mobileSaved)).toEqual(byOccurrence(desktopSaved));
+    await reopenFromCentral(phone,id);expect(byOccurrence(await snapshot(phone))).toEqual(byOccurrence(desktopSaved));
+    await phone.locator(".tactics-field").scrollIntoViewIfNeeded();
+    await phone.screenshot({path:`${evidence}/formation-switch-844x390.png`,fullPage:true});
+    await phone.screenshot({path:`${evidence}/formation-switch-844x390-viewport.png`});
+    expect(await phone.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);
+    await page.reload();await open(page,id);
+    return {saveId:id,formation:"4-2-3-1 → 4-3-3",desktop,mobile,desktopSaved,mobileSaved,reopenedOnDesktop:true,reopenedOnMobile:true,manualAdjustmentBeforeProbes:false};
+  }finally{await context.close();}
+}
 async function point(page:Page,x:number,y:number){const box=await page.locator(".tactics-field").boundingBox();if(!box)throw Error("Field missing");return {x:box.x+box.width*(.06+.88*x),y:box.y+box.height*(.08+.84*(1-y))};}
 async function drag(page:Page,id:string,x:number,y:number,touch=false){
   const slot=fieldSlot(page,id);await slot.scrollIntoViewIfNeeded();const box=await slot.boundingBox();if(!box)throw Error("Slot missing");const start={x:box.x+box.width/2,y:box.y+box.height/2},end=await point(page,x,y);
@@ -25,7 +79,7 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
   expect((await pool.query("SELECT current_database() AS db")).rows[0].db).toBe("gestor_futebol_test");
   const hash=await prepareTacticsFixture(pool),observations:unknown[]=[],ids:string[]=[];
   const errors:string[]=[];page.on("pageerror",e=>errors.push(e.message));await mkdir(evidence,{recursive:true});
-  await pool.query(`CREATE OR REPLACE FUNCTION task019_legacy() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.manager_name='TASK019 snapshot' THEN NEW.world_model=1; END IF; RETURN NEW; END $$`);
+  await pool.query(`CREATE OR REPLACE FUNCTION task019_legacy() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.manager_name IN ('TASK019 snapshot','TASK019 legacy') THEN NEW.world_model=1; END IF; RETURN NEW; END $$`);
   await pool.query("CREATE TRIGGER task019_legacy BEFORE INSERT ON saves FOR EACH ROW EXECUTE FUNCTION task019_legacy()");
   try {
     for(const model of [1,2]){
@@ -34,9 +88,16 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
       expect((await pool.query("SELECT world_model FROM saves WHERE id=$1",[id])).rows[0].world_model).toBe(model);
       await open(page,id);const initial=await read(page,id);expect(initial.confirmed).toBeNull();expect(initial.context.status).toBe("competition_pending");expect(initial.players).toHaveLength(50);
       expect((await pool.query("SELECT count(*)::int n FROM save_world_matches WHERE save_id=$1 AND match_date>='2027-01-01'",[id])).rows[0].n).toBe(0);
-      await page.getByLabel("Formação",{exact:true}).selectOption("4-3-3");
-      for(const [slot,n] of [["goalkeeper-0-0",0],["defence-0-0",3],["defence-0-1",1],["defence-0-2",2],["defence-0-3",4],["midfield-0-0",5],["midfield-0-1",6],["midfield-0-2",7],["attack-0-0",8],["attack-0-1",49],["attack-0-2",9]] as const)await pick(page,slot,n);
-      await page.locator(`[data-candidate-id="${tacticPlayer(10)}"]`).getByRole("button",{name:"Adicionar ao banco"}).click();
+      if(model===1){
+        await page.getByLabel("Formação",{exact:true}).selectOption("4-2-3-1");
+        for(const [slot,n] of [["goalkeeper-0-0",0],["defence-0-0",3],["defence-0-1",1],["defence-0-2",2],["defence-0-3",4],["midfield-0-0",5],["midfield-0-1",6],["midfield-1-0",7],["midfield-1-1",8],["midfield-1-2",9],["attack-0-0",10]] as const)await pick(page,slot,n);
+        await page.getByLabel("Formação",{exact:true}).selectOption("4-3-3");
+        observations.push(await proveFormationSwitch(page,browser,id));
+      }else{
+        await page.getByLabel("Formação",{exact:true}).selectOption("4-3-3");
+        for(const [slot,n] of [["goalkeeper-0-0",0],["defence-0-0",3],["defence-0-1",1],["defence-0-2",2],["defence-0-3",4],["midfield-0-0",5],["midfield-0-1",6],["midfield-0-2",7],["attack-0-0",8],["attack-0-1",49],["attack-0-2",9]] as const)await pick(page,slot,n);
+      }
+      await page.locator(`[data-candidate-id="${tacticPlayer(model===1?49:10)}"]`).getByRole("button",{name:"Adicionar ao banco"}).click();
       await page.getByLabel("Postura",{exact:true}).selectOption("attacking");await page.getByLabel("Ritmo",{exact:true}).selectOption("fast");
       const beforeSuggestion=await snapshot(page);await page.getByRole("button",{name:"Aplicar estilo sugerido"}).click();
       expect((await snapshot(page)).tactic).toEqual({...beforeSuggestion.tactic,style:"counter_attack"});
@@ -59,6 +120,29 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
       const sql=(await pool.query("SELECT confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2",[accountId,id])).rows[0].confirmed;
       expect(sql).toEqual(first.confirmed);observations.push({model,saveId:id,first:sql,restored:await snapshot(page),withoutScheduledMatch:true,previewRequests});
     }
+    const legacyId=await page.evaluate(async body=>{const response=await fetch("http://127.0.0.1:3000/saves",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()},body:JSON.stringify(body)});if(!response.ok)throw Error(await response.text());return (await response.json()).save.id;},{managerName:"TASK019 legacy",catalogVersion:hash,clubId:tacticsClub,slotNumber:3});
+    await expect.poll(async()=>(await pool.query("SELECT lifecycle_state FROM saves WHERE id=$1 AND account_id=$2",[legacyId,accountId])).rows[0]?.lifecycle_state,{timeout:30000}).toBe("ready");
+    const legacyLineup=validLineup();legacyLineup.starters[8].x=.5;legacyLineup.starters[8].y=.85;legacyLineup.starters[9].x=.5;legacyLineup.starters[9].y=.85;
+    const seeded=await page.evaluate(async({id,lineup})=>{const url=`http://127.0.0.1:3000/saves/${id}/tactics`,current=await(await fetch(`${url}?base=true`,{credentials:"include"})).json();const response=await fetch(url,{method:"PUT",credentials:"include",headers:{"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()},body:JSON.stringify({expectedRevision:current.revision,lineup,matchId:null})});return {status:response.status,body:await response.json()};},{id:legacyId,lineup:legacyLineup});
+    expect(seeded.status).toBe(200);expect(seeded.body.confirmed.lineup).toEqual(legacyLineup);
+    const legacyDbBefore=(await pool.query("SELECT confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2",[accountId,legacyId])).rows[0].confirmed;
+    await open(page,legacyId);expect(canonicalLineup(await snapshot(page))).toEqual(canonicalLineup(legacyLineup));
+    expect(await fieldSlot(page,"attack-0-0").getAttribute("data-player-id")).toBe(tacticPlayer(8));
+    expect(await fieldSlot(page,"attack-0-1").getAttribute("data-player-id")).toBe(tacticPlayer(9));
+    await expect(fieldSlot(page,"attack-0-0")).toHaveAttribute("data-x","0.5");await expect(fieldSlot(page,"attack-0-1")).toHaveAttribute("data-x","0.5");
+    expect((await pool.query("SELECT confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2",[accountId,legacyId])).rows[0].confirmed).toEqual(legacyDbBefore);
+    await page.getByLabel("Selecionar vaga no campo",{exact:true}).selectOption("attack-0-0");
+    await expect(fieldSlot(page,"attack-0-0")).toHaveAttribute("aria-pressed","true");await expect(page.locator(".selected-player")).toHaveText("Tactics Athlete 08");
+    await page.screenshot({path:`${evidence}/legacy-overlap-before-manual.png`,fullPage:true});
+    for(let step=0;step<4;step++)await page.getByRole("button",{name:"Esquerda",exact:true}).click();
+    await expect(fieldSlot(page,"attack-0-0")).toHaveAttribute("data-x","0.4");
+    await persist(page);const legacySaved=(await read(page,legacyId)).confirmed!.lineup;
+    expect(byOccurrence(legacySaved).find(player=>player.occurrenceId===tacticPlayer(8))).toMatchObject({position:"LW",x:.4,y:.85});
+    expect(byOccurrence(legacySaved).find(player=>player.occurrenceId===tacticPlayer(9))).toMatchObject({position:"RW",x:.5,y:.85});
+    await reopenFromCentral(page,legacyId);expect(canonicalLineup(await snapshot(page))).toEqual(canonicalLineup(legacySaved));
+    await page.locator(".tactics-field").scrollIntoViewIfNeeded();await page.screenshot({path:`${evidence}/legacy-overlap-after-manual.png`,fullPage:true});
+    observations.push({legacy:{saveId:legacyId,worldModel:1,duplicateCoordinatesPreservedOnOpen:true,accessibleSelectionBySlot:true,manualCorrectionPersisted:true,before:legacyLineup,after:legacySaved}});
+    await open(page,ids[1]);
     const [a,b]=ids,stableA=(await read(page,a)).confirmed;
     // Every formation is chosen AND saved through the controls, then verified through GET.
     for(const formation of ["4-4-2","3-5-2","5-3-2","4-2-3-1","4-3-3"]){
@@ -120,7 +204,7 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
     await phone.getByLabel("Buscar atleta").fill("Alex Homonym");
     await activate(phone,phone.locator(`[data-candidate-id="${tacticPlayer(49)}"]`).getByRole("button",{name:"Trocar com esta vaga"}));
     await expect(fieldSlot(phone,"midfield-0-1")).toHaveAttribute("data-player-id",tacticPlayer(49));await phone.getByLabel("Buscar atleta").fill("");
-    await drag(phone,"midfield-0-1",.48,.56,true);const draggedY=Number(await fieldSlot(phone,"midfield-0-1").getAttribute("data-y"));expect(draggedY).toBeGreaterThan(.55);expect(draggedY).toBeLessThan(.7);
+    await drag(phone,"midfield-0-1",.48,.65,true);const draggedY=Number(await fieldSlot(phone,"midfield-0-1").getAttribute("data-y"));expect(draggedY).toBeGreaterThan(.6);expect(draggedY).toBeLessThan(.7);
     const placeButton=phone.getByRole("button",{name:"Posicionar por toque"});await activate(phone,placeButton);await expect(placeButton).toHaveAttribute("aria-pressed","true");
     await fieldSlot(phone,"midfield-0-1").scrollIntoViewIfNeeded();const destination=await point(phone,.52,.59);
     expect(destination.y).toBeGreaterThan(0);expect(destination.y).toBeLessThan(390);

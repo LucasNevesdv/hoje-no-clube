@@ -21,13 +21,70 @@ export function slotsFor(view:TacticsView,formationId:string):Slot[] {
     }));
   });
 }
-export function changeFormation(view:TacticsView,formation:string,previous?:Draft):Draft {
-  const slots=slotsFor(view,formation),remaining=previous?.slots.filter(s=>s.occurrenceId).map(s=>({...s}))??[];
-  for(const slot of slots){
-    const index=remaining.findIndex(p=>p.sector===slot.sector&&allowed(slot,p.x,p.y));
-    if(index>=0){const p=remaining.splice(index,1)[0];Object.assign(slot,{occurrenceId:p.occurrenceId,position:p.position,x:p.x,y:p.y});}
+function placementCost(player:Slot,target:Slot):number {
+  const sameSector=player.sector===target.sector;
+  let role=0;
+  if(sameSector&&target.sector==="attack"){
+    const playerIsCenter=player.position==="ST"||player.position==="CF";
+    const targetIsCenter=target.position==="ST";
+    if(playerIsCenter!==targetIsCenter)role=24;
+    else if(!playerIsCenter&&player.position!==target.position)role=3;
+  }else if(sameSector&&target.sector==="midfield"){
+    const defensive=(position:string)=>position==="CDM";
+    if(target.position==="CDM"&&!defensive(player.position))role=12;
+    else if(target.position==="CAM"&&defensive(player.position))role=12;
+  }else if(!sameSector&&player.sector==="midfield"&&target.sector==="attack"){
+    if(["CAM","RM","LM"].includes(player.position))role=target.position==="ST"?22:0;
+    else if(player.position==="CDM")role=34;
+    else role=18;
+  }else if(!sameSector&&player.sector==="attack"&&target.sector==="midfield"){
+    if(["LW","RW"].includes(player.position))role=target.minimumY>=0.55?0:18;
+    else role=target.minimumY>=0.55?9:18;
+  }else if(!sameSector)role=30;
+  const transition=sameSector?0:12;
+  const location=Math.abs(player.x-target.x)*3+Math.abs(player.y-target.y);
+  return transition+role+location;
+}
+function bestSlotAssignments(players:Slot[],slots:Slot[]):number[] {
+  const memo=new Map<string,{cost:number;assignments:number[]}>();
+  function solve(index:number,mask:number):{cost:number;assignments:number[]} {
+    if(index===players.length)return {cost:0,assignments:[]};
+    const key=`${index}:${mask}`,cached=memo.get(key);if(cached)return cached;
+    let best:{cost:number;assignments:number[]}|undefined;
+    for(let target=0;target<slots.length;target++){
+      const bit=1<<target;if(mask&bit)continue;
+      const tail=solve(index+1,mask|bit),candidate={cost:placementCost(players[index],slots[target])+tail.cost,assignments:[target,...tail.assignments]};
+      if(!best||candidate.cost<best.cost)best=candidate;
+    }
+    if(!best)throw new Error("Não foi possível encaixar os titulares na formação.");
+    memo.set(key,best);return best;
   }
-  for(const slot of slots.filter(s=>!s.occurrenceId)){const p=remaining.shift();if(p)slot.occurrenceId=p.occurrenceId;}
+  return solve(0,0).assignments;
+}
+function separateCoveredMarkers(slots:Slot[]):void {
+  const placed:Slot[]=[];
+  for(const slot of slots){
+    if(!slot.occurrenceId)continue;
+    const covered=(x:number,y:number)=>placed.some(other=>Math.abs(x-other.x)<0.065&&Math.abs(y-other.y)<0.08);
+    if(covered(slot.x,slot.y)){
+      const xs=[slot.x,slot.x+0.1,slot.x-0.1,slot.x+0.2,slot.x-0.2,slot.x+0.3,slot.x-0.3,0.1,0.25,0.375,0.5,0.625,0.75,0.9];
+      const ys=[slot.y,slot.y+0.05,slot.y-0.05,slot.y+0.1,slot.y-0.1,(slot.minimumY+slot.maximumY)/2];
+      const candidates=ys.flatMap(y=>xs.map(x=>({x:Math.max(0,Math.min(1,x)),y}))).filter(p=>allowed(slot,p.x,p.y)&&!covered(p.x,p.y));
+      candidates.sort((a,b)=>((a.x-slot.x)**2+(a.y-slot.y)**2)-((b.x-slot.x)**2+(b.y-slot.y)**2));
+      if(candidates[0]){slot.x=candidates[0].x;slot.y=candidates[0].y;}
+    }
+    placed.push(slot);
+  }
+}
+export function changeFormation(view:TacticsView,formation:string,previous?:Draft):Draft {
+  const slots=slotsFor(view,formation),players=previous?.slots.filter(s=>s.occurrenceId).map(s=>({...s}))??[];
+  const assignments=bestSlotAssignments(players,slots);
+  players.forEach((player,index)=>{
+    const target=slots[assignments[index]],sameSector=player.sector===target.sector;
+    target.occurrenceId=player.occurrenceId;
+    if(sameSector){target.position=player.position;if(allowed(target,player.x,player.y)){target.x=player.x;target.y=player.y;}}
+  });
+  separateCoveredMarkers(slots);
   return {formation,slots,reserves:previous?.reserves.slice()??[],tactic:previous?{...previous.tactic}:{style:"balanced",posture:"balanced",tempo:"balanced"}};
 }
 export function fromServer(view:TacticsView):Draft {
