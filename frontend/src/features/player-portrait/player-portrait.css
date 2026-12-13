@@ -1,0 +1,9 @@
+.player-portrait {
+  display:block;
+  flex-shrink:0;
+  object-fit:cover;
+  aspect-ratio:1;
+  border-radius:12px;
+  background:#52685c;
+  border:1px solid #52685c;
+}

@@ -2,7 +2,7 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    include: ["backend/tests/**/*.test.ts"],
+    include: ["backend/tests/**/*.test.ts", "frontend/tests/unit/**/*.test.ts"],
     environment: "node",
     fileParallelism: false,
     coverage: {

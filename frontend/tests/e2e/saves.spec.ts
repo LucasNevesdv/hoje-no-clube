@@ -1,4 +1,5 @@
 import { crestScenario } from "../manual/crest-scenario.js";
+import { portraitScenario } from "../manual/portrait-scenario.js";
 import {tacticsScenario} from "../manual/tactics-scenario.js";
 import { ImportCatalog } from "../../../backend/src/modules/catalog/application/use-cases/import-catalog.js";
 import { PostgresCatalogStore } from "../../../backend/src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
@@ -1081,6 +1082,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     keeper.financeiro.salario_mensal = 4321.09;
     keeper.estado_inicial = { moral: 70, condicao_fisica: 64, lesionado: true };
     for (let n = 2; n < 50; n++) club.jogadores.push({ ...structuredClone(club.jogadores[0]), id: `squad-player-${n}`, nome: n === 2 ? "Alex Example" : `Profissional ${String(n).padStart(2,"0")}`, indice_origem: n, overall: 50 + n % 30 });
+    club.jogadores[3].estado_inicial = {}; // Unknown condition remains explicit in TASK-018.1.
     document._fixture.variant = randomUUID();
     const bytes = Buffer.from(JSON.stringify(document)); const hash = createHash("sha256").update(bytes).digest("hex");
     const validated = validateCatalog(document);
@@ -1101,6 +1103,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await expect(page.locator(".squad-preview")).toContainText("50 profissionais");
     const total = await page.evaluate(async id => (await (await fetch(`http://127.0.0.1:3000/saves/${id}/world/players?clubId=fixture-club-northvale&pageSize=1`,{credentials:"include"})).json()).total,a);
     expect(total).toBe(50);
+    await portraitScenario(page, browser, a);
     await page.screenshot({path:resolve(evidence,"TASK-017-central-desktop.png"),fullPage:true});
     await page.locator('[data-panel-id="squad-tactics"]').click(); await expect(page.locator(".squad-row")).toHaveCount(50);
     await expect(page.locator(".squad-injured")).toContainText("Lesionado");

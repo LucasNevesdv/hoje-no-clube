@@ -1,6 +1,6 @@
 # TASK-018 — formações, posicionamento e elegibilidade
 
-Entrega em 12/12/2026, PC 2, branch `homologação`. **PRONTA_PARA_REVISAO**; aceite de Lucas em aberto. A TASK-019 não foi iniciada; o guia visual continua **aguardando aceite visual**.
+Entrega em 12/12/2026, PC 2, branch `homologação`. **APROVADA tecnicamente por Lucas em 13/12/2026**, revisão `3d3fbb825f568d736114f4c09bb2fac079893b0a`; [registro do aceite](../decisoes/2026-12-13-aceite-task-018-e-retratos.md). A TASK-019 não foi iniciada; o guia visual continua **aguardando aceite visual**.
 
 O servidor consulta e confirma a escalação do clube controlado na carreira autenticada. A central mostra a formação persistida, ou “Formação não confirmada”. A confirmação ainda é feita pela API; campo editável, arraste e controles de edição pertencem à TASK-019.
 
@@ -127,7 +127,7 @@ O aceite técnico da TASK-017.1 foi registrado conforme a mensagem explícita de
 
 ## Revisão de b23b858 — seis estilos e origem temporal dos vínculos
 
-Correção autorizada por Lucas em 12/12/2026. A TASK-018 permanece **PRONTA_PARA_REVISAO**, aceite em aberto; o aceite da TASK-017.1 permanece registrado. Esta revisão é de backend/contrato HTTP e não inicia o editor da TASK-019.
+Correção autorizada por Lucas em 12/12/2026, entregue naquele momento **PRONTA_PARA_REVISAO** e aprovada tecnicamente em 13/12/2026 conforme o fechamento abaixo; o aceite da TASK-017.1 permanece registrado. Esta revisão é de backend/contrato HTTP e não inicia o editor da TASK-019.
 
 ### Preferência do treinador e escolha manual
 
@@ -190,6 +190,6 @@ Não há migration, backfill ou atualização de contratos/saves de desenvolvime
 
 ## Fechamento
 
-TASK-018 **PRONTA_PARA_REVISAO**, aceite de Lucas em aberto. TASK-019 **NAO_INICIADA**. Testes, evidências HTTP/PostgreSQL e capturas reais concluídos; Novorizontino preservado.
+TASK-018 **APROVADA tecnicamente por Lucas em 13/12/2026**, na revisão `3d3fbb825f568d736114f4c09bb2fac079893b0a`. [Aceite explícito e autorização da TASK-018.1](../decisoes/2026-12-13-aceite-task-018-e-retratos.md). O aceite visual geral continua em aberto. TASK-019 **NAO_INICIADA**. Testes, evidências HTTP/PostgreSQL e capturas reais concluídos; Novorizontino preservado.
 
 Implementação original: **`b29e5a1afe46dc435c4125d45254a97f3952de75`**, seguida do complemento documental `b23b85835b80bd67a858a4512b6a0702f61438db`, referência desta revisão. Correção publicada por push normal em `origin/homologação`: **`9af58b20419555537e70cf3237402f578e814dab`**, conferida com `git ls-remote origin refs/heads/homologação` (mesmo hash do HEAD local). O complemento documental seguinte apenas registra essa conferência de publicação. A pasta `.vscode/` preexistente permanece fora dos commits.

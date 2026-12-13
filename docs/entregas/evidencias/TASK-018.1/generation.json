@@ -1,0 +1,131 @@
+{
+  "tool": "image_gen (built-in)",
+  "basePrompt": "Use case: stylized-concept. Create one square portrait asset for a football management game, original fictional adult male football player, not a real person. Polished illustrated toy character, friendly but focused, bold readable facial shapes, soft painted 3D clay finish. Head and shoulders facing camera straight on; full hair visible, head top at 10% and shoulders end at bottom edge, face centered, neutral plain dark charcoal crew neck sports shirt with no logo. Uniform muted sage-gray background, soft studio light upper left, consistent camera eye level. No text, badges, frame, watermark, objects, or extra people. Designed to be legible at 56px and handsome at 160px. Single portrait only. Subject: ",
+  "assets": [
+    {
+      "id": "01",
+      "subject": "deep brown skin, broad oval face, short tight black curls, clean shaven, thick eyebrows.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-ad85b5c9-827a-497b-8f6d-31a16926c336.png"
+    },
+    {
+      "id": "02",
+      "subject": "fair skin, square jaw, short swept blond hair, neatly trimmed blond beard, blue eyes.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-d85d1f42-e3fe-4f8b-8786-6dd5addc8495.png"
+    },
+    {
+      "id": "03",
+      "subject": "warm tan skin, long angular face, straight black hair tied into a small top knot, thin moustache.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-7b21754d-24d6-4e02-9b28-46f3f0d3f028.png"
+    },
+    {
+      "id": "04",
+      "subject": "dark brown skin, round face, completely shaved bald head, full short dark beard.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-61049dcf-0f18-4150-af6d-599f5481a06d.png"
+    },
+    {
+      "id": "05",
+      "subject": "light olive skin, heart-shaped face, tousled auburn curls, freckles, clean shaven.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-a4071741-1d0c-40e9-b59e-b21674112136.png"
+    },
+    {
+      "id": "06",
+      "subject": "medium brown skin, square face, black flat top hair, fine moustache, warm brown eyes.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-595cfc2f-7ccb-4e30-8ae4-b45eb4bfa32b.png"
+    },
+    {
+      "id": "07",
+      "subject": "fair pink skin, elongated face, short red hair, thick ginger beard, green eyes.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-34aebadc-cf7e-40c1-b9ef-7794ab2f16a2.png"
+    },
+    {
+      "id": "08",
+      "subject": "golden tan skin, broad cheekbones, straight dark side-parted hair, clean shaven, dark almond eyes.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-ba1e0876-4932-4f1c-b39e-f5aeea0796ba.png"
+    },
+    {
+      "id": "09",
+      "subject": "deep ebony skin, narrow face, short twisted locks on top, close faded sides, small goatee.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-75331943-4949-4297-b48b-b37b50cf9c33.png"
+    },
+    {
+      "id": "10",
+      "subject": "warm beige skin, round face, wavy medium brown hair to the ears, light stubble.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-f2f84cd2-a2fd-41f5-8ab4-caa375631196.png"
+    },
+    {
+      "id": "11",
+      "subject": "olive brown skin, strong square jaw, thick dark slicked-back hair, full black beard.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-1b74654e-7382-4d31-8d98-211a87c94256.png"
+    },
+    {
+      "id": "12",
+      "subject": "fair skin, oval face, platinum blond buzz cut, clean shaven, brown eyebrows.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-494d69ab-dda9-46e2-aa31-d9a30bb210e6.png"
+    },
+    {
+      "id": "13",
+      "subject": "medium dark skin, high cheekbones, short braided cornrows, trimmed moustache and chin beard.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-68d99d2c-3dc4-43f3-a66a-b0cd6b8c1007.png"
+    },
+    {
+      "id": "14",
+      "subject": "copper brown skin, broad round face, black cropped curls, faint moustache.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-104246e4-7f29-470b-9a04-0a9b06c66b7f.png"
+    },
+    {
+      "id": "15",
+      "subject": "light warm skin, narrow triangular face, chestnut quiff, short neatly edged beard.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-83acd415-64aa-44bb-957c-1f5768feb8e4.png"
+    },
+    {
+      "id": "16",
+      "subject": "dark skin, broad jaw, rounded afro hair silhouette, clean shaven.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-eb47cfa4-5cc4-4ff4-96ad-59a371cf953d.png"
+    },
+    {
+      "id": "17",
+      "subject": "tan olive skin, long face, bald head, strong dark brows, black goatee.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-bb0dd45a-4aa6-4384-91de-151ea3df21b2.png"
+    },
+    {
+      "id": "18",
+      "subject": "pale freckled skin, broad cheekbones, short messy ginger hair, clean shaven.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-b34cb23c-55b9-46ae-934a-df0203e68208.png"
+    },
+    {
+      "id": "19",
+      "subject": "medium golden skin, oval face, straight black fringe, clean shaven, dark almond eyes.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-7c8c17d4-8ffd-4245-bdc1-76c31d1936c6.png"
+    },
+    {
+      "id": "20",
+      "subject": "rich brown skin, square face, very short buzz cut, thick rounded dark beard.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-17b75332-70c1-4c0c-b8a6-20d598b14823.png"
+    },
+    {
+      "id": "21",
+      "subject": "light olive skin, long curly dark brown hair tied back, narrow face, subtle stubble.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-c61296aa-0493-4f74-b364-914a1df1438d.png"
+    },
+    {
+      "id": "22",
+      "subject": "fair skin, round face, sandy blond side-parted hair, distinctive blond moustache.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-20a8cd83-e763-47de-b4b0-b2405ee0477a.png"
+    },
+    {
+      "id": "23",
+      "subject": "deep brown skin, heart-shaped face, short textured black mohawk, clean shaven.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-80afc163-96d8-4a55-9e66-a3f86c0b388f.png"
+    },
+    {
+      "id": "24",
+      "subject": "warm tan skin, wide jaw, dark wavy hair with a small silver streak, trimmed salt-and-pepper beard.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-cf853686-beb8-41e1-bdf6-ce143ad8c71f.png"
+    },
+    {
+      "id": "25",
+      "subject": "medium olive skin, oval face, thick curly brown hair, moustache with small chin beard.",
+      "path": "C:\\Users\\Inclu\\.codex\\generated_images\\01a264f0-2e1e-7382-bbea-cab23a51299f\\exec-6c3e6ecc-5e18-4a6d-a591-dae3e329751f.png"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 **Data:** 7 de dezembro de 2026.  
 **Autor das decisões de produto:** Lucas Marcelino Neves.  
 **Situação do documento:** planejamento e fichas de referência; o progresso vigente fica em docs/futebas/controle/STATUS.md e tasks.json.  
-**Abrangência:** 76 tasks principais numeradas de 001 a 076, a intermediária TASK-017.1, 96 tasks de dados nacionais e 7 tasks continentais/intercontinentais. São 180 unidades de trabalho. A TASK-076 é opcional e depende de autorização de publicação.  
+**Abrangência:** 76 tasks principais numeradas de 001 a 076, as intermediárias TASK-017.1 e TASK-018.1, 96 tasks de dados nacionais e 7 tasks continentais/intercontinentais. São 181 unidades de trabalho. A TASK-076 é opcional e depende de autorização de publicação.
 **Objetivo:** reconstruir o jogo do zero com uma entrega verificável por execução, preservando todo o escopo funcional.
 
 ## 1. Como usar este plano
@@ -201,6 +201,7 @@ A exigência de títulos reais é preservada: manter cobertura por clube e fonte
 | TASK-017 | Elenco e perfil do atleta | TASK-015, TASK-016 |
 | TASK-017.1 | Escudos reais dos clubes por identidade estável | TASK-005, TASK-016 |
 | TASK-018 | Formações, posicionamento e elegibilidade | TASK-012, TASK-016, TASK-017.1 |
+| TASK-018.1 | Rostos dos jogadores e overall no elenco | TASK-017, TASK-018 |
 | TASK-019 | Campo tático com arraste e alternativas acessíveis | TASK-017, TASK-018 |
 | TASK-020 | Livro financeiro e movimentos atômicos | TASK-004, TASK-012 |
 | TASK-021 | Obrigações, vencimentos e inadimplência | TASK-020 |
@@ -1113,6 +1114,28 @@ Motor de partidas, escalação automática gerencial do usuário.
 
 
 **Regra de encerramento:** entregar evidências, atualizar status para PRONTA_PARA_REVISAO se todos os critérios passarem e parar. Não iniciar outra task. Se faltou algo, manter EM_ANDAMENTO ou BLOQUEADA e identificar exatamente o que falta.
+
+---
+
+## TASK-018.1 — Rostos dos jogadores e overall no elenco
+
+**Estado inicial** `NAO_INICIADA`. **Dependências** TASK-017, TASK-018. Autorização explícita de Lucas em 13/12/2026 após o aceite técnico da revisão da TASK-018. **Caminhos:** `frontend/src/features/squad/`, `frontend/src/features/player-portrait/`, `frontend/public/player-portraits/`, testes e documentação.
+
+### Implementação
+
+- Criar e empacotar 25 retratos originais de jogadores fictícios em estilo de boneco ilustrado, com enquadramento/iluminação/acabamento comuns, camisa neutra e variações distinguíveis. Inspecionar todos juntos e manter os arquivos locais leves.
+- Componente único para elenco e ficha; mapear `occurrenceId` deterministicamente para 25 IDs fixos, sem depender de nome, ordem, clube ou save. Um único registro para futuras fotos individuais, que têm prioridade e voltam ao avatar habitual em caso de falha, sem loop.
+- Rosto à esquerda; nome, posição e idade legíveis; selo próprio de alto contraste `OVR` com valor técnico real, na mesma coluna. Retirar “Função não informada”; preservar condição, lesão, desconhecidos, salário e vínculo.
+- Mesma imagem e OVR na ficha; manter busca, filtros, ordenação, foco e retorno. Reservar dimensões antes do carregamento; toque/teclado, imagem decorativa junto ao nome e OVR acessível. Sem consultas individuais de perfil ao abrir o elenco nem gravações no mundo.
+
+### Critérios de aceite
+
+- 25 arquivos válidos e distintos; testes por ID, homônimos, foto prioritária e foto indisponível somente em fixture.
+- Chromium pelo caminho central → Elenco e táticas → ficha: lista completa de 50, ordenar/filtrar/reabrir/recarregar, mesmo rosto carregado e OVR; lesionado; teclado/toque; rede sem N consultas de perfil.
+- `npm run dev`: leitura do Novorizontino, capturas do mesmo atleta no elenco e ficha em desktop e paisagem 844 × 390 (também conferir 667 × 375 conforme guia); save, catálogo e escudos preservados.
+- Lint, tipos, arquitetura, testes, build e E2E; relatório `docs/entregas/TASK-018.1.md` com evidências, roteiro e hash remoto conferido. Entrega `PRONTA_PARA_REVISAO`, sem registrar aceite da 018.1 ou do visual geral.
+
+**Fora do escopo:** backend, persistência de retrato por atleta, relógio, transferências e editor de campo/arraste da TASK-019. [Decisão e aceite da dependência](../decisoes/2026-12-13-aceite-task-018-e-retratos.md).
 
 ---
 

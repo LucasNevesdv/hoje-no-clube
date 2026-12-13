@@ -1,0 +1,58 @@
+{
+  "saveId": "dd870375-3dd6-550c-8a78-15201953afe0",
+  "total": 50,
+  "initial": [
+    {
+      "id": "fixture-player-homonym-a",
+      "portrait": {
+        "src": "/player-portraits/v1/25.webp",
+        "id": "25",
+        "width": 320,
+        "height": 320
+      },
+      "overall": "60"
+    },
+    {
+      "id": "squad-player-2",
+      "portrait": {
+        "src": "/player-portraits/v1/01.webp",
+        "id": "01",
+        "width": 320,
+        "height": 320
+      },
+      "overall": "52"
+    }
+  ],
+  "individualProfileRequestsOnList": 0,
+  "loadedDimensions": [
+    320,
+    320
+  ],
+  "injured": {
+    "portrait": {
+      "src": "/player-portraits/v1/16.webp",
+      "id": "16",
+      "width": 320,
+      "height": 320
+    },
+    "overall": "60",
+    "condition": 64
+  },
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      667,
+      375
+    ]
+  ],
+  "keyboard": true,
+  "touch": true,
+  "filterSortReturnReload": true
+}
