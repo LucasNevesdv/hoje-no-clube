@@ -192,4 +192,4 @@ Não há migration, backfill ou atualização de contratos/saves de desenvolvime
 
 TASK-018 **PRONTA_PARA_REVISAO**, aceite de Lucas em aberto. TASK-019 **NAO_INICIADA**. Testes, evidências HTTP/PostgreSQL e capturas reais concluídos; Novorizontino preservado.
 
-Implementação original: **`b29e5a1afe46dc435c4125d45254a97f3952de75`**, seguida do complemento documental `b23b85835b80bd67a858a4512b6a0702f61438db`, referência desta revisão. A publicação da correção será registrada após conferir o novo hash em `origin/homologação`. A pasta `.vscode/` preexistente permanece fora dos commits.
+Implementação original: **`b29e5a1afe46dc435c4125d45254a97f3952de75`**, seguida do complemento documental `b23b85835b80bd67a858a4512b6a0702f61438db`, referência desta revisão. Correção publicada por push normal em `origin/homologação`: **`9af58b20419555537e70cf3237402f578e814dab`**, conferida com `git ls-remote origin refs/heads/homologação` (mesmo hash do HEAD local). O complemento documental seguinte apenas registra essa conferência de publicação. A pasta `.vscode/` preexistente permanece fora dos commits.
