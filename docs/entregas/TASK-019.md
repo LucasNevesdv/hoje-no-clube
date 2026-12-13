@@ -103,3 +103,7 @@ Na reprodução com p1–p11, p11 permanece como ST no centro (`x=0.5`, `y=0.85`
 - `npm run lint`, `npm run typecheck`, `npm run verify:architecture` e `npm run build`: passaram.
 
 TASK-019 permanece `PRONTA_PARA_REVISAO`, com aceite de Lucas em aberto. TASK-020 não iniciada.
+
+### Publicação da correção
+
+Base revisada: `f58b2fa4270344987395fca1aeb36688d85e3ecc`, branch `homologação`. Implementação, relatório e evidências publicados por push normal em `origin/homologação` no commit **`18cc8baafd2044750f5d89dcc6ca7773873f2a8a`**. `git ls-remote origin refs/heads/homologação` confirmou esse hash após o push. Este parágrafo será publicado no commit documental seguinte.
