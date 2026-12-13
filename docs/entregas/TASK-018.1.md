@@ -75,4 +75,6 @@ Ambiente efetivamente usado: Node **24.16.0**, npm **11.13.0**, PostgreSQL real 
 4. Abrir a ficha: mesmo rosto maior e **75**. Voltar e recarregar: busca, posição, ordenação e identidade preservadas.
 5. Repetir por toque em telefone deitado; conferir as capturas e a prancha acima. Não é necessário confirmar escalação nem alterar a carreira.
 
-Todos os critérios técnicos foram verificados. Publicação e hash remoto serão registrados após o push normal autorizado. A TASK-018.1 permanece **PRONTA_PARA_REVISAO**, sem aceite em nome de Lucas; TASK-019 permanece **NAO_INICIADA**. As evidências antigas regeneradas pela suíte foram restauradas; somente a pasta de evidências desta task é nova.
+Todos os critérios técnicos foram verificados. Implementação publicada por push normal em `origin/homologação`: **`152180243f7c7f028cd3fd48bd325cfcd0f6fd59`**, conferida por `git ls-remote origin refs/heads/homologação`, com o mesmo hash do HEAD local. O complemento documental seguinte registra essa conferência. Lint e typecheck foram repetidos ao final e passaram; `npm run dev` foi reaberto para conferência local.
+
+A TASK-018.1 permanece **PRONTA_PARA_REVISAO**, sem aceite em nome de Lucas; TASK-019 permanece **NAO_INICIADA**. As evidências antigas regeneradas pela suíte foram restauradas; somente a pasta de evidências desta task é nova.
