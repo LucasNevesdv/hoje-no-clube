@@ -18,6 +18,9 @@ import { createPostgresPool } from "../../../backend/src/modules/save-context/in
 import { readTestDatabaseSettings } from "../../../backend/src/shared/config/database-config.js";
 import { runMigrations, verifyDatabaseIdentity } from "../../../backend/src/modules/save-context/infrastructure/postgres/migration-runner.js";
 import { PostgresWorldBasePreparation } from "../../../backend/src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js";
+import { API_BASE_URL, WEB_BASE_URL, redirectLegacyApiRequestsForPage } from "./test-urls.js";
+
+test.beforeEach(async ({ page }) => redirectLegacyApiRequestsForPage(page));
 
 interface TestAccount {
   accountId: string;
@@ -297,11 +300,11 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
   test("ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor", async ({ page }) => {
     const account = await createAccount();
     await signIn(page, account);
-    await page.route("http://127.0.0.1:3000/saves", (route, request) => request.method() === "GET" ? route.abort("failed") : route.continue());
+    await page.route(`${API_BASE_URL}/saves`, (route, request) => request.method() === "GET" ? route.abort("failed") : route.continue());
     await page.reload();
     await expect(page.getByRole("alert")).toContainText("Não foi possível conectar ao serviço.");
     await expect(page.getByText("Você ainda não tem carreiras.")).toHaveCount(0);
-    await page.unroute("http://127.0.0.1:3000/saves");
+    await page.unroute(`${API_BASE_URL}/saves`);
     await page.getByRole("button", { name: "Tentar novamente" }).click();
     await expect(page.getByText("0 de 5 vagas em uso")).toBeVisible();
 
@@ -760,7 +763,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await expect(page).toHaveURL(/\/saves$/);
     const secondCard = page.locator(".save-card").filter({ hasText: "Northvale segunda carreira" });
     await expect(secondCard).toBeVisible();
-    const secondDetailUrl = `http://127.0.0.1:3000/saves/${secondSaveId}`;
+    const secondDetailUrl = `${API_BASE_URL}/saves/${secondSaveId}`;
     await page.route(secondDetailUrl, async (route) => {
       await new Promise((resolve) => setTimeout(resolve, 500));
       const response = await route.fetch();
@@ -943,7 +946,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     test.setTimeout(120_000);
     const account = await createAccount();
     const context = await browser.newContext({
-      baseURL: "http://127.0.0.1:5173",
+      baseURL: WEB_BASE_URL,
       viewport: { width: 390, height: 844 },
       isMobile: true,
       hasTouch: true,
@@ -1213,7 +1216,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
   });
 
   test("TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos",async({page,browser})=>{
-    test.setTimeout(240000);const account=await createAccount();await signIn(page,account);
+    test.setTimeout(240000);page.setDefaultTimeout(15000);const account=await createAccount();await signIn(page,account);
     await page.setViewportSize({width:1440,height:900});await lineupEditorScenario(page,browser,migratorPool,account.accountId);
   });
 });

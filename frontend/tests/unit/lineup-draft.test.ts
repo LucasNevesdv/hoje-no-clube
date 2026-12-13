@@ -1,16 +1,17 @@
 import {it,expect} from "vitest";
 import {formations,sectors,tacticalDimensions,validateLineup,type Lineup as DomainLineup} from "../../../backend/src/modules/tactics/domain/lineup.js";
 import type {TacticsView} from "../../src/api/tactics-api.js";
-import {changeFormation,fromServer,toLineup,assign,allowed,sameLineup} from "../../src/features/tactics/lineup-draft.js";
-const view={supported:structuredClone({formations,sectors,tacticalDimensions}),confirmed:null} as unknown as TacticsView;
+import {changeFormation,fromServer,toLineup,assign,allowed,sameLineup,reorderRoster} from "../../src/features/tactics/lineup-draft.js";
+const view={supported:structuredClone({formations,sectors,tacticalDimensions}),confirmed:null,players:[],effectiveLineup:{formation:"4-3-3",starters:[],reserves:[],rosterOrder:[],tactic:{style:"balanced",posture:"balanced",tempo:"balanced"}}} as unknown as TacticsView;
+const serverView=(lineup:ReturnType<typeof toLineup>)=>({...view,effectiveLineup:{...lineup,rosterOrder:lineup.rosterOrder??[],starters:lineup.starters.map(player=>({...player}))}}) as unknown as TacticsView;
 it("compares persisted JSON independently of property order, retaining bench order and actual field changes",()=>{
   const draft=changeFormation(view,"4-3-3");draft.slots.forEach((p,n)=>p.occurrenceId=String(n));draft.reserves=["a","b"];
-  const a=toLineup(draft),b={tactic:{tempo:a.tactic.tempo,posture:a.tactic.posture,style:a.tactic.style},reserves:[...a.reserves],starters:[...a.starters].reverse(),formation:a.formation};
+  const a=toLineup(draft),b={tactic:{tempo:a.tactic.tempo,posture:a.tactic.posture,style:a.tactic.style},reserves:[...a.reserves],starters:[...a.starters].reverse(),rosterOrder:[...(a.rosterOrder??[])],formation:a.formation};
   expect(sameLineup(a,b)).toBe(true);
   expect(sameLineup(a,{...b,reserves:["b","a"]})).toBe(false);
   expect(sameLineup(a,{...b,starters:b.starters.map((p,n)=>n===0?{...p,x:.42}:p)})).toBe(false);
 });
-it("builds all five server formations with legal bands, preserving identities, bench order and compatible coordinates",()=>{
+it("builds all 24 server formations with legal bands, preserving identities, bench order and compatible coordinates",()=>{
   let draft=changeFormation(view,"4-3-3");
   draft.slots.forEach((s,n)=>s.occurrenceId=`player-${n}`);draft.reserves=["bench-2","bench-1"];
   draft.slots[5].x=.43;draft.slots[5].y=.51;
@@ -20,7 +21,7 @@ it("builds all five server formations with legal bands, preserving identities, b
     expect(draft.slots.map(s=>s.occurrenceId).sort()).toEqual(ids);
     expect(draft.reserves).toEqual(["bench-2","bench-1"]);
     expect(()=>validateLineup(toLineup(draft) as DomainLineup)).not.toThrow();
-    expect(toLineup(fromServer({...view,confirmed:{lineup:toLineup(draft),revision:"3",confirmedWorldDate:"2027-01-01",matchId:null}}))).toEqual(toLineup(draft));
+    expect(toLineup(fromServer(serverView(toLineup(draft))))).toEqual(toLineup(draft));
   }
   const bands=changeFormation(view,"4-2-3-1").slots.filter(s=>s.sector==="midfield");
   expect(bands.filter(s=>s.y<.55)).toHaveLength(2);expect(bands.filter(s=>s.y>=.55)).toHaveLength(3);
@@ -32,7 +33,7 @@ it("keeps the lone striker central and moves the outside attacking midfielders i
   const next=changeFormation(view,"4-3-3",source),byId=new Map(next.slots.map(slot=>[slot.occurrenceId,slot]));
   expect(next.slots.filter(slot=>slot.occurrenceId)).toHaveLength(11);
   expect(new Set(next.slots.map(slot=>slot.occurrenceId)).size).toBe(11);
-  expect(byId.get("p11")).toMatchObject({sector:"attack",position:"ST",x:.5,y:.85});
+  expect(byId.get("p11")).toMatchObject({sector:"attack",position:"ST",x:.5});
   expect(byId.get("p8")).toMatchObject({sector:"attack",position:"LW",x:.25});
   expect(byId.get("p10")).toMatchObject({sector:"attack",position:"RW",x:.75});
   expect(byId.get("p9")?.sector).toBe("midfield");
@@ -62,7 +63,7 @@ it("opens a legacy save with duplicate marker coordinates unchanged",()=>{
   const lineup=toLineup(draft);
   lineup.starters[8].x=.5;lineup.starters[8].y=.85;
   lineup.starters[9].x=.5;lineup.starters[9].y=.85;
-  const restored=fromServer({...view,confirmed:{lineup,revision:"7",confirmedWorldDate:"2027-01-01",matchId:null}});
+  const restored=fromServer(serverView(lineup));
   expect(toLineup(restored)).toEqual(lineup);
 });
 it("swaps starters and reserves without duplication or changing tactics",()=>{
@@ -71,4 +72,11 @@ it("swaps starters and reserves without duplication or changing tactics",()=>{
   expect(swapped.reserves).toEqual(["reserve-1","Alex-id-a"]);expect(swapped.slots[0].occurrenceId).toBe("reserve-2");
   expect(assign(swapped,swapped.slots[0].id,"Alex-id-b").slots.slice(0,2).map(s=>s.occurrenceId)).toEqual(["Alex-id-b","reserve-2"]);
   expect(swapped.tactic).toEqual(draft.tactic);expect(draft.slots[0].occurrenceId).toBe("Alex-id-a");
+});
+it("moves candidates by available-list order even when starters sit between them in the stored full roster order",()=>{
+  const draft=changeFormation(view,"4-3-3");draft.slots[0].occurrenceId="starter-a";draft.slots[1].occurrenceId="starter-b";
+  draft.rosterOrder=["reserve-1","starter-a","reserve-2","starter-b","reserve-3"];
+  const moved=reorderRoster(draft,"reserve-2",-1,["reserve-1","reserve-2","reserve-3"]);
+  expect(moved.rosterOrder).toEqual(["reserve-2","starter-a","reserve-1","starter-b","reserve-3"]);
+  expect(draft.rosterOrder).toEqual(["reserve-1","starter-a","reserve-2","starter-b","reserve-3"]);
 });

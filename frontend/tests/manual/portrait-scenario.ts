@@ -1,6 +1,7 @@
 import { expect, type Browser, type Page, type Locator } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 import { portraitIdentity } from "../../src/features/player-portrait/portrait-identity.js";
+import { redirectLegacyApiRequests } from "../e2e/test-urls.js";
 
 export async function loadedPortrait(image: Locator) {
   await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth === 320)).toBe(true);
@@ -66,6 +67,7 @@ export async function portraitScenario(page: Page, browser: Browser, saveId: str
   await page.screenshot({path:`${evidence}/fixture-ficha-desktop.png`});
   page.off("request",requests);
   const phoneContext = await browser.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true,storageState:await page.context().storageState()});
+  await redirectLegacyApiRequests(phoneContext);
   try {
     const phone = await phoneContext.newPage();
     await phone.goto(`/career/${saveId}`); await expect(phone.locator(".squad-preview")).toContainText("50 profissionais");

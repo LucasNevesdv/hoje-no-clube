@@ -7,6 +7,9 @@ import { createNodeAuthCrypto, nodePasswordHasher } from "../../../backend/src/m
 import { createPostgresPool } from "../../../backend/src/modules/save-context/infrastructure/postgres/database-pool.js";
 import { readTestDatabaseSettings } from "../../../backend/src/shared/config/database-config.js";
 import { runMigrations, verifyDatabaseIdentity } from "../../../backend/src/modules/save-context/infrastructure/postgres/migration-runner.js";
+import { redirectLegacyApiRequestsForPage } from "./test-urls.js";
+
+test.beforeEach(async ({ page }) => redirectLegacyApiRequestsForPage(page));
 
 let migratorPool: Pool;
 let testAccount: { accountId: string; login: string; password: string } | undefined;

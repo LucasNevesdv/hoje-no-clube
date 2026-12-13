@@ -13,6 +13,7 @@ import {prepareTacticsFixture,tacticsClub,tacticPlayer,validLineup} from "../fix
 import {alignmentDefinition} from "../fixtures/catalog/alignment-definition.js";
 import {diagnoseSnapshot} from "../../src/modules/save-context/domain/recovery-snapshot.js";
 import type {Lineup} from "../../src/modules/tactics/domain/lineup.js";
+type TacticsProofView={supported:{formations:Array<{id:string;slots:Array<{id:string;position:Lineup["starters"][number]["position"];x:number;y:number}>}>};players:Array<{occurrenceId:string;name:string;clubId:string|null;availability:{status:string;reasons:string[]}}>;revision:string;effectiveLineup:{formation:string;starters:Array<{occurrenceId:string|null;position:string;x:number;y:number;roleId?:string;blockedPlayerId?:string|null;blockingReasons?:string[]}>;reserves:string[];rosterOrder:string[];tactic:Lineup["tactic"]};recommendation:{formation:string;starters:Array<{occurrenceId:string|null;position:string;x:number;y:number;roleId?:string}>;reserves:string[];rosterOrder:string[];tactic:Lineup["tactic"]};choices:Array<{slotNumber:number;name:string;formation:string;posture:string;starters:Array<{occurrenceId:string;position:string;x:number;y:number;roleId?:string}>;effective:{starters:Array<{occurrenceId:string|null;blockedPlayerId?:string|null}>}}>;confirmedAvailability:Array<{occurrenceId:string;reasons:string[]}>;confirmed:{lineup:Lineup;revision:string}|null};
 
 const admin=createPostgresPool(readTestDatabaseSettings().migratorUrl,3);
 const composition=createBackendComposition("test");
@@ -32,8 +33,8 @@ async function api(path:string,body?:unknown,key=randomUUID(),credential=cookie)
 }
 const read=(id:string,suffix="?base=true")=>api(`/saves/${id}/tactics${suffix}`).then(r=>r.json());
 const confirm=(id:string,expectedRevision:string,lineup:Lineup,matchId:string|null=null,key=randomUUID())=>api(`/saves/${id}/tactics`,{expectedRevision,lineup,matchId},key);
-async function initialize(model:number) {
-  const result=await composition.savesApplication.create(account,randomUUID(),{managerName:"TASK018 fixture",catalogVersion:hash,clubId:tacticsClub,slotNumber:saves.length+1});
+async function initialize(model:number,slotNumber=saves.length+1) {
+  const result=await composition.savesApplication.create(account,randomUUID(),{managerName:"TASK018 fixture",catalogVersion:hash,clubId:tacticsClub,slotNumber});
   const id=result.save.id;
   if(model===1)await admin.query("UPDATE saves SET world_model=1 WHERE account_id=$1 AND id=$2",[account,id]);
   const child=spawn(process.execPath,["--env-file-if-exists=.env","--import","tsx","backend/src/workers/main.ts","--target=test",`--save-id=${id}`,"--once"],{windowsHide:true,stdio:"pipe"});
@@ -42,10 +43,23 @@ async function initialize(model:number) {
   expect((await admin.query("SELECT lifecycle_state FROM saves WHERE id=$1",[id])).rows[0].lifecycle_state).toBe("ready");
   saves.push({id,model});return id;
 }
-async function setState(id:string,model:number,state:unknown) {
-  if(model===1)await admin.query("UPDATE save_world_players SET base_state=jsonb_set(base_state,'{initialState}',$3::jsonb) WHERE save_id=$1 AND occurrence_id=$2",[id,tacticPlayer(5),JSON.stringify(state)]);
+async function setState(id:string,model:number,state:unknown,occurrenceId=tacticPlayer(5)) {
+  if(model===1)await admin.query("UPDATE save_world_players SET base_state=jsonb_set(base_state,'{initialState}',$3::jsonb) WHERE save_id=$1 AND occurrence_id=$2",[id,occurrenceId,JSON.stringify(state)]);
   else await admin.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,state_overrides) VALUES($1,$2,$3,$4)
-    ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET state_overrides=EXCLUDED.state_overrides`,[account,id,tacticPlayer(5),JSON.stringify({initialState:state})]);
+    ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET state_overrides=EXCLUDED.state_overrides`,[account,id,occurrenceId,JSON.stringify({initialState:state})]);
+}
+async function restrictRoster(id:string,model:number,count:number) {
+  const keep=Array.from({length:count},(_,n)=>tacticPlayer(n));
+  if(model===1)await admin.query("UPDATE save_world_players SET club_id=NULL WHERE account_id=$1 AND save_id=$2 AND NOT(occurrence_id=ANY($3::text[]))",[account,id,keep]);
+  else await admin.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,club_override_present,club_id)
+    SELECT $1,$2,id,true,NULL FROM catalog_players WHERE source_sha256=$3 AND NOT(id=ANY($4::text[]))
+    ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET club_override_present=true,club_id=NULL`,[account,id,hash,keep]);
+}
+function lineupFor(view:TacticsProofView,formationId:string,starterIds:string[],reserves:string[]=[],posture:"defensive"|"balanced"|"attacking"="balanced"):Lineup {
+  const formation=view.supported.formations.find(item=>item.id===formationId);
+  if(!formation||starterIds.length!==11)throw new Error(`Invalid tactics test lineup ${formationId}`);
+  return {formation:formationId,starters:formation.slots.map((slot,index)=>({occurrenceId:starterIds[index]!,position:slot.position,x:slot.x,y:slot.y,roleId:slot.id})),
+     reserves,rosterOrder:view.players.map(player=>player.occurrenceId),tactic:{style:"possession",posture,tempo:"controlled"}};
 }
 async function addMatches(id:string) {
   for(const kind of ["league","cup"]) {
@@ -77,7 +91,8 @@ it("confirms and rejects atomically through HTTP for snapshot and prepared world
     expect(saved.status).toBe(200);const result=await saved.json();
     const replay=await confirm(id,initial.revision,valid,null,key);expect(replay.headers.get("idempotency-replayed")).toBe("true");expect(await replay.json()).toEqual(result);
     expect((await confirm(id,initial.revision,{...valid,tactic:{...valid.tactic,tempo:"fast"}},null,key)).status).toBe(409);
-    expect((await read(id)).confirmed.lineup).toEqual(valid);
+    expect((await read(id)).confirmed.lineup).toMatchObject(valid);
+    expect((await read(id)).confirmed.lineup.rosterOrder).toHaveLength(50);
     const full=await confirm(id,result.revision,validLineup(15));expect(full.status).toBe(200);const fullResult=await full.json();
     expect((await read(id,"/summary"))).toMatchObject({total:50,formation:"4-3-3",confirmation:"confirmed"});
     const summary=await read(id,"/summary");
@@ -140,3 +155,107 @@ it("allows an eleven-player roster and resolves contract expiry on the world's d
   const expired=await read(id);expect(expired.players.find((p:{occurrenceId:string})=>p.occurrenceId===tacticPlayer(5)).availability.reasons).toContain("contract_not_active_on_date");
   expect((await confirm(id,saved.revision,lineup)).status).toBe(422);expect((await read(id)).confirmed).toEqual(saved.confirmed);
 });
+it("proves all formations, three durable choices, 9 reserves, and availability in both world models",async()=>{
+  const previousAccount=account,previousCookie=cookie,owner=await makeAccount();account=owner.accountId;cookie=owner.cookie;
+  const reports:unknown[]=[];
+  try {
+    const fullSaves=[{id:await initialize(1,1),model:1},{id:await initialize(2,2),model:2}];
+    for(const {id,model} of fullSaves){
+      let current=await read(id,"?base=true") as TacticsProofView;
+      expect(current.supported.formations).toHaveLength(24);expect(current.players).toHaveLength(50);
+      const roster=current.players.map(player=>player.occurrenceId),eleven=roster.slice(0,11),bench=roster.filter(id=>!eleven.includes(id)).slice(0,15),persistedFormations:string[]=[];
+      for(const formation of current.supported.formations){
+        const lineup=lineupFor(current,formation.id,eleven,bench);
+        const saved=await confirm(id,current.revision,lineup);expect(saved.status,`${model}/${formation.id}`).toBe(200);
+        current=await read(id,"?base=true") as TacticsProofView;
+        expect(current.confirmed?.lineup.formation).toBe(formation.id);expect(current.effectiveLineup.starters).toHaveLength(11);
+        expect(current.confirmed?.lineup.starters).toHaveLength(11);expect(new Set(current.confirmed!.lineup.starters.map(player=>player.occurrenceId)).size).toBe(11);
+        expect(new Set(current.confirmed!.lineup.starters.map(player=>`${player.x}:${player.y}`)).size).toBe(11);
+        expect(current.confirmed!.lineup.starters.filter(player=>player.position!=="GK")).toHaveLength(10);persistedFormations.push(formation.id);
+      }
+      const choices=[
+        {slot:1,name:"Pressão em casa",formation:"4-3-3",ids:roster.slice(0,11),posture:"attacking" as const},
+        {slot:2,name:"Jogo fora",formation:"5-4-1",ids:[...roster.slice(0,10),tacticPlayer(20)],posture:"defensive" as const},
+        {slot:3,name:"Plano alternativo",formation:"6-3-1",ids:[...roster.slice(0,10),tacticPlayer(21)],posture:"balanced" as const}
+      ];
+      for(const item of choices){
+        const lineup=lineupFor(current,item.formation,item.ids,[],item.posture);
+        const result=await api(`/saves/${id}/tactics/choices/${item.slot}`,{expectedRevision:current.revision,name:item.name,replaceExisting:false,lineup});
+        expect(result.status,`${model}/choice-${item.slot}`).toBe(200);current=await read(id,"?base=true") as TacticsProofView;
+      }
+      expect(current.choices.map(choice=>choice.name)).toEqual(choices.map(choice=>choice.name));
+      expect(current.choices.map(choice=>choice.formation)).toEqual(["4-3-3","5-4-1","6-3-1"]);
+      expect((await admin.query("SELECT count(*)::int AS count FROM save_tactics_choices WHERE account_id=$1 AND save_id=$2",[account,id])).rows[0].count).toBe(3);
+      const fourth=await api(`/saves/${id}/tactics/choices/4`,{expectedRevision:current.revision,lineup:lineupFor(current,"4-3-3",roster.slice(0,11))});expect(fourth.status).toBe(400);
+      const wrongOwner=await api(`/saves/${id}/tactics`,undefined,randomUUID(),otherCookie);expect(wrongOwner.status).toBe(404);
+      const recovery=new PostgresSaveRecovery(admin),copyName=`task0191-choices-${id}`,copied=await recovery.copy(id,copyName);
+      expect(copied.diagnostics).toEqual([]);expect((await recovery.loadCopy(copyName)).tables.save_tactics_choices).toHaveLength(3);
+      // The old confirmed lineup has an injured and suspended starter plus blocked bench players.
+      const blockingLineup=lineupFor(current,"4-3-3",[...roster.slice(0,10),tacticPlayer(49)],roster.slice(10,25));
+      const confirmed=await confirm(id,current.revision,blockingLineup);expect(confirmed.status).toBe(200);
+      const sqlChoices=(await admin.query("SELECT slot_number,choice_name,choice FROM save_tactics_choices WHERE account_id=$1 AND save_id=$2 ORDER BY slot_number",[account,id])).rows;
+      reports.push({saveId:id,worldModel:model,formationRoundTrips:persistedFormations,choices:sqlChoices.map(row=>({slot:row.slot_number,name:row.choice_name,formation:row.choice.formation,posture:row.choice.posture}))});
+    }
+    for(const {id,model} of fullSaves){
+      await addMatches(id);
+      await setState(id,model,{lesionado:true,previsaoRetorno:"2027-01-20",suspensions:[{competitionId:"league",editionId:"league-2027",remainingMatches:1,effectiveFrom:"2027-01-01"}]},tacticPlayer(0));
+      await setState(id,model,{lesionado:false,suspensions:[{competitionId:"league",editionId:"league-2027",remainingMatches:1,effectiveFrom:"2027-01-01"}]},tacticPlayer(10));
+      await setState(id,model,{lesionado:false,suspensions:[{competitionId:"league",editionId:"league-2027",remainingMatches:1,effectiveFrom:"2027-01-01"}]},tacticPlayer(11));
+      await setState(id,model,{lesionado:true,previsaoRetorno:"2027-01-30",suspensions:[]},tacticPlayer(21));
+      const before=await read(id,"?matchId=league-match") as TacticsProofView;
+      expect(before.effectiveLineup.starters.find(player=>player.blockedPlayerId===tacticPlayer(0))).toMatchObject({occurrenceId:null,blockingReasons:["injured","suspended_in_competition"]});
+      expect(before.players.find(player=>player.occurrenceId===tacticPlayer(10))?.availability.reasons).toEqual(["suspended_in_competition"]);
+      expect(before.players.find(player=>player.occurrenceId===tacticPlayer(21))?.availability.reasons).toEqual(["injured"]);
+      expect(before.effectiveLineup.reserves).toHaveLength(15);expect(before.effectiveLineup.reserves).toContain(tacticPlayer(26));
+      expect(before.effectiveLineup.reserves).not.toContain(tacticPlayer(10));expect(before.effectiveLineup.reserves).not.toContain(tacticPlayer(11));expect(before.effectiveLineup.reserves).not.toContain(tacticPlayer(21));
+      expect(before.confirmedAvailability.find(player=>player.occurrenceId===tacticPlayer(0))?.reasons).toEqual(["injured","suspended_in_competition"]);
+      expect(before.choices).toHaveLength(3);expect(before.choices.find(choice=>choice.slotNumber===1)?.effective.starters.some(player=>player.blockedPlayerId===tacticPlayer(0))).toBe(true);
+      expect(before.choices.find(choice=>choice.slotNumber===3)?.effective.starters.some(player=>player.blockedPlayerId===tacticPlayer(21))).toBe(true);
+      const savedBefore=(await admin.query("SELECT confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2",[account,id])).rows[0].confirmed;
+      const validStarters=[1,2,3,4,5,6,7,8,9,12,13].map(tacticPlayer),validReserves=[14,15,16,17,18,19,20,22,23,24,25,26,27,28,29].map(tacticPlayer);
+      for(const playerId of [tacticPlayer(0),tacticPlayer(10),tacticPlayer(11),tacticPlayer(21)]){
+        const expected=playerId===tacticPlayer(0)?["injured","suspended_in_competition"]:playerId===tacticPlayer(21)?["injured"]:["suspended_in_competition"];
+        const asStarter=[...validStarters];asStarter[10]=playerId;
+        const starterResult=await confirm(id,before.revision,lineupFor(before,"4-3-3",asStarter,validReserves),"league-match");expect(starterResult.status).toBe(422);
+        const starterError=await starterResult.json() as {details:Array<{occurrenceId:string;name:string;reasons:string[]}>};expect(starterError.details).toEqual(expect.arrayContaining([expect.objectContaining({occurrenceId:playerId,reasons:expect.arrayContaining(expected)})]));
+        const reserveResult=await confirm(id,before.revision,lineupFor(before,"4-3-3",validStarters,[playerId,...validReserves.slice(0,14)]),"league-match");expect(reserveResult.status).toBe(422);
+        const reserveError=await reserveResult.json() as {details:Array<{occurrenceId:string;name:string;reasons:string[]}>};expect(reserveError.details).toEqual(expect.arrayContaining([expect.objectContaining({occurrenceId:playerId,reasons:expect.arrayContaining(expected)})]));
+      }
+      const unchanged=await read(id,"?matchId=league-match") as TacticsProofView;
+      expect(unchanged.revision).toBe(before.revision);expect((await admin.query("SELECT confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2",[account,id])).rows[0].confirmed).toEqual(savedBefore);
+      const cup=await read(id,"?matchId=cup-match") as TacticsProofView;expect(cup.players.find(player=>player.occurrenceId===tacticPlayer(10))?.availability.status).toBe("eligible");
+      const cupStarters=[...validStarters];cupStarters[10]=tacticPlayer(10);const cupSaved=await confirm(id,cup.revision,lineupFor(cup,"4-3-3",cupStarters,validReserves),"cup-match");expect(cupSaved.status).toBe(200);const cupBody=await cupSaved.json();
+      const leagueAgain=await read(id,"?matchId=league-match") as TacticsProofView;expect(leagueAgain.effectiveLineup.starters.some(player=>player.blockedPlayerId===tacticPlayer(10))).toBe(true);
+      const stored=(await admin.query("SELECT confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2",[account,id])).rows[0].confirmed;
+      expect(stored).toEqual(cupBody.confirmed);
+      reports.push({saveId:id,worldModel:model,blockedStarter:tacticPlayer(0),simultaneousReasons:before.players.find(player=>player.occurrenceId===tacticPlayer(0))?.availability.reasons,
+        blockedReserve:tacticPlayer(10),promotedReserve:tacticPlayer(26),choicePlayerRetained:tacticPlayer(21),leagueOnlySuspensionWorksInCup:true,failedAttempts:8,revisionPreserved:true});
+    }
+    const restrictedSaves=[{id:await initialize(1,3),model:1},{id:await initialize(2,4),model:2}];
+    for(const {id,model} of restrictedSaves){
+      await restrictRoster(id,model,22);await addMatches(id);
+      await setState(id,model,{lesionado:false,suspensions:[{competitionId:"league",editionId:"league-2027",remainingMatches:1,effectiveFrom:"2027-01-01"}]},tacticPlayer(20));
+      await setState(id,model,{lesionado:true,previsaoRetorno:"2027-01-20",suspensions:[{competitionId:"league",editionId:"league-2027",remainingMatches:1,effectiveFrom:"2027-01-01"}]},tacticPlayer(21));
+      const league=await read(id,"?matchId=league-match") as TacticsProofView;
+      expect(league.players).toHaveLength(22);expect(league.effectiveLineup.starters.filter(player=>player.occurrenceId).length).toBe(11);
+      expect(league.effectiveLineup.reserves).toHaveLength(9);
+      expect(league.players.find(player=>player.occurrenceId===tacticPlayer(20))?.availability.reasons).toEqual(["suspended_in_competition"]);
+      expect(league.players.find(player=>player.occurrenceId===tacticPlayer(21))?.availability.reasons).toEqual(["injured","suspended_in_competition"]);
+      const candidateIds=league.recommendation.starters.map(player=>player.occurrenceId).filter((id):id is string=>!!id);
+      const bench=league.recommendation.reserves;
+      for(const playerId of [tacticPlayer(20),tacticPlayer(21)]){
+        const starters=[...candidateIds];starters[10]=playerId;
+        const deniedStarter=await confirm(id,league.revision,lineupFor(league,"4-3-3",starters,bench),"league-match");expect(deniedStarter.status).toBe(422);
+        const deniedReserve=await confirm(id,league.revision,lineupFor(league,"4-3-3",candidateIds,[playerId,...bench.slice(0,14)]),"league-match");expect(deniedReserve.status).toBe(422);
+      }
+      expect((await admin.query("SELECT count(*)::int AS count FROM save_tactics WHERE account_id=$1 AND save_id=$2",[account,id])).rows[0].count).toBe(0);
+      const cup=await read(id,"?matchId=cup-match") as TacticsProofView;expect(cup.players.find(player=>player.occurrenceId===tacticPlayer(20))?.availability.status).toBe("eligible");
+      const cupStarters=cup.recommendation.starters.map(player=>player.occurrenceId).filter((id):id is string=>!!id&&id!==tacticPlayer(20)).slice(0,10);cupStarters.push(tacticPlayer(20));
+      const cupReserves=cup.recommendation.reserves.filter(playerId=>!cupStarters.includes(playerId)).slice(0,15);
+      expect((await confirm(id,cup.revision,lineupFor(cup,"4-3-3",cupStarters,cupReserves),"cup-match")).status).toBe(200);
+      reports.push({saveId:id,worldModel:model,eligibleOnLeague:20,injuredOrSuspended:2,starters:11,availableReserves:league.effectiveLineup.reserves.length,blockedAsStarterAndReserve:true,cupOnlySuspensionEligible:true});
+    }
+    await mkdir("docs/entregas/evidencias/TASK-019.1",{recursive:true});
+    await writeFile("docs/entregas/evidencias/TASK-019.1/api-postgres.json",JSON.stringify({database:"gestor_futebol_test",catalog:"synthetic fixture",reports},null,2)+"\n");
+  }finally{account=previousAccount;cookie=previousCookie;}
+},120000);

@@ -57,7 +57,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   const preparedBase = world?.storage_model === "catalog_base_v2";
   if (!world || world.status !== "ready" || world.world_date !== save.world_date || world.source_sha256 !== save.catalog_version_sha256) issues.push("WORLD_STATE_INVALID");
   for (const [table, records] of Object.entries(snapshot.tables)) {
-    if (table.startsWith("save_world") || table.startsWith("save_finance") || ["save_tactics","events","command_receipts"].includes(table)) {
+    if (table.startsWith("save_world") || table.startsWith("save_finance") || ["save_tactics","save_tactics_choices","events","command_receipts"].includes(table)) {
       if (records.some(row=>row.account_id!==save.account_id || row.save_id!==save.id)) issues.push(`CROSS_SAVE_REFERENCE:${table}`);
     }
   }
@@ -70,6 +70,20 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
       validateLineup(confirmed.lineup as unknown as Lineup);
       if(row.club_id!==save.club_id||typeof confirmed.revision!=="string"||!/^[1-9][0-9]*$/.test(confirmed.revision)||BigInt(confirmed.revision)>BigInt(String(save.revision)))issues.push("TACTICS_REFERENCE_INVALID");
     } catch {issues.push("TACTICS_LINEUP_INVALID");}
+  }
+  const tacticChoiceSlots=new Set<string>();
+  for(const row of rows("save_tactics_choices")) {
+    try {
+      const choice=row.choice as Record<string,JsonValue>;
+      const lineup={formation:String(choice.formation),starters:choice.starters as unknown as Lineup["starters"],reserves:[],
+        rosterOrder:(choice.starters as unknown as Lineup["starters"]).map(player=>player.occurrenceId),
+        tactic:{style:"balanced",posture:String(choice.posture),tempo:"balanced"}} as Lineup;
+      validateLineup(lineup);
+      const slotKey=`${String(row.club_id)}:${String(row.slot_number)}`;
+      if(tacticChoiceSlots.has(slotKey))issues.push("TACTICS_CHOICE_SLOT_DUPLICATED");tacticChoiceSlots.add(slotKey);
+      if(row.club_id!==save.club_id||row.source_sha256!==save.catalog_version_sha256||!Number.isInteger(Number(row.slot_number))||Number(row.slot_number)<1||Number(row.slot_number)>3||
+        typeof row.choice_name!=="string"||!row.choice_name.trim()||row.choice_name.length>80||!/^[1-9][0-9]*$/.test(String(row.revision))||BigInt(String(row.revision))>BigInt(String(save.revision)))issues.push("TACTICS_CHOICE_REFERENCE_INVALID");
+    } catch {issues.push("TACTICS_CHOICE_INVALID");}
   }
   const catalogPlayers=new Set(rows("catalog_players").map(row=>row.id));
   const catalogDivisions=new Set(rows("catalog_divisions").map(row=>row.id));

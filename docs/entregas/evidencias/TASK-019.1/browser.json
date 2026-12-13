@@ -1,0 +1,109 @@
+{
+  "fullSave": "e4f8f6c9-968c-5a46-885d-b7eabf579b2e",
+  "restrictedSave": "21ccf742-7d94-5a69-bd66-52dd549f09ab",
+  "modelFormats": [
+    1,
+    2
+  ],
+  "route": "Central da carreira → Elenco e táticas → Escalação",
+  "formations": [
+    "6-3-1",
+    "5-4-1",
+    "5-3-2",
+    "5-2-2-1",
+    "4-5-1",
+    "4-4-2",
+    "4-3-3",
+    "4-2-1-3",
+    "4-1-2-3",
+    "4-2-2-2",
+    "4-2-3-1",
+    "4-3-2-1",
+    "4-3-1-2",
+    "4-1-3-2",
+    "4-1-4-1",
+    "4-4-1-1",
+    "4-2-4",
+    "3-5-2",
+    "3-4-3",
+    "3-4-1-2",
+    "3-4-2-1",
+    "3-3-1-3",
+    "3-6-1",
+    "3-2-2-3"
+  ],
+  "fieldMarkersClicked": [
+    "6-3-1",
+    "3-6-1"
+  ],
+  "frontThree": [
+    "Ponta esquerda",
+    "Centroavante",
+    "Ponta direita"
+  ],
+  "coachUndo": true,
+  "keyboardFieldAdjustment": true,
+  "originColors": [
+    "position-origin--goalkeeper",
+    "position-origin--defence",
+    "position-origin--midfield",
+    "position-origin--attack"
+  ],
+  "adaptedPlayerRetainsAttackColor": true,
+  "ovrPreview": {
+    "player": "tactics-player-49",
+    "origin": 70,
+    "goalkeeper": 8,
+    "matchedAfterSwap": true
+  },
+  "rosterBoundary": {
+    "movedPlayer": "tactics-player-26",
+    "movedName": "Tactics Athlete 26",
+    "now": "Reserva · 15/15"
+  },
+  "mouseDrag": true,
+  "savedLineupReopened": true,
+  "choices": [
+    {
+      "slotNumber": 1,
+      "name": "Pressão em casa",
+      "formation": "4-3-3",
+      "posture": "attacking",
+      "starters": 11
+    },
+    {
+      "slotNumber": 2,
+      "name": "Jogo fora revisto",
+      "formation": "5-4-1",
+      "posture": "defensive",
+      "starters": 11
+    },
+    {
+      "slotNumber": 3,
+      "name": "Plano reutilizado",
+      "formation": "3-6-1",
+      "posture": "attacking",
+      "starters": 11
+    }
+  ],
+  "choiceLoadUndo": true,
+  "choiceReplacement": true,
+  "choiceDeletionAndReuse": true,
+  "availability": {
+    "eligibleReserves": 9,
+    "injuredBelowAvailable": true,
+    "injuredSuspendedShownOnce": true,
+    "competitionOnlySuspensionEligibleInCup": true
+  },
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      844,
+      390
+    ]
+  ],
+  "errors": []
+}

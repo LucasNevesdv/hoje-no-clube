@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { prepareCrestTestCatalog, officialVersion } from "./crest-test-catalog.js";
 import { resolveCrest, type CrestIndex } from "../../src/features/club-crest/crest-index.js";
 import registry from "../../src/features/club-crest/registry.json" with { type: "json" };
+import { WEB_BASE_URL, redirectLegacyApiRequests } from "../e2e/test-urls.js";
 
 const novori = "c_958561530db5b3b2";
 const bayern = "c_0fd83f65af3938e6";
@@ -102,7 +103,8 @@ export async function crestScenario(page: Page, browser: Browser, pool: Pool, ac
       expect(resolveCrest(index,officialVersion,changed.id)).toEqual(resolveCrest(index,officialVersion,twins[0].id));
       divisionChange = {clubId:changed.id,before:twins[0].division_id,after:changed.division_id,rolledBack:true};
     } finally { await transaction.query("ROLLBACK"); transaction.release(); }
-    const phoneContext = await browser.newContext({baseURL:"http://127.0.0.1:5173",viewport:{width:844,height:390},isMobile:true,hasTouch:true,storageState:await page.context().storageState()});
+    const phoneContext = await browser.newContext({baseURL:WEB_BASE_URL,viewport:{width:844,height:390},isMobile:true,hasTouch:true,storageState:await page.context().storageState()});
+    await redirectLegacyApiRequests(phoneContext);
     const phone = await phoneContext.newPage();
     await phone.goto(`/career/${modern}`); await assertLoaded(phone,novori);
     await phone.screenshot({path:`${evidence}/central-telefone.png`});
@@ -133,7 +135,7 @@ export async function crestScenario(page: Page, browser: Browser, pool: Pool, ac
     expect(failures).toBe(1); await page.unroute(`**/${novori}.webp`);
     const images = [...new Set(requests.filter(url=>url.endsWith(".webp")))];
     expect(images.length).toBeLessThan(80);
-    expect(images.every(url=>url.startsWith("http://127.0.0.1:5173/"))).toBe(true);
+    expect(images.every(url=>url.startsWith(`${WEB_BASE_URL}/`))).toBe(true);
     expect(images.some(url=>url.includes(pending))).toBe(false);
     await writeFile(`${evidence}/browser.json`,JSON.stringify({models,creationMs,centralTimes,images,requests:requests.length,table:associate(rows),twins,divisionChange,pending:{clubId:pending,url:null,status:"pending"},knownFailureRequests:failures},null,2)+"\n");
     if (process.env.TASK0171_RESTART_PROOF === "keep") {

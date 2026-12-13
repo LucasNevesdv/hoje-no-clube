@@ -6,7 +6,7 @@ export interface AssessmentPlayer {
   attributes:unknown;overallByPosition:unknown;initialState:unknown;contractData:unknown;
   contract:{yearsRemaining:number;assignmentKind:string}|null;
 }
-export interface MatchContext {matchId:string;competitionId:string;editionId:string;date:string;opponentClubId:string}
+export interface MatchContext {matchId:string;competitionId:string;competitionName?:string;editionId:string;date:string;opponentClubId:string}
 const relevant:Record<string,string[]>={
   goalkeeper:["gk_reflexos","gk_elasticidade","gk_manejo","gk_posicionamento","gk_reposicao"],
   defence:["marcacao","desarme","interceptacao","cabeceio","forca"],
@@ -39,11 +39,17 @@ export function eligibility(player:AssessmentPlayer,clubId:string,worldDate:stri
   if(player.clubId!==clubId||!player.contract)reasons.push("not_contracted_to_club");
   else if(startsOn!==null&&on<startsOn || endsOn!==null&&on>=endsOn)reasons.push("contract_not_active_on_date");
   else if(!startsOn||!endsOn)reasons.push("contract_dates_unknown");
+  const returnDate=[state.injuryUntil,state.previsaoRetorno,state.returnDate].find(value=>typeof value==="string"&&date(value)!==null);
   // injuryUntil is the first available date; absent recovery date keeps an active injury blocking.
-  if(state.lesionado===true&&(!date(state.injuryUntil)||on<date(state.injuryUntil)!))reasons.push("injured");
+  if(state.lesionado===true&&(!returnDate||on<date(returnDate)!))reasons.push("injured");
   const suspensions=Array.isArray(state.suspensions)?state.suspensions.map(object):[];
-  if(match&&suspensions.some(s=>s.competitionId===match.competitionId&&s.editionId===match.editionId&&typeof s.remainingMatches==="number"&&s.remainingMatches>0&&(!date(s.effectiveFrom)||on>=date(s.effectiveFrom)!)))reasons.push("suspended_in_competition");
-  return {status:reasons.length?reasons.every(r=>r==="contract_dates_unknown")?"eligibility_unknown":"ineligible":match?"eligible":"competition_pending",reasons,date:on,competitionId:match?.competitionId??null,editionId:match?.editionId??null,contract};
+  const active=suspensions.filter(s=>typeof s.competitionId==="string"&&typeof s.editionId==="string"&&typeof s.remainingMatches==="number"&&s.remainingMatches>0&&(!date(s.effectiveFrom)||on>=date(s.effectiveFrom)!));
+  const relevant=match?active.filter(s=>s.competitionId===match.competitionId&&s.editionId===match.editionId):active;
+  if(relevant.length)reasons.push(match?"suspended_in_competition":"suspended_pending_competition");
+  const suspendedCompetitions=relevant.map(s=>({competitionId:String(s.competitionId),editionId:String(s.editionId),remainingMatches:Number(s.remainingMatches)}));
+  const status=reasons.length?reasons.every(r=>r==="contract_dates_unknown")?"eligibility_unknown":"ineligible":match?"eligible":"competition_pending";
+  return {status,reasons,date:on,competitionId:match?.competitionId??null,competitionName:match?.competitionName??null,editionId:match?.editionId??null,
+    returnDate:typeof returnDate==="string"?returnDate:null,suspendedCompetitions,contract};
 }
 // Exhaustive mapping: adding a style requires choosing its own attribute model.
 export const styleAttributes:Record<TacticalChoice["style"],readonly string[]>={

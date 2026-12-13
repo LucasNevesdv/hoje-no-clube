@@ -490,6 +490,12 @@ Recuperar a implementação apagada, procurar backup antigo, instalar o jogo ou 
 
 **Regra de encerramento:** entregar evidências, atualizar status para PRONTA_PARA_REVISAO se todos os critérios passarem e parar. Não iniciar outra task. Se faltou algo, manter EM_ANDAMENTO ou BLOQUEADA e identificar exatamente o que falta.
 
+### TASK-019.1 — Escalação no campo, escolha do técnico e três escolhas salvas
+
+Correção complementar da TASK-019, solicitada por Lucas em 13/12/2026. O roteiro completo e versionado está em [TASK-019.1-roteiro.md](../decisoes/TASK-019.1-roteiro.md), com a entrega e capturas em [TASK-019.1.md](../entregas/TASK-019.1.md). Abrange 24 formações, escalação determinística do técnico e Desfazer, ordem integral da relação, três escolhas salvas por save/clube, prévia de OVR, revalidação de lesões e suspensões por competição no backend e frontend, recuperação de escolhas com vaga pendente e provas em `snapshot_v1` e `catalog_base_v2`, API/PostgreSQL e Chromium desktop/telefone em paisagem.
+
+O aceite de Lucas permanece em aberto. Esta correção não inicia a TASK-021.
+
 ---
 
 ## TASK-002 — Arquitetura e decisões de fronteira

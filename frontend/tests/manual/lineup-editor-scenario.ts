@@ -1,222 +1,227 @@
-import {expect,type Page,type Browser,type Locator,type Request} from "@playwright/test";
+import {expect,type Page,type Browser,type Locator} from "@playwright/test";
 import type {Pool} from "pg";
 import {mkdir,writeFile} from "node:fs/promises";
-import {prepareTacticsFixture,tacticsClub,tacticPlayer,validLineup} from "../../../backend/tests/fixtures/catalog/tactics-fixture.js";
-import type {TacticsView,Lineup} from "../../src/api/tactics-api.js";
+import {alignmentDefinition} from "../../../backend/tests/fixtures/catalog/alignment-definition.js";
+import {prepareTacticsFixture,tacticsClub,tacticPlayer} from "../../../backend/tests/fixtures/catalog/tactics-fixture.js";
+import { WEB_BASE_URL, redirectLegacyApiRequests } from "../e2e/test-urls.js";
 
-const evidence="docs/entregas/evidencias/TASK-019";
-const fieldSlot=(page:Page,id:string)=>page.locator(`[data-slot-id="${id}"]`);
-async function read(page:Page,id:string):Promise<TacticsView>{return page.evaluate(async id=>(await fetch(`http://127.0.0.1:3000/saves/${id}/tactics?base=true`,{credentials:"include"})).json(),id);}
-async function activate(page:Page,control:Locator){if(await page.evaluate(()=>navigator.maxTouchPoints>0))await control.tap();else await control.click();}
-async function open(page:Page,id:string){await page.goto(`/career/${id}`);await activate(page,page.locator('[data-panel-id="squad-tactics"]'));await activate(page,page.getByRole("link",{name:"Escala\u00e7\u00e3o",exact:true}));await expect(page.getByRole("heading",{name:"Escala\u00e7\u00e3o",exact:true})).toBeVisible();await expect(page.locator(".field-player")).toHaveCount(11);}
-async function pick(page:Page,slot:string,n:number){await fieldSlot(page,slot).click();await page.locator(`[data-candidate-id="${tacticPlayer(n)}"]`).getByRole("button",{name:/Escalar nesta vaga|Trocar com esta vaga/}).click();}
-async function persist(page:Page){await activate(page,page.getByRole("button",{name:"Salvar escala\u00e7\u00e3o",exact:true}));await expect(page.getByRole("status")).toContainText("Escala\u00e7\u00e3o salva");}
-async function snapshot(page:Page):Promise<Lineup>{return page.evaluate(()=>({formation:(document.querySelector('select') as HTMLSelectElement).value,starters:Array.from(document.querySelectorAll<HTMLButtonElement>('.field-player')).filter(e=>e.dataset.playerId).map(e=>({occurrenceId:e.dataset.playerId!,position:e.dataset.position!,x:Number(e.dataset.x),y:Number(e.dataset.y)})),reserves:Array.from(document.querySelectorAll<HTMLElement>('[data-reserve-id]')).map(e=>e.dataset.reserveId!),tactic:Object.fromEntries(["Estilo","Postura","Ritmo"].map((name,index)=>[["style","posture","tempo"][index],(Array.from(document.querySelectorAll("label")).find(l=>l.textContent?.startsWith(name))!.querySelector("select") as HTMLSelectElement).value]))})) as unknown as Promise<Lineup>;}
-const byOccurrence=(lineup:Lineup)=>[...lineup.starters].sort((a,b)=>a.occurrenceId.localeCompare(b.occurrenceId));
-const canonicalLineup=(lineup:Lineup)=>({...lineup,starters:byOccurrence(lineup)});
-async function probeMarker(page:Page,occurrenceId:string,touch=false){
-  const marker=page.locator(`.field-player[data-player-id="${occurrenceId}"]`);await marker.scrollIntoViewIfNeeded();
-  const box=await marker.boundingBox();if(!box)throw Error(`Marker ${occurrenceId} missing`);
-  const center={x:box.x+box.width/2,y:box.y+box.height/2};
-  expect(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest(".field-player")?.getAttribute("data-player-id"),center)).toBe(occurrenceId);
-  const slotId=await marker.getAttribute("data-slot-id");if(!slotId)throw Error(`Marker ${occurrenceId} has no slot`);
-  if(touch)await page.touchscreen.tap(center.x,center.y);else await page.mouse.click(center.x,center.y);
-  await expect(marker).toHaveAttribute("aria-pressed","true");
-  const selector=page.getByLabel("Selecionar vaga no campo",{exact:true});await expect(selector).toHaveValue(slotId);
-  await expect(selector.locator(`option[value="${slotId}"]`)).toContainText(occurrenceId);
-  return {occurrenceId,slotId,x:Number(await marker.getAttribute("data-x")),y:Number(await marker.getAttribute("data-y")),input:touch?"touchscreen-tap" as const:"mouse-click" as const};
+const evidence="docs/entregas/evidencias/TASK-019.1";
+async function activate(page:Page,button:Locator){if(await page.evaluate(()=>navigator.maxTouchPoints>0))await button.tap();else await button.click();}
+async function openDetails(details:Locator){if(!await details.evaluate(item=>(item as HTMLDetailsElement).open))await details.locator("summary").click();}
+async function createSave(page:Page,hash:string,slotNumber:number,managerName:string){
+  return page.evaluate(async input=>{
+    const response=await fetch("http://127.0.0.1:3000/saves",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()},body:JSON.stringify(input)});
+    if(!response.ok)throw new Error(await response.text());return (await response.json() as {save:{id:string}}).save.id;
+  },{managerName,catalogVersion:hash,clubId:tacticsClub,slotNumber});
 }
-async function reopenFromCentral(page:Page,id:string){
-  await activate(page,page.getByRole("link",{name:"Central da carreira",exact:true}));
-  await expect(page.locator(".lineup-preview-player")).toHaveCount(11);
+async function waitReady(pool:Pool,id:string,accountId:string){
+  await expect.poll(async()=>(await pool.query("SELECT lifecycle_state FROM saves WHERE id=$1 AND account_id=$2",[id,accountId])).rows[0]?.lifecycle_state,{timeout:45000,intervals:[100,250,500,1000]}).toBe("ready");
+}
+async function openEditor(page:Page,id:string){
+  await page.goto(`/career/${id}`);
   await activate(page,page.locator('[data-panel-id="squad-tactics"]'));
+  await expect(page.locator(".squad-tabs")).toBeVisible();
   await activate(page,page.getByRole("link",{name:"Escalação",exact:true}));
   await expect(page.getByRole("heading",{name:"Escalação",exact:true})).toBeVisible();
   await expect(page.locator(".field-player")).toHaveCount(11);
-  expect((await read(page,id)).confirmed).not.toBeNull();
 }
-async function proveFormationSwitch(page:Page,browser:Browser,id:string){
-  const ids=[tacticPlayer(7),tacticPlayer(10),tacticPlayer(9)];
-  const before=await snapshot(page),locate=(playerId:string)=>before.starters.find(p=>p.occurrenceId===playerId)!;
-  expect(locate(tacticPlayer(10))).toMatchObject({position:"ST",x:.5,y:.85});
-  expect(locate(tacticPlayer(7))).toMatchObject({position:"LW",x:.25,y:.85});
-  expect(locate(tacticPlayer(9))).toMatchObject({position:"RW",x:.75,y:.85});
-  const desktop=[];for(const playerId of ids)desktop.push(await probeMarker(page,playerId));
-  await page.locator(".tactics-field").scrollIntoViewIfNeeded();
-  await page.screenshot({path:`${evidence}/formation-switch-desktop.png`,fullPage:true});
-  await persist(page);
-  const desktopSaved=(await read(page,id)).confirmed!.lineup;
-  expect(byOccurrence(await snapshot(page))).toEqual(byOccurrence(desktopSaved));
-  await reopenFromCentral(page,id);expect(byOccurrence(await snapshot(page))).toEqual(byOccurrence(desktopSaved));
-
-  const context=await browser.newContext({baseURL:"http://127.0.0.1:5173",viewport:{width:844,height:390},hasTouch:true,isMobile:true,storageState:await page.context().storageState()});
-  try{
-    const phone=await context.newPage();await open(phone,id);
-    const restored=await snapshot(phone);expect(byOccurrence(restored)).toEqual(byOccurrence(desktopSaved));
-    const mobile=[];for(const playerId of ids)mobile.push(await probeMarker(phone,playerId,true));
-    await persist(phone);const mobileSaved=(await read(phone,id)).confirmed!.lineup;
-    expect(byOccurrence(await snapshot(phone))).toEqual(byOccurrence(mobileSaved));
-    expect(byOccurrence(mobileSaved)).toEqual(byOccurrence(desktopSaved));
-    await reopenFromCentral(phone,id);expect(byOccurrence(await snapshot(phone))).toEqual(byOccurrence(desktopSaved));
-    await phone.locator(".tactics-field").scrollIntoViewIfNeeded();
-    await phone.screenshot({path:`${evidence}/formation-switch-844x390.png`,fullPage:true});
-    await phone.screenshot({path:`${evidence}/formation-switch-844x390-viewport.png`});
-    expect(await phone.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);
-    await page.reload();await open(page,id);
-    return {saveId:id,formation:"4-2-3-1 → 4-3-3",desktop,mobile,desktopSaved,mobileSaved,reopenedOnDesktop:true,reopenedOnMobile:true,manualAdjustmentBeforeProbes:false};
-  }finally{await context.close();}
+async function snapshot(page:Page){
+  return page.evaluate(()=>({
+    formation:(document.querySelector('[aria-label="Formação"]') as HTMLSelectElement).value,
+    starters:Array.from(document.querySelectorAll<HTMLButtonElement>(".field-player")).map(item=>({role:item.querySelector(".field-role")?.textContent,slot:item.dataset.slotId,occurrenceId:item.dataset.playerId,position:item.dataset.position,x:item.dataset.x,y:item.dataset.y,overall:item.dataset.overall,projectedOverall:item.dataset.projectedOverall})),
+    availableOrder:Array.from(document.querySelectorAll<HTMLElement>(".roster-available .roster-player")).map(item=>item.dataset.playerId),
+    reserves:Array.from(document.querySelectorAll<HTMLElement>(".roster-available .roster-player")).filter(item=>item.querySelector(".roster-status")?.textContent?.startsWith("Reserva")).map(item=>item.dataset.playerId),
+    style:(document.querySelector('[aria-label="Estilo"]') as HTMLSelectElement).value,
+    posture:(document.querySelector('[aria-label="Postura"]') as HTMLSelectElement).value,
+    tempo:(document.querySelector('[aria-label="Ritmo"]') as HTMLSelectElement).value
+  }));
 }
-async function point(page:Page,x:number,y:number){const box=await page.locator(".tactics-field").boundingBox();if(!box)throw Error("Field missing");return {x:box.x+box.width*(.06+.88*x),y:box.y+box.height*(.08+.84*(1-y))};}
-async function drag(page:Page,id:string,x:number,y:number,touch=false){
-  const slot=fieldSlot(page,id);await slot.scrollIntoViewIfNeeded();const box=await slot.boundingBox();if(!box)throw Error("Slot missing");const start={x:box.x+box.width/2,y:box.y+box.height/2},end=await point(page,x,y);
-  expect(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest("[data-slot-id]")?.getAttribute("data-slot-id"),start)).toBe(id);
-  if(touch){const cdp=await page.context().newCDPSession(page);await cdp.send("Input.synthesizeScrollGesture",{x:start.x,y:start.y,xDistance:end.x-start.x,yDistance:end.y-start.y,gestureSourceType:"touch",speed:250,preventFling:true});await cdp.detach();}
-  else{await page.mouse.move(start.x,start.y);await page.mouse.down();await page.mouse.move(end.x,end.y,{steps:8});await page.mouse.up();}
+async function readTactics(page:Page,id:string,matchId?:string){
+  return page.evaluate(async({id,matchId})=>{
+    const query=matchId?`?matchId=${encodeURIComponent(matchId)}`:"?base=true";
+    const response=await fetch(`http://127.0.0.1:3000/saves/${id}/tactics${query}`,{credentials:"include",cache:"no-store"});
+    if(!response.ok)throw new Error(await response.text());return response.json();
+  },{id,matchId});
+}
+async function saveChoice(page:Page,slot:number,name:string,formation:string,posture:string){
+  await page.getByLabel("Formação",{exact:true}).selectOption(formation);
+  await page.getByLabel("Postura",{exact:true}).selectOption(posture);
+  const editor=page.locator(".saved-choice-editor");
+  await openDetails(editor);
+  await page.getByLabel("Vaga de escolha técnica").selectOption(String(slot));
+  await page.locator("#save-choice-name").fill(name);
+  await page.getByRole("button",{name:"Salvar escolha técnica",exact:true}).click();
+  await expect(page.getByRole("status")).toContainText("guardada",{timeout:15000});
+}
+async function prepareMatches(pool:Pool,accountId:string,saveId:string){
+  for(const kind of ["league","cup"] as const){
+    const definition=alignmentDefinition("annual",2027);definition.edition.id=`${kind}-2027`;definition.edition.competitionId=kind;
+    (definition.edition as unknown as Record<string,unknown>).name=kind==="league"?"Brasileirão":"Copa do Brasil";
+    await pool.query("INSERT INTO save_world_editions(account_id,save_id,edition_id,division_id,definition) VALUES($1,$2,$3,'fixture-division-annual',$4)",[accountId,saveId,`${kind}-2027`,JSON.stringify(definition)]);
+    await pool.query(`INSERT INTO save_world_matches(account_id,save_id,match_id,edition_id,phase_id,group_id,round_number,match_date,home_club_id,away_club_id)
+      VALUES($1,$2,$3,$4,'league','all',1,'2027-01-15',$5,'fixture-club-eastfield')`,[accountId,saveId,`${kind}-match`,`${kind}-2027`,tacticsClub]);
+  }
+}
+async function prepareTwentyTwo(pool:Pool,accountId:string,saveId:string,hash:string){
+  const keep=Array.from({length:22},(_,index)=>tacticPlayer(index));
+  await pool.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,club_override_present,club_id)
+    SELECT $1,$2,id,true,NULL FROM catalog_players WHERE source_sha256=$3 AND NOT(id=ANY($4::text[]))
+    ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET club_override_present=true,club_id=NULL`,[accountId,saveId,hash,keep]);
+  const states=[
+    [tacticPlayer(20),{lesionado:false,suspensions:[{competitionId:"league",editionId:"league-2027",remainingMatches:1,effectiveFrom:"2027-01-01"}]}],
+    [tacticPlayer(21),{lesionado:true,previsaoRetorno:"2027-01-20",suspensions:[{competitionId:"league",editionId:"league-2027",remainingMatches:1,effectiveFrom:"2027-01-01"}]}]
+  ] as const;
+  for(const [occurrenceId,state] of states)await pool.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,state_overrides) VALUES($1,$2,$3,$4)
+    ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET state_overrides=save_world_player_overrides.state_overrides||EXCLUDED.state_overrides`,[accountId,saveId,occurrenceId,JSON.stringify({initialState:state})]);
+  await prepareMatches(pool,accountId,saveId);
 }
 
 export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,accountId:string){
-  page.setDefaultTimeout(15000);
-  expect((await pool.query("SELECT current_database() AS db")).rows[0].db).toBe("gestor_futebol_test");
-  const hash=await prepareTacticsFixture(pool),observations:unknown[]=[],ids:string[]=[];
-  const errors:string[]=[];page.on("pageerror",e=>errors.push(e.message));await mkdir(evidence,{recursive:true});
-  await pool.query(`CREATE OR REPLACE FUNCTION task019_legacy() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.manager_name IN ('TASK019 snapshot','TASK019 legacy') THEN NEW.world_model=1; END IF; RETURN NEW; END $$`);
-  await pool.query("CREATE TRIGGER task019_legacy BEFORE INSERT ON saves FOR EACH ROW EXECUTE FUNCTION task019_legacy()");
-  try {
-    for(const model of [1,2]){
-      const id=await page.evaluate(async body=>{const r=await fetch("http://127.0.0.1:3000/saves",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()},body:JSON.stringify(body)});if(!r.ok)throw Error(await r.text());return (await r.json()).save.id;},{managerName:model===1?"TASK019 snapshot":"TASK019 prepared",catalogVersion:hash,clubId:tacticsClub,slotNumber:model});ids.push(id);
-      await expect.poll(async()=>(await pool.query("SELECT lifecycle_state FROM saves WHERE id=$1",[id])).rows[0].lifecycle_state,{timeout:30000}).toBe("ready");
-      expect((await pool.query("SELECT world_model FROM saves WHERE id=$1",[id])).rows[0].world_model).toBe(model);
-      await open(page,id);const initial=await read(page,id);expect(initial.confirmed).toBeNull();expect(initial.context.status).toBe("competition_pending");expect(initial.players).toHaveLength(50);
-      expect((await pool.query("SELECT count(*)::int n FROM save_world_matches WHERE save_id=$1 AND match_date>='2027-01-01'",[id])).rows[0].n).toBe(0);
-      if(model===1){
-        await page.getByLabel("Formação",{exact:true}).selectOption("4-2-3-1");
-        for(const [slot,n] of [["goalkeeper-0-0",0],["defence-0-0",3],["defence-0-1",1],["defence-0-2",2],["defence-0-3",4],["midfield-0-0",5],["midfield-0-1",6],["midfield-1-0",7],["midfield-1-1",8],["midfield-1-2",9],["attack-0-0",10]] as const)await pick(page,slot,n);
-        await page.getByLabel("Formação",{exact:true}).selectOption("4-3-3");
-        observations.push(await proveFormationSwitch(page,browser,id));
-      }else{
-        await page.getByLabel("Formação",{exact:true}).selectOption("4-3-3");
-        for(const [slot,n] of [["goalkeeper-0-0",0],["defence-0-0",3],["defence-0-1",1],["defence-0-2",2],["defence-0-3",4],["midfield-0-0",5],["midfield-0-1",6],["midfield-0-2",7],["attack-0-0",8],["attack-0-1",49],["attack-0-2",9]] as const)await pick(page,slot,n);
+  page.setDefaultTimeout(15000);expect((await pool.query("SELECT current_database() AS db")).rows[0].db).toBe("gestor_futebol_test");
+  const hash=await prepareTacticsFixture(pool),errors:string[]=[];page.on("pageerror",error=>errors.push(error.message));await mkdir(evidence,{recursive:true});
+  await pool.query(`CREATE OR REPLACE FUNCTION task0191_snapshot_world() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
+    IF NEW.manager_name='TASK019.1 snapshot' THEN NEW.world_model=1; END IF; RETURN NEW; END $$`);
+  await pool.query("CREATE TRIGGER task0191_snapshot_world BEFORE INSERT ON saves FOR EACH ROW EXECUTE FUNCTION task0191_snapshot_world()");
+  try{
+    const full=await createSave(page,hash,1,"TASK019.1 snapshot"),restricted=await createSave(page,hash,2,"TASK019.1 prepared");
+    await waitReady(pool,full,accountId);await waitReady(pool,restricted,accountId);
+    expect((await pool.query("SELECT world_model FROM saves WHERE id=$1 AND account_id=$2",[full,accountId])).rows[0].world_model).toBe(1);
+    expect((await pool.query("SELECT world_model FROM saves WHERE id=$1 AND account_id=$2",[restricted,accountId])).rows[0].world_model).toBe(2);
+    await prepareTwentyTwo(pool,accountId,restricted,hash);
+
+    await page.setViewportSize({width:1440,height:900});await openEditor(page,full);
+    const initial=await readTactics(page,full) as {supported:{formations:Array<{id:string}>};players:Array<{occurrenceId:string;adaptation:Array<{position:string;projectedOverall:number;generalOverall:number}>}>;effectiveLineup:{starters:Array<{occurrenceId:string|null}>};choices:unknown[]};
+    expect(initial.supported.formations).toHaveLength(24);expect(initial.players).toHaveLength(50);expect(initial.effectiveLineup.starters.filter(player=>player.occurrenceId)).toHaveLength(11);
+    expect(await page.getByLabel("Formação",{exact:true}).locator("option").count()).toBe(24);
+    const originColors=await page.locator(".field-player .position-origin").evaluateAll(elements=>Array.from(new Set(elements.flatMap(item=>Array.from(item.classList).filter(name=>name.startsWith("position-origin--"))))));
+    expect(originColors).toEqual(expect.arrayContaining(["position-origin--goalkeeper","position-origin--defence","position-origin--midfield","position-origin--attack"]));
+    const allFormationDrawings:string[]=[];
+    for(const formation of initial.supported.formations){
+      await page.getByLabel("Formação",{exact:true}).selectOption(formation.id);await expect(page.locator(".field-player")).toHaveCount(11);
+      const positions=await page.locator(".field-player").evaluateAll(elements=>elements.map(item=>item.getAttribute("data-position")));
+      expect(positions.filter(position=>position==="GK")).toHaveLength(1);allFormationDrawings.push(formation.id);
+      if(formation.id==="6-3-1"||formation.id==="3-6-1"){
+        for(const item of await page.locator(".field-player").all()){
+          await item.click();await expect(item).toHaveAttribute("aria-pressed","true");await item.click();
+        }
+        await page.mouse.move(0,0);const file=`${evidence}/formacao-${formation.id}-desktop.png`;await page.screenshot({path:file,fullPage:true});
       }
-      await page.locator(`[data-candidate-id="${tacticPlayer(model===1?49:10)}"]`).getByRole("button",{name:"Adicionar ao banco"}).click();
-      await page.getByLabel("Postura",{exact:true}).selectOption("attacking");await page.getByLabel("Ritmo",{exact:true}).selectOption("fast");
-      const beforeSuggestion=await snapshot(page);await page.getByRole("button",{name:"Aplicar estilo sugerido"}).click();
-      expect((await snapshot(page)).tactic).toEqual({...beforeSuggestion.tactic,style:"counter_attack"});
-      expect((await snapshot(page)).starters).toEqual(beforeSuggestion.starters);
-      await page.getByLabel("Estilo",{exact:true}).selectOption("vertical");
-      await drag(page,"midfield-0-1",.53,.58);await expect(fieldSlot(page,"midfield-0-1")).toHaveAttribute("data-y","0.58");
-      const beforeInvalid=await snapshot(page);await drag(page,"attack-0-0",.25,.5);
-      await expect(page.getByRole("status")).toContainText("Posição anterior restaurada");expect(await snapshot(page)).toEqual(beforeInvalid);
-      // Switching browser tabs does not refresh/erase the unsaved draft.
-      const transient=await page.context().newPage();await transient.goto("about:blank");await page.bringToFront();await transient.close();expect(await snapshot(page)).toEqual(beforeInvalid);
-      await persist(page);const first=await read(page,id);expect(first.confirmed!.lineup).toEqual(beforeInvalid);
-      await page.locator(".tactics-heading").scrollIntoViewIfNeeded();await page.screenshot({path:`${evidence}/editor-modelo-${model}-desktop.png`,fullPage:true});
-      const previewRequests:string[]=[];const collect=(request:Request)=>{if(/\/tactics|\/world\/players\//.test(request.url()))previewRequests.push(request.url());};page.on("request",collect);
-      await page.getByRole("link",{name:"Central da carreira",exact:true}).click();await expect(page.locator(".lineup-preview-player")).toHaveCount(11);page.off("request",collect);
-      expect([...new Set(previewRequests)]).toEqual([`http://127.0.0.1:3000/saves/${id}/tactics/summary`]);expect(previewRequests.length).toBeLessThanOrEqual(2); // StrictMode cancels its first mount in development.
-      for(const p of first.confirmed!.lineup.starters)await expect(page.locator(`.lineup-preview-player[data-player-id="${p.occurrenceId}"]`)).toHaveAttribute("data-y",String(p.y));
-      await page.locator('[data-panel-id="squad-tactics"]').scrollIntoViewIfNeeded();await page.screenshot({path:`${evidence}/previa-modelo-${model}-desktop.png`,fullPage:true});
-      await page.reload();await page.locator('[data-panel-id="squad-tactics"]').click();await page.getByRole("link",{name:"Escalação",exact:true}).click();await expect(fieldSlot(page,"goalkeeper-0-0")).toHaveAttribute("data-player-id",tacticPlayer(0));
-      expect(await snapshot(page)).toEqual(first.confirmed!.lineup);
-      const sql=(await pool.query("SELECT confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2",[accountId,id])).rows[0].confirmed;
-      expect(sql).toEqual(first.confirmed);observations.push({model,saveId:id,first:sql,restored:await snapshot(page),withoutScheduledMatch:true,previewRequests});
     }
-    const legacyId=await page.evaluate(async body=>{const response=await fetch("http://127.0.0.1:3000/saves",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()},body:JSON.stringify(body)});if(!response.ok)throw Error(await response.text());return (await response.json()).save.id;},{managerName:"TASK019 legacy",catalogVersion:hash,clubId:tacticsClub,slotNumber:3});
-    await expect.poll(async()=>(await pool.query("SELECT lifecycle_state FROM saves WHERE id=$1 AND account_id=$2",[legacyId,accountId])).rows[0]?.lifecycle_state,{timeout:30000}).toBe("ready");
-    const legacyLineup=validLineup();legacyLineup.starters[8].x=.5;legacyLineup.starters[8].y=.85;legacyLineup.starters[9].x=.5;legacyLineup.starters[9].y=.85;
-    const seeded=await page.evaluate(async({id,lineup})=>{const url=`http://127.0.0.1:3000/saves/${id}/tactics`,current=await(await fetch(`${url}?base=true`,{credentials:"include"})).json();const response=await fetch(url,{method:"PUT",credentials:"include",headers:{"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()},body:JSON.stringify({expectedRevision:current.revision,lineup,matchId:null})});return {status:response.status,body:await response.json()};},{id:legacyId,lineup:legacyLineup});
-    expect(seeded.status).toBe(200);expect(seeded.body.confirmed.lineup).toEqual(legacyLineup);
-    const legacyDbBefore=(await pool.query("SELECT confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2",[accountId,legacyId])).rows[0].confirmed;
-    await open(page,legacyId);expect(canonicalLineup(await snapshot(page))).toEqual(canonicalLineup(legacyLineup));
-    expect(await fieldSlot(page,"attack-0-0").getAttribute("data-player-id")).toBe(tacticPlayer(8));
-    expect(await fieldSlot(page,"attack-0-1").getAttribute("data-player-id")).toBe(tacticPlayer(9));
-    await expect(fieldSlot(page,"attack-0-0")).toHaveAttribute("data-x","0.5");await expect(fieldSlot(page,"attack-0-1")).toHaveAttribute("data-x","0.5");
-    expect((await pool.query("SELECT confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2",[accountId,legacyId])).rows[0].confirmed).toEqual(legacyDbBefore);
-    await page.getByLabel("Selecionar vaga no campo",{exact:true}).selectOption("attack-0-0");
-    await expect(fieldSlot(page,"attack-0-0")).toHaveAttribute("aria-pressed","true");await expect(page.locator(".selected-player")).toHaveText("Tactics Athlete 08");
-    await page.screenshot({path:`${evidence}/legacy-overlap-before-manual.png`,fullPage:true});
-    for(let step=0;step<4;step++)await page.getByRole("button",{name:"Esquerda",exact:true}).click();
-    await expect(fieldSlot(page,"attack-0-0")).toHaveAttribute("data-x","0.4");
-    await persist(page);const legacySaved=(await read(page,legacyId)).confirmed!.lineup;
-    expect(byOccurrence(legacySaved).find(player=>player.occurrenceId===tacticPlayer(8))).toMatchObject({position:"LW",x:.4,y:.85});
-    expect(byOccurrence(legacySaved).find(player=>player.occurrenceId===tacticPlayer(9))).toMatchObject({position:"RW",x:.5,y:.85});
-    await reopenFromCentral(page,legacyId);expect(canonicalLineup(await snapshot(page))).toEqual(canonicalLineup(legacySaved));
-    await page.locator(".tactics-field").scrollIntoViewIfNeeded();await page.screenshot({path:`${evidence}/legacy-overlap-after-manual.png`,fullPage:true});
-    observations.push({legacy:{saveId:legacyId,worldModel:1,duplicateCoordinatesPreservedOnOpen:true,accessibleSelectionBySlot:true,manualCorrectionPersisted:true,before:legacyLineup,after:legacySaved}});
-    await open(page,ids[1]);
-    const [a,b]=ids,stableA=(await read(page,a)).confirmed;
-    // Every formation is chosen AND saved through the controls, then verified through GET.
-    for(const formation of ["4-4-2","3-5-2","5-3-2","4-2-3-1","4-3-3"]){
-      await fieldSlot(page,"goalkeeper-0-0").click();await page.getByRole("button",{name:"Posicionar por toque"}).click();
-      await expect(page.getByRole("button",{name:"Posicionar por toque"})).toHaveAttribute("aria-pressed","true");
-      await page.getByLabel("Forma\u00e7\u00e3o",{exact:true}).selectOption(formation);
-      await expect(page.getByRole("button",{name:"Posicionar por toque"})).toHaveAttribute("aria-pressed","false");
-      if(formation==="4-2-3-1"){
-        const before=await snapshot(page);await page.screenshot({path:`${evidence}/formation-bands.png`,fullPage:true});await drag(page,"midfield-0-0",.3,.62);await expect(page.getByRole("status")).toContainText("dois meias recuados");expect(await snapshot(page)).toEqual(before);
-      }
-      await persist(page);expect((await read(page,b)).confirmed!.lineup).toEqual(await snapshot(page));
-    }
-    // General OVR stays 70; goalkeeper and striker homonyms remain distinct occurrences.
-    await page.getByLabel("Buscar atleta").fill("Alex Homonym");await expect(page.locator(".tactics-candidate")).toHaveCount(2);
-    await pick(page,"goalkeeper-0-0",49);await expect(page.locator(".adaptation")).toContainText("Na posição 8");await expect(page.locator(".adaptation")).toContainText("Perda 62");
-    await persist(page);await pick(page,"goalkeeper-0-0",0);await page.getByLabel("Buscar atleta").fill("");
-    await pick(page,"goalkeeper-0-0",10);await expect(page.locator(`[data-reserve-id="${tacticPlayer(0)}"]`)).toBeVisible();
-    await pick(page,"goalkeeper-0-0",0);
-    for(let n=11;n<=24;n++)await page.locator(`[data-candidate-id="${tacticPlayer(n)}"]`).getByRole("button",{name:"Adicionar ao banco"}).click();
-    await expect(page.locator("[data-reserve-id]")).toHaveCount(15);
-    await page.locator(`[data-candidate-id="${tacticPlayer(25)}"]`).getByRole("button",{name:"Adicionar ao banco"}).click();await expect(page.getByRole("status")).toContainText("Limite de 26 relacionados");
-    await page.getByRole("button",{name:"Subir reserva 2",exact:true}).click();await persist(page);
-    expect((await read(page,b)).confirmed!.lineup.reserves).toHaveLength(15);
-    // Known unavailability appears on reopening the saved team and the real PUT returns 422.
-    await pool.query("INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,state_overrides) VALUES($1,$2,$3,$4) ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET state_overrides=EXCLUDED.state_overrides",[accountId,b,tacticPlayer(0),JSON.stringify({initialState:{lesionado:true}})]);
-    await page.reload();await fieldSlot(page,"goalkeeper-0-0").click();await expect(page.locator(".availability")).toContainText("Lesionado");
-    const injuredBefore=await snapshot(page);await page.getByRole("button",{name:"Salvar escalação",exact:true}).click();await expect(page.getByRole("alert")).toContainText("Lesionado");expect(await snapshot(page)).toEqual(injuredBefore);
-    await pick(page,"goalkeeper-0-0",25);await persist(page); // Allowed improvisation; injured player is now outside the relation.
-    // Response lost AFTER commit; retry keeps its key/body even when another tab has advanced revision.
-    await page.getByLabel("Estilo",{exact:true}).selectOption("possession");
-    const commands:{key:string;body:string}[]=[];let drop=true;
-    await page.route(`**/saves/${b}/tactics`,async route=>{if(route.request().method()!=="PUT")return route.continue();commands.push({key:route.request().headers()["idempotency-key"],body:route.request().postData()!});if(drop){drop=false;await route.fetch();await route.abort();}else await route.continue();});
-    await page.getByRole("button",{name:"Salvar escalação",exact:true}).click();await expect(page.getByRole("button",{name:"Tentar novamente o salvamento"})).toBeEnabled();
-    const second=await page.context().newPage();second.setDefaultTimeout(15000);await open(second,b);await second.getByLabel("Ritmo",{exact:true}).selectOption("controlled");await persist(second);const newer=(await read(second,b)).confirmed;
-    await page.getByRole("button",{name:"Tentar novamente o salvamento"}).click();await expect(page.getByRole("status")).toContainText("mais recente");expect(commands[0]).toEqual(commands[1]);expect((await read(page,b)).confirmed).toEqual(newer);await page.unroute(`**/saves/${b}/tactics`);
-    // Separate concurrent edits must be compared explicitly; local choices survive the 409.
-    await second.reload();await expect(second.getByLabel("Estilo",{exact:true})).toHaveValue("possession");
-    await page.getByLabel("Estilo",{exact:true}).selectOption("balanced");await persist(page);
-    await second.getByLabel("Postura",{exact:true}).selectOption("defensive");const local=await snapshot(second);
-    await second.getByRole("button",{name:"Salvar escalação",exact:true}).click();await expect(second.getByRole("alert")).toContainText("outra aba");expect(await snapshot(second)).toEqual(local);
-    await second.getByRole("button",{name:"Carregar versão atual para comparar"}).click();await expect(second.getByRole("heading",{name:"Versão do servidor"})).toBeVisible();
-    await second.getByRole("button",{name:"Manter meu rascunho para revisão"}).click();expect(await snapshot(second)).toEqual(local);await persist(second);await second.close();
-    await page.reload();await expect(page.getByLabel("Postura",{exact:true})).toHaveValue("defensive");
-    // Before-commit failure and pending double submission: no loss, no duplicate command.
-    let reject=true,puts=0;await page.route(`**/saves/${b}/tactics`,route=>{if(route.request().method()!=="PUT")return route.continue();puts++;if(reject){reject=false;return route.abort();}return route.continue();});
-    await page.getByLabel("Estilo",{exact:true}).selectOption("reactive");const networkDraft=await snapshot(page);
-    await page.getByRole("button",{name:"Salvar escalação",exact:true}).click();await expect(page.getByRole("alert")).toContainText("rascunho está preservado");expect(await snapshot(page)).toEqual(networkDraft);
-    await page.getByRole("button",{name:"Tentar novamente o salvamento"}).click();await expect(page.getByRole("status")).toContainText("Escalação salva");expect(puts).toBe(2);await page.unroute(`**/saves/${b}/tactics`);
-    let release!:()=>void;const gate=new Promise<void>(resolve=>release=resolve);puts=0;
-    await page.route(`**/saves/${b}/tactics`,async route=>{puts++;await gate;await route.continue();});
-    await page.getByRole("button",{name:"Salvar escalação",exact:true}).click();await expect(page.getByRole("button",{name:"Salvando…"})).toBeDisabled();expect(puts).toBe(1);release();await expect(page.getByRole("status")).toContainText("Escalação salva");await page.unroute(`**/saves/${b}/tactics`);
-    // Real touchscreen drag plus destination tap and keyboard adjustment, all saved through UI.
-    const context=await browser.newContext({baseURL:"http://127.0.0.1:5173",viewport:{width:844,height:390},hasTouch:true,isMobile:true,storageState:await page.context().storageState()});
-    context.setDefaultTimeout(15000);const phone=await context.newPage();await open(phone,b);
-    await activate(phone,fieldSlot(phone,"midfield-0-1"));
-    await phone.getByLabel("Buscar atleta").fill("Tactics Athlete 10");
-    await activate(phone,phone.locator(`[data-candidate-id="${tacticPlayer(10)}"]`).getByRole("button",{name:"Trocar com esta vaga"}));
-    await expect(fieldSlot(phone,"midfield-0-1")).toHaveAttribute("data-player-id",tacticPlayer(10));
-    await phone.getByLabel("Buscar atleta").fill("Alex Homonym");
-    await activate(phone,phone.locator(`[data-candidate-id="${tacticPlayer(49)}"]`).getByRole("button",{name:"Trocar com esta vaga"}));
-    await expect(fieldSlot(phone,"midfield-0-1")).toHaveAttribute("data-player-id",tacticPlayer(49));await phone.getByLabel("Buscar atleta").fill("");
-    await drag(phone,"midfield-0-1",.48,.65,true);const draggedY=Number(await fieldSlot(phone,"midfield-0-1").getAttribute("data-y"));expect(draggedY).toBeGreaterThan(.6);expect(draggedY).toBeLessThan(.7);
-    const placeButton=phone.getByRole("button",{name:"Posicionar por toque"});await activate(phone,placeButton);await expect(placeButton).toHaveAttribute("aria-pressed","true");
-    await fieldSlot(phone,"midfield-0-1").scrollIntoViewIfNeeded();const destination=await point(phone,.52,.59);
-    expect(destination.y).toBeGreaterThan(0);expect(destination.y).toBeLessThan(390);
-    await phone.touchscreen.tap(destination.x,destination.y);await expect.poll(async()=>Number(await fieldSlot(phone,"midfield-0-1").getAttribute("data-y"))).toBeCloseTo(.59,2);const tappedY=Number(await fieldSlot(phone,"midfield-0-1").getAttribute("data-y"));
-    await activate(phone,phone.getByRole("button",{name:"Avançar",exact:true}));await expect.poll(async()=>Number(await fieldSlot(phone,"midfield-0-1").getAttribute("data-y"))).toBeCloseTo(tappedY+.025,4);
-    await persist(phone);expect((await read(phone,b)).confirmed!.lineup).toEqual(await snapshot(phone));
-    await phone.locator(".tactics-field").scrollIntoViewIfNeeded();await phone.screenshot({path:`${evidence}/editor-844.png`,fullPage:true});await phone.screenshot({path:`${evidence}/editor-844-viewport.png`});expect(await phone.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);
-    await activate(phone,phone.getByRole("link",{name:"Central da carreira",exact:true}));await expect(phone.locator(".lineup-preview-player")).toHaveCount(11);await phone.locator('[data-panel-id="squad-tactics"]').scrollIntoViewIfNeeded();await phone.screenshot({path:`${evidence}/previa-844.png`});
-    await open(phone,b);await phone.setViewportSize({width:667,height:375});await activate(phone,fieldSlot(phone,"midfield-0-1"));await activate(phone,phone.getByRole("button",{name:"Recuar",exact:true}));await persist(phone);await phone.locator(".tactics-field").scrollIntoViewIfNeeded();await phone.screenshot({path:`${evidence}/editor-667.png`,fullPage:true});await phone.screenshot({path:`${evidence}/editor-667-viewport.png`});expect(await phone.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);await context.close();
-    await page.reload();await fieldSlot(page,"midfield-0-1").focus();await page.keyboard.press("ArrowLeft");await page.getByRole("button",{name:"Salvar escalação",exact:true}).focus();await page.keyboard.press("Enter");await expect(page.getByRole("status")).toContainText("Escalação salva");
-    expect((await read(page,a)).confirmed).toEqual(stableA);expect(errors).toEqual([]);
-    expect((await pool.query("SELECT confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2",[accountId,b])).rows[0].confirmed).toEqual((await read(page,b)).confirmed);
-    await writeFile(`${evidence}/browser.json`,JSON.stringify({observations,finalPrepared:(await read(page,b)).confirmed,isolatedSnapshotUnchanged:true,allFiveFormationsSaved:true,invalidDragsReverted:true,relatedLimit26:true,homonyms:true,improvisation:true,injury422:true,lostResponseSameCommand:commands[0].key===commands[1].key,concurrentRevisionCompared:true,touchDragAndDestination:true,previewOnlySummaryRequest:true,finalSqlMatchesHttp:true,keyboard:true,viewports:[[1440,900],[844,390],[667,375]]},null,2)+"\n");
-  }catch(error){console.error(JSON.stringify({errors,url:page.url(),body:(await page.locator("body").innerText()).slice(0,2000)}));await page.screenshot({path:"test-results/lineup-failure.png",fullPage:true});throw error;}finally{await pool.query("DROP TRIGGER IF EXISTS task019_legacy ON saves");await pool.query("DROP FUNCTION IF EXISTS task019_legacy()");}
+    await page.getByLabel("Formação",{exact:true}).selectOption("4-3-3");
+    const frontline=await page.locator(".field-role").allTextContents();expect(frontline).toContain("Ponta esquerda");expect(frontline).toContain("Centroavante");expect(frontline).toContain("Ponta direita");
+    for(const position of ["LW","ST","RW"]){const marker=page.locator(`.field-player[data-position="${position}"]`);await marker.click();await expect(marker).toHaveAttribute("aria-pressed","true");await marker.click();}
+    const beforeCoach=await snapshot(page);await page.getByRole("button",{name:"Escolha do técnico",exact:true}).click();await expect(page.getByRole("button",{name:"Desfazer",exact:true})).toBeVisible();
+    await page.getByRole("button",{name:"Desfazer",exact:true}).click();await expect.poll(()=>snapshot(page)).toEqual(beforeCoach);
+
+    await page.getByLabel("Buscar por nome ou posição").fill("Alex Homonym");
+    const forward=page.locator(`.roster-select[data-player-id="${tacticPlayer(49)}"]`);await expect(forward).toBeVisible();await forward.click();
+    const keeper=page.locator('.field-player[data-position="GK"]');await expect(keeper.locator(".field-preview")).toContainText("Como Goleiro: OVR 8");
+    await page.screenshot({path:`${evidence}/previa-ovr-goleiro-desktop.png`,fullPage:false});await keeper.click();
+    await expect(keeper).toHaveAttribute("data-player-id",tacticPlayer(49));await expect(keeper).toHaveAttribute("data-projected-overall","8");
+    await expect(keeper.locator(".position-origin")).toHaveClass(/position-origin--attack/);
+    expect(await keeper.locator(".field-rating").innerText()).toContain("OVR 70");expect(await keeper.getAttribute("aria-label")).toContain("Como Goleiro: OVR 8");
+    const keyboardTarget=page.locator('.field-player[data-position="CB"]').first(),keyboardX=Number(await keyboardTarget.getAttribute("data-x"));
+    await keyboardTarget.focus();await keyboardTarget.press("ArrowLeft");await expect.poll(async()=>Number(await keyboardTarget.getAttribute("data-x"))).toBeCloseTo(keyboardX-0.025,3);
+    await keyboardTarget.press("ArrowRight");await expect.poll(async()=>Number(await keyboardTarget.getAttribute("data-x"))).toBeCloseTo(keyboardX,3);
+    await page.getByLabel("Buscar por nome ou posição").fill("");
+    const outOfRelation=page.locator(".roster-available .roster-player").filter({hasText:"Fora da relação"}).first();await expect(outOfRelation).toBeVisible();
+    const movedId=await outOfRelation.getAttribute("data-player-id"),movedName=(await outOfRelation.locator(".roster-copy > strong").innerText()).trim();
+    await page.getByRole("button",{name:`Subir ${movedName} na ordem`}).click();
+    await expect(page.locator(`.roster-available .roster-player[data-player-id="${movedId}"] .roster-status`)).toHaveText("Reserva · 15/15");
+    await page.screenshot({path:`${evidence}/disponiveis-fronteira-15-16-desktop.png`,fullPage:true});
+    const dragSource=page.locator(".roster-available .roster-player").first(),dragId=await dragSource.getAttribute("data-player-id"),dragTarget=page.locator('.field-player[data-position="CB"]').first();
+    await dragSource.dragTo(dragTarget);await expect(dragTarget).toHaveAttribute("data-player-id",dragId!);
+    const moved=await snapshot(page);await page.getByRole("button",{name:"Salvar escalação",exact:true}).click();await expect(page.getByRole("status")).toContainText("Escalação salva");
+    const saved=await readTactics(page,full) as {confirmed:{lineup:{formation:string;starters:Array<{occurrenceId:string;position:string;x:number;y:number}>;reserves:string[];rosterOrder:string[]};revision:string}};
+    expect(saved.confirmed.lineup.formation).toBe(moved.formation);expect(saved.confirmed.lineup.starters).toHaveLength(11);expect(saved.confirmed.lineup.reserves).toHaveLength(15);
+    await page.reload();await openEditor(page,full);expect((await snapshot(page)).starters.map(player=>player.occurrenceId)).toEqual(moved.starters.map(player=>player.occurrenceId));
+
+    await saveChoice(page,1,"Pressão em casa","4-3-3","attacking");
+    await saveChoice(page,2,"Jogo fora","5-4-1","defensive");
+    await saveChoice(page,3,"Plano alternativo","6-3-1","balanced");
+    const choices=page.locator(".saved-choice-list");await choices.locator("summary").click();
+    await expect(choices.locator("li")).toHaveCount(3);
+    const outsideDraft=await snapshot(page);
+    const away=choices.locator("li").filter({hasText:"Jogo fora"});await away.getByRole("button",{name:"Carregar"}).click();
+    await expect(page.getByLabel("Formação",{exact:true})).toHaveValue("5-4-1");await expect(page.getByLabel("Postura",{exact:true})).toHaveValue("defensive");
+    await page.getByRole("button",{name:"Desfazer",exact:true}).click();await expect.poll(()=>snapshot(page)).toEqual(outsideDraft);
+    await page.locator(".tactics-controls select").nth(0).selectOption("5-4-1");await page.locator(".tactics-controls select").nth(2).selectOption("defensive");
+    await choices.locator("li").filter({hasText:"Jogo fora"}).getByRole("button",{name:"Substituir"}).click();
+    const choiceEditor=page.locator(".saved-choice-editor");await openDetails(choiceEditor);
+    await page.getByLabel("Nome (opcional)").fill("Jogo fora revisto");await page.getByLabel("Confirme a substituição de Jogo fora").fill("Jogo fora");
+    await page.getByRole("button",{name:"Salvar escolha técnica",exact:true}).click();await expect(page.getByRole("status")).toContainText("guardada");
+    const savedList=page.locator(".saved-choice-list");await openDetails(savedList);await savedList.locator("li").filter({hasText:"Plano alternativo"}).getByRole("button",{name:"Excluir"}).click();
+    await expect(savedList.locator("li")).toHaveCount(2);
+    await saveChoice(page,3,"Plano reutilizado","3-6-1","attacking");
+    const serverChoices=await readTactics(page,full) as {choices:Array<{slotNumber:number;name:string;formation:string;posture:string;starters:Array<{occurrenceId:string}>}>};
+    expect(serverChoices.choices.map(choice=>choice.name)).toEqual(["Pressão em casa","Jogo fora revisto","Plano reutilizado"]);
+    expect(serverChoices.choices.map(choice=>choice.formation)).toEqual(["4-3-3","5-4-1","3-6-1"]);
+    expect((await pool.query("SELECT count(*)::int n FROM save_tactics_choices WHERE account_id=$1 AND save_id=$2",[accountId,full])).rows[0].n).toBe(3);
+    await openDetails(page.locator(".saved-choice-list"));await page.screenshot({path:`${evidence}/escolhas-tecnicas-desktop.png`,fullPage:true});
+    const choiceRows=await pool.query("SELECT slot_number,choice_name,choice FROM save_tactics_choices WHERE account_id=$1 AND save_id=$2 ORDER BY slot_number",[accountId,full]);
+    expect(choiceRows.rows).toHaveLength(3);expect(choiceRows.rows[1].choice.starters).toHaveLength(11);
+
+    const desktopContext=await browser.newContext({baseURL:WEB_BASE_URL,viewport:{width:844,height:390},hasTouch:true,isMobile:true,storageState:await page.context().storageState()});
+    await redirectLegacyApiRequests(desktopContext);
+    try{
+      const phone=await desktopContext.newPage();phone.setDefaultTimeout(15000);await openEditor(phone,full);
+      await phone.locator(".saved-choice-list summary").tap();await expect(phone.locator(".saved-choice-list li")).toHaveCount(3);
+      await phone.screenshot({path:`${evidence}/escolhas-tecnicas-844x390.png`,fullPage:true});
+      await phone.locator(".saved-choice-list li").filter({hasText:"Jogo fora revisto"}).getByRole("button",{name:"Carregar"}).tap();
+      await expect(phone.getByLabel("Formação",{exact:true})).toHaveValue("5-4-1");
+      const phoneCandidate=phone.locator(".roster-available .roster-select").first();await phoneCandidate.tap();
+      await expect(phone.locator(".field-preview").first()).toContainText("Como");
+      await phone.locator('.field-player[data-position="CM"]').first().tap();
+      await expect(phone.getByRole("button",{name:"Salvar escalação",exact:true})).toBeEnabled();
+      await phone.getByRole("button",{name:"Salvar escalação",exact:true}).tap();await expect(phone.getByRole("status")).toContainText("Escalação salva");
+      await phone.locator(".tactics-field").scrollIntoViewIfNeeded();await phone.screenshot({path:`${evidence}/editor-elenco-844x390.png`,fullPage:true});await phone.screenshot({path:`${evidence}/editor-elenco-844x390-viewport.png`});
+      expect(await phone.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBe(0);
+    }finally{await desktopContext.close();}
+
+    await page.setViewportSize({width:1440,height:900});await openEditor(page,restricted);await page.getByLabel("Disponibilidade para partida").selectOption("league-match");
+    await expect(page.locator(".roster-available header strong")).toHaveText("Reservas · 9/15");
+    const injurySection=page.locator(".roster-injured"),suspendedSection=page.locator(".roster-suspended");
+    await expect(injurySection).toBeVisible();await expect(suspendedSection).toBeVisible();
+    const order=await page.locator(".tactics-roster > .roster-section").evaluateAll(items=>items.map(item=>item.classList.contains("roster-available")?"available":item.classList.contains("roster-injured")?"injured":item.classList.contains("roster-suspended")?"suspended":"other"));
+    expect(order.indexOf("injured")).toBe(order.indexOf("available")+1);
+    await expect(injurySection).toContainText("Tactics Athlete 21");await expect(injurySection).toContainText("retorno previsto");await expect(injurySection).toContainText("Brasileirão");
+    await expect(suspendedSection).toContainText("Tactics Athlete 20");await expect(suspendedSection).toContainText("Brasileirão");
+    expect(await injurySection.locator(`.roster-player[data-player-id="${tacticPlayer(21)}"]`).count()).toBe(1);
+    await expect(injurySection.locator(`.roster-player[data-player-id="${tacticPlayer(21)}"] .roster-select`)).toHaveCount(0);
+    await expect(suspendedSection.locator(`.roster-player[data-player-id="${tacticPlayer(20)}"] .roster-select`)).toHaveCount(0);
+    await page.screenshot({path:`${evidence}/disponiveis-contundidos-suspensos-desktop.png`,fullPage:true});
+    await page.getByLabel("Disponibilidade para partida").selectOption("cup-match");
+    const cupView=await readTactics(page,restricted,"cup-match") as {players:Array<{occurrenceId:string;availability:{status:string;reasons:string[]}}>;effectiveLineup:{reserves:string[]}};
+    expect(cupView.players.find(player=>player.occurrenceId===tacticPlayer(20))?.availability).toMatchObject({status:"eligible",reasons:[]});
+    await expect(page.locator(".roster-suspended")).toHaveCount(0);await expect(page.locator(".roster-injured")).toContainText("Tactics Athlete 21");
+    const browserEvidence={
+      fullSave:full,restrictedSave:restricted,modelFormats:[1,2],route:"Central da carreira → Elenco e táticas → Escalação",formations:allFormationDrawings,
+      fieldMarkersClicked:["6-3-1","3-6-1"],frontThree:["Ponta esquerda","Centroavante","Ponta direita"],coachUndo:true,keyboardFieldAdjustment:true,originColors,adaptedPlayerRetainsAttackColor:true,ovrPreview:{player:tacticPlayer(49),origin:70,goalkeeper:8,matchedAfterSwap:true},
+      rosterBoundary:{movedPlayer:movedId,movedName,now:"Reserva · 15/15"},mouseDrag:true,savedLineupReopened:true,
+      choices:serverChoices.choices.map(choice=>({slotNumber:choice.slotNumber,name:choice.name,formation:choice.formation,posture:choice.posture,starters:choice.starters.length})),
+      choiceLoadUndo:true,choiceReplacement:true,choiceDeletionAndReuse:true,availability:{eligibleReserves:9,injuredBelowAvailable:true,injuredSuspendedShownOnce:true,competitionOnlySuspensionEligibleInCup:true},
+      viewports:[[1440,900],[844,390]],errors
+    };
+    await page.screenshot({path:`${evidence}/competicao-seletor-copa-desktop.png`,fullPage:true});
+    const phoneContext=await browser.newContext({baseURL:WEB_BASE_URL,viewport:{width:844,height:390},hasTouch:true,isMobile:true,storageState:await page.context().storageState()});
+    await redirectLegacyApiRequests(phoneContext);
+    try{
+      const phone=await phoneContext.newPage();phone.setDefaultTimeout(15000);await openEditor(phone,restricted);await phone.getByLabel("Disponibilidade para partida").selectOption("league-match");
+      await expect(phone.locator(".roster-available header strong")).toHaveText("Reservas · 9/15");await expect(phone.locator(".roster-injured")).toContainText("Tactics Athlete 21");
+      expect(await phone.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBe(0);
+      await phone.screenshot({path:`${evidence}/disponiveis-contundidos-9-reservas-844x390.png`,fullPage:true});
+      await phone.screenshot({path:`${evidence}/disponiveis-contundidos-9-reservas-844x390-viewport.png`});
+      await phone.getByLabel("Disponibilidade para partida").selectOption("cup-match");
+      const availablePlayer=phone.locator(`.roster-available .roster-player[data-player-id="${tacticPlayer(20)}"] .roster-select`);
+      const inField=phone.locator(`.field-player[data-player-id="${tacticPlayer(20)}"]`);
+      await expect.poll(async()=>await availablePlayer.count()+await inField.count()).toBeGreaterThan(0);
+      expect(await readTactics(phone,restricted,"cup-match").then((data:{players:Array<{occurrenceId:string;availability:{status:string}}>})=>data.players.find(player=>player.occurrenceId===tacticPlayer(20))?.availability.status)).toBe("eligible");
+    }finally{await phoneContext.close();}
+    await writeFile(`${evidence}/browser.json`,JSON.stringify(browserEvidence,null,2)+"\n");expect(errors).toEqual([]);
+  }catch(error){
+    console.error(JSON.stringify({url:page.url(),errors,body:(await page.locator("body").innerText()).slice(0,2500)}));
+    await page.screenshot({path:"test-results/task0191-failure.png",fullPage:true});throw error;
+  }finally{
+    await pool.query("DROP TRIGGER IF EXISTS task0191_snapshot_world ON saves");await pool.query("DROP FUNCTION IF EXISTS task0191_snapshot_world()");
+  }
 }

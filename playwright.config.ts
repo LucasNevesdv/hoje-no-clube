@@ -1,11 +1,16 @@
 import { defineConfig } from "@playwright/test";
 
+const apiPort = process.env.E2E_API_PORT ?? "3000";
+const webPort = process.env.E2E_WEB_PORT ?? "5173";
+const apiBaseUrl = process.env.E2E_API_BASE_URL ?? `http://127.0.0.1:${apiPort}`;
+const webBaseUrl = process.env.E2E_WEB_BASE_URL ?? `http://127.0.0.1:${webPort}`;
+
 export default defineConfig({
   testDir: "./frontend/tests/e2e",
   fullyParallel: true,
   reporter: "list",
   use: {
-    baseURL: "http://127.0.0.1:5173",
+    baseURL: webBaseUrl,
     headless: true,
     locale: "pt-BR",
     timezoneId: "America/Sao_Paulo"
@@ -13,18 +18,18 @@ export default defineConfig({
   webServer: [
     {
       command: "node --env-file-if-exists=.env --import tsx backend/scripts/auth-e2e-server.ts",
-      url: "http://127.0.0.1:3000/healthz",
+      url: `${apiBaseUrl}/healthz`,
       reuseExistingServer: false,
       timeout: 30_000,
       stdout: "pipe",
-      env: { API_HOST: "127.0.0.1", API_PORT: "3000", API_LOG_LEVEL: "warn" }
+      env: { API_HOST: "127.0.0.1", API_PORT: apiPort, API_LOG_LEVEL: "warn", AUTH_ALLOWED_ORIGIN: webBaseUrl }
     },
     {
-      command: "npm run dev:frontend",
-      url: "http://127.0.0.1:5173",
+      command: `npm run dev --workspace=@futebas/frontend -- --port ${webPort} --bypass-lock`,
+      url: webBaseUrl,
       reuseExistingServer: false,
       timeout: 30_000,
-      env: { VITE_API_BASE_URL: "http://127.0.0.1:3000" }
+      env: { VITE_API_BASE_URL: apiBaseUrl }
     }
   ]
 });
