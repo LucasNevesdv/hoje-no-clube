@@ -72,4 +72,6 @@ Durante a validação foram corrigidos os nomes acessíveis dos seletores, a com
 
 ## Publicação
 
-Base: `98969237fd1bc3947fc3eb5bbaf4d6657a29e80c`, branch `homologação`. Hash publicado será registrado após push normal e conferência remota.
+Base: `98969237fd1bc3947fc3eb5bbaf4d6657a29e80c`, branch `homologação`. Implementação e evidências publicadas por push normal em `origin/homologação`: **`8dc4851a58b18e0d597db4a06d2a054a444887ad`**. `git ls-remote origin refs/heads/homologação` confirmou esse mesmo hash em 13/12/2026. O commit documental seguinte registra esta conferência.
+
+As evidências antigas regeneradas pela suíte foram restauradas. A pasta local preexistente `.vscode/` foi preservada e ficou fora do commit. TASK-019 pronta para revisão, aceite de Lucas em aberto; TASK-020 não iniciada.
