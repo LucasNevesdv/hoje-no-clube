@@ -41,6 +41,11 @@ const financeCommandEventTypes = new Map([
   ["finance.infrastructure-financing", "finance.infrastructure-financing-recorded"]
 ]);
 const financeEventTypes = new Set(financeCommandEventTypes.values());
+const obligationEventTypes = new Set([
+  "finance.obligation-recorded", "finance.obligation-settled",
+  "finance.obligation-insufficient-funds", "finance.obligation-shortfall-updated",
+  "finance.obligation-alert-cleared"
+]);
 
 function parseStoredInteger(value: JsonValue | undefined, allowNegative: boolean, allowZero: boolean): bigint | null {
   if (typeof value !== "string") return null;
@@ -87,7 +92,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   const preparedBase = world?.storage_model === "catalog_base_v2";
   if (!world || world.status !== "ready" || world.world_date !== save.world_date || world.source_sha256 !== save.catalog_version_sha256) issues.push("WORLD_STATE_INVALID");
   for (const [table, records] of Object.entries(snapshot.tables)) {
-    if (table.startsWith("save_world") || table.startsWith("save_finance") || ["save_tactics","save_tactics_choices","events","command_receipts"].includes(table)) {
+    if (table.startsWith("save_world") || table.startsWith("save_finance") || ["save_tactics","save_tactics_choices","events","command_receipts","event_outbox"].includes(table)) {
       if (records.some(row=>row.account_id!==save.account_id || row.save_id!==save.id)) issues.push(`CROSS_SAVE_REFERENCE:${table}`);
     }
   }
@@ -203,10 +208,93 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     }
   }
   const financeTransactions = rows("save_finance_transactions");
-  const financeById = new Map<string, SnapshotRow>();
-  const financeSources = new Set<string>();
   const eventsById = new Map(eventRows.map(event => [String(event.event_id), event]));
   const commandsById = new Map(commandRows.map(command => [String(command.command_id), command]));
+  const outboxEventIds = new Set(rows("event_outbox").map(row => String(row.event_id)));
+  const obligations = rows("save_finance_obligations");
+  const worldDate = typeof save.world_date === "string" ? save.world_date : "";
+  const obligationById = new Map<string, SnapshotRow>();
+  const obligationOrigins = new Set<string>();
+  const obligationSettlementIds = new Set<string>();
+  const obligationEventIds = new Set<string>();
+  for (const obligation of obligations) {
+    const id = String(obligation.obligation_id ?? "");
+    const origin = `${String(obligation.source_type)}\u0000${String(obligation.source_id)}\u0000${String(obligation.installment_number)}`;
+    const amount = parseStoredInteger(obligation.amount_cents, false, false);
+    const createdDate = obligation.created_game_date;
+    const dueDate = obligation.due_date;
+    const createdEvent = eventsById.get(String(obligation.created_event_id));
+    const createdCommand = commandsById.get(String(createdEvent?.command_id));
+    const createdPayload = createdEvent?.payload && typeof createdEvent.payload === "object" && !Array.isArray(createdEvent.payload)
+      ? createdEvent.payload as Record<string, JsonValue> : null;
+    const settled = obligation.state === "settled";
+    const settlementId = String(obligation.settlement_transaction_id ?? "");
+    const settlementEventId = String(obligation.settlement_event_id ?? "");
+    if (!id || obligationById.has(id) || obligationOrigins.has(origin) || amount === null ||
+        obligation.source_sha256 !== save.catalog_version_sha256 || !hasCatalogClub(String(obligation.club_id)) ||
+        !openingsByClub.has(String(obligation.club_id)) || obligation.currency !== "BRL" ||
+        !["payable", "receivable"].includes(String(obligation.direction)) ||
+        !["club", "person", "organization"].includes(String(obligation.counterparty_type)) ||
+        ((obligation.counterparty_type === "club") !== (typeof obligation.counterparty_id === "string")) ||
+        (obligation.counterparty_type === "club" && (!hasCatalogClub(String(obligation.counterparty_id)) || !openingsByClub.has(String(obligation.counterparty_id)))) ||
+        !isCalendarDate(createdDate) || !isCalendarDate(dueDate) || !isCalendarDate(save.world_date) ||
+        createdDate > worldDate || dueDate < createdDate || !["scheduled", "overdue", "settled"].includes(String(obligation.state)) ||
+        createdEvent?.event_type !== "finance.obligation-recorded" || createdEvent.effective_game_date !== createdDate ||
+        !outboxEventIds.has(String(obligation.created_event_id)) ||
+        createdCommand?.command_type !== "finance.obligation-create" ||
+        createdPayload?.obligationId !== id || createdPayload.amountCents !== String(obligation.amount_cents) ||
+        createdPayload.sourceType !== obligation.source_type || createdPayload.sourceId !== obligation.source_id ||
+        createdPayload.direction !== obligation.direction || createdPayload.clubId !== obligation.club_id ||
+        createdPayload.dueDate !== dueDate || createdPayload.currency !== obligation.currency ||
+        String(createdPayload.installmentNumber) !== String(obligation.installment_number) ||
+        (settled && (!settlementId || !settlementEventId || !isCalendarDate(obligation.settled_game_date) || obligation.settled_game_date > worldDate)) ||
+        (settled && (!['account', 'system'].includes(String(obligation.settled_by_type)) || typeof obligation.settled_by_id !== 'string' || !obligation.settled_at)) ||
+        (!settled && (obligation.settled_game_date !== null || obligation.settlement_transaction_id !== null || obligation.settlement_event_id !== null ||
+          obligation.settled_by_type !== null || obligation.settled_by_id !== null || obligation.settled_at !== null))) {
+      issues.push("FINANCE_OBLIGATION_INVALID");
+    }
+    if (settled) {
+      if (obligationSettlementIds.has(settlementId) || obligationEventIds.has(settlementEventId)) issues.push("FINANCE_OBLIGATION_SETTLEMENT_DUPLICATED");
+      obligationSettlementIds.add(settlementId);
+      obligationEventIds.add(settlementEventId);
+    }
+    obligationById.set(id, obligation);
+    obligationOrigins.add(origin);
+  }
+  for (const event of eventRows) {
+    if (!obligationEventTypes.has(String(event.event_type))) continue;
+    const payload = event.payload && typeof event.payload === "object" && !Array.isArray(event.payload)
+      ? event.payload as Record<string, JsonValue> : null;
+    if (event.event_type === "finance.obligation-recorded") {
+      if (!obligations.some(row => row.created_event_id === event.event_id)) issues.push("FINANCE_OBLIGATION_EVENT_ORPHANED");
+    } else if (event.event_type === "finance.obligation-settled") {
+      const obligation = typeof payload?.obligationId === "string" ? obligationById.get(payload.obligationId) : undefined;
+      if (!obligation || obligation.settlement_event_id !== event.event_id || payload?.transactionId !== obligation.settlement_transaction_id) {
+        issues.push("FINANCE_OBLIGATION_EVENT_ORPHANED");
+      }
+      if (!outboxEventIds.has(String(event.event_id))) issues.push("FINANCE_OBLIGATION_OUTBOX_MISSING");
+    } else if (!outboxEventIds.has(String(event.event_id))) {
+      issues.push("FINANCE_OBLIGATION_OUTBOX_MISSING");
+    }
+  }
+  for (const alert of rows("save_finance_obligation_alerts")) {
+    const due = parseStoredInteger(alert.due_cents, false, true);
+    const cash = parseStoredInteger(alert.cash_cents, false, true);
+    const shortfall = parseStoredInteger(alert.shortfall_cents, false, true);
+    const event = eventsById.get(String(alert.event_id));
+    const validAlertEvent = alert.state === "cleared"
+      ? event?.event_type === "finance.obligation-alert-cleared"
+      : ["finance.obligation-insufficient-funds", "finance.obligation-shortfall-updated"].includes(String(event?.event_type));
+    if (due === null || cash === null || shortfall === null || !hasCatalogClub(String(alert.club_id)) ||
+        !openingsByClub.has(String(alert.club_id)) || !isCalendarDate(alert.game_date) || alert.game_date > worldDate ||
+        !["open", "cleared"].includes(String(alert.state)) || !validAlertEvent || !outboxEventIds.has(String(alert.event_id)) ||
+        (alert.state === "open" && (due <= 0n || shortfall !== (due > cash ? due - cash : 0n))) ||
+        (alert.state === "cleared" && (due !== 0n || shortfall !== 0n))) {
+      issues.push("FINANCE_OBLIGATION_ALERT_INVALID");
+    }
+  }
+  const financeById = new Map<string, SnapshotRow>();
+  const financeSources = new Set<string>();
   const financeEventIds = new Set<string>();
   for (const item of financeTransactions) {
     const id = String(item.transaction_id);
@@ -214,20 +302,27 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     const amount = parseStoredInteger(item.amount_cents, false, false);
     const event = eventsById.get(String(item.event_id));
     const command = commandsById.get(String(item.command_id));
-    const expectedEventType = financeCommandEventTypes.get(String(command?.command_type));
+    const isObligationSettlement = item.transaction_type === "obligation_payment" || item.transaction_type === "obligation_receipt";
+    const expectedEventType = isObligationSettlement ? "finance.obligation-settled" : financeCommandEventTypes.get(String(command?.command_type));
     const eventPayload = event?.payload && typeof event.payload === "object" && !Array.isArray(event.payload)
       ? event.payload as Record<string, JsonValue>
       : null;
-    const sourceCoherent = item.transaction_type === "movement_reversal"
+    const sourceCoherent = isObligationSettlement
+      ? item.source_type === "finance.obligation-settlement" && item.source_id === String(eventPayload?.obligationId) &&
+        String(eventPayload?.amountCents) === String(item.amount_cents)
+      : item.transaction_type === "movement_reversal"
       ? item.source_type === "system.reversal" && item.source_id === item.original_transaction_id &&
         eventPayload?.originalTransactionId === item.original_transaction_id
       : eventPayload?.sourceType === item.source_type && eventPayload?.sourceId === item.source_id;
+    const validCommandType = isObligationSettlement
+      ? ["finance.obligations-process-due", "finance.obligations-pay-category"].includes(String(command?.command_type))
+      : Boolean(expectedEventType);
     if (amount === null) issues.push("FINANCE_MONEY_VALUE_INVALID");
     if (financeById.has(id) || financeSources.has(sourceIdentity) ||
-        !["club_transfer", "movement_reversal", "infrastructure_financing"].includes(String(item.transaction_type)) ||
+        !["club_transfer", "movement_reversal", "infrastructure_financing", "obligation_payment", "obligation_receipt"].includes(String(item.transaction_type)) ||
         item.source_sha256 !== save.catalog_version_sha256 || amount === null ||
         item.currency !== "BRL" || !/^[0-9a-f]{64}$/.test(String(item.source_fingerprint)) ||
-        !command || !expectedEventType || !event ||
+        !command || !validCommandType || !event ||
         event.event_type !== expectedEventType || event.command_id !== item.command_id ||
         event.effective_game_date !== item.game_date || eventPayload?.transactionId !== id ||
         !sourceCoherent ||
@@ -277,7 +372,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     const amount = parseStoredInteger(entry.amount_cents, true, false);
     if (amount === null) issues.push("FINANCE_MONEY_VALUE_INVALID");
     if (!tx || !opening || !hasCatalogClub(clubId) || entry.source_sha256 !== save.catalog_version_sha256 ||
-        !["cash", "infrastructure_debt", "operational_revenue"].includes(String(entry.account_code)) ||
+        !["cash", "infrastructure_debt", "operational_revenue", "operational_expense"].includes(String(entry.account_code)) ||
         amount === null || !Number.isInteger(Number(entry.entry_number)) || Number(entry.entry_number) < 1 || Number(entry.entry_number) > 20 ||
         (entry.counterparty_club_id !== null && !hasCatalogClub(String(entry.counterparty_club_id)))) {
       issues.push("FINANCE_ENTRY_INVALID");
@@ -315,6 +410,31 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
       const debt = txEntries.filter(entry => entry.account_code === "infrastructure_debt" && validEntryAmounts.get(entry) === -amount);
       if (txEntries.length !== 2 || cash.length !== 1 || debt.length !== 1 || cash[0]?.club_id !== debt[0]?.club_id) {
         issues.push("FINANCE_FINANCING_POSTINGS_INVALID");
+      }
+    } else if (tx.transaction_type === "obligation_payment" || tx.transaction_type === "obligation_receipt") {
+      const obligationId = String(tx.source_id);
+      const obligation = obligationById.get(obligationId);
+      const payment = tx.transaction_type === "obligation_payment";
+      const clubDebt = obligation?.counterparty_type === "club";
+      const payerClubId = payment ? obligation?.club_id : clubDebt ? obligation?.counterparty_id : null;
+      const recipientClubId = payment ? (clubDebt ? obligation?.counterparty_id : null) : obligation?.club_id;
+      const cashDebits = txEntries.filter(entry => entry.account_code === "cash" && validEntryAmounts.get(entry) === -amount);
+      const cashCredits = txEntries.filter(entry => entry.account_code === "cash" && validEntryAmounts.get(entry) === amount);
+      const expense = txEntries.filter(entry => entry.account_code === "operational_expense" && validEntryAmounts.get(entry) === amount);
+      const revenue = txEntries.filter(entry => entry.account_code === "operational_revenue" && validEntryAmounts.get(entry) === -amount);
+      const postingValid = !obligation || (payment === (obligation.direction === "payable") &&
+        (clubDebt
+          ? txEntries.length === 2 && cashDebits.length === 1 && cashCredits.length === 1 &&
+            cashDebits[0]?.club_id === payerClubId && cashCredits[0]?.club_id === recipientClubId &&
+            cashDebits[0]?.counterparty_club_id === recipientClubId && cashCredits[0]?.counterparty_club_id === payerClubId
+          : txEntries.length === 2 &&
+            (payment
+              ? cashDebits.length === 1 && expense.length === 1 && cashDebits[0]?.club_id === obligation.club_id && expense[0]?.club_id === obligation.club_id
+              : cashCredits.length === 1 && revenue.length === 1 && cashCredits[0]?.club_id === obligation.club_id && revenue[0]?.club_id === obligation.club_id)));
+      if (!obligation || obligation.state !== "settled" || obligation.settlement_transaction_id !== id ||
+          obligation.amount_cents !== String(tx.amount_cents) || obligation.settled_game_date !== tx.game_date ||
+          obligation.settlement_event_id !== tx.event_id || !postingValid) {
+        issues.push("FINANCE_OBLIGATION_POSTINGS_INVALID");
       }
     } else {
       const originalId = String(tx.original_transaction_id ?? "");

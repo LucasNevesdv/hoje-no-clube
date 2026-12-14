@@ -1,6 +1,6 @@
 # Estado do projeto
 
-TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite explícito de Lucas em 13/12/2026. Os aceites anteriores permanecem registrados. TASK-019 APROVADA tecnicamente por Lucas em 13/12/2026 no commit 5ba5c5cca65cc9369b98eef4f3ea3ce0f59e4103; TASK-019.1 APROVADA tecnicamente por Lucas em 14/12/2026 no commit f228cceacdaa6b733fc8478641e26306a5d7b573, com aceite visual ainda pendente. Na revisão corretiva de TASK-020 no PC 1, QA-24–29 foram reproduzidos e corrigidos, além da inconsistência de eventos/recibos órfãos. Vitest passou em 26 arquivos/108 testes; E2E no Chromium, API e PostgreSQL passou 17/17 em banco novo (10,3 min) e reutilizado (11,3 min), sem pulos. A limpeza protegida zerou somente o banco de teste; catálogo oficial, dados de desenvolvimento e .env ficaram preservados. Os 16 achados dos outros lotes seguem pendentes. TASK-020 está PRONTA_PARA_REVISAO, aceite em aberto; TASK-021 e seguintes não iniciadas. A diretriz QA permanente está em AGENTS.md e no protocolo versionado; o controle está em QA-757b3dc.md. O guia visual geral permanece aguardando aceite visual.
+TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite explícito de Lucas em 13/12/2026. Os aceites anteriores permanecem registrados. TASK-019 APROVADA tecnicamente por Lucas em 13/12/2026 no commit 5ba5c5cca65cc9369b98eef4f3ea3ce0f59e4103; TASK-019.1 APROVADA tecnicamente por Lucas em 14/12/2026 no commit f228cceacdaa6b733fc8478641e26306a5d7b573, com aceite visual ainda pendente. TASK-020 APROVADA tecnicamente por Lucas em 14/12/2026 no commit 1e7b4b3363b2d6a5859d65998e28c36a14d4733b; registro em docs/decisoes/2026-12-14-aceite-tecnico-task-020.md. QA-24–29 e a integridade evento/recibo foram corrigidos com E2E 17/17 em banco novo e reutilizado. TASK-021 está PRONTA_PARA_REVISAO, com relatório e evidências em docs/entregas/TASK-021.md e docs/entregas/evidencias/TASK-021/; seu aceite permanece em aberto. Os 16 achados dos outros lotes seguem pendentes. TASK-022 e seguintes continuam não iniciadas. A diretriz QA permanente está em AGENTS.md e no protocolo versionado; o controle está em QA-757b3dc.md. O guia visual geral permanece aguardando aceite visual.
 
 | Task | Estado | Evidência | Aceite Lucas |
 |---|---|---|---|
@@ -26,8 +26,8 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-018.1 | APROVADA | [Relatório, retratos e capturas](../../entregas/TASK-018.1.md) | Aceite funcional/técnico de Lucas em 13/12/2026 |
 | TASK-019 | APROVADA | [Relatório e capturas](../../entregas/TASK-019.md); [aceite técnico](../../decisoes/2026-12-13-aceite-task-019-e-autorizacao-task-020.md) | Aprovada por Lucas em 13/12/2026 no commit 5ba5c5c |
 | TASK-019.1 | APROVADA | [Aceite técnico](../../decisoes/2026-12-14-aceite-tecnico-task-019.1.md); [relatório e capturas](../../entregas/TASK-019.1.md); [controle QA 757b3dc](QA-757b3dc.md) | Aceite técnico de Lucas em 14/12/2026; aceite visual em aberto |
-| TASK-020 | PRONTA_PARA_REVISAO | [Relatório e evidências](../../entregas/TASK-020.md); [autorização e aceite da TASK-019](../../decisoes/2026-12-13-aceite-task-019-e-autorizacao-task-020.md) | Revisão de Lucas em aberto |
-| TASK-021 | NAO_INICIADA | — | — |
+| TASK-020 | APROVADA | [Relatório e evidências](../../entregas/TASK-020.md); [aceite técnico](../../decisoes/2026-12-14-aceite-tecnico-task-020.md) | Aceite técnico de Lucas em 14/12/2026 no commit 1e7b4b3 |
+| TASK-021 | PRONTA_PARA_REVISAO | [Relatório](../../entregas/TASK-021.md); [evidências](../../entregas/evidencias/TASK-021/) | Aceite de Lucas em aberto |
 | TASK-022 | NAO_INICIADA | — | — |
 | TASK-023 | NAO_INICIADA | — | — |
 | TASK-024 | NAO_INICIADA | — | — |

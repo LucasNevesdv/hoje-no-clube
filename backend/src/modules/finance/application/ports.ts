@@ -4,6 +4,14 @@ import type {
   FinanceMovement,
   FinanceTransactionType
 } from "../domain/ledger.js";
+import type {
+  FinanceDueWork,
+  FinanceObligation,
+  FinanceObligationAgenda,
+  FinanceObligationAlert,
+  FinanceObligationDirection,
+  FinanceCounterpartyType
+} from "../domain/obligations.js";
 
 export interface FinanceCareer {
   accountId: string;
@@ -12,6 +20,7 @@ export interface FinanceCareer {
   worldBaseVersion: number;
   worldModel: 1 | 2;
   worldDate: string;
+  selectedClubId: string;
   revision: bigint;
   state: string;
 }
@@ -50,6 +59,38 @@ export interface FinanceNewEntry {
   counterpartyClubId: string | null;
 }
 
+export interface FinanceNewObligation {
+  obligationId: string;
+  sourceSha256: string;
+  clubId: string;
+  direction: FinanceObligationDirection;
+  counterpartyType: FinanceCounterpartyType;
+  counterpartyId: string | null;
+  counterpartyName: string;
+  beneficiaryId: string;
+  beneficiaryName: string;
+  beneficiarySortKey: string;
+  category: string;
+  sourceType: string;
+  sourceId: string;
+  installmentNumber: number;
+  amountCents: string;
+  dueDate: string;
+  originFingerprint: string;
+  createdGameDate: string;
+  createdByType: "account" | "system";
+  createdById: string;
+  createdEventId: string;
+}
+
+export interface FinanceObligationSettlement {
+  gameDate: string;
+  transactionId: string;
+  eventId: string;
+  settledByType: "account" | "system";
+  settledById: string;
+}
+
 export interface FinanceStore {
   getCareer(context: SaveContext, lock?: boolean): Promise<FinanceCareer | null>;
   isClubInSave(context: SaveContext, career: FinanceCareer, clubId: string): Promise<boolean>;
@@ -63,6 +104,7 @@ export interface FinanceStore {
     netCashMovementsCents: string;
     infrastructureDebtCents: string;
     operationalRevenueCents: string;
+    operationalExpenseCents: string;
     balanceCents: string;
     entriesTotal: string;
     entries: FinanceMovement[];
@@ -71,4 +113,16 @@ export interface FinanceStore {
   findTransaction(context: SaveContext, transactionId: string): Promise<FinanceStoredTransaction | null>;
   insertTransaction(context: SaveContext, transaction: FinanceNewTransaction): Promise<void>;
   insertEntry(context: SaveContext, entry: FinanceNewEntry): Promise<void>;
+  readObligationAgenda(context: SaveContext, clubId: string, gameDate: string, page: number, pageSize: number): Promise<FinanceObligationAgenda | null>;
+  findObligationByOrigin(context: SaveContext, sourceType: string, sourceId: string, installmentNumber: number): Promise<FinanceObligation | null>;
+  insertObligation(context: SaveContext, obligation: FinanceNewObligation): Promise<void>;
+  readDueObligations(context: SaveContext, gameDate: string): Promise<FinanceObligation[]>;
+  readOverduePayables(context: SaveContext, payerClubId: string, category: string | null, gameDate: string): Promise<FinanceObligation[]>;
+  setObligationOverdue(context: SaveContext, obligationId: string): Promise<void>;
+  settleObligation(context: SaveContext, obligationId: string, settlement: FinanceObligationSettlement): Promise<void>;
+  upsertObligationAlert(context: SaveContext, alert: FinanceObligationAlert, eventId: string): Promise<void>;
+  clearObligationAlerts(context: SaveContext, clubId: string, gameDate: string, eventId: string): Promise<void>;
+  readObligationAlert(context: SaveContext, clubId: string, gameDate: string): Promise<FinanceObligationAlert | null>;
+  listDueWork(saveId?: string): Promise<FinanceDueWork[]>;
+  isObligationSettlement(context: SaveContext, transactionId: string): Promise<boolean>;
 }

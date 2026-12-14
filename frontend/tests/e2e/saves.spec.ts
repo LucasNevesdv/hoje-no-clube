@@ -11,6 +11,11 @@ import { resolve } from "node:path";
 import type { Pool } from "pg";
 import { expect, test, type Page } from "@playwright/test";
 import { createAuthApplication } from "../../../backend/src/modules/auth/application/index.js";
+import { createFinanceApplication } from "../../../backend/src/modules/finance/application/index.js";
+import { PostgresFinanceStore } from "../../../backend/src/modules/finance/infrastructure/postgres/postgres-finance-store.js";
+import { nodeIdGenerator, nodePayloadHasher } from "../../../backend/src/modules/save-context/infrastructure/postgres/node-runtime-services.js";
+import { PostgresTransaction } from "../../../backend/src/modules/save-context/infrastructure/postgres/postgres-transaction.js";
+import { PostgresUnitOfWork } from "../../../backend/src/modules/save-context/infrastructure/postgres/postgres-unit-of-work.js";
 import { PostgresAuthStore } from "../../../backend/src/modules/auth/infrastructure/postgres/postgres-auth-store.js";
 import { createNodeAuthCrypto, nodePasswordHasher } from "../../../backend/src/modules/auth/infrastructure/node-auth-crypto.js";
 import { PostgresIdentityReconciliationStore } from "../../../backend/src/modules/identity-reconciliation/infrastructure/postgres/postgres-identity-reconciliation-store.js";
@@ -30,12 +35,14 @@ interface TestAccount {
 }
 
 let migratorPool: Pool;
+let runtimePool: Pool;
 let accounts: TestAccount[] = [];
 let accountCreator: ReturnType<typeof createAuthApplication>;
 let identityStore: PostgresIdentityReconciliationStore;
 let identityRemovedForHash: string | null = null;
 let preparedBaseCorruptedForHash: string | null = null;
 let cryptoServices: ReturnType<typeof createNodeAuthCrypto>;
+let financeApplication: ReturnType<typeof createFinanceApplication>;
 
 function e2eProgress(step: string, phase: "start" | "end" | "error", details: Record<string, unknown> = {}): void {
   if (process.env.E2E_DIAGNOSTICS !== "1") return;
@@ -142,7 +149,9 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
   test.beforeAll(async () => {
     const settings = readTestDatabaseSettings();
     migratorPool = createPostgresPool(settings.migratorUrl, 2);
+    runtimePool = createPostgresPool(settings.runtimeUrl, 4);
     await verifyDatabaseIdentity(migratorPool, "test", "futebas_migrator");
+    await verifyDatabaseIdentity(runtimePool, "test", "futebas_app");
     await runMigrations(migratorPool, "test", `${process.cwd()}/backend/migrations`);
     const fixture = await migratorPool.query<{ source_sha256: string; players: number; ready: boolean }>(
       `SELECT version.source_sha256,base.player_count AS players,
@@ -156,6 +165,10 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       throw new Error("O servidor E2E precisa importar a fixture e preparar a projeção do mundo antes de iniciar os testes.");
     }
     cryptoServices = createNodeAuthCrypto(settings.runtimeUrl);
+    const financeUow = new PostgresUnitOfWork(runtimePool, client => Object.assign(new PostgresTransaction(client), {
+      finance: new PostgresFinanceStore(client)
+    }));
+    financeApplication = createFinanceApplication(financeUow, { ids: nodeIdGenerator, payloadHasher: nodePayloadHasher });
     identityStore = new PostgresIdentityReconciliationStore(migratorPool);
     accountCreator = createAuthApplication(
       new PostgresAuthStore(migratorPool),
@@ -220,7 +233,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
   });
 
   test.afterAll(async () => {
-    await migratorPool.end();
+    await Promise.all([migratorPool.end(), runtimePool.end()]);
   });
 
   test("cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir", async ({ page }) => {
@@ -283,18 +296,56 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       [saveId, account.accountId]
     );
     expect(persisted.rows[0]).toEqual({ world_date: "2027-01-01", club_id: "fixture-club-northvale", status: "ready" });
+    await migratorPool.query(
+      `INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides)
+       VALUES($1,$2,'fixture-club-northvale',$3::jsonb)
+       ON CONFLICT(account_id,save_id,club_id) DO UPDATE SET field_overrides=EXCLUDED.field_overrides`,
+      [account.accountId, saveId, JSON.stringify({ balanceCents: "100" })]
+    );
+    const financeRevision = await migratorPool.query<{ revision: string }>("SELECT revision::text FROM saves WHERE account_id=$1 AND id=$2", [account.accountId, saveId]);
+    const browserObligation = await financeApplication.createObligation({ accountId: account.accountId, saveId },
+      `task021-e2e-obligation-${saveId}`, BigInt(financeRevision.rows[0]!.revision), {
+        direction: "payable", clubId: "fixture-club-northvale", counterpartyType: "person", counterpartyId: null,
+        counterpartyName: "Credor sintético", beneficiaryId: "browser-beneficiary",
+        beneficiaryName: "Ana da fixture", category: "Folha", sourceType: "task021-browser-fixture",
+        sourceId: `obligation-${saveId}`, installmentNumber: 1, amountCents: "101", dueDate: "2027-01-01", currency: "BRL"
+      }, { type: "account", id: account.accountId });
+    expect(browserObligation.obligation.amountCents).toBe("101");
+    await expect.poll(async () => {
+      const row = await migratorPool.query<{ state: string }>(
+        "SELECT state FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND source_id=$3",
+        [account.accountId, saveId, `obligation-${saveId}`]
+      );
+      return row.rows[0]?.state;
+    }, { timeout: 15_000, intervals: [100, 250, 500, 1_000] }).toBe("overdue");
     const browserFinanceCheck = await page.evaluate(async ({ currentSaveId, apiBaseUrl }) => {
-      const [saveResponse, ledgerResponse, invalidPageResponse] = await Promise.all([
+      const [saveResponse, ledgerResponse, invalidPageResponse, obligationsResponse] = await Promise.all([
         fetch(`${apiBaseUrl}/saves/${currentSaveId}`, { credentials: "include", cache: "no-store" }),
         fetch(`${apiBaseUrl}/saves/${currentSaveId}/finance/clubs/fixture-club-northvale?page=1&pageSize=10`, { credentials: "include", cache: "no-store" }),
-        fetch(`${apiBaseUrl}/saves/${currentSaveId}/finance/clubs/fixture-club-northvale?page=0`, { credentials: "include", cache: "no-store" })
+        fetch(`${apiBaseUrl}/saves/${currentSaveId}/finance/clubs/fixture-club-northvale?page=0`, { credentials: "include", cache: "no-store" }),
+        fetch(`${apiBaseUrl}/saves/${currentSaveId}/finance/clubs/fixture-club-northvale/obligations`, { credentials: "include", cache: "no-store" })
       ]);
-      const saveBody = await saveResponse.json() as { save: { clubCashCents: string | null } };
-      const ledgerBody = await ledgerResponse.json() as { finance: { balanceCents: string; openingBalanceCents: string; netCashMovementsCents: string; entriesTotal: string; reconciled: boolean } };
+      const saveBody = await saveResponse.json() as { save: { clubCashCents: string | null; revision: string } };
+      const ledgerBody = await ledgerResponse.json() as { finance: { clubId: string; gameDate: string; balanceCents: string; openingBalanceCents: string; netCashMovementsCents: string; entriesTotal: string; reconciled: boolean } };
+      const obligationBody = await obligationsResponse.json() as { financeObligations: { agenda: { total: number; overduePayablesCents: string; alert: { shortfallCents: string } | null }; cashAvailableCents: string; reservedCents: string } };
+      const payRequest = () => fetch(`${apiBaseUrl}/saves/${currentSaveId}/finance/clubs/fixture-club-northvale/obligations/pay-category`, {
+        method: "POST", credentials: "include", cache: "no-store",
+        headers: { "content-type": "application/json", "idempotency-key": `task021-browser-pay-category-${currentSaveId}` },
+        body: JSON.stringify({ expectedRevision: saveBody.save.revision, category: "Folha" })
+      });
+      const noFundsPaymentResponse = await payRequest();
+      const replayedPaymentResponse = await payRequest();
+      const noFundsPayment = await noFundsPaymentResponse.json() as { payment: { initialCashCents: string; finalCashCents: string; paid: unknown[]; firstUnpaid: { amountCents: string } } };
       return {
         saveStatus: saveResponse.status,
         ledgerStatus: ledgerResponse.status,
         invalidPageStatus: invalidPageResponse.status,
+        obligationsStatus: obligationsResponse.status,
+        obligations: obligationBody.financeObligations,
+        noFundsPaymentStatus: noFundsPaymentResponse.status,
+        noFundsReplayStatus: replayedPaymentResponse.status,
+        replayHeader: replayedPaymentResponse.headers.get("idempotency-replayed"),
+        noFundsPayment,
         saveCash: saveBody.save.clubCashCents,
         finance: ledgerBody.finance
       };
@@ -303,6 +354,12 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       saveStatus: 200,
       ledgerStatus: 200,
       invalidPageStatus: 400,
+      obligationsStatus: 200,
+      obligations: { agenda: { total: 1, overduePayablesCents: "101", alert: { shortfallCents: "1" } }, cashAvailableCents: "100", reservedCents: "0" },
+      noFundsPaymentStatus: 200,
+      noFundsReplayStatus: 200,
+      replayHeader: "true",
+      noFundsPayment: { payment: { initialCashCents: "100", finalCashCents: "100", paid: [], firstUnpaid: { amountCents: "101" } } },
       finance: { entriesTotal: "0", netCashMovementsCents: "0", reconciled: true }
     });
     expect(browserFinanceCheck.finance.balanceCents).toBe(browserFinanceCheck.saveCash);
@@ -334,17 +391,36 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await expect(page.getByText(/1 de janeiro de 2027/)).toBeVisible();
     await expect(page.locator('[data-panel-id="finances"]')).toContainText("Caixa atual");
     await expect(page.locator('[data-panel-id="finances"] .career-panel-cash strong')).toHaveText(/R\$/);
-    const financeEvidenceDirectory = resolve(process.cwd(), "docs/entregas/evidencias/TASK-020");
-    await mkdir(financeEvidenceDirectory, { recursive: true });
-    await page.screenshot({ path: resolve(financeEvidenceDirectory, "finance-home-1440x900.png"), fullPage: true });
-    await writeFile(resolve(financeEvidenceDirectory, "finance-browser.json"), JSON.stringify({
+    const task021EvidenceDirectory = resolve(process.cwd(), "docs/entregas/evidencias/TASK-021");
+    await mkdir(task021EvidenceDirectory, { recursive: true });
+    await page.locator(".career-catalog").screenshot({ path: resolve(task021EvidenceDirectory, "central-finance-1440x900.png") });
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.locator(".career-catalog").screenshot({ path: resolve(task021EvidenceDirectory, "central-finance-844x390.png") });
+    await writeFile(resolve(task021EvidenceDirectory, "finance-browser.json"), JSON.stringify({
       browser: "Chromium via Playwright",
       viewport: { width: 1440, height: 900 },
       saveReadStatus: browserFinanceCheck.saveStatus,
       ledgerReadStatus: browserFinanceCheck.ledgerStatus,
       invalidPageStatus: browserFinanceCheck.invalidPageStatus,
+      obligationsStatus: browserFinanceCheck.obligationsStatus,
+      obligationCount: browserFinanceCheck.obligations.agenda.total,
+      noFundsPaymentStatus: browserFinanceCheck.noFundsPaymentStatus,
+      noFundsReplayStatus: browserFinanceCheck.noFundsReplayStatus,
+      replayHeader: browserFinanceCheck.replayHeader,
+      noFundsInitialCents: browserFinanceCheck.noFundsPayment.payment.initialCashCents,
+      noFundsFinalCents: browserFinanceCheck.noFundsPayment.payment.finalCashCents,
+      noFundsPaidCount: browserFinanceCheck.noFundsPayment.payment.paid.length,
+      noFundsFirstUnpaidCents: browserFinanceCheck.noFundsPayment.payment.firstUnpaid.amountCents,
       homeCashCents: browserFinanceCheck.saveCash,
-      ledger: browserFinanceCheck.finance
+      ledger: {
+        clubId: browserFinanceCheck.finance.clubId,
+        gameDate: browserFinanceCheck.finance.gameDate,
+        openingBalanceCents: browserFinanceCheck.finance.openingBalanceCents,
+        netCashMovementsCents: browserFinanceCheck.finance.netCashMovementsCents,
+        balanceCents: browserFinanceCheck.finance.balanceCents,
+        entriesTotal: browserFinanceCheck.finance.entriesTotal,
+        reconciled: browserFinanceCheck.finance.reconciled
+      }
     }, null, 2) + "\n", "utf8");
     await page.setViewportSize({ width: 1440, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);

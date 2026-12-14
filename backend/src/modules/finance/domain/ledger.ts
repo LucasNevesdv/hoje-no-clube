@@ -1,12 +1,15 @@
 export type FinanceTransactionType =
   | "club_transfer"
   | "movement_reversal"
-  | "infrastructure_financing";
+  | "infrastructure_financing"
+  | "obligation_payment"
+  | "obligation_receipt";
 
 export type FinanceAccountCode =
   | "cash"
   | "infrastructure_debt"
-  | "operational_revenue";
+  | "operational_revenue"
+  | "operational_expense";
 
 export interface FinanceTransferInput {
   fromClubId: string;
@@ -36,6 +39,7 @@ export interface FinanceReconciliation {
   netCashMovementsCents: string;
   infrastructureDebtCents: string;
   operationalRevenueCents: string;
+  operationalExpenseCents: string;
   balanceCents: string;
   reconciled: boolean;
   entriesPage: number;

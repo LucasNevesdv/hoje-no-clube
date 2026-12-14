@@ -1,7 +1,18 @@
 import type { FastifyInstance } from "fastify";
 import type { AuthApplication } from "../../modules/auth/application/index.js";
 import type { FinanceApplication } from "../../modules/finance/application/index.js";
-import { FinanceInputError } from "../../modules/finance/domain/ledger.js";
+import { FinanceInputError, FinanceInsufficientFundsError } from "../../modules/finance/domain/ledger.js";
+import {
+  FinanceObligationHasSettlementError,
+  FinanceObligationNotFoundError,
+  FinanceObligationOriginConflictError
+} from "../../modules/finance/domain/obligations.js";
+import {
+  IdempotencyConflictError,
+  SaveLifecycleConflictError,
+  SaveNotFoundError,
+  SaveRevisionConflictError
+} from "../../modules/save-context/application/errors.js";
 import { requireSaveAccess } from "./auth-routes.js";
 import type { ApiConfig } from "./api-config.js";
 
@@ -55,4 +66,95 @@ export function registerFinanceRoutes(
       }
     }
   );
+
+  server.get<{ Params: { saveId: string; clubId: string }; Querystring: { page?: number; pageSize?: number } }>(
+    "/saves/:saveId/finance/clubs/:clubId/obligations",
+    {
+      preHandler: requireSaveAccess(authApplication, "read", config),
+      schema: {
+        params: {
+          type: "object", required: ["saveId", "clubId"],
+          properties: { saveId: { type: "string", format: "uuid" }, clubId: { type: "string", minLength: 1, maxLength: 200 } }
+        },
+        querystring: {
+          type: "object", additionalProperties: false,
+          properties: { page: { type: "integer", minimum: 1, maximum: 1_000_000 }, pageSize: { type: "integer", minimum: 1, maximum: 100 } }
+        }
+      }
+    },
+    async (request, reply) => {
+      const context = request.authorizedSaveContext;
+      if (!context) return reply.code(404).send({ error: "save_not_found" });
+      reply.header("cache-control", "no-store");
+      try {
+        const result = await application.agenda(context, request.params.clubId, request.query.page, request.query.pageSize);
+        if (!result) return reply.code(404).send({ error: "save_not_found" });
+        return reply.send({ financeObligations: result });
+      } catch (error) {
+        const handled = sendFinanceError(reply, error);
+        if (handled) return handled;
+        throw error;
+      }
+    }
+  );
+
+  server.post<{
+    Params: { saveId: string; clubId: string };
+    Headers: { "idempotency-key": string };
+    Body: { expectedRevision: string; category: string };
+  }>(
+    "/saves/:saveId/finance/clubs/:clubId/obligations/pay-category",
+    {
+      preHandler: requireSaveAccess(authApplication, "mutate", config),
+      schema: {
+        params: {
+          type: "object", required: ["saveId", "clubId"],
+          properties: { saveId: { type: "string", format: "uuid" }, clubId: { type: "string", minLength: 1, maxLength: 200 } }
+        },
+        headers: {
+          type: "object", required: ["idempotency-key"],
+          properties: { "idempotency-key": { type: "string", minLength: 1, maxLength: 200 } }
+        },
+        body: {
+          type: "object", additionalProperties: false, required: ["expectedRevision", "category"],
+          properties: {
+            expectedRevision: { type: "string", pattern: "^(0|[1-9][0-9]*)$", maxLength: 19 },
+            category: { type: "string", minLength: 1, maxLength: 100 }
+          }
+        }
+      }
+    },
+    async (request, reply) => {
+      const context = request.authorizedSaveContext;
+      if (!context) return reply.code(404).send({ error: "save_not_found" });
+      reply.header("cache-control", "no-store");
+      try {
+        const result = await application.payCategory(
+          context,
+          request.headers["idempotency-key"],
+          BigInt(request.body.expectedRevision),
+          request.params.clubId,
+          request.body.category
+        );
+        reply.header("idempotency-replayed", String(result.replayed));
+        return reply.send({ payment: result });
+      } catch (error) {
+        const handled = sendFinanceError(reply, error);
+        if (handled) return handled;
+        throw error;
+      }
+    }
+  );
+}
+
+function sendFinanceError(reply: import("fastify").FastifyReply, error: unknown) {
+  if (error instanceof FinanceInputError) return reply.code(400).send({ error: error.code.toLowerCase(), message: error.message });
+  if (error instanceof FinanceObligationNotFoundError) return reply.code(404).send({ error: error.code.toLowerCase(), message: error.message });
+  if (error instanceof FinanceInsufficientFundsError) return reply.code(409).send({ error: error.code.toLowerCase(), message: error.message });
+  if (error instanceof FinanceObligationOriginConflictError || error instanceof FinanceObligationHasSettlementError ||
+      error instanceof IdempotencyConflictError || error instanceof SaveRevisionConflictError || error instanceof SaveLifecycleConflictError) {
+    return reply.code(409).send({ error: "finance_conflict", message: error.message });
+  }
+  if (error instanceof SaveNotFoundError) return reply.code(404).send({ error: "save_not_found" });
+  return null;
 }

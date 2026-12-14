@@ -628,12 +628,12 @@
       "Reconciliar saldo inicial mais movimentos com saldo corrente"
     ],
     "excluded": "Reservar dinheiro para contas futuras; dashboard; inventar novo tipo de receita.",
-    "extra": "PRONTA_PARA_REVISAO; aceite/revisao de Lucas em aberto. Aceite tecnico da TASK-019 no commit 5ba5c5cca65cc9369b98eef4f3ea3ce0f59e4103 e autorizacao de TASK-020 em docs/decisoes/2026-12-13-aceite-task-019-e-autorizacao-task-020.md. Revisao corretiva PC 1: QA-24 a QA-29 e integridade movimento-evento-recibo corrigidos; E2E passou 17/17 em banco novo e reutilizado; evidencias em docs/entregas/TASK-020.md e docs/entregas/evidencias/TASK-020/. Os outros 16 achados permanecem nos lotes respectivos; TASK-021 nao iniciada.",
+    "extra": "APROVADA tecnicamente por Lucas em 14/12/2026 no commit 1e7b4b3363b2d6a5859d65998e28c36a14d4733b. A revisao corretiva PC 1 registrou QA-24 a QA-29 e integridade movimento-evento-recibo corrigidos; E2E 17/17 em banco novo e reutilizado; relatorio e evidencias preservados em docs/entregas/TASK-020.md e docs/entregas/evidencias/TASK-020/. Os 16 achados de outros lotes permanecem pendentes; QA-46 e TASK-021 pertencem a esta execucao.",
     "deps": [
       "TASK-004",
       "TASK-012"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-020"
   },
@@ -655,11 +655,11 @@
       "Pagar dívida reduz passivo e caixa uma vez; retomar não quita novamente"
     ],
     "excluded": "Demissão, cobrança bancária punitiva não aprovada ou proteção automática contra risco.",
-    "extra": "D02 precisa estar definida; os valores econômicos podem ser calibrados pelo assistente.",
+    "extra": "Autorizada por Lucas em 14/12/2026 após aceite técnico da TASK-020 no commit 1e7b4b3363b2d6a5859d65998e28c36a14d4733b. Aplicar D02 aprovada e manter limites da ficha; implementação no monólito modular backend/src/modules/finance e backend/src/workers. Entrega em docs/entregas/TASK-021.md com evidências em docs/entregas/evidencias/TASK-021/. Migrações 0023–0024; QA-46 corrigido. 17/17 E2E sem pulos em banco novo e reutilizado; Vitest 27 arquivos/113 testes aprovados. Os 16 achados QA alheios permanecem pendentes nos lotes responsáveis.",
     "deps": [
       "TASK-020"
     ],
-    "status": "NAO_INICIADA",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-021"
   },

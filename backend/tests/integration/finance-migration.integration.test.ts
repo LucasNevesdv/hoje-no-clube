@@ -53,7 +53,7 @@ it("provisiona o esquema novo e atualiza um mundo snapshot sem duplicar nem rein
   const freshSchema = `task020_new_${randomUUID().replaceAll("-", "")}`;
   const fresh = await createSchemaPools(freshSchema);
   const freshRun = await runMigrations(fresh.migrator, "test", migrationDirectory);
-  expect(freshRun.applied).toHaveLength(22);
+  expect(freshRun.applied).toHaveLength(24);
   await fresh.migrator.query(`GRANT USAGE ON SCHEMA ${freshSchema} TO futebas_app`);
   const tablePrivileges = await fresh.runtime.query<{ select_ok: boolean; insert_ok: boolean; update_ok: boolean; delete_ok: boolean }>(
     `SELECT has_table_privilege(current_user,'${freshSchema}.save_finance_openings','SELECT') AS select_ok,
@@ -63,6 +63,17 @@ it("provisiona o esquema novo e atualiza um mundo snapshot sem duplicar nem rein
   );
   expect(tablePrivileges.rows[0]).toEqual({ select_ok: true, insert_ok: true, update_ok: false, delete_ok: false });
   expect((await fresh.runtime.query("SELECT count(*)::int AS count FROM save_finance_transactions")).rows[0]?.count).toBe(0);
+  const obligationPrivileges = await fresh.runtime.query<{ read_terms: boolean; insert_rows: boolean; mutate_state: boolean; mutate_terms: boolean; delete_rows: boolean; truncate_rows: boolean }>(
+    `SELECT has_table_privilege(current_user,'${freshSchema}.save_finance_obligations','SELECT') AS read_terms,
+            has_table_privilege(current_user,'${freshSchema}.save_finance_obligations','INSERT') AS insert_rows,
+            has_column_privilege(current_user,'${freshSchema}.save_finance_obligations','state','UPDATE') AS mutate_state,
+            has_column_privilege(current_user,'${freshSchema}.save_finance_obligations','amount_cents','UPDATE') AS mutate_terms,
+            has_table_privilege(current_user,'${freshSchema}.save_finance_obligations','DELETE') AS delete_rows,
+            has_table_privilege(current_user,'${freshSchema}.save_finance_obligations','TRUNCATE') AS truncate_rows`
+  );
+  expect(obligationPrivileges.rows[0]).toEqual({ read_terms: true, insert_rows: true, mutate_state: true, mutate_terms: false, delete_rows: false, truncate_rows: false });
+  await expect(fresh.runtime.query("UPDATE save_finance_obligations SET amount_cents=1 WHERE false")).rejects.toMatchObject({ code: "42501" });
+  await expect(fresh.runtime.query("DELETE FROM save_finance_obligations WHERE false")).rejects.toMatchObject({ code: "42501" });
 
   const oldSchema = `task020_old_${randomUUID().replaceAll("-", "")}`;
   const old = await createSchemaPools(oldSchema);
@@ -117,7 +128,7 @@ it("provisiona o esquema novo e atualiza um mundo snapshot sem duplicar nem rein
   );
 
   const update = await runMigrations(old.migrator, "test", migrationDirectory);
-  expect(update.applied).toEqual(["0020_finance_ledger", "0021_tactics_choices_and_order", "0022_world_base_statement_invalidation"]);
+  expect(update.applied).toEqual(["0020_finance_ledger", "0021_tactics_choices_and_order", "0022_world_base_statement_invalidation", "0023_finance_obligations", "0024_validate_interclub_obligations"]);
   await old.migrator.query(`GRANT USAGE ON SCHEMA ${oldSchema} TO futebas_app`);
   const openings = await old.runtime.query<{ club_id: string; opening_balance_cents: string; opening_source: string }>(
     `SELECT club_id,opening_balance_cents::text,opening_source FROM save_finance_openings WHERE account_id=$1 AND save_id=$2 ORDER BY club_id`,

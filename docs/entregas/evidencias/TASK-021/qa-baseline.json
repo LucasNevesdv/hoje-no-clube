@@ -1,0 +1,47 @@
+{
+  "capturedAtLocalDate": "2026-12-14",
+  "branch": "homologação",
+  "commitUnderReview": "1e7b4b3363b2d6a5859d65998e28c36a14d4733b",
+  "development": {
+    "database": "gestor_futebol_dev",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:development",
+    "postgres": "18.6",
+    "accounts": 0,
+    "saves": 0,
+    "catalogVersions": 1,
+    "migrations": 22,
+    "catalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "catalogCounts": {
+      "countries": 96,
+      "divisions": 200,
+      "clubs": 3326,
+      "playerOccurrences": 78405,
+      "linkedPlayers": 78348,
+      "freePlayers": 57,
+      "playerPositions": 140136
+    }
+  },
+  "test": {
+    "database": "gestor_futebol_test",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test",
+    "accounts": 0,
+    "saves": 0,
+    "catalogVersions": 0,
+    "migrations": 22,
+    "obligationsRelation": null
+  },
+  "apiProbe": {
+    "getHealthz": 200,
+    "getFinanceObligations": 404,
+    "apiProcess": "backend/src/main.ts",
+    "mutatingFinanceRoutes": 0
+  },
+  "sourceInventory": {
+    "financeRoutes": ["GET /saves/:saveId/finance/clubs/:clubId"],
+    "workerConsumer": "world initialization only",
+    "financePanel": "Central has a read-only cash summary; no obligation/payment UI exists."
+  },
+  "environmentSha256": "D43690E7CF278E715EB7BDD7E3E8055B2A658A04F7C73C13A3BF96F15FBE500D"
+}

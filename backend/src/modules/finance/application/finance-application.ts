@@ -31,13 +31,15 @@ import {
   parsePositiveCents
 } from "../domain/ledger.js";
 import type { FinanceCareer, FinanceNewEntry, FinanceNewTransaction } from "./ports.js";
+import { createFinanceObligationsApplication, type FinanceObligationsApplication } from "./finance-obligations-application.js";
+import { FinanceObligationHasSettlementError } from "../domain/obligations.js";
 
 interface FinanceServices {
   ids: IdGenerator;
   payloadHasher: PayloadHasher;
 }
 
-export interface FinanceApplication {
+export interface FinanceApplication extends FinanceObligationsApplication {
   reconcile(context: SaveContext, clubId: string, page?: number, pageSize?: number): Promise<FinanceReconciliation | null>;
   transfer(
     context: SaveContext,
@@ -64,6 +66,7 @@ export function createFinanceApplication(
   services: FinanceServices
 ): FinanceApplication {
   return {
+    ...createFinanceObligationsApplication(unitOfWork, services),
     async reconcile(context, clubId, page = 1, pageSize = 50) {
       const normalizedClubId = assertIdentifier(clubId, "O clube", 200);
       if (!Number.isInteger(page) || page < 1 || page > 1_000_000 ||
@@ -209,6 +212,7 @@ export function createFinanceApplication(
           const career = await requireReadyCareer(tx, context, expectedRevision);
           const original = await tx.finance.findTransaction(context, originalId);
           if (!original || original.type === "movement_reversal") throw new FinanceMovementNotFoundError();
+          if (await tx.finance.isObligationSettlement(context, originalId)) throw new FinanceObligationHasSettlementError();
           const sourceType = "system.reversal";
           const sourceId = original.transactionId;
           const fingerprint = services.payloadHasher.hash({

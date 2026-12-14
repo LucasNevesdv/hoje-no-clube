@@ -1,0 +1,96 @@
+{
+  "database": "gestor_futebol_test",
+  "d02": {
+    "stopAtFirstUnaffordable": {
+      "initialCents": "100",
+      "paidBeneficiary": "Ana",
+      "firstUnpaid": "Bruno",
+      "pending": [
+        "Bruno",
+        "Carlos"
+      ],
+      "finalCents": "40",
+      "secondCategoryUntouched": true
+    },
+    "exactCash": {
+      "initialCents": "110",
+      "paid": [
+        "Ana",
+        "Bruno"
+      ],
+      "finalCents": "0",
+      "otherCategoryUntouched": true
+    },
+    "oneCentBelow": {
+      "initialCents": "109",
+      "paid": [
+        "Ana"
+      ],
+      "firstUnpaid": "Bruno",
+      "finalCents": "49"
+    },
+    "boundaries": {
+      "oneCentInitial": "1",
+      "oneCentPaidBeneficiaryId": "person-a",
+      "cashAfterOneCent": "0",
+      "zeroCashPaidCount": 0,
+      "sameValueInstallments": "2",
+      "maxBigintFutureCents": "9223372036854775807"
+    },
+    "replay": {
+      "concurrentSameKeyResponses": [
+        200,
+        200
+      ],
+      "settledLedgerRows": "1",
+      "staleDifferentKeyStatus": 409
+    }
+  },
+  "dates": {
+    "createdOn": "2027-01-01",
+    "dueOn": "2027-01-02",
+    "beforeDueTransactions": {
+      "settled": "0",
+      "due": "2"
+    },
+    "afterDue": "80",
+    "revenueAfterDate": "30"
+  },
+  "failureAndConcurrency": {
+    "failedSecondLegRolledBack": {
+      "transactions": "0",
+      "entries": "0",
+      "settled": "0",
+      "receipts": "0"
+    },
+    "concurrentWorkerSettlements": {
+      "settled": "2",
+      "transactions": "2",
+      "eventOutbox": "2"
+    },
+    "interclubBalances": {
+      "clubA": "74",
+      "clubB": "106"
+    },
+    "interclubPostings": {
+      "transactions": "2",
+      "entries": "4",
+      "counterpartyEntries": "4"
+    },
+    "repeatedWorker": {
+      "settlements": "2",
+      "entries": "4"
+    },
+    "settlementReversalRejected": true
+  },
+  "isolation": {
+    "otherAccountStatus": 404
+  },
+  "recovery": {
+    "snapshotV2": [],
+    "v2Obligations": 6,
+    "snapshotV1": [],
+    "v1Obligations": 1,
+    "malformedAmountRejected": true
+  }
+}

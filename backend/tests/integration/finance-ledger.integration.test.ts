@@ -11,6 +11,7 @@ import { ImportCatalog } from "../../src/modules/catalog/application/use-cases/i
 import { PostgresCatalogStore } from "../../src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
 import { createFinanceApplication } from "../../src/modules/finance/application/index.js";
 import { FinanceInputError, FinanceInsufficientFundsError, FinanceOriginConflictError } from "../../src/modules/finance/domain/ledger.js";
+import { FinanceObligationHasSettlementError } from "../../src/modules/finance/domain/obligations.js";
 import { PostgresFinanceStore } from "../../src/modules/finance/infrastructure/postgres/postgres-finance-store.js";
 import { createSaveLifecycleApplication } from "../../src/modules/save-context/application/use-cases/manage-saves.js";
 import { SaveRevisionConflictError } from "../../src/modules/save-context/application/errors.js";
@@ -38,6 +39,7 @@ let runtimePool: Pool;
 let adminPool: Pool;
 let accountId = "";
 let otherAccountId = "";
+let obligationsAccountId = "";
 let sourceSha256 = "";
 let saves: ReturnType<typeof createSaveLifecycleApplication>;
 let finance: ReturnType<typeof createFinanceApplication>;
@@ -49,6 +51,7 @@ let ownerCookie = "";
 let otherLogin = "";
 let otherPassword = "";
 let otherCookie = "";
+let obligationsCookie = "";
 
 async function runWorker(saveId: string): Promise<void> {
   const child = spawn(process.execPath, ["--env-file-if-exists=.env", "--import", "tsx", "backend/src/workers/main.ts", "--target=test", `--save-id=${saveId}`, "--once"], {
@@ -135,6 +138,14 @@ beforeAll(async () => {
   );
   otherAccountId = otherResult.rows[0]!.account_id;
 
+  const obligationsLogin = `task021_${randomUUID().replaceAll("-", "")}`;
+  const obligationsPassword = `${randomBytes(24).toString("base64url")}A7!`;
+  await creator.createInitialAccount(obligationsLogin, obligationsPassword);
+  const obligationsResult = await adminPool.query<{ account_id: string }>(
+    "SELECT account_id FROM account_credentials WHERE login_normalized=$1", [obligationsLogin.toLocaleLowerCase("en-US")]
+  );
+  obligationsAccountId = obligationsResult.rows[0]!.account_id;
+
   const saveUow = new PostgresUnitOfWork(runtimePool);
   saves = createSaveLifecycleApplication(saveUow, {
     ids: nodeIdGenerator,
@@ -158,16 +169,21 @@ beforeAll(async () => {
   ownerCookie = ownerSession.headers["set-cookie"]?.toString().split(";", 1)[0] ?? "";
   const otherSession = await api.inject({ method: "POST", url: "/auth/login", headers: { origin: trustedOrigin }, payload: { login: otherLogin, password: otherPassword } });
   otherCookie = otherSession.headers["set-cookie"]?.toString().split(";", 1)[0] ?? "";
+  const obligationsSession = await api.inject({ method: "POST", url: "/auth/login", headers: { origin: trustedOrigin }, payload: { login: obligationsLogin, password: obligationsPassword } });
+  obligationsCookie = obligationsSession.headers["set-cookie"]?.toString().split(";", 1)[0] ?? "";
+  if (!obligationsCookie) throw new Error("TASK-021 disposable account session was not created.");
   if (!ownerCookie || !otherCookie) throw new Error("Sessões HTTP da integração financeira não foram criadas.");
 
   for (const slot of [1, 2, 3, 4, 5]) await newCareer(slot);
 }, 90_000);
 
+
+
 afterAll(async () => {
   for (const child of children) if (child.exitCode === null && !child.killed) child.kill();
   if (adminPool && accountId) {
     await adminPool.query("DELETE FROM save_recovery_copies WHERE source_account_id = ANY($1::uuid[])", [[accountId, otherAccountId]]);
-    await adminPool.query("DELETE FROM accounts WHERE id = ANY($1::uuid[])", [[accountId, otherAccountId]]);
+    await adminPool.query("DELETE FROM accounts WHERE id = ANY($1::uuid[])", [[accountId, otherAccountId, obligationsAccountId]]);
   }
   await api?.close();
   await Promise.all([runtimePool?.end(), adminPool?.end()]);
@@ -697,3 +713,313 @@ it("reconcilia modelo preparado e snapshot, conserva centavos, origem e isolamen
     runtimeLedgerPrivileges: runtimeUpdate.rows[0]
   }, null, 2) + "\n", "utf8");
 }, 90_000);
+
+it("implementa vencimentos, escolha D02, idempotência, worker, API e recovery sem misturar caixa futuro", async () => {
+  const createTestCareer = async (slotNumber: number, balanceCents: string) => {
+    const created = await saves.create(obligationsAccountId, `task021-save-${slotNumber}-${randomUUID()}`, {
+      managerName: `Agenda financeira ${slotNumber}`, catalogVersion: sourceSha256, clubId: clubA, slotNumber
+    });
+    await runWorker(created.save.id);
+    await adminPool.query(
+      `INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides)
+       VALUES($1,$2,$3,$4::jsonb)
+       ON CONFLICT(account_id,save_id,club_id) DO UPDATE SET field_overrides=EXCLUDED.field_overrides`,
+      [obligationsAccountId, created.save.id, clubA, JSON.stringify({ balanceCents })]
+    );
+    return { accountId: obligationsAccountId, saveId: created.save.id };
+  };
+  const currentRevision = async (context: { accountId: string; saveId: string }) => {
+    const view = await saves.get(context);
+    if (!view || view.status !== "ready") throw new Error("TASK-021 fixture career did not reach ready.");
+    return BigInt(view.revision);
+  };
+  const input = (values: Partial<{
+    clubId: string;
+    direction: "payable" | "receivable"; counterpartyType: "person" | "organization" | "club";
+    counterpartyId: string | null; counterpartyName: string; beneficiaryId: string; beneficiaryName: string;
+    category: string; sourceType: string; sourceId: string; installmentNumber: number; amountCents: string; dueDate: string;
+  }> = {}) => ({
+    direction: "payable" as const, clubId: clubA, counterpartyType: "person" as const, counterpartyId: null,
+    counterpartyName: "Credor de fixture", beneficiaryId: "ana-id", beneficiaryName: "Ana", category: "Folha",
+    sourceType: "task021-fixture", sourceId: randomUUID(), installmentNumber: 1, amountCents: "1",
+    dueDate: "2027-01-01", currency: "BRL" as const, ...values
+  });
+  const create = async (context: { accountId: string; saveId: string }, key: string, obligation: ReturnType<typeof input>) =>
+    finance.createObligation(context, key, await currentRevision(context), obligation);
+
+  const insufficient = await createTestCareer(1, "100");
+  const futurePayableInput = input({ beneficiaryId: "future-expense", beneficiaryName: "Despesa futura", amountCents: "30", dueDate: "2027-01-02" });
+  const futureReceivableInput = input({ direction: "receivable", beneficiaryId: "future-income", beneficiaryName: "Receita contratada", amountCents: "20", dueDate: "2027-01-02" });
+  await create(insufficient, "task021-future-payable", futurePayableInput);
+  await create(insufficient, "task021-future-receivable", futureReceivableInput);
+  const firstAna = input({ beneficiaryId: "employee-ana", beneficiaryName: "Ana", amountCents: "60" });
+  const firstCreate = await finance.createObligation(insufficient, "task021-origin-first", await currentRevision(insufficient), firstAna);
+  const createReplay = await finance.createObligation(insufficient, "task021-origin-first", BigInt(firstCreate.revision) - 1n, firstAna);
+  expect(createReplay.replayed).toBe(true);
+  const duplicateOrigin = await finance.createObligation(insufficient, "task021-origin-new-key", await currentRevision(insufficient), firstAna);
+  expect(duplicateOrigin.duplicateOrigin).toBe(true);
+  await expect(finance.createObligation(insufficient, "task021-origin-conflict", await currentRevision(insufficient), { ...firstAna, amountCents: "61" }))
+    .rejects.toMatchObject({ code: "FINANCE_OBLIGATION_ORIGIN_CONFLICT" });
+  await create(insufficient, "task021-origin-bruno", input({ beneficiaryId: "employee-bruno", beneficiaryName: "Bruno", amountCents: "50" }));
+  await create(insufficient, "task021-origin-carlos", input({ beneficiaryId: "employee-carlos", beneficiaryName: "Carlos", amountCents: "10" }));
+  await create(insufficient, "task021-origin-category-b", input({ beneficiaryId: "tax-1", beneficiaryName: "Tributo", category: "Tributos", amountCents: "5" }));
+
+  const beforeDueAgenda = await api.inject({ method: "GET", url: `/saves/${insufficient.saveId}/finance/clubs/${clubA}/obligations`, headers: { cookie: obligationsCookie } });
+  expect(beforeDueAgenda.statusCode).toBe(200);
+  expect(beforeDueAgenda.json().financeObligations).toMatchObject({
+    gameDate: "2027-01-01", cashAvailableCents: "100", reservedCents: "0",
+    agenda: { futurePayablesCents: "30", futureReceivablesCents: "20", duePayablesCents: "125", overduePayablesCents: "0" }
+  });
+  expect((await finance.reconcile(insufficient, clubA))?.operationalRevenueCents).toBe("0");
+  await expect(finance.payCategory(insufficient, "task021-pay-future", await currentRevision(insufficient), clubA, "Folha"))
+    .rejects.toMatchObject({ code: "FINANCE_OBLIGATION_NOT_FOUND" });
+
+  await runWorker(insufficient.saveId);
+  const afterInsufficiency = await api.inject({ method: "GET", url: `/saves/${insufficient.saveId}/finance/clubs/${clubA}/obligations`, headers: { cookie: obligationsCookie } });
+  expect(afterInsufficiency.json().financeObligations.agenda).toMatchObject({
+    duePayablesCents: "0", overduePayablesCents: "125", overdueCategories: ["Folha", "Tributos"],
+    alert: { dueCents: "125", cashCents: "100", shortfallCents: "25", state: "open" }
+  });
+
+  const payRevision = await currentRevision(insufficient);
+  const payPayload = { expectedRevision: payRevision.toString(), category: "Folha" };
+  const payRequest = () => api.inject({
+    method: "POST", url: `/saves/${insufficient.saveId}/finance/clubs/${clubA}/obligations/pay-category`,
+    headers: { cookie: obligationsCookie, origin: trustedOrigin, "idempotency-key": "task021-pay-folha-same-key" }, payload: payPayload
+  });
+  const concurrentRetries = await Promise.all([payRequest(), payRequest()]);
+  expect(concurrentRetries.map(response => response.statusCode)).toEqual([200, 200]);
+  expect(concurrentRetries.map(response => response.json().payment.paid.map((item: { beneficiaryName: string }) => item.beneficiaryName)))
+    .toEqual([["Ana"], ["Ana"]]);
+  expect(concurrentRetries.map(response => response.headers["idempotency-replayed"]).sort()).toEqual(["false", "true"]);
+  const categoryResult = concurrentRetries[0]!.json().payment;
+  expect(categoryResult).toMatchObject({
+    initialCashCents: "100", finalCashCents: "40", firstUnpaid: { beneficiaryName: "Bruno", amountCents: "50" },
+    remainingOverdueCents: "65", remainingCategories: ["Folha", "Tributos"]
+  });
+  expect(categoryResult.pending.map((item: { beneficiaryName: string }) => item.beneficiaryName)).toEqual(["Bruno", "Carlos"]);
+  const staleConcurrentPayment = await api.inject({
+    method: "POST", url: `/saves/${insufficient.saveId}/finance/clubs/${clubA}/obligations/pay-category`,
+    headers: { cookie: obligationsCookie, origin: trustedOrigin, "idempotency-key": "task021-pay-folha-stale" }, payload: payPayload
+  });
+  expect(staleConcurrentPayment.statusCode).toBe(409);
+  const otherAccountRead = await api.inject({ method: "GET", url: `/saves/${insufficient.saveId}/finance/clubs/${clubA}/obligations`, headers: { cookie: ownerCookie } });
+  expect(otherAccountRead.statusCode).toBe(404);
+  const paidLedger = await api.inject({ method: "GET", url: `/saves/${insufficient.saveId}/finance/clubs/${clubA}`, headers: { cookie: obligationsCookie } });
+  expect(paidLedger.json().finance).toMatchObject({ balanceCents: "40", operationalExpenseCents: "60", reconciled: true });
+  expect((await adminPool.query<{ count: string }>(
+    `SELECT count(*)::text AS count FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2 AND source_type='finance.obligation-settlement'`,
+    [insufficient.accountId, insufficient.saveId]
+  )).rows[0]?.count).toBe("1");
+
+  const exact = await createTestCareer(2, "110");
+  await create(exact, "task021-exact-ana", input({ beneficiaryId: "ana", beneficiaryName: "Ana", amountCents: "60" }));
+  await create(exact, "task021-exact-bruno", input({ beneficiaryId: "bruno", beneficiaryName: "Bruno", amountCents: "50" }));
+  await create(exact, "task021-exact-other-category", input({ beneficiaryId: "tax", beneficiaryName: "Tributo", category: "Tributos", amountCents: "1" }));
+  await runWorker(exact.saveId);
+  const exactPaid = await finance.payCategory(exact, "task021-exact-pay", await currentRevision(exact), clubA, "Folha");
+  expect(exactPaid).toMatchObject({ initialCashCents: "110", finalCashCents: "0", paid: [{ beneficiaryName: "Ana" }, { beneficiaryName: "Bruno" }], pending: [] });
+  expect((await finance.agenda(exact, clubA))?.agenda.overdueCategories).toEqual(["Tributos"]);
+
+  const oneCentBelow = await createTestCareer(3, "109");
+  await create(oneCentBelow, "task021-below-ana", input({ beneficiaryId: "ana", beneficiaryName: "Ana", amountCents: "60" }));
+  await create(oneCentBelow, "task021-below-bruno", input({ beneficiaryId: "bruno", beneficiaryName: "Bruno", amountCents: "50" }));
+  await create(oneCentBelow, "task021-below-other-category", input({ beneficiaryId: "tax", beneficiaryName: "Tributo", category: "Tributos", amountCents: "1" }));
+  await runWorker(oneCentBelow.saveId);
+  const belowPaid = await finance.payCategory(oneCentBelow, "task021-below-pay", await currentRevision(oneCentBelow), clubA, "Folha");
+  expect(belowPaid).toMatchObject({ initialCashCents: "109", finalCashCents: "49", paid: [{ beneficiaryName: "Ana" }], firstUnpaid: { beneficiaryName: "Bruno" } });
+
+  const oneCentCareerCreate = await saves.create(obligationsAccountId, `task021-cent-${randomUUID()}`, {
+    managerName: "Limite de um centavo", catalogVersion: sourceSha256, clubId: clubA, slotNumber: 5
+  });
+  const oneCentContext = { accountId: obligationsAccountId, saveId: oneCentCareerCreate.save.id };
+  await runWorker(oneCentContext.saveId);
+  await adminPool.query(
+    `INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides)
+     VALUES($1,$2,$3,jsonb_build_object('balanceCents','1'))
+     ON CONFLICT(account_id,save_id,club_id) DO UPDATE
+     SET field_overrides=save_world_club_overrides.field_overrides || EXCLUDED.field_overrides`,
+    [oneCentContext.accountId, oneCentContext.saveId, clubA]
+  );
+  const homonymA = input({ beneficiaryId: "person-a", beneficiaryName: "Álex", sourceType: "task021-shared-salary", sourceId: "same-salary", installmentNumber: 1, amountCents: "1" });
+  const homonymZ = input({ beneficiaryId: "person-z", beneficiaryName: "Alex", sourceType: "task021-shared-salary", sourceId: "same-salary", installmentNumber: 2, amountCents: "1" });
+  await create(oneCentContext, "task021-cent-installment-a", homonymA);
+  await create(oneCentContext, "task021-cent-installment-z", homonymZ);
+  await create(oneCentContext, "task021-max-future", input({
+    beneficiaryId: "max-contract", beneficiaryName: "Recebível de limite",
+    category: "Contrato", sourceId: "max-bigint", amountCents: "9223372036854775807", dueDate: "2027-01-02"
+  }));
+  const oneCentBefore = (await finance.agenda(oneCentContext, clubA))!;
+  expect(oneCentBefore).toMatchObject({
+    cashAvailableCents: "1", reservedCents: "0",
+    agenda: { duePayablesCents: "2", futurePayablesCents: "9223372036854775807" }
+  });
+  await runWorker(oneCentContext.saveId);
+  const oneCentRevision = await currentRevision(oneCentContext);
+  const oneCentPaymentResponse = await api.inject({
+    method: "POST", url: `/saves/${oneCentContext.saveId}/finance/clubs/${clubA}/obligations/pay-category`,
+    headers: { cookie: obligationsCookie, origin: trustedOrigin, "idempotency-key": "task021-cent-payment" },
+    payload: { expectedRevision: oneCentRevision.toString(), category: "Folha" }
+  });
+  expect(oneCentPaymentResponse.statusCode).toBe(200);
+  expect(oneCentPaymentResponse.json().payment).toMatchObject({
+    initialCashCents: "1", finalCashCents: "0",
+    paid: [{ beneficiaryName: "Álex", amountCents: "1" }],
+    firstUnpaid: { beneficiaryName: "Alex", amountCents: "1" },
+    pending: [{ beneficiaryName: "Alex", amountCents: "1" }]
+  });
+  const zeroCashRevision = await currentRevision(oneCentContext);
+  const zeroCashPayment = await finance.payCategory(oneCentContext, "task021-zero-cash", zeroCashRevision, clubA, "Folha");
+  expect(zeroCashPayment).toMatchObject({ initialCashCents: "0", finalCashCents: "0", paid: [], firstUnpaid: { beneficiaryName: "Alex" } });
+  expect((await finance.reconcile(oneCentContext, clubA))?.balanceCents).toBe("0");
+  const installmentCount = await adminPool.query<{ count: string }>(
+    `SELECT count(*)::text AS count FROM save_finance_obligations
+      WHERE account_id=$1 AND save_id=$2 AND source_type='task021-shared-salary' AND source_id='same-salary'`,
+    [oneCentContext.accountId, oneCentContext.saveId]
+  );
+  expect(installmentCount.rows[0]?.count).toBe("2");
+
+  const restartCareer = await createTestCareer(4, "100");
+  await create(restartCareer, "task021-restart-receivable", input({
+    direction: "receivable", beneficiaryId: "contracted-income", beneficiaryName: "Receita de contrato", amountCents: "30", dueDate: "2027-01-02"
+  }));
+  await create(restartCareer, "task021-restart-payable", input({
+    beneficiaryId: "contracted-cost", beneficiaryName: "Despesa contratada", amountCents: "50", dueDate: "2027-01-02"
+  }));
+  expect((await finance.reconcile(restartCareer, clubA))?.balanceCents).toBe("100");
+  expect((await finance.reconcile(restartCareer, clubA))?.operationalRevenueCents).toBe("0");
+  await runWorker(restartCareer.saveId);
+  const stillFuture = await adminPool.query<{ settled: string; due: string }>(
+    `SELECT count(*) FILTER (WHERE state='settled')::text settled,
+            count(*) FILTER (WHERE state='scheduled')::text due
+       FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2`, [restartCareer.accountId, restartCareer.saveId]
+  );
+  expect(stillFuture.rows[0]).toEqual({ settled: "0", due: "2" });
+  await adminPool.query("UPDATE saves SET world_date='2027-01-02' WHERE account_id=$1 AND id=$2", [restartCareer.accountId, restartCareer.saveId]);
+  await adminPool.query("UPDATE save_worlds SET world_date='2027-01-02' WHERE account_id=$1 AND save_id=$2", [restartCareer.accountId, restartCareer.saveId]);
+  const failureSuffix = randomUUID().replaceAll("-", "");
+  const triggerName = `task021_fail_leg_${failureSuffix}`;
+  const functionName = `${triggerName}_fn`;
+  await adminPool.query(`CREATE FUNCTION ${functionName}() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.account_id='${restartCareer.accountId}'::uuid AND NEW.save_id='${restartCareer.saveId}'::uuid AND NEW.entry_number=2 AND NEW.transaction_id IN (SELECT transaction_id FROM save_finance_transactions WHERE account_id='${restartCareer.accountId}'::uuid AND save_id='${restartCareer.saveId}'::uuid AND source_type='finance.obligation-settlement') THEN RAISE EXCEPTION 'TASK021_INJECTED_SECOND_LEG_FAILURE'; END IF; RETURN NEW; END $$`);
+  await adminPool.query(`CREATE TRIGGER ${triggerName} BEFORE INSERT ON save_finance_entries FOR EACH ROW EXECUTE FUNCTION ${functionName}()`);
+  try {
+    await expect(runWorker(restartCareer.saveId)).rejects.toThrow("TASK021_INJECTED_SECOND_LEG_FAILURE");
+  } finally {
+    await adminPool.query(`DROP TRIGGER ${triggerName} ON save_finance_entries`);
+    await adminPool.query(`DROP FUNCTION ${functionName}()`);
+  }
+  const rolledBackSettlement = await adminPool.query<{ transactions: string; entries: string; settled: string; receipts: string }>(
+    `SELECT (SELECT count(*) FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2 AND source_type='finance.obligation-settlement')::text transactions,
+            (SELECT count(*) FROM save_finance_entries WHERE account_id=$1 AND save_id=$2)::text entries,
+            (SELECT count(*) FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND state='settled')::text settled,
+            (SELECT count(*) FROM command_receipts WHERE account_id=$1 AND save_id=$2 AND command_type='finance.obligations-process-due')::text receipts`,
+    [restartCareer.accountId, restartCareer.saveId]
+  );
+  expect(rolledBackSettlement.rows[0]).toEqual({ transactions: "0", entries: "0", settled: "0", receipts: "0" });
+  await Promise.all([runWorker(restartCareer.saveId), runWorker(restartCareer.saveId)]);
+  const afterRestart = await finance.reconcile(restartCareer, clubA);
+  expect(afterRestart).toMatchObject({ balanceCents: "80", operationalRevenueCents: "30", operationalExpenseCents: "50", reconciled: true });
+  const settledCounts = await adminPool.query<{ settled: string; transactions: string; eventOutbox: string }>(
+    `SELECT (SELECT count(*) FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND state='settled')::text settled,
+            (SELECT count(*) FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2 AND source_type='finance.obligation-settlement')::text transactions,
+            (SELECT count(*) FROM event_outbox o JOIN events e USING(account_id,save_id,event_id) WHERE o.account_id=$1 AND o.save_id=$2 AND e.event_type='finance.obligation-settled')::text "eventOutbox"`,
+    [restartCareer.accountId, restartCareer.saveId]
+  );
+  expect(settledCounts.rows[0]).toEqual({ settled: "2", transactions: "2", eventOutbox: "2" });
+
+  await adminPool.query(
+    `INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides)
+     VALUES($1,$2,$3,jsonb_build_object('balanceCents','100'))
+     ON CONFLICT(account_id,save_id,club_id) DO UPDATE
+     SET field_overrides=save_world_club_overrides.field_overrides || EXCLUDED.field_overrides`,
+    [restartCareer.accountId, restartCareer.saveId, clubB]
+  );
+  await create(restartCareer, "task021-interclub-out", input({
+    clubId: clubA, counterpartyType: "club", counterpartyId: clubB, counterpartyName: "Clube B",
+    beneficiaryId: clubB, beneficiaryName: "Clube B", category: "Interclubes", sourceType: "task021-interclub",
+    sourceId: "pagamento-a-b", amountCents: "10", dueDate: "2027-01-02"
+  }));
+  await create(restartCareer, "task021-interclub-in", input({
+    direction: "receivable", clubId: clubA, counterpartyType: "club", counterpartyId: clubB, counterpartyName: "Clube B",
+    beneficiaryId: clubA, beneficiaryName: "Clube A", category: "Interclubes", sourceType: "task021-interclub",
+    sourceId: "pagamento-b-a", amountCents: "4", dueDate: "2027-01-02"
+  }));
+  await runWorker(restartCareer.saveId);
+  const interclubBalances = {
+    clubA: await finance.reconcile(restartCareer, clubA),
+    clubB: await finance.reconcile(restartCareer, clubB)
+  };
+  expect(interclubBalances.clubA).toMatchObject({ balanceCents: "74", operationalRevenueCents: "30", operationalExpenseCents: "50", reconciled: true });
+  expect(interclubBalances.clubB).toMatchObject({ balanceCents: "106", reconciled: true });
+  const interclubPostings = await adminPool.query<{ transactions: string; entries: string; counterpartyEntries: string }>(
+    `SELECT count(DISTINCT t.transaction_id)::text AS transactions,
+            count(e.entry_number)::text AS entries,
+            count(e.entry_number) FILTER (WHERE e.counterparty_club_id IS NOT NULL)::text AS "counterpartyEntries"
+       FROM save_finance_transactions t
+       JOIN save_finance_obligations o ON o.account_id=t.account_id AND o.save_id=t.save_id
+         AND o.settlement_transaction_id=t.transaction_id
+       JOIN save_finance_entries e ON e.account_id=t.account_id AND e.save_id=t.save_id
+         AND e.transaction_id=t.transaction_id
+      WHERE t.account_id=$1 AND t.save_id=$2 AND o.source_type='task021-interclub'`,
+    [restartCareer.accountId, restartCareer.saveId]
+  );
+  expect(interclubPostings.rows[0]).toEqual({ transactions: "2", entries: "4", counterpartyEntries: "4" });
+  await runWorker(restartCareer.saveId);
+  const interclubReplay = await adminPool.query<{ settlements: string; entries: string }>(
+    `SELECT count(DISTINCT o.settlement_transaction_id)::text AS settlements,
+            count(e.entry_number)::text AS entries
+       FROM save_finance_obligations o
+       JOIN save_finance_entries e ON e.account_id=o.account_id AND e.save_id=o.save_id
+         AND e.transaction_id=o.settlement_transaction_id
+      WHERE o.account_id=$1 AND o.save_id=$2 AND o.source_type='task021-interclub'`,
+    [restartCareer.accountId, restartCareer.saveId]
+  );
+  expect(interclubReplay.rows[0]).toEqual({ settlements: "2", entries: "4" });
+  const interclubSettlement = await adminPool.query<{ transactionId: string }>(
+    `SELECT settlement_transaction_id AS "transactionId" FROM save_finance_obligations
+      WHERE account_id=$1 AND save_id=$2 AND source_type='task021-interclub'
+      ORDER BY source_id LIMIT 1`, [restartCareer.accountId, restartCareer.saveId]
+  );
+  await expect(finance.reverse(restartCareer, "task021-no-interclub-reversal", await currentRevision(restartCareer), interclubSettlement.rows[0]!.transactionId))
+    .rejects.toBeInstanceOf(FinanceObligationHasSettlementError);
+
+  const recovery = new PostgresSaveRecovery(adminPool);
+  const v2Copy = await recovery.copy(insufficient.saveId, `task021-obligations-v2-${randomUUID()}`);
+  expect(v2Copy).toMatchObject({ usable: true, diagnostics: [] });
+  const v2Snapshot = await recovery.loadCopy(v2Copy.destination);
+  expect(v2Snapshot.tables.save_finance_obligations).toHaveLength(6);
+  expect(v2Snapshot.tables.save_finance_obligation_alerts).toHaveLength(1);
+  const malformedSnapshot = structuredClone(v2Snapshot);
+  malformedSnapshot.tables.save_finance_obligations[0]!.amount_cents = "-1";
+  expect(diagnoseSnapshot(malformedSnapshot)).toContain("FINANCE_OBLIGATION_INVALID");
+  expect(() => loadSaveSnapshot(malformedSnapshot)).toThrow();
+
+  const snapshotV1SaveId = saveIds[4]!;
+  const snapshotV1Context = { accountId, saveId: snapshotV1SaveId };
+  const v1Obligation = input({ beneficiaryId: "legacy-beneficiary", beneficiaryName: "Despesa legada", amountCents: "100", dueDate: "2027-01-01" });
+  await finance.createObligation(snapshotV1Context, "task021-v1-create", await careerRevision(snapshotV1SaveId), v1Obligation);
+  await finance.processDue(snapshotV1Context, "task021-v1-process", await careerRevision(snapshotV1SaveId));
+  const v1Copy = await recovery.copy(snapshotV1SaveId, `task021-obligations-v1-${randomUUID()}`);
+  expect(v1Copy).toMatchObject({ usable: true, diagnostics: [] });
+  expect((await recovery.loadCopy(v1Copy.destination)).tables.save_finance_obligations).toHaveLength(1);
+
+  await mkdir("docs/entregas/evidencias/TASK-021", { recursive: true });
+  await writeFile("docs/entregas/evidencias/TASK-021/qa-functional.json", JSON.stringify({
+    database: "gestor_futebol_test",
+    d02: {
+      stopAtFirstUnaffordable: { initialCents: "100", paidBeneficiary: "Ana", firstUnpaid: "Bruno", pending: ["Bruno", "Carlos"], finalCents: "40", secondCategoryUntouched: true },
+      exactCash: { initialCents: "110", paid: ["Ana", "Bruno"], finalCents: "0", otherCategoryUntouched: true },
+      oneCentBelow: { initialCents: "109", paid: ["Ana"], firstUnpaid: "Bruno", finalCents: "49" },
+      boundaries: { oneCentInitial: "1", oneCentPaidBeneficiaryId: "person-a", cashAfterOneCent: "0", zeroCashPaidCount: zeroCashPayment.paid.length,
+        sameValueInstallments: installmentCount.rows[0]?.count, maxBigintFutureCents: oneCentBefore.agenda.futurePayablesCents },
+      replay: { concurrentSameKeyResponses: concurrentRetries.map(response => response.statusCode), settledLedgerRows: "1", staleDifferentKeyStatus: staleConcurrentPayment.statusCode }
+    },
+    dates: { createdOn: "2027-01-01", dueOn: "2027-01-02", beforeDueTransactions: stillFuture.rows[0], afterDue: afterRestart?.balanceCents, revenueAfterDate: afterRestart?.operationalRevenueCents },
+    failureAndConcurrency: { failedSecondLegRolledBack: rolledBackSettlement.rows[0], concurrentWorkerSettlements: settledCounts.rows[0],
+      interclubBalances: { clubA: interclubBalances.clubA?.balanceCents, clubB: interclubBalances.clubB?.balanceCents },
+      interclubPostings: interclubPostings.rows[0], repeatedWorker: interclubReplay.rows[0], settlementReversalRejected: true },
+    isolation: { otherAccountStatus: otherAccountRead.statusCode },
+    recovery: { snapshotV2: v2Copy.diagnostics, v2Obligations: v2Snapshot.tables.save_finance_obligations?.length,
+      snapshotV1: v1Copy.diagnostics, v1Obligations: 1, malformedAmountRejected: true }
+  }, null, 2) + "\n", "utf8");
+}, 120_000);

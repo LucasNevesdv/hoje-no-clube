@@ -62,9 +62,10 @@ try {
   console.info(`Worker pronto para ${options.target === "test" ? "gestor_futebol_test" : "gestor_futebol_dev"}.`);
   const run = async (): Promise<boolean> => {
     const step = await composition.worldInitializationWorker.runStep({ saveId: options.saveId, batchSize: options.batchSize });
-    if (!step.claimed) return false;
-    if (step.saveId) console.info(`Inicialização ${step.saveId}: etapa ${step.stage ?? "final"}${step.terminal ? ` (${step.terminal})` : ""}.`);
-    return true;
+    if (step.claimed && step.saveId) console.info(`Inicialização ${step.saveId}: etapa ${step.stage ?? "final"}${step.terminal ? ` (${step.terminal})` : ""}.`);
+    const financeStep = await composition.financeObligationWorker.runStep({ saveId: options.saveId });
+    if (financeStep.claimed && financeStep.saveId) console.info(`Obrigações da carreira ${financeStep.saveId} verificadas na data mundial.`);
+    return step.claimed || financeStep.claimed;
   };
 
   if (options.maxSteps !== undefined) {

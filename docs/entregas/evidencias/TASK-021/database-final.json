@@ -1,0 +1,56 @@
+{
+  "capturedLocalDate": "2026-12-14",
+  "node": "26.14.0",
+  "postgres": "18.6",
+  "environmentSha256": "d43690e7cf278e715eb7bdd7e3e8055b2a658a04f7c73c13a3bf96f15fbe500d",
+  "databaseMetadata": [
+    {
+      "database": "gestor_futebol_dev",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:development"
+    },
+    {
+      "database": "gestor_futebol_test",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    }
+  ],
+  "snapshots": [
+    {
+      "label": "development",
+      "database": "gestor_futebol_dev",
+      "role": "futebas_migrator",
+      "migrations": 24,
+      "latest_migration": "0024_validate_interclub_obligations",
+      "accounts": 0,
+      "saves": 0,
+      "active_catalog_sha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+      "countries": 96,
+      "divisions": 200,
+      "clubs": 3326,
+      "player_occurrences": 78405,
+      "linked_players": 78348,
+      "free_players": 57,
+      "obligations": 0,
+      "obligation_alerts": 0
+    },
+    {
+      "label": "test",
+      "database": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "migrations": 24,
+      "latest_migration": "0024_validate_interclub_obligations",
+      "accounts": 0,
+      "saves": 0,
+      "active_catalog_sha256": "526ea5a1ccb8ee9513b2b3e5ae37a1b4388d95a4e6c968a06ee2a4443f09160e",
+      "countries": 1,
+      "divisions": 2,
+      "clubs": 3,
+      "player_occurrences": 5,
+      "linked_players": 4,
+      "free_players": 1,
+      "obligations": 0,
+      "obligation_alerts": 0
+    }
+  ]
+}
