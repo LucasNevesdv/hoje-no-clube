@@ -6,7 +6,7 @@ export interface AssessmentPlayer {
   attributes:unknown;overallByPosition:unknown;initialState:unknown;contractData:unknown;
   contract:{yearsRemaining:number;assignmentKind:string}|null;
 }
-export interface MatchContext {matchId:string;competitionId:string;competitionName?:string;editionId:string;date:string;opponentClubId:string}
+export interface MatchContext {matchId:string;competitionId:string;competitionName?:string;editionId:string;date:string;opponentClubId:string;opponentClubName?:string}
 const relevant:Record<string,string[]>={
   goalkeeper:["gk_reflexos","gk_elasticidade","gk_manejo","gk_posicionamento","gk_reposicao"],
   defence:["marcacao","desarme","interceptacao","cabeceio","forca"],
@@ -40,8 +40,8 @@ export function eligibility(player:AssessmentPlayer,clubId:string,worldDate:stri
   else if(startsOn!==null&&on<startsOn || endsOn!==null&&on>=endsOn)reasons.push("contract_not_active_on_date");
   else if(!startsOn||!endsOn)reasons.push("contract_dates_unknown");
   const returnDate=[state.injuryUntil,state.previsaoRetorno,state.returnDate].find(value=>typeof value==="string"&&date(value)!==null);
-  // injuryUntil is the first available date; absent recovery date keeps an active injury blocking.
-  if(state.lesionado===true&&(!returnDate||on<date(returnDate)!))reasons.push("injured");
+  // A forecast is informational; only an explicit recovered state makes the athlete available.
+  if(state.lesionado===true)reasons.push("injured");
   const suspensions=Array.isArray(state.suspensions)?state.suspensions.map(object):[];
   const active=suspensions.filter(s=>typeof s.competitionId==="string"&&typeof s.editionId==="string"&&typeof s.remainingMatches==="number"&&s.remainingMatches>0&&(!date(s.effectiveFrom)||on>=date(s.effectiveFrom)!));
   const relevant=match?active.filter(s=>s.competitionId===match.competitionId&&s.editionId===match.editionId):active;

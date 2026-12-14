@@ -5,6 +5,7 @@ import { validateCatalog } from "../src/modules/catalog/domain/validate-catalog.
 import { readCatalogJson } from "../src/modules/catalog/infrastructure/json/read-catalog-json.js";
 import { PostgresCatalogStore } from "../src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
 import { PostgresIdentityReconciliationStore } from "../src/modules/identity-reconciliation/infrastructure/postgres/postgres-identity-reconciliation-store.js";
+import { PostgresWorldBasePreparation } from "../src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js";
 import { createBackendComposition } from "../src/shared/composition.js";
 import { createPostgresPool } from "../src/modules/save-context/infrastructure/postgres/database-pool.js";
 import { runMigrations, verifyDatabaseIdentity } from "../src/modules/save-context/infrastructure/postgres/migration-runner.js";
@@ -82,6 +83,8 @@ async function main(): Promise<void> {
     }, validated.document, false);
     const fixtureHash = fixture.sourceSha256;
     await new PostgresIdentityReconciliationStore(migratorPool).initializeAssignments(fixtureHash);
+    const preparedBase = await new PostgresWorldBasePreparation(migratorPool).prepare(fixtureHash);
+    console.info(`Base de mundo E2E pronta: versão ${preparedBase.projectionVersion}; reutilizada=${preparedBase.reused}; atletas=${preparedBase.playerCount}.`);
     if (previousCatalogVersion !== fixtureHash) {
       await migratorPool.query("UPDATE catalog_import_versions SET is_active = false WHERE is_active");
       const activated = await migratorPool.query(

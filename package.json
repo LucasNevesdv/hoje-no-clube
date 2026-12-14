@@ -28,6 +28,7 @@
     "build": "npm run build:backend && npm run build:frontend",
     "db:provision": "node --env-file-if-exists=.env --import tsx backend/scripts/database-cli.ts provision",
     "db:provision:adopt-empty": "node --env-file-if-exists=.env --import tsx backend/scripts/database-cli.ts provision --adopt-empty-databases",
+    "db:reset-test": "node --env-file-if-exists=.env --import tsx backend/scripts/reset-test-database.ts",
     "db:verify:dev": "node --env-file-if-exists=.env --import tsx backend/scripts/database-cli.ts verify-dev",
     "db:migrate:dev": "node --env-file-if-exists=.env --import tsx backend/scripts/database-cli.ts dev",
     "db:migrate:test": "node --env-file-if-exists=.env --import tsx backend/scripts/database-cli.ts test",

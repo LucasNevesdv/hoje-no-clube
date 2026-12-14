@@ -6,13 +6,14 @@ import {validateCatalog} from "../../../src/modules/catalog/domain/validate-cata
 import {PostgresCatalogStore} from "../../../src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
 import {PostgresIdentityReconciliationStore} from "../../../src/modules/identity-reconciliation/infrastructure/postgres/postgres-identity-reconciliation-store.js";
 import {PostgresWorldBasePreparation} from "../../../src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js";
-import type {Lineup,Position} from "../../../src/modules/tactics/domain/lineup.js";
+import {formations,type Lineup} from "../../../src/modules/tactics/domain/lineup.js";
 
 export const tacticsClub="fixture-club-northvale";
 export const tacticPlayer=(n:number)=>`tactics-player-${String(n).padStart(2,"0")}`;
-const roles:Position[]=["GK","CB","CB","LB","RB","CDM","CM","CAM","LW","RW","ST"];
+const fixtureRoles=["GK","LB","CB","CB","RB","CDM","CM","CM","LW","ST","RW"];
 export function validLineup(reserves=0):Lineup {
-  return {formation:"4-3-3",starters:roles.map((position,n)=>({occurrenceId:tacticPlayer(n===10?49:n),position,x:n===0?0.5:0.1+(n%5)*0.18,y:n===0?0.05:n<=4?0.25:n<=7?0.55:0.85})),
+  const formation=formations.find(item=>item.id==="4-3-3")!;
+  return {formation:"4-3-3",starters:formation.slots.map((slot,n)=>({occurrenceId:tacticPlayer(n===10?49:n),position:slot.position,x:slot.x,y:slot.y})),
     reserves:Array.from({length:reserves},(_,n)=>tacticPlayer(n+10)),tactic:{style:"possession",posture:"attacking",tempo:"controlled"}};
 }
 export async function prepareTacticsFixture(pool:Pool,coachStyle="contra_ataque") {
@@ -22,8 +23,8 @@ export async function prepareTacticsFixture(pool:Pool,coachStyle="contra_ataque"
   const club=document.paises[0].divisoes[0].clubes[0];const template=club.jogadores[0];
   club.jogadores=Array.from({length:50},(_,n)=>({...structuredClone(template),id:tacticPlayer(n),indice_origem:n,
     nome:n===0||n===49?"Alex Homonym":`Tactics Athlete ${String(n).padStart(2,"0")}`,
-    posicao:n===5?"CM":roles[n]??"ST",posicoes_secundarias:n===5?["CDM"]:[],overall:70,
-    overall_por_posicao:n===5?{CM:70,CDM:66}:n===0?{GK:70}:n===49?{ST:70,GK:8}:{[roles[n]??"ST"]:70},
+    posicao:n===5?"CM":fixtureRoles[n]??"ST",posicoes_secundarias:n===5?["CDM"]:[],overall:70,
+    overall_por_posicao:n===5?{CM:70,CDM:66}:n===0?{GK:70}:n===49?{ST:70,GK:8}:{[fixtureRoles[n]??"ST"]:70},
     atributos:{passe_curto:74,visao:71,controle_bola:73,desarme:64,marcacao:60,gk_reflexos:n===0?75:8},
     estado_inicial:{lesionado:false,moral:70,condicao_fisica:100}}));
   club.perfil_treinador.estilo_preferido=coachStyle;

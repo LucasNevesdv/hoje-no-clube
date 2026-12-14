@@ -3,6 +3,9 @@ import {deleteTacticsChoice,getTactics,putTactics,putTacticsChoice,type SavedCho
 import {SavesApiError} from "../../api/saves-api.js";
 import {applyLineup,fromServer,reasons,revalidateDraft,toLineup,type Draft} from "./lineup-draft.js";
 
+const draftCache=new Map<string,Draft>();
+function rememberDraft(saveId:string,draft:Draft){draftCache.set(saveId,structuredClone(draft));}
+
 function reasonLabel(reason:string,competitionName?:string|null){
   if(reason==="suspended_in_competition"||reason==="suspended_pending_competition")return `${reasons[reason]}${competitionName?` · ${competitionName}`:""}`;
   return reasons[reason]??"Disponibilidade não confirmada";
@@ -14,11 +17,11 @@ export function useLineupEditor(saveId:string) {
   const [comparison,setComparison]=useState<TacticsView|null>(null);
   const command=useRef<{key:string;body:TacticsCommand}|null>(null),busy=useRef(false),alive=useRef(true);
   useEffect(()=>{alive.current=true;const controller=new AbortController();
-    getTactics(saveId,controller.signal).then(value=>{if(!controller.signal.aborted){setView(value);setDraft(fromServer(value));setError("");setUndoDraft(null);}})
+    getTactics(saveId,controller.signal).then(value=>{if(!controller.signal.aborted){setView(value);const cached=draftCache.get(saveId),initial=cached?revalidateDraft(cached,value):fromServer(value);setDraft(initial);rememberDraft(saveId,initial);setError("");setUndoDraft(null);}})
       .catch(()=>{if(!controller.signal.aborted)setError("Não foi possível consultar a escalação. Tente novamente.");});
     return()=>{alive.current=false;controller.abort();};
   },[saveId,attempt]);
-  const edit=(next:Draft)=>{if(busy.current||uncertain||conflict)return;setDraft(next);setNotice("");setError("");};
+  const edit=(next:Draft)=>{if(busy.current||uncertain||conflict)return;setDraft(next);rememberDraft(saveId,next);setNotice("");setError("");};
   const activeMatchId=view?.context.match?.matchId??null;
   async function save() {
     if(!draft||!view||busy.current||conflict)return;
@@ -30,8 +33,8 @@ export function useLineupEditor(saveId:string) {
       const current=await getTactics(saveId,undefined,activeMatchId);
       if(!alive.current)return;
       const newer=current.confirmed?.revision!==acknowledged.confirmed.revision;
-      setView(current);setDraft(fromServer(current));setUncertain(false);command.current=null;
-      setNotice(newer?"Comando confirmado. Uma escalação mais recente foi salva em outra aba; ela está exibida abaixo.":"Escalação salva para esta partida.");
+      const next=fromServer(current);setView(current);setDraft(next);rememberDraft(saveId,next);setUncertain(false);command.current=null;
+      setNotice(newer?"Comando confirmado. Uma escalação mais recente foi salva em outra aba; ela está exibida abaixo.":activeMatchId?"Escalação salva para esta partida.":"Time-base salvo.");
     }catch(err){
       if(!alive.current)return;
       if(err instanceof SavesApiError&&err.status===409){setConflict(true);setUncertain(false);command.current=null;setError("A carreira foi alterada em outra aba. Carregue a versão atual e compare antes de salvar novamente.");}
@@ -43,22 +46,29 @@ export function useLineupEditor(saveId:string) {
   }
   function applyCoach() {
     if(!draft||!view||busy.current)return;
-    setUndoDraft(structuredClone(draft));setDraft(applyLineup(view,draft,view.recommendation,true));setNotice("Escolha do técnico aplicada ao rascunho. Estilo, postura e ritmo foram preservados; confira as vagas em aberto.");setError("");
+    const next=applyLineup(view,draft,view.recommendation,true);setUndoDraft(structuredClone(draft));setDraft(next);rememberDraft(saveId,next);setNotice("Escolha do técnico aplicada ao rascunho. Estilo, postura e ritmo foram preservados; confira as vagas em aberto.");setError("");
   }
-  function loadChoice(choice:SavedChoice) {
+  async function loadChoice(choice:SavedChoice) {
     if(!draft||!view||busy.current)return;
-    setUndoDraft(structuredClone(draft));setDraft(applyLineup(view,draft,choice.effective,false));setNotice(`${choice.name} aplicada ao rascunho. A alternativa guardada continua intacta até você substituí-la explicitamente.`);setError("");
+    busy.current=true;setPending(true);setError("");
+    try{
+      const current=await getTactics(saveId,undefined,activeMatchId),fresh=current.choices.find(item=>item.slotNumber===choice.slotNumber);
+      if(!fresh)throw new Error("A escolha guardada foi removida em outra aba.");
+      const next=applyLineup(current,draft,fresh.effective,false);
+      if(alive.current){setView(current);setUndoDraft(structuredClone(draft));setDraft(next);rememberDraft(saveId,next);setNotice(`${fresh.name} aplicada e revalidada para a disponibilidade atual. A alternativa guardada continua intacta.`);}
+    }catch(err){if(alive.current)setError(err instanceof SavesApiError?err.serverMessage??"Não foi possível revalidar a escolha técnica.":err instanceof Error?err.message:"Não foi possível revalidar a escolha técnica.");}
+    finally{busy.current=false;if(alive.current)setPending(false);}
   }
   async function undo() {
     if(!undoDraft||busy.current||!view)return;
     busy.current=true;setPending(true);
-    try{const current=await getTactics(saveId,undefined,activeMatchId);if(alive.current){setView(current);setDraft(revalidateDraft(undoDraft,current));setUndoDraft(null);setError("");setNotice("Rascunho anterior restaurado e revalidado para a disponibilidade atual.");}}
+    try{const current=await getTactics(saveId,undefined,activeMatchId);if(alive.current){const next=revalidateDraft(undoDraft,current);setView(current);setDraft(next);rememberDraft(saveId,next);setUndoDraft(null);setError("");setNotice("Rascunho anterior restaurado e revalidado para a disponibilidade atual.");}}
     catch{if(alive.current)setError("Não foi possível revalidar a escolha. O rascunho atual foi preservado.");}
     finally{busy.current=false;if(alive.current)setPending(false);}
   }
   async function chooseMatch(matchId:string|null) {
     if(busy.current||!view)return;busy.current=true;setPending(true);
-    try{const current=await getTactics(saveId,undefined,matchId);if(alive.current){setView(current);setDraft(previous=>previous?revalidateDraft(previous,current):fromServer(current));setError("");setNotice(matchId?`Disponibilidade reavaliada para ${current.context.match?.competitionName??"a partida selecionada"}.`:"Time-base reavaliado; suspensões pendentes estão identificadas pela competição.");}}
+    try{const current=await getTactics(saveId,undefined,matchId);if(alive.current){const next=draft?revalidateDraft(draft,current):fromServer(current);setView(current);setDraft(next);rememberDraft(saveId,next);setError("");setNotice(matchId?`Disponibilidade reavaliada para ${current.context.match?.competitionName??"a partida selecionada"}.`:"Time-base reavaliado; suspensões pendentes estão identificadas pela competição.");}}
     catch(err){if(alive.current)setError(err instanceof SavesApiError?err.serverMessage??"Não foi possível consultar esta partida.":"Não foi possível consultar esta partida.");}
     finally{busy.current=false;if(alive.current)setPending(false);}
   }
@@ -67,7 +77,7 @@ export function useLineupEditor(saveId:string) {
     if(draft.slots.filter(slot=>slot.occurrenceId).length!==11){setError("Preencha as onze posições para guardar uma escolha técnica.");return;}
     busy.current=true;setPending(true);setError("");
     try{await putTacticsChoice(saveId,slotNumber,crypto.randomUUID(),{expectedRevision:view.revision,name:name.trim()||null,replaceExisting,lineup:toLineup(draft,view.players)});
-      const current=await getTactics(saveId,undefined,activeMatchId);if(alive.current){setView(current);setNotice(`${name.trim()||`Escolha ${slotNumber}`} guardada para ${view.clubId}.`);}}
+      const current=await getTactics(saveId,undefined,activeMatchId);if(alive.current){setView(current);setNotice(`${name.trim()||`Escolha ${slotNumber}`} guardada para ${view.clubName}.`);}}
     catch(err){if(alive.current){if(err instanceof SavesApiError&&err.status===409)setConflict(true);setError(err instanceof SavesApiError?err.serverMessage??"Não foi possível guardar a escolha técnica.":"Não foi possível guardar a escolha técnica.");}}
     finally{busy.current=false;if(alive.current)setPending(false);}
   }
@@ -83,6 +93,6 @@ export function useLineupEditor(saveId:string) {
     catch{if(alive.current)setError("Não foi possível carregar a versão atual. Seu rascunho continua preservado.");}
     finally{busy.current=false;if(alive.current)setPending(false);}
   }
-  function resolveConflict(keep:boolean){if(!comparison)return;setView(comparison);if(!keep)setDraft(fromServer(comparison));setComparison(null);setConflict(false);setNotice(keep?"Rascunho preservado sobre a revisão atual. Confira os atletas e salve quando decidir.":"Escalação atual carregada. Nenhuma alteração foi gravada.");}
+  function resolveConflict(keep:boolean){if(!comparison)return;setView(comparison);if(!keep){const next=fromServer(comparison);setDraft(next);rememberDraft(saveId,next);}else if(draft)rememberDraft(saveId,draft);setComparison(null);setConflict(false);setNotice(keep?"Rascunho preservado sobre a revisão atual. Confira os atletas e salve quando decidir.":"Escalação atual carregada. Nenhuma alteração foi gravada.");}
   return {view,draft,edit,error,notice,setNotice,pending,uncertain,conflict,comparison,undoDraft,activeMatchId,save,applyCoach,loadChoice,undo,chooseMatch,saveChoice,removeChoice,compare,resolveConflict,retry:()=>setAttempt(n=>n+1)};
 }

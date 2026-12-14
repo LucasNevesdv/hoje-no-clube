@@ -120,6 +120,17 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     migratorPool = createPostgresPool(settings.migratorUrl, 2);
     await verifyDatabaseIdentity(migratorPool, "test", "futebas_migrator");
     await runMigrations(migratorPool, "test", `${process.cwd()}/backend/migrations`);
+    const fixture = await migratorPool.query<{ source_sha256: string; players: number; ready: boolean }>(
+      `SELECT version.source_sha256,base.player_count AS players,
+              base.is_current AND base.player_count > 0 AND base.player_count =
+                (SELECT count(*) FROM catalog_world_player_base player WHERE player.source_sha256 = base.source_sha256 AND player.projection_version = base.projection_version) AS ready
+       FROM catalog_import_versions version JOIN catalog_world_base_versions base
+         ON base.source_sha256 = version.source_sha256 AND base.is_current
+       WHERE version.status = 'complete' AND version.is_active LIMIT 1`
+    );
+    if (!fixture.rows[0]?.ready || fixture.rows[0].players < 1) {
+      throw new Error("O servidor E2E precisa importar a fixture e preparar a projeção do mundo antes de iniciar os testes.");
+    }
     cryptoServices = createNodeAuthCrypto(settings.runtimeUrl);
     identityStore = new PostgresIdentityReconciliationStore(migratorPool);
     accountCreator = createAuthApplication(
@@ -162,6 +173,12 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
         );
         return result.rows[0]?.active_jobs ?? 0;
       }, { timeout: 60_000, intervals: [100, 250, 500, 1_000] }).toBe(0);
+      if (process.env.E2E_RETAIN_TEST_ACCOUNTS === "1") {
+        // This suite runs against a dedicated disposable database. Keep its synthetic accounts
+        // until the whole run ends; cascading deletion of full official careers can dominate QA.
+        accounts = [];
+        return;
+      }
       await migratorPool.query("DELETE FROM auth_login_attempts WHERE key_hash = ANY($1::text[])", [accounts.map((item) => item.attemptHash)]);
       await migratorPool.query("DELETE FROM accounts WHERE id = ANY($1::uuid[])", [accounts.map((item) => item.accountId)]);
       accounts = [];

@@ -13,13 +13,13 @@ export interface Availability {
 }
 export interface Adaptation {position:string;role:string;projectedOverall:number;generalOverall:number;loss:number;source:string}
 export interface TacticsPlayer {occurrenceId:string;name:string;clubId:string|null;overall:number;primaryPosition:string;secondaryPositions:string[];availability:Availability;adaptation:Adaptation[]}
-export interface FormationSlot {id:string;label:string;sector:string;position:string;side:string;x:number;y:number;minimumX:number;maximumX:number;minimumY:number;maximumY:number}
+export interface FormationSlot {id:string;bandId:string;label:string;sector:string;position:string;side:string;x:number;y:number;minimumX:number;maximumX:number;minimumY:number;maximumY:number}
 export interface FormationBand {id:string;sector:string;minimumY:number;maximumY:number;count:number}
 export interface Formation {id:string;counts:Record<string,number>;bands:FormationBand[];slots:FormationSlot[]}
-export interface MatchContext {matchId:string;date:string;competitionId:string;competitionName:string;editionId:string;opponentClubId:string}
+export interface MatchContext {matchId:string;date:string;competitionId:string;competitionName:string;editionId:string;opponentClubId:string;opponentClubName?:string}
 export interface SavedChoice {slotNumber:number;name:string;sourceSha256:string;clubId:string;revision:string;formation:string;posture:string;starters:FieldPlayer[];effective:EffectiveLineup}
 export interface TacticsView {
-  saveId:string;clubId:string;worldDate:string;revision:string;confirmed:ConfirmedLineup|null;effectiveLineup:EffectiveLineup;recommendation:EffectiveLineup;
+  saveId:string;clubId:string;clubName:string;worldDate:string;revision:string;confirmed:ConfirmedLineup|null;effectiveLineup:EffectiveLineup;recommendation:EffectiveLineup;
   context:{status:string;match:MatchContext|null};matches:MatchContext[];
   supported:{formations:Formation[];sectors:{id:string;minimumY:number;maximumY:number;positions:string[]}[];positions:string[];tacticalDimensions:{styles:string[];postures:string[];tempos:string[]};coordinates:{minimum:number;maximum:number;attackDirection:string;sectorBoundary:string}};
   players:TacticsPlayer[];confirmedAvailability:(Availability & {occurrenceId:string;name:string})[];choices:SavedChoice[];

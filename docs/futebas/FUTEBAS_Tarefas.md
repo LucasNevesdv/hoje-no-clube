@@ -492,9 +492,13 @@ Recuperar a implementação apagada, procurar backup antigo, instalar o jogo ou 
 
 ### TASK-019.1 — Escalação no campo, escolha do técnico e três escolhas salvas
 
+**Estado atual:** PRONTA_PARA_REVISAO; aceite de Lucas em aberto. O registro das correções, testes e capturas está em [docs/entregas/TASK-019.1.md](../entregas/TASK-019.1.md). A escalação troca jogadores por seleção de dois nomes em sequência (campo↔campo, campo↔banco e banco↔banco), sem setas; ajuste de posição, troca de função e arraste são ações separadas.
+
 Correção complementar da TASK-019, solicitada por Lucas em 13/12/2026. O roteiro completo e versionado está em [TASK-019.1-roteiro.md](../decisoes/TASK-019.1-roteiro.md), com a entrega e capturas em [TASK-019.1.md](../entregas/TASK-019.1.md). Abrange 24 formações, escalação determinística do técnico e Desfazer, ordem integral da relação, três escolhas salvas por save/clube, prévia de OVR, revalidação de lesões e suspensões por competição no backend e frontend, recuperação de escolhas com vaga pendente e provas em `snapshot_v1` e `catalog_base_v2`, API/PostgreSQL e Chromium desktop/telefone em paisagem.
 
 O aceite de Lucas permanece em aberto. Esta correção não inicia a TASK-021.
+
+Em 13/12/2026, a revisão QA reabriu esta entrega. O protocolo permanente e o registro dos 43 achados estão em [controle QA](controle/QA-757b3dc.md); o lote desta execução cobre QA-01 a QA-14, QA-20, QA-30 a QA-34 e QA-43. A exploração do save pessoal do Novorizontino foi somente leitura; a falha inicial não se reproduziu nesta instalação e permanece sem causa confirmada. O aceite visual da TASK-015 segue aguardando Lucas.
 
 ---
 
@@ -3135,6 +3139,8 @@ Publicar na internet, criar serviços pagos ou alterar computador antigo sem sol
 - Relatório distingue pronto para avaliação de aprovado por Lucas
 - As regras transversais de persistência, autorização, datas, dinheiro e idempotência aplicáveis foram verificadas.
 - O relatório docs/entregas/TASK-075.md informa os testes realmente executados e um roteiro de conferência.
+- O aceite exige pelo menos 15 carreiras independentes em 15 países distintos. Cada clube precisa completar quatro temporadas consecutivas e abrir a quinta, totalizando ao menos 60 temporadas-clube completas. Em cada carreira, reconciliar os resultados do clube e a continuidade do save antes de iniciar a quinta temporada.
+- Para cada carreira, reconciliar partidas, classificação e desempates, datas de calendário, caixa e movimentos financeiros, pagamentos, e títulos entre o início e o encerramento de cada temporada. A tabela final contém uma linha auditável por clube-temporada, com fontes e evidências.
 
 ### Não fazer nesta task
 

@@ -21,7 +21,7 @@ function assignment(scores:number[][]):number[] {
 }
 
 function score(player:AssessmentPlayer,position:Position,index:number):number {
-  const assessed=adaptation(player,position);const role=assessed.role==="primary"?1400:assessed.role==="secondary"?650:0;
+  const assessed=adaptation(player,position);const role=assessed.role==="primary"?9000:assessed.role==="secondary"?3500:0;
   const condition=object(player.initialState).condicao_fisica;
   const fitness=typeof condition==="number"&&Number.isFinite(condition)?Math.max(0,Math.min(100,condition)):60;
   return assessed.projectedOverall*100+role+fitness+(100-index)/1000;
@@ -60,12 +60,14 @@ function bench(players:AssessmentPlayer[],chosen:Set<string>):string[] {
 
 export function recommendLineup(input:{players:AssessmentPlayer[];rosterOrder:string[];preferredFormation:string|null;preferredStyle:string|null}):Lineup {
   const available=input.players.filter(player=>player.clubId!==null&&player.contract!==null);
-  const preferred=formations.find(formation=>formation.id===input.preferredFormation);
+  const candidates=formations.map(formation=>({formation,result:solve(formation,available)}));
+  const best=candidates.reduce((winner,candidate)=>candidate.result.score>winner.result.score?candidate:winner,candidates[0]!);
+  const preferred=candidates.find(candidate=>candidate.formation.id===input.preferredFormation);
   const hasKeeper=available.some(player=>player.primaryPosition==="GK"||player.secondaryPositions.includes("GK"));
-  const selected=preferred&&available.length>=11&&hasKeeper?preferred:formations.reduce((best,current)=>solve(current,available).score>solve(best,available).score?current:best,formations[0]);
-  const result=solve(selected,available),style=styleMap[input.preferredStyle??""]??"balanced",reserves=bench(available,new Set(result.chosen));
+  const selected=preferred&&available.length>=11&&hasKeeper&&preferred.result.score>=best.result.score*0.99?preferred:best;
+  const result=selected.result,style=styleMap[input.preferredStyle??""]??"balanced",reserves=bench(available,new Set(result.chosen));
   const availableIds=new Set(available.map(player=>player.occurrenceId)),reserveIds=new Set(reserves),starterIds=new Set(result.chosen);
   const rosterOrder=[...reserves,...input.rosterOrder.filter(id=>availableIds.has(id)&&!reserveIds.has(id)&&!starterIds.has(id)),...result.chosen,...input.rosterOrder.filter(id=>!availableIds.has(id))];
-  return {formation:selected.id,starters:result.starters,reserves,rosterOrder,
+  return {formation:selected.formation.id,starters:result.starters,reserves,rosterOrder,
     tactic:{style,posture:"balanced",tempo:"balanced"}};
 }

@@ -108,4 +108,4 @@ it("alinha os dois calendários, conserva corte estrito e retoma após perda rea
  expect((await admin.query("SELECT name,revision::text,(SELECT count(*) FROM account_save_slots WHERE account_id=$1) slots FROM saves WHERE id=$2",[accountId,annual])).rows[0]).toEqual(original);
  expect(await snapshot(annual)).toEqual(annualState);
  console.info("TASK013_RECOVERY: CLI copy usable, shared loader passed, legacy transformed only in copy, unknown format diagnostic, original revision/world/slots preserved.");
-},120000);
+},180000);

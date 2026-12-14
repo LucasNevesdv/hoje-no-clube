@@ -1,30 +1,64 @@
-import {useRef,useState,type PointerEvent} from "react";
+import {useLayoutEffect,useMemo,useRef,useState,type PointerEvent} from "react";
 import {PlayerPortrait} from "../player-portrait/player-portrait.js";
 import {positionGroup,positionName} from "../squad/position-presentation.js";
 import type {TacticsPlayer} from "../../api/tactics-api.js";
 import {allowed,type Slot} from "./lineup-draft.js";
 
 export const visualPoint=(x:number,y:number)=>({left:`${6+88*x}%`,top:`${8+84*(1-y)}%`});
+interface MarkerPlacement {dx:number;dy:number;width:number;height:number}
+function fieldContentBox(element:HTMLDivElement){
+  const rect=element.getBoundingClientRect(),style=window.getComputedStyle(element);
+  const leftBorder=Number.parseFloat(style.borderLeftWidth)||0,topBorder=Number.parseFloat(style.borderTopWidth)||0;
+  const rightBorder=Number.parseFloat(style.borderRightWidth)||0,bottomBorder=Number.parseFloat(style.borderBottomWidth)||0;
+  return {left:rect.left+leftBorder,top:rect.top+topBorder,width:rect.width-leftBorder-rightBorder,height:rect.height-topBorder-bottomBorder};
+}
+export function layoutFieldMarkers(slots:Slot[],width:number,height:number,defaultWidth:number,defaultHeight:number):Map<string,MarkerPlacement> {
+  const placed:Array<{x:number;y:number;width:number;height:number}>=[],result=new Map<string,MarkerPlacement>();
+  const directions:[[number,number],[number,number],[number,number],[number,number],[number,number],[number,number],[number,number],[number,number]]=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];
+  for(const slot of slots){
+    const baseX=(.06+.88*slot.x)*width,baseY=(.08+.84*(1-slot.y))*height;
+    let chosen={dx:0,dy:0,x:baseX,y:baseY,width:defaultWidth,height:defaultHeight};
+    const candidates:[number,number][]=[[0,0]];
+    for(let radius=12;radius<=Math.max(width,height);radius+=12)for(const [dx,dy] of directions)candidates.push([dx*radius,dy*radius]);
+    for(const [dx,dy] of candidates){
+      const x=baseX+dx,y=baseY+dy;
+      if(x<defaultWidth/2+2||x>width-defaultWidth/2-2||y<defaultHeight/2+2||y>height-defaultHeight/2-2)continue;
+      const gameX=(x/width-.06)/.88,gameY=1-(y/height-.08)/.84,sectorBounds:Record<string,[number,number]>={goalkeeper:[0,.15],defence:[.15,.4],midfield:[.4,.7],attack:[.7,1]},[minimumY,maximumY]=sectorBounds[slot.sector]??[slot.minimumY,slot.maximumY];
+      if(gameX<.035||gameX>.965||gameY<minimumY||gameY>=maximumY)continue;
+      const collides=(otherX:number,otherY:number)=>Math.abs(otherX-x)<defaultWidth+2&&Math.abs(otherY-y)<defaultHeight+2;
+      const overlapsPlaced=placed.some(item=>collides(item.x,item.y));
+      if(overlapsPlaced)continue;
+      chosen={dx,dy,x,y,width:defaultWidth,height:defaultHeight};break;
+    }
+    result.set(slot.id,{dx:chosen.dx,dy:chosen.dy,width:chosen.width,height:chosen.height});placed.push(chosen);
+  }
+  return result;
+}
 function previewText(player:TacticsPlayer,position:string,label=positionName(position)){
   const adapted=player.adaptation.find(item=>item.position===position);if(!adapted)return "";
   const difference=adapted.projectedOverall-adapted.generalOverall,delta=difference<0?`−${Math.abs(difference)}`:difference>0?`+${difference}`:"0";
   return `Como ${label}: OVR ${adapted.projectedOverall} (${delta})`;
 }
-export function TacticsField({slots,players,selectedPlayerId,selectedSlotId,disabled,onSelectSlot,onMove,onDropPlayer,onMessage}: {
+export function TacticsField({slots,players,selectedPlayerId,selectedSlotId,disabled,onSelectSlot,onMove,onMessage}: {
   slots:Slot[];players:TacticsPlayer[];selectedPlayerId:string|null;selectedSlotId:string|null;disabled:boolean;
-  onSelectSlot:(id:string)=>void;onMove:(id:string,x:number,y:number)=>void;onDropPlayer:(slotId:string,playerId:string)=>void;onMessage:(text:string)=>void;
+  onSelectSlot:(id:string)=>void;onMove:(id:string,x:number,y:number)=>void;onMessage:(text:string)=>void;
 }) {
-  const field=useRef<HTMLDivElement>(null),drag=useRef<{id:string;startX:number;startY:number;moved:boolean}|null>(null);
+  const field=useRef<HTMLDivElement>(null),drag=useRef<{id:string;startX:number;startY:number;moved:boolean}|null>(null),suppressClick=useRef(false),previewFrame=useRef<number|null>(null),queuedPreview=useRef<{id:string;x:number;y:number}|null>(null);
   const [preview,setPreview]=useState<{id:string;x:number;y:number}|null>(null),[place,setPlace]=useState(false),[hovered,setHovered]=useState<string|null>(null);
-  const point=(clientX:number,clientY:number)=>{const rect=field.current!.getBoundingClientRect();return {x:((clientX-rect.left)/rect.width-.06)/.88,y:1-((clientY-rect.top)/rect.height-.08)/.84};};
+  const [fieldSize,setFieldSize]=useState({width:0,height:0});
+  useLayoutEffect(()=>{const element=field.current;if(!element)return;const update=()=>{const box=fieldContentBox(element);setFieldSize({width:box.width,height:box.height});};update();const observer=new ResizeObserver(update);observer.observe(element);return()=>observer.disconnect();},[]);
+  const compact=window.innerHeight<=500,defaultWidth=compact?Math.min(48,Math.max(44,window.innerWidth*.055)):Math.min(window.innerWidth<721?64:96,Math.max(52,window.innerWidth*(window.innerWidth<721?.075:.072))),defaultHeight=compact?52:window.innerWidth<721?58:74;
+  const placements=useMemo(()=>layoutFieldMarkers(slots,fieldSize.width,fieldSize.height,defaultWidth,defaultHeight),[slots,fieldSize,defaultWidth,defaultHeight]);
+  const point=(clientX:number,clientY:number,id?:string)=>{const box=fieldContentBox(field.current!),visual=id?placements.get(id)??{dx:0,dy:0}:{dx:0,dy:0};return {x:((clientX-visual.dx-box.left)/box.width-.06)/.88,y:1-((clientY-visual.dy-box.top)/box.height-.08)/.84};};
   function finish(event:PointerEvent<HTMLButtonElement>,cancel=false) {
     const current=drag.current;if(!current)return;drag.current=null;setPreview(null);
-    if(current.moved&&!cancel){const p=point(event.clientX,event.clientY);onMove(current.id,p.x,p.y);}
+    if(previewFrame.current!==null){cancelAnimationFrame(previewFrame.current);previewFrame.current=null;}queuedPreview.current=null;
+    if(current.moved&&!cancel){const p=point(event.clientX,event.clientY,current.id);onMove(current.id,p.x,p.y);suppressClick.current=true;setTimeout(()=>{suppressClick.current=false;},0);}
     if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);
   }
   return <div className="field-area">
     <div className="field-heading"><div><span className="field-kicker">MAPA TÁTICO</span><strong>Campo · ataque para cima</strong></div>
-      <button type="button" disabled={!selectedSlotId||disabled} aria-pressed={place} onClick={()=>{setPlace(!place);onMessage("Toque no gramado para ajustar a posição dentro da linha do esquema.");}}>Ajustar por toque</button></div>
+      <button type="button" disabled={!selectedSlotId||disabled} aria-pressed={place} onClick={()=>{const next=!place;setPlace(next);onMessage(next?"Toque no gramado para mover o atleta dentro do setor destacado.":"Ajuste por toque encerrado.");}}>Ajustar por toque</button></div>
     <div ref={field} className={`tactics-field${place?" placing":""}`} aria-label="Campo tático; ataque para cima" onClick={event=>{
       if(!place||!selectedSlotId||disabled)return;const p=point(event.clientX,event.clientY);onMove(selectedSlotId,p.x,p.y);setPlace(false);
     }}>
@@ -40,16 +74,15 @@ export function TacticsField({slots,players,selectedPlayerId,selectedSlotId,disa
         const blockerLabel=(slot.blockingReasons??[]).map(reason=>reason==="injured"?"Contundido":reason==="suspended_in_competition"?"Suspenso nesta competição":reason==="suspended_pending_competition"?"Suspensão pendente":reason==="insufficient_eligible_players"?"Sem atleta elegível para esta posição":"Sem vínculo ativo").join(" · ");
         const blocked=slot.blockedPlayerId?`${slot.blockedPlayerName??"Atleta transferido"} · ${blockerLabel}`:"";
         const openReason=!slot.blockedPlayerId?blockerLabel:"";
+        const visual=placements.get(slot.id)??{dx:0,dy:0,width:defaultWidth,height:defaultHeight};
         return <button type="button" key={slot.id} className={`field-player${selectedSlotId===slot.id?" selected":""}${preview?.id===slot.id&&!allowed(slot,moving.x,moving.y)?" invalid-destination":""}${slot.blockedPlayerId?" field-player-pending":""}`}
-          style={visualPoint(moving.x,moving.y)} data-slot-id={slot.id} data-player-id={slot.occurrenceId??""} data-position={slot.position} data-x={slot.x} data-y={slot.y} data-overall={player?.overall??""} data-projected-overall={current?.projectedOverall??""}
+          style={{left:`calc(${6+88*moving.x}% + ${visual.dx}px)`,top:`calc(${8+84*(1-moving.y)}% + ${visual.dy}px)`,width:`${visual.width}px`,height:`${visual.height}px`,minHeight:`${visual.height}px`}} data-slot-id={slot.id} data-player-id={slot.occurrenceId??""} data-position={slot.position} data-x={slot.x} data-y={slot.y} data-visual-dx={visual.dx} data-visual-dy={visual.dy} data-overall={player?.overall??""} data-projected-overall={current?.projectedOverall??""}
           aria-label={player?`${slot.label}: ${player.name}, ${positionName(player.primaryPosition)}, OVR ${player.overall}, Como ${slot.label}: OVR ${current?.projectedOverall??"indisponível"}`:`${emptyCopy}${blocked?`, ${blocked}`:openReason?`, ${openReason}`:""}`}
           aria-pressed={selectedSlotId===slot.id} title={`${slot.label}${player?` · Origem: ${positionName(player.primaryPosition)}`:""}${blocked?` · ${blocked}`:""}`}
           disabled={disabled} onMouseEnter={()=>setHovered(slot.id)} onMouseLeave={()=>setHovered(null)} onFocus={()=>setHovered(slot.id)} onBlur={()=>setHovered(null)}
-          onClick={event=>{if(place)return;event.stopPropagation();onSelectSlot(slot.id);}}
-          onDragOver={event=>{if(!disabled){event.preventDefault();setHovered(slot.id);}}}
-          onDrop={event=>{event.preventDefault();const id=event.dataTransfer.getData("text/player-occurrence");if(id&&!disabled)onDropPlayer(slot.id,id);setHovered(null);}}
+          onClick={event=>{if(suppressClick.current){suppressClick.current=false;event.preventDefault();event.stopPropagation();return;}if(place)return;event.stopPropagation();onSelectSlot(slot.id);}}
           onPointerDown={event=>{if(event.button!==0||disabled||place)return;drag.current={id:slot.id,startX:event.clientX,startY:event.clientY,moved:false};event.currentTarget.setPointerCapture(event.pointerId);}}
-          onPointerMove={event=>{if(!drag.current||drag.current.id!==slot.id)return;const p=point(event.clientX,event.clientY);if(Math.hypot(event.clientX-drag.current.startX,event.clientY-drag.current.startY)>5)drag.current.moved=true;if(drag.current.moved)setPreview({id:slot.id,...p});}}
+          onPointerMove={event=>{if(!drag.current||drag.current.id!==slot.id)return;const p=point(event.clientX,event.clientY,slot.id);if(Math.hypot(event.clientX-drag.current.startX,event.clientY-drag.current.startY)>5)drag.current.moved=true;if(drag.current.moved){queuedPreview.current={id:slot.id,...p};if(previewFrame.current===null)previewFrame.current=requestAnimationFrame(()=>{previewFrame.current=null;if(queuedPreview.current)setPreview(queuedPreview.current);});}}}
           onPointerUp={event=>finish(event)} onPointerCancel={event=>finish(event,true)}
           onKeyDown={event=>{const direction:Record<string,[number,number]>={ArrowLeft:[-.025,0],ArrowRight:[.025,0],ArrowUp:[0,.025],ArrowDown:[0,-.025]};const d=direction[event.key];if(d){event.preventDefault();onMove(slot.id,slot.x+d[0],slot.y+d[1]);}}}>
           <span className="field-role">{slot.label}</span>
@@ -63,6 +96,6 @@ export function TacticsField({slots,players,selectedPlayerId,selectedSlotId,disa
         </button>;
       })}
     </div>
-    <p className="field-help">Toque em um atleta e depois numa posição, arraste para trocar ou use as setas do teclado para ajustar o marcador. A cor identifica a posição de origem.</p>
+    <p className="field-help">Selecione dois atletas para trocar entre o campo e o banco. “Ajustar por toque” muda a posição sem sair do setor; no computador, também é possível arrastar o marcador. A cor identifica a posição de origem.</p>
   </div>;
 }

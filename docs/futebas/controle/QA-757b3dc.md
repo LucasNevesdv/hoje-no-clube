@@ -1,0 +1,69 @@
+# Controle QA da auditoria 757b3dc
+
+**Revisão de referência:** 757b3dc4c6a4b82dca0ff29dfafd848982496a93 · 13/12/2026
+**Evidência recebida:** [auditoria independente](../../decisoes/auditoria-independente-757b3dc.md), [pacote QA](../../entregas/evidencias/QA-757b3dc/FUTEBAS_QA_PC2_757b3dc.zip) e [protocolo permanente](../../decisoes/2026-12-13-protocolo-qa-por-task-e-60-temporadas.md).
+**Registro:** os 43 achados permanecem rastreados. O status da evidência externa descreve a VM auditada; os 21 achados do primeiro lote desta execução foram corrigidos e validados no PC 2. Os outros 22 continuam nos lotes próprios. Nenhum achado é considerado resolvido só por estar registrado.
+
+## Incidente inicial no Novorizontino
+
+No PC 2, com npm run dev, o fluxo autenticado foi Meus jogos → Vaga 1 → Continuar jogo → Elenco e táticas → Escalação. A chamada GET /saves/:saveId/tactics?base=true respondeu HTTP 200, com 22 atletas e onze titulares identificados; a tela abriu sem erro. O incidente relatado não foi reproduzido e não há causa confirmada. A carreira pessoal foi somente lida, sem gravações. Nenhuma captura com dados pessoais foi mantida.
+
+## Achados
+
+| ID | Severidade | Defeito registrado | Escopo funcional responsável | Lote e situação no PC 2 |
+|---|---|---|---|---|
+| QA-01 | Alta | Trocar o primeiro reserva expulsa o titular do banco | TASK-019.1 · atribuição e ordem do elenco | 1º lote · CORRIGIDO E VALIDADO |
+| QA-02 | Alta | A escolha do técnico mantém o banco escolhido manualmente | TASK-019.1 · aplicação da sugestão | 1º lote · CORRIGIDO E VALIDADO |
+| QA-03 | Alta | Carregar preset desatualizado repõe contundido | TASK-019.1 · revalidação de escolhas | 1º lote · CORRIGIDO E VALIDADO |
+| QA-04 | Alta | Previsão de retorno libera hoje atleta ainda contundido | TASK-019.1 · disponibilidade | 1º lote · CORRIGIDO E VALIDADO |
+| QA-05 | Alta | Algumas posições não recebem clique no próprio centro | TASK-019.1 · hitboxes do campo | 1º lote · CORRIGIDO E VALIDADO |
+| QA-06 | Média | Identificadores internos escapam para a interface | TASK-019.1 · apresentação de adversário/competição | 1º lote · CORRIGIDO E VALIDADO |
+| QA-07 | Alta | Resposta perdida deixa o botão de repetição desabilitado | TASK-019.1 · retry de salvamento | 1º lote · CORRIGIDO E VALIDADO |
+| QA-08 | Média | Substituir escolha salva não abre sua edição | TASK-019.1 · edição de escolha | 1º lote · CORRIGIDO E VALIDADO |
+| QA-09 | Média | Arrastar titular para ajustar coordenadas também seleciona para troca | TASK-019.1 · ponteiro e clique sintético | 1º lote · CORRIGIDO E VALIDADO |
+| QA-10 | Baixa | Desmarcar reserva informa que acaba de ser selecionado | TASK-019.1 · feedback de seleção | 1º lote · CORRIGIDO E VALIDADO |
+| QA-11 | Média | Sair do editor descarta formação alterada sem aviso | TASK-019.1 · retenção do rascunho | 1º lote · CORRIGIDO E VALIDADO |
+| QA-12 | Baixa | Salvamento do time-base é anunciado como específico da partida | TASK-019.1 · mensagem de confirmação | 1º lote · CORRIGIDO E VALIDADO |
+| QA-13 | Baixa | Central anuncia titulares automáticos como confirmados | TASK-019.1 · prévia da escalação | 1º lote · CORRIGIDO E VALIDADO |
+| QA-14 | Média | Vagas de zagueiro não se distinguem no 6-3-1 | TASK-019.1 · rótulos do esquema | 1º lote · CORRIGIDO E VALIDADO |
+| QA-15 | Média | Teclado nos países deixa opção ativa fora da lista visível | TASK-015 · seletor de nova carreira | Próximo lote · PENDENTE |
+| QA-16 | Baixa | Busca de atletas exige acento exato | TASK-017 · busca de elenco | Próximo lote · PENDENTE |
+| QA-17 | Média | Histórico cria parada por letra digitada | TASK-017 · navegação e filtro | Próximo lote · PENDENTE |
+| QA-18 | Baixa | Salário aparece sem identificar valor e periodicidade | TASK-017 · ficha do atleta | Próximo lote · PENDENTE |
+| QA-19 | Média | Vínculo mostra um ano quando restam nove meses | TASK-017 e regras de contrato | Próximo lote · PENDENTE |
+| QA-20 | Média | Comparação entre abas esconde diferença que causou conflito | TASK-019.1 · comparação de revisão | 1º lote · CORRIGIDO E VALIDADO |
+| QA-21 | Média | Escolher país atual limpa divisão e invalida criação | TASK-015 · seletor de nova carreira | Próximo lote · PENDENTE |
+| QA-22 | Baixa | Nome em branco permite ação aparentemente válida e silenciosa | TASK-015 · formulário de save | Próximo lote · PENDENTE |
+| QA-23 | Média | Diálogo de exclusão permite foco de teclado em ações de fundo | TASK-015 · confirmação e foco | Próximo lote · PENDENTE |
+| QA-24 | Alta | Estorno retira dinheiro de clube com caixa zerado | TASK-020 · livro financeiro | Lote financeiro · PENDENTE |
+| QA-25 | Alta | Saldo e extrato podem mostrar instantes diferentes | TASK-020 · leitura transacional | Lote financeiro · PENDENTE |
+| QA-26 | Alta | Recuperação aceita abertura financeira de clube inexistente | TASK-020 · integridade de cópia | Lote financeiro · PENDENTE |
+| QA-27 | Média | Recuperação aceita lançamentos irmãos com mesmo número | TASK-020 · integridade de cópia | Lote financeiro · PENDENTE |
+| QA-28 | Alta | Recuperação aceita movimento de 2099 realizado em 2027 | TASK-020 · integridade temporal | Lote financeiro · PENDENTE |
+| QA-29 | Média | Centavos ilegíveis interrompem diagnóstico de cópia | TASK-020 · diagnóstico de recuperação | Lote financeiro · PENDENTE |
+| QA-30 | Alta | Escalação legada válida de onze reaparece com dez titulares | TASK-019.1 · hidratação legado | 1º lote · CORRIGIDO E VALIDADO |
+| QA-31 | Alta | Contrato permite duas ocupações ou papel incompatível na vaga | TASK-019.1 · domínio de formação | 1º lote · CORRIGIDO E VALIDADO |
+| QA-32 | Média | Cliente e domínio aceitam limites laterais diferentes | TASK-019.1 · coordenadas do campo | 1º lote · CORRIGIDO E VALIDADO |
+| QA-33 | Alta | Escalação parcialmente legada ignora composição das sublinhas | TASK-019.1 · normalização de vagas | 1º lote · CORRIGIDO E VALIDADO |
+| QA-34 | Média | Técnico prefere seis defensores sem especialistas apesar de encaixe melhor | TASK-019.1 · seleção automática | 1º lote · CORRIGIDO E VALIDADO |
+| QA-35 | Média | Término anterior ao início é apresentado como período efetivo | Regras de contrato e vigência | Próximo lote · PENDENTE |
+| QA-36 | Alta | Ida e volta aceitam mesmo mandante nos dois jogos | DAT/CON · validação do calendário | Lote calendário · PENDENTE |
+| QA-37 | Alta | Preparação aceita seis rodadas do grupo no mesmo dia | DAT/CON · validação de rodadas | Lote calendário · PENDENTE |
+| QA-38 | Alta | Partida de 2040 é aceita em edição anual de 2027 | DAT/CON · validação temporal | Lote calendário · PENDENTE |
+| QA-39 | Média | Jogo de grupo inexistente some sem diagnóstico | DAT/CON · consistência do calendário | Lote calendário · PENDENTE |
+| QA-40 | Alta | Turno único gerado põe clube jogando tudo fora | DAT/CON · gerador de calendário | Lote calendário · PENDENTE |
+| QA-41 | Alta | Confronto direto incompleto separa clubes indevidamente | DAT/CON · classificação | Lote calendário · PENDENTE |
+| QA-42 | Alta | Desempate muda ordem expressa dos critérios | DAT/CON · classificação | Lote calendário · PENDENTE |
+| QA-43 | Alta | Suíte E2E perde dez cenários em banco recém-provisionado | Harness Playwright/fixture E2E | 1º lote · CORRIGIDO E VALIDADO |
+
+## Evidência e fechamento
+
+- O relatório externo registra 43 achados na revisão do hash indicado. Os resultados da VM não são apresentados como reprodução no PC 2.
+- QA-05 foi reproduzido nesta instalação antes do ajuste final: ao conferir o centro renderizado dos marcadores, a tela recebia o clique de outra vaga em 4-4-2 no desktop e em 6-3-1 no telefone deitado. A causa estava no distribuidor visual: ele reservava as posições-base dos marcadores ainda não posicionados e, sem espaço no raio fixo de 144 px, mantinha um marcador sobreposto. O layout agora distribui considerando os marcadores já colocados, amplia a busca visual dentro do campo e usa cartões compactos de 46×52 px em paisagem. Os 528 centros foram verificados pelo `elementFromPoint` após a correção: 264 em 1440×900 e 264 em 844×390.
+- As outras falhas do primeiro lote são defeitos relatados na auditoria independente. Nesta execução, os fluxos corrigidos foram verificados por Chromium, API, PostgreSQL e testes de domínio; somente QA-05 foi observado falhando nesta instalação antes da correção final. O incidente do Novorizontino foi novamente percorrido por leitura e não se reproduziu; nenhuma causa foi atribuída.
+- A E2E completa passou 17/17, sem pulos, com PostgreSQL de teste recriado e base oficial preparada (6,0 min); repetiu 17/17 com a base oficial reutilizada (4,7 min). A suíte serial inicia suas próprias fixtures, não precisa de preparação manual fora do runner e registra 78.405 atletas no catálogo oficial. A suíte Vitest completa passou 108 testes em 26 arquivos.
+- As trocas de jogadores agora são por dois cliques: campo↔campo, campo↔banco e banco↔banco; não há setas para ordenar ou trocar. O movimento de posição continua separado e ajusta coordenadas dentro do setor; a função pode mudar sem alterar coordenadas. No banco de teste, a resposta perdida após commit foi tentada novamente com a mesma chave: um recibo, um evento e a revisão permaneceu 4. As duas abas mostram formação e titular divergentes antes da recusa da gravação obsoleta.
+- QA-15–19 e QA-21–23, QA-24–29, QA-35 e QA-36–42 continuam separados em seus lotes; não foram iniciados nesta correção.
+- QA-15–19, QA-21–23, QA-24–29, QA-35 e QA-36–42 (22 achados) permanecem pendentes nos lotes responsáveis; esta entrega não os marca como corrigidos e não inicia a TASK-021.
+- Em todas as tasks seguintes, aplicar o protocolo permanente [versionado](../../decisoes/2026-12-13-protocolo-qa-por-task-e-60-temporadas.md). A TASK-075 exige ao menos 15 carreiras independentes em 15 países, quatro temporadas completas por clube e início da quinta, reconciliando as 60 temporadas-clube.
+- A homologação TASK-075 exige 15 carreiras independentes, 15 países, quatro temporadas completas por clube e início da quinta, com conciliação esportiva, financeira, datas e títulos em cada carreira.

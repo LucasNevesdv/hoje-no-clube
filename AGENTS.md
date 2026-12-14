@@ -46,6 +46,14 @@ Rodar testes apropriados e dizer quais rodaram. Mudança persistente exige integ
 Registrar resultado, arquivos, decisões, comandos/testes, evidências, limitações, demonstração e hash de commit se houver. Quando houver bloqueio, registrar causa e dependências afetadas. Não chamar teste não executado de aprovado.
 
 Nenhuma instrução deste arquivo autoriza tarefa além da solicitada.
+
+## QA exploratório permanente
+
+- Aplique em toda TASK, DAT e CON o protocolo versionado [docs/decisoes/2026-12-13-protocolo-qa-por-task-e-60-temporadas.md](docs/decisoes/2026-12-13-protocolo-qa-por-task-e-60-temporadas.md). Registre defeitos e cobertura em [docs/futebas/controle/QA-757b3dc.md](docs/futebas/controle/QA-757b3dc.md), mantendo separados o que foi reproduzido nesta instalação, evidência externa e o que aguarda execução.
+- Antes de testar, inventarie rotas, ações, estados, alternativas por teclado e toque. Reproduza no navegador pelo caminho do menu, valide estado de domínio/API/PostgreSQL e cubra fronteiras, concorrência, retry, reload e retomada aplicáveis.
+- Tasks que alteram produto devem rodar verificações em gestor_futebol_test recém-provisionado e com a base de catálogo já preparada, sem depender de execução manual anterior. Também rode lint, typecheck, arquitetura, suíte, build e E2E apropriados; registre bloqueios e testes pulados.
+- Para tarefas com interface, confira desktop e telefone em paisagem e apresente capturas reais. Tasks exclusivamente de backend não precisam da conferência visual.
+- Em docs/futebas/FUTEBAS_Tarefas.md, o aceite da TASK-075 exige pelo menos 15 carreiras independentes em 15 países: cada clube completa quatro temporadas e abre a quinta, com reconciliação de resultados esportivos, datas, caixa, lançamentos e títulos.
 ## Regras explícitas para cada execução
 
 - Executar exclusivamente a task expressamente solicitada pelo usuário.

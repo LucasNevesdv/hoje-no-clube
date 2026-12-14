@@ -20,5 +20,6 @@ export async function prepareCrestTestCatalog(pool: Pool) {
   }
   await new PostgresIdentityReconciliationStore(pool).initializeAssignments(officialVersion);
   await loadOfficialAlignmentBundle(pool,officialVersion);
-  await new PostgresWorldBasePreparation(pool).prepare(officialVersion);
+  const prepared=await new PostgresWorldBasePreparation(pool).prepare(officialVersion);
+  console.info(`Base oficial E2E pronta: versão ${prepared.projectionVersion}; reutilizada=${prepared.reused}; atletas=${prepared.playerCount}.`);
 }

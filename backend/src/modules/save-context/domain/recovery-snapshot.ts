@@ -1,5 +1,5 @@
 import type { JsonValue } from "./model.js";
-import {validateLineup,type Lineup} from "../../tactics/domain/lineup.js";
+import {normalizeLineupRoles,validateLineup,type Lineup} from "../../tactics/domain/lineup.js";
 import { calculateStandings, type AlignmentDefinition, type MatchResult } from "../../world-initialization/domain/pre-entry-sport.js";
 
 export type SnapshotRow = Record<string, JsonValue>;
@@ -67,7 +67,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   for(const row of rows("save_tactics")) {
     try {
       const confirmed=row.confirmed as Record<string,JsonValue>;
-      validateLineup(confirmed.lineup as unknown as Lineup);
+      validateLineup(normalizeLineupRoles(confirmed.lineup as unknown as Lineup));
       if(row.club_id!==save.club_id||typeof confirmed.revision!=="string"||!/^[1-9][0-9]*$/.test(confirmed.revision)||BigInt(confirmed.revision)>BigInt(String(save.revision)))issues.push("TACTICS_REFERENCE_INVALID");
     } catch {issues.push("TACTICS_LINEUP_INVALID");}
   }
@@ -78,7 +78,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
       const lineup={formation:String(choice.formation),starters:choice.starters as unknown as Lineup["starters"],reserves:[],
         rosterOrder:(choice.starters as unknown as Lineup["starters"]).map(player=>player.occurrenceId),
         tactic:{style:"balanced",posture:String(choice.posture),tempo:"balanced"}} as Lineup;
-      validateLineup(lineup);
+      validateLineup(normalizeLineupRoles(lineup));
       const slotKey=`${String(row.club_id)}:${String(row.slot_number)}`;
       if(tacticChoiceSlots.has(slotKey))issues.push("TACTICS_CHOICE_SLOT_DUPLICATED");tacticChoiceSlots.add(slotKey);
       if(row.club_id!==save.club_id||row.source_sha256!==save.catalog_version_sha256||!Number.isInteger(Number(row.slot_number))||Number(row.slot_number)<1||Number(row.slot_number)>3||

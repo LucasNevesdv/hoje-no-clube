@@ -18,7 +18,7 @@ export async function tacticsScenario(page:Page,browser:Browser,pool:Pool,accoun
       },{managerName:model===1?"TASK018 snapshot":"TASK018 prepared",catalogVersion:hash,clubId:tacticsClub,slotNumber:model});
       await expect.poll(async()=>(await pool.query("SELECT lifecycle_state FROM saves WHERE id=$1 AND account_id=$2",[id,accountId])).rows[0]?.lifecycle_state,{timeout:30000}).toBe("ready");
       await page.goto(`/career/${id}`);
-      await expect(page.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3");
+      await expect(page.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3 · Sugestão do técnico");
       await page.locator('[data-panel-id="squad-tactics"]').focus();await page.keyboard.press("Enter");
       await expect(page.locator(".squad-row")).toHaveCount(50);
       const result=await page.evaluate(async({id,lineup})=>{
@@ -32,32 +32,32 @@ export async function tacticsScenario(page:Page,browser:Browser,pool:Pool,accoun
       },{id,lineup:validLineup(15)});
       expect(result.replayed).toBe("true");
       await page.getByText("Central da carreira",{exact:false}).click();
-      await expect(page.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3");
-      await page.reload();await expect(page.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3");
+      await expect(page.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3 · Escalação confirmada");
+      await page.reload();await expect(page.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3 · Escalação confirmada");
       await page.screenshot({path:`${directory}/central-modelo-${model}-desktop.png`,fullPage:true});
       const status=await page.evaluate(async({id,lineup,revision})=>{
         lineup.starters[5].y=0.9;
         return (await fetch(`http://127.0.0.1:3000/saves/${id}/tactics`,{method:"PUT",credentials:"include",headers:{"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()},body:JSON.stringify({lineup,expectedRevision:revision,matchId:null})})).status;
       },{id,lineup:validLineup(),revision:result.saved.revision});expect(status).toBe(422);
-      await page.reload();await expect(page.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3");
+      await page.reload();await expect(page.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3 · Escalação confirmada");
       const context=await browser.newContext({baseURL:WEB_BASE_URL,viewport:{width:844,height:390},hasTouch:true,isMobile:true,storageState:await page.context().storageState()});
       await redirectLegacyApiRequests(context);
-      const phone=await context.newPage();await phone.goto(`/career/${id}`);await expect(phone.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3");
+      const phone=await context.newPage();await phone.goto(`/career/${id}`);await expect(phone.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3 · Escalação confirmada");
       await phone.locator('[data-panel-id="squad-tactics"]').scrollIntoViewIfNeeded();
       await phone.screenshot({path:`${directory}/central-modelo-${model}-telefone.png`});
       await phone.locator('[data-panel-id="squad-tactics"]').tap();await expect(phone.locator(".squad-row")).toHaveCount(50);
-      await phone.getByText("Central da carreira",{exact:false}).tap();await expect(phone.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3");
+      await phone.getByText("Central da carreira",{exact:false}).tap();await expect(phone.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3 · Escalação confirmada");
       expect(await phone.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);await context.close();
       const summaryUrl=`${API_BASE_URL}/saves/${id}/tactics/summary`;
       let release!:()=>void;const gate=new Promise<void>(resolve=>{release=resolve;});
       await page.route(summaryUrl,async route=>{await gate;await route.continue();});
       try {await page.reload();await expect(page.locator(".squad-preview")).toHaveText("Consultando elenco…");}finally{release();}
-      await expect(page.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3");await page.unroute(summaryUrl);
+      await expect(page.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3 · Escalação confirmada");await page.unroute(summaryUrl);
       await page.route(summaryUrl,route=>route.abort());await page.reload();
       await expect(page.locator(".squad-preview")).toHaveText("Prévia indisponível · abrir elenco");
       await page.locator('[data-panel-id="squad-tactics"]').click();await expect(page.locator(".squad-row")).toHaveCount(50);
       await page.unroute(summaryUrl);await page.getByText("Central da carreira",{exact:false}).click();
-      await expect(page.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3");
+      await expect(page.locator(".squad-preview")).toHaveText("50 profissionais · 4-3-3 · Escalação confirmada");
       observations.push({saveId:id,model,confirmed:result.saved.confirmed,replayed:true,invalidStatus:status});
     }
     await writeFile(`${directory}/browser.json`,JSON.stringify({source:"synthetic 50-player fixture",observations},null,2)+"\n");

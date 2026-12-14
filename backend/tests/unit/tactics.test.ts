@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {formations,validateLineup} from "../../src/modules/tactics/domain/lineup.js";
+import {formations,normalizeLineupRoles,validateLineup} from "../../src/modules/tactics/domain/lineup.js";
 import {adaptation,eligibility,compatibility,type AssessmentPlayer} from "../../src/modules/tactics/domain/player-assessment.js";
 import {recommendLineup} from "../../src/modules/tactics/domain/coach-selection.js";
 import {resolveCareerOrigin,type CareerOrigin} from "../../src/modules/tactics/domain/contract-dates.js";
@@ -21,6 +21,23 @@ describe("formation coordinates and player assessments",()=>{
     expect(()=>validateLineup(five)).toThrow(/quantidade/);
     const tooMany=validLineup(16);expect(()=>validateLineup(tooMany)).toThrow(/26/);
   });
+  it("validates unique compatible roles, side bounds, legacy band geometry, and shared client/server edges",()=>{
+    const legacy=validLineup();legacy.starters[5]!.y=.49;const normalizedLegacy=normalizeLineupRoles(legacy);expect(normalizedLegacy.starters.every(player=>!!player.roleId)).toBe(true);expect(()=>validateLineup(normalizedLegacy)).not.toThrow();
+    const split=formations.find(formation=>formation.id==="4-2-3-1")!,partialLegacy=validLineup();partialLegacy.formation=split.id;
+    partialLegacy.starters=split.slots.map((slot,index)=>({occurrenceId:`split-${index}`,position:slot.position,x:slot.x,y:slot.sector==="midfield" ? 0.66 : slot.y,...(slot.sector==="midfield"?{}:{roleId:slot.id})}));
+    const normalizedSplit=normalizeLineupRoles(partialLegacy);expect(normalizedSplit.starters).toHaveLength(11);expect(new Set(normalizedSplit.starters.map(player=>player.occurrenceId)).size).toBe(11);
+    expect(normalizedSplit.starters.every(player=>!!player.roleId)).toBe(true);expect(()=>validateLineup(normalizedSplit)).not.toThrow();
+    const duplicate=validLineup();duplicate.starters[1]!.roleId="defence-2";duplicate.starters[2]!.roleId="defence-2";
+    expect(()=>validateLineup(duplicate)).toThrow(/apenas um titular/);
+    const wrongSide=validLineup();wrongSide.starters[1]!.roleId="defence-4";
+    expect(()=>validateLineup(wrongSide)).toThrow(/mesmo setor e respeitar o lado/);
+    const changedFunction=validLineup();changedFunction.starters[5]!.position="CM";changedFunction.starters[5]!.roleId="midfield-1";
+    expect(()=>validateLineup(normalizeLineupRoles(changedFunction))).not.toThrow();
+    const upperEdge=validLineup();upperEdge.starters[4]!.x=.965;expect(()=>validateLineup(upperEdge)).not.toThrow();
+    upperEdge.starters[4]!.x=.966;expect(()=>validateLineup(upperEdge)).toThrow(/setor/);
+    const movedWithinMidfield=validLineup();movedWithinMidfield.starters[5]!.y=.66;
+    const normalized=normalizeLineupRoles(movedWithinMidfield);expect(normalized.starters.every(player=>!!player.roleId)).toBe(true);expect(()=>validateLineup(normalized)).not.toThrow();
+  });
   it("builds a stable coach lineup and the available bench for roster sizes",()=>{
     const primary=["GK","CB","LB","RB","CDM","CM","CAM","LM","RW","LW","ST"];
     const makeSquad=(count:number)=>Array.from({length:count},(_,index)=>({...player,occurrenceId:`coach-${String(index).padStart(2,"0")}`,
@@ -30,7 +47,7 @@ describe("formation coordinates and player assessments",()=>{
       const squad=makeSquad(count),rosterOrder=squad.map(item=>item.occurrenceId);
       const input={players:squad,rosterOrder,preferredFormation:"4-3-3",preferredStyle:"contra_ataque"};
       const first=recommendLineup(input),second=recommendLineup(input);
-      expect(first).toEqual(second);expect(first.formation).toBe("4-3-3");expect(first.starters).toHaveLength(11);
+      expect(first).toEqual(second);expect(formations.some(formation=>formation.id===first.formation)).toBe(true);expect(first.starters).toHaveLength(11);
       expect(first.reserves).toHaveLength(reserveCount);expect(new Set([...first.starters.map(item=>item.occurrenceId),...first.reserves]).size).toBe(11+reserveCount);
       expect(first.starters.filter(item=>item.position==="GK")).toHaveLength(1);expect(first.tactic).toEqual({style:"counter_attack",posture:"balanced",tempo:"balanced"});
       expect(first.rosterOrder).toHaveLength(count);expect((first.rosterOrder??[]).slice(0,reserveCount)).toEqual(first.reserves);
@@ -40,6 +57,14 @@ describe("formation coordinates and player assessments",()=>{
     const fallback=recommendLineup({players:noKeeper,rosterOrder:noKeeper.map(item=>item.occurrenceId),preferredFormation:"unknown",preferredStyle:null});
     expect(formations.some(item=>item.id===fallback.formation)).toBe(true);expect(fallback.starters).toHaveLength(10);
     expect(fallback.starters.some(item=>item.position==="GK")).toBe(false);
+  });
+  it("chooses a formation with natural specialists when the coach preference leaves the squad uncovered",()=>{
+    const preferredRoles=["GK","CB","CB","CB","LM","CM","CM","LW","ST","RW","LB"];
+    const squad=preferredRoles.map((primaryPosition,index)=>({...player,occurrenceId:`coverage-${String(index).padStart(2,"0")}`,primaryPosition,
+      secondaryPositions:[],overall:80,initialState:{condicao_fisica:100}}));
+    const result=recommendLineup({players:squad,rosterOrder:squad.map(item=>item.occurrenceId),preferredFormation:"6-3-1",preferredStyle:null});
+    expect(result.formation).toBe("3-4-3");expect(result.starters.filter(item=>squad.find(player=>player.occurrenceId===item.occurrenceId)?.primaryPosition===item.position)).toHaveLength(10);
+    expect(result.starters.find(item=>item.occurrenceId==="coverage-10")?.position).toBe("RM");
   });
   const player:AssessmentPlayer={occurrenceId:"p",clubId:"club",overall:70,primaryPosition:"ST",secondaryPositions:[],attributes:{},overallByPosition:{},initialState:{},contractData:{},contract:{yearsRemaining:1,assignmentKind:"chosen-club-even-split"}};
   const origin:CareerOrigin={date:"2027-01-01",source:"initialization_event",referenceId:"e"};
@@ -59,7 +84,7 @@ describe("formation coordinates and player assessments",()=>{
     expect(eligibility(suspended,"club","2027-01-01",origin,{...match,editionId:"other-edition"}).status).toBe("eligible");
     expect(eligibility(suspended,"club","2027-01-01",origin,null)).toMatchObject({status:"ineligible",reasons:["suspended_pending_competition"]});
     expect(eligibility(player,"club","2028-01-01",origin,null).reasons).toContain("contract_not_active_on_date");
-    expect(eligibility({...player,initialState:{lesionado:true,injuryUntil:"2027-07-01"}},"club","2027-01-01",origin,match).reasons).toEqual([]);
+    expect(eligibility({...player,initialState:{lesionado:true,injuryUntil:"2027-01-10"}},"club","2027-01-01",origin,{...match,date:"2027-01-15"}).reasons).toContain("injured");
     expect(eligibility({...player,initialState:{lesionado:true}},"club","2027-01-01",origin,match).reasons).toContain("injured");
   });
   it("keeps all six coach styles distinct and chooses intentional attributes without changing posture",()=>{

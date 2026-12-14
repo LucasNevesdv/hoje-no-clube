@@ -2,7 +2,7 @@ import type {SaveContext,JsonValue} from "../../save-context/domain/model.js";
 import type {IdGenerator,PayloadHasher,UnitOfWork} from "../../save-context/application/ports.js";
 import {executeIdempotentCommand} from "../../save-context/application/use-cases/execute-idempotent-command.js";
 import {SaveLifecycleConflictError,SaveNotFoundError,SaveRevisionConflictError} from "../../save-context/application/errors.js";
-import {formations,sectors,tacticalDimensions,positions,validateLineup,TacticsError,type FieldPlayer,type Lineup,type TacticalChoice} from "../domain/lineup.js";
+import {formations,sectors,tacticalDimensions,positions,normalizeLineupRoles,validateLineup,TacticsError,type FieldPlayer,type Lineup,type TacticalChoice} from "../domain/lineup.js";
 import {adaptation,eligibility,compatibility,type AssessmentPlayer,type MatchContext} from "../domain/player-assessment.js";
 import {recommendLineup} from "../domain/coach-selection.js";
 import type {TacticsTransaction,SavedTacticsChoice} from "./ports.js";
@@ -96,11 +96,11 @@ async function readView(tx:TacticsTransaction,context:SaveContext,save:Awaited<R
   }));
   const coachStyle=club.coach?.preferredStyle??null;
   return {
-    saveId:context.saveId,clubId:save.clubId,worldDate:save.worldDate,revision:save.revision.toString(),confirmed,
+    saveId:context.saveId,clubId:save.clubId,clubName:club.name,worldDate:save.worldDate,revision:save.revision.toString(),confirmed,
     effectiveLineup:effective,recommendation:resolveLineup(recommendation,assessments,absent),
     context:displayPosition?{status:"match_defined",match:displayPosition}:{status:"competition_pending",match:null},
     matches:names,
-    supported:{formations,sectors,positions,tacticalDimensions,coordinates:{minimum:0,maximum:1,attackDirection:"increasing_y",sectorBoundary:"lower_inclusive_upper_exclusive_except_one"}},
+     supported:{formations,sectors,positions,tacticalDimensions,coordinates:{minimum:0.035,maximum:0.965,attackDirection:"increasing_y",sectorBoundary:"lower_inclusive_upper_exclusive_except_one"}},
     players:projected,confirmedAvailability:checkedIds.map(id=>{
       const player=assessments.find(item=>item.occurrenceId===id);
       return {occurrenceId:id,name:player?.name??absent.get(id)??"Atleta não pertence mais ao elenco",...player?.availability??{status:"ineligible",reasons:["not_contracted_to_club"]}};
@@ -110,7 +110,7 @@ async function readView(tx:TacticsTransaction,context:SaveContext,save:Awaited<R
 }
 
 async function validateParticipants(tx:TacticsTransaction,context:SaveContext,save:Awaited<ReturnType<typeof ready>>,lineup:Lineup,match:MatchContext|null,requireEligibility=true) {
-  validateLineup(lineup);
+  lineup=normalizeLineupRoles(lineup);validateLineup(lineup);
   const origin=await tx.tactics.originDate(context);const roster=await tx.world.getRoster(context,save.clubId);
   const players=roster.players.map(player=>({player,availability:eligibility(player,save.clubId,save.worldDate,origin,match)}));
   const byId=new Map(players.map(item=>[item.player.occurrenceId,item]));

@@ -12,7 +12,7 @@ import {PostgresSaveRecovery} from "../../src/modules/save-context/infrastructur
 import {prepareTacticsFixture,tacticsClub,tacticPlayer,validLineup} from "../fixtures/catalog/tactics-fixture.js";
 import {alignmentDefinition} from "../fixtures/catalog/alignment-definition.js";
 import {diagnoseSnapshot} from "../../src/modules/save-context/domain/recovery-snapshot.js";
-import type {Lineup} from "../../src/modules/tactics/domain/lineup.js";
+import {normalizeLineupRoles,type Lineup} from "../../src/modules/tactics/domain/lineup.js";
 type TacticsProofView={supported:{formations:Array<{id:string;slots:Array<{id:string;position:Lineup["starters"][number]["position"];x:number;y:number}>}>};players:Array<{occurrenceId:string;name:string;clubId:string|null;availability:{status:string;reasons:string[]}}>;revision:string;effectiveLineup:{formation:string;starters:Array<{occurrenceId:string|null;position:string;x:number;y:number;roleId?:string;blockedPlayerId?:string|null;blockingReasons?:string[]}>;reserves:string[];rosterOrder:string[];tactic:Lineup["tactic"]};recommendation:{formation:string;starters:Array<{occurrenceId:string|null;position:string;x:number;y:number;roleId?:string}>;reserves:string[];rosterOrder:string[];tactic:Lineup["tactic"]};choices:Array<{slotNumber:number;name:string;formation:string;posture:string;starters:Array<{occurrenceId:string;position:string;x:number;y:number;roleId?:string}>;effective:{starters:Array<{occurrenceId:string|null;blockedPlayerId?:string|null}>}}>;confirmedAvailability:Array<{occurrenceId:string;reasons:string[]}>;confirmed:{lineup:Lineup;revision:string}|null};
 
 const admin=createPostgresPool(readTestDatabaseSettings().migratorUrl,3);
@@ -96,7 +96,7 @@ it("confirms and rejects atomically through HTTP for snapshot and prepared world
     const full=await confirm(id,result.revision,validLineup(15));expect(full.status).toBe(200);const fullResult=await full.json();
     expect((await read(id,"/summary"))).toMatchObject({total:50,formation:"4-3-3",confirmation:"confirmed"});
     const summary=await read(id,"/summary");
-    expect(summary.starters).toEqual(validLineup(15).starters.map(p=>({...p,name:p.occurrenceId===tacticPlayer(0)||p.occurrenceId===tacticPlayer(49)?"Alex Homonym":`Tactics Athlete ${p.occurrenceId.slice(-2)}`})));
+    expect(summary.starters).toEqual(normalizeLineupRoles(validLineup(15)).starters.map(p=>({...p,name:p.occurrenceId===tacticPlayer(0)||p.occurrenceId===tacticPlayer(49)?"Alex Homonym":`Tactics Athlete ${p.occurrenceId.slice(-2)}`})));
     expect(JSON.stringify(summary).length).toBeLessThan(4000);
     expect(summary).not.toHaveProperty("players");
     expect(summary).not.toHaveProperty("compatibility");
@@ -155,6 +155,19 @@ it("allows an eleven-player roster and resolves contract expiry on the world's d
   const expired=await read(id);expect(expired.players.find((p:{occurrenceId:string})=>p.occurrenceId===tacticPlayer(5)).availability.reasons).toContain("contract_not_active_on_date");
   expect((await confirm(id,saved.revision,lineup)).status).toBe(422);expect((await read(id)).confirmed).toEqual(saved.confirmed);
 });
+it("persists a custom field function and free movement within its sector through both world models",async()=>{
+  for(const [slot,model] of [[4,1],[5,2]] as const){
+    const id=await initialize(model,slot),current=await read(id) as TacticsProofView,roster=current.players.map(player=>player.occurrenceId);
+    const lineup=lineupFor(current,"4-3-3",roster.slice(0,11)),target=lineup.starters.find(player=>player.position==="CDM")!;
+    const original={x:target.x,y:target.y};target.position="CM";target.x=.82;target.y=.67;
+    expect(target.x).not.toBe(original.x);expect(target.y).not.toBe(original.y);
+    const saved=await confirm(id,current.revision,lineup);expect(saved.status,`world model ${model}`).toBe(200);
+    const persisted=await read(id) as TacticsProofView,player=persisted.confirmed!.lineup.starters.find(item=>item.occurrenceId===target.occurrenceId)!;
+    expect(player).toMatchObject({position:"CM",x:.82,y:.67,roleId:target.roleId});
+    expect(persisted.effectiveLineup.starters.find(item=>item.occurrenceId===target.occurrenceId)).toMatchObject({position:"CM",x:.82,y:.67});
+    const reopened=await read(id) as TacticsProofView;expect(reopened.confirmed!.lineup.starters.find(item=>item.occurrenceId===target.occurrenceId)).toMatchObject({position:"CM",x:.82,y:.67});
+  }
+},60000);
 it("proves all formations, three durable choices, 9 reserves, and availability in both world models",async()=>{
   const previousAccount=account,previousCookie=cookie,owner=await makeAccount();account=owner.accountId;cookie=owner.cookie;
   const reports:unknown[]=[];

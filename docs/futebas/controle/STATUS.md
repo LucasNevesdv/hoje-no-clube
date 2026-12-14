@@ -1,6 +1,6 @@
 # Estado do projeto
 
-TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite explícito de Lucas em 13/12/2026. Os aceites anteriores permanecem registrados. TASK-019 APROVADA tecnicamente por Lucas em 13/12/2026 no commit 5ba5c5cca65cc9369b98eef4f3ea3ce0f59e4103; TASK-019.1 PRONTA_PARA_REVISAO, aceite de Lucas em aberto; TASK-020 PRONTA_PARA_REVISAO, aceite de Lucas em aberto; TASK-021 e seguintes não iniciadas. O guia visual geral permanece aguardando aceite visual, para revisão depois do MVP. TASK-076 depende de pedido de publicação.
+TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite explícito de Lucas em 13/12/2026. Os aceites anteriores permanecem registrados. TASK-019 APROVADA tecnicamente por Lucas em 13/12/2026 no commit 5ba5c5cca65cc9369b98eef4f3ea3ce0f59e4103; TASK-019.1 está PRONTA_PARA_REVISAO, com aceite de Lucas em aberto; TASK-020 PRONTA_PARA_REVISAO, com aceite em aberto; TASK-021 e seguintes não iniciadas. O primeiro lote corrigiu e validou 21 dos 43 achados QA; 22 continuam nos lotes próprios. A diretriz QA permanente está em AGENTS.md e no protocolo versionado; o controle está em QA-757b3dc.md. O guia visual geral permanece aguardando aceite visual.
 
 | Task | Estado | Evidência | Aceite Lucas |
 |---|---|---|---|
@@ -25,7 +25,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-018 | APROVADA | [Relatório e revisão](../../entregas/TASK-018.md); [aceite técnico](../../decisoes/2026-12-13-aceite-task-018-e-retratos.md) | Aceite técnico de Lucas em 13/12/2026 |
 | TASK-018.1 | APROVADA | [Relatório, retratos e capturas](../../entregas/TASK-018.1.md) | Aceite funcional/técnico de Lucas em 13/12/2026 |
 | TASK-019 | APROVADA | [Relatório e capturas](../../entregas/TASK-019.md); [aceite técnico](../../decisoes/2026-12-13-aceite-task-019-e-autorizacao-task-020.md) | Aprovada por Lucas em 13/12/2026 no commit 5ba5c5c |
-| TASK-019.1 | PRONTA_PARA_REVISAO | [Roteiro](../../decisoes/TASK-019.1-roteiro.md); [relatório e capturas](../../entregas/TASK-019.1.md) | Revisão e aceite de Lucas em aberto |
+| TASK-019.1 | PRONTA_PARA_REVISAO | [Roteiro](../../decisoes/TASK-019.1-roteiro.md); [relatório e capturas](../../entregas/TASK-019.1.md); [controle QA 757b3dc](QA-757b3dc.md) | Revisão e aceite de Lucas em aberto |
 | TASK-020 | PRONTA_PARA_REVISAO | [Relatório e evidências](../../entregas/TASK-020.md); [autorização e aceite da TASK-019](../../decisoes/2026-12-13-aceite-task-019-e-autorizacao-task-020.md) | Revisão de Lucas em aberto |
 | TASK-021 | NAO_INICIADA | — | — |
 | TASK-022 | NAO_INICIADA | — | — |

@@ -70,9 +70,9 @@ beforeAll(async()=>{
   // Save pinned to catalog base v1; it must keep reading it after a later projection is published.
   const pinned=await saves.create(accountId,randomUUID(),{name:"Base v1",catalogVersion:sourceSha256,clubId:"alignment-0-0",slotNumber:1});
   await worker(pinned.save.id);
-  const changedOccurrence=ids[0]!;
+  const changedOccurrences=ids.slice(0,2),changedOccurrence=changedOccurrences[0]!;
   const oldIdentity=(await reader.getRoster({accountId,saveId:pinned.save.id},"alignment-0-0")).players.find(player=>player.occurrenceId===changedOccurrence)?.personId;
-  const changedPersonId=randomUUID();await admin.query("UPDATE identity_occurrence_assignments SET person_id=$3 WHERE source_sha256=$1 AND occurrence_id=$2",[sourceSha256,changedOccurrence,changedPersonId]);
+  const changedPersonIds=[randomUUID(),randomUUID()];await admin.query("UPDATE identity_occurrence_assignments SET person_id=CASE occurrence_id WHEN $3 THEN $4::uuid ELSE $5::uuid END WHERE source_sha256=$1 AND occurrence_id=ANY($2::text[])",[sourceSha256,changedOccurrences,changedOccurrences[0],changedPersonIds[0],changedPersonIds[1]]);
   await expect(saves.create(accountId,randomUUID(),{name:"Bloqueio enquanto prepara",catalogVersion:sourceSha256,clubId:"alignment-0-0",slotNumber:5})).rejects.toBeInstanceOf(CatalogWorldBaseNotReadyError);
   const trigger=`fail_base_projection_${randomUUID().replaceAll("-","")}`;const triggerFunction=`${trigger}_fn`;
   await admin.query(`CREATE FUNCTION ${triggerFunction}() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.projection_version=2 THEN RAISE EXCEPTION 'simulated interrupted preparation'; END IF; RETURN NEW; END $$`);
@@ -87,7 +87,7 @@ beforeAll(async()=>{
   const afterOldRead=await reader.getRoster({accountId,saveId:pinned.save.id},"alignment-0-0");
   pinnedBaseVersion=afterOldRead.worldBaseVersion;
   expect(afterOldRead.players.find(player=>player.occurrenceId===changedOccurrence)?.personId).toBe(oldIdentity);
-  expect(afterOldRead.players.find(player=>player.occurrenceId===changedOccurrence)?.personId).not.toBe(changedPersonId);
+  expect(afterOldRead.players.find(player=>player.occurrenceId===changedOccurrence)?.personId).not.toBe(changedPersonIds[0]);
 },60000);
 
 afterAll(async()=>{

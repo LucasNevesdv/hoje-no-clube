@@ -41,30 +41,34 @@ export class PostgresTacticsStore implements TacticsStore {
   }
   async match(c:SaveContext,clubId:string,worldDate:string,id?:string|null):Promise<MatchContext|null> {
     if(id===null)return null;
-    const r=await this.db.query<{match_id:string;edition_id:string;competition_id:string;competition_name:string;match_date:string;opponent:string}>(
+    const r=await this.db.query<{match_id:string;edition_id:string;competition_id:string;competition_name:string;match_date:string;opponent:string;opponent_name:string|null}>(
       `SELECT m.match_id,m.edition_id,e.definition->'edition'->>'competitionId' AS competition_id,
        COALESCE(e.definition->'edition'->>'name',e.definition->'edition'->>'competitionName',e.definition->'edition'->>'competitionId') AS competition_name,m.match_date::text,
-       CASE WHEN m.home_club_id=$3 THEN m.away_club_id ELSE m.home_club_id END AS opponent
+       CASE WHEN m.home_club_id=$3 THEN m.away_club_id ELSE m.home_club_id END AS opponent,opponent_club.name AS opponent_name
        FROM save_world_matches m JOIN save_world_editions e USING(account_id,save_id,edition_id)
+       JOIN saves s ON s.account_id=m.account_id AND s.id=m.save_id
+       LEFT JOIN catalog_clubs opponent_club ON opponent_club.source_sha256=s.catalog_version_sha256 AND opponent_club.id=CASE WHEN m.home_club_id=$3 THEN m.away_club_id ELSE m.home_club_id END
        WHERE m.account_id=$1 AND m.save_id=$2 AND (m.home_club_id=$3 OR m.away_club_id=$3)
        AND m.state='scheduled' AND m.match_date >= $4::date AND ($5::text IS NULL OR m.match_id=$5)
        ORDER BY m.match_date,m.match_id LIMIT 1`,[c.accountId,c.saveId,clubId,worldDate,id??null]);
     const row=r.rows[0];
     if(!row){if(id!==undefined)throw new TacticsError("match_unavailable","O confronto não está agendado para este clube nesta carreira.");return null;}
     if(!row.competition_id)throw new TacticsError("competition_unavailable","A competição do confronto não está identificada.");
-    return {matchId:row.match_id,competitionId:row.competition_id,competitionName:row.competition_name??row.competition_id,editionId:row.edition_id,date:row.match_date,opponentClubId:row.opponent};
+    return {matchId:row.match_id,competitionId:row.competition_id,competitionName:row.competition_name??row.competition_id,editionId:row.edition_id,date:row.match_date,opponentClubId:row.opponent,opponentClubName:row.opponent_name??row.opponent};
   }
   async upcomingMatches(c:SaveContext,clubId:string,worldDate:string):Promise<MatchContext[]> {
-    const r=await this.db.query<{match_id:string;edition_id:string;competition_id:string;competition_name:string;match_date:string;opponent:string}>(
+    const r=await this.db.query<{match_id:string;edition_id:string;competition_id:string;competition_name:string;match_date:string;opponent:string;opponent_name:string|null}>(
       `SELECT m.match_id,m.edition_id,e.definition->'edition'->>'competitionId' AS competition_id,
        COALESCE(e.definition->'edition'->>'name',e.definition->'edition'->>'competitionName',e.definition->'edition'->>'competitionId') AS competition_name,m.match_date::text,
-       CASE WHEN m.home_club_id=$3 THEN m.away_club_id ELSE m.home_club_id END AS opponent
+       CASE WHEN m.home_club_id=$3 THEN m.away_club_id ELSE m.home_club_id END AS opponent,opponent_club.name AS opponent_name
        FROM save_world_matches m JOIN save_world_editions e USING(account_id,save_id,edition_id)
+       JOIN saves s ON s.account_id=m.account_id AND s.id=m.save_id
+       LEFT JOIN catalog_clubs opponent_club ON opponent_club.source_sha256=s.catalog_version_sha256 AND opponent_club.id=CASE WHEN m.home_club_id=$3 THEN m.away_club_id ELSE m.home_club_id END
        WHERE m.account_id=$1 AND m.save_id=$2 AND (m.home_club_id=$3 OR m.away_club_id=$3)
        AND m.state='scheduled' AND m.match_date >= $4::date ORDER BY m.match_date,m.match_id LIMIT 100`,
       [c.accountId,c.saveId,clubId,worldDate]);
     return r.rows.filter(row=>row.competition_id).map(row=>({matchId:row.match_id,editionId:row.edition_id,competitionId:row.competition_id!,
-      competitionName:row.competition_name??row.competition_id!,date:row.match_date,opponentClubId:row.opponent}));
+      competitionName:row.competition_name??row.competition_id!,date:row.match_date,opponentClubId:row.opponent,opponentClubName:row.opponent_name??row.opponent}));
   }
   async originDate(c:SaveContext):Promise<CareerOrigin|null> {
     const events=await this.db.query(`SELECT event_id,event_type,aggregate_revision::text,payload,effective_game_date::text FROM events

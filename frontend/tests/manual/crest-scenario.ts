@@ -19,6 +19,15 @@ export async function assertLoaded(page: Page, id: string, selector = ".club-cre
   expect(src).toMatch(/^\/club-crests\/[a-f0-9]{64}\//);
   return src!;
 }
+async function openSavesAndWait(page:Page,count:number) {
+  const started=performance.now();
+  const responsePromise=page.waitForResponse(response=>new URL(response.url()).pathname==="/saves"&&response.request().method()==="GET",{timeout:30000});
+  await page.goto("/saves");
+  const response=await responsePromise;
+  if(!response.ok())throw new Error(`GET /saves respondeu HTTP ${response.status()}: ${await response.text()}`);
+  await expect(page.locator(".save-card")).toHaveCount(count,{timeout:30000});
+  return Math.round(performance.now()-started);
+}
 export async function crestScenario(page: Page, browser: Browser, pool: Pool, accountId: string) {
   await prepareCrestTestCatalog(pool);
   const previous = (await pool.query("SELECT source_sha256 FROM catalog_import_versions WHERE is_active")).rows[0]?.source_sha256;
@@ -40,7 +49,7 @@ export async function crestScenario(page: Page, browser: Browser, pool: Pool, ac
     const legacy = await create(1,"Escudos legado"); await ready(legacy);
     await pool.query("DROP TRIGGER task0171_legacy ON saves");
     await pool.query("DROP FUNCTION task0171_legacy()");
-    await page.goto("/saves"); await assertLoaded(page,novori);
+    await openSavesAndWait(page,1); await assertLoaded(page,novori);
     await page.screenshot({path:`${evidence}/vagas-desktop.png`});
     const choose = async (label:string,value:string) => {
       await page.getByRole("combobox",{name:label,exact:true}).fill(value);
@@ -67,9 +76,9 @@ export async function crestScenario(page: Page, browser: Browser, pool: Pool, ac
     const models = (await pool.query("SELECT s.id,s.world_model,s.world_date::text,s.catalog_version_sha256 FROM saves s JOIN account_save_slots slots ON slots.save_id=s.id AND slots.account_id=s.account_id WHERE s.account_id=$1 ORDER BY slots.slot_number",[accountId])).rows;
     expect(models.find(r=>r.id===legacy).world_model).toBe(1);
     expect(models.find(r=>r.id===modern).world_model).toBe(2);
-    const centralTimes: number[] = [];
+    const centralTimes: number[] = [],saveListTimes: number[] = [];
     for (const [id,club] of [[legacy,novori],[modern,novori],[german,bayern]]) {
-      await page.goto("/saves"); await assertLoaded(page,club);
+      saveListTimes.push(await openSavesAndWait(page,3)); await assertLoaded(page,club);
       const card = page.locator(".save-card").filter({hasText:id===legacy?"Escudos legado":id===modern?"Escudos base preparada":"Escudos Bayern"});
       const before = performance.now(); await card.getByRole("button",{name:"Continuar jogo"}).click();
       await assertLoaded(page,club); centralTimes.push(Math.round(performance.now()-before));
@@ -112,7 +121,7 @@ export async function crestScenario(page: Page, browser: Browser, pool: Pool, ac
     await expect(phone.locator(".squad-row").first()).toBeVisible();
     await phone.screenshot({path:`${evidence}/elenco-telefone.png`});
     expect(await phone.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);
-    await phone.goto("/saves"); await assertLoaded(phone,novori); await assertLoaded(phone,bayern);
+    await openSavesAndWait(phone,3); await assertLoaded(phone,novori); await assertLoaded(phone,bayern);
     await phone.screenshot({path:`${evidence}/vagas-telefone.png`,fullPage:true});
     await phone.goto(`/career/${modern}`);await assertLoaded(phone,novori);
     await phone.setViewportSize({width:390,height:844});
@@ -137,7 +146,7 @@ export async function crestScenario(page: Page, browser: Browser, pool: Pool, ac
     expect(images.length).toBeLessThan(80);
     expect(images.every(url=>url.startsWith(`${WEB_BASE_URL}/`))).toBe(true);
     expect(images.some(url=>url.includes(pending))).toBe(false);
-    await writeFile(`${evidence}/browser.json`,JSON.stringify({models,creationMs,centralTimes,images,requests:requests.length,table:associate(rows),twins,divisionChange,pending:{clubId:pending,url:null,status:"pending"},knownFailureRequests:failures},null,2)+"\n");
+    await writeFile(`${evidence}/browser.json`,JSON.stringify({models,creationMs,centralTimes,saveListTimes,images,requests:requests.length,table:associate(rows),twins,divisionChange,pending:{clubId:pending,url:null,status:"pending"},knownFailureRequests:failures},null,2)+"\n");
     if (process.env.TASK0171_RESTART_PROOF === "keep") {
       await mkdir("test-results",{recursive:true});
       await writeFile("test-results/crest-restart-private.json",JSON.stringify({accountId,models,storageState:await page.context().storageState()}));

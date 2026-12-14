@@ -15,16 +15,16 @@ export function navigateCareer(event: MouseEvent<HTMLAnchorElement>) {
   window.scrollTo(0, 0);
 }
 export function SquadPreview({ save }: { save: SaveView }) {
-  const [result, setResult] = useState<{ saveId: string; total?: number; formation?:string|null; starters?:TacticsSummary["starters"]; error?: boolean } | null>(null);
+  const [result, setResult] = useState<{ saveId: string; total?: number; formation?:string|null; confirmation?:TacticsSummary["confirmation"]; starters?:TacticsSummary["starters"]; error?: boolean } | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     getTacticsSummary(save.id, controller.signal).then(value => {
-      if (!controller.signal.aborted) setResult({ saveId: save.id, total: value.total,formation:value.formation,starters:value.starters });
+      if (!controller.signal.aborted) setResult({ saveId: save.id, total: value.total,formation:value.formation,confirmation:value.confirmation,starters:value.starters });
     }).catch(() => { if (!controller.signal.aborted) setResult({ saveId: save.id, error: true }); });
     return () => controller.abort();
   }, [save.id, save.club.id]);
-  return <><p className="squad-preview" role="status">{result?.saveId !== save.id ? "Consultando elenco…" : result.error ? "Prévia indisponível · abrir elenco" : <>{result.total} profissionais · {result.formation?<span className="squad-preview-formation">{result.formation}</span>:"Formação não confirmada"}</>}</p>
-    {result?.saveId===save.id&&!result.error&&(result.starters?.length?<div className="lineup-preview" aria-label="Titulares confirmados">{result.starters.map(p=><span key={p.occurrenceId} className="lineup-preview-player" data-player-id={p.occurrenceId} data-x={p.x} data-y={p.y} title={`${p.position} · ${p.name}`} style={{left:`${6+88*p.x}%`,top:`${8+84*(1-p.y)}%`}}><PlayerPortrait occurrenceId={p.occurrenceId} size={20}/><span>{p.position} · {p.name}</span></span>)}</div>:<span className="lineup-preview-empty">Definir escalação</span>)}
+  return <><p className="squad-preview" role="status">{result?.saveId !== save.id ? "Consultando elenco…" : result.error ? "Prévia indisponível · abrir elenco" : <>{result.total} profissionais · {result.formation?<span className="squad-preview-formation">{result.formation}</span>:"Formação não definida"} · {result.confirmation==="confirmed"?"Escalação confirmada":"Sugestão do técnico"}</>}</p>
+    {result?.saveId===save.id&&!result.error&&(result.starters?.length?<div className="lineup-preview" aria-label={result.confirmation==="confirmed"?"Titulares confirmados":"Sugestão do técnico"}>{result.starters.map(p=><span key={p.occurrenceId} className="lineup-preview-player" data-player-id={p.occurrenceId} data-x={p.x} data-y={p.y} title={`${p.position} · ${p.name}`} style={{left:`${6+88*p.x}%`,top:`${8+84*(1-p.y)}%`}}><PlayerPortrait occurrenceId={p.occurrenceId} size={20}/><span>{p.position} · {p.name}</span></span>)}</div>:<span className="lineup-preview-empty">Definir escalação</span>)}
   </>;
 }
 export function money(cents: string) {

@@ -7,7 +7,9 @@ const webBaseUrl = process.env.E2E_WEB_BASE_URL ?? `http://127.0.0.1:${webPort}`
 
 export default defineConfig({
   testDir: "./frontend/tests/e2e",
-  fullyParallel: true,
+  // The browser scenarios share PostgreSQL state and sometimes switch the active catalog.
+  fullyParallel: false,
+  workers: 1,
   reporter: "list",
   use: {
     baseURL: webBaseUrl,
