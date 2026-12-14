@@ -596,7 +596,7 @@
       "Suite E2E completa inicia a fixture e prepara a base sem passo manual externo"
     ],
     "excluded": "QA-15 a QA-19, QA-21 a QA-29 e QA-35 a QA-42 permanecem nos lotes próprios; não iniciar TASK-021.",
-    "extra": "PRONTA_PARA_REVISAO; docs/entregas/TASK-019.1.md; docs/futebas/controle/QA-757b3dc.md; 21 dos 43 achados corrigidos e validados; aceite de Lucas em aberto.",
+    "extra": "PRONTA_PARA_REVISAO; docs/entregas/TASK-019.1.md; docs/futebas/controle/QA-757b3dc.md; 21 dos 43 achados corrigidos e validados; código/evidências publicados em origin/homologação no commit 0d648cf2e46c2412486fe64fc1564a429b017ae0; aceite de Lucas em aberto.",
     "deps": [
       "TASK-019"
     ],

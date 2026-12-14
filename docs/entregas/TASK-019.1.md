@@ -70,3 +70,5 @@ O visual continua **aguardando aceite visual**. As capturas desta entrega são e
 | `npm run verify:architecture` | passou |
 
 O harness executa serialmente porque os testes alternam catálogo e estado em um banco PostgreSQL compartilhado. A rotina de reset verifica banco e marcador antes de recriar o banco de teste. O cenário final executou todos os casos, sem `test.skip` ativo nem execução interrompida.
+
+**Commit de código, testes e evidências publicado em `origin/homologação`:** `0d648cf2e46c2412486fe64fc1564a429b017ae0`.

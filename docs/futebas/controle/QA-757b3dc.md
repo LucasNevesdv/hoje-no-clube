@@ -66,4 +66,6 @@ No PC 2, com npm run dev, o fluxo autenticado foi Meus jogos → Vaga 1 → Cont
 - QA-15–19 e QA-21–23, QA-24–29, QA-35 e QA-36–42 continuam separados em seus lotes; não foram iniciados nesta correção.
 - QA-15–19, QA-21–23, QA-24–29, QA-35 e QA-36–42 (22 achados) permanecem pendentes nos lotes responsáveis; esta entrega não os marca como corrigidos e não inicia a TASK-021.
 - Em todas as tasks seguintes, aplicar o protocolo permanente [versionado](../../decisoes/2026-12-13-protocolo-qa-por-task-e-60-temporadas.md). A TASK-075 exige ao menos 15 carreiras independentes em 15 países, quatro temporadas completas por clube e início da quinta, reconciliando as 60 temporadas-clube.
+
+**Implementação e evidências publicadas em `origin/homologação`:** `0d648cf2e46c2412486fe64fc1564a429b017ae0`.
 - A homologação TASK-075 exige 15 carreiras independentes, 15 países, quatro temporadas completas por clube e início da quinta, com conciliação esportiva, financeira, datas e títulos em cada carreira.
