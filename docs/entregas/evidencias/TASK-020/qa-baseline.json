@@ -1,0 +1,31 @@
+{
+  "database": "gestor_futebol_test",
+  "qa24": {
+    "reversalAcceptedWithNegativeCash": "-9998"
+  },
+  "qa25": {
+    "summaryBalanceCents": "10000",
+    "summaryNetCents": "0",
+    "movementCount": 1,
+    "movementTotal": "1",
+    "committedWriteBalances": {
+      "alignment-0-0": "9999",
+      "alignment-0-1": "1"
+    }
+  },
+  "qa26": {
+    "invalidOpeningDiagnostics": []
+  },
+  "qa27": {
+    "duplicateEntryDiagnostics": []
+  },
+  "qa28": {
+    "futureDateDiagnostics": []
+  },
+  "qa29": {
+    "malformedAmountFailure": "SyntaxError"
+  },
+  "recoveryOrphan": {
+    "orphanedFinanceDiagnostics": []
+  }
+}

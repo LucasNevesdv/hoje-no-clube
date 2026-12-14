@@ -602,11 +602,11 @@
       "Suite E2E completa inicia a fixture e prepara a base sem passo manual externo"
     ],
     "excluded": "QA-15 a QA-19, QA-21 a QA-29 e QA-35 a QA-42 permanecem nos lotes próprios; não iniciar TASK-021.",
-    "extra": "PRONTA_PARA_REVISAO; docs/entregas/TASK-019.1.md; docs/futebas/controle/QA-757b3dc.md; primeiro lote historico: 21/43 corrigidos; PC1 corrigiu QA-44/QA-45 e revalidou QA-05; E2E Node26: 17/17 em banco novo (6,9 min) e 17/17 em banco reutilizado (5,1 min), sem pulos; preparo oficial 12,704 s apos ANALYZE e 0,220 s reutilizado; causa e tempos por cenario em docs/entregas/evidencias/TASK-019.1/e2e-runs.json; limpeza exclusiva de gestor_futebol_test comprovada; 22 achados originais continuam pendentes; aceite de Lucas em aberto.",
+    "extra": "Aceite tecnico de Lucas em 14/12/2026 no commit f228cceacdaa6b733fc8478641e26306a5d7b573; docs/decisoes/2026-12-14-aceite-tecnico-task-019.1.md. Aceite visual permanece em aberto. A E2E, QA-05, QA-44 e QA-45 e a revisao corretiva desta task estao documentadas em docs/entregas/TASK-019.1.md. Na data do aceite, 22 outros achados permaneciam pendentes; QA-24 a QA-29 foram corrigidos na revisao de TASK-020 e restam 16 nos lotes respectivos.",
     "deps": [
       "TASK-019"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-019.1"
   },
@@ -628,7 +628,7 @@
       "Reconciliar saldo inicial mais movimentos com saldo corrente"
     ],
     "excluded": "Reservar dinheiro para contas futuras; dashboard; inventar novo tipo de receita.",
-    "extra": "PRONTA_PARA_REVISAO; revisao de Lucas em aberto. Aceite tecnico da TASK-019 no commit 5ba5c5cca65cc9369b98eef4f3ea3ce0f59e4103 e autorizacao de TASK-020 em docs/decisoes/2026-12-13-aceite-task-019-e-autorizacao-task-020.md; relatorio docs/entregas/TASK-020.md.",
+    "extra": "PRONTA_PARA_REVISAO; aceite/revisao de Lucas em aberto. Aceite tecnico da TASK-019 no commit 5ba5c5cca65cc9369b98eef4f3ea3ce0f59e4103 e autorizacao de TASK-020 em docs/decisoes/2026-12-13-aceite-task-019-e-autorizacao-task-020.md. Revisao corretiva PC 1: QA-24 a QA-29 e integridade movimento-evento-recibo corrigidos; E2E passou 17/17 em banco novo e reutilizado; evidencias em docs/entregas/TASK-020.md e docs/entregas/evidencias/TASK-020/. Os outros 16 achados permanecem nos lotes respectivos; TASK-021 nao iniciada.",
     "deps": [
       "TASK-004",
       "TASK-012"

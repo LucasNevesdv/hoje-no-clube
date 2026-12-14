@@ -1,0 +1,54 @@
+{
+  "capturedAt": "2026-12-14T17:23:45.835Z",
+  "observer": "read-only PostgreSQL queries; connection values omitted",
+  "databases": [
+    {
+      "database": "gestor_futebol_dev",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:development"
+    },
+    {
+      "database": "gestor_futebol_test",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "development",
+      "database": "gestor_futebol_dev",
+      "role": "futebas_migrator",
+      "counts": {
+        "accounts": 0,
+        "saves": 0,
+        "sessions": 0,
+        "migration_count": 22,
+        "latest_migration": "0022_world_base_statement_invalidation",
+        "complete_catalog_versions": 1,
+        "active_complete_catalog_versions": 1
+      },
+      "officialCatalog": {
+        "sha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+        "countries": 96,
+        "divisions": 200,
+        "clubs": 3326,
+        "players": 78405,
+        "player_positions": 140136
+      }
+    },
+    {
+      "name": "test",
+      "database": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "counts": {
+        "accounts": 26,
+        "saves": 54,
+        "sessions": 26,
+        "migration_count": 22,
+        "latest_migration": "0022_world_base_statement_invalidation",
+        "complete_catalog_versions": 14,
+        "active_complete_catalog_versions": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "database": "gestor_futebol_test",
+  "qa24": {
+    "insufficientReversalRejected": true,
+    "rollbackUnchanged": {
+      "revision": "5",
+      "transactions": "3",
+      "entries": "6",
+      "events": "3",
+      "outbox": "5",
+      "receipt": "0",
+      "debt": "0"
+    },
+    "oneCentBelowRejectedThenRetried": {
+      "alignment-0-0": "200",
+      "alignment-0-1": "0"
+    },
+    "exactCashReversal": {
+      "alignment-0-0": "200",
+      "alignment-0-1": "0"
+    },
+    "concurrentReversalSuccesses": 1,
+    "debtBeforeRetry": "1000",
+    "debtAfterRetry": "0",
+    "maxBalanceOverflowRejected": "9223372036854775807",
+    "sameKeyRetryReplayed": true
+  },
+  "http": {
+    "ledgerStatus": 200,
+    "invalidPageStatus": 400,
+    "writeEndpointStatus": 404,
+    "reconciled": true
+  },
+  "qa25": {
+    "summaryBalanceCents": "10000",
+    "summaryNetCents": "0",
+    "movementCount": 0,
+    "movementTotal": "0",
+    "snapshotConsistent": true,
+    "committedWriteBalances": {
+      "alignment-0-0": "9999",
+      "alignment-0-1": "1"
+    }
+  },
+  "qa26": {
+    "invalidOpeningDiagnostics": [
+      "FINANCE_OPENING_INVALID"
+    ],
+    "invalidEntryClubDiagnostics": [
+      "FINANCE_ENTRY_INVALID",
+      "FINANCE_TRANSFER_POSTINGS_INVALID"
+    ],
+    "preparedOverrideRejected": true,
+    "snapshotV1OpeningRejected": true
+  },
+  "qa27": {
+    "duplicateEntryDiagnostics": [
+      "FINANCE_ENTRY_SEQUENCE_INVALID"
+    ]
+  },
+  "qa28": {
+    "futureDateDiagnostics": [
+      "FINANCE_TRANSACTION_INVALID",
+      "FINANCE_GAME_DATE_INVALID",
+      "FINANCE_RECEIPT_DIVERGED"
+    ]
+  },
+  "qa29": {
+    "malformedValuesTested": 10,
+    "diagnosticsStable": true,
+    "sourceSnapshotUnchanged": true
+  },
+  "recoveryOrphan": {
+    "orphanedFinanceDiagnostics": [
+      "FINANCE_EVENT_ORPHANED",
+      "FINANCE_RECEIPT_ORPHANED"
+    ]
+  }
+}

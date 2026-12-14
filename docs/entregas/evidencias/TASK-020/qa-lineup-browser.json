@@ -1,0 +1,236 @@
+{
+  "fullSave": "8d6b84c8-b874-579b-b101-774191495227",
+  "restrictedSave": "4e0ded9a-e9d0-51fc-b8f8-40a65c7a2963",
+  "modelFormats": [
+    1,
+    2
+  ],
+  "route": "Central da carreira → Elenco e táticas → Escalação",
+  "formations": [
+    "6-3-1",
+    "5-4-1",
+    "5-3-2",
+    "5-2-2-1",
+    "4-5-1",
+    "4-4-2",
+    "4-3-3",
+    "4-2-1-3",
+    "4-1-2-3",
+    "4-2-2-2",
+    "4-2-3-1",
+    "4-3-2-1",
+    "4-3-1-2",
+    "4-1-3-2",
+    "4-1-4-1",
+    "4-4-1-1",
+    "4-2-4",
+    "3-5-2",
+    "3-4-3",
+    "3-4-1-2",
+    "3-4-2-1",
+    "3-3-1-3",
+    "3-6-1",
+    "3-2-2-3"
+  ],
+  "fieldMarkersClicked": [
+    "6-3-1",
+    "3-6-1"
+  ],
+  "centerClicks": {
+    "fixtureRoster": 528,
+    "officialTwentyTwo": 528
+  },
+  "centerClicksByWidth": {
+    "desktop": 528,
+    "landscape": 528
+  },
+  "qa05InputModes": {
+    "mouseMatrix": true,
+    "touchCenter": true,
+    "keyboardCenter": true
+  },
+  "frontThree": [
+    "Ponta esquerda",
+    "Centroavante",
+    "Ponta direita"
+  ],
+  "coachUsesRecommendedBench": true,
+  "coachUndo": true,
+  "keyboardFieldAdjustment": true,
+  "touchSectorAdjustment": true,
+  "roleChangePreservesCoordinates": true,
+  "originColors": [
+    "position-origin--goalkeeper",
+    "position-origin--defence",
+    "position-origin--midfield",
+    "position-origin--attack"
+  ],
+  "adaptedPlayerRetainsAttackColor": true,
+  "ovrPreview": {
+    "player": "tactics-player-49",
+    "origin": 70,
+    "goalkeeper": 8,
+    "matchedAfterSwap": true
+  },
+  "rosterBoundary": {
+    "movedPlayer": "tactics-player-26",
+    "movedName": "Tactics Athlete 26",
+    "now": "Reserva · 15/15"
+  },
+  "firstReservePromotionPreservesOrder": true,
+  "clickClickFieldSwap": true,
+  "clickClickBankSwap": true,
+  "arrowSwapControls": 0,
+  "savedLineupReopened": true,
+  "legacyElevenReopened": true,
+  "choices": [
+    {
+      "slotNumber": 1,
+      "name": "Pressão em casa",
+      "formation": "4-3-3",
+      "posture": "attacking",
+      "starters": 11
+    },
+    {
+      "slotNumber": 2,
+      "name": "Jogo fora revisto",
+      "formation": "5-4-1",
+      "posture": "defensive",
+      "starters": 11
+    },
+    {
+      "slotNumber": 3,
+      "name": "Plano reutilizado",
+      "formation": "3-6-1",
+      "posture": "attacking",
+      "starters": 11
+    }
+  ],
+  "choiceLoadUndo": true,
+  "choiceReplacement": true,
+  "choiceReplacementByKeyboard": true,
+  "choiceDeletionAndReuse": true,
+  "matchContextSave": {
+    "matchId": "cup-match",
+    "status": "Escalação salva para esta partida."
+  },
+  "competitionAndOpponentDisplay": {
+    "competition": "Copa do Brasil",
+    "opponent": "Eastfield United"
+  },
+  "availability": {
+    "eligibleReserves": 9,
+    "injuredBelowAvailable": true,
+    "injuredSuspendedShownOnce": true,
+    "competitionOnlySuspensionEligibleInCup": true
+  },
+  "interactionProof": {
+    "dragDoesNotSelect": true,
+    "unsavedDraftRestoredAfterLeaving": true,
+    "swapsUseClicksOnly": true,
+    "lostResponseRetry": {
+      "responseLostAfterCommit": true,
+      "retryEnabled": true,
+      "reentryBeforeRetry": true,
+      "idempotencyKeyReused": true,
+      "bodyReused": true,
+      "receipts": 1,
+      "events": 1,
+      "revisionBeforeRetry": "4",
+      "revisionAfterRetry": "4"
+    },
+    "revisionConflictComparison": {
+      "serverFormation": "4-2-3-1",
+      "draftFormation": "4-3-3",
+      "serverStarter": "Tactics Athlete 07",
+      "draftStarter": "Tactics Athlete 10",
+      "staleWriteRejected": true
+    },
+    "reentryStaleDraft": {
+      "sourceRevisionBeforeLeaving": "5",
+      "revisionWrittenByOtherTab": "6",
+      "newerFormationBeforeReentry": "3-6-1",
+      "staleDraftOnReentry": "6-3-1",
+      "conflictOnReentry": true,
+      "backNavigationRestoredDraft": true,
+      "refreshRestoredConflict": true,
+      "explicitServerChoice": true,
+      "staleDraftOverwroteNewerRevision": false,
+      "serverChoiceResaved": true,
+      "serverChoiceFormation": "4-3-3",
+      "keepDraftChoiceResaved": true,
+      "keptDraftFormation": "5-3-2",
+      "serverRevisionBeforeDraftSave": "8",
+      "revisionAfterDraftSave": "9",
+      "differentCompetitionConflict": true,
+      "conflictDate": "2027-01-15",
+      "keptDraftChoiceResaved": true,
+      "leagueDraftKeptAcrossCupWrite": true,
+      "leagueSavedAfterResolution": true,
+      "leagueRevisionAfterResolution": "11"
+    },
+    "legacyCoincidentMarkers": {
+      "coincidentOccurrenceIds": [
+        "tactics-player-10",
+        "tactics-player-02"
+      ],
+      "hitTests": [
+        {
+          "viewport": 1440,
+          "slot": "defence-2",
+          "hit": "defence-2"
+        },
+        {
+          "viewport": 1440,
+          "slot": "defence-3",
+          "hit": "defence-3"
+        },
+        {
+          "viewport": 844,
+          "slot": "defence-2",
+          "hit": "defence-2"
+        },
+        {
+          "viewport": 844,
+          "slot": "defence-3",
+          "hit": "defence-3"
+        }
+      ],
+      "persistedCoordinatesPreserved": true,
+      "keyboardNameChooser": true
+    },
+    "officialTwentyTwoMatrix": {
+      "catalogClub": "kf teuta",
+      "sourcePlayerCount": 22,
+      "renderedPlayers": 22,
+      "centers": 528,
+      "byViewport": {
+        "desktop": 264,
+        "landscape": 264
+      },
+      "allCentersClicked": true
+    },
+    "coachEligibilityRefresh": {
+      "newlyInjured": "tactics-player-00",
+      "availabilityAtClick": "injured",
+      "freshRecommendationContainsPlayer": false,
+      "staleRecommendationApplied": false,
+      "draftPreservedOnFailedGet": true,
+      "retryReusedCoachAction": true,
+      "undoRevalidatedNewInjury": true,
+      "dirtyDraftStyleRetained": "vertical"
+    }
+  },
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      844,
+      390
+    ]
+  ],
+  "errors": [],
+  "mobileChoiceReplacement": true
+}

@@ -10,11 +10,12 @@ import { createNodeAuthCrypto, nodePasswordHasher } from "../../src/modules/auth
 import { ImportCatalog } from "../../src/modules/catalog/application/use-cases/import-catalog.js";
 import { PostgresCatalogStore } from "../../src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
 import { createFinanceApplication } from "../../src/modules/finance/application/index.js";
-import { FinanceOriginConflictError } from "../../src/modules/finance/domain/ledger.js";
+import { FinanceInputError, FinanceInsufficientFundsError, FinanceOriginConflictError } from "../../src/modules/finance/domain/ledger.js";
 import { PostgresFinanceStore } from "../../src/modules/finance/infrastructure/postgres/postgres-finance-store.js";
 import { createSaveLifecycleApplication } from "../../src/modules/save-context/application/use-cases/manage-saves.js";
 import { SaveRevisionConflictError } from "../../src/modules/save-context/application/errors.js";
 import { PostgresSaveRecovery } from "../../src/modules/save-context/infrastructure/postgres/postgres-save-recovery.js";
+import { diagnoseSnapshot, loadSaveSnapshot } from "../../src/modules/save-context/domain/recovery-snapshot.js";
 import { createPostgresPool } from "../../src/modules/save-context/infrastructure/postgres/database-pool.js";
 import { nodeIdGenerator, nodeIdempotentSaveIdGenerator, nodePayloadHasher, nodeInitializationSeedGenerator } from "../../src/modules/save-context/infrastructure/postgres/node-runtime-services.js";
 import { PostgresTransaction } from "../../src/modules/save-context/infrastructure/postgres/postgres-transaction.js";
@@ -325,6 +326,22 @@ it("reconcilia modelo preparado e snapshot, conserva centavos, origem e isolamen
      ON CONFLICT(account_id,save_id,club_id) DO NOTHING`,
     [accountId, saveLegacy, sourceSha256]
   );
+  await adminPool.query(
+    `INSERT INTO save_world_players(account_id,save_id,occurrence_id,source_sha256,person_id,club_id,age_years,age_basis,base_state,evolution_state)
+     SELECT $1,$2,p.id,p.source_sha256,identity.person_id,p.club_id,NULL,'unknown','{}'::jsonb,'{}'::jsonb
+       FROM catalog_players p
+       JOIN identity_occurrence_assignments identity ON identity.source_sha256=p.source_sha256 AND identity.occurrence_id=p.id
+      WHERE p.source_sha256=$3
+     ON CONFLICT(account_id,save_id,occurrence_id) DO NOTHING`,
+    [accountId, saveLegacy, sourceSha256]
+  );
+  await adminPool.query(
+    `INSERT INTO save_world_player_contracts(account_id,save_id,occurrence_id,club_id,years_remaining,monthly_salary_cents,assignment_kind)
+     SELECT account_id,save_id,occurrence_id,club_id,2,0,'other-club-draw'
+       FROM save_world_players WHERE account_id=$1 AND save_id=$2 AND club_id IS NOT NULL
+     ON CONFLICT(account_id,save_id,occurrence_id) DO NOTHING`,
+    [accountId, saveLegacy]
+  );
   await adminPool.query("UPDATE save_world_clubs SET balance_cents=CASE club_id WHEN $3 THEN 100000 WHEN $4 THEN 20000 ELSE balance_cents END WHERE account_id=$1 AND save_id=$2", [accountId, saveLegacy, clubA, clubB]);
   const legacyOpening = await finance.reconcile(legacyContext, clubA);
   expect(legacyOpening).toMatchObject({ openingBalanceCents: "100000", balanceCents: "100000", openingPersisted: false, openingSource: "snapshot_v1" });
@@ -335,6 +352,16 @@ it("reconcilia modelo preparado e snapshot, conserva centavos, origem e isolamen
   expect((await finance.reconcile(legacyContext, clubA))?.reconciled).toBe(true);
   const legacyReversal = await finance.reverse(legacyContext, "task020-legacy-reverse", await careerRevision(saveLegacy), legacyTransfer.result.transactionId);
   expect(legacyReversal.result.balances).toMatchObject({ [clubA]: "100000", [clubB]: "20000" });
+  const legacyRecovery = await recovery.copy(saveLegacy, `task020-legacy-finance-${saveLegacy}`);
+  expect(legacyRecovery).toMatchObject({ usable: true, diagnostics: [] });
+  const legacyCopy = await recovery.loadCopy(legacyRecovery.destination);
+  const invalidLegacyOpening = structuredClone(legacyCopy);
+  invalidLegacyOpening.tables.save_finance_openings.push({
+    ...invalidLegacyOpening.tables.save_finance_openings[0]!,
+    club_id: "qa-absent-snapshot-v1-club"
+  });
+  expect(diagnoseSnapshot(invalidLegacyOpening)).toContain("FINANCE_OPENING_INVALID");
+  expect(() => loadSaveSnapshot(invalidLegacyOpening)).toThrow();
 
   const otherRead = await finance.reconcile({ accountId: otherAccountId, saveId: saveA }, clubA);
   expect(otherRead).toBeNull();
@@ -347,6 +374,295 @@ it("reconcilia modelo preparado e snapshot, conserva centavos, origem e isolamen
   expect(runtimeUpdate.rows[0]).toEqual({ can_update: false, can_delete: false });
   await expect(runtimePool.query("UPDATE save_finance_entries SET amount_cents=1 WHERE false")).rejects.toMatchObject({ code: "42501" });
   await expect(runtimePool.query("DELETE FROM save_finance_entries WHERE false")).rejects.toMatchObject({ code: "42501" });
+
+  // Baseline reproduction for QA-24..29 and the bidirectional recovery invariant.
+  // This save belongs only to the disposable test account in gestor_futebol_test.
+  const qaSaveCreated = await saves.create(otherAccountId, `task020-qa-${randomUUID()}`, {
+    managerName: "QA financeiro descartável",
+    catalogVersion: sourceSha256,
+    clubId: clubA,
+    slotNumber: 1
+  });
+  await runWorker(qaSaveCreated.save.id);
+  const qaContext = { accountId: otherAccountId, saveId: qaSaveCreated.save.id };
+  const qaCareerRevision = async () => {
+    const view = await saves.get(qaContext);
+    if (!view || view.status !== "ready") throw new Error("A carreira QA descartável não ficou pronta.");
+    return BigInt(view.revision);
+  };
+  await adminPool.query(
+    `INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides)
+     VALUES($1,$2,$3,$4::jsonb),($1,$2,$5,$6::jsonb),($1,$2,$7,$8::jsonb)
+     ON CONFLICT(account_id,save_id,club_id) DO UPDATE SET field_overrides=EXCLUDED.field_overrides`,
+    [otherAccountId, qaSaveCreated.save.id, clubA, JSON.stringify({ balanceCents: "10000" }),
+      clubB, JSON.stringify({ balanceCents: "0" }), clubC, JSON.stringify({ balanceCents: "0" })]
+  );
+
+  let releaseRead!: () => void;
+  let reachedRead!: () => void;
+  let reconciliationPaused = false;
+  const pausedAtReconciliation = new Promise<void>((resolvePromise) => { reachedRead = resolvePromise; });
+  const allowReconciliationToContinue = new Promise<void>((resolvePromise) => { releaseRead = resolvePromise; });
+  const raceUow = new PostgresUnitOfWork(runtimePool, (client) => {
+    const executor = {
+      query: async <Row extends import("pg").QueryResultRow>(text: string, values?: readonly unknown[]) => {
+        const result = await client.query<Row>(text, values ? [...values] : undefined);
+        if (!reconciliationPaused && text.includes("LEFT JOIN save_finance_openings opening")) {
+          reconciliationPaused = true;
+          reachedRead();
+          await allowReconciliationToContinue;
+        }
+        return result;
+      }
+    };
+    return Object.assign(new PostgresTransaction(client), { finance: new PostgresFinanceStore(executor) });
+  });
+  const raceFinance = createFinanceApplication(raceUow, { ids: nodeIdGenerator, payloadHasher: nodePayloadHasher });
+  const splitRead = raceFinance.reconcile(qaContext, clubA, 1, 10);
+  await pausedAtReconciliation;
+  let racedWrite: Awaited<ReturnType<typeof finance.transfer>>;
+  try {
+    racedWrite = await finance.transfer(qaContext, "task020-qa25-race", await qaCareerRevision(), {
+      fromClubId: clubA, toClubId: clubB, amountCents: "1", gameDate: "2027-01-01", sourceType: "qa-reconciliation", sourceId: "race"
+    });
+  } finally {
+    releaseRead();
+  }
+  const mixedRead = await splitRead;
+  expect(mixedRead).toMatchObject({ openingBalanceCents: "10000", netCashMovementsCents: "0", balanceCents: "10000", entriesTotal: "0", entries: [] });
+
+  const qaTransferOne = await finance.transfer(qaContext, "task020-qa24-first", await qaCareerRevision(), {
+    fromClubId: clubA, toClubId: clubB, amountCents: "9998", gameDate: "2027-01-01", sourceType: "qa-reversal", sourceId: "first"
+  });
+  const qaTransferTwo = await finance.transfer(qaContext, "task020-qa24-second", await qaCareerRevision(), {
+    fromClubId: clubB, toClubId: clubC, amountCents: "9999", gameDate: "2027-01-01", sourceType: "qa-reversal", sourceId: "second"
+  });
+  const beforeRejectedReversal = await adminPool.query(
+    `SELECT (SELECT revision::text FROM saves WHERE account_id=$1 AND id=$2) AS revision,
+            (SELECT count(*)::text FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2) AS transactions,
+            (SELECT count(*)::text FROM save_finance_entries WHERE account_id=$1 AND save_id=$2) AS entries,
+            (SELECT count(*)::text FROM events WHERE account_id=$1 AND save_id=$2 AND event_type LIKE 'finance.%') AS events,
+            (SELECT count(*)::text FROM event_outbox WHERE account_id=$1 AND save_id=$2) AS outbox,
+            (SELECT count(*)::text FROM command_receipts WHERE account_id=$1 AND save_id=$2 AND idempotency_key='task020-qa24-reverse') AS receipt,
+            (SELECT COALESCE(sum(amount_cents),0)::text FROM save_finance_entries WHERE account_id=$1 AND save_id=$2 AND account_code='infrastructure_debt') AS debt`,
+    [otherAccountId, qaSaveCreated.save.id]
+  );
+  await expect(finance.reverse(qaContext, "task020-qa24-reverse", await qaCareerRevision(), qaTransferOne.result.transactionId))
+    .rejects.toBeInstanceOf(FinanceInsufficientFundsError);
+  const afterRejectedReversal = await adminPool.query(
+    `SELECT (SELECT revision::text FROM saves WHERE account_id=$1 AND id=$2) AS revision,
+            (SELECT count(*)::text FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2) AS transactions,
+            (SELECT count(*)::text FROM save_finance_entries WHERE account_id=$1 AND save_id=$2) AS entries,
+            (SELECT count(*)::text FROM events WHERE account_id=$1 AND save_id=$2 AND event_type LIKE 'finance.%') AS events,
+            (SELECT count(*)::text FROM event_outbox WHERE account_id=$1 AND save_id=$2) AS outbox,
+            (SELECT count(*)::text FROM command_receipts WHERE account_id=$1 AND save_id=$2 AND idempotency_key='task020-qa24-reverse') AS receipt,
+            (SELECT COALESCE(sum(amount_cents),0)::text FROM save_finance_entries WHERE account_id=$1 AND save_id=$2 AND account_code='infrastructure_debt') AS debt`,
+    [otherAccountId, qaSaveCreated.save.id]
+  );
+  expect(afterRejectedReversal.rows[0]).toEqual(beforeRejectedReversal.rows[0]);
+  const exactRetryFunding = await finance.transfer(qaContext, "task020-qa24-fund-retry", await qaCareerRevision(), {
+    fromClubId: clubC, toClubId: clubB, amountCents: "9998", gameDate: "2027-01-01", sourceType: "qa-reversal", sourceId: "retry-funding"
+  });
+  expect(exactRetryFunding.result.balances).toMatchObject({ [clubB]: "9998", [clubC]: "1" });
+  const retryExpectedRevision = await qaCareerRevision();
+  const safeRetryReversal = await finance.reverse(qaContext, "task020-qa24-reverse", retryExpectedRevision, qaTransferOne.result.transactionId);
+  const replaySafeRetry = await finance.reverse(qaContext, "task020-qa24-reverse", retryExpectedRevision, qaTransferOne.result.transactionId);
+  expect(safeRetryReversal.result.balances).toMatchObject({ [clubA]: "9999", [clubB]: "0" });
+  expect(replaySafeRetry.replayed).toBe(true);
+  const qaHttpLedger = await api.inject({ method: "GET", url: `/saves/${qaSaveCreated.save.id}/finance/clubs/${clubA}?page=1&pageSize=10`, headers: { cookie: otherCookie } });
+  expect(qaHttpLedger.statusCode).toBe(200);
+  expect(qaHttpLedger.json().finance).toMatchObject({ balanceCents: "9999", reconciled: true });
+  const invalidFinancePage = await api.inject({ method: "GET", url: `/saves/${qaSaveCreated.save.id}/finance/clubs/${clubA}?page=0`, headers: { cookie: otherCookie } });
+  expect(invalidFinancePage.statusCode).toBe(400);
+  const noFinanceWriteRoute = await api.inject({ method: "POST", url: `/saves/${qaSaveCreated.save.id}/finance/clubs/${clubA}`, headers: { cookie: otherCookie }, payload: {} });
+  expect(noFinanceWriteRoute.statusCode).toBe(404);
+  const qaRecovery = new PostgresSaveRecovery(adminPool);
+  const qaCopyReport = await qaRecovery.copy(qaSaveCreated.save.id, `task020-qa-baseline-${qaSaveCreated.save.id}`);
+  expect(qaCopyReport.usable).toBe(true);
+  const qaCopy = await qaRecovery.loadCopy(qaCopyReport.destination);
+
+  const invalidOpeningCopy = structuredClone(qaCopy);
+  const existingOpening = invalidOpeningCopy.tables.save_finance_openings[0]!;
+  invalidOpeningCopy.tables.save_finance_openings.push({
+    ...existingOpening,
+    club_id: "qa-absent-catalog-club",
+    opening_balance_cents: "1"
+  });
+  const invalidOpeningDiagnostics = diagnoseSnapshot(invalidOpeningCopy);
+  expect(invalidOpeningDiagnostics).toContain("FINANCE_OPENING_INVALID");
+  expect(() => loadSaveSnapshot(invalidOpeningCopy)).toThrow();
+
+  const invalidEntryClubCopy = structuredClone(qaCopy);
+  const secondEntry = invalidEntryClubCopy.tables.save_finance_entries.find((entry) => entry.transaction_id === qaTransferTwo.result.transactionId)!;
+  secondEntry.club_id = "qa-absent-catalog-club";
+  const invalidEntryClubDiagnostics = diagnoseSnapshot(invalidEntryClubCopy);
+  expect(invalidEntryClubDiagnostics).toContain("FINANCE_ENTRY_INVALID");
+
+  const invalidOverrideCopy = structuredClone(qaCopy);
+  invalidOverrideCopy.tables.save_world_player_overrides.push({
+    account_id: otherAccountId,
+    save_id: qaSaveCreated.save.id,
+    occurrence_id: "qa-existing-occurrence-reference",
+    club_override_present: true,
+    club_id: "qa-absent-catalog-club",
+    state_overrides: {}
+  });
+  expect(diagnoseSnapshot(invalidOverrideCopy)).toContain("PLAYER_OVERRIDE_INVALID");
+  expect(() => loadSaveSnapshot(invalidOverrideCopy)).toThrow();
+
+  const duplicateEntryCopy = structuredClone(qaCopy);
+  const secondTransactionEntries = duplicateEntryCopy.tables.save_finance_entries.filter((entry) => entry.transaction_id === qaTransferTwo.result.transactionId);
+  secondTransactionEntries[1]!.entry_number = secondTransactionEntries[0]!.entry_number;
+  const duplicateEntryDiagnostics = diagnoseSnapshot(duplicateEntryCopy);
+  expect(duplicateEntryDiagnostics).toContain("FINANCE_ENTRY_SEQUENCE_INVALID");
+  expect(() => loadSaveSnapshot(duplicateEntryCopy)).toThrow();
+
+  const futureDateCopy = structuredClone(qaCopy);
+  const secondTransaction = futureDateCopy.tables.save_finance_transactions.find((row) => row.transaction_id === qaTransferTwo.result.transactionId)!;
+  secondTransaction.game_date = "2099-12-31";
+  const futureDateDiagnostics = diagnoseSnapshot(futureDateCopy);
+  expect(futureDateDiagnostics).toContain("FINANCE_GAME_DATE_INVALID");
+
+  const orphanedFinanceCopy = structuredClone(qaCopy);
+  orphanedFinanceCopy.tables.save_finance_transactions = orphanedFinanceCopy.tables.save_finance_transactions.filter((row) => row.transaction_id !== qaTransferTwo.result.transactionId);
+  orphanedFinanceCopy.tables.save_finance_entries = orphanedFinanceCopy.tables.save_finance_entries.filter((row) => row.transaction_id !== qaTransferTwo.result.transactionId);
+  const orphanedFinanceDiagnostics = diagnoseSnapshot(orphanedFinanceCopy);
+  expect(orphanedFinanceDiagnostics).toContain("FINANCE_EVENT_ORPHANED");
+  expect(orphanedFinanceDiagnostics).toContain("FINANCE_RECEIPT_ORPHANED");
+  expect(() => loadSaveSnapshot(orphanedFinanceCopy)).toThrow();
+
+  const unchangedCopy = JSON.stringify(qaCopy);
+  const malformedAmountValues = ["valor inválido", "1.5", "1e3", "+5", "-", "9223372036854775808", ""];
+  const malformedAmountDiagnostics = malformedAmountValues.map((value) => {
+    const malformedAmountCopy = structuredClone(qaCopy);
+    malformedAmountCopy.tables.save_finance_transactions.find((row) => row.transaction_id === qaTransferTwo.result.transactionId)!.amount_cents = value;
+    const diagnostics = diagnoseSnapshot(malformedAmountCopy);
+    expect(diagnostics).toContain("FINANCE_MONEY_VALUE_INVALID");
+    expect(() => loadSaveSnapshot(malformedAmountCopy)).toThrow();
+    return diagnostics;
+  });
+  expect(malformedAmountDiagnostics).toHaveLength(malformedAmountValues.length);
+  const missingAmountCopy = structuredClone(qaCopy);
+  delete missingAmountCopy.tables.save_finance_transactions.find((row) => row.transaction_id === qaTransferTwo.result.transactionId)!.amount_cents;
+  expect(diagnoseSnapshot(missingAmountCopy)).toContain("FINANCE_MONEY_VALUE_INVALID");
+  const malformedEntryCopy = structuredClone(qaCopy);
+  malformedEntryCopy.tables.save_finance_entries.find((entry) => entry.transaction_id === qaTransferTwo.result.transactionId)!.amount_cents = "1.25";
+  expect(diagnoseSnapshot(malformedEntryCopy)).toContain("FINANCE_MONEY_VALUE_INVALID");
+  const malformedOpeningCopy = structuredClone(qaCopy);
+  malformedOpeningCopy.tables.save_finance_openings[0]!.opening_balance_cents = "1e3";
+  expect(diagnoseSnapshot(malformedOpeningCopy)).toContain("FINANCE_MONEY_VALUE_INVALID");
+  expect(JSON.stringify(qaCopy)).toBe(unchangedCopy);
+
+  const createQaCareer = async (slotNumber: number, balances: Record<string, string>) => {
+    const created = await saves.create(otherAccountId, `task020-qa-slot-${slotNumber}-${randomUUID()}`, {
+      managerName: `QA financeiro ${slotNumber}`,
+      catalogVersion: sourceSha256,
+      clubId: clubA,
+      slotNumber
+    });
+    await runWorker(created.save.id);
+    for (const [clubId, balanceCents] of [[clubA, balances[clubA] ?? "0"], [clubB, balances[clubB] ?? "0"], [clubC, balances[clubC] ?? "0"]]) {
+      await adminPool.query(
+        `INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides)
+         VALUES($1,$2,$3,$4::jsonb)
+         ON CONFLICT(account_id,save_id,club_id) DO UPDATE SET field_overrides=EXCLUDED.field_overrides`,
+        [otherAccountId, created.save.id, clubId, JSON.stringify({ balanceCents })]
+      );
+    }
+    return { saveId: created.save.id, context: { accountId: otherAccountId, saveId: created.save.id } };
+  };
+
+  const exactCareer = await createQaCareer(2, { [clubA]: "200", [clubB]: "0", [clubC]: "0" });
+  const exactTransfer = await finance.transfer(exactCareer.context, "task020-qa24-exact", await saves.get(exactCareer.context).then(view => BigInt(view!.revision)), {
+    fromClubId: clubA, toClubId: clubB, amountCents: "100", gameDate: "2027-01-01", sourceType: "qa-exact", sourceId: "same-cash"
+  });
+  const exactReverseRevision = BigInt((await saves.get(exactCareer.context))!.revision);
+  const exactReverse = await finance.reverse(exactCareer.context, "task020-qa24-exact-reverse", exactReverseRevision, exactTransfer.result.transactionId);
+  expect(exactReverse.result.balances).toMatchObject({ [clubB]: "0", [clubA]: "200" });
+  const concurrentTransfer = await finance.transfer(exactCareer.context, "task020-qa24-concurrent-source", BigInt((await saves.get(exactCareer.context))!.revision), {
+    fromClubId: clubA, toClubId: clubB, amountCents: "100", gameDate: "2027-01-01", sourceType: "qa-exact", sourceId: "concurrent-cash"
+  });
+  const concurrentRevision = BigInt((await saves.get(exactCareer.context))!.revision);
+  const concurrentReversals = await Promise.allSettled(["attempt-a", "attempt-b"].map((key) => finance.reverse(
+    exactCareer.context, `task020-qa24-${key}`, concurrentRevision, concurrentTransfer.result.transactionId
+  )));
+  expect(concurrentReversals.filter(result => result.status === "fulfilled")).toHaveLength(1);
+  expect((await finance.reconcile(exactCareer.context, clubB))?.balanceCents).toBe("0");
+
+  const centBelowCareer = await createQaCareer(3, { [clubA]: "200", [clubB]: "0", [clubC]: "0" });
+  const centBelowTransfer = await finance.transfer(centBelowCareer.context, "task020-qa24-one-cent-main", BigInt((await saves.get(centBelowCareer.context))!.revision), {
+    fromClubId: clubA, toClubId: clubB, amountCents: "100", gameDate: "2027-01-01", sourceType: "qa-cent", sourceId: "main"
+  });
+  await finance.transfer(centBelowCareer.context, "task020-qa24-one-cent-spend", BigInt((await saves.get(centBelowCareer.context))!.revision), {
+    fromClubId: clubB, toClubId: clubC, amountCents: "1", gameDate: "2027-01-01", sourceType: "qa-cent", sourceId: "spent"
+  });
+  await expect(finance.reverse(centBelowCareer.context, "task020-qa24-one-cent-reverse", BigInt((await saves.get(centBelowCareer.context))!.revision), centBelowTransfer.result.transactionId))
+    .rejects.toBeInstanceOf(FinanceInsufficientFundsError);
+  await finance.transfer(centBelowCareer.context, "task020-qa24-one-cent-refund", BigInt((await saves.get(centBelowCareer.context))!.revision), {
+    fromClubId: clubC, toClubId: clubB, amountCents: "1", gameDate: "2027-01-01", sourceType: "qa-cent", sourceId: "refund"
+  });
+  const centBelowRetryRevision = BigInt((await saves.get(centBelowCareer.context))!.revision);
+  const centBelowRetry = await finance.reverse(centBelowCareer.context, "task020-qa24-one-cent-reverse", centBelowRetryRevision, centBelowTransfer.result.transactionId);
+  expect(centBelowRetry.result.balances).toMatchObject({ [clubA]: "200", [clubB]: "0" });
+
+  const financingCareer = await createQaCareer(4, { [clubA]: "1000", [clubB]: "0", [clubC]: "0" });
+  const financingOperation = await finance.recordInfrastructureFinancing(financingCareer.context, "task020-qa24-spent-financing", BigInt((await saves.get(financingCareer.context))!.revision), {
+    clubId: clubA, principalCents: "1000", gameDate: "2027-01-01", sourceType: "qa-financing", sourceId: "principal"
+  });
+  await finance.transfer(financingCareer.context, "task020-qa24-spend-principal", BigInt((await saves.get(financingCareer.context))!.revision), {
+    fromClubId: clubA, toClubId: clubB, amountCents: "2000", gameDate: "2027-01-01", sourceType: "qa-financing", sourceId: "spent"
+  });
+  const debtBeforeRejectedFinancingReverse = await finance.reconcile(financingCareer.context, clubA);
+  await expect(finance.reverse(financingCareer.context, "task020-qa24-financing-reverse", BigInt((await saves.get(financingCareer.context))!.revision), financingOperation.result.transactionId))
+    .rejects.toBeInstanceOf(FinanceInsufficientFundsError);
+  expect((await finance.reconcile(financingCareer.context, clubA))?.infrastructureDebtCents).toBe(debtBeforeRejectedFinancingReverse?.infrastructureDebtCents);
+  await finance.transfer(financingCareer.context, "task020-qa24-return-principal", BigInt((await saves.get(financingCareer.context))!.revision), {
+    fromClubId: clubB, toClubId: clubA, amountCents: "1000", gameDate: "2027-01-01", sourceType: "qa-financing", sourceId: "returned"
+  });
+  const financingRetry = await finance.reverse(financingCareer.context, "task020-qa24-financing-reverse", BigInt((await saves.get(financingCareer.context))!.revision), financingOperation.result.transactionId);
+  expect(financingRetry.result.balances[clubA]).toBe("0");
+  expect((await finance.reconcile(financingCareer.context, clubA))?.infrastructureDebtCents).toBe("0");
+
+  const maxCareer = await createQaCareer(5, { [clubA]: "9223372036854775807", [clubB]: "0", [clubC]: "2" });
+  const maxTransfer = await finance.transfer(maxCareer.context, "task020-qa24-max-source", BigInt((await saves.get(maxCareer.context))!.revision), {
+    fromClubId: clubA, toClubId: clubB, amountCents: "1", gameDate: "2027-01-01", sourceType: "qa-max", sourceId: "reserved-cent"
+  });
+  await finance.transfer(maxCareer.context, "task020-qa24-max-incoming", BigInt((await saves.get(maxCareer.context))!.revision), {
+    fromClubId: clubC, toClubId: clubA, amountCents: "1", gameDate: "2027-01-01", sourceType: "qa-max", sourceId: "fills-to-max"
+  });
+  const maxBeforeReverse = await finance.reconcile(maxCareer.context, clubA);
+  await expect(finance.reverse(maxCareer.context, "task020-qa24-max-reverse", BigInt((await saves.get(maxCareer.context))!.revision), maxTransfer.result.transactionId))
+    .rejects.toBeInstanceOf(FinanceInputError);
+  expect((await finance.reconcile(maxCareer.context, clubA))?.balanceCents).toBe(maxBeforeReverse?.balanceCents);
+  await mkdir("docs/entregas/evidencias/TASK-020", { recursive: true });
+  await writeFile("docs/entregas/evidencias/TASK-020/qa-postfix.json", JSON.stringify({
+    database: "gestor_futebol_test",
+    qa24: {
+      insufficientReversalRejected: true,
+      rollbackUnchanged: beforeRejectedReversal.rows[0],
+      oneCentBelowRejectedThenRetried: centBelowRetry.result.balances,
+      exactCashReversal: exactReverse.result.balances,
+      concurrentReversalSuccesses: concurrentReversals.filter(result => result.status === "fulfilled").length,
+      debtBeforeRetry: debtBeforeRejectedFinancingReverse?.infrastructureDebtCents,
+      debtAfterRetry: (await finance.reconcile(financingCareer.context, clubA))?.infrastructureDebtCents,
+      maxBalanceOverflowRejected: maxBeforeReverse?.balanceCents,
+      sameKeyRetryReplayed: replaySafeRetry.replayed
+    },
+    http: { ledgerStatus: qaHttpLedger.statusCode, invalidPageStatus: invalidFinancePage.statusCode, writeEndpointStatus: noFinanceWriteRoute.statusCode, reconciled: qaHttpLedger.json().finance.reconciled },
+    qa25: {
+      summaryBalanceCents: mixedRead?.balanceCents,
+      summaryNetCents: mixedRead?.netCashMovementsCents,
+      movementCount: mixedRead?.entries.length,
+      movementTotal: mixedRead?.entriesTotal,
+      snapshotConsistent: mixedRead?.reconciled,
+      committedWriteBalances: racedWrite.result.balances
+    },
+    qa26: { invalidOpeningDiagnostics, invalidEntryClubDiagnostics, preparedOverrideRejected: true, snapshotV1OpeningRejected: true },
+    qa27: { duplicateEntryDiagnostics },
+    qa28: { futureDateDiagnostics },
+    qa29: { malformedValuesTested: malformedAmountValues.length + 3, diagnosticsStable: true, sourceSnapshotUnchanged: true },
+    recoveryOrphan: { orphanedFinanceDiagnostics }
+  }, null, 2) + "\n", "utf8");
 
   await mkdir("docs/entregas/evidencias/TASK-020", { recursive: true });
   await writeFile("docs/entregas/evidencias/TASK-020/postgres-ledger.json", JSON.stringify({

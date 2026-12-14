@@ -1,0 +1,29 @@
+{
+  "browser": "Chromium via Playwright",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "saveReadStatus": 200,
+  "ledgerReadStatus": 200,
+  "invalidPageStatus": 400,
+  "homeCashCents": "5000000",
+  "ledger": {
+    "accountId": "1333b3fd-4cd3-4349-a5a2-1d3c51723bb1",
+    "saveId": "04ed0a01-3196-5c4f-8d2a-1054d20d0f9b",
+    "clubId": "fixture-club-northvale",
+    "gameDate": "2027-01-01",
+    "openingBalanceCents": "5000000",
+    "openingSource": "catalog_base_v2",
+    "openingPersisted": false,
+    "netCashMovementsCents": "0",
+    "infrastructureDebtCents": "0",
+    "operationalRevenueCents": "0",
+    "balanceCents": "5000000",
+    "entriesTotal": "0",
+    "entries": [],
+    "reconciled": true,
+    "entriesPage": 1,
+    "entriesPageSize": 10
+  }
+}

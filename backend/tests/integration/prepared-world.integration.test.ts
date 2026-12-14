@@ -141,7 +141,7 @@ it("cria e retoma carreiras por referência, resolve diferenças e prepara calen
         (SELECT COALESCE(sum(pg_column_size(c)),0) FROM save_world_club_overrides c WHERE c.account_id=$1 AND c.save_id=ANY($2::uuid[])))::text bytes`,[accountId,[first.save.id,second.save.id,crossed.save.id]]
   );
   expect(counts.rows[0]).toMatchObject({players:"0",contracts:"0",clubs:"0"});
-  const recovery=new PostgresSaveRecovery(admin);const copy=await recovery.copy(first.save.id,`prepared-${accountId}`);expect(copy.usable).toBe(true);
+  const recovery=new PostgresSaveRecovery(admin);const copy=await recovery.copy(first.save.id,`prepared-${accountId}`);expect(copy.usable, JSON.stringify(copy.diagnostics)).toBe(true);
   const recoverySnapshot=await recovery.loadCopy(`prepared-${accountId}`);expect(recoverySnapshot.sharedWorldBase).toMatchObject({projectionVersion:2,rulesVersion:2,playerCount:16});
   expect(recoverySnapshot.tables.catalog_players).toBeUndefined();expect(recoverySnapshot.tables.save_world_players).toHaveLength(0);
   expect(recoverySnapshot.tables.save_world_player_overrides).toHaveLength(2);expect(recoverySnapshot.tables.save_world_player_contract_overrides).toHaveLength(2);

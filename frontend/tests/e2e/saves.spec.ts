@@ -283,6 +283,29 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       [saveId, account.accountId]
     );
     expect(persisted.rows[0]).toEqual({ world_date: "2027-01-01", club_id: "fixture-club-northvale", status: "ready" });
+    const browserFinanceCheck = await page.evaluate(async ({ currentSaveId, apiBaseUrl }) => {
+      const [saveResponse, ledgerResponse, invalidPageResponse] = await Promise.all([
+        fetch(`${apiBaseUrl}/saves/${currentSaveId}`, { credentials: "include", cache: "no-store" }),
+        fetch(`${apiBaseUrl}/saves/${currentSaveId}/finance/clubs/fixture-club-northvale?page=1&pageSize=10`, { credentials: "include", cache: "no-store" }),
+        fetch(`${apiBaseUrl}/saves/${currentSaveId}/finance/clubs/fixture-club-northvale?page=0`, { credentials: "include", cache: "no-store" })
+      ]);
+      const saveBody = await saveResponse.json() as { save: { clubCashCents: string | null } };
+      const ledgerBody = await ledgerResponse.json() as { finance: { balanceCents: string; openingBalanceCents: string; netCashMovementsCents: string; entriesTotal: string; reconciled: boolean } };
+      return {
+        saveStatus: saveResponse.status,
+        ledgerStatus: ledgerResponse.status,
+        invalidPageStatus: invalidPageResponse.status,
+        saveCash: saveBody.save.clubCashCents,
+        finance: ledgerBody.finance
+      };
+    }, { currentSaveId: saveId, apiBaseUrl: API_BASE_URL });
+    expect(browserFinanceCheck).toMatchObject({
+      saveStatus: 200,
+      ledgerStatus: 200,
+      invalidPageStatus: 400,
+      finance: { entriesTotal: "0", netCashMovementsCents: "0", reconciled: true }
+    });
+    expect(browserFinanceCheck.finance.balanceCents).toBe(browserFinanceCheck.saveCash);
     await expect(page.locator(".status-pill-ready")).toHaveText("Pronto", { timeout: 15_000 });
     await expect(page.locator(".save-card").filter({ hasText: "Northvale FC" }).getByRole("heading", { name: "Northvale FC · 2027" })).toBeVisible();
     await expect(page.locator(".save-card").filter({ hasText: "Northvale FC" }).getByRole("button", { name: "Continuar jogo" })).toBeVisible();
@@ -309,6 +332,20 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await expect(page.locator(".career-save-name")).toHaveText(`Gestor: ${managerName}`);
     await expect(page.getByText("Northvale FC")).toBeVisible();
     await expect(page.getByText(/1 de janeiro de 2027/)).toBeVisible();
+    await expect(page.locator('[data-panel-id="finances"]')).toContainText("Caixa atual");
+    await expect(page.locator('[data-panel-id="finances"] .career-panel-cash strong')).toHaveText(/R\$/);
+    const financeEvidenceDirectory = resolve(process.cwd(), "docs/entregas/evidencias/TASK-020");
+    await mkdir(financeEvidenceDirectory, { recursive: true });
+    await page.screenshot({ path: resolve(financeEvidenceDirectory, "finance-home-1440x900.png"), fullPage: true });
+    await writeFile(resolve(financeEvidenceDirectory, "finance-browser.json"), JSON.stringify({
+      browser: "Chromium via Playwright",
+      viewport: { width: 1440, height: 900 },
+      saveReadStatus: browserFinanceCheck.saveStatus,
+      ledgerReadStatus: browserFinanceCheck.ledgerStatus,
+      invalidPageStatus: browserFinanceCheck.invalidPageStatus,
+      homeCashCents: browserFinanceCheck.saveCash,
+      ledger: browserFinanceCheck.finance
+    }, null, 2) + "\n", "utf8");
     await page.setViewportSize({ width: 1440, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
 

@@ -88,7 +88,7 @@ export function createFinanceApplication(
           entriesPageSize: pageSize,
           entries: value.entries
         };
-      });
+      }, { isolationLevel: "REPEATABLE READ", readOnly: true });
     },
 
     transfer(context, idempotencyKey, expectedRevision, input) {
@@ -228,6 +228,18 @@ export function createFinanceApplication(
           for (const clubId of new Set(original.entries.map((entry) => entry.clubId))) {
             await requireClub(tx, context, career, clubId);
             await tx.finance.ensureOpening(context, career, clubId);
+          }
+          const cashDeltas = new Map<string, bigint>();
+          for (const entry of original.entries) {
+            if (entry.accountCode !== "cash") continue;
+            const clubId = entry.clubId;
+            cashDeltas.set(clubId, (cashDeltas.get(clubId) ?? 0n) - BigInt(entry.amountCents));
+          }
+          for (const [clubId, delta] of cashDeltas) {
+            const cashBefore = BigInt(await tx.finance.readBalanceCents(context, clubId));
+            const cashAfter = cashBefore + delta;
+            if (cashAfter < 0n) throw new FinanceInsufficientFundsError();
+            assertRepresentableBalance(cashAfter);
           }
           const transactionId = services.ids.next();
           const revision = await tx.saves.advanceRevision(context, expectedRevision);

@@ -82,7 +82,15 @@ export interface SaveTransaction {
 }
 
 export interface UnitOfWork<Transaction extends SaveTransaction = SaveTransaction> {
-  execute<Result>(operation: (transaction: Transaction) => Promise<Result>): Promise<Result>;
+  execute<Result>(
+    operation: (transaction: Transaction) => Promise<Result>,
+    options?: UnitOfWorkOptions
+  ): Promise<Result>;
+}
+
+export interface UnitOfWorkOptions {
+  isolationLevel?: "READ COMMITTED" | "REPEATABLE READ" | "SERIALIZABLE";
+  readOnly?: boolean;
 }
 
 export interface IdGenerator {

@@ -1,12 +1,13 @@
 import type { Pool, PoolClient } from "pg";
-import type { UnitOfWork } from "../../application/ports.js";
+import type { UnitOfWork, UnitOfWorkOptions } from "../../application/ports.js";
 import { PostgresTransaction } from "./postgres-transaction.js";
 
 export class PostgresUnitOfWork<Transaction extends PostgresTransaction = PostgresTransaction> implements UnitOfWork<Transaction> {
   constructor(private readonly pool: Pool,private readonly factory:(client:PoolClient)=>Transaction = client=>new PostgresTransaction(client) as Transaction) {}
 
   async execute<Result>(
-    operation: (transaction: Transaction) => Promise<Result>
+    operation: (transaction: Transaction) => Promise<Result>,
+    options: UnitOfWorkOptions = {}
   ): Promise<Result> {
     const client = await this.pool.connect();
     const transaction = this.factory(client);
@@ -14,7 +15,9 @@ export class PostgresUnitOfWork<Transaction extends PostgresTransaction = Postgr
     let destroyClient = false;
 
     try {
-      await client.query("BEGIN ISOLATION LEVEL READ COMMITTED");
+      const isolationLevel = options.isolationLevel ?? "READ COMMITTED";
+      const readOnly = options.readOnly ? " READ ONLY" : "";
+      await client.query(`BEGIN ISOLATION LEVEL ${isolationLevel}${readOnly}`);
       active = true;
       const result = await operation(transaction);
       await client.query("COMMIT");

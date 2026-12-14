@@ -88,6 +88,28 @@ export class PostgresSaveRecovery {
         invalidPlayerOverrides:Number(row.invalid_player_overrides),invalidContractOverrides:Number(row.invalid_contract_overrides),
         invalidClubOverrides:Number(row.invalid_club_overrides)
       };
+      if (sharedWorldBase) {
+        const referenced = await client.query<{ club_id: string }>(
+          `SELECT DISTINCT catalog.id AS club_id
+             FROM catalog_clubs catalog
+             JOIN (
+               SELECT club_id FROM save_world_clubs WHERE account_id=$1 AND save_id=$2
+               UNION SELECT club_id FROM save_world_club_overrides WHERE account_id=$1 AND save_id=$2
+               UNION SELECT club_id FROM save_world_player_overrides
+                      WHERE account_id=$1 AND save_id=$2 AND club_override_present
+               UNION SELECT club_id FROM save_world_player_contract_overrides
+                      WHERE account_id=$1 AND save_id=$2 AND state='active'
+               UNION SELECT club_id FROM save_finance_openings WHERE account_id=$1 AND save_id=$2
+               UNION SELECT club_id FROM save_finance_entries WHERE account_id=$1 AND save_id=$2
+               UNION SELECT counterparty_club_id FROM save_finance_entries
+                      WHERE account_id=$1 AND save_id=$2 AND counterparty_club_id IS NOT NULL
+               UNION SELECT $4::text
+             ) referenced ON referenced.club_id=catalog.id
+            WHERE catalog.source_sha256=$3`,
+          [source.row.account_id, saveId, source.row.catalog_version_sha256, source.row.club_id]
+        );
+        sharedWorldBase.referencedCatalogClubIds = referenced.rows.map(entry => entry.club_id);
+      }
     }
     const selectedCatalogTables=world?.storage_model === "catalog_base_v2"
       ? ["catalog_import_versions"] as const
