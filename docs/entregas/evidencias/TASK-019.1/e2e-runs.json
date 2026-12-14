@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-14",
+  "branch": "homologação",
+  "environment": {
+    "node": "v26.14.0",
+    "npm": "11.21.3",
+    "postgresql": "18.6",
+    "browser": "Playwright Chromium",
+    "api": "local HTTP API backed by gestor_futebol_test"
+  },
+  "inventory": {
+    "command": "npm run test:e2e -- --list",
+    "tests": 17,
+    "skipped": 0
+  },
+  "diagnosis": {
+    "originalTimeoutMs": 480000,
+    "scenario": "TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos",
+    "timeoutObservation": {
+      "step": "qa05-official-center-matrix-viewport",
+      "viewport": 844,
+      "formationsCompleted": 18,
+      "formationsTotal": 24,
+      "databaseLockWaits": 0,
+      "finding": "The scenario was still doing the required official-roster center matrix; Playwright list output did not report intermediate progress."
+    },
+    "additionalCleanupDelay": {
+      "test": "TASK-017.1",
+      "query": "DELETE FROM accounts WHERE id = ANY($1::uuid[])",
+      "observedDurationSeconds": 281,
+      "blockingLocks": 0,
+      "handling": "Retain synthetic accounts for the dedicated disposable E2E database, then reset only gestor_futebol_test after the suite."
+    },
+    "confirmedFreshDatabaseQuery": {
+      "scenario": "TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco",
+      "step": "crest-catalog:prepare-world-base",
+      "sql": "INSERT INTO catalog_world_player_base ... SELECT catalog_players JOIN identity_occurrence_assignments WHERE source_sha256=officialVersion",
+      "freshWithoutExplicitAnalyze": {
+        "observedDurationSeconds": 729,
+        "queryState": "active",
+        "blockingLocks": 0,
+        "automaticAnalyzeCompletedSecondsAfterQueryStart": 7
+      },
+      "fix": "ANALYZE catalog_players and identity_occurrence_assignments before PostgresWorldBasePreparation.prepare",
+      "freshAfterFix": {
+        "durationSeconds": 12.704,
+        "playerOccurrences": 78405,
+        "runtime": "Node 26.14.0 / PostgreSQL 18.6"
+      },
+      "reusedAfterFix": {
+        "durationSeconds": 0.22,
+        "reused": true,
+        "runtime": "Node 26.14.0 / PostgreSQL 18.6"
+      },
+      "planAfterAnalyze": {
+        "type": "Hash Join",
+        "players": {
+          "scan": "Seq Scan",
+          "estimatedRows": 78408
+        },
+        "identityAssignments": {
+          "scan": "Seq Scan",
+          "estimatedRows": 78413
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "database": "new after guarded reset and 22 migrations",
+      "command": "npm run test:e2e",
+      "environment": "E2E_RETAIN_TEST_ACCOUNTS=1",
+      "fixtureBaseReused": false,
+      "officialCatalogPreparationReused": false,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "suiteDurationMinutes": 6.9,
+      "task019DurationSeconds": 151,
+      "prepareOfficialWorldBaseSeconds": 12.704,
+      "scenarioDurations": [
+        {
+          "name": " ›  › auth.spec.ts › protege a rota direta, entra pelo teclado, mantém sessão ao atualizar, sai e bloqueia Voltar",
+          "status": "passed",
+          "durationMs": 2747
+        },
+        {
+          "name": " ›  › auth.spec.ts › mostra credenciais inválidas e indisponibilidade da API com mensagens distintas",
+          "status": "passed",
+          "durationMs": 1014
+        },
+        {
+          "name": " ›  › auth.spec.ts › informa quando o servidor limita tentativas de login",
+          "status": "passed",
+          "durationMs": 2634
+        },
+        {
+          "name": " ›  › auth.spec.ts › remove a área protegida quando a sessão expira no PostgreSQL",
+          "status": "passed",
+          "durationMs": 953
+        },
+        {
+          "name": " ›  › portraits.spec.ts › TASK-018.1: 25 retratos distintos, locais e decodificáveis",
+          "status": "passed",
+          "durationMs": 394
+        },
+        {
+          "name": " ›  › portraits.spec.ts › TASK-018.1: foto individual tem prioridade e falha retorna ao avatar sem loop",
+          "status": "passed",
+          "durationMs": 631
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir",
+          "status": "passed",
+          "durationMs": 6694
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor",
+          "status": "passed",
+          "durationMs": 1702
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta",
+          "status": "passed",
+          "durationMs": 7090
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas",
+          "status": "passed",
+          "durationMs": 10160
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar",
+          "status": "passed",
+          "durationMs": 1889
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo",
+          "status": "passed",
+          "durationMs": 2156
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem",
+          "status": "passed",
+          "durationMs": 4728
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque",
+          "status": "passed",
+          "durationMs": 15623
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco",
+          "status": "passed",
+          "durationMs": 177837
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque",
+          "status": "passed",
+          "durationMs": 15955
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos",
+          "status": "passed",
+          "durationMs": 151049
+        }
+      ]
+    },
+    {
+      "database": "reused after first complete run without reset",
+      "command": "npm run test:e2e",
+      "environment": "E2E_RETAIN_TEST_ACCOUNTS=1",
+      "fixtureBaseReused": true,
+      "officialCatalogPreparationReused": true,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "suiteDurationMinutes": 5.1,
+      "task019DurationSeconds": 140.9,
+      "prepareOfficialWorldBaseSeconds": 0.22,
+      "scenarioDurations": [
+        {
+          "name": " ›  › auth.spec.ts › protege a rota direta, entra pelo teclado, mantém sessão ao atualizar, sai e bloqueia Voltar",
+          "status": "passed",
+          "durationMs": 2437
+        },
+        {
+          "name": " ›  › auth.spec.ts › mostra credenciais inválidas e indisponibilidade da API com mensagens distintas",
+          "status": "passed",
+          "durationMs": 1146
+        },
+        {
+          "name": " ›  › auth.spec.ts › informa quando o servidor limita tentativas de login",
+          "status": "passed",
+          "durationMs": 2753
+        },
+        {
+          "name": " ›  › auth.spec.ts › remove a área protegida quando a sessão expira no PostgreSQL",
+          "status": "passed",
+          "durationMs": 921
+        },
+        {
+          "name": " ›  › portraits.spec.ts › TASK-018.1: 25 retratos distintos, locais e decodificáveis",
+          "status": "passed",
+          "durationMs": 370
+        },
+        {
+          "name": " ›  › portraits.spec.ts › TASK-018.1: foto individual tem prioridade e falha retorna ao avatar sem loop",
+          "status": "passed",
+          "durationMs": 638
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir",
+          "status": "passed",
+          "durationMs": 6525
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor",
+          "status": "passed",
+          "durationMs": 1688
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta",
+          "status": "passed",
+          "durationMs": 7459
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas",
+          "status": "passed",
+          "durationMs": 9525
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar",
+          "status": "passed",
+          "durationMs": 1822
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo",
+          "status": "passed",
+          "durationMs": 2129
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem",
+          "status": "passed",
+          "durationMs": 4621
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque",
+          "status": "passed",
+          "durationMs": 15642
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco",
+          "status": "passed",
+          "durationMs": 85071
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque",
+          "status": "passed",
+          "durationMs": 13876
+        },
+        {
+          "name": " ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos",
+          "status": "passed",
+          "durationMs": 140851
+        }
+      ]
+    }
+  ],
+  "qa05": {
+    "fixtureRosterCenterHits": 528,
+    "officialTwentyTwoCenterHits": 528,
+    "centersPerRosterAndViewport": {
+      "1440x900": 264,
+      "844x390": 264
+    },
+    "legacyCoincidentCenterHits": 4,
+    "keyboard": "passed",
+    "touch": "passed"
+  },
+  "qa44": {
+    "refreshAndBackRestoredConflict": true,
+    "serverAndDraftChoicesResaved": true,
+    "crossCompetitionDateConflict": true,
+    "staleDraftOverwroteNewerRevision": false
+  },
+  "qa45": {
+    "failedGetPreservedDraftAndRetried": true,
+    "undoRevalidatedEligibility": true,
+    "savedChoiceRevalidated": true,
+    "leagueAndCupEligibilityChecked": true,
+    "apiReadConfirmed": true
+  },
+  "cleanup": {
+    "command": "npm run db:reset-test",
+    "scope": "gestor_futebol_test only; database identity, owner and FUTEBAS marker checked by script",
+    "afterCleanup": {
+      "accounts": 0,
+      "saves": 0,
+      "completeCatalogVersions": 0,
+      "migrations": 22,
+      "activeSessions": 0
+    },
+    "developmentDatabasePreserved": true,
+    "developmentCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987"
+  },
+  "snapshots": {
+    "afterFreshRun": "after-node26-fresh-e2e.json",
+    "afterReusedRun": "after-node26-reused-e2e.json",
+    "beforeCleanup": "after-node26-reused-e2e.json",
+    "afterCleanup": "after-node26-disposable-cleanup.json"
+  },
+  "lifecycleEvidence": {
+    "fresh": "e2e-node26-fresh-lifecycle.ndjson",
+    "reused": "e2e-node26-reused-lifecycle.ndjson",
+    "postgresDiagnostics": "e2e-node26-fresh-db.ndjson"
+  }
+}

@@ -106,11 +106,69 @@ Os resultados pós-correção estão em [browser.json](evidencias/TASK-019.1/bro
 | `npm test` | 26 arquivos, 108 testes passaram |
 | `npm run build` | passou para backend e frontend |
 | `npm run test:e2e -- --grep "TASK-019: escalação pelos controles"` | passou no Chromium, API real e PostgreSQL `gestor_futebol_test`; 1 cenário, incluindo QA-05, QA-44 e QA-45 |
-| `npm run test:e2e` | tentativa da suíte completa não terminou: após pelo menos 14 casos registrados como aprovados, o navegador/processo permaneceu sem progresso ou saída por mais de 10 minutos; interrompi com Ctrl+C. Não conto a suíte completa como aprovada. |
+| `npm run test:e2e` | tentativa diagnóstica inicial da suíte completa não terminou; os registros detalhados abaixo identificam a consulta ativa e o cenário. Essa tentativa não foi contada como aprovada. |
 | `npm run db:verify:dev` | passou; conexão runtime ao banco correto validada |
 | `npm run catalog:verify` | passou; hash oficial `d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987`; 96 países, 200 divisões, 3.326 clubes, 78.348 jogadores vinculados, 57 livres e 78.405 ocorrências |
 | `npm run crests:verify` | passou; 3.305 escudos integrados e 21 pendentes, sem alterar o catálogo |
 
-Após as verificações, leitura direta confirmou `gestor_futebol_dev` com 0 contas e 0 saves e `gestor_futebol_test` com 1 conta técnica da suíte e 0 saves. Nenhuma carreira existente foi alterada. A cópia `FUTEBAS_PC1_Handoff_Completo_2026-12-14.zip` não estava acessível no caminho de Downloads informado; usei o Markdown de revisão e as evidências de QA presentes no repositório. Não foi possível comparar capturas desse ZIP.
+Na primeira execução diagnóstica, leitura direta confirmou `gestor_futebol_dev` com 0 contas e 0 saves e `gestor_futebol_test` com 1 conta técnica da suíte e 0 saves. Isso antecede os ciclos finais documentados abaixo. Nenhuma carreira existente foi alterada. A cópia `FUTEBAS_PC1_Handoff_Completo_2026-12-14.zip` não estava acessível no caminho de Downloads informado; usei o Markdown de revisão e as evidências de QA presentes no repositório. Não foi possível comparar capturas desse ZIP.
 
 Os 22 achados originais QA-15–19, QA-21–29 e QA-35–42 continuam pendentes nos lotes responsáveis. A TASK-020 permanece `PRONTA_PARA_REVISAO` com aceite em aberto, incluindo os defeitos financeiros; a TASK-021 continua `NAO_INICIADA`. Esta entrega está `PRONTA_PARA_REVISAO`; nenhum aceite de Lucas foi registrado.
+
+## Complemento da revisão corretiva PC 1 — suíte integral e limpeza
+
+Este complemento supersede os resultados **incompletos e anteriores** registrados acima. Na primeira tentativa, o teste 17 avançava pela matriz oficial e atingiu o timeout original de 480 segundos sem progresso intermediário visível. Separadamente, a reprodução limpa localizou a parada depois do 14º caso: no cenário 15 (TASK-017.1), a preparação do mundo oficial iniciava a junção dos 78.405 atletas antes de as estatísticas do PostgreSQL terem sido atualizadas. A consulta ficou ativa por 729 s, sem espera ou lock bloqueador; o reporter `list` só emitia resultado ao fim do caso. Uma amostra de `pg_stat_activity` identificou a instrução e o processo `gestor-de-futebol`. A tentativa diagnóstica com plano antigo foi encerrada e não foi contada como aprovada. O reporter de ciclo de vida agora registra início, fim, duração e etapas internas sem dados de autenticação.
+
+### Causa e correção
+
+O cenário `TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos`, em `frontend/tests/e2e/saves.spec.ts`, concentra as verificações de QA-05, QA-44 e QA-45. Em QA-05 ele testa `elementFromPoint` e clica no centro de cada vaga em 24 formações, com 11 vagas, dois viewports e dois elencos. O roteiro fazia chamadas redundantes por centro: scroll e medição separados, ação de clique por locator além do mouse no centro, desmarcação por segundo clique e consulta de status em cada vaga. Mantive os dois elencos, todos os 528 alvos de cada elenco, os dois tamanhos e os cliques reais no centro. Passei a obter a posição, rolar o marcador e fazer o hit-test na mesma avaliação; o mouse clica nessas coordenadas, a tecla Enter cancela a seleção e o status é validado uma vez por formação. Teclado e toque continuam verificados explicitamente.
+
+O teste de QA-44 também revelou, após recarregar a página, que o rascunho e o conflito entre abas não eram restaurados: a cópia local existia apenas na memória do módulo. O editor agora guarda somente o rascunho não confirmado, sua revisão/contexto de origem e a tentativa idempotente em `sessionStorage`; o servidor continua sendo a fonte da escalação confirmada. O cenário real confirma restauração após Voltar e recarga, comparação e escolha do estado do servidor ou do rascunho, salvamento após a resolução e conflito também quando competição/data mudam.
+
+A causa da demora no banco novo foi reproduzida no SQL de `PostgresWorldBasePreparation`: `INSERT INTO catalog_world_player_base ... SELECT ... FROM catalog_players JOIN identity_occurrence_assignments`. O importador terminava antes do autoanalyze; a preparação logo em seguida planejava a junção com estatísticas antigas. O autoanalyze só terminou 7 s depois do início da instrução, e a consulta já planejada permaneceu ativa. O setup E2E agora executa `ANALYZE catalog_players` e `ANALYZE identity_occurrence_assignments` imediatamente antes de preparar o mundo. Com Node 26.14.0 e PostgreSQL 18.6, a mesma preparação de 78.405 ocorrências levou 12,704 s no banco novo e 0,220 s no reutilizado, onde a base já estava publicada. O plano com estatísticas atuais usa hash join e varredura sequencial das tabelas de origem. Não alterei o timeout nem reduzi dados; o monitor não encontrou bloqueadores.
+
+Durante a primeira execução integral, observei outro custo: em QA-017.1, a exclusão em `afterEach` executou `DELETE FROM accounts WHERE id = ANY($1::uuid[])` por mais de quatro minutos após a criação de carreiras baseadas no catálogo oficial. O monitor de atividade não mostrou locks bloqueadores. O próprio harness já oferecia `E2E_RETAIN_TEST_ACCOUNTS=1` para bancos exclusivamente descartáveis. Usei essa opção nas duas suítes completas, mantive contas e carreiras isoladas por IDs novos durante cada ciclo e adicionei a mesma variável ao passo E2E do GitHub Actions. Um passo posterior com `if: always()` executa o reset protegido de `gestor_futebol_test`; assim, a limpeza ocorre uma vez depois da suíte, sem cascades caros entre cenários.
+
+### Resultados executados
+
+| Cenário | Resultado |
+|---|---|
+| Inventário Playwright (`npm run test:e2e -- --list`) | 17 testes listados; nenhuma seleção ou exclusão de casos |
+| Banco novo | `db:reset-test` validou nome, proprietário e marcador; 22 migrations aplicadas, sem catálogo, contas ou saves. Depois do `ANALYZE` explícito: **17 aprovados, 0 falhos, 0 pulados**, 6,9 min. O preparo oficial marcou `reutilizada=false`. |
+| Banco reutilizado | Sem reset entre suítes; fixture e base oficial reutilizadas. **17 aprovados, 0 falhos, 0 pulados**, 5,1 min; o servidor marcou `reutilizada=true`. |
+| Tempos por cenário | Durações individuais de todos os 17 casos nos dois ciclos em [e2e-runs.json](evidencias/TASK-019.1/e2e-runs.json), derivados do reporter de ciclo de vida; não há somente estimativas do console. |
+| TASK-017.1 — preparo oficial | Sem estatísticas explícitas, a inserção ficou ativa por 729 s; com `ANALYZE`, 12,704 s em banco novo e 0,220 s no reutilizado. |
+| TASK-019 no banco novo | 151,0 s, dentro do timeout existente de 480 s; sem aumento de timeout. |
+| TASK-019 no banco reutilizado | 140,9 s, dentro do mesmo timeout de 480 s; sem aumento de timeout. |
+| QA-05 | Elenco da fixture: 528/528 centros; elenco oficial KF Teuta: 528/528. Em cada matriz: 264 centros em 1440×900 e 264 em 844×390. Além disso, os dois zagueiros legados sobrepostos receberam o clique esperado nos dois viewports; teclado e toque passaram. |
+| QA-44 | Escolhas de servidor e rascunho após conflito, navegação Voltar/recarga, conflito de competição/data, gravação posterior e preservação da revisão mais nova passaram nas duas execuções completas. |
+| QA-45 | Lesão inserida após abrir, GET com falha e retry, desfazer com revalidação, escolha salva revalidada, elegibilidade distinta entre liga/copa e consulta HTTP passaram nas duas execuções completas. |
+| Testes Vitest | `npm test`: 26 arquivos e 108 testes aprovados; Vitest informou 153,08 s. |
+| Checks de código | `npm ci`, lint, typecheck, fronteiras de arquitetura e builds backend/frontend passaram. `db:verify:dev`, `catalog:verify` e `crests:verify` passaram. |
+| Limpeza após todos os testes | Reset protegido e migrations reaplicadas somente em `gestor_futebol_test`; snapshot final: 0 contas, 0 saves, 0 catálogos completos, 22 migrations e 0 sessões ativas. |
+| Preservação de desenvolvimento | Antes e depois: `gestor_futebol_dev`, 0 contas, 0 saves, 22 migrations, catálogo SHA `d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987`, 96 países, 200 divisões, 3.326 clubes, 78.405 ocorrências e 140.136 posições. |
+
+### Reprodução no PowerShell
+
+Com Node 26.14.0/npm 11.21.3 disponíveis no PATH e `.env` local configurado:
+
+```powershell
+npm ci
+npm run db:reset-test
+npm run db:migrate:test
+$env:E2E_RETAIN_TEST_ACCOUNTS = '1'
+$env:E2E_DIAGNOSTICS_FILE = 'docs/entregas/evidencias/TASK-019.1/e2e-node26-fresh-lifecycle.ndjson'
+npm run test:e2e
+# Para validar o banco reutilizado, execute novamente sem resetar entre as suítes.
+$env:E2E_DIAGNOSTICS_FILE = 'docs/entregas/evidencias/TASK-019.1/e2e-node26-reused-lifecycle.ndjson'
+npm run test:e2e
+# Ao encerrar, limpe apenas o banco descartável e deixe suas migrations prontas.
+npm run db:reset-test
+npm run db:migrate:test
+```
+
+`db:reset-test` recusa bancos sem nome, proprietário e marcador FUTEBAS esperados. A prova pós-limpeza mostra `gestor_futebol_test` reduzido de 741 MB para 10 MB; `gestor_futebol_dev` permaneceu em 387 MB com catálogo e contagens preservados.
+
+Os [resultados consolidados](evidencias/TASK-019.1/e2e-runs.json) contêm 17 durações por ciclo e os tempos medidos. Os logs estruturados do Node fixado estão em [banco novo](evidencias/TASK-019.1/e2e-node26-fresh-lifecycle.ndjson) e [banco reutilizado](evidencias/TASK-019.1/e2e-node26-reused-lifecycle.ndjson); a amostra SQL/locks está em [diagnóstico PostgreSQL](evidencias/TASK-019.1/e2e-node26-fresh-db.ndjson). Os snapshots finais estão em [após o ciclo novo](evidencias/TASK-019.1/after-node26-fresh-e2e.json), [após o ciclo reutilizado](evidencias/TASK-019.1/after-node26-reused-e2e.json) e [depois da limpeza exclusiva do banco de teste](evidencias/TASK-019.1/after-node26-disposable-cleanup.json). O snapshot após a limpeza mostra 0 contas, saves e catálogos completos em `gestor_futebol_test`; as migrations permanecem aplicadas. A prova de tela/API/PostgreSQL está em [browser.json](evidencias/TASK-019.1/browser.json), com as capturas adicionais QA-05/QA-44 e duas execuções completas do cenário no Chromium.
+
+Os 22 achados QA-15–19, QA-21–29 e QA-35–42 continuam pendentes nos lotes responsáveis. TASK-020 continua `PRONTA_PARA_REVISAO`, com aceite em aberto e problemas financeiros ainda pendentes; TASK-021 continua `NAO_INICIADA`. A TASK-019.1 permanece `PRONTA_PARA_REVISAO`, sem aceite registrado.

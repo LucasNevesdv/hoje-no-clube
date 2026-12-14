@@ -40,5 +40,12 @@ jobs:
       - run: npm run typecheck
       - run: npm run verify:architecture
       - run: npm test
-      - run: npm run test:e2e
+      - name: Browser E2E
+        id: e2e
+        run: npm run test:e2e
+        env:
+          E2E_RETAIN_TEST_ACCOUNTS: "1"
+      - name: Clean disposable E2E database
+        if: always() && steps.e2e.outcome != 'skipped'
+        run: npm run db:reset-test
       - run: npm run build

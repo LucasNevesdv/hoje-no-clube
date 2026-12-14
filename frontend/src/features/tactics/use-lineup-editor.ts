@@ -7,12 +7,48 @@ type PendingCommand={key:string;body:TacticsCommand};
 type DraftCacheEntry={draft:Draft;sourceRevision:string;matchId:string|null;dirty:boolean;uncertainCommand:PendingCommand|null;undoDraft:Draft|null};
 type RetryAction="initial"|"coach"|"undo"|"compare"|null;
 const draftCache=new Map<string,DraftCacheEntry>();
+// Only the unconfirmed browser-tab draft is cached here; the career remains persisted by the server.
+const draftStorageKey=(saveId:string)=>`futebas:tactics-draft:v1:${saveId}`;
 function activeMatch(view:TacticsView):string|null{return view.context.match?.matchId??null;}
+function isDraft(value:unknown):value is Draft{
+  if(!value||typeof value!=="object")return false;
+  const draft=value as Partial<Draft>;
+  return typeof draft.formation==="string"&&Array.isArray(draft.slots)&&draft.slots.length===11&&
+    draft.slots.every(slot=>!!slot&&typeof slot.id==="string"&&typeof slot.position==="string"&&Number.isFinite(slot.x)&&Number.isFinite(slot.y))&&
+    Array.isArray(draft.reserves)&&draft.reserves.every(id=>typeof id==="string")&&Array.isArray(draft.rosterOrder)&&draft.rosterOrder.every(id=>typeof id==="string")&&
+    !!draft.tactic&&typeof draft.tactic==="object";
+}
+function readRememberedDraft(saveId:string):DraftCacheEntry|null{
+  const memory=draftCache.get(saveId);if(memory)return structuredClone(memory);
+  if(typeof window==="undefined")return null;
+  const key=draftStorageKey(saveId);
+  try{
+    const raw=window.sessionStorage.getItem(key);if(!raw)return null;
+    const parsed=JSON.parse(raw) as {version?:unknown;entry?:unknown};
+    if(parsed.version!==1||!parsed.entry||typeof parsed.entry!=="object")throw new Error("invalid draft cache");
+    const entry=parsed.entry as Partial<DraftCacheEntry>;
+    if(!isDraft(entry.draft)||typeof entry.sourceRevision!=="string"||!(entry.matchId===null||typeof entry.matchId==="string")||typeof entry.dirty!=="boolean"||
+      !(entry.uncertainCommand===null||entry.uncertainCommand===undefined||(typeof entry.uncertainCommand.key==="string"&&!!entry.uncertainCommand.body))||
+      !(entry.undoDraft===null||entry.undoDraft===undefined||isDraft(entry.undoDraft)))throw new Error("invalid draft cache");
+    const restored={draft:entry.draft,sourceRevision:entry.sourceRevision,matchId:entry.matchId,dirty:entry.dirty,
+      uncertainCommand:entry.uncertainCommand??null,undoDraft:entry.undoDraft??null};
+    draftCache.set(saveId,structuredClone(restored));return restored;
+  }catch{
+    try{window.sessionStorage.removeItem(key);}catch{/* Storage may be unavailable in restricted browser contexts. */}
+    return null;
+  }
+}
 function rememberDraft(saveId:string,draft:Draft,view:TacticsView,options:{dirty:boolean;sourceRevision?:string;uncertainCommand?:PendingCommand|null;undoDraft?:Draft|null}){
   const previous=draftCache.get(saveId),uncertainCommand=options.uncertainCommand===undefined?previous?.uncertainCommand??null:options.uncertainCommand;
-  draftCache.set(saveId,{draft:structuredClone(draft),sourceRevision:options.sourceRevision??uncertainCommand?.body.expectedRevision??previous?.sourceRevision??view.revision,
+  const entry={draft:structuredClone(draft),sourceRevision:options.sourceRevision??uncertainCommand?.body.expectedRevision??previous?.sourceRevision??view.revision,
     matchId:activeMatch(view),dirty:options.dirty,uncertainCommand:uncertainCommand?structuredClone(uncertainCommand):null,
-    undoDraft:options.undoDraft===undefined?previous?.undoDraft?structuredClone(previous.undoDraft):null:options.undoDraft?structuredClone(options.undoDraft):null});
+    undoDraft:options.undoDraft===undefined?previous?.undoDraft?structuredClone(previous.undoDraft):null:options.undoDraft?structuredClone(options.undoDraft):null};
+  draftCache.set(saveId,entry);
+  if(typeof window!=="undefined")try{
+    const key=draftStorageKey(saveId);
+    if(!entry.dirty&&!entry.uncertainCommand)window.sessionStorage.removeItem(key);
+    else window.sessionStorage.setItem(key,JSON.stringify({version:1,entry}));
+  }catch{/* In-memory draft retention remains available when session storage is disabled. */}
 }
 
 function reasonLabel(reason:string,competitionName?:string|null){
@@ -29,7 +65,7 @@ export function useLineupEditor(saveId:string) {
     const controller=new AbortController();
     getTactics(saveId,controller.signal).then(value=>{
       if(controller.signal.aborted)return;
-      const cached=draftCache.get(saveId),pendingCommand=cached?.uncertainCommand??null,changedContext=!!cached&&cached.matchId!==activeMatch(value),changedRevision=!!cached&&cached.sourceRevision!==value.revision;
+      const cached=readRememberedDraft(saveId),pendingCommand=cached?.uncertainCommand??null,changedContext=!!cached&&cached.matchId!==activeMatch(value),changedRevision=!!cached&&cached.sourceRevision!==value.revision;
       command.current=pendingCommand?structuredClone(pendingCommand):null;setView(value);setNotice("");setUndoDraft(cached?.undoDraft?structuredClone(cached.undoDraft):null);
       if(cached?.dirty&&(changedContext||changedRevision)&&!pendingCommand){
         setDraft(structuredClone(cached.draft));setComparison(value);setConflict(true);setError("A carreira mudou enquanto este rascunho estava fora da tela. Compare as versões antes de decidir.");

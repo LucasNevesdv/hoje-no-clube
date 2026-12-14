@@ -1,0 +1,106 @@
+{"at":"2026-12-14T14:40:17.282Z","event":"suite-start","total":17,"workers":1,"projectNames":[""]}
+{"at":"2026-12-14T14:40:17.931Z","event":"test-start","test":" ›  › auth.spec.ts › protege a rota direta, entra pelo teclado, mantém sessão ao atualizar, sai e bloqueia Voltar","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\auth.spec.ts","line":77}
+{"at":"2026-12-14T14:40:20.970Z","event":"test-end","test":" ›  › auth.spec.ts › protege a rota direta, entra pelo teclado, mantém sessão ao atualizar, sai e bloqueia Voltar","status":"passed","durationMs":2747,"retry":0}
+{"at":"2026-12-14T14:40:20.971Z","event":"test-start","test":" ›  › auth.spec.ts › mostra credenciais inválidas e indisponibilidade da API com mensagens distintas","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\auth.spec.ts","line":144}
+{"at":"2026-12-14T14:40:22.006Z","event":"test-end","test":" ›  › auth.spec.ts › mostra credenciais inválidas e indisponibilidade da API com mensagens distintas","status":"passed","durationMs":1014,"retry":0}
+{"at":"2026-12-14T14:40:22.007Z","event":"test-start","test":" ›  › auth.spec.ts › informa quando o servidor limita tentativas de login","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\auth.spec.ts","line":162}
+{"at":"2026-12-14T14:40:24.657Z","event":"test-end","test":" ›  › auth.spec.ts › informa quando o servidor limita tentativas de login","status":"passed","durationMs":2634,"retry":0}
+{"at":"2026-12-14T14:40:24.658Z","event":"test-start","test":" ›  › auth.spec.ts › remove a área protegida quando a sessão expira no PostgreSQL","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\auth.spec.ts","line":178}
+{"at":"2026-12-14T14:40:25.643Z","event":"test-end","test":" ›  › auth.spec.ts › remove a área protegida quando a sessão expira no PostgreSQL","status":"passed","durationMs":953,"retry":0}
+{"at":"2026-12-14T14:40:25.668Z","event":"test-start","test":" ›  › portraits.spec.ts › TASK-018.1: 25 retratos distintos, locais e decodificáveis","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\portraits.spec.ts","line":6}
+{"at":"2026-12-14T14:40:26.078Z","event":"test-end","test":" ›  › portraits.spec.ts › TASK-018.1: 25 retratos distintos, locais e decodificáveis","status":"passed","durationMs":394,"retry":0}
+{"at":"2026-12-14T14:40:26.079Z","event":"test-start","test":" ›  › portraits.spec.ts › TASK-018.1: foto individual tem prioridade e falha retorna ao avatar sem loop","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\portraits.spec.ts","line":23}
+{"at":"2026-12-14T14:40:26.731Z","event":"test-end","test":" ›  › portraits.spec.ts › TASK-018.1: foto individual tem prioridade e falha retorna ao avatar sem loop","status":"passed","durationMs":631,"retry":0}
+{"at":"2026-12-14T14:40:26.832Z","event":"test-start","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\saves.spec.ts","line":226}
+{"at":"2026-12-14T14:40:33.652Z","event":"test-end","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","status":"passed","durationMs":6694,"retry":0}
+{"at":"2026-12-14T14:40:33.653Z","event":"test-start","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\saves.spec.ts","line":351}
+{"at":"2026-12-14T14:40:35.369Z","event":"test-end","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","status":"passed","durationMs":1702,"retry":0}
+{"at":"2026-12-14T14:40:35.370Z","event":"test-start","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\saves.spec.ts","line":401}
+{"at":"2026-12-14T14:40:42.475Z","event":"test-end","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","status":"passed","durationMs":7090,"retry":0}
+{"at":"2026-12-14T14:40:42.476Z","event":"test-start","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\saves.spec.ts","line":628}
+{"at":"2026-12-14T14:40:52.652Z","event":"test-end","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","status":"passed","durationMs":10160,"retry":0}
+{"at":"2026-12-14T14:40:52.652Z","event":"test-start","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\saves.spec.ts","line":887}
+{"at":"2026-12-14T14:40:54.558Z","event":"test-end","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","status":"passed","durationMs":1889,"retry":0}
+{"at":"2026-12-14T14:40:54.558Z","event":"test-start","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\saves.spec.ts","line":945}
+{"at":"2026-12-14T14:40:56.737Z","event":"test-end","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","status":"passed","durationMs":2156,"retry":0}
+{"at":"2026-12-14T14:40:56.738Z","event":"test-start","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\saves.spec.ts","line":996}
+{"at":"2026-12-14T14:41:01.482Z","event":"test-end","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","status":"passed","durationMs":4728,"retry":0}
+{"at":"2026-12-14T14:41:01.482Z","event":"test-start","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\saves.spec.ts","line":1129}
+{"at":"2026-12-14T14:41:17.114Z","event":"test-end","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","status":"passed","durationMs":15623,"retry":0}
+{"at":"2026-12-14T14:41:17.115Z","event":"test-start","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\saves.spec.ts","line":1255}
+{"at":"2026-12-14T14:41:18.042Z","event":"progress","step":"crest-scenario:prepare-official-catalog","phase":"start"}
+{"at":"2026-12-14T14:41:18.044Z","event":"progress","step":"crest-catalog:read-official-source","phase":"start"}
+{"at":"2026-12-14T14:41:19.846Z","event":"progress","step":"crest-catalog:read-official-source","phase":"end","durationMs":1802}
+{"at":"2026-12-14T14:41:20.686Z","event":"progress","step":"crest-catalog:import-official-catalog","phase":"start"}
+{"at":"2026-12-14T14:42:31.858Z","event":"progress","step":"crest-catalog:import-official-catalog","phase":"end","durationMs":71185}
+{"at":"2026-12-14T14:42:31.859Z","event":"progress","step":"crest-catalog:initialize-identities","phase":"start"}
+{"at":"2026-12-14T14:42:40.330Z","event":"progress","step":"crest-catalog:initialize-identities","phase":"end","durationMs":8472}
+{"at":"2026-12-14T14:42:40.330Z","event":"progress","step":"crest-catalog:load-alignment-bundle","phase":"start"}
+{"at":"2026-12-14T14:42:40.395Z","event":"progress","step":"crest-catalog:load-alignment-bundle","phase":"end","durationMs":64}
+{"at":"2026-12-14T14:42:40.395Z","event":"progress","step":"crest-catalog:analyze-world-base-join-statistics","phase":"start"}
+{"at":"2026-12-14T14:42:44.531Z","event":"progress","step":"crest-catalog:analyze-world-base-join-statistics","phase":"end","durationMs":4136}
+{"at":"2026-12-14T14:42:44.532Z","event":"progress","step":"crest-catalog:prepare-world-base","phase":"start"}
+{"at":"2026-12-14T14:42:57.236Z","event":"progress","step":"crest-catalog:prepare-world-base","phase":"end","durationMs":12704}
+{"at":"2026-12-14T14:42:57.236Z","event":"progress","step":"crest-scenario:prepare-official-catalog","phase":"end","durationMs":99206}
+{"at":"2026-12-14T14:42:57.262Z","event":"progress","step":"crest-scenario:activate-official-catalog","phase":"start"}
+{"at":"2026-12-14T14:42:57.264Z","event":"progress","step":"crest-scenario:activate-official-catalog","phase":"end","durationMs":2}
+{"at":"2026-12-14T14:42:57.265Z","event":"progress","step":"crest-scenario:install-legacy-model-fixture","phase":"start"}
+{"at":"2026-12-14T14:42:57.271Z","event":"progress","step":"crest-scenario:install-legacy-model-fixture","phase":"end","durationMs":7}
+{"at":"2026-12-14T14:42:57.272Z","event":"progress","step":"crest-scenario:create-and-prepare-snapshot-v1-career","phase":"start"}
+{"at":"2026-12-14T14:43:49.031Z","event":"progress","step":"crest-scenario:create-and-prepare-snapshot-v1-career","phase":"end","durationMs":51748}
+{"at":"2026-12-14T14:43:49.031Z","event":"progress","step":"crest-scenario:remove-legacy-model-fixture","phase":"start"}
+{"at":"2026-12-14T14:43:49.037Z","event":"progress","step":"crest-scenario:remove-legacy-model-fixture","phase":"end","durationMs":6}
+{"at":"2026-12-14T14:43:49.037Z","event":"progress","step":"crest-scenario:open-first-saves-list","phase":"start"}
+{"at":"2026-12-14T14:43:49.594Z","event":"progress","step":"crest-scenario:open-first-saves-list","phase":"end","durationMs":557}
+{"at":"2026-12-14T14:43:51.568Z","event":"progress","step":"crest-scenario:create-bayern-career-from-browser","phase":"start"}
+{"at":"2026-12-14T14:43:55.599Z","event":"progress","step":"crest-scenario:create-bayern-career-from-browser","phase":"end","durationMs":4031}
+{"at":"2026-12-14T14:43:55.677Z","event":"progress","step":"crest-scenario:create-and-prepare-catalog-base-v2-career","phase":"start"}
+{"at":"2026-12-14T14:43:59.798Z","event":"progress","step":"crest-scenario:create-and-prepare-catalog-base-v2-career","phase":"end","durationMs":4122}
+{"at":"2026-12-14T14:43:59.803Z","event":"progress","step":"crest-scenario:browse-career-1-of-3","phase":"start"}
+{"at":"2026-12-14T14:44:01.876Z","event":"progress","step":"crest-scenario:browse-career-1-of-3","phase":"end","durationMs":2073}
+{"at":"2026-12-14T14:44:01.876Z","event":"progress","step":"crest-scenario:browse-career-2-of-3","phase":"start"}
+{"at":"2026-12-14T14:44:03.919Z","event":"progress","step":"crest-scenario:browse-career-2-of-3","phase":"end","durationMs":2043}
+{"at":"2026-12-14T14:44:03.919Z","event":"progress","step":"crest-scenario:browse-career-3-of-3","phase":"start"}
+{"at":"2026-12-14T14:44:08.247Z","event":"progress","step":"crest-scenario:browse-career-3-of-3","phase":"end","durationMs":4327}
+{"at":"2026-12-14T14:44:14.942Z","event":"progress","step":"crest-scenario:restore-catalog-activation","phase":"start"}
+{"at":"2026-12-14T14:44:14.947Z","event":"progress","step":"crest-scenario:restore-catalog-activation","phase":"end","durationMs":6}
+{"at":"2026-12-14T14:44:14.974Z","event":"test-end","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","status":"passed","durationMs":177837,"retry":0}
+{"at":"2026-12-14T14:44:14.974Z","event":"test-start","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\saves.spec.ts","line":1264}
+{"at":"2026-12-14T14:44:30.947Z","event":"test-end","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","status":"passed","durationMs":15955,"retry":0}
+{"at":"2026-12-14T14:44:30.948Z","event":"test-start","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","file":"C:\\Users\\Suporte4\\FUTEBAS\\frontend\\tests\\e2e\\saves.spec.ts","line":1269}
+{"at":"2026-12-14T14:44:31.884Z","event":"progress","test":"TASK-019","stage":"scenario","phase":"start"}
+{"at":"2026-12-14T14:44:35.423Z","event":"progress","test":"TASK-019","stage":"fixture-center-matrix","phase":"start","rosterPlayers":50,"viewports":2,"formations":24}
+{"at":"2026-12-14T14:44:35.423Z","event":"progress","test":"TASK-019","stage":"fixture-center-matrix-viewport","phase":"start","width":1440}
+{"at":"2026-12-14T14:44:44.131Z","event":"progress","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":1440,"completedFormations":6,"totalFormations":24}
+{"at":"2026-12-14T14:44:51.247Z","event":"progress","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":1440,"completedFormations":12,"totalFormations":24}
+{"at":"2026-12-14T14:44:57.907Z","event":"progress","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":1440,"completedFormations":18,"totalFormations":24}
+{"at":"2026-12-14T14:45:05.474Z","event":"progress","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":1440,"completedFormations":24,"totalFormations":24}
+{"at":"2026-12-14T14:45:05.475Z","event":"progress","test":"TASK-019","stage":"fixture-center-matrix-viewport","phase":"end","width":1440,"durationMs":30051,"centerTargets":264}
+{"at":"2026-12-14T14:45:05.475Z","event":"progress","test":"TASK-019","stage":"fixture-center-matrix-viewport","phase":"start","width":844}
+{"at":"2026-12-14T14:45:10.954Z","event":"progress","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":844,"completedFormations":6,"totalFormations":24}
+{"at":"2026-12-14T14:45:16.169Z","event":"progress","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":844,"completedFormations":12,"totalFormations":24}
+{"at":"2026-12-14T14:45:21.470Z","event":"progress","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":844,"completedFormations":18,"totalFormations":24}
+{"at":"2026-12-14T14:45:26.835Z","event":"progress","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":844,"completedFormations":24,"totalFormations":24}
+{"at":"2026-12-14T14:45:26.835Z","event":"progress","test":"TASK-019","stage":"fixture-center-matrix-viewport","phase":"end","width":844,"durationMs":21360,"centerTargets":264}
+{"at":"2026-12-14T14:45:26.839Z","event":"progress","test":"TASK-019","stage":"fixture-center-matrix","phase":"end","durationMs":51416,"centerTargets":528,"desktop":264,"landscape":264}
+{"at":"2026-12-14T14:45:40.927Z","event":"progress","test":"TASK-019","stage":"qa44","phase":"start"}
+{"at":"2026-12-14T14:45:54.276Z","event":"progress","test":"TASK-019","stage":"qa44","phase":"end","durationMs":13349,"serverChoiceResaved":true,"keptDraftResaved":true,"refreshAndBack":true,"crossCompetitionDateConflict":true}
+{"at":"2026-12-14T14:46:07.364Z","event":"progress","test":"TASK-019","stage":"qa05-official-center-matrix","phase":"start","rosterPlayers":22,"viewports":2,"formations":24}
+{"at":"2026-12-14T14:46:07.364Z","event":"progress","test":"TASK-019","stage":"qa05-official-center-matrix-viewport","phase":"start","width":1440}
+{"at":"2026-12-14T14:46:14.403Z","event":"progress","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":1440,"completedFormations":6,"totalFormations":24}
+{"at":"2026-12-14T14:46:21.020Z","event":"progress","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":1440,"completedFormations":12,"totalFormations":24}
+{"at":"2026-12-14T14:46:27.542Z","event":"progress","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":1440,"completedFormations":18,"totalFormations":24}
+{"at":"2026-12-14T14:46:34.098Z","event":"progress","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":1440,"completedFormations":24,"totalFormations":24}
+{"at":"2026-12-14T14:46:34.099Z","event":"progress","test":"TASK-019","stage":"qa05-official-center-matrix-viewport","phase":"end","width":1440,"durationMs":26735,"centerTargets":264}
+{"at":"2026-12-14T14:46:34.099Z","event":"progress","test":"TASK-019","stage":"qa05-official-center-matrix-viewport","phase":"start","width":844}
+{"at":"2026-12-14T14:46:38.730Z","event":"progress","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":844,"completedFormations":6,"totalFormations":24}
+{"at":"2026-12-14T14:46:43.592Z","event":"progress","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":844,"completedFormations":12,"totalFormations":24}
+{"at":"2026-12-14T14:46:48.409Z","event":"progress","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":844,"completedFormations":18,"totalFormations":24}
+{"at":"2026-12-14T14:46:53.265Z","event":"progress","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":844,"completedFormations":24,"totalFormations":24}
+{"at":"2026-12-14T14:46:53.265Z","event":"progress","test":"TASK-019","stage":"qa05-official-center-matrix-viewport","phase":"end","width":844,"durationMs":19166,"centerTargets":264}
+{"at":"2026-12-14T14:46:53.327Z","event":"progress","test":"TASK-019","stage":"qa05-official-center-matrix","phase":"end","durationMs":45963,"centerTargets":528,"desktop":264,"landscape":264}
+{"at":"2026-12-14T14:46:54.447Z","event":"progress","test":"TASK-019","stage":"qa45","phase":"start"}
+{"at":"2026-12-14T14:46:59.642Z","event":"progress","test":"TASK-019","stage":"qa45","phase":"end","durationMs":5194,"retryAfterFailedGet":true,"undoRevalidatedEligibility":true,"savedChoiceRevalidated":true,"leagueAndCupAvailability":true,"apiReadConfirmed":true}
+{"at":"2026-12-14T14:47:01.941Z","event":"progress","test":"TASK-019","stage":"scenario","phase":"end","durationMs":150057,"centerTargets":528,"errors":0}
+{"at":"2026-12-14T14:47:02.032Z","event":"test-end","test":" ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","status":"passed","durationMs":151049,"retry":0}
+{"at":"2026-12-14T14:47:02.675Z","event":"suite-end","status":"passed","durationMs":411561.734}

@@ -8,6 +8,9 @@ import { WEB_BASE_URL, redirectLegacyApiRequests } from "../e2e/test-urls.js";
 const evidence="docs/entregas/evidencias/TASK-019.1";
 async function activate(page:Page,button:Locator){if(await page.evaluate(()=>navigator.maxTouchPoints>0))await button.tap();else await button.click();}
 async function openDetails(details:Locator){if(!await details.evaluate(item=>(item as HTMLDetailsElement).open))await details.locator("summary").click();}
+function progress(stage:string,phase:"start"|"end",details:Record<string,unknown>={}){
+  console.info(`FUTEBAS_E2E_PROGRESS ${JSON.stringify({at:new Date().toISOString(),test:"TASK-019",stage,phase,...details})}`);
+}
 async function createSave(page:Page,hash:string,slotNumber:number,managerName:string){
   return page.evaluate(async input=>{
     const response=await fetch("http://127.0.0.1:3000/saves",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()},body:JSON.stringify(input)});
@@ -72,6 +75,7 @@ async function prepareTwentyTwo(pool:Pool,accountId:string,saveId:string,hash:st
 }
 
 export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,accountId:string){
+  const scenarioStarted=Date.now();progress("scenario","start");
   page.setDefaultTimeout(15000);expect((await pool.query("SELECT current_database() AS db")).rows[0].db).toBe("gestor_futebol_test");
   const hash=await prepareTacticsFixture(pool),errors:string[]=[];let retryProof:Record<string,unknown>,conflictProof:Record<string,unknown>,mobileChoiceReplacement:boolean;page.on("pageerror",error=>errors.push(error.message));await mkdir(evidence,{recursive:true});
   await pool.query(`CREATE OR REPLACE FUNCTION task0191_snapshot_world() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
@@ -91,9 +95,11 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
     const originColors=await page.locator(".field-player .position-origin").evaluateAll(elements=>Array.from(new Set(elements.flatMap(item=>Array.from(item.classList).filter(name=>name.startsWith("position-origin--"))))));
     expect(originColors).toEqual(expect.arrayContaining(["position-origin--goalkeeper","position-origin--defence","position-origin--midfield","position-origin--attack"]));
     const allFormationDrawings:string[]=[],hitChecks:{width:number;slot:string}[]=[];
+    progress("fixture-center-matrix","start",{rosterPlayers:initial.players.length,viewports:2,formations:initial.supported.formations.length});const fixtureMatrixStarted=Date.now();
     for(const viewport of [{width:1440,height:900},{width:844,height:390}]){
+      const viewportStarted=Date.now();progress("fixture-center-matrix-viewport","start",{width:viewport.width});
       await page.setViewportSize(viewport);
-      for(const formation of initial.supported.formations){
+      for(const [formationIndex,formation] of initial.supported.formations.entries()){
         await page.getByLabel("Formação",{exact:true}).selectOption(formation.id);await expect(page.locator(".field-player")).toHaveCount(11);
         const positions=await page.locator(".field-player").evaluateAll(elements=>elements.map(item=>item.getAttribute("data-position")));
         expect(positions.filter(position=>position==="GK")).toHaveLength(1);if(viewport.width===1440)allFormationDrawings.push(formation.id);
@@ -102,19 +108,26 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
           expect(centreBackLabels).toEqual(expect.arrayContaining(["Zagueiro pela esquerda","Zagueiro pela direita"]));expect(new Set(centreBackLabels).size).toBeGreaterThan(1);
         }
         for(const marker of await page.locator(".field-player").all()){
-          await marker.scrollIntoViewIfNeeded();
-          const hit=await marker.evaluate(element=>{const rect=element.getBoundingClientRect(),target=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2),owner=target?.closest<HTMLElement>(".field-player");return {slot:element.getAttribute("data-slot-id"),hit:owner?.dataset.slotId,rect:{left:rect.left,top:rect.top,width:rect.width,height:rect.height},visual:{dx:element.getAttribute("data-visual-dx"),dy:element.getAttribute("data-visual-dy")}};});
-          expect(hit.hit,`Centro ${viewport.width}px de ${hit.slot} atingiu outro marcador: ${JSON.stringify(hit)}`).toBe(hit.slot);hitChecks.push({width:viewport.width,slot:hit.slot!});
-          await marker.click();await expect(marker).toHaveAttribute("aria-pressed","true");
-          await marker.click();await expect(marker).toHaveAttribute("aria-pressed","false");
-          await expect(page.getByRole("status")).toContainText("Sele\u00e7\u00e3o cancelada.");
+          const hit=await marker.evaluate(element=>{element.scrollIntoView({block:"center",inline:"center"});const rect=element.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2,target=document.elementFromPoint(x,y),owner=target?.closest<HTMLElement>(".field-player");return {slot:element.getAttribute("data-slot-id"),hit:owner?.dataset.slotId,x,y,rect:{left:rect.left,top:rect.top,width:rect.width,height:rect.height},visual:{dx:element.getAttribute("data-visual-dx"),dy:element.getAttribute("data-visual-dy")}};});
+          expect(hit.hit,`Centro do elenco de fixture ${viewport.width}px em ${hit.slot}: ${JSON.stringify(hit)}`).toBe(hit.slot);hitChecks.push({width:viewport.width,slot:hit.slot!});
+          await page.mouse.click(hit.x,hit.y);expect(await marker.getAttribute("aria-pressed")).toBe("true");
+          await page.keyboard.press("Enter");expect(await marker.getAttribute("aria-pressed")).toBe("false");
         }
+        await expect(page.getByRole("status")).toContainText(/Sele.*cancelada\./);
         if(viewport.width===1440&&(formation.id==="6-3-1"||formation.id==="3-6-1")){
           await page.mouse.move(0,0);const file=`${evidence}/formacao-${formation.id}-desktop.png`;await page.screenshot({path:file,fullPage:true});
         }
+        if(viewport.width===844&&formation.id==="6-3-1")await page.screenshot({path:`${evidence}/qa05-fixture-6-3-1-844x390.png`,fullPage:false});
+        if((formationIndex+1)%6===0||formationIndex+1===initial.supported.formations.length)progress("fixture-center-matrix-progress","end",{width:viewport.width,completedFormations:formationIndex+1,totalFormations:initial.supported.formations.length});
       }
+      progress("fixture-center-matrix-viewport","end",{width:viewport.width,durationMs:Date.now()-viewportStarted,centerTargets:hitChecks.filter(hit=>hit.width===viewport.width).length});
     }
-    expect(hitChecks).toHaveLength(528);await page.setViewportSize({width:1440,height:900});
+    expect(allFormationDrawings).toEqual(initial.supported.formations.map(formation=>formation.id));
+    expect(hitChecks).toHaveLength(528);progress("fixture-center-matrix","end",{durationMs:Date.now()-fixtureMatrixStarted,centerTargets:hitChecks.length,desktop:hitChecks.filter(hit=>hit.width===1440).length,landscape:hitChecks.filter(hit=>hit.width===844).length});
+    await page.setViewportSize({width:1440,height:900});
+    const keyboardCenter=page.locator('.field-player[data-position="CB"]').first();await keyboardCenter.focus();await keyboardCenter.press("Enter");await expect(keyboardCenter).toHaveAttribute("aria-pressed","true");
+    await keyboardCenter.press("Enter");await expect(keyboardCenter).toHaveAttribute("aria-pressed","false");
+    const qa05KeyboardActivation=true;
     await page.getByLabel("Formação",{exact:true}).selectOption("4-3-3");
     const frontline=await page.locator(".field-role").allTextContents();expect(frontline).toContain("Ponta esquerda");expect(frontline).toContain("Centroavante");expect(frontline).toContain("Ponta direita");
     for(const position of ["LW","ST","RW"]){const marker=page.locator(`.field-player[data-position="${position}"]`);await marker.click();await expect(marker).toHaveAttribute("aria-pressed","true");await marker.click();}
@@ -199,11 +212,11 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
     for(const viewport of [{width:1440,height:900},{width:844,height:390}]){
       await page.setViewportSize(viewport);
       for(const id of coincidentIds){
-        const marker=page.locator(`.field-player[data-player-id="${id}"]`);await marker.scrollIntoViewIfNeeded();
-        const hit=await marker.evaluate(element=>{const rect=element.getBoundingClientRect(),target=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);return {slot:element.getAttribute("data-slot-id")??"",hit:target?.closest<HTMLElement>(".field-player")?.dataset.slotId??null};});
+        const marker=page.locator(`.field-player[data-player-id="${id}"]`);
+        const hit=await marker.evaluate(element=>{element.scrollIntoView({block:"center",inline:"center"});const rect=element.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2,target=document.elementFromPoint(x,y);return {slot:element.getAttribute("data-slot-id")??"",hit:target?.closest<HTMLElement>(".field-player")?.dataset.slotId??null,x,y};});
         expect(hit.hit,`Centro legado em ${viewport.width}px: ${JSON.stringify(hit)}`).toBe(hit.slot);qa05Hits.push({viewport:viewport.width,slot:hit.slot,hit:hit.hit});
-        const box=await marker.boundingBox();expect(box).not.toBeNull();await page.mouse.click(box!.x+box!.width/2,box!.y+box!.height/2);
-        await expect(marker).toHaveAttribute("aria-pressed","true");await marker.click();await expect(marker).toHaveAttribute("aria-pressed","false");
+        await page.mouse.click(hit.x,hit.y);expect(await marker.getAttribute("aria-pressed")).toBe("true");
+        await page.keyboard.press("Enter");expect(await marker.getAttribute("aria-pressed")).toBe("false");
       }
     }
     const persistedOverlap=(await pool.query<{confirmed:{lineup:{starters:Array<{occurrenceId:string;x:number;y:number}>}}}>("SELECT confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2 AND club_id=$3",[accountId,full,tacticsClub])).rows[0]!.confirmed.lineup.starters.filter(player=>coincidentIds.includes(player.occurrenceId));
@@ -263,7 +276,8 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
     conflictProof={serverFormation:"4-2-3-1",draftFormation:"4-3-3",serverStarter:replacementName,draftStarter:oldStarterName,staleWriteRejected:true};
     await page.getByRole("button",{name:"Usar versão do servidor",exact:true}).click();await expect(page.getByLabel("Formação",{exact:true})).toHaveValue("4-2-3-1");await concurrent.close();
 
-    // QA-44: retain a dirty draft across route unmount and compare it with another tab's save.
+    // QA-44: retain a dirty draft through navigation/refresh and resolve conflicts both ways.
+    progress("qa44","start");const qa44Started=Date.now();
     const sourceView=await readTactics(page,full) as {revision:string};
     await page.getByLabel("Formação",{exact:true}).selectOption("6-3-1");
     const retainedDraft=await snapshot(page);
@@ -272,10 +286,13 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
     await reentryWriter.getByLabel("Formação",{exact:true}).selectOption("3-6-1");
     await reentryWriter.getByRole("button",{name:"Salvar escalação",exact:true}).click();await expect(reentryWriter.getByRole("status")).toContainText("salvo");
     const writerView=await readTactics(reentryWriter,full) as {revision:string;confirmed:{lineup:{formation:string}}};
-    await reentryWriter.close();await page.locator(".squad-tabs a").filter({hasText:"Escala"}).click();await expect(page.locator(".field-player")).toHaveCount(11);
+    await reentryWriter.close();await page.goBack();await expect(page.locator(".field-player")).toHaveCount(11);
     const reopenedDraft=await snapshot(page),beforeStaleWrite=await readTactics(page,full) as {revision:string;confirmed:{lineup:{formation:string}}};
     expect(reopenedDraft.formation).toBe(retainedDraft.formation);expect(sourceView.revision).not.toBe(writerView.revision);expect(beforeStaleWrite.revision).toBe(writerView.revision);
     await expect(page.getByRole("heading",{name:"Outra aba alterou a carreira",exact:true})).toBeVisible();
+    await page.reload();await openEditor(page,full);await expect(page.getByRole("heading",{name:"Outra aba alterou a carreira",exact:true})).toBeVisible();
+    expect(await snapshot(page)).toEqual(retainedDraft);
+    await page.screenshot({path:`${evidence}/qa44-refresh-conflict-restored-desktop.png`,fullPage:true});
     await page.getByRole("button",{name:"Carregar versão atual para comparar",exact:true}).click();await expect(page.locator(".comparison-version")).toHaveCount(2);
     await expect(page.locator(".comparison-version").nth(0)).toContainText(writerView.confirmed.lineup.formation);
     await expect(page.locator(".comparison-version").nth(1)).toContainText(retainedDraft.formation);
@@ -284,7 +301,57 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
     expect(afterStaleWrite.revision).toBe(writerView.revision);expect(afterStaleWrite.confirmed.lineup.formation).toBe(writerView.confirmed.lineup.formation);
     const qa44Reproduction={sourceRevisionBeforeLeaving:sourceView.revision,revisionWrittenByOtherTab:writerView.revision,
       newerFormationBeforeReentry:writerView.confirmed.lineup.formation,staleDraftOnReentry:reopenedDraft.formation,
-      conflictOnReentry:true,explicitServerChoice:true,staleDraftOverwroteNewerRevision:false};
+      conflictOnReentry:true,backNavigationRestoredDraft:true,refreshRestoredConflict:true,explicitServerChoice:true,staleDraftOverwroteNewerRevision:false};
+
+    await page.getByLabel("Forma\u00e7\u00e3o",{exact:true}).selectOption("4-3-3");
+    await page.getByRole("button",{name:"Salvar escala\u00e7\u00e3o",exact:true}).click();await expect(page.getByRole("status")).toContainText("salvo");
+    const afterServerResolution=await readTactics(page,full) as {revision:string;confirmed:{lineup:{formation:string}}};
+    expect(afterServerResolution.confirmed.lineup.formation).toBe("4-3-3");
+
+    const keepDraftTab=await page.context().newPage();keepDraftTab.setDefaultTimeout(15000);await openEditor(keepDraftTab,full);
+    await page.getByLabel("Forma\u00e7\u00e3o",{exact:true}).selectOption("5-3-2");const draftBeforeKeep=await snapshot(page);
+    await keepDraftTab.getByLabel("Forma\u00e7\u00e3o",{exact:true}).selectOption("3-6-1");
+    await keepDraftTab.getByRole("button",{name:"Salvar escala\u00e7\u00e3o",exact:true}).click();await expect(keepDraftTab.getByRole("status")).toContainText("salvo");
+    const keepDraftServer=await readTactics(keepDraftTab,full) as {revision:string;confirmed:{lineup:{formation:string}}};
+    await page.getByRole("button",{name:"Salvar escala\u00e7\u00e3o",exact:true}).click();await expect(page.getByRole("heading",{name:"Outra aba alterou a carreira",exact:true})).toBeVisible();
+    await page.getByRole("button",{name:"Carregar vers\u00e3o atual para comparar",exact:true}).click();
+    await expect(page.locator(".comparison-version").nth(0)).toContainText("3-6-1");await expect(page.locator(".comparison-version").nth(1)).toContainText("5-3-2");
+    await page.getByRole("button",{name:"Manter meu rascunho para revis\u00e3o",exact:true}).click();
+    await expect(page.getByLabel("Forma\u00e7\u00e3o",{exact:true})).toHaveValue("5-3-2");expect(await snapshot(page)).toEqual(draftBeforeKeep);
+    await keepDraftTab.close();await page.getByRole("button",{name:"Salvar escala\u00e7\u00e3o",exact:true}).click();await expect(page.getByRole("status")).toContainText("salvo");
+    const afterKeepDraft=await readTactics(page,full) as {revision:string;confirmed:{lineup:{formation:string}}};
+    expect(afterKeepDraft.confirmed.lineup.formation).toBe("5-3-2");expect(afterKeepDraft.revision).not.toBe(keepDraftServer.revision);
+    Object.assign(qa44Reproduction,{serverChoiceResaved:true,serverChoiceFormation:afterServerResolution.confirmed.lineup.formation,
+      keepDraftChoiceResaved:true,keptDraftFormation:afterKeepDraft.confirmed.lineup.formation,serverRevisionBeforeDraftSave:keepDraftServer.revision,
+      revisionAfterDraftSave:afterKeepDraft.revision});
+    await prepareMatches(pool,accountId,full);
+    await page.reload();await openEditor(page,full);
+    await page.getByLabel("Disponibilidade para partida").selectOption("league-match");
+    const leagueStart=await readTactics(page,full,"league-match") as {context:{match:{matchId:string;competitionName:string;date:string}}};
+    expect(leagueStart.context.match).toMatchObject({matchId:"league-match",competitionName:"Brasileirão",date:"2027-01-15"});
+    await page.getByLabel("Forma\u00e7\u00e3o",{exact:true}).selectOption("4-4-2");const leagueDraftBeforeConflict=await snapshot(page);
+    const cupConflictTab=await page.context().newPage();cupConflictTab.setDefaultTimeout(15000);await openEditor(cupConflictTab,full);
+    await cupConflictTab.getByLabel("Disponibilidade para partida").selectOption("cup-match");
+    const cupContext=await readTactics(cupConflictTab,full,"cup-match") as {context:{match:{matchId:string;competitionName:string;date:string}}};
+    expect(cupContext.context.match).toMatchObject({matchId:"cup-match",competitionName:"Copa do Brasil",date:"2027-01-15"});
+    await cupConflictTab.getByLabel("Postura").selectOption("defensive");
+    await cupConflictTab.getByRole("button",{name:"Salvar escala\u00e7\u00e3o",exact:true}).click();await expect(cupConflictTab.getByRole("status")).toHaveText("Escala\u00e7\u00e3o salva para esta partida.");
+    const cupRevision=await readTactics(cupConflictTab,full,"cup-match") as {revision:string;confirmed:{matchId:string|null}};expect(cupRevision.confirmed.matchId).toBe("cup-match");
+    await page.getByRole("button",{name:"Salvar escala\u00e7\u00e3o",exact:true}).click();await expect(page.getByRole("heading",{name:"Outra aba alterou a carreira",exact:true})).toBeVisible();
+    await page.getByRole("button",{name:"Carregar vers\u00e3o atual para comparar",exact:true}).click();
+    const leagueAfterCupWrite=await readTactics(page,full,"league-match") as {revision:string;context:{match:{matchId:string;competitionName:string;date:string}}};
+    expect(leagueAfterCupWrite.revision).toBe(cupRevision.revision);expect(leagueAfterCupWrite.context.match).toMatchObject({matchId:"league-match",competitionName:"Brasileirão",date:"2027-01-15"});
+    await expect(page.getByLabel("Disponibilidade para partida")).toHaveValue("league-match");
+    await page.screenshot({path:`${evidence}/qa44-cross-competition-date-conflict-desktop.png`,fullPage:true});
+    await page.getByRole("button",{name:"Manter meu rascunho para revis\u00e3o",exact:true}).click();
+    await expect(page.getByLabel("Disponibilidade para partida")).toHaveValue("league-match");expect(await snapshot(page)).toEqual(leagueDraftBeforeConflict);
+    await cupConflictTab.close();await page.getByRole("button",{name:"Salvar escala\u00e7\u00e3o",exact:true}).click();await expect(page.getByRole("status")).toHaveText("Escala\u00e7\u00e3o salva para esta partida.");
+    const leagueAfterResolution=await readTactics(page,full,"league-match") as {revision:string;confirmed:{matchId:string|null};context:{match:{matchId:string;date:string}}};
+    expect(leagueAfterResolution.confirmed.matchId).toBe("league-match");expect(leagueAfterResolution.context.match).toMatchObject({matchId:"league-match",date:"2027-01-15"});
+    await page.getByLabel("Disponibilidade para partida").selectOption("");
+    Object.assign(qa44Reproduction,{differentCompetitionConflict:true,conflictDate:"2027-01-15",serverChoiceResaved:true,keptDraftChoiceResaved:true,
+      leagueDraftKeptAcrossCupWrite:true,leagueSavedAfterResolution:true,leagueRevisionAfterResolution:leagueAfterResolution.revision});
+    progress("qa44","end",{durationMs:Date.now()-qa44Started,serverChoiceResaved:true,keptDraftResaved:true,refreshAndBack:true,crossCompetitionDateConflict:true});
 
     await saveChoice(page,1,"Pressão em casa","4-3-3","attacking");
     await saveChoice(page,2,"Jogo fora","5-4-1","defensive");
@@ -315,6 +382,10 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
     await redirectLegacyApiRequests(desktopContext);
     try{
       const phone=await desktopContext.newPage();phone.setDefaultTimeout(15000);await openEditor(phone,full);
+      const touchCenterMarker=phone.locator(".field-player").first();await touchCenterMarker.scrollIntoViewIfNeeded();
+      const touchCenterBox=await touchCenterMarker.boundingBox();expect(touchCenterBox).not.toBeNull();
+      await phone.touchscreen.tap(touchCenterBox!.x+touchCenterBox!.width/2,touchCenterBox!.y+touchCenterBox!.height/2);await expect(touchCenterMarker).toHaveAttribute("aria-pressed","true");
+      await phone.touchscreen.tap(touchCenterBox!.x+touchCenterBox!.width/2,touchCenterBox!.y+touchCenterBox!.height/2);await expect(touchCenterMarker).toHaveAttribute("aria-pressed","false");
       await phone.locator(".saved-choice-list summary").tap();await expect(phone.locator(".saved-choice-list li")).toHaveCount(3);
       await phone.screenshot({path:`${evidence}/escolhas-tecnicas-844x390.png`,fullPage:true});
       await phone.locator(".saved-choice-list li").filter({hasText:"Jogo fora revisto"}).getByRole("button",{name:"Carregar"}).tap();
@@ -323,6 +394,7 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
       await expect(phone.getByLabel("Nome (opcional)")).toBeVisible();await phone.screenshot({path:`${evidence}/substituir-escolha-toque-844x390.png`});
       await phone.getByLabel("Nome (opcional)").fill("Jogo fora no toque");await phone.getByLabel("Confirme a substituição de Jogo fora revisto").fill("Jogo fora revisto");
       await phone.getByRole("button",{name:"Salvar escolha técnica",exact:true}).tap();await expect(phone.getByRole("status")).toContainText("guardada");mobileChoiceReplacement=true;
+      await phone.getByLabel("Disponibilidade para partida").selectOption("");
       const phoneCandidate=phone.locator(".roster-available .roster-select").first();await phoneCandidate.tap();
       await expect(phone.locator(".field-preview").first()).toContainText("Como");
       await phoneCandidate.tap();
@@ -337,6 +409,8 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
       await expect(phone.getByRole("button",{name:"Salvar escalação",exact:true})).toBeEnabled();
       await phone.getByRole("button",{name:"Salvar escalação",exact:true}).tap();await expect(phone.getByRole("status")).toContainText("salvo");
       await phone.locator(".tactics-field").scrollIntoViewIfNeeded();await phone.screenshot({path:`${evidence}/editor-elenco-844x390.png`,fullPage:true});await phone.screenshot({path:`${evidence}/editor-elenco-844x390-viewport.png`});
+      const mobileSaved=await readTactics(phone,full) as {confirmed:{matchId:string|null;lineup:{starters:Array<unknown>}}};
+      expect(mobileSaved.confirmed.matchId).toBeNull();expect(mobileSaved.confirmed.lineup.starters).toHaveLength(11);
       expect(await phone.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBe(0);
     }finally{await desktopContext.close();}
 
@@ -344,27 +418,31 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
     await waitReady(pool,officialSave,accountId);await page.setViewportSize({width:1440,height:900});await openEditor(page,officialSave);
     const officialView=await readTactics(page,officialSave) as {players:Array<{occurrenceId:string}>;supported:{formations:Array<{id:string}>}};
     expect(officialRoster.playerCount).toBe(22);expect(officialView.players).toHaveLength(22);expect(officialView.supported.formations).toHaveLength(24);
-    const officialHitMatrix:Array<{width:number;formation:string;slot:string;hit:string|null}>=[];
+    const officialHitMatrix:Array<{width:number;formation:string;slot:string;hit:string|null}>=[];progress("qa05-official-center-matrix","start",{rosterPlayers:22,viewports:2,formations:24});const officialMatrixStarted=Date.now();
     for(const viewport of [{width:1440,height:900},{width:844,height:390}]){
+      const viewportStarted=Date.now();progress("qa05-official-center-matrix-viewport","start",{width:viewport.width});
       await page.setViewportSize(viewport);
-      for(const formation of officialView.supported.formations){
+      for(const [formationIndex,formation] of officialView.supported.formations.entries()){
         await page.getByLabel("Formação",{exact:true}).selectOption(formation.id);
         for(const marker of await page.locator(".field-player").all()){
-          await marker.scrollIntoViewIfNeeded();
-          const center=await marker.evaluate(element=>{const rect=element.getBoundingClientRect(),target=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);return {slot:element.getAttribute("data-slot-id")??"",hit:target?.closest<HTMLElement>(".field-player")?.dataset.slotId??null};});
+          const center=await marker.evaluate(element=>{element.scrollIntoView({block:"center",inline:"center"});const rect=element.getBoundingClientRect(),x=rect.left+rect.width/2,y=rect.top+rect.height/2,target=document.elementFromPoint(x,y);return {slot:element.getAttribute("data-slot-id")??"",hit:target?.closest<HTMLElement>(".field-player")?.dataset.slotId??null,x,y};});
           expect(center.hit,`Elenco oficial 22, ${formation.id}, ${viewport.width}px: ${JSON.stringify(center)}`).toBe(center.slot);
-          const box=await marker.boundingBox();expect(box).not.toBeNull();await page.mouse.click(box!.x+box!.width/2,box!.y+box!.height/2);
-          await expect(marker).toHaveAttribute("aria-pressed","true");await marker.click();await expect(marker).toHaveAttribute("aria-pressed","false");
+          await page.mouse.click(center.x,center.y);expect(await marker.getAttribute("aria-pressed")).toBe("true");
+          await page.keyboard.press("Enter");expect(await marker.getAttribute("aria-pressed")).toBe("false");
           officialHitMatrix.push({width:viewport.width,formation:formation.id,slot:center.slot,hit:center.hit});
         }
+        if((formationIndex+1)%6===0||formationIndex+1===officialView.supported.formations.length)progress("qa05-official-center-matrix-progress","end",{width:viewport.width,completedFormations:formationIndex+1,totalFormations:officialView.supported.formations.length});
       }
+      progress("qa05-official-center-matrix-viewport","end",{width:viewport.width,durationMs:Date.now()-viewportStarted,centerTargets:officialHitMatrix.filter(hit=>hit.width===viewport.width).length});
     }
     expect(officialHitMatrix).toHaveLength(528);await page.screenshot({path:`${evidence}/qa05-elenco-oficial-22-matriz-844x390.png`,fullPage:false});
+    progress("qa05-official-center-matrix","end",{durationMs:Date.now()-officialMatrixStarted,centerTargets:officialHitMatrix.length,desktop:officialHitMatrix.filter(item=>item.width===1440).length,landscape:officialHitMatrix.filter(item=>item.width===844).length});
     const qa05OfficialMatrix={catalogClub:officialRoster.clubName,sourcePlayerCount:officialRoster.playerCount,renderedPlayers:officialView.players.length,
       centers:officialHitMatrix.length,byViewport:{desktop:officialHitMatrix.filter(item=>item.width===1440).length,landscape:officialHitMatrix.filter(item=>item.width===844).length},allCentersClicked:true};
 
     await page.setViewportSize({width:1440,height:900});await openEditor(page,restricted);
     // QA-45: the coach recommendation can become stale while this editor remains open.
+    progress("qa45","start");const qa45Started=Date.now();
     const staleCoachView=await readTactics(page,restricted) as {recommendation:{starters:Array<{occurrenceId:string|null}>};players:Array<{occurrenceId:string}>};
     const newlyInjured=staleCoachView.recommendation.starters.find(player=>player.occurrenceId)?.occurrenceId;expect(newlyInjured).toBeTruthy();
     await page.getByLabel("Estilo").selectOption("vertical");const dirtyBeforeCoach=await snapshot(page);
@@ -434,9 +512,10 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
     const namedContext=page.locator(".tactics-context");await expect(namedContext).toContainText("Copa do Brasil");await expect(namedContext).toContainText(cupView.context.match.opponentClubName!);await expect(namedContext).not.toContainText(/fixture-club|cup-match|cup-2027/);
     await page.getByLabel("Estilo").selectOption("vertical");await page.getByRole("button",{name:"Salvar escalação",exact:true}).click();await expect(page.getByRole("status")).toHaveText("Escalação salva para esta partida.");
     const matchSaved=await readTactics(page,restricted,"cup-match") as {confirmed:{matchId:string|null}};expect(matchSaved.confirmed.matchId).toBe("cup-match");
+    progress("qa45","end",{durationMs:Date.now()-qa45Started,retryAfterFailedGet:true,undoRevalidatedEligibility:true,savedChoiceRevalidated:true,leagueAndCupAvailability:true,apiReadConfirmed:true});
     const browserEvidence={
       fullSave:full,restrictedSave:restricted,modelFormats:[1,2],route:"Central da carreira → Elenco e táticas → Escalação",formations:allFormationDrawings,
-      fieldMarkersClicked:["6-3-1","3-6-1"],centerClicks:hitChecks.length,centerClicksByWidth:{desktop:hitChecks.filter(hit=>hit.width===1440).length,landscape:hitChecks.filter(hit=>hit.width===844).length},frontThree:["Ponta esquerda","Centroavante","Ponta direita"],coachUsesRecommendedBench:true,coachUndo:true,keyboardFieldAdjustment:true,touchSectorAdjustment:true,roleChangePreservesCoordinates:true,originColors,adaptedPlayerRetainsAttackColor:true,ovrPreview:{player:tacticPlayer(49),origin:70,goalkeeper:8,matchedAfterSwap:true},
+      fieldMarkersClicked:["6-3-1","3-6-1"],centerClicks:{fixtureRoster:hitChecks.length,officialTwentyTwo:officialHitMatrix.length},centerClicksByWidth:{desktop:hitChecks.filter(hit=>hit.width===1440).length+officialHitMatrix.filter(hit=>hit.width===1440).length,landscape:hitChecks.filter(hit=>hit.width===844).length+officialHitMatrix.filter(hit=>hit.width===844).length},qa05InputModes:{mouseMatrix:true,touchCenter:true,keyboardCenter:qa05KeyboardActivation},frontThree:["Ponta esquerda","Centroavante","Ponta direita"],coachUsesRecommendedBench:true,coachUndo:true,keyboardFieldAdjustment:true,touchSectorAdjustment:true,roleChangePreservesCoordinates:true,originColors,adaptedPlayerRetainsAttackColor:true,ovrPreview:{player:tacticPlayer(49),origin:70,goalkeeper:8,matchedAfterSwap:true},
       rosterBoundary:{movedPlayer:movedId,movedName,now:"Reserva · 15/15"},firstReservePromotionPreservesOrder:true,clickClickFieldSwap:true,clickClickBankSwap:true,arrowSwapControls:0,savedLineupReopened:true,legacyElevenReopened:true,
       choices:serverChoices.choices.map(choice=>({slotNumber:choice.slotNumber,name:choice.name,formation:choice.formation,posture:choice.posture,starters:choice.starters.length})),
       choiceLoadUndo:true,choiceReplacement:true,choiceReplacementByKeyboard:true,choiceDeletionAndReuse:true,matchContextSave:{matchId:matchSaved.confirmed.matchId,status:"Escalação salva para esta partida."},competitionAndOpponentDisplay:{competition:cupView.context.match.competitionName,opponent:cupView.context.match.opponentClubName},availability:{eligibleReserves:9,injuredBelowAvailable:true,injuredSuspendedShownOnce:true,competitionOnlySuspensionEligibleInCup:true},
@@ -460,6 +539,7 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
       expect(await readTactics(phone,restricted,"cup-match").then((data:{players:Array<{occurrenceId:string;availability:{status:string}}>})=>data.players.find(player=>player.occurrenceId===tacticPlayer(20))?.availability.status)).toBe("eligible");
     }finally{await phoneContext.close();}
     await writeFile(`${evidence}/browser.json`,JSON.stringify({...browserEvidence,mobileChoiceReplacement},null,2)+"\n");expect(errors).toEqual([]);
+    progress("scenario","end",{durationMs:Date.now()-scenarioStarted,centerTargets:officialHitMatrix.length,errors:errors.length});
   }catch(error){
     console.error(JSON.stringify({url:page.url(),errors,body:(await page.locator("body").innerText()).slice(0,2500)}));
     await page.screenshot({path:"test-results/task0191-failure.png",fullPage:true});throw error;

@@ -23,6 +23,8 @@
     "verify:architecture": "node backend/scripts/check-architecture.mjs",
     "test": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run",
     "test:e2e": "node --env-file-if-exists=.env node_modules/@playwright/test/cli.js test",
+    "test:e2e:watch-db": "node --env-file-if-exists=.env scripts/e2e-db-watch.mjs",
+    "test:e2e:snapshot": "node --env-file-if-exists=.env scripts/e2e-db-snapshot.mjs",
     "build:backend": "tsc -p backend/tsconfig.build.json",
     "build:frontend": "npm run build --workspace=@futebas/frontend",
     "build": "npm run build:backend && npm run build:frontend",

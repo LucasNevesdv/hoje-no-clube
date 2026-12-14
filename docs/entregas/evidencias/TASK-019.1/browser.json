@@ -1,6 +1,6 @@
 {
-  "fullSave": "e7f7952c-55f3-51c6-a549-1829fa7ab7b9",
-  "restrictedSave": "603c7305-0908-5396-ad43-8080f335bc6b",
+  "fullSave": "dff96a54-fde6-5b94-8b8c-c2d41ed29d46",
+  "restrictedSave": "690d7c1e-461a-529d-ae78-6857acce37a7",
   "modelFormats": [
     1,
     2
@@ -36,10 +36,18 @@
     "6-3-1",
     "3-6-1"
   ],
-  "centerClicks": 528,
+  "centerClicks": {
+    "fixtureRoster": 528,
+    "officialTwentyTwo": 528
+  },
   "centerClicksByWidth": {
-    "desktop": 264,
-    "landscape": 264
+    "desktop": 528,
+    "landscape": 528
+  },
+  "qa05InputModes": {
+    "mouseMatrix": true,
+    "touchCenter": true,
+    "keyboardCenter": true
   },
   "frontThree": [
     "Ponta esquerda",
@@ -144,8 +152,22 @@
       "newerFormationBeforeReentry": "3-6-1",
       "staleDraftOnReentry": "6-3-1",
       "conflictOnReentry": true,
+      "backNavigationRestoredDraft": true,
+      "refreshRestoredConflict": true,
       "explicitServerChoice": true,
-      "staleDraftOverwroteNewerRevision": false
+      "staleDraftOverwroteNewerRevision": false,
+      "serverChoiceResaved": true,
+      "serverChoiceFormation": "4-3-3",
+      "keepDraftChoiceResaved": true,
+      "keptDraftFormation": "5-3-2",
+      "serverRevisionBeforeDraftSave": "8",
+      "revisionAfterDraftSave": "9",
+      "differentCompetitionConflict": true,
+      "conflictDate": "2027-01-15",
+      "keptDraftChoiceResaved": true,
+      "leagueDraftKeptAcrossCupWrite": true,
+      "leagueSavedAfterResolution": true,
+      "leagueRevisionAfterResolution": "11"
     },
     "legacyCoincidentMarkers": {
       "coincidentOccurrenceIds": [

@@ -4,18 +4,20 @@ const apiPort = process.env.E2E_API_PORT ?? "3000";
 const webPort = process.env.E2E_WEB_PORT ?? "5173";
 const apiBaseUrl = process.env.E2E_API_BASE_URL ?? `http://127.0.0.1:${apiPort}`;
 const webBaseUrl = process.env.E2E_WEB_BASE_URL ?? `http://127.0.0.1:${webPort}`;
+const diagnosticMode = process.env.E2E_DIAGNOSTICS === "1";
 
 export default defineConfig({
   testDir: "./frontend/tests/e2e",
   // The browser scenarios share PostgreSQL state and sometimes switch the active catalog.
   fullyParallel: false,
   workers: 1,
-  reporter: "list",
+  reporter: [["list"], ["./frontend/tests/e2e/lifecycle-reporter.mjs"]],
   use: {
     baseURL: webBaseUrl,
     headless: true,
     locale: "pt-BR",
-    timezoneId: "America/Sao_Paulo"
+    timezoneId: "America/Sao_Paulo",
+    ...(diagnosticMode ? { trace: "retain-on-failure", screenshot: "only-on-failure" } : {})
   },
   webServer: [
     {

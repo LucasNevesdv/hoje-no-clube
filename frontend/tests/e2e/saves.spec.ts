@@ -37,6 +37,30 @@ let identityRemovedForHash: string | null = null;
 let preparedBaseCorruptedForHash: string | null = null;
 let cryptoServices: ReturnType<typeof createNodeAuthCrypto>;
 
+function e2eProgress(step: string, phase: "start" | "end" | "error", details: Record<string, unknown> = {}): void {
+  if (process.env.E2E_DIAGNOSTICS !== "1") return;
+  console.info(`FUTEBAS_E2E_PROGRESS ${JSON.stringify({
+    at: new Date().toISOString(),
+    test: test.info().titlePath.join(" › "),
+    step,
+    phase,
+    ...details
+  })}`);
+}
+
+async function measuredCleanupStep<T>(step: string, operation: () => Promise<T>): Promise<T> {
+  const started = performance.now();
+  e2eProgress(step, "start");
+  try {
+    const result = await operation();
+    e2eProgress(step, "end", { durationMs: Math.round(performance.now() - started) });
+    return result;
+  } catch (error) {
+    e2eProgress(step, "error", { durationMs: Math.round(performance.now() - started), errorType: error instanceof Error ? error.name : "unknown" });
+    throw error;
+  }
+}
+
 function password(): string {
   return `${randomBytes(24).toString("base64url")}A7!`;
 }
@@ -142,47 +166,57 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
   });
 
   test.beforeEach(async () => {
+    e2eProgress("beforeEach:verify-database", "start");
     await verifyDatabaseIdentity(migratorPool, "test", "futebas_migrator");
     accounts = [];
+    e2eProgress("beforeEach:verify-database", "end");
   });
 
   test.afterEach(async () => {
-    await migratorPool.query("DROP TRIGGER IF EXISTS task015_e2e_fail_initialization_after_create ON save_world_initializations");
-    await migratorPool.query("DROP FUNCTION IF EXISTS task015_e2e_corrupt_prepared_base_after_create()");
+    const cleanupStarted = performance.now();
+    e2eProgress("afterEach:start", "start", { trackedAccounts: accounts.length });
+    await measuredCleanupStep("afterEach:drop-fixture-trigger", () => migratorPool.query("DROP TRIGGER IF EXISTS task015_e2e_fail_initialization_after_create ON save_world_initializations").then(() => undefined));
+    await measuredCleanupStep("afterEach:drop-fixture-function", () => migratorPool.query("DROP FUNCTION IF EXISTS task015_e2e_corrupt_prepared_base_after_create()").then(() => undefined));
     if (preparedBaseCorruptedForHash) {
-      await migratorPool.query(
+      await measuredCleanupStep("afterEach:restore-world-base", () => migratorPool.query(
         `UPDATE catalog_world_base_versions base
          SET player_count = (SELECT count(*) FROM catalog_players player WHERE player.source_sha256 = base.source_sha256)
          WHERE base.source_sha256 = $1 AND base.player_count = 0`,
         [preparedBaseCorruptedForHash]
-      );
+      ).then(() => undefined));
       preparedBaseCorruptedForHash = null;
     }
     if (identityRemovedForHash) {
-      await identityStore.initializeAssignments(identityRemovedForHash);
-      await new PostgresWorldBasePreparation(migratorPool).prepare(identityRemovedForHash);
+      await measuredCleanupStep("afterEach:restore-identities", async () => {
+        await identityStore.initializeAssignments(identityRemovedForHash!);
+        await new PostgresWorldBasePreparation(migratorPool).prepare(identityRemovedForHash!);
+      });
       identityRemovedForHash = null;
     }
     if (accounts.length) {
-      await verifyDatabaseIdentity(migratorPool, "test", "futebas_migrator");
-      await expect.poll(async () => {
+      await measuredCleanupStep("afterEach:verify-test-target", () => verifyDatabaseIdentity(migratorPool, "test", "futebas_migrator"));
+      await measuredCleanupStep("afterEach:wait-for-initialization-jobs", () => expect.poll(async () => {
         const result = await migratorPool.query<{ active_jobs: number }>(
           `SELECT count(*)::int AS active_jobs FROM save_world_initializations
            WHERE account_id = ANY($1::uuid[]) AND status IN ('pending', 'running')`,
           [accounts.map((item) => item.accountId)]
         );
         return result.rows[0]?.active_jobs ?? 0;
-      }, { timeout: 60_000, intervals: [100, 250, 500, 1_000] }).toBe(0);
+      }, { timeout: 60_000, intervals: [100, 250, 500, 1_000] }).toBe(0));
       if (process.env.E2E_RETAIN_TEST_ACCOUNTS === "1") {
         // This suite runs against a dedicated disposable database. Keep its synthetic accounts
         // until the whole run ends; cascading deletion of full official careers can dominate QA.
         accounts = [];
+        e2eProgress("afterEach:end-retained", "end", { durationMs: Math.round(performance.now() - cleanupStarted) });
         return;
       }
-      await migratorPool.query("DELETE FROM auth_login_attempts WHERE key_hash = ANY($1::text[])", [accounts.map((item) => item.attemptHash)]);
-      await migratorPool.query("DELETE FROM accounts WHERE id = ANY($1::uuid[])", [accounts.map((item) => item.accountId)]);
+      const accountIds = accounts.map((item) => item.accountId);
+      const attemptHashes = accounts.map((item) => item.attemptHash);
+      await measuredCleanupStep("afterEach:delete-login-attempts", () => migratorPool.query("DELETE FROM auth_login_attempts WHERE key_hash = ANY($1::text[])", [attemptHashes]).then(() => undefined));
+      await measuredCleanupStep("afterEach:delete-account-cascade", () => migratorPool.query("DELETE FROM accounts WHERE id = ANY($1::uuid[])", [accountIds]).then(() => undefined));
       accounts = [];
     }
+    e2eProgress("afterEach:end", "end", { durationMs: Math.round(performance.now() - cleanupStarted) });
   });
 
   test.afterAll(async () => {

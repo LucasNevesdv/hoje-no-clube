@@ -10,6 +10,17 @@ const novori = "c_958561530db5b3b2";
 const bayern = "c_0fd83f65af3938e6";
 const pending = "c_0d3e36219f68c165";
 const evidence = "docs/entregas/evidencias/TASK-017.1";
+
+async function measured<T>(step:string,operation:()=>Promise<T>):Promise<T>{
+  const started=performance.now();
+  console.info(`FUTEBAS_E2E_PROGRESS ${JSON.stringify({at:new Date().toISOString(),step:`crest-scenario:${step}`,phase:"start"})}`);
+  try{
+    return await operation();
+  }finally{
+    console.info(`FUTEBAS_E2E_PROGRESS ${JSON.stringify({at:new Date().toISOString(),step:`crest-scenario:${step}`,phase:"end",durationMs:Math.round(performance.now()-started)})}`);
+  }
+}
+
 export async function assertLoaded(page: Page, id: string, selector = ".club-crest") {
   const crest = page.locator(`${selector}[data-club-id="${id}"]`).first();
   await expect(crest).toHaveAttribute("data-crest-status","available");
@@ -29,27 +40,33 @@ async function openSavesAndWait(page:Page,count:number) {
   return Math.round(performance.now()-started);
 }
 export async function crestScenario(page: Page, browser: Browser, pool: Pool, accountId: string) {
-  await prepareCrestTestCatalog(pool);
+  await measured("prepare-official-catalog",()=>prepareCrestTestCatalog(pool));
   const previous = (await pool.query("SELECT source_sha256 FROM catalog_import_versions WHERE is_active")).rows[0]?.source_sha256;
   const requests: string[] = [];
   page.on("request",request => { if(request.url().includes("/club-crests/")) requests.push(request.url()); });
   await mkdir(evidence,{recursive:true});
   try {
-    await pool.query("UPDATE catalog_import_versions SET is_active=false WHERE is_active");
-    await pool.query("UPDATE catalog_import_versions SET is_active=true WHERE source_sha256=$1",[officialVersion]);
-    await pool.query(`CREATE OR REPLACE FUNCTION task0171_legacy() RETURNS trigger LANGUAGE plpgsql AS $$
+    await measured("activate-official-catalog",async()=>{
+      await pool.query("UPDATE catalog_import_versions SET is_active=false WHERE is_active");
+      await pool.query("UPDATE catalog_import_versions SET is_active=true WHERE source_sha256=$1",[officialVersion]);
+    });
+    await measured("install-legacy-model-fixture",async()=>{
+      await pool.query(`CREATE OR REPLACE FUNCTION task0171_legacy() RETURNS trigger LANGUAGE plpgsql AS $$
       BEGIN IF NEW.manager_name='Escudos legado' THEN NEW.world_model=1; END IF; RETURN NEW; END $$`);
-    await pool.query("CREATE TRIGGER task0171_legacy BEFORE INSERT ON saves FOR EACH ROW EXECUTE FUNCTION task0171_legacy()");
+      await pool.query("CREATE TRIGGER task0171_legacy BEFORE INSERT ON saves FOR EACH ROW EXECUTE FUNCTION task0171_legacy()");
+    });
     const create = (slot: number, name: string, clubId = novori) => page.evaluate(async body => {
       const response = await fetch("http://127.0.0.1:3000/saves",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()},body:JSON.stringify(body)});
       if (!response.ok) throw new Error(`Create: ${response.status} ${await response.text()}`);
       return (await response.json()).save.id as string;
     },{managerName:name,catalogVersion:officialVersion,clubId,slotNumber:slot});
     const ready = async (id:string) => expect.poll(async ()=>(await pool.query("SELECT lifecycle_state FROM saves WHERE id=$1 AND account_id=$2",[id,accountId])).rows[0]?.lifecycle_state,{timeout:180000}).toBe("ready");
-    const legacy = await create(1,"Escudos legado"); await ready(legacy);
-    await pool.query("DROP TRIGGER task0171_legacy ON saves");
-    await pool.query("DROP FUNCTION task0171_legacy()");
-    await openSavesAndWait(page,1); await assertLoaded(page,novori);
+    const legacy = await measured("create-and-prepare-snapshot-v1-career",async()=>{const id=await create(1,"Escudos legado");await ready(id);return id;});
+    await measured("remove-legacy-model-fixture",async()=>{
+      await pool.query("DROP TRIGGER task0171_legacy ON saves");
+      await pool.query("DROP FUNCTION task0171_legacy()");
+    });
+    await measured("open-first-saves-list",async()=>{await openSavesAndWait(page,1);await assertLoaded(page,novori);});
     await page.screenshot({path:`${evidence}/vagas-desktop.png`});
     const choose = async (label:string,value:string) => {
       await page.getByRole("combobox",{name:label,exact:true}).fill(value);
@@ -67,24 +84,28 @@ export async function crestScenario(page: Page, browser: Browser, pool: Pool, ac
     await expect(page.getByLabel("Nome do gestor")).toHaveValue("Escudos Bayern");
     await page.screenshot({path:`${evidence}/novo-jogo-desktop.png`,fullPage:true});
     const start = performance.now();
-    await page.getByRole("button",{name:"Iniciar jogo"}).click();
-    await expect(page).toHaveURL(/\/career\/[a-f0-9-]+$/,{timeout:30000});
+    await measured("create-bayern-career-from-browser",async()=>{
+      await page.getByRole("button",{name:"Iniciar jogo"}).click();
+      await expect(page).toHaveURL(/\/career\/[a-f0-9-]+$/,{timeout:30000});
+    });
     const creationMs = Math.round(performance.now()-start);
     const german = page.url().split("/").at(-1)!;
     await assertLoaded(page,bayern);
-    const modern = await create(3,"Escudos base preparada"); await ready(modern);
+    const modern = await measured("create-and-prepare-catalog-base-v2-career",async()=>{const id=await create(3,"Escudos base preparada");await ready(id);return id;});
     const models = (await pool.query("SELECT s.id,s.world_model,s.world_date::text,s.catalog_version_sha256 FROM saves s JOIN account_save_slots slots ON slots.save_id=s.id AND slots.account_id=s.account_id WHERE s.account_id=$1 ORDER BY slots.slot_number",[accountId])).rows;
     expect(models.find(r=>r.id===legacy).world_model).toBe(1);
     expect(models.find(r=>r.id===modern).world_model).toBe(2);
     const centralTimes: number[] = [],saveListTimes: number[] = [];
-    for (const [id,club] of [[legacy,novori],[modern,novori],[german,bayern]]) {
-      saveListTimes.push(await openSavesAndWait(page,3)); await assertLoaded(page,club);
-      const card = page.locator(".save-card").filter({hasText:id===legacy?"Escudos legado":id===modern?"Escudos base preparada":"Escudos Bayern"});
-      const before = performance.now(); await card.getByRole("button",{name:"Continuar jogo"}).click();
-      await assertLoaded(page,club); centralTimes.push(Math.round(performance.now()-before));
-      await page.locator('[data-panel-id="squad-tactics"]').click();
-      await assertLoaded(page,club); await page.reload(); await assertLoaded(page,club);
-      await page.getByText("Central da carreira",{exact:false}).click(); await assertLoaded(page,club);
+    for (const [index,[id,club]] of [[legacy,novori],[modern,novori],[german,bayern]].entries()) {
+      await measured(`browse-career-${index+1}-of-3`,async()=>{
+        saveListTimes.push(await openSavesAndWait(page,3)); await assertLoaded(page,club);
+        const card = page.locator(".save-card").filter({hasText:id===legacy?"Escudos legado":id===modern?"Escudos base preparada":"Escudos Bayern"});
+        const before = performance.now(); await card.getByRole("button",{name:"Continuar jogo"}).click();
+        await assertLoaded(page,club); centralTimes.push(Math.round(performance.now()-before));
+        await page.locator('[data-panel-id="squad-tactics"]').click();
+        await assertLoaded(page,club); await page.reload(); await assertLoaded(page,club);
+        await page.getByText("Central da carreira",{exact:false}).click(); await assertLoaded(page,club);
+      });
     }
     await page.goto(`/career/${modern}`); await assertLoaded(page,novori);
     await page.screenshot({path:`${evidence}/central-desktop.png`});
@@ -152,8 +173,10 @@ export async function crestScenario(page: Page, browser: Browser, pool: Pool, ac
       await writeFile("test-results/crest-restart-private.json",JSON.stringify({accountId,models,storageState:await page.context().storageState()}));
     }
   } finally {
-    await pool.query("DROP TRIGGER IF EXISTS task0171_legacy ON saves"); await pool.query("DROP FUNCTION IF EXISTS task0171_legacy()");
-    await pool.query("UPDATE catalog_import_versions SET is_active=false WHERE is_active");
-    if(previous) await pool.query("UPDATE catalog_import_versions SET is_active=true WHERE source_sha256=$1",[previous]);
+    await measured("restore-catalog-activation",async()=>{
+      await pool.query("DROP TRIGGER IF EXISTS task0171_legacy ON saves"); await pool.query("DROP FUNCTION IF EXISTS task0171_legacy()");
+      await pool.query("UPDATE catalog_import_versions SET is_active=false WHERE is_active");
+      if(previous) await pool.query("UPDATE catalog_import_versions SET is_active=true WHERE source_sha256=$1",[previous]);
+    });
   }
 }

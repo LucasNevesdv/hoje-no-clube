@@ -1,0 +1,83 @@
+{
+  "capturedAt": "2026-12-14T14:52:46.493Z",
+  "label": "after-node26-reused-e2e",
+  "observer": {
+    "database": "postgres",
+    "role": "postgres",
+    "postgresVersion": "18.6"
+  },
+  "databases": [
+    {
+      "datname": "gestor_futebol_dev",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:development",
+      "size": "387 MB"
+    },
+    {
+      "datname": "gestor_futebol_test",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test",
+      "size": "741 MB"
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "development",
+      "database": "gestor_futebol_dev",
+      "role": "futebas_migrator",
+      "postgresVersion": "18.6",
+      "activeCatalog": {
+        "sha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+        "status": "complete"
+      },
+      "counts": {
+        "accounts": 0,
+        "saves": 0,
+        "migrations": 22,
+        "latest_migration": "0022_world_base_statement_invalidation",
+        "complete_catalog_versions": 1,
+        "active_initialization_jobs": 0
+      },
+      "jobStates": [],
+      "officialCatalog": {
+        "countries": 96,
+        "divisions": 200,
+        "clubs": 3326,
+        "players": 78405,
+        "player_positions": 140136
+      }
+    },
+    {
+      "name": "test",
+      "database": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "postgresVersion": "18.6",
+      "activeCatalog": {
+        "sha256": "526ea5a1ccb8ee9513b2b3e5ae37a1b4388d95a4e6c968a06ee2a4443f09160e",
+        "status": "complete"
+      },
+      "counts": {
+        "accounts": 26,
+        "saves": 54,
+        "migrations": 22,
+        "latest_migration": "0022_world_base_statement_invalidation",
+        "complete_catalog_versions": 6,
+        "active_initialization_jobs": 0
+      },
+      "jobStates": [
+        {
+          "status": "completed",
+          "count": 54
+        }
+      ],
+      "officialCatalog": {
+        "countries": 96,
+        "divisions": 200,
+        "clubs": 3326,
+        "players": 78405,
+        "player_positions": 140136
+      }
+    }
+  ],
+  "activity": []
+}
