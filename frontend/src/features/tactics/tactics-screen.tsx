@@ -104,7 +104,7 @@ export function TacticsScreen({save,search}:{save:SaveView;search:string}) {
     <div className="tactics-context-row"><label>Disponibilidade para<select aria-label="Disponibilidade para partida" value={editor.activeMatchId??""} disabled={disabled} onChange={event=>void editor.chooseMatch(event.target.value||null)}>
       <option value="">Time-base · competição pendente</option>{view.matches.map(match=><option key={match.matchId} value={match.matchId}>{match.competitionName} · {returnDate(match.date)} · {match.opponentClubName??match.opponentClubId}</option>)}
     </select></label><p className="tactics-context">{view.context.match?`${view.context.match.competitionName} · ${returnDate(view.context.match.date)} · ${save.club.name} x ${view.context.match.opponentClubName??view.context.match.opponentClubId}`:`Time-base · ${view.worldDate} · suspensões pendentes permanecem bloqueadas até a competição ser definida.`}</p></div>
-    {editor.error&&<div role="alert" className="tactics-message error">{editor.error}</div>}
+    {editor.error&&<div role="alert" className="tactics-message error"><span>{editor.error}</span>{editor.retryAvailable&&<button type="button" disabled={editor.pending} onClick={editor.retry}>Tentar novamente</button>}</div>}
     <p role="status" className="tactics-message">{editor.notice||"Selecione um atleta e depois outro para trocar de lugar."}</p>
     {editor.conflict&&<section className="tactics-conflict"><h2>Outra aba alterou a carreira</h2><p>Seu rascunho permanece aqui. Compare as versões antes de decidir.</p><button disabled={editor.pending} onClick={()=>void editor.compare()}>Carregar versão atual para comparar</button>
       {editor.comparison&&<><div className="comparison-grid">{(["server","draft"] as const).map(side=>{

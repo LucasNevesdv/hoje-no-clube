@@ -2,7 +2,7 @@ import {expect,type Page,type Browser,type Locator} from "@playwright/test";
 import type {Pool} from "pg";
 import {mkdir,writeFile} from "node:fs/promises";
 import {alignmentDefinition} from "../../../backend/tests/fixtures/catalog/alignment-definition.js";
-import {prepareTacticsFixture,tacticsClub,tacticPlayer} from "../../../backend/tests/fixtures/catalog/tactics-fixture.js";
+import {prepareOfficialTwentyTwoTacticsFixture,prepareTacticsFixture,tacticsClub,tacticPlayer} from "../../../backend/tests/fixtures/catalog/tactics-fixture.js";
 import { WEB_BASE_URL, redirectLegacyApiRequests } from "../e2e/test-urls.js";
 
 const evidence="docs/entregas/evidencias/TASK-019.1";
@@ -185,18 +185,45 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
     const legacyRead=await readTactics(page,full) as {effectiveLineup:{starters:Array<{occurrenceId:string|null}>}};expect(legacyRead.effectiveLineup.starters.filter(player=>player.occurrenceId)).toHaveLength(11);
     await expect(page.locator(`.field-player[data-player-id="${volanteId}"]`)).toHaveAttribute("data-position","CM");
 
+    // QA-05: reproduce a legacy lineup whose two center backs share persisted coordinates.
+    const overlapping=JSON.parse(JSON.stringify(saved.confirmed)) as {lineup:{starters:Array<{occurrenceId:string;position:string;x:number;y:number}>}};
+    const centerBacks=overlapping.lineup.starters.filter(player=>player.position==="CB");expect(centerBacks.length).toBeGreaterThanOrEqual(2);
+    centerBacks[1]!.x=centerBacks[0]!.x;centerBacks[1]!.y=centerBacks[0]!.y;
+    await pool.query("UPDATE save_tactics SET confirmed=$3::jsonb WHERE account_id=$1 AND save_id=$2 AND club_id=$4",[accountId,full,JSON.stringify(overlapping),tacticsClub]);
+    await page.reload();await openEditor(page,full);
+    const legacyChooser=page.getByRole("group",{name:"Vagas com coordenadas de origem coincidentes"});await expect(legacyChooser).toBeVisible();
+    const chooserButton=legacyChooser.getByRole("button").filter({hasText:"Tactics Athlete 10"}).first();await chooserButton.focus();await chooserButton.press("Enter");
+    const chosenFromName=page.locator(`.field-player[data-player-id="${centerBacks[0]!.occurrenceId}"]`);await expect(chosenFromName).toHaveAttribute("aria-pressed","true");
+    await chooserButton.press("Enter");await expect(chosenFromName).toHaveAttribute("aria-pressed","false");
+    const coincidentIds=centerBacks.slice(0,2).map(player=>player.occurrenceId),qa05Hits:Array<{viewport:number;slot:string;hit:string|null}>=[];
+    for(const viewport of [{width:1440,height:900},{width:844,height:390}]){
+      await page.setViewportSize(viewport);
+      for(const id of coincidentIds){
+        const marker=page.locator(`.field-player[data-player-id="${id}"]`);await marker.scrollIntoViewIfNeeded();
+        const hit=await marker.evaluate(element=>{const rect=element.getBoundingClientRect(),target=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);return {slot:element.getAttribute("data-slot-id")??"",hit:target?.closest<HTMLElement>(".field-player")?.dataset.slotId??null};});
+        expect(hit.hit,`Centro legado em ${viewport.width}px: ${JSON.stringify(hit)}`).toBe(hit.slot);qa05Hits.push({viewport:viewport.width,slot:hit.slot,hit:hit.hit});
+        const box=await marker.boundingBox();expect(box).not.toBeNull();await page.mouse.click(box!.x+box!.width/2,box!.y+box!.height/2);
+        await expect(marker).toHaveAttribute("aria-pressed","true");await marker.click();await expect(marker).toHaveAttribute("aria-pressed","false");
+      }
+    }
+    const persistedOverlap=(await pool.query<{confirmed:{lineup:{starters:Array<{occurrenceId:string;x:number;y:number}>}}}>("SELECT confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2 AND club_id=$3",[accountId,full,tacticsClub])).rows[0]!.confirmed.lineup.starters.filter(player=>coincidentIds.includes(player.occurrenceId));
+    expect(persistedOverlap[0]!.x).toBe(persistedOverlap[1]!.x);expect(persistedOverlap[0]!.y).toBe(persistedOverlap[1]!.y);
+    const qa05LegacyReproduction={coincidentOccurrenceIds:coincidentIds,hitTests:qa05Hits,persistedCoordinatesPreserved:true,keyboardNameChooser:true};
+
     // QA-07: the server commits the command, but its first response is lost in transit.
-    const tacticsPath=`**/saves/${full}/tactics`;let putAttempts=0,firstIdempotencyKey="",retryIdempotencyKey="";
+    const tacticsPath=`**/saves/${full}/tactics`;let putAttempts=0,firstIdempotencyKey="",retryIdempotencyKey="",firstCommandBody:unknown,retryCommandBody:unknown;
     await page.route(tacticsPath,async route=>{
       if(route.request().method()!=="PUT"){await route.continue();return;}
       putAttempts++;const key=route.request().headers()["idempotency-key"]??"";
-      if(putAttempts===1){firstIdempotencyKey=key;const response=await route.fetch();expect(response.status()).toBe(200);await route.abort("failed");return;}
-      retryIdempotencyKey=key;await route.continue();
+      if(putAttempts===1){firstIdempotencyKey=key;firstCommandBody=route.request().postDataJSON();const response=await route.fetch();expect(response.status()).toBe(200);await route.abort("failed");return;}
+      retryIdempotencyKey=key;retryCommandBody=route.request().postDataJSON();await route.continue();
     });
     await page.getByLabel("Formação",{exact:true}).selectOption("4-2-3-1");await expect(page.locator('.field-player:not([data-player-id=""])')).toHaveCount(11);
     await page.getByRole("button",{name:"Salvar escalação",exact:true}).click();await expect(page.getByRole("button",{name:"Tentar novamente o salvamento",exact:true})).toBeVisible();
     await expect(page.getByRole("alert")).toContainText("Seu rascunho está preservado");
     await page.screenshot({path:`${evidence}/retry-resposta-perdida-desktop.png`,fullPage:true});
+    await page.locator(".squad-nav a").first().click();await expect(page.locator(".squad-tabs")).toBeVisible();
+    await page.locator(".squad-tabs a").filter({hasText:"Escala"}).click();await expect(page.getByRole("button",{name:"Tentar novamente o salvamento",exact:true})).toBeVisible();
     const receiptBefore=(await pool.query<{revision:string;receipts:number;events:number}>(`SELECT s.revision::text AS revision,count(DISTINCT cr.command_id)::int AS receipts,count(DISTINCT e.event_id)::int AS events
       FROM saves s LEFT JOIN command_receipts cr ON cr.account_id=s.account_id AND cr.save_id=s.id AND cr.command_type='tactics.confirm' AND cr.idempotency_key=$3
       LEFT JOIN events e ON e.account_id=cr.account_id AND e.save_id=cr.save_id AND e.command_id=cr.command_id
@@ -207,8 +234,9 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
       FROM saves s LEFT JOIN command_receipts cr ON cr.account_id=s.account_id AND cr.save_id=s.id AND cr.command_type='tactics.confirm' AND cr.idempotency_key=$3
       LEFT JOIN events e ON e.account_id=cr.account_id AND e.save_id=cr.save_id AND e.command_id=cr.command_id
       WHERE s.account_id=$1 AND s.id=$2 GROUP BY s.revision`,[accountId,full,firstIdempotencyKey])).rows[0];
-    expect(putAttempts).toBe(2);expect(retryIdempotencyKey).toBe(firstIdempotencyKey);expect(receiptAfter).toEqual(receiptBefore);
-    retryProof={responseLostAfterCommit:true,retryEnabled:true,idempotencyKeyReused:retryIdempotencyKey===firstIdempotencyKey,receipts:receiptAfter.receipts,events:receiptAfter.events,revisionBeforeRetry:receiptBefore.revision,revisionAfterRetry:receiptAfter.revision};
+    expect(putAttempts).toBe(2);expect(retryIdempotencyKey).toBe(firstIdempotencyKey);expect(retryCommandBody).toEqual(firstCommandBody);expect(receiptAfter).toEqual(receiptBefore);
+    retryProof={responseLostAfterCommit:true,retryEnabled:true,reentryBeforeRetry:true,idempotencyKeyReused:retryIdempotencyKey===firstIdempotencyKey,
+      bodyReused:JSON.stringify(retryCommandBody)===JSON.stringify(firstCommandBody),receipts:receiptAfter.receipts,events:receiptAfter.events,revisionBeforeRetry:receiptBefore.revision,revisionAfterRetry:receiptAfter.revision};
     await page.unroute(tacticsPath);
 
     // QA-20: two tabs edit from one revision and compare tactical dimensions, starters, bench and order.
@@ -234,6 +262,29 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
     await page.screenshot({path:`${evidence}/comparacao-conflito-duas-abas-desktop.png`,fullPage:true});
     conflictProof={serverFormation:"4-2-3-1",draftFormation:"4-3-3",serverStarter:replacementName,draftStarter:oldStarterName,staleWriteRejected:true};
     await page.getByRole("button",{name:"Usar versão do servidor",exact:true}).click();await expect(page.getByLabel("Formação",{exact:true})).toHaveValue("4-2-3-1");await concurrent.close();
+
+    // QA-44: retain a dirty draft across route unmount and compare it with another tab's save.
+    const sourceView=await readTactics(page,full) as {revision:string};
+    await page.getByLabel("Formação",{exact:true}).selectOption("6-3-1");
+    const retainedDraft=await snapshot(page);
+    await page.locator(".squad-nav a").first().click();await expect(page.locator(".squad-tabs")).toBeVisible();
+    const reentryWriter=await page.context().newPage();reentryWriter.setDefaultTimeout(15000);await openEditor(reentryWriter,full);
+    await reentryWriter.getByLabel("Formação",{exact:true}).selectOption("3-6-1");
+    await reentryWriter.getByRole("button",{name:"Salvar escalação",exact:true}).click();await expect(reentryWriter.getByRole("status")).toContainText("salvo");
+    const writerView=await readTactics(reentryWriter,full) as {revision:string;confirmed:{lineup:{formation:string}}};
+    await reentryWriter.close();await page.locator(".squad-tabs a").filter({hasText:"Escala"}).click();await expect(page.locator(".field-player")).toHaveCount(11);
+    const reopenedDraft=await snapshot(page),beforeStaleWrite=await readTactics(page,full) as {revision:string;confirmed:{lineup:{formation:string}}};
+    expect(reopenedDraft.formation).toBe(retainedDraft.formation);expect(sourceView.revision).not.toBe(writerView.revision);expect(beforeStaleWrite.revision).toBe(writerView.revision);
+    await expect(page.getByRole("heading",{name:"Outra aba alterou a carreira",exact:true})).toBeVisible();
+    await page.getByRole("button",{name:"Carregar versão atual para comparar",exact:true}).click();await expect(page.locator(".comparison-version")).toHaveCount(2);
+    await expect(page.locator(".comparison-version").nth(0)).toContainText(writerView.confirmed.lineup.formation);
+    await expect(page.locator(".comparison-version").nth(1)).toContainText(retainedDraft.formation);
+    await page.getByRole("button",{name:"Usar versão do servidor",exact:true}).click();
+    const afterStaleWrite=await readTactics(page,full) as {revision:string;confirmed:{lineup:{formation:string}}};
+    expect(afterStaleWrite.revision).toBe(writerView.revision);expect(afterStaleWrite.confirmed.lineup.formation).toBe(writerView.confirmed.lineup.formation);
+    const qa44Reproduction={sourceRevisionBeforeLeaving:sourceView.revision,revisionWrittenByOtherTab:writerView.revision,
+      newerFormationBeforeReentry:writerView.confirmed.lineup.formation,staleDraftOnReentry:reopenedDraft.formation,
+      conflictOnReentry:true,explicitServerChoice:true,staleDraftOverwroteNewerRevision:false};
 
     await saveChoice(page,1,"Pressão em casa","4-3-3","attacking");
     await saveChoice(page,2,"Jogo fora","5-4-1","defensive");
@@ -289,7 +340,56 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
       expect(await phone.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth)).toBe(0);
     }finally{await desktopContext.close();}
 
+    const officialRoster=await prepareOfficialTwentyTwoTacticsFixture(pool),officialSave=await createSave(page,officialRoster.hash,3,"TASK-019.1 roster 22");
+    await waitReady(pool,officialSave,accountId);await page.setViewportSize({width:1440,height:900});await openEditor(page,officialSave);
+    const officialView=await readTactics(page,officialSave) as {players:Array<{occurrenceId:string}>;supported:{formations:Array<{id:string}>}};
+    expect(officialRoster.playerCount).toBe(22);expect(officialView.players).toHaveLength(22);expect(officialView.supported.formations).toHaveLength(24);
+    const officialHitMatrix:Array<{width:number;formation:string;slot:string;hit:string|null}>=[];
+    for(const viewport of [{width:1440,height:900},{width:844,height:390}]){
+      await page.setViewportSize(viewport);
+      for(const formation of officialView.supported.formations){
+        await page.getByLabel("Formação",{exact:true}).selectOption(formation.id);
+        for(const marker of await page.locator(".field-player").all()){
+          await marker.scrollIntoViewIfNeeded();
+          const center=await marker.evaluate(element=>{const rect=element.getBoundingClientRect(),target=document.elementFromPoint(rect.left+rect.width/2,rect.top+rect.height/2);return {slot:element.getAttribute("data-slot-id")??"",hit:target?.closest<HTMLElement>(".field-player")?.dataset.slotId??null};});
+          expect(center.hit,`Elenco oficial 22, ${formation.id}, ${viewport.width}px: ${JSON.stringify(center)}`).toBe(center.slot);
+          const box=await marker.boundingBox();expect(box).not.toBeNull();await page.mouse.click(box!.x+box!.width/2,box!.y+box!.height/2);
+          await expect(marker).toHaveAttribute("aria-pressed","true");await marker.click();await expect(marker).toHaveAttribute("aria-pressed","false");
+          officialHitMatrix.push({width:viewport.width,formation:formation.id,slot:center.slot,hit:center.hit});
+        }
+      }
+    }
+    expect(officialHitMatrix).toHaveLength(528);await page.screenshot({path:`${evidence}/qa05-elenco-oficial-22-matriz-844x390.png`,fullPage:false});
+    const qa05OfficialMatrix={catalogClub:officialRoster.clubName,sourcePlayerCount:officialRoster.playerCount,renderedPlayers:officialView.players.length,
+      centers:officialHitMatrix.length,byViewport:{desktop:officialHitMatrix.filter(item=>item.width===1440).length,landscape:officialHitMatrix.filter(item=>item.width===844).length},allCentersClicked:true};
+
     await page.setViewportSize({width:1440,height:900});await openEditor(page,restricted);
+    // QA-45: the coach recommendation can become stale while this editor remains open.
+    const staleCoachView=await readTactics(page,restricted) as {recommendation:{starters:Array<{occurrenceId:string|null}>};players:Array<{occurrenceId:string}>};
+    const newlyInjured=staleCoachView.recommendation.starters.find(player=>player.occurrenceId)?.occurrenceId;expect(newlyInjured).toBeTruthy();
+    await page.getByLabel("Estilo").selectOption("vertical");const dirtyBeforeCoach=await snapshot(page);
+    await pool.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,state_overrides) VALUES($1,$2,$3,$4)
+      ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET state_overrides=save_world_player_overrides.state_overrides||EXCLUDED.state_overrides`,[accountId,restricted,newlyInjured,JSON.stringify({initialState:{lesionado:true,previsaoRetorno:"2027-02-01"}})]);
+    const freshCoachView=await readTactics(page,restricted) as {revision:string;recommendation:{starters:Array<{occurrenceId:string|null}>};players:Array<{occurrenceId:string;availability:{reasons:string[]}}>};
+    expect(freshCoachView.players.find(player=>player.occurrenceId===newlyInjured)?.availability.reasons).toContain("injured");
+    expect(freshCoachView.recommendation.starters.some(player=>player.occurrenceId===newlyInjured)).toBe(false);
+    const coachGetPath=`**/saves/${restricted}/tactics*`;
+    await page.route(coachGetPath,async route=>{if(route.request().method()==="GET")await route.abort("failed");else await route.continue();});
+    await page.getByRole("button",{name:"Escolha do técnico",exact:true}).click();
+    await expect(page.getByRole("alert")).toContainText("Seu rascunho foi preservado");await expect(page.getByRole("button",{name:"Tentar novamente",exact:true})).toBeVisible();
+    expect(await snapshot(page)).toEqual(dirtyBeforeCoach);await page.screenshot({path:`${evidence}/qa45-retry-choice-coach-1440x900.png`,fullPage:false});
+    await page.unroute(coachGetPath);await page.getByRole("button",{name:"Tentar novamente",exact:true}).click();
+    await expect(page.getByRole("button",{name:"Desfazer",exact:true})).toBeVisible();
+    const appliedCoach=await snapshot(page),qa45UsesFreshEligibility=appliedCoach.starters.some(player=>player.occurrenceId===newlyInjured);
+    expect(qa45UsesFreshEligibility).toBe(false);expect(appliedCoach.style).toBe("vertical");
+    await page.getByRole("button",{name:"Desfazer",exact:true}).click();
+    const undoneCoach=await snapshot(page);expect(undoneCoach.starters.some(player=>player.occurrenceId===newlyInjured)).toBe(false);
+    expect(await page.locator(`.roster-injured .roster-player[data-player-id="${newlyInjured}"]`).count()).toBe(1);
+    await pool.query("DELETE FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3",[accountId,restricted,newlyInjured]);
+    await page.reload();await openEditor(page,restricted);
+    const qa45Reproduction={newlyInjured,availabilityAtClick:"injured",freshRecommendationContainsPlayer:false,
+      staleRecommendationApplied:qa45UsesFreshEligibility,draftPreservedOnFailedGet:true,retryReusedCoachAction:true,
+      undoRevalidatedNewInjury:true,dirtyDraftStyleRetained:dirtyBeforeCoach.style};
     await page.getByLabel("Buscar por nome ou posição").fill("Tactics Athlete 21");
     const savedInjuryChoice=page.locator(`.roster-select[data-player-id="${tacticPlayer(21)}"]`);await expect(savedInjuryChoice).toBeVisible();await savedInjuryChoice.click();
     const staleSlot=page.locator('.field-player[data-position="ST"]').first();await staleSlot.click();await expect(staleSlot).toHaveAttribute("data-player-id",tacticPlayer(21));
@@ -340,7 +440,8 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
       rosterBoundary:{movedPlayer:movedId,movedName,now:"Reserva · 15/15"},firstReservePromotionPreservesOrder:true,clickClickFieldSwap:true,clickClickBankSwap:true,arrowSwapControls:0,savedLineupReopened:true,legacyElevenReopened:true,
       choices:serverChoices.choices.map(choice=>({slotNumber:choice.slotNumber,name:choice.name,formation:choice.formation,posture:choice.posture,starters:choice.starters.length})),
       choiceLoadUndo:true,choiceReplacement:true,choiceReplacementByKeyboard:true,choiceDeletionAndReuse:true,matchContextSave:{matchId:matchSaved.confirmed.matchId,status:"Escalação salva para esta partida."},competitionAndOpponentDisplay:{competition:cupView.context.match.competitionName,opponent:cupView.context.match.opponentClubName},availability:{eligibleReserves:9,injuredBelowAvailable:true,injuredSuspendedShownOnce:true,competitionOnlySuspensionEligibleInCup:true},
-      interactionProof:{dragDoesNotSelect:true,unsavedDraftRestoredAfterLeaving:true,swapsUseClicksOnly:true,lostResponseRetry:retryProof,revisionConflictComparison:conflictProof},
+      interactionProof:{dragDoesNotSelect:true,unsavedDraftRestoredAfterLeaving:true,swapsUseClicksOnly:true,lostResponseRetry:retryProof,revisionConflictComparison:conflictProof,
+        reentryStaleDraft:qa44Reproduction,legacyCoincidentMarkers:qa05LegacyReproduction,officialTwentyTwoMatrix:qa05OfficialMatrix,coachEligibilityRefresh:qa45Reproduction},
       viewports:[[1440,900],[844,390]],errors
     };
     await page.screenshot({path:`${evidence}/competicao-seletor-copa-desktop.png`,fullPage:true});

@@ -1,6 +1,6 @@
 # Estado do projeto
 
-TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite explícito de Lucas em 13/12/2026. Os aceites anteriores permanecem registrados. TASK-019 APROVADA tecnicamente por Lucas em 13/12/2026 no commit 5ba5c5cca65cc9369b98eef4f3ea3ce0f59e4103; TASK-019.1 está PRONTA_PARA_REVISAO, com aceite de Lucas em aberto; TASK-020 PRONTA_PARA_REVISAO, com aceite em aberto; TASK-021 e seguintes não iniciadas. O primeiro lote corrigiu e validou 21 dos 43 achados QA; 22 continuam nos lotes próprios. A diretriz QA permanente está em AGENTS.md e no protocolo versionado; o controle está em QA-757b3dc.md. O guia visual geral permanece aguardando aceite visual.
+TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite explícito de Lucas em 13/12/2026. Os aceites anteriores permanecem registrados. TASK-019 APROVADA tecnicamente por Lucas em 13/12/2026 no commit 5ba5c5cca65cc9369b98eef4f3ea3ce0f59e4103; TASK-019.1 está PRONTA_PARA_REVISAO, com aceite de Lucas em aberto. A revisão corretiva no PC 1 revalidou QA-05 e corrigiu QA-44/QA-45. Os 22 achados originais dos lotes seguintes continuam pendentes. TASK-020 permanece PRONTA_PARA_REVISAO, com aceite em aberto; TASK-021 e seguintes não iniciadas. A diretriz QA permanente está em AGENTS.md e no protocolo versionado; o controle está em QA-757b3dc.md. O guia visual geral permanece aguardando aceite visual.
 
 | Task | Estado | Evidência | Aceite Lucas |
 |---|---|---|---|

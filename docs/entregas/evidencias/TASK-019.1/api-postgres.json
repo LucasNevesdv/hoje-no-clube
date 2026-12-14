@@ -3,7 +3,7 @@
   "catalog": "synthetic fixture",
   "reports": [
     {
-      "saveId": "ab263b5a-2e73-58b3-bd0e-1e64b2da1245",
+      "saveId": "b0d53c54-105e-5b5e-9015-3af45d701ce1",
       "worldModel": 1,
       "formationRoundTrips": [
         "6-3-1",
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "saveId": "e86a7d4d-0358-58f4-8e2f-2e92a97d4f11",
+      "saveId": "2ab21968-2160-5cfb-95fa-c243f94d611b",
       "worldModel": 2,
       "formationRoundTrips": [
         "6-3-1",
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "saveId": "ab263b5a-2e73-58b3-bd0e-1e64b2da1245",
+      "saveId": "b0d53c54-105e-5b5e-9015-3af45d701ce1",
       "worldModel": 1,
       "blockedStarter": "tactics-player-00",
       "simultaneousReasons": [
@@ -118,7 +118,7 @@
       "revisionPreserved": true
     },
     {
-      "saveId": "e86a7d4d-0358-58f4-8e2f-2e92a97d4f11",
+      "saveId": "2ab21968-2160-5cfb-95fa-c243f94d611b",
       "worldModel": 2,
       "blockedStarter": "tactics-player-00",
       "simultaneousReasons": [
@@ -133,7 +133,7 @@
       "revisionPreserved": true
     },
     {
-      "saveId": "173488d1-dd71-5e36-8371-75ad1cb3ae83",
+      "saveId": "569f6433-1980-5907-9236-d033a55a7196",
       "worldModel": 1,
       "eligibleOnLeague": 20,
       "injuredOrSuspended": 2,
@@ -143,7 +143,7 @@
       "cupOnlySuspensionEligible": true
     },
     {
-      "saveId": "3f9040a5-edc2-55c8-9f79-e257a9f2162c",
+      "saveId": "36c191c9-368f-5d68-a429-ee27705219fb",
       "worldModel": 2,
       "eligibleOnLeague": 20,
       "injuredOrSuspended": 2,

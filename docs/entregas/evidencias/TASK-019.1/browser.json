@@ -1,6 +1,6 @@
 {
-  "fullSave": "eb94f794-abd4-58b5-a0cf-13bc3e692a17",
-  "restrictedSave": "946e7c91-2739-585e-bfaf-bc55b8f2a00d",
+  "fullSave": "e7f7952c-55f3-51c6-a549-1829fa7ab7b9",
+  "restrictedSave": "603c7305-0908-5396-ad43-8080f335bc6b",
   "modelFormats": [
     1,
     2
@@ -123,7 +123,9 @@
     "lostResponseRetry": {
       "responseLostAfterCommit": true,
       "retryEnabled": true,
+      "reentryBeforeRetry": true,
       "idempotencyKeyReused": true,
+      "bodyReused": true,
       "receipts": 1,
       "events": 1,
       "revisionBeforeRetry": "4",
@@ -135,6 +137,66 @@
       "serverStarter": "Tactics Athlete 07",
       "draftStarter": "Tactics Athlete 10",
       "staleWriteRejected": true
+    },
+    "reentryStaleDraft": {
+      "sourceRevisionBeforeLeaving": "5",
+      "revisionWrittenByOtherTab": "6",
+      "newerFormationBeforeReentry": "3-6-1",
+      "staleDraftOnReentry": "6-3-1",
+      "conflictOnReentry": true,
+      "explicitServerChoice": true,
+      "staleDraftOverwroteNewerRevision": false
+    },
+    "legacyCoincidentMarkers": {
+      "coincidentOccurrenceIds": [
+        "tactics-player-10",
+        "tactics-player-02"
+      ],
+      "hitTests": [
+        {
+          "viewport": 1440,
+          "slot": "defence-2",
+          "hit": "defence-2"
+        },
+        {
+          "viewport": 1440,
+          "slot": "defence-3",
+          "hit": "defence-3"
+        },
+        {
+          "viewport": 844,
+          "slot": "defence-2",
+          "hit": "defence-2"
+        },
+        {
+          "viewport": 844,
+          "slot": "defence-3",
+          "hit": "defence-3"
+        }
+      ],
+      "persistedCoordinatesPreserved": true,
+      "keyboardNameChooser": true
+    },
+    "officialTwentyTwoMatrix": {
+      "catalogClub": "kf teuta",
+      "sourcePlayerCount": 22,
+      "renderedPlayers": 22,
+      "centers": 528,
+      "byViewport": {
+        "desktop": 264,
+        "landscape": 264
+      },
+      "allCentersClicked": true
+    },
+    "coachEligibilityRefresh": {
+      "newlyInjured": "tactics-player-00",
+      "availabilityAtClick": "injured",
+      "freshRecommendationContainsPlayer": false,
+      "staleRecommendationApplied": false,
+      "draftPreservedOnFailedGet": true,
+      "retryReusedCoachAction": true,
+      "undoRevalidatedNewInjury": true,
+      "dirtyDraftStyleRetained": "vertical"
     }
   },
   "viewports": [

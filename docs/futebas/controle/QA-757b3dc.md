@@ -2,7 +2,7 @@
 
 **Revisão de referência:** 757b3dc4c6a4b82dca0ff29dfafd848982496a93 · 13/12/2026
 **Evidência recebida:** [auditoria independente](../../decisoes/auditoria-independente-757b3dc.md), [pacote QA](../../entregas/evidencias/QA-757b3dc/FUTEBAS_QA_PC2_757b3dc.zip) e [protocolo permanente](../../decisoes/2026-12-13-protocolo-qa-por-task-e-60-temporadas.md).
-**Registro:** os 43 achados permanecem rastreados. O status da evidência externa descreve a VM auditada; os 21 achados do primeiro lote desta execução foram corrigidos e validados no PC 2. Os outros 22 continuam nos lotes próprios. Nenhum achado é considerado resolvido só por estar registrado.
+**Registro:** os 43 achados originais permanecem rastreados. O status da evidência externa descreve a VM auditada; os 21 achados do primeiro lote foram corrigidos e validados no PC 2. Na revisão corretiva do PC 1, QA-05 foi rechecado e QA-44/QA-45 foram reproduzidos, corrigidos e validados. Os 22 achados originais ainda pendentes continuam nos lotes próprios. Nenhum achado é considerado resolvido só por estar registrado.
 
 ## Incidente inicial no Novorizontino
 
@@ -16,7 +16,7 @@ No PC 2, com npm run dev, o fluxo autenticado foi Meus jogos → Vaga 1 → Cont
 | QA-02 | Alta | A escolha do técnico mantém o banco escolhido manualmente | TASK-019.1 · aplicação da sugestão | 1º lote · CORRIGIDO E VALIDADO |
 | QA-03 | Alta | Carregar preset desatualizado repõe contundido | TASK-019.1 · revalidação de escolhas | 1º lote · CORRIGIDO E VALIDADO |
 | QA-04 | Alta | Previsão de retorno libera hoje atleta ainda contundido | TASK-019.1 · disponibilidade | 1º lote · CORRIGIDO E VALIDADO |
-| QA-05 | Alta | Algumas posições não recebem clique no próprio centro | TASK-019.1 · hitboxes do campo | 1º lote · CORRIGIDO E VALIDADO |
+| QA-05 | Alta | Algumas posições não recebem clique no próprio centro | TASK-019.1 · hitboxes do campo | 1º lote · CORRIGIDO E VALIDADO; rechecado no PC 1 |
 | QA-06 | Média | Identificadores internos escapam para a interface | TASK-019.1 · apresentação de adversário/competição | 1º lote · CORRIGIDO E VALIDADO |
 | QA-07 | Alta | Resposta perdida deixa o botão de repetição desabilitado | TASK-019.1 · retry de salvamento | 1º lote · CORRIGIDO E VALIDADO |
 | QA-08 | Média | Substituir escolha salva não abre sua edição | TASK-019.1 · edição de escolha | 1º lote · CORRIGIDO E VALIDADO |
@@ -55,13 +55,19 @@ No PC 2, com npm run dev, o fluxo autenticado foi Meus jogos → Vaga 1 → Cont
 | QA-41 | Alta | Confronto direto incompleto separa clubes indevidamente | DAT/CON · classificação | Lote calendário · PENDENTE |
 | QA-42 | Alta | Desempate muda ordem expressa dos critérios | DAT/CON · classificação | Lote calendário · PENDENTE |
 | QA-43 | Alta | Suíte E2E perde dez cenários em banco recém-provisionado | Harness Playwright/fixture E2E | 1º lote · CORRIGIDO E VALIDADO |
+| QA-44 | Alta | Rascunho antigo sobrescreve revisão de outra aba ao reabrir o editor | TASK-019.1 · cache e revisão de origem | PC 1 · CORRIGIDO E VALIDADO |
+| QA-45 | Alta | Escolha do técnico aplica recomendação desatualizada após mudança de elegibilidade | TASK-019.1 · atualização da recomendação e elegibilidade | PC 1 · CORRIGIDO E VALIDADO |
 
 ## Evidência e fechamento
 
 - O relatório externo registra 43 achados na revisão do hash indicado. Os resultados da VM não são apresentados como reprodução no PC 2.
 - QA-05 foi reproduzido nesta instalação antes do ajuste final: ao conferir o centro renderizado dos marcadores, a tela recebia o clique de outra vaga em 4-4-2 no desktop e em 6-3-1 no telefone deitado. A causa estava no distribuidor visual: ele reservava as posições-base dos marcadores ainda não posicionados e, sem espaço no raio fixo de 144 px, mantinha um marcador sobreposto. O layout agora distribui considerando os marcadores já colocados, amplia a busca visual dentro do campo e usa cartões compactos de 46×52 px em paisagem. Os 528 centros foram verificados pelo `elementFromPoint` após a correção: 264 em 1440×900 e 264 em 844×390.
+- No PC 1, o misclick inicial de QA-05 não se reproduziu com os 528 centros já cobertos nem com os dois zagueiros legados coincidentes. A revisão corretiva confirmou por Chromium todos os 528 centros com 22 atletas oficiais do KF Teuta, em 24 formações e nos viewports 1440×900 e 844×390; os quatro casos dos zagueiros coincidentes atingiram a vaga indicada, preservaram as coordenadas e puderam ser escolhidos por nome via teclado. O resultado e a captura estão em `docs/entregas/evidencias/TASK-019.1/browser.json` e `qa05-elenco-oficial-22-matriz-844x390.png`. O relatório não apresenta o defeito original como reproduzido no PC 1.
+- QA-44 foi reproduzido antes da correção alternando duas abas, salvando revisão 6 na aba B enquanto a aba A retinha um rascunho baseado na revisão 5 e reabrindo o editor. A reentrada agora mantém a revisão de origem, apresenta conflito/comparação e exige escolha explícita antes de gravar. A evidência pós-correção confirma que o servidor ficou em 3-6-1 e não foi sobrescrito pelo rascunho 6-3-1; retry após resposta perdida reutilizou chave e corpo, com um recibo e evento.
+- QA-45 foi reproduzido ao tornar contundido um jogador que permanecia na recomendação carregada. A API fresca o excluía, mas a UI antiga ainda o aplicava. A ação agora atualiza a recomendação antes de aplicar; falha de GET preserva o rascunho e oferece retry, e desfazer volta a validar a elegibilidade. O teste com API e PostgreSQL reais confirmou que o atleta impedido não retorna à formação.
 - As outras falhas do primeiro lote são defeitos relatados na auditoria independente. Nesta execução, os fluxos corrigidos foram verificados por Chromium, API, PostgreSQL e testes de domínio; somente QA-05 foi observado falhando nesta instalação antes da correção final. O incidente do Novorizontino foi novamente percorrido por leitura e não se reproduziu; nenhuma causa foi atribuída.
 - A E2E completa passou 17/17, sem pulos, com PostgreSQL de teste recriado e base oficial preparada (6,0 min); repetiu 17/17 com a base oficial reutilizada (4,7 min). A suíte serial inicia suas próprias fixtures, não precisa de preparação manual fora do runner e registra 78.405 atletas no catálogo oficial. A suíte Vitest completa passou 108 testes em 26 arquivos.
+- No PC 1, a suíte completa foi iniciada após confirmar o banco de destino, mas não avançou nem produziu saída por mais de 10 minutos depois de pelo menos 14 casos reportados como aprovados. Foi interrompida com Ctrl+C e está registrada como incompleta. A E2E focada TASK-019 passou separadamente com Chromium, API real e `gestor_futebol_test`; Vitest, lint, tipos, arquitetura e build também passaram.
 - As trocas de jogadores agora são por dois cliques: campo↔campo, campo↔banco e banco↔banco; não há setas para ordenar ou trocar. O movimento de posição continua separado e ajusta coordenadas dentro do setor; a função pode mudar sem alterar coordenadas. No banco de teste, a resposta perdida após commit foi tentada novamente com a mesma chave: um recibo, um evento e a revisão permaneceu 4. As duas abas mostram formação e titular divergentes antes da recusa da gravação obsoleta.
 - QA-15–19 e QA-21–23, QA-24–29, QA-35 e QA-36–42 continuam separados em seus lotes; não foram iniciados nesta correção.
 - QA-15–19, QA-21–23, QA-24–29, QA-35 e QA-36–42 (22 achados) permanecem pendentes nos lotes responsáveis; esta entrega não os marca como corrigidos e não inicia a TASK-021.

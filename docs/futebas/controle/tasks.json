@@ -580,23 +580,29 @@
   {
     "id": "TASK-019.1",
     "title": "Correção de elegibilidade, interação e persistência da escalação",
-    "refs": "QA-01 a QA-14, QA-20, QA-30 a QA-34 e QA-43",
+    "refs": "QA-01 a QA-14, QA-20, QA-30 a QA-34, QA-43 a QA-45",
     "paths": "frontend/src/features/tactics/, backend/src/modules/tactics/, testes e docs/controle",
-    "goal": "Corrigir o primeiro lote de regressões auditadas da TASK-019.1 e manter o incidente do Novorizontino sem conclusão até reproduzi-lo.",
+    "goal": "Corrigir e validar o primeiro lote de regressões da TASK-019.1 e a revisão corretiva de QA-05, QA-44 e QA-45, mantendo o incidente do Novorizontino sem conclusão até reproduzi-lo.",
     "work": [
       "Trocas entre titulares, reservas e ordem do banco exclusivamente por clique em dois atletas, sem setas; campo↔campo, campo↔banco e banco↔banco",
       "Ajuste por toque e movimentação dentro do mesmo setor",
       "Função tática do atleta independente das coordenadas e preservada na reabertura",
+      "Rascunho sujo conserva a revisão de origem ao sair e reabrir; conflito entre abas exige escolha explícita antes de gravar",
+      "Escolha do técnico obtém recomendação e elegibilidade atuais antes de aplicar; falha preserva o rascunho e permite nova tentativa",
+      "Validar hitboxes com elenco oficial e distinguir por teclado vagas legadas com coordenadas coincidentes",
       "Provar a suíte E2E em banco de teste recém-provisionado e com base preparada"
     ],
     "checks": [
       "A interação principal funciona por cliques e toque sem botões de seta para troca",
       "A alteração de função persiste e mantém as coordenadas",
       "API e PostgreSQL aceitam movimentação legal nos dois formatos de save",
+      "Reabrir rascunho com revisão antiga apresenta conflito e não sobrescreve gravação concorrente",
+      "Recomendação do técnico exclui atleta cuja elegibilidade mudou antes da ação; falha de consulta permite retry sem perder rascunho",
+      "Todos os centros testados são acionáveis e vagas legadas coincidentes têm alternativa acessível por nome",
       "Suite E2E completa inicia a fixture e prepara a base sem passo manual externo"
     ],
     "excluded": "QA-15 a QA-19, QA-21 a QA-29 e QA-35 a QA-42 permanecem nos lotes próprios; não iniciar TASK-021.",
-    "extra": "PRONTA_PARA_REVISAO; docs/entregas/TASK-019.1.md; docs/futebas/controle/QA-757b3dc.md; 21 dos 43 achados corrigidos e validados; código/evidências publicados em origin/homologação no commit 0d648cf2e46c2412486fe64fc1564a429b017ae0; aceite de Lucas em aberto.",
+    "extra": "PRONTA_PARA_REVISAO; docs/entregas/TASK-019.1.md; docs/futebas/controle/QA-757b3dc.md; primeiro lote histórico: 21/43 corrigidos; revisão PC1: QA-05 rechecado, QA-44 e QA-45 corrigidos e validados; 22 achados originais continuam pendentes; E2E focada passou, execução completa no PC1 foi interrompida após estagnação e está incompleta; aceite de Lucas em aberto.",
     "deps": [
       "TASK-019"
     ],

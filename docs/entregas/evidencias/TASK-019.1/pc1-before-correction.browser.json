@@ -1,0 +1,195 @@
+{
+  "fullSave": "4ad235e5-70c8-53c6-9ccc-51170155d9b8",
+  "restrictedSave": "6dbacc47-f889-54d3-9498-5791be1625d5",
+  "modelFormats": [
+    1,
+    2
+  ],
+  "route": "Central da carreira → Elenco e táticas → Escalação",
+  "formations": [
+    "6-3-1",
+    "5-4-1",
+    "5-3-2",
+    "5-2-2-1",
+    "4-5-1",
+    "4-4-2",
+    "4-3-3",
+    "4-2-1-3",
+    "4-1-2-3",
+    "4-2-2-2",
+    "4-2-3-1",
+    "4-3-2-1",
+    "4-3-1-2",
+    "4-1-3-2",
+    "4-1-4-1",
+    "4-4-1-1",
+    "4-2-4",
+    "3-5-2",
+    "3-4-3",
+    "3-4-1-2",
+    "3-4-2-1",
+    "3-3-1-3",
+    "3-6-1",
+    "3-2-2-3"
+  ],
+  "fieldMarkersClicked": [
+    "6-3-1",
+    "3-6-1"
+  ],
+  "centerClicks": 528,
+  "centerClicksByWidth": {
+    "desktop": 264,
+    "landscape": 264
+  },
+  "frontThree": [
+    "Ponta esquerda",
+    "Centroavante",
+    "Ponta direita"
+  ],
+  "coachUsesRecommendedBench": true,
+  "coachUndo": true,
+  "keyboardFieldAdjustment": true,
+  "touchSectorAdjustment": true,
+  "roleChangePreservesCoordinates": true,
+  "originColors": [
+    "position-origin--goalkeeper",
+    "position-origin--defence",
+    "position-origin--midfield",
+    "position-origin--attack"
+  ],
+  "adaptedPlayerRetainsAttackColor": true,
+  "ovrPreview": {
+    "player": "tactics-player-49",
+    "origin": 70,
+    "goalkeeper": 8,
+    "matchedAfterSwap": true
+  },
+  "rosterBoundary": {
+    "movedPlayer": "tactics-player-26",
+    "movedName": "Tactics Athlete 26",
+    "now": "Reserva · 15/15"
+  },
+  "firstReservePromotionPreservesOrder": true,
+  "clickClickFieldSwap": true,
+  "clickClickBankSwap": true,
+  "arrowSwapControls": 0,
+  "savedLineupReopened": true,
+  "legacyElevenReopened": true,
+  "choices": [
+    {
+      "slotNumber": 1,
+      "name": "Pressão em casa",
+      "formation": "4-3-3",
+      "posture": "attacking",
+      "starters": 11
+    },
+    {
+      "slotNumber": 2,
+      "name": "Jogo fora revisto",
+      "formation": "5-4-1",
+      "posture": "defensive",
+      "starters": 11
+    },
+    {
+      "slotNumber": 3,
+      "name": "Plano reutilizado",
+      "formation": "3-6-1",
+      "posture": "attacking",
+      "starters": 11
+    }
+  ],
+  "choiceLoadUndo": true,
+  "choiceReplacement": true,
+  "choiceReplacementByKeyboard": true,
+  "choiceDeletionAndReuse": true,
+  "matchContextSave": {
+    "matchId": "cup-match",
+    "status": "Escalação salva para esta partida."
+  },
+  "competitionAndOpponentDisplay": {
+    "competition": "Copa do Brasil",
+    "opponent": "Eastfield United"
+  },
+  "availability": {
+    "eligibleReserves": 9,
+    "injuredBelowAvailable": true,
+    "injuredSuspendedShownOnce": true,
+    "competitionOnlySuspensionEligibleInCup": true
+  },
+  "interactionProof": {
+    "dragDoesNotSelect": true,
+    "unsavedDraftRestoredAfterLeaving": true,
+    "swapsUseClicksOnly": true,
+    "lostResponseRetry": {
+      "responseLostAfterCommit": true,
+      "retryEnabled": true,
+      "idempotencyKeyReused": true,
+      "receipts": 1,
+      "events": 1,
+      "revisionBeforeRetry": "4",
+      "revisionAfterRetry": "4"
+    },
+    "revisionConflictComparison": {
+      "serverFormation": "4-2-3-1",
+      "draftFormation": "4-3-3",
+      "serverStarter": "Tactics Athlete 07",
+      "draftStarter": "Tactics Athlete 10",
+      "staleWriteRejected": true
+    },
+    "reentryStaleDraft": {
+      "sourceRevisionBeforeLeaving": "6",
+      "revisionWrittenByOtherTab": "6",
+      "newerFormationBeforeReentry": "3-6-1",
+      "staleDraftOnReentry": "6-3-1",
+      "staleDraftOverwroteNewerRevision": true
+    },
+    "legacyCoincidentMarkers": {
+      "coincidentOccurrenceIds": [
+        "tactics-player-10",
+        "tactics-player-02"
+      ],
+      "hitTests": [
+        {
+          "viewport": 1440,
+          "slot": "defence-2",
+          "hit": "defence-2"
+        },
+        {
+          "viewport": 1440,
+          "slot": "defence-3",
+          "hit": "defence-3"
+        },
+        {
+          "viewport": 844,
+          "slot": "defence-2",
+          "hit": "defence-2"
+        },
+        {
+          "viewport": 844,
+          "slot": "defence-3",
+          "hit": "defence-3"
+        }
+      ],
+      "persistedCoordinatesPreserved": true
+    },
+    "coachEligibilityRefresh": {
+      "newlyInjured": "tactics-player-00",
+      "availabilityAtClick": "injured",
+      "freshRecommendationContainsPlayer": false,
+      "staleRecommendationStillApplied": true,
+      "dirtyDraftStyleRetained": "vertical"
+    }
+  },
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      844,
+      390
+    ]
+  ],
+  "errors": [],
+  "mobileChoiceReplacement": true
+}

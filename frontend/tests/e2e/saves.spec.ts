@@ -1233,7 +1233,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
   });
 
   test("TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos",async({page,browser})=>{
-    test.setTimeout(240000);page.setDefaultTimeout(15000);const account=await createAccount();await signIn(page,account);
+    test.setTimeout(480000);page.setDefaultTimeout(15000);const account=await createAccount();await signIn(page,account);
     await page.setViewportSize({width:1440,height:900});await lineupEditorScenario(page,browser,migratorPool,account.accountId);
   });
 });

@@ -72,3 +72,45 @@ O visual continua **aguardando aceite visual**. As capturas desta entrega são e
 O harness executa serialmente porque os testes alternam catálogo e estado em um banco PostgreSQL compartilhado. A rotina de reset verifica banco e marcador antes de recriar o banco de teste. O cenário final executou todos os casos, sem `test.skip` ativo nem execução interrompida.
 
 **Commit de código, testes e evidências publicado em `origin/homologação`:** `0d648cf2e46c2412486fe64fc1564a429b017ae0`.
+
+## Revisão corretiva no PC 1 — 14/12/2026
+
+Esta retomada atualizou a branch local `homologação` por fast-forward de `origin/homologação`, preservando o estado prévio do PC 1. O SHA de `.env` antes e depois foi `D43690E7CF278E715EB7BDD7E3E8055B2A658A04F7C73C13A3BF96F15FBE500D`; o arquivo continua ignorado pelo Git. Instalei as dependências com `npm ci` e usei Node 26.14.0/npm 11.21.3 isolados em `%LOCALAPPDATA%`, sem alterar o PATH global. As migrações 0012–0022 foram aplicadas pelos scripts do projeto nos bancos FUTEBAS de desenvolvimento e teste, sem apagar ou recriar banco.
+
+### QA-05 — centros dos marcadores
+
+O erro de clique no centro relatado na auditoria do PC 2 não se reproduziu no baseline desta instalação: os 528 centros do elenco de teste e os dois zagueiros legados coincidentes já recebiam o clique esperado. Mantive o achado em acompanhamento e ampliei a verificação com 22 jogadores do catálogo oficial do KF Teuta. Depois da correção, o Chromium verificou cada centro de 24 formações com teste de hitbox e clique real: 264 no desktop 1440×900 e 264 em paisagem 844×390. Também validei as duas posições de zagueiro com coordenadas legadas iguais em ambos os viewports; as coordenadas persistidas não mudam e um seletor acessível por nome distingue as vagas coincidentes pelo teclado. Não afirmo que o misclick original foi observado no PC 1.
+
+### QA-44 — rascunho obsoleto ao reabrir o editor
+
+Antes da correção, reproduzi a sequência em duas abas: a aba A manteve um 6-3-1 não salvo; a aba B gravou um 3-6-1 em revisão mais nova; ao voltar à A, a cache local substituía a revisão de origem pela resposta recente e permitia que o rascunho velho sobrescrevesse a outra aba. A evidência de baseline está em [pc1-before-correction.browser.json](evidencias/TASK-019.1/pc1-before-correction.browser.json).
+
+A cache agora preserva a revisão de origem, o jogo e o estado sujo junto com o rascunho. Ao reabrir, divergência de revisão cria conflito explícito, mantém as duas versões para comparação e bloqueia a gravação até uma escolha do usuário. O cenário corrigido observou revisão de origem 5 e gravação concorrente 6, mostrou 3-6-1 no servidor e 6-3-1 no rascunho, exigiu escolha explícita do servidor e confirmou que a revisão mais nova não foi sobrescrita. O mesmo cenário perdeu deliberadamente a resposta após o commit e voltou ao editor: a tentativa reutilizou a mesma chave de idempotência e o mesmo corpo, deixando um recibo, um evento e a revisão 4.
+
+### QA-45 — recomendação do técnico usa elegibilidade desatualizada
+
+Antes da correção, marquei como contundido um jogador que ainda constava da recomendação já carregada no navegador. A API, consultada novamente, excluiu o jogador da recomendação fresca, mas o botão “Escolha do técnico” ainda aplicava a recomendação antiga. O registro do baseline indica `staleRecommendationStillApplied: true`.
+
+Agora a ação busca a recomendação e as táticas atuais no servidor antes de aplicá-las e compara a revisão/contexto. O teste real confirmou que o contundido não entra na nova recomendação nem na formação. Também simulou falha no GET: o rascunho e o estilo alterado foram preservados, o erro apresentou uma ação de nova tentativa e o retry refez a ação do técnico. Desfazer consulta o estado atual e revalida elegibilidade antes de restaurar o rascunho.
+
+Os resultados pós-correção estão em [browser.json](evidencias/TASK-019.1/browser.json). Capturas novas: [matriz dos 22 jogadores oficiais em paisagem](evidencias/TASK-019.1/qa05-elenco-oficial-22-matriz-844x390.png) e [falha e nova tentativa do técnico no desktop](evidencias/TASK-019.1/qa45-retry-choice-coach-1440x900.png). Os três achados constam individualmente no [controle QA](../futebas/controle/QA-757b3dc.md).
+
+### Verificações no PC 1
+
+| Verificação | Resultado observado |
+|---|---|
+| `npm ci` | passou; lockfile usado, 0 vulnerabilidades reportadas |
+| `npm run lint` | passou |
+| `npm run typecheck` | passou |
+| `npm run verify:architecture` | passou |
+| `npm test` | 26 arquivos, 108 testes passaram |
+| `npm run build` | passou para backend e frontend |
+| `npm run test:e2e -- --grep "TASK-019: escalação pelos controles"` | passou no Chromium, API real e PostgreSQL `gestor_futebol_test`; 1 cenário, incluindo QA-05, QA-44 e QA-45 |
+| `npm run test:e2e` | tentativa da suíte completa não terminou: após pelo menos 14 casos registrados como aprovados, o navegador/processo permaneceu sem progresso ou saída por mais de 10 minutos; interrompi com Ctrl+C. Não conto a suíte completa como aprovada. |
+| `npm run db:verify:dev` | passou; conexão runtime ao banco correto validada |
+| `npm run catalog:verify` | passou; hash oficial `d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987`; 96 países, 200 divisões, 3.326 clubes, 78.348 jogadores vinculados, 57 livres e 78.405 ocorrências |
+| `npm run crests:verify` | passou; 3.305 escudos integrados e 21 pendentes, sem alterar o catálogo |
+
+Após as verificações, leitura direta confirmou `gestor_futebol_dev` com 0 contas e 0 saves e `gestor_futebol_test` com 1 conta técnica da suíte e 0 saves. Nenhuma carreira existente foi alterada. A cópia `FUTEBAS_PC1_Handoff_Completo_2026-12-14.zip` não estava acessível no caminho de Downloads informado; usei o Markdown de revisão e as evidências de QA presentes no repositório. Não foi possível comparar capturas desse ZIP.
+
+Os 22 achados originais QA-15–19, QA-21–29 e QA-35–42 continuam pendentes nos lotes responsáveis. A TASK-020 permanece `PRONTA_PARA_REVISAO` com aceite em aberto, incluindo os defeitos financeiros; a TASK-021 continua `NAO_INICIADA`. Esta entrega está `PRONTA_PARA_REVISAO`; nenhum aceite de Lucas foi registrado.
