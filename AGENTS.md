@@ -47,6 +47,10 @@ Registrar resultado, arquivos, decisões, comandos/testes, evidências, limitaç
 
 Nenhuma instrução deste arquivo autoriza tarefa além da solicitada.
 
+## Agentes especializados do Codex
+
+Os papéis em `.codex/agents/` são `engenheiro_software`, `desenvolvedor`, `revisor` e `qa_tester`. O Codex principal coordena e delega apenas o trabalho necessário à task expressamente autorizada. O desenvolvedor concentra as edições de código de produto; engenheiro e revisor trabalham preferencialmente em leitura; QA pode criar evidências e testes autorizados, sempre no banco de teste para qualquer escrita. Não execute testes pesados concorrentes no mesmo PostgreSQL. Todos seguem o [protocolo permanente de QA](docs/decisoes/2026-12-13-protocolo-qa-por-task-e-60-temporadas.md), preservam a regra de uma task por execução e nunca registram aceite em nome de Lucas. O fluxo de uso está em `docs/agentes-codex.md`.
+
 ## QA exploratório permanente
 
 - Aplique em toda TASK, DAT e CON o protocolo versionado [docs/decisoes/2026-12-13-protocolo-qa-por-task-e-60-temporadas.md](docs/decisoes/2026-12-13-protocolo-qa-por-task-e-60-temporadas.md). Registre defeitos e cobertura em [docs/futebas/controle/QA-757b3dc.md](docs/futebas/controle/QA-757b3dc.md), mantendo separados o que foi reproduzido nesta instalação, evidência externa e o que aguarda execução.
