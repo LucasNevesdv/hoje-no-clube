@@ -1,3 +1,4 @@
 [agents]
 enabled = true
+# Teto de simultaneidade; a delegação depende do prompt desta execução.
 max_concurrent_threads_per_session = 3

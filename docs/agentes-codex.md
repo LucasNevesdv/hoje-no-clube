@@ -1,34 +1,62 @@
 # Agentes especializados do Codex no FUTEBAS
 
-## Configuração
+## Configuração e autoridade
 
-O projeto define quatro papéis em `.codex/agents/` e limita a três subagentes abertos por sessão em `.codex/config.toml`. O modelo e o nível de raciocínio são herdados do agente principal. O Codex principal continua responsável por escolher o trabalho autorizado, coordenar os resultados e entregar o relatório. A configuração foi conferida com `codex-cli 0.178.0-alpha.5`, o executável incluído na extensão Codex do VS Code deste PC.
+Há quatro papéis em `.codex/agents/`. `.codex/config.toml` habilita subagentes e limita a três threads filhas simultâneas; isso é um **teto, não uma meta**. Modelo e esforço são herdados do coordenador, sem fixar um modelo que talvez não esteja disponível. A [documentação oficial de subagentes](https://learn.chatgpt.com/docs/agent-configuration/subagents) descreve esses arquivos e informa que as permissões da sessão principal são herdadas.
 
-| Agente | Uso | Edições |
+**ChatGPT determina quem será chamado por meio da seção `DELEGAÇÃO DESTA EXECUÇÃO` do prompt enviado por Lucas.** Sem nome de agente, o coordenador trabalha sozinho. Nomear apenas `revisor` autoriza somente o revisor. Esta configuração não inicia agentes automaticamente. Os agentes não decidem convocar colegas; se surgir necessidade nova, o coordenador explica e pede orientação, salvo autorização prévia no próprio prompt. Não usar quatro por rotina ou medir qualidade pela quantidade de agentes.
+
+| Papel | Quando usar | Produto e dados |
 | --- | --- | --- |
-| `engenheiro_software` | Plano, arquitetura, contratos, persistência, desempenho e riscos. | Leitura, salvo delegação explícita. |
-| `desenvolvedor` | Implementação mínima da task autorizada e testes úteis. | Responsável pelo código de produto. |
-| `revisor` | Revisão independente do diff, regras, segurança e lacunas de testes. | Leitura. |
-| `qa_tester` | Exploração por navegador, API e PostgreSQL, reprodução e evidências. | Testes e evidências autorizados; escrita de dados só em `gestor_futebol_test`. |
+| `engenheiro_software` | Diagnóstico sistêmico e decisão técnica com alternativas, riscos e provas. | Leitura, sem mutações. |
+| `desenvolvedor` | Implementação/correção autorizada com arquivos e critérios atribuídos. | Único editor de produto da execução. |
+| `revisor` | Auditoria independente de patch ou de risco delimitado. | Leitura, sem mutações. |
+| `qa_tester` | Prova funcional e exploração adversarial com oráculos reais. | Testes/evidências só se autorizados; sem editar produto. |
 
-## Fluxo de uso
+## Contratos e fluxo
 
-1. O coordenador lê `AGENTS.md`, `STATUS.md`, a ficha da task e as decisões aplicáveis. Só delega a task expressamente autorizada.
-2. Quando a abordagem precisa de análise, pede ao `engenheiro_software` um plano com riscos e provas esperadas.
-3. O `desenvolvedor` implementa sozinho as alterações de código de produto dentro do escopo recebido.
-4. O `revisor` procura falhas no patch independentemente. O `qa_tester` inventaria e exercita os fluxos reais, buscando defeitos além dos testes existentes.
-5. Achados comprovados voltam ao `desenvolvedor`; revisor e QA verificam a correção. O coordenador consolida evidências e deixa o aceite de Lucas em aberto.
+O coordenador envia uma missão curta: **objetivo; escopo permitido/proibido; baseline/commit; caminhos e regras pertinentes; premissas; critérios de sucesso; artefato esperado; orçamento relativo; condição de parada**. Não manda o repositório inteiro nem longos relatórios repetidos. Cada agente lê apenas o contexto necessário em `AGENTS.md`, plano/escopo oficiais, decisões, `STATUS.md` e QA. Sem informação decisiva, retorna `BLOQUEADO` em vez de inventar uma regra.
 
-Convocar somente os papéis necessários. Não executar suítes pesadas simultâneas contra o mesmo PostgreSQL. Para delegar, peça ao Codex explicitamente o nome do agente e uma investigação delimitada; no CLI, `/subagents` permite inspecionar as threads. No VS Code, o painel de agentes em segundo plano mostra a atividade quando disponível. Reiniciar a conversa ou recarregar a janela permite que uma sessão já aberta receba a configuração nova.
+O retorno de missão curta cabe em até uma página: resultado, arquivos/funções/linhas, evidência, riscos, testes feitos e não feitos, status (`CONFIRMADO/REPRODUZIDO`, `HIPÓTESE`, `NÃO TESTADO`, `BLOQUEADO`) e decisão recomendada. Achados recebem ID, severidade, impacto e reprodução; logs extensos ficam em evidências. O coordenador verifica a prova antes de consolidar e não registra aceite por Lucas.
 
-Os arquivos de papel orientam comportamento; **não criam sandboxes separados**. Os subagentes herdam as permissões e os servidores MCP da sessão principal. Portanto, o coordenador deve manter o acesso apropriado à task, indicar o banco de teste em trabalhos com escrita e revisar os resultados antes de publicar.
+Gate de qualidade: requisito entregue precisa de oráculo e evidência verificável. Falha comprovada, achado BLOCKER/HIGH do escopo ou teste crítico não executado mantém a task aberta para correção ou diagnóstico; uma execução verde isolada não encerra incidente intermitente sem causa demonstrada. A recomendação do agente não substitui a decisão do coordenador nem o aceite humano.
 
-## Validação desta configuração
+| Agentes designados no prompt | Exemplo de seleção e ordem |
+| --- | --- |
+| 0 | Consulta simples sobre um documento: coordenador lê e responde sem `spawn_agent`. |
+| 1 | `revisor` examina um diff de segurança delimitado; coordenador confere o achado. |
+| 2 | `engenheiro_software` mapeia um fluxo e, depois, `desenvolvedor` implementa o plano autorizado. |
+| 3 | `engenheiro_software` analisa; `desenvolvedor` edita; `revisor` audita o patch. |
+| 4 | Em trabalho amplo autorizado: engenheiro planeja, desenvolvedor implementa, revisor audita e QA testa; etapas dependentes são sequenciais, com correção e reverificação quando necessário. |
 
-- `codex exec --strict-config` carregou a configuração do projeto sem erro de sintaxe.
-- O esquema da ferramenta `spawn_agent` apresentou os quatro papéis personalizados: `engenheiro_software`, `desenvolvedor`, `revisor` e `qa_tester`.
-- Uma sessão CLI normal, em sandbox somente leitura, chamou `spawn_agent` com `agent_type = "engenheiro_software"`, recebeu o evento de conclusão do subagente e retornou duas regras da seção 2 de `docs/adr/0001-arquitetura-e-contratos.md`, com referências às linhas 48–49. Nenhum arquivo ou banco foi alterado.
-- Uma tentativa anterior com `codex exec --ephemeral` falhou ao carregar o contexto da thread filha (`no rollout found for thread id`). Ela não conta como delegação validada; a repetição em sessão normal acima concluiu.
-- A mesma instalação do Codex é usada pela extensão do VS Code, mas o painel visual da extensão não foi testado nesta execução. A capacidade de invocar os outros três papéis também foi verificada pelo esquema, sem executar tarefas de produto com eles.
+Exemplo de missão curta para `revisor`: “Na TASK-ID autorizada, compare o diff entre os SHAs informados apenas em `backend/src/modules/finance/`; procure falhas de autorização e rollback; devolva achados com linha, reprodução e status em até uma página; somente leitura; pare após o relatório.” Exemplo para `qa_tester`: “Na TASK-ID autorizada, confira o fluxo da rota indicada no Chromium e na API, usando apenas banco de QA previamente verificado; registre dois casos negativos, oráculos e evidências; não altere produto; pare após a matriz.” O coordenador substitui `TASK-ID` e os caminhos por um escopo real antes de convocar.
 
-Esta configuração não inicia TASK-021 ou TASK-022, não modifica regras do jogo e não registra aceite em nome de Lucas.
+Paralelizar apenas investigações independentes de leitura quando houver ganho real de prazo ou qualidade. Manter um editor de produto e um processo pesado de teste por PostgreSQL de cada vez. Preferir zero agentes para saudação, configuração simples, consulta ou edição localizada sem ganho independente. O coordenador pode escolher um conjunto menor do que o teto configurado, mas nunca ampliar além dos nomes autorizados.
+
+## Proteção e limites
+
+Instruções TOML são regras de conduta, **não sandboxes separados**. Filhos herdam permissões, ferramentas e MCP da sessão principal. Ninguém lê ou publica `.env`, senhas, cookies, tokens ou dumps pessoais. `gestor_futebol_dev` e saves pessoais são preservados. Mesmo `gestor_futebol_test` pode conter dados restaurados, como ocorreu no PC 2: nome, owner, marcador, estado e necessidade de preservação devem ser verificados antes de escrever; reset ou outra operação destrutiva requer autorização e prova de descartabilidade. Use banco de QA isolado quando essa prova não existir.
+
+Uma task por execução, sem aceite em nome de Lucas. O QA pode criar cenários em arquivos atribuídos somente com autorização explícita; o revisor e o engenheiro permanecem em leitura. O protocolo completo de QA está em `docs/decisoes/2026-12-13-protocolo-qa-por-task-e-60-temporadas.md`.
+
+## Validação anterior
+
+No commit `abcc1e354c0f36bf67eae18ccc37502bd1d6fa5a`, `codex-cli 0.178.0-alpha.5` carregou a configuração com `--strict-config` e delegou uma leitura ao `engenheiro_software`. Os outros três nomes apareceram no esquema, mas não tinham prova operacional. Uma tentativa `--ephemeral` falhou por ausência de rollout da thread filha e não foi contada. O painel visual do VS Code não foi verificado; o executável CLI pertence à extensão instalada.
+
+## Validação da revisão de 15/12/2026
+
+Foram usados `codex-cli 0.178.0-alpha.5`, `codex exec --strict-config --sandbox read-only --json` e missões curtas, em sequência. Nos registros locais de cada thread, a chamada `spawn_agent` contém o `agent_type` indicado abaixo e o subagente concluiu antes do teste seguinte. Nenhuma missão autorizou edição, teste de produto, navegador ou consulta ao banco.
+
+| Seleção | Thread principal | Prova observada |
+| --- | --- | --- |
+| Nenhum agente | `01a27a7c-0259-7152-a52e-4f547bf48f60` | Respondeu `max_concurrent_threads_per_session = 3`; **zero** chamadas `spawn_agent`. |
+| `engenheiro_software` | `01a27a7c-6662-71d2-9b3c-254cf7d75059` | `agent_type=engenheiro_software`; confirmou que o `COMMIT` segue a operação e que há tentativa de `ROLLBACK` em erro; marcou como hipótese a validação de `isolationLevel`. Leu `postgres-unit-of-work.ts`. |
+| `desenvolvedor` | `01a27a7c-f62b-7361-9eb9-6daebfe7dd52` | `agent_type=desenvolvedor`; localizou `planCategoryPayments` em `obligations.ts` e o teste unitário `finance-obligations.test.ts` para uma correção hipotética; declarou testes e execução não realizados. |
+| `revisor` | `01a27a7e-2892-7543-8c17-9cecad84f593` | `agent_type=revisor`; propôs contraexemplo **hipotético** para as linhas 190–200 de `obligations.ts` e afirmou que o trecho não comprova bug. |
+| `qa_tester` | `01a27a7e-acec-7e82-b54a-32cf2124f58d` | `agent_type=qa_tester`; descreveu dois casos negativos textuais para `planCategoryPayments`: saldo `-1` e parada no primeiro pagamento que não cabe. Não executou testes. |
+
+A primeira tentativa com `revisor` (thread `01a27a7d-9a7c-7d92-abd6-fb7e3489bfa7`) recebeu resposta do coordenador sem `spawn_agent`; foi descartada como prova operacional. A repetição explícita acima concluiu. Os quatro papéis estão, assim, **operacionalmente validados na CLI**. O painel visual do VS Code continua **NÃO TESTADO**; a CLI usada é o executável incluído na extensão Codex instalada.
+
+Após aprofundar os quatro arquivos TOML com seções de mandato, entrada, método, gates, entrega e limites, repetimos a prova sobre a **versão final**. A thread principal `01a27a83-723b-7360-8e9b-ce851d747d34` executou `spawn_agent` com `agent_type=engenheiro_software`, `desenvolvedor`, `revisor` e `qa_tester`, nessa ordem, sempre com `wait_agent` antes da convocação seguinte. Os quatro concluíram: o engenheiro identificou COMMIT/ROLLBACK; o desenvolvedor localizou `planCategoryPayments` e seu teste; o revisor propôs um contraexemplo hipotético sem confirmar defeito; o QA propôs dois casos negativos sem executá-los. A execução usou `--strict-config --sandbox read-only`, terminou com código 0 e não editou arquivos nem consultou banco. A evidência está no rollout local dessa thread; a prova operacional anterior inclui o controle sem agente.
+
+`git diff --check` passou; só os sete arquivos de configuração/documentação previstos mudaram. Antes e depois das provas, ambos os bancos mantiveram 24 migrations, zero contas e zero saves; o catálogo ativo de desenvolvimento permaneceu no SHA oficial. `npm test` e E2E de produto não foram executados, pois a revisão altera apenas a configuração dos agentes. Nenhum aceite de task foi registrado.
