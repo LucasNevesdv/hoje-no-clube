@@ -2,11 +2,11 @@ import {test,expect} from '@playwright/test';
 import pg from 'pg';
 import {randomBytes,randomUUID} from 'node:crypto';
 import {appendFileSync} from 'node:fs';
-import {performance} from 'node:perf_hooks';
 import {createAuthApplication} from '../../../../../backend/src/modules/auth/application/index.js';
 import {PostgresAuthStore} from '../../../../../backend/src/modules/auth/infrastructure/postgres/postgres-auth-store.js';
 import {createNodeAuthCrypto,nodePasswordHasher} from '../../../../../backend/src/modules/auth/infrastructure/node-auth-crypto.js';
 import {readTestDatabaseSettings} from '../../../../../backend/src/shared/config/database-config.js';
+import {monitorApi} from './monitor-api-b2.js';
 
 const dir='docs/entregas/evidencias/TASK-021/diagnostico-pool-pc1';
 const settings=readTestDatabaseSettings();
@@ -23,7 +23,7 @@ const sample=async()=>{
       CASE WHEN xact_start IS NULL THEN NULL ELSE round(1000*extract(epoch FROM clock_timestamp()-xact_start))::bigint END AS xact_age_ms,
       CASE WHEN query_start IS NULL THEN NULL ELSE round(1000*extract(epoch FROM clock_timestamp()-query_start))::bigint END AS query_age_ms
       FROM pg_stat_activity WHERE datname='gestor_futebol_test' AND pid<>pg_backend_pid() ORDER BY pid`)).rows;
-    appendFileSync(`${dir}/pg-activity.ndjson`,JSON.stringify({at:new Date().toISOString(),experiment:'control',rows})+'\n');
+    appendFileSync(`${dir}/pg-b2.ndjson`,JSON.stringify({at:new Date().toISOString(),experiment:process.env.QA_EXPERIMENT??'control',rows})+'\n');
   }finally{sampleBusy=false;}
 };
 test.setTimeout(120000);
@@ -39,9 +39,7 @@ test('controle leve: uma carreira e leituras de saves/táticas',async({page})=>{
   await auth.createInitialAccount(login,secret);
   accountId=(await migrator.query('SELECT account_id FROM account_credentials WHERE login_normalized=$1',[login.toLowerCase()])).rows[0]?.account_id;
   expect(accountId).toBeTruthy();
-  const requests=new Map<object,number>();
-  page.on('request',r=>{const p=new URL(r.url()).pathname;if(p==='/saves'||p.endsWith('/tactics/summary'))requests.set(r,performance.now());});
-  page.on('response',r=>{const p=new URL(r.url()).pathname;if(p==='/saves'||p.endsWith('/tactics/summary'))appendFileSync(`${dir}/http-pool.ndjson`,JSON.stringify({at:new Date().toISOString(),experiment:'control',method:r.request().method(),route:p==='/saves'?'/saves':'/saves/:id/tactics/summary',status:r.status(),durationMs:Math.round(performance.now()-(requests.get(r.request())??performance.now())),pool:null})+'\n');});
+  const pending=monitorApi(page,process.env.QA_EXPERIMENT??'control','desktop');
   await page.goto('/login');await page.getByLabel('Login').fill(login);await page.getByLabel('Senha').fill(secret);await page.getByRole('button',{name:'Entrar'}).click();
   await expect(page.getByRole('heading',{name:'Meus jogos'})).toBeVisible();
   const active=(await migrator.query('SELECT source_sha256 FROM catalog_import_versions WHERE is_active AND status=$1 LIMIT 1',['complete'])).rows[0]?.source_sha256;
@@ -50,12 +48,11 @@ test('controle leve: uma carreira e leituras de saves/táticas',async({page})=>{
   expect(created.status).toBe(201);
   const saveId=created.body.save.id as string;
   await expect.poll(async()=> (await migrator.query('SELECT lifecycle_state FROM saves WHERE id=$1',[saveId])).rows[0]?.lifecycle_state,{timeout:60000}).toBe('ready');
-  const reads=[] as Array<{route:string,status:number,durationMs:number}>;
   for(let i=0;i<5;i++)for(const route of ['/saves',`/saves/${saveId}/tactics/summary`]){
-    const started=performance.now();const status=await page.evaluate(async route=>(await fetch(`http://127.0.0.1:3000${route}`,{credentials:'include',cache:'no-store'})).status,route);
-    reads.push({route:route==='/saves'?'/saves':'/saves/:id/tactics/summary',status,durationMs:Math.round(performance.now()-started)});expect(status).toBe(200);
+    const status=await page.evaluate(async route=>(await fetch(`http://127.0.0.1:3000${route}`,{credentials:'include',cache:'no-store'})).status,route);
+    expect(status).toBe(200);
   }
-  appendFileSync(`${dir}/http-pool.ndjson`,JSON.stringify({at:new Date().toISOString(),experiment:'control-summary',reads,pool:null})+'\n');
+  expect(pending()).toBe(0);
 });
 test.afterAll(async()=>{
   if(sampler)clearInterval(sampler);await sample();

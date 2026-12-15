@@ -1,0 +1,35 @@
+{
+  "failed_run": {
+    "number": 49,
+    "id": 49604053550,
+    "commit": "a04fc5a80b318ba691147af785bf4e58d2e3a12f",
+    "failed_step": "npm run lint",
+    "defect": "six no-undef errors for process in pg-sample.mjs and qa-gate.mjs"
+  },
+  "fix": {
+    "commit": "2b723d46fb37c2db6cef61677177d186cf7af350",
+    "files": ["pg-sample.mjs", "qa-gate.mjs"],
+    "change": "import process from 'node:process' in each file"
+  },
+  "successful_run": {
+    "number": 50,
+    "id": 49609926524,
+    "job": 152776106464,
+    "conclusion": "success",
+    "steps": {
+      "npm_ci": "success",
+      "db_provision": "success",
+      "db_migrate_dev": "success",
+      "db_migrate_test": "success",
+      "playwright_chromium_install": "success",
+      "lint": "success",
+      "typecheck": "success",
+      "verify_architecture": "success",
+      "vitest": "27 files, 113 tests passed",
+      "browser_e2e": "17 tests passed",
+      "clean_disposable_e2e_database": "success",
+      "build": "success"
+    }
+  },
+  "source": "https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/49609926524"
+}

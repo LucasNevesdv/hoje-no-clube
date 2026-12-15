@@ -2,12 +2,12 @@ import {test,expect} from '@playwright/test';
 import pg from 'pg';
 import {randomBytes,randomUUID} from 'node:crypto';
 import {appendFileSync} from 'node:fs';
-import {performance} from 'node:perf_hooks';
 import {createAuthApplication} from '../../../../../backend/src/modules/auth/application/index.js';
 import {PostgresAuthStore} from '../../../../../backend/src/modules/auth/infrastructure/postgres/postgres-auth-store.js';
 import {createNodeAuthCrypto,nodePasswordHasher} from '../../../../../backend/src/modules/auth/infrastructure/node-auth-crypto.js';
 import {readTestDatabaseSettings} from '../../../../../backend/src/shared/config/database-config.js';
 import {crestScenario} from './crest-scenario-diag.js';
+import {monitorApi} from './monitor-api-b2.js';
 
 const dir='docs/entregas/evidencias/TASK-021/diagnostico-pool-pc1';
 const settings=readTestDatabaseSettings();
@@ -23,7 +23,7 @@ const sample=async()=>{
       CASE WHEN xact_start IS NULL THEN NULL ELSE round(1000*extract(epoch FROM clock_timestamp()-xact_start))::bigint END AS xact_age_ms,
       CASE WHEN query_start IS NULL THEN NULL ELSE round(1000*extract(epoch FROM clock_timestamp()-query_start))::bigint END AS query_age_ms
       FROM pg_stat_activity WHERE datname='gestor_futebol_test' AND pid<>pg_backend_pid() ORDER BY pid`)).rows;
-    appendFileSync(`${dir}/pg-activity.ndjson`,JSON.stringify({at:new Date().toISOString(),experiment:'faithful',rows})+'\n');
+    appendFileSync(`${dir}/pg-b2.ndjson`,JSON.stringify({at:new Date().toISOString(),experiment:process.env.QA_EXPERIMENT??'fresh',rows})+'\n');
   }finally{sampleBusy=false;}
 };
 test.setTimeout(240000);
@@ -39,12 +39,12 @@ test('TASK-017.1 diagnóstico fiel: catálogo oficial, três saves',async({page,
   await auth.createInitialAccount(login,secret);
   accountId=(await migrator.query('SELECT account_id FROM account_credentials WHERE login_normalized=$1',[login.toLowerCase()])).rows[0]?.account_id;
   expect(accountId).toBeTruthy();
-  const requests=new Map<object,number>();
-  page.on('request',r=>{const p=new URL(r.url()).pathname;if(p==='/saves'||p.endsWith('/tactics/summary'))requests.set(r,performance.now());});
-  page.on('response',r=>{const p=new URL(r.url()).pathname;if(p==='/saves'||p.endsWith('/tactics/summary'))appendFileSync(`${dir}/http-pool.ndjson`,JSON.stringify({at:new Date().toISOString(),experiment:'faithful',method:r.request().method(),route:p==='/saves'?'/saves':'/saves/:id/tactics/summary',status:r.status(),durationMs:Math.round(performance.now()-(requests.get(r.request())??performance.now())),pool:null})+'\n');});
+  const experiment=process.env.QA_EXPERIMENT??'fresh';
+  const pending=monitorApi(page,experiment,'desktop');
   await page.goto('/login');await page.getByLabel('Login').fill(login);await page.getByLabel('Senha').fill(secret);await page.getByRole('button',{name:'Entrar'}).click();
   await expect(page.getByRole('heading',{name:'Meus jogos'})).toBeVisible();
-  await crestScenario(page,browser,migrator,accountId!);
+  await crestScenario(page,browser,migrator,accountId!,phone=>{monitorApi(phone,experiment,'phone');});
+  await expect.poll(pending,{timeout:5000,intervals:[50,100,250]}).toBe(0);
 });
 test.afterAll(async()=>{
   test.setTimeout(420000);

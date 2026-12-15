@@ -39,7 +39,7 @@ async function openSavesAndWait(page:Page,count:number) {
   await expect(page.locator(".save-card")).toHaveCount(count,{timeout:30000});
   return Math.round(performance.now()-started);
 }
-export async function crestScenario(page: Page, browser: Browser, pool: Pool, accountId: string) {
+export async function crestScenario(page: Page, browser: Browser, pool: Pool, accountId: string, onPhonePage?: (phone: Page) => void) {
   await measured("prepare-official-catalog",()=>prepareCrestTestCatalog(pool));
   const previous = (await pool.query("SELECT source_sha256 FROM catalog_import_versions WHERE is_active")).rows[0]?.source_sha256;
   const requests: string[] = [];
@@ -136,6 +136,7 @@ export async function crestScenario(page: Page, browser: Browser, pool: Pool, ac
     const phoneContext = await browser.newContext({baseURL:WEB_BASE_URL,viewport:{width:844,height:390},isMobile:true,hasTouch:true,storageState:await page.context().storageState()});
     await redirectLegacyApiRequests(phoneContext);
     const phone = await phoneContext.newPage();
+    onPhonePage?.(phone);
     await phone.goto(`/career/${modern}`); await assertLoaded(phone,novori);
     await phone.screenshot({path:`${evidence}/central-telefone.png`});
     await phone.locator('[data-panel-id="squad-tactics"]').tap(); await assertLoaded(phone,novori);
