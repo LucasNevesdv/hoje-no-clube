@@ -1,0 +1,95 @@
+{
+  "reviewedCommit": "c09f9e794134aeca872a21e84e9034732d17e06e",
+  "database": "gestor_futebol_test",
+  "postgresVersion": "18.6",
+  "qa47SameDayInterclubCredit": {
+    "before": {
+      "clubAOpeningCashCents": "0",
+      "clubAExpenseDueCents": "40",
+      "clubBOpeningCashCents": "200",
+      "clubBInterclubPayableToACents": "50",
+      "clubAFinalCashCents": "50",
+      "clubAExpensePaidCents": "0",
+      "falseOverdueRecorded": true
+    },
+    "after": {
+      "clubAFinalCashCents": "10",
+      "clubAExpensePaidCents": "40",
+      "clubBFinalCashCents": "150",
+      "falseOverdueRecorded": false
+    },
+    "regressionTest": "same-day interclub credit is applied before deciding the receiving club cannot fund its own due obligations"
+  },
+  "qa48PayableAlertRefresh": {
+    "before": {
+      "previousOverdueCents": "40",
+      "newOverdueCents": "80",
+      "actualCashAfterTransferCents": "70",
+      "staleAlert": {
+        "dueCents": "80",
+        "cashCents": "50",
+        "shortfallCents": "30"
+      }
+    },
+    "after": {
+      "initial": {
+        "dueCents": "80",
+        "cashCents": "10",
+        "shortfallCents": "70"
+      },
+      "afterCashTransfer": {
+        "dueCents": "80",
+        "cashCents": "30",
+        "shortfallCents": "50"
+      },
+      "afterFullFunding": {
+        "dueCents": "80",
+        "cashCents": "100",
+        "shortfallCents": "0"
+      },
+      "laterAggregate": {
+        "dueCents": "90",
+        "cashCents": "20",
+        "shortfallCents": "70"
+      }
+    },
+    "refreshOperations": [
+      "interclub transfer",
+      "movement reversal",
+      "infrastructure financing",
+      "category payment",
+      "due processing"
+    ]
+  },
+  "workerRecoveryIsolation": {
+    "injectedSettlementFailure": {
+      "workerExitCode": 1,
+      "ledgerTransactionsAfterRollback": 0,
+      "ledgerEntriesAfterRollback": 0,
+      "obligationStateAfterRollback": "scheduled",
+      "worldInitializationReachedReady": true
+    },
+    "retry": {
+      "ledgerTransactions": 1,
+      "ledgerEntries": 2,
+      "obligationState": "settled"
+    }
+  },
+  "futurePayableIsNotReserved": {
+    "futureDueCents": "1500000000",
+    "cashBeforeSpendingCents": "2000000000",
+    "reservedCents": "0",
+    "warningCode": "future_payables_not_reserved",
+    "cashAfterSpendingCents": "0",
+    "futureObligationState": "scheduled"
+  },
+  "paginationAndSnapshot": {
+    "firstPageHttp": 200,
+    "secondPageHttp": 200,
+    "emptyLastPage": true,
+    "invalidPageHttp": 400,
+    "concurrentSnapshotTotalBeforeWrite": 2,
+    "totalAfterConcurrentWrite": 3,
+    "snapshotWasStable": true
+  }
+}

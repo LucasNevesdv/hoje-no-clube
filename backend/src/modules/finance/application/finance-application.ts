@@ -31,7 +31,11 @@ import {
   parsePositiveCents
 } from "../domain/ledger.js";
 import type { FinanceCareer, FinanceNewEntry, FinanceNewTransaction } from "./ports.js";
-import { createFinanceObligationsApplication, type FinanceObligationsApplication } from "./finance-obligations-application.js";
+import {
+  createFinanceObligationsApplication,
+  refreshPayableAlerts,
+  type FinanceObligationsApplication
+} from "./finance-obligations-application.js";
 import { FinanceObligationHasSettlementError } from "../domain/obligations.js";
 
 interface FinanceServices {
@@ -172,6 +176,7 @@ export function createFinanceApplication(
           }));
           await tx.finance.insertEntry(context, newEntry(transactionId, career, 1, fromClubId, "cash", (-amountCents).toString(), toClubId));
           await tx.finance.insertEntry(context, newEntry(transactionId, career, 2, toClubId, "cash", amountCents.toString(), fromClubId));
+          await refreshPayableAlerts(tx, context, career, revision, commandId, { index: 1 }, [fromClubId, toClubId]);
           return {
             transactionId,
             eventId,
@@ -286,6 +291,9 @@ export function createFinanceApplication(
               entry.counterpartyClubId
             ));
           }
+          await refreshPayableAlerts(
+            tx, context, career, revision, commandId, { index: 1 }, new Set(original.entries.map((entry) => entry.clubId))
+          );
           const balances: Record<string, string> = {};
           for (const clubId of new Set(original.entries.map((entry) => entry.clubId))) {
             balances[clubId] = await tx.finance.readBalanceCents(context, clubId);
@@ -376,6 +384,7 @@ export function createFinanceApplication(
           }));
           await tx.finance.insertEntry(context, newEntry(transactionId, career, 1, clubId, "cash", principalCents.toString(), null));
           await tx.finance.insertEntry(context, newEntry(transactionId, career, 2, clubId, "infrastructure_debt", (-principalCents).toString(), null));
+          await refreshPayableAlerts(tx, context, career, revision, commandId, { index: 1 }, [clubId]);
           return {
             transactionId,
             eventId,

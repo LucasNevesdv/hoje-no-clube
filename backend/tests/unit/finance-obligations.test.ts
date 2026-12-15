@@ -51,9 +51,12 @@ describe("finance obligations domain", () => {
   });
 
   it("validates exact calendar dates and money before persistence", () => {
-    expect(() => assertCalendarDate("2028-02-29")).not.toThrow();
-    expect(() => assertCalendarDate("2027-02-29")).toThrow(FinanceInputError);
-    expect(() => assertCalendarDate("2027-01-01T00:00:00Z")).toThrow(FinanceInputError);
+    for (const validDate of ["2028-02-28", "2028-02-29", "2027-02-28", "2027-04-30", "2027-01-31", "2027-12-31"]) {
+      expect(() => assertCalendarDate(validDate), validDate).not.toThrow();
+    }
+    for (const invalidDate of ["2027-02-29", "2028-02-30", "2027-04-31", "2027-01-32", "2027-13-01", "2027-01-01T00:00:00Z"]) {
+      expect(() => assertCalendarDate(invalidDate), invalidDate).toThrow(FinanceInputError);
+    }
     expect(() => normalizeFinanceObligationInput({
       direction: "payable", clubId: "club-a", counterpartyType: "person", counterpartyId: null,
       counterpartyName: "Credor", beneficiaryId: "person-1", beneficiaryName: "Ana", category: "folha",

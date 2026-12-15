@@ -1,0 +1,56 @@
+{
+  "attempt": "fresh-final3",
+  "failingScenario": "TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco",
+  "result": {
+    "passed": 14,
+    "failed": 1,
+    "skippedAfterSerialFailure": 2
+  },
+  "browserSymptom": {
+    "route": "/saves",
+    "expectedCards": 3,
+    "renderedCards": 0,
+    "message": "O serviço não conseguiu concluir esta solicitação. Tente novamente."
+  },
+  "backendEvidence": {
+    "httpStatus": 500,
+    "error": "pg-pool: timeout exceeded when trying to connect",
+    "affectedReads": [
+      "/saves/:id/tactics/summary",
+      "/saves"
+    ]
+  },
+  "postgresqlEvidence": {
+    "simultaneousPreparedRosterReads": true,
+    "observedQueryAgeSeconds": "up to 11",
+    "tupleLockWaitsDuringCareerInitialization": true,
+    "autovacuumActivity": true,
+    "interpretation": "Consistent with temporary connection-pool pressure while the legacy snapshot career and prepared-roster reads were active; the observer did not identify a persistent blocker or prove a single root cause."
+  },
+  "followUp": {
+    "targetedScenario": {
+      "passed": 1,
+      "durationMs": 98300,
+      "officialWorldBaseReused": true
+    },
+    "fullFreshFinal4": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 553813
+    },
+    "fullReusedFinal4": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 497330
+    },
+    "poolConfigurationChanged": false
+  },
+  "logs": [
+    "e2e-pc2-fresh-final3-lifecycle.ndjson",
+    "e2e-pc2-fresh-final3-postgres.ndjson",
+    "e2e-pc2-fresh-final4-lifecycle.ndjson",
+    "e2e-pc2-reused-final4-lifecycle.ndjson"
+  ]
+}

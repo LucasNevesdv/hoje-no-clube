@@ -77,7 +77,7 @@ test.afterAll(async () => {
 test("protege a rota direta, entra pelo teclado, mantém sessão ao atualizar, sai e bloqueia Voltar", async ({ page }) => {
   const account = currentAccount();
   await page.setViewportSize({ width: 320, height: 760 });
-  await page.goto("/saves");
+  await page.goto("/saves", { waitUntil: "commit" });
   await expect(page.getByRole("heading", { name: "Entrar no Gestor de Futebol" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Meus jogos" })).toHaveCount(0);
   await expect(page).toHaveURL(/\/login$/);

@@ -45,6 +45,7 @@ let saves: ReturnType<typeof createSaveLifecycleApplication>;
 let finance: ReturnType<typeof createFinanceApplication>;
 let api: ReturnType<typeof buildServer>;
 const saveIds: string[] = [];
+const transientTestAccountIds: string[] = [];
 let ownerLogin = "";
 let ownerPassword = "";
 let ownerCookie = "";
@@ -67,6 +68,21 @@ async function runWorker(saveId: string): Promise<void> {
     child.once("close", (code) => code === 0
       ? resolvePromise()
       : reject(new Error(`Worker ${saveId} encerrou com ${code}: ${output.slice(-1200)}`)));
+  });
+}
+
+async function runWorkerOnceForAllSaves(): Promise<{ code: number | null; output: string }> {
+  const child = spawn(process.execPath, ["--env-file-if-exists=.env", "--import", "tsx", "backend/src/workers/main.ts", "--target=test", "--once"], {
+    windowsHide: true,
+    stdio: ["ignore", "pipe", "pipe"]
+  });
+  children.push(child);
+  let output = "";
+  child.stdout?.on("data", (chunk) => output += String(chunk));
+  child.stderr?.on("data", (chunk) => output += String(chunk));
+  return new Promise((resolvePromise, reject) => {
+    child.once("error", reject);
+    child.once("close", (code) => resolvePromise({ code, output }));
   });
 }
 
@@ -183,7 +199,7 @@ afterAll(async () => {
   for (const child of children) if (child.exitCode === null && !child.killed) child.kill();
   if (adminPool && accountId) {
     await adminPool.query("DELETE FROM save_recovery_copies WHERE source_account_id = ANY($1::uuid[])", [[accountId, otherAccountId]]);
-    await adminPool.query("DELETE FROM accounts WHERE id = ANY($1::uuid[])", [[accountId, otherAccountId, obligationsAccountId]]);
+    await adminPool.query("DELETE FROM accounts WHERE id = ANY($1::uuid[])", [[accountId, otherAccountId, obligationsAccountId, ...transientTestAccountIds]]);
   }
   await api?.close();
   await Promise.all([runtimePool?.end(), adminPool?.end()]);
@@ -770,6 +786,16 @@ it("implementa vencimentos, escolha D02, idempotência, worker, API e recovery s
     gameDate: "2027-01-01", cashAvailableCents: "100", reservedCents: "0",
     agenda: { futurePayablesCents: "30", futureReceivablesCents: "20", duePayablesCents: "125", overduePayablesCents: "0" }
   });
+  const firstObligationPage = await api.inject({ method: "GET", url: `/saves/${insufficient.saveId}/finance/clubs/${clubA}/obligations?page=1&pageSize=1`, headers: { cookie: obligationsCookie } });
+  const secondObligationPage = await api.inject({ method: "GET", url: `/saves/${insufficient.saveId}/finance/clubs/${clubA}/obligations?page=2&pageSize=1`, headers: { cookie: obligationsCookie } });
+  const pastObligationPages = await api.inject({ method: "GET", url: `/saves/${insufficient.saveId}/finance/clubs/${clubA}/obligations?page=999&pageSize=1`, headers: { cookie: obligationsCookie } });
+  const invalidObligationPage = await api.inject({ method: "GET", url: `/saves/${insufficient.saveId}/finance/clubs/${clubA}/obligations?page=0&pageSize=1`, headers: { cookie: obligationsCookie } });
+  expect(firstObligationPage.statusCode).toBe(200);
+  expect(secondObligationPage.statusCode).toBe(200);
+  expect(firstObligationPage.json().financeObligations.agenda).toMatchObject({ total: 6, obligations: [{ beneficiaryName: "Ana" }] });
+  expect(secondObligationPage.json().financeObligations.agenda.obligations).toHaveLength(1);
+  expect(pastObligationPages.json().financeObligations.agenda.obligations).toEqual([]);
+  expect(invalidObligationPage.statusCode).toBe(400);
   expect((await finance.reconcile(insufficient, clubA))?.operationalRevenueCents).toBe("0");
   await expect(finance.payCategory(insufficient, "task021-pay-future", await currentRevision(insufficient), clubA, "Folha"))
     .rejects.toMatchObject({ code: "FINANCE_OBLIGATION_NOT_FOUND" });
@@ -903,7 +929,7 @@ it("implementa vencimentos, escolha D02, idempotência, worker, API e recovery s
   await adminPool.query(`CREATE FUNCTION ${functionName}() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.account_id='${restartCareer.accountId}'::uuid AND NEW.save_id='${restartCareer.saveId}'::uuid AND NEW.entry_number=2 AND NEW.transaction_id IN (SELECT transaction_id FROM save_finance_transactions WHERE account_id='${restartCareer.accountId}'::uuid AND save_id='${restartCareer.saveId}'::uuid AND source_type='finance.obligation-settlement') THEN RAISE EXCEPTION 'TASK021_INJECTED_SECOND_LEG_FAILURE'; END IF; RETURN NEW; END $$`);
   await adminPool.query(`CREATE TRIGGER ${triggerName} BEFORE INSERT ON save_finance_entries FOR EACH ROW EXECUTE FUNCTION ${functionName}()`);
   try {
-    await expect(runWorker(restartCareer.saveId)).rejects.toThrow("TASK021_INJECTED_SECOND_LEG_FAILURE");
+    await expect(runWorker(restartCareer.saveId)).rejects.toThrow("Falha transitória no processamento de obrigações");
   } finally {
     await adminPool.query(`DROP TRIGGER ${triggerName} ON save_finance_entries`);
     await adminPool.query(`DROP FUNCTION ${functionName}()`);
@@ -1003,8 +1029,384 @@ it("implementa vencimentos, escolha D02, idempotência, worker, API e recovery s
   expect(v1Copy).toMatchObject({ usable: true, diagnostics: [] });
   expect((await recovery.loadCopy(v1Copy.destination)).tables.save_finance_obligations).toHaveLength(1);
 
+  const edgeSettings = readTestDatabaseSettings();
+  const edgeCreator = createAuthApplication(
+    new PostgresAuthStore(adminPool), nodePasswordHasher, createNodeAuthCrypto(edgeSettings.runtimeUrl),
+    { sessionTtlSeconds: 3600, loginWindowSeconds: 900, loginMaxFailures: 8 }
+  );
+  const edgeLogin = `task021_edge_${randomUUID().replaceAll("-", "")}`;
+  const edgePassword = `${randomBytes(24).toString("base64url")}A7!`;
+  await edgeCreator.createInitialAccount(edgeLogin, edgePassword);
+  const edgeAccountResult = await adminPool.query<{ account_id: string }>(
+    "SELECT account_id FROM account_credentials WHERE login_normalized=$1", [edgeLogin.toLocaleLowerCase("en-US")]
+  );
+  const edgeAccountId = edgeAccountResult.rows[0]!.account_id;
+  transientTestAccountIds.push(edgeAccountId);
+  const edgeSession = await api.inject({ method: "POST", url: "/auth/login", headers: { origin: trustedOrigin }, payload: { login: edgeLogin, password: edgePassword } });
+  const edgeCookie = edgeSession.headers["set-cookie"]?.toString().split(";", 1)[0] ?? "";
+  expect(edgeSession.statusCode).toBe(200);
+  expect(edgeCookie).not.toBe("");
+  const cascadeCreated = await saves.create(edgeAccountId, `task021-cascade-${randomUUID()}`, {
+    managerName: "Crédito no mesmo vencimento", catalogVersion: sourceSha256, clubId: clubA, slotNumber: 2
+  });
+  const cascade = { accountId: edgeAccountId, saveId: cascadeCreated.save.id };
+  await runWorker(cascade.saveId);
+  await adminPool.query(
+    `INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides)
+     VALUES($1,$2,$3,$4::jsonb),($1,$2,$5,$6::jsonb)
+     ON CONFLICT(account_id,save_id,club_id) DO UPDATE SET field_overrides=save_world_club_overrides.field_overrides || EXCLUDED.field_overrides`,
+    [cascade.accountId, cascade.saveId, clubA, JSON.stringify({ balanceCents: "0" }), clubB, JSON.stringify({ balanceCents: "200" })]
+  );
+  await create(cascade, "task021-cascade-receivable", input({
+    direction: "receivable", clubId: clubA, counterpartyType: "club", counterpartyId: clubB,
+    counterpartyName: "Clube B", beneficiaryId: clubA, beneficiaryName: "Clube A", category: "Interclubes",
+    sourceType: "task021-cascade", sourceId: "b-pays-a", amountCents: "50", dueDate: "2027-01-01"
+  }));
+  await create(cascade, "task021-cascade-expense", input({
+    beneficiaryId: "cascade-expense", beneficiaryName: "Despesa do clube A", category: "Operação",
+    sourceType: "task021-cascade", sourceId: "a-expense", amountCents: "40", dueDate: "2027-01-01"
+  }));
+  let releaseAgendaRead!: () => void;
+  let reachedAgendaSummary!: () => void;
+  let agendaSummaryPaused = false;
+  const pausedAtAgendaSummary = new Promise<void>((resolvePromise) => { reachedAgendaSummary = resolvePromise; });
+  const allowAgendaRead = new Promise<void>((resolvePromise) => { releaseAgendaRead = resolvePromise; });
+  const consistentAgendaUow = new PostgresUnitOfWork(runtimePool, (client) => {
+    const executor = {
+      query: async <Row extends import("pg").QueryResultRow>(text: string, values?: readonly unknown[]) => {
+        const result = await client.query<Row>(text, values ? [...values] : undefined);
+        if (!agendaSummaryPaused && text.includes("SELECT count(*)::int AS total")) {
+          agendaSummaryPaused = true;
+          reachedAgendaSummary();
+          await allowAgendaRead;
+        }
+        return result;
+      }
+    };
+    return Object.assign(new PostgresTransaction(client), { finance: new PostgresFinanceStore(executor) });
+  });
+  const consistentAgendaFinance = createFinanceApplication(consistentAgendaUow, { ids: nodeIdGenerator, payloadHasher: nodePayloadHasher });
+  const agendaDuringWritePromise = consistentAgendaFinance.agenda(cascade, clubA, 1, 1);
+  await pausedAtAgendaSummary;
+  try {
+    await create(cascade, "task021-cascade-pagination-concurrent", input({
+      beneficiaryId: "future-concurrent", beneficiaryName: "Vencimento futuro concorrente", category: "Contrato",
+      sourceType: "task021-cascade", sourceId: "concurrent-future", amountCents: "5", dueDate: "2027-01-03"
+    }));
+  } finally {
+    releaseAgendaRead();
+  }
+  const agendaDuringWrite = await agendaDuringWritePromise;
+  const agendaAfterWrite = await finance.agenda(cascade, clubA);
+  expect(agendaDuringWrite?.agenda).toMatchObject({ total: 2, futurePayablesCents: "0", obligations: [{ amountCents: expect.any(String) }] });
+  expect(agendaDuringWrite?.agenda.obligations).toHaveLength(1);
+  expect(agendaAfterWrite?.agenda).toMatchObject({ total: 3, futurePayablesCents: "5" });
+  await runWorker(cascade.saveId);
+  const cascadeClubA = await finance.reconcile(cascade, clubA);
+  const cascadeClubB = await finance.reconcile(cascade, clubB);
+  const cascadeAgenda = await finance.agenda(cascade, clubA);
+  expect(cascadeClubA).toMatchObject({ balanceCents: "10", operationalExpenseCents: "40", reconciled: true });
+  expect(cascadeClubB).toMatchObject({ balanceCents: "150", reconciled: true });
+  expect(cascadeAgenda?.agenda).toMatchObject({ overduePayablesCents: "0", alert: null });
+
+  await create(cascade, "task021-cascade-stale-alert", input({
+    beneficiaryId: "late-payee", beneficiaryName: "Vencimento posterior", category: "Folha",
+    sourceType: "task021-cascade", sourceId: "a-late-expense", amountCents: "80", dueDate: "2027-01-01"
+  }));
+  await runWorker(cascade.saveId);
+  const initialCascadeAlert = await finance.agenda(cascade, clubA);
+  expect(initialCascadeAlert?.agenda.alert).toMatchObject({ dueCents: "80", cashCents: "10", shortfallCents: "70", state: "open" });
+  await finance.transfer(cascade, "task021-cascade-fund-part", await currentRevision(cascade), {
+    fromClubId: clubB, toClubId: clubA, amountCents: "20", gameDate: "2027-01-01",
+    sourceType: "task021-cascade-funding", sourceId: "part-1"
+  });
+  const alertAfterCashTransfer = await api.inject({
+    method: "GET", url: `/saves/${cascade.saveId}/finance/clubs/${clubA}/obligations`, headers: { cookie: edgeCookie }
+  });
+  const persistedAlertAfterCashTransfer = await adminPool.query<{ due_cents: string; cash_cents: string; shortfall_cents: string }>(
+    `SELECT due_cents::text,cash_cents::text,shortfall_cents::text FROM save_finance_obligation_alerts
+      WHERE account_id=$1 AND save_id=$2 AND club_id=$3 AND state='open'`,
+    [cascade.accountId, cascade.saveId, clubA]
+  );
+  expect(alertAfterCashTransfer.json().financeObligations.agenda.alert).toMatchObject({
+    dueCents: "80", cashCents: "30", shortfallCents: "50", state: "open"
+  });
+  expect(persistedAlertAfterCashTransfer.rows[0]).toEqual({ due_cents: "80", cash_cents: "30", shortfall_cents: "50" });
+  const noPaymentRevision = await currentRevision(cascade);
+  const noPaymentRequest = () => api.inject({
+    method: "POST", url: `/saves/${cascade.saveId}/finance/clubs/${clubA}/obligations/pay-category`,
+    headers: { cookie: edgeCookie, origin: trustedOrigin, "idempotency-key": "task021-cascade-no-payment" },
+    payload: { expectedRevision: noPaymentRevision.toString(), category: "Folha" }
+  });
+  const noPayment = await noPaymentRequest();
+  expect(noPayment.statusCode).toBe(200);
+  expect(noPayment.json().payment).toMatchObject({ paid: [], initialCashCents: "30", finalCashCents: "30", remainingOverdueCents: "80" });
+  expect((await noPaymentRequest()).headers["idempotency-replayed"]).toBe("true");
+  const refreshedCascadeAlert = await api.inject({
+    method: "GET", url: `/saves/${cascade.saveId}/finance/clubs/${clubA}/obligations`, headers: { cookie: edgeCookie }
+  });
+  expect(refreshedCascadeAlert.json().financeObligations.agenda.alert).toMatchObject({ dueCents: "80", cashCents: "30", shortfallCents: "50", state: "open" });
+  await finance.transfer(cascade, "task021-cascade-fund-rest", await currentRevision(cascade), {
+    fromClubId: clubB, toClubId: clubA, amountCents: "70", gameDate: "2027-01-01",
+    sourceType: "task021-cascade-funding", sourceId: "part-2"
+  });
+  const alertAfterFullFunding = await finance.agenda(cascade, clubA);
+  expect(alertAfterFullFunding?.agenda.alert).toMatchObject({ dueCents: "80", cashCents: "100", shortfallCents: "0", state: "open" });
+  const fundedPayment = await finance.payCategory(cascade, "task021-cascade-retry-new-key", await currentRevision(cascade), clubA, "Folha");
+  expect(fundedPayment).toMatchObject({ paid: [{ beneficiaryName: "Vencimento posterior", amountCents: "80" }], finalCashCents: "20", remainingOverdueCents: "0" });
+  expect((await finance.agenda(cascade, clubA))?.agenda.alert).toBeNull();
+
+  await create(cascade, "task021-cascade-prior-arrear", input({
+    beneficiaryId: "prior-arrear", beneficiaryName: "Atraso anterior", category: "Operação",
+    sourceType: "task021-prior-arrear", sourceId: "jan-1", amountCents: "40", dueDate: "2027-01-01"
+  }));
+  await runWorker(cascade.saveId);
+  await create(cascade, "task021-cascade-next-due", input({
+    beneficiaryId: "next-due", beneficiaryName: "Vencimento seguinte", category: "Folha",
+    sourceType: "task021-prior-arrear", sourceId: "jan-2", amountCents: "50", dueDate: "2027-01-02"
+  }));
+  await adminPool.query("UPDATE saves SET world_date='2027-01-02' WHERE account_id=$1 AND id=$2", [cascade.accountId, cascade.saveId]);
+  await adminPool.query("UPDATE save_worlds SET world_date='2027-01-02' WHERE account_id=$1 AND save_id=$2", [cascade.accountId, cascade.saveId]);
+  await runWorker(cascade.saveId);
+  const overdueAfterNextDate = await api.inject({
+    method: "GET", url: `/saves/${cascade.saveId}/finance/clubs/${clubA}/obligations`, headers: { cookie: edgeCookie }
+  });
+  expect(overdueAfterNextDate.json().financeObligations).toMatchObject({
+    gameDate: "2027-01-02", cashAvailableCents: "20",
+    agenda: { duePayablesCents: "0", overduePayablesCents: "90", alert: { gameDate: "2027-01-02", dueCents: "90", cashCents: "20", shortfallCents: "70", state: "open" } }
+  });
+
+  const staleDateLogin = `task021_rollover_${randomUUID().replaceAll("-", "")}`;
+  const staleDatePassword = `${randomBytes(24).toString("base64url")}A7!`;
+  await edgeCreator.createInitialAccount(staleDateLogin, staleDatePassword);
+  const staleDateAccountId = (await adminPool.query<{ account_id: string }>(
+    "SELECT account_id FROM account_credentials WHERE login_normalized=$1", [staleDateLogin.toLocaleLowerCase("en-US")]
+  )).rows[0]!.account_id;
+  transientTestAccountIds.push(staleDateAccountId);
+  const staleDateSession = await api.inject({ method: "POST", url: "/auth/login", headers: { origin: trustedOrigin },
+    payload: { login: staleDateLogin, password: staleDatePassword } });
+  const staleDateCookie = staleDateSession.headers["set-cookie"]?.toString().split(";", 1)[0] ?? "";
+  expect(staleDateSession.statusCode).toBe(200);
+  const staleDateCreated = await saves.create(staleDateAccountId, `task021-alert-date-rollover-${randomUUID()}`, {
+    managerName: "Alerta sem vencimento novo", catalogVersion: sourceSha256, clubId: clubA, slotNumber: 3
+  });
+  const staleDateContext = { accountId: staleDateAccountId, saveId: staleDateCreated.save.id };
+  await runWorker(staleDateContext.saveId);
+  await adminPool.query(
+    `INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides)
+     VALUES($1,$2,$3,jsonb_build_object('balanceCents','100'))
+     ON CONFLICT(account_id,save_id,club_id) DO UPDATE
+     SET field_overrides=save_world_club_overrides.field_overrides || EXCLUDED.field_overrides`,
+    [staleDateContext.accountId, staleDateContext.saveId, clubA]
+  );
+  await create(staleDateContext, "task021-alert-date-rollover-payable", input({
+    beneficiaryId: "rollover-payee", beneficiaryName: "Vencimento anterior", amountCents: "150",
+    sourceType: "task021-alert-date-rollover", sourceId: "jan-1", dueDate: "2027-01-01"
+  }));
+  await runWorker(staleDateContext.saveId);
+  const alertBeforeDateRollover = (await finance.agenda(staleDateContext, clubA))?.agenda.alert;
+  expect(alertBeforeDateRollover).toMatchObject({
+    gameDate: "2027-01-01", dueCents: "150", cashCents: "100", shortfallCents: "50", state: "open"
+  });
+  const originalRolloverAlertEvent = await adminPool.query<{ event_id: string }>(
+    `SELECT event_id FROM save_finance_obligation_alerts
+      WHERE account_id=$1 AND save_id=$2 AND club_id=$3 AND game_date='2027-01-01'`,
+    [staleDateContext.accountId, staleDateContext.saveId, clubA]
+  );
+  await adminPool.query("UPDATE saves SET world_date='2027-01-02' WHERE account_id=$1 AND id=$2", [staleDateContext.accountId, staleDateContext.saveId]);
+  await adminPool.query("UPDATE save_worlds SET world_date='2027-01-02' WHERE account_id=$1 AND save_id=$2", [staleDateContext.accountId, staleDateContext.saveId]);
+  expect((await finance.listDueWork(staleDateContext.saveId)).length).toBe(1);
+  await runWorker(staleDateContext.saveId);
+  expect(await finance.listDueWork(staleDateContext.saveId)).toEqual([]);
+  const alertAfterDateRollover = await api.inject({
+    method: "GET", url: `/saves/${staleDateContext.saveId}/finance/clubs/${clubA}/obligations`, headers: { cookie: staleDateCookie }
+  });
+  expect(alertAfterDateRollover.json().financeObligations).toMatchObject({
+    gameDate: "2027-01-02", agenda: { overduePayablesCents: "150", alert: {
+      gameDate: "2027-01-02", dueCents: "150", cashCents: "100", shortfallCents: "50", state: "open"
+    } }
+  });
+  const rolloverAlertHistory = await adminPool.query<{ game_date: string; state: string; event_type: string }>(
+    `SELECT alert.game_date::text,alert.state,event.event_type
+       FROM save_finance_obligation_alerts alert JOIN events event ON event.event_id=alert.event_id
+      WHERE alert.account_id=$1 AND alert.save_id=$2 AND alert.club_id=$3 ORDER BY alert.game_date`,
+    [staleDateContext.accountId, staleDateContext.saveId, clubA]
+  );
+  expect(rolloverAlertHistory.rows).toMatchObject([
+    { game_date: "2027-01-01", state: "cleared", event_type: "finance.obligation-alert-cleared" },
+    { game_date: "2027-01-02", state: "open", event_type: "finance.obligation-shortfall-updated" }
+  ]);
+  const pendingRolloverWork = await finance.listDueWork(staleDateContext.saveId);
+  expect(pendingRolloverWork).toEqual([]);
+  await adminPool.query(
+    `UPDATE save_finance_obligation_alerts
+        SET due_cents=150,cash_cents=100,shortfall_cents=50,state='open',event_id=$4
+      WHERE account_id=$1 AND save_id=$2 AND club_id=$3 AND game_date='2027-01-01'`,
+    [staleDateContext.accountId, staleDateContext.saveId, clubA, originalRolloverAlertEvent.rows[0]!.event_id]
+  );
+  const pendingLegacyAlertHistoryWork = await finance.listDueWork(staleDateContext.saveId);
+  expect(pendingLegacyAlertHistoryWork).toHaveLength(1);
+  await runWorker(staleDateContext.saveId);
+  const legacyDuplicateHistory = await adminPool.query<{ game_date: string; state: string; event_type: string }>(
+    `SELECT alert.game_date::text,alert.state,event.event_type
+       FROM save_finance_obligation_alerts alert JOIN events event ON event.event_id=alert.event_id
+      WHERE alert.account_id=$1 AND alert.save_id=$2 AND alert.club_id=$3 ORDER BY alert.game_date`,
+    [staleDateContext.accountId, staleDateContext.saveId, clubA]
+  );
+  expect(legacyDuplicateHistory.rows).toMatchObject([
+    { game_date: "2027-01-01", state: "cleared", event_type: "finance.obligation-alert-cleared" },
+    { game_date: "2027-01-02", state: "open", event_type: "finance.obligation-shortfall-updated" }
+  ]);
+  const pendingLegacyAlertHistoryAfter = await finance.listDueWork(staleDateContext.saveId);
+  expect(pendingLegacyAlertHistoryAfter).toEqual([]);
+  const rolloverAlertRecovery = await recovery.copy(staleDateContext.saveId, `task021-alert-date-rollover-${randomUUID()}`);
+  expect(rolloverAlertRecovery).toMatchObject({ usable: true, diagnostics: [] });
+
+  const reversalFunding = await finance.transfer(cascade, "task021-alert-reversal-funding", await currentRevision(cascade), {
+    fromClubId: clubB, toClubId: clubA, amountCents: "10", gameDate: "2027-01-02",
+    sourceType: "task021-alert-reversal", sourceId: "fund"
+  });
+  expect((await finance.agenda(cascade, clubA))?.agenda.alert).toMatchObject({ dueCents: "90", cashCents: "30", shortfallCents: "60", state: "open" });
+  await finance.reverse(cascade, "task021-alert-reverse-transfer", await currentRevision(cascade), reversalFunding.result.transactionId);
+  const alertAfterReversedFunding = await finance.agenda(cascade, clubA);
+  expect(alertAfterReversedFunding?.agenda.alert).toMatchObject({ dueCents: "90", cashCents: "20", shortfallCents: "70", state: "open" });
+  await finance.recordInfrastructureFinancing(cascade, "task021-alert-financing", await currentRevision(cascade), {
+    clubId: clubA, principalCents: "100", gameDate: "2027-01-02",
+    sourceType: "task021-alert-financing", sourceId: "increase-cash"
+  });
+  const alertAfterFinancing = await finance.agenda(cascade, clubA);
+  expect(alertAfterFinancing?.agenda.alert).toMatchObject({ dueCents: "90", cashCents: "120", shortfallCents: "0", state: "open" });
+  await finance.payCategory(cascade, "task021-alert-pay-operations", await currentRevision(cascade), clubA, "Operação");
+  expect((await finance.agenda(cascade, clubA))?.agenda.alert).toMatchObject({ dueCents: "50", cashCents: "80", shortfallCents: "0", state: "open" });
+  await finance.payCategory(cascade, "task021-alert-pay-payroll", await currentRevision(cascade), clubA, "Folha");
+  expect((await finance.agenda(cascade, clubA))?.agenda.alert).toBeNull();
+
+  const reciprocalCreated = await saves.create(edgeAccountId, `task021-reciprocal-${randomUUID()}`, {
+    managerName: "Interclubes recíprocos", catalogVersion: sourceSha256, clubId: clubA, slotNumber: 4
+  });
+  const reciprocal = { accountId: edgeAccountId, saveId: reciprocalCreated.save.id };
+  await runWorker(reciprocal.saveId);
+  await adminPool.query(
+    `INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides)
+     VALUES($1,$2,$3,$4::jsonb),($1,$2,$5,$6::jsonb)
+     ON CONFLICT(account_id,save_id,club_id) DO UPDATE SET field_overrides=save_world_club_overrides.field_overrides || EXCLUDED.field_overrides`,
+    [edgeAccountId, reciprocal.saveId, clubA, JSON.stringify({ balanceCents: "0" }), clubB, JSON.stringify({ balanceCents: "0" })]
+  );
+  await create(reciprocal, "task021-reciprocal-a-to-b", input({
+    clubId: clubA, counterpartyType: "club", counterpartyId: clubB, counterpartyName: "Clube B",
+    beneficiaryId: clubB, beneficiaryName: "Clube B", category: "Interclubes", sourceType: "task021-reciprocal",
+    sourceId: "a-to-b", amountCents: "40", dueDate: "2027-01-01"
+  }));
+  await finance.createObligation(reciprocal, "task021-reciprocal-b-to-a", await currentRevision(reciprocal), input({
+    clubId: clubB, counterpartyType: "club", counterpartyId: clubA, counterpartyName: "Clube A",
+    beneficiaryId: clubA, beneficiaryName: "Clube A", category: "Interclubes", sourceType: "task021-reciprocal",
+    sourceId: "b-to-a", amountCents: "50", dueDate: "2027-01-01"
+  }), { type: "system", id: "worker:test-fixture" });
+  await runWorker(reciprocal.saveId);
+  expect((await finance.reconcile(reciprocal, clubA))?.balanceCents).toBe("0");
+  expect((await finance.reconcile(reciprocal, clubB))?.balanceCents).toBe("0");
+  expect((await finance.agenda(reciprocal, clubA))?.agenda).toMatchObject({ overduePayablesCents: "40", alert: { dueCents: "40", cashCents: "0", shortfallCents: "40" } });
+  expect((await finance.agenda(reciprocal, clubB))?.agenda).toMatchObject({ overduePayablesCents: "50", alert: { dueCents: "50", cashCents: "0", shortfallCents: "50" } });
+  const reciprocalTransactions = await adminPool.query<{ count: string }>(
+    "SELECT count(*)::text count FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2", [edgeAccountId, reciprocal.saveId]
+  );
+  expect(reciprocalTransactions.rows[0]?.count).toBe("0");
+
+  const blockedFinanceSaveCreate = await saves.create(edgeAccountId, `task021-worker-error-${randomUUID()}`, {
+    managerName: "Erro isolado de obrigações", catalogVersion: sourceSha256, clubId: clubA, slotNumber: 3
+  });
+  const blockedFinance = { accountId: edgeAccountId, saveId: blockedFinanceSaveCreate.save.id };
+  await runWorker(blockedFinance.saveId);
+  await adminPool.query(
+    `INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides)
+     VALUES($1,$2,$3,$4::jsonb)
+     ON CONFLICT(account_id,save_id,club_id) DO UPDATE SET field_overrides=save_world_club_overrides.field_overrides || EXCLUDED.field_overrides`,
+    [edgeAccountId, blockedFinance.saveId, clubA, JSON.stringify({ balanceCents: "1" })]
+  );
+  await create(blockedFinance, "task021-worker-error-due", input({
+    beneficiaryId: "worker-error", beneficiaryName: "Falha de liquidação", category: "Operação",
+    sourceType: "task021-worker-error", sourceId: "injected-failure", amountCents: "1", dueDate: "2027-01-01"
+  }));
+  const pendingWorld = await saves.create(edgeAccountId, `task021-worker-world-${randomUUID()}`, {
+    managerName: "Continuidade da inicialização", catalogVersion: sourceSha256, clubId: clubA, slotNumber: 1
+  });
+  const workerTriggerName = `task021_worker_failure_${randomUUID().replaceAll("-", "")}`;
+  const workerTriggerFunction = `${workerTriggerName}_fn`;
+  expect((await finance.listDueWork()).length).toBeGreaterThan(0);
+  await adminPool.query(`CREATE FUNCTION ${workerTriggerFunction}() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.entry_number=2 AND NEW.transaction_id IN (SELECT transaction_id FROM save_finance_transactions WHERE account_id=NEW.account_id AND save_id=NEW.save_id AND source_type='finance.obligation-settlement') THEN RAISE EXCEPTION 'TASK021_INJECTED_WORKER_FINANCE_FAILURE'; END IF; RETURN NEW; END $$`);
+  await adminPool.query(`CREATE TRIGGER ${workerTriggerName} BEFORE INSERT ON save_finance_entries FOR EACH ROW EXECUTE FUNCTION ${workerTriggerFunction}()`);
+  let workerAfterFinanceFailure: Awaited<ReturnType<typeof runWorkerOnceForAllSaves>>;
+  try {
+    workerAfterFinanceFailure = await runWorkerOnceForAllSaves();
+  } finally {
+    await adminPool.query(`DROP TRIGGER ${workerTriggerName} ON save_finance_entries`);
+    await adminPool.query(`DROP FUNCTION ${workerTriggerFunction}()`);
+  }
+  const initializedDespiteFinanceFailure = await saves.get({ accountId: edgeAccountId, saveId: pendingWorld.save.id });
+  expect(workerAfterFinanceFailure.output).toContain("Falha transitória no processamento de obrigações");
+  expect(workerAfterFinanceFailure.code).toBe(1);
+  expect(initializedDespiteFinanceFailure).toMatchObject({ status: "ready" });
+  const rolledBackWorkerSettlement = await adminPool.query<{ transactions: string; entries: string; state: string }>(
+    `SELECT
+       (SELECT count(*)::text FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2) AS transactions,
+       (SELECT count(*)::text FROM save_finance_entries WHERE account_id=$1 AND save_id=$2) AS entries,
+       (SELECT state FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND source_type='task021-worker-error') AS state`,
+    [edgeAccountId, blockedFinance.saveId]
+  );
+  expect(rolledBackWorkerSettlement.rows[0]).toEqual({ transactions: "0", entries: "0", state: "scheduled" });
+  await runWorker(blockedFinance.saveId);
+  await runWorker(blockedFinance.saveId);
+  const settledAfterWorkerRetry = await adminPool.query<{ transactions: string; entries: string; state: string }>(
+    `SELECT
+       (SELECT count(*)::text FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2) AS transactions,
+       (SELECT count(*)::text FROM save_finance_entries WHERE account_id=$1 AND save_id=$2) AS entries,
+       (SELECT state FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND source_type='task021-worker-error') AS state`,
+    [edgeAccountId, blockedFinance.saveId]
+  );
+  expect(settledAfterWorkerRetry.rows[0]).toEqual({ transactions: "1", entries: "2", state: "settled" });
+
+  const futureScaleSave = await saves.create(edgeAccountId, `task021-future-risk-${randomUUID()}`, {
+    managerName: "Compromisso futuro", catalogVersion: sourceSha256, clubId: clubA, slotNumber: 5
+  });
+  const futureScaleContext = { accountId: edgeAccountId, saveId: futureScaleSave.save.id };
+  await runWorker(futureScaleContext.saveId);
+  await adminPool.query(
+    `INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides)
+     VALUES($1,$2,$3,$4::jsonb)
+     ON CONFLICT(account_id,save_id,club_id) DO UPDATE SET field_overrides=save_world_club_overrides.field_overrides || EXCLUDED.field_overrides`,
+    [edgeAccountId, futureScaleContext.saveId, clubA, JSON.stringify({ balanceCents: "2000000000" })]
+  );
+  await create(futureScaleContext, "task021-future-15m", input({
+    beneficiaryId: "future-15m", beneficiaryName: "Compromisso em sete dias", category: "Contrato",
+    sourceType: "task021-future-risk", sourceId: "fifteen-million", amountCents: "1500000000", dueDate: "2027-01-08"
+  }));
+  const futureRiskBeforeSpend = await api.inject({
+    method: "GET", url: `/saves/${futureScaleContext.saveId}/finance/clubs/${clubA}/obligations`, headers: { cookie: edgeCookie }
+  });
+  expect(futureRiskBeforeSpend.statusCode).toBe(200);
+  expect(futureRiskBeforeSpend.json().financeObligations).toMatchObject({
+    cashAvailableCents: "2000000000", reservedCents: "0",
+    futureCommitmentWarning: { code: "future_payables_not_reserved", amountCents: "1500000000" },
+    agenda: { futurePayablesCents: "1500000000", duePayablesCents: "0" }
+  });
+  const spendAll = await finance.transfer(futureScaleContext, "task021-future-spend-cash", await currentRevision(futureScaleContext), {
+    fromClubId: clubA, toClubId: clubB, amountCents: "2000000000", gameDate: "2027-01-01",
+    sourceType: "task021-future-risk", sourceId: "spend-all-current-cash"
+  });
+  expect(spendAll.result.balances[clubA]).toBe("0");
+  const futureRiskAfterSpend = await api.inject({
+    method: "GET", url: `/saves/${futureScaleContext.saveId}/finance/clubs/${clubA}/obligations`, headers: { cookie: edgeCookie }
+  });
+  expect(futureRiskAfterSpend.json().financeObligations).toMatchObject({
+    cashAvailableCents: "0", reservedCents: "0",
+    futureCommitmentWarning: { code: "future_payables_not_reserved", amountCents: "1500000000" },
+    agenda: { futurePayablesCents: "1500000000", duePayablesCents: "0", alert: null }
+  });
+  await runWorker(futureScaleContext.saveId);
+  expect((await finance.agenda(futureScaleContext, clubA))?.agenda.obligations[0]?.state).toBe("scheduled");
+
   await mkdir("docs/entregas/evidencias/TASK-021", { recursive: true });
-  await writeFile("docs/entregas/evidencias/TASK-021/qa-functional.json", JSON.stringify({
+  await writeFile("docs/entregas/evidencias/TASK-021/qa-functional-pc2.json", JSON.stringify({
     database: "gestor_futebol_test",
     d02: {
       stopAtFirstUnaffordable: { initialCents: "100", paidBeneficiary: "Ana", firstUnpaid: "Bruno", pending: ["Bruno", "Carlos"], finalCents: "40", secondCategoryUntouched: true },
@@ -1018,6 +1420,34 @@ it("implementa vencimentos, escolha D02, idempotência, worker, API e recovery s
     failureAndConcurrency: { failedSecondLegRolledBack: rolledBackSettlement.rows[0], concurrentWorkerSettlements: settledCounts.rows[0],
       interclubBalances: { clubA: interclubBalances.clubA?.balanceCents, clubB: interclubBalances.clubB?.balanceCents },
       interclubPostings: interclubPostings.rows[0], repeatedWorker: interclubReplay.rows[0], settlementReversalRejected: true },
+    sameDayCredit: { clubAFinalCash: cascadeClubA?.balanceCents, clubAExpensePaidBeforeDueProcessingFinished: cascadeClubA?.operationalExpenseCents,
+      clubBFinalCash: cascadeClubB?.balanceCents, noFalseOverdue: cascadeAgenda?.agenda.alert === null },
+    alerts: { initialShortfall: initialCascadeAlert?.agenda.alert, noPaymentResponse: noPayment.json().payment,
+      afterCashTransfer: persistedAlertAfterCashTransfer.rows[0],
+      refreshedAfterCashTransfer: refreshedCascadeAlert.json().financeObligations.agenda.alert,
+      afterFullFunding: alertAfterFullFunding?.agenda.alert,
+      afterReversedFunding: alertAfterReversedFunding?.agenda.alert,
+      afterFinancing: alertAfterFinancing?.agenda.alert,
+      priorAndNewArrearsAfterNextDate: overdueAfterNextDate.json().financeObligations.agenda.alert },
+    alertDateRollover: { before: alertBeforeDateRollover,
+      after: alertAfterDateRollover.json().financeObligations.agenda.alert,
+      history: rolloverAlertHistory.rows, pendingWorkAfterReconciliation: pendingRolloverWork.length,
+      legacyDuplicateBeforeWorker: pendingLegacyAlertHistoryWork.length,
+      legacyDuplicateAfterHistory: legacyDuplicateHistory.rows,
+      pendingWorkAfterLegacyDuplicateRecovery: pendingLegacyAlertHistoryAfter.length,
+      recoveryCopyUsable: rolloverAlertRecovery.usable, recoveryDiagnostics: rolloverAlertRecovery.diagnostics },
+    reciprocalInterclub: { zeroBalancesRemainNonnegative: (await finance.reconcile(reciprocal, clubA))?.balanceCents === "0" && (await finance.reconcile(reciprocal, clubB))?.balanceCents === "0",
+      transactions: reciprocalTransactions.rows[0]?.count, clubAAlert: (await finance.agenda(reciprocal, clubA))?.agenda.alert,
+      clubBAlert: (await finance.agenda(reciprocal, clubB))?.agenda.alert },
+    futureRisk: { beforeSpend: futureRiskBeforeSpend.json().financeObligations, spendAllBalances: spendAll.result.balances,
+      afterSpend: futureRiskAfterSpend.json().financeObligations, futureRemainedScheduled: (await finance.agenda(futureScaleContext, clubA))?.agenda.obligations[0]?.state },
+    pagination: { firstPageStatus: firstObligationPage.statusCode, secondPageStatus: secondObligationPage.statusCode,
+      emptyLastPage: pastObligationPages.json().financeObligations.agenda.obligations.length === 0,
+      invalidPageStatus: invalidObligationPage.statusCode, concurrentSnapshotTotal: agendaDuringWrite?.agenda.total,
+      totalAfterConcurrentWrite: agendaAfterWrite?.agenda.total, snapshotHeld: agendaDuringWrite?.agenda.futurePayablesCents === "0" },
+    workerIsolation: { exitCode: workerAfterFinanceFailure.code, financeErrorLogged: workerAfterFinanceFailure.output.includes("Falha transitória no processamento de obrigações"),
+      initializationReady: initializedDespiteFinanceFailure?.status === "ready", rolledBackBeforeRetry: rolledBackWorkerSettlement.rows[0],
+      settledExactlyOnceAfterRetry: settledAfterWorkerRetry.rows[0] },
     isolation: { otherAccountStatus: otherAccountRead.statusCode },
     recovery: { snapshotV2: v2Copy.diagnostics, v2Obligations: v2Snapshot.tables.save_finance_obligations?.length,
       snapshotV1: v1Copy.diagnostics, v1Obligations: 1, malformedAmountRejected: true }

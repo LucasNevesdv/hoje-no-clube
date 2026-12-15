@@ -1,0 +1,29 @@
+
+> gestor-de-futebol@0.1.0 test:e2e
+> node --env-file-if-exists=.env node_modules/@playwright/test/cli.js test frontend/tests/e2e/auth.spec.ts -g protege a rota direta
+
+node.exe : [WebServer] (node:9412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] Base de mundo E2E pronta: versão 4; reutilizada=true; atletas=5.
+[WebServer] [e2e-worker] (node:1424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [e2e-worker] Worker pronto para gestor_futebol_test.
+[WebServer] (node:20564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+[e2e] suíte iniciada: 1 cenários; 1 worker(s).
+(node:7096) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[e2e] iniciando:  ›  › auth.spec.ts › protege a rota direta, entra pelo teclado, mantém sessão ao atualizar, sai e bloqueia Voltar
+  ok 1 frontend\tests\e2e\auth.spec.ts:77:1 › protege a rota direta, entra pelo teclado, mantém sessão ao atualizar, sai e bloqueia Voltar (2.2s)
+[e2e] passed (2.2 s):  ›  › auth.spec.ts › protege a rota direta, entra pelo teclado, mantém sessão ao atualizar, sai e bloqueia Voltar
+
+  1 passed (8.6s)

@@ -63,9 +63,17 @@ try {
   const run = async (): Promise<boolean> => {
     const step = await composition.worldInitializationWorker.runStep({ saveId: options.saveId, batchSize: options.batchSize });
     if (step.claimed && step.saveId) console.info(`Inicialização ${step.saveId}: etapa ${step.stage ?? "final"}${step.terminal ? ` (${step.terminal})` : ""}.`);
-    const financeStep = await composition.financeObligationWorker.runStep({ saveId: options.saveId });
-    if (financeStep.claimed && financeStep.saveId) console.info(`Obrigações da carreira ${financeStep.saveId} verificadas na data mundial.`);
-    return step.claimed || financeStep.claimed;
+    let financeClaimed = false;
+    try {
+      const financeStep = await composition.financeObligationWorker.runStep({ saveId: options.saveId });
+      financeClaimed = financeStep.claimed;
+      if (financeStep.claimed && financeStep.saveId) console.info(`Obrigações da carreira ${financeStep.saveId} verificadas na data mundial.`);
+    } catch (error) {
+      console.error("Falha transitória no processamento de obrigações; a inicialização do mundo continuará retomável.",
+        error instanceof Error ? `${error.name}: ${error.message}` : "Falha desconhecida");
+      if (options.once || options.maxSteps !== undefined) process.exitCode = 1;
+    }
+    return step.claimed || financeClaimed;
   };
 
   if (options.maxSteps !== undefined) {

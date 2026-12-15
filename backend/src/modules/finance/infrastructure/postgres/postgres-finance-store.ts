@@ -535,6 +535,15 @@ export class PostgresFinanceStore implements FinanceStore {
     );
   }
 
+  async clearStaleObligationAlerts(context: SaveContext, clubId: string, beforeGameDate: string, eventId: string): Promise<void> {
+    await this.executor.query(
+      `UPDATE save_finance_obligation_alerts SET due_cents=0,shortfall_cents=0,state='cleared',
+          event_id=$4,updated_at=clock_timestamp()
+        WHERE account_id=$1 AND save_id=$2 AND club_id=$3 AND game_date<$5 AND state='open'`,
+      [context.accountId, context.saveId, clubId, eventId, beforeGameDate]
+    );
+  }
+
   async readObligationAlert(context: SaveContext, clubId: string, gameDate: string): Promise<FinanceObligationAlert | null> {
     const result = await this.executor.query<{
       club_id: string; game_date: string; due_cents: string; cash_cents: string;
@@ -551,21 +560,55 @@ export class PostgresFinanceStore implements FinanceStore {
       cashCents: row.cash_cents, shortfallCents: row.shortfall_cents, state: row.state } : null;
   }
 
+  async listStaleObligationAlertClubs(context: SaveContext, gameDate: string): Promise<string[]> {
+    const result = await this.executor.query<{ club_id: string }>(
+      `SELECT club_id
+         FROM save_finance_obligation_alerts
+        WHERE account_id=$1 AND save_id=$2 AND state='open' AND game_date<$3
+        GROUP BY club_id
+        ORDER BY club_id COLLATE "C"`,
+      [context.accountId, context.saveId, gameDate]
+    );
+    return result.rows.map((row) => row.club_id);
+  }
+
   async listDueWork(saveId?: string): Promise<FinanceDueWork[]> {
     const result = await this.executor.query<{
-      account_id: string; save_id: string; world_date: string; revision: string; obligation_ids: string[];
+      account_id: string; save_id: string; world_date: string; revision: string;
+      obligation_ids: string[]; alert_club_ids: string[];
     }>(
       `SELECT s.account_id, s.id AS save_id, s.world_date::text AS world_date, s.revision::text AS revision,
-              array_agg(o.obligation_id::text ORDER BY o.obligation_id) AS obligation_ids
-         FROM saves s JOIN save_finance_obligations o ON o.account_id=s.account_id AND o.save_id=s.id
-        WHERE s.lifecycle_state='ready' AND s.world_date IS NOT NULL AND o.state='scheduled'
-          AND o.due_date<=s.world_date AND ($1::uuid IS NULL OR s.id=$1)
-        GROUP BY s.account_id,s.id,s.world_date,s.revision
+              COALESCE((
+                SELECT array_agg(o.obligation_id::text ORDER BY o.obligation_id)
+                  FROM save_finance_obligations o
+                 WHERE o.account_id=s.account_id AND o.save_id=s.id
+                   AND o.state='scheduled' AND o.due_date<=s.world_date
+              ), ARRAY[]::text[]) AS obligation_ids,
+              COALESCE((
+                SELECT array_agg(DISTINCT alert.club_id ORDER BY alert.club_id)
+                  FROM save_finance_obligation_alerts alert
+                 WHERE alert.account_id=s.account_id AND alert.save_id=s.id
+                   AND alert.state='open' AND alert.game_date<s.world_date
+              ), ARRAY[]::text[]) AS alert_club_ids
+         FROM saves s
+        WHERE s.lifecycle_state='ready' AND s.world_date IS NOT NULL AND ($1::uuid IS NULL OR s.id=$1)
+          AND (
+            EXISTS (
+              SELECT 1 FROM save_finance_obligations o
+               WHERE o.account_id=s.account_id AND o.save_id=s.id
+                 AND o.state='scheduled' AND o.due_date<=s.world_date
+            ) OR EXISTS (
+              SELECT 1 FROM save_finance_obligation_alerts alert
+               WHERE alert.account_id=s.account_id AND alert.save_id=s.id
+                 AND alert.state='open' AND alert.game_date<s.world_date
+            )
+          )
         ORDER BY s.world_date,s.id LIMIT 100`,
       [saveId ?? null]
     );
     return result.rows.map((row) => ({ accountId: row.account_id, saveId: row.save_id,
-      worldDate: row.world_date, revision: row.revision, obligationIds: row.obligation_ids }));
+      worldDate: row.world_date, revision: row.revision,
+      obligationIds: row.obligation_ids, alertClubIds: row.alert_club_ids }));
   }
 
   async isObligationSettlement(context: SaveContext, transactionId: string): Promise<boolean> {

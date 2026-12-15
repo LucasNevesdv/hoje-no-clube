@@ -1,0 +1,391 @@
+{
+  "database": "gestor_futebol_test",
+  "d02": {
+    "stopAtFirstUnaffordable": {
+      "initialCents": "100",
+      "paidBeneficiary": "Ana",
+      "firstUnpaid": "Bruno",
+      "pending": [
+        "Bruno",
+        "Carlos"
+      ],
+      "finalCents": "40",
+      "secondCategoryUntouched": true
+    },
+    "exactCash": {
+      "initialCents": "110",
+      "paid": [
+        "Ana",
+        "Bruno"
+      ],
+      "finalCents": "0",
+      "otherCategoryUntouched": true
+    },
+    "oneCentBelow": {
+      "initialCents": "109",
+      "paid": [
+        "Ana"
+      ],
+      "firstUnpaid": "Bruno",
+      "finalCents": "49"
+    },
+    "boundaries": {
+      "oneCentInitial": "1",
+      "oneCentPaidBeneficiaryId": "person-a",
+      "cashAfterOneCent": "0",
+      "zeroCashPaidCount": 0,
+      "sameValueInstallments": "2",
+      "maxBigintFutureCents": "9223372036854775807"
+    },
+    "replay": {
+      "concurrentSameKeyResponses": [
+        200,
+        200
+      ],
+      "settledLedgerRows": "1",
+      "staleDifferentKeyStatus": 409
+    }
+  },
+  "dates": {
+    "createdOn": "2027-01-01",
+    "dueOn": "2027-01-02",
+    "beforeDueTransactions": {
+      "settled": "0",
+      "due": "2"
+    },
+    "afterDue": "80",
+    "revenueAfterDate": "30"
+  },
+  "failureAndConcurrency": {
+    "failedSecondLegRolledBack": {
+      "transactions": "0",
+      "entries": "0",
+      "settled": "0",
+      "receipts": "0"
+    },
+    "concurrentWorkerSettlements": {
+      "settled": "2",
+      "transactions": "2",
+      "eventOutbox": "2"
+    },
+    "interclubBalances": {
+      "clubA": "74",
+      "clubB": "106"
+    },
+    "interclubPostings": {
+      "transactions": "2",
+      "entries": "4",
+      "counterpartyEntries": "4"
+    },
+    "repeatedWorker": {
+      "settlements": "2",
+      "entries": "4"
+    },
+    "settlementReversalRejected": true
+  },
+  "sameDayCredit": {
+    "clubAFinalCash": "10",
+    "clubAExpensePaidBeforeDueProcessingFinished": "40",
+    "clubBFinalCash": "150",
+    "noFalseOverdue": true
+  },
+  "alerts": {
+    "initialShortfall": {
+      "clubId": "alignment-0-0",
+      "gameDate": "2027-01-01",
+      "dueCents": "80",
+      "cashCents": "10",
+      "shortfallCents": "70",
+      "state": "open"
+    },
+    "noPaymentResponse": {
+      "commandId": "8222485f-c3fa-461f-9f6f-9698a689d662",
+      "revision": "9",
+      "clubId": "alignment-0-0",
+      "category": "Folha",
+      "initialCashCents": "30",
+      "finalCashCents": "30",
+      "paid": [],
+      "pending": [
+        {
+          "obligationId": "79373a7f-4309-4be7-b7d6-219677336dd5",
+          "beneficiaryName": "Vencimento posterior",
+          "amountCents": "80"
+        }
+      ],
+      "firstUnpaid": {
+        "obligationId": "79373a7f-4309-4be7-b7d6-219677336dd5",
+        "beneficiaryName": "Vencimento posterior",
+        "amountCents": "80"
+      },
+      "remainingOverdueCents": "80",
+      "remainingCategories": [
+        "Folha"
+      ],
+      "replayed": false
+    },
+    "afterCashTransfer": {
+      "due_cents": "80",
+      "cash_cents": "30",
+      "shortfall_cents": "50"
+    },
+    "refreshedAfterCashTransfer": {
+      "clubId": "alignment-0-0",
+      "gameDate": "2027-01-01",
+      "dueCents": "80",
+      "cashCents": "30",
+      "shortfallCents": "50",
+      "state": "open"
+    },
+    "afterFullFunding": {
+      "clubId": "alignment-0-0",
+      "gameDate": "2027-01-01",
+      "dueCents": "80",
+      "cashCents": "100",
+      "shortfallCents": "0",
+      "state": "open"
+    },
+    "afterReversedFunding": {
+      "clubId": "alignment-0-0",
+      "gameDate": "2027-01-02",
+      "dueCents": "90",
+      "cashCents": "20",
+      "shortfallCents": "70",
+      "state": "open"
+    },
+    "afterFinancing": {
+      "clubId": "alignment-0-0",
+      "gameDate": "2027-01-02",
+      "dueCents": "90",
+      "cashCents": "120",
+      "shortfallCents": "0",
+      "state": "open"
+    },
+    "priorAndNewArrearsAfterNextDate": {
+      "clubId": "alignment-0-0",
+      "gameDate": "2027-01-02",
+      "dueCents": "90",
+      "cashCents": "20",
+      "shortfallCents": "70",
+      "state": "open"
+    }
+  },
+  "alertDateRollover": {
+    "before": {
+      "clubId": "alignment-0-0",
+      "gameDate": "2027-01-01",
+      "dueCents": "150",
+      "cashCents": "100",
+      "shortfallCents": "50",
+      "state": "open"
+    },
+    "after": {
+      "clubId": "alignment-0-0",
+      "gameDate": "2027-01-02",
+      "dueCents": "150",
+      "cashCents": "100",
+      "shortfallCents": "50",
+      "state": "open"
+    },
+    "history": [
+      {
+        "game_date": "2027-01-01",
+        "state": "cleared",
+        "event_type": "finance.obligation-alert-cleared"
+      },
+      {
+        "game_date": "2027-01-02",
+        "state": "open",
+        "event_type": "finance.obligation-shortfall-updated"
+      }
+    ],
+    "pendingWorkAfterReconciliation": 0,
+    "legacyDuplicateBeforeWorker": 1,
+    "legacyDuplicateAfterHistory": [
+      {
+        "game_date": "2027-01-01",
+        "state": "cleared",
+        "event_type": "finance.obligation-alert-cleared"
+      },
+      {
+        "game_date": "2027-01-02",
+        "state": "open",
+        "event_type": "finance.obligation-shortfall-updated"
+      }
+    ],
+    "pendingWorkAfterLegacyDuplicateRecovery": 0,
+    "recoveryCopyUsable": true,
+    "recoveryDiagnostics": []
+  },
+  "reciprocalInterclub": {
+    "zeroBalancesRemainNonnegative": true,
+    "transactions": "0",
+    "clubAAlert": {
+      "clubId": "alignment-0-0",
+      "gameDate": "2027-01-01",
+      "dueCents": "40",
+      "cashCents": "0",
+      "shortfallCents": "40",
+      "state": "open"
+    },
+    "clubBAlert": {
+      "clubId": "alignment-0-1",
+      "gameDate": "2027-01-01",
+      "dueCents": "50",
+      "cashCents": "0",
+      "shortfallCents": "50",
+      "state": "open"
+    }
+  },
+  "futureRisk": {
+    "beforeSpend": {
+      "accountId": "2cb50bfb-62d0-480f-979b-ef59adb39b6c",
+      "saveId": "c47043de-48f3-5a3e-8e29-df2f63250e1b",
+      "clubId": "alignment-0-0",
+      "gameDate": "2027-01-01",
+      "cashAvailableCents": "2000000000",
+      "reservedCents": "0",
+      "futureCommitmentWarning": {
+        "code": "future_payables_not_reserved",
+        "amountCents": "1500000000"
+      },
+      "agenda": {
+        "obligations": [
+          {
+            "obligationId": "199c3f3b-8927-413d-a731-a18e706dd31e",
+            "accountId": "2cb50bfb-62d0-480f-979b-ef59adb39b6c",
+            "saveId": "c47043de-48f3-5a3e-8e29-df2f63250e1b",
+            "clubId": "alignment-0-0",
+            "direction": "payable",
+            "perspective": "payable",
+            "payerClubId": "alignment-0-0",
+            "counterpartyType": "person",
+            "counterpartyId": null,
+            "counterpartyName": "Credor de fixture",
+            "beneficiaryId": "future-15m",
+            "beneficiaryName": "Compromisso em sete dias",
+            "category": "Contrato",
+            "sourceType": "task021-future-risk",
+            "sourceId": "fifteen-million",
+            "originFingerprint": "558f770974c3d3101cf28634bfaec01f416ab302ef7ef3e0c4e2fa3f3e0f727c",
+            "installmentNumber": 1,
+            "amountCents": "1500000000",
+            "currency": "BRL",
+            "dueDate": "2027-01-08",
+            "state": "scheduled",
+            "createdGameDate": "2027-01-01",
+            "createdEventId": "1aba06f5-371d-4825-b5f3-ac86c983b087",
+            "settledGameDate": null,
+            "settlementTransactionId": null,
+            "settlementEventId": null,
+            "settledByType": null,
+            "settledById": null
+          }
+        ],
+        "total": 1,
+        "futurePayablesCents": "1500000000",
+        "futureReceivablesCents": "0",
+        "duePayablesCents": "0",
+        "overduePayablesCents": "0",
+        "overdueReceivablesCents": "0",
+        "settledCents": "0",
+        "overdueCategories": [],
+        "alert": null
+      }
+    },
+    "spendAllBalances": {
+      "alignment-0-0": "0",
+      "alignment-0-1": "2005000000"
+    },
+    "afterSpend": {
+      "accountId": "2cb50bfb-62d0-480f-979b-ef59adb39b6c",
+      "saveId": "c47043de-48f3-5a3e-8e29-df2f63250e1b",
+      "clubId": "alignment-0-0",
+      "gameDate": "2027-01-01",
+      "cashAvailableCents": "0",
+      "reservedCents": "0",
+      "futureCommitmentWarning": {
+        "code": "future_payables_not_reserved",
+        "amountCents": "1500000000"
+      },
+      "agenda": {
+        "obligations": [
+          {
+            "obligationId": "199c3f3b-8927-413d-a731-a18e706dd31e",
+            "accountId": "2cb50bfb-62d0-480f-979b-ef59adb39b6c",
+            "saveId": "c47043de-48f3-5a3e-8e29-df2f63250e1b",
+            "clubId": "alignment-0-0",
+            "direction": "payable",
+            "perspective": "payable",
+            "payerClubId": "alignment-0-0",
+            "counterpartyType": "person",
+            "counterpartyId": null,
+            "counterpartyName": "Credor de fixture",
+            "beneficiaryId": "future-15m",
+            "beneficiaryName": "Compromisso em sete dias",
+            "category": "Contrato",
+            "sourceType": "task021-future-risk",
+            "sourceId": "fifteen-million",
+            "originFingerprint": "558f770974c3d3101cf28634bfaec01f416ab302ef7ef3e0c4e2fa3f3e0f727c",
+            "installmentNumber": 1,
+            "amountCents": "1500000000",
+            "currency": "BRL",
+            "dueDate": "2027-01-08",
+            "state": "scheduled",
+            "createdGameDate": "2027-01-01",
+            "createdEventId": "1aba06f5-371d-4825-b5f3-ac86c983b087",
+            "settledGameDate": null,
+            "settlementTransactionId": null,
+            "settlementEventId": null,
+            "settledByType": null,
+            "settledById": null
+          }
+        ],
+        "total": 1,
+        "futurePayablesCents": "1500000000",
+        "futureReceivablesCents": "0",
+        "duePayablesCents": "0",
+        "overduePayablesCents": "0",
+        "overdueReceivablesCents": "0",
+        "settledCents": "0",
+        "overdueCategories": [],
+        "alert": null
+      }
+    },
+    "futureRemainedScheduled": "scheduled"
+  },
+  "pagination": {
+    "firstPageStatus": 200,
+    "secondPageStatus": 200,
+    "emptyLastPage": true,
+    "invalidPageStatus": 400,
+    "concurrentSnapshotTotal": 2,
+    "totalAfterConcurrentWrite": 3,
+    "snapshotHeld": true
+  },
+  "workerIsolation": {
+    "exitCode": 1,
+    "financeErrorLogged": true,
+    "initializationReady": true,
+    "rolledBackBeforeRetry": {
+      "transactions": "0",
+      "entries": "0",
+      "state": "scheduled"
+    },
+    "settledExactlyOnceAfterRetry": {
+      "transactions": "1",
+      "entries": "2",
+      "state": "settled"
+    }
+  },
+  "isolation": {
+    "otherAccountStatus": 404
+  },
+  "recovery": {
+    "snapshotV2": [],
+    "v2Obligations": 6,
+    "snapshotV1": [],
+    "v1Obligations": 1,
+    "malformedAmountRejected": true
+  }
+}

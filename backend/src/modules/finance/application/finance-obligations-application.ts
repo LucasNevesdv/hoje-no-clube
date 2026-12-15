@@ -43,6 +43,7 @@ export interface FinanceObligationsApplication {
     gameDate: string;
     cashAvailableCents: string;
     reservedCents: "0";
+    futureCommitmentWarning: { code: "future_payables_not_reserved"; amountCents: string } | null;
     agenda: FinanceObligationAgenda;
   } | null>;
   createObligation(context: SaveContext, idempotencyKey: string, expectedRevision: bigint,
@@ -115,6 +116,9 @@ export function createFinanceObligationsApplication(
           gameDate: career.worldDate,
           cashAvailableCents,
           reservedCents: "0" as const,
+          futureCommitmentWarning: agenda.futurePayablesCents === "0"
+            ? null
+            : { code: "future_payables_not_reserved" as const, amountCents: agenda.futurePayablesCents },
           agenda
         };
       }, { isolationLevel: "REPEATABLE READ", readOnly: true });
@@ -223,11 +227,12 @@ export function createFinanceObligationsApplication(
         async ({ transaction, commandId }) => {
           const career = await requireReadyCareer(transaction, context, expectedRevision);
           const due = await transaction.finance.readDueObligations(context, career.worldDate);
-          if (due.length === 0) {
+          const staleAlertClubIds = await transaction.finance.listStaleObligationAlertClubs(context, career.worldDate);
+          if (due.length === 0 && staleAlertClubIds.length === 0) {
             return { revision: career.revision.toString(), gameDate: career.worldDate, settled: [], overdue: [], alerts: [], initialBalances: {}, finalBalances: {} } as unknown as JsonValue;
           }
 
-          const affectedClubs = affectedClubsFor(due);
+          const affectedClubs = [...new Set([...affectedClubsFor(due), ...staleAlertClubIds])].sort(compareText);
           const initialBalances: Record<string, string> = {};
           for (const clubId of affectedClubs) {
             await transaction.finance.ensureOpening(context, career, clubId);
@@ -245,44 +250,39 @@ export function createFinanceObligationsApplication(
               item, { type: "system", id: "worker:finance-obligations" }, services));
           }
 
-          const payables = due.filter((item) => !externalReceivables.includes(item));
-          const groups = groupByPayer(payables);
-          for (const [payerClubId, obligations] of [...groups.entries()].sort(([a], [b]) => compareText(a, b))) {
-            const ordered = [...obligations].sort(compareDueObligations);
-            const cash = BigInt(await transaction.finance.readBalanceCents(context, payerClubId));
-            const total = ordered.reduce((sum, item) => sum + BigInt(item.amountCents), 0n);
-            if (total <= cash) {
-              for (const item of ordered) {
+          const payerGroups = groupByPayer(due.filter((item) => !externalReceivables.includes(item)));
+          const pendingGroups = new Map(
+            [...payerGroups.entries()].map(([payerClubId, obligations]) => [payerClubId, obligations.slice().sort(compareDueObligations)])
+          );
+          while (pendingGroups.size > 0) {
+            let settledGroup = false;
+            for (const [payerClubId, obligations] of [...pendingGroups.entries()].sort(([a], [b]) => compareText(a, b))) {
+              const cash = BigInt(await transaction.finance.readBalanceCents(context, payerClubId));
+              const total = obligations.reduce((sum, item) => sum + BigInt(item.amountCents), 0n);
+              if (total > cash) continue;
+              for (const item of obligations) {
                 settled.push(await settleOne(transaction, context, career, revision, commandId, eventState,
                   item, { type: "system", id: "worker:finance-obligations" }, services));
               }
-              const remaining = await transaction.finance.readOverduePayables(context, payerClubId, null, career.worldDate);
-              if (remaining.length === 0) {
-                const eventId = await appendAlertEvent(transaction, context, career, revision, commandId, eventState,
-                  "finance.obligation-alert-cleared", { clubId: payerClubId, gameDate: career.worldDate, reason: "due-settled" });
-                await transaction.finance.clearObligationAlerts(context, payerClubId, career.worldDate, eventId);
-              }
-            } else {
-              for (const item of ordered) {
-                await transaction.finance.setObligationOverdue(context, item.obligationId);
-                overdue.push({ obligationId: item.obligationId, payerClubId, amountCents: item.amountCents });
-              }
-              const eventId = await appendAlertEvent(transaction, context, career, revision, commandId, eventState,
-                "finance.obligation-insufficient-funds", {
-                  clubId: payerClubId,
-                  gameDate: career.worldDate,
-                  dueCents: total.toString(),
-                  cashCents: cash.toString(),
-                  shortfallCents: (total - cash).toString(),
-                  categories: [...new Set(ordered.map((item) => item.category))].sort(compareText)
-                });
-              const alert: FinanceObligationAlert = {
-                clubId: payerClubId, gameDate: career.worldDate, dueCents: total.toString(),
-                cashCents: cash.toString(), shortfallCents: (total - cash).toString(), state: "open"
-              };
-              await transaction.finance.upsertObligationAlert(context, alert, eventId);
-              alerts.push(alert);
+              pendingGroups.delete(payerClubId);
+              settledGroup = true;
             }
+            if (!settledGroup) break;
+          }
+
+          for (const [payerClubId, obligations] of [...pendingGroups.entries()].sort(([a], [b]) => compareText(a, b))) {
+            for (const item of obligations) {
+              await transaction.finance.setObligationOverdue(context, item.obligationId);
+              overdue.push({ obligationId: item.obligationId, payerClubId, amountCents: item.amountCents });
+            }
+          }
+
+          for (const clubId of affectedClubs) {
+            const alertState = await readPayableAlertState(transaction, context, career, clubId);
+            const alert = await persistPayableAlertState(
+              transaction, context, career, revision, commandId, eventState, alertState, staleAlertClubIds.includes(clubId)
+            );
+            if (alert) alerts.push(alert);
           }
           const finalBalances: Record<string, string> = {};
           for (const clubId of affectedClubs) finalBalances[clubId] = await transaction.finance.readBalanceCents(context, clubId);
@@ -326,30 +326,16 @@ export function createFinanceObligationsApplication(
               paid.push(await settleOne(transaction, context, career, revision, commandId, eventState,
                 item, { type: "account", id: context.accountId }, services));
             }
-            const remaining = await transaction.finance.readOverduePayables(context, normalizedClubId, null, career.worldDate);
-            const finalCashCents = await transaction.finance.readBalanceCents(context, normalizedClubId);
-            if (remaining.length === 0) {
-              const eventId = await appendAlertEvent(transaction, context, career, revision, commandId, eventState,
-                "finance.obligation-alert-cleared", { clubId: normalizedClubId, gameDate: career.worldDate, reason: "category-paid" });
-              await transaction.finance.clearObligationAlerts(context, normalizedClubId, career.worldDate, eventId);
-            } else {
-              const dueCents = remaining.reduce((sum, item) => sum + BigInt(item.amountCents), 0n);
-              const shortfall = dueCents > BigInt(finalCashCents) ? dueCents - BigInt(finalCashCents) : 0n;
-              const eventId = await appendAlertEvent(transaction, context, career, revision, commandId, eventState,
-                "finance.obligation-shortfall-updated", {
-                  clubId: normalizedClubId, gameDate: career.worldDate,
-                  dueCents: dueCents.toString(), cashCents: finalCashCents,
-                  shortfallCents: shortfall.toString(),
-                  categories: [...new Set(remaining.map((item) => item.category))].sort(compareText)
-                });
-              await transaction.finance.upsertObligationAlert(context, {
-                clubId: normalizedClubId, gameDate: career.worldDate, dueCents: dueCents.toString(),
-                cashCents: finalCashCents, shortfallCents: shortfall.toString(), state: "open"
-              }, eventId);
-            }
           }
-          const finalCashCents = await transaction.finance.readBalanceCents(context, normalizedClubId);
-          const remaining = await transaction.finance.readOverduePayables(context, normalizedClubId, null, career.worldDate);
+          const alertState = await readPayableAlertState(transaction, context, career, normalizedClubId);
+          if (alertState.changed) {
+            if (plan.paid.length === 0) {
+              revision = await transaction.saves.advanceRevision(context, expectedRevision);
+            }
+            await persistPayableAlertState(transaction, context, career, revision, commandId, eventState, alertState);
+          }
+          const finalCashCents = alertState.cashCents;
+          const remaining = alertState.overdue;
           const remainingOverdueCents = remaining.reduce((sum, item) => sum + BigInt(item.amountCents), 0n).toString();
           const categories = [...new Set(remaining.map((item) => item.category))].sort(compareText);
           return {
@@ -384,8 +370,12 @@ export function createFinanceObligationWorker(application: FinanceObligationsApp
     async runStep(options: { saveId?: string } = {}): Promise<{ claimed: boolean; saveId?: string }> {
       const work = (await application.listDueWork(options.saveId))[0];
       if (!work) return { claimed: false };
-      const keyHash = payloadHasher.hash(work.obligationIds.slice().sort(compareText) as unknown as JsonValue);
-      const idempotencyKey = `finance-due:${work.worldDate}:${keyHash}`;
+      const keyHash = payloadHasher.hash({
+        revision: work.revision,
+        obligationIds: work.obligationIds.slice().sort(compareText),
+        alertClubIds: work.alertClubIds.slice().sort(compareText)
+      } as unknown as JsonValue);
+      const idempotencyKey = `finance-due:${work.worldDate}:${work.revision}:${keyHash}`;
       await application.processDue({ accountId: work.accountId, saveId: work.saveId }, idempotencyKey, BigInt(work.revision));
       return { claimed: true, saveId: work.saveId };
     }
@@ -539,6 +529,126 @@ async function appendAlertEvent(
     aggregateRevision: revision, eventIndex: eventState.index++, effectiveGameDate: career.worldDate,
     payload: payload as JsonValue
   });
+}
+
+interface PayableAlertState {
+  overdue: FinanceObligation[];
+  cashCents: string;
+  existing: FinanceObligationAlert | null;
+  desired: FinanceObligationAlert | null;
+  changed: boolean;
+}
+
+async function readPayableAlertState(
+  transaction: FinanceTransaction,
+  context: SaveContext,
+  career: FinanceCareer,
+  clubId: string
+): Promise<PayableAlertState> {
+  const overdue = await transaction.finance.readOverduePayables(context, clubId, null, career.worldDate);
+  const cashCents = await transaction.finance.readBalanceCents(context, clubId);
+  const existing = await transaction.finance.readObligationAlert(context, clubId, career.worldDate);
+  const desired: FinanceObligationAlert | null = overdue.length === 0
+    ? null
+    : (() => {
+        const dueCents = overdue.reduce((sum, item) => sum + BigInt(item.amountCents), 0n);
+        const cash = BigInt(cashCents);
+        return {
+          clubId,
+          gameDate: career.worldDate,
+          dueCents: dueCents.toString(),
+          cashCents,
+          shortfallCents: (dueCents > cash ? dueCents - cash : 0n).toString(),
+          state: "open"
+        };
+      })();
+  const changed = desired === null
+    ? existing !== null
+    : !existing || existing.gameDate !== desired.gameDate || existing.dueCents !== desired.dueCents ||
+      existing.cashCents !== desired.cashCents || existing.shortfallCents !== desired.shortfallCents;
+  return { overdue, cashCents, existing, desired, changed };
+}
+
+async function persistPayableAlertState(
+  transaction: FinanceTransaction,
+  context: SaveContext,
+  career: FinanceCareer,
+  revision: bigint,
+  commandId: string,
+  eventState: { index: number },
+  alertState: PayableAlertState,
+  hasStalePriorAlert = false
+): Promise<FinanceObligationAlert | null> {
+  if (!alertState.changed) {
+    if (hasStalePriorAlert && alertState.desired) {
+      await clearStalePayableAlertHistory(transaction, context, career, revision, commandId, eventState, alertState.desired.clubId);
+    }
+    return alertState.desired;
+  }
+  if (!alertState.desired) {
+    if (!alertState.existing) return null;
+    const eventId = await appendAlertEvent(transaction, context, career, revision, commandId, eventState,
+      "finance.obligation-alert-cleared", {
+        clubId: alertState.existing.clubId,
+        gameDate: career.worldDate,
+        reason: "no-overdue-payables"
+      });
+    await transaction.finance.clearObligationAlerts(context, alertState.existing.clubId, career.worldDate, eventId);
+    return null;
+  }
+
+  const eventId = await appendAlertEvent(transaction, context, career, revision, commandId, eventState,
+    alertState.existing ? "finance.obligation-shortfall-updated" : "finance.obligation-insufficient-funds", {
+      clubId: alertState.desired.clubId,
+      gameDate: alertState.desired.gameDate,
+      dueCents: alertState.desired.dueCents,
+      cashCents: alertState.desired.cashCents,
+      shortfallCents: alertState.desired.shortfallCents,
+      categories: [...new Set(alertState.overdue.map((item) => item.category))].sort(compareText)
+    });
+  await transaction.finance.upsertObligationAlert(context, alertState.desired, eventId);
+  if (hasStalePriorAlert || alertState.existing && alertState.existing.gameDate < alertState.desired.gameDate) {
+    await clearStalePayableAlertHistory(
+      transaction, context, career, revision, commandId, eventState, alertState.desired.clubId
+    );
+  }
+  return alertState.desired;
+}
+
+async function clearStalePayableAlertHistory(
+  transaction: FinanceTransaction,
+  context: SaveContext,
+  career: FinanceCareer,
+  revision: bigint,
+  commandId: string,
+  eventState: { index: number },
+  clubId: string
+): Promise<void> {
+  const eventId = await appendAlertEvent(transaction, context, career, revision, commandId, eventState,
+    "finance.obligation-alert-cleared", {
+      clubId,
+      gameDate: career.worldDate,
+      reason: "world-date-advanced"
+    });
+  await transaction.finance.clearStaleObligationAlerts(context, clubId, career.worldDate, eventId);
+}
+
+export async function refreshPayableAlerts(
+  transaction: FinanceTransaction,
+  context: SaveContext,
+  career: FinanceCareer,
+  revision: bigint,
+  commandId: string,
+  eventState: { index: number },
+  clubIds: Iterable<string>
+): Promise<FinanceObligationAlert[]> {
+  const alerts: FinanceObligationAlert[] = [];
+  for (const clubId of [...new Set(clubIds)].sort(compareText)) {
+    const state = await readPayableAlertState(transaction, context, career, clubId);
+    const alert = await persistPayableAlertState(transaction, context, career, revision, commandId, eventState, state);
+    if (alert) alerts.push(alert);
+  }
+  return alerts;
 }
 
 function financeEntry(

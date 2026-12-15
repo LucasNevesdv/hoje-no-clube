@@ -122,7 +122,9 @@ export interface FinanceStore {
   settleObligation(context: SaveContext, obligationId: string, settlement: FinanceObligationSettlement): Promise<void>;
   upsertObligationAlert(context: SaveContext, alert: FinanceObligationAlert, eventId: string): Promise<void>;
   clearObligationAlerts(context: SaveContext, clubId: string, gameDate: string, eventId: string): Promise<void>;
+  clearStaleObligationAlerts(context: SaveContext, clubId: string, beforeGameDate: string, eventId: string): Promise<void>;
   readObligationAlert(context: SaveContext, clubId: string, gameDate: string): Promise<FinanceObligationAlert | null>;
+  listStaleObligationAlertClubs(context: SaveContext, gameDate: string): Promise<string[]>;
   listDueWork(saveId?: string): Promise<FinanceDueWork[]>;
   isObligationSettlement(context: SaveContext, transactionId: string): Promise<boolean>;
 }

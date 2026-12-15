@@ -1,0 +1,76 @@
+{
+  "capturedAtUtc": "2026-12-15T00:49:37.049Z",
+  "environment": {
+    "pc": "PC 2",
+    "node": "26.14.0",
+    "npm": "11.21.3",
+    "postgres": "18.6",
+    "browser": "Chromium"
+  },
+  "vitest": {
+    "command": "npm test",
+    "filesPassed": 27,
+    "testsPassed": 113,
+    "failed": 0,
+    "durationMs": 167800,
+    "log": "vitest-pc2-node26.log"
+  },
+  "checks": [
+    "npm run lint",
+    "npm run typecheck",
+    "npm run verify:architecture",
+    "npm run build",
+    "npm run db:verify:dev",
+    "npm run catalog:verify"
+  ],
+  "e2e": {
+    "initialFullAttempt": {
+      "passed": 16,
+      "failed": 1,
+      "skipped": 0,
+      "failure": "auth protected-route navigation returned ERR_ABORTED while waiting for commit",
+      "log": "e2e-pc2-node26-reused.log"
+    },
+    "focusedAuthRetry": {
+      "passed": 1,
+      "failed": 0,
+      "durationMs": 8600,
+      "log": "e2e-pc2-node26-auth-retry.log"
+    },
+    "finalFullRun": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "duration": "5.3 min",
+      "officialBaseReused": true,
+      "officialPlayers": 78405,
+      "officialPreparationMs": 10007,
+      "identityPreparationMs": 3187,
+      "joinAnalysisMs": 6501,
+      "worldProjectionMs": 193,
+      "lineupScenarioMs": 132223,
+      "fixtureMatrixTargets": 528,
+      "officialMatrixTargets": 528,
+      "viewports": [
+        "1440x900",
+        "844x390 landscape"
+      ],
+      "qa44": "passed",
+      "qa45": "passed",
+      "log": "e2e-pc2-node26-reused-rerun.log"
+    }
+  },
+  "note": "The first auth timeout was transient: the focused rerun and the subsequent complete E2E suite passed. No application or pool-size change was made for it.",
+  "catalogVerification": {
+    "database": "gestor_futebol_dev",
+    "sourceSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "countries": 96,
+    "divisions": 200,
+    "clubs": 3326,
+    "playerOccurrences": 78405,
+    "linkedPlayers": 78348,
+    "freePlayers": 57,
+    "playerPositions": 140136,
+    "result": "passed"
+  }
+}

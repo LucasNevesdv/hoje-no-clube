@@ -81,6 +81,7 @@ export interface FinanceDueWork {
   worldDate: string;
   revision: string;
   obligationIds: string[];
+  alertClubIds: string[];
 }
 
 export interface CategoryPaymentPlan {

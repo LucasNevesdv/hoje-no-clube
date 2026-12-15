@@ -1,0 +1,63 @@
+{
+  "capturedAt": "2026-12-15T00:49:37.049Z",
+  "database": "gestor_futebol_test",
+  "postgresVersion": "18.6",
+  "identityBeforeReset": {
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test",
+    "otherSessionsAtPreflight": 0
+  },
+  "beforeReset": {
+    "accounts": 26,
+    "saves": 52,
+    "occupiedSlots": 50,
+    "migrations": 22,
+    "latestMigration": "0022_world_base_statement_invalidation"
+  },
+  "safetyBackups": [
+    {
+      "path": "%LOCALAPPDATA%\\Futebas\\backups\\gestor_futebol_dev-pre-task021-2026-12-14.dump",
+      "bytes": 52758743,
+      "sha256": "F83EED0A950C8E491EE16F005FB40BFF493B34C15356FB59731D4107B5184D5A"
+    },
+    {
+      "path": "%LOCALAPPDATA%\\Futebas\\backups\\gestor_futebol_test-pre-task021-2026-12-14.dump",
+      "bytes": 73899881,
+      "sha256": "DA9844C6D7B61D75E747B83430B066811A1B5AAB13918CC307BFFF3D029FC7C6"
+    }
+  ],
+  "disposition": "The verified pre-task test dump was restored transactionally with its archived ACLs after the E2E/Vitest runs, then migrations 0023-0024 were applied. The original test accounts and saves were preserved and runtime access was verified.",
+  "afterTests": {
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test",
+    "accounts": 26,
+    "saves": 52,
+    "occupiedSlots": 50,
+    "migrations": 24,
+    "latestMigration": "0024_validate_interclub_obligations",
+    "obligations": 0,
+    "alerts": 0,
+    "activeInitializationJobs": 0,
+    "completedInitializationJobs": 52,
+    "completeCatalogVersions": 13,
+    "activeCatalogSha256": null,
+    "restoredBackupSha256": "DA9844C6D7B61D75E747B83430B066811A1B5AAB13918CC307BFFF3D029FC7C6",
+    "finalSnapshot": "pc2-database-restored-runtime-verified.json",
+    "runtimeReadEvidence": "pc2-test-runtime-restoration.json"
+  },
+  "developmentPreserved": {
+    "personalCareerAtSlot1": "Novorizontino, manager teste, world date 2027-01-01, ready",
+    "totalSaves": 3,
+    "officialCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "personalSaveComparisonUnchanged": true,
+    "activeInitializationJobs": 0,
+    "finalSnapshot": "pc2-database-restored-runtime-verified.json"
+  },
+  "pinnedRuntimeVerification": {
+    "node": "26.14.0",
+    "npm": "11.21.3",
+    "vitest": "27 files/113 tests passed",
+    "chromiumE2eFinal": "17/17 passed, zero skipped, 5.3 min; official prepared base reused",
+    "e2eSummary": "e2e-pc2-node26-summary.json"
+  }
+}

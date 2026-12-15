@@ -1,0 +1,161 @@
+{
+  "capturedAt": "2026-12-14T20:25:33.850Z",
+  "label": "pc2-after-migrations",
+  "databases": [
+    {
+      "label": "development",
+      "identity": {
+        "database": "gestor_futebol_dev",
+        "role": "futebas_migrator",
+        "version": "18.6"
+      },
+      "counts": {
+        "accounts": 1,
+        "saves": 3,
+        "occupiedslots": 3,
+        "migrations": 24,
+        "latestmigration": "0024_validate_interclub_obligations",
+        "obligations": 0,
+        "alerts": 0
+      },
+      "migrations0023_0024": [
+        {
+          "version": "0023_finance_obligations",
+          "checksum": "957b17cdb92cbbd86f3120696e000803bfa1261bd5786f4d05eb2872030ec377"
+        },
+        {
+          "version": "0024_validate_interclub_obligations",
+          "checksum": "737232372284bb43cfac8f0c99b5e1ed33989db971d53bf14411766ddb6d8019"
+        }
+      ],
+      "occupiedSlots": 3,
+      "slots": [
+        {
+          "slot": 1,
+          "name": "teste",
+          "club": "Novorizontino",
+          "worlddate": "2027-01-01T03:00:00.000Z",
+          "revision": "2",
+          "lifecycle": "ready"
+        },
+        {
+          "slot": 2,
+          "name": "TESTE2",
+          "club": "FC Bayern München",
+          "worlddate": "2027-07-01T03:00:00.000Z",
+          "revision": "2",
+          "lifecycle": "ready"
+        },
+        {
+          "slot": 3,
+          "name": "teste3",
+          "club": "FC Red Bull Salzburg",
+          "worlddate": "2027-07-01T03:00:00.000Z",
+          "revision": "2",
+          "lifecycle": "ready"
+        }
+      ],
+      "personalSave": {
+        "idFingerprint": "86491f38bc4aa56c33af67b9c7ca4b9f3334494682f2e92d97204e3a82fa0ded",
+        "slot": 1,
+        "name": "teste",
+        "club": "Novorizontino",
+        "worldDate": "2027-01-01T03:00:00.000Z",
+        "revision": "2",
+        "lifecycle": "ready",
+        "catalog": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+        "seedFingerprint": "d82ddcfde48525aeca9d5b29697293420e6ca36393db38c02445f8da82587a64",
+        "scopedTableData": [
+          {
+            "table": "account_save_slots",
+            "rows": 1,
+            "sha256": "2dd77e25d784488c3e53c2001ee9563af3004793a31de4a0b50a2c932c30d7d9"
+          },
+          {
+            "table": "command_receipts",
+            "rows": 2,
+            "sha256": "d92046a3ddeb98cae13dfa9666c20867d16389a9e4f5aa4df459e878e86c0d8e"
+          },
+          {
+            "table": "event_outbox",
+            "rows": 2,
+            "sha256": "1e25fddf515d90b60b505d3a3a7affff3a7f6b64d6d92f3f2e30da9978c55443"
+          },
+          {
+            "table": "events",
+            "rows": 2,
+            "sha256": "f66a89906716bf459fcd6c677507fdfbd569fbb45e4fd87cac5aee94c74ef18a"
+          },
+          {
+            "table": "save_finance_openings",
+            "rows": 3326,
+            "sha256": "8b8ba30ffb9ab527458607ab68986357319d0d937955cae65f2fc2d0699f884e"
+          },
+          {
+            "table": "save_world_clubs",
+            "rows": 3326,
+            "sha256": "4970e8ad32bc1e0221dcfe0196d819ddca61d91668e4f0ab4fe991515d3c9da8"
+          },
+          {
+            "table": "save_world_division_states",
+            "rows": 200,
+            "sha256": "157e70c02b5a24041e232fb50fc1a04b1f8be442137879d7754d0800967b2ed9"
+          },
+          {
+            "table": "save_world_initializations",
+            "rows": 1,
+            "sha256": "fbe307506b0e929db410b8cc49ffda3d8d6be534df68cc99c1786bfdbfcbd4cd"
+          },
+          {
+            "table": "save_world_player_contracts",
+            "rows": 78348,
+            "sha256": "c9022dc5879af952294b97ad9ff2859278417b54958d80eb0a9ab6be9f9023f4"
+          },
+          {
+            "table": "save_world_players",
+            "rows": 78405,
+            "sha256": "b09e88c099a700922d062e423cf2f018c641514207380c5c3553e5a04935ae79"
+          },
+          {
+            "table": "save_worlds",
+            "rows": 1,
+            "sha256": "d83b8a228385fe5b63bd931bba423ab84a5d8220ef8b040108ee453d06546854"
+          }
+        ]
+      }
+    },
+    {
+      "label": "test",
+      "identity": {
+        "database": "gestor_futebol_test",
+        "role": "futebas_migrator",
+        "version": "18.6"
+      },
+      "counts": {
+        "accounts": 26,
+        "saves": 52,
+        "occupiedslots": 50,
+        "migrations": 24,
+        "latestmigration": "0024_validate_interclub_obligations",
+        "obligations": 0,
+        "alerts": 0
+      },
+      "migrations0023_0024": [
+        {
+          "version": "0023_finance_obligations",
+          "checksum": "957b17cdb92cbbd86f3120696e000803bfa1261bd5786f4d05eb2872030ec377"
+        },
+        {
+          "version": "0024_validate_interclub_obligations",
+          "checksum": "737232372284bb43cfac8f0c99b5e1ed33989db971d53bf14411766ddb6d8019"
+        }
+      ],
+      "occupiedSlots": 50,
+      "personalSave": null
+    }
+  ],
+  "personalSaveComparison": {
+    "unchanged": true,
+    "differences": []
+  }
+}
