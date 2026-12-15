@@ -27,7 +27,7 @@ import {
   type FinanceObligationAlert,
   type FinanceObligationAgenda
 } from "../domain/obligations.js";
-import type { FinanceCareer, FinanceNewEntry, FinanceNewTransaction } from "./ports.js";
+import type { FinanceCareer, FinanceNewEntry, FinanceNewTransaction, FinanceBatchSettlement, FinanceBatchOverdue } from "./ports.js";
 import type { FinanceTransaction } from "./transaction.js";
 
 export interface FinanceObligationActor {
@@ -49,6 +49,7 @@ export interface FinanceObligationsApplication {
   createObligation(context: SaveContext, idempotencyKey: string, expectedRevision: bigint,
     input: CreateFinanceObligationInput, actor?: FinanceObligationActor): Promise<FinanceCreateObligationResult>;
   processDue(context: SaveContext, idempotencyKey: string, expectedRevision: bigint): Promise<FinanceDueProcessingResult>;
+  processDueStep(context: SaveContext, idempotencyKey: string, expectedRevision: bigint): Promise<FinanceDueProcessingResult>;
   payCategory(context: SaveContext, idempotencyKey: string, expectedRevision: bigint,
     clubId: string, category: string): Promise<FinanceCategoryPaymentResult>;
   listDueWork(saveId?: string): Promise<FinanceDueWork[]>;
@@ -273,6 +274,7 @@ export function createFinanceObligationsApplication(
           for (const [payerClubId, obligations] of [...pendingGroups.entries()].sort(([a], [b]) => compareText(a, b))) {
             for (const item of obligations) {
               await transaction.finance.setObligationOverdue(context, item.obligationId);
+              await appendSalaryOverdueIfApplicable(transaction, context, career, revision, commandId, eventState, item);
               overdue.push({ obligationId: item.obligationId, payerClubId, amountCents: item.amountCents });
             }
           }
@@ -296,6 +298,57 @@ export function createFinanceObligationsApplication(
         ...(value.result as unknown as Omit<FinanceDueProcessingResult, "commandId" | "replayed">),
         replayed: value.replayed
       }));
+    },
+
+    processDueStep(context, idempotencyKey, expectedRevision) {
+      return unitOfWork.execute((tx) => executeIdempotentCommand(
+        tx, context,
+        { idempotencyKey, commandType: "finance.obligations-process-due-step", schemaVersion: 1,
+          expectedRevision, payload: { saveId: context.saveId } },
+        async ({ transaction, commandId }) => {
+          const career = await requireReadyCareer(transaction, context, expectedRevision);
+          const external = await transaction.finance.readDueExternalBatch(context, career.worldDate, 256);
+          const groups = external.length ? [] : await transaction.finance.readDuePayerGroups(context, career.worldDate);
+          const affordable = groups.filter(group => BigInt(group.totalCents) <= BigInt(group.balanceCents)).slice(0, 16);
+          const selected = affordable.length ? affordable : groups.slice(0, 16);
+          const due = external.length ? external : await transaction.finance.readDuePayerBatch(
+            context, career.worldDate, selected.map(group => group.payerClubId));
+          const staleAlertClubIds = due.length ? [] : await transaction.finance.listStaleObligationAlertClubs(context, career.worldDate);
+          if (due.length === 0 && staleAlertClubIds.length === 0) {
+            return { revision: career.revision.toString(), gameDate: career.worldDate, settled: [], overdue: [],
+              alerts: [], initialBalances: {}, finalBalances: {} } as unknown as JsonValue;
+          }
+          const affectedClubs = [...new Set([...affectedClubsFor(due), ...staleAlertClubIds])].sort(compareText);
+          const initialBalances: Record<string, string> = {};
+          for (const clubId of affectedClubs) {
+            await transaction.finance.ensureOpening(context, career, clubId);
+            initialBalances[clubId] = await transaction.finance.readBalanceCents(context, clubId);
+          }
+          const revision = await transaction.saves.advanceRevision(context, expectedRevision);
+          const eventState = { index: 0 };
+          const settled: FinanceDueProcessingResult["settled"] = [];
+          const overdue: FinanceDueProcessingResult["overdue"] = [];
+          const alerts: FinanceObligationAlert[] = [];
+          if (external.length || affordable.length) {
+            settled.push(...await settleDueBatch(transaction, context, career, revision, commandId,
+              eventState, due.sort(compareDueObligations), initialBalances, services));
+          } else {
+            overdue.push(...await markOverdueBatch(transaction, context, career, revision, commandId,
+              eventState, due, services));
+          }
+          for (const clubId of affectedClubs) {
+            const state = await readPayableAlertState(transaction, context, career, clubId);
+            const alert = await persistPayableAlertState(transaction, context, career, revision, commandId,
+              eventState, state, staleAlertClubIds.includes(clubId));
+            if (alert) alerts.push(alert);
+          }
+          const finalBalances: Record<string, string> = {};
+          for (const clubId of affectedClubs) finalBalances[clubId] = await transaction.finance.readBalanceCents(context, clubId);
+          return { revision: revision.toString(), gameDate: career.worldDate, settled, overdue, alerts,
+            initialBalances, finalBalances } as unknown as JsonValue;
+        }, services.ids, services.payloadHasher
+      )).then(value => ({ commandId: value.commandId,
+        ...(value.result as unknown as Omit<FinanceDueProcessingResult, "commandId" | "replayed">), replayed: value.replayed }));
     },
 
     payCategory(context, idempotencyKey, expectedRevision, clubId, category) {
@@ -365,18 +418,23 @@ export function createFinanceObligationsApplication(
   };
 }
 
-export function createFinanceObligationWorker(application: FinanceObligationsApplication, payloadHasher: PayloadHasher) {
+export function createFinanceObligationWorker(application: FinanceObligationsApplication, payloadHasher: PayloadHasher,
+  recurringReady?: (saveId: string) => Promise<boolean>) {
   return {
     async runStep(options: { saveId?: string } = {}): Promise<{ claimed: boolean; saveId?: string }> {
-      const work = (await application.listDueWork(options.saveId))[0];
+      const candidates = await application.listDueWork(options.saveId);
+      let work: FinanceDueWork | undefined;
+      for (const candidate of candidates) {
+        if (!recurringReady || await recurringReady(candidate.saveId)) { work = candidate; break; }
+      }
       if (!work) return { claimed: false };
       const keyHash = payloadHasher.hash({
         revision: work.revision,
-        obligationIds: work.obligationIds.slice().sort(compareText),
-        alertClubIds: work.alertClubIds.slice().sort(compareText)
+        saveId: work.saveId,
+        worldDate: work.worldDate
       } as unknown as JsonValue);
       const idempotencyKey = `finance-due:${work.worldDate}:${work.revision}:${keyHash}`;
-      await application.processDue({ accountId: work.accountId, saveId: work.saveId }, idempotencyKey, BigInt(work.revision));
+      await application.processDueStep({ accountId: work.accountId, saveId: work.saveId }, idempotencyKey, BigInt(work.revision));
       return { claimed: true, saveId: work.saveId };
     }
   };
@@ -413,6 +471,67 @@ async function requireReadyCareer(transaction: FinanceTransaction, context: Save
 
 async function requireClub(transaction: FinanceTransaction, context: SaveContext, career: FinanceCareer, clubId: string): Promise<void> {
   if (!(await transaction.finance.isClubInSave(context, career, clubId))) throw new FinanceClubNotInSaveError();
+}
+
+async function settleDueBatch(
+  tx: FinanceTransaction, context: SaveContext, career: FinanceCareer, revision: bigint,
+  commandId: string, eventState: { index: number }, obligations: FinanceObligation[],
+  initialBalances: Record<string, string>, services: Services
+): Promise<FinanceDueProcessingResult["settled"]> {
+  const deltas = new Map<string, bigint>();
+  const rows: FinanceBatchSettlement[] = obligations.map(obligation => {
+    const amount = parsePositiveCents(obligation.amountCents, "valor da obrigação");
+    const payerClubId = obligation.direction === "payable" ? obligation.clubId : obligation.counterpartyId;
+    const recipientClubId = obligation.direction === "receivable" ? obligation.clubId
+      : obligation.counterpartyType === "club" ? obligation.counterpartyId : null;
+    if (obligation.counterpartyType === "club" && (!payerClubId || !recipientClubId)) {
+      throw new FinanceInputError("Obrigação entre clubes sem pagador e recebedor.");
+    }
+    if (payerClubId) deltas.set(payerClubId, (deltas.get(payerClubId) ?? 0n) - amount);
+    if (recipientClubId) deltas.set(recipientClubId, (deltas.get(recipientClubId) ?? 0n) + amount);
+    const transactionId = services.ids.next();
+    const eventId = services.ids.next();
+    return {
+      obligationId: obligation.obligationId, direction: obligation.direction, clubId: obligation.clubId,
+      counterpartyType: obligation.counterpartyType, counterpartyId: obligation.counterpartyId,
+      payerClubId, recipientClubId, sourceType: obligation.sourceType, sourceId: obligation.sourceId,
+      installmentNumber: obligation.installmentNumber, amountCents: amount.toString(), dueDate: obligation.dueDate,
+      transactionId, eventId, eventIndex: eventState.index++,
+      sourceFingerprint: services.payloadHasher.hash({ obligationId: obligation.obligationId,
+        amountCents: amount.toString(), gameDate: career.worldDate } as JsonValue)
+    };
+  });
+  for (const [clubId, delta] of deltas) {
+    const initial = initialBalances[clubId];
+    if (initial === undefined) throw new FinanceInputError("Saldo do clube afetado indisponível.");
+    const final = BigInt(initial) + delta;
+    if (final < 0n) throw new FinanceInsufficientFundsError();
+    assertRepresentableBalance(final);
+  }
+  await tx.finance.settleDueBatch(context, career, commandId, revision, rows);
+  return rows.map(row => ({ obligationId: row.obligationId, amountCents: row.amountCents,
+    transactionId: row.transactionId, eventId: row.eventId }));
+}
+
+async function markOverdueBatch(
+  tx: FinanceTransaction, context: SaveContext, career: FinanceCareer, revision: bigint,
+  commandId: string, eventState: { index: number }, obligations: FinanceObligation[], services: Services
+): Promise<FinanceDueProcessingResult["overdue"]> {
+  const rows: FinanceBatchOverdue[] = obligations.map(item => {
+    const salary = item.sourceType === "salary.player" || item.sourceType === "salary.staff";
+    return {
+      obligationId: item.obligationId, sourceType: item.sourceType,
+      clubId: item.payerClubId ?? item.clubId, beneficiaryId: item.beneficiaryId,
+      amountCents: item.amountCents, dueDate: item.dueDate,
+      eventId: salary ? services.ids.next() : null,
+      eventIndex: salary ? eventState.index++ : null,
+      daysLate: Math.max(0, Math.floor((Date.parse(`${career.worldDate}T00:00:00.000Z`) -
+        Date.parse(`${item.dueDate}T00:00:00.000Z`)) / 86_400_000))
+    };
+  });
+  await tx.finance.markOverdueBatch(context, career, commandId, revision, rows);
+  return obligations.map(item => ({ obligationId: item.obligationId,
+    payerClubId: item.payerClubId ?? item.clubId, amountCents: item.amountCents }));
 }
 
 async function settleOne(
@@ -529,6 +648,27 @@ async function appendAlertEvent(
     aggregateRevision: revision, eventIndex: eventState.index++, effectiveGameDate: career.worldDate,
     payload: payload as JsonValue
   });
+}
+
+async function appendSalaryOverdueIfApplicable(
+  transaction: FinanceTransaction, context: SaveContext, career: FinanceCareer,
+  revision: bigint, commandId: string, eventState: { index: number }, item: FinanceObligation
+): Promise<void> {
+  if (item.sourceType !== "salary.player" && item.sourceType !== "salary.staff") return;
+  const dueAt = Date.parse(`${item.dueDate}T00:00:00.000Z`);
+  const worldAt = Date.parse(`${career.worldDate}T00:00:00.000Z`);
+  await appendAlertEvent(transaction, context, career, revision, commandId, eventState,
+    "finance.salary-overdue", {
+      obligationId: item.obligationId,
+      clubId: item.payerClubId ?? item.clubId,
+      subjectKind: item.sourceType === "salary.player" ? "player" : "staff",
+      subjectId: item.beneficiaryId,
+      amountCents: item.amountCents,
+      competence: item.dueDate.slice(0, 7),
+      dueDate: item.dueDate,
+      daysLate: Math.max(0, Math.floor((worldAt - dueAt) / 86_400_000)),
+      state: "overdue"
+    });
 }
 
 interface PayableAlertState {

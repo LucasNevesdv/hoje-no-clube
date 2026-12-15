@@ -8,7 +8,9 @@ import type {
   FinanceOpening,
   FinanceStore,
   FinanceStoredTransaction,
-  FinanceObligationSettlement
+  FinanceObligationSettlement,
+  FinanceBatchSettlement,
+  FinanceBatchOverdue
 } from "../../application/ports.js";
 import type {
   FinanceAccountCode,
@@ -470,6 +472,69 @@ export class PostgresFinanceStore implements FinanceStore {
     return result.rows.map(toFinanceObligation);
   }
 
+  async readDueExternalBatch(context: SaveContext, gameDate: string, limit: number): Promise<FinanceObligation[]> {
+    return this.readDueScoped(context, gameDate, "external", [], limit);
+  }
+
+  async readDuePayerBatch(context: SaveContext, gameDate: string, payerClubIds: string[]): Promise<FinanceObligation[]> {
+    if (payerClubIds.length === 0) return [];
+    return this.readDueScoped(context, gameDate, "payers", payerClubIds, 2_147_483_647);
+  }
+
+  private async readDueScoped(context: SaveContext, gameDate: string, scope: "external" | "payers",
+    payerClubIds: string[], limit: number): Promise<FinanceObligation[]> {
+    const result = await this.executor.query<ObligationRow>(
+      `SELECT o.obligation_id,o.account_id,o.save_id,o.club_id,o.direction,o.direction AS perspective,
+              CASE WHEN o.direction='payable' THEN o.club_id
+                   WHEN o.counterparty_type='club' THEN o.counterparty_id ELSE NULL END AS payer_club_id,
+              o.counterparty_type,o.counterparty_id,o.counterparty_name,o.beneficiary_id,
+              o.beneficiary_name,o.category,o.source_type,o.source_id,o.origin_fingerprint,o.installment_number,
+              o.amount_cents::text,o.currency,o.due_date::text,o.state,o.created_game_date::text,
+              o.created_event_id,o.settled_game_date::text,o.settlement_transaction_id,
+              o.settlement_event_id,o.settled_by_type,o.settled_by_id
+         FROM save_finance_obligations o
+        WHERE o.account_id=$1 AND o.save_id=$2 AND o.state='scheduled' AND o.due_date<=$3
+          AND (($4='external' AND o.direction='receivable' AND o.counterparty_type<>'club')
+            OR ($4='payers' AND CASE WHEN o.direction='payable' THEN o.club_id
+                ELSE o.counterparty_id END = ANY($5::text[])))
+        ORDER BY o.due_date,o.club_id COLLATE "C",o.beneficiary_sort_key COLLATE "C",
+                 o.beneficiary_id COLLATE "C",o.obligation_id LIMIT $6`,
+      [context.accountId, context.saveId, gameDate, scope, payerClubIds, limit]);
+    return result.rows.map(toFinanceObligation);
+  }
+
+  async readDuePayerGroups(context: SaveContext, gameDate: string): Promise<Array<{
+    payerClubId: string; totalCents: string; balanceCents: string;
+  }>> {
+    const result = await this.executor.query<{ payer_club_id: string; total_cents: string; balance_cents: string | null }>(
+      `WITH due_groups AS MATERIALIZED (
+         SELECT CASE WHEN direction='payable' THEN club_id ELSE counterparty_id END AS payer_club_id,
+                sum(amount_cents)::numeric AS total_cents
+           FROM save_finance_obligations
+          WHERE account_id=$1 AND save_id=$2 AND state='scheduled' AND due_date<=$3
+            AND NOT (direction='receivable' AND counterparty_type<>'club')
+          GROUP BY 1
+       ), cash_delta AS MATERIALIZED (
+         SELECT e.club_id,sum(e.amount_cents)::numeric AS cents
+           FROM save_finance_entries e JOIN due_groups g ON g.payer_club_id=e.club_id
+          WHERE e.account_id=$1 AND e.save_id=$2 AND e.account_code='cash'
+          GROUP BY e.club_id
+       )
+       SELECT g.payer_club_id,g.total_cents::text,
+              (opening.opening_balance_cents::numeric+COALESCE(cash_delta.cents,0))::text AS balance_cents
+         FROM due_groups g
+         LEFT JOIN save_finance_openings opening
+           ON opening.account_id=$1 AND opening.save_id=$2 AND opening.club_id=g.payer_club_id
+         LEFT JOIN cash_delta ON cash_delta.club_id=g.payer_club_id
+        ORDER BY g.payer_club_id COLLATE "C"`,
+      [context.accountId, context.saveId, gameDate]);
+    return result.rows.map(row => {
+      if (row.balance_cents === null) throw new Error("FINANCE_DUE_PAYER_OPENING_MISSING");
+      return { payerClubId: row.payer_club_id,
+        totalCents: row.total_cents, balanceCents: row.balance_cents };
+    });
+  }
+
   async readOverduePayables(context: SaveContext, payerClubId: string, category: string | null, gameDate: string): Promise<FinanceObligation[]> {
     const result = await this.executor.query<ObligationRow>(
       `SELECT o.obligation_id, o.account_id, o.save_id, o.club_id, o.direction,
@@ -510,6 +575,104 @@ export class PostgresFinanceStore implements FinanceStore {
        settlement.settledByType, settlement.settledById, settlement.transactionId, settlement.eventId]
     );
     if (result.rowCount !== 1) throw new Error("FINANCE_OBLIGATION_STATE_CONFLICT");
+  }
+
+  async settleDueBatch(context: SaveContext, career: FinanceCareer, commandId: string,
+    revision: bigint, rows: FinanceBatchSettlement[]): Promise<void> {
+    if (!rows.length) return;
+    const data = JSON.stringify(rows);
+    await this.executor.query(
+      `INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,aggregate_revision,
+         event_index,event_type,schema_version,effective_game_date,payload)
+       SELECT r."eventId"::uuid,$1,$2,$3,$3,$4,r."eventIndex",'finance.obligation-settled',1,$5::date,
+         jsonb_build_object('obligationId',r."obligationId",'direction',r.direction,
+           'payerClubId',r."payerClubId",'recipientClubId',r."recipientClubId",
+           'amountCents',r."amountCents",'currency','BRL','dueDate',r."dueDate",
+           'settledGameDate',($5::date)::text,'transactionId',r."transactionId",
+           'sourceType',r."sourceType",'sourceId',r."sourceId",
+           'installmentNumber',r."installmentNumber",'counterpartyType',r."counterpartyType",
+           'counterpartyId',r."counterpartyId")
+       FROM jsonb_to_recordset($6::jsonb) AS r("eventId" text,"eventIndex" integer,
+         "obligationId" text,direction text,"payerClubId" text,"recipientClubId" text,
+         "amountCents" text,"dueDate" text,"transactionId" text,"sourceType" text,
+         "sourceId" text,"installmentNumber" integer,"counterpartyType" text,"counterpartyId" text)`,
+      [context.accountId, context.saveId, commandId, revision.toString(), career.worldDate, data]);
+    await this.executor.query(
+      `INSERT INTO event_outbox(event_id,account_id,save_id)
+       SELECT r."eventId"::uuid,$1,$2 FROM jsonb_to_recordset($3::jsonb) AS r("eventId" text)`,
+      [context.accountId, context.saveId, data]);
+    await this.executor.query(
+      `INSERT INTO save_finance_transactions(transaction_id,account_id,save_id,source_sha256,
+         transaction_type,game_date,amount_cents,source_type,source_id,source_fingerprint,
+         original_transaction_id,command_id,event_id)
+       SELECT r."transactionId"::uuid,$1,$2,$3,
+         CASE WHEN r.direction='payable' THEN 'obligation_payment' ELSE 'obligation_receipt' END,
+         $4::date,r."amountCents"::bigint,'finance.obligation-settlement',r."obligationId",
+         r."sourceFingerprint",NULL,$5::uuid,r."eventId"::uuid
+       FROM jsonb_to_recordset($6::jsonb) AS r("transactionId" text,"eventId" text,
+         direction text,"amountCents" text,"obligationId" text,"sourceFingerprint" text)`,
+      [context.accountId, context.saveId, career.catalogVersion, career.worldDate, commandId, data]);
+    await this.executor.query(
+      `INSERT INTO save_finance_entries(account_id,save_id,transaction_id,source_sha256,
+         entry_number,club_id,account_code,amount_cents,counterparty_club_id)
+       SELECT $1,$2,r."transactionId"::uuid,$3,entry.entry_number,
+         entry.club_id,entry.account_code,entry.amount_cents,entry."counterpartyClubId"
+       FROM jsonb_to_recordset($4::jsonb) AS r("transactionId" text,direction text,
+         "clubId" text,"payerClubId" text,"recipientClubId" text,"counterpartyType" text,
+         "amountCents" text,"counterpartyId" text)
+       CROSS JOIN LATERAL (
+         VALUES
+           (1,COALESCE(r."payerClubId",r."recipientClubId"),'cash'::text,
+             CASE WHEN r."payerClubId" IS NOT NULL THEN -r."amountCents"::bigint
+                  ELSE r."amountCents"::bigint END,
+             CASE WHEN r."counterpartyType"='club' THEN r."recipientClubId" ELSE NULL END),
+           (2,COALESCE(r."recipientClubId",r."payerClubId"),
+             CASE WHEN r."recipientClubId" IS NOT NULL AND r."payerClubId" IS NOT NULL THEN 'cash'
+                  WHEN r.direction='payable' THEN 'operational_expense' ELSE 'operational_revenue' END,
+             CASE WHEN r."recipientClubId" IS NOT NULL AND r."payerClubId" IS NOT NULL THEN r."amountCents"::bigint
+                  WHEN r.direction='payable' THEN r."amountCents"::bigint ELSE -r."amountCents"::bigint END,
+             CASE WHEN r."counterpartyType"='club' THEN r."payerClubId" ELSE NULL END)
+       ) AS entry(entry_number,club_id,account_code,amount_cents,"counterpartyClubId")`,
+      [context.accountId, context.saveId, career.catalogVersion, data]);
+    const updated = await this.executor.query(
+      `UPDATE save_finance_obligations o SET state='settled',settled_game_date=$3::date,
+         settled_by_type='system',settled_by_id='worker:finance-obligations',
+         settlement_transaction_id=r."transactionId"::uuid,settlement_event_id=r."eventId"::uuid,
+         settled_at=clock_timestamp()
+       FROM jsonb_to_recordset($4::jsonb) AS r("obligationId" text,"transactionId" text,"eventId" text)
+       WHERE o.account_id=$1 AND o.save_id=$2 AND o.obligation_id=r."obligationId"::uuid AND o.state='scheduled'`,
+      [context.accountId, context.saveId, career.worldDate, data]);
+    if (updated.rowCount !== rows.length) throw new Error("FINANCE_DUE_BATCH_STATE_CONFLICT");
+  }
+
+  async markOverdueBatch(context: SaveContext, career: FinanceCareer, commandId: string,
+    revision: bigint, rows: FinanceBatchOverdue[]): Promise<void> {
+    if (!rows.length) return;
+    const data = JSON.stringify(rows);
+    await this.executor.query(
+      `INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,aggregate_revision,
+         event_index,event_type,schema_version,effective_game_date,payload)
+       SELECT r."eventId"::uuid,$1,$2,$3,$3,$4,r."eventIndex",'finance.salary-overdue',1,$5::date,
+         jsonb_build_object('obligationId',r."obligationId",'clubId',r."clubId",
+           'subjectKind',CASE WHEN r."sourceType"='salary.player' THEN 'player' ELSE 'staff' END,
+           'subjectId',r."beneficiaryId",'amountCents',r."amountCents",
+           'competence',substring(r."dueDate" from 1 for 7),'dueDate',r."dueDate",
+           'daysLate',r."daysLate",'state','overdue')
+       FROM jsonb_to_recordset($6::jsonb) AS r("eventId" text,"eventIndex" integer,
+         "obligationId" text,"clubId" text,"sourceType" text,"beneficiaryId" text,
+         "amountCents" text,"dueDate" text,"daysLate" integer)
+       WHERE r."eventId" IS NOT NULL`,
+      [context.accountId, context.saveId, commandId, revision.toString(), career.worldDate, data]);
+    await this.executor.query(
+      `INSERT INTO event_outbox(event_id,account_id,save_id)
+       SELECT r."eventId"::uuid,$1,$2 FROM jsonb_to_recordset($3::jsonb) AS r("eventId" text)
+        WHERE r."eventId" IS NOT NULL`, [context.accountId, context.saveId, data]);
+    const updated = await this.executor.query(
+      `UPDATE save_finance_obligations o SET state='overdue'
+       FROM jsonb_to_recordset($3::jsonb) AS r("obligationId" text)
+       WHERE o.account_id=$1 AND o.save_id=$2 AND o.obligation_id=r."obligationId"::uuid
+         AND o.state='scheduled'`, [context.accountId, context.saveId, data]);
+    if (updated.rowCount !== rows.length) throw new Error("FINANCE_DUE_BATCH_STATE_CONFLICT");
   }
 
   async upsertObligationAlert(context: SaveContext, alert: FinanceObligationAlert, eventId: string): Promise<void> {
@@ -575,21 +738,8 @@ export class PostgresFinanceStore implements FinanceStore {
   async listDueWork(saveId?: string): Promise<FinanceDueWork[]> {
     const result = await this.executor.query<{
       account_id: string; save_id: string; world_date: string; revision: string;
-      obligation_ids: string[]; alert_club_ids: string[];
     }>(
-      `SELECT s.account_id, s.id AS save_id, s.world_date::text AS world_date, s.revision::text AS revision,
-              COALESCE((
-                SELECT array_agg(o.obligation_id::text ORDER BY o.obligation_id)
-                  FROM save_finance_obligations o
-                 WHERE o.account_id=s.account_id AND o.save_id=s.id
-                   AND o.state='scheduled' AND o.due_date<=s.world_date
-              ), ARRAY[]::text[]) AS obligation_ids,
-              COALESCE((
-                SELECT array_agg(DISTINCT alert.club_id ORDER BY alert.club_id)
-                  FROM save_finance_obligation_alerts alert
-                 WHERE alert.account_id=s.account_id AND alert.save_id=s.id
-                   AND alert.state='open' AND alert.game_date<s.world_date
-              ), ARRAY[]::text[]) AS alert_club_ids
+      `SELECT s.account_id, s.id AS save_id, s.world_date::text AS world_date, s.revision::text AS revision
          FROM saves s
         WHERE s.lifecycle_state='ready' AND s.world_date IS NOT NULL AND ($1::uuid IS NULL OR s.id=$1)
           AND (
@@ -607,8 +757,7 @@ export class PostgresFinanceStore implements FinanceStore {
       [saveId ?? null]
     );
     return result.rows.map((row) => ({ accountId: row.account_id, saveId: row.save_id,
-      worldDate: row.world_date, revision: row.revision,
-      obligationIds: row.obligation_ids, alertClubIds: row.alert_club_ids }));
+      worldDate: row.world_date, revision: row.revision }));
   }
 
   async isObligationSettlement(context: SaveContext, transactionId: string): Promise<boolean> {

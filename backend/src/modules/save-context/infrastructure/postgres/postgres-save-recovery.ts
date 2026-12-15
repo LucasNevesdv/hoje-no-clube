@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import { diagnoseSnapshot, loadSaveSnapshot, upgradeRecoveryCopy, type RecoverySnapshot, type SnapshotRow } from "../../domain/recovery-snapshot.js";
 
-const worldTables = ["save_world_initializations","save_worlds","save_world_division_states","save_world_clubs","save_world_players","save_world_player_contracts","save_world_player_overrides","save_world_player_contract_overrides","save_world_club_overrides","save_world_editions","save_world_matches","save_world_standings","save_tactics","save_tactics_choices","save_finance_openings","save_finance_transactions","save_finance_entries","save_finance_obligations","save_finance_obligation_alerts","command_receipts","events","event_outbox"] as const;
+const worldTables = ["save_world_initializations","save_worlds","save_world_division_states","save_world_clubs","save_world_players","save_world_player_contracts","save_world_player_overrides","save_world_player_contract_overrides","save_world_club_overrides","save_world_editions","save_world_matches","save_world_standings","save_tactics","save_tactics_choices","save_finance_openings","save_finance_transactions","save_finance_entries","save_finance_obligations","save_finance_obligation_alerts","save_finance_salary_terms","save_finance_salary_cuts","save_finance_recurring_progress","save_finance_recurring_schedule_progress","command_receipts","events","event_outbox"] as const;
 const catalogTables = ["catalog_import_versions","catalog_root_data","catalog_countries","catalog_divisions","catalog_clubs","catalog_stadiums","catalog_coaches","catalog_players","catalog_player_positions","identity_occurrence_assignments","catalog_alignment_editions"] as const;
 
 export class PostgresSaveRecovery {
@@ -47,7 +47,7 @@ export class PostgresSaveRecovery {
     const source=result.rows[0];if(!source)throw new Error("Save não encontrado neste banco.");
     const tables: Record<string,SnapshotRow[]>={};
     for (const table of worldTables) {
-      const override=table==="save_world_clubs"?"||jsonb_build_object('balance_cents',t.balance_cents::text)":table==="save_finance_openings"?"||jsonb_build_object('opening_balance_cents',t.opening_balance_cents::text)":table==="save_finance_transactions"?"||jsonb_build_object('amount_cents',t.amount_cents::text)":table==="save_finance_entries"?"||jsonb_build_object('amount_cents',t.amount_cents::text)":table==="save_finance_obligations"?"||jsonb_build_object('amount_cents',t.amount_cents::text)":table==="save_finance_obligation_alerts"?"||jsonb_build_object('due_cents',t.due_cents::text,'cash_cents',t.cash_cents::text,'shortfall_cents',t.shortfall_cents::text)":table==="save_world_player_contracts"||table==="save_world_player_contract_overrides"?"||jsonb_build_object('monthly_salary_cents',t.monthly_salary_cents::text)":table==="events"?"||jsonb_build_object('aggregate_revision',t.aggregate_revision::text)":table==="command_receipts"?"||jsonb_build_object('expected_revision',t.expected_revision::text)":"";
+      const override=table==="save_world_clubs"?"||jsonb_build_object('balance_cents',t.balance_cents::text)":table==="save_finance_openings"?"||jsonb_build_object('opening_balance_cents',t.opening_balance_cents::text)":table==="save_finance_transactions"?"||jsonb_build_object('amount_cents',t.amount_cents::text)":table==="save_finance_entries"?"||jsonb_build_object('amount_cents',t.amount_cents::text)":table==="save_finance_obligations"?"||jsonb_build_object('amount_cents',t.amount_cents::text)":table==="save_finance_obligation_alerts"?"||jsonb_build_object('due_cents',t.due_cents::text,'cash_cents',t.cash_cents::text,'shortfall_cents',t.shortfall_cents::text)":table==="save_world_player_contracts"||table==="save_world_player_contract_overrides"||table==="save_finance_salary_terms"?"||jsonb_build_object('monthly_salary_cents',t.monthly_salary_cents::text)":table==="events"?"||jsonb_build_object('aggregate_revision',t.aggregate_revision::text)":table==="command_receipts"?"||jsonb_build_object('expected_revision',t.expected_revision::text)":"";
       const rows=await client.query<{row:SnapshotRow}>(`SELECT to_jsonb(t)${override} AS row FROM ${table} t WHERE account_id=$1 AND save_id=$2`,[source.row.account_id,saveId]);tables[table]=rows.rows.map(row=>row.row);
     }
     const world = tables.save_worlds?.[0];
@@ -100,6 +100,7 @@ export class PostgresSaveRecovery {
                UNION SELECT club_id FROM save_world_player_contract_overrides
                       WHERE account_id=$1 AND save_id=$2 AND state='active'
                UNION SELECT club_id FROM save_finance_openings WHERE account_id=$1 AND save_id=$2
+               UNION SELECT club_id FROM save_finance_salary_terms WHERE account_id=$1 AND save_id=$2
                UNION SELECT club_id FROM save_finance_entries WHERE account_id=$1 AND save_id=$2
                UNION SELECT counterparty_club_id FROM save_finance_entries
                       WHERE account_id=$1 AND save_id=$2 AND counterparty_club_id IS NOT NULL

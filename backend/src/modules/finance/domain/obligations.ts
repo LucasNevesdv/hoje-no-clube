@@ -80,8 +80,6 @@ export interface FinanceDueWork {
   saveId: string;
   worldDate: string;
   revision: string;
-  obligationIds: string[];
-  alertClubIds: string[];
 }
 
 export interface CategoryPaymentPlan {

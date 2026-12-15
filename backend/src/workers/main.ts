@@ -65,9 +65,18 @@ try {
     if (step.claimed && step.saveId) console.info(`Inicialização ${step.saveId}: etapa ${step.stage ?? "final"}${step.terminal ? ` (${step.terminal})` : ""}.`);
     let financeClaimed = false;
     try {
-      const financeStep = await composition.financeObligationWorker.runStep({ saveId: options.saveId });
-      financeClaimed = financeStep.claimed;
-      if (financeStep.claimed && financeStep.saveId) console.info(`Obrigações da carreira ${financeStep.saveId} verificadas na data mundial.`);
+      const recurringStep = await composition.financeRecurringWorker.runStep({ saveId: options.saveId });
+      for (const blocked of recurringStep.blocked ?? []) {
+        console.error(`Carreira ${blocked.saveId}: geração financeira recorrente bloqueada (${blocked.reason}).`);
+      }
+      financeClaimed = recurringStep.claimed;
+      if (recurringStep.claimed && recurringStep.saveId) {
+        console.info(`Receitas e folha da carreira ${recurringStep.saveId}: ${recurringStep.obligations ?? 0} obrigações geradas.`);
+      } else {
+        const financeStep = await composition.financeObligationWorker.runStep({ saveId: options.saveId });
+        financeClaimed = financeStep.claimed;
+        if (financeStep.claimed && financeStep.saveId) console.info(`Obrigações da carreira ${financeStep.saveId} verificadas na data mundial.`);
+      }
     } catch (error) {
       console.error("Falha transitória no processamento de obrigações; a inicialização do mundo continuará retomável.",
         error instanceof Error ? `${error.name}: ${error.message}` : "Falha desconhecida");

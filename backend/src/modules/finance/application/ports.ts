@@ -91,6 +91,36 @@ export interface FinanceObligationSettlement {
   settledById: string;
 }
 
+export interface FinanceBatchSettlement {
+  obligationId: string;
+  direction: "payable" | "receivable";
+  clubId: string;
+  counterpartyType: "club" | "person" | "organization";
+  counterpartyId: string | null;
+  payerClubId: string | null;
+  recipientClubId: string | null;
+  sourceType: string;
+  sourceId: string;
+  installmentNumber: number;
+  amountCents: string;
+  dueDate: string;
+  transactionId: string;
+  eventId: string;
+  eventIndex: number;
+  sourceFingerprint: string;
+}
+export interface FinanceBatchOverdue {
+  obligationId: string;
+  sourceType: string;
+  clubId: string;
+  beneficiaryId: string;
+  amountCents: string;
+  dueDate: string;
+  eventId: string | null;
+  eventIndex: number | null;
+  daysLate: number;
+}
+
 export interface FinanceStore {
   getCareer(context: SaveContext, lock?: boolean): Promise<FinanceCareer | null>;
   isClubInSave(context: SaveContext, career: FinanceCareer, clubId: string): Promise<boolean>;
@@ -117,9 +147,16 @@ export interface FinanceStore {
   findObligationByOrigin(context: SaveContext, sourceType: string, sourceId: string, installmentNumber: number): Promise<FinanceObligation | null>;
   insertObligation(context: SaveContext, obligation: FinanceNewObligation): Promise<void>;
   readDueObligations(context: SaveContext, gameDate: string): Promise<FinanceObligation[]>;
+  readDueExternalBatch(context: SaveContext, gameDate: string, limit: number): Promise<FinanceObligation[]>;
+  readDuePayerGroups(context: SaveContext, gameDate: string): Promise<Array<{ payerClubId: string; totalCents: string; balanceCents: string }>>;
+  readDuePayerBatch(context: SaveContext, gameDate: string, payerClubIds: string[]): Promise<FinanceObligation[]>;
   readOverduePayables(context: SaveContext, payerClubId: string, category: string | null, gameDate: string): Promise<FinanceObligation[]>;
   setObligationOverdue(context: SaveContext, obligationId: string): Promise<void>;
   settleObligation(context: SaveContext, obligationId: string, settlement: FinanceObligationSettlement): Promise<void>;
+  settleDueBatch(context: SaveContext, career: FinanceCareer, commandId: string, revision: bigint,
+    rows: FinanceBatchSettlement[]): Promise<void>;
+  markOverdueBatch(context: SaveContext, career: FinanceCareer, commandId: string, revision: bigint,
+    rows: FinanceBatchOverdue[]): Promise<void>;
   upsertObligationAlert(context: SaveContext, alert: FinanceObligationAlert, eventId: string): Promise<void>;
   clearObligationAlerts(context: SaveContext, clubId: string, gameDate: string, eventId: string): Promise<void>;
   clearStaleObligationAlerts(context: SaveContext, clubId: string, beforeGameDate: string, eventId: string): Promise<void>;

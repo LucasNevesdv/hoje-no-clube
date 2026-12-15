@@ -44,7 +44,7 @@ const financeEventTypes = new Set(financeCommandEventTypes.values());
 const obligationEventTypes = new Set([
   "finance.obligation-recorded", "finance.obligation-settled",
   "finance.obligation-insufficient-funds", "finance.obligation-shortfall-updated",
-  "finance.obligation-alert-cleared"
+  "finance.obligation-alert-cleared", "finance.salary-overdue"
 ]);
 
 function parseStoredInteger(value: JsonValue | undefined, allowNegative: boolean, allowZero: boolean): bigint | null {
@@ -211,8 +211,76 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   const eventsById = new Map(eventRows.map(event => [String(event.event_id), event]));
   const commandsById = new Map(commandRows.map(command => [String(command.command_id), command]));
   const outboxEventIds = new Set(rows("event_outbox").map(row => String(row.event_id)));
-  const obligations = rows("save_finance_obligations");
   const worldDate = typeof save.world_date === "string" ? save.world_date : "";
+  const recurringBatchEvents = new Map(eventRows.filter(event => event.event_type === "finance.recurring-batch-recorded")
+    .map(event => [String(event.command_id), event]));
+  for (const event of recurringBatchEvents.values()) {
+    const payload = event.payload && typeof event.payload === "object" && !Array.isArray(event.payload)
+      ? event.payload as Record<string, JsonValue> : null;
+    if (commandsById.get(String(event.command_id))?.command_type !== "finance.recurring-batch" ||
+        !outboxEventIds.has(String(event.event_id)) || event.event_index !== 0 ||
+        !["schedule", "due"].includes(String(payload?.stage)) ||
+        !isCalendarDate(payload?.competence) || String(payload?.competence).slice(8) !== "01" ||
+        !Number.isInteger(payload?.count) || Number(payload?.count) < 0 ||
+        (payload?.cursor !== null && !hasCatalogClub(String(payload?.cursor)))) {
+      issues.push("FINANCE_RECURRING_BATCH_EVENT_INVALID");
+    }
+  }
+  const salaryTerms = rows("save_finance_salary_terms");
+  const salaryTermKeys = new Set<string>();
+  const salaryTermsBySubject = new Map<string, SnapshotRow[]>();
+  for (const term of salaryTerms) {
+    const key = `${String(term.kind)}\u0000${String(term.subject_id)}`;
+    const termId = String(term.term_id);
+    if (!termId || salaryTermKeys.has(termId) || !["player", "staff"].includes(String(term.kind)) ||
+        typeof term.subject_id !== "string" || !term.subject_id.trim() ||
+        typeof term.subject_name !== "string" || !term.subject_name.trim() ||
+        !hasCatalogClub(String(term.club_id)) || !isCalendarDate(term.starts_on) ||
+        !isCalendarDate(term.ends_on) || String(term.starts_on) >= String(term.ends_on) ||
+        parseStoredInteger(term.monthly_salary_cents, false, true) === null ||
+        typeof term.source_type !== "string" || !term.source_type.trim() ||
+        typeof term.source_id !== "string" || !term.source_id.trim() ||
+        (term.kind === "player" && !preparedBase && !players.has(term.subject_id))) {
+      issues.push("FINANCE_SALARY_TERM_INVALID");
+    }
+    salaryTermKeys.add(termId);
+    const subjectTerms = salaryTermsBySubject.get(key) ?? [];
+    subjectTerms.push(term);
+    salaryTermsBySubject.set(key, subjectTerms);
+  }
+  for (const terms of salaryTermsBySubject.values()) {
+    terms.sort((a, b) => String(a.starts_on).localeCompare(String(b.starts_on)));
+    for (let index = 1; index < terms.length; index += 1) {
+      if (String(terms[index - 1]!.ends_on) > String(terms[index]!.starts_on)) {
+        issues.push("FINANCE_SALARY_TERM_OVERLAP");
+      }
+    }
+  }
+  const salaryCutKeys = new Set<string>();
+  for (const cut of rows("save_finance_salary_cuts")) {
+    const key = `${String(cut.kind)}\u0000${String(cut.subject_id)}\u0000${String(cut.effective_on)}`;
+    if (salaryCutKeys.has(key) || !["player", "staff"].includes(String(cut.kind)) ||
+        typeof cut.subject_id !== "string" || !cut.subject_id.trim() ||
+        !isCalendarDate(cut.effective_on) || typeof cut.source_type !== "string" ||
+        !cut.source_type.trim() || typeof cut.source_id !== "string" || !cut.source_id.trim()) {
+      issues.push("FINANCE_SALARY_CUT_INVALID");
+    }
+    salaryCutKeys.add(key);
+  }
+  for (const table of ["save_finance_recurring_progress", "save_finance_recurring_schedule_progress"]) {
+    const progress = rows(table);
+    if (progress.length > 1) issues.push("FINANCE_RECURRING_PROGRESS_INVALID");
+    for (const item of progress) {
+      if (!isCalendarDate(item.competence) || String(item.competence).slice(8) !== "01" ||
+          String(item.competence) > worldDate.slice(0, 7) + "-01" ||
+          typeof item.completed !== "boolean" ||
+          (item.cursor_club_id !== null && !hasCatalogClub(String(item.cursor_club_id)))) {
+        issues.push("FINANCE_RECURRING_PROGRESS_INVALID");
+      }
+    }
+  }
+  const obligations = rows("save_finance_obligations");
+  const obligationCreationEventIds = new Set(obligations.map(row => String(row.created_event_id)));
   const obligationById = new Map<string, SnapshotRow>();
   const obligationOrigins = new Set<string>();
   const obligationSettlementIds = new Set<string>();
@@ -225,6 +293,15 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     const dueDate = obligation.due_date;
     const createdEvent = eventsById.get(String(obligation.created_event_id));
     const createdCommand = commandsById.get(String(createdEvent?.command_id));
+    const recurringCreation = createdCommand?.command_type === "finance.recurring-batch" &&
+      ["salary.player", "salary.staff", "tv.initial-catalog", "sponsor.initial-catalog"].includes(String(obligation.source_type)) &&
+      obligation.created_by_type === "system" && obligation.created_by_id === "worker:finance-recurring" &&
+      createdEvent?.correlation_id === createdEvent?.command_id &&
+      recurringBatchEvents.has(String(createdEvent?.command_id)) &&
+      (recurringBatchEvents.get(String(createdEvent?.command_id))?.payload as Record<string, JsonValue> | undefined)?.competence ===
+        `${String(dueDate).slice(0, 7)}-01` &&
+      (recurringBatchEvents.get(String(createdEvent?.command_id))?.payload as Record<string, JsonValue> | undefined)?.stage ===
+        (String(obligation.source_type).startsWith("salary.") ? "due" : "schedule");
     const createdPayload = createdEvent?.payload && typeof createdEvent.payload === "object" && !Array.isArray(createdEvent.payload)
       ? createdEvent.payload as Record<string, JsonValue> : null;
     const settled = obligation.state === "settled";
@@ -238,10 +315,10 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
         ((obligation.counterparty_type === "club") !== (typeof obligation.counterparty_id === "string")) ||
         (obligation.counterparty_type === "club" && (!hasCatalogClub(String(obligation.counterparty_id)) || !openingsByClub.has(String(obligation.counterparty_id)))) ||
         !isCalendarDate(createdDate) || !isCalendarDate(dueDate) || !isCalendarDate(save.world_date) ||
-        createdDate > worldDate || dueDate < createdDate || !["scheduled", "overdue", "settled"].includes(String(obligation.state)) ||
+        createdDate > worldDate || (dueDate < createdDate && !recurringCreation) || !["scheduled", "overdue", "settled"].includes(String(obligation.state)) ||
         createdEvent?.event_type !== "finance.obligation-recorded" || createdEvent.effective_game_date !== createdDate ||
         !outboxEventIds.has(String(obligation.created_event_id)) ||
-        createdCommand?.command_type !== "finance.obligation-create" ||
+        (createdCommand?.command_type !== "finance.obligation-create" && !recurringCreation) ||
         createdPayload?.obligationId !== id || createdPayload.amountCents !== String(obligation.amount_cents) ||
         createdPayload.sourceType !== obligation.source_type || createdPayload.sourceId !== obligation.source_id ||
         createdPayload.direction !== obligation.direction || createdPayload.clubId !== obligation.club_id ||
@@ -261,17 +338,39 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     obligationById.set(id, obligation);
     obligationOrigins.add(origin);
   }
+  const salaryOverdueObligationIds = new Set<string>();
   for (const event of eventRows) {
     if (!obligationEventTypes.has(String(event.event_type))) continue;
     const payload = event.payload && typeof event.payload === "object" && !Array.isArray(event.payload)
       ? event.payload as Record<string, JsonValue> : null;
     if (event.event_type === "finance.obligation-recorded") {
-      if (!obligations.some(row => row.created_event_id === event.event_id)) issues.push("FINANCE_OBLIGATION_EVENT_ORPHANED");
+      if (!obligationCreationEventIds.has(String(event.event_id))) issues.push("FINANCE_OBLIGATION_EVENT_ORPHANED");
     } else if (event.event_type === "finance.obligation-settled") {
       const obligation = typeof payload?.obligationId === "string" ? obligationById.get(payload.obligationId) : undefined;
       if (!obligation || obligation.settlement_event_id !== event.event_id || payload?.transactionId !== obligation.settlement_transaction_id) {
         issues.push("FINANCE_OBLIGATION_EVENT_ORPHANED");
       }
+      if (!outboxEventIds.has(String(event.event_id))) issues.push("FINANCE_OBLIGATION_OUTBOX_MISSING");
+    } else if (event.event_type === "finance.salary-overdue") {
+      const id = String(payload?.obligationId ?? "");
+      const obligation = obligationById.get(id);
+      const due = obligation?.due_date;
+      const effective = event.effective_game_date;
+      const elapsed = isCalendarDate(due) && isCalendarDate(effective)
+        ? Math.floor((Date.parse(`${effective}T00:00:00Z`) - Date.parse(`${due}T00:00:00Z`)) / 86_400_000) : -1;
+      if (!obligation || salaryOverdueObligationIds.has(id) ||
+          !["salary.player", "salary.staff"].includes(String(obligation.source_type)) ||
+          !["overdue", "settled"].includes(String(obligation.state)) ||
+          payload?.clubId !== obligation.club_id || payload?.subjectId !== obligation.beneficiary_id ||
+          payload?.subjectKind !== (obligation.source_type === "salary.player" ? "player" : "staff") ||
+          payload?.amountCents !== String(obligation.amount_cents) || payload?.dueDate !== due ||
+          payload?.competence !== String(due).slice(0, 7) || payload?.daysLate !== elapsed ||
+          payload?.state !== "overdue" || elapsed < 0 ||
+          !["finance.obligations-process-due", "finance.obligations-process-due-step"].includes(
+            String(commandsById.get(String(event.command_id))?.command_type))) {
+        issues.push("FINANCE_SALARY_OVERDUE_EVENT_INVALID");
+      }
+      salaryOverdueObligationIds.add(id);
       if (!outboxEventIds.has(String(event.event_id))) issues.push("FINANCE_OBLIGATION_OUTBOX_MISSING");
     } else if (!outboxEventIds.has(String(event.event_id))) {
       issues.push("FINANCE_OBLIGATION_OUTBOX_MISSING");
@@ -315,7 +414,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
         eventPayload?.originalTransactionId === item.original_transaction_id
       : eventPayload?.sourceType === item.source_type && eventPayload?.sourceId === item.source_id;
     const validCommandType = isObligationSettlement
-      ? ["finance.obligations-process-due", "finance.obligations-pay-category"].includes(String(command?.command_type))
+      ? ["finance.obligations-process-due", "finance.obligations-process-due-step", "finance.obligations-pay-category"].includes(String(command?.command_type))
       : Boolean(expectedEventType);
     if (amount === null) issues.push("FINANCE_MONEY_VALUE_INVALID");
     if (financeById.has(id) || financeSources.has(sourceIdentity) ||
