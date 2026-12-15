@@ -1,0 +1,74 @@
+﻿{
+    "captured_at_utc":  "2026-12-15T17:29:41.5594103Z",
+    "original_port":  5432,
+    "original_databases":  [
+                               {
+                                   "name":  "gestor_futebol_dev",
+                                   "marker":  "futebas:task-004:development",
+                                   "owner":  "futebas_migrator",
+                                   "migrations":  24,
+                                   "accounts":  0,
+                                   "saves":  0,
+                                   "recovery_copies":  0,
+                                   "auth_sessions":  0,
+                                   "active_catalog_sha":  "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+                                   "countries":  96,
+                                   "divisions":  200,
+                                   "clubs":  3326,
+                                   "player_occurrences":  78405
+                               },
+                               {
+                                   "name":  "gestor_futebol_test",
+                                   "marker":  "futebas:task-004:test",
+                                   "owner":  "futebas_migrator",
+                                   "migrations":  24,
+                                   "accounts":  0,
+                                   "saves":  0,
+                                   "recovery_copies":  2,
+                                   "auth_sessions":  0,
+                                   "active_catalog_sha":  "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+                                   "countries":  10,
+                                   "divisions":  20,
+                                   "clubs":  45,
+                                   "player_occurrences":  371
+                               }
+                           ],
+    "baseline_comparison":  [
+                                {
+                                    "database":  "gestor_futebol_dev",
+                                    "unchanged_on_checked_fields":  true
+                                },
+                                {
+                                    "database":  "gestor_futebol_test",
+                                    "unchanged_on_checked_fields":  true
+                                }
+                            ],
+    "qa_cluster":  {
+                       "port":  5433,
+                       "system_identifier":  "7719575185206327136",
+                       "test_database":  {
+                                             "name":  "gestor_futebol_test",
+                                             "marker":  "futebas:task-004:test",
+                                             "owner":  "futebas_migrator",
+                                             "migrations":  24,
+                                             "accounts":  0,
+                                             "saves":  0,
+                                             "recovery_copies":  0,
+                                             "auth_sessions":  0,
+                                             "active_catalog_sha":  "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+                                             "countries":  97,
+                                             "divisions":  202,
+                                             "clubs":  3329,
+                                             "player_occurrences":  78410
+                                         },
+                       "active_sessions":  0,
+                       "official_catalog_version":  {
+                                                        "source_sha256":  "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+                                                        "status":  "complete",
+                                                        "countries":  96,
+                                                        "divisions":  200,
+                                                        "clubs":  3326,
+                                                        "player_occurrences":  78405
+                                                    }
+                   }
+}

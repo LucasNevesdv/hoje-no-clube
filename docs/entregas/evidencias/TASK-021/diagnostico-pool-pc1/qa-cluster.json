@@ -1,0 +1,20 @@
+﻿{
+    "captured_at_utc":  "2026-12-15T16:56:40.1022850Z",
+    "purpose":  "isolated disposable QA target for TASK-021 pool diagnostics",
+    "cluster_directory":  "C:\\Users\\user\\AppData\\Local\\FUTEBAS\\diagnostico-pool-pc1\\pgdata",
+    "host":  "127.0.0.1",
+    "port":  5433,
+    "system_identifier":  "7719575185206327136",
+    "postgres_version":  "18.7",
+    "test_database":  "gestor_futebol_test",
+    "test_marker":  "futebas:task-004:test",
+    "test_owner":  "futebas_migrator",
+    "migrations":  24,
+    "initial_accounts":  0,
+    "initial_saves":  0,
+    "initial_recovery_copies":  0,
+    "production_port":  5432,
+    "production_test_database_preserved":  true,
+    "credential_storage":  "user AppData outside repository; values never versioned",
+    "guard":  "qa-run.ps1 checks system identifier, marker and owner before command; environment overrides standard .env only in child process"
+}

@@ -1,0 +1,198 @@
+{
+  "task": "TASK-021 fase C",
+  "head": "e01998eee120666392e5fa9c5735c28a1a91610e",
+  "classification_for_original_http_500": "NÃO REPRODUZIDO",
+  "secondary_classification": "FRAGILIDADE CONFIRMADA no teardown diagnóstico; relação com HTTP 500 histórico não demonstrada",
+  "target": {
+    "host": "127.0.0.1",
+    "port": 5433,
+    "system_identifier": "7719575185206327136",
+    "database": "gestor_futebol_test",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test",
+    "migrations": 24,
+    "first_gate_blocked": {
+      "at": "2026-12-15T17:00:53.916Z",
+      "accounts": 1,
+      "saves": 1,
+      "copies": 0,
+      "sessions": 1
+    },
+    "preflight_origin": "cluster criado 16:54 UTC e vazio 16:56; E2E acidental começou 16:57:06, sétimo teste começou 16:57:12, conta/sessão/save surgiram 16:57:12-13; ver preflight-origin.md",
+    "pre_reset_gate": {
+      "at": "2026-12-15T17:05:53.930Z",
+      "accounts": 1,
+      "saves": 1,
+      "copies": 0,
+      "sessions": 1
+    },
+    "post_reset_gate": {
+      "at": "2026-12-15T17:06:07.258Z",
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "sessions": 0,
+      "migrations": 24
+    },
+    "final_gate": {
+      "at": "2026-12-15T17:22:32.777Z",
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "sessions": 0,
+      "migrations": 24
+    }
+  },
+  "matrix": [
+    {
+      "id": "PREFLIGHT-PRIOR",
+      "experiment": "npm/PowerShell interpretou --list como execução da suíte",
+      "command": "qa-run.ps1 -Tool npm run test:e2e -- --list",
+      "status": "interrompida; seis testes concluídos antes do sétimo iniciar; fora dos experimentos controlados",
+      "classification": "BLOQUEADO"
+    },
+    {
+      "id": "GATE-RESET",
+      "experiment": "prova de origem e reset restrito ao cluster QA",
+      "commands": [
+        "qa-run.ps1 -Tool node .../qa-gate.mjs",
+        "qa-run.ps1 -Tool npm run db:reset-test",
+        "qa-run.ps1 -Tool npm run db:migrate:test"
+      ],
+      "status": "primeiro gate exit 1 por proteção; origem comprovada; reset exit 0; 24 migrations exit 0; novo gate exit 0",
+      "classification": "NÃO REPRODUZIDO"
+    },
+    {
+      "id": "CONTROL",
+      "experiment": "uma carreira fixture descartável; cinco GET /saves e cinco GET /saves/:id/tactics/summary",
+      "command": "qa-run.ps1 -Tool node --env-file-if-exists=.env node_modules/@playwright/test/cli.js test --config .../playwright-qa.config.ts",
+      "status": "1 passou, 0 falhou, 0 pulado; 5,4 s total; cleanup retornou a zero",
+      "classification": "NÃO REPRODUZIDO",
+      "http": {
+        "reads": 10,
+        "status_200": 10,
+        "status_500": 0,
+        "saves_p50_ms": 5,
+        "saves_p95_ms": 5,
+        "summary_p50_ms": 16,
+        "summary_p95_ms": 30
+      },
+      "postgres": {
+        "samples": 7,
+        "peak_sessions_all_processes": 5,
+        "peak_active": 1,
+        "lock_samples": 0,
+        "io_samples": 0
+      }
+    },
+    {
+      "id": "TASK-017.1-FRESH",
+      "experiment": "mesma lógica crestScenario; evidências redirecionadas; catálogo oficial 78405 atletas fresh, 1 snapshot_v1 e 2 catalog_base_v2",
+      "command": "qa-run.ps1 -Tool node --env-file-if-exists=.env node_modules/@playwright/test/cli.js test --config .../playwright-qa.config.ts (QA_TEST_MATCH=faithful.spec.ts)",
+      "status": "corpo percorreu 3 carreiras sem 500; execução falhou 1/1 porque afterAll diagnóstico excedeu 30 s na exclusão em cascata",
+      "classification": "FRAGILIDADE CONFIRMADA",
+      "timings_ms": {
+        "official_prepare": 27278,
+        "snapshot_prepare": 25052,
+        "browse_career_3": 546,
+        "save_lists": [
+          95,
+          126,
+          112
+        ],
+        "career_centrals": [
+          155,
+          98,
+          88
+        ]
+      },
+      "http_primary_page": {
+        "events": 23,
+        "status_200": 20,
+        "status_201": 3,
+        "status_500": 0,
+        "p50_ms": 9,
+        "p95_ms": 288,
+        "max_ms": 1454
+      },
+      "postgres": {
+        "samples": 246,
+        "peak_sessions_all_processes": 7,
+        "peak_active": 3,
+        "lock_samples": 11,
+        "max_lock_query_age_ms": 877,
+        "io_samples": 29,
+        "max_io_query_age_ms": 2060
+      },
+      "teardown": "DELETE account cascade observado ativo sem blocker ou wait event após 148 s; terminou espontaneamente entre 17:14:11 e 17:15:07 UTC; gate retornou a zero"
+    },
+    {
+      "id": "TASK-017.1-REUSED",
+      "experiment": "mesma lógica crestScenario e catálogo oficial completo, base preparada reused, 3 novos saves",
+      "command": "qa-run.ps1 -Tool node --env-file-if-exists=.env node_modules/@playwright/test/cli.js test --config .../playwright-qa.config.ts (QA_TEST_MATCH=faithful.spec.ts)",
+      "status": "1 passou, 0 falhou, 0 pulado; Playwright reportou 40,3 s total; timeout do afterAll diagnóstico elevado a 420 s; gate final zero",
+      "classification": "NÃO REPRODUZIDO",
+      "timings_ms": {
+        "browse_career_3": 745,
+        "save_lists": [
+          118,
+          112,
+          147
+        ],
+        "career_centrals": [
+          84,
+          93,
+          114
+        ]
+      },
+      "http_primary_page": {
+        "events": 24,
+        "status_200": 21,
+        "status_201": 3,
+        "status_500": 0,
+        "p50_ms": 8,
+        "p95_ms": 255,
+        "max_ms": 397
+      },
+      "postgres": {
+        "samples": 137,
+        "peak_sessions_all_processes": 18,
+        "peak_active": 14,
+        "lock_samples": 19,
+        "max_lock_query_age_ms": 1052,
+        "io_samples": 45,
+        "max_io_query_age_ms": 342
+      },
+      "teardown": "concluído; duração separada não medida"
+    },
+    {
+      "id": "INTERLEAVINGS",
+      "experiment": "até dois interleavings adicionais e falha/teardown",
+      "status": "não executados: teardown fresh excedeu 30 s e DELETE ficou ativo por minutos; parada no limite seguro após comparação reused",
+      "classification": "BLOQUEADO"
+    }
+  ],
+  "historical_pc2": {
+    "source": "../e2e-final3-diagnosis.json",
+    "http_status": 500,
+    "error": "pg-pool: timeout exceeded when trying to connect",
+    "routes": [
+      "/saves",
+      "/saves/:id/tactics/summary"
+    ],
+    "passed": 14,
+    "failed": 1,
+    "skipped": 2,
+    "browse_career_3_ms": 30653,
+    "root_cause": "não comprovada"
+  },
+  "hypotheses": {
+    "checkout_retained_or_leak": "sem métricas de empréstimo do pool API; nenhum backend persistente após teardown; não comprovado",
+    "query_or_lock": "esperas curtas de lock observadas sem timeout HTTP correlacionado",
+    "sql_or_io": "esperas de IO observadas, sem plano por query ou vínculo PID-rota",
+    "harness_pressure": "exclusão em cascata do diagnóstico demonstrou fragilidade de timeout; vínculo com 500 PC2 não comprovado",
+    "slow_connection_open": "tempo de abertura/checkout não instrumentado"
+  },
+  "correlation_limits": "PG PIDs não mapeáveis a API vs worker porque pools usam mesmo application_name. http-pool.ndjson registra rota/status/duração da página primária e pool:null; contexto de telefone não monitorado. 18 sessões PG são de múltiplos pools e não comparáveis ao max=10 de um pool.",
+  "integrity": "Somente banco gestor_futebol_test no cluster QA 5433 resetado/mutado. Final: 0 contas/saves/cópias/sessões. Nenhuma edição de produto/teste original, acesso 5432, commit ou push pelo QA."
+}

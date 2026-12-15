@@ -1,0 +1,79 @@
+{
+  "task": "TASK-021 — investigação HTTP 500 / pool PostgreSQL, PC 1",
+  "baseline_head": "e01998eee120666392e5fa9c5735c28a1a91610e",
+  "environment": {
+    "node": "26.14.0",
+    "npm": "11.21.3",
+    "postgresql": "18.7",
+    "browser": "Chromium",
+    "qa_target": "127.0.0.1:5433/gestor_futebol_test",
+    "original_target": "127.0.0.1:5432, somente leitura"
+  },
+  "checks": [
+    {
+      "name": "Git baseline e remoto",
+      "command": "git status --short --branch; git branch -vv; git fetch origin; git rev-parse HEAD; git rev-parse origin/homologação",
+      "result": "PASSOU: ambos e01998eee120666392e5fa9c5735c28a1a91610e; quatro TOMLs locais de Lucas preservados"
+    },
+    {
+      "name": "Identidade e contagens dos bancos originais",
+      "command": "psql read-only em gestor_futebol_dev e gestor_futebol_test, porta 5432",
+      "result": "PASSOU: marcadores/owner/24 migrations; dev oficial 96/200/3326/78405 e zero contas/saves; test zero contas/saves, duas recovery copies preservadas; post-state igual ao baseline"
+    },
+    {
+      "name": "Alvo QA isolado",
+      "command": "initdb e pg_ctl na porta 5433; qa-run.ps1 verifica system_identifier, marker e owner; npm run db:provision; npm run db:migrate:test",
+      "result": "PASSOU: cluster 7719575185206327136; 24 migrations; alvo inicial vazio; após preflight própria comprovada, reset somente nesse cluster e nova verificação"
+    },
+    {
+      "name": "Preflight de --list",
+      "command": "qa-run.ps1 -Tool npm run test:e2e -- --list",
+      "result": "INTERROMPIDA: PowerShell/npm interpretou --list como execução da suíte; seis cenários terminaram antes da interrupção, o sétimo começou; não integra os experimentos controlados"
+    },
+    {
+      "name": "Controle leve no Chromium/API/PostgreSQL QA",
+      "command": "qa-run.ps1 -Tool node --env-file-if-exists=.env node_modules/@playwright/test/cli.js test --config docs/entregas/evidencias/TASK-021/diagnostico-pool-pc1/playwright-qa.config.ts (control.spec.ts)",
+      "result": "PASSOU: 1/1, zero falhas/pulos, 5,4 s; cinco GET /saves e cinco GET /saves/:id/tactics/summary com HTTP 200; cleanup a zero"
+    },
+    {
+      "name": "TASK-017.1 fresh com catálogo oficial",
+      "command": "mesma CLI Playwright focada em faithful.spec.ts, base oficial recém-preparada",
+      "result": "FALHOU: corpo percorreu três saves sem 500 nas 23 respostas monitoradas; run 0/1 porque afterAll diagnóstico excedeu 30 s na exclusão em cascata; operação terminou sozinha e banco voltou a zero"
+    },
+    {
+      "name": "TASK-017.1 reused com catálogo oficial",
+      "command": "mesma CLI Playwright focada em faithful.spec.ts, base oficial reutilizada; timeout somente do afterAll diagnóstico 420 s",
+      "result": "PASSOU: 1/1, zero falhas/pulos, 40,3 s; 24 respostas monitoradas sem 500; gate final zero contas/saves/cópias/sessões"
+    },
+    {
+      "name": "Catálogo oficial no QA",
+      "command": "SELECT read-only por source_sha256 no cluster 5433",
+      "result": "PASSOU: versão d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987 completa, 96 países, 200 divisões, 3326 clubes, 78405 atletas; fixture ativa separada"
+    },
+    {
+      "name": "Validação dos artefatos e diff",
+      "command": "ConvertFrom-Json em seis JSON e 404+62 linhas NDJSON; busca de campo query bruto e literais de credencial; git diff --check",
+      "result": "PASSOU: JSON/NDJSON válidos, nenhum campo query bruto nas amostras PostgreSQL, nenhum literal de URL de credencial/senha nos arquivos de evidência; diff sem erro de whitespace"
+    }
+  ],
+  "not_executed": [
+    {
+      "name": "dois interleavings adicionais e injeção de falha",
+      "reason": "teardown fresh ocupou o QA por minutos; parada no orçamento seguro após comparação fresh/reused"
+    },
+    {
+      "name": "E2E integral 17/17 fresh/reused, QA-05/44/45 e smoke financeiro QA-46–49",
+      "reason": "sem patch de produto; fase G não exige repetir duas suítes completas sem hipótese nova"
+    },
+    {
+      "name": "npm run lint, npm run typecheck, npm run verify:architecture, npm run build, npm test",
+      "reason": "nenhuma mudança de código de produto/infraestrutura do projeto; scripts diagnósticos focados foram executados no Playwright"
+    },
+    {
+      "name": "regressão antes/depois, revisão independente, GitHub Actions em SHA de patch",
+      "reason": "nenhum defeito causal corrigível no código vigente foi comprovado; não houve patch"
+    }
+  ],
+  "pool_internal_metrics": "NÃO TESTADO: totalCount/idleCount/waitingCount, checkout wait e empréstimo por pool API não foram capturados; pg_stat_activity e HTTP não provam ocupação de um pool",
+  "conclusion": "HTTP 500 histórico NÃO REPRODUZIDO no PC1; causa não comprovada; incidente pendente"
+}

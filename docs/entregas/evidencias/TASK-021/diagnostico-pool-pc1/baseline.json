@@ -1,0 +1,119 @@
+﻿{
+    "captured_at_utc":  "2026-12-15T16:52:24.5299784Z",
+    "pc":  "PC 1",
+    "branch":  "homologação",
+    "head":  "e01998eee120666392e5fa9c5735c28a1a91610e",
+    "origin_head":  "e01998eee120666392e5fa9c5735c28a1a91610e",
+    "local_uncommitted_paths":  [
+                                    ".codex/agents/desenvolvedor.toml",
+                                    ".codex/agents/engenheiro_software.toml",
+                                    ".codex/agents/qa_tester.toml",
+                                    ".codex/agents/revisor.toml"
+                                ],
+    "versions":  {
+                     "node":  "v26.14.0",
+                     "npm":  "11.21.3",
+                     "postgres":  "psql (PostgreSQL) 18.7"
+                 },
+    "connection_targets":  [
+                               {
+                                   "env_key":  "DATABASE_URL",
+                                   "database":  "gestor_futebol_dev",
+                                   "role":  "futebas_app",
+                                   "host":  "127.0.0.1",
+                                   "port":  5432
+                               },
+                               {
+                                   "env_key":  "TEST_DATABASE_URL",
+                                   "database":  "gestor_futebol_test",
+                                   "role":  "futebas_app",
+                                   "host":  "127.0.0.1",
+                                   "port":  5432
+                               }
+                           ],
+    "postgres_settings":  {
+                              "max_connections":  100,
+                              "superuser_reserved_connections":  3,
+                              "shared_buffers":  "128MB",
+                              "work_mem":  "4MB",
+                              "idle_in_transaction_session_timeout":  "0",
+                              "statement_timeout":  "0",
+                              "lock_timeout":  "0"
+                          },
+    "pool_config":  {
+                        "max":  10,
+                        "connection_timeout_ms":  5000,
+                        "idle_timeout_ms":  30000,
+                        "application_name":  "gestor-de-futebol"
+                    },
+    "databases":  [
+                      {
+                          "name":  "gestor_futebol_dev",
+                          "observer_role":  "postgres",
+                          "owner":  "futebas_migrator",
+                          "marker":  "futebas:task-004:development",
+                          "postgres_version":  "18.7",
+                          "migrations":  24,
+                          "last_migration":  "0024_validate_interclub_obligations",
+                          "accounts":  0,
+                          "saves":  0,
+                          "recovery_copies":  0,
+                          "auth_sessions":  0,
+                          "save_slots":  0,
+                          "save_worlds":  0,
+                          "active_catalog_versions":  1,
+                          "active_catalog_sha":  "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+                          "countries":  96,
+                          "divisions":  200,
+                          "clubs":  3326,
+                          "player_occurrences":  78405
+                      },
+                      {
+                          "name":  "gestor_futebol_test",
+                          "observer_role":  "postgres",
+                          "owner":  "futebas_migrator",
+                          "marker":  "futebas:task-004:test",
+                          "postgres_version":  "18.7",
+                          "migrations":  24,
+                          "last_migration":  "0024_validate_interclub_obligations",
+                          "accounts":  0,
+                          "saves":  0,
+                          "recovery_copies":  2,
+                          "auth_sessions":  0,
+                          "save_slots":  0,
+                          "save_worlds":  0,
+                          "active_catalog_versions":  1,
+                          "active_catalog_sha":  "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+                          "countries":  10,
+                          "divisions":  20,
+                          "clubs":  45,
+                          "player_occurrences":  371
+                      }
+                  ],
+    "initial_activity":  [
+                             {
+                                 "datname":  "gestor_futebol_dev",
+                                 "application_name":  "",
+                                 "state":  "idle",
+                                 "wait_event_type":  "Client",
+                                 "n":  1
+                             }
+                         ],
+    "listeners":  [
+                      {
+                          "LocalAddress":  "::",
+                          "LocalPort":  5432,
+                          "OwningProcess":  17008
+                      },
+                      {
+                          "LocalAddress":  "0.0.0.0",
+                          "LocalPort":  5432,
+                          "OwningProcess":  17008
+                      }
+                  ],
+    "gate":  {
+                 "test_writable":  false,
+                 "reason":  "gestor_futebol_test contém 2 save_recovery_copies; preservar e isolar QA antes de escrita",
+                 "dev_writable":  false
+             }
+}

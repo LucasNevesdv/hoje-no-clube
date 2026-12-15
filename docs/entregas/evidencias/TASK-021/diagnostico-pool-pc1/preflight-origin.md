@@ -1,0 +1,9 @@
+# Origem dos dados transitórios no cluster QA isolado
+
+- Às 16:54:18 UTC de 15/12/2026, o coordenador criou do zero `C:\Users\user\AppData\Local\FUTEBAS\diagnostico-pool-pc1\pgdata`; o caminho não existia na verificação imediatamente anterior. A instância escuta apenas `127.0.0.1:5433`, com `system_identifier=7719575185206327136`.
+- Depois de provisionar e migrar, a consulta de 16:56 UTC encontrou `gestor_futebol_test` com 24 migrations, **zero contas, zero saves e zero cópias de recuperação**. O resultado e a identidade estão em `qa-cluster.json`.
+- O coordenador executou `qa-run.ps1 -Tool npm run test:e2e -- --list` para verificar o wrapper. O PowerShell/npm interpretou `--list` incorretamente e iniciou a suíte E2E. O processo foi interrompido com Ctrl+C; não houve intenção de executá-la por completo. `test-results/e2e-lifecycle.ndjson` registra início em **16:57:06 UTC**, seis cenários concluídos com sucesso e início do cenário de criação de save às **16:57:12 UTC**, sem conclusão antes da interrupção. O log permanece local e ignorado pelo Git.
+- A verificação posterior encontrou uma conta e um save criados às 16:57 UTC **somente no cluster QA recém-criado**. A sequência temporal, a instância recém-inicializada e o cenário que havia começado demonstram que são dados transitórios desta preflight, não dados restaurados. O banco original na porta 5432 não participou.
+- A preflight não reproduziu o HTTP 500; não conta como experimento controlado. Para o experimento planejado, é seguro limpar **apenas** `gestor_futebol_test` da instância `7719575185206327136`, após reconferir identidade, marcador, owner e estado. O wrapper `qa-run.ps1` aplica essas verificações antes de chamar comandos Node/npm.
+
+Esta nota corrige a lacuna de origem que o QA apontou no primeiro gate. Nenhum dado do banco original é descartável por esta evidência.

@@ -1,6 +1,7 @@
 # TASK-021 — Obrigações, vencimentos e inadimplência
 
-**Estado técnico:** `PRONTA_PARA_REVISAO`  
+**Estado técnico atual:** `EM_ANDAMENTO` — investigação do HTTP 500/pool ainda pendente
+
 **Aceite de Lucas:** em aberto  
 **Branch:** `homologação`  
 **Base revisada:** `1e7b4b3363b2d6a5859d65998e28c36a14d4733b`
@@ -147,3 +148,11 @@ O primeiro E2E integral neste runtime terminou 16/17: a navegação inicial para
 Após Vitest e E2E, restaurei novamente o dump validado `DA9844C6…` em transação única com suas ACLs, apliquei somente 0023–0024 e confirmei a leitura como `futebas_app`: 26 contas, 52 saves, 50 slots e zero obrigações. O snapshot final confirma 24 migrations e 52 inicializações concluídas. O banco de desenvolvimento segue com 1 conta/3 saves; a vaga 1 permanece Novorizontino/`teste`/2027-01-01/ready e ligada ao catálogo oficial original. Evidências atualizadas: [pc2-test-database-reset.json](evidencias/TASK-021/pc2-test-database-reset.json), [pc2-test-runtime-restoration.json](evidencias/TASK-021/pc2-test-runtime-restoration.json) e [pc2-database-restored-runtime-verified.json](evidencias/TASK-021/pc2-database-restored-runtime-verified.json).
 
 Código, testes e evidências desta revisão foram publicados em `origin/homologação` no commit `40ed829487741f511a8d87e55cc971ead9a82fa6`; ele parte do commit emergencial `c09f9e794134aeca872a21e84e9034732d17e06e`.
+
+### Investigação forense do HTTP 500 no PC 1 — 15/12/2026
+
+O erro real do PC 2 (`pg-pool: timeout exceeded when trying to connect` em `/saves` e `/saves/:id/tactics/summary`) foi investigado no PC 1 sem presumir que os E2E verdes posteriores o corrigiram. O banco de teste original continha duas cópias de recuperação, apesar de zero contas/saves; por isso foi preservado. Os experimentos de escrita usaram apenas um PostgreSQL QA independente na porta 5433, com identidade verificada, 24 migrations e catálogo oficial completo por SHA. Os bancos originais na porta 5432 mantiveram marcadores, migrações, contas/saves, cópias e catálogos antes/depois.
+
+O engenheiro mapeou os pools por processo, o checkout e o lock de save durante a composição do resumo de táticas. O QA executou controle de uma carreira (1/1, dez GET 200), cenário fiel TASK-017.1 fresh (corpo sem 500; **run falhou 1/1 no `afterAll` diagnóstico**, por exclusão em cascata prolongada) e reused (1/1 passou; 24 respostas monitoradas sem 500). A falha de limpeza pertence ao script criado para esta investigação; sua relação causal com o HTTP 500 histórico **não foi demonstrada**. As amostras de lock/I/O e sessões PostgreSQL não medem clientes emprestados do pool da API. Não houve interleavings adicionais, suíte integral PC1, patch de produto, ajuste de pool/timeout ou revisão de patch.
+
+Conclusão: **HTTP 500 não reproduzido no PC 1; causa raiz não comprovada; incidente pendente**. `desenvolvedor` e `revisor` não foram convocados porque não se comprovou defeito do código vigente que justificasse correção. A investigação permanece `EM_ANDAMENTO`, sem aceite de Lucas; TASK-022 permanece `NAO_INICIADA`. O relatório, a matriz, os dois pareceres de agentes e o comparativo sanitizado dos bancos estão em [diagnostico-pool-pc1/resultado.md](evidencias/TASK-021/diagnostico-pool-pc1/resultado.md).
