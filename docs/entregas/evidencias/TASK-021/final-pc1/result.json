@@ -1,0 +1,49 @@
+{
+  "head": "55a21121fe6b3e0d7482e220bca5a7bca23c6e97",
+  "at": "2026-12-15T18:57:33.597Z",
+  "steps": [
+    {
+      "name": "prepare-official-catalog",
+      "durationMs": 1817
+    },
+    {
+      "name": "login-and-list",
+      "durationMs": 372
+    },
+    {
+      "name": "create-catalog-career-ui-and-worker",
+      "durationMs": 2049
+    },
+    {
+      "name": "create-snapshot-career-and-navigate-during-worker",
+      "durationMs": 22593
+    },
+    {
+      "name": "saves-central-squad-finance-refresh-switch",
+      "durationMs": 2905
+    },
+    {
+      "name": "two-tabs-lineup-write-while-other-reads",
+      "durationMs": 1605
+    }
+  ],
+  "browser": {
+    "responses": 59,
+    "http500": 0,
+    "requestFailed": 28,
+    "consoleErrors": 2,
+    "pageErrors": 0
+  },
+  "pg": {
+    "maxSessions": 11,
+    "maxActive": 7,
+    "blockedSamples": 7
+  },
+  "models": [
+    1,
+    2
+  ],
+  "workerOverlapObserved": false,
+  "persistentLineup": true,
+  "cleanup": "zero"
+}

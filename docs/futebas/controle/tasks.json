@@ -655,11 +655,11 @@
       "Pagar dívida reduz passivo e caixa uma vez; retomar não quita novamente"
     ],
     "excluded": "Demissão, cobrança bancária punitiva não aprovada ou proteção automática contra risco.",
-    "extra": "Autorizada por Lucas em 14/12/2026 após aceite técnico da TASK-020 no commit 1e7b4b3363b2d6a5859d65998e28c36a14d4733b. Aplicar D02 aprovada e manter limites da ficha; implementação no monólito modular backend/src/modules/finance e backend/src/workers. Entrega em docs/entregas/TASK-021.md com evidências em docs/entregas/evidencias/TASK-021/. Migrações 0023–0024; QA-46 corrigido. Revisão independente PC 2 no commit emergencial c09f9e794134aeca872a21e84e9034732d17e06e reproduziu e corrigiu QA-47/48/49. Vitest 27 arquivos/113 testes, lint, typecheck, arquitetura e build aprovados. E2E final4 Chromium 17/17 sem falhas/pulos em banco novo (9,2 min) e reutilizado (8,3 min). Carreira pessoal e 3 saves locais preservados; dump original do banco de teste restaurado (26 contas/52 saves) e migrado até 0024. Revalidação final Node 26.14.0/npm 11.21.3: Vitest 27/113 e E2E Chromium final 17/17, zero pulos (5,3 min); primeiro ERR_ABORTED de autenticação passou isolado e na repetição integral. TASK-021 PRONTA_PARA_REVISAO, aceite em aberto; TASK-022 NAO_INICIADA. Os 16 achados QA alheios permanecem pendentes nos lotes responsáveis.",
+    "extra": "Autorizada por Lucas em 14/12/2026 após aceite técnico da TASK-020 no commit 1e7b4b3363b2d6a5859d65998e28c36a14d4733b. Aplicar D02 aprovada e manter limites da ficha; implementação no monólito modular backend/src/modules/finance e backend/src/workers. Entrega em docs/entregas/TASK-021.md com evidências em docs/entregas/evidencias/TASK-021/. Migrações 0023–0024; QA-46 corrigido. Revisão independente PC 2 no commit emergencial c09f9e794134aeca872a21e84e9034732d17e06e reproduziu e corrigiu QA-47/48/49. Vitest 27 arquivos/113 testes, lint, typecheck, arquitetura e build aprovados. E2E final4 Chromium 17/17 sem falhas/pulos em banco novo (9,2 min) e reutilizado (8,3 min). Carreira pessoal e 3 saves locais preservados; dump original do banco de teste restaurado (26 contas/52 saves) e migrado até 0024. Revalidação final Node 26.14.0/npm 11.21.3: Vitest 27/113 e E2E Chromium final 17/17, zero pulos (5,3 min); primeiro ERR_ABORTED de autenticação passou isolado e na repetição integral. TASK-021 aprovada tecnicamente por Lucas em 15/12/2026 após validação final PC1; incidente INC-TASK021-POOL-001 histórico não reproduzido monitorado, causa indeterminada; TASK-022 autorizada. Os 16 achados QA alheios permanecem pendentes nos lotes responsáveis.",
     "deps": [
       "TASK-020"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-021"
   },
@@ -681,11 +681,11 @@
       "Receita anual informativa não é paga além das parcelas"
     ],
     "excluded": "Negociar novos patrocínios, empréstimos de atleta ou gerar crise completa.",
-    "extra": "",
+    "extra": "Autorizada por Lucas em 15/12/2026 após validação final e aceite técnico da TASK-021; execução em andamento no PC1, sem aceite da TASK-022.",
     "deps": [
       "TASK-021"
     ],
-    "status": "NAO_INICIADA",
+    "status": "EM_ANDAMENTO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-022"
   },

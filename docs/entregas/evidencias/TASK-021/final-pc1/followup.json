@@ -1,0 +1,43 @@
+{
+  "head": "55a21121fe6b3e0d7482e220bca5a7bca23c6e97",
+  "at": "2026-12-15T18:59:46.900Z",
+  "steps": [
+    {
+      "name": "prepare-official-catalog",
+      "durationMs": 2076
+    },
+    {
+      "name": "login-and-list",
+      "durationMs": 386
+    },
+    {
+      "name": "create-catalog-career-ui-and-worker",
+      "durationMs": 2051
+    },
+    {
+      "name": "create-snapshot-career-and-navigate-during-worker",
+      "durationMs": 22345
+    }
+  ],
+  "browser": {
+    "responses": 20,
+    "http500": 0,
+    "requestFailed": 8,
+    "consoleErrors": 2,
+    "consoleKinds": [
+      "resource-error",
+      "resource-error"
+    ],
+    "pageErrors": 0
+  },
+  "pg": {
+    "maxSessions": 8,
+    "maxActive": 3,
+    "blockedSamples": 5
+  },
+  "models": [],
+  "workerOverlapObserved": true,
+  "workerStatusAtNavigation": "running",
+  "persistentLineup": false,
+  "cleanup": "zero"
+}

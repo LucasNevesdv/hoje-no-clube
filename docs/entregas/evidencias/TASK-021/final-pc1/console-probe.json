@@ -1,0 +1,40 @@
+{
+  "head": "55a21121fe6b3e0d7482e220bca5a7bca23c6e97",
+  "at": "2026-12-15T19:01:19.407Z",
+  "steps": [],
+  "browser": {
+    "responses": 2,
+    "http500": 0,
+    "requestFailed": 0,
+    "consoleErrors": 2,
+    "consoleKinds": [
+      "resource-error",
+      "resource-error"
+    ],
+    "consoleDetails": [
+      {
+        "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "route": "/auth/session"
+      },
+      {
+        "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+        "route": "/auth/session"
+      }
+    ],
+    "auth401": [
+      "/auth/session",
+      "/auth/session"
+    ],
+    "pageErrors": 0
+  },
+  "pg": {
+    "maxSessions": 4,
+    "maxActive": 0,
+    "blockedSamples": 0
+  },
+  "models": [],
+  "workerOverlapObserved": false,
+  "workerStatusAtNavigation": null,
+  "persistentLineup": false,
+  "cleanup": "zero"
+}

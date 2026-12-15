@@ -1,0 +1,7 @@
+# Aceite técnico da TASK-021 e autorização da TASK-022
+
+Em 15/12/2026, Lucas autorizou expressamente o aceite técnico da TASK-021 **caso** a validação final funcional não encontrasse defeito bloqueante e o HTTP 500 histórico não voltasse a ocorrer. Também autorizou, nessa condição, o início e a implementação da TASK-022 nesta execução; a TASK-023 não foi autorizada.
+
+O coordenador conferiu a [validação final independente](../entregas/evidencias/TASK-021/final-pc1/qa-report.md) sobre o commit base `55a21121fe6b3e0d7482e220bca5a7bca23c6e97`: 14 fluxos no Chromium, com API, frontend, worker e PostgreSQL reais, catálogo oficial, saves `snapshot_v1` e `catalog_base_v2`, escalação persistida, duas abas e worker `running` durante navegação. Rodada principal, follow-up focal e probe leve passaram 1/1 cada, com zero HTTP 500 e zero erro JavaScript de página. Os dois avisos de console foram respostas 401 esperadas de `/auth/session` sem login. A CI #51 do commit base passou lint, typecheck, arquitetura, 113 testes Vitest, 17 E2E, limpeza e build. O QA isolado foi limpo; bancos originais, catálogo e duas cópias de recuperação foram preservados.
+
+**Decisão registrada:** TASK-021 `APROVADA` tecnicamente; TASK-022 autorizada e iniciada nesta execução. O incidente `INC-TASK021-POOL-001` passa a `HISTORICO_NAO_REPRODUZIDO_MONITORADO`. A causa do timeout histórico é indeterminada; o aceite não afirma correção causal. A investigação será retomada se houver nova ocorrência contemporânea. O aceite da TASK-022 permanece aberto e a TASK-023 continua `NAO_INICIADA`.
