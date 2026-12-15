@@ -1,5 +1,6 @@
 import pg from 'pg';
 import {appendFileSync} from 'node:fs';
+import process from 'node:process';
 const pool=new pg.Pool({connectionString:process.env.DATABASE_ADMIN_URL,max:1,application_name:'futebas-qa-pool-observer'});
 try {
   const rows=(await pool.query(`SELECT pid,backend_type,application_name,state,wait_event_type,wait_event,

@@ -1,4 +1,5 @@
 import pg from 'pg';
+import process from 'node:process';
 
 const admin = new pg.Pool({connectionString:process.env.DATABASE_ADMIN_URL,max:1});
 const test = new pg.Pool({connectionString:process.env.TEST_MIGRATOR_DATABASE_URL,max:1});
