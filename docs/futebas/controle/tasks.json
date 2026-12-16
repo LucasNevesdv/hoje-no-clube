@@ -681,7 +681,7 @@
       "Receita anual informativa não é paga além das parcelas"
     ],
     "excluded": "Negociar novos patrocínios, empréstimos de atleta ou gerar crise completa.",
-    "extra": "Autorizada por Lucas em 15/12/2026 após validação final e aceite técnico da TASK-021; entrega técnica concluída no PC 2, com relatório em docs/entregas/TASK-022.md; correção pós-CI publicada no commit 66ec1ca19e4d854d834b47c438abc68bd75b8232; workflow #56 aprovado; aceite de Lucas em aberto. Aceite tecnico explicito de Lucas no pedido da TASK-023; aceite visual permanece aberto.",
+    "extra": "Autorizada por Lucas em 15/12/2026 após validação final e aceite técnico da TASK-021; entrega técnica concluída no PC 2, com relatório em docs/entregas/TASK-022.md; correção pós-CI publicada no commit 66ec1ca19e4d854d834b47c438abc68bd75b8232; workflow #56 aprovado; aceite naquele checkpoint em aberto. Aceite tecnico explicito de Lucas no pedido da TASK-023; aceite visual permanece aberto.",
     "deps": [
       "TASK-021"
     ],
@@ -708,13 +708,13 @@
       "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Criar lançamentos só para a tela; prometer lucro garantido.",
-    "extra": "Autorizada por Lucas no PC CASA. backend/src e frontend/src. Relatorio docs/entregas/TASK-023.md. Sem aceite.",
+    "extra": "Autorizada por Lucas no PC CASA. Entrega publicada em 7f6f946ec32c53c60baf6ff46ce7bfd14ce1d68a. Actions #58 aprovado: 126 testes e 18 E2E. Relatorio docs/entregas/TASK-023.md. Aceite de Lucas em aberto.",
     "deps": [
       "TASK-015",
       "TASK-021",
       "TASK-022"
     ],
-    "status": "EM_ANDAMENTO",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-023"
   },

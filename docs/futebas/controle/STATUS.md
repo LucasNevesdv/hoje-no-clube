@@ -35,7 +35,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-020 | APROVADA | [Relatório e evidências](../../entregas/TASK-020.md); [aceite técnico](../../decisoes/2026-12-14-aceite-tecnico-task-020.md) | Aceite técnico de Lucas em 14/12/2026 no commit 1e7b4b3 |
 | TASK-021 | APROVADA | [Relatório](../../entregas/TASK-021.md); [validação final](../../entregas/evidencias/TASK-021/final-pc1/qa-report.md); [aceite técnico](../../decisoes/2026-12-15-aceite-tecnico-task-021.md) | Lucas autorizou o aceite técnico; incidente histórico monitorado, causa indeterminada |
 | TASK-022 | APROVADA | [Relatório e evidências](../../entregas/TASK-022.md) | Aceite técnico explícito de Lucas no pedido da TASK-023; visual em aberto |
-| TASK-023 | EM_ANDAMENTO | — | — |
+| TASK-023 | PRONTA_PARA_REVISAO | [Relatório e evidências](../../entregas/TASK-023.md) | Aceite de Lucas em aberto; Actions #58 aprovado |
 | TASK-024 | NAO_INICIADA | — | — |
 | TASK-025 | NAO_INICIADA | — | — |
 | TASK-026 | NAO_INICIADA | — | — |
@@ -195,4 +195,4 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 
 **Checkpoint anterior, 16/12/2026:** TASK-022 estava `PRONTA_PARA_REVISAO`; a correção do lote vazio foi publicada em `66ec1ca19e4d854d834b47c438abc68bd75b8232` com CI #56 aprovado. O aceite técnico posterior está registrado abaixo.
 
-**Estado atual:** TASK-022 `APROVADA` tecnicamente por autorização explícita de Lucas. TASK-023 `EM_ANDAMENTO`, [relatório](../../entregas/TASK-023.md). Aceite visual em aberto; TASK-024 `NAO_INICIADA`.
+**Estado atual:** TASK-022 `APROVADA` tecnicamente por autorização explícita de Lucas. TASK-023 `PRONTA_PARA_REVISAO`, [relatório](../../entregas/TASK-023.md), código em `7f6f946ec32c53c60baf6ff46ce7bfd14ce1d68a`, Actions #58 aprovado (126 testes / 18 E2E). Aceites técnico da TASK-023 e visual em aberto; TASK-024 `NAO_INICIADA`.

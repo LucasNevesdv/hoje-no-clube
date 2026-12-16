@@ -1,6 +1,6 @@
 # TASK-023 — Extrato e projeções financeiras
 
-Estado: **EM_ANDAMENTO**. Aceite da TASK-023 em aberto. TASK-022 aprovada tecnicamente por autorização explícita de Lucas; guia visual aguardando aceite visual. TASK-024 não iniciada.
+Estado: **PRONTA_PARA_REVISAO**. Aceite da TASK-023 em aberto. TASK-022 aprovada tecnicamente por autorização explícita de Lucas; guia visual aguardando aceite visual. TASK-024 não iniciada.
 
 ## Escopo implementado
 
@@ -69,7 +69,13 @@ Houve duas tentativas adicionais que não aprovaram gates: uma repetição focad
 
 O postflight [registrado](evidencias/TASK-023/postflight.json) confirmou porta 5434, nome/owner/marcador esperados, zero contas, saves, obrigações e transações; as duas cópias de recuperação geradas pelos testes foram preservadas. Não houve reset. Os testes regravaram 74 evidências rastreadas anteriores; foram restauradas seletivamente ao baseline com inventário de blobs em [evidencias-restauradas.md](evidencias/TASK-023/evidencias-restauradas.md). Nenhum arquivo não rastreado anterior foi removido ou adicionado ao commit.
 
-Não foram executadas simulações sobre a carreira pessoal, homologação de quatro temporadas em 15 países (TASK-075) ou avaliação visual por Lucas. A publicação e o CI remoto ainda serão conferidos; até lá, o estado segue EM_ANDAMENTO.
+Não foram executadas simulações sobre a carreira pessoal, homologação de quatro temporadas em 15 países (TASK-075) ou avaliação visual por Lucas.
+
+## Publicação e fechamento
+
+Implementação publicada normalmente em `origin/homologação` no SHA `7f6f946ec32c53c60baf6ff46ce7bfd14ce1d68a`, conferido por `git ls-remote`. O [Actions #58](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/49701537118) passou todos os estágios: provisionamento, migrations, lint, typecheck, arquitetura, **30 arquivos / 126 testes** (112,67 s), **18/18 E2E** sem pulos (2,9 min), limpeza do banco descartável e build. O cenário TASK-023 levou 7,5 s no CI. O commit documental de fechamento mantém o mesmo código de produto e terá seu próprio SHA/Actions conferido antes da mensagem final.
+
+TASK-023 **PRONTA_PARA_REVISAO**, aceite de Lucas em aberto. TASK-024 **NAO_INICIADA**. Não houve merge, deploy ou alteração do guia para aceite visual.
 
 ## Conferência pelo jogador
 
