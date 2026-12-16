@@ -142,4 +142,5 @@ TASK-022 continua **EM_ANDAMENTO**, sem aceite de Lucas, commit/push ou início 
 - Suíte serial: 28/28 arquivos, 121/121 testes, zero pulados, exit 0, 329,16 s. Lint e typecheck foram repetidos e passaram. Build, arquitetura e E2E Chromium 17/17 já haviam passado depois das alterações de produto/harness; a mudança final foi só teste/documentação.
 - Postflight QA 5433: 5 contas, 12 saves, 22 recovery copies, 27 obrigações, 21 transações, 5 sessões e zero outros backends ativos. Quatro cópias geradas pela repetição foram preservadas; sem acesso a 5432 ou aos dados pessoais.
 - As 68 evidências rastreadas regravadas pela E2E e os sete JSONs antigos regravados pelo Vitest foram restaurados ao conteúdo de `HEAD` após guardar inventário/hash. Artefatos novos da TASK-021 foram preservados.
+- A implementação foi publicada em `origin/homologação` no commit `cf0bc1b7960dbdb9aa095d4415410078e57780f9`; o hash remoto foi confirmado por fetch.
 - **TASK-022 PRONTA_PARA_REVISAO**, aceite de Lucas em aberto; **TASK-023 NAO_INICIADA**.

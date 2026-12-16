@@ -222,3 +222,7 @@ Evidência detalhada, inclusive valores v2/v1 e o registro `TASK022_SNAPSHOT_V1_
 O preflight/postflight confirmou novamente o cluster QA `127.0.0.1:5433`, system identifier `7719628721548576588`, markers/owners corretos, 27 migrations e nenhum backend ativo. Após a extensão v1 havia 18 recovery copies; a repetição final deixou 5 contas, 12 saves, 22 copies, 27 obrigações, 21 transações e 5 sessões, sem backend ativo. As quatro cópias incrementais foram preservadas. Não foram recalculados fingerprints agregados após a última suíte; a consulta pós-teste confirmou as contagens. O catálogo oficial em `gestor_futebol_dev` continuou somente leitura, com 3.326 clubes e uma versão completa; a porta 5432 e a carreira pessoal não foram acessadas.
 
 A limitação S2 do trigger `save_finance_salary_terms_no_overlap` segue registrada para o writer futuro de contratos/transferências; não foi alterada nesta task. TASK-022 está **PRONTA_PARA_REVISAO**, sem aceite de Lucas; TASK-023 continua **NAO_INICIADA**.
+
+### Publicação
+
+A implementação foi publicada em `origin/homologação` no commit `cf0bc1b7960dbdb9aa095d4415410078e57780f9`. O hash remoto foi confirmado por `git fetch`; o commit que finaliza este registro contém essa implementação.
