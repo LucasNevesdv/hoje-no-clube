@@ -1,0 +1,149 @@
+{
+  "baseline": "a1fe9aaaad423e43c996768188002451843ed998",
+  "mode": "before-product-patch",
+  "preflight": {
+    "database": "gestor_futebol_test",
+    "port": 5435,
+    "marker": "futebas:task-004:test",
+    "owner": "futebas_migrator",
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 27
+  },
+  "FIN02301": {
+    "status": "REPRODUZIDO",
+    "annualOracle": {
+      "opening": "2000000000",
+      "tv": "3000000000",
+      "sponsor": "1800000000",
+      "salary": "3600000000",
+      "result": "3200000000"
+    },
+    "views": [
+      {
+        "model": 2,
+        "saveId": "d958e850-f1d1-5b05-9baa-6b23a0d499a6",
+        "gameDate": "2027-01-01",
+        "httpStatus": 200,
+        "cash": "2000000000",
+        "expectedAnnualCents": "3200000000",
+        "beforeMaterializationAnnualCents": "2000000000",
+        "countsBeforeGet": {
+          "obligations": 0,
+          "transactions": 0,
+          "events": 2,
+          "outbox": 2,
+          "receipts": 2,
+          "openings": 0
+        },
+        "countsAfterGet": {
+          "obligations": 0,
+          "transactions": 0,
+          "events": 2,
+          "outbox": 2,
+          "receipts": 2,
+          "openings": 0
+        },
+        "afterJanuaryScheduleAnnualCents": "2400000000",
+        "recurring": {
+          "claimed": true,
+          "obligations": 2,
+          "saveId": "d958e850-f1d1-5b05-9baa-6b23a0d499a6",
+          "blocked": []
+        },
+        "countsAfterScheduling": {
+          "obligations": 2,
+          "transactions": 0,
+          "events": 5,
+          "outbox": 5,
+          "receipts": 3,
+          "openings": 1
+        },
+        "missingCategoryComposition": true
+      },
+      {
+        "model": 1,
+        "saveId": "f85ddc9a-5d70-56f1-9a0d-1dde2f4fb618",
+        "gameDate": "2027-01-01",
+        "httpStatus": 200,
+        "cash": "2000000000",
+        "expectedAnnualCents": "3200000000",
+        "beforeMaterializationAnnualCents": "2000000000",
+        "countsBeforeGet": {
+          "obligations": 0,
+          "transactions": 0,
+          "events": 2,
+          "outbox": 2,
+          "receipts": 2,
+          "openings": 0
+        },
+        "countsAfterGet": {
+          "obligations": 0,
+          "transactions": 0,
+          "events": 2,
+          "outbox": 2,
+          "receipts": 2,
+          "openings": 0
+        },
+        "afterJanuaryScheduleAnnualCents": "2400000000",
+        "recurring": {
+          "claimed": true,
+          "obligations": 2,
+          "saveId": "f85ddc9a-5d70-56f1-9a0d-1dde2f4fb618",
+          "blocked": []
+        },
+        "countsAfterScheduling": {
+          "obligations": 2,
+          "transactions": 0,
+          "events": 5,
+          "outbox": 5,
+          "receipts": 3,
+          "openings": 1
+        },
+        "missingCategoryComposition": true
+      }
+    ]
+  },
+  "FIN02303": {
+    "status": "REPRODUZIDO",
+    "startsOn": "2027-01-16",
+    "endsOn": "2028-01-01",
+    "monthlyCents": "310000",
+    "realPayrollCents": "160000",
+    "simulatorPayableCents": "310000"
+  },
+  "FIN02302": {
+    "status": "CONFIRMADO_ESTATICAMENTE",
+    "screenHasCategoryPayment": false,
+    "clientHasCategoryPayment": false,
+    "browserExecuted": false
+  },
+  "FIN02304": {
+    "status": "REPRODUZIDO_PARTE_APRESENTACAO",
+    "categoriesAbsent": true,
+    "cashCents": "2000000000",
+    "netCents": "0",
+    "ledgerOperationalRevenueCents": "0",
+    "ledgerOperationalExpenseCents": "0",
+    "debtCents": "0",
+    "originalTransactionId": "31912e60-3853-408b-a446-fdf8e8691c5e",
+    "reversalTransactionId": "04ee26cb-fc91-40b3-92ca-ed5b48d54d5c",
+    "returnedEntry": {
+      "id": "04ee26cb-fc91-40b3-92ca-ed5b48d54d5c:1",
+      "date": "2027-01-01",
+      "recordedAt": "2026-12-16 00:15:27.036881-03",
+      "cents": "-10000",
+      "classification": "Estorno",
+      "category": "Outros",
+      "originalTransactionId": "31912e60-3853-408b-a446-fdf8e8691c5e"
+    },
+    "frontendRendersRawOriginalId": true,
+    "limitation": "No baseline arithmetic defect asserted for this financing/reversal pair: cash and debt reconcile; category composition and readable original description are absent."
+  },
+  "preservedFixture": {
+    "accountId": "58e5c469-925f-40d9-b10a-0c111fc1e0e5",
+    "catalogVersion": "0464301d6b6bad37d2b5c44406f3d54e30e9dd9ae7b9b6738caad7ea6029e89e",
+    "note": "Dedicated QA-only rows retained for developer reproduction; no credentials stored."
+  }
+}

@@ -1,0 +1,668 @@
+{
+  "scenarios": [
+    {
+      "saveId": "97f15294-e597-5d41-8a1b-20632177e8e8",
+      "initialCashCents": "10000",
+      "payment": {
+        "commandId": "82b28e3c-1bdd-47ef-90bd-f388be40f11d",
+        "revision": "8",
+        "clubId": "alignment-0-0",
+        "category": "salario_jogadores",
+        "initialCashCents": "10000",
+        "finalCashCents": "4000",
+        "paid": [
+          {
+            "obligationId": "3e131521-5ae9-4141-af31-33dfffdfbdfd",
+            "beneficiaryName": "Ana",
+            "amountCents": "6000",
+            "transactionId": "2475b3a8-ce00-4adc-aa32-d515cf7df69f",
+            "eventId": "ba8d4f6a-a705-4eea-b9eb-7e6047435c63"
+          }
+        ],
+        "pending": [
+          {
+            "obligationId": "9766a592-710f-4c9e-b0d4-d003df0f86b4",
+            "beneficiaryName": "Bruno",
+            "amountCents": "5000"
+          },
+          {
+            "obligationId": "f14047f8-e405-44d3-8646-1c115f559aa9",
+            "beneficiaryName": "Carlos",
+            "amountCents": "1000"
+          }
+        ],
+        "firstUnpaid": {
+          "obligationId": "9766a592-710f-4c9e-b0d4-d003df0f86b4",
+          "beneficiaryName": "Bruno",
+          "amountCents": "5000"
+        },
+        "remainingOverdueCents": "1005999",
+        "remainingCategories": [
+          "qa.other",
+          "salario_jogadores"
+        ],
+        "replayed": false
+      },
+      "persisted": [
+        {
+          "beneficiary_name": "Ana",
+          "amount_cents": "6000",
+          "state": "settled"
+        },
+        {
+          "beneficiary_name": "Bruno",
+          "amount_cents": "5000",
+          "state": "overdue"
+        },
+        {
+          "beneficiary_name": "Carlos",
+          "amount_cents": "1000",
+          "state": "overdue"
+        },
+        {
+          "beneficiary_name": "Outra categoria",
+          "amount_cents": "999999",
+          "state": "overdue"
+        }
+      ],
+      "duplicateResponses": [
+        200,
+        200
+      ],
+      "staleRevisionStatus": 409,
+      "noSessionStatus": 401
+    },
+    {
+      "saveId": "460512a6-56b0-523c-8bee-fcab95a4de35",
+      "initialCashCents": "0",
+      "payment": {
+        "commandId": "f6217edf-5fd8-45da-adfb-47e20a35ab56",
+        "revision": "7",
+        "clubId": "alignment-0-0",
+        "category": "salario_jogadores",
+        "initialCashCents": "0",
+        "finalCashCents": "0",
+        "paid": [],
+        "pending": [
+          {
+            "obligationId": "18b0fcc9-945a-4577-8abf-e813c5d380b2",
+            "beneficiaryName": "Ana",
+            "amountCents": "6000"
+          },
+          {
+            "obligationId": "6a6f51bd-bcf6-49ba-9996-befc0f5285d3",
+            "beneficiaryName": "Bruno",
+            "amountCents": "5000"
+          },
+          {
+            "obligationId": "e7c98698-c59b-4ffe-a37d-e8695acc5d2b",
+            "beneficiaryName": "Carlos",
+            "amountCents": "1000"
+          }
+        ],
+        "firstUnpaid": {
+          "obligationId": "18b0fcc9-945a-4577-8abf-e813c5d380b2",
+          "beneficiaryName": "Ana",
+          "amountCents": "6000"
+        },
+        "remainingOverdueCents": "1011999",
+        "remainingCategories": [
+          "qa.other",
+          "salario_jogadores"
+        ],
+        "replayed": false
+      },
+      "persisted": [
+        {
+          "beneficiary_name": "Ana",
+          "amount_cents": "6000",
+          "state": "overdue"
+        },
+        {
+          "beneficiary_name": "Bruno",
+          "amount_cents": "5000",
+          "state": "overdue"
+        },
+        {
+          "beneficiary_name": "Carlos",
+          "amount_cents": "1000",
+          "state": "overdue"
+        },
+        {
+          "beneficiary_name": "Outra categoria",
+          "amount_cents": "999999",
+          "state": "overdue"
+        }
+      ],
+      "duplicateResponses": [
+        200,
+        200
+      ],
+      "staleRevisionStatus": 409,
+      "noSessionStatus": 401
+    },
+    {
+      "saveId": "3596bb88-5ed0-5500-b818-fa88aec0d2ca",
+      "initialCashCents": "6000",
+      "payment": {
+        "commandId": "42062f6a-d738-4461-b088-14d36c28a2a2",
+        "revision": "8",
+        "clubId": "alignment-0-0",
+        "category": "salario_jogadores",
+        "initialCashCents": "6000",
+        "finalCashCents": "0",
+        "paid": [
+          {
+            "obligationId": "f356aed0-6113-4c0f-bf12-457c2c7b5f06",
+            "beneficiaryName": "Ana",
+            "amountCents": "6000",
+            "transactionId": "dd127fdf-6658-4edb-a321-6f50437f8022",
+            "eventId": "f69d91dc-8a01-450f-88ec-e8eb0b5aecfb"
+          }
+        ],
+        "pending": [
+          {
+            "obligationId": "2d3844d9-6e19-41c0-ad89-0847277e6374",
+            "beneficiaryName": "Bruno",
+            "amountCents": "5000"
+          },
+          {
+            "obligationId": "6a72d891-a076-4310-8e88-40f75edd1b3b",
+            "beneficiaryName": "Carlos",
+            "amountCents": "1000"
+          }
+        ],
+        "firstUnpaid": {
+          "obligationId": "2d3844d9-6e19-41c0-ad89-0847277e6374",
+          "beneficiaryName": "Bruno",
+          "amountCents": "5000"
+        },
+        "remainingOverdueCents": "1005999",
+        "remainingCategories": [
+          "qa.other",
+          "salario_jogadores"
+        ],
+        "replayed": false
+      },
+      "persisted": [
+        {
+          "beneficiary_name": "Ana",
+          "amount_cents": "6000",
+          "state": "settled"
+        },
+        {
+          "beneficiary_name": "Bruno",
+          "amount_cents": "5000",
+          "state": "overdue"
+        },
+        {
+          "beneficiary_name": "Carlos",
+          "amount_cents": "1000",
+          "state": "overdue"
+        },
+        {
+          "beneficiary_name": "Outra categoria",
+          "amount_cents": "999999",
+          "state": "overdue"
+        }
+      ],
+      "duplicateResponses": [
+        200,
+        200
+      ],
+      "staleRevisionStatus": 409,
+      "noSessionStatus": 401
+    },
+    {
+      "saveId": "f9a7b791-9802-5bb7-89cd-583d63ce3bbf",
+      "initialCashCents": "12000",
+      "payment": {
+        "commandId": "88ac9335-625a-4793-b005-66f5324c7503",
+        "revision": "8",
+        "clubId": "alignment-0-0",
+        "category": "salario_jogadores",
+        "initialCashCents": "12000",
+        "finalCashCents": "0",
+        "paid": [
+          {
+            "obligationId": "d5b4a2a7-eca8-488f-8b23-c871eaf7a392",
+            "beneficiaryName": "Ana",
+            "amountCents": "6000",
+            "transactionId": "a0228a12-cfb9-430a-a61a-d323c11c4689",
+            "eventId": "c3bb6c06-9b18-4c9b-a896-d4b95922beb2"
+          },
+          {
+            "obligationId": "b5e8905c-dc5c-4ce2-81fe-101477f4f1d8",
+            "beneficiaryName": "Bruno",
+            "amountCents": "5000",
+            "transactionId": "bc318ad2-200d-48a9-a803-eef82fe81e99",
+            "eventId": "6360d22a-ae91-4907-87b8-9509b4e003b4"
+          },
+          {
+            "obligationId": "ab0dc9df-91a2-4563-8a78-e5da366dfb1c",
+            "beneficiaryName": "Carlos",
+            "amountCents": "1000",
+            "transactionId": "ad4e9028-04b6-4474-a0cb-2eaf566f1aa9",
+            "eventId": "1f8d2a00-50f5-4133-8b83-76ae68e4a457"
+          }
+        ],
+        "pending": [],
+        "firstUnpaid": null,
+        "remainingOverdueCents": "999999",
+        "remainingCategories": [
+          "qa.other"
+        ],
+        "replayed": false
+      },
+      "persisted": [
+        {
+          "beneficiary_name": "Ana",
+          "amount_cents": "6000",
+          "state": "settled"
+        },
+        {
+          "beneficiary_name": "Bruno",
+          "amount_cents": "5000",
+          "state": "settled"
+        },
+        {
+          "beneficiary_name": "Carlos",
+          "amount_cents": "1000",
+          "state": "settled"
+        },
+        {
+          "beneficiary_name": "Outra categoria",
+          "amount_cents": "999999",
+          "state": "overdue"
+        }
+      ],
+      "duplicateResponses": [
+        200,
+        200
+      ],
+      "staleRevisionStatus": 409,
+      "noSessionStatus": 401
+    }
+  ],
+  "security": {
+    "otherAccountReadStatus": 404,
+    "otherAccountPayStatus": 404,
+    "otherAccountSimulationStatus": 404,
+    "foreignRevisionUnchanged": true
+  },
+  "invalidSimulation": [
+    {
+      "patch": {
+        "monthlySalaryCents": "-1"
+      },
+      "status": 400
+    },
+    {
+      "patch": {
+        "monthlySalaryCents": "9223372036854775808"
+      },
+      "status": 400
+    },
+    {
+      "patch": {
+        "salaryStartsOn": "2027-02-30"
+      },
+      "status": 400
+    },
+    {
+      "patch": {
+        "installments": [
+          {
+            "date": "2027-01-01",
+            "cents": "1.5"
+          }
+        ]
+      },
+      "status": 400
+    }
+  ],
+  "simulation": [
+    {
+      "id": "first-day",
+      "gameDate": "2027-01-01",
+      "input": {
+        "immediateCents": "0",
+        "installments": [],
+        "monthlySalaryCents": "310000",
+        "salaryStartsOn": "2027-01-01",
+        "salaryEndsOn": "2028-01-01"
+      },
+      "simulation": {
+        "gameDate": "2027-01-01",
+        "revision": "8",
+        "impacts": [
+          {
+            "end": "2027-01-31",
+            "deltaCents": "-310000"
+          },
+          {
+            "end": "2027-12-31",
+            "deltaCents": "-3720000"
+          }
+        ]
+      },
+      "immutableCounts": {
+        "revision": "8",
+        "obligations": 4,
+        "transactions": 1,
+        "events": 9,
+        "outbox": 9,
+        "receipts": 8,
+        "openings": 1,
+        "salary_terms": 0
+      }
+    },
+    {
+      "id": "middle-day",
+      "gameDate": "2027-01-16",
+      "input": {
+        "immediateCents": "0",
+        "installments": [],
+        "monthlySalaryCents": "310000",
+        "salaryStartsOn": "2027-01-16",
+        "salaryEndsOn": "2028-01-01"
+      },
+      "simulation": {
+        "gameDate": "2027-01-16",
+        "revision": "8",
+        "impacts": [
+          {
+            "end": "2027-01-31",
+            "deltaCents": "-160000"
+          },
+          {
+            "end": "2027-12-31",
+            "deltaCents": "-3570000"
+          }
+        ]
+      },
+      "immutableCounts": {
+        "revision": "8",
+        "obligations": 4,
+        "transactions": 1,
+        "events": 9,
+        "outbox": 9,
+        "receipts": 8,
+        "openings": 1,
+        "salary_terms": 0
+      }
+    },
+    {
+      "id": "last-day",
+      "gameDate": "2027-01-31",
+      "input": {
+        "immediateCents": "0",
+        "installments": [],
+        "monthlySalaryCents": "310000",
+        "salaryStartsOn": "2027-01-31",
+        "salaryEndsOn": "2028-01-01"
+      },
+      "simulation": {
+        "gameDate": "2027-01-31",
+        "revision": "8",
+        "impacts": [
+          {
+            "end": "2027-01-31",
+            "deltaCents": "-10000"
+          },
+          {
+            "end": "2027-12-31",
+            "deltaCents": "-3420000"
+          }
+        ]
+      },
+      "immutableCounts": {
+        "revision": "8",
+        "obligations": 4,
+        "transactions": 1,
+        "events": 9,
+        "outbox": 9,
+        "receipts": 8,
+        "openings": 1,
+        "salary_terms": 0
+      }
+    },
+    {
+      "id": "ends-exclusive-middle",
+      "gameDate": "2027-01-01",
+      "input": {
+        "immediateCents": "0",
+        "installments": [],
+        "monthlySalaryCents": "310000",
+        "salaryStartsOn": "2027-01-01",
+        "salaryEndsOn": "2027-01-16"
+      },
+      "simulation": {
+        "gameDate": "2027-01-01",
+        "revision": "8",
+        "impacts": [
+          {
+            "end": "2027-01-31",
+            "deltaCents": "-150000"
+          },
+          {
+            "end": "2027-12-31",
+            "deltaCents": "-150000"
+          }
+        ]
+      },
+      "immutableCounts": {
+        "revision": "8",
+        "obligations": 4,
+        "transactions": 1,
+        "events": 9,
+        "outbox": 9,
+        "receipts": 8,
+        "openings": 1,
+        "salary_terms": 0
+      }
+    },
+    {
+      "id": "february28",
+      "gameDate": "2027-02-15",
+      "input": {
+        "immediateCents": "0",
+        "installments": [],
+        "monthlySalaryCents": "280000",
+        "salaryStartsOn": "2027-02-15",
+        "salaryEndsOn": "2027-03-01"
+      },
+      "simulation": {
+        "gameDate": "2027-02-15",
+        "revision": "8",
+        "impacts": [
+          {
+            "end": "2027-02-28",
+            "deltaCents": "-140000"
+          },
+          {
+            "end": "2027-12-31",
+            "deltaCents": "-140000"
+          }
+        ]
+      },
+      "immutableCounts": {
+        "revision": "8",
+        "obligations": 4,
+        "transactions": 1,
+        "events": 9,
+        "outbox": 9,
+        "receipts": 8,
+        "openings": 1,
+        "salary_terms": 0
+      }
+    },
+    {
+      "id": "february29",
+      "gameDate": "2028-02-15",
+      "input": {
+        "immediateCents": "0",
+        "installments": [],
+        "monthlySalaryCents": "290000",
+        "salaryStartsOn": "2028-02-15",
+        "salaryEndsOn": "2028-03-01"
+      },
+      "simulation": {
+        "gameDate": "2028-02-15",
+        "revision": "8",
+        "impacts": [
+          {
+            "end": "2028-02-29",
+            "deltaCents": "-150000"
+          },
+          {
+            "end": "2028-12-31",
+            "deltaCents": "-150000"
+          }
+        ]
+      },
+      "immutableCounts": {
+        "revision": "8",
+        "obligations": 4,
+        "transactions": 1,
+        "events": 9,
+        "outbox": 9,
+        "receipts": 8,
+        "openings": 1,
+        "salary_terms": 0
+      }
+    },
+    {
+      "id": "half-cent-up",
+      "gameDate": "2027-02-15",
+      "input": {
+        "immediateCents": "0",
+        "installments": [],
+        "monthlySalaryCents": "1",
+        "salaryStartsOn": "2027-02-15",
+        "salaryEndsOn": "2027-03-01"
+      },
+      "simulation": {
+        "gameDate": "2027-02-15",
+        "revision": "8",
+        "impacts": [
+          {
+            "end": "2027-02-28",
+            "deltaCents": "-1"
+          },
+          {
+            "end": "2027-12-31",
+            "deltaCents": "-1"
+          }
+        ]
+      },
+      "immutableCounts": {
+        "revision": "8",
+        "obligations": 4,
+        "transactions": 1,
+        "events": 9,
+        "outbox": 9,
+        "receipts": 8,
+        "openings": 1,
+        "salary_terms": 0
+      }
+    },
+    {
+      "id": "under-half-cent",
+      "gameDate": "2027-02-16",
+      "input": {
+        "immediateCents": "0",
+        "installments": [],
+        "monthlySalaryCents": "1",
+        "salaryStartsOn": "2027-02-16",
+        "salaryEndsOn": "2027-03-01"
+      },
+      "simulation": {
+        "gameDate": "2027-02-16",
+        "revision": "8",
+        "impacts": [
+          {
+            "end": "2027-02-28",
+            "deltaCents": "0"
+          },
+          {
+            "end": "2027-12-31",
+            "deltaCents": "0"
+          }
+        ]
+      },
+      "immutableCounts": {
+        "revision": "8",
+        "obligations": 4,
+        "transactions": 1,
+        "events": 9,
+        "outbox": 9,
+        "receipts": 8,
+        "openings": 1,
+        "salary_terms": 0
+      }
+    },
+    {
+      "id": "no-responsibility",
+      "gameDate": "2027-02-01",
+      "input": {
+        "immediateCents": "0",
+        "installments": [],
+        "monthlySalaryCents": "310000",
+        "salaryStartsOn": "2027-02-01",
+        "salaryEndsOn": "2028-01-01"
+      },
+      "simulation": {
+        "gameDate": "2027-02-01",
+        "revision": "8",
+        "impacts": [
+          {
+            "end": "2027-02-28",
+            "deltaCents": "-310000"
+          },
+          {
+            "end": "2027-12-31",
+            "deltaCents": "-3410000"
+          }
+        ]
+      },
+      "immutableCounts": {
+        "revision": "8",
+        "obligations": 4,
+        "transactions": 1,
+        "events": 9,
+        "outbox": 9,
+        "receipts": 8,
+        "openings": 1,
+        "salary_terms": 0
+      }
+    },
+    {
+      "id": "same-day-and-after-month-horizon",
+      "simulation": {
+        "gameDate": "2027-01-01",
+        "revision": "8",
+        "impacts": [
+          {
+            "end": "2027-01-31",
+            "deltaCents": "60"
+          },
+          {
+            "end": "2027-12-31",
+            "deltaCents": "-30"
+          }
+        ]
+      },
+      "immutableCounts": {
+        "revision": "8",
+        "obligations": 4,
+        "transactions": 1,
+        "events": 9,
+        "outbox": 9,
+        "receipts": 8,
+        "openings": 1,
+        "salary_terms": 0
+      }
+    }
+  ]
+}

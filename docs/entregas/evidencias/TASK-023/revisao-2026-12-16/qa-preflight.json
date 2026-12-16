@@ -1,0 +1,11 @@
+{
+  "database": "gestor_futebol_test",
+  "host": "127.0.0.1/32",
+  "port": 5435,
+  "role": "futebas_migrator",
+  "owner": "futebas_migrator",
+  "marker": "futebas:task-004:test",
+  "accounts": 0,
+  "saves": 0,
+  "recovery_copies": 0
+}

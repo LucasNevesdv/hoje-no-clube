@@ -1,0 +1,19 @@
+[
+  {
+    "case": "future-B-current-A",
+    "model": 2,
+    "expectedCents": "3720000",
+    "observedCents": "3720000"
+  },
+  {
+    "case": "future-B-current-A",
+    "model": 1,
+    "error": "Error: FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE"
+  },
+  {
+    "case": "snapshot-current-B-loses-initial-A",
+    "model": 1,
+    "expectedCents": "3870000",
+    "observedCents": "3870000"
+  }
+]

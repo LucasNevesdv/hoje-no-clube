@@ -1,3 +1,5 @@
+import { simulateFinanceImpact, type FinanceImpact } from "../domain/impact.js";
+import { calendarBounds } from "../domain/overview.js";
 import { executeIdempotentCommand } from "../../save-context/application/use-cases/execute-idempotent-command.js";
 import {
   SaveLifecycleConflictError,
@@ -46,6 +48,7 @@ interface FinanceServices {
 
 export interface FinanceApplication extends FinanceObligationsApplication {
   overview: ReturnType<typeof createFinanceOverviewQuery>;
+  simulateImpact(context: SaveContext, clubId: string, input: FinanceImpact): Promise<{gameDate:string;revision:string;impacts:{end:string;deltaCents:string}[]} | null>;
   reconcile(context: SaveContext, clubId: string, page?: number, pageSize?: number): Promise<FinanceReconciliation | null>;
   transfer(
     context: SaveContext,
@@ -72,8 +75,18 @@ export function createFinanceApplication(
   services: FinanceServices
 ): FinanceApplication {
   return {
-    overview: createFinanceOverviewQuery(unitOfWork),
+    overview: createFinanceOverviewQuery(unitOfWork, services.payloadHasher),
     ...createFinanceObligationsApplication(unitOfWork, services),
+    simulateImpact(context,clubId,input) {
+      return unitOfWork.execute(async tx => {
+        const career=await tx.finance.getCareer(context);
+        if(!career || career.state!=="ready" || career.selectedClubId!==clubId || !career.worldDate)return null;
+        return {gameDate:career.worldDate,revision:career.revision.toString(),impacts:(["month","year"] as const).map(kind=>{
+          const end=calendarBounds(career.worldDate,kind).end;
+          return {end,deltaCents:simulateFinanceImpact(input,career.worldDate,end)};
+        })};
+      },{isolationLevel:"REPEATABLE READ",readOnly:true});
+    },
     async reconcile(context, clubId, page = 1, pageSize = 50) {
       const normalizedClubId = assertIdentifier(clubId, "O clube", 200);
       if (!Number.isInteger(page) || page < 1 || page > 1_000_000 ||

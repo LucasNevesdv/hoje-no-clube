@@ -1,0 +1,221 @@
+{
+  "saveId": "560356c8-c5c8-5352-a7fe-d977f118ab28",
+  "month": {
+    "saveId": "560356c8-c5c8-5352-a7fe-d977f118ab28",
+    "clubId": "alignment-0-0",
+    "gameDate": "2027-02-01",
+    "revision": "4",
+    "period": {
+      "kind": "month",
+      "start": "2027-02-01",
+      "end": "2027-02-28"
+    },
+    "summary": {
+      "openingCents": "10000",
+      "cashCents": "10000",
+      "netCents": "-10000",
+      "revenueCents": "0",
+      "expenseCents": "0",
+      "overdueCents": "0",
+      "pendingProcessingCents": "0",
+      "next": null
+    },
+    "pagination": {
+      "page": 1,
+      "pageSize": 1,
+      "total": 1
+    },
+    "entries": [
+      {
+        "id": "8d0786e3-871c-44cc-b00d-d2e7da2e11f7:1",
+        "date": "2027-02-01",
+        "recordedAt": "2026-12-16 00:32:57.288434-03",
+        "cents": "-10000",
+        "classification": "Estorno",
+        "category": "Outros",
+        "originalTransactionId": "a3f728d7-c10b-45d6-862a-4e3db107a3fe",
+        "originalDate": "2027-01-01",
+        "originalClassification": "Financiamento"
+      }
+    ],
+    "agenda": [],
+    "composition": {
+      "categories": [
+        {
+          "category": "Outros",
+          "revenueCents": "0",
+          "expenseCents": "0",
+          "resultCents": "0"
+        }
+      ],
+      "nonOperationalCents": "-10000",
+      "financingCents": "-10000",
+      "netCents": "-10000",
+      "operationalResultCents": "0"
+    },
+    "projections": [
+      {
+        "end": "2027-02-28",
+        "contractedCents": "800010000",
+        "receivablesCents": "800000000",
+        "payablesCents": "0",
+        "history": {
+          "months": 0,
+          "start": "2027-01-01",
+          "end": "2027-01-31",
+          "incomeCents": "0",
+          "expenseCents": "0"
+        },
+        "insufficientHistory": true,
+        "scenarios": [
+          {
+            "name": "Conservador",
+            "incomePercent": 80,
+            "expensePercent": 120,
+            "estimatedCents": "0",
+            "balanceCents": "800010000"
+          },
+          {
+            "name": "Provável",
+            "incomePercent": 100,
+            "expensePercent": 100,
+            "estimatedCents": "0",
+            "balanceCents": "800010000"
+          },
+          {
+            "name": "Otimista",
+            "incomePercent": 120,
+            "expensePercent": 80,
+            "estimatedCents": "0",
+            "balanceCents": "800010000"
+          }
+        ]
+      },
+      {
+        "end": "2027-12-31",
+        "contractedCents": "4800010000",
+        "receivablesCents": "4800000000",
+        "payablesCents": "0",
+        "history": {
+          "months": 0,
+          "start": "2027-01-01",
+          "end": "2027-01-31",
+          "incomeCents": "0",
+          "expenseCents": "0"
+        },
+        "insufficientHistory": true,
+        "scenarios": [
+          {
+            "name": "Conservador",
+            "incomePercent": 80,
+            "expensePercent": 120,
+            "estimatedCents": "0",
+            "balanceCents": "4800010000"
+          },
+          {
+            "name": "Provável",
+            "incomePercent": 100,
+            "expensePercent": 100,
+            "estimatedCents": "0",
+            "balanceCents": "4800010000"
+          },
+          {
+            "name": "Otimista",
+            "incomePercent": 120,
+            "expensePercent": 80,
+            "estimatedCents": "0",
+            "balanceCents": "4800010000"
+          }
+        ]
+      }
+    ]
+  },
+  "yearComposition": {
+    "categories": [
+      {
+        "category": "Outros",
+        "revenueCents": "0",
+        "expenseCents": "0",
+        "resultCents": "0"
+      }
+    ],
+    "nonOperationalCents": "0",
+    "financingCents": "0",
+    "netCents": "0",
+    "operationalResultCents": "0"
+  },
+  "reconciliation": {
+    "accountId": "8faf4452-ab6c-4144-8643-bc2732b728ae",
+    "saveId": "560356c8-c5c8-5352-a7fe-d977f118ab28",
+    "clubId": "alignment-0-0",
+    "gameDate": "2027-02-01",
+    "openingBalanceCents": "10000",
+    "openingSource": "legacy_catalog_override",
+    "openingPersisted": true,
+    "netCashMovementsCents": "0",
+    "infrastructureDebtCents": "0",
+    "operationalRevenueCents": "0",
+    "operationalExpenseCents": "0",
+    "balanceCents": "10000",
+    "entriesTotal": "2",
+    "entries": [
+      {
+        "type": "movement_reversal",
+        "entries": [
+          {
+            "clubId": "alignment-0-0",
+            "accountCode": "cash",
+            "amountCents": "-10000",
+            "entryNumber": 1,
+            "counterpartyClubId": null
+          },
+          {
+            "clubId": "alignment-0-0",
+            "accountCode": "infrastructure_debt",
+            "amountCents": "10000",
+            "entryNumber": 2,
+            "counterpartyClubId": null
+          }
+        ],
+        "eventId": "61702330-e182-4602-a99a-2aaebe256d46",
+        "currency": "BRL",
+        "gameDate": "2027-02-01",
+        "sourceId": "a3f728d7-c10b-45d6-862a-4e3db107a3fe",
+        "sourceType": "system.reversal",
+        "amountCents": "10000",
+        "transactionId": "8d0786e3-871c-44cc-b00d-d2e7da2e11f7",
+        "originalTransactionId": "a3f728d7-c10b-45d6-862a-4e3db107a3fe"
+      },
+      {
+        "type": "infrastructure_financing",
+        "entries": [
+          {
+            "clubId": "alignment-0-0",
+            "accountCode": "cash",
+            "amountCents": "10000",
+            "entryNumber": 1,
+            "counterpartyClubId": null
+          },
+          {
+            "clubId": "alignment-0-0",
+            "accountCode": "infrastructure_debt",
+            "amountCents": "-10000",
+            "entryNumber": 2,
+            "counterpartyClubId": null
+          }
+        ],
+        "eventId": "7a0e8b59-c02f-4e5c-b492-49672b42905f",
+        "currency": "BRL",
+        "gameDate": "2027-01-01",
+        "sourceId": "1f6e5124-4efb-4548-ab93-e1cf8f274bbf",
+        "sourceType": "qa.task023.outside-reversal",
+        "amountCents": "10000",
+        "transactionId": "a3f728d7-c10b-45d6-862a-4e3db107a3fe",
+        "originalTransactionId": null
+      }
+    ],
+    "reconciled": true,
+    "entriesPage": 1,
+    "entriesPageSize": 50
+  }
+}

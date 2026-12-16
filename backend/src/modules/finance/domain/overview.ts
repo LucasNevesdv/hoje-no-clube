@@ -1,6 +1,12 @@
+export interface CommitmentIdentity { sourceType: string; sourceId: string; installmentNumber: number; cents: string; date: string; direction: "payable" | "receivable"; state: string }
+export interface PeriodComposition {
+  categories: { category: string; revenueCents: string; expenseCents: string; resultCents: string }[];
+  operationalResultCents: string; nonOperationalCents: string; financingCents: string; netCents: string;
+}
 export interface CashMovement {
   id: string; date: string; recordedAt: string; cents: string;
   classification: string; category: string; originalTransactionId: string | null;
+  originalDate?: string | null; originalClassification?: string | null;
 }
 export interface OpenCommitment {
   id: string; date: string; cents: string; direction: "payable" | "receivable";
@@ -12,6 +18,7 @@ export interface FinanceOverview {
   summary: { openingCents: string; cashCents: string; netCents: string; revenueCents: string;
     expenseCents: string; overdueCents: string; pendingProcessingCents: string; next: OpenCommitment | null };
   pagination: { page: number; pageSize: number; total: number };
+  composition?: PeriodComposition;
   entries?: CashMovement[];
   agenda?: OpenCommitment[];
   projections?: ReturnType<typeof projectFinance>[];

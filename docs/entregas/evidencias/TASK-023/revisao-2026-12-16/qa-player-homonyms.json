@@ -1,0 +1,24 @@
+{
+  "saveId": "601a2894-8f87-5302-96d0-c5105d64cc7d",
+  "model": 1,
+  "rows": [
+    {
+      "beneficiary_id": "player-alignment-0-0-0",
+      "beneficiary_name": "Alex QA Homonym",
+      "amount_cents": "310000",
+      "source_type": "salary.player",
+      "source_id": "b2e680327654e7e37ca858c5f637a493f7450e1665cb256ecdc7ff9ca4229a04",
+      "installment_number": 1
+    },
+    {
+      "beneficiary_id": "player-alignment-0-0-1",
+      "beneficiary_name": "Alex QA Homonym",
+      "amount_cents": "310000",
+      "source_type": "salary.player",
+      "source_id": "5c8768fa70c882aff4bb0c43bd3149d86f7e2d12a4be7463daf7bf6441b7588e",
+      "installment_number": 1
+    }
+  ],
+  "totalCents": "620000",
+  "sameNameSameSalaryDifferentOccurrences": true
+}

@@ -1,0 +1,77 @@
+{
+  "saveId": "49a8c0e1-d9cb-518d-89a1-79198b41cd22",
+  "obligationId": "b0289b6c-567b-4051-b621-cd805cbcc573",
+  "comparison": {
+    "direction": {
+      "generated": "payable",
+      "stored": "payable",
+      "equal": true
+    },
+    "clubId": {
+      "generated": "alignment-0-0",
+      "stored": "alignment-0-0",
+      "equal": true
+    },
+    "counterpartyType": {
+      "generated": "person",
+      "stored": "person",
+      "equal": true
+    },
+    "counterpartyId": {
+      "generated": null,
+      "stored": null,
+      "equal": true
+    },
+    "counterpartyName": {
+      "generated": "QA expires September",
+      "stored": "QA expires September",
+      "equal": true
+    },
+    "beneficiaryId": {
+      "generated": "qa-until-september",
+      "stored": "qa-until-september",
+      "equal": true
+    },
+    "beneficiaryName": {
+      "generated": "QA expires September",
+      "stored": "QA expires September",
+      "equal": true
+    },
+    "category": {
+      "generated": "salario_funcionarios",
+      "stored": "salario_funcionarios",
+      "equal": true
+    },
+    "sourceType": {
+      "generated": "salary.staff",
+      "stored": "salary.staff",
+      "equal": true
+    },
+    "sourceId": {
+      "generated": "673b72281223a4cc806a997fa65f6a9a8456b658bfe5d54502a8e051ee8aa6da",
+      "stored": "673b72281223a4cc806a997fa65f6a9a8456b658bfe5d54502a8e051ee8aa6da",
+      "equal": true
+    },
+    "installmentNumber": {
+      "generated": 1,
+      "stored": 1,
+      "equal": true
+    },
+    "amountCents": {
+      "generated": "100",
+      "stored": "100",
+      "equal": true
+    },
+    "dueDate": {
+      "generated": "2027-08-31",
+      "stored": "2027-08-31",
+      "equal": true
+    },
+    "currency": {
+      "generated": "BRL",
+      "stored": "BRL",
+      "equal": true
+    }
+  },
+  "allEqual": true
+}

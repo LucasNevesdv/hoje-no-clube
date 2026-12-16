@@ -1,0 +1,53 @@
+{
+  "reports": [
+    {
+      "identity": {
+        "database": "gestor_futebol_test",
+        "host": "127.0.0.1/32",
+        "port": 5435,
+        "role": "futebas_migrator",
+        "owner": "futebas_migrator",
+        "marker": "futebas:task-004:test"
+      },
+      "counts": {
+        "accounts": 27,
+        "saves": 63,
+        "recovery_copies": 0,
+        "transactions": 170,
+        "obligations": 322,
+        "catalogs": 14
+      },
+      "resetPerformed": false
+    },
+    {
+      "identity": {
+        "database": "gestor_futebol_test",
+        "host": "127.0.0.1/32",
+        "port": 5436,
+        "role": "futebas_migrator",
+        "owner": "futebas_migrator",
+        "marker": "futebas:task-004:test"
+      },
+      "counts": {
+        "accounts": 0,
+        "saves": 0,
+        "recovery_copies": 6,
+        "transactions": 0,
+        "obligations": 0,
+        "catalogs": 21
+      },
+      "resetPerformed": false
+    }
+  ],
+  "originalPortsAccessed": [],
+  "preservedPorts": [
+    5432,
+    5433,
+    5434
+  ],
+  "clustersStoppedGracefully": [
+    5435,
+    5436
+  ],
+  "databasesDeleted": false
+}

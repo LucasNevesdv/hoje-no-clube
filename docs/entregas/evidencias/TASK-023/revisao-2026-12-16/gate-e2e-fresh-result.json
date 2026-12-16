@@ -1,0 +1,7 @@
+﻿{
+    "command":  "Node26.14.0 Playwright test (equivalente npm run test:e2e sem carregar .env)",
+    "databasePort":  5436,
+    "initialState":  "newly provisioned, zero catalogs/accounts/saves/recovery",
+    "exitCode":  0,
+    "elapsedSeconds":  782.8858785
+}

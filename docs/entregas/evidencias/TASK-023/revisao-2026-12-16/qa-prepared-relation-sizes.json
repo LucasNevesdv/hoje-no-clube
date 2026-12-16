@@ -1,0 +1,43 @@
+{
+  "scope": "All versions in isolated QA cluster5435, including small synthetic fixtures; not per-career and not per-official-version disk delta",
+  "rows": [
+    {
+      "relname": "catalog_world_base_versions",
+      "heap_bytes": "8192",
+      "index_bytes": "32768",
+      "total_bytes": "49152"
+    },
+    {
+      "relname": "catalog_world_calendar_templates",
+      "heap_bytes": "630784",
+      "index_bytes": "1171456",
+      "total_bytes": "1843200"
+    },
+    {
+      "relname": "catalog_world_club_base",
+      "heap_bytes": "434176",
+      "index_bytes": "737280",
+      "total_bytes": "1212416"
+    },
+    {
+      "relname": "catalog_world_edition_templates",
+      "heap_bytes": "540672",
+      "index_bytes": "65536",
+      "total_bytes": "942080"
+    },
+    {
+      "relname": "catalog_world_match_templates",
+      "heap_bytes": "3203072",
+      "index_bytes": "7151616",
+      "total_bytes": "10395648"
+    },
+    {
+      "relname": "catalog_world_player_base",
+      "heap_bytes": "12410880",
+      "index_bytes": "31285248",
+      "total_bytes": "43737088"
+    }
+  ],
+  "totalBytes": "58179584",
+  "preparedBytesMeaning": "WorldBasePreparation metadata sums pg_column_size(row) across official projection rows; excludes indexes, relation free space and other versions."
+}

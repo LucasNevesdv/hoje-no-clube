@@ -1,0 +1,133 @@
+{
+  "active": [
+    {
+      "pid": 3808,
+      "state": "active",
+      "wait_event_type": null,
+      "wait_event": null,
+      "query_seconds": 1294,
+      "blockers": [],
+      "query": "INSERT INTO catalog_world_player_base(source_sha256, projection_version, occurrence_id, person_id, original_club_id)\n         SELECT p.source_sha256, $2, p.id, i.person_id, CASE WHEN p.is_free THEN NULL ELSE p.club_id END\n         FROM catalog_players p\n         JOIN identity_occurrence_assignments i ON i.source_sha256 = p.source_sha256 AND i.occurrence_id = p.id\n         WHERE p.source_sha256 = $1"
+    }
+  ],
+  "constraints": [
+    {
+      "conname": "catalog_world_player_base_occurrence_id_not_null",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL occurrence_id"
+    },
+    {
+      "conname": "catalog_world_player_base_person_id_not_null",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL person_id"
+    },
+    {
+      "conname": "catalog_world_player_base_pkey",
+      "contype": "p",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (source_sha256, projection_version, occurrence_id)"
+    },
+    {
+      "conname": "catalog_world_player_base_projection_version_not_null",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL projection_version"
+    },
+    {
+      "conname": "catalog_world_player_base_source_sha256_not_null",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL source_sha256"
+    },
+    {
+      "conname": "catalog_world_player_base_source_sha256_occurrence_id_fkey",
+      "contype": "f",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (source_sha256, occurrence_id) REFERENCES catalog_players(source_sha256, id) ON DELETE RESTRICT"
+    },
+    {
+      "conname": "catalog_world_player_base_source_sha256_original_club_id_fkey",
+      "contype": "f",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (source_sha256, original_club_id) REFERENCES catalog_clubs(source_sha256, id) ON DELETE RESTRICT"
+    },
+    {
+      "conname": "catalog_world_player_base_source_sha256_projection_version_fkey",
+      "contype": "f",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "FOREIGN KEY (source_sha256, projection_version) REFERENCES catalog_world_base_versions(source_sha256, projection_version) DEFERRABLE INITIALLY DEFERRED"
+    }
+  ],
+  "triggers": [
+    {
+      "tgname": "RI_ConstraintTrigger_c_17404",
+      "tgisinternal": true,
+      "proname": "RI_FKey_check_ins"
+    },
+    {
+      "tgname": "RI_ConstraintTrigger_c_17405",
+      "tgisinternal": true,
+      "proname": "RI_FKey_check_upd"
+    },
+    {
+      "tgname": "RI_ConstraintTrigger_c_17409",
+      "tgisinternal": true,
+      "proname": "RI_FKey_check_ins"
+    },
+    {
+      "tgname": "RI_ConstraintTrigger_c_17410",
+      "tgisinternal": true,
+      "proname": "RI_FKey_check_upd"
+    },
+    {
+      "tgname": "RI_ConstraintTrigger_c_17414",
+      "tgisinternal": true,
+      "proname": "RI_FKey_check_ins"
+    },
+    {
+      "tgname": "RI_ConstraintTrigger_c_17415",
+      "tgisinternal": true,
+      "proname": "RI_FKey_check_upd"
+    }
+  ],
+  "sizes": [
+    {
+      "relname": "catalog_players",
+      "n_live_tup": "78603",
+      "n_dead_tup": "32",
+      "last_analyze": null,
+      "last_autoanalyze": "2026-12-16T03:28:10.179Z",
+      "heap_bytes": "160702464",
+      "index_bytes": "77594624"
+    },
+    {
+      "relname": "catalog_world_player_base",
+      "n_live_tup": "182",
+      "n_dead_tup": "16",
+      "last_analyze": null,
+      "last_autoanalyze": "2026-12-16T03:46:30.506Z",
+      "heap_bytes": "7454720",
+      "index_bytes": "18743296"
+    },
+    {
+      "relname": "identity_occurrence_assignments",
+      "n_live_tup": "78603",
+      "n_dead_tup": "0",
+      "last_analyze": null,
+      "last_autoanalyze": "2026-12-16T03:28:14.897Z",
+      "heap_bytes": "12386304",
+      "index_bytes": "25559040"
+    }
+  ],
+  "interpretation": "Read-only diagnostic; ordinary INSERT has no supported per-row progress counter. No blocker/custom trigger observed; elapsed unique preparation is separate from finance GET performance."
+}

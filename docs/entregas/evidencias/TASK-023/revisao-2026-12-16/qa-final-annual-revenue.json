@@ -1,0 +1,56 @@
+[
+  {
+    "slot": 1,
+    "saveId": "ad98009e-62ba-5bb3-918a-69513d64c84b",
+    "origin": "2027-01-01",
+    "annualContractedCents": "111200",
+    "httpStatus": 200,
+    "readOnlyCounts": {
+      "revision": "2",
+      "obligations": 0,
+      "transactions": 0,
+      "events": 2
+    },
+    "futureMaterialized": {
+      "competence": "2027-08",
+      "amountCents": "100",
+      "annualUnchangedCents": "111200",
+      "httpStatus": 200,
+      "readOnlyCounts": {
+        "revision": "3",
+        "obligations": 1,
+        "transactions": 0,
+        "events": 3
+      }
+    },
+    "expiredAnnualContractedCents": "111200",
+    "leap": {
+      "worldDate": "2028-02-15",
+      "httpStatus": 200,
+      "monthEnd": "2028-02-29",
+      "monthlySalaryCents": "290000",
+      "effectiveDays": 14,
+      "payablesCents": "140000",
+      "contractedCents": "-28800",
+      "readOnlyCounts": {
+        "revision": "12",
+        "obligations": 16,
+        "transactions": 16,
+        "events": 42
+      }
+    }
+  },
+  {
+    "slot": 2,
+    "saveId": "b31ef8f7-e5e9-55c2-9478-8cd89492af69",
+    "origin": "2027-07-01",
+    "annualContractedCents": "100000",
+    "httpStatus": 200,
+    "readOnlyCounts": {
+      "revision": "2",
+      "obligations": 0,
+      "transactions": 0,
+      "events": 2
+    }
+  }
+]

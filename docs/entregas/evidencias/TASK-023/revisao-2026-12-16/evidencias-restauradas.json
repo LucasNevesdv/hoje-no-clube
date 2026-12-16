@@ -1,0 +1,409 @@
+{
+  "baseline": "a1fe9aaaad423e43c996768188002451843ed998",
+  "protectedEvidence": 293,
+  "restoredGeneratedFiles": 80,
+  "files": [
+    {
+      "path": "docs/entregas/evidencias/TASK-015-base-indisponivel-backend.json",
+      "baselineBlob": "6f4dce48fd0b34c57d73720494eeb60e68fe1ef7",
+      "generatedBlob": "96675d3941f113bba3641d5c3733b6d4c3c42b4d"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-015-base-indisponivel-desktop-1440x900.png",
+      "baselineBlob": "128249ed07f63f0b20c41c7de61933c38468f8f6",
+      "generatedBlob": "72c5b2c2f695c17775d98d6127041710fe0fc7f2"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-015-base-indisponivel-telefone-844x390.png",
+      "baselineBlob": "fd4760ace7bd6553e2f05064f2c43c8907d9b4c6",
+      "generatedBlob": "63a30f3c2e6b06433acef245beb92728c854ccf9"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-015-falha-worker-telefone-844x390.png",
+      "baselineBlob": "16d8b7ac46b1a13d4e51001265d6ce6df3f51fd3",
+      "generatedBlob": "f80a9f87eb6d26a2fb814b332f69d01d9d83b1d9"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-015-revisao-desktop-1440-pagina-inteira.png",
+      "baselineBlob": "3008bcd5e149527cc12811b83f3fcbaf3586fa48",
+      "generatedBlob": "9a3f4a914c0f7941364b3633e4e7d95ddf5c1b8c"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-015-revisao-desktop-1440-primeira-dobra.png",
+      "baselineBlob": "4e2d8cb32d2f05c7ac5114c4d18fd23ed42f1dfa",
+      "generatedBlob": "5e979b398fc8c4a20c39794d3a2e2d4d38d2f92b"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-015-revisao-desktop-hover-direita.png",
+      "baselineBlob": "298261acf14350f77c15ff4a095241de35abfdaa",
+      "generatedBlob": "817d65d5a32ab0c3d7f8d8f126d401b61de51d80"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-015-revisao-desktop-hover-esquerda.png",
+      "baselineBlob": "01280d8cbc38dcb04c49f38a4c73c8e683030228",
+      "generatedBlob": "8e91d4dce1b85ea29b9ee59df3b986b0bd2c00b5"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-015-revisao-mobile-390-pagina-inteira.png",
+      "baselineBlob": "6b3109026edba6f189a23d99a8f7b71acf0b6a73",
+      "generatedBlob": "f75682903f844449a85ce98b2b31856366395811"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-015-revisao-nova-carreira-1440x900.png",
+      "baselineBlob": "61d5e274e2ba1e5cefd34beef28544939a619393",
+      "generatedBlob": "02ca1cff51e505bc7f27df0781ce03cbe6a4a397"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-015-revisao-nova-carreira-telefone-844x390.png",
+      "baselineBlob": "3807324dde81f70f2723aa9568662f76195eb436",
+      "generatedBlob": "1772214cb568913a73f5f63108b5513ca65d9214"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-015-revisao-saves-vazios-1440x900.png",
+      "baselineBlob": "54281bc3c6a49dd35669ac08472642898824ba0f",
+      "generatedBlob": "8b6bf1dd855f53e867d450d831fe203748b7e2e8"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-015-revisao-telefone-667x375-primeira-dobra.png",
+      "baselineBlob": "691a30813a54068b5fbb62f8e1d951d46ba68be7",
+      "generatedBlob": "cdefe65f99f0c4a89496ec35ed03c1c780783137"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-015-revisao-telefone-667x375-saldo-negativo.png",
+      "baselineBlob": "445b2b3c6dbd6048cdade89b0fdc68fdf4d870df",
+      "generatedBlob": "8503c7588ed4a5a5a5479ae9d5b50415196e42a6"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-015-revisao-telefone-844x390-primeira-dobra.png",
+      "baselineBlob": "2f161fc5757c544e2ace47c9bca1c0b7909a3279",
+      "generatedBlob": "c9cb1e873c4f289ae8e933489f96e7e75dd5b3ca"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017-central-desktop.png",
+      "baselineBlob": "f4ffc6a32e69b22660849843c4eadd1addd4d5a0",
+      "generatedBlob": "e2474557ca0132b287c7c2c88a3b2491a3dc65c6"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017-central-telefone.png",
+      "baselineBlob": "56a65d74fe5686706ae346aba7b5edee12c839d5",
+      "generatedBlob": "66652da1c8a97de0a27d0b2e1f5917dba28a0d58"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017-elenco-desktop.png",
+      "baselineBlob": "173ec3fca572766a59cdd4c184c8c574e7f832d4",
+      "generatedBlob": "b54ee746dc2771cbd8ce246b40038c56638a7675"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017-elenco-telefone.png",
+      "baselineBlob": "c9f923481fed75f1d683a11adfff872b9b4d08fb",
+      "generatedBlob": "c1f6d0f51567743e7174a70456b76e906e0834f1"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017-goleiro-desktop.png",
+      "baselineBlob": "971009cb0cb8053a5a9d75e77b520a1f03c6879d",
+      "generatedBlob": "8517de9a47a50e8951dc33f02530bb11faa1c20a"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017-goleiro-telefone.png",
+      "baselineBlob": "bfd90e2b1d3a668f6fccac7494584b9880e953d9",
+      "generatedBlob": "a23af3138c55590526013927487d49235bc97be6"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017.1/browser.json",
+      "baselineBlob": "848a4680ab092e2688e89f5f0cfba44f688ea257",
+      "generatedBlob": "d7b641ab0d92ab17fa57ccedc4f36de64d3adb12"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017.1/central-desktop.png",
+      "baselineBlob": "4cd6d00c8903fc4d0136bbb40edde930e781823f",
+      "generatedBlob": "e04e71f785abc9839f39776ed5d17032e8a9229d"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017.1/central-telefone.png",
+      "baselineBlob": "d7949a2824f4c8e7a3e1d3a5369a7b245e1f4705",
+      "generatedBlob": "e2fa2e12fedb90224a4b3e58fa4f2a39274d0561"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017.1/elenco-desktop.png",
+      "baselineBlob": "c0ae274d387c1bde19e10149f769eedf4601c411",
+      "generatedBlob": "a7a168009b30fb1a04c5a2f00f418efa88709e0f"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017.1/elenco-telefone.png",
+      "baselineBlob": "c50ebeea167125a381a56a1b0716f6d85a9d0554",
+      "generatedBlob": "18366587f937d5c22cc39e3ccd814bab6506b358"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017.1/falha-rede.png",
+      "baselineBlob": "d1f4f74705ccb1349c5ff75c2475e6877017aaae",
+      "generatedBlob": "f9362b319cd3e7d9f55d8ac4abe95cf39af39c83"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017.1/novo-jogo-desktop.png",
+      "baselineBlob": "fe4a2e8f1df28dd004da47c1ccaf38586db439cc",
+      "generatedBlob": "6347f3f6deba9ce483cdf7eb50cf8ea76cee0c41"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017.1/pendente.png",
+      "baselineBlob": "8db8bd81730ea56974d682a01060ce79937c4bce",
+      "generatedBlob": "f975f5dc47b4c3b74c31bb69b84f5df3f708b78e"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017.1/vagas-desktop.png",
+      "baselineBlob": "9cfaade9301757439d911bcd68667c6b9e652afd",
+      "generatedBlob": "e339b5c84302db993253fa9bb0456e4f1c6ac9cd"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-017.1/vagas-telefone.png",
+      "baselineBlob": "8048cf5d8aee332aa912adc44f278d5417f395c9",
+      "generatedBlob": "62a81cb8c76d0f7b3af362fb4fb84b6261dcdf4c"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018.1/fixture-browser.json",
+      "baselineBlob": "b34ff94f2c2b0a54af19ed0540438349b0d81e75",
+      "generatedBlob": "38d6a4f9d1c2ef10ef63aa44092997166d52c00b"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018.1/fixture-elenco-667.png",
+      "baselineBlob": "7aa4ef007f2b55c0ddb627d3823165ea548694d0",
+      "generatedBlob": "a00d987945e34b7646242b507d8686c9232aa3c0"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018.1/fixture-elenco-844.png",
+      "baselineBlob": "8a018ef44ee48de8abcb73fb7eae815094040266",
+      "generatedBlob": "82e0b28e725285ab8036b084bfa526b509a2096e"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018.1/fixture-elenco-completo-844.png",
+      "baselineBlob": "c703452ec2451fa0d76e59687d7f75b2088800e7",
+      "generatedBlob": "c1f6d0f51567743e7174a70456b76e906e0834f1"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018.1/fixture-elenco-completo-desktop.png",
+      "baselineBlob": "d2eeddf5f996aa62c382caf688a87aacfd0921cd",
+      "generatedBlob": "736ca5365e2c20aaac4f98fcf6f9c2d49fc13fb0"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018.1/fixture-elenco-desktop.png",
+      "baselineBlob": "50c389ce2605f681f47da29381876d756301c2d6",
+      "generatedBlob": "98168e5b56720c5002f25fb3b9a0990054cd3afa"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018.1/fixture-ficha-667.png",
+      "baselineBlob": "7d0380da8ebd07b5267e1f3fc44230398cba4555",
+      "generatedBlob": "ad6f8ecc6a15c702c86f957ae831eb872124eb4d"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018.1/fixture-ficha-844.png",
+      "baselineBlob": "c26d3647cc885c6f2ace639c6fb49024ab81b620",
+      "generatedBlob": "5c0a12cab8c94ce5fc01b9de882122d16c1ad126"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018.1/fixture-ficha-desktop.png",
+      "baselineBlob": "774d04c85e1a1621ce1b6431804edf69e2c28c29",
+      "generatedBlob": "8517de9a47a50e8951dc33f02530bb11faa1c20a"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018/browser.json",
+      "baselineBlob": "8a96c393fc1412a9db0116dad1b81b6040ccc7d8",
+      "generatedBlob": "869d7521af9e74d89a66be590e1776307d80fcf3"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018/central-modelo-1-desktop.png",
+      "baselineBlob": "7c392e91632924795c805a0de88044ae5574d249",
+      "generatedBlob": "5ff0ee1793ff478a6b5b8fd7b124fb4fe31a5a0b"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018/central-modelo-1-telefone.png",
+      "baselineBlob": "e5249c71fb24304a2db753eb6b2567c4296cb411",
+      "generatedBlob": "382edfa68f98c91fdcc42f152f47bbb9da0f1c5a"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018/central-modelo-2-desktop.png",
+      "baselineBlob": "76015ca59b6e630fa88f3129b922852b90c44a6c",
+      "generatedBlob": "5c7006a43889960589d4cab8a055420812d7c4d7"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018/central-modelo-2-telefone.png",
+      "baselineBlob": "e5249c71fb24304a2db753eb6b2567c4296cb411",
+      "generatedBlob": "382edfa68f98c91fdcc42f152f47bbb9da0f1c5a"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018/http-postgres.json",
+      "baselineBlob": "7b63aaa5ec8ce0c32109faf52efcbfbe79ae27ac",
+      "generatedBlob": "09e4824b62af81601d192e65aeb09ccf8c98451b"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018/revisao/contract-dates-http-postgres.json",
+      "baselineBlob": "ad648a0c6e5b5c747454cda7181041a8b629be7c",
+      "generatedBlob": "25394f5334502ad6159a3ae77149d6b25a8916b2"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-018/revisao/styles-http-postgres.json",
+      "baselineBlob": "9578dadc22e83f89b3c447eeefdd5ce95d2ba9e2",
+      "generatedBlob": "2673d25cdfceb247cce36e39bbd0342c34ef16a7"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/api-postgres.json",
+      "baselineBlob": "fbb5ce97df003cbc6bb7c66aeff41d0ec89943e8",
+      "generatedBlob": "b4cfc64e55919f806e05366af279c3bb3488eaa7"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/browser.json",
+      "baselineBlob": "8b3ce9c2d67baea3662a3781ae00f436806c9ad5",
+      "generatedBlob": "d3dd441e63451469a4b3c4056c315eeae9d3ab7b"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/comparacao-conflito-duas-abas-desktop.png",
+      "baselineBlob": "ceb3e2c9cb66c13bade037e9e800209438435e74",
+      "generatedBlob": "359214f8980fe517e42b7dbe8baf551612c2adba"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/competicao-seletor-copa-desktop.png",
+      "baselineBlob": "6008e3a001cc104e830a0ea49557c2eb2be4eedb",
+      "generatedBlob": "ca179213cc3f4097e22b547a8cc1b2917b25edf9"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/disponiveis-contundidos-9-reservas-844x390-viewport.png",
+      "baselineBlob": "745bc2f5d64366706935f51d3a148e3c15ff7c63",
+      "generatedBlob": "84423f42f66226a24b6a482184dd2132bb3b0d5e"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/disponiveis-contundidos-suspensos-desktop.png",
+      "baselineBlob": "ca89f7ae3873791d35d80c8eaa66cfd26b0a6e8e",
+      "generatedBlob": "8681082801e111f6523cf02b280a4481be132de0"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/disponiveis-fronteira-15-16-desktop.png",
+      "baselineBlob": "76ad2192cca07382e7090350c21d0eed7ab4563e",
+      "generatedBlob": "c0e74227a223c5936244b2347a082939e05a0c18"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/editor-elenco-844x390.png",
+      "baselineBlob": "94ae104bf9e528ac98fbded3af5242c65c64b643",
+      "generatedBlob": "c78d0d5600d2d98e5d4b82adf12dee8f0a7f4964"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/escolhas-tecnicas-844x390.png",
+      "baselineBlob": "295fb6031f5b275fd1c7449378d86d9d1f8f35b0",
+      "generatedBlob": "0f6208c5cbe79511cb05849d6d243fe41e70ab1c"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/escolhas-tecnicas-desktop.png",
+      "baselineBlob": "768e2c918fc9bb7fb67af0efe5b4a39652db4699",
+      "generatedBlob": "ee66984192db005914a957051baa9400f5485a9d"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/formacao-3-6-1-desktop.png",
+      "baselineBlob": "8a4809e04da059046a24e092db32f362ca69eb22",
+      "generatedBlob": "608061c9597c278a043a6de9864a98d308a50280"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/formacao-6-3-1-desktop.png",
+      "baselineBlob": "35ad95068d8563494c71b4ac00057a5e84611e69",
+      "generatedBlob": "9c8a755a3252a1bd5124a1a7959464ea260f7274"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/funcao-ajuste-e-arraste-desktop.png",
+      "baselineBlob": "cdee79dd00f96a315d447e4af8288d59e4062b3d",
+      "generatedBlob": "d5883965bc240c01d6cd7b253cef21e8a418eef0"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/previa-ovr-goleiro-desktop.png",
+      "baselineBlob": "4f09b66d49d9cbc25fd79a17c645eb9af2986b54",
+      "generatedBlob": "6d07d4bd05780921688fca25355e4d27483fbdb5"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/qa05-elenco-oficial-22-matriz-844x390.png",
+      "baselineBlob": "1eda7a7ddda19cb4c54518ba62ee4be268f1cf52",
+      "generatedBlob": "fae7479f98dea30c5eb6db77f9977e7cb283a0e0"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/qa05-fixture-6-3-1-844x390.png",
+      "baselineBlob": "5b02c743c5c1e32d744784ffe4d1065c49c39933",
+      "generatedBlob": "1d2d437f55393e9fdd82d1c66570d198ee30de95"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/qa44-cross-competition-date-conflict-desktop.png",
+      "baselineBlob": "ef9608fc7130345373b1ac4a02962cda75129f27",
+      "generatedBlob": "48fa9f775684fd02d020a02218bacdd5031ed80d"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/qa44-refresh-conflict-restored-desktop.png",
+      "baselineBlob": "a3d732c8c63f12f0630562e51a70815b72c94b2e",
+      "generatedBlob": "6534bf8124045b216e7c957c14f9acaef04fed39"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/qa45-retry-choice-coach-1440x900.png",
+      "baselineBlob": "0809d8c994590c9f5e2e3cdcffc486c8339927d9",
+      "generatedBlob": "5a941ca29db187dfe22ed0ebf51c4511c1de218e"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/retry-resposta-perdida-desktop.png",
+      "baselineBlob": "396988916803d6f1226534cfdafd4377c022c261",
+      "generatedBlob": "29073f3b34fc9b0f234d7725a8e66ea9ba97e231"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/substituir-escolha-toque-844x390.png",
+      "baselineBlob": "19730e6b751514d7dfda087e112a640d0ee56921",
+      "generatedBlob": "153925d898a5dd0e23466fc047706cefd4dbb0f9"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/titular-contundido-vaga-aberta-desktop.png",
+      "baselineBlob": "d0daba72860900481c6e81883d5ca6a5cbf61515",
+      "generatedBlob": "d69eca9a285e58351977bf708c725cb08870d23d"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-019.1/trocas-por-clique-desktop.png",
+      "baselineBlob": "28ba5a237d681a83d5ce5de5611cc22e214003a6",
+      "generatedBlob": "d4596c26373cbe002354eb822606b53ed387ce86"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-021/central-finance-1440x900.png",
+      "baselineBlob": "b03ed3d33f29910545eb61166e1edbf7664749e7",
+      "generatedBlob": "232fb8124f6a6d63c66e22f43a87033f77b3ff82"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-021/central-finance-844x390.png",
+      "baselineBlob": "85bf0113fe10d6ef1bcf47b9236b114ec1af5e03",
+      "generatedBlob": "7dda898d58bc4133c87b7b0f3aa0df52d6de58be"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-021/qa-functional-pc2.json",
+      "baselineBlob": "b55887ffb843adfb28076758a4b5d6030dc7319d",
+      "generatedBlob": "6b31d2dfda0bfb6655ef138194f1aa24614fbb58"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-023/browser.json",
+      "baselineBlob": "465ab6530ee8ca28fd4c1752c26527c0582ced41",
+      "generatedBlob": "32d15024166f24228fe56836c1426ae562540aef"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-023/card-desktop.png",
+      "baselineBlob": "b25282a90fc52d16ea3fd15cf24c3f37376867cc",
+      "generatedBlob": "06654b6e9b24e430173397117d5fab9e19102312"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-023/extrato-desktop.png",
+      "baselineBlob": "5021d63a26879c72285e3a8e91334c556ded7572",
+      "generatedBlob": "c86fa4a92a678728d08469312d6f2e75c1cfcdfc"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-023/financeiro-667.png",
+      "baselineBlob": "a86e3a17cb080e77db0050732d47e8ab779a95d1",
+      "generatedBlob": "267565530ca65f4dfa3a6ac31ed272bbeddc7f5f"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-023/financeiro-844.png",
+      "baselineBlob": "1afc3f6c3c41a53146784e6a58fa6fa7abd2d570",
+      "generatedBlob": "5fd530fa34c4f638152534f020c5e4185b10ec22"
+    },
+    {
+      "path": "docs/entregas/evidencias/TASK-023/simulador-desktop.png",
+      "baselineBlob": "37943c3dbc042602705a7d279432608cb126117e",
+      "generatedBlob": "d66b692ce719b248a70c4691fcc5c85f2a0428b7"
+    }
+  ],
+  "untrackedDeleted": false,
+  "productFilesRestored": false
+}

@@ -1,3 +1,6 @@
+import { loadRecurringContracts } from "./postgres-recurring-contracts.js";
+import { resolveCareerOrigin } from "../../../tactics/domain/contract-dates.js";
+import type { RecurringClub } from "../../application/recurring-inputs.js";
 import type { SaveContext } from "../../../save-context/domain/model.js";
 import type { PostgresQueryExecutor } from "../../../save-context/infrastructure/postgres/postgres-transaction.js";
 import type {
@@ -116,6 +119,45 @@ interface ObligationRow {
 export class PostgresFinanceStore implements FinanceStore {
   constructor(private readonly executor: PostgresQueryExecutor) {}
 
+  async findRecurringObligationsByOrigins(context: SaveContext,
+    inputs: import("../../domain/obligations.js").CreateFinanceObligationInput[]) {
+    if (!inputs.length) return [];
+    const origins=inputs.map(({sourceType,sourceId,installmentNumber})=>({sourceType,sourceId,installmentNumber}));
+    return (await this.executor.query<import("../../application/recurring-inputs.js").MaterializedRecurringInput>(
+      `SELECT o.source_sha256 AS "sourceSha256",jsonb_build_object(
+        'sourceType',o.source_type,'sourceId',o.source_id,'installmentNumber',o.installment_number,
+        'clubId',o.club_id,'direction',o.direction,'counterpartyType',o.counterparty_type,
+        'counterpartyId',o.counterparty_id,'counterpartyName',o.counterparty_name,
+        'beneficiaryId',o.beneficiary_id,'beneficiaryName',o.beneficiary_name,'category',o.category,
+        'amountCents',o.amount_cents::text,'currency',o.currency,'dueDate',o.due_date::text) AS input
+       FROM jsonb_to_recordset($3::jsonb) AS requested("sourceType" text,"sourceId" text,"installmentNumber" integer)
+       JOIN save_finance_obligations o ON o.account_id=$1 AND o.save_id=$2
+         AND o.source_type=requested."sourceType" AND o.source_id=requested."sourceId"
+         AND o.installment_number=requested."installmentNumber"`,
+      [context.accountId,context.saveId,JSON.stringify(origins)])).rows;
+  }
+
+  loadRecurringContracts(context: SaveContext, career: FinanceCareer,
+    origin: NonNullable<ReturnType<typeof resolveCareerOrigin>>, clubs: RecurringClub[], first: string, last: string) {
+    return loadRecurringContracts(this.executor, context, career, origin, clubs, first, last);
+  }
+
+  async readProjectionContracts(context: SaveContext, career: FinanceCareer, clubId: string, end: string) {
+    const events = await this.executor.query<Record<string, unknown>>(
+      `SELECT event_id,event_type,effective_game_date::text,payload,aggregate_revision::text FROM events
+       WHERE account_id=$1 AND save_id=$2 AND event_type IN ('save.initialization-requested','save.initialization-completed')
+       ORDER BY aggregate_revision,event_index`, [context.accountId,context.saveId]);
+    const receipts = await this.executor.query<Record<string, unknown>>(
+      `SELECT command_id,command_type,expected_revision::text,result FROM command_receipts
+       WHERE account_id=$1 AND save_id=$2 AND command_type IN ('save.create','save.initialization-completed')
+       ORDER BY expected_revision,recorded_at`, [context.accountId,context.saveId]);
+    const origin = resolveCareerOrigin(context.saveId,events.rows,receipts.rows);
+    if (!origin) throw new Error("FINANCE_RECURRING_CAREER_ORIGIN_MISSING");
+    const clubs = await this.executor.query<RecurringClub & Record<string,unknown>>(
+      `SELECT id,name,financial_data FROM catalog_clubs WHERE source_sha256=$1 AND id=$2`,[career.catalogVersion,clubId]);
+    return this.loadRecurringContracts(context,career,origin,clubs.rows,origin.date.slice(0,7),end.slice(0,7));
+  }
+
   async readOverviewData(context: SaveContext, clubId: string, gameDate: string, start: string,
     page: number, pageSize: number, full: boolean) {
     // Reuse the legacy/prepared opening resolver without materializing history or writing an opening.
@@ -123,34 +165,61 @@ export class PostgresFinanceStore implements FinanceStore {
     if (!opening) return null;
     const cashCte = `WITH cash AS (
       SELECT t.transaction_id AS id,t.game_date AS date,t.recorded_at,e.entry_number,e.amount_cents AS cents,
-        t.original_transaction_id,
+        t.original_transaction_id,original.game_date AS original_date,
         CASE WHEN t.transaction_type='movement_reversal' THEN 'Estorno'
           WHEN t.transaction_type='infrastructure_financing' THEN 'Financiamento'
           WHEN t.transaction_type='club_transfer' THEN 'Transferência'
-          WHEN o.category IS NOT NULL AND e.amount_cents>0 THEN 'Receita'
-          WHEN o.category IS NOT NULL AND e.amount_cents<0 THEN 'Despesa'
-          ELSE 'Outros' END AS classification,
-        COALESCE(o.category,'Outros') AS category,
+          WHEN accounts.revenue<>0 THEN 'Receita'
+          WHEN accounts.expense<>0 THEN 'Despesa' ELSE 'Outros' END AS classification,
+        CASE WHEN original.transaction_type='infrastructure_financing' THEN 'Financiamento'
+          WHEN original.transaction_type='club_transfer' THEN 'Transferência'
+          WHEN accounts.revenue<>0 THEN 'Receita'
+          WHEN accounts.expense<>0 THEN 'Despesa' ELSE 'Outros' END AS original_classification,
+        COALESCE(o.category,original_obligation.category,'Outros') AS category,
+        accounts.revenue,accounts.expense,
+        CASE WHEN COALESCE(original.transaction_type,t.transaction_type)='infrastructure_financing' THEN e.amount_cents ELSE 0 END AS financing,
         (o.obligation_id IS NULL AND t.transaction_type IN ('obligation_receipt','obligation_payment')
           AND t.source_type IN ('ticket.revenue','match.prize','stadium.cost')) AS estimable
       FROM save_finance_entries e JOIN save_finance_transactions t USING(account_id,save_id,transaction_id)
+      LEFT JOIN save_finance_transactions original ON original.account_id=t.account_id AND original.save_id=t.save_id
+        AND original.transaction_id=t.original_transaction_id
       LEFT JOIN save_finance_obligations o ON o.account_id=t.account_id AND o.save_id=t.save_id
         AND o.settlement_transaction_id=t.transaction_id
+      LEFT JOIN save_finance_obligations original_obligation ON original_obligation.account_id=t.account_id
+        AND original_obligation.save_id=t.save_id AND original_obligation.settlement_transaction_id=original.transaction_id
+      CROSS JOIN LATERAL (SELECT
+        COALESCE(-sum(amount_cents) FILTER (WHERE account_code='operational_revenue'),0) AS revenue,
+        COALESCE(sum(amount_cents) FILTER (WHERE account_code='operational_expense'),0) AS expense
+        FROM save_finance_entries oe WHERE oe.account_id=e.account_id AND oe.save_id=e.save_id
+          AND oe.transaction_id=e.transaction_id AND oe.club_id=e.club_id) accounts
       WHERE e.account_id=$1 AND e.save_id=$2 AND e.club_id=$3 AND e.account_code='cash' AND t.game_date<=$4
     )`;
     const params = [context.accountId, context.saveId, clubId, gameDate, start];
     const totals = await this.executor.query<{ cash: string; net: string; revenue: string; expense: string; total: number }>(cashCte + `
       SELECT COALESCE(sum(cents),0)::text AS cash,
         COALESCE(sum(cents) FILTER(WHERE date>=$5),0)::text AS net,
-        COALESCE(sum(cents) FILTER(WHERE date>=$5 AND classification='Receita'),0)::text AS revenue,
-        COALESCE(-sum(cents) FILTER(WHERE date>=$5 AND classification='Despesa'),0)::text AS expense,
+        COALESCE(sum(revenue) FILTER(WHERE date>=$5),0)::text AS revenue,
+        COALESCE(sum(expense) FILTER(WHERE date>=$5),0)::text AS expense,
         count(*) FILTER(WHERE date>=$5)::int AS total FROM cash`, params);
     const entries = full ? (await this.executor.query<{
-      id: string; date: string; recordedAt: string; cents: string; classification: string; category: string; originalTransactionId: string | null;
+      id: string; date: string; recordedAt: string; cents: string; classification: string; category: string; originalTransactionId: string | null; originalDate: string | null; originalClassification: string | null;
     }>(cashCte + ` SELECT id::text||':'||entry_number::text AS id,date::text,recorded_at::text AS "recordedAt",
-        cents::text,classification,category,original_transaction_id AS "originalTransactionId" FROM cash WHERE date>=$5
+        cents::text,classification,category,original_transaction_id AS "originalTransactionId",
+        original_date::text AS "originalDate",original_classification AS "originalClassification" FROM cash WHERE date>=$5
         ORDER BY date DESC,recorded_at DESC,id DESC,entry_number DESC LIMIT $6 OFFSET $7`,
       [...params, pageSize, (page - 1) * pageSize])).rows : [];
+    const categoryTotals = full ? (await this.executor.query<{category:string;revenueCents:string;expenseCents:string;resultCents:string}>(cashCte + `
+      SELECT category,sum(revenue)::text AS "revenueCents",sum(expense)::text AS "expenseCents",
+        (sum(revenue)-sum(expense))::text AS "resultCents" FROM cash WHERE date>=$5
+        GROUP BY category ORDER BY category COLLATE "C"`,params)).rows : [];
+    const movements = full ? (await this.executor.query<{nonOperationalCents:string;financingCents:string}>(cashCte + `
+      SELECT COALESCE(sum(cents-revenue+expense),0)::text AS "nonOperationalCents",
+        COALESCE(sum(financing),0)::text AS "financingCents" FROM cash WHERE date>=$5`,params)).rows[0]!
+      : {nonOperationalCents:"0",financingCents:"0"};
+    const identities = full ? (await this.executor.query<import("../../domain/overview.js").CommitmentIdentity>(
+      `SELECT source_type AS "sourceType",source_id AS "sourceId",installment_number AS "installmentNumber",
+        amount_cents::text AS cents,due_date::text AS date,direction,state FROM save_finance_obligations
+       WHERE account_id=$1 AND save_id=$2 AND club_id=$3`,[context.accountId,context.saveId,clubId])).rows : [];
     const commitments = await this.executor.query<import("../../domain/overview.js").OpenCommitment>(
       `SELECT obligation_id::text AS id,due_date::text AS date,amount_cents::text AS cents,
         CASE WHEN club_id=$3 THEN direction WHEN direction='payable' THEN 'receivable' ELSE 'payable' END AS direction,
@@ -184,7 +253,9 @@ export class PostgresFinanceStore implements FinanceStore {
     const aggregate=totals.rows[0]!;
     return { openingCents: opening.openingBalanceCents,
       cashCents:(BigInt(opening.openingBalanceCents)+BigInt(aggregate.cash)).toString(),netCents:aggregate.net,
-      revenueCents:aggregate.revenue,expenseCents:aggregate.expense,total:aggregate.total,entries,commitments:commitments.rows,history };
+      revenueCents:aggregate.revenue,expenseCents:aggregate.expense,total:aggregate.total,entries,commitments:commitments.rows,history,
+      identities,composition:{categories:categoryTotals,...movements,netCents:aggregate.net,
+        operationalResultCents:(BigInt(aggregate.revenue)-BigInt(aggregate.expense)).toString()} };
   }
 
   async getCareer(context: SaveContext, lock = false): Promise<FinanceCareer | null> {

@@ -1,0 +1,178 @@
+{
+  "cases": [
+    {
+      "id": "labels",
+      "saveId": "42f3e85e-13b0-5f35-a442-bec8940f32b0",
+      "conflict": false,
+      "conflictReason": "",
+      "original": {
+        "obligation_id": "f061df3f-0cb5-4df6-8a66-d100f3b57a4f",
+        "origin_fingerprint": "418049e02ecd9fd1dda054897dced334626201e5b35e22dbcaeeaaa462678cdc",
+        "beneficiary_name": "Old display label",
+        "counterparty_name": "Old display label",
+        "amount_cents": "100",
+        "due_date": "2027-08-31",
+        "state": "scheduled"
+      },
+      "originalPreserved": true,
+      "reusedBatchNoEffects": true,
+      "annualContractedCents": "111200"
+    },
+    {
+      "id": "settled",
+      "saveId": "0a1446ff-84c3-599a-b16b-d08b9c611a93",
+      "conflict": false,
+      "conflictReason": "",
+      "original": {
+        "obligation_id": "e1f07214-e073-49d9-bb3d-9f5e086d15e1",
+        "origin_fingerprint": "bd4ddd040f99fcffde733814a7d75da6a20b63c6c0dab5378c98c7a91111dfe1",
+        "beneficiary_name": "QA expires September",
+        "counterparty_name": "QA expires September",
+        "amount_cents": "100",
+        "due_date": "2027-08-31",
+        "state": "settled"
+      },
+      "originalPreserved": true,
+      "reusedBatchNoEffects": true,
+      "annualContractedCents": "111200"
+    },
+    {
+      "id": "amount",
+      "saveId": "86d4b8b8-176f-579c-98bf-1962d1146e2c",
+      "conflict": true,
+      "conflictReason": "FINANCE_OBLIGATION_ORIGIN_CONFLICT",
+      "original": {
+        "obligation_id": "124e88fe-d7f9-485a-babf-24f6b049f097",
+        "origin_fingerprint": "f958238824779b247eb81c47c117606c7b03479bf192c2c814720cbbcf7e461e",
+        "beneficiary_name": "QA expires September",
+        "counterparty_name": "QA expires September",
+        "amount_cents": "101",
+        "due_date": "2027-08-31",
+        "state": "scheduled"
+      },
+      "originalPreserved": true,
+      "rollbackState": {
+        "save": [
+          {
+            "revision": "10"
+          }
+        ],
+        "due": [
+          {
+            "competence": "2027-07-01",
+            "cursor_club_id": null,
+            "completed": true
+          }
+        ],
+        "schedule": [
+          {
+            "competence": "2027-08-01",
+            "cursor_club_id": null,
+            "completed": true
+          }
+        ],
+        "count": [
+          {
+            "obligations": 8,
+            "events": 17,
+            "receipts": 10
+          }
+        ]
+      },
+      "reusedBatchNoEffects": false,
+      "annualContractedCents": null
+    },
+    {
+      "id": "date",
+      "saveId": "8f758755-95fc-5f78-953d-b08df8890f83",
+      "conflict": true,
+      "conflictReason": "FINANCE_OBLIGATION_ORIGIN_CONFLICT",
+      "original": {
+        "obligation_id": "d9a5425e-77eb-4fa2-9e59-f2afa33529bb",
+        "origin_fingerprint": "c4f673a0a0ee4fdfae131cb67c714e97d1361a1ac14f181f69418e932d0db74b",
+        "beneficiary_name": "QA expires September",
+        "counterparty_name": "QA expires September",
+        "amount_cents": "100",
+        "due_date": "2027-08-30",
+        "state": "scheduled"
+      },
+      "originalPreserved": true,
+      "rollbackState": {
+        "save": [
+          {
+            "revision": "10"
+          }
+        ],
+        "due": [
+          {
+            "competence": "2027-07-01",
+            "cursor_club_id": null,
+            "completed": true
+          }
+        ],
+        "schedule": [
+          {
+            "competence": "2027-08-01",
+            "cursor_club_id": null,
+            "completed": true
+          }
+        ],
+        "count": [
+          {
+            "obligations": 8,
+            "events": 17,
+            "receipts": 10
+          }
+        ]
+      },
+      "reusedBatchNoEffects": false,
+      "annualContractedCents": null
+    },
+    {
+      "id": "beneficiary",
+      "saveId": "55559522-6219-5f60-8aba-7c2c31fe3ef6",
+      "conflict": true,
+      "conflictReason": "FINANCE_OBLIGATION_ORIGIN_CONFLICT",
+      "original": {
+        "obligation_id": "8f40cb0e-98a7-44b5-bda5-5c57834eb6f2",
+        "origin_fingerprint": "a7b0ac6efdd62b81bc16851c55fccea1dfdf44519cea86804b3d9e1d1a4abb0d",
+        "beneficiary_name": "QA expires September",
+        "counterparty_name": "QA expires September",
+        "amount_cents": "100",
+        "due_date": "2027-08-31",
+        "state": "scheduled"
+      },
+      "originalPreserved": true,
+      "rollbackState": {
+        "save": [
+          {
+            "revision": "10"
+          }
+        ],
+        "due": [
+          {
+            "competence": "2027-07-01",
+            "cursor_club_id": null,
+            "completed": true
+          }
+        ],
+        "schedule": [
+          {
+            "competence": "2027-08-01",
+            "cursor_club_id": null,
+            "completed": true
+          }
+        ],
+        "count": [
+          {
+            "obligations": 8,
+            "events": 17,
+            "receipts": 10
+          }
+        ]
+      },
+      "reusedBatchNoEffects": false,
+      "annualContractedCents": null
+    }
+  ]
+}

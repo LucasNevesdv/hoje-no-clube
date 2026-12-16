@@ -1,0 +1,113 @@
+{
+  "viewports": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "hasTouch": false,
+      "isMobile": false,
+      "saveId": "ebd3fcea-24ec-5d3a-a42b-da6146fc0d7c",
+      "continueMs": 640.6872000000003,
+      "persisted": [
+        {
+          "beneficiary_name": "Ana",
+          "state": "settled"
+        },
+        {
+          "beneficiary_name": "Bruno",
+          "state": "overdue"
+        },
+        {
+          "beneficiary_name": "Carlos",
+          "state": "overdue"
+        }
+      ],
+      "lostResponse": true,
+      "replayKeysEqual": true,
+      "staleTwoTabs": false,
+      "expiredSessionResumed": true,
+      "lateResponseSaveSwitch": true,
+      "busyPhysicalDoubleClickBlocked": true,
+      "simulationImmutableCounts": {
+        "transactions": 1,
+        "obligations": 3,
+        "events": 8,
+        "receipts": 8
+      }
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "hasTouch": true,
+      "isMobile": true,
+      "saveId": "8f4db814-494f-5905-aa69-7805f7d4950a",
+      "continueMs": 413.92669999999634,
+      "persisted": [
+        {
+          "beneficiary_name": "Ana",
+          "state": "settled"
+        },
+        {
+          "beneficiary_name": "Bruno",
+          "state": "overdue"
+        },
+        {
+          "beneficiary_name": "Carlos",
+          "state": "overdue"
+        }
+      ],
+      "lostResponse": false,
+      "replayKeysEqual": null,
+      "staleTwoTabs": true,
+      "expiredSessionResumed": false,
+      "lateResponseSaveSwitch": false,
+      "busyPhysicalDoubleClickBlocked": false,
+      "simulationImmutableCounts": {
+        "transactions": 1,
+        "obligations": 3,
+        "events": 8,
+        "receipts": 8
+      }
+    },
+    {
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "hasTouch": true,
+      "isMobile": true,
+      "saveId": "59c49f1a-f031-5d42-b98a-93a46b4240bb",
+      "continueMs": 560.4361999999965,
+      "persisted": [
+        {
+          "beneficiary_name": "Ana",
+          "state": "settled"
+        },
+        {
+          "beneficiary_name": "Bruno",
+          "state": "overdue"
+        },
+        {
+          "beneficiary_name": "Carlos",
+          "state": "overdue"
+        }
+      ],
+      "lostResponse": false,
+      "replayKeysEqual": null,
+      "staleTwoTabs": false,
+      "expiredSessionResumed": false,
+      "lateResponseSaveSwitch": false,
+      "busyPhysicalDoubleClickBlocked": false,
+      "simulationImmutableCounts": {
+        "transactions": 1,
+        "obligations": 3,
+        "events": 8,
+        "receipts": 8
+      }
+    }
+  ],
+  "errors": []
+}

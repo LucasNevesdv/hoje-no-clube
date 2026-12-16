@@ -1401,7 +1401,14 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await card.screenshot({path:`${evidence}/card-desktop.png`});await card.click();
     await expect(page.getByRole('heading',{name:'Financeiro',exact:true})).toBeVisible();
     await expect(page.locator('.finance-summary')).toContainText('1.250,00');
-    await expect(page.locator('.finance-projections')).toContainText('1.370,00');
+    // The pinned Northvale fixture has two athletes earning 400000 cents monthly.
+    // Open sale/work installments add 12000; salary obligations are projected even before worker materialization.
+    const payroll=await migratorPool.query<{players:number;monthly:string}>(`SELECT count(*)::int AS players,
+      sum((financial_data->>'salario_mensal')::bigint*100)::text AS monthly FROM catalog_players
+      WHERE source_sha256=(SELECT catalog_version_sha256 FROM saves WHERE id=$1) AND club_id=$2`,[id,clubId]);
+    expect(payroll.rows[0]).toEqual({players:2,monthly:'800000'});
+    await expect(page.locator('.finance-projections article').nth(0).locator('strong').first()).toHaveText(/−R\$\s6\.630,00/);
+    await expect(page.locator('.finance-projections article').nth(1).locator('strong').first()).toHaveText(/−R\$\s94\.630,00/);
     await expect(page.locator('.finance-projections')).toContainText('Histórico insuficiente');
     await expect(page.locator('.finance-ledger')).toContainText('Venda parcelada');
     await page.screenshot({path:`${evidence}/extrato-desktop.png`,fullPage:true});

@@ -1,0 +1,7 @@
+﻿{
+    "command":  "Node26.14.0 Playwright test (equivalente npm run test:e2e sem carregar .env)",
+    "databasePort":  5436,
+    "initialState":  "reused QA cluster, catalogs and prepared versions from complete previous E2E/Vitest",
+    "exitCode":  0,
+    "elapsedSeconds":  499.3164883
+}

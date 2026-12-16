@@ -1,0 +1,64 @@
+[
+  {
+    "QUERY PLAN": [
+      {
+        "Plan": {
+          "Node Type": "Hash Join",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Join Type": "Inner",
+          "Startup Cost": 4698.9,
+          "Total Cost": 29179.17,
+          "Plan Rows": 78429,
+          "Plan Width": 132,
+          "Disabled": false,
+          "Inner Unique": true,
+          "Hash Cond": "(p.id = i.occurrence_id)",
+          "Plans": [
+            {
+              "Node Type": "Seq Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Relation Name": "catalog_players",
+              "Alias": "p",
+              "Startup Cost": 0,
+              "Total Cost": 20598.54,
+              "Plan Rows": 78371,
+              "Plan Width": 103,
+              "Disabled": false,
+              "Filter": "(source_sha256 = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987'::text)"
+            },
+            {
+              "Node Type": "Hash",
+              "Parent Relationship": "Inner",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 2492.54,
+              "Total Cost": 2492.54,
+              "Plan Rows": 78429,
+              "Plan Width": 100,
+              "Disabled": false,
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Relation Name": "identity_occurrence_assignments",
+                  "Alias": "i",
+                  "Startup Cost": 0,
+                  "Total Cost": 2492.54,
+                  "Plan Rows": 78429,
+                  "Plan Width": 100,
+                  "Disabled": false,
+                  "Filter": "(source_sha256 = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987'::text)"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

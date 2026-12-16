@@ -1,0 +1,196 @@
+{
+  "models": [
+    {
+      "model": 2,
+      "saveId": "daa4e765-f9ed-53f1-93d3-2fb87c018be4",
+      "catalogVersion": "775c500950c33e39fd2f2182d6c5ed00dbedb800d47524b7c69f72a13d56a70f",
+      "before": [
+        {
+          "club": "alignment-0-0",
+          "cashCents": "5000000",
+          "annual": {
+            "end": "2027-12-31",
+            "contractedCents": "-70000",
+            "receivablesCents": "0",
+            "payablesCents": "5070000",
+            "history": {
+              "months": 0,
+              "start": "2027-01-01",
+              "end": "2027-02-28",
+              "incomeCents": "0",
+              "expenseCents": "0"
+            },
+            "insufficientHistory": true,
+            "scenarios": [
+              {
+                "name": "Conservador",
+                "incomePercent": 80,
+                "expensePercent": 120,
+                "estimatedCents": "0",
+                "balanceCents": "-70000"
+              },
+              {
+                "name": "Provável",
+                "incomePercent": 100,
+                "expensePercent": 100,
+                "estimatedCents": "0",
+                "balanceCents": "-70000"
+              },
+              {
+                "name": "Otimista",
+                "incomePercent": 120,
+                "expensePercent": 80,
+                "estimatedCents": "0",
+                "balanceCents": "-70000"
+              }
+            ]
+          }
+        }
+      ],
+      "after": [
+        {
+          "club": "alignment-0-0",
+          "cashCents": "5000000",
+          "annual": {
+            "end": "2027-12-31",
+            "contractedCents": "-70000",
+            "receivablesCents": "0",
+            "payablesCents": "5070000",
+            "history": {
+              "months": 0,
+              "start": "2027-01-01",
+              "end": "2027-02-28",
+              "incomeCents": "0",
+              "expenseCents": "0"
+            },
+            "insufficientHistory": true,
+            "scenarios": [
+              {
+                "name": "Conservador",
+                "incomePercent": 80,
+                "expensePercent": 120,
+                "estimatedCents": "0",
+                "balanceCents": "-70000"
+              },
+              {
+                "name": "Provável",
+                "incomePercent": 100,
+                "expensePercent": 100,
+                "estimatedCents": "0",
+                "balanceCents": "-70000"
+              },
+              {
+                "name": "Otimista",
+                "incomePercent": 120,
+                "expensePercent": 80,
+                "estimatedCents": "0",
+                "balanceCents": "-70000"
+              }
+            ]
+          }
+        }
+      ],
+      "clubBMaterializedPayroll": {
+        "cents": "320000",
+        "count": 1
+      },
+      "fixtureKind": "Direct financial responsibility A→B→A→release; transfer/loan operational UI not asserted"
+    },
+    {
+      "model": 1,
+      "saveId": "db0853de-aaa7-5c95-a582-40ff19eff63e",
+      "catalogVersion": "775c500950c33e39fd2f2182d6c5ed00dbedb800d47524b7c69f72a13d56a70f",
+      "before": [
+        {
+          "club": "alignment-0-0",
+          "cashCents": "5000000",
+          "annual": {
+            "end": "2027-12-31",
+            "contractedCents": "-70000",
+            "receivablesCents": "0",
+            "payablesCents": "5070000",
+            "history": {
+              "months": 0,
+              "start": "2027-01-01",
+              "end": "2027-02-28",
+              "incomeCents": "0",
+              "expenseCents": "0"
+            },
+            "insufficientHistory": true,
+            "scenarios": [
+              {
+                "name": "Conservador",
+                "incomePercent": 80,
+                "expensePercent": 120,
+                "estimatedCents": "0",
+                "balanceCents": "-70000"
+              },
+              {
+                "name": "Provável",
+                "incomePercent": 100,
+                "expensePercent": 100,
+                "estimatedCents": "0",
+                "balanceCents": "-70000"
+              },
+              {
+                "name": "Otimista",
+                "incomePercent": 120,
+                "expensePercent": 80,
+                "estimatedCents": "0",
+                "balanceCents": "-70000"
+              }
+            ]
+          }
+        }
+      ],
+      "after": [
+        {
+          "club": "alignment-0-0",
+          "cashCents": "5000000",
+          "annual": {
+            "end": "2027-12-31",
+            "contractedCents": "-70000",
+            "receivablesCents": "0",
+            "payablesCents": "5070000",
+            "history": {
+              "months": 0,
+              "start": "2027-01-01",
+              "end": "2027-02-28",
+              "incomeCents": "0",
+              "expenseCents": "0"
+            },
+            "insufficientHistory": true,
+            "scenarios": [
+              {
+                "name": "Conservador",
+                "incomePercent": 80,
+                "expensePercent": 120,
+                "estimatedCents": "0",
+                "balanceCents": "-70000"
+              },
+              {
+                "name": "Provável",
+                "incomePercent": 100,
+                "expensePercent": 100,
+                "estimatedCents": "0",
+                "balanceCents": "-70000"
+              },
+              {
+                "name": "Otimista",
+                "incomePercent": 120,
+                "expensePercent": 80,
+                "estimatedCents": "0",
+                "balanceCents": "-70000"
+              }
+            ]
+          }
+        }
+      ],
+      "clubBMaterializedPayroll": {
+        "cents": "320000",
+        "count": 1
+      },
+      "fixtureKind": "Direct financial responsibility A→B→A→release; transfer/loan operational UI not asserted"
+    }
+  ]
+}

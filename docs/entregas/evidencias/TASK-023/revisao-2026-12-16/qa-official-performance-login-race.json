@@ -1,0 +1,15 @@
+{
+  "catalogVersion": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "officialOccurrences": 78405,
+  "concurrentHeavyLoad": false,
+  "nodeVersion": "v26.14.0",
+  "chromiumVersion": "158.0.8127.18",
+  "postgresVersion": "18.6",
+  "fixtureSetupMs": 770.0164999999997,
+  "club": {
+    "id": "c_958561530db5b3b2",
+    "name": "Novorizontino"
+  },
+  "saveId": "99a59aac-a766-577b-9621-9fd9e4ad30d2",
+  "failure": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Meus jogos', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'Meus jogos', exact: true }) with timeout 5000ms\n  - waiting for getByRole('heading', { name: 'Meus jogos', exact: true })\n\n    at captureRawStack (C:\\Users\\Inclu\\Projetos\\FUTEBAS\\node_modules\\playwright-core\\lib\\coreBundle.js:9551:17)\n    at callMatcherAsStep (C:\\Users\\Inclu\\Projetos\\FUTEBAS\\node_modules\\playwright\\lib\\matchers\\expect.js:13342:57)\n    at Object.toBeVisible (C:\\Users\\Inclu\\Projetos\\FUTEBAS\\node_modules\\playwright\\lib\\matchers\\expect.js:13334:23)\n    at <anonymous> (C:\\Users\\Inclu\\Projetos\\FUTEBAS\\backend\\tests\\qa\\task023-review-official-performance.ts:29:121)"
+}

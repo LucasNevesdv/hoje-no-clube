@@ -1,0 +1,53 @@
+[
+  {
+    "saveId": "d958e850-f1d1-5b05-9baa-6b23a0d499a6",
+    "model": 2,
+    "summaryReads": 3,
+    "cashCents": "3200000000",
+    "countsUnchanged": {
+      "revision": "40",
+      "obligations": 36,
+      "transactions": 38,
+      "events": 100,
+      "outbox": 100,
+      "receipts": 40,
+      "openings": 1
+    },
+    "coldOpening": false,
+    "restartedWorkerNoWork": true
+  },
+  {
+    "saveId": "f85ddc9a-5d70-56f1-9a0d-1dde2f4fb618",
+    "model": 1,
+    "summaryReads": 3,
+    "cashCents": "3200000000",
+    "countsUnchanged": {
+      "revision": "38",
+      "obligations": 36,
+      "transactions": 36,
+      "events": 98,
+      "outbox": 98,
+      "receipts": 38,
+      "openings": 1
+    },
+    "coldOpening": false,
+    "restartedWorkerNoWork": true
+  },
+  {
+    "saveId": "b31ef8f7-e5e9-55c2-9478-8cd89492af69",
+    "model": 2,
+    "summaryReads": 3,
+    "cashCents": "100000",
+    "countsUnchanged": {
+      "revision": "2",
+      "obligations": 0,
+      "transactions": 0,
+      "events": 2,
+      "outbox": 2,
+      "receipts": 2,
+      "openings": 0
+    },
+    "coldOpening": true,
+    "restartedWorkerNoWork": false
+  }
+]

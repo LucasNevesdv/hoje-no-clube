@@ -1,0 +1,54 @@
+{
+  "activeBefore": [],
+  "readValidateMs": 1942.7242,
+  "sourceSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "counts": {
+    "countries": 96,
+    "divisions": 200,
+    "clubs": 3326,
+    "linkedPlayers": 78348,
+    "freePlayers": 57,
+    "playerOccurrences": 78405,
+    "stadiums": 3326,
+    "coaches": 3326,
+    "playerPositions": 140136
+  },
+  "import": {
+    "sourceSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "counts": {
+      "countries": 96,
+      "divisions": 200,
+      "clubs": 3326,
+      "linkedPlayers": 78348,
+      "freePlayers": 57,
+      "playerOccurrences": 78405,
+      "stadiums": 3326,
+      "coaches": 3326,
+      "playerPositions": 140136
+    },
+    "alreadyImported": false
+  },
+  "importMs": 21365.3125,
+  "identity": 78405,
+  "identityMs": 4971.7507000000005,
+  "alignment": {
+    "applied": 3,
+    "matched": true
+  },
+  "prepared": {
+    "sourceSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "projectionVersion": 1,
+    "rulesVersion": 2,
+    "reused": false,
+    "preparationMs": 2908402,
+    "playerCount": 78405,
+    "clubCount": 3326,
+    "divisionCount": 200,
+    "calendarRowCount": 2400,
+    "editionCount": 24,
+    "matchCount": 8232,
+    "preparedBytes": 14901834
+  },
+  "prepareMs": 2908488.1607,
+  "activeAfter": []
+}

@@ -1,0 +1,203 @@
+{
+  "saveId": "49a8c0e1-d9cb-518d-89a1-79198b41cd22",
+  "results": [
+    {
+      "step": {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "49a8c0e1-d9cb-518d-89a1-79198b41cd22",
+        "blocked": []
+      },
+      "before": {
+        "revision": "10",
+        "obligations": 8,
+        "events": 17,
+        "receipts": 10
+      },
+      "after": {
+        "revision": "10",
+        "obligations": 8,
+        "events": 17,
+        "receipts": 10
+      }
+    },
+    {
+      "step": {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "49a8c0e1-d9cb-518d-89a1-79198b41cd22",
+        "blocked": []
+      },
+      "before": {
+        "revision": "10",
+        "obligations": 8,
+        "events": 17,
+        "receipts": 10
+      },
+      "after": {
+        "revision": "10",
+        "obligations": 8,
+        "events": 17,
+        "receipts": 10
+      }
+    },
+    {
+      "step": {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "49a8c0e1-d9cb-518d-89a1-79198b41cd22",
+        "blocked": []
+      },
+      "before": {
+        "revision": "10",
+        "obligations": 8,
+        "events": 17,
+        "receipts": 10
+      },
+      "after": {
+        "revision": "10",
+        "obligations": 8,
+        "events": 17,
+        "receipts": 10
+      }
+    },
+    {
+      "step": {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "49a8c0e1-d9cb-518d-89a1-79198b41cd22",
+        "blocked": []
+      },
+      "before": {
+        "revision": "10",
+        "obligations": 8,
+        "events": 17,
+        "receipts": 10
+      },
+      "after": {
+        "revision": "10",
+        "obligations": 8,
+        "events": 17,
+        "receipts": 10
+      }
+    },
+    {
+      "step": {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "49a8c0e1-d9cb-518d-89a1-79198b41cd22",
+        "blocked": []
+      },
+      "before": {
+        "revision": "10",
+        "obligations": 8,
+        "events": 17,
+        "receipts": 10
+      },
+      "after": {
+        "revision": "10",
+        "obligations": 8,
+        "events": 17,
+        "receipts": 10
+      }
+    },
+    {
+      "step": {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "49a8c0e1-d9cb-518d-89a1-79198b41cd22",
+        "blocked": []
+      },
+      "before": {
+        "revision": "10",
+        "obligations": 8,
+        "events": 17,
+        "receipts": 10
+      },
+      "after": {
+        "revision": "10",
+        "obligations": 8,
+        "events": 17,
+        "receipts": 10
+      }
+    },
+    {
+      "step": {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "49a8c0e1-d9cb-518d-89a1-79198b41cd22",
+        "blocked": []
+      },
+      "before": {
+        "revision": "10",
+        "obligations": 8,
+        "events": 17,
+        "receipts": 10
+      },
+      "after": {
+        "revision": "10",
+        "obligations": 8,
+        "events": 17,
+        "receipts": 10
+      }
+    },
+    {
+      "step": {
+        "claimed": true,
+        "obligations": 8,
+        "saveId": "49a8c0e1-d9cb-518d-89a1-79198b41cd22",
+        "blocked": []
+      },
+      "before": {
+        "revision": "10",
+        "obligations": 8,
+        "events": 17,
+        "receipts": 10
+      },
+      "after": {
+        "revision": "11",
+        "obligations": 16,
+        "events": 26,
+        "receipts": 11
+      }
+    },
+    {
+      "step": {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "49a8c0e1-d9cb-518d-89a1-79198b41cd22",
+        "blocked": []
+      },
+      "before": {
+        "revision": "11",
+        "obligations": 16,
+        "events": 26,
+        "receipts": 11
+      },
+      "after": {
+        "revision": "11",
+        "obligations": 16,
+        "events": 26,
+        "receipts": 11
+      }
+    },
+    {
+      "step": {
+        "claimed": false,
+        "blocked": []
+      },
+      "before": {
+        "revision": "11",
+        "obligations": 16,
+        "events": 26,
+        "receipts": 11
+      },
+      "after": {
+        "revision": "11",
+        "obligations": 16,
+        "events": 26,
+        "receipts": 11
+      }
+    }
+  ]
+}

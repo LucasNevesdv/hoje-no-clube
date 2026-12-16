@@ -1,0 +1,88 @@
+[
+  {
+    "model": 2,
+    "totalEntries": 38,
+    "pageOneEntries": 1,
+    "composition": {
+      "categories": [
+        {
+          "category": "Outros",
+          "revenueCents": "0",
+          "expenseCents": "0",
+          "resultCents": "0"
+        },
+        {
+          "category": "direitos_tv",
+          "revenueCents": "3000000000",
+          "expenseCents": "0",
+          "resultCents": "3000000000"
+        },
+        {
+          "category": "patrocinio",
+          "revenueCents": "1800000000",
+          "expenseCents": "0",
+          "resultCents": "1800000000"
+        },
+        {
+          "category": "salario_funcionarios",
+          "revenueCents": "0",
+          "expenseCents": "3600000000",
+          "resultCents": "-3600000000"
+        }
+      ],
+      "nonOperationalCents": "0",
+      "financingCents": "0",
+      "netCents": "1200000000",
+      "operationalResultCents": "1200000000"
+    },
+    "reconciliation": {
+      "revenueCents": "4800000000",
+      "expenseCents": "3600000000",
+      "debtCents": "0",
+      "cashCents": "3200000000"
+    },
+    "readOnlyRevision": {
+      "revision": "40"
+    }
+  },
+  {
+    "model": 1,
+    "totalEntries": 36,
+    "pageOneEntries": 1,
+    "composition": {
+      "categories": [
+        {
+          "category": "direitos_tv",
+          "revenueCents": "3000000000",
+          "expenseCents": "0",
+          "resultCents": "3000000000"
+        },
+        {
+          "category": "patrocinio",
+          "revenueCents": "1800000000",
+          "expenseCents": "0",
+          "resultCents": "1800000000"
+        },
+        {
+          "category": "salario_funcionarios",
+          "revenueCents": "0",
+          "expenseCents": "3600000000",
+          "resultCents": "-3600000000"
+        }
+      ],
+      "nonOperationalCents": "0",
+      "financingCents": "0",
+      "netCents": "1200000000",
+      "operationalResultCents": "1200000000"
+    },
+    "reconciliation": {
+      "revenueCents": "4800000000",
+      "expenseCents": "3600000000",
+      "debtCents": "0",
+      "cashCents": "3200000000"
+    },
+    "readOnlyRevision": {
+      "revision": "38"
+    }
+  }
+]

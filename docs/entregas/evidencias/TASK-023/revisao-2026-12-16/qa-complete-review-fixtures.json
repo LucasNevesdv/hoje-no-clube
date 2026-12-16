@@ -1,0 +1,47 @@
+{
+  "fixtures": [
+    {
+      "case": "future-B-current-A",
+      "model": 2,
+      "accountId": "a65892c9-a6be-4847-86a1-15647ee5a767",
+      "saveId": "0327a568-4f54-5127-a918-17a1e8acb1d0",
+      "expected": "Successful read: original A until July, B after July",
+      "observed": "read succeeded, future B=3720000 cents"
+    },
+    {
+      "case": "future-B-current-A",
+      "model": 1,
+      "accountId": "a65892c9-a6be-4847-86a1-15647ee5a767",
+      "saveId": "601a2894-8f87-5302-96d0-c5105d64cc7d",
+      "expected": "Successful read: original A until July, B after July",
+      "observed": "read succeeded, future B=3720000 cents"
+    },
+    {
+      "case": "snapshot-current-B-loses-initial-A",
+      "model": 1,
+      "accountId": "a65892c9-a6be-4847-86a1-15647ee5a767",
+      "saveId": "2d807e13-476a-57ae-990b-6bc0c05ec47e",
+      "expectedAnnualPayablesCents": "3870000",
+      "observedAnnualPayablesCents": "3870000",
+      "oracle": "150000 initial A Jan1–16 +3720000 other initial athlete; B dated term only; no redundant initial A term"
+    },
+    {
+      "case": "explicit-zero-future-term",
+      "model": 1,
+      "accountId": "a65892c9-a6be-4847-86a1-15647ee5a767",
+      "saveId": "15663dc6-e5ce-5590-a575-c4696ba22420",
+      "januaryPayablesCents": "310000",
+      "annualPayablesCents": "3720000",
+      "zeroSalaryRespected": true
+    },
+    {
+      "case": "explicit-zero-future-cut",
+      "model": 1,
+      "accountId": "a65892c9-a6be-4847-86a1-15647ee5a767",
+      "saveId": "22b63394-96f0-531a-80da-b7adfb23b49e",
+      "januaryPayablesCents": "310000",
+      "annualPayablesCents": "3720000",
+      "zeroSalaryRespected": true
+    }
+  ]
+}

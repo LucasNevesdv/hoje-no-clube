@@ -68,6 +68,25 @@ No PC 2, com npm run dev, o fluxo autenticado foi Meus jogos → Vaga 1 → Cont
 
 ## Evidência e fechamento
 
+### Revisão financeira TASK-023 — 16/12/2026
+
+Baseline `a1fe9aaaad423e43c996768188002451843ed998`, corrigenda autorizada por Lucas, aceite em aberto. Endpoint isolado `127.0.0.1:5435`, inicialmente sem contas/saves/cópias. Produto ainda intacto durante as provas anteriores ao patch.
+
+| ID | Severidade | Achado | Estado e evidência |
+|---|---|---|---|
+| FIN-023-01 | Alta | Previsão considera apenas obrigações materializadas, omitindo contratos futuros | VERIFICADO. Antes: 20 mi/24 mi, regressão literal exit1. Depois: 32 mi nos dois formatos; 12 competências, materialização, liquidação e caixa final conciliados. Oficial: central≤509,67ms, financeiro≤283,97ms, 22 atletas por índice. |
+| FIN-023-02 | Alta | Quitação por categoria não disponível no frontend | VERIFICADO FUNCIONALMENTE. Ausência anterior confirmada estaticamente; após integração, Chromium/API/SQL comprovaram D02, integral, insuficiência, retry após resposta perdida, reload, duas abas, 401 e troca de save, incluindo toque explícito em duas paisagens. |
+| FIN-023-03 | Média | Simulador cobra mês integral em vez de responsabilidade proporcional | VERIFICADO. Antes: 310000 contra 160000 centavos em16/01. Depois: função de folha compartilhada no backend, oráculo independente/HTTP/SQL e limites de fevereiro28/29/arredondamento/fim exclusivo, sem escrita. |
+| FIN-023-04 | Média | Sem composição por categoria e UUID como descrição de estorno | VERIFICADO. Totais completos antes da paginação e contas contábeis conciliados; estorno fora do mês original separado de operação, descrição legível. O par numérico do baseline já conciliava e não foi chamado de defeito aritmético. |
+| R23-REV-01 | Alta | Snapshot perde salário original de A após mudança para B | CORRIGIDO E VERIFICADO em clones completos: 3870000 centavos em A, incluindo150000 proporcionais omitidos antes; origem preservada separada do estado atual. |
+| R23-REV-02 | Alta | Termo futuro contratado é rejeitado contra vínculo atual | CORRIGIDO E VERIFICADO nos dois formatos; termos futuros não exigem transferência antecipada, mantendo coerência atual/histórica. |
+| R23-REV-03 | Alta | Conhecer termo/corte futuro descarta salário zero e duração persistidos | CORRIGIDO E VERIFICADO: zero, centavos diferentes do metadado e duração persistida são preservados enquanto a transição não é efetiva. Histórico apagado não é reconstruído por suposição. |
+| R23-QA-01 | Alta | Worker duplica tentativa de origem futura já materializada | CORRIGIDO E VERIFICADO. Regressão exit1→exit0 nas mesmas obrigação/carreira/cursor; reuso de programada/liquidada, misto, rótulos preservados, conflitos com rollback e dois workers reais sem duplicação. |
+
+[Relatório da revisão](../../entregas/TASK-023.md#revisão-independente-solicitada-em-16122026), [baseline QA](../../entregas/evidencias/TASK-023/revisao-2026-12-16/qa-baseline.json), [matriz independente](../../entregas/evidencias/TASK-023/revisao-2026-12-16/qa-matriz.md), [resultados](../../entregas/evidencias/TASK-023/revisao-2026-12-16/qa-resultados.md), [plano de engenharia](../../entregas/evidencias/TASK-023/revisao-2026-12-16/plano-engenharia.md). Gates locais e desempenho oficial passaram; commit/push/Actions ficam registrados no fechamento de publicação. TASK-023 PRONTA_PARA_REVISAO, aceite de Lucas em aberto; TASK-024 não iniciada; TASK-022 APROVADA.
+
+### Evidências históricas anteriores
+
 - QA-50 foi reproduzido em integração PostgreSQL `prepared-world`: numa carreira descartável v2 com 17 clubes, o worker processou lote parcial de 16; após inserir override de saldo zero no clube do gestor, `saves.get` devolveu 5.000.000 centavos. A causa foi validada pela regressão pós-correção: aberturas agora são criadas somente para clubes com inputs financeiros; a referência do cursor permanece coberta por recovery. `prepared-world.integration.test.ts` completo passou 2/2 em 4,01 s e verificou saldo zero, nenhuma abertura sem inputs, cópia utilizável/cursor e retomada do save original sem duplicar lote ou obrigação. QA-50 está fechado tecnicamente; sem aceite do usuário. O teste financeiro também revelou uma assertion desatualizada que contava o evento operacional `finance.recurring-batch-recorded` como operação financeira duplicada; tipos, outbox e ausência de obrigações foram reconciliados e o teste passou após ajuste.
 
 - O relatório externo registra 43 achados na revisão do hash indicado. Os resultados da VM não são apresentados como reprodução no PC 2.

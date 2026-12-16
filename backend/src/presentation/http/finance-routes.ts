@@ -22,6 +22,22 @@ export function registerFinanceRoutes(
   authApplication: AuthApplication,
   config: ApiConfig
 ): void {
+  server.post<{Params:{saveId:string;clubId:string};Body:import("../../modules/finance/domain/impact.js").FinanceImpact}>(
+    "/saves/:saveId/finance/clubs/:clubId/simulate-impact",{
+      preHandler:requireSaveAccess(authApplication,"read",config),
+      schema:{params:{type:"object",required:["saveId","clubId"],properties:{saveId:{type:"string",format:"uuid"},clubId:{type:"string",minLength:1,maxLength:200}}},
+        body:{type:"object",additionalProperties:false,required:["immediateCents","installments","monthlySalaryCents","salaryStartsOn","salaryEndsOn"],properties:{
+          immediateCents:{type:"string",pattern:"^-?(0|[1-9][0-9]*)$",maxLength:20},monthlySalaryCents:{type:"string",pattern:"^(0|[1-9][0-9]*)$",maxLength:19},
+          salaryStartsOn:{type:"string",format:"date"},salaryEndsOn:{type:"string",format:"date"},installments:{type:"array",maxItems:100,items:{type:"object",additionalProperties:false,
+            required:["date","cents"],properties:{date:{type:"string",format:"date"},cents:{type:"string",pattern:"^-?(0|[1-9][0-9]*)$",maxLength:20}}}}}}}
+    },async(request,reply)=>{
+      reply.header("cache-control","no-store");
+      if(!request.authorizedSaveContext)return reply.code(404).send({error:"save_not_found"});
+      try{
+        const simulation=await application.simulateImpact(request.authorizedSaveContext,request.params.clubId,request.body);
+        return simulation?reply.send({simulation}):reply.code(404).send({error:"club_not_found"});
+      }catch(error){const handled=sendFinanceError(reply,error);if(handled)return handled;throw error;}
+    });
   server.get<{ Params: { saveId: string; clubId: string }; Querystring: {
     period?: "month" | "year"; view?: "summary" | "full"; page?: number; pageSize?: number;
   } }>("/saves/:saveId/finance/clubs/:clubId/overview", {
@@ -39,9 +55,11 @@ export function registerFinanceRoutes(
     reply.header("cache-control", "no-store");
     const context=request.authorizedSaveContext;
     if (!context) return reply.code(404).send({error:"save_not_found"});
-    const value=await application.overview(context,request.params.clubId,request.query.period,request.query.view,
-      request.query.page,request.query.pageSize);
-    return value ? reply.send({finance:value}) : reply.code(404).send({error:"club_not_found"});
+    try {
+      const value=await application.overview(context,request.params.clubId,request.query.period,request.query.view,
+        request.query.page,request.query.pageSize);
+      return value ? reply.send({finance:value}) : reply.code(404).send({error:"club_not_found"});
+    } catch(error) {const handled=sendFinanceError(reply,error);if(handled)return handled;throw error;}
   });
   server.get<{ Params: { saveId: string; clubId: string }; Querystring: { page?: number; pageSize?: number } }>(
     "/saves/:saveId/finance/clubs/:clubId",

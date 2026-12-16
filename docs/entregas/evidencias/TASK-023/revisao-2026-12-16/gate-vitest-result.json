@@ -1,0 +1,6 @@
+﻿{
+    "command":  "Node26.14.0 Vitest run (equivalente npm test sem carregar .env)",
+    "databasePort":  5436,
+    "exitCode":  1,
+    "elapsedSeconds":  396.109755
+}

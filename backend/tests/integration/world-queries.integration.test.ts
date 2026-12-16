@@ -203,6 +203,7 @@ afterAll(async () => {
   await Promise.all([runtimePool?.end(), migratorPool?.end()]);
 });
 
+// Functional aggregate: three initialized worlds and 62 HTTP calls; this budget is not a latency SLA.
 it("consulta clubes e jogadores pela sessão HTTP, aplica o estado efetivo e mantém a compatibilidade snapshot", async () => {
   const saveA = await createCareer(owner.accountId, "Career A", 1);
   const saveB = await createCareer(owner.accountId, "Career B", 2);
@@ -392,4 +393,4 @@ it("consulta clubes e jogadores pela sessão HTTP, aplica o estado efetivo e man
     }
   };
   console.info(`TASK016_WORLD_QUERY_HTTP ${JSON.stringify(report)}`);
-});
+}, 30_000);

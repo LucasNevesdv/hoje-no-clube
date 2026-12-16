@@ -1,0 +1,74 @@
+[
+  {
+    "phase": "before-api-restart",
+    "nodeVersion": "v26.14.0",
+    "elapsedMs": 1390.7704999999999,
+    "concurrentRootGates": true,
+    "result": {
+      "sourceSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+      "projectionVersion": 1,
+      "rulesVersion": 2,
+      "reused": true,
+      "preparationMs": 1389,
+      "playerCount": 78405,
+      "clubCount": 3326,
+      "divisionCount": 200,
+      "calendarRowCount": 2400,
+      "editionCount": 24,
+      "matchCount": 8232,
+      "preparedBytes": 14901834
+    },
+    "countsBefore": {
+      "versions": 1,
+      "players": 78405,
+      "clubs": 3326,
+      "calendars": 2400,
+      "editions": 24,
+      "matches": 8232
+    },
+    "countsAfter": {
+      "versions": 1,
+      "players": 78405,
+      "clubs": 3326,
+      "calendars": 2400,
+      "editions": 24,
+      "matches": 8232
+    }
+  },
+  {
+    "phase": "after-api-restart",
+    "nodeVersion": "v26.14.0",
+    "elapsedMs": 725.9180999999999,
+    "concurrentRootGates": true,
+    "result": {
+      "sourceSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+      "projectionVersion": 1,
+      "rulesVersion": 2,
+      "reused": true,
+      "preparationMs": 724,
+      "playerCount": 78405,
+      "clubCount": 3326,
+      "divisionCount": 200,
+      "calendarRowCount": 2400,
+      "editionCount": 24,
+      "matchCount": 8232,
+      "preparedBytes": 14901834
+    },
+    "countsBefore": {
+      "versions": 1,
+      "players": 78405,
+      "clubs": 3326,
+      "calendars": 2400,
+      "editions": 24,
+      "matches": 8232
+    },
+    "countsAfter": {
+      "versions": 1,
+      "players": 78405,
+      "clubs": 3326,
+      "calendars": 2400,
+      "editions": 24,
+      "matches": 8232
+    }
+  }
+]

@@ -24,7 +24,10 @@ import { PostgresUnitOfWork } from "../../src/modules/save-context/infrastructur
 import { runMigrations, verifyDatabaseIdentity } from "../../src/modules/save-context/infrastructure/postgres/migration-runner.js";
 import { PostgresIdentityReconciliationStore } from "../../src/modules/identity-reconciliation/infrastructure/postgres/postgres-identity-reconciliation-store.js";
 import { PostgresWorldBasePreparation } from "../../src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js";
-import { assignChosenClubContracts } from "../../src/modules/world-initialization/domain/initial-contracts.js";
+import { assignChosenClubContracts, drawOtherClubContractYears } from "../../src/modules/world-initialization/domain/initial-contracts.js";
+import { catalogMoneyCents } from "../../src/modules/finance/domain/recurring-contracts.js";
+import { createFinanceRecurringWorker } from "../../src/modules/finance/application/finance-recurring-worker.js";
+import { generateRecurringInputs } from "../../src/modules/finance/application/recurring-inputs.js";
 import { readTestDatabaseSettings } from "../../src/shared/config/database-config.js";
 import { parseApiConfig } from "../../src/presentation/http/api-config.js";
 import { buildServer } from "../../src/presentation/http/server.js";
@@ -50,6 +53,13 @@ it('TASK-023: overview HTTP concilia caixa, parcelas, perspectiva e leitura sem 
       await adminPool.query(`INSERT INTO save_world_clubs(account_id,save_id,club_id,source_sha256,balance_cents)
         SELECT $1,$2,club_id,source_sha256,100000 FROM catalog_world_club_base WHERE source_sha256=$3
         AND projection_version=(SELECT world_base_version FROM saves WHERE id=$2)`,[owner,context.saveId,sourceSha256]);
+      await adminPool.query(`INSERT INTO save_world_players(account_id,save_id,occurrence_id,source_sha256,person_id,club_id,age_years,age_basis,base_state,evolution_state)
+        SELECT $1,$2,p.id,p.source_sha256,i.person_id,p.club_id,NULL,'unknown','{}'::jsonb,'{}'::jsonb FROM catalog_players p
+        JOIN identity_occurrence_assignments i ON i.source_sha256=p.source_sha256 AND i.occurrence_id=p.id
+        WHERE p.source_sha256=$3`,[owner,context.saveId,sourceSha256]);
+      await adminPool.query(`INSERT INTO save_world_player_contracts(account_id,save_id,occurrence_id,club_id,years_remaining,monthly_salary_cents,assignment_kind)
+        SELECT $1,$2,p.id,p.club_id,2,(p.financial_data->>'salario_mensal')::bigint*100,'other-club-draw'
+        FROM catalog_players p WHERE p.source_sha256=$3 AND p.club_id IS NOT NULL`,[owner,context.saveId,sourceSha256]);
       await adminPool.query('UPDATE saves SET world_model=1 WHERE id=$1',[context.saveId]);
     }
     await seedFinanceOverview(adminPool,finance,context,clubA);
@@ -65,7 +75,10 @@ it('TASK-023: overview HTTP concilia caixa, parcelas, perspectiva e leitura sem 
       const value=response.json().finance;
       expect(value.summary).toMatchObject({openingCents:'100000',cashCents:'125000',netCents:'25000',revenueCents:'10000',expenseCents:'5000'});
       expect(value.pagination.total).toBe(3);expect(value.entries).toHaveLength(pageSize===1?1:3);
-      expect(value.projections.map((p:{contractedCents:string})=>p.contractedCents)).toEqual(['137000','137000']);
+      // Three real player contracts of 400000 cents each, January through December.
+      expect(value.projections.map((p:{contractedCents:string})=>p.contractedCents)).toEqual(['-1063000','-14263000']);
+      expect(value.composition).toMatchObject({operationalResultCents:'5000',nonOperationalCents:'20000',financingCents:'20000',netCents:'25000'});
+      expect(value.composition.categories).toContainEqual({category:'Folha',revenueCents:'0',expenseCents:'5000',resultCents:'-5000'});
       expect(value.agenda).toHaveLength(2);
       if(pageSize===25)expect(value.entries.find((r:{classification:string})=>r.classification==='Financiamento').cents).toBe('20000');
     }
@@ -77,6 +90,14 @@ it('TASK-023: overview HTTP concilia caixa, parcelas, perspectiva e leitura sem 
     expect((await api.inject({method:'GET',url:path,headers:{cookie:otherCookie}})).statusCode).toBe(404);
     expect((await api.inject({method:'GET',url:path.replace(clubA,clubB),headers:{cookie}})).statusCode).toBe(404);
     for(const q of ['page=0','period=season','view=bad','pageSize=101'])expect((await api.inject({method:'GET',url:path+'?'+q,headers:{cookie}})).statusCode).toBe(400);
+    const simulated=await api.inject({method:'POST',url:path.replace('/overview','/simulate-impact'),headers:{cookie,origin:trustedOrigin},
+      payload:{immediateCents:'-100',installments:[{date:'2027-01-31',cents:'-200'},{date:'2028-01-01',cents:'-500'}],
+        monthlySalaryCents:'3100',salaryStartsOn:'2027-01-16',salaryEndsOn:'2027-02-01'}});
+    expect(simulated.statusCode,simulated.body).toBe(200);
+    expect(simulated.json().simulation.impacts).toEqual([{end:'2027-01-31',deltaCents:'-1900'},{end:'2027-12-31',deltaCents:'-1900'}]);
+    expect((await api.inject({method:'POST',url:path.replace('/overview','/simulate-impact'),headers:{cookie:otherCookie,origin:trustedOrigin},payload:{}})).statusCode).toBe(400);
+    expect((await api.inject({method:'POST',url:path.replace('/overview','/simulate-impact'),headers:{cookie:otherCookie,origin:trustedOrigin},
+      payload:{immediateCents:'0',installments:[],monthlySalaryCents:'0',salaryStartsOn:'2027-01-01',salaryEndsOn:'2028-01-01'}})).statusCode).toBe(404);
     expect(await counts()).toEqual(before);
     const snapshotUow=new PostgresUnitOfWork(runtimePool,client=>{
       const store=new PostgresFinanceStore(client),readCareer=store.getCareer.bind(store);
@@ -127,7 +148,7 @@ it('TASK-023: overview HTTP concilia caixa, parcelas, perspectiva e leitura sem 
         direction:'payable',clubId:clubA,counterpartyType:'organization',counterpartyId:null,counterpartyName:'Obra',beneficiaryId:'obra',
         beneficiaryName:'Obra',category:'Obra',sourceType:'task023-risk',sourceId:'risk',installmentNumber:1,amountCents:'1500000000',dueDate:'2027-01-20',currency:'BRL'});
       const risk=await finance.overview(ctx,clubA);
-      expect(risk?.summary.cashCents).toBe('2000000000');expect(risk?.projections?.[0]?.contractedCents).toBe('500000000');
+      expect(risk?.summary.cashCents).toBe('2000000000');expect(risk?.projections?.[0]?.contractedCents).toBe('498800000');
     }
   }
 },90000);
@@ -1628,6 +1649,69 @@ it("implementa vencimentos, escolha D02, idempotência, worker, API e recovery s
   }, null, 2) + "\n", "utf8");
 }, 120_000);
 
+it("TASK-023 reuses scheduled and settled future installments by economic identity and rejects real conflicts",async()=>{
+ const creator=createAuthApplication(new PostgresAuthStore(adminPool),nodePasswordHasher,createNodeAuthCrypto(readTestDatabaseSettings().runtimeUrl),
+  {sessionTtlSeconds:3600,loginWindowSeconds:900,loginMaxFailures:8});
+ const login="task023_materialized_"+randomUUID().replaceAll("-","");
+ await creator.createInitialAccount(login,randomBytes(24).toString("hex"));
+ const owner=(await adminPool.query<{account_id:string}>("SELECT account_id FROM account_credentials WHERE login_normalized=$1",[login])).rows[0]!.account_id;
+ transientTestAccountIds.push(owner);
+ const recurringUow=new PostgresUnitOfWork(runtimePool,client=>Object.assign(new PostgresTransaction(client),{finance:new PostgresFinanceStore(client)}));
+ const recurring=createFinanceRecurringWorker(recurringUow,{ids:nodeIdGenerator,payloadHasher:nodePayloadHasher});
+ for(const [slot,mode] of [[1,"scheduled"],[2,"settled"],[3,"conflict"],[4,"partial"]] as const){
+  const created=await saves.create(owner,randomUUID(),{managerName:"TASK023 economic reuse "+mode,catalogVersion:sourceSha256,clubId:clubA,slotNumber:slot});
+  const context={accountId:owner,saveId:created.save.id};await runWorker(context.saveId);
+  await adminPool.query(`INSERT INTO save_finance_salary_terms(account_id,save_id,term_id,kind,subject_id,subject_name,club_id,starts_on,ends_on,monthly_salary_cents,source_type,source_id)
+    VALUES($1,$2,'existing-future','staff','existing-staff','Current staff label',$3,'2027-01-01','2027-02-01',100,'task023.test','future')`,[owner,context.saveId,clubA]);
+  const originalProjection=(await finance.overview(context,clubA))!.projections;
+  const readStore=new PostgresFinanceStore(runtimePool),career=(await readStore.getCareer(context))!;
+  const clubs=(await adminPool.query<{id:string}>("SELECT id FROM catalog_clubs WHERE source_sha256=$1 ORDER BY id",[sourceSha256])).rows;
+  const generated=[];
+  for(const club of clubs){
+   const contracts=await readStore.readProjectionContracts(context,career,club.id,"2027-01-31");
+   generated.push(...generateRecurringInputs(contracts,"2027-01","due",nodePayloadHasher));
+  }
+  let staffId="";
+  for(const input of mode==="partial"?generated.filter(row=>row.sourceType==="salary.staff"):generated){
+   const staff=input.sourceType==="salary.staff";
+   const saved=await finance.createObligation(context,randomUUID(),BigInt((await saves.get(context))!.revision),{
+    ...input,...(staff?{counterpartyName:"Original staff label",beneficiaryName:"Original staff label",amountCents:mode==="conflict"?"101":input.amountCents}:{})
+   },{type:"system",id:"test:task023-economic-reuse"});
+   if(staff)staffId=saved.obligation.obligationId;
+  }
+  expect(staffId).not.toBe("");
+  if(mode!=="conflict")expect((await finance.overview(context,clubA))!.projections).toEqual(originalProjection);
+  await adminPool.query("UPDATE saves SET world_date='2027-01-31' WHERE account_id=$1 AND id=$2",[owner,context.saveId]);
+  await adminPool.query("UPDATE save_worlds SET world_date='2027-01-31' WHERE account_id=$1 AND save_id=$2",[owner,context.saveId]);
+  if(mode==="settled")await finance.processDue(context,randomUUID(),BigInt((await saves.get(context))!.revision));
+  const snapshot=async()=>(await adminPool.query(`SELECT
+   (SELECT revision::text FROM saves WHERE account_id=$1 AND id=$2) AS revision,
+   (SELECT count(*)::int FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2) AS obligations,
+   (SELECT count(*)::int FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2) AS transactions,
+   (SELECT count(*)::int FROM events WHERE account_id=$1 AND save_id=$2) AS events,
+   (SELECT count(*)::int FROM event_outbox WHERE account_id=$1 AND save_id=$2) AS outbox,
+   (SELECT count(*)::int FROM command_receipts WHERE account_id=$1 AND save_id=$2) AS receipts,
+   (SELECT row_to_json(o) FROM save_finance_obligations o WHERE o.account_id=$1 AND o.save_id=$2 AND o.obligation_id=$3) AS staff`,[owner,context.saveId,staffId])).rows[0];
+  const before=await snapshot();
+  const step=await recurring.runStep({saveId:context.saveId});
+  if(mode==="conflict"){
+   expect(step.claimed).toBe(false);expect(step.blocked).toContainEqual({saveId:context.saveId,reason:"FINANCE_OBLIGATION_ORIGIN_CONFLICT"});
+   expect((await adminPool.query("SELECT * FROM save_finance_recurring_progress WHERE account_id=$1 AND save_id=$2",[owner,context.saveId])).rows).toEqual([]);
+  }else{
+   expect(step).toMatchObject({claimed:true,obligations:mode==="partial"?generated.length-1:0});
+   expect((await adminPool.query("SELECT competence::text,completed,cursor_club_id FROM save_finance_recurring_progress WHERE account_id=$1 AND save_id=$2",[owner,context.saveId])).rows)
+    .toEqual([{competence:"2027-01-01",completed:true,cursor_club_id:null}]);
+   expect((await recurring.runStep({saveId:context.saveId})).claimed).toBe(false);
+  }
+  const after=await snapshot();
+  if(mode==="partial"){
+   const added=generated.length-1;
+   expect(after).toEqual({...before,revision:(BigInt(before!.revision)+1n).toString(),obligations:before!.obligations+added,
+    events:before!.events+added+1,outbox:before!.outbox+added+1,receipts:before!.receipts+1});
+  }else expect(after).toEqual(before);
+ }
+},60_000);
+
 it("preserves initial payroll through renewal and blocks undated club changes", async () => {
   const settings = readTestDatabaseSettings();
   const creator = createAuthApplication(
@@ -1719,6 +1803,24 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
       `INSERT INTO save_world_player_contracts(account_id,save_id,occurrence_id,club_id,years_remaining,monthly_salary_cents,assignment_kind)
        VALUES($1,$2,$3,$4,$5,400000,$6)`,
       [payrollAccountId, snapshotSaveId, player.occurrence_id, clubA, assignment.yearsRemaining, assignment.assignmentKind]
+    );
+  }
+  // A real snapshot initializes contracts for every linked athlete, not only the manager's club.
+  // Preserve A's explicit assignments above and populate the remaining original rosters faithfully.
+  const otherSnapshotPlayers = await adminPool.query<{ id: string; club_id: string; monthly_salary: string }>(
+    `SELECT p.id,p.club_id,p.financial_data->>'salario_mensal' AS monthly_salary
+       FROM catalog_players p JOIN save_world_players sp
+         ON sp.source_sha256=p.source_sha256 AND sp.occurrence_id=p.id
+      WHERE sp.account_id=$1 AND sp.save_id=$2 AND p.source_sha256=$3
+        AND p.club_id IS NOT NULL AND p.club_id<>$4 ORDER BY p.id`,
+    [payrollAccountId,snapshotSaveId,sourceSha256,clubA]
+  );
+  for (const player of otherSnapshotPlayers.rows) {
+    await adminPool.query(
+      `INSERT INTO save_world_player_contracts(account_id,save_id,occurrence_id,club_id,years_remaining,monthly_salary_cents,assignment_kind)
+       VALUES($1,$2,$3,$4,$5,$6,'other-club-draw')`,
+      [payrollAccountId,snapshotSaveId,player.id,player.club_id,
+        drawOtherClubContractYears(testSeed.toString("hex"),player.club_id,player.id),catalogMoneyCents(player.monthly_salary)]
     );
   }
 

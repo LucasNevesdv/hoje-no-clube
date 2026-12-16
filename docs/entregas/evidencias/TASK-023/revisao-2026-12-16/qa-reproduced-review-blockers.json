@@ -1,0 +1,29 @@
+{
+  "fixtures": [
+    {
+      "case": "future-B-current-A",
+      "model": 2,
+      "accountId": "96d64e8a-5da3-4e74-9dc5-b146373adb8c",
+      "saveId": "e738f046-f668-520a-99f5-3625eea7f19a",
+      "expected": "Successful read: original A until July, B after July",
+      "observed": "Error: FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID:player-alignment-0-0-0"
+    },
+    {
+      "case": "future-B-current-A",
+      "model": 1,
+      "accountId": "96d64e8a-5da3-4e74-9dc5-b146373adb8c",
+      "saveId": "ceedf8f2-693b-539b-bfa6-ecb937d53caa",
+      "expected": "Successful read: original A until July, B after July",
+      "observed": "Error: FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID:player-alignment-0-0-0"
+    },
+    {
+      "case": "snapshot-current-B-loses-initial-A",
+      "model": 1,
+      "accountId": "96d64e8a-5da3-4e74-9dc5-b146373adb8c",
+      "saveId": "2511987f-fc44-5a41-9a60-8eb9360b59c4",
+      "expectedAnnualPayablesCents": "3870000",
+      "observedAnnualPayablesCents": "3720000",
+      "oracle": "150000 initial A Jan1–16 +3720000 other initial athlete; B dated term only; no redundant initial A term"
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "cases": [
+    {
+      "id": "first-day",
+      "oracleCents": "310000",
+      "payrollCents": "310000"
+    },
+    {
+      "id": "middle-day",
+      "oracleCents": "160000",
+      "payrollCents": "160000"
+    },
+    {
+      "id": "last-day",
+      "oracleCents": "10000",
+      "payrollCents": "10000"
+    },
+    {
+      "id": "ends-exclusive-middle",
+      "oracleCents": "150000",
+      "payrollCents": "150000"
+    },
+    {
+      "id": "february28",
+      "oracleCents": "140000",
+      "payrollCents": "140000"
+    },
+    {
+      "id": "february29",
+      "oracleCents": "150000",
+      "payrollCents": "150000"
+    },
+    {
+      "id": "half-cent-up",
+      "oracleCents": "1",
+      "payrollCents": "1"
+    },
+    {
+      "id": "under-half-cent",
+      "oracleCents": "0",
+      "payrollCents": "0"
+    },
+    {
+      "id": "no-responsibility",
+      "oracleCents": "0",
+      "payrollCents": "0"
+    }
+  ],
+  "years": [
+    {
+      "model": 2,
+      "oracleAnnualCents": "3200000000",
+      "months": [
+        {
+          "worldDate": "2027-01-31",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2100000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-02-28",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2200000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-03-31",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2300000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-04-30",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2400000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-05-31",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2500000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-06-30",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2600000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-07-31",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2700000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-08-31",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2800000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-09-30",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2900000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-10-31",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "3000000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-11-30",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "3100000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-12-31",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "3200000000",
+          "settledCount": 3
+        }
+      ],
+      "categoryObligations": [
+        {
+          "category": "direitos_tv",
+          "cents": "3000000000",
+          "count": 12
+        },
+        {
+          "category": "patrocinio",
+          "cents": "1800000000",
+          "count": 12
+        },
+        {
+          "category": "salario_funcionarios",
+          "cents": "3600000000",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "model": 1,
+      "oracleAnnualCents": "3200000000",
+      "months": [
+        {
+          "worldDate": "2027-01-31",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2100000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-02-28",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2200000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-03-31",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2300000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-04-30",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2400000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-05-31",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2500000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-06-30",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2600000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-07-31",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2700000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-08-31",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2800000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-09-30",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "2900000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-10-31",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "3000000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-11-30",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "3100000000",
+          "settledCount": 3
+        },
+        {
+          "worldDate": "2027-12-31",
+          "beforeMaterialization": "3200000000",
+          "afterMaterialization": "3200000000",
+          "afterSettlement": "3200000000",
+          "balanceCents": "3200000000",
+          "settledCount": 3
+        }
+      ],
+      "categoryObligations": [
+        {
+          "category": "direitos_tv",
+          "cents": "3000000000",
+          "count": 12
+        },
+        {
+          "category": "patrocinio",
+          "cents": "1800000000",
+          "count": 12
+        },
+        {
+          "category": "salario_funcionarios",
+          "cents": "3600000000",
+          "count": 12
+        }
+      ]
+    }
+  ]
+}

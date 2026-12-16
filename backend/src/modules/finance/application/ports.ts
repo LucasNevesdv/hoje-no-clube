@@ -122,8 +122,17 @@ export interface FinanceBatchOverdue {
 }
 
 export interface FinanceStore {
+  findRecurringObligationsByOrigins(context: SaveContext, inputs: import("../domain/obligations.js").CreateFinanceObligationInput[]):
+    Promise<import("./recurring-inputs.js").MaterializedRecurringInput[]>;
+  loadRecurringContracts(context: SaveContext, career: FinanceCareer,
+    origin: NonNullable<ReturnType<typeof import("../../tactics/domain/contract-dates.js").resolveCareerOrigin>>,
+    clubs: import("./recurring-inputs.js").RecurringClub[], firstCompetence: string, lastCompetence: string): Promise<import("./recurring-inputs.js").RecurringContracts>;
+  readProjectionContracts(context: SaveContext, career: FinanceCareer, clubId: string, end: string): Promise<import("./recurring-inputs.js").RecurringContracts>;
+
   readOverviewData(context: SaveContext, clubId: string, gameDate: string, start: string, page: number, pageSize: number, full: boolean): Promise<{
     openingCents: string; cashCents: string; netCents: string; revenueCents: string; expenseCents: string; total: number;
+    composition: import("../domain/overview.js").PeriodComposition;
+    identities: import("../domain/overview.js").CommitmentIdentity[];
     entries: import("../domain/overview.js").CashMovement[]; commitments: import("../domain/overview.js").OpenCommitment[];
     history: { months: number; start: string; end: string; incomeCents: string; expenseCents: string };
   } | null>;

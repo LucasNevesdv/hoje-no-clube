@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "database": "gestor_futebol_test",
+    "host": "127.0.0.1/32",
+    "port": 5436,
+    "role": "futebas_migrator",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "counts": {
+    "accounts": 0,
+    "saves": 0,
+    "recovery_copies": 0,
+    "catalogs": 0
+  },
+  "cluster": "FUTEBAS-QA-TASK023-GATES-5436",
+  "purpose": "gates fresh e base preparada, massa independente do QA5435",
+  "node": "v24.16.0"
+}

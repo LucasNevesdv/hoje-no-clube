@@ -1,0 +1,205 @@
+{
+  "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+  "rounds": [
+    [
+      {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      },
+      {
+        "claimed": true,
+        "obligations": 2,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      }
+    ],
+    [
+      {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      },
+      {
+        "claimed": true,
+        "obligations": 2,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      }
+    ],
+    [
+      {
+        "claimed": true,
+        "obligations": 2,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      },
+      {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      }
+    ],
+    [
+      {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      },
+      {
+        "claimed": true,
+        "obligations": 2,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      }
+    ],
+    [
+      {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      },
+      {
+        "claimed": true,
+        "obligations": 2,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      }
+    ],
+    [
+      {
+        "claimed": true,
+        "obligations": 2,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      },
+      {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      }
+    ],
+    [
+      {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      },
+      {
+        "claimed": true,
+        "obligations": 2,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      }
+    ],
+    [
+      {
+        "claimed": true,
+        "obligations": 1,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      },
+      {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      }
+    ],
+    [
+      {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      },
+      {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      }
+    ],
+    [
+      {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      },
+      {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      }
+    ],
+    [
+      {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      },
+      {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      }
+    ],
+    [
+      {
+        "claimed": true,
+        "obligations": 0,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      },
+      {
+        "claimed": true,
+        "obligations": 8,
+        "saveId": "e1b6f997-1243-5f62-9e5b-260ca27d297c",
+        "blocked": []
+      }
+    ],
+    [
+      {
+        "claimed": false,
+        "blocked": []
+      },
+      {
+        "claimed": false,
+        "blocked": []
+      }
+    ]
+  ],
+  "counts": {
+    "total": 24,
+    "unique_origins": 24,
+    "salary_count": 16,
+    "salary_cents": "1600"
+  },
+  "duplicateEvents": [],
+  "reused": [
+    {
+      "obligation_id": "c9b3b6f8-a8db-4f47-bb69-af5f3dc30031",
+      "amount_cents": "100",
+      "state": "scheduled"
+    }
+  ],
+  "due": [
+    {
+      "competence": "2027-12-01",
+      "cursor_club_id": null,
+      "completed": true
+    }
+  ],
+  "annualContractedCents": "110400"
+}

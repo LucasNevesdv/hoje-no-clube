@@ -1,0 +1,44 @@
+{
+  "save": {
+    "account_id": "43b4e4a4-4f40-4a0a-87cf-c6a82f2f2c72",
+    "id": "49a8c0e1-d9cb-518d-89a1-79198b41cd22",
+    "manager_name": "Independent QA annual 1",
+    "world_date": "2027-12-31",
+    "revision": "10",
+    "world_model": 2,
+    "catalog_version_sha256": "0009e32ce76da441b2e7a92ff6ad128c49ab4f66e5e5fcd8b2badb8bf0434c37",
+    "qa_seed_fingerprint": "a99d0d1ef6363da28e44413323ad4e7a"
+  },
+  "counts": {
+    "obligations": 8,
+    "transactions": 0,
+    "events": 17,
+    "outbox": 17,
+    "receipts": 10
+  },
+  "due": [
+    {
+      "competence": "2027-07-01",
+      "cursor_club_id": null,
+      "completed": true
+    }
+  ],
+  "schedule": [
+    {
+      "competence": "2027-08-01",
+      "cursor_club_id": null,
+      "completed": true
+    }
+  ],
+  "obligation": [
+    {
+      "obligation_id": "b0289b6c-567b-4051-b621-cd805cbcc573",
+      "state": "scheduled",
+      "amount_cents": "100",
+      "due_date": "2027-08-31",
+      "source_type": "salary.staff",
+      "source_id": "673b72281223a4cc806a997fa65f6a9a8456b658bfe5d54502a8e051ee8aa6da",
+      "installment_number": 1
+    }
+  ]
+}
