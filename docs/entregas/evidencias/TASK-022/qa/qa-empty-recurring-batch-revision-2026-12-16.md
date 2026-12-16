@@ -22,7 +22,8 @@ Agora um lote sem obrigações persiste apenas o cursor dentro da transação e 
 | Vitest serial completo | 28/28 arquivos, 121/121 testes, nenhum pulado, exit 0, 296,83 s. |
 | Lint, typecheck, arquitetura e build | Todos passaram, exit 0. |
 | E2E Chromium `--grep='TASK-019: escalação pelos controles'` | 1/1 passou em 5,7 min com API, PostgreSQL e worker reais; sem erros de navegador. Conferiu 528 centros da fixture e 528 do catálogo oficial em 1440×900 e 844×390, incluindo o fluxo de **Escolha do técnico** e **Desfazer**. |
+| GitHub Actions workflow #56, commit `66ec1ca19e4d854d834b47c438abc68bd75b8232` | Passou: Vitest 28/121; E2E 17/17 sem pulos em 2,7 min; lint, typecheck, arquitetura, limpeza do banco descartável e build também passaram. [Execução #56](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/49691794483). |
 
-Todos os testes com banco usaram somente `gestor_futebol_test` em `127.0.0.1:5433`; não houve reset. As evidências rastreadas antigas regravadas pelos testes foram restauradas seletivamente. Os arquivos preexistentes não rastreados de TASK-021 e `.vscode/` foram preservados. Não foi acessado o banco de desenvolvimento em 5432 nem a carreira pessoal.
+Todos os testes com banco usaram somente `gestor_futebol_test` em `127.0.0.1:5433`; não houve reset. O postflight confirmou marcador `futebas:task-004:test`, owner `futebas_migrator`, 5 contas, 12 saves, 30 cópias de recuperação, 27 obrigações e 21 transações. As evidências rastreadas antigas regravadas pelos testes foram restauradas seletivamente. Os arquivos preexistentes não rastreados de TASK-021 e `.vscode/` foram preservados. Não foi acessado o banco de desenvolvimento em 5432 nem a carreira pessoal.
 
-O E2E completo local não foi repetido após esta correção backend; o cenário que falhava no CI passou isoladamente. O workflow do novo commit executará a suíte E2E integral.
+O E2E completo local não foi repetido após esta correção backend; o cenário que falhava passou isoladamente no PC 2 e dentro do E2E completo do CI #56.

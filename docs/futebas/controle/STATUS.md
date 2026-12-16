@@ -193,4 +193,4 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | CON-006 | NAO_INICIADA | — | — |
 | CON-007 | NAO_INICIADA | — | — |
 
-**Estado atual PC 2, 15/12/2026:** TASK-022 `PRONTA_PARA_REVISAO`, com aceite de Lucas em aberto e [relatório/evidências](../../entregas/TASK-022.md). TASK-023 continua `NAO_INICIADA`.
+**Estado atual PC 2, 16/12/2026:** TASK-022 `PRONTA_PARA_REVISAO`, com aceite de Lucas em aberto e [relatório/evidências](../../entregas/TASK-022.md). A correção do lote financeiro vazio foi publicada no commit `66ec1ca19e4d854d834b47c438abc68bd75b8232`; CI #56 passou. TASK-023 continua `NAO_INICIADA`.

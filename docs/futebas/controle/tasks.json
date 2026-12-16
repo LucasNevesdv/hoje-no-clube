@@ -681,7 +681,7 @@
       "Receita anual informativa não é paga além das parcelas"
     ],
     "excluded": "Negociar novos patrocínios, empréstimos de atleta ou gerar crise completa.",
-    "extra": "Autorizada por Lucas em 15/12/2026 após validação final e aceite técnico da TASK-021; entrega técnica concluída no PC 2, com relatório em docs/entregas/TASK-022.md; aceite de Lucas em aberto.",
+    "extra": "Autorizada por Lucas em 15/12/2026 após validação final e aceite técnico da TASK-021; entrega técnica concluída no PC 2, com relatório em docs/entregas/TASK-022.md; correção pós-CI publicada no commit 66ec1ca19e4d854d834b47c438abc68bd75b8232; workflow #56 aprovado; aceite de Lucas em aberto.",
     "deps": [
       "TASK-021"
     ],
