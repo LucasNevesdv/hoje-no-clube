@@ -112,6 +112,8 @@ A primeira montagem de fixture substituiu `financial_data` e recebeu `WORLD_BASE
 
 ### Provas independentes após o patch
 
+As datas foram controladas por SQL somente nas fixtures descartáveis; materialização, liquidação e retries usaram os workers e comandos reais. As transições de responsabilidade também são cenários preparados, sem atribuir à TASK-023 interfaces de negociação ou avanço do relógio de outra task.
+
 **A mesma regressão de 32 milhões que falhou antes passou sem alterar suas assertions**, nas duas fixtures originais. [Log](evidencias/TASK-023/revisao-2026-12-16/qa-post-regression.log). O QA então avançou somente essas carreiras descartáveis por 12 competências: em cada mês, consultou antes/depois da materialização, liquidou pelo comando real e repetiu a chave. A previsão anual ficou em **3200000000 centavos** em todas as etapas e igualou o caixa final de dezembro. Cada save gerou 12 parcelas de TV (3000000000), 12 de patrocínio (1800000000) e 12 de folha (3600000000); nenhuma pendência ou duplicação final. [Conciliação mensal e anual](evidencias/TASK-023/revisao-2026-12-16/qa-final-year.json).
 
 O HTTP autenticado e PostgreSQL comprovaram D02: caixa 10000 centavos, Ana 6000 / Bruno 5000 / Carlos 1000 → somente Ana quitada, saldo 4000; Bruno e Carlos seguem vencidos e outra categoria permanece intacta. Caixas 0, 6000 e 12000 também conferidos; chamadas repetidas/concorrentes com a mesma chave devolveram 200 sem novo efeito, revisão antiga 409 e sessão ausente 401. Dez simulações foram comparadas ao oráculo independente e à folha, incluindo fevereiro 28/29, início/fim exclusivo, arredondamento e parcelas dentro/fora do horizonte; contagens econômicas permaneceram iguais. [D02 e simulações](evidencias/TASK-023/revisao-2026-12-16/qa-final-d02.json).
@@ -196,6 +198,12 @@ Os 80 artefatos rastreados regravados pelos testes foram restaurados seletivamen
 Postflight confirmou os dois endpoints isolados, owner/marcador corretos e ausência de reset: 5435 preservou 27 contas/63 saves próprios, 170 transações e 322 obrigações; 5436 terminou sem contas/saves/transações/obrigações e manteve seis cópias de recuperação geradas pelos testes. Os endpoints preservados 5432/5433/5434 e a carreira pessoal do Novorizontino não foram acessados. [Postflight](evidencias/TASK-023/revisao-2026-12-16/postflight.json). Servidores HTTP/Vite e os dois clusters PostgreSQL QA foram encerrados normalmente; dados e diretórios das fixtures mantidos.
 
 TASK-023 **PRONTA_PARA_REVISAO**, sem aceite de Lucas. TASK-022 **APROVADA**; TASK-024 **NAO_INICIADA**. O guia continua **aguardando aceite visual**. Commit/push e conferência do Actions final são registrados no fechamento de publicação; não houve merge ou deploy.
+
+### Publicação da revisão
+
+Correção publicada normalmente em **`origin/homologação`**, commit **`047772b8d0bf6e85415803eba694d66e316611bb`**, com hash remoto conferido. O [Actions #60](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/49719441207) passou provisionamento/migrations em PostgreSQL novo, lint, tipos, arquitetura, **34 arquivos/176 testes** em130,56s, **18/18 E2E sem pulos** em3,3min, limpeza do banco descartável e build. [Registro da publicação](evidencias/TASK-023/revisao-2026-12-16/publicacao-implementacao.json).
+
+Este fechamento documental mantém o mesmo código de produto. A execução correspondente ao último SHA publicado é conferida na mensagem final de entrega; a CI da implementação acima não é usada como substituta dessa conferência. A árvore rastreada ficou limpa após o commit de implementação, com as26 entradas não rastreadas anteriores preservadas. Nenhum aceite de Lucas foi registrado; TASK-024 não iniciada.
 
 ## Conferência pelo jogador
 

@@ -708,7 +708,7 @@
       "A prévia compacta desta área usa dados reais do save, abre o mesmo contexto e reflete mudanças confirmadas ao voltar"
     ],
     "excluded": "Criar lançamentos só para a tela; prometer lucro garantido.",
-    "extra": "Autorizada por Lucas no PC CASA. Entrega inicial publicada em 7f6f946ec32c53c60baf6ff46ce7bfd14ce1d68a, Actions #58 aprovado. Revisão do baseline a1fe9aaaad423e43c996768188002451843ed998 corrigiu FIN-023-01 a 04, origem/zero/termos futuros em snapshot e reuso de obrigações já materializadas. QA independente, 176 testes e 18/18 E2E finais passaram, catálogo oficial sem varredura mundial; pior central 509,67ms e financeiro 283,97ms. Relatório docs/entregas/TASK-023.md. PRONTA_PARA_REVISAO; aceite de Lucas e aceite visual em aberto. TASK-024 não iniciada.",
+    "extra": "Autorizada por Lucas no PC CASA. Entrega inicial em 7f6f946ec32c53c60baf6ff46ce7bfd14ce1d68a. Revisão do baseline a1fe9aaaad423e43c996768188002451843ed998 corrigiu FIN-023-01 a 04, origem/zero/termos futuros em snapshot e reuso de obrigações já materializadas. Correção publicada em 047772b8d0bf6e85415803eba694d66e316611bb; Actions #60 aprovado: 176 testes, 18/18 E2E, todos os gates. QA independente e catálogo oficial sem varredura mundial; pior central 509,67ms e financeiro 283,97ms. Relatório docs/entregas/TASK-023.md. PRONTA_PARA_REVISAO; aceite de Lucas e aceite visual em aberto. TASK-024 não iniciada.",
     "deps": [
       "TASK-015",
       "TASK-021",
