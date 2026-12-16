@@ -177,7 +177,7 @@ it("validates the exported partial-cursor copy and separately resumes the source
     name:"Cursor recurring partial",catalogVersion:sourceSha256,clubId:"alignment-0-0",slotNumber:5
   });
   const saveId=created.save.id;
-  let partialCursorId:string|null;
+  let revisionBeforeEmptyBatches:string|undefined;
   let composition=createBackendComposition("test");
   try{
     await composition.verifyRuntimeDatabase();
@@ -189,6 +189,9 @@ it("validates the exported partial-cursor copy and separately resumes the source
     expect(initialized).toBe(true);
     expect((await cursorSaves.get({accountId,saveId}))?.status).toBe("ready");
 
+    revisionBeforeEmptyBatches=(await admin.query<{revision:string}>(
+      "SELECT revision::text FROM saves WHERE account_id=$1 AND id=$2",[accountId,saveId]
+    )).rows[0]?.revision;
     const firstBatch=await composition.financeRecurringWorker.runStep({saveId});
     expect(firstBatch).toMatchObject({claimed:true,saveId});
     const partial=(await admin.query<{competence:string;cursor_club_id:string|null;completed:boolean}>(
@@ -197,7 +200,6 @@ it("validates the exported partial-cursor copy and separately resumes the source
     )).rows[0];
     expect(partial?.completed).toBe(false);
     expect(partial?.cursor_club_id).toBeTruthy();
-    partialCursorId=partial?.cursor_club_id??null;
     await admin.query(
       "INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides) VALUES($1,$2,'alignment-0-0','{\"balanceCents\":\"0\"}'::jsonb)",
       [accountId,saveId]
@@ -213,7 +215,10 @@ it("validates the exported partial-cursor copy and separately resumes the source
       "SELECT count(*)::int AS count FROM events WHERE account_id=$1 AND save_id=$2 AND event_type='finance.recurring-batch-recorded'",
       [accountId,saveId]
     )).rows[0]?.count;
-    expect(firstEventCount).toBe(1);
+    expect(firstEventCount).toBe(0);
+    expect((await admin.query<{revision:string}>(
+      "SELECT revision::text FROM saves WHERE account_id=$1 AND id=$2",[accountId,saveId]
+    )).rows[0]?.revision).toBe(revisionBeforeEmptyBatches);
 
     const recovery=new PostgresSaveRecovery(admin);
     const destination=`prepared-partial-${accountId}`;
@@ -252,10 +257,10 @@ it("validates the exported partial-cursor copy and separately resumes the source
         ORDER BY aggregate_revision,event_index`,
       [accountId,saveId]
     );
-    expect(batches.rows).toEqual([
-      {cursor:partialCursorId,completed:"false"},
-      {cursor:null,completed:"true"}
-    ]);
+    expect(batches.rows).toEqual([]);
+    expect((await admin.query<{revision:string}>(
+      "SELECT revision::text FROM saves WHERE account_id=$1 AND id=$2",[accountId,saveId]
+    )).rows[0]?.revision).toBe(revisionBeforeEmptyBatches);
     const obligationCount=(await admin.query<{count:number}>(
       "SELECT count(*)::int AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2",
       [accountId,saveId]
@@ -268,7 +273,7 @@ it("validates the exported partial-cursor copy and separately resumes the source
     expect((await admin.query<{count:number}>(
       "SELECT count(*)::int AS count FROM events WHERE account_id=$1 AND save_id=$2 AND event_type='finance.recurring-batch-recorded'",
       [accountId,saveId]
-    )).rows[0]?.count).toBe(2);
+    )).rows[0]?.count).toBe(0);
   }finally{
     await composition.close();
   }

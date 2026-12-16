@@ -60,6 +60,10 @@ async function runWorker(saveId: string): Promise<void> {
   if (result.code !== 0) throw new Error(`Worker ${saveId} encerrou com ${result.code}: ${result.output.slice(-1200)}`);
 }
 
+function recurringStepCount(output: string, saveId: string): number {
+  return output.split(/\r?\n/).filter((line) => line.includes(`Receitas e folha da carreira ${saveId}:`)).length;
+}
+
 async function runWorkerCaptured(saveId: string, maxSteps?: number): Promise<{ code: number | null; output: string }> {
   const workerArgs = ["--import", "tsx", "backend/src/workers/main.ts", "--target=test", `--save-id=${saveId}`,
     ...(maxSteps === undefined ? ["--once"] : [`--max-steps=${maxSteps}`])];
@@ -342,11 +346,10 @@ it("reconcilia modelo preparado e snapshot, conserva centavos, origem e isolamen
   expect(qaEventTypes.rows).toEqual([
     { event_type: "finance.club-transfer-recorded", event_count: "2", outbox_count: "2" },
     { event_type: "finance.infrastructure-financing-recorded", event_count: "1", outbox_count: "1" },
-    { event_type: "finance.movement-reversed", event_count: "3", outbox_count: "3" },
-    { event_type: "finance.recurring-batch-recorded", event_count: "1", outbox_count: "1" }
+    { event_type: "finance.movement-reversed", event_count: "3", outbox_count: "3" }
   ]);
   expect(qaObligationTypes.rows).toEqual([]);
-  expect(persistedEffects.rows[0]).toEqual({ transactions: "6", events: "7", outbox: "7" });
+  expect(persistedEffects.rows[0]).toEqual({ transactions: "6", events: "6", outbox: "6" });
 
   const revisionC = await careerRevision(saveC);
   const financeEventsBeforeRollback = (await adminPool.query<{ count: string }>(
@@ -1565,7 +1568,9 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
     const created = await payrollSaves.create(payrollAccountId, `task022-${name}-${randomUUID()}`, {
       managerName: `TASK-022 ${name}`, catalogVersion: sourceSha256, clubId: clubA, slotNumber
     });
-    await runWorker(created.save.id);
+    const initialWorkerRun = await runWorkerCaptured(created.save.id);
+    expect(initialWorkerRun.code).toBe(0);
+    expect(recurringStepCount(initialWorkerRun.output, created.save.id)).toBe(1);
     return created.save.id;
   };
   const preparedSaveId = await createPayrollSave(1, "v2-renewal");
@@ -1713,6 +1718,7 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
     [payrollAccountId, snapshotSaveId]);
   const partialPayrollRun = await runWorkerCaptured(preparedSaveId, 10);
   expect(partialPayrollRun.code).toBe(0);
+  expect(recurringStepCount(partialPayrollRun.output, preparedSaveId)).toBe(10);
   const partialProgress = await adminPool.query<{ stage: string; competence: string; completed: boolean }>(
     `SELECT 'schedule'::text AS stage,competence::text,completed FROM save_finance_recurring_schedule_progress
       WHERE account_id=$1 AND save_id=$2
@@ -1730,10 +1736,12 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
   expect(preparedPayrollRun.code).toBe(0);
   expect(preparedPayrollRun.output).not.toContain("FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID");
   expect(preparedPayrollRun.output).not.toContain("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
+  expect(recurringStepCount(preparedPayrollRun.output, preparedSaveId)).toBe(109);
   const snapshotPayrollRun = await runWorkerCaptured(snapshotSaveId);
   expect(snapshotPayrollRun.code).toBe(0);
   expect(snapshotPayrollRun.output).not.toContain("FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID");
   expect(snapshotPayrollRun.output).not.toContain("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
+  expect(recurringStepCount(snapshotPayrollRun.output, snapshotSaveId)).toBe(119);
 
   const payrollRows = await adminPool.query<{
     save_id: string; club_id: string; beneficiary_id: string; count: number; amount_cents: string;
@@ -1854,8 +1862,8 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
     [payrollAccountId, preparedSaveId]
   );
   expect(monthlyBatchEvents.rows).toEqual([
-    { stage: "due", batches: 60, competencies: 60, outbox: 60 },
-    { stage: "schedule", batches: 60, competencies: 60, outbox: 60 }
+    { stage: "due", batches: 48, competencies: 48, outbox: 48 },
+    { stage: "schedule", batches: 24, competencies: 24, outbox: 24 }
   ]);
   const snapshotWorldDate = await adminPool.query<{ save_date: string; world_date: string }>(
     `SELECT saves.world_date::text AS save_date,worlds.world_date::text AS world_date
@@ -1884,8 +1892,8 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
     [payrollAccountId, snapshotSaveId]
   );
   expect(snapshotMonthlyBatchEvents.rows).toEqual([
-    { stage: "due", batches: 60, competencies: 60, outbox: 60 },
-    { stage: "schedule", batches: 60, competencies: 60, outbox: 60 }
+    { stage: "due", batches: 48, competencies: 48, outbox: 48 },
+    { stage: "schedule", batches: 24, competencies: 24, outbox: 24 }
   ]);
 
   const monthlyRevenue = await adminPool.query<{

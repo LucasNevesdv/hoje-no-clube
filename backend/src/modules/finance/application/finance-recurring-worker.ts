@@ -181,6 +181,14 @@ async function processOne(tx: RecurringTransaction, context: SaveContext, servic
   // recovery copy need not invent an external reference for an exhausted batch.
   const cursor = completed ? null : clubs.rows.at(-1)?.id ?? prior?.cursor_club_id ?? null;
   const key = `finance-recurring:${stage}:${competence}:${services.payloadHasher.hash({ cursor: cursor ?? "end" }).slice(0, 16)}`;
+  // A cursor-only batch is operational progress, not a change to the career's
+  // financial aggregate. Persist it atomically without advancing the save
+  // revision so empty catalog ranges do not create false conflicts in other
+  // career screens.
+  if (inputs.length === 0) {
+    await persistRecurringProgress(tx, context, stage, competence, cursor, completed);
+    return { claimed: true, obligations: 0 };
+  }
   await executeIdempotentCommand(tx, context, {
     idempotencyKey: key, commandType: "finance.recurring-batch", schemaVersion: 1,
     expectedRevision: career.revision, payload: { stage, competence, cursor, count: inputs.length }
@@ -196,16 +204,21 @@ async function processOne(tx: RecurringTransaction, context: SaveContext, servic
       await transaction.finance.ensureOpening(context, career, clubId);
     }
     if (inputs.length) await insertBatch(transaction, context, career, commandId, revision, inputs, services);
-    const progressTable = stage === "schedule" ? "save_finance_recurring_schedule_progress" : "save_finance_recurring_progress";
-    await transaction.query(
-      `INSERT INTO ${progressTable}(account_id,save_id,competence,cursor_club_id,completed)
-       VALUES ($1,$2,$3,$4,$5) ON CONFLICT (account_id,save_id) DO UPDATE
-       SET competence=EXCLUDED.competence,cursor_club_id=EXCLUDED.cursor_club_id,
-           completed=EXCLUDED.completed,updated_at=clock_timestamp()`,
-      [context.accountId, context.saveId, competence, cursor, completed]);
+    await persistRecurringProgress(transaction, context, stage, competence, cursor, completed);
     return { revision: revision.toString(), count: inputs.length } as JsonValue;
   }, services.ids, services.payloadHasher);
   return { claimed: true, obligations: inputs.length };
+}
+
+async function persistRecurringProgress(tx: QueryRows, context: SaveContext,
+  stage: "schedule" | "due", competence: string, cursor: string | null, completed: boolean): Promise<void> {
+  const progressTable = stage === "schedule" ? "save_finance_recurring_schedule_progress" : "save_finance_recurring_progress";
+  await tx.query(
+    `INSERT INTO ${progressTable}(account_id,save_id,competence,cursor_club_id,completed)
+     VALUES ($1,$2,$3,$4,$5) ON CONFLICT (account_id,save_id) DO UPDATE
+     SET competence=EXCLUDED.competence,cursor_club_id=EXCLUDED.cursor_club_id,
+         completed=EXCLUDED.completed,updated_at=clock_timestamp()`,
+    [context.accountId, context.saveId, competence, cursor, completed]);
 }
 
 async function recurringInputs(tx: RecurringTransaction, context: SaveContext, career: FinanceCareer,

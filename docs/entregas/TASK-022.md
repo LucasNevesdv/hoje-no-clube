@@ -226,3 +226,23 @@ A limitação S2 do trigger `save_finance_salary_terms_no_overlap` segue registr
 ### Publicação
 
 A implementação foi publicada em `origin/homologação` no commit `cf0bc1b7960dbdb9aa095d4415410078e57780f9`. O hash remoto foi confirmado por `git fetch`; o commit que finaliza este registro contém essa implementação.
+
+## Correção pós-publicação — lote vazio e conflito de revisão (16/12/2026)
+
+O workflow #55 do commit documental `7a5a4e62c99717786bac525b737bdf87112d6e37` falhou duas vezes no mesmo E2E de escalação. A tela recebeu um conflito enquanto o worker financeiro processou um save sem obrigações: `processOne` gravava `finance.recurring-batch-recorded` e incrementava a revisão mesmo sem lançamento ou abertura financeira. O diagnóstico e a reprodução temporal estão em [QA-51](evidencias/TASK-022/qa/qa-empty-recurring-batch-revision-2026-12-16.md).
+
+Corrigi o worker para persistir cursores de lotes vazios sob o lock e na mesma transação, sem evento, outbox, recibo ou incremento de revisão. O worker continua reconhecendo o lote como trabalho concluído e retoma do próximo cursor. Lotes que geram obrigações continuam no caminho idempotente versionado. A cópia de recuperação e a retomada do save de origem foram verificadas com o cursor vazio/parcial.
+
+| Verificação após a correção | Resultado |
+|---|---|
+| `prepared-world.integration.test.ts` focado | 1 passou, 1 filtrado; revisão e eventos inalterados na faixa sem inputs; cópia e retomada aprovadas. |
+| `prepared-world.integration.test.ts` completo | 2/2, 5,79 s. |
+| `finance-ledger.integration.test.ts` | 3/3, 96,11 s; 60 competências de agenda e 60 de vencimentos em `catalog_base_v2` e `snapshot_v1`, com valores em centavos, retry e retomada. Lotes vazios não criaram movimentos; lotes com movimento mantiveram evento/outbox. |
+| `finance-recurring-contracts.test.ts` | 6/6. |
+| Vitest completo | 28/28 arquivos, 121/121 testes, zero pulados, 296,83 s. |
+| Lint, typecheck, arquitetura e build | Todos aprovados. |
+| Chromium focado, `TASK-019: escalação pelos controles` | 1/1, 5,7 min; API, worker e PostgreSQL reais. **Escolha do técnico** e **Desfazer** passaram, junto às matrizes de 528 centros na fixture e 528 no catálogo oficial em desktop e paisagem. |
+
+Foi reexecutado localmente o cenário que falhou no CI; a E2E completa local não foi repetida depois desta correção backend. O CI do novo commit ainda será observado após a publicação. A execução usou apenas `gestor_futebol_test` em 5433; banco de desenvolvimento e carreira pessoal não foram acessados. Evidências antigas regravadas por Vitest/E2E foram restauradas seletivamente, mantendo artefatos preexistentes da TASK-021.
+
+A TASK-022 permanece **PRONTA_PARA_REVISAO**, com aceite de Lucas em aberto; TASK-023 continua **NAO_INICIADA**.
