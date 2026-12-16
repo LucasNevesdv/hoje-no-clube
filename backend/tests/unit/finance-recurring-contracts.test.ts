@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addCalendarMonths, initialRevenueForCompetence, monthBounds, salaryForCompetence,
+import { addCalendarMonths, catalogMoneyCents, initialRevenueForCompetence, monthBounds, salaryForCompetence,
   splitContractTotal, type EffectiveSalaryTerm } from "../../src/modules/finance/domain/recurring-contracts.js";
 
 const salary: EffectiveSalaryTerm = {
@@ -52,5 +52,25 @@ describe("contratos recorrentes", () => {
     const sponsor = { ...tv, durationMonths: 24 };
     expect(initialRevenueForCompetence(sponsor, "2028-12")?.installmentNumber).toBe(24);
     expect(initialRevenueForCompetence(sponsor, "2029-01")).toBeNull();
+  });
+
+  it("reconciles monthly cents without paying the informative annual total again", () => {
+    const annualCents = catalogMoneyCents("120000.00");
+    const tv = { startsOn: "2027-01-01", durationMonths: 12, payment: "mensal" as const,
+      annualCents, monthlyCents: catalogMoneyCents("10000.00") };
+    const tvInstallments = Array.from({ length: 13 }, (_, index) =>
+      initialRevenueForCompetence(tv, `${2027 + Math.floor(index / 12)}-${String(index % 12 + 1).padStart(2, "0")}`));
+    expect(tvInstallments.slice(0, 12).every((installment) => installment !== null)).toBe(true);
+    expect(tvInstallments[12]).toBeNull();
+    expect(tvInstallments.slice(0, 12).reduce((sum, installment) => sum + BigInt(installment!.amountCents), 0n)).toBe(12_000_000n);
+    expect(tvInstallments.slice(0, 12).map((installment) => installment?.amountCents)).toEqual(Array(12).fill("1000000"));
+
+    const sponsor = { ...tv, durationMonths: 24 };
+    const sponsorInstallments = Array.from({ length: 25 }, (_, index) =>
+      initialRevenueForCompetence(sponsor, `${2027 + Math.floor(index / 12)}-${String(index % 12 + 1).padStart(2, "0")}`));
+    expect(sponsorInstallments.slice(0, 24).every((installment) => installment !== null)).toBe(true);
+    expect(sponsorInstallments[24]).toBeNull();
+    expect(sponsorInstallments.slice(0, 24).reduce((sum, installment) => sum + BigInt(installment!.amountCents), 0n)).toBe(24_000_000n);
+    expect(catalogMoneyCents("10000.08")).toBe("1000008");
   });
 });

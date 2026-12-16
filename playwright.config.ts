@@ -21,7 +21,7 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: "node --env-file-if-exists=.env --import tsx backend/scripts/auth-e2e-server.ts",
+      command: "node --import tsx backend/scripts/auth-e2e-server.ts",
       url: `${apiBaseUrl}/healthz`,
       reuseExistingServer: false,
       timeout: 30_000,

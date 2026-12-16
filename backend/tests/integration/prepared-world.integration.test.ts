@@ -19,6 +19,7 @@ import { readTestDatabaseSettings } from "../../src/shared/config/database-confi
 import { assignChosenClubContracts } from "../../src/modules/world-initialization/domain/initial-contracts.js";
 import { PostgresWorldBasePreparation } from "../../src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js";
 import { PostgresWorldStateReader } from "../../src/modules/world-initialization/infrastructure/postgres/postgres-world-state-reader.js";
+import { createBackendComposition } from "../../src/shared/composition.js";
 import { alignmentDefinition } from "../fixtures/catalog/alignment-definition.js";
 
 const accountId=randomUUID();
@@ -32,7 +33,7 @@ let reader:PostgresWorldStateReader;
 const children:ChildProcess[]=[];
 
 function worker(saveId:string):Promise<void>{
-  const child=spawn(process.execPath,["--env-file-if-exists=.env","--import","tsx","backend/src/workers/main.ts","--target=test",`--save-id=${saveId}`,"--once"],{windowsHide:true,stdio:["ignore","pipe","pipe"]});children.push(child);
+  const child=spawn(process.execPath,["--import","tsx","backend/src/workers/main.ts","--target=test",`--save-id=${saveId}`,"--once"],{windowsHide:true,stdio:["ignore","pipe","pipe"]});children.push(child);
   let output="";child.stdout?.on("data",chunk=>output+=String(chunk));child.stderr?.on("data",chunk=>output+=String(chunk));
   return new Promise((resolvePromise,reject)=>{child.once("error",reject);child.once("close",code=>code===0?resolvePromise():reject(new Error(`Worker ${saveId} encerrou com ${code}: ${output.slice(-1200)}`)));});
 }
@@ -43,6 +44,19 @@ beforeAll(async()=>{
   await runMigrations(admin,"test",migrationDirectory);
   const document=JSON.parse((await readFile("backend/tests/fixtures/catalog/catalog-alignment-v1.json")).toString("utf8")) as Record<string,unknown>;
   const countries=document.paises as Array<{divisoes:Array<Record<string,unknown>>}>;
+  const annual=countries.flatMap(country=>country.divisoes).find(division=>division.id==="fixture-division-annual");
+  const annualClubs=annual?.clubes as Array<Record<string,unknown>>|undefined;
+  const sourceClub=annualClubs?.[0];
+  if(!annualClubs||!sourceClub)throw new Error("A divisão anual não contém clube para ampliar a fixture.");
+  for(let index=8;index<17;index+=1){
+    const added=structuredClone(sourceClub);
+    const clubId=`alignment-recurring-${String(index).padStart(2,"0")}`;
+    added.id=clubId;added.clube=clubId;added.treinador=`Coach ${clubId}`;added.cidade=`Test City ${index}`;
+    added.estadio={...(added.estadio as Record<string,unknown>),id:`stadium-${clubId}`,nome:`Ground ${clubId}`};
+    added.perfil_treinador={...(added.perfil_treinador as Record<string,unknown>),id:`coach-${clubId}`,nome:`Coach ${clubId}`};
+    added.jogadores=[];added.ordem_fonte_fixture=index;
+    annualClubs.push(added);
+  }
   const crossed=countries.flatMap(country=>country.divisoes).find(division=>division.id==="fixture-division-crossed");
   if(!crossed)throw new Error("Divisão cruzada não existe na fixture.");
   crossed.mes_inicio_temporada=9;
@@ -153,6 +167,112 @@ it("cria e retoma carreiras por referência, resolve diferenças e prepara calen
     recovery:{usable:copy.usable,catalogPlayerRows:recoverySnapshot.tables.catalog_players?.length??0}
   }));
 });
+
+it("validates the exported partial-cursor copy and separately resumes the source save",async()=>{
+  const cursorSaves=createSaveLifecycleApplication(new PostgresUnitOfWork(pool),{
+    ids:nodeIdGenerator,saveIds:nodeIdempotentSaveIdGenerator,payloadHasher:nodePayloadHasher,
+    initializationSeeds:{next:()=>Buffer.alloc(32,42)}
+  });
+  const created=await cursorSaves.create(accountId,randomUUID(),{
+    name:"Cursor recurring partial",catalogVersion:sourceSha256,clubId:"alignment-0-0",slotNumber:5
+  });
+  const saveId=created.save.id;
+  let partialCursorId:string|null;
+  let composition=createBackendComposition("test");
+  try{
+    await composition.verifyRuntimeDatabase();
+    let initialized=false;
+    for(let stepIndex=0;stepIndex<50;stepIndex+=1){
+      const result=await composition.worldInitializationWorker.runStep({saveId,batchSize:500});
+      if(!result.claimed){initialized=true;break;}
+    }
+    expect(initialized).toBe(true);
+    expect((await cursorSaves.get({accountId,saveId}))?.status).toBe("ready");
+
+    const firstBatch=await composition.financeRecurringWorker.runStep({saveId});
+    expect(firstBatch).toMatchObject({claimed:true,saveId});
+    const partial=(await admin.query<{competence:string;cursor_club_id:string|null;completed:boolean}>(
+      "SELECT competence::text,cursor_club_id,completed FROM save_finance_recurring_schedule_progress WHERE account_id=$1 AND save_id=$2",
+      [accountId,saveId]
+    )).rows[0];
+    expect(partial?.completed).toBe(false);
+    expect(partial?.cursor_club_id).toBeTruthy();
+    partialCursorId=partial?.cursor_club_id??null;
+    await admin.query(
+      "INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides) VALUES($1,$2,'alignment-0-0','{\"balanceCents\":\"0\"}'::jsonb)",
+      [accountId,saveId]
+    );
+    expect((await cursorSaves.get({accountId,saveId}))?.clubCashCents).toBe("0");
+    const openingsAfterPartial=await admin.query<{club_id:string}>(
+      "SELECT club_id FROM save_finance_openings WHERE account_id=$1 AND save_id=$2 ORDER BY club_id",
+      [accountId,saveId]
+    );
+    // The 17-club fixture has no schedule inputs; a partial cursor alone must not create openings.
+    expect(openingsAfterPartial.rows).toEqual([]);
+    const firstEventCount=(await admin.query<{count:number}>(
+      "SELECT count(*)::int AS count FROM events WHERE account_id=$1 AND save_id=$2 AND event_type='finance.recurring-batch-recorded'",
+      [accountId,saveId]
+    )).rows[0]?.count;
+    expect(firstEventCount).toBe(1);
+
+    const recovery=new PostgresSaveRecovery(admin);
+    const destination=`prepared-partial-${accountId}`;
+    const copy=await recovery.copy(saveId,destination);
+    expect(copy.usable,JSON.stringify(copy.diagnostics)).toBe(true);
+    // loadCopy validates/materializes the exported snapshot; the module has no restore/import operation.
+    const snapshot=await recovery.loadCopy(destination);
+    expect(snapshot.sharedWorldBase?.referencedCatalogClubIds).toContain(partial!.cursor_club_id);
+    expect(snapshot.tables.save_finance_recurring_schedule_progress).toMatchObject([
+      {cursor_club_id:partial!.cursor_club_id,completed:false}
+    ]);
+    expect(snapshot.sharedWorldBase?.clubCount).toBe(17);
+  }finally{
+    await composition.close();
+  }
+
+  composition=createBackendComposition("test");
+  try{
+    await composition.verifyRuntimeDatabase();
+    // This is the original saveId, resumed after reopening the worker composition, not the exported snapshot.
+    const resumed=await composition.financeRecurringWorker.runStep({saveId});
+    expect(resumed).toMatchObject({claimed:true,saveId});
+    const completed=(await admin.query<{competence:string;cursor_club_id:string|null;completed:boolean}>(
+      "SELECT competence::text,cursor_club_id,completed FROM save_finance_recurring_schedule_progress WHERE account_id=$1 AND save_id=$2",
+      [accountId,saveId]
+    )).rows[0];
+    expect(completed).toMatchObject({cursor_club_id:null,completed:true});
+    expect((await cursorSaves.get({accountId,saveId}))?.clubCashCents).toBe("0");
+    expect((await admin.query<{count:number}>(
+      "SELECT count(*)::int AS count FROM save_finance_openings WHERE account_id=$1 AND save_id=$2",
+      [accountId,saveId]
+    )).rows[0]?.count).toBe(0);
+    const batches=await admin.query<{cursor:string|null;completed:string}>(
+      `SELECT payload->>'cursor' AS cursor,payload->>'completed' AS completed FROM events
+        WHERE account_id=$1 AND save_id=$2 AND event_type='finance.recurring-batch-recorded'
+        ORDER BY aggregate_revision,event_index`,
+      [accountId,saveId]
+    );
+    expect(batches.rows).toEqual([
+      {cursor:partialCursorId,completed:"false"},
+      {cursor:null,completed:"true"}
+    ]);
+    const obligationCount=(await admin.query<{count:number}>(
+      "SELECT count(*)::int AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2",
+      [accountId,saveId]
+    )).rows[0]?.count;
+    expect(await composition.financeRecurringWorker.runStep({saveId})).toMatchObject({claimed:false});
+    expect((await admin.query<{count:number}>(
+      "SELECT count(*)::int AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2",
+      [accountId,saveId]
+    )).rows[0]?.count).toBe(obligationCount);
+    expect((await admin.query<{count:number}>(
+      "SELECT count(*)::int AS count FROM events WHERE account_id=$1 AND save_id=$2 AND event_type='finance.recurring-batch-recorded'",
+      [accountId,saveId]
+    )).rows[0]?.count).toBe(2);
+  }finally{
+    await composition.close();
+  }
+},120_000);
 
 let firstPreparationMs=0;
 function same(left:Map<string,number>,right:Map<string,number>):boolean{return left.size===right.size&&[...left].every(([key,value])=>right.get(key)===value);}

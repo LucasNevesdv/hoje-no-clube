@@ -45,7 +45,7 @@ let server: ReturnType<typeof buildServer>;
 let apiBaseUrl = "";
 
 async function startWorker(saveId: string): Promise<void> {
-  const child = spawn(process.execPath, ["--env-file-if-exists=.env", "--import", "tsx", "backend/src/workers/main.ts", "--target=test", `--save-id=${saveId}`, "--once"], {
+  const child = spawn(process.execPath, ["--import", "tsx", "backend/src/workers/main.ts", "--target=test", `--save-id=${saveId}`, "--once"], {
     cwd: process.cwd(), env: process.env, windowsHide: true, stdio: ["ignore", "pipe", "pipe"]
   });
   children.push(child);

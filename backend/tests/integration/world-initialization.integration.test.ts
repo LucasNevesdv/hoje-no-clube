@@ -58,7 +58,7 @@ async function removeCatalogVersion(sourceSha256: string): Promise<void> {
 async function runRealWorker(args: string[]): Promise<string> {
   return new Promise((resolvePromise, reject) => {
     const child = spawn(process.execPath, [
-      "--env-file-if-exists=.env", "--import", "tsx", "backend/src/workers/main.ts", ...args
+      "--import", "tsx", "backend/src/workers/main.ts", ...args
     ], { cwd: process.cwd(), env: process.env, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
     let output = "";
     child.stdout.setEncoding("utf8").on("data", (chunk: string) => { output += chunk; });

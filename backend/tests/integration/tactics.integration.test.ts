@@ -37,7 +37,7 @@ async function initialize(model:number,slotNumber=saves.length+1) {
   const result=await composition.savesApplication.create(account,randomUUID(),{managerName:"TASK018 fixture",catalogVersion:hash,clubId:tacticsClub,slotNumber});
   const id=result.save.id;
   if(model===1)await admin.query("UPDATE saves SET world_model=1 WHERE account_id=$1 AND id=$2",[account,id]);
-  const child=spawn(process.execPath,["--env-file-if-exists=.env","--import","tsx","backend/src/workers/main.ts","--target=test",`--save-id=${id}`,"--once"],{windowsHide:true,stdio:"pipe"});
+  const child=spawn(process.execPath,["--import","tsx","backend/src/workers/main.ts","--target=test",`--save-id=${id}`,"--once"],{windowsHide:true,stdio:"pipe"});
   let log="";child.stdout?.on("data",b=>log+=b);child.stderr?.on("data",b=>log+=b);
   await new Promise<void>((resolve,reject)=>{child.once("error",reject);child.once("exit",code=>code===0?resolve():reject(new Error(log)));});
   expect((await admin.query("SELECT lifecycle_state FROM saves WHERE id=$1",[id])).rows[0].lifecycle_state).toBe("ready");

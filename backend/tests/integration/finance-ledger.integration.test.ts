@@ -24,6 +24,7 @@ import { PostgresUnitOfWork } from "../../src/modules/save-context/infrastructur
 import { runMigrations, verifyDatabaseIdentity } from "../../src/modules/save-context/infrastructure/postgres/migration-runner.js";
 import { PostgresIdentityReconciliationStore } from "../../src/modules/identity-reconciliation/infrastructure/postgres/postgres-identity-reconciliation-store.js";
 import { PostgresWorldBasePreparation } from "../../src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js";
+import { assignChosenClubContracts } from "../../src/modules/world-initialization/domain/initial-contracts.js";
 import { readTestDatabaseSettings } from "../../src/shared/config/database-config.js";
 import { parseApiConfig } from "../../src/presentation/http/api-config.js";
 import { buildServer } from "../../src/presentation/http/server.js";
@@ -55,7 +56,14 @@ let otherCookie = "";
 let obligationsCookie = "";
 
 async function runWorker(saveId: string): Promise<void> {
-  const child = spawn(process.execPath, ["--env-file-if-exists=.env", "--import", "tsx", "backend/src/workers/main.ts", "--target=test", `--save-id=${saveId}`, "--once"], {
+  const result = await runWorkerCaptured(saveId);
+  if (result.code !== 0) throw new Error(`Worker ${saveId} encerrou com ${result.code}: ${result.output.slice(-1200)}`);
+}
+
+async function runWorkerCaptured(saveId: string, maxSteps?: number): Promise<{ code: number | null; output: string }> {
+  const workerArgs = ["--import", "tsx", "backend/src/workers/main.ts", "--target=test", `--save-id=${saveId}`,
+    ...(maxSteps === undefined ? ["--once"] : [`--max-steps=${maxSteps}`])];
+  const child = spawn(process.execPath, workerArgs, {
     windowsHide: true,
     stdio: ["ignore", "pipe", "pipe"]
   });
@@ -63,16 +71,14 @@ async function runWorker(saveId: string): Promise<void> {
   let output = "";
   child.stdout?.on("data", (chunk) => output += String(chunk));
   child.stderr?.on("data", (chunk) => output += String(chunk));
-  await new Promise<void>((resolvePromise, reject) => {
+  return new Promise((resolvePromise, reject) => {
     child.once("error", reject);
-    child.once("close", (code) => code === 0
-      ? resolvePromise()
-      : reject(new Error(`Worker ${saveId} encerrou com ${code}: ${output.slice(-1200)}`)));
+    child.once("close", (code) => resolvePromise({ code, output }));
   });
 }
 
 async function runWorkerOnceForAllSaves(): Promise<{ code: number | null; output: string }> {
-  const child = spawn(process.execPath, ["--env-file-if-exists=.env", "--import", "tsx", "backend/src/workers/main.ts", "--target=test", "--once"], {
+  const child = spawn(process.execPath, ["--import", "tsx", "backend/src/workers/main.ts", "--target=test", "--once"], {
     windowsHide: true,
     stdio: ["ignore", "pipe", "pipe"]
   });
@@ -113,6 +119,29 @@ beforeAll(async () => {
   await runMigrations(adminPool, "test", migrationDirectory);
 
   const document = JSON.parse((await readFile("backend/tests/fixtures/catalog/catalog-alignment-v1.json")).toString("utf8")) as Record<string, unknown>;
+  const freePlayers = document.jogadores_livres as Array<Record<string, unknown>>;
+  const sourcePlayer = ((document.paises as Array<{ divisoes: Array<{ clubes: Array<{ jogadores: Array<Record<string, unknown>> }> }> }>)[0]
+    ?.divisoes[0]?.clubes[0]?.jogadores[0]);
+  const sourceClub = (document.paises as Array<{ divisoes: Array<{ clubes: Array<{ jogadores: Array<Record<string, unknown>> }> }> }>)[0]
+    ?.divisoes[0]?.clubes[0];
+  if (!sourcePlayer || !sourceClub || !freePlayers) throw new Error("Fixture player source is missing.");
+  const transferThenFreePlayer = structuredClone(sourcePlayer);
+  transferThenFreePlayer.id = "player-task022-transfer-then-free";
+  transferThenFreePlayer.nome = "TASK-022 Transfer Then Free";
+  transferThenFreePlayer.clube_id = clubA;
+  transferThenFreePlayer.indice_origem = 1000;
+  transferThenFreePlayer.contrato = { situacao: "vinculado", anos_restantes_padrao: 2 };
+  transferThenFreePlayer.financeiro = { valor_mercado: 100000, salario_mensal: 4000 };
+  sourceClub.jogadores.push(transferThenFreePlayer);
+  const originalFreePlayer = structuredClone(sourcePlayer);
+  originalFreePlayer.id = "player-task022-originally-free";
+  originalFreePlayer.nome = "TASK-022 Free Agent";
+  originalFreePlayer.clube_id = null;
+  originalFreePlayer.indice_origem = 999;
+  originalFreePlayer.clube_anterior_id = clubA;
+  originalFreePlayer.contrato = { situacao: "livre", anos_restantes_padrao: 0 };
+  originalFreePlayer.financeiro = { valor_mercado: 0, salario_mensal: 0 };
+  freePlayers.push(originalFreePlayer);
   document._fixture = { ...(document._fixture as Record<string, unknown>), variant: `task020-${randomUUID()}` };
   const bytes = Buffer.from(JSON.stringify(document));
   sourceSha256 = createHash("sha256").update(bytes).digest("hex");
@@ -300,9 +329,40 @@ it("reconcilia modelo preparado e snapshot, conserva centavos, origem e isolamen
             (SELECT count(*) FROM event_outbox o JOIN events e USING(account_id,save_id,event_id) WHERE o.account_id=$1 AND o.save_id=$2 AND e.event_type LIKE 'finance.%')::text outbox`,
     [accountId, saveA]
   );
-  expect(persistedEffects.rows[0]).toEqual({ transactions: "6", events: "6", outbox: "6" });
+  const qaEventTypes = await adminPool.query<{ event_type: string; event_count: string; outbox_count: string }>(
+    `SELECT e.event_type,count(*)::text AS event_count,count(o.event_id)::text AS outbox_count
+       FROM events e LEFT JOIN event_outbox o USING(account_id,save_id,event_id)
+      WHERE e.account_id=$1 AND e.save_id=$2 AND e.event_type LIKE 'finance.%'
+      GROUP BY e.event_type ORDER BY e.event_type`, [accountId, saveA]
+  );
+  const qaObligationTypes = await adminPool.query<{ source_type: string; obligation_count: string }>(
+    `SELECT source_type,count(*)::text AS obligation_count FROM save_finance_obligations
+      WHERE account_id=$1 AND save_id=$2 GROUP BY source_type ORDER BY source_type`, [accountId, saveA]
+  );
+  expect(qaEventTypes.rows).toEqual([
+    { event_type: "finance.club-transfer-recorded", event_count: "2", outbox_count: "2" },
+    { event_type: "finance.infrastructure-financing-recorded", event_count: "1", outbox_count: "1" },
+    { event_type: "finance.movement-reversed", event_count: "3", outbox_count: "3" },
+    { event_type: "finance.recurring-batch-recorded", event_count: "1", outbox_count: "1" }
+  ]);
+  expect(qaObligationTypes.rows).toEqual([]);
+  expect(persistedEffects.rows[0]).toEqual({ transactions: "6", events: "7", outbox: "7" });
 
   const revisionC = await careerRevision(saveC);
+  const financeEventsBeforeRollback = (await adminPool.query<{ count: string }>(
+    "SELECT count(*)::text AS count FROM events WHERE account_id=$1 AND save_id=$2 AND event_type LIKE 'finance.%'",
+    [accountId, saveC]
+  )).rows[0]?.count ?? "0";
+  const financeEventTypesBeforeRollback = await adminPool.query<{ event_type: string; event_count: string; outbox_count: string }>(
+    `SELECT e.event_type,count(*)::text AS event_count,count(o.event_id)::text AS outbox_count
+       FROM events e LEFT JOIN event_outbox o USING(account_id,save_id,event_id)
+      WHERE e.account_id=$1 AND e.save_id=$2 AND e.event_type LIKE 'finance.%'
+      GROUP BY e.event_type ORDER BY e.event_type`, [accountId, saveC]
+  );
+  const obligationsBeforeRollback = (await adminPool.query<{ count: string }>(
+    "SELECT count(*)::text AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2",
+    [accountId, saveC]
+  )).rows[0]?.count ?? "0";
   const triggerSuffix = randomUUID().replaceAll("-", "");
   const triggerName = `task020_fail_leg_${triggerSuffix}`;
   const functionName = `${triggerName}_fn`;
@@ -325,7 +385,19 @@ it("reconcilia modelo preparado e snapshot, conserva centavos, origem e isolamen
             (SELECT revision::text FROM saves WHERE account_id=$1 AND id=$2) revision`,
     [accountId, saveC]
   );
-  expect(rolledBack.rows[0]).toMatchObject({ openings: "0", transactions: "0", entries: "0", receipts: "0", financeEvents: "0", revision: revisionC.toString() });
+  const financeEventTypesAfterRollback = await adminPool.query<{ event_type: string; event_count: string; outbox_count: string }>(
+    `SELECT e.event_type,count(*)::text AS event_count,count(o.event_id)::text AS outbox_count
+       FROM events e LEFT JOIN event_outbox o USING(account_id,save_id,event_id)
+      WHERE e.account_id=$1 AND e.save_id=$2 AND e.event_type LIKE 'finance.%'
+      GROUP BY e.event_type ORDER BY e.event_type`, [accountId, saveC]
+  );
+  const obligationsAfterRollback = (await adminPool.query<{ count: string }>(
+    "SELECT count(*)::text AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2",
+    [accountId, saveC]
+  )).rows[0]?.count ?? "0";
+  expect(financeEventTypesAfterRollback.rows).toEqual(financeEventTypesBeforeRollback.rows);
+  expect(obligationsAfterRollback).toBe(obligationsBeforeRollback);
+  expect(rolledBack.rows[0]).toMatchObject({ openings: "0", transactions: "0", entries: "0", receipts: "0", financeEvents: financeEventsBeforeRollback, revision: revisionC.toString() });
   const retryAfterRollback = await finance.transfer({ accountId, saveId: saveC }, "task020-rollback-retry", revisionC, {
     fromClubId: clubA, toClubId: clubB, amountCents: "100", gameDate: "2027-01-01", sourceType: "test-failure", sourceId: "retry-after-failure"
   });
@@ -1452,4 +1524,656 @@ it("implementa vencimentos, escolha D02, idempotência, worker, API e recovery s
     recovery: { snapshotV2: v2Copy.diagnostics, v2Obligations: v2Snapshot.tables.save_finance_obligations?.length,
       snapshotV1: v1Copy.diagnostics, v1Obligations: 1, malformedAmountRejected: true }
   }, null, 2) + "\n", "utf8");
+}, 120_000);
+
+it("preserves initial payroll through renewal and blocks undated club changes", async () => {
+  const settings = readTestDatabaseSettings();
+  const creator = createAuthApplication(
+    new PostgresAuthStore(adminPool), nodePasswordHasher, createNodeAuthCrypto(settings.runtimeUrl),
+    { sessionTtlSeconds: 3600, loginWindowSeconds: 900, loginMaxFailures: 8 }
+  );
+  const login = `task022_payroll_${randomUUID().replaceAll("-", "")}`;
+  await creator.createInitialAccount(login, `${randomBytes(24).toString("base64url")}A7!`);
+  const payrollAccountId = (await adminPool.query<{ account_id: string }>(
+    "SELECT account_id FROM account_credentials WHERE login_normalized=$1", [login.toLocaleLowerCase("en-US")]
+  )).rows[0]!.account_id;
+  transientTestAccountIds.push(payrollAccountId);
+
+  await adminPool.query(
+    `UPDATE catalog_clubs SET financial_data=COALESCE(financial_data,'{}'::jsonb)||$3::jsonb
+      WHERE source_sha256=$1 AND id=$2`,
+    [sourceSha256, clubA, JSON.stringify({
+      televisao: { pagamento: "mensal", valor_anual: "120000.01" },
+      patrocinios_iniciais: [{ categoria: "master", empresa: "Patrocinador QA 60", duracao_anos: 2,
+        pagamento: "mensal", valor_anual: "120000.07" }]
+    })]
+  ).then((result) => expect(result.rowCount).toBe(1));
+  const fundedFixtureClubs = await adminPool.query(
+    `UPDATE catalog_world_club_base SET balance_cents=1000000000
+      WHERE source_sha256=$1 AND club_id LIKE 'alignment-%'`, [sourceSha256]
+  );
+  expect(fundedFixtureClubs.rowCount).toBe(8);
+
+  const testSeed = Buffer.alloc(32, 42);
+  const payrollSaves = createSaveLifecycleApplication(new PostgresUnitOfWork(runtimePool), {
+    ids: nodeIdGenerator,
+    saveIds: nodeIdempotentSaveIdGenerator,
+    payloadHasher: nodePayloadHasher,
+    initializationSeeds: { next: () => Buffer.from(testSeed) }
+  });
+  const createPayrollSave = async (slotNumber: number, name: string): Promise<string> => {
+    const created = await payrollSaves.create(payrollAccountId, `task022-${name}-${randomUUID()}`, {
+      managerName: `TASK-022 ${name}`, catalogVersion: sourceSha256, clubId: clubA, slotNumber
+    });
+    await runWorker(created.save.id);
+    return created.save.id;
+  };
+  const preparedSaveId = await createPayrollSave(1, "v2-renewal");
+  const snapshotSaveId = await createPayrollSave(2, "snapshot-v1");
+
+  const originRows = await adminPool.query<{ world_date: string }>(
+    "SELECT world_date::text FROM save_worlds WHERE account_id=$1 AND save_id=$2", [payrollAccountId, preparedSaveId]
+  );
+  const origin = originRows.rows[0]?.world_date;
+  expect(origin).toBe("2027-01-01");
+  const salaryPlayers = await adminPool.query<{ occurrence_id: string; name: string }>(
+    "SELECT id AS occurrence_id,name FROM catalog_players WHERE source_sha256=$1 AND club_id=$2 ORDER BY id",
+    [sourceSha256, clubA]
+  );
+  const initialAssignments = assignChosenClubContracts(testSeed.toString("hex"), clubA,
+    salaryPlayers.rows.map((player) => player.occurrence_id));
+  const assignmentByPlayer = new Map(initialAssignments.map((assignment) => [assignment.occurrenceId, assignment]));
+  const twoYearPlayer = salaryPlayers.rows.find((player) => assignmentByPlayer.get(player.occurrence_id)?.yearsRemaining === 2);
+  const oneYearPlayer = salaryPlayers.rows.find((player) => assignmentByPlayer.get(player.occurrence_id)?.yearsRemaining === 1);
+  const transferThenFree = salaryPlayers.rows.find((player) => player.occurrence_id === "player-task022-transfer-then-free");
+  if (!twoYearPlayer || !oneYearPlayer || !transferThenFree) throw new Error("Fixture should contain initial, one-year, and transfer-release players.");
+
+  const projection = (await adminPool.query<{ version: number }>(
+    "SELECT world_base_version AS version FROM saves WHERE account_id=$1 AND id=$2", [payrollAccountId, snapshotSaveId]
+  )).rows[0]?.version;
+  if (projection === undefined) throw new Error("Prepared version missing for snapshot-v1 fixture.");
+  await adminPool.query("UPDATE saves SET world_model=1 WHERE account_id=$1 AND id=$2", [payrollAccountId, snapshotSaveId]);
+  await adminPool.query("UPDATE save_worlds SET storage_model='snapshot_v1',world_base_version=NULL WHERE account_id=$1 AND save_id=$2", [payrollAccountId, snapshotSaveId]);
+  await adminPool.query(
+    `INSERT INTO save_world_clubs(account_id,save_id,club_id,source_sha256,balance_cents)
+     SELECT $1,$2,c.club_id,c.source_sha256,c.balance_cents
+       FROM catalog_world_club_base c WHERE c.source_sha256=$3 AND c.projection_version=$4
+     ON CONFLICT(account_id,save_id,club_id) DO NOTHING`,
+    [payrollAccountId, snapshotSaveId, sourceSha256, projection]
+  );
+  await adminPool.query(
+    `INSERT INTO save_world_players(account_id,save_id,occurrence_id,source_sha256,person_id,club_id,age_years,age_basis,base_state,evolution_state)
+     SELECT $1,$2,p.id,p.source_sha256,identity.person_id,p.club_id,NULL,'unknown','{}'::jsonb,'{}'::jsonb
+       FROM catalog_players p JOIN identity_occurrence_assignments identity
+         ON identity.source_sha256=p.source_sha256 AND identity.occurrence_id=p.id
+      WHERE p.source_sha256=$3 ON CONFLICT(account_id,save_id,occurrence_id) DO NOTHING`,
+    [payrollAccountId, snapshotSaveId, sourceSha256]
+  );
+  for (const player of salaryPlayers.rows) {
+    const assignment = assignmentByPlayer.get(player.occurrence_id)!;
+    await adminPool.query(
+      `INSERT INTO save_world_player_contracts(account_id,save_id,occurrence_id,club_id,years_remaining,monthly_salary_cents,assignment_kind)
+       VALUES($1,$2,$3,$4,$5,400000,$6)`,
+      [payrollAccountId, snapshotSaveId, player.occurrence_id, clubA, assignment.yearsRemaining, assignment.assignmentKind]
+    );
+  }
+
+  // snapshot_v1 can encode the final free state as a null snapshot club, no active
+  // contract row, dated salary terms, and a final cut. There is no application
+  // transfer writer for this legacy format; this fixture exercises its stored shape.
+  await adminPool.query(
+    "DELETE FROM save_world_player_contracts WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3",
+    [payrollAccountId, snapshotSaveId, transferThenFree.occurrence_id]
+  );
+  await adminPool.query(
+    "UPDATE save_world_players SET club_id=NULL WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3",
+    [payrollAccountId, snapshotSaveId, transferThenFree.occurrence_id]
+  );
+  await adminPool.query(
+    `INSERT INTO save_finance_salary_terms(account_id,save_id,term_id,kind,subject_id,subject_name,club_id,starts_on,ends_on,
+                                           monthly_salary_cents,source_type,source_id)
+     VALUES($1,$2,'task022-v1-release-chain-initial','player',$3,$4,$5,'2027-01-01',$6,400000,'task022-test','v1-initial'),
+           ($1,$2,'task022-v1-release-chain-origin','player',$3,$4,$5,'2028-01-01','2029-01-01',450000,'task022-test','v1-origin'),
+           ($1,$2,'task022-v1-release-chain-destination','player',$3,$4,$7,'2029-01-01','2031-07-01',500000,'task022-test','v1-destination')`,
+    [payrollAccountId, snapshotSaveId, transferThenFree.occurrence_id, transferThenFree.name, clubA, "2028-01-01", clubB]
+  );
+  await adminPool.query(
+    `INSERT INTO save_finance_salary_cuts(account_id,save_id,kind,subject_id,effective_on,source_type,source_id)
+     VALUES($1,$2,'player',$3,'2028-07-01','task022-test','v1-transfer'),
+           ($1,$2,'player',$3,'2031-01-01','task022-test','v1-release-chain')`,
+    [payrollAccountId, snapshotSaveId, transferThenFree.occurrence_id]
+  );
+
+  const initialEnd = `${Number(origin.slice(0, 4)) + 2}${origin.slice(4)}`;
+  const renewalStarts = `${Number(initialEnd.slice(0, 4)) + 1}${initialEnd.slice(4)}`;
+  const renewalEnd = `${Number(renewalStarts.slice(0, 4)) + 1}${renewalStarts.slice(4)}`;
+  await adminPool.query(
+    `INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,club_override_present,club_id)
+     VALUES($1,$2,$3,true,$4),($1,$2,$5,true,NULL),($1,$2,$6,true,NULL)`,
+    [payrollAccountId, preparedSaveId, twoYearPlayer.occurrence_id, clubB, oneYearPlayer.occurrence_id, transferThenFree.occurrence_id]
+  );
+  await adminPool.query(
+    `INSERT INTO save_world_player_contract_overrides(account_id,save_id,occurrence_id,state,club_id,years_remaining,monthly_salary_cents)
+     VALUES($1,$2,$3,'active',$4,1,500000),($1,$2,$5,'released',NULL,NULL,NULL),($1,$2,$6,'released',NULL,NULL,NULL)`,
+    [payrollAccountId, preparedSaveId, twoYearPlayer.occurrence_id, clubB, oneYearPlayer.occurrence_id, transferThenFree.occurrence_id]
+  );
+  await adminPool.query(
+    `INSERT INTO save_finance_salary_terms(account_id,save_id,term_id,kind,subject_id,subject_name,club_id,starts_on,ends_on,
+                                           monthly_salary_cents,source_type,source_id)
+     VALUES($1,$2,'task022-historical-origin','player',$3,$4,$5,$6,$7,450000,'task022-test','historical-origin'),
+           ($1,$2,'task022-renewal','player',$3,$4,$8,$9,$10,500000,'task022-test','renewal'),
+           ($1,$2,'task022-staff','staff','task022-coach','TASK-022 Coach',$5,'2027-01-01','2027-02-01',300000,'task022-test','staff')`,
+    [payrollAccountId, preparedSaveId, twoYearPlayer.occurrence_id, twoYearPlayer.name, clubA, initialEnd, renewalStarts, clubB, renewalStarts, renewalEnd]
+  );
+  await adminPool.query(
+    `INSERT INTO save_finance_salary_terms(account_id,save_id,term_id,kind,subject_id,subject_name,club_id,starts_on,ends_on,
+                                           monthly_salary_cents,source_type,source_id)
+     VALUES($1,$2,'task022-release-chain-origin','player',$3,$4,$5,'2028-01-01','2029-01-01',450000,'task022-test','release-chain-origin'),
+           ($1,$2,'task022-release-chain-destination','player',$3,$4,$6,'2029-01-01','2031-07-01',500000,'task022-test','release-chain-destination')`,
+    [payrollAccountId, preparedSaveId, transferThenFree.occurrence_id, transferThenFree.name, clubA, clubB]
+  );
+  await adminPool.query(
+    `INSERT INTO save_finance_salary_cuts(account_id,save_id,kind,subject_id,effective_on,source_type,source_id)
+     VALUES($1,$2,'player',$3,'2027-07-01','task022-test','release'),
+           ($1,$2,'player',$4,'2028-07-01','task022-test','release-chain-transfer'),
+           ($1,$2,'player',$4,'2031-01-01','task022-test','release-chain')`,
+    [payrollAccountId, preparedSaveId, oneYearPlayer.occurrence_id, transferThenFree.occurrence_id]
+  );
+  await adminPool.query(
+    `INSERT INTO save_finance_salary_terms(account_id,save_id,term_id,kind,subject_id,subject_name,club_id,starts_on,ends_on,
+                                           monthly_salary_cents,source_type,source_id)
+     VALUES($1,$2,'task022-half-cent-staff-cut','staff','task022-half-cent-coach','TASK-022 Half-Cent Coach',$3,
+            '2027-01-01','2028-01-01',301,'task022-test','half-cent-staff-cut')`,
+    [payrollAccountId, preparedSaveId, clubA]
+  );
+  await adminPool.query(
+    `INSERT INTO save_finance_salary_cuts(account_id,save_id,kind,subject_id,effective_on,source_type,source_id)
+     VALUES($1,$2,'staff','task022-half-cent-coach','2027-02-15','task022-test','half-cent-staff-cut')`,
+    [payrollAccountId, preparedSaveId]
+  );
+  await adminPool.query(
+    `INSERT INTO save_finance_salary_terms(account_id,save_id,term_id,kind,subject_id,subject_name,club_id,starts_on,ends_on,
+                                           monthly_salary_cents,source_type,source_id)
+     VALUES($1,$2,'task022-v1-half-cent-staff-cut','staff','task022-v1-half-cent-coach','TASK-022 V1 Half-Cent Coach',$3,
+            '2027-01-01','2028-01-01',301,'task022-test','v1-half-cent-staff-cut')`,
+    [payrollAccountId, snapshotSaveId, clubA]
+  );
+  await adminPool.query(
+    `INSERT INTO save_finance_salary_cuts(account_id,save_id,kind,subject_id,effective_on,source_type,source_id)
+     VALUES($1,$2,'staff','task022-v1-half-cent-coach','2027-02-15','task022-test','v1-half-cent-staff-cut')`,
+    [payrollAccountId, snapshotSaveId]
+  );
+  await adminPool.query("UPDATE saves SET world_date='2031-12-31' WHERE account_id=$1 AND id=$2",
+    [payrollAccountId, preparedSaveId]);
+  await adminPool.query("UPDATE save_worlds SET world_date='2031-12-31' WHERE account_id=$1 AND save_id=$2",
+    [payrollAccountId, preparedSaveId]);
+  await adminPool.query("UPDATE saves SET world_date='2031-12-31' WHERE account_id=$1 AND id=$2",
+    [payrollAccountId, snapshotSaveId]);
+  await adminPool.query("UPDATE save_worlds SET world_date='2031-12-31' WHERE account_id=$1 AND save_id=$2",
+    [payrollAccountId, snapshotSaveId]);
+  const partialPayrollRun = await runWorkerCaptured(preparedSaveId, 10);
+  expect(partialPayrollRun.code).toBe(0);
+  const partialProgress = await adminPool.query<{ stage: string; competence: string; completed: boolean }>(
+    `SELECT 'schedule'::text AS stage,competence::text,completed FROM save_finance_recurring_schedule_progress
+      WHERE account_id=$1 AND save_id=$2
+     UNION ALL
+     SELECT 'due'::text AS stage,competence::text,completed FROM save_finance_recurring_progress
+      WHERE account_id=$1 AND save_id=$2 ORDER BY stage`,
+    [payrollAccountId, preparedSaveId]
+  );
+  expect(partialProgress.rows).toEqual([
+    { stage: "due", competence: "2027-05-01", completed: true },
+    { stage: "schedule", competence: "2027-06-01", completed: true }
+  ]);
+  // A new worker process resumes the committed cursor and completes 60 monthly competencies.
+  const preparedPayrollRun = await runWorkerCaptured(preparedSaveId);
+  expect(preparedPayrollRun.code).toBe(0);
+  expect(preparedPayrollRun.output).not.toContain("FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID");
+  expect(preparedPayrollRun.output).not.toContain("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
+  const snapshotPayrollRun = await runWorkerCaptured(snapshotSaveId);
+  expect(snapshotPayrollRun.code).toBe(0);
+  expect(snapshotPayrollRun.output).not.toContain("FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID");
+  expect(snapshotPayrollRun.output).not.toContain("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
+
+  const payrollRows = await adminPool.query<{
+    save_id: string; club_id: string; beneficiary_id: string; count: number; amount_cents: string;
+    first_due_date: string; last_due_date: string;
+  }>(
+    `SELECT save_id,club_id,beneficiary_id,count(*)::int AS count,sum(amount_cents)::text AS amount_cents,
+            min(due_date)::text AS first_due_date,max(due_date)::text AS last_due_date
+       FROM save_finance_obligations
+      WHERE account_id=$1 AND save_id=ANY($2::uuid[]) AND source_type='salary.player'
+        AND beneficiary_id=ANY($3::text[])
+      GROUP BY save_id,club_id,beneficiary_id`,
+    [payrollAccountId, [preparedSaveId, snapshotSaveId], [twoYearPlayer.occurrence_id, oneYearPlayer.occurrence_id]]
+  );
+  const find = (saveId: string, clubId: string, subjectId: string) => payrollRows.rows.find((row) =>
+    row.save_id === saveId && row.club_id === clubId && row.beneficiary_id === subjectId);
+  expect(find(preparedSaveId, clubA, twoYearPlayer.occurrence_id)).toMatchObject({
+    count: 36, amount_cents: "15000000", first_due_date: "2027-01-31", last_due_date: "2029-12-31"
+  });
+  expect(find(snapshotSaveId, clubA, twoYearPlayer.occurrence_id)).toMatchObject({
+    count: 24, amount_cents: "9600000", first_due_date: "2027-01-31", last_due_date: "2028-12-31"
+  });
+  expect(find(preparedSaveId, clubB, twoYearPlayer.occurrence_id)).toMatchObject({
+    count: 12, amount_cents: "6000000", first_due_date: "2030-01-31", last_due_date: "2030-12-31"
+  });
+  const initialAndHistoricalTerms = await adminPool.query<{ count: number; amount_cents: string; first_due_date: string; last_due_date: string; distinct_dates: number }>(
+    `SELECT count(*)::int AS count,sum(amount_cents)::text AS amount_cents,min(due_date)::text AS first_due_date,
+            max(due_date)::text AS last_due_date,count(DISTINCT due_date)::int AS distinct_dates
+       FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND club_id=$3
+        AND source_type='salary.player' AND beneficiary_id=$4 AND due_date<'2030-01-01'`,
+    [payrollAccountId, preparedSaveId, clubA, twoYearPlayer.occurrence_id]
+  );
+  expect(initialAndHistoricalTerms.rows[0]).toEqual({
+    count: 36, amount_cents: "15000000", first_due_date: "2027-01-31", last_due_date: "2029-12-31", distinct_dates: 36
+  });
+  expect(find(preparedSaveId, clubA, oneYearPlayer.occurrence_id)).toMatchObject({
+    count: 6, amount_cents: "2400000", first_due_date: "2027-01-31", last_due_date: "2027-06-30"
+  });
+  expect(find(snapshotSaveId, clubA, oneYearPlayer.occurrence_id)).toMatchObject({
+    count: 12, amount_cents: "4800000", first_due_date: "2027-01-31", last_due_date: "2027-12-31"
+  });
+  const staffPayroll = await adminPool.query<{ count: number; amount_cents: string }>(
+    `SELECT count(*)::int AS count,sum(amount_cents)::text AS amount_cents FROM save_finance_obligations
+      WHERE account_id=$1 AND save_id=$2 AND club_id=$3 AND source_type='salary.staff' AND beneficiary_id='task022-coach'`,
+    [payrollAccountId, preparedSaveId, clubA]
+  );
+  expect(staffPayroll.rows[0]).toEqual({ count: 1, amount_cents: "300000" });
+
+  const releaseChainPayroll = await adminPool.query<{club_id:string;count:number;amount_cents:string;first_due_date:string;last_due_date:string;distinct_dates:number}>(
+    `SELECT club_id,count(*)::int AS count,sum(amount_cents)::text AS amount_cents,min(due_date)::text AS first_due_date,
+            max(due_date)::text AS last_due_date,count(DISTINCT due_date)::int AS distinct_dates
+       FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND source_type='salary.player'
+        AND beneficiary_id=$3 GROUP BY club_id ORDER BY club_id`,
+    [payrollAccountId, preparedSaveId, transferThenFree.occurrence_id]
+  );
+  expect(releaseChainPayroll.rows).toEqual([
+    {club_id:clubA,count:18,amount_cents:"7500000",first_due_date:"2027-01-31",last_due_date:"2028-06-30",distinct_dates:18},
+    {club_id:clubB,count:24,amount_cents:"12000000",first_due_date:"2029-01-31",last_due_date:"2030-12-31",distinct_dates:24}
+  ]);
+  expect((await adminPool.query<{count:number}>(
+    `SELECT count(*)::int AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2
+      AND source_type='salary.player' AND beneficiary_id=$3 AND club_id=$4 AND due_date>='2028-07-01'`,
+    [payrollAccountId, preparedSaveId, transferThenFree.occurrence_id, clubA]
+  )).rows[0]?.count).toBe(0);
+  const snapshotReleaseChainPayroll = await adminPool.query<{club_id:string;count:number;amount_cents:string;first_due_date:string;last_due_date:string;distinct_dates:number}>(
+    `SELECT club_id,count(*)::int AS count,sum(amount_cents)::text AS amount_cents,min(due_date)::text AS first_due_date,
+            max(due_date)::text AS last_due_date,count(DISTINCT due_date)::int AS distinct_dates
+       FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND source_type='salary.player'
+        AND beneficiary_id=$3 GROUP BY club_id ORDER BY club_id`,
+    [payrollAccountId, snapshotSaveId, transferThenFree.occurrence_id]
+  );
+  expect(snapshotReleaseChainPayroll.rows).toEqual([
+    {club_id:clubA,count:18,amount_cents:"7500000",first_due_date:"2027-01-31",last_due_date:"2028-06-30",distinct_dates:18},
+    {club_id:clubB,count:24,amount_cents:"12000000",first_due_date:"2029-01-31",last_due_date:"2030-12-31",distinct_dates:24}
+  ]);
+  expect((await adminPool.query<{count:number}>(
+    `SELECT count(*)::int AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2
+      AND source_type='salary.player' AND beneficiary_id=$3 AND club_id=$4 AND due_date>='2028-07-01'`,
+    [payrollAccountId, snapshotSaveId, transferThenFree.occurrence_id, clubA]
+  )).rows[0]?.count).toBe(0);
+  expect((await adminPool.query<{count:number}>(
+    `SELECT count(*)::int AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2
+      AND source_type='salary.player' AND beneficiary_id=$3 AND club_id=$4 AND due_date>='2031-01-01'`,
+    [payrollAccountId, preparedSaveId, transferThenFree.occurrence_id, clubB]
+  )).rows[0]?.count).toBe(0);
+  expect((await adminPool.query<{count:number}>(
+    `SELECT count(*)::int AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2
+      AND source_type='salary.player' AND beneficiary_id=$3 AND club_id=$4 AND due_date>='2031-01-01'`,
+    [payrollAccountId, snapshotSaveId, transferThenFree.occurrence_id, clubB]
+  )).rows[0]?.count).toBe(0);
+  const snapshotDuplicateSalaryMonths = await adminPool.query<{ count: number }>(
+    `SELECT count(*)::int AS count FROM (
+       SELECT source_type,beneficiary_id,club_id,due_date FROM save_finance_obligations
+        WHERE account_id=$1 AND save_id=$2 AND source_type=ANY($3::text[])
+        GROUP BY source_type,beneficiary_id,club_id,due_date HAVING count(*)>1
+     ) duplicates`,
+    [payrollAccountId, snapshotSaveId, ["salary.player", "salary.staff"]]
+  );
+  expect(snapshotDuplicateSalaryMonths.rows[0]?.count).toBe(0);
+
+  const recurringProgress = await adminPool.query<{ stage: string; competence: string; cursor_club_id: string | null; completed: boolean }>(
+    `SELECT 'schedule'::text AS stage,competence::text,cursor_club_id,completed FROM save_finance_recurring_schedule_progress
+      WHERE account_id=$1 AND save_id=$2
+     UNION ALL
+     SELECT 'due'::text AS stage,competence::text,cursor_club_id,completed FROM save_finance_recurring_progress
+      WHERE account_id=$1 AND save_id=$2 ORDER BY stage`,
+    [payrollAccountId, preparedSaveId]
+  );
+  expect(recurringProgress.rows).toEqual([
+    { stage: "due", competence: "2031-12-01", cursor_club_id: null, completed: true },
+    { stage: "schedule", competence: "2031-12-01", cursor_club_id: null, completed: true }
+  ]);
+  const monthlyBatchEvents = await adminPool.query<{ stage: string; batches: number; competencies: number; outbox: number }>(
+    `SELECT e.payload->>'stage' AS stage,count(*)::int AS batches,
+            count(DISTINCT e.payload->>'competence')::int AS competencies,count(o.event_id)::int AS outbox
+       FROM events e LEFT JOIN event_outbox o USING(account_id,save_id,event_id)
+      WHERE e.account_id=$1 AND e.save_id=$2 AND e.event_type='finance.recurring-batch-recorded'
+      GROUP BY e.payload->>'stage' ORDER BY stage`,
+    [payrollAccountId, preparedSaveId]
+  );
+  expect(monthlyBatchEvents.rows).toEqual([
+    { stage: "due", batches: 60, competencies: 60, outbox: 60 },
+    { stage: "schedule", batches: 60, competencies: 60, outbox: 60 }
+  ]);
+  const snapshotWorldDate = await adminPool.query<{ save_date: string; world_date: string }>(
+    `SELECT saves.world_date::text AS save_date,worlds.world_date::text AS world_date
+       FROM saves JOIN save_worlds worlds ON worlds.account_id=saves.account_id AND worlds.save_id=saves.id
+      WHERE saves.account_id=$1 AND saves.id=$2`, [payrollAccountId, snapshotSaveId]
+  );
+  expect(snapshotWorldDate.rows[0]).toEqual({ save_date: "2031-12-31", world_date: "2031-12-31" });
+  const snapshotRecurringProgress = await adminPool.query<{ stage: string; competence: string; cursor_club_id: string | null; completed: boolean }>(
+    `SELECT 'schedule'::text AS stage,competence::text,cursor_club_id,completed FROM save_finance_recurring_schedule_progress
+      WHERE account_id=$1 AND save_id=$2
+     UNION ALL
+     SELECT 'due'::text AS stage,competence::text,cursor_club_id,completed FROM save_finance_recurring_progress
+      WHERE account_id=$1 AND save_id=$2 ORDER BY stage`,
+    [payrollAccountId, snapshotSaveId]
+  );
+  expect(snapshotRecurringProgress.rows).toEqual([
+    { stage: "due", competence: "2031-12-01", cursor_club_id: null, completed: true },
+    { stage: "schedule", competence: "2031-12-01", cursor_club_id: null, completed: true }
+  ]);
+  const snapshotMonthlyBatchEvents = await adminPool.query<{ stage: string; batches: number; competencies: number; outbox: number }>(
+    `SELECT e.payload->>'stage' AS stage,count(*)::int AS batches,
+            count(DISTINCT e.payload->>'competence')::int AS competencies,count(o.event_id)::int AS outbox
+       FROM events e LEFT JOIN event_outbox o USING(account_id,save_id,event_id)
+      WHERE e.account_id=$1 AND e.save_id=$2 AND e.event_type='finance.recurring-batch-recorded'
+      GROUP BY e.payload->>'stage' ORDER BY stage`,
+    [payrollAccountId, snapshotSaveId]
+  );
+  expect(snapshotMonthlyBatchEvents.rows).toEqual([
+    { stage: "due", batches: 60, competencies: 60, outbox: 60 },
+    { stage: "schedule", batches: 60, competencies: 60, outbox: 60 }
+  ]);
+
+  const monthlyRevenue = await adminPool.query<{
+    source_type: string; count: number; amount_cents: string; first_due_date: string; last_due_date: string;
+    distinct_due_dates: number; distinct_installments: number; first_installment: number; last_installment: number; settled: number;
+  }>(
+    `SELECT source_type,count(*)::int AS count,sum(amount_cents)::text AS amount_cents,
+            min(due_date)::text AS first_due_date,max(due_date)::text AS last_due_date,
+            count(DISTINCT due_date)::int AS distinct_due_dates,count(DISTINCT installment_number)::int AS distinct_installments,
+            min(installment_number)::int AS first_installment,max(installment_number)::int AS last_installment,
+            count(*) FILTER(WHERE state='settled')::int AS settled
+       FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2
+        AND source_type=ANY($3::text[]) GROUP BY source_type ORDER BY source_type`,
+    [payrollAccountId, preparedSaveId, ["sponsor.initial-catalog", "tv.initial-catalog"]]
+  );
+  expect(monthlyRevenue.rows).toEqual([
+    { source_type: "sponsor.initial-catalog", count: 24, amount_cents: "24000014", first_due_date: "2027-01-31",
+      last_due_date: "2028-12-31", distinct_due_dates: 24, distinct_installments: 24, first_installment: 1, last_installment: 24, settled: 24 },
+    { source_type: "tv.initial-catalog", count: 12, amount_cents: "12000001", first_due_date: "2027-01-31",
+      last_due_date: "2027-12-31", distinct_due_dates: 12, distinct_installments: 12, first_installment: 1, last_installment: 12, settled: 12 }
+  ]);
+  const snapshotMonthlyRevenue = await adminPool.query<{
+    source_type: string; count: number; amount_cents: string; first_due_date: string; last_due_date: string;
+    distinct_due_dates: number; distinct_installments: number; first_installment: number; last_installment: number; settled: number;
+  }>(
+    `SELECT source_type,count(*)::int AS count,sum(amount_cents)::text AS amount_cents,
+            min(due_date)::text AS first_due_date,max(due_date)::text AS last_due_date,
+            count(DISTINCT due_date)::int AS distinct_due_dates,count(DISTINCT installment_number)::int AS distinct_installments,
+            min(installment_number)::int AS first_installment,max(installment_number)::int AS last_installment,
+            count(*) FILTER(WHERE state='settled')::int AS settled
+       FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2
+        AND source_type=ANY($3::text[]) GROUP BY source_type ORDER BY source_type`,
+    [payrollAccountId, snapshotSaveId, ["sponsor.initial-catalog", "tv.initial-catalog"]]
+  );
+  expect(snapshotMonthlyRevenue.rows).toEqual(monthlyRevenue.rows);
+  const duplicateInstallments = await adminPool.query<{ count: number }>(
+    `SELECT count(*)::int AS count FROM (
+       SELECT source_type,source_id,installment_number FROM save_finance_obligations
+        WHERE account_id=$1 AND save_id=$2 AND source_type=ANY($3::text[])
+        GROUP BY source_type,source_id,installment_number HAVING count(*)>1
+     ) duplicates`,
+    [payrollAccountId, preparedSaveId, ["sponsor.initial-catalog", "tv.initial-catalog"]]
+  );
+  expect(duplicateInstallments.rows[0]?.count).toBe(0);
+  const snapshotDuplicateInstallments = await adminPool.query<{ count: number }>(
+    `SELECT count(*)::int AS count FROM (
+       SELECT source_type,source_id,installment_number FROM save_finance_obligations
+        WHERE account_id=$1 AND save_id=$2 AND source_type=ANY($3::text[])
+        GROUP BY source_type,source_id,installment_number HAVING count(*)>1
+     ) duplicates`,
+    [payrollAccountId, snapshotSaveId, ["sponsor.initial-catalog", "tv.initial-catalog"]]
+  );
+  expect(snapshotDuplicateInstallments.rows[0]?.count).toBe(0);
+  const firstInstallments = await adminPool.query<{ source_type: string; installment_number: number; amount_cents: string }>(
+    `SELECT source_type,installment_number,amount_cents::text FROM save_finance_obligations
+      WHERE account_id=$1 AND save_id=$2 AND source_type=ANY($3::text[]) AND installment_number IN (1,8,12,13,24)
+      ORDER BY source_type,installment_number`,
+    [payrollAccountId, preparedSaveId, ["sponsor.initial-catalog", "tv.initial-catalog"]]
+  );
+  expect(firstInstallments.rows).toEqual([
+    { source_type: "sponsor.initial-catalog", installment_number: 1, amount_cents: "1000001" },
+    { source_type: "sponsor.initial-catalog", installment_number: 8, amount_cents: "1000000" },
+    { source_type: "sponsor.initial-catalog", installment_number: 12, amount_cents: "1000000" },
+    { source_type: "sponsor.initial-catalog", installment_number: 13, amount_cents: "1000001" },
+    { source_type: "sponsor.initial-catalog", installment_number: 24, amount_cents: "1000000" },
+    { source_type: "tv.initial-catalog", installment_number: 1, amount_cents: "1000001" },
+    { source_type: "tv.initial-catalog", installment_number: 8, amount_cents: "1000000" },
+    { source_type: "tv.initial-catalog", installment_number: 12, amount_cents: "1000000" }
+  ]);
+  const snapshotFirstInstallments = await adminPool.query<{ source_type: string; installment_number: number; amount_cents: string }>(
+    `SELECT source_type,installment_number,amount_cents::text FROM save_finance_obligations
+      WHERE account_id=$1 AND save_id=$2 AND source_type=ANY($3::text[]) AND installment_number IN (1,8,12,13,24)
+      ORDER BY source_type,installment_number`,
+    [payrollAccountId, snapshotSaveId, ["sponsor.initial-catalog", "tv.initial-catalog"]]
+  );
+  expect(snapshotFirstInstallments.rows).toEqual(firstInstallments.rows);
+  const halfCentStaff = await adminPool.query<{ count: number; amount_cents: string; first_due_date: string; last_due_date: string; settled: number }>(
+    `SELECT count(*)::int AS count,sum(amount_cents)::text AS amount_cents,min(due_date)::text AS first_due_date,
+            max(due_date)::text AS last_due_date,count(*) FILTER(WHERE state='settled')::int AS settled
+       FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND source_type='salary.staff'
+        AND beneficiary_id='task022-half-cent-coach'`, [payrollAccountId, preparedSaveId]
+  );
+  expect(halfCentStaff.rows[0]).toEqual({
+    count: 2, amount_cents: "452", first_due_date: "2027-01-31", last_due_date: "2027-02-28", settled: 2
+  });
+  const halfCentAmounts = await adminPool.query<{ due_date: string; amount_cents: string }>(
+    `SELECT due_date::text,amount_cents::text FROM save_finance_obligations
+      WHERE account_id=$1 AND save_id=$2 AND source_type='salary.staff' AND beneficiary_id='task022-half-cent-coach'
+      ORDER BY due_date`, [payrollAccountId, preparedSaveId]
+  );
+  expect(halfCentAmounts.rows).toEqual([
+    { due_date: "2027-01-31", amount_cents: "301" },
+    { due_date: "2027-02-28", amount_cents: "151" }
+  ]);
+  const snapshotHalfCentStaff = await adminPool.query<{ count: number; amount_cents: string; first_due_date: string; last_due_date: string; settled: number }>(
+    `SELECT count(*)::int AS count,sum(amount_cents)::text AS amount_cents,min(due_date)::text AS first_due_date,
+            max(due_date)::text AS last_due_date,count(*) FILTER(WHERE state='settled')::int AS settled
+       FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND source_type='salary.staff'
+        AND beneficiary_id='task022-v1-half-cent-coach'`, [payrollAccountId, snapshotSaveId]
+  );
+  expect(snapshotHalfCentStaff.rows[0]).toEqual({
+    count: 2, amount_cents: "452", first_due_date: "2027-01-31", last_due_date: "2027-02-28", settled: 2
+  });
+  const snapshotHalfCentAmounts = await adminPool.query<{ due_date: string; amount_cents: string }>(
+    `SELECT due_date::text,amount_cents::text FROM save_finance_obligations
+      WHERE account_id=$1 AND save_id=$2 AND source_type='salary.staff' AND beneficiary_id='task022-v1-half-cent-coach'
+      ORDER BY due_date`, [payrollAccountId, snapshotSaveId]
+  );
+  expect(snapshotHalfCentAmounts.rows).toEqual(halfCentAmounts.rows);
+  const settledCash = await adminPool.query<{ obligations: number; settled: number; overdue: number; receivables: string; payables: string; settlement_transactions: number }>(
+    `SELECT count(*)::int AS obligations,count(*) FILTER(WHERE state='settled')::int AS settled,
+            count(*) FILTER(WHERE state='overdue')::int AS overdue,
+            COALESCE(sum(amount_cents) FILTER(WHERE direction='receivable'),'0')::text AS receivables,
+            COALESCE(sum(amount_cents) FILTER(WHERE direction='payable'),'0')::text AS payables,
+            count(DISTINCT settlement_transaction_id)::int AS settlement_transactions
+       FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND club_id=$3`,
+    [payrollAccountId, preparedSaveId, clubA]
+  );
+  expect(settledCash.rows[0]?.overdue).toBe(0);
+  expect(settledCash.rows[0]?.settled).toBe(settledCash.rows[0]?.obligations);
+  expect(settledCash.rows[0]?.settlement_transactions).toBe(settledCash.rows[0]?.obligations);
+  const reconciledCash = await finance.reconcile({ accountId: payrollAccountId, saveId: preparedSaveId }, clubA);
+  expect(reconciledCash?.openingBalanceCents).toBe("1000000000");
+  expect(reconciledCash?.netCashMovementsCents).toBe("10799563");
+  expect(reconciledCash?.balanceCents).toBe("1010799563");
+  expect(BigInt(reconciledCash!.openingBalanceCents) + BigInt(reconciledCash!.netCashMovementsCents)).toBe(BigInt(reconciledCash!.balanceCents));
+  expect(BigInt(reconciledCash!.netCashMovementsCents)).toBe(
+    BigInt(settledCash.rows[0]!.receivables) - BigInt(settledCash.rows[0]!.payables)
+  );
+  const snapshotSettledCash = await adminPool.query<{ obligations: number; settled: number; overdue: number; receivables: string; payables: string; settlement_transactions: number }>(
+    `SELECT count(*)::int AS obligations,count(*) FILTER(WHERE state='settled')::int AS settled,
+            count(*) FILTER(WHERE state='overdue')::int AS overdue,
+            COALESCE(sum(amount_cents) FILTER(WHERE direction='receivable'),'0')::text AS receivables,
+            COALESCE(sum(amount_cents) FILTER(WHERE direction='payable'),'0')::text AS payables,
+            count(DISTINCT settlement_transaction_id)::int AS settlement_transactions
+       FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND club_id=$3`,
+    [payrollAccountId, snapshotSaveId, clubA]
+  );
+  expect(snapshotSettledCash.rows[0]?.overdue).toBe(0);
+  expect(snapshotSettledCash.rows[0]?.settled).toBe(snapshotSettledCash.rows[0]?.obligations);
+  expect(snapshotSettledCash.rows[0]?.settlement_transactions).toBe(snapshotSettledCash.rows[0]?.obligations);
+  const snapshotReconciledCash = await finance.reconcile({ accountId: payrollAccountId, saveId: snapshotSaveId }, clubA);
+  expect(snapshotReconciledCash?.openingBalanceCents).toBe("1000000000");
+  expect(snapshotReconciledCash?.netCashMovementsCents).toBe("14099563");
+  expect(snapshotReconciledCash?.balanceCents).toBe("1014099563");
+  expect(BigInt(snapshotReconciledCash!.openingBalanceCents) + BigInt(snapshotReconciledCash!.netCashMovementsCents)).toBe(BigInt(snapshotReconciledCash!.balanceCents));
+  expect(BigInt(snapshotReconciledCash!.netCashMovementsCents)).toBe(
+    BigInt(snapshotSettledCash.rows[0]!.receivables) - BigInt(snapshotSettledCash.rows[0]!.payables)
+  );
+  const beforeIdleRetry = await adminPool.query<{ obligations: string; transactions: string; batches: string }>(
+    `SELECT (SELECT count(*)::text FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2) obligations,
+            (SELECT count(*)::text FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2) transactions,
+            (SELECT count(*)::text FROM events WHERE account_id=$1 AND save_id=$2 AND event_type='finance.recurring-batch-recorded') batches`,
+    [payrollAccountId, preparedSaveId]
+  );
+  await runWorker(preparedSaveId);
+  const afterIdleRetry = await adminPool.query<{ obligations: string; transactions: string; batches: string }>(
+    `SELECT (SELECT count(*)::text FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2) obligations,
+            (SELECT count(*)::text FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2) transactions,
+            (SELECT count(*)::text FROM events WHERE account_id=$1 AND save_id=$2 AND event_type='finance.recurring-batch-recorded') batches`,
+    [payrollAccountId, preparedSaveId]
+  );
+  expect(afterIdleRetry.rows).toEqual(beforeIdleRetry.rows);
+  const snapshotBeforeIdleRetry = await adminPool.query<{ obligations: string; transactions: string; batches: string }>(
+    `SELECT (SELECT count(*)::text FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2) obligations,
+            (SELECT count(*)::text FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2) transactions,
+            (SELECT count(*)::text FROM events WHERE account_id=$1 AND save_id=$2 AND event_type='finance.recurring-batch-recorded') batches`,
+    [payrollAccountId, snapshotSaveId]
+  );
+  const snapshotIdleRetry = await runWorkerCaptured(snapshotSaveId);
+  expect(snapshotIdleRetry.code).toBe(0);
+  const snapshotAfterIdleRetry = await adminPool.query<{ obligations: string; transactions: string; batches: string }>(
+    `SELECT (SELECT count(*)::text FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2) obligations,
+            (SELECT count(*)::text FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2) transactions,
+            (SELECT count(*)::text FROM events WHERE account_id=$1 AND save_id=$2 AND event_type='finance.recurring-batch-recorded') batches`,
+    [payrollAccountId, snapshotSaveId]
+  );
+  expect(snapshotAfterIdleRetry.rows).toEqual(snapshotBeforeIdleRetry.rows);
+  console.info("TASK022_60_MONTH_PROOF", JSON.stringify({
+    model: "catalog_base_v2",
+    worldDate: { start: "2027-01-01", end: "2031-12-31" },
+    progress: { partial: partialProgress.rows, final: recurringProgress.rows, batches: monthlyBatchEvents.rows },
+    revenues: monthlyRevenue.rows,
+    halfCentStaff: halfCentAmounts.rows,
+    salary: { initialAndHistorical: initialAndHistoricalTerms.rows[0], releaseChain: releaseChainPayroll.rows,
+      snapshotReleaseChain: snapshotReleaseChainPayroll.rows },
+    cash: { openingCents: reconciledCash!.openingBalanceCents, netMovementCents: reconciledCash!.netCashMovementsCents,
+      finalCents: reconciledCash!.balanceCents, settled: settledCash.rows[0] },
+    idempotentIdleRetry: { before: beforeIdleRetry.rows[0], after: afterIdleRetry.rows[0] }
+  }));
+  console.info("TASK022_SNAPSHOT_V1_60_MONTH_PROOF", JSON.stringify({
+    model: "snapshot_v1",
+    worldDate: snapshotWorldDate.rows[0],
+    progress: { final: snapshotRecurringProgress.rows, batches: snapshotMonthlyBatchEvents.rows },
+    revenues: snapshotMonthlyRevenue.rows,
+    halfCentStaff: { installments: snapshotHalfCentAmounts.rows, settled: snapshotHalfCentStaff.rows[0] },
+    salary: { releaseChain: snapshotReleaseChainPayroll.rows },
+    cash: { openingCents: snapshotReconciledCash!.openingBalanceCents, netMovementCents: snapshotReconciledCash!.netCashMovementsCents,
+      finalCents: snapshotReconciledCash!.balanceCents, settled: snapshotSettledCash.rows[0] },
+    idempotentIdleRetry: { before: snapshotBeforeIdleRetry.rows[0], after: snapshotAfterIdleRetry.rows[0] }
+  }));
+
+  const malformedSaveId = await createPayrollSave(3, "club-change-without-contract");
+  const malformedPlayer = salaryPlayers.rows[0]!;
+  await adminPool.query(
+    `INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,club_override_present,club_id)
+     VALUES($1,$2,$3,true,NULL)`,
+    [payrollAccountId, malformedSaveId, malformedPlayer.occurrence_id]
+  );
+  await adminPool.query("UPDATE saves SET world_date='2027-01-31' WHERE account_id=$1 AND id=$2", [payrollAccountId, malformedSaveId]);
+  await adminPool.query("UPDATE save_worlds SET world_date='2027-01-31' WHERE account_id=$1 AND save_id=$2", [payrollAccountId, malformedSaveId]);
+  const releasedWithoutContract = await runWorkerCaptured(malformedSaveId);
+  expect(releasedWithoutContract.output).toContain("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
+  await adminPool.query(
+    "UPDATE save_world_player_overrides SET club_id=$4 WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3",
+    [payrollAccountId, malformedSaveId, malformedPlayer.occurrence_id, clubB]
+  );
+  const transferredWithoutContract = await runWorkerCaptured(malformedSaveId);
+  expect(transferredWithoutContract.output).toContain("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
+  expect((await adminPool.query(
+    "SELECT count(*)::int AS count FROM save_finance_recurring_progress WHERE account_id=$1 AND save_id=$2",
+    [payrollAccountId, malformedSaveId]
+  )).rows[0]?.count).toBe(0);
+  expect((await adminPool.query(
+    "SELECT count(*)::int AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND source_type='salary.player'",
+    [payrollAccountId, malformedSaveId]
+  )).rows[0]?.count).toBe(0);
+
+  await adminPool.query(
+    `INSERT INTO save_world_player_contract_overrides(account_id,save_id,occurrence_id,state,club_id,years_remaining,monthly_salary_cents)
+     VALUES($1,$2,$3,'active',$4,1,500000)`,
+    [payrollAccountId, malformedSaveId, malformedPlayer.occurrence_id, clubB]
+  );
+  await adminPool.query(
+    `INSERT INTO save_finance_salary_terms(account_id,save_id,term_id,kind,subject_id,subject_name,club_id,starts_on,ends_on,
+                                           monthly_salary_cents,source_type,source_id)
+     VALUES($1,$2,'task022-valid-transfer','player',$3,$4,$5,'2027-01-15','2028-01-15',500000,'task022-test','valid-transfer')`,
+    [payrollAccountId, malformedSaveId, malformedPlayer.occurrence_id, malformedPlayer.name, clubB]
+  );
+  const recoveredTransfer = await runWorkerCaptured(malformedSaveId);
+  expect(recoveredTransfer.output).not.toContain("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
+  const repairedPayroll = await adminPool.query<{ club_id: string; amount_cents: string }>(
+    `SELECT club_id,sum(amount_cents)::text AS amount_cents FROM save_finance_obligations
+      WHERE account_id=$1 AND save_id=$2 AND source_type='salary.player' AND beneficiary_id=$3 GROUP BY club_id ORDER BY club_id`,
+    [payrollAccountId, malformedSaveId, malformedPlayer.occurrence_id]
+  );
+  expect(repairedPayroll.rows).toEqual([
+    { club_id: clubA, amount_cents: "180645" },
+    { club_id: clubB, amount_cents: "274194" }
+  ]);
+
+  const insertDueSchedule = async (saveId: string) => adminPool.query(
+    `INSERT INTO save_finance_recurring_schedule_progress(account_id,save_id,competence,cursor_club_id,completed)
+     VALUES($1,$2,'2027-01-01',NULL,true)
+     ON CONFLICT(account_id,save_id) DO UPDATE SET competence=EXCLUDED.competence,cursor_club_id=NULL,completed=true`,
+    [payrollAccountId, saveId]
+  );
+  const orphanSaveId = await createPayrollSave(4, "orphan-player-term");
+  await adminPool.query("UPDATE saves SET world_date='2027-01-31' WHERE account_id=$1 AND id=$2", [payrollAccountId, orphanSaveId]);
+  await adminPool.query("UPDATE save_worlds SET world_date='2027-01-31' WHERE account_id=$1 AND save_id=$2", [payrollAccountId, orphanSaveId]);
+  await insertDueSchedule(orphanSaveId);
+  await adminPool.query(
+    `INSERT INTO save_finance_salary_terms(account_id,save_id,term_id,kind,subject_id,subject_name,club_id,starts_on,ends_on,
+                                           monthly_salary_cents,source_type,source_id)
+     VALUES($1,$2,'task022-orphan-player-term','player','task022-orphan-player','Missing occurrence',$3,'2027-01-01','2027-02-01',100000,'task022-test','orphan')`,
+    [payrollAccountId, orphanSaveId, clubA]
+  );
+  const orphanRun = await runWorkerCaptured(orphanSaveId);
+  expect(orphanRun.output).toContain("FINANCE_RECURRING_PLAYER_TERM_OCCURRENCE_INVALID");
+  expect((await adminPool.query("SELECT count(*)::int AS count FROM save_finance_recurring_progress WHERE account_id=$1 AND save_id=$2",
+    [payrollAccountId, orphanSaveId])).rows[0]?.count).toBe(0);
+  expect((await adminPool.query("SELECT count(*)::int AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND source_type='salary.player'",
+    [payrollAccountId, orphanSaveId])).rows[0]?.count).toBe(0);
+
+  const freeSaveId = await createPayrollSave(5, "free-player-without-club-binding");
+  await adminPool.query("UPDATE saves SET world_date='2027-01-31' WHERE account_id=$1 AND id=$2", [payrollAccountId, freeSaveId]);
+  await adminPool.query("UPDATE save_worlds SET world_date='2027-01-31' WHERE account_id=$1 AND save_id=$2", [payrollAccountId, freeSaveId]);
+  await insertDueSchedule(freeSaveId);
+  await adminPool.query(
+    `INSERT INTO save_finance_salary_terms(account_id,save_id,term_id,kind,subject_id,subject_name,club_id,starts_on,ends_on,
+                                           monthly_salary_cents,source_type,source_id)
+     VALUES($1,$2,'task022-free-player-term','player','player-task022-originally-free','TASK-022 Free Agent',$3,'2027-01-01','2027-02-01',100000,'task022-test','free-without-binding')`,
+    [payrollAccountId, freeSaveId, clubB]
+  );
+  const freeRun = await runWorkerCaptured(freeSaveId);
+  expect(freeRun.output).toContain("FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID:player-task022-originally-free");
+  expect((await adminPool.query("SELECT count(*)::int AS count FROM save_finance_recurring_progress WHERE account_id=$1 AND save_id=$2",
+    [payrollAccountId, freeSaveId])).rows[0]?.count).toBe(0);
+  expect((await adminPool.query("SELECT count(*)::int AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND source_type='salary.player'",
+    [payrollAccountId, freeSaveId])).rows[0]?.count).toBe(0);
 }, 120_000);

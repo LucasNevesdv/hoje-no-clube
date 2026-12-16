@@ -61,8 +61,11 @@ No PC 2, com npm run dev, o fluxo autenticado foi Meus jogos → Vaga 1 → Cont
 | QA-47 | Alta | Crédito interclubes do mesmo dia chega depois da decisão de atraso do pagador | TASK-021 · ordem de liquidação por vencimento | PC 2 · REPRODUZIDO NO COMMIT DE EMERGÊNCIA, CORRIGIDO E VALIDADO NO PostgreSQL |
 | QA-48 | Média | Alerta não agrega todos os atrasos nem acompanha mudanças de caixa | TASK-021 · atualização transacional dos alertas | PC 2 · REPRODUZIDO NO COMMIT DE EMERGÊNCIA, CORRIGIDO E VALIDADO NO PostgreSQL |
 | QA-49 | Média | Alerta aberto não é reconciliado quando a data mundial avança sem novo vencimento | TASK-021 · trabalho pendente e ciclo de vida dos alertas | PC 2 · REPRODUZIDO, CORRIGIDO E VALIDADO NO PostgreSQL |
+| QA-50 | Alta | Lote recorrente parcial persistia caixa do catálogo antes do override de saldo da carreira | TASK-022 · abertura de caixa em lote parcial | PC 2 · REPRODUZIDO ANTES DA CORREÇÃO, CORRIGIDO E VALIDADO independentemente (prepared-world completo 2/2); [evidência](../../entregas/evidencias/TASK-022/qa/qa-checkpoint-2026-12-15.md) |
 
 ## Evidência e fechamento
+
+- QA-50 foi reproduzido em integração PostgreSQL `prepared-world`: numa carreira descartável v2 com 17 clubes, o worker processou lote parcial de 16; após inserir override de saldo zero no clube do gestor, `saves.get` devolveu 5.000.000 centavos. A causa foi validada pela regressão pós-correção: aberturas agora são criadas somente para clubes com inputs financeiros; a referência do cursor permanece coberta por recovery. `prepared-world.integration.test.ts` completo passou 2/2 em 4,01 s e verificou saldo zero, nenhuma abertura sem inputs, cópia utilizável/cursor e retomada do save original sem duplicar lote ou obrigação. QA-50 está fechado tecnicamente; sem aceite do usuário. O teste financeiro também revelou uma assertion desatualizada que contava o evento operacional `finance.recurring-batch-recorded` como operação financeira duplicada; tipos, outbox e ausência de obrigações foram reconciliados e o teste passou após ajuste.
 
 - O relatório externo registra 43 achados na revisão do hash indicado. Os resultados da VM não são apresentados como reprodução no PC 2.
 - QA-05 foi reproduzido nesta instalação antes do ajuste final: ao conferir o centro renderizado dos marcadores, a tela recebia o clique de outra vaga em 4-4-2 no desktop e em 6-3-1 no telefone deitado. A causa estava no distribuidor visual: ele reservava as posições-base dos marcadores ainda não posicionados e, sem espaço no raio fixo de 144 px, mantinha um marcador sobreposto. O layout agora distribui considerando os marcadores já colocados, amplia a busca visual dentro do campo e usa cartões compactos de 46×52 px em paisagem. Os 528 centros foram verificados pelo `elementFromPoint` após a correção: 264 em 1440×900 e 264 em 844×390.
@@ -112,3 +115,31 @@ No PC 2, com npm run dev, o fluxo autenticado foi Meus jogos → Vaga 1 → Cont
 ### Incidente de aquisição do pool — investigação PC 1 em 15/12/2026
 
 - O HTTP 500 com `pg-pool: timeout exceeded when trying to connect` registrado no PC 2 continua **sem causa comprovada**. O engenheiro traçou API/worker/harness e cinco hipóteses falsificáveis; o QA do PC 1 usou um cluster PostgreSQL isolado na porta 5433 porque `gestor_futebol_test` original contém duas cópias de recuperação. Controle 1/1 passou; TASK-017.1 fresh percorreu os três saves sem 500, mas o run falhou no `afterAll` diagnóstico por exclusão em cascata lenta; TASK-017.1 reused passou 1/1 sem 500. Lock/I/O ocorreram também sem HTTP 500; checkout e empréstimo por pool da API não foram medidos. O incidente fica pendente, sem patch ou novo ID de QA, pois não foi reproduzido defeito distinto do código vigente. [Matriz e limites](../../entregas/evidencias/TASK-021/diagnostico-pool-pc1/resultado.md). O estado técnico atual da TASK-021 é `EM_ANDAMENTO` para esta investigação, sem aceite; TASK-022 segue `NAO_INICIADA`.
+
+## TASK-022 — QA coordenado final no PC 2 — 15/12/2026
+
+- QA-50 está **FECHADO**: a abertura financeira indevida em lote parcial foi reproduzida antes do patch e validada depois em `prepared-world.integration.test.ts`, 2/2.
+- Integrações sem filtro passaram: `finance-ledger` 3/3, `prepared-world` 2/2 e `finance-migration` 1/1; recorrência unitária 6/6. Lint, typecheck, arquitetura e build passaram.
+- Após remover `--env-file-if-exists=.env` dos subprocessos de teste/servidor Playwright, a suíte completa passou 28/28 arquivos, 121/121 testes, zero pulados. E2E Chromium passou 17/17, zero pulados, incluindo a matriz de escalação com 528 alvos da fixture e 528 do catálogo oficial em desktop e paisagem.
+- Prova de 60 competências passou com worker real e retomada após parada: 60 batches de agenda + 60 de vencimentos, TV 12/12, patrocínio 24/24, folha/cortes, centavos, caixa e idempotência. Evidências finais estão no [relatório TASK-022](../../entregas/TASK-022.md) e no [checkpoint de QA](../../entregas/evidencias/TASK-022/qa/qa-checkpoint-2026-12-15.md).
+- Consulta somente leitura ao catálogo oficial no dev: SHA `d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987`, 3.326 clubes; 3.326 acordos de TV mensais e 6.652 patrocínios mensais. Nenhuma escrita no banco dev.
+- Cluster QA isolado em 5433: 5 contas, 12 saves, 14 recovery copies, 27 obrigações e 21 transações após gates. Duas cópias geradas pela suíte foram preservadas; fingerprints de contas+saves, obrigações e transações ficaram iguais ao baseline. 5432 e a carreira pessoal não foram tocados.
+- E2E sobrescreveu 68 arquivos de evidência existentes de TASK-015/017/017.1/018/018.1/019.1/021; nenhum arquivo foi criado/removido pela comparação. Os SHA-256 antigos/novos estão no [inventário de artefatos](../../entregas/evidencias/TASK-022/qa/qa-e2e-evidence-overwrites-2026-12-15.md). TASK-020 não foi alterada. O coordenador fará restauração seletiva; QA não restaurou arquivos.
+- Limitação S2 permanece: trigger `save_finance_salary_terms_no_overlap` compara termos armazenados sem aplicar o corte efetivo e bloqueia uma mudança iniciada no próprio dia do corte se o termo antigo armazenado ainda atravessa a data. O writer futuro de contratos/transferências precisa resolver o caso; QA não alterou trigger/migration.
+
+TASK-022 continua **EM_ANDAMENTO**, sem aceite de Lucas, commit/push ou início da TASK-023.
+
+### Complemento de QA TASK-022 — snapshot_v1 em 60 competências
+
+- O teste financeiro agora executa até 31/12/2031 também em `snapshot_v1`. A prova confirmou 60 competências/batches de agenda e vencimentos; TV 12/12 e patrocínio 24/24; rateio em centavos; staff 301→151 centavos; folha A→B→livre sem pagamentos após os cortes; caixa conciliado e retry ocioso sem duplicação. Evidência e valores por formato: [prova temporal v1/v2](../../entregas/evidencias/TASK-022/qa/qa-60-competencias-2026-12-15.md).
+- Caso focado: 1 passou/2 filtrados, 53,70 s. Repetição independente da suíte serial após a extensão: 28/28 arquivos, 121/121 testes, zero pulados, exit 0, 201,39 s.
+- Estado final do cluster isolado 5433: 5 contas, 12 saves, 18 recovery copies, 27 obrigações, 21 transações e 5 sessões; nenhum backend ativo. As quatro recovery copies adicionais foram preservadas; não houve escrita no dev nem na porta 5432. Esta extensão registrou contagens, sem recalcular fingerprint pós-suíte.
+- A limitação S2 de `save_finance_salary_terms_no_overlap` continua registrada para o writer futuro de contratos/transferências. TASK-022 está **PRONTA_PARA_REVISAO**, sem aceite de Lucas; TASK-023 segue **NAO_INICIADA**.
+
+### Fechamento TASK-022 — repetição após assertion de caixa — PC 2 — 15/12/2026
+
+- `finance-ledger.integration.test.ts`: 3/3 passaram, 121,66 s; saldo exato confirmado em `catalog_base_v2` (1.010.799.563 centavos) e `snapshot_v1` (1.014.099.563 centavos).
+- Suíte serial: 28/28 arquivos, 121/121 testes, zero pulados, exit 0, 329,16 s. Lint e typecheck foram repetidos e passaram. Build, arquitetura e E2E Chromium 17/17 já haviam passado depois das alterações de produto/harness; a mudança final foi só teste/documentação.
+- Postflight QA 5433: 5 contas, 12 saves, 22 recovery copies, 27 obrigações, 21 transações, 5 sessões e zero outros backends ativos. Quatro cópias geradas pela repetição foram preservadas; sem acesso a 5432 ou aos dados pessoais.
+- As 68 evidências rastreadas regravadas pela E2E e os sete JSONs antigos regravados pelo Vitest foram restaurados ao conteúdo de `HEAD` após guardar inventário/hash. Artefatos novos da TASK-021 foram preservados.
+- **TASK-022 PRONTA_PARA_REVISAO**, aceite de Lucas em aberto; **TASK-023 NAO_INICIADA**.

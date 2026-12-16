@@ -100,6 +100,13 @@ export class PostgresSaveRecovery {
                UNION SELECT club_id FROM save_world_player_contract_overrides
                       WHERE account_id=$1 AND save_id=$2 AND state='active'
                UNION SELECT club_id FROM save_finance_openings WHERE account_id=$1 AND save_id=$2
+               UNION SELECT cursor_club_id FROM save_finance_recurring_progress
+                      WHERE account_id=$1 AND save_id=$2 AND cursor_club_id IS NOT NULL
+               UNION SELECT cursor_club_id FROM save_finance_recurring_schedule_progress
+                      WHERE account_id=$1 AND save_id=$2 AND cursor_club_id IS NOT NULL
+               UNION SELECT payload->>'cursor' FROM events
+                      WHERE account_id=$1 AND save_id=$2 AND event_type='finance.recurring-batch-recorded'
+                        AND payload->>'cursor' IS NOT NULL
                UNION SELECT club_id FROM save_finance_salary_terms WHERE account_id=$1 AND save_id=$2
                UNION SELECT club_id FROM save_finance_entries WHERE account_id=$1 AND save_id=$2
                UNION SELECT counterparty_club_id FROM save_finance_entries

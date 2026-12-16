@@ -107,7 +107,6 @@ async function main(): Promise<void> {
     );
     await server.listen({ host: runtimeConfig.host, port: runtimeConfig.port });
     worker = spawn(process.execPath, [
-      "--env-file-if-exists=.env",
       "--import",
       "tsx",
       "backend/src/workers/main.ts",
