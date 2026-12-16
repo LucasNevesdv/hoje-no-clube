@@ -34,8 +34,8 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-019.1 | APROVADA | [Aceite técnico](../../decisoes/2026-12-14-aceite-tecnico-task-019.1.md); [relatório e capturas](../../entregas/TASK-019.1.md); [controle QA 757b3dc](QA-757b3dc.md) | Aceite técnico de Lucas em 14/12/2026; aceite visual em aberto |
 | TASK-020 | APROVADA | [Relatório e evidências](../../entregas/TASK-020.md); [aceite técnico](../../decisoes/2026-12-14-aceite-tecnico-task-020.md) | Aceite técnico de Lucas em 14/12/2026 no commit 1e7b4b3 |
 | TASK-021 | APROVADA | [Relatório](../../entregas/TASK-021.md); [validação final](../../entregas/evidencias/TASK-021/final-pc1/qa-report.md); [aceite técnico](../../decisoes/2026-12-15-aceite-tecnico-task-021.md) | Lucas autorizou o aceite técnico; incidente histórico monitorado, causa indeterminada |
-| TASK-022 | PRONTA_PARA_REVISAO | [Relatório e evidências](../../entregas/TASK-022.md) | Aceite da TASK-022 em aberto |
-| TASK-023 | NAO_INICIADA | — | — |
+| TASK-022 | APROVADA | [Relatório e evidências](../../entregas/TASK-022.md) | Aceite técnico explícito de Lucas no pedido da TASK-023; visual em aberto |
+| TASK-023 | EM_ANDAMENTO | — | — |
 | TASK-024 | NAO_INICIADA | — | — |
 | TASK-025 | NAO_INICIADA | — | — |
 | TASK-026 | NAO_INICIADA | — | — |
@@ -193,4 +193,6 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | CON-006 | NAO_INICIADA | — | — |
 | CON-007 | NAO_INICIADA | — | — |
 
-**Estado atual PC 2, 16/12/2026:** TASK-022 `PRONTA_PARA_REVISAO`, com aceite de Lucas em aberto e [relatório/evidências](../../entregas/TASK-022.md). A correção do lote financeiro vazio foi publicada no commit `66ec1ca19e4d854d834b47c438abc68bd75b8232`; CI #56 passou. TASK-023 continua `NAO_INICIADA`.
+**Checkpoint anterior, 16/12/2026:** TASK-022 estava `PRONTA_PARA_REVISAO`; a correção do lote vazio foi publicada em `66ec1ca19e4d854d834b47c438abc68bd75b8232` com CI #56 aprovado. O aceite técnico posterior está registrado abaixo.
+
+**Estado atual:** TASK-022 `APROVADA` tecnicamente por autorização explícita de Lucas. TASK-023 `EM_ANDAMENTO`, [relatório](../../entregas/TASK-023.md). Aceite visual em aberto; TASK-024 `NAO_INICIADA`.

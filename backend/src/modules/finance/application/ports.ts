@@ -122,6 +122,11 @@ export interface FinanceBatchOverdue {
 }
 
 export interface FinanceStore {
+  readOverviewData(context: SaveContext, clubId: string, gameDate: string, start: string, page: number, pageSize: number, full: boolean): Promise<{
+    openingCents: string; cashCents: string; netCents: string; revenueCents: string; expenseCents: string; total: number;
+    entries: import("../domain/overview.js").CashMovement[]; commitments: import("../domain/overview.js").OpenCommitment[];
+    history: { months: number; start: string; end: string; incomeCents: string; expenseCents: string };
+  } | null>;
   getCareer(context: SaveContext, lock?: boolean): Promise<FinanceCareer | null>;
   isClubInSave(context: SaveContext, career: FinanceCareer, clubId: string): Promise<boolean>;
   readOpening(context: SaveContext, career: FinanceCareer, clubId: string): Promise<FinanceOpening | null>;

@@ -249,3 +249,7 @@ A correção foi publicada em `origin/homologação` no commit `66ec1ca19e4d854d
 O cenário que falhou passou localmente e no E2E completo do CI. A leitura pós-teste em `gestor_futebol_test` confirmou marcador/owner corretos, 5 contas, 12 saves, 30 cópias de recuperação, 27 obrigações e 21 transações. Nenhum reset foi feito. As execuções locais usaram somente a porta 5433; o banco de desenvolvimento e a carreira pessoal não foram acessados. Evidências antigas regravadas por Vitest/E2E foram restauradas seletivamente, mantendo artefatos preexistentes da TASK-021.
 
 A TASK-022 permanece **PRONTA_PARA_REVISAO**, com aceite de Lucas em aberto; TASK-023 continua **NAO_INICIADA**.
+
+### Aceite posterior
+
+Lucas aprovou tecnicamente a TASK-022 no pedido de execução da TASK-023, após revisar o HEAD `642272131b30a288f1027a86a3c2952f8c1aaad3`. O estado técnico atual é **APROVADA**. O aceite visual permanece aberto. [Registro da autorização](../decisoes/2026-12-16-aceite-tecnico-task-022.md).

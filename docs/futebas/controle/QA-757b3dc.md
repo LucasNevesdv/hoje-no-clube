@@ -63,6 +63,8 @@ No PC 2, com npm run dev, o fluxo autenticado foi Meus jogos → Vaga 1 → Cont
 | QA-49 | Média | Alerta aberto não é reconciliado quando a data mundial avança sem novo vencimento | TASK-021 · trabalho pendente e ciclo de vida dos alertas | PC 2 · REPRODUZIDO, CORRIGIDO E VALIDADO NO PostgreSQL |
 | QA-50 | Alta | Lote recorrente parcial persistia caixa do catálogo antes do override de saldo da carreira | TASK-022 · abertura de caixa em lote parcial | PC 2 · REPRODUZIDO ANTES DA CORREÇÃO, CORRIGIDO E VALIDADO independentemente (prepared-world completo 2/2); [evidência](../../entregas/evidencias/TASK-022/qa/qa-checkpoint-2026-12-15.md) |
 | QA-51 | Média | Lote recorrente sem lançamentos avançava a revisão e criava conflito em outra tela | TASK-022 · worker recorrente | PC 2 · CONFIRMADO no CI, corrigido e validado em PostgreSQL e Chromium; [evidência](../../entregas/evidencias/TASK-022/qa/qa-empty-recurring-batch-revision-2026-12-16.md) |
+| QA-52 | Média | Projeção inicial interpretava origem ausente como três meses de histórico | TASK-023 · consulta de projeções | REPRODUZIDO durante implementação no Chromium; origem e amostra corrigidas; fluxo focado passou. [Relatório](../../entregas/TASK-023.md) |
+| QA-53 | Alta | Reabrir rota financeira pela URL voltava para Meus jogos | TASK-023 · guarda de sessão e navegação | REPRODUZIDO no Chromium; rota adicionada à guarda; recarga e retorno passaram no fluxo focado. [Relatório](../../entregas/TASK-023.md) |
 
 ## Evidência e fechamento
 

@@ -22,6 +22,27 @@ export function registerFinanceRoutes(
   authApplication: AuthApplication,
   config: ApiConfig
 ): void {
+  server.get<{ Params: { saveId: string; clubId: string }; Querystring: {
+    period?: "month" | "year"; view?: "summary" | "full"; page?: number; pageSize?: number;
+  } }>("/saves/:saveId/finance/clubs/:clubId/overview", {
+    preHandler: requireSaveAccess(authApplication, "read", config),
+    schema: {
+      params: { type: "object", required: ["saveId", "clubId"], properties: {
+        saveId: { type: "string", format: "uuid" }, clubId: { type: "string", minLength: 1, maxLength: 200 }
+      } },
+      querystring: { type: "object", additionalProperties: false, properties: {
+        period: { type: "string", enum: ["month", "year"] }, view: { type: "string", enum: ["summary", "full"] },
+        page: { type: "integer", minimum: 1, maximum: 1_000_000 }, pageSize: { type: "integer", minimum: 1, maximum: 100 }
+      } }
+    }
+  }, async (request, reply) => {
+    reply.header("cache-control", "no-store");
+    const context=request.authorizedSaveContext;
+    if (!context) return reply.code(404).send({error:"save_not_found"});
+    const value=await application.overview(context,request.params.clubId,request.query.period,request.query.view,
+      request.query.page,request.query.pageSize);
+    return value ? reply.send({finance:value}) : reply.code(404).send({error:"club_not_found"});
+  });
   server.get<{ Params: { saveId: string; clubId: string }; Querystring: { page?: number; pageSize?: number } }>(
     "/saves/:saveId/finance/clubs/:clubId",
     {

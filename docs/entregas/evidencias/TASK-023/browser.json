@@ -1,0 +1,24 @@
+{
+  "saves": [
+    "732788d3-b6bd-5d56-ad2c-4758180561eb",
+    "b2e9e3c2-df93-502d-b346-da9b90f33b5c"
+  ],
+  "expectedCash": "125000",
+  "afterSettlement": "137000",
+  "viewports": [
+    1440,
+    844,
+    667
+  ],
+  "presets": 3,
+  "readOnlyBeforeAfter": [
+    {
+      "ledger": "3",
+      "obligations": "4",
+      "events": "9",
+      "outbox": "9",
+      "receipts": "8"
+    }
+  ],
+  "passed": true
+}

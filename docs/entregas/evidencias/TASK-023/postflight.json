@@ -1,0 +1,13 @@
+[
+  {
+    "database": "gestor_futebol_test",
+    "port": 5434,
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test",
+    "accounts": "0",
+    "saves": "0",
+    "recovery_copies": "2",
+    "transactions": "0",
+    "obligations": "0"
+  }
+]

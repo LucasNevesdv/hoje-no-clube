@@ -37,6 +37,7 @@ import {
   type FinanceObligationsApplication
 } from "./finance-obligations-application.js";
 import { FinanceObligationHasSettlementError } from "../domain/obligations.js";
+import { createFinanceOverviewQuery } from "./query-finance-overview.js";
 
 interface FinanceServices {
   ids: IdGenerator;
@@ -44,6 +45,7 @@ interface FinanceServices {
 }
 
 export interface FinanceApplication extends FinanceObligationsApplication {
+  overview: ReturnType<typeof createFinanceOverviewQuery>;
   reconcile(context: SaveContext, clubId: string, page?: number, pageSize?: number): Promise<FinanceReconciliation | null>;
   transfer(
     context: SaveContext,
@@ -70,6 +72,7 @@ export function createFinanceApplication(
   services: FinanceServices
 ): FinanceApplication {
   return {
+    overview: createFinanceOverviewQuery(unitOfWork),
     ...createFinanceObligationsApplication(unitOfWork, services),
     async reconcile(context, clubId, page = 1, pageSize = 50) {
       const normalizedClubId = assertIdentifier(clubId, "O clube", 200);

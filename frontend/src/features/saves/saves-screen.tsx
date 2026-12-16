@@ -20,6 +20,7 @@ import { Brand } from "../auth/login-screen.js";
 import { SquadScreen } from "../squad/squad-screen.js";
 import { TacticsScreen } from "../tactics/tactics-screen.js";
 import { CareerHome } from "../home/career-home.js";
+import { FinanceScreen } from "../finance/finance-screen.js";
 import { CatalogPicker } from "./catalog-picker.js";
 
 interface SavesScreenProps {
@@ -30,9 +31,11 @@ interface SavesScreenProps {
 }
 
 type ListState = "loading" | "loaded" | "error";
-type SaveRoute = { kind: "list" } | { kind: "new"; requestedSlot: number | null } | { kind: "preparing" | "career"; saveId: string; squad?: boolean; tactics?:boolean; occurrenceId?: string };
+type SaveRoute = { kind: "list" } | { kind: "new"; requestedSlot: number | null } | { kind: "preparing" | "career"; saveId: string; finance?:boolean; squad?: boolean; tactics?:boolean; occurrenceId?: string };
 
 function parseRoute(pathname: string, search = window.location.search): SaveRoute {
+  const finance=pathname.match(/^\/career\/([0-9a-f-]+)\/finance$/i);
+  if(finance)return {kind:"career",saveId:finance[1]!,finance:true};
   if (pathname === "/saves/new") {
     const requestedSlot = Number(new URLSearchParams(search).get("slot"));
     return { kind: "new", requestedSlot: Number.isInteger(requestedSlot) && requestedSlot >= 1 && requestedSlot <= 5 ? requestedSlot : null };
@@ -327,7 +330,7 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
         )}
 
         {route.kind === "career" && routeDetail && detailState === "loaded" && routeDetail.canLoadAsReady && (
-          route.tactics ? <TacticsScreen key={routeDetail.id} save={routeDetail} search={location.search}/> : route.squad ? <SquadScreen key={routeDetail.id} save={routeDetail} occurrenceId={route.occurrenceId} search={location.search} /> : <CareerHome
+          route.finance ? <FinanceScreen key={routeDetail.id} save={routeDetail}/> : route.tactics ? <TacticsScreen key={routeDetail.id} save={routeDetail} search={location.search}/> : route.squad ? <SquadScreen key={routeDetail.id} save={routeDetail} occurrenceId={route.occurrenceId} search={location.search} /> : <CareerHome
             save={routeDetail}
             login={session.login}
             notice={notice}

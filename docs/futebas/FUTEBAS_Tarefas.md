@@ -1293,7 +1293,7 @@ Negociar novos patrocínios, empréstimos de atleta ou gerar crise completa.
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-015, TASK-021, TASK-022.  
 **Referência funcional:** seções 17 do Escopo Oficial.  
-**Área autorizada:** apps/api/src/finance/queries/, apps/web/src/features/finance/ e testes diretamente relacionados.  
+**Área autorizada:** backend/src/modules/finance/application/ e infrastructure/postgres/, backend/src/presentation/http/finance-routes.ts, frontend/src/features/finance/ e testes diretamente relacionados. Rotas e card financeiro integrados aos caminhos existentes de saves/home/auth; atualização explícita de Lucas na TASK-023 para a estrutura ativa backend/src e frontend/src.
 
 **Resultado esperado:** Mostrar passado, situação atual e consequências futuras.
 

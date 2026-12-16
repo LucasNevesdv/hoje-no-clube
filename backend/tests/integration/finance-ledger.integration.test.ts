@@ -29,9 +29,108 @@ import { readTestDatabaseSettings } from "../../src/shared/config/database-confi
 import { parseApiConfig } from "../../src/presentation/http/api-config.js";
 import { buildServer } from "../../src/presentation/http/server.js";
 import { alignmentDefinition } from "../fixtures/catalog/alignment-definition.js";
+import { seedFinanceOverview } from "../fixtures/finance-overview.js";
 
 const migrationDirectory = resolve("backend/migrations");
 const trustedOrigin = "http://127.0.0.1:5173";
+
+it('TASK-023: overview HTTP concilia caixa, parcelas, perspectiva e leitura sem efeitos nos dois modelos',async()=>{
+  const login='task023_'+randomUUID().replaceAll('-',''),secret=randomBytes(24).toString('hex');
+  const creator=createAuthApplication(new PostgresAuthStore(adminPool),nodePasswordHasher,createNodeAuthCrypto(readTestDatabaseSettings().runtimeUrl),
+    {sessionTtlSeconds:3600,loginWindowSeconds:900,loginMaxFailures:8});
+  await creator.createInitialAccount(login,secret);
+  const owner=(await adminPool.query<{account_id:string}>('SELECT account_id FROM account_credentials WHERE login_normalized=$1',[login])).rows[0]!.account_id;
+  transientTestAccountIds.push(owner);
+  const session=await api.inject({method:'POST',url:'/auth/login',headers:{origin:trustedOrigin},payload:{login,password:secret}});
+  const cookie=session.headers['set-cookie']!.toString().split(';')[0]!;
+  for(const model of [2,1]){
+    const created=await saves.create(owner,randomUUID(),{managerName:'Finance Overview QA',catalogVersion:sourceSha256,clubId:clubA,slotNumber:model});
+    const context={accountId:owner,saveId:created.save.id};await runWorker(context.saveId);
+    if(model===1){
+      await adminPool.query(`INSERT INTO save_world_clubs(account_id,save_id,club_id,source_sha256,balance_cents)
+        SELECT $1,$2,club_id,source_sha256,100000 FROM catalog_world_club_base WHERE source_sha256=$3
+        AND projection_version=(SELECT world_base_version FROM saves WHERE id=$2)`,[owner,context.saveId,sourceSha256]);
+      await adminPool.query('UPDATE saves SET world_model=1 WHERE id=$1',[context.saveId]);
+    }
+    await seedFinanceOverview(adminPool,finance,context,clubA);
+    const counts=async()=>(await adminPool.query(`SELECT (SELECT count(*) FROM save_finance_transactions WHERE save_id=$1)::text AS ledger,
+      (SELECT count(*) FROM save_finance_obligations WHERE save_id=$1)::text AS obligations,
+      (SELECT count(*) FROM events WHERE save_id=$1)::text AS events,(SELECT count(*) FROM event_outbox WHERE save_id=$1)::text AS outbox,
+      (SELECT count(*) FROM command_receipts WHERE save_id=$1)::text AS receipts`,[context.saveId])).rows;
+    const before=await counts();
+    const path=`/saves/${context.saveId}/finance/clubs/${clubA}/overview`;
+    for(const pageSize of [1,25]){
+      const response=await api.inject({method:'GET',url:path+`?period=month&view=full&pageSize=${pageSize}`,headers:{cookie}});
+      expect(response.statusCode,response.body).toBe(200);expect(response.headers['cache-control']).toBe('no-store');
+      const value=response.json().finance;
+      expect(value.summary).toMatchObject({openingCents:'100000',cashCents:'125000',netCents:'25000',revenueCents:'10000',expenseCents:'5000'});
+      expect(value.pagination.total).toBe(3);expect(value.entries).toHaveLength(pageSize===1?1:3);
+      expect(value.projections.map((p:{contractedCents:string})=>p.contractedCents)).toEqual(['137000','137000']);
+      expect(value.agenda).toHaveLength(2);
+      if(pageSize===25)expect(value.entries.find((r:{classification:string})=>r.classification==='Financiamento').cents).toBe('20000');
+    }
+    const summary=(await api.inject({method:'GET',url:path+'?view=summary',headers:{cookie}})).json().finance;
+    expect(summary.entries).toBeUndefined();expect(summary.projections).toBeUndefined();
+    const ids=[];
+    for(let page=1;page<=3;page++)ids.push((await api.inject({method:'GET',url:path+`?pageSize=1&page=${page}`,headers:{cookie}})).json().finance.entries[0].id);
+    expect(new Set(ids).size).toBe(3);
+    expect((await api.inject({method:'GET',url:path,headers:{cookie:otherCookie}})).statusCode).toBe(404);
+    expect((await api.inject({method:'GET',url:path.replace(clubA,clubB),headers:{cookie}})).statusCode).toBe(404);
+    for(const q of ['page=0','period=season','view=bad','pageSize=101'])expect((await api.inject({method:'GET',url:path+'?'+q,headers:{cookie}})).statusCode).toBe(400);
+    expect(await counts()).toEqual(before);
+    const snapshotUow=new PostgresUnitOfWork(runtimePool,client=>{
+      const store=new PostgresFinanceStore(client),readCareer=store.getCareer.bind(store);
+      store.getCareer=async(ctx,lock)=>{
+        const career=await readCareer(ctx,lock);
+        if(career)await finance.transfer(context,randomUUID(),career.revision,{fromClubId:clubA,toClubId:clubB,
+          amountCents:'1',gameDate:career.worldDate,sourceType:'task023-concurrent',sourceId:randomUUID()});
+        return career;
+      };
+      return Object.assign(new PostgresTransaction(client),{finance:store});
+    });
+    const concurrent=createFinanceApplication(snapshotUow,{ids:nodeIdGenerator,payloadHasher:nodePayloadHasher});
+    expect((await concurrent.overview(context,clubA))?.summary.cashCents).toBe('125000');
+    expect((await finance.overview(context,clubA))?.summary.cashCents).toBe('124999');
+    const transfer=(await finance.reconcile(context,clubA))!.entries.find(row=>row.sourceType==='task023-concurrent')!;
+    await finance.reverse(context,randomUUID(),BigInt((await saves.get(context))!.revision),transfer.transactionId);
+    const reversed=await finance.overview(context,clubA);
+    expect(reversed?.summary.cashCents).toBe('125000');
+    expect(reversed?.entries?.find(row=>row.classification==='Estorno')?.cents).toBe('1');
+    // Same-day and overdue are distinct, including scheduled rows awaiting the worker.
+    for(const category of ['Due today','Pending past','Recorded overdue'])await finance.createObligation(context,randomUUID(),BigInt((await saves.get(context))!.revision),{
+      direction:'payable',clubId:clubA,counterpartyType:'organization',counterpartyId:null,counterpartyName:'QA',beneficiaryId:category,
+      beneficiaryName:category,category,sourceType:'task023-status',sourceId:category,installmentNumber:1,amountCents:'100',dueDate:category==='Due today'?'2027-01-02':'2027-01-01',currency:'BRL'});
+    await adminPool.query("UPDATE saves SET world_date='2027-01-02' WHERE id=$1",[context.saveId]);
+    await adminPool.query("UPDATE save_finance_obligations SET state='overdue' WHERE save_id=$1 AND category='Recorded overdue'",[context.saveId]);
+    const stateView=await finance.overview(context,clubA);
+    expect(stateView?.summary).toMatchObject({overdueCents:'100',pendingProcessingCents:'100'});
+    expect(stateView?.agenda?.find(row=>row.category==='Due today')?.date).toBe('2027-01-02');
+    await finance.createObligation(context,randomUUID(),BigInt((await saves.get(context))!.revision),{
+      direction:'payable',clubId:clubB,counterpartyType:'club',counterpartyId:clubA,counterpartyName:'Clube A',
+      beneficiaryId:clubA,beneficiaryName:'Clube A',category:'Transferência',sourceType:'task023-interclub',sourceId:'interclub',
+      installmentNumber:1,amountCents:'777',dueDate:'2027-01-20',currency:'BRL'},{type:'system',id:'test:task023'});
+    expect((await finance.overview(context,clubA))?.agenda?.find(row=>row.category==='Transferência')).toMatchObject({direction:'receivable',cents:'777'});
+  }
+  // Explicit zero with no persisted opening remains zero in both formats.
+  for(const model of [1,2]){
+    const created=await saves.create(owner,randomUUID(),{managerName:'Zero',catalogVersion:sourceSha256,clubId:clubA,slotNumber:model+2});
+    await runWorker(created.save.id);const ctx={accountId:owner,saveId:created.save.id};
+    if(model===1){
+      await adminPool.query(`INSERT INTO save_world_clubs(account_id,save_id,club_id,source_sha256,balance_cents) VALUES($1,$2,$3,$4,0)`,[owner,ctx.saveId,clubA,sourceSha256]);
+      await adminPool.query('UPDATE saves SET world_model=1 WHERE id=$1',[ctx.saveId]);
+    }else await adminPool.query(`INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides) VALUES($1,$2,$3,'{"balanceCents":"0"}')`,[owner,ctx.saveId,clubA]);
+    expect((await finance.overview(ctx,clubA))?.summary.cashCents).toBe('0');
+    expect((await adminPool.query('SELECT * FROM save_finance_openings WHERE save_id=$1',[ctx.saveId])).rowCount).toBe(0);
+    if(model===2){
+      await adminPool.query(`UPDATE save_world_club_overrides SET field_overrides='{"balanceCents":"2000000000"}' WHERE save_id=$1`,[ctx.saveId]);
+      await finance.createObligation(ctx,randomUUID(),BigInt((await saves.get(ctx))!.revision),{
+        direction:'payable',clubId:clubA,counterpartyType:'organization',counterpartyId:null,counterpartyName:'Obra',beneficiaryId:'obra',
+        beneficiaryName:'Obra',category:'Obra',sourceType:'task023-risk',sourceId:'risk',installmentNumber:1,amountCents:'1500000000',dueDate:'2027-01-20',currency:'BRL'});
+      const risk=await finance.overview(ctx,clubA);
+      expect(risk?.summary.cashCents).toBe('2000000000');expect(risk?.projections?.[0]?.contractedCents).toBe('500000000');
+    }
+  }
+},90000);
 const clubA = "alignment-0-0";
 const clubB = "alignment-0-1";
 const clubC = "alignment-0-2";

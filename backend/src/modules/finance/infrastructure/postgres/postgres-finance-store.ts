@@ -116,6 +116,77 @@ interface ObligationRow {
 export class PostgresFinanceStore implements FinanceStore {
   constructor(private readonly executor: PostgresQueryExecutor) {}
 
+  async readOverviewData(context: SaveContext, clubId: string, gameDate: string, start: string,
+    page: number, pageSize: number, full: boolean) {
+    // Reuse the legacy/prepared opening resolver without materializing history or writing an opening.
+    const opening = await this.readReconciliation(context, clubId, 1, 0);
+    if (!opening) return null;
+    const cashCte = `WITH cash AS (
+      SELECT t.transaction_id AS id,t.game_date AS date,t.recorded_at,e.entry_number,e.amount_cents AS cents,
+        t.original_transaction_id,
+        CASE WHEN t.transaction_type='movement_reversal' THEN 'Estorno'
+          WHEN t.transaction_type='infrastructure_financing' THEN 'Financiamento'
+          WHEN t.transaction_type='club_transfer' THEN 'Transferência'
+          WHEN o.category IS NOT NULL AND e.amount_cents>0 THEN 'Receita'
+          WHEN o.category IS NOT NULL AND e.amount_cents<0 THEN 'Despesa'
+          ELSE 'Outros' END AS classification,
+        COALESCE(o.category,'Outros') AS category,
+        (o.obligation_id IS NULL AND t.transaction_type IN ('obligation_receipt','obligation_payment')
+          AND t.source_type IN ('ticket.revenue','match.prize','stadium.cost')) AS estimable
+      FROM save_finance_entries e JOIN save_finance_transactions t USING(account_id,save_id,transaction_id)
+      LEFT JOIN save_finance_obligations o ON o.account_id=t.account_id AND o.save_id=t.save_id
+        AND o.settlement_transaction_id=t.transaction_id
+      WHERE e.account_id=$1 AND e.save_id=$2 AND e.club_id=$3 AND e.account_code='cash' AND t.game_date<=$4
+    )`;
+    const params = [context.accountId, context.saveId, clubId, gameDate, start];
+    const totals = await this.executor.query<{ cash: string; net: string; revenue: string; expense: string; total: number }>(cashCte + `
+      SELECT COALESCE(sum(cents),0)::text AS cash,
+        COALESCE(sum(cents) FILTER(WHERE date>=$5),0)::text AS net,
+        COALESCE(sum(cents) FILTER(WHERE date>=$5 AND classification='Receita'),0)::text AS revenue,
+        COALESCE(-sum(cents) FILTER(WHERE date>=$5 AND classification='Despesa'),0)::text AS expense,
+        count(*) FILTER(WHERE date>=$5)::int AS total FROM cash`, params);
+    const entries = full ? (await this.executor.query<{
+      id: string; date: string; recordedAt: string; cents: string; classification: string; category: string; originalTransactionId: string | null;
+    }>(cashCte + ` SELECT id::text||':'||entry_number::text AS id,date::text,recorded_at::text AS "recordedAt",
+        cents::text,classification,category,original_transaction_id AS "originalTransactionId" FROM cash WHERE date>=$5
+        ORDER BY date DESC,recorded_at DESC,id DESC,entry_number DESC LIMIT $6 OFFSET $7`,
+      [...params, pageSize, (page - 1) * pageSize])).rows : [];
+    const commitments = await this.executor.query<import("../../domain/overview.js").OpenCommitment>(
+      `SELECT obligation_id::text AS id,due_date::text AS date,amount_cents::text AS cents,
+        CASE WHEN club_id=$3 THEN direction WHEN direction='payable' THEN 'receivable' ELSE 'payable' END AS direction,
+        state,category,beneficiary_name AS beneficiary FROM save_finance_obligations
+       WHERE account_id=$1 AND save_id=$2 AND state<>'settled'
+        AND (club_id=$3 OR (counterparty_type='club' AND counterparty_id=$3))
+       ORDER BY due_date,obligation_id`, [context.accountId, context.saveId, clubId]);
+    const history = { months: 0, start: gameDate.slice(0, 7) + '-01', end: gameDate, incomeCents: '0', expenseCents: '0' };
+    if (full) {
+      const window = await this.executor.query<{ start: string; end: string; months: number }>(
+        `WITH origin AS (
+          SELECT min(COALESCE((payload->>'worldDate')::date,effective_game_date)) AS date FROM events
+           WHERE account_id=$1 AND save_id=$2 AND event_type IN ('save.initialization-requested','save.initialization-completed')
+        ), history_window AS (
+          SELECT CASE WHEN date IS NULL THEN NULL ELSE greatest(date_trunc('month',$3::date)-interval '3 months',
+            date_trunc('month',date)+CASE WHEN extract(day FROM date)=1 THEN interval '0 months' ELSE interval '1 month' END) END AS start FROM origin
+        ) SELECT start::date::text,(date_trunc('month',$3::date)-interval '1 day')::date::text AS end,
+          CASE WHEN start IS NULL THEN 0 ELSE greatest(0,extract(year FROM age(date_trunc('month',$3::date),start))*12+
+            extract(month FROM age(date_trunc('month',$3::date),start)))::int END AS months FROM history_window`,
+        [context.accountId, context.saveId, gameDate]);
+      const w=window.rows[0];
+      if (w?.months && w.start) {
+        const h=await this.executor.query<{income: string; expense: string; samples:number}>(cashCte + `
+          SELECT COALESCE(sum(cents) FILTER(WHERE cents>0),0)::text AS income,
+            COALESCE(-sum(cents) FILTER(WHERE cents<0),0)::text AS expense,count(*)::int AS samples FROM cash
+          WHERE estimable AND date>=$5 AND date<date_trunc('month',$4::date)`,
+          [context.accountId, context.saveId, clubId, gameDate, w.start]);
+        Object.assign(history,{...w,months:h.rows[0]!.samples ? w.months : 0,incomeCents:h.rows[0]!.income,expenseCents:h.rows[0]!.expense});
+      }
+    }
+    const aggregate=totals.rows[0]!;
+    return { openingCents: opening.openingBalanceCents,
+      cashCents:(BigInt(opening.openingBalanceCents)+BigInt(aggregate.cash)).toString(),netCents:aggregate.net,
+      revenueCents:aggregate.revenue,expenseCents:aggregate.expense,total:aggregate.total,entries,commitments:commitments.rows,history };
+  }
+
   async getCareer(context: SaveContext, lock = false): Promise<FinanceCareer | null> {
     const result = await this.executor.query<CareerRow>(
       `SELECT account_id, id AS save_id, catalog_version_sha256 AS catalog_version,

@@ -1,4 +1,5 @@
 import { crestScenario } from "../manual/crest-scenario.js";
+import { seedFinanceOverview } from "../../../backend/tests/fixtures/finance-overview.js";
 import { portraitScenario } from "../manual/portrait-scenario.js";
 import {lineupEditorScenario} from "../manual/lineup-editor-scenario.js";
 import {tacticsScenario} from "../manual/tactics-scenario.js";
@@ -846,7 +847,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     }
     await expect(page.locator('[data-panel-id="next-match"]')).toBeVisible();
     await expect(page.locator('[data-panel-id="club-statistics"]')).toBeVisible();
-    await expect(page.locator(".career-panel[href]")).toHaveCount(1);
+    await expect(page.locator(".career-panel[href]")).toHaveCount(2);
     await expect(page.locator('[data-panel-id="squad-tactics"]')).toHaveAttribute("href", `/career/${firstSaveId}/squad`);
 
     const evidenceDirectory = resolve(process.cwd(), "docs/entregas/evidencias");
@@ -1382,5 +1383,92 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
   test("TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos",async({page,browser})=>{
     test.setTimeout(480000);page.setDefaultTimeout(15000);const account=await createAccount();await signIn(page,account);
     await page.setViewportSize({width:1440,height:900});await lineupEditorScenario(page,browser,migratorPool,account.accountId);
+  });
+
+  test('TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado',async({page,browser})=>{
+    test.setTimeout(120000);page.setDefaultTimeout(12000);page.setDefaultNavigationTimeout(30000);const account=await createAccount();await signIn(page,account);
+    await page.setViewportSize({width:1440,height:900});
+    await startAnnualCareer(page,'Financeiro A');
+    await expect(page).toHaveURL(/\/career\/[0-9a-f-]+$/);
+    const id=page.url().split('/').at(-1)!;const context={accountId:account.accountId,saveId:id};const clubId='fixture-club-northvale';
+    await seedFinanceOverview(migratorPool,financeApplication,context,clubId);
+    const counts=async()=>(await migratorPool.query(`SELECT (SELECT count(*) FROM save_finance_transactions WHERE save_id=$1)::text AS ledger,
+      (SELECT count(*) FROM save_finance_obligations WHERE save_id=$1)::text AS obligations,(SELECT count(*) FROM events WHERE save_id=$1)::text AS events,
+      (SELECT count(*) FROM event_outbox WHERE save_id=$1)::text AS outbox,(SELECT count(*) FROM command_receipts WHERE save_id=$1)::text AS receipts`,[id])).rows;
+    const before=await counts();const evidence='docs/entregas/evidencias/TASK-023';await mkdir(evidence,{recursive:true});
+    await page.reload();const card=page.locator('[data-panel-id="finances"]');
+    await expect(card).toContainText('1.250,00');await expect(card).toContainText('250,00');
+    await card.screenshot({path:`${evidence}/card-desktop.png`});await card.click();
+    await expect(page.getByRole('heading',{name:'Financeiro',exact:true})).toBeVisible();
+    await expect(page.locator('.finance-summary')).toContainText('1.250,00');
+    await expect(page.locator('.finance-projections')).toContainText('1.370,00');
+    await expect(page.locator('.finance-projections')).toContainText('Histórico insuficiente');
+    await expect(page.locator('.finance-ledger')).toContainText('Venda parcelada');
+    await page.screenshot({path:`${evidence}/extrato-desktop.png`,fullPage:true});
+    await page.getByLabel('Movimentos por página').selectOption('1');await expect(page.locator('.finance-ledger article')).toHaveCount(1);
+    await page.getByRole('button',{name:'Próxima',exact:true}).click();await expect(page.getByRole('navigation',{name:'Paginação do extrato'})).toContainText('Página 2');
+    await page.getByLabel('Período',{exact:true}).selectOption('year');await expect(page.getByRole('navigation',{name:'Paginação do extrato'})).toContainText('Página 1');
+    await page.getByLabel('Período',{exact:true}).selectOption('month');
+    await page.getByLabel('Movimentos por página').selectOption('25');
+    for(const scenario of ['Conservador','Provável','Otimista'])for(const select of await page.getByLabel('Cenário',{exact:true}).all())await select.selectOption(scenario);
+    for(const preset of ['Contratação','Obra','Financiamento']){
+      await page.getByLabel('Tipo de simulação').selectOption(preset);
+      await page.getByLabel(preset==='Financiamento'?'Crédito à vista (R$)':'Pagamento à vista (R$)',{exact:true}).fill('100');
+      if(preset==='Contratação')await page.getByLabel('Folha mensal (R$)',{exact:true}).fill('10');
+      await page.getByRole('button',{name:'Adicionar parcela',exact:true}).click();
+      await page.getByLabel('Vencimento',{exact:true}).fill('2027-01-15');await page.getByLabel('Valor (R$)',{exact:true}).fill('20');
+      await page.getByRole('button',{name:'Comparar simulação',exact:true}).click();
+      await expect(page.locator('.finance-impact [role="status"]')).toContainText(preset==='Financiamento'?'1.350,00':'1.150,00');
+      for(const summary of await page.getByText('Impacto nos três cenários',{exact:true}).all())await summary.click();
+      await expect(page.locator('.finance-impact details[open]')).toHaveCount(2);
+      for(const summary of await page.getByText('Impacto nos três cenários',{exact:true}).all())await summary.click();
+      if(preset==='Contratação')await page.locator('.finance-impact').screenshot({path:`${evidence}/simulador-desktop.png`});
+      await page.getByRole('button',{name:'Cancelar e limpar'}).click();await expect(page.locator('.finance-impact [role="status"]')).toHaveCount(0);
+    }
+    await page.getByRole('button',{name:'Adicionar parcela'}).click();await page.getByRole('button',{name:'Remover parcela 1'}).click();
+    for(const width of [844,667]){
+      await page.setViewportSize({width,height:width===844?390:375});
+      await page.getByLabel('Tipo de simulação').selectOption('Obra');await page.getByLabel('Pagamento à vista (R$)').fill('2000');
+      await page.getByRole('button',{name:'Comparar simulação'}).click();await expect(page.locator('.finance-risk').first()).toBeVisible();
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+      await page.screenshot({path:`${evidence}/financeiro-${width}.png`,fullPage:true});
+      await page.getByRole('button',{name:'Cancelar e limpar'}).click();
+    }
+    await page.route('**/finance/clubs/*/overview?*',route=>route.fulfill({status:503,json:{error:'fixture_unavailable'}}));
+    await page.getByRole('button',{name:'Atualizar financeiro'}).click();await expect(page.getByRole('alert')).toContainText('Não foi possível');
+    await page.unroute('**/finance/clubs/*/overview?*');await page.getByRole('button',{name:'Tentar novamente',exact:true}).click();
+    await expect(page.locator('.finance-summary')).toContainText('1.250,00');expect(await counts()).toEqual(before);
+    await page.getByRole('link',{name:'Voltar à central'}).click();await expect(card).toContainText('1.250,00');
+    await page.getByRole('button',{name:'Meus jogos',exact:true}).click();await startAnnualCareer(page,'Financeiro B',2);
+    await expect(page).toHaveURL(/\/career\/[0-9a-f-]+$/);const second=page.url().split('/').at(-1)!;
+    await page.locator('[data-panel-id="finances"]').click();await expect(page.locator('.finance-screen')).not.toContainText('1.250,00');
+    let release!:()=>void;const gate=new Promise<void>(resolve=>{release=resolve;});let fetched=false;
+    await page.route(`**/saves/${id}/finance/clubs/*/overview?*`,async route=>{
+      const response=await route.fetch();fetched=true;await gate;await route.fulfill({response}).catch(()=>{});
+    });
+    await page.evaluate(saveId=>{history.pushState({},'',`/career/${saveId}/finance`);dispatchEvent(new Event('futebas:navigate'));},id);
+    await expect.poll(()=>fetched).toBe(true);
+    await page.evaluate(saveId=>{history.pushState({},'',`/career/${saveId}/finance`);dispatchEvent(new Event('futebas:navigate'));},second);
+    await expect(page.locator('.finance-summary')).toBeVisible();release();await page.unroute(`**/saves/${id}/finance/clubs/*/overview?*`);
+    await expect(page.locator('.finance-summary')).not.toContainText('1.250,00');
+    await page.goto(`/career/${id}/finance`);await expect(page.locator('.finance-summary')).toContainText('1.250,00');
+    const phone=await browser.newContext({viewport:{width:667,height:375},isMobile:true,hasTouch:true,storageState:await page.context().storageState()});
+    try{
+      const touch=await phone.newPage();await touch.goto(`/career/${id}`);await touch.locator('[data-panel-id="finances"]').tap();
+      await expect(touch.locator('.finance-summary')).toContainText('1.250,00');
+      await touch.getByLabel('Pagamento à vista (R$)').fill('50');await touch.getByRole('button',{name:'Comparar simulação'}).tap();
+      await expect(touch.locator('.finance-impact [role="status"]')).toContainText('1.200,00');
+      await touch.getByRole('button',{name:'Cancelar e limpar'}).tap();
+      await touch.getByRole('link',{name:'Voltar à central'}).tap();await expect(touch.locator('[data-panel-id="finances"]')).toContainText('1.250,00');
+    }finally{await phone.close();}
+    const back=page.getByRole('link',{name:'Voltar à central'});await back.focus();await expect(back).toBeFocused();
+    await page.keyboard.press('Tab');await expect(page.getByLabel('Período',{exact:true})).toBeFocused();
+    // Known settlement uses the existing command application; the browser then reopens the same module.
+    await migratorPool.query("UPDATE saves SET world_date='2027-01-25' WHERE id=$1",[id]);
+    const revision=BigInt((await migratorPool.query<{revision:string}>('SELECT revision::text FROM saves WHERE id=$1',[id])).rows[0]!.revision);
+    await financeApplication.processDue(context,randomUUID(),revision);
+    await page.getByRole('link',{name:'Voltar à central'}).click();await expect(card).toContainText('1.370,00');
+    await card.click();await expect(page.locator('.finance-summary')).toContainText('1.370,00');await page.reload();await expect(page.locator('.finance-summary')).toContainText('1.370,00');
+    await writeFile(`${evidence}/browser.json`,JSON.stringify({saves:[id,second],expectedCash:'125000',afterSettlement:'137000',viewports:[1440,844,667],presets:3,readOnlyBeforeAfter:before,passed:true},null,2));
   });
 });

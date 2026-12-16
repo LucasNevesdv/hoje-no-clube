@@ -1,6 +1,7 @@
 import { ClubCrest } from "../club-crest/club-crest.js";
 import { SquadPreview, navigateCareer } from "../squad/squad-screen.js";
 import { Brand } from "../auth/login-screen.js";
+import { FinancePreview } from "../finance/finance-screen.js";
 import type { SaveView } from "../../api/saves-api.js";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import "./career-home.css";
@@ -204,7 +205,7 @@ export function CareerHome({ save, login, notice, logoutPending, onLogout, onMyS
 
         <div className="career-panel-grid" aria-label="Painéis da carreira">
           {careerPanels.map((definition) => {
-            const panel = definition.id === "squad-tactics" ? { ...definition, destination: { href: `/career/${save.id}/squad`, label: "Consultar elenco" } } : definition;
+            const panel = definition.id === "squad-tactics" ? { ...definition, destination: { href: `/career/${save.id}/squad`, label: "Consultar elenco" } } : definition.id === "finances" ? {...definition,destination:{href:`/career/${save.id}/finance`,label:"Abrir financeiro"}} : definition;
             const content = (
               <>
                 <div className="career-panel-copy">
@@ -212,7 +213,7 @@ export function CareerHome({ save, login, notice, logoutPending, onLogout, onMyS
                   <h3>{panel.title}</h3>
                   {panel.id === "squad-tactics" ? <SquadPreview save={save} /> : <p className="career-panel-description">{panel.description}</p>}
                   {panel.summary === "club-cash" && (
-                    <p className="career-panel-cash"><span>Caixa atual</span><strong className="money-value">{clubCash ?? "Saldo indisponível"}</strong></p>
+                    <FinancePreview save={save}/>
                   )}
                   {panel.destination ? (
                     <span className="career-panel-destination">{panel.destination.label}</span>
