@@ -22,6 +22,8 @@ export interface AuthStore {
   findActiveSession(tokenHash: string): Promise<AuthenticatedPrincipal | null>;
   revokeSession(tokenHash: string): Promise<void>;
   ownsSave(accountId: string, saveId: string): Promise<boolean>;
+  isSaveProcessing?(accountId: string, saveId: string): Promise<boolean>;
+  isAccountProcessing?(accountId: string): Promise<boolean>;
 }
 
 export interface PasswordHasher {

@@ -5,6 +5,7 @@ import { FinanceInputError } from "../domain/ledger.js";
 import { addCalendarMonths } from "../domain/recurring-contracts.js";
 import { generateRecurringInputs } from "./recurring-inputs.js";
 import { calendarBounds, projectFinance, type FinanceOverview } from "../domain/overview.js";
+import { SaveLifecycleConflictError } from "../../save-context/application/errors.js";
 
 export function createFinanceOverviewQuery(unitOfWork: UnitOfWork<FinanceTransaction>, hasher: PayloadHasher) {
   return async (context: SaveContext, clubId: string, period: "month" | "year" = "month", view: "summary" | "full" = "full",
@@ -14,6 +15,7 @@ export function createFinanceOverviewQuery(unitOfWork: UnitOfWork<FinanceTransac
       throw new FinanceInputError("Revise o período, a visualização e a paginação.");
     }
     return unitOfWork.execute(async tx => {
+      if (await tx.finance.isWorldAdvanceProcessing(context)) throw new SaveLifecycleConflictError("Aguarde o calendário concluir os efeitos deste dia.");
       const career = await tx.finance.getCareer(context);
       if (!career || career.state !== "ready" || career.selectedClubId !== clubId || !career.worldDate) return null;
       const bounds = calendarBounds(career.worldDate, period);

@@ -1,0 +1,606 @@
+{
+  "at": "2026-12-16T13:41:01.375Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "qa-opening-100",
+      "passed": true,
+      "rows": 1
+    },
+    {
+      "label": "three-pre-materialized-due-same-day",
+      "passed": true,
+      "worldDate": "2027-01-01",
+      "revision": "5",
+      "rows": [
+        {
+          "source_id": "qa-Ana-613b58ff-09a0-4659-b982-4c1fcb26bf1b",
+          "beneficiary_name": "Ana",
+          "state": "scheduled",
+          "amount_cents": "60",
+          "due_date": "2027-01-01",
+          "settled_game_date": null,
+          "settlement_transaction_id": null
+        },
+        {
+          "source_id": "qa-Bruno-7383c024-a4aa-424b-a451-8c25c55b2079",
+          "beneficiary_name": "Bruno",
+          "state": "scheduled",
+          "amount_cents": "50",
+          "due_date": "2027-01-01",
+          "settled_game_date": null,
+          "settlement_transaction_id": null
+        },
+        {
+          "source_id": "qa-Carlos-6378f72d-2486-4250-b21a-ec87235fd30c",
+          "beneficiary_name": "Carlos",
+          "state": "scheduled",
+          "amount_cents": "10",
+          "due_date": "2027-01-01",
+          "settled_game_date": null,
+          "settlement_transaction_id": null
+        }
+      ],
+      "cash": {
+        "opening": "100",
+        "delta": "0",
+        "transactions": 0
+      }
+    },
+    {
+      "label": "advance-2027-01-02",
+      "passed": true,
+      "steps": 4,
+      "last": {
+        "claimed": true,
+        "jobId": "26ad36a5-7617-48a0-913b-5a785d2ebadb",
+        "status": "completed"
+      }
+    },
+    {
+      "label": "insufficient-batch-overdue-without-partial-debit",
+      "passed": true,
+      "worldDate": "2027-01-02",
+      "revision": "9",
+      "job": "completed",
+      "rows": [
+        {
+          "source_id": "qa-Ana-613b58ff-09a0-4659-b982-4c1fcb26bf1b",
+          "beneficiary_name": "Ana",
+          "state": "overdue",
+          "amount_cents": "60",
+          "due_date": "2027-01-01",
+          "settled_game_date": null,
+          "settlement_transaction_id": null
+        },
+        {
+          "source_id": "qa-Bruno-7383c024-a4aa-424b-a451-8c25c55b2079",
+          "beneficiary_name": "Bruno",
+          "state": "overdue",
+          "amount_cents": "50",
+          "due_date": "2027-01-01",
+          "settled_game_date": null,
+          "settlement_transaction_id": null
+        },
+        {
+          "source_id": "qa-Carlos-6378f72d-2486-4250-b21a-ec87235fd30c",
+          "beneficiary_name": "Carlos",
+          "state": "overdue",
+          "amount_cents": "10",
+          "due_date": "2027-01-01",
+          "settled_game_date": null,
+          "settlement_transaction_id": null
+        }
+      ],
+      "cash": {
+        "opening": "100",
+        "delta": "0",
+        "transactions": 0
+      }
+    },
+    {
+      "label": "stop-at-first-impayable-do-not-skip-cheaper-carlos",
+      "passed": true,
+      "paid": [
+        {
+          "obligationId": "103c95f3-7ffa-4cb2-988d-d347be18a21a",
+          "beneficiaryName": "Ana",
+          "amountCents": "60",
+          "transactionId": "24fddce3-fb32-4c6f-a20e-4067be7434f9",
+          "eventId": "9f2f1379-fc62-4082-af73-631f2b92ef23"
+        }
+      ],
+      "pending": [
+        {
+          "obligationId": "bbcb4022-2e22-466e-8f6a-e1ea89784b3a",
+          "beneficiaryName": "Bruno",
+          "amountCents": "50"
+        },
+        {
+          "obligationId": "7a615c86-fc46-49db-bb0d-fab6f3a3513b",
+          "beneficiaryName": "Carlos",
+          "amountCents": "10"
+        }
+      ],
+      "firstUnpaid": {
+        "obligationId": "bbcb4022-2e22-466e-8f6a-e1ea89784b3a",
+        "beneficiaryName": "Bruno",
+        "amountCents": "50"
+      },
+      "initialCashCents": "100",
+      "finalCashCents": "40"
+    },
+    {
+      "label": "advance-2027-01-03",
+      "passed": true,
+      "steps": 2,
+      "last": {
+        "claimed": true,
+        "jobId": "b874e8d5-09ab-439b-8a38-5aa09158f90c",
+        "status": "completed"
+      }
+    },
+    {
+      "label": "later-credit-does-not-backdate-overdue-payment",
+      "passed": true,
+      "worldDate": "2027-01-03",
+      "revision": "14",
+      "job": "completed",
+      "rows": [
+        {
+          "source_id": "qa-Ana-613b58ff-09a0-4659-b982-4c1fcb26bf1b",
+          "beneficiary_name": "Ana",
+          "state": "settled",
+          "amount_cents": "60",
+          "due_date": "2027-01-01",
+          "settled_game_date": "2027-01-02",
+          "settlement_transaction_id": "24fddce3-fb32-4c6f-a20e-4067be7434f9"
+        },
+        {
+          "source_id": "qa-Bruno-7383c024-a4aa-424b-a451-8c25c55b2079",
+          "beneficiary_name": "Bruno",
+          "state": "overdue",
+          "amount_cents": "50",
+          "due_date": "2027-01-01",
+          "settled_game_date": null,
+          "settlement_transaction_id": null
+        },
+        {
+          "source_id": "qa-Carlos-6378f72d-2486-4250-b21a-ec87235fd30c",
+          "beneficiary_name": "Carlos",
+          "state": "overdue",
+          "amount_cents": "10",
+          "due_date": "2027-01-01",
+          "settled_game_date": null,
+          "settlement_transaction_id": null
+        },
+        {
+          "source_id": "qa-Receita QA-2993ea70-561e-4489-a383-1c651e7a1949",
+          "beneficiary_name": "Receita QA",
+          "state": "settled",
+          "amount_cents": "100",
+          "due_date": "2027-01-03",
+          "settled_game_date": "2027-01-03",
+          "settlement_transaction_id": "7f4abf5a-7390-4b09-b025-5a37193e9c89"
+        }
+      ],
+      "cash": {
+        "opening": "100",
+        "delta": "40",
+        "transactions": 2
+      }
+    },
+    {
+      "label": "overdue-repaid-after-credit-with-civil-settlement-dates",
+      "passed": true,
+      "secondPay": {
+        "paid": [
+          {
+            "obligationId": "bbcb4022-2e22-466e-8f6a-e1ea89784b3a",
+            "beneficiaryName": "Bruno",
+            "amountCents": "50",
+            "transactionId": "e4308d31-1936-4a81-b8d7-d705b7666904",
+            "eventId": "dd87c8ba-310f-4579-bb9f-77287c7d81c9"
+          },
+          {
+            "obligationId": "7a615c86-fc46-49db-bb0d-fab6f3a3513b",
+            "beneficiaryName": "Carlos",
+            "amountCents": "10",
+            "transactionId": "5d186332-1a7b-417e-a06b-6af47e2c24c5",
+            "eventId": "b232e519-cf4a-4107-892f-ffe7bffab14a"
+          }
+        ],
+        "finalCashCents": "80"
+      },
+      "final": {
+        "worldDate": "2027-01-03",
+        "revision": "15",
+        "job": "completed",
+        "rows": [
+          {
+            "source_id": "qa-Ana-613b58ff-09a0-4659-b982-4c1fcb26bf1b",
+            "beneficiary_name": "Ana",
+            "state": "settled",
+            "amount_cents": "60",
+            "due_date": "2027-01-01",
+            "settled_game_date": "2027-01-02",
+            "settlement_transaction_id": "24fddce3-fb32-4c6f-a20e-4067be7434f9"
+          },
+          {
+            "source_id": "qa-Bruno-7383c024-a4aa-424b-a451-8c25c55b2079",
+            "beneficiary_name": "Bruno",
+            "state": "settled",
+            "amount_cents": "50",
+            "due_date": "2027-01-01",
+            "settled_game_date": "2027-01-03",
+            "settlement_transaction_id": "e4308d31-1936-4a81-b8d7-d705b7666904"
+          },
+          {
+            "source_id": "qa-Carlos-6378f72d-2486-4250-b21a-ec87235fd30c",
+            "beneficiary_name": "Carlos",
+            "state": "settled",
+            "amount_cents": "10",
+            "due_date": "2027-01-01",
+            "settled_game_date": "2027-01-03",
+            "settlement_transaction_id": "5d186332-1a7b-417e-a06b-6af47e2c24c5"
+          },
+          {
+            "source_id": "qa-Receita QA-2993ea70-561e-4489-a383-1c651e7a1949",
+            "beneficiary_name": "Receita QA",
+            "state": "settled",
+            "amount_cents": "100",
+            "due_date": "2027-01-03",
+            "settled_game_date": "2027-01-03",
+            "settlement_transaction_id": "7f4abf5a-7390-4b09-b025-5a37193e9c89"
+          }
+        ],
+        "cash": {
+          "opening": "100",
+          "delta": "-20",
+          "transactions": 4
+        }
+      }
+    },
+    {
+      "label": "cash-and-ledger-reconcile-after-later-credit",
+      "passed": true,
+      "opening": "100",
+      "delta": "-20",
+      "overview": "80"
+    },
+    {
+      "label": "advance-2027-01-04",
+      "passed": true,
+      "steps": 1,
+      "last": {
+        "claimed": true,
+        "jobId": "f9e776cb-96dc-4c92-84d6-6281113c07c6",
+        "status": "completed"
+      }
+    },
+    {
+      "label": "already-paid-obligations-not-debited-on-next-world-day",
+      "passed": true,
+      "before": {
+        "opening": "100",
+        "delta": "-20",
+        "transactions": 4
+      },
+      "after": {
+        "opening": "100",
+        "delta": "-20",
+        "transactions": 4
+      },
+      "obligationCount": 4
+    },
+    {
+      "label": "pre-materialized-sources-and-settlement-identities-unique",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "materialized": {
+    "worldDate": "2027-01-01",
+    "revision": "5",
+    "rows": [
+      {
+        "source_id": "qa-Ana-613b58ff-09a0-4659-b982-4c1fcb26bf1b",
+        "beneficiary_name": "Ana",
+        "state": "scheduled",
+        "amount_cents": "60",
+        "due_date": "2027-01-01",
+        "settled_game_date": null,
+        "settlement_transaction_id": null
+      },
+      {
+        "source_id": "qa-Bruno-7383c024-a4aa-424b-a451-8c25c55b2079",
+        "beneficiary_name": "Bruno",
+        "state": "scheduled",
+        "amount_cents": "50",
+        "due_date": "2027-01-01",
+        "settled_game_date": null,
+        "settlement_transaction_id": null
+      },
+      {
+        "source_id": "qa-Carlos-6378f72d-2486-4250-b21a-ec87235fd30c",
+        "beneficiary_name": "Carlos",
+        "state": "scheduled",
+        "amount_cents": "10",
+        "due_date": "2027-01-01",
+        "settled_game_date": null,
+        "settlement_transaction_id": null
+      }
+    ],
+    "cash": {
+      "opening": "100",
+      "delta": "0",
+      "transactions": 0
+    }
+  },
+  "overdue": {
+    "worldDate": "2027-01-02",
+    "revision": "9",
+    "job": "completed",
+    "rows": [
+      {
+        "source_id": "qa-Ana-613b58ff-09a0-4659-b982-4c1fcb26bf1b",
+        "beneficiary_name": "Ana",
+        "state": "overdue",
+        "amount_cents": "60",
+        "due_date": "2027-01-01",
+        "settled_game_date": null,
+        "settlement_transaction_id": null
+      },
+      {
+        "source_id": "qa-Bruno-7383c024-a4aa-424b-a451-8c25c55b2079",
+        "beneficiary_name": "Bruno",
+        "state": "overdue",
+        "amount_cents": "50",
+        "due_date": "2027-01-01",
+        "settled_game_date": null,
+        "settlement_transaction_id": null
+      },
+      {
+        "source_id": "qa-Carlos-6378f72d-2486-4250-b21a-ec87235fd30c",
+        "beneficiary_name": "Carlos",
+        "state": "overdue",
+        "amount_cents": "10",
+        "due_date": "2027-01-01",
+        "settled_game_date": null,
+        "settlement_transaction_id": null
+      }
+    ],
+    "cash": {
+      "opening": "100",
+      "delta": "0",
+      "transactions": 0
+    }
+  },
+  "firstPay": {
+    "paid": [
+      {
+        "obligationId": "103c95f3-7ffa-4cb2-988d-d347be18a21a",
+        "beneficiaryName": "Ana",
+        "amountCents": "60",
+        "transactionId": "24fddce3-fb32-4c6f-a20e-4067be7434f9",
+        "eventId": "9f2f1379-fc62-4082-af73-631f2b92ef23"
+      }
+    ],
+    "pending": [
+      {
+        "obligationId": "bbcb4022-2e22-466e-8f6a-e1ea89784b3a",
+        "beneficiaryName": "Bruno",
+        "amountCents": "50"
+      },
+      {
+        "obligationId": "7a615c86-fc46-49db-bb0d-fab6f3a3513b",
+        "beneficiaryName": "Carlos",
+        "amountCents": "10"
+      }
+    ],
+    "firstUnpaid": {
+      "obligationId": "bbcb4022-2e22-466e-8f6a-e1ea89784b3a",
+      "beneficiaryName": "Bruno",
+      "amountCents": "50"
+    },
+    "initialCashCents": "100",
+    "finalCashCents": "40"
+  },
+  "afterCredit": {
+    "worldDate": "2027-01-03",
+    "revision": "14",
+    "job": "completed",
+    "rows": [
+      {
+        "source_id": "qa-Ana-613b58ff-09a0-4659-b982-4c1fcb26bf1b",
+        "beneficiary_name": "Ana",
+        "state": "settled",
+        "amount_cents": "60",
+        "due_date": "2027-01-01",
+        "settled_game_date": "2027-01-02",
+        "settlement_transaction_id": "24fddce3-fb32-4c6f-a20e-4067be7434f9"
+      },
+      {
+        "source_id": "qa-Bruno-7383c024-a4aa-424b-a451-8c25c55b2079",
+        "beneficiary_name": "Bruno",
+        "state": "overdue",
+        "amount_cents": "50",
+        "due_date": "2027-01-01",
+        "settled_game_date": null,
+        "settlement_transaction_id": null
+      },
+      {
+        "source_id": "qa-Carlos-6378f72d-2486-4250-b21a-ec87235fd30c",
+        "beneficiary_name": "Carlos",
+        "state": "overdue",
+        "amount_cents": "10",
+        "due_date": "2027-01-01",
+        "settled_game_date": null,
+        "settlement_transaction_id": null
+      },
+      {
+        "source_id": "qa-Receita QA-2993ea70-561e-4489-a383-1c651e7a1949",
+        "beneficiary_name": "Receita QA",
+        "state": "settled",
+        "amount_cents": "100",
+        "due_date": "2027-01-03",
+        "settled_game_date": "2027-01-03",
+        "settlement_transaction_id": "7f4abf5a-7390-4b09-b025-5a37193e9c89"
+      }
+    ],
+    "cash": {
+      "opening": "100",
+      "delta": "40",
+      "transactions": 2
+    }
+  },
+  "secondPay": {
+    "paid": [
+      {
+        "obligationId": "bbcb4022-2e22-466e-8f6a-e1ea89784b3a",
+        "beneficiaryName": "Bruno",
+        "amountCents": "50",
+        "transactionId": "e4308d31-1936-4a81-b8d7-d705b7666904",
+        "eventId": "dd87c8ba-310f-4579-bb9f-77287c7d81c9"
+      },
+      {
+        "obligationId": "7a615c86-fc46-49db-bb0d-fab6f3a3513b",
+        "beneficiaryName": "Carlos",
+        "amountCents": "10",
+        "transactionId": "5d186332-1a7b-417e-a06b-6af47e2c24c5",
+        "eventId": "b232e519-cf4a-4107-892f-ffe7bffab14a"
+      }
+    ],
+    "finalCashCents": "80"
+  },
+  "final": {
+    "worldDate": "2027-01-03",
+    "revision": "15",
+    "job": "completed",
+    "rows": [
+      {
+        "source_id": "qa-Ana-613b58ff-09a0-4659-b982-4c1fcb26bf1b",
+        "beneficiary_name": "Ana",
+        "state": "settled",
+        "amount_cents": "60",
+        "due_date": "2027-01-01",
+        "settled_game_date": "2027-01-02",
+        "settlement_transaction_id": "24fddce3-fb32-4c6f-a20e-4067be7434f9"
+      },
+      {
+        "source_id": "qa-Bruno-7383c024-a4aa-424b-a451-8c25c55b2079",
+        "beneficiary_name": "Bruno",
+        "state": "settled",
+        "amount_cents": "50",
+        "due_date": "2027-01-01",
+        "settled_game_date": "2027-01-03",
+        "settlement_transaction_id": "e4308d31-1936-4a81-b8d7-d705b7666904"
+      },
+      {
+        "source_id": "qa-Carlos-6378f72d-2486-4250-b21a-ec87235fd30c",
+        "beneficiary_name": "Carlos",
+        "state": "settled",
+        "amount_cents": "10",
+        "due_date": "2027-01-01",
+        "settled_game_date": "2027-01-03",
+        "settlement_transaction_id": "5d186332-1a7b-417e-a06b-6af47e2c24c5"
+      },
+      {
+        "source_id": "qa-Receita QA-2993ea70-561e-4489-a383-1c651e7a1949",
+        "beneficiary_name": "Receita QA",
+        "state": "settled",
+        "amount_cents": "100",
+        "due_date": "2027-01-03",
+        "settled_game_date": "2027-01-03",
+        "settlement_transaction_id": "7f4abf5a-7390-4b09-b025-5a37193e9c89"
+      }
+    ],
+    "cash": {
+      "opening": "100",
+      "delta": "-20",
+      "transactions": 4
+    }
+  },
+  "afterNextDay": {
+    "worldDate": "2027-01-04",
+    "revision": "17",
+    "job": "completed",
+    "rows": [
+      {
+        "source_id": "qa-Ana-613b58ff-09a0-4659-b982-4c1fcb26bf1b",
+        "beneficiary_name": "Ana",
+        "state": "settled",
+        "amount_cents": "60",
+        "due_date": "2027-01-01",
+        "settled_game_date": "2027-01-02",
+        "settlement_transaction_id": "24fddce3-fb32-4c6f-a20e-4067be7434f9"
+      },
+      {
+        "source_id": "qa-Bruno-7383c024-a4aa-424b-a451-8c25c55b2079",
+        "beneficiary_name": "Bruno",
+        "state": "settled",
+        "amount_cents": "50",
+        "due_date": "2027-01-01",
+        "settled_game_date": "2027-01-03",
+        "settlement_transaction_id": "e4308d31-1936-4a81-b8d7-d705b7666904"
+      },
+      {
+        "source_id": "qa-Carlos-6378f72d-2486-4250-b21a-ec87235fd30c",
+        "beneficiary_name": "Carlos",
+        "state": "settled",
+        "amount_cents": "10",
+        "due_date": "2027-01-01",
+        "settled_game_date": "2027-01-03",
+        "settlement_transaction_id": "5d186332-1a7b-417e-a06b-6af47e2c24c5"
+      },
+      {
+        "source_id": "qa-Receita QA-2993ea70-561e-4489-a383-1c651e7a1949",
+        "beneficiary_name": "Receita QA",
+        "state": "settled",
+        "amount_cents": "100",
+        "due_date": "2027-01-03",
+        "settled_game_date": "2027-01-03",
+        "settlement_transaction_id": "7f4abf5a-7390-4b09-b025-5a37193e9c89"
+      }
+    ],
+    "cash": {
+      "opening": "100",
+      "delta": "-20",
+      "transactions": 4
+    }
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "cleanupPassed": true
+}

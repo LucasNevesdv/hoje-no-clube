@@ -1,0 +1,404 @@
+{
+  "at": "2026-12-16T13:39:08.410Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "migrations": 29
+    },
+    {
+      "label": "fixture-club-found",
+      "passed": true
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "no-positive-salary-no-materialized-obligation",
+      "passed": true,
+      "obligations": 0,
+      "recurring_progress": 0,
+      "schedule_progress": 0,
+      "positive_salary": 0
+    },
+    {
+      "label": "real-tv-term-due",
+      "passed": true,
+      "competence": "2027-01",
+      "dueDate": "2027-01-31",
+      "amountCents": "10000",
+      "installmentNumber": 1
+    },
+    {
+      "label": "tv-due-in-agenda-and-continue",
+      "passed": true,
+      "job": {
+        "targetDate": "2027-01-31",
+        "status": "accepted"
+      },
+      "noCommitment": false
+    },
+    {
+      "label": "real-tv-january-settled-on-due-date",
+      "passed": true,
+      "steps": 63,
+      "status": "completed",
+      "date": "2027-01-31",
+      "tv": [
+        {
+          "due_date": "2027-01-31",
+          "settled_game_date": "2027-01-31",
+          "state": "settled",
+          "amount_cents": "10000"
+        }
+      ]
+    },
+    {
+      "label": "single-controlled-job-to-december",
+      "passed": true,
+      "target": "2027-12-31"
+    },
+    {
+      "label": "all-real-tv-months-and-sponsor-settled-on-own-dates",
+      "passed": true,
+      "steps": 711,
+      "status": "completed",
+      "date": "2027-12-31",
+      "obligations": [
+        {
+          "source_type": "sponsor.initial-catalog",
+          "source_id": "fcc3b2454191340bb700cbd6ff3daf0d520e576fc0abc85536ffbc6ea22d4bbb",
+          "installment_number": 1,
+          "due_date": "2027-12-31",
+          "settled_game_date": "2027-12-31",
+          "state": "settled",
+          "amount_cents": "240000"
+        },
+        {
+          "source_type": "tv.initial-catalog",
+          "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+          "installment_number": 1,
+          "due_date": "2027-01-31",
+          "settled_game_date": "2027-01-31",
+          "state": "settled",
+          "amount_cents": "10000"
+        },
+        {
+          "source_type": "tv.initial-catalog",
+          "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+          "installment_number": 2,
+          "due_date": "2027-02-28",
+          "settled_game_date": "2027-02-28",
+          "state": "settled",
+          "amount_cents": "10000"
+        },
+        {
+          "source_type": "tv.initial-catalog",
+          "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+          "installment_number": 3,
+          "due_date": "2027-03-31",
+          "settled_game_date": "2027-03-31",
+          "state": "settled",
+          "amount_cents": "10000"
+        },
+        {
+          "source_type": "tv.initial-catalog",
+          "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+          "installment_number": 4,
+          "due_date": "2027-04-30",
+          "settled_game_date": "2027-04-30",
+          "state": "settled",
+          "amount_cents": "10000"
+        },
+        {
+          "source_type": "tv.initial-catalog",
+          "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+          "installment_number": 5,
+          "due_date": "2027-05-31",
+          "settled_game_date": "2027-05-31",
+          "state": "settled",
+          "amount_cents": "10000"
+        },
+        {
+          "source_type": "tv.initial-catalog",
+          "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+          "installment_number": 6,
+          "due_date": "2027-06-30",
+          "settled_game_date": "2027-06-30",
+          "state": "settled",
+          "amount_cents": "10000"
+        },
+        {
+          "source_type": "tv.initial-catalog",
+          "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+          "installment_number": 7,
+          "due_date": "2027-07-31",
+          "settled_game_date": "2027-07-31",
+          "state": "settled",
+          "amount_cents": "10000"
+        },
+        {
+          "source_type": "tv.initial-catalog",
+          "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+          "installment_number": 8,
+          "due_date": "2027-08-31",
+          "settled_game_date": "2027-08-31",
+          "state": "settled",
+          "amount_cents": "10000"
+        },
+        {
+          "source_type": "tv.initial-catalog",
+          "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+          "installment_number": 9,
+          "due_date": "2027-09-30",
+          "settled_game_date": "2027-09-30",
+          "state": "settled",
+          "amount_cents": "10000"
+        },
+        {
+          "source_type": "tv.initial-catalog",
+          "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+          "installment_number": 10,
+          "due_date": "2027-10-31",
+          "settled_game_date": "2027-10-31",
+          "state": "settled",
+          "amount_cents": "10000"
+        },
+        {
+          "source_type": "tv.initial-catalog",
+          "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+          "installment_number": 11,
+          "due_date": "2027-11-30",
+          "settled_game_date": "2027-11-30",
+          "state": "settled",
+          "amount_cents": "10000"
+        },
+        {
+          "source_type": "tv.initial-catalog",
+          "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+          "installment_number": 12,
+          "due_date": "2027-12-31",
+          "settled_game_date": "2027-12-31",
+          "state": "settled",
+          "amount_cents": "10000"
+        }
+      ],
+      "money": {
+        "opening": "5000000",
+        "cash_delta": "360000"
+      },
+      "overviewCash": "5360000"
+    },
+    {
+      "label": "revenue-cents-reconcile-with-cash-and-overview",
+      "passed": true,
+      "money": {
+        "opening": "5000000",
+        "cash_delta": "360000"
+      },
+      "overviewCash": "5360000"
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "scenario": {
+    "worldDate": "2027-01-01",
+    "nextMatch": null,
+    "nextCommitment": {
+      "date": "2027-01-31",
+      "kind": "finance"
+    },
+    "persisted": {
+      "obligations": 0,
+      "recurring_progress": 0,
+      "schedule_progress": 0,
+      "positive_salary": 0
+    },
+    "tv": {
+      "competence": "2027-01",
+      "dueDate": "2027-01-31",
+      "amountCents": "10000",
+      "installmentNumber": 1
+    },
+    "sponsor": null
+  },
+  "request": {
+    "job": {
+      "targetDate": "2027-01-31",
+      "status": "accepted"
+    },
+    "noCommitment": false
+  },
+  "january": {
+    "steps": 63,
+    "status": "completed",
+    "date": "2027-01-31",
+    "tv": [
+      {
+        "due_date": "2027-01-31",
+        "settled_game_date": "2027-01-31",
+        "state": "settled",
+        "amount_cents": "10000"
+      }
+    ]
+  },
+  "december": {
+    "steps": 711,
+    "status": "completed",
+    "date": "2027-12-31",
+    "obligations": [
+      {
+        "source_type": "sponsor.initial-catalog",
+        "source_id": "fcc3b2454191340bb700cbd6ff3daf0d520e576fc0abc85536ffbc6ea22d4bbb",
+        "installment_number": 1,
+        "due_date": "2027-12-31",
+        "settled_game_date": "2027-12-31",
+        "state": "settled",
+        "amount_cents": "240000"
+      },
+      {
+        "source_type": "tv.initial-catalog",
+        "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+        "installment_number": 1,
+        "due_date": "2027-01-31",
+        "settled_game_date": "2027-01-31",
+        "state": "settled",
+        "amount_cents": "10000"
+      },
+      {
+        "source_type": "tv.initial-catalog",
+        "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+        "installment_number": 2,
+        "due_date": "2027-02-28",
+        "settled_game_date": "2027-02-28",
+        "state": "settled",
+        "amount_cents": "10000"
+      },
+      {
+        "source_type": "tv.initial-catalog",
+        "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+        "installment_number": 3,
+        "due_date": "2027-03-31",
+        "settled_game_date": "2027-03-31",
+        "state": "settled",
+        "amount_cents": "10000"
+      },
+      {
+        "source_type": "tv.initial-catalog",
+        "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+        "installment_number": 4,
+        "due_date": "2027-04-30",
+        "settled_game_date": "2027-04-30",
+        "state": "settled",
+        "amount_cents": "10000"
+      },
+      {
+        "source_type": "tv.initial-catalog",
+        "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+        "installment_number": 5,
+        "due_date": "2027-05-31",
+        "settled_game_date": "2027-05-31",
+        "state": "settled",
+        "amount_cents": "10000"
+      },
+      {
+        "source_type": "tv.initial-catalog",
+        "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+        "installment_number": 6,
+        "due_date": "2027-06-30",
+        "settled_game_date": "2027-06-30",
+        "state": "settled",
+        "amount_cents": "10000"
+      },
+      {
+        "source_type": "tv.initial-catalog",
+        "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+        "installment_number": 7,
+        "due_date": "2027-07-31",
+        "settled_game_date": "2027-07-31",
+        "state": "settled",
+        "amount_cents": "10000"
+      },
+      {
+        "source_type": "tv.initial-catalog",
+        "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+        "installment_number": 8,
+        "due_date": "2027-08-31",
+        "settled_game_date": "2027-08-31",
+        "state": "settled",
+        "amount_cents": "10000"
+      },
+      {
+        "source_type": "tv.initial-catalog",
+        "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+        "installment_number": 9,
+        "due_date": "2027-09-30",
+        "settled_game_date": "2027-09-30",
+        "state": "settled",
+        "amount_cents": "10000"
+      },
+      {
+        "source_type": "tv.initial-catalog",
+        "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+        "installment_number": 10,
+        "due_date": "2027-10-31",
+        "settled_game_date": "2027-10-31",
+        "state": "settled",
+        "amount_cents": "10000"
+      },
+      {
+        "source_type": "tv.initial-catalog",
+        "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+        "installment_number": 11,
+        "due_date": "2027-11-30",
+        "settled_game_date": "2027-11-30",
+        "state": "settled",
+        "amount_cents": "10000"
+      },
+      {
+        "source_type": "tv.initial-catalog",
+        "source_id": "3eda6163cad01db6878aec5151e27dc4179d8e44e65eaab482735de49a5df8b7",
+        "installment_number": 12,
+        "due_date": "2027-12-31",
+        "settled_game_date": "2027-12-31",
+        "state": "settled",
+        "amount_cents": "10000"
+      }
+    ],
+    "money": {
+      "opening": "5000000",
+      "cash_delta": "360000"
+    },
+    "overviewCash": "5360000"
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29,
+    "variant_versions": 0
+  },
+  "cleanupPassed": true
+}

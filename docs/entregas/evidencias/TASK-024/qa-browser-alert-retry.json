@@ -1,0 +1,118 @@
+{
+  "at": "2026-12-16T13:27:57.200Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405
+    },
+    {
+      "label": "fixture-club-found",
+      "passed": true
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "first-post-committed-response-lost",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "label": "poll-observed-alert-and-new-revision-after-lost-response",
+      "passed": true,
+      "date": "2027-01-01",
+      "revision": "3",
+      "alertCount": 1
+    },
+    {
+      "label": "retry-after-poll-replays-same-alert-with-original-key-and-revision",
+      "passed": true,
+      "requests": [
+        {
+          "key": "7195a960-d9be-488f-99cd-2655c94cc058",
+          "expectedRevision": "2"
+        },
+        {
+          "key": "7195a960-d9be-488f-99cd-2655c94cc058",
+          "expectedRevision": "2"
+        }
+      ],
+      "responses": {
+        "first": 200,
+        "second": 200
+      },
+      "db": {
+        "jobs": 0,
+        "receipts": 1,
+        "events": 3,
+        "alerts": 1,
+        "world_date": "2027-01-01"
+      }
+    },
+    {
+      "label": "browser-no-pageerror",
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "requests": [
+    {
+      "key": "7195a960-d9be-488f-99cd-2655c94cc058",
+      "expectedRevision": "2"
+    },
+    {
+      "key": "7195a960-d9be-488f-99cd-2655c94cc058",
+      "expectedRevision": "2"
+    }
+  ],
+  "errors": [],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "responses": {
+    "first": 200,
+    "second": 200
+  },
+  "afterRetry": {
+    "before": {
+      "revision": "2",
+      "world_date": "2027-01-01",
+      "events": 2,
+      "receipts": 2
+    },
+    "db": {
+      "jobs": 0,
+      "receipts": 1,
+      "events": 3,
+      "alerts": 1,
+      "world_date": "2027-01-01"
+    }
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "variantVersions": 0,
+  "cleanupPassed": true
+}

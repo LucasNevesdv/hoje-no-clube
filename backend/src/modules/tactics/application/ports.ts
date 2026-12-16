@@ -11,6 +11,7 @@ export interface SavedTacticsChoice {
   formation:string; posture:Lineup["tactic"]["posture"]; starters:Lineup["starters"];
 }
 export interface TacticsStore {
+  isWorldAdvanceProcessing(context:SaveContext):Promise<boolean>;
   read(context:SaveContext,clubId:string):Promise<ConfirmedLineup|null>;
   write(context:SaveContext,clubId:string,value:ConfirmedLineup):Promise<void>;
   readChoices(context:SaveContext,clubId:string):Promise<SavedTacticsChoice[]>;

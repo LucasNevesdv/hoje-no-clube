@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import { diagnoseSnapshot, loadSaveSnapshot, upgradeRecoveryCopy, type RecoverySnapshot, type SnapshotRow } from "../../domain/recovery-snapshot.js";
 
-const worldTables = ["save_world_initializations","save_worlds","save_world_division_states","save_world_clubs","save_world_players","save_world_player_contracts","save_world_player_overrides","save_world_player_contract_overrides","save_world_club_overrides","save_world_editions","save_world_matches","save_world_standings","save_tactics","save_tactics_choices","save_finance_openings","save_finance_transactions","save_finance_entries","save_finance_obligations","save_finance_obligation_alerts","save_finance_salary_terms","save_finance_salary_cuts","save_finance_recurring_progress","save_finance_recurring_schedule_progress","command_receipts","events","event_outbox"] as const;
+const worldTables = ["save_world_initializations","save_worlds","save_world_division_states","save_world_clubs","save_world_players","save_world_player_contracts","save_world_player_overrides","save_world_player_contract_overrides","save_world_club_overrides","save_world_editions","save_world_matches","save_world_standings","save_tactics","save_tactics_choices","save_finance_openings","save_finance_transactions","save_finance_entries","save_finance_obligations","save_finance_obligation_alerts","save_finance_salary_terms","save_finance_salary_cuts","save_finance_recurring_progress","save_finance_recurring_schedule_progress","save_contract_expiry_alerts","command_receipts","events","event_outbox"] as const;
 const catalogTables = ["catalog_import_versions","catalog_root_data","catalog_countries","catalog_divisions","catalog_clubs","catalog_stadiums","catalog_coaches","catalog_players","catalog_player_positions","identity_occurrence_assignments","catalog_alignment_editions"] as const;
 
 export class PostgresSaveRecovery {
@@ -43,6 +43,10 @@ export class PostgresSaveRecovery {
   }
 
   private async read(client: PoolClient,saveId: string): Promise<RecoverySnapshot> {
+    await client.query("SELECT id FROM saves WHERE id=$1 FOR SHARE",[saveId]);
+    const pending = await client.query<{ active: boolean }>(`SELECT EXISTS(SELECT 1 FROM save_world_advance_jobs
+      WHERE save_id=$1 AND status IN ('accepted','running','recoverable','diagnostic')) AS active`,[saveId]);
+    if (pending.rows[0]?.active) throw new Error("Aguarde a conclusão ou retomada do calendário antes de criar uma cópia de recuperação.");
     const result = await client.query<{row:SnapshotRow;database:string}>(`SELECT to_jsonb(s)||jsonb_build_object('revision',s.revision::text) AS row,current_database() AS database FROM saves s WHERE id=$1`,[saveId]);
     const source=result.rows[0];if(!source)throw new Error("Save não encontrado neste banco.");
     const tables: Record<string,SnapshotRow[]>={};

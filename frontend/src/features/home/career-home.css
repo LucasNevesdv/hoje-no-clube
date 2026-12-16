@@ -951,3 +951,32 @@
     scroll-behavior: auto !important;
   }
 }
+.career-world-time {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--border-color, #56637a);
+  border-radius: 16px;
+  background: var(--panel-background, #172137);
+}
+.career-world-time h2 { margin: 0 0 10px; }
+.career-world-time p { margin: 8px 0 14px; }
+.career-world-time .primary-button { min-height: 44px; min-width: 132px; }
+.career-world-time ul { padding-left: 20px; }
+
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 960px) and (pointer: coarse) {
+  .career-world-time {
+    grid-column: auto;
+    padding: 12px 14px;
+  }
+
+  .career-world-time h2 {
+    margin-bottom: 6px;
+    font-size: 20px;
+  }
+
+  .career-world-time p {
+    margin: 4px 0 9px;
+    font-size: 12px;
+  }
+}

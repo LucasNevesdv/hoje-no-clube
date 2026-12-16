@@ -16,6 +16,7 @@ export interface EffectiveLineup {formation:string;starters:EffectiveFieldPlayer
 export interface SavedChoiceView extends SavedTacticsChoice {effective:EffectiveLineup;}
 
 async function ready(tx:TacticsTransaction,context:SaveContext) {
+  if(await tx.tactics.isWorldAdvanceProcessing(context))throw new SaveLifecycleConflictError("Aguarde o calendário concluir os efeitos deste dia.");
   const record=await tx.lifecycle.findForCareer(context);
   if(!record)throw new SaveNotFoundError();
   if(record.state!=="ready"||!record.worldDate||![1,2].includes(record.saveSchemaVersion))throw new SaveLifecycleConflictError("A carreira precisa estar pronta e em formato compatível.");

@@ -20,7 +20,7 @@ interface ProgressRow { [key: string]: unknown; competence: string; cursor_club_
 export function createFinanceRecurringWorker(unitOfWork: UnitOfWork<RecurringTransaction>, services: Services) {
   const failedUntil = new Map<string, number>();
   return {
-    async isReadyForDue(saveId: string): Promise<boolean> {
+    async isReadyForDue(saveId: string, effectiveDate?: string): Promise<boolean> {
       return unitOfWork.execute(async (tx) => {
         const result = await tx.query<{ ready: boolean }>(
           `SELECT CASE
@@ -44,17 +44,30 @@ export function createFinanceRecurringWorker(unitOfWork: UnitOfWork<RecurringTra
                ) AS start_date
              ) origin ON true
              CROSS JOIN LATERAL (
-               SELECT CASE WHEN s.world_date >= (date_trunc('month',s.world_date)+interval '1 month - 1 day')::date
-                 THEN date_trunc('month',s.world_date)::date
-                 ELSE (date_trunc('month',s.world_date)-interval '1 month')::date END AS month_start
+               SELECT CASE WHEN COALESCE($2::date,s.world_date) >= (date_trunc('month',COALESCE($2::date,s.world_date))+interval '1 month - 1 day')::date
+                 THEN date_trunc('month',COALESCE($2::date,s.world_date))::date
+                 ELSE (date_trunc('month',COALESCE($2::date,s.world_date))-interval '1 month')::date END AS month_start
              ) due_month
-            WHERE s.id=$1 AND s.lifecycle_state='ready'`, [saveId]);
+            WHERE s.id=$1 AND s.lifecycle_state='ready'`, [saveId, effectiveDate ?? null]);
         return result.rows[0]?.ready ?? false;
       }, { readOnly: true });
     },
-    async runStep(options: { saveId?: string } = {}): Promise<{
+    async runStep(options: { saveId?: string; effectiveDate?: string } = {}): Promise<{
       claimed: boolean; saveId?: string; obligations?: number; blocked?: Array<{ saveId: string; reason: string }>;
     }> {
+      if (options.effectiveDate) {
+        if (!options.saveId) throw new Error("Uma data de processamento exige saveId.");
+        const row = await unitOfWork.execute(async tx => tx.query<{ account_id: string }>(
+          "SELECT account_id FROM saves WHERE id=$1 AND lifecycle_state='ready'", [options.saveId!]), { readOnly: true });
+        if (!row.rows[0]) return { claimed: false };
+        try {
+          const result = await unitOfWork.execute(tx => processOne(tx,
+            { accountId: row.rows[0]!.account_id, saveId: options.saveId! }, services, options.effectiveDate));
+          return { ...result, saveId: options.saveId };
+        } catch (error) {
+          return { claimed: false, blocked: [{ saveId: options.saveId, reason: error instanceof Error ? error.message : "UNKNOWN_ERROR" }] };
+        }
+      }
       const blocked: Array<{ saveId: string; reason: string }> = [];
       let cursorDate: string | null = null;
       let cursorId: string | null = null;
@@ -80,6 +93,7 @@ export function createFinanceRecurringWorker(unitOfWork: UnitOfWork<RecurringTra
                ) AS start_date
              ) origin ON true
             WHERE s.lifecycle_state='ready' AND s.world_date IS NOT NULL
+              AND NOT EXISTS (SELECT 1 FROM save_world_advance_jobs j WHERE j.account_id=s.account_id AND j.save_id=s.id AND j.processing_date IS NOT NULL AND j.status IN ('accepted','running','recoverable','diagnostic'))
               AND ($1::uuid IS NULL OR s.id=$1)
               AND ($2::date IS NULL OR (s.world_date,s.id)>($2::date,$3::uuid))
               AND origin.start_date IS NOT NULL
@@ -121,10 +135,19 @@ export function createFinanceRecurringWorker(unitOfWork: UnitOfWork<RecurringTra
   };
 }
 
-async function processOne(tx: RecurringTransaction, context: SaveContext, services: Services): Promise<{ claimed: boolean; obligations?: number }> {
+async function processOne(tx: RecurringTransaction, context: SaveContext, services: Services, effectiveDate?: string): Promise<{ claimed: boolean; obligations?: number }> {
   // This lock serializes two workers and all commands changing the save revision.
   await tx.saves.lockAndFind(context);
-  const career = await tx.finance.getCareer(context, true);
+  if (effectiveDate) {
+    const authorized = await tx.query<{ present: boolean }>(`SELECT EXISTS(SELECT 1 FROM save_world_advance_jobs
+      WHERE account_id=$1 AND save_id=$2 AND processing_date=$3::date AND status IN ('accepted','running','recoverable')) AS present`,
+      [context.accountId, context.saveId, effectiveDate]);
+    if (!authorized.rows[0]?.present) throw new Error("FINANCE_EFFECTIVE_DATE_NOT_AUTHORIZED");
+  } else if (await tx.finance.isWorldAdvanceProcessing(context)) {
+    return { claimed: false };
+  }
+  const currentCareer = await tx.finance.getCareer(context, true);
+  const career = currentCareer && effectiveDate ? { ...currentCareer, worldDate: effectiveDate } : currentCareer;
   if (!career || career.state !== "ready") return { claimed: false };
   const originRows = await tx.query<Record<string, unknown>>(
     `SELECT event_id,event_type,effective_game_date::text,payload,aggregate_revision::text

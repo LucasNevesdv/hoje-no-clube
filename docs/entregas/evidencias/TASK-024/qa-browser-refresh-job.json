@@ -1,0 +1,147 @@
+{
+  "at": "2026-12-16T13:53:43.701Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "accepted-job-stays-at-confirmed-date-before-worker",
+      "passed": true,
+      "world_date": "2027-01-01",
+      "revision": "2",
+      "jobs": 1,
+      "requests": 1
+    },
+    {
+      "label": "refresh-reopens-same-pending-job-without-new-request",
+      "passed": true,
+      "world_date": "2027-01-01",
+      "revision": "2",
+      "jobs": 1,
+      "requests": 1
+    },
+    {
+      "label": "poll-reaches-confirmed-date-with-one-job-after-refresh",
+      "passed": true,
+      "steps": 62,
+      "status": "completed",
+      "date": "2027-01-31",
+      "jobId": "f35bc4ee-e3c4-4836-9aec-cba7ea0293c0",
+      "db": {
+        "world_date": "2027-01-31",
+        "revision": "64",
+        "jobs": 1,
+        "requests": 1
+      }
+    },
+    {
+      "label": "browser-no-pageerror-or-http500",
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "accepted": {
+    "state": {
+      "worldDate": "2027-01-01",
+      "revision": "2",
+      "nextMatch": null,
+      "job": {
+        "id": "f35bc4ee-e3c4-4836-9aec-cba7ea0293c0",
+        "saveId": "f70dbb80-59eb-5798-a8af-bff32b03754e",
+        "originDate": "2027-01-01",
+        "targetDate": "2027-01-31",
+        "worldDate": "2027-01-01",
+        "status": "accepted",
+        "steps": 0,
+        "manualMatchId": null,
+        "failureCode": null
+      },
+      "nextCommitment": {
+        "date": "2027-01-31",
+        "kind": "finance"
+      },
+      "contractAlerts": []
+    },
+    "db": {
+      "world_date": "2027-01-01",
+      "revision": "2",
+      "jobs": 1,
+      "requests": 1
+    }
+  },
+  "afterRefresh": {
+    "state": {
+      "worldDate": "2027-01-01",
+      "revision": "2",
+      "nextMatch": null,
+      "job": {
+        "id": "f35bc4ee-e3c4-4836-9aec-cba7ea0293c0",
+        "saveId": "f70dbb80-59eb-5798-a8af-bff32b03754e",
+        "originDate": "2027-01-01",
+        "targetDate": "2027-01-31",
+        "worldDate": "2027-01-01",
+        "status": "accepted",
+        "steps": 0,
+        "manualMatchId": null,
+        "failureCode": null
+      },
+      "nextCommitment": {
+        "date": "2027-01-31",
+        "kind": "finance"
+      },
+      "contractAlerts": []
+    },
+    "db": {
+      "world_date": "2027-01-01",
+      "revision": "2",
+      "jobs": 1,
+      "requests": 1
+    }
+  },
+  "completed": {
+    "steps": 62,
+    "status": "completed",
+    "date": "2027-01-31",
+    "jobId": "f35bc4ee-e3c4-4836-9aec-cba7ea0293c0",
+    "db": {
+      "world_date": "2027-01-31",
+      "revision": "64",
+      "jobs": 1,
+      "requests": 1
+    }
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "cleanupPassed": true
+}

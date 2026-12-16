@@ -1,0 +1,182 @@
+{
+  "at": "2026-12-16T12:09:48.217Z",
+  "target": "2027-01-21",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-empty-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "official_players": 78405,
+      "official_matches": 8232,
+      "active_catalog": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c"
+    },
+    {
+      "label": "qa-catalog-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "official_players": 78405,
+      "official_matches": 8232,
+      "active_catalog": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c"
+    },
+    {
+      "label": "created-account",
+      "passed": true
+    },
+    {
+      "label": "save-1-ready",
+      "passed": true
+    },
+    {
+      "label": "save-2-ready",
+      "passed": true
+    },
+    {
+      "label": "initial-date-a",
+      "passed": true,
+      "actual": "2027-01-01"
+    },
+    {
+      "label": "copy-blocked-while-world-job-active",
+      "passed": true
+    },
+    {
+      "label": "same-key-replays-same-job",
+      "passed": true
+    },
+    {
+      "label": "different-key-cannot-create-second-active-job",
+      "passed": true
+    },
+    {
+      "label": "first-worker-step-claimed",
+      "passed": true
+    },
+    {
+      "label": "durable-inflight-checkpoint",
+      "passed": true,
+      "confirmed_date": "2027-01-01",
+      "processing_date": "2027-01-02",
+      "cursor_date": "2027-01-01",
+      "status": "accepted"
+    },
+    {
+      "label": "target-completion",
+      "passed": true,
+      "status": "completed",
+      "actual": "2027-01-21",
+      "attempts": 39
+    },
+    {
+      "label": "db-consistency-target-days",
+      "passed": true,
+      "save_date": "2027-01-21",
+      "world_date": "2027-01-21",
+      "jobs": 1,
+      "days": 20,
+      "duplicate_obligations": 0
+    },
+    {
+      "label": "no-future-settlements",
+      "passed": true,
+      "finances": []
+    },
+    {
+      "label": "cash-reconciles-with-ledger",
+      "passed": true,
+      "opening_cents": "5000000",
+      "cash_delta_cents": "0",
+      "transactions": 0,
+      "overview_cents": "5000000"
+    },
+    {
+      "label": "save-isolation",
+      "passed": true,
+      "before": "2027-01-01",
+      "after": "2027-01-01"
+    },
+    {
+      "label": "lost-response-replay-after-completion",
+      "passed": true
+    },
+    {
+      "label": "completed-save-copy-usable",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "label": "copy-has-confirmed-date-without-live-job",
+      "passed": true,
+      "date": "2027-01-21",
+      "tableCount": 29
+    }
+  ],
+  "saves": [
+    {
+      "saveId": "d57c2f0c-08d5-516a-82a0-ed0cdbc3e3ac",
+      "target": "2027-01-21",
+      "result": {
+        "save_date": "2027-01-21",
+        "world_date": "2027-01-21",
+        "jobs": 1,
+        "days": 20,
+        "duplicate_obligations": 0
+      },
+      "steps": 39
+    },
+    {
+      "saveId": "6a7e0054-e290-59f6-af5b-797f7ff0e75f",
+      "worldDate": "2027-01-01",
+      "revision": "2"
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "official_players": 78405,
+    "official_matches": 8232,
+    "active_catalog": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c"
+  },
+  "restart": {
+    "checkpoint": {
+      "confirmed_date": "2027-01-01",
+      "processing_date": "2027-01-02",
+      "cursor_date": "2027-01-01",
+      "status": "accepted"
+    },
+    "newComposition": true
+  },
+  "finances": [],
+  "cash": {
+    "opening_cents": "5000000",
+    "cash_delta_cents": "0",
+    "transactions": 0,
+    "overview_cents": "5000000"
+  },
+  "recovery": {
+    "copyUsable": true,
+    "worldDate": "2027-01-21",
+    "hasActiveJobTable": false
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "official_players": 78405,
+    "official_matches": 8232,
+    "active_catalog": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c"
+  },
+  "cleanupPassed": true
+}

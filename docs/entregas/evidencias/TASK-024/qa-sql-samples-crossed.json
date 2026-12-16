@@ -1,0 +1,256 @@
+﻿{
+  "at": "2026-12-16T11:54:23.799Z",
+  "durationMs": 15002,
+  "samples": [
+    {
+      "key": "active|IO|AioIoCompletion|SELECT event_id,event_type,effective_game_date::text,payload,aggregate_revision::text FROM events WH",
+      "count": 73,
+      "maxQuerySeconds": 0.067
+    },
+    {
+      "key": "active|||SELECT o.obligation_id,o.account_id,o.save_id,o.club_id,o.direction,o.direction AS perspective, CASE",
+      "count": 70,
+      "maxQuerySeconds": 0.056
+    },
+    {
+      "key": "active|||COMMIT",
+      "count": 67,
+      "maxQuerySeconds": 0.086
+    },
+    {
+      "key": "active|||WITH due_groups AS MATERIALIZED ( SELECT CASE WHEN direction='payable' THEN club_id ELSE counterpart",
+      "count": 56,
+      "maxQuerySeconds": 0.073
+    },
+    {
+      "key": "active|||SELECT event_id,event_type,effective_game_date::text,payload,aggregate_revision::text FROM events WH",
+      "count": 46,
+      "maxQuerySeconds": 0.067
+    },
+    {
+      "key": "active|||UPDATE save_finance_obligations o SET state='settled',settled_game_date=$3::date, settled_by_type='s",
+      "count": 34,
+      "maxQuerySeconds": 0.054
+    },
+    {
+      "key": "active|||INSERT INTO save_finance_transactions(transaction_id,account_id,save_id,source_sha256, transaction_t",
+      "count": 33,
+      "maxQuerySeconds": 0.04
+    },
+    {
+      "key": "active|||SELECT COALESCE(opening.opening_balance_cents, initial.balance_cents)::text AS opening_balance_cents",
+      "count": 30,
+      "maxQuerySeconds": 0.001
+    },
+    {
+      "key": "active|||INSERT INTO save_finance_entries(account_id,save_id,transaction_id,source_sha256, entry_number,club_",
+      "count": 23,
+      "maxQuerySeconds": 0.024
+    },
+    {
+      "key": "active|IO|AioIoCompletion|SELECT o.obligation_id,o.account_id,o.save_id,o.club_id,o.direction,o.direction AS perspective, CASE",
+      "count": 18,
+      "maxQuerySeconds": 0.056
+    },
+    {
+      "key": "active|||INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,aggregate_revision, event_i",
+      "count": 16,
+      "maxQuerySeconds": 0.021
+    },
+    {
+      "key": "active|IPC|MessageQueueInternal|SELECT o.obligation_id,o.account_id,o.save_id,o.club_id,o.direction,o.direction AS perspective, CASE",
+      "count": 13,
+      "maxQuerySeconds": 0.122
+    },
+    {
+      "key": "idle in transaction|Client|ClientRead|UPDATE saves SET revision = revision + 1, last_persisted_at = clock_timestamp(), updated_at = clock_",
+      "count": 12,
+      "maxQuerySeconds": 0.01
+    },
+    {
+      "key": "active|IPC|MessageQueueInternal|SELECT event_id,event_type,effective_game_date::text,payload,aggregate_revision::text FROM events WH",
+      "count": 9,
+      "maxQuerySeconds": 0.127
+    },
+    {
+      "key": "active|IO|DataFileRead|UPDATE save_finance_obligations o SET state='settled',settled_game_date=$3::date, settled_by_type='s",
+      "count": 8,
+      "maxQuerySeconds": 0.039
+    },
+    {
+      "key": "active|IPC|MessageQueueSend|SELECT o.obligation_id,o.account_id,o.save_id,o.club_id,o.direction,o.direction AS perspective, CASE",
+      "count": 7,
+      "maxQuerySeconds": 0.123
+    },
+    {
+      "key": "active|||INSERT INTO event_outbox(event_id,account_id,save_id) SELECT r.\"eventId\"::uuid,$1,$2 FROM jsonb_to_r",
+      "count": 6,
+      "maxQuerySeconds": 0.007
+    },
+    {
+      "key": "active|IPC|BgworkerShutdown|SELECT event_id,event_type,effective_game_date::text,payload,aggregate_revision::text FROM events WH",
+      "count": 6,
+      "maxQuerySeconds": 0.138
+    },
+    {
+      "key": "active|IO|DataFileWrite|UPDATE save_finance_obligations o SET state='settled',settled_game_date=$3::date, settled_by_type='s",
+      "count": 5,
+      "maxQuerySeconds": 0.037
+    },
+    {
+      "key": "active|||INSERT INTO save_finance_openings ( account_id, save_id, source_sha256, club_id, opening_balance_cen",
+      "count": 5,
+      "maxQuerySeconds": 0
+    },
+    {
+      "key": "active|IPC|BgworkerShutdown|SELECT o.obligation_id,o.account_id,o.save_id,o.club_id,o.direction,o.direction AS perspective, CASE",
+      "count": 5,
+      "maxQuerySeconds": 0.132
+    },
+    {
+      "key": "active|IO|DataFileWrite|SELECT o.obligation_id,o.account_id,o.save_id,o.club_id,o.direction,o.direction AS perspective, CASE",
+      "count": 4,
+      "maxQuerySeconds": 0.03
+    },
+    {
+      "key": "idle in transaction|Client|ClientRead|SELECT COALESCE(opening.opening_balance_cents, initial.balance_cents)::text AS opening_balance_cents",
+      "count": 3,
+      "maxQuerySeconds": 0
+    },
+    {
+      "key": "active|||SELECT o.obligation_id, o.account_id, o.save_id, o.club_id, o.direction, 'payable'::text AS perspect",
+      "count": 3,
+      "maxQuerySeconds": 0
+    },
+    {
+      "key": "active|IO|DataFileWrite|WITH due_groups AS MATERIALIZED ( SELECT CASE WHEN direction='payable' THEN club_id ELSE counterpart",
+      "count": 3,
+      "maxQuerySeconds": 0.014
+    },
+    {
+      "key": "active|IO|DataFileRead|INSERT INTO save_finance_transactions(transaction_id,account_id,save_id,source_sha256, transaction_t",
+      "count": 3,
+      "maxQuerySeconds": 0.019
+    },
+    {
+      "key": "active|IO|DataFileWrite|INSERT INTO event_outbox(event_id,account_id,save_id) SELECT r.\"eventId\"::uuid,$1,$2 FROM jsonb_to_r",
+      "count": 2,
+      "maxQuerySeconds": 0.005
+    },
+    {
+      "key": "active|IO|DataFileRead|INSERT INTO save_finance_entries(account_id,save_id,transaction_id,source_sha256, entry_number,club_",
+      "count": 2,
+      "maxQuerySeconds": 0.01
+    },
+    {
+      "key": "active|||SELECT club_id,game_date::text,due_cents::text,cash_cents::text,shortfall_cents::text,state FROM sav",
+      "count": 2,
+      "maxQuerySeconds": 0
+    },
+    {
+      "key": "active|IO|DataFileWrite|INSERT INTO save_finance_transactions(transaction_id,account_id,save_id,source_sha256, transaction_t",
+      "count": 2,
+      "maxQuerySeconds": 0.03
+    },
+    {
+      "key": "active|||SELECT CASE WHEN COALESCE(p.completed AND p.competence>=due_month.month_start,false) THEN true WHEN ",
+      "count": 1,
+      "maxQuerySeconds": 0
+    },
+    {
+      "key": "active|IO|AioIoCompletion|SELECT command_id,command_type,expected_revision::text,result FROM command_receipts WHERE account_id",
+      "count": 1,
+      "maxQuerySeconds": 0
+    },
+    {
+      "key": "active|||SELECT s.account_id, s.id AS save_id, COALESCE($2::date,s.world_date)::text AS world_date, s.revisio",
+      "count": 1,
+      "maxQuerySeconds": 0
+    },
+    {
+      "key": "active|IO|DataFileRead|WITH due_groups AS MATERIALIZED ( SELECT CASE WHEN direction='payable' THEN club_id ELSE counterpart",
+      "count": 1,
+      "maxQuerySeconds": 0.004
+    },
+    {
+      "key": "active|||SELECT EXISTS(SELECT 1 FROM save_world_advance_jobs WHERE account_id=$1 AND save_id=$2 AND processin",
+      "count": 1,
+      "maxQuerySeconds": 0
+    },
+    {
+      "key": "active|||SELECT opening_balance_cents::text, opening_source FROM save_finance_openings WHERE account_id = $1 ",
+      "count": 1,
+      "maxQuerySeconds": 0
+    },
+    {
+      "key": "active|||SELECT command_id,command_type,expected_revision::text,result FROM command_receipts WHERE account_id",
+      "count": 1,
+      "maxQuerySeconds": 0
+    },
+    {
+      "key": "active|IO|DataFileExtend|INSERT INTO save_finance_entries(account_id,save_id,transaction_id,source_sha256, entry_number,club_",
+      "count": 1,
+      "maxQuerySeconds": 0.002
+    },
+    {
+      "key": "idle in transaction|||SELECT COALESCE(opening.opening_balance_cents, initial.balance_cents)::text AS opening_balance_cents",
+      "count": 1,
+      "maxQuerySeconds": 0
+    },
+    {
+      "key": "active|||SELECT command_id, command_type, schema_version, expected_revision, payload_hash, result FROM comman",
+      "count": 1,
+      "maxQuerySeconds": 0
+    },
+    {
+      "key": "active|IO|DataFileWrite|INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,aggregate_revision, event_i",
+      "count": 1,
+      "maxQuerySeconds": 0.02
+    },
+    {
+      "key": "active|IO|DataFileRead|INSERT INTO event_outbox(event_id,account_id,save_id) SELECT r.\"eventId\"::uuid,$1,$2 FROM jsonb_to_r",
+      "count": 1,
+      "maxQuerySeconds": 0.006
+    },
+    {
+      "key": "active|IO|DataFileRead|COMMIT",
+      "count": 1,
+      "maxQuerySeconds": 0.049
+    },
+    {
+      "key": "idle in transaction|Client|ClientRead|SELECT event_id,event_type,effective_game_date::text,payload,aggregate_revision::text FROM events WH",
+      "count": 1,
+      "maxQuerySeconds": 0.129
+    },
+    {
+      "key": "idle in transaction|||SELECT opening_balance_cents::text, opening_source FROM save_finance_openings WHERE account_id = $1 ",
+      "count": 1,
+      "maxQuerySeconds": 0
+    },
+    {
+      "key": "active|IO|DataFileExtend|INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,aggregate_revision, event_i",
+      "count": 1,
+      "maxQuerySeconds": 0.01
+    },
+    {
+      "key": "idle in transaction|Client|ClientRead|SELECT o.obligation_id,o.account_id,o.save_id,o.club_id,o.direction,o.direction AS perspective, CASE",
+      "count": 1,
+      "maxQuerySeconds": 0.055
+    },
+    {
+      "key": "active|||UPDATE save_world_advance_jobs SET status='accepted',lease_owner=NULL,lease_until=NULL,updated_at=cl",
+      "count": 1,
+      "maxQuerySeconds": 0
+    },
+    {
+      "key": "idle in transaction|Client|ClientRead|INSERT INTO event_outbox(event_id,account_id,save_id) SELECT r.\"eventId\"::uuid,$1,$2 FROM jsonb_to_r",
+      "count": 1,
+      "maxQuerySeconds": 0.009
+    },
+    {
+      "key": "idle in transaction|Client|ClientRead|INSERT INTO save_finance_openings ( account_id, save_id, source_sha256, club_id, opening_balance_cen",
+      "count": 1,
+      "maxQuerySeconds": 0
+    }
+  ]
+}

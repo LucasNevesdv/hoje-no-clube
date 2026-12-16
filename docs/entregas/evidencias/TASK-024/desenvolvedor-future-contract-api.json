@@ -1,0 +1,309 @@
+{
+  "at": "2026-12-16T13:13:42.732Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "advanced-to-before-start",
+      "passed": true,
+      "steps": 124,
+      "date": "2027-03-01"
+    },
+    {
+      "label": "login",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "label": "http-roster-profile",
+      "passed": true,
+      "rosterHttp": 200,
+      "profileHttp": 200
+    },
+    {
+      "label": "effective-future-term-in-api",
+      "passed": true
+    },
+    {
+      "label": "future-state-before-start",
+      "passed": true,
+      "date": "2027-03-01",
+      "startsOn": "2027-07-01",
+      "endsOn": "2027-08-01",
+      "ageYears": 26,
+      "rosterContract": {
+        "yearsRemaining": 1,
+        "monthlySalaryCents": "400000",
+        "assignmentKind": "chosen-club-even-split",
+        "remaining": {
+          "startsOn": "2027-07-01",
+          "endsOn": "2027-08-01",
+          "state": "future",
+          "years": null,
+          "months": null,
+          "totalMonths": null,
+          "days": null,
+          "text": "Vínculo ainda não iniciado",
+          "withinSixMonths": false
+        },
+        "precontractEligible": false
+      },
+      "profileContract": {
+        "clubId": "fixture-club-northvale",
+        "yearsRemaining": 1,
+        "monthlySalaryCents": "400000",
+        "assignmentKind": "chosen-club-even-split",
+        "remaining": {
+          "startsOn": "2027-07-01",
+          "endsOn": "2027-08-01",
+          "state": "future",
+          "years": null,
+          "months": null,
+          "totalMonths": null,
+          "days": null,
+          "text": "Vínculo ainda não iniciado",
+          "withinSixMonths": false
+        },
+        "precontractEligible": false
+      },
+      "alerts": []
+    },
+    {
+      "label": "future-term-not-eligible-or-alerted-before-start",
+      "passed": true,
+      "date": "2027-03-01",
+      "startsOn": "2027-07-01",
+      "endsOn": "2027-08-01",
+      "ageYears": 26,
+      "rosterContract": {
+        "yearsRemaining": 1,
+        "monthlySalaryCents": "400000",
+        "assignmentKind": "chosen-club-even-split",
+        "remaining": {
+          "startsOn": "2027-07-01",
+          "endsOn": "2027-08-01",
+          "state": "future",
+          "years": null,
+          "months": null,
+          "totalMonths": null,
+          "days": null,
+          "text": "Vínculo ainda não iniciado",
+          "withinSixMonths": false
+        },
+        "precontractEligible": false
+      },
+      "profileContract": {
+        "clubId": "fixture-club-northvale",
+        "yearsRemaining": 1,
+        "monthlySalaryCents": "400000",
+        "assignmentKind": "chosen-club-even-split",
+        "remaining": {
+          "startsOn": "2027-07-01",
+          "endsOn": "2027-08-01",
+          "state": "future",
+          "years": null,
+          "months": null,
+          "totalMonths": null,
+          "days": null,
+          "text": "Vínculo ainda não iniciado",
+          "withinSixMonths": false
+        },
+        "precontractEligible": false
+      },
+      "alerts": []
+    },
+    {
+      "label": "premature-legacy-alert-inactivated",
+      "passed": true,
+      "date": "2027-04-01",
+      "alert": [
+        {
+          "active": false,
+          "created_game_date": "2027-02-01"
+        }
+      ]
+    },
+    {
+      "label": "reached-day-before-effective-start",
+      "passed": true,
+      "date": "2027-06-30"
+    },
+    {
+      "label": "active-legacy-metadata-hidden-on-eve",
+      "passed": true,
+      "date": "2027-06-30",
+      "alerts": []
+    },
+    {
+      "label": "alert-and-eligibility-at-effective-start",
+      "passed": true,
+      "date": "2027-07-01",
+      "alert": [
+        {
+          "threshold_date": "2027-07-01",
+          "created_game_date": "2027-07-01",
+          "ends_on": "2027-08-01",
+          "active": true
+        }
+      ],
+      "remaining": {
+        "startsOn": "2027-07-01",
+        "endsOn": "2027-08-01",
+        "state": "active",
+        "years": 0,
+        "months": 1,
+        "totalMonths": 1,
+        "days": 0,
+        "text": "1 mês restantes",
+        "withinSixMonths": true
+      }
+    },
+    {
+      "label": "alert-inactive-at-end",
+      "passed": true,
+      "date": "2027-08-01",
+      "alert": [
+        {
+          "active": false
+        }
+      ],
+      "remaining": {
+        "startsOn": "2027-07-01",
+        "endsOn": "2027-08-01",
+        "state": "expired",
+        "years": 0,
+        "months": 0,
+        "totalMonths": 0,
+        "days": 0,
+        "text": "Contrato vencido",
+        "withinSixMonths": false
+      }
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "scenario": {
+    "date": "2027-03-01",
+    "startsOn": "2027-07-01",
+    "endsOn": "2027-08-01",
+    "ageYears": 26,
+    "rosterContract": {
+      "yearsRemaining": 1,
+      "monthlySalaryCents": "400000",
+      "assignmentKind": "chosen-club-even-split",
+      "remaining": {
+        "startsOn": "2027-07-01",
+        "endsOn": "2027-08-01",
+        "state": "future",
+        "years": null,
+        "months": null,
+        "totalMonths": null,
+        "days": null,
+        "text": "Vínculo ainda não iniciado",
+        "withinSixMonths": false
+      },
+      "precontractEligible": false
+    },
+    "profileContract": {
+      "clubId": "fixture-club-northvale",
+      "yearsRemaining": 1,
+      "monthlySalaryCents": "400000",
+      "assignmentKind": "chosen-club-even-split",
+      "remaining": {
+        "startsOn": "2027-07-01",
+        "endsOn": "2027-08-01",
+        "state": "future",
+        "years": null,
+        "months": null,
+        "totalMonths": null,
+        "days": null,
+        "text": "Vínculo ainda não iniciado",
+        "withinSixMonths": false
+      },
+      "precontractEligible": false
+    },
+    "alerts": []
+  },
+  "legacy": {
+    "date": "2027-04-01",
+    "alert": [
+      {
+        "active": false,
+        "created_game_date": "2027-02-01"
+      }
+    ]
+  },
+  "start": {
+    "date": "2027-07-01",
+    "alert": [
+      {
+        "threshold_date": "2027-07-01",
+        "created_game_date": "2027-07-01",
+        "ends_on": "2027-08-01",
+        "active": true
+      }
+    ],
+    "remaining": {
+      "startsOn": "2027-07-01",
+      "endsOn": "2027-08-01",
+      "state": "active",
+      "years": 0,
+      "months": 1,
+      "totalMonths": 1,
+      "days": 0,
+      "text": "1 mês restantes",
+      "withinSixMonths": true
+    }
+  },
+  "end": {
+    "date": "2027-08-01",
+    "alert": [
+      {
+        "active": false
+      }
+    ],
+    "remaining": {
+      "startsOn": "2027-07-01",
+      "endsOn": "2027-08-01",
+      "state": "expired",
+      "years": 0,
+      "months": 0,
+      "totalMonths": 0,
+      "days": 0,
+      "text": "Contrato vencido",
+      "withinSixMonths": false
+    }
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "cleanupPassed": true
+}

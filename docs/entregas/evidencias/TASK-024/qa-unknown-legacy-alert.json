@@ -1,0 +1,125 @@
+{
+  "at": "2026-12-16T14:08:17.318Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "migrations": 29
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "unknown-origin-legacy-alert-not-visible-in-get",
+      "passed": true,
+      "worldDate": "2027-01-01",
+      "nextCommitment": {
+        "date": "2027-01-31",
+        "kind": "finance"
+      },
+      "contractAlerts": []
+    },
+    {
+      "label": "one-day-requested",
+      "passed": true,
+      "job": "55e7a3ec-3784-444f-b3e1-2f21b5111aa6"
+    },
+    {
+      "label": "checkpoint-completed",
+      "passed": true,
+      "steps": 2,
+      "terminal": {
+        "claimed": true,
+        "jobId": "55e7a3ec-3784-444f-b3e1-2f21b5111aa6",
+        "status": "completed"
+      },
+      "worldDate": "2027-01-02",
+      "contractAlerts": [],
+      "alerts": [
+        {
+          "term_key": "qa-premature-d2f9e644-192f-417f-9583-03d99e259739",
+          "active": false,
+          "threshold_date": "2027-01-01",
+          "created_game_date": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "label": "legacy-unknown-origin-alert-inactivated-no-new-alert",
+      "passed": true,
+      "steps": 2,
+      "terminal": {
+        "claimed": true,
+        "jobId": "55e7a3ec-3784-444f-b3e1-2f21b5111aa6",
+        "status": "completed"
+      },
+      "worldDate": "2027-01-02",
+      "contractAlerts": [],
+      "alerts": [
+        {
+          "term_key": "qa-premature-d2f9e644-192f-417f-9583-03d99e259739",
+          "active": false,
+          "threshold_date": "2027-01-01",
+          "created_game_date": "2027-01-01"
+        }
+      ]
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "initial": {
+    "worldDate": "2027-01-01",
+    "nextCommitment": {
+      "date": "2027-01-31",
+      "kind": "finance"
+    },
+    "contractAlerts": []
+  },
+  "result": {
+    "steps": 2,
+    "terminal": {
+      "claimed": true,
+      "jobId": "55e7a3ec-3784-444f-b3e1-2f21b5111aa6",
+      "status": "completed"
+    },
+    "worldDate": "2027-01-02",
+    "contractAlerts": [],
+    "alerts": [
+      {
+        "term_key": "qa-premature-d2f9e644-192f-417f-9583-03d99e259739",
+        "active": false,
+        "threshold_date": "2027-01-01",
+        "created_game_date": "2027-01-01"
+      }
+    ]
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "cleanupPassed": true
+}

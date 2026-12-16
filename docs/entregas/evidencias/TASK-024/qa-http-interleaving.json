@@ -1,0 +1,404 @@
+{
+  "at": "2026-12-16T13:18:08.229Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405
+    },
+    {
+      "label": "login",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "label": "save-1-ready",
+      "passed": true
+    },
+    {
+      "label": "rename-handler-entered-after-prehandler",
+      "passed": true
+    },
+    {
+      "label": "rename-job-created",
+      "passed": true
+    },
+    {
+      "label": "rename-processing-flag",
+      "passed": true,
+      "revision": "3",
+      "manager_name": "QA Race 1",
+      "lifecycle_state": "ready",
+      "slot_count": 1,
+      "writer_events": 0,
+      "writer_receipts": 0,
+      "finance_receipts": 0,
+      "finance_entries": 0,
+      "settled_obligations": 0,
+      "processing_date": "2027-01-02"
+    },
+    {
+      "label": "rename-rejected-after-prehandler-before-handler",
+      "passed": true,
+      "method": "rename",
+      "before": {
+        "revision": "2",
+        "manager_name": "QA Race 1",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 0,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": null
+      },
+      "partial": {
+        "revision": "3",
+        "manager_name": "QA Race 1",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 0,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": "2027-01-02"
+      },
+      "after": {
+        "revision": "3",
+        "manager_name": "QA Race 1",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 0,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": "2027-01-02"
+      },
+      "http": {
+        "status": 409,
+        "body": {
+          "error": "save_state_conflict",
+          "message": "Aguarde o calendário concluir os efeitos deste dia."
+        }
+      }
+    },
+    {
+      "label": "save-2-ready",
+      "passed": true
+    },
+    {
+      "label": "delete-handler-entered-after-prehandler",
+      "passed": true
+    },
+    {
+      "label": "delete-job-created",
+      "passed": true
+    },
+    {
+      "label": "delete-processing-flag",
+      "passed": true,
+      "revision": "3",
+      "manager_name": "QA Race 2",
+      "lifecycle_state": "ready",
+      "slot_count": 1,
+      "writer_events": 0,
+      "writer_receipts": 0,
+      "finance_receipts": 0,
+      "finance_entries": 0,
+      "settled_obligations": 0,
+      "processing_date": "2027-01-02"
+    },
+    {
+      "label": "delete-rejected-after-prehandler-before-handler",
+      "passed": true,
+      "method": "delete",
+      "before": {
+        "revision": "2",
+        "manager_name": "QA Race 2",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 0,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": null
+      },
+      "partial": {
+        "revision": "3",
+        "manager_name": "QA Race 2",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 0,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": "2027-01-02"
+      },
+      "after": {
+        "revision": "3",
+        "manager_name": "QA Race 2",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 0,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": "2027-01-02"
+      },
+      "http": {
+        "status": 409,
+        "body": {
+          "error": "save_state_conflict",
+          "message": "Aguarde o calendário concluir os efeitos deste dia."
+        }
+      }
+    },
+    {
+      "label": "save-3-ready",
+      "passed": true
+    },
+    {
+      "label": "payCategory-handler-entered-after-prehandler",
+      "passed": true
+    },
+    {
+      "label": "payCategory-job-created",
+      "passed": true
+    },
+    {
+      "label": "payCategory-processing-flag",
+      "passed": true,
+      "revision": "4",
+      "manager_name": "QA Race 3",
+      "lifecycle_state": "ready",
+      "slot_count": 1,
+      "writer_events": 0,
+      "writer_receipts": 0,
+      "finance_receipts": 1,
+      "finance_entries": 0,
+      "settled_obligations": 0,
+      "processing_date": "2027-01-02"
+    },
+    {
+      "label": "payCategory-rejected-after-prehandler-before-handler",
+      "passed": true,
+      "method": "payCategory",
+      "before": {
+        "revision": "3",
+        "manager_name": "QA Race 3",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 1,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": null
+      },
+      "partial": {
+        "revision": "4",
+        "manager_name": "QA Race 3",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 1,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": "2027-01-02"
+      },
+      "after": {
+        "revision": "4",
+        "manager_name": "QA Race 3",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 1,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": "2027-01-02"
+      },
+      "http": {
+        "status": 409,
+        "body": {
+          "error": "finance_conflict",
+          "message": "Aguarde o calendário concluir os efeitos deste dia."
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "method": "rename",
+      "before": {
+        "revision": "2",
+        "manager_name": "QA Race 1",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 0,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": null
+      },
+      "partial": {
+        "revision": "3",
+        "manager_name": "QA Race 1",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 0,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": "2027-01-02"
+      },
+      "after": {
+        "revision": "3",
+        "manager_name": "QA Race 1",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 0,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": "2027-01-02"
+      },
+      "http": {
+        "status": 409,
+        "body": {
+          "error": "save_state_conflict",
+          "message": "Aguarde o calendário concluir os efeitos deste dia."
+        }
+      }
+    },
+    {
+      "method": "delete",
+      "before": {
+        "revision": "2",
+        "manager_name": "QA Race 2",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 0,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": null
+      },
+      "partial": {
+        "revision": "3",
+        "manager_name": "QA Race 2",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 0,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": "2027-01-02"
+      },
+      "after": {
+        "revision": "3",
+        "manager_name": "QA Race 2",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 0,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": "2027-01-02"
+      },
+      "http": {
+        "status": 409,
+        "body": {
+          "error": "save_state_conflict",
+          "message": "Aguarde o calendário concluir os efeitos deste dia."
+        }
+      }
+    },
+    {
+      "method": "payCategory",
+      "before": {
+        "revision": "3",
+        "manager_name": "QA Race 3",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 1,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": null
+      },
+      "partial": {
+        "revision": "4",
+        "manager_name": "QA Race 3",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 1,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": "2027-01-02"
+      },
+      "after": {
+        "revision": "4",
+        "manager_name": "QA Race 3",
+        "lifecycle_state": "ready",
+        "slot_count": 1,
+        "writer_events": 0,
+        "writer_receipts": 0,
+        "finance_receipts": 1,
+        "finance_entries": 0,
+        "settled_obligations": 0,
+        "processing_date": "2027-01-02"
+      },
+      "http": {
+        "status": 409,
+        "body": {
+          "error": "finance_conflict",
+          "message": "Aguarde o calendário concluir os efeitos deste dia."
+        }
+      }
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "cleanupPassed": true
+}

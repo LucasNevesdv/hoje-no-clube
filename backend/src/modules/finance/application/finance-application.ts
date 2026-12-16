@@ -79,6 +79,7 @@ export function createFinanceApplication(
     ...createFinanceObligationsApplication(unitOfWork, services),
     simulateImpact(context,clubId,input) {
       return unitOfWork.execute(async tx => {
+        if (await tx.finance.isWorldAdvanceProcessing(context)) throw new SaveLifecycleConflictError("Aguarde o calendário concluir os efeitos deste dia.");
         const career=await tx.finance.getCareer(context);
         if(!career || career.state!=="ready" || career.selectedClubId!==clubId || !career.worldDate)return null;
         return {gameDate:career.worldDate,revision:career.revision.toString(),impacts:(["month","year"] as const).map(kind=>{
@@ -94,6 +95,7 @@ export function createFinanceApplication(
         throw new FinanceInputError("A página deve ser positiva e o tamanho deve ficar entre 1 e 100 movimentos.");
       }
       return unitOfWork.execute(async (transaction) => {
+        if (await transaction.finance.isWorldAdvanceProcessing(context)) throw new SaveLifecycleConflictError("Aguarde o calendário concluir os efeitos deste dia.");
         const career = await transaction.finance.getCareer(context);
         if (!career || career.state !== "ready") return null;
         const value = await transaction.finance.readReconciliation(context, normalizedClubId, page, pageSize);
@@ -430,6 +432,9 @@ async function requireReadyCareer(
 ): Promise<FinanceCareer> {
   const career = await transaction.finance.getCareer(context, true);
   if (!career) throw new SaveNotFoundError();
+  if (await transaction.finance.isWorldAdvanceProcessing(context)) {
+    throw new SaveLifecycleConflictError("Aguarde o calendário concluir os efeitos deste dia.");
+  }
   if (career.state !== "ready") {
     throw new SaveLifecycleConflictError("A carreira precisa estar pronta para registrar movimentos financeiros.");
   }

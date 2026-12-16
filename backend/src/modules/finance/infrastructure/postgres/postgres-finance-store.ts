@@ -370,7 +370,7 @@ export class PostgresFinanceStore implements FinanceStore {
   }
 
   async readBalanceCents(context: SaveContext, clubId: string): Promise<string> {
-    const value = await this.readReconciliation(context, clubId, 1, 1);
+    const value = await this.readReconciliation(context, clubId, 1, 0);
     if (!value) throw new Error("FINANCE_BALANCE_UNAVAILABLE");
     return value.balanceCents;
   }
@@ -442,7 +442,8 @@ export class PostgresFinanceStore implements FinanceStore {
       operationalRevenueCents: row.operational_revenue_cents,
       operationalExpenseCents: row.operational_expense_cents,
       balanceCents: row.balance_cents,
-      ...await this.readHistory(context, clubId, page, pageSize)
+      ...(pageSize > 0 ? await this.readHistory(context, clubId, page, pageSize)
+        : { entriesTotal: "0", entries: [] })
     };
   }
 
@@ -877,29 +878,44 @@ export class PostgresFinanceStore implements FinanceStore {
     return result.rows.map((row) => row.club_id);
   }
 
-  async listDueWork(saveId?: string): Promise<FinanceDueWork[]> {
+  async listDueWork(saveId?: string, effectiveDate?: string): Promise<FinanceDueWork[]> {
     const result = await this.executor.query<{
       account_id: string; save_id: string; world_date: string; revision: string;
     }>(
-      `SELECT s.account_id, s.id AS save_id, s.world_date::text AS world_date, s.revision::text AS revision
+      `SELECT s.account_id, s.id AS save_id, COALESCE($2::date,s.world_date)::text AS world_date, s.revision::text AS revision
          FROM saves s
         WHERE s.lifecycle_state='ready' AND s.world_date IS NOT NULL AND ($1::uuid IS NULL OR s.id=$1)
+          AND ($2::date IS NOT NULL OR NOT EXISTS (SELECT 1 FROM save_world_advance_jobs j WHERE j.account_id=s.account_id AND j.save_id=s.id AND j.processing_date IS NOT NULL AND j.status IN ('accepted','running','recoverable','diagnostic')))
           AND (
             EXISTS (
               SELECT 1 FROM save_finance_obligations o
                WHERE o.account_id=s.account_id AND o.save_id=s.id
-                 AND o.state='scheduled' AND o.due_date<=s.world_date
+                 AND o.state='scheduled' AND o.due_date<=COALESCE($2::date,s.world_date)
             ) OR EXISTS (
               SELECT 1 FROM save_finance_obligation_alerts alert
                WHERE alert.account_id=s.account_id AND alert.save_id=s.id
-                 AND alert.state='open' AND alert.game_date<s.world_date
+                 AND alert.state='open' AND alert.game_date<COALESCE($2::date,s.world_date)
             )
           )
         ORDER BY s.world_date,s.id LIMIT 100`,
-      [saveId ?? null]
+      [saveId ?? null, effectiveDate ?? null]
     );
     return result.rows.map((row) => ({ accountId: row.account_id, saveId: row.save_id,
       worldDate: row.world_date, revision: row.revision }));
+  }
+
+  async isAuthorizedProcessingDate(context: SaveContext, effectiveDate: string): Promise<boolean> {
+    const result = await this.executor.query<{ present: boolean }>(`SELECT EXISTS(SELECT 1 FROM save_world_advance_jobs
+      WHERE account_id=$1 AND save_id=$2 AND processing_date=$3::date AND status IN ('accepted','running','recoverable')) AS present`,
+      [context.accountId,context.saveId,effectiveDate]);
+    return result.rows[0]?.present ?? false;
+  }
+
+  async isWorldAdvanceProcessing(context: SaveContext): Promise<boolean> {
+    const result = await this.executor.query<{ present: boolean }>(`SELECT EXISTS(SELECT 1 FROM save_world_advance_jobs
+      WHERE account_id=$1 AND save_id=$2 AND processing_date IS NOT NULL AND status IN ('accepted','running','recoverable','diagnostic')) AS present`,
+      [context.accountId,context.saveId]);
+    return result.rows[0]?.present ?? false;
   }
 
   async isObligationSettlement(context: SaveContext, transactionId: string): Promise<boolean> {

@@ -176,6 +176,8 @@ export interface FinanceStore {
   clearStaleObligationAlerts(context: SaveContext, clubId: string, beforeGameDate: string, eventId: string): Promise<void>;
   readObligationAlert(context: SaveContext, clubId: string, gameDate: string): Promise<FinanceObligationAlert | null>;
   listStaleObligationAlertClubs(context: SaveContext, gameDate: string): Promise<string[]>;
-  listDueWork(saveId?: string): Promise<FinanceDueWork[]>;
+  listDueWork(saveId?: string, effectiveDate?: string): Promise<FinanceDueWork[]>;
+  isAuthorizedProcessingDate(context: SaveContext, effectiveDate: string): Promise<boolean>;
+  isWorldAdvanceProcessing(context: SaveContext): Promise<boolean>;
   isObligationSettlement(context: SaveContext, transactionId: string): Promise<boolean>;
 }

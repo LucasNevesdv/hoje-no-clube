@@ -1,0 +1,561 @@
+{
+  "at": "2026-12-16T14:02:58.734Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "http-login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "label": "all-existing-readers-http-200",
+      "passed": true,
+      "statuses": [
+        200,
+        200,
+        200,
+        200
+      ]
+    },
+    {
+      "label": "fixture-uses-later-contract-with-unknown-start-and-explicit-end",
+      "passed": true,
+      "yearsRemaining": 1,
+      "monthlySalaryCents": "400000",
+      "assignmentKind": "career-change",
+      "remaining": {
+        "startsOn": null,
+        "endsOn": "2027-06-01",
+        "state": "unknown",
+        "years": null,
+        "months": null,
+        "totalMonths": null,
+        "days": null,
+        "text": "Prazo não informado",
+        "withinSixMonths": false
+      },
+      "precontractEligible": false
+    },
+    {
+      "label": "unknown-start-must-not-create-eligible-precontract-or-alert",
+      "passed": true,
+      "roster": {
+        "yearsRemaining": 1,
+        "monthlySalaryCents": "400000",
+        "assignmentKind": "career-change",
+        "remaining": {
+          "startsOn": null,
+          "endsOn": "2027-06-01",
+          "state": "unknown",
+          "years": null,
+          "months": null,
+          "totalMonths": null,
+          "days": null,
+          "text": "Prazo não informado",
+          "withinSixMonths": false
+        },
+        "precontractEligible": false
+      },
+      "profile": {
+        "clubId": "fixture-club-northvale",
+        "yearsRemaining": 1,
+        "monthlySalaryCents": "400000",
+        "assignmentKind": "career-change",
+        "remaining": {
+          "startsOn": null,
+          "endsOn": "2027-06-01",
+          "state": "unknown",
+          "years": null,
+          "months": null,
+          "totalMonths": null,
+          "days": null,
+          "text": "Prazo não informado",
+          "withinSixMonths": false
+        },
+        "precontractEligible": false
+      },
+      "worldTime": {
+        "date": "2027-01-31",
+        "kind": "finance"
+      },
+      "alert": {
+        "before": 0,
+        "after": 0,
+        "request": {
+          "job": "e994d3d5-8901-44b6-9651-8a394439ef1f",
+          "alertsUpdated": false,
+          "noCommitment": false
+        }
+      }
+    },
+    {
+      "label": "directory-agrees-with-roster-and-profile-on-unknown-contract",
+      "passed": true,
+      "directory": {
+        "occurrenceId": "fixture-player-homonym-a",
+        "personId": "06441ba2-c4ae-7d6d-df00-128d41a59eb5",
+        "name": "Alex Example",
+        "club": {
+          "id": "fixture-club-northvale",
+          "name": "Northvale FC",
+          "countryId": "fixture-country-testland",
+          "countryName": "Testland",
+          "divisionId": "fixture-division-annual",
+          "divisionName": "Annual Test League"
+        },
+        "ageYears": 25,
+        "ageBasis": "birth_date",
+        "primaryPosition": "CM",
+        "overall": 60,
+        "marketStatus": "contracted",
+        "contract": {
+          "clubId": "fixture-club-northvale",
+          "yearsRemaining": 1,
+          "monthlySalaryCents": "400000",
+          "assignmentKind": "career-change",
+          "remaining": {
+            "startsOn": null,
+            "endsOn": "2027-06-01",
+            "state": "unknown",
+            "years": null,
+            "months": null,
+            "totalMonths": null,
+            "days": null,
+            "text": "Prazo não informado",
+            "withinSixMonths": false
+          },
+          "precontractEligible": false
+        }
+      }
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "readers": {
+    "rosterContract": {
+      "yearsRemaining": 1,
+      "monthlySalaryCents": "400000",
+      "assignmentKind": "career-change",
+      "remaining": {
+        "startsOn": null,
+        "endsOn": "2027-06-01",
+        "state": "unknown",
+        "years": null,
+        "months": null,
+        "totalMonths": null,
+        "days": null,
+        "text": "Prazo não informado",
+        "withinSixMonths": false
+      },
+      "precontractEligible": false
+    },
+    "profileContract": {
+      "clubId": "fixture-club-northvale",
+      "yearsRemaining": 1,
+      "monthlySalaryCents": "400000",
+      "assignmentKind": "career-change",
+      "remaining": {
+        "startsOn": null,
+        "endsOn": "2027-06-01",
+        "state": "unknown",
+        "years": null,
+        "months": null,
+        "totalMonths": null,
+        "days": null,
+        "text": "Prazo não informado",
+        "withinSixMonths": false
+      },
+      "precontractEligible": false
+    },
+    "directoryKeys": [
+      "saveId",
+      "worldDate",
+      "catalogVersion",
+      "worldBaseVersion",
+      "rulesVersion",
+      "items",
+      "page",
+      "pageSize",
+      "total"
+    ],
+    "directoryFirst": {
+      "occurrenceId": "fixture-player-homonym-a",
+      "personId": "06441ba2-c4ae-7d6d-df00-128d41a59eb5",
+      "name": "Alex Example",
+      "club": {
+        "id": "fixture-club-northvale",
+        "name": "Northvale FC",
+        "countryId": "fixture-country-testland",
+        "countryName": "Testland",
+        "divisionId": "fixture-division-annual",
+        "divisionName": "Annual Test League"
+      },
+      "ageYears": 25,
+      "ageBasis": "birth_date",
+      "primaryPosition": "CM",
+      "overall": 60,
+      "marketStatus": "contracted",
+      "contract": {
+        "clubId": "fixture-club-northvale",
+        "yearsRemaining": 1,
+        "monthlySalaryCents": "400000",
+        "assignmentKind": "career-change",
+        "remaining": {
+          "startsOn": null,
+          "endsOn": "2027-06-01",
+          "state": "unknown",
+          "years": null,
+          "months": null,
+          "totalMonths": null,
+          "days": null,
+          "text": "Prazo não informado",
+          "withinSixMonths": false
+        },
+        "precontractEligible": false
+      }
+    },
+    "tacticsPlayer": {
+      "occurrenceId": "fixture-player-homonym-a",
+      "name": "Alex Example",
+      "clubId": "fixture-club-northvale",
+      "overall": 60,
+      "primaryPosition": "CM",
+      "secondaryPositions": [
+        "RB"
+      ],
+      "availability": {
+        "status": "eligibility_unknown",
+        "reasons": [
+          "contract_dates_unknown"
+        ],
+        "date": "2027-01-01",
+        "competitionId": null,
+        "competitionName": null,
+        "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
+        "contract": {
+          "startsOn": null,
+          "endsOn": "2027-06-01",
+          "dateSource": "unknown",
+          "startsOnSource": "unknown",
+          "endsOnSource": "effective_contract_date",
+          "origin": null
+        }
+      },
+      "adaptation": [
+        {
+          "position": "GK",
+          "role": "improvised",
+          "projectedOverall": 12,
+          "generalOverall": 60,
+          "loss": 48,
+          "source": "role_fallback_estimate",
+          "attributesUsed": [],
+          "missingAttributes": [
+            "gk_reflexos",
+            "gk_elasticidade",
+            "gk_manejo",
+            "gk_posicionamento",
+            "gk_reposicao"
+          ],
+          "modelVersion": 1
+        },
+        {
+          "position": "CB",
+          "role": "improvised",
+          "projectedOverall": 42,
+          "generalOverall": 60,
+          "loss": 18,
+          "source": "role_fallback_estimate",
+          "attributesUsed": [],
+          "missingAttributes": [
+            "marcacao",
+            "desarme",
+            "interceptacao",
+            "cabeceio",
+            "forca"
+          ],
+          "modelVersion": 1
+        },
+        {
+          "position": "RB",
+          "role": "secondary",
+          "projectedOverall": 57,
+          "generalOverall": 60,
+          "loss": 3,
+          "source": "role_fallback_estimate",
+          "attributesUsed": [],
+          "missingAttributes": [
+            "marcacao",
+            "desarme",
+            "interceptacao",
+            "cabeceio",
+            "forca"
+          ],
+          "modelVersion": 1
+        },
+        {
+          "position": "LB",
+          "role": "improvised",
+          "projectedOverall": 42,
+          "generalOverall": 60,
+          "loss": 18,
+          "source": "role_fallback_estimate",
+          "attributesUsed": [],
+          "missingAttributes": [
+            "marcacao",
+            "desarme",
+            "interceptacao",
+            "cabeceio",
+            "forca"
+          ],
+          "modelVersion": 1
+        },
+        {
+          "position": "RWB",
+          "role": "improvised",
+          "projectedOverall": 42,
+          "generalOverall": 60,
+          "loss": 18,
+          "source": "role_fallback_estimate",
+          "attributesUsed": [],
+          "missingAttributes": [
+            "marcacao",
+            "desarme",
+            "interceptacao",
+            "cabeceio",
+            "forca"
+          ],
+          "modelVersion": 1
+        },
+        {
+          "position": "LWB",
+          "role": "improvised",
+          "projectedOverall": 42,
+          "generalOverall": 60,
+          "loss": 18,
+          "source": "role_fallback_estimate",
+          "attributesUsed": [],
+          "missingAttributes": [
+            "marcacao",
+            "desarme",
+            "interceptacao",
+            "cabeceio",
+            "forca"
+          ],
+          "modelVersion": 1
+        },
+        {
+          "position": "CDM",
+          "role": "improvised",
+          "projectedOverall": 42,
+          "generalOverall": 60,
+          "loss": 18,
+          "source": "effective_attributes_estimate",
+          "attributesUsed": [
+            "short_pass"
+          ],
+          "missingAttributes": [
+            "passe_curto",
+            "passe_longo",
+            "visao",
+            "controle_bola"
+          ],
+          "modelVersion": 1
+        },
+        {
+          "position": "CM",
+          "role": "primary",
+          "projectedOverall": 60,
+          "generalOverall": 60,
+          "loss": 0,
+          "source": "effective_overall_by_position",
+          "attributesUsed": [],
+          "missingAttributes": [
+            "passe_curto",
+            "passe_longo",
+            "visao",
+            "controle_bola"
+          ],
+          "modelVersion": 1
+        },
+        {
+          "position": "CAM",
+          "role": "improvised",
+          "projectedOverall": 42,
+          "generalOverall": 60,
+          "loss": 18,
+          "source": "effective_attributes_estimate",
+          "attributesUsed": [
+            "short_pass"
+          ],
+          "missingAttributes": [
+            "passe_curto",
+            "passe_longo",
+            "visao",
+            "controle_bola"
+          ],
+          "modelVersion": 1
+        },
+        {
+          "position": "RM",
+          "role": "improvised",
+          "projectedOverall": 42,
+          "generalOverall": 60,
+          "loss": 18,
+          "source": "effective_attributes_estimate",
+          "attributesUsed": [
+            "short_pass"
+          ],
+          "missingAttributes": [
+            "passe_curto",
+            "passe_longo",
+            "visao",
+            "controle_bola"
+          ],
+          "modelVersion": 1
+        },
+        {
+          "position": "LM",
+          "role": "improvised",
+          "projectedOverall": 42,
+          "generalOverall": 60,
+          "loss": 18,
+          "source": "effective_attributes_estimate",
+          "attributesUsed": [
+            "short_pass"
+          ],
+          "missingAttributes": [
+            "passe_curto",
+            "passe_longo",
+            "visao",
+            "controle_bola"
+          ],
+          "modelVersion": 1
+        },
+        {
+          "position": "RW",
+          "role": "improvised",
+          "projectedOverall": 42,
+          "generalOverall": 60,
+          "loss": 18,
+          "source": "role_fallback_estimate",
+          "attributesUsed": [],
+          "missingAttributes": [
+            "finalizacao",
+            "posicionamento_ataque",
+            "drible",
+            "velocidade",
+            "cabeceio"
+          ],
+          "modelVersion": 1
+        },
+        {
+          "position": "LW",
+          "role": "improvised",
+          "projectedOverall": 42,
+          "generalOverall": 60,
+          "loss": 18,
+          "source": "role_fallback_estimate",
+          "attributesUsed": [],
+          "missingAttributes": [
+            "finalizacao",
+            "posicionamento_ataque",
+            "drible",
+            "velocidade",
+            "cabeceio"
+          ],
+          "modelVersion": 1
+        },
+        {
+          "position": "CF",
+          "role": "improvised",
+          "projectedOverall": 42,
+          "generalOverall": 60,
+          "loss": 18,
+          "source": "role_fallback_estimate",
+          "attributesUsed": [],
+          "missingAttributes": [
+            "finalizacao",
+            "posicionamento_ataque",
+            "drible",
+            "velocidade",
+            "cabeceio"
+          ],
+          "modelVersion": 1
+        },
+        {
+          "position": "ST",
+          "role": "improvised",
+          "projectedOverall": 42,
+          "generalOverall": 60,
+          "loss": 18,
+          "source": "role_fallback_estimate",
+          "attributesUsed": [],
+          "missingAttributes": [
+            "finalizacao",
+            "posicionamento_ataque",
+            "drible",
+            "velocidade",
+            "cabeceio"
+          ],
+          "modelVersion": 1
+        }
+      ]
+    },
+    "worldTime": {
+      "worldDate": "2027-01-01",
+      "revision": "2",
+      "nextMatch": null,
+      "job": null,
+      "nextCommitment": {
+        "date": "2027-01-31",
+        "kind": "finance"
+      },
+      "contractAlerts": []
+    }
+  },
+  "alert": {
+    "before": 0,
+    "after": 0,
+    "request": {
+      "job": "e994d3d5-8901-44b6-9651-8a394439ef1f",
+      "alertsUpdated": false,
+      "noCommitment": false
+    }
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "cleanupPassed": true
+}

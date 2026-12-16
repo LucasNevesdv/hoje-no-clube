@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-16T13:23:19.063Z",
+  "checks": [
+    {
+      "label": "qa-db-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-empty-fixture-active",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active_catalog": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c"
+    },
+    {
+      "label": "account-created",
+      "passed": true
+    },
+    {
+      "label": "other-account-created",
+      "passed": true
+    },
+    {
+      "label": "career-created-via-browser",
+      "passed": true
+    },
+    {
+      "label": "foreign-account-cannot-read-world-time",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "label": "before-advance-roster-profile-contract",
+      "passed": true,
+      "name": "Alex Example",
+      "rosterContract": "1 ano restante",
+      "profileContract": "Contrato\n\nR$ 4.000,00 por mês\n\n1 ano restante\n\nVigência até 2028-01-01"
+    },
+    {
+      "label": "qa-024-02-civil-date-before",
+      "passed": false,
+      "text": "Ainda não há próximo compromisso confirmado."
+    }
+  ],
+  "errors": [],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active_catalog": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c"
+  },
+  "saveId": "e2b577d9-88b7-5599-bf1a-36b4c9051d30",
+  "before-advance": {
+    "name": "Alex Example",
+    "rosterContract": "1 ano restante",
+    "profileContract": "Contrato\n\nR$ 4.000,00 por mês\n\n1 ano restante\n\nVigência até 2028-01-01",
+    "cash": "R$ 50.000,00"
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active_catalog": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c"
+  },
+  "cleanupPassed": true
+}

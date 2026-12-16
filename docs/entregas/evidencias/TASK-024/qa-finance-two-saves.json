@@ -1,0 +1,387 @@
+{
+  "at": "2026-12-16T14:21:53.396Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "migrations": 29
+    },
+    {
+      "label": "save-1-ready",
+      "passed": true
+    },
+    {
+      "label": "save-2-ready",
+      "passed": true
+    },
+    {
+      "label": "two-projections-before-without-realized-transactions",
+      "passed": true,
+      "a": {
+        "gameDate": "2027-01-01",
+        "cash": "5000000",
+        "opening": "5000000",
+        "contracted": "4200000",
+        "payables": "800000",
+        "obligations": 0,
+        "transactions": 0,
+        "cash_delta": "0"
+      },
+      "b": {
+        "gameDate": "2027-01-01",
+        "cash": "800000000",
+        "opening": "800000000",
+        "contracted": "799600000",
+        "payables": "400000",
+        "obligations": 0,
+        "transactions": 0,
+        "cash_delta": "0"
+      }
+    },
+    {
+      "label": "first-save-realized-equals-contracted-projection",
+      "passed": true,
+      "beforeA": {
+        "gameDate": "2027-01-01",
+        "cash": "5000000",
+        "opening": "5000000",
+        "contracted": "4200000",
+        "payables": "800000",
+        "obligations": 0,
+        "transactions": 0,
+        "cash_delta": "0"
+      },
+      "afterA": {
+        "gameDate": "2027-01-31",
+        "cash": "4200000",
+        "opening": "5000000",
+        "contracted": "4200000",
+        "payables": "0",
+        "obligations": 2,
+        "transactions": 2,
+        "cash_delta": "-800000"
+      },
+      "firstJob": {
+        "job": "1230715c-1429-4e55-9a1d-9f6638804a05",
+        "status": "completed",
+        "steps": 63
+      }
+    },
+    {
+      "label": "other-save-finance-unchanged-while-first-advanced",
+      "passed": true,
+      "beforeB": {
+        "gameDate": "2027-01-01",
+        "cash": "800000000",
+        "opening": "800000000",
+        "contracted": "799600000",
+        "payables": "400000",
+        "obligations": 0,
+        "transactions": 0,
+        "cash_delta": "0"
+      },
+      "middleB": {
+        "gameDate": "2027-01-01",
+        "cash": "800000000",
+        "opening": "800000000",
+        "contracted": "799600000",
+        "payables": "400000",
+        "obligations": 0,
+        "transactions": 0,
+        "cash_delta": "0"
+      }
+    },
+    {
+      "label": "second-save-realized-separately-and-first-unchanged",
+      "passed": true,
+      "beforeA": {
+        "gameDate": "2027-01-01",
+        "cash": "5000000",
+        "opening": "5000000",
+        "contracted": "4200000",
+        "payables": "800000",
+        "obligations": 0,
+        "transactions": 0,
+        "cash_delta": "0"
+      },
+      "beforeB": {
+        "gameDate": "2027-01-01",
+        "cash": "800000000",
+        "opening": "800000000",
+        "contracted": "799600000",
+        "payables": "400000",
+        "obligations": 0,
+        "transactions": 0,
+        "cash_delta": "0"
+      },
+      "afterA": {
+        "gameDate": "2027-01-31",
+        "cash": "4200000",
+        "opening": "5000000",
+        "contracted": "4200000",
+        "payables": "0",
+        "obligations": 2,
+        "transactions": 2,
+        "cash_delta": "-800000"
+      },
+      "afterB": {
+        "gameDate": "2027-01-31",
+        "cash": "799600000",
+        "opening": "800000000",
+        "contracted": "799600000",
+        "payables": "0",
+        "obligations": 1,
+        "transactions": 1,
+        "cash_delta": "-400000"
+      },
+      "firstJob": {
+        "job": "1230715c-1429-4e55-9a1d-9f6638804a05",
+        "status": "completed",
+        "steps": 63
+      },
+      "secondJob": {
+        "job": "6023f555-9cdf-463a-a337-14c7149d9cac",
+        "status": "completed",
+        "steps": 63
+      }
+    },
+    {
+      "0": {
+        "save_id": "098086cc-5513-5c68-b5ac-a1e85eeb163a",
+        "club_id": "fixture-club-eastfield",
+        "beneficiary_id": "fixture-player-homonym-b",
+        "due_date": "2027-01-31",
+        "settled_game_date": "2027-01-31",
+        "n": 1
+      },
+      "1": {
+        "save_id": "098086cc-5513-5c68-b5ac-a1e85eeb163a",
+        "club_id": "fixture-club-lakeside",
+        "beneficiary_id": "fixture-player-crossed",
+        "due_date": "2027-01-31",
+        "settled_game_date": "2027-01-31",
+        "n": 1
+      },
+      "2": {
+        "save_id": "098086cc-5513-5c68-b5ac-a1e85eeb163a",
+        "club_id": "fixture-club-northvale",
+        "beneficiary_id": "fixture-player-homonym-a",
+        "due_date": "2027-01-31",
+        "settled_game_date": "2027-01-31",
+        "n": 1
+      },
+      "3": {
+        "save_id": "098086cc-5513-5c68-b5ac-a1e85eeb163a",
+        "club_id": "fixture-club-northvale",
+        "beneficiary_id": "fixture-player-keeper",
+        "due_date": "2027-01-31",
+        "settled_game_date": "2027-01-31",
+        "n": 1
+      },
+      "4": {
+        "save_id": "4815d916-8a1d-507b-985a-f5ebcd38b673",
+        "club_id": "fixture-club-eastfield",
+        "beneficiary_id": "fixture-player-homonym-b",
+        "due_date": "2027-01-31",
+        "settled_game_date": "2027-01-31",
+        "n": 1
+      },
+      "5": {
+        "save_id": "4815d916-8a1d-507b-985a-f5ebcd38b673",
+        "club_id": "fixture-club-lakeside",
+        "beneficiary_id": "fixture-player-crossed",
+        "due_date": "2027-01-31",
+        "settled_game_date": "2027-01-31",
+        "n": 1
+      },
+      "6": {
+        "save_id": "4815d916-8a1d-507b-985a-f5ebcd38b673",
+        "club_id": "fixture-club-northvale",
+        "beneficiary_id": "fixture-player-homonym-a",
+        "due_date": "2027-01-31",
+        "settled_game_date": "2027-01-31",
+        "n": 1
+      },
+      "7": {
+        "save_id": "4815d916-8a1d-507b-985a-f5ebcd38b673",
+        "club_id": "fixture-club-northvale",
+        "beneficiary_id": "fixture-player-keeper",
+        "due_date": "2027-01-31",
+        "settled_game_date": "2027-01-31",
+        "n": 1
+      },
+      "label": "same-day-identities-unique-across-two-saves",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "beforeFinances": {
+    "a": {
+      "gameDate": "2027-01-01",
+      "cash": "5000000",
+      "opening": "5000000",
+      "contracted": "4200000",
+      "payables": "800000",
+      "obligations": 0,
+      "transactions": 0,
+      "cash_delta": "0"
+    },
+    "b": {
+      "gameDate": "2027-01-01",
+      "cash": "800000000",
+      "opening": "800000000",
+      "contracted": "799600000",
+      "payables": "400000",
+      "obligations": 0,
+      "transactions": 0,
+      "cash_delta": "0"
+    }
+  },
+  "final": {
+    "beforeA": {
+      "gameDate": "2027-01-01",
+      "cash": "5000000",
+      "opening": "5000000",
+      "contracted": "4200000",
+      "payables": "800000",
+      "obligations": 0,
+      "transactions": 0,
+      "cash_delta": "0"
+    },
+    "beforeB": {
+      "gameDate": "2027-01-01",
+      "cash": "800000000",
+      "opening": "800000000",
+      "contracted": "799600000",
+      "payables": "400000",
+      "obligations": 0,
+      "transactions": 0,
+      "cash_delta": "0"
+    },
+    "afterA": {
+      "gameDate": "2027-01-31",
+      "cash": "4200000",
+      "opening": "5000000",
+      "contracted": "4200000",
+      "payables": "0",
+      "obligations": 2,
+      "transactions": 2,
+      "cash_delta": "-800000"
+    },
+    "afterB": {
+      "gameDate": "2027-01-31",
+      "cash": "799600000",
+      "opening": "800000000",
+      "contracted": "799600000",
+      "payables": "0",
+      "obligations": 1,
+      "transactions": 1,
+      "cash_delta": "-400000"
+    },
+    "firstJob": {
+      "job": "1230715c-1429-4e55-9a1d-9f6638804a05",
+      "status": "completed",
+      "steps": 63
+    },
+    "secondJob": {
+      "job": "6023f555-9cdf-463a-a337-14c7149d9cac",
+      "status": "completed",
+      "steps": 63
+    }
+  },
+  "sameDay": [
+    {
+      "save_id": "098086cc-5513-5c68-b5ac-a1e85eeb163a",
+      "club_id": "fixture-club-eastfield",
+      "beneficiary_id": "fixture-player-homonym-b",
+      "due_date": "2027-01-31",
+      "settled_game_date": "2027-01-31",
+      "n": 1
+    },
+    {
+      "save_id": "098086cc-5513-5c68-b5ac-a1e85eeb163a",
+      "club_id": "fixture-club-lakeside",
+      "beneficiary_id": "fixture-player-crossed",
+      "due_date": "2027-01-31",
+      "settled_game_date": "2027-01-31",
+      "n": 1
+    },
+    {
+      "save_id": "098086cc-5513-5c68-b5ac-a1e85eeb163a",
+      "club_id": "fixture-club-northvale",
+      "beneficiary_id": "fixture-player-homonym-a",
+      "due_date": "2027-01-31",
+      "settled_game_date": "2027-01-31",
+      "n": 1
+    },
+    {
+      "save_id": "098086cc-5513-5c68-b5ac-a1e85eeb163a",
+      "club_id": "fixture-club-northvale",
+      "beneficiary_id": "fixture-player-keeper",
+      "due_date": "2027-01-31",
+      "settled_game_date": "2027-01-31",
+      "n": 1
+    },
+    {
+      "save_id": "4815d916-8a1d-507b-985a-f5ebcd38b673",
+      "club_id": "fixture-club-eastfield",
+      "beneficiary_id": "fixture-player-homonym-b",
+      "due_date": "2027-01-31",
+      "settled_game_date": "2027-01-31",
+      "n": 1
+    },
+    {
+      "save_id": "4815d916-8a1d-507b-985a-f5ebcd38b673",
+      "club_id": "fixture-club-lakeside",
+      "beneficiary_id": "fixture-player-crossed",
+      "due_date": "2027-01-31",
+      "settled_game_date": "2027-01-31",
+      "n": 1
+    },
+    {
+      "save_id": "4815d916-8a1d-507b-985a-f5ebcd38b673",
+      "club_id": "fixture-club-northvale",
+      "beneficiary_id": "fixture-player-homonym-a",
+      "due_date": "2027-01-31",
+      "settled_game_date": "2027-01-31",
+      "n": 1
+    },
+    {
+      "save_id": "4815d916-8a1d-507b-985a-f5ebcd38b673",
+      "club_id": "fixture-club-northvale",
+      "beneficiary_id": "fixture-player-keeper",
+      "due_date": "2027-01-31",
+      "settled_game_date": "2027-01-31",
+      "n": 1
+    }
+  ],
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "cleanupPassed": true
+}

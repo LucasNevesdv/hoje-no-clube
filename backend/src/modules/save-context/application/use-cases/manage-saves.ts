@@ -381,6 +381,9 @@ async function requireActiveSave(
   transaction: SaveTransaction,
   context: SaveContext
 ): Promise<SaveLifecycleRecord> {
+  if (await transaction.saves.isWorldAdvanceProcessing(context)) {
+    throw new SaveLifecycleConflictError("Aguarde o calendário concluir os efeitos deste dia.");
+  }
   const current = await transaction.lifecycle.find(context, true);
   if (!current || current.state === "deleted") throw new SaveNotFoundError();
   if (![1,2].includes(current.saveSchemaVersion)) throw new SaveLifecycleConflictError(`Formato de save ${current.saveSchemaVersion} incompatível. Preserve o original e use save:recover diagnose.`);

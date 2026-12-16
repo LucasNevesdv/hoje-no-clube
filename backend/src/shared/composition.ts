@@ -25,6 +25,8 @@ import {createFinanceApplication} from "../modules/finance/application/index.js"
 import {PostgresFinanceStore} from "../modules/finance/infrastructure/postgres/postgres-finance-store.js";
 import {createFinanceObligationWorker} from "../modules/finance/application/finance-obligations-application.js";
 import {createFinanceRecurringWorker} from "../modules/finance/application/finance-recurring-worker.js";
+import { WorldAdvance } from "../modules/world-time/application/world-advance.js";
+import { PostgresWorldAdvanceJobQueue } from "../modules/world-time/infrastructure/postgres/postgres-world-time-store.js";
 
 export function createBackendComposition(target: DatabaseTarget = "development") {
   const runtimeDatabaseUrl = readRuntimeDatabaseUrl(target);
@@ -60,7 +62,7 @@ export function createBackendComposition(target: DatabaseTarget = "development")
     }
   );
   const catalogApplication = new QueryCatalog(new PostgresCatalogStore(pool));
-  const worldStateReader = new PostgresWorldStateReader(pool);
+  const worldStateReader = new PostgresWorldStateReader(pool,pool);
   const tacticsUnit=new PostgresUnitOfWork(pool,client=>Object.assign(new PostgresTransaction(client),{
     tactics:new PostgresTacticsStore(client),world:new PostgresWorldStateReader(client)
   }));
@@ -71,7 +73,9 @@ export function createBackendComposition(target: DatabaseTarget = "development")
   const financeApplication=createFinanceApplication(financeUnit,{ids:nodeIdGenerator,payloadHasher:nodePayloadHasher});
   const financeRecurringWorker=createFinanceRecurringWorker(financeUnit,{ids:nodeIdGenerator,payloadHasher:nodePayloadHasher});
   const financeObligationWorker=createFinanceObligationWorker(financeApplication,nodePayloadHasher,
-    saveId=>financeRecurringWorker.isReadyForDue(saveId));
+    (saveId,effectiveDate)=>financeRecurringWorker.isReadyForDue(saveId,effectiveDate));
+  const worldAdvance = new WorldAdvance(new PostgresWorldAdvanceJobQueue(pool), unitOfWork, nodeIdGenerator, nodePayloadHasher,
+    financeRecurringWorker, financeObligationWorker);
   return {
     application,
     savesApplication,
@@ -82,6 +86,7 @@ export function createBackendComposition(target: DatabaseTarget = "development")
     financeApplication,
     financeRecurringWorker,
     financeObligationWorker,
+    worldAdvance,
     authApplication,
     verifyRuntimeDatabase: () => verifyDatabaseIdentity(pool, target, "futebas_app"),
     close: () => pool.end()

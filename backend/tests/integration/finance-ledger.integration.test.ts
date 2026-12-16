@@ -14,7 +14,7 @@ import { FinanceInputError, FinanceInsufficientFundsError, FinanceOriginConflict
 import { FinanceObligationHasSettlementError } from "../../src/modules/finance/domain/obligations.js";
 import { PostgresFinanceStore } from "../../src/modules/finance/infrastructure/postgres/postgres-finance-store.js";
 import { createSaveLifecycleApplication } from "../../src/modules/save-context/application/use-cases/manage-saves.js";
-import { SaveRevisionConflictError } from "../../src/modules/save-context/application/errors.js";
+import { SaveLifecycleConflictError, SaveRevisionConflictError } from "../../src/modules/save-context/application/errors.js";
 import { PostgresSaveRecovery } from "../../src/modules/save-context/infrastructure/postgres/postgres-save-recovery.js";
 import { diagnoseSnapshot, loadSaveSnapshot } from "../../src/modules/save-context/domain/recovery-snapshot.js";
 import { createPostgresPool } from "../../src/modules/save-context/infrastructure/postgres/database-pool.js";
@@ -33,6 +33,7 @@ import { parseApiConfig } from "../../src/presentation/http/api-config.js";
 import { buildServer } from "../../src/presentation/http/server.js";
 import { alignmentDefinition } from "../fixtures/catalog/alignment-definition.js";
 import { seedFinanceOverview } from "../fixtures/finance-overview.js";
+import { createBackendComposition } from "../../src/shared/composition.js";
 
 const migrationDirectory = resolve("backend/migrations");
 const trustedOrigin = "http://127.0.0.1:5173";
@@ -228,6 +229,30 @@ async function newCareer(slotNumber: number): Promise<string> {
   return created.save.id;
 }
 
+async function newIsolatedTask024Career(label: string): Promise<{ accountId: string; saveId: string; cookie: string }> {
+  const settings = readTestDatabaseSettings();
+  const creator = createAuthApplication(
+    new PostgresAuthStore(adminPool), nodePasswordHasher, createNodeAuthCrypto(settings.runtimeUrl),
+    { sessionTtlSeconds: 3600, loginWindowSeconds: 900, loginMaxFailures: 8 }
+  );
+  const login = `task024_${randomUUID().replaceAll("-", "")}`;
+  const password = `${randomBytes(24).toString("base64url")}A7!`;
+  await creator.createInitialAccount(login, password);
+  const isolatedAccountId = (await adminPool.query<{ account_id: string }>(
+    "SELECT account_id FROM account_credentials WHERE login_normalized=$1", [login]
+  )).rows[0]!.account_id;
+  transientTestAccountIds.push(isolatedAccountId);
+  const createdSave = await saves.create(isolatedAccountId, randomUUID(), {
+    managerName: label, catalogVersion: sourceSha256, clubId: clubA, slotNumber: 1
+  });
+  await runWorker(createdSave.save.id);
+  const session = await api.inject({ method: "POST", url: "/auth/login", headers: { origin: trustedOrigin }, payload: { login, password } });
+  expect(session.statusCode).toBe(200);
+  const cookie = session.headers["set-cookie"]?.toString().split(";", 1)[0] ?? "";
+  if (!cookie) throw new Error("Sessão isolada TASK-024 ausente.");
+  return { accountId: isolatedAccountId, saveId: createdSave.save.id, cookie };
+}
+
 async function careerRevision(saveId: string): Promise<bigint> {
   const view = await saves.get({ accountId, saveId });
   if (!view || view.status !== "ready") throw new Error(`Carreira ${saveId} não ficou pronta.`);
@@ -346,17 +371,137 @@ beforeAll(async () => {
   for (const slot of [1, 2, 3, 4, 5]) await newCareer(slot);
 }, 90_000);
 
+it("TASK-024: drena obrigação já vencida na data confirmada antes da próxima data", async () => {
+  const { accountId: isolatedAccountId, saveId } = await newIsolatedTask024Career("Data financeira inicial");
+  const context = { accountId: isolatedAccountId, saveId };
+  const composition = createBackendComposition("test");
+  try {
+    const before = await composition.worldAdvance.state(context);
+    expect(before.worldDate).toBe("2027-01-01");
+    const created = await composition.financeApplication.createObligation(context, randomUUID(), BigInt(before.revision), {
+      direction: "payable", clubId: clubA, counterpartyType: "person", counterpartyId: null,
+      counterpartyName: "Credor QA", beneficiaryId: "task024-current-day", beneficiaryName: "Credor QA",
+      category: "Folha", sourceType: "task024-current-day", sourceId: randomUUID(),
+      installmentNumber: 1, amountCents: "1", dueDate: before.worldDate, currency: "BRL"
+    });
+    await adminPool.query(`DELETE FROM save_world_matches WHERE account_id=$1 AND save_id=$2 AND state='scheduled'
+      AND match_date<='2027-01-02'::date AND (home_club_id=$3 OR away_club_id=$3)`, [isolatedAccountId,saveId,clubA]);
+    const request = await composition.worldAdvance.requestUntilForTest(context, randomUUID(), BigInt(created.revision), "2027-01-02");
+    expect(request.job).not.toBeNull();
+    const contenders = await Promise.all([composition.worldAdvance.runStep(saveId), composition.worldAdvance.runStep(saveId)]);
+    expect(contenders.some(step => step.claimed)).toBe(true);
+    for (let i = 0; i < 1000; i += 1) {
+      const step = await composition.worldAdvance.runStep(saveId);
+      if (step.status === "completed") break;
+    }
+    const rows = await adminPool.query<{ settled_game_date: string; game_date: string }>(`SELECT o.settled_game_date::text,t.game_date::text
+      FROM save_finance_obligations o JOIN save_finance_transactions t ON t.transaction_id=o.settlement_transaction_id
+      WHERE o.account_id=$1 AND o.save_id=$2 AND o.obligation_id=$3`, [isolatedAccountId,saveId,created.obligation.obligationId]);
+    expect(rows.rows[0]).toEqual({ settled_game_date: "2027-01-01", game_date: "2027-01-01" });
+    expect((await composition.worldAdvance.state(context)).worldDate).toBe("2027-01-02");
+    expect((await composition.worldAdvance.runStep(saveId)).claimed).toBe(false);
+    const settlementCount = await adminPool.query<{ count: number }>(`SELECT count(*)::int FROM save_finance_transactions
+      WHERE account_id=$1 AND save_id=$2 AND source_type='finance.obligation-settlement' AND source_id=$3`,
+    [isolatedAccountId,saveId,created.obligation.obligationId]);
+    expect(settlementCount.rows[0]?.count).toBe(1);
+  } finally { await composition.close(); }
+}, 90_000);
+
 
 
 afterAll(async () => {
   for (const child of children) if (child.exitCode === null && !child.killed) child.kill();
   if (adminPool && accountId) {
-    await adminPool.query("DELETE FROM save_recovery_copies WHERE source_account_id = ANY($1::uuid[])", [[accountId, otherAccountId]]);
-    await adminPool.query("DELETE FROM accounts WHERE id = ANY($1::uuid[])", [[accountId, otherAccountId, obligationsAccountId, ...transientTestAccountIds]]);
+    const ownAccounts = [accountId, otherAccountId, obligationsAccountId, ...transientTestAccountIds].filter(Boolean);
+    await adminPool.query("DELETE FROM save_recovery_copies WHERE source_account_id = ANY($1::uuid[])", [ownAccounts]);
+    await adminPool.query("DELETE FROM accounts WHERE id = ANY($1::uuid[])", [ownAccounts]);
   }
   await api?.close();
   await Promise.all([runtimePool?.end(), adminPool?.end()]);
 });
+
+it("TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesmo job", async () => {
+  const { accountId: isolatedAccountId, saveId, cookie } = await newIsolatedTask024Career("Dia financeiro parcial");
+  const otherCreated = await saves.create(isolatedAccountId, randomUUID(), {
+    managerName: "Outra carreira isolada", catalogVersion: sourceSha256, clubId: clubA, slotNumber: 2
+  });
+  await runWorker(otherCreated.save.id);
+  const context = { accountId: isolatedAccountId, saveId };
+  const composition = createBackendComposition("test");
+  try {
+    const before = await composition.worldAdvance.state(context);
+    const next = new Date(`${before.worldDate}T00:00:00Z`);
+    next.setUTCDate(next.getUTCDate() + 1);
+    const target = next.toISOString().slice(0, 10);
+    await adminPool.query(`DELETE FROM save_world_matches WHERE account_id=$1 AND save_id=$2 AND state='scheduled'
+      AND match_date<=$3::date AND (home_club_id=$4 OR away_club_id=$4)`, [isolatedAccountId,saveId,target,clubA]);
+    const key = randomUUID();
+    const requested = await composition.worldAdvance.requestUntilForTest(context, key, BigInt(before.revision), target);
+    expect(requested.job?.status).toBe("accepted");
+    expect((await composition.worldAdvance.requestUntilForTest(context, key, BigInt(before.revision), target)).job?.id).toBe(requested.job?.id);
+    await expect(composition.worldAdvance.requestUntilForTest(context, randomUUID(), BigInt(before.revision), target))
+      .rejects.toMatchObject({ code: "ADVANCE_ALREADY_RUNNING" });
+    const first = await composition.worldAdvance.runStep(saveId);
+    expect(first.claimed).toBe(true);
+    expect((await composition.worldAdvance.state(context)).worldDate).toBe(before.worldDate);
+    const denied = await api.inject({ method: "GET", url: `/saves/${saveId}`, headers: { cookie } });
+    expect(denied.statusCode).toBe(409);
+    await expect(new PostgresSaveRecovery(adminPool).copy(saveId, `task024-${randomUUID()}`)).rejects.toThrow(/calendário/);
+    const partial = await adminPool.query<{ processing_date: string; world_date: string }>(`SELECT j.processing_date::text,s.world_date::text
+      FROM save_world_advance_jobs j JOIN saves s ON s.account_id=j.account_id AND s.id=j.save_id WHERE j.id=$1`, [requested.job!.id]);
+    expect(partial.rows[0]).toEqual({ processing_date: target, world_date: before.worldDate });
+    const processingRevision = BigInt((await composition.worldAdvance.state(context)).revision);
+    const beforeBlockedWrites = await adminPool.query<{ revision: string; events: number; transactions: number }>(`SELECT s.revision::text,
+      (SELECT count(*)::int FROM events WHERE account_id=s.account_id AND save_id=s.id) AS events,
+      (SELECT count(*)::int FROM save_finance_transactions WHERE account_id=s.account_id AND save_id=s.id) AS transactions
+      FROM saves s WHERE s.account_id=$1 AND s.id=$2`, [isolatedAccountId,saveId]);
+    await expect(composition.savesApplication.rename(context, randomUUID(), processingRevision, "Blocked rename"))
+      .rejects.toBeInstanceOf(SaveLifecycleConflictError);
+    await expect(composition.savesApplication.delete(context, randomUUID(), processingRevision, true))
+      .rejects.toBeInstanceOf(SaveLifecycleConflictError);
+    await expect(composition.financeApplication.transfer(context, randomUUID(), processingRevision, {
+      fromClubId: clubA, toClubId: clubB, amountCents: "1", gameDate: before.worldDate,
+      sourceType: "task024-race-test", sourceId: randomUUID()
+    })).rejects.toBeInstanceOf(SaveLifecycleConflictError);
+    await expect(composition.financeApplication.payCategory(context, randomUUID(), processingRevision, clubA, "salary"))
+      .rejects.toBeInstanceOf(SaveLifecycleConflictError);
+    const afterBlockedWrites = await adminPool.query<{ revision: string; events: number; transactions: number }>(`SELECT s.revision::text,
+      (SELECT count(*)::int FROM events WHERE account_id=s.account_id AND save_id=s.id) AS events,
+      (SELECT count(*)::int FROM save_finance_transactions WHERE account_id=s.account_id AND save_id=s.id) AS transactions
+      FROM saves s WHERE s.account_id=$1 AND s.id=$2`, [isolatedAccountId,saveId]);
+    expect(afterBlockedWrites.rows[0]).toEqual(beforeBlockedWrites.rows[0]);
+    await adminPool.query(`UPDATE save_world_advance_jobs SET status='diagnostic',failure_code='TASK024_TEST_DIAGNOSTIC'
+      WHERE id=$1 AND processing_date=$2::date`, [requested.job!.id,target]);
+    const paused = await adminPool.query<{ revision: string; events: number }>(`SELECT s.revision::text,
+      (SELECT count(*)::int FROM events WHERE account_id=s.account_id AND save_id=s.id) AS events
+      FROM saves s WHERE s.account_id=$1 AND s.id=$2`, [isolatedAccountId,saveId]);
+    expect((await composition.financeRecurringWorker.runStep({ saveId })).claimed).toBe(false);
+    expect((await composition.financeObligationWorker.runStep({ saveId })).claimed).toBe(false);
+    const stillPaused = await adminPool.query<{ revision: string; events: number }>(`SELECT s.revision::text,
+      (SELECT count(*)::int FROM events WHERE account_id=s.account_id AND save_id=s.id) AS events
+      FROM saves s WHERE s.account_id=$1 AND s.id=$2`, [isolatedAccountId,saveId]);
+    expect(stillPaused.rows[0]).toEqual(paused.rows[0]);
+    await adminPool.query(`UPDATE save_world_advance_jobs SET status='accepted',failure_code=NULL
+      WHERE id=$1 AND processing_date=$2::date`, [requested.job!.id,target]);
+    let state = await composition.worldAdvance.state(context);
+    for (let step = 0; step < 1000 && state.job?.status !== "completed"; step += 1) {
+      const worked = await composition.worldAdvance.runStep(saveId);
+      expect(worked.claimed).toBe(true);
+      state = await composition.worldAdvance.state(context);
+    }
+    expect(state.job?.status).toBe("completed");
+    expect(state.worldDate).toBe(target);
+    expect((await composition.worldAdvance.requestUntilForTest(context, key, BigInt(before.revision), target)).replayed).toBe(true);
+    const otherSave = await composition.worldAdvance.state({ accountId: isolatedAccountId, saveId: otherCreated.save.id });
+    expect(otherSave.worldDate).toBe(before.worldDate);
+    const persisted = await adminPool.query<{ save_date: string; world_date: string; division_dates_equal: boolean; future_effects: string }>(`SELECT
+      s.world_date::text AS save_date,w.world_date::text AS world_date,
+      NOT EXISTS(SELECT 1 FROM save_world_division_states d WHERE d.account_id=s.account_id AND d.save_id=s.id AND d.world_date<>s.world_date) AS division_dates_equal,
+      (SELECT count(*)::text FROM events e WHERE e.account_id=s.account_id AND e.save_id=s.id AND e.effective_game_date>s.world_date) AS future_effects
+      FROM saves s JOIN save_worlds w ON w.account_id=s.account_id AND w.save_id=s.id WHERE s.id=$1`, [saveId]);
+    expect(persisted.rows[0]).toEqual({ save_date: target, world_date: target, division_dates_equal: true, future_effects: "0" });
+  } finally { await composition.close(); }
+}, 90_000);
 
 it("reconcilia modelo preparado e snapshot, conserva centavos, origem e isolamento por carreira", async () => {
   const [saveA, saveB, saveC, saveD, saveLegacy] = saveIds;

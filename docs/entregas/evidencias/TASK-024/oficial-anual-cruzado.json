@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-16T16:03:08.686Z",
+  "clusterId": "7719575185206327136",
+  "catalogSha": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "catalogCounts": {
+    "players": 78405,
+    "matches": 8232
+  },
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0
+  },
+  "probes": [
+    {
+      "model": "annual",
+      "saveId": "b56700c8-5a13-5a41-a5e5-dd257f1c8c97",
+      "clubId": "c_000b22ada279b05f",
+      "worldDate": "2027-01-01",
+      "nextCommitment": {
+        "date": "2027-01-31",
+        "kind": "finance"
+      },
+      "selectedClubScheduledMatches": 0,
+      "totalSteps": 722,
+      "completedDate": "2027-01-31",
+      "jobStatus": "completed",
+      "elapsedMs": 302454,
+      "finance": {
+        "opening": "823200000",
+        "cash_delta": "43875000",
+        "transactions": 88326,
+        "obligations": 88326,
+        "future_events": 0,
+        "duplicate_origins": 0,
+        "cashCents": "867075000"
+      }
+    },
+    {
+      "model": "crossed",
+      "saveId": "8c8006e3-18f0-54f9-8fbb-32b49297021c",
+      "clubId": "c_00190b8166af917c",
+      "worldDate": "2027-07-01",
+      "nextCommitment": {
+        "date": "2027-07-31",
+        "kind": "finance"
+      },
+      "selectedClubScheduledMatches": 0,
+      "totalSteps": 722,
+      "completedDate": "2027-07-31",
+      "jobStatus": "completed",
+      "elapsedMs": 219989,
+      "finance": {
+        "opening": "102100000",
+        "cash_delta": "7195000",
+        "transactions": 88326,
+        "obligations": 88326,
+        "future_events": 0,
+        "duplicate_origins": 0,
+        "cashCents": "109295000"
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "at": "2026-12-16T13:01:06.748Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "actual-world-date-before-start",
+      "passed": true
+    },
+    {
+      "label": "login",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "label": "world-time-get",
+      "passed": true,
+      "status": 200,
+      "worldDate": "2027-01-02",
+      "contractAlerts": [
+        {
+          "occurrenceId": "fixture-player-homonym-a",
+          "name": "Alex Example",
+          "thresholdDate": "2026-10-01",
+          "endsOn": "2027-04-01"
+        }
+      ]
+    },
+    {
+      "label": "legacy-premature-alert-not-visible-before-checkpoint",
+      "passed": false,
+      "status": 200,
+      "worldDate": "2027-01-02",
+      "contractAlerts": [
+        {
+          "occurrenceId": "fixture-player-homonym-a",
+          "name": "Alex Example",
+          "thresholdDate": "2026-10-01",
+          "endsOn": "2027-04-01"
+        }
+      ]
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "http": {
+    "status": 200,
+    "worldDate": "2027-01-02",
+    "contractAlerts": [
+      {
+        "occurrenceId": "fixture-player-homonym-a",
+        "name": "Alex Example",
+        "thresholdDate": "2026-10-01",
+        "endsOn": "2027-04-01"
+      }
+    ]
+  },
+  "error": {
+    "name": "Error",
+    "message": "legacy-premature-alert-not-visible-before-checkpoint"
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "cleanupPassed": true
+}

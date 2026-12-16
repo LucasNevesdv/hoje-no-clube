@@ -1,0 +1,300 @@
+{
+  "at": "2026-12-16T14:05:45.239Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "official_matches": 8232,
+      "migrations": 29
+    },
+    {
+      "label": "official-annual-club-with-roster-and-no-immediate-match",
+      "passed": true,
+      "candidate": {
+        "id": "c_000b22ada279b05f",
+        "roster_count": 20
+      }
+    },
+    {
+      "label": "official-save-ready",
+      "passed": true,
+      "initSteps": 5
+    },
+    {
+      "label": "starts-as-prepared-catalog-v2",
+      "passed": true,
+      "world_model": 2,
+      "world_base_version": 1
+    },
+    {
+      "label": "official-legacy-snapshot-materialized-from-prepared-base",
+      "passed": true,
+      "clubId": "c_000b22ada279b05f",
+      "rosterCount": 20,
+      "counts": {
+        "clubs": 3326,
+        "players": 78405,
+        "contracts": 78348
+      },
+      "construction": "synthetic snapshot_v1 compatibility from prepared official base; all placeholder contracts 2 years and zero salary; not a historical personal save"
+    },
+    {
+      "label": "legacy-central-roster-finance-before-consistent",
+      "passed": true,
+      "worldDate": "2027-01-01",
+      "nextMatch": null,
+      "rosterCount": 20,
+      "firstOccurrenceId": "j_156872232cd36af6",
+      "firstContract": {
+        "yearsRemaining": 2,
+        "monthlySalaryCents": "0",
+        "assignmentKind": "other-club-draw",
+        "remaining": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2029-01-01",
+          "state": "active",
+          "years": 2,
+          "months": 0,
+          "totalMonths": 24,
+          "days": 0,
+          "text": "2 anos restantes",
+          "withinSixMonths": false
+        },
+        "precontractEligible": false
+      },
+      "finance": {
+        "cash": "823200000",
+        "ledger": {
+          "opening": "823200000",
+          "delta": "0"
+        }
+      }
+    },
+    {
+      "label": "no-manual-match-on-first-advance",
+      "passed": true,
+      "target": "2027-01-02",
+      "match": null
+    },
+    {
+      "label": "legacy-one-day-requested",
+      "passed": true,
+      "target": "2027-01-02"
+    },
+    {
+      "label": "legacy-one-day-completed",
+      "passed": true,
+      "steps": 209,
+      "status": "completed"
+    },
+    {
+      "label": "official-legacy-reopened-after-one-day-with-contract-and-finance-consistent",
+      "passed": true,
+      "target": "2027-01-02",
+      "date": "2027-01-02",
+      "jobStatus": "completed",
+      "rosterCount": 20,
+      "firstOccurrenceId": "j_156872232cd36af6",
+      "firstContract": {
+        "yearsRemaining": 2,
+        "monthlySalaryCents": "0",
+        "assignmentKind": "other-club-draw",
+        "remaining": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2029-01-01",
+          "state": "active",
+          "years": 1,
+          "months": 11,
+          "totalMonths": 23,
+          "days": 30,
+          "text": "1 ano e 11 meses e 30 dias restantes",
+          "withinSixMonths": false
+        },
+        "precontractEligible": false
+      },
+      "finance": {
+        "cash": "823200000",
+        "ledger": {
+          "opening": "823200000",
+          "delta": "0"
+        }
+      },
+      "dayEvents": 1,
+      "workerBatches": 210,
+      "effects": {
+        "receipts": 213,
+        "obligations": 9978,
+        "transactions": 0,
+        "entries": 0
+      },
+      "steps": 209
+    }
+  ],
+  "timingsMs": {
+    "save-create": 13,
+    "saveInitialization": 216,
+    "legacyConversion": 5447,
+    "central-before": 139,
+    "roster-before": 109,
+    "finance-overview": 11,
+    "advance-request": 125,
+    "advanceProcessing": 29446,
+    "central-after-reopen": 175,
+    "roster-after-reopen": 118,
+    "cleanup": 11517
+  },
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "official_matches": 8232,
+    "migrations": 29
+  },
+  "legacySnapshot": {
+    "clubId": "c_000b22ada279b05f",
+    "rosterCount": 20,
+    "counts": {
+      "clubs": 3326,
+      "players": 78405,
+      "contracts": 78348
+    },
+    "construction": "synthetic snapshot_v1 compatibility from prepared official base; all placeholder contracts 2 years and zero salary; not a historical personal save"
+  },
+  "beforeAdvance": {
+    "worldDate": "2027-01-01",
+    "nextMatch": null,
+    "rosterCount": 20,
+    "firstOccurrenceId": "j_156872232cd36af6",
+    "firstContract": {
+      "yearsRemaining": 2,
+      "monthlySalaryCents": "0",
+      "assignmentKind": "other-club-draw",
+      "remaining": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2029-01-01",
+        "state": "active",
+        "years": 2,
+        "months": 0,
+        "totalMonths": 24,
+        "days": 0,
+        "text": "2 anos restantes",
+        "withinSixMonths": false
+      },
+      "precontractEligible": false
+    },
+    "finance": {
+      "cash": "823200000",
+      "ledger": {
+        "opening": "823200000",
+        "delta": "0"
+      }
+    }
+  },
+  "workerProgress": [
+    {
+      "step": 25,
+      "schedule": "2027-01-01:c_1e393f1314ebc02c:false",
+      "job": "2027-01-01:accepted:0"
+    },
+    {
+      "step": 50,
+      "schedule": "2027-01-01:c_3b00457a8f53ad99:false",
+      "job": "2027-01-01:accepted:0"
+    },
+    {
+      "step": 75,
+      "schedule": "2027-01-01:c_59ffa8aad72a2111:false",
+      "job": "2027-01-01:accepted:0"
+    },
+    {
+      "step": 100,
+      "schedule": "2027-01-01:c_775e55c36d204f3b:false",
+      "job": "2027-01-01:accepted:0"
+    },
+    {
+      "step": 125,
+      "schedule": "2027-01-01:c_97508e6726d11262:false",
+      "job": "2027-01-01:accepted:0"
+    },
+    {
+      "step": 150,
+      "schedule": "2027-01-01:c_b4f184e4ba7f0da5:false",
+      "job": "2027-01-01:accepted:0"
+    },
+    {
+      "step": 175,
+      "schedule": "2027-01-01:c_d5d4396deb9ddc76:false",
+      "job": "2027-01-01:accepted:0"
+    },
+    {
+      "step": 200,
+      "schedule": "2027-01-01:c_f3f61d5f90efdcff:false",
+      "job": "2027-01-01:accepted:0"
+    }
+  ],
+  "afterAdvance": {
+    "target": "2027-01-02",
+    "date": "2027-01-02",
+    "jobStatus": "completed",
+    "rosterCount": 20,
+    "firstOccurrenceId": "j_156872232cd36af6",
+    "firstContract": {
+      "yearsRemaining": 2,
+      "monthlySalaryCents": "0",
+      "assignmentKind": "other-club-draw",
+      "remaining": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2029-01-01",
+        "state": "active",
+        "years": 1,
+        "months": 11,
+        "totalMonths": 23,
+        "days": 30,
+        "text": "1 ano e 11 meses e 30 dias restantes",
+        "withinSixMonths": false
+      },
+      "precontractEligible": false
+    },
+    "finance": {
+      "cash": "823200000",
+      "ledger": {
+        "opening": "823200000",
+        "delta": "0"
+      }
+    },
+    "dayEvents": 1,
+    "workerBatches": 210,
+    "effects": {
+      "receipts": 213,
+      "obligations": 9978,
+      "transactions": 0,
+      "entries": 0
+    },
+    "steps": 209
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "official_matches": 8232,
+    "migrations": 29
+  },
+  "cleanupPassed": true
+}

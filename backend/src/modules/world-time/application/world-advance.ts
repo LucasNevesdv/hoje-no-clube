@@ -1,0 +1,287 @@
+import type { SaveContext } from "../../save-context/domain/model.js";
+import type { UnitOfWork, IdGenerator, PayloadHasher } from "../../save-context/application/ports.js";
+import { executeIdempotentCommand } from "../../save-context/application/use-cases/execute-idempotent-command.js";
+import { SaveRevisionConflictError } from "../../save-context/application/errors.js";
+import { calendarDate, shiftCalendarMonths, contractSixMonthThreshold } from "../../tactics/domain/contract-dates.js";
+import { nextCivilDay, nextSalaryDue } from "../domain/calendar.js";
+import { generateRecurringInputs } from "../../finance/application/recurring-inputs.js";
+import type { EffectiveSalaryTerm } from "../../finance/domain/recurring-contracts.js";
+import type { WorldAdvanceJobQueue, WorldAdvanceJobRecord, WorldAdvanceRosterContract, WorldAdvanceSaveRecord, WorldAdvanceStatus, WorldTimeTransaction } from "./ports.js";
+import { isDiagnosticWorldAdvanceFailure } from "./failure-classification.js";
+
+type JobRow = WorldAdvanceJobRecord;
+type SaveRow = WorldAdvanceSaveRecord;
+type Status = WorldAdvanceStatus;
+export interface AdvanceJob { id: string; saveId: string; originDate: string; targetDate: string; worldDate: string; status: Status; steps: number; manualMatchId: string | null; failureCode: string | null; }
+export class WorldAdvanceError extends Error { constructor(readonly code: string) { super(code); } }
+const mapJob = (row: JobRow): AdvanceJob => ({ id: row.id, saveId: row.save_id, originDate: row.origin_date, targetDate: row.target_date, worldDate: row.cursor_date, status: row.status, steps: row.steps, manualMatchId: row.stop_match_id, failureCode: row.failure_code });
+const knownContract = (player: WorldAdvanceRosterContract): player is WorldAdvanceRosterContract & { startsOn: string; endsOn: string } =>
+  !!calendarDate(player.startsOn) && !!calendarDate(player.endsOn) && player.startsOn! < player.endsOn!;
+
+/** Each worker call does one bounded financial batch or one confirmed civil day. */
+export class WorldAdvance {
+  constructor(private readonly jobs: WorldAdvanceJobQueue, private readonly unitOfWork: UnitOfWork<WorldTimeTransaction>,
+    private readonly ids: IdGenerator, private readonly hasher: PayloadHasher,
+    private readonly recurring: { runStep(options: { saveId?: string; effectiveDate?: string }): Promise<{ claimed: boolean; blocked?: Array<{ saveId: string; reason: string }> }> },
+    private readonly due: { runStep(options: { saveId?: string; effectiveDate?: string }): Promise<{ claimed: boolean }> }) {}
+
+  async state(context: SaveContext): Promise<{ worldDate: string; revision: string; nextMatch: { id: string; date: string } | null; job: AdvanceJob | null;
+    nextCommitment: { date: string; kind: "match" | "finance" | "contract" } | null;
+    contractAlerts: Array<{ occurrenceId: string; name: string; thresholdDate: string; endsOn: string }> }> {
+    return this.unitOfWork.execute(async tx => {
+    const row = await tx.worldTime.readSave(context);
+    if (!row || row.lifecycle_state !== "ready" || !row.world_date) throw new WorldAdvanceError("CAREER_NOT_READY");
+    const match = await tx.worldTime.readNextMatch(context, row.club_id, row.world_date);
+    const roster = await tx.worldTime.readRosterContracts(context, row.club_id);
+    const nextCommitment = await this.findNextCommitment(tx, context, row, match?.match_date ?? null, roster);
+    const job = await tx.worldTime.readLatestJob(context);
+    const currentTerms = new Map(roster.filter(knownContract).filter(player => player.endsOn > row.world_date &&
+      player.startsOn <= row.world_date).map(player => {
+      const threshold = contractSixMonthThreshold(player.endsOn);
+      return [player.occurrenceId, {
+        termKey: this.hasher.hash({ clubId: row.club_id, occurrenceId: player.occurrenceId,
+          startsOn: player.startsOn, endsOn: player.endsOn }),
+        thresholdDate: player.startsOn > threshold ? player.startsOn : threshold,
+        endsOn: player.endsOn
+      }] as const;
+    }));
+    const alerts = (await tx.worldTime.readActiveAlerts(context, [...currentTerms.keys()]))
+      .filter(alert => {
+        const term = currentTerms.get(alert.occurrenceId);
+        return term && alert.termKey === term.termKey && alert.endsOn === term.endsOn &&
+          alert.thresholdDate >= term.thresholdDate && alert.thresholdDate <= row.world_date;
+      }).slice(0, 100).map(alert => ({ occurrenceId: alert.occurrenceId, name: alert.name,
+        thresholdDate: alert.thresholdDate, endsOn: alert.endsOn }));
+    return { worldDate: row.world_date, revision: row.revision, nextMatch: match ? { id: match.match_id, date: match.match_date } : null,
+      job: job ? mapJob(job) : null, nextCommitment, contractAlerts: alerts };
+    }, { isolationLevel: "REPEATABLE READ", readOnly: true });
+  }
+
+  async request(context: SaveContext, key: string, expectedRevision: bigint): Promise<{
+    job: AdvanceJob | null; replayed: boolean; noCommitment: boolean; alertsUpdated: boolean }> {
+    return this.requestInternal(context, key, expectedRevision, null);
+  }
+
+  /** Only test harnesses may call this method; no HTTP route exposes an arbitrary target. */
+  async requestUntilForTest(context: SaveContext, key: string, expectedRevision: bigint, target: string) {
+    if (!calendarDate(target)) throw new WorldAdvanceError("INVALID_TARGET_DATE");
+    return this.requestInternal(context, key, expectedRevision, target);
+  }
+
+  private async requestInternal(context: SaveContext, key: string, expectedRevision: bigint, testTarget: string | null) {
+    return this.unitOfWork.execute(async (tx) => {
+      const command = await executeIdempotentCommand(tx, context, {
+        idempotencyKey: key, commandType: "world.advance-request", schemaVersion: 1, expectedRevision,
+        payload: { testTarget }
+      }, async ({ transaction, commandId }) => {
+        const row = await transaction.worldTime.readSave(context);
+        if (!row || row.lifecycle_state !== "ready" || !row.world_date) throw new WorldAdvanceError("CAREER_NOT_READY");
+        if (BigInt(row.revision) !== expectedRevision) throw new SaveRevisionConflictError(expectedRevision.toString(), row.revision);
+        if (await transaction.worldTime.hasActiveJob(context)) throw new WorldAdvanceError("ADVANCE_ALREADY_RUNNING");
+        const match = await transaction.worldTime.readNextMatch(context, row.club_id, row.world_date);
+        const nextMatch = match?.match_date ?? null;
+        const nextCommitment = await this.findNextCommitment(transaction, context, row, nextMatch);
+        if (!testTarget && !nextCommitment) return { jobId: null, noCommitment: true, alertsUpdated: false };
+        if (!testTarget && nextCommitment?.kind === "contract" && nextCommitment.date === row.world_date) {
+          const roster = await transaction.worldTime.readRosterContracts(context, row.club_id);
+          const changed = await this.reconcileAlerts(transaction, context, row.club_id, row.world_date, row.world_date, roster);
+          if (!changed) throw new WorldAdvanceError("ALERT_ALREADY_RECORDED");
+          const revision = await transaction.saves.advanceRevision(context, BigInt(row.revision));
+          await transaction.events.append(context, { eventType: "world.contract-alerts-recorded", schemaVersion: 1,
+            correlationId: commandId, causationId: commandId, aggregateRevision: revision, eventIndex: 0,
+            effectiveGameDate: row.world_date, payload: { worldDate: row.world_date } });
+          return { jobId: null, noCommitment: false, alertsUpdated: true };
+        }
+        const target = testTarget ?? nextCommitment!.date;
+        if (target <= row.world_date) throw new WorldAdvanceError("MANUAL_MATCH_PENDING");
+        if (nextMatch && target > nextMatch) throw new WorldAdvanceError("MANUAL_MATCH_BARRIER");
+        const id = this.ids.next();
+        await transaction.worldTime.insertJob(context, id, key, row.revision, row.world_date, target);
+        return { jobId: id, noCommitment: false, alertsUpdated: false };
+      }, this.ids, this.hasher);
+      const result = command.result as { jobId: string | null; noCommitment: boolean; alertsUpdated: boolean };
+      const job = result.jobId ? await tx.worldTime.readJob(result.jobId) : null;
+      return { job: job ? mapJob(job) : null, replayed: command.replayed,
+        noCommitment: result.noCommitment, alertsUpdated: result.alertsUpdated };
+    });
+  }
+
+  private async findNextCommitment(tx: WorldTimeTransaction, context: SaveContext, save: SaveRow, matchDate: string | null,
+    rosterInput?: WorldAdvanceRosterContract[]): Promise<{ date: string; kind: "match" | "finance" | "contract" } | null> {
+    const candidates: Array<{ date: string; kind: "match" | "finance" | "contract" }> = [];
+    if (matchDate && matchDate >= save.world_date) candidates.push({ date: matchDate, kind: "match" });
+    const due = await tx.worldTime.readNextDueDate(context, save.world_date);
+    if (due) candidates.push({ date: due, kind: "finance" });
+    const revenue = await tx.worldTime.readRevenueProjection(context, save.club_id);
+    if (revenue) {
+      const firstMonth = `${save.world_date.slice(0,7)}-01`;
+      // Include the same month next year when this year's annual installment is already due.
+      for (let index = 0; index <= 12; index += 1) {
+        const competence = shiftCalendarMonths(firstMonth,index);
+        const projected = generateRecurringInputs({ origin: revenue.origin, clubs: [revenue.club], terms: [] },
+          competence.slice(0,7), "schedule", this.hasher);
+        for (const installment of projected) {
+          if (installment.dueDate > save.world_date) candidates.push({ date: installment.dueDate, kind: "finance" });
+        }
+      }
+    }
+    const roster = rosterInput ?? await tx.worldTime.readRosterContracts(context, save.club_id);
+    const terms: EffectiveSalaryTerm[] = roster.filter(knownContract).filter(player => BigInt(player.monthlySalaryCents)>0n)
+      .map(player => ({ termId: `roster:${player.occurrenceId}`, kind: "player", subjectId: player.occurrenceId,
+        subjectName: player.occurrenceId, clubId: save.club_id, startsOn: player.startsOn!, endsOn: player.endsOn!,
+        monthlySalaryCents: player.monthlySalaryCents }));
+    terms.push(...await tx.worldTime.readSalaryTerms(context, save.club_id, save.world_date));
+    for (const term of terms) {
+      const due = nextSalaryDue(term, save.world_date);
+      if (due) candidates.push({ date: due, kind: "finance" });
+    }
+    const pendingAlerts: Array<{ occurrenceId: string; termKey: string; thresholdDate: string; endsOn: string }> = [];
+    for (const player of roster.filter(knownContract)) {
+      const end = player.endsOn;
+      const threshold = contractSixMonthThreshold(end);
+      const effectiveThreshold = player.startsOn > threshold ? player.startsOn : threshold;
+      if (effectiveThreshold > save.world_date && effectiveThreshold < end) candidates.push({ date: effectiveThreshold, kind: "contract" });
+      else if (effectiveThreshold <= save.world_date && save.world_date < end) {
+        pendingAlerts.push({ occurrenceId: player.occurrenceId,
+          termKey: this.hasher.hash({ clubId: save.club_id, occurrenceId: player.occurrenceId,
+            startsOn: player.startsOn, endsOn: end }), thresholdDate: effectiveThreshold, endsOn: end });
+      }
+    }
+    if (pendingAlerts.length) {
+      const active = await tx.worldTime.readStoredAlerts(context);
+      if (pendingAlerts.some(term => !active.some(alert => alert.occurrence_id === term.occurrenceId &&
+        alert.term_key === term.termKey && alert.ends_on === term.endsOn &&
+        alert.threshold_date >= term.thresholdDate && alert.threshold_date <= save.world_date))) {
+        candidates.push({ date: save.world_date, kind: "contract" });
+      }
+    }
+    return candidates.sort((a,b) => a.date.localeCompare(b.date) || ({ finance: 0, contract: 1, match: 2 }[a.kind] - { finance: 0, contract: 1, match: 2 }[b.kind]))[0] ?? null;
+  }
+
+  async runStep(saveId?: string): Promise<{ claimed: boolean; jobId?: string; status?: Status }> {
+    const owner = this.ids.next();
+    const job = await this.jobs.claim(saveId ?? null, owner);
+    if (!job) return { claimed: false };
+    try {
+      if (!job.processing_date) {
+        const currentRecurring = await this.recurring.runStep({ saveId: job.save_id });
+        if (currentRecurring.blocked?.length) throw new WorldAdvanceError(`FINANCE_RECURRING_BLOCKED:${currentRecurring.blocked[0]?.reason}`);
+        if (currentRecurring.claimed) { await this.release(job.id, owner); return { claimed: true, jobId: job.id, status: "running" }; }
+        const currentDue = await this.due.runStep({ saveId: job.save_id });
+        if (currentDue.claimed) { await this.release(job.id, owner); return { claimed: true, jobId: job.id, status: "running" }; }
+        const status = await this.beginNextDay(job, owner);
+        return { claimed: true, jobId: job.id, status };
+      }
+      const recurring = await this.recurring.runStep({ saveId: job.save_id, effectiveDate: job.processing_date });
+      if (recurring.blocked?.length) throw new WorldAdvanceError(`FINANCE_RECURRING_BLOCKED:${recurring.blocked[0]?.reason}`);
+      if (recurring.claimed) { await this.release(job.id, owner); return { claimed: true, jobId: job.id, status: "running" }; }
+      const due = await this.due.runStep({ saveId: job.save_id, effectiveDate: job.processing_date });
+      if (due.claimed) { await this.release(job.id, owner); return { claimed: true, jobId: job.id, status: "running" }; }
+      const result = await this.advanceOneDay(job, owner);
+      return { claimed: true, jobId: job.id, status: result };
+    } catch (error) {
+      const code = error instanceof WorldAdvanceError ? error.code : "WORLD_ADVANCE_STEP_FAILED";
+      await this.jobs.fail(job.id, owner, isDiagnosticWorldAdvanceFailure(code) ? "diagnostic" : "recoverable", code);
+      throw error;
+    }
+  }
+
+  private async release(id: string, owner: string): Promise<void> {
+    if (!await this.jobs.release(id, owner)) throw new WorldAdvanceError("JOB_LEASE_LOST");
+  }
+
+  private async beginNextDay(job: JobRow, owner: string): Promise<Status> {
+    return this.unitOfWork.execute(async tx => {
+      const context = { accountId: job.account_id, saveId: job.save_id };
+      await tx.saves.lockAndFind(context);
+      const next = nextCivilDay(job.cursor_date);
+      if (next > job.target_date) throw new WorldAdvanceError("TARGET_ALREADY_PASSED");
+      const row = await tx.worldTime.readSave(context);
+      if (!row || row.lifecycle_state !== "ready" || row.world_date !== job.cursor_date) throw new WorldAdvanceError("WORLD_DATE_DIVERGED");
+      const barrier = await tx.worldTime.findMatchBarrier(context, row.club_id, row.world_date);
+      if (barrier) {
+        if (!await tx.worldTime.markManualStop(job.id, owner, barrier.match_id)) throw new WorldAdvanceError("JOB_LEASE_LOST");
+        return "manual_stop";
+      }
+      if (await tx.worldTime.hasCurrentDayDueWork(context, row.world_date)) {
+        if (!await tx.worldTime.releaseUnstarted(job.id, owner)) throw new WorldAdvanceError("JOB_LEASE_LOST");
+        return "accepted";
+      }
+      await executeIdempotentCommand(tx, context, {
+        idempotencyKey: `world-day-start:${job.id}:${next}`, commandType: "world.day-processing-started", schemaVersion: 1,
+        expectedRevision: BigInt(row.revision), payload: { jobId: job.id, date: next }
+      }, async ({ transaction, commandId }) => {
+        const revision = await transaction.saves.advanceRevision(context, BigInt(row.revision));
+        await transaction.events.append(context, { eventType: "world.day-processing-started", schemaVersion: 1,
+          correlationId: commandId, causationId: commandId, aggregateRevision: revision, eventIndex: 0,
+          effectiveGameDate: row.world_date, payload: { processingDate: next, jobId: job.id } });
+        return { revision: revision.toString(), processingDate: next };
+      }, this.ids, this.hasher);
+      if (!await tx.worldTime.startProcessing(job, owner, next)) throw new WorldAdvanceError("JOB_LEASE_LOST");
+      return "running";
+    });
+  }
+
+  private async advanceOneDay(job: JobRow, owner: string): Promise<Status> {
+    return this.unitOfWork.execute(async (tx) => {
+      const context = { accountId: job.account_id, saveId: job.save_id };
+      const save = await tx.saves.lockAndFind(context);
+      if (!save) throw new WorldAdvanceError("SAVE_MISSING");
+      const row = await tx.worldTime.readSave(context);
+      if (!row || row.lifecycle_state !== "ready" || row.world_date !== job.cursor_date) throw new WorldAdvanceError("WORLD_DATE_DIVERGED");
+      const next = job.processing_date;
+      if (!next) throw new WorldAdvanceError("PROCESSING_DATE_MISSING");
+      if (next > job.target_date) throw new WorldAdvanceError("TARGET_ALREADY_PASSED");
+      const command = await executeIdempotentCommand(tx, context, {
+        idempotencyKey: `world-day:${job.id}:${next}`, commandType: "world.advance-day", schemaVersion: 1,
+        expectedRevision: save.revision, payload: { jobId: job.id, from: row.world_date, to: next }
+      }, async ({ transaction, commandId }) => {
+        const revision = await transaction.saves.advanceRevision(context, save.revision);
+        if (!await transaction.worldTime.advanceWorldDate(context, row.world_date, next)) throw new WorldAdvanceError("WORLD_DATE_DIVERGED");
+        await this.reconcileAlerts(transaction, context, row.club_id, next, job.origin_date);
+        await transaction.events.append(context, { eventType: "world.date-advanced", schemaVersion: 1, correlationId: commandId,
+          causationId: commandId, aggregateRevision: revision, eventIndex: 0, effectiveGameDate: next,
+          payload: { from: row.world_date, to: next, jobId: job.id } });
+        return { revision: revision.toString(), worldDate: next };
+      }, this.ids, this.hasher);
+      if (command.replayed) throw new WorldAdvanceError("DAY_ALREADY_CONFIRMED");
+      const match = await tx.worldTime.findMatchOnDate(context, row.club_id, next);
+      const status: Status = match ? "manual_stop" : next === job.target_date ? "completed" : "accepted";
+      if (!await tx.worldTime.finishDay(job, owner, next, status, match?.match_id ?? null)) throw new WorldAdvanceError("JOB_LEASE_LOST");
+      return status;
+    });
+  }
+
+  private async reconcileAlerts(tx: WorldTimeTransaction, context: SaveContext, clubId: string,
+    date: string, firstAllowedDate: string, rosterInput?: WorldAdvanceRosterContract[]): Promise<boolean> {
+    const roster = rosterInput ?? await tx.worldTime.readRosterContracts(context, clubId);
+    const terms = roster.filter(knownContract).map(player => ({
+      occurrenceId: player.occurrenceId, endsOn: player.endsOn, startsOn: player.startsOn,
+      termKey: this.hasher.hash({ clubId, occurrenceId: player.occurrenceId,
+        startsOn: player.startsOn, endsOn: player.endsOn })
+    }));
+    const byKey = new Map(terms.map(term => [`${term.occurrenceId}:${term.termKey}`, term]));
+    let changed = false;
+    for (const alert of await tx.worldTime.readStoredAlerts(context)) {
+      const term = byKey.get(`${alert.occurrence_id}:${alert.term_key}`);
+      const threshold = term && contractSixMonthThreshold(term.endsOn);
+      const firstValid = term && threshold && term.startsOn && term.startsOn > threshold ? term.startsOn : threshold;
+      if (alert.ends_on <= date || !term || !firstValid || alert.ends_on !== term.endsOn ||
+          (term.startsOn && term.startsOn > date) || alert.threshold_date < firstValid ||
+          alert.threshold_date > date || alert.created_game_date < firstValid || alert.created_game_date > date) {
+        changed = await tx.worldTime.deactivateAlert(context, alert.occurrence_id, alert.term_key) || changed;
+      }
+    }
+    for (const term of terms) {
+      const threshold = contractSixMonthThreshold(term.endsOn);
+      const afterStart = term.startsOn && term.startsOn > threshold ? term.startsOn : threshold;
+      // The effective threshold cannot predate the first day processed by this request.
+      const effectiveThreshold = firstAllowedDate > afterStart ? firstAllowedDate : afterStart;
+      if (date >= effectiveThreshold && date < term.endsOn) {
+        changed = await tx.worldTime.insertAlert(context, term.occurrenceId, term.termKey,
+          effectiveThreshold, term.endsOn, date) || changed;
+      }
+    }
+    return changed;
+  }
+}

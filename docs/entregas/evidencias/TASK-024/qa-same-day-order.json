@@ -1,0 +1,300 @@
+{
+  "at": "2026-12-16T14:29:29.855Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "migrations": 29
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "0": {
+        "obligation_id": "eac866e8-42bd-4eb7-a6ba-d2c879aa4080",
+        "beneficiary_id": "qa-carlos",
+        "beneficiary_name": "Carlos",
+        "beneficiary_sort_key": "carlos",
+        "due_date": "2027-01-01",
+        "state": "scheduled",
+        "recorded_at": "2026-12-16 11:29:30.079129-03",
+        "settled_game_date": null
+      },
+      "1": {
+        "obligation_id": "b15b1e50-cb22-4f78-bee9-be3ddd9390c3",
+        "beneficiary_id": "qa-z",
+        "beneficiary_name": "Ana",
+        "beneficiary_sort_key": "ana",
+        "due_date": "2027-01-01",
+        "state": "scheduled",
+        "recorded_at": "2026-12-16 11:29:30.09162-03",
+        "settled_game_date": null
+      },
+      "2": {
+        "obligation_id": "8fd1877c-a74a-441c-91f2-4eba8269582f",
+        "beneficiary_id": "qa-a",
+        "beneficiary_name": "Ana",
+        "beneficiary_sort_key": "ana",
+        "due_date": "2027-01-01",
+        "state": "scheduled",
+        "recorded_at": "2026-12-16 11:29:30.101388-03",
+        "settled_game_date": null
+      },
+      "label": "physical-order-reverse-to-collation-and-homonym-id",
+      "passed": true
+    },
+    {
+      "label": "due-day-completed",
+      "passed": true,
+      "steps": 4,
+      "last": {
+        "claimed": true,
+        "jobId": "8239a714-dc0a-4b49-98ec-d99b56a74ce0",
+        "status": "completed"
+      }
+    },
+    {
+      "0": {
+        "obligation_id": "eac866e8-42bd-4eb7-a6ba-d2c879aa4080",
+        "beneficiary_id": "qa-carlos",
+        "beneficiary_name": "Carlos",
+        "beneficiary_sort_key": "carlos",
+        "due_date": "2027-01-01",
+        "state": "overdue",
+        "recorded_at": "2026-12-16 11:29:30.079129-03",
+        "settled_game_date": null
+      },
+      "1": {
+        "obligation_id": "b15b1e50-cb22-4f78-bee9-be3ddd9390c3",
+        "beneficiary_id": "qa-z",
+        "beneficiary_name": "Ana",
+        "beneficiary_sort_key": "ana",
+        "due_date": "2027-01-01",
+        "state": "overdue",
+        "recorded_at": "2026-12-16 11:29:30.09162-03",
+        "settled_game_date": null
+      },
+      "2": {
+        "obligation_id": "8fd1877c-a74a-441c-91f2-4eba8269582f",
+        "beneficiary_id": "qa-a",
+        "beneficiary_name": "Ana",
+        "beneficiary_sort_key": "ana",
+        "due_date": "2027-01-01",
+        "state": "overdue",
+        "recorded_at": "2026-12-16 11:29:30.101388-03",
+        "settled_game_date": null
+      },
+      "label": "three-overdue-without-auto-partial-payment",
+      "passed": true
+    },
+    {
+      "label": "same-day-stable-sort-by-name-then-identity-stops-first-unpayable",
+      "passed": true,
+      "paid": {
+        "paid": [
+          {
+            "obligationId": "8fd1877c-a74a-441c-91f2-4eba8269582f",
+            "beneficiaryName": "Ana",
+            "amountCents": "60",
+            "transactionId": "58139c5d-378b-4957-8bdf-e78be4a7f175",
+            "eventId": "6c59b9e2-fcec-4c22-bfa2-073b6d213288"
+          }
+        ],
+        "firstUnpaid": {
+          "obligationId": "b15b1e50-cb22-4f78-bee9-be3ddd9390c3",
+          "beneficiaryName": "Ana",
+          "amountCents": "50"
+        },
+        "pending": [
+          {
+            "obligationId": "b15b1e50-cb22-4f78-bee9-be3ddd9390c3",
+            "beneficiaryName": "Ana",
+            "amountCents": "50"
+          },
+          {
+            "obligationId": "eac866e8-42bd-4eb7-a6ba-d2c879aa4080",
+            "beneficiaryName": "Carlos",
+            "amountCents": "10"
+          }
+        ],
+        "initialCashCents": "100",
+        "finalCashCents": "40"
+      },
+      "order": {
+        "paidId": "qa-a",
+        "firstUnpaidId": "qa-z",
+        "pendingIds": [
+          "qa-z",
+          "qa-carlos"
+        ]
+      },
+      "afterPay": [
+        {
+          "obligation_id": "eac866e8-42bd-4eb7-a6ba-d2c879aa4080",
+          "beneficiary_id": "qa-carlos",
+          "beneficiary_name": "Carlos",
+          "beneficiary_sort_key": "carlos",
+          "due_date": "2027-01-01",
+          "state": "overdue",
+          "recorded_at": "2026-12-16 11:29:30.079129-03",
+          "settled_game_date": null
+        },
+        {
+          "obligation_id": "b15b1e50-cb22-4f78-bee9-be3ddd9390c3",
+          "beneficiary_id": "qa-z",
+          "beneficiary_name": "Ana",
+          "beneficiary_sort_key": "ana",
+          "due_date": "2027-01-01",
+          "state": "overdue",
+          "recorded_at": "2026-12-16 11:29:30.09162-03",
+          "settled_game_date": null
+        },
+        {
+          "obligation_id": "8fd1877c-a74a-441c-91f2-4eba8269582f",
+          "beneficiary_id": "qa-a",
+          "beneficiary_name": "Ana",
+          "beneficiary_sort_key": "ana",
+          "due_date": "2027-01-01",
+          "state": "settled",
+          "recorded_at": "2026-12-16 11:29:30.101388-03",
+          "settled_game_date": "2027-01-02"
+        }
+      ]
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "inserted": [
+    {
+      "obligation_id": "eac866e8-42bd-4eb7-a6ba-d2c879aa4080",
+      "beneficiary_id": "qa-carlos",
+      "beneficiary_name": "Carlos",
+      "beneficiary_sort_key": "carlos",
+      "due_date": "2027-01-01",
+      "state": "scheduled",
+      "recorded_at": "2026-12-16 11:29:30.079129-03",
+      "settled_game_date": null
+    },
+    {
+      "obligation_id": "b15b1e50-cb22-4f78-bee9-be3ddd9390c3",
+      "beneficiary_id": "qa-z",
+      "beneficiary_name": "Ana",
+      "beneficiary_sort_key": "ana",
+      "due_date": "2027-01-01",
+      "state": "scheduled",
+      "recorded_at": "2026-12-16 11:29:30.09162-03",
+      "settled_game_date": null
+    },
+    {
+      "obligation_id": "8fd1877c-a74a-441c-91f2-4eba8269582f",
+      "beneficiary_id": "qa-a",
+      "beneficiary_name": "Ana",
+      "beneficiary_sort_key": "ana",
+      "due_date": "2027-01-01",
+      "state": "scheduled",
+      "recorded_at": "2026-12-16 11:29:30.101388-03",
+      "settled_game_date": null
+    }
+  ],
+  "result": {
+    "paid": {
+      "paid": [
+        {
+          "obligationId": "8fd1877c-a74a-441c-91f2-4eba8269582f",
+          "beneficiaryName": "Ana",
+          "amountCents": "60",
+          "transactionId": "58139c5d-378b-4957-8bdf-e78be4a7f175",
+          "eventId": "6c59b9e2-fcec-4c22-bfa2-073b6d213288"
+        }
+      ],
+      "firstUnpaid": {
+        "obligationId": "b15b1e50-cb22-4f78-bee9-be3ddd9390c3",
+        "beneficiaryName": "Ana",
+        "amountCents": "50"
+      },
+      "pending": [
+        {
+          "obligationId": "b15b1e50-cb22-4f78-bee9-be3ddd9390c3",
+          "beneficiaryName": "Ana",
+          "amountCents": "50"
+        },
+        {
+          "obligationId": "eac866e8-42bd-4eb7-a6ba-d2c879aa4080",
+          "beneficiaryName": "Carlos",
+          "amountCents": "10"
+        }
+      ],
+      "initialCashCents": "100",
+      "finalCashCents": "40"
+    },
+    "order": {
+      "paidId": "qa-a",
+      "firstUnpaidId": "qa-z",
+      "pendingIds": [
+        "qa-z",
+        "qa-carlos"
+      ]
+    },
+    "afterPay": [
+      {
+        "obligation_id": "eac866e8-42bd-4eb7-a6ba-d2c879aa4080",
+        "beneficiary_id": "qa-carlos",
+        "beneficiary_name": "Carlos",
+        "beneficiary_sort_key": "carlos",
+        "due_date": "2027-01-01",
+        "state": "overdue",
+        "recorded_at": "2026-12-16 11:29:30.079129-03",
+        "settled_game_date": null
+      },
+      {
+        "obligation_id": "b15b1e50-cb22-4f78-bee9-be3ddd9390c3",
+        "beneficiary_id": "qa-z",
+        "beneficiary_name": "Ana",
+        "beneficiary_sort_key": "ana",
+        "due_date": "2027-01-01",
+        "state": "overdue",
+        "recorded_at": "2026-12-16 11:29:30.09162-03",
+        "settled_game_date": null
+      },
+      {
+        "obligation_id": "8fd1877c-a74a-441c-91f2-4eba8269582f",
+        "beneficiary_id": "qa-a",
+        "beneficiary_name": "Ana",
+        "beneficiary_sort_key": "ana",
+        "due_date": "2027-01-01",
+        "state": "settled",
+        "recorded_at": "2026-12-16 11:29:30.101388-03",
+        "settled_game_date": "2027-01-02"
+      }
+    ]
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "cleanupPassed": true
+}

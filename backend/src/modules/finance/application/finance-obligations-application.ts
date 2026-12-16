@@ -49,10 +49,10 @@ export interface FinanceObligationsApplication {
   createObligation(context: SaveContext, idempotencyKey: string, expectedRevision: bigint,
     input: CreateFinanceObligationInput, actor?: FinanceObligationActor): Promise<FinanceCreateObligationResult>;
   processDue(context: SaveContext, idempotencyKey: string, expectedRevision: bigint): Promise<FinanceDueProcessingResult>;
-  processDueStep(context: SaveContext, idempotencyKey: string, expectedRevision: bigint): Promise<FinanceDueProcessingResult>;
+  processDueStep(context: SaveContext, idempotencyKey: string, expectedRevision: bigint, effectiveDate?: string): Promise<FinanceDueProcessingResult>;
   payCategory(context: SaveContext, idempotencyKey: string, expectedRevision: bigint,
     clubId: string, category: string): Promise<FinanceCategoryPaymentResult>;
-  listDueWork(saveId?: string): Promise<FinanceDueWork[]>;
+  listDueWork(saveId?: string, effectiveDate?: string): Promise<FinanceDueWork[]>;
 }
 
 export interface FinanceCreateObligationResult {
@@ -104,6 +104,7 @@ export function createFinanceObligationsApplication(
       const normalizedClubId = normalizeClubId(clubId);
       validatePage(page, pageSize);
       return unitOfWork.execute(async (tx) => {
+        if (await tx.finance.isWorldAdvanceProcessing(context)) throw new SaveLifecycleConflictError("Aguarde o calendário concluir os efeitos deste dia.");
         const career = await tx.finance.getCareer(context);
         if (!career || career.state !== "ready") return null;
         await requireClub(tx, context, career, normalizedClubId);
@@ -300,13 +301,17 @@ export function createFinanceObligationsApplication(
       }));
     },
 
-    processDueStep(context, idempotencyKey, expectedRevision) {
+    processDueStep(context, idempotencyKey, expectedRevision, effectiveDate) {
       return unitOfWork.execute((tx) => executeIdempotentCommand(
         tx, context,
         { idempotencyKey, commandType: "finance.obligations-process-due-step", schemaVersion: 1,
-          expectedRevision, payload: { saveId: context.saveId } },
+          expectedRevision, payload: { saveId: context.saveId, effectiveDate: effectiveDate ?? null } },
         async ({ transaction, commandId }) => {
-          const career = await requireReadyCareer(transaction, context, expectedRevision);
+          const currentCareer = await requireReadyCareer(transaction, context, expectedRevision, effectiveDate);
+          if (effectiveDate) {
+            if (!await transaction.finance.isAuthorizedProcessingDate(context, effectiveDate)) throw new Error("FINANCE_EFFECTIVE_DATE_NOT_AUTHORIZED");
+          }
+          const career = effectiveDate ? { ...currentCareer, worldDate: effectiveDate } : currentCareer;
           const external = await transaction.finance.readDueExternalBatch(context, career.worldDate, 256);
           const groups = external.length ? [] : await transaction.finance.readDuePayerGroups(context, career.worldDate);
           const affordable = groups.filter(group => BigInt(group.totalCents) <= BigInt(group.balanceCents)).slice(0, 16);
@@ -412,20 +417,20 @@ export function createFinanceObligationsApplication(
       }));
     },
 
-    listDueWork(saveId) {
-      return unitOfWork.execute((tx) => tx.finance.listDueWork(saveId), { isolationLevel: "READ COMMITTED", readOnly: true });
+    listDueWork(saveId, effectiveDate) {
+      return unitOfWork.execute((tx) => tx.finance.listDueWork(saveId, effectiveDate), { isolationLevel: "READ COMMITTED", readOnly: true });
     }
   };
 }
 
 export function createFinanceObligationWorker(application: FinanceObligationsApplication, payloadHasher: PayloadHasher,
-  recurringReady?: (saveId: string) => Promise<boolean>) {
+  recurringReady?: (saveId: string, effectiveDate?: string) => Promise<boolean>) {
   return {
-    async runStep(options: { saveId?: string } = {}): Promise<{ claimed: boolean; saveId?: string }> {
-      const candidates = await application.listDueWork(options.saveId);
+    async runStep(options: { saveId?: string; effectiveDate?: string } = {}): Promise<{ claimed: boolean; saveId?: string }> {
+      const candidates = await application.listDueWork(options.saveId, options.effectiveDate);
       let work: FinanceDueWork | undefined;
       for (const candidate of candidates) {
-        if (!recurringReady || await recurringReady(candidate.saveId)) { work = candidate; break; }
+        if (!recurringReady || await recurringReady(candidate.saveId, options.effectiveDate)) { work = candidate; break; }
       }
       if (!work) return { claimed: false };
       const keyHash = payloadHasher.hash({
@@ -434,7 +439,7 @@ export function createFinanceObligationWorker(application: FinanceObligationsApp
         worldDate: work.worldDate
       } as unknown as JsonValue);
       const idempotencyKey = `finance-due:${work.worldDate}:${work.revision}:${keyHash}`;
-      await application.processDueStep({ accountId: work.accountId, saveId: work.saveId }, idempotencyKey, BigInt(work.revision));
+      await application.processDueStep({ accountId: work.accountId, saveId: work.saveId }, idempotencyKey, BigInt(work.revision), options.effectiveDate);
       return { claimed: true, saveId: work.saveId };
     }
   };
@@ -461,9 +466,13 @@ function toCreatedObligation(input: {
   };
 }
 
-async function requireReadyCareer(transaction: FinanceTransaction, context: SaveContext, expectedRevision: bigint): Promise<FinanceCareer> {
+async function requireReadyCareer(transaction: FinanceTransaction, context: SaveContext, expectedRevision: bigint,
+  effectiveDate?: string): Promise<FinanceCareer> {
   const career = await transaction.finance.getCareer(context, true);
   if (!career) throw new SaveNotFoundError();
+  if (!effectiveDate && await transaction.finance.isWorldAdvanceProcessing(context)) {
+    throw new SaveLifecycleConflictError("Aguarde o calendário concluir os efeitos deste dia.");
+  }
   if (career.state !== "ready" || !career.worldDate) throw new SaveLifecycleConflictError("A carreira precisa estar pronta para registrar obrigações.");
   if (career.revision !== expectedRevision) throw new SaveRevisionConflictError(expectedRevision.toString(), career.revision.toString());
   return career;

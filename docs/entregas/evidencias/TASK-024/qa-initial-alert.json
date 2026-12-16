@@ -1,0 +1,376 @@
+{
+  "at": "2026-12-16T13:17:03.748Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "migrations": 29
+    },
+    {
+      "label": "fixture-club-found",
+      "passed": true
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "other-save-ready",
+      "passed": true
+    },
+    {
+      "label": "no-player-salary-no-materialized-obligation",
+      "passed": true,
+      "obligations": 0,
+      "recurring_progress": 0,
+      "schedule_progress": 0,
+      "positive_salary": 0
+    },
+    {
+      "label": "contract-already-within-six-months",
+      "passed": true,
+      "worldDate": "2027-01-01",
+      "nextMatch": null,
+      "nextCommitment": {
+        "date": "2027-01-01",
+        "kind": "contract"
+      },
+      "persisted": {
+        "obligations": 0,
+        "recurring_progress": 0,
+        "schedule_progress": 0,
+        "positive_salary": 0
+      },
+      "athlete": {
+        "occurrenceId": "fixture-player-homonym-a",
+        "remaining": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-04-01",
+          "state": "active",
+          "years": 0,
+          "months": 3,
+          "totalMonths": 3,
+          "days": 0,
+          "text": "3 meses restantes",
+          "withinSixMonths": true
+        }
+      },
+      "threshold": "2026-10-01",
+      "remaining": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2027-04-01",
+        "state": "active",
+        "years": 0,
+        "months": 3,
+        "totalMonths": 3,
+        "days": 0,
+        "text": "3 meses restantes",
+        "withinSixMonths": true
+      },
+      "alertsBefore": 0
+    },
+    {
+      "label": "initial-near-contract-is-actionable",
+      "passed": true,
+      "job": null,
+      "noCommitment": false,
+      "alertsUpdated": true,
+      "replayed": false,
+      "alertsAfter": 1
+    },
+    {
+      "label": "same-day-alerts-updated-without-world-date-job",
+      "passed": true,
+      "job": null,
+      "noCommitment": false,
+      "alertsUpdated": true,
+      "replayed": false,
+      "alertsAfter": 1
+    },
+    {
+      "label": "synchronous-alert-committed-with-revision-event-receipt",
+      "passed": true,
+      "before": {
+        "revision": "2",
+        "world_date": "2027-01-01",
+        "events": 2,
+        "receipts": 2,
+        "active_alerts": 0
+      },
+      "after": {
+        "revision": "3",
+        "world_date": "2027-01-01",
+        "events": 3,
+        "receipts": 3,
+        "active_alerts": 1
+      },
+      "replayEffect": {
+        "revision": "3",
+        "world_date": "2027-01-01",
+        "events": 3,
+        "receipts": 3,
+        "active_alerts": 1
+      },
+      "otherBefore": {
+        "revision": "2",
+        "world_date": "2027-01-01",
+        "events": 2,
+        "receipts": 2,
+        "active_alerts": 0
+      },
+      "otherAfter": {
+        "revision": "2",
+        "world_date": "2027-01-01",
+        "events": 2,
+        "receipts": 2,
+        "active_alerts": 0
+      },
+      "nextCommitment": null,
+      "contractAlerts": [
+        {
+          "occurrenceId": "fixture-player-homonym-a",
+          "name": "Alex Example",
+          "thresholdDate": "2027-01-01",
+          "endsOn": "2027-04-01"
+        }
+      ],
+      "replayResult": {
+        "replayed": true,
+        "alertsUpdated": true
+      }
+    },
+    {
+      "label": "same-key-replay-and-next-get-no-repeat",
+      "passed": true,
+      "before": {
+        "revision": "2",
+        "world_date": "2027-01-01",
+        "events": 2,
+        "receipts": 2,
+        "active_alerts": 0
+      },
+      "after": {
+        "revision": "3",
+        "world_date": "2027-01-01",
+        "events": 3,
+        "receipts": 3,
+        "active_alerts": 1
+      },
+      "replayEffect": {
+        "revision": "3",
+        "world_date": "2027-01-01",
+        "events": 3,
+        "receipts": 3,
+        "active_alerts": 1
+      },
+      "otherBefore": {
+        "revision": "2",
+        "world_date": "2027-01-01",
+        "events": 2,
+        "receipts": 2,
+        "active_alerts": 0
+      },
+      "otherAfter": {
+        "revision": "2",
+        "world_date": "2027-01-01",
+        "events": 2,
+        "receipts": 2,
+        "active_alerts": 0
+      },
+      "nextCommitment": null,
+      "contractAlerts": [
+        {
+          "occurrenceId": "fixture-player-homonym-a",
+          "name": "Alex Example",
+          "thresholdDate": "2027-01-01",
+          "endsOn": "2027-04-01"
+        }
+      ],
+      "replayResult": {
+        "replayed": true,
+        "alertsUpdated": true
+      }
+    },
+    {
+      "label": "other-save-untouched",
+      "passed": true,
+      "before": {
+        "revision": "2",
+        "world_date": "2027-01-01",
+        "events": 2,
+        "receipts": 2,
+        "active_alerts": 0
+      },
+      "after": {
+        "revision": "3",
+        "world_date": "2027-01-01",
+        "events": 3,
+        "receipts": 3,
+        "active_alerts": 1
+      },
+      "replayEffect": {
+        "revision": "3",
+        "world_date": "2027-01-01",
+        "events": 3,
+        "receipts": 3,
+        "active_alerts": 1
+      },
+      "otherBefore": {
+        "revision": "2",
+        "world_date": "2027-01-01",
+        "events": 2,
+        "receipts": 2,
+        "active_alerts": 0
+      },
+      "otherAfter": {
+        "revision": "2",
+        "world_date": "2027-01-01",
+        "events": 2,
+        "receipts": 2,
+        "active_alerts": 0
+      },
+      "nextCommitment": null,
+      "contractAlerts": [
+        {
+          "occurrenceId": "fixture-player-homonym-a",
+          "name": "Alex Example",
+          "thresholdDate": "2027-01-01",
+          "endsOn": "2027-04-01"
+        }
+      ],
+      "replayResult": {
+        "replayed": true,
+        "alertsUpdated": true
+      }
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "scenario": {
+    "worldDate": "2027-01-01",
+    "nextMatch": null,
+    "nextCommitment": {
+      "date": "2027-01-01",
+      "kind": "contract"
+    },
+    "persisted": {
+      "obligations": 0,
+      "recurring_progress": 0,
+      "schedule_progress": 0,
+      "positive_salary": 0
+    },
+    "athlete": {
+      "occurrenceId": "fixture-player-homonym-a",
+      "remaining": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2027-04-01",
+        "state": "active",
+        "years": 0,
+        "months": 3,
+        "totalMonths": 3,
+        "days": 0,
+        "text": "3 meses restantes",
+        "withinSixMonths": true
+      }
+    },
+    "threshold": "2026-10-01",
+    "remaining": {
+      "startsOn": "2027-01-01",
+      "endsOn": "2027-04-01",
+      "state": "active",
+      "years": 0,
+      "months": 3,
+      "totalMonths": 3,
+      "days": 0,
+      "text": "3 meses restantes",
+      "withinSixMonths": true
+    },
+    "alertsBefore": 0
+  },
+  "request": {
+    "job": null,
+    "noCommitment": false,
+    "alertsUpdated": true,
+    "replayed": false,
+    "alertsAfter": 1,
+    "effects": {
+      "before": {
+        "revision": "2",
+        "world_date": "2027-01-01",
+        "events": 2,
+        "receipts": 2,
+        "active_alerts": 0
+      },
+      "after": {
+        "revision": "3",
+        "world_date": "2027-01-01",
+        "events": 3,
+        "receipts": 3,
+        "active_alerts": 1
+      },
+      "replayEffect": {
+        "revision": "3",
+        "world_date": "2027-01-01",
+        "events": 3,
+        "receipts": 3,
+        "active_alerts": 1
+      },
+      "otherBefore": {
+        "revision": "2",
+        "world_date": "2027-01-01",
+        "events": 2,
+        "receipts": 2,
+        "active_alerts": 0
+      },
+      "otherAfter": {
+        "revision": "2",
+        "world_date": "2027-01-01",
+        "events": 2,
+        "receipts": 2,
+        "active_alerts": 0
+      },
+      "nextCommitment": null,
+      "contractAlerts": [
+        {
+          "occurrenceId": "fixture-player-homonym-a",
+          "name": "Alex Example",
+          "thresholdDate": "2027-01-01",
+          "endsOn": "2027-04-01"
+        }
+      ],
+      "replayResult": {
+        "replayed": true,
+        "alertsUpdated": true
+      }
+    }
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29,
+    "variant_versions": 0
+  },
+  "cleanupPassed": true
+}

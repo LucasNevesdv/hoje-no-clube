@@ -7,6 +7,12 @@ import {resolveCareerOrigin,type CareerOrigin} from "../domain/contract-dates.js
 
 export class PostgresTacticsStore implements TacticsStore {
   constructor(private readonly db:PostgresQueryExecutor) {}
+  async isWorldAdvanceProcessing(c:SaveContext):Promise<boolean> {
+    const result=await this.db.query<{active:boolean}>(`SELECT EXISTS(SELECT 1 FROM save_world_advance_jobs
+      WHERE account_id=$1 AND save_id=$2 AND processing_date IS NOT NULL AND status IN ('accepted','running','recoverable','diagnostic')) AS active`,
+      [c.accountId,c.saveId]);
+    return result.rows[0]?.active??false;
+  }
   async read(c:SaveContext,clubId:string):Promise<ConfirmedLineup|null> {
     const r=await this.db.query<{confirmed:ConfirmedLineup}>("SELECT confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2 AND club_id=$3",[c.accountId,c.saveId,clubId]);
     return r.rows[0]?.confirmed??null;

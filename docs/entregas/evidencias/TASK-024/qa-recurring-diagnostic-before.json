@@ -1,0 +1,138 @@
+{
+  "at": "2026-12-16T14:23:50.546Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "migrations": 29
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "job-accepted",
+      "passed": true,
+      "jobId": "f761a16a-d1ed-4746-9d22-d943ff3fd9a9"
+    },
+    {
+      "label": "permanent-invalid-override-repeats-without-new-date-or-revision",
+      "passed": true,
+      "errors": [
+        "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE",
+        "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE"
+      ],
+      "workSteps": 60,
+      "firstFailure": {
+        "status": "recoverable",
+        "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE",
+        "lease_cleared": false,
+        "cursor_date": "2027-01-30",
+        "processing_date": "2027-01-31",
+        "steps": 29
+      },
+      "job": {
+        "status": "recoverable",
+        "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE",
+        "lease_cleared": false,
+        "cursor_date": "2027-01-30",
+        "processing_date": "2027-01-31",
+        "steps": 29
+      },
+      "worldDate": "2027-01-30",
+      "revision": "61",
+      "firstDate": "2027-01-30",
+      "firstRevision": "61"
+    },
+    {
+      "label": "permanent-invalid-override-must-be-diagnostic-not-recoverable",
+      "passed": false,
+      "errors": [
+        "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE",
+        "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE"
+      ],
+      "workSteps": 60,
+      "firstFailure": {
+        "status": "recoverable",
+        "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE",
+        "lease_cleared": false,
+        "cursor_date": "2027-01-30",
+        "processing_date": "2027-01-31",
+        "steps": 29
+      },
+      "job": {
+        "status": "recoverable",
+        "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE",
+        "lease_cleared": false,
+        "cursor_date": "2027-01-30",
+        "processing_date": "2027-01-31",
+        "steps": 29
+      },
+      "worldDate": "2027-01-30",
+      "revision": "61",
+      "firstDate": "2027-01-30",
+      "firstRevision": "61"
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "result": {
+    "errors": [
+      "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE",
+      "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE"
+    ],
+    "workSteps": 60,
+    "firstFailure": {
+      "status": "recoverable",
+      "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE",
+      "lease_cleared": false,
+      "cursor_date": "2027-01-30",
+      "processing_date": "2027-01-31",
+      "steps": 29
+    },
+    "job": {
+      "status": "recoverable",
+      "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE",
+      "lease_cleared": false,
+      "cursor_date": "2027-01-30",
+      "processing_date": "2027-01-31",
+      "steps": 29
+    },
+    "worldDate": "2027-01-30",
+    "revision": "61",
+    "firstDate": "2027-01-30",
+    "firstRevision": "61"
+  },
+  "error": {
+    "name": "Error",
+    "message": "permanent-invalid-override-must-be-diagnostic-not-recoverable"
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "cleanupPassed": true
+}

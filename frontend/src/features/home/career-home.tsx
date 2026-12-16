@@ -2,8 +2,9 @@ import { ClubCrest } from "../club-crest/club-crest.js";
 import { SquadPreview, navigateCareer } from "../squad/squad-screen.js";
 import { Brand } from "../auth/login-screen.js";
 import { FinancePreview } from "../finance/finance-screen.js";
+import { WorldTimeControls } from "./world-time-controls.js";
 import type { SaveView } from "../../api/saves-api.js";
-import type { PointerEvent as ReactPointerEvent } from "react";
+import { Fragment, type PointerEvent as ReactPointerEvent } from "react";
 import "./career-home.css";
 
 type CareerPanelGroup = "Jornada" | "Elenco" | "Gestão" | "Clube" | "Competições";
@@ -203,7 +204,7 @@ export function CareerHome({ save, login, notice, logoutPending, onLogout, onMyS
           <p className="career-catalog-note">Os demais módulos serão liberados nas próximas etapas.</p>
         </div>
 
-        <div className="career-panel-grid" aria-label="Painéis da carreira">
+        <div className="career-panel-grid" aria-label="Painéis e calendário da carreira">
           {careerPanels.map((definition) => {
             const panel = definition.id === "squad-tactics" ? { ...definition, destination: { href: `/career/${save.id}/squad`, label: "Consultar elenco" } } : definition.id === "finances" ? {...definition,destination:{href:`/career/${save.id}/finance`,label:"Abrir financeiro"}} : definition;
             const content = (
@@ -225,11 +226,13 @@ export function CareerHome({ save, login, notice, logoutPending, onLogout, onMyS
               </>
             );
 
-            if (panel.destination) {
-              return <a key={panel.id} className={`career-panel career-panel--${panel.featured ?? "standard"}`} data-panel-id={panel.id} href={panel.destination.href} onClick={navigateCareer} aria-label={`${panel.title}: ${panel.destination.label}`} onPointerMove={updatePanelPointer}>{content}</a>;
-            }
-
-            return <article key={panel.id} className={`career-panel career-panel--${panel.featured ?? "standard"}`} data-panel-id={panel.id} onPointerMove={updatePanelPointer}>{content}</article>;
+            const element = panel.destination
+              ? <a className={`career-panel career-panel--${panel.featured ?? "standard"}`} data-panel-id={panel.id} href={panel.destination.href} onClick={navigateCareer} aria-label={`${panel.title}: ${panel.destination.label}`} onPointerMove={updatePanelPointer}>{content}</a>
+              : <article className={`career-panel career-panel--${panel.featured ?? "standard"}`} data-panel-id={panel.id} onPointerMove={updatePanelPointer}>{content}</article>;
+            return <Fragment key={panel.id}>
+              {element}
+              {panel.id === "calendar" && <WorldTimeControls saveId={save.id} onUpdated={onRetry} />}
+            </Fragment>;
           })}
         </div>
       </section>

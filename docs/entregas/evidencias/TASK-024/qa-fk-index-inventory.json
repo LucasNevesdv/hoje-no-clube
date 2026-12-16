@@ -1,0 +1,410 @@
+﻿{
+  "relations": [
+    {
+      "child": "account_save_slots",
+      "parent": "saves",
+      "conname": "account_save_slots_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "command_receipts",
+      "parent": "saves",
+      "conname": "command_receipts_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "event_outbox",
+      "parent": "events",
+      "conname": "event_outbox_account_id_save_id_event_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id, event_id) REFERENCES events(account_id, save_id, event_id) ON DELETE CASCADE"
+    },
+    {
+      "child": "events",
+      "parent": "command_receipts",
+      "conname": "events_account_id_save_id_command_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id, command_id) REFERENCES command_receipts(account_id, save_id, command_id) ON DELETE CASCADE"
+    },
+    {
+      "child": "events",
+      "parent": "saves",
+      "conname": "events_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_contract_expiry_alerts",
+      "parent": "saves",
+      "conname": "save_contract_expiry_alerts_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_entries",
+      "parent": "catalog_clubs",
+      "conname": "save_finance_entries_source_sha256_club_id_fkey",
+      "definition": "FOREIGN KEY (source_sha256, club_id) REFERENCES catalog_clubs(source_sha256, id) ON DELETE RESTRICT"
+    },
+    {
+      "child": "save_finance_entries",
+      "parent": "catalog_clubs",
+      "conname": "save_finance_entries_source_sha256_counterparty_club_id_fkey",
+      "definition": "FOREIGN KEY (source_sha256, counterparty_club_id) REFERENCES catalog_clubs(source_sha256, id) ON DELETE RESTRICT"
+    },
+    {
+      "child": "save_finance_entries",
+      "parent": "save_finance_openings",
+      "conname": "save_finance_entries_account_id_save_id_club_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id, club_id) REFERENCES save_finance_openings(account_id, save_id, club_id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_entries",
+      "parent": "save_finance_transactions",
+      "conname": "save_finance_entries_account_id_save_id_transaction_id_sou_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id, transaction_id, source_sha256) REFERENCES save_finance_transactions(account_id, save_id, transaction_id, source_sha256) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_obligation_alerts",
+      "parent": "events",
+      "conname": "save_finance_obligation_alerts_account_id_save_id_event_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id, event_id) REFERENCES events(account_id, save_id, event_id) ON DELETE RESTRICT"
+    },
+    {
+      "child": "save_finance_obligation_alerts",
+      "parent": "save_finance_openings",
+      "conname": "save_finance_obligation_alerts_account_id_save_id_club_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id, club_id) REFERENCES save_finance_openings(account_id, save_id, club_id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_obligation_alerts",
+      "parent": "saves",
+      "conname": "save_finance_obligation_alerts_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_obligations",
+      "parent": "catalog_clubs",
+      "conname": "save_finance_obligations_source_sha256_club_id_fkey",
+      "definition": "FOREIGN KEY (source_sha256, club_id) REFERENCES catalog_clubs(source_sha256, id) ON DELETE RESTRICT"
+    },
+    {
+      "child": "save_finance_obligations",
+      "parent": "catalog_clubs",
+      "conname": "save_finance_obligations_source_sha256_counterparty_id_fkey",
+      "definition": "FOREIGN KEY (source_sha256, counterparty_id) REFERENCES catalog_clubs(source_sha256, id) ON DELETE RESTRICT"
+    },
+    {
+      "child": "save_finance_obligations",
+      "parent": "catalog_import_versions",
+      "conname": "save_finance_obligations_source_sha256_fkey",
+      "definition": "FOREIGN KEY (source_sha256) REFERENCES catalog_import_versions(source_sha256) ON DELETE RESTRICT"
+    },
+    {
+      "child": "save_finance_obligations",
+      "parent": "events",
+      "conname": "save_finance_obligations_account_id_save_id_created_event__fkey",
+      "definition": "FOREIGN KEY (account_id, save_id, created_event_id) REFERENCES events(account_id, save_id, event_id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_obligations",
+      "parent": "events",
+      "conname": "save_finance_obligations_account_id_save_id_settlement_eve_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id, settlement_event_id) REFERENCES events(account_id, save_id, event_id) ON DELETE RESTRICT"
+    },
+    {
+      "child": "save_finance_obligations",
+      "parent": "save_finance_openings",
+      "conname": "save_finance_obligations_account_id_save_id_club_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id, club_id) REFERENCES save_finance_openings(account_id, save_id, club_id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_obligations",
+      "parent": "save_finance_openings",
+      "conname": "save_finance_obligations_account_id_save_id_counterparty_i_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id, counterparty_id) REFERENCES save_finance_openings(account_id, save_id, club_id) ON DELETE RESTRICT"
+    },
+    {
+      "child": "save_finance_obligations",
+      "parent": "save_finance_transactions",
+      "conname": "save_finance_obligations_account_id_save_id_settlement_tra_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id, settlement_transaction_id, source_sha256) REFERENCES save_finance_transactions(account_id, save_id, transaction_id, source_sha256) ON DELETE RESTRICT"
+    },
+    {
+      "child": "save_finance_obligations",
+      "parent": "saves",
+      "conname": "save_finance_obligations_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_openings",
+      "parent": "catalog_clubs",
+      "conname": "save_finance_openings_source_sha256_club_id_fkey",
+      "definition": "FOREIGN KEY (source_sha256, club_id) REFERENCES catalog_clubs(source_sha256, id) ON DELETE RESTRICT"
+    },
+    {
+      "child": "save_finance_openings",
+      "parent": "saves",
+      "conname": "save_finance_openings_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_recurring_progress",
+      "parent": "saves",
+      "conname": "save_finance_recurring_progress_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_recurring_schedule_progress",
+      "parent": "saves",
+      "conname": "save_finance_recurring_schedule_progres_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_salary_cuts",
+      "parent": "saves",
+      "conname": "save_finance_salary_cuts_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_salary_terms",
+      "parent": "saves",
+      "conname": "save_finance_salary_terms_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_transactions",
+      "parent": "catalog_import_versions",
+      "conname": "save_finance_transactions_source_sha256_fkey",
+      "definition": "FOREIGN KEY (source_sha256) REFERENCES catalog_import_versions(source_sha256) ON DELETE RESTRICT"
+    },
+    {
+      "child": "save_finance_transactions",
+      "parent": "command_receipts",
+      "conname": "save_finance_transactions_account_id_save_id_command_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id, command_id) REFERENCES command_receipts(account_id, save_id, command_id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_transactions",
+      "parent": "events",
+      "conname": "save_finance_transactions_account_id_save_id_event_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id, event_id) REFERENCES events(account_id, save_id, event_id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_transactions",
+      "parent": "save_finance_transactions",
+      "conname": "save_finance_transactions_account_id_save_id_original_tran_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id, original_transaction_id, source_sha256) REFERENCES save_finance_transactions(account_id, save_id, transaction_id, source_sha256) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_finance_transactions",
+      "parent": "saves",
+      "conname": "save_finance_transactions_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_tactics",
+      "parent": "saves",
+      "conname": "save_tactics_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_tactics_choices",
+      "parent": "saves",
+      "conname": "save_tactics_choices_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_world_advance_jobs",
+      "parent": "saves",
+      "conname": "save_world_advance_jobs_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_world_initializations",
+      "parent": "events",
+      "conname": "save_world_initializations_account_id_save_id_requested_ev_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id, requested_event_id) REFERENCES events(account_id, save_id, event_id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_world_initializations",
+      "parent": "saves",
+      "conname": "save_world_initializations_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "child": "save_worlds",
+      "parent": "saves",
+      "conname": "save_worlds_account_id_save_id_fkey",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    }
+  ],
+  "indexes": [
+    {
+      "tablename": "command_receipts",
+      "indexname": "command_receipts_account_id_save_id_command_id_key",
+      "indexdef": "CREATE UNIQUE INDEX command_receipts_account_id_save_id_command_id_key ON public.command_receipts USING btree (account_id, save_id, command_id)"
+    },
+    {
+      "tablename": "command_receipts",
+      "indexname": "command_receipts_account_id_save_id_idempotency_key_key",
+      "indexdef": "CREATE UNIQUE INDEX command_receipts_account_id_save_id_idempotency_key_key ON public.command_receipts USING btree (account_id, save_id, idempotency_key)"
+    },
+    {
+      "tablename": "command_receipts",
+      "indexname": "command_receipts_pkey",
+      "indexdef": "CREATE UNIQUE INDEX command_receipts_pkey ON public.command_receipts USING btree (command_id)"
+    },
+    {
+      "tablename": "events",
+      "indexname": "events_account_id_save_id_aggregate_revision_event_index_key",
+      "indexdef": "CREATE UNIQUE INDEX events_account_id_save_id_aggregate_revision_event_index_key ON public.events USING btree (account_id, save_id, aggregate_revision, event_index)"
+    },
+    {
+      "tablename": "events",
+      "indexname": "events_account_id_save_id_event_id_key",
+      "indexdef": "CREATE UNIQUE INDEX events_account_id_save_id_event_id_key ON public.events USING btree (account_id, save_id, event_id)"
+    },
+    {
+      "tablename": "events",
+      "indexname": "events_pkey",
+      "indexdef": "CREATE UNIQUE INDEX events_pkey ON public.events USING btree (event_id)"
+    },
+    {
+      "tablename": "events",
+      "indexname": "events_save_sequence_idx",
+      "indexdef": "CREATE INDEX events_save_sequence_idx ON public.events USING btree (account_id, save_id, aggregate_revision, event_index)"
+    },
+    {
+      "tablename": "save_finance_entries",
+      "indexname": "save_finance_entries_club_account_idx",
+      "indexdef": "CREATE INDEX save_finance_entries_club_account_idx ON public.save_finance_entries USING btree (account_id, save_id, club_id, account_code, transaction_id)"
+    },
+    {
+      "tablename": "save_finance_entries",
+      "indexname": "save_finance_entries_pkey",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_entries_pkey ON public.save_finance_entries USING btree (account_id, save_id, transaction_id, entry_number)"
+    },
+    {
+      "tablename": "save_finance_obligation_alerts",
+      "indexname": "save_finance_obligation_alerts_pkey",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_obligation_alerts_pkey ON public.save_finance_obligation_alerts USING btree (account_id, save_id, club_id, game_date)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_account_id_save_id_obligation_id_s_key",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_obligations_account_id_save_id_obligation_id_s_key ON public.save_finance_obligations USING btree (account_id, save_id, obligation_id, source_sha256)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_account_id_save_id_settlement_even_key",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_obligations_account_id_save_id_settlement_even_key ON public.save_finance_obligations USING btree (account_id, save_id, settlement_event_id)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_account_id_save_id_settlement_tran_key",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_obligations_account_id_save_id_settlement_tran_key ON public.save_finance_obligations USING btree (account_id, save_id, settlement_transaction_id)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_account_id_save_id_source_type_sou_key",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_obligations_account_id_save_id_source_type_sou_key ON public.save_finance_obligations USING btree (account_id, save_id, source_type, source_id, installment_number)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_agenda_idx",
+      "indexdef": "CREATE INDEX save_finance_obligations_agenda_idx ON public.save_finance_obligations USING btree (account_id, save_id, club_id, due_date, state, category)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_counterparty_idx",
+      "indexdef": "CREATE INDEX save_finance_obligations_counterparty_idx ON public.save_finance_obligations USING btree (account_id, save_id, counterparty_id, due_date, state) WHERE (counterparty_type = 'club'::text)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_due_idx",
+      "indexdef": "CREATE INDEX save_finance_obligations_due_idx ON public.save_finance_obligations USING btree (account_id, save_id, due_date, obligation_id) WHERE (state = 'scheduled'::text)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_pkey",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_obligations_pkey ON public.save_finance_obligations USING btree (obligation_id)"
+    },
+    {
+      "tablename": "save_finance_openings",
+      "indexname": "save_finance_openings_pkey",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_openings_pkey ON public.save_finance_openings USING btree (account_id, save_id, club_id)"
+    },
+    {
+      "tablename": "save_finance_recurring_progress",
+      "indexname": "save_finance_recurring_progress_pkey",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_recurring_progress_pkey ON public.save_finance_recurring_progress USING btree (account_id, save_id)"
+    },
+    {
+      "tablename": "save_finance_recurring_schedule_progress",
+      "indexname": "save_finance_recurring_schedule_progress_pkey",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_recurring_schedule_progress_pkey ON public.save_finance_recurring_schedule_progress USING btree (account_id, save_id)"
+    },
+    {
+      "tablename": "save_finance_salary_cuts",
+      "indexname": "save_finance_salary_cuts_pkey",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_salary_cuts_pkey ON public.save_finance_salary_cuts USING btree (account_id, save_id, kind, subject_id, effective_on)"
+    },
+    {
+      "tablename": "save_finance_salary_terms",
+      "indexname": "save_finance_salary_terms_account_id_save_id_kind_subject_i_key",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_salary_terms_account_id_save_id_kind_subject_i_key ON public.save_finance_salary_terms USING btree (account_id, save_id, kind, subject_id, starts_on)"
+    },
+    {
+      "tablename": "save_finance_salary_terms",
+      "indexname": "save_finance_salary_terms_active_idx",
+      "indexdef": "CREATE INDEX save_finance_salary_terms_active_idx ON public.save_finance_salary_terms USING btree (account_id, save_id, club_id, starts_on, ends_on)"
+    },
+    {
+      "tablename": "save_finance_salary_terms",
+      "indexname": "save_finance_salary_terms_pkey",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_salary_terms_pkey ON public.save_finance_salary_terms USING btree (account_id, save_id, term_id)"
+    },
+    {
+      "tablename": "save_finance_salary_terms",
+      "indexname": "save_finance_salary_terms_subject_idx",
+      "indexdef": "CREATE INDEX save_finance_salary_terms_subject_idx ON public.save_finance_salary_terms USING btree (account_id, save_id, kind, subject_id, starts_on)"
+    },
+    {
+      "tablename": "save_finance_transactions",
+      "indexname": "save_finance_single_full_reversal_idx",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_single_full_reversal_idx ON public.save_finance_transactions USING btree (account_id, save_id, original_transaction_id) WHERE (original_transaction_id IS NOT NULL)"
+    },
+    {
+      "tablename": "save_finance_transactions",
+      "indexname": "save_finance_transactions_account_id_save_id_event_id_key",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_transactions_account_id_save_id_event_id_key ON public.save_finance_transactions USING btree (account_id, save_id, event_id)"
+    },
+    {
+      "tablename": "save_finance_transactions",
+      "indexname": "save_finance_transactions_account_id_save_id_source_type_so_key",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_transactions_account_id_save_id_source_type_so_key ON public.save_finance_transactions USING btree (account_id, save_id, source_type, source_id)"
+    },
+    {
+      "tablename": "save_finance_transactions",
+      "indexname": "save_finance_transactions_account_id_save_id_transaction_id_key",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_transactions_account_id_save_id_transaction_id_key ON public.save_finance_transactions USING btree (account_id, save_id, transaction_id, source_sha256)"
+    },
+    {
+      "tablename": "save_finance_transactions",
+      "indexname": "save_finance_transactions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_transactions_pkey ON public.save_finance_transactions USING btree (transaction_id)"
+    },
+    {
+      "tablename": "saves",
+      "indexname": "saves_account_id_id_key",
+      "indexdef": "CREATE UNIQUE INDEX saves_account_id_id_key ON public.saves USING btree (account_id, id)"
+    },
+    {
+      "tablename": "saves",
+      "indexname": "saves_account_lifecycle_updated_idx",
+      "indexdef": "CREATE INDEX saves_account_lifecycle_updated_idx ON public.saves USING btree (account_id, lifecycle_state, updated_at DESC) WHERE (lifecycle_state IS NOT NULL)"
+    },
+    {
+      "tablename": "saves",
+      "indexname": "saves_pkey",
+      "indexdef": "CREATE UNIQUE INDEX saves_pkey ON public.saves USING btree (id)"
+    }
+  ]
+}

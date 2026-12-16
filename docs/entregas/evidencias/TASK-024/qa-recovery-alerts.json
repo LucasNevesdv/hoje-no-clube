@@ -1,0 +1,332 @@
+{
+  "at": "2026-12-16T13:22:26.025Z",
+  "target": "2027-07-02",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-empty-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "official_players": 78405,
+      "official_matches": 8232,
+      "active_catalog": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c"
+    },
+    {
+      "label": "qa-catalog-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "official_players": 78405,
+      "official_matches": 8232,
+      "active_catalog": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c"
+    },
+    {
+      "label": "created-account",
+      "passed": true
+    },
+    {
+      "label": "save-1-ready",
+      "passed": true
+    },
+    {
+      "label": "save-2-ready",
+      "passed": true
+    },
+    {
+      "label": "initial-date-a",
+      "passed": true,
+      "actual": "2027-01-01"
+    },
+    {
+      "label": "copy-blocked-while-world-job-active",
+      "passed": true
+    },
+    {
+      "label": "same-key-replays-same-job",
+      "passed": true
+    },
+    {
+      "label": "different-key-cannot-create-second-active-job",
+      "passed": true
+    },
+    {
+      "label": "checkpoint-step-0-claimed",
+      "passed": true
+    },
+    {
+      "label": "checkpoint-step-1-claimed",
+      "passed": true
+    },
+    {
+      "label": "durable-inflight-checkpoint",
+      "passed": true,
+      "confirmed_date": "2027-01-01",
+      "processing_date": "2027-01-02",
+      "cursor_date": "2027-01-01",
+      "status": "accepted"
+    },
+    {
+      "label": "target-completion",
+      "passed": true,
+      "status": "completed",
+      "actual": "2027-07-02",
+      "attempts": 379
+    },
+    {
+      "label": "db-consistency-target-days",
+      "passed": true,
+      "save_date": "2027-07-02",
+      "world_date": "2027-07-02",
+      "jobs": 1,
+      "days": 182,
+      "duplicate_obligations": 0
+    },
+    {
+      "label": "no-future-settlements",
+      "passed": true,
+      "finances": [
+        {
+          "date": "2027-01-31",
+          "source_type": "salary.player",
+          "count": 4,
+          "amount_cents": "1600000"
+        },
+        {
+          "date": "2027-02-28",
+          "source_type": "salary.player",
+          "count": 4,
+          "amount_cents": "1600000"
+        },
+        {
+          "date": "2027-03-31",
+          "source_type": "salary.player",
+          "count": 4,
+          "amount_cents": "1600000"
+        },
+        {
+          "date": "2027-04-30",
+          "source_type": "salary.player",
+          "count": 4,
+          "amount_cents": "1600000"
+        },
+        {
+          "date": "2027-05-31",
+          "source_type": "salary.player",
+          "count": 4,
+          "amount_cents": "1600000"
+        },
+        {
+          "date": "2027-06-30",
+          "source_type": "salary.player",
+          "count": 4,
+          "amount_cents": "1600000"
+        }
+      ]
+    },
+    {
+      "label": "cash-reconciles-with-ledger",
+      "passed": true,
+      "opening_cents": "5000000",
+      "cash_delta_cents": "-4800000",
+      "transactions": 24,
+      "overview_cents": "200000"
+    },
+    {
+      "label": "alert-at-six-month-threshold",
+      "passed": true,
+      "alerts": [
+        {
+          "occurrence_id": "fixture-player-keeper",
+          "threshold_date": "2027-07-01",
+          "ends_on": "2028-01-01",
+          "created_game_date": "2027-07-01",
+          "active": true
+        }
+      ]
+    },
+    {
+      "label": "save-isolation",
+      "passed": true,
+      "before": "2027-01-01",
+      "after": "2027-01-01"
+    },
+    {
+      "label": "lost-response-replay-after-completion",
+      "passed": true
+    },
+    {
+      "label": "completed-save-copy-usable",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "label": "copy-has-confirmed-date-without-live-job",
+      "passed": true,
+      "date": "2027-07-02",
+      "tableCount": 29
+    },
+    {
+      "label": "copy-preserves-alerts-and-finance",
+      "passed": true,
+      "copyUsable": true,
+      "worldDate": "2027-07-02",
+      "hasActiveJobTable": false,
+      "alerts": {
+        "live": 1,
+        "copied": 1,
+        "activeLive": 1,
+        "activeCopied": 1
+      },
+      "finance": {
+        "live": {
+          "entries": 48,
+          "amount_cents": "0"
+        },
+        "copiedEntries": 48,
+        "copiedAmountCents": "0"
+      }
+    },
+    {
+      "label": "corrupted-only-own-qa-copy",
+      "passed": true
+    },
+    {
+      "label": "corrupted-alert-owner-copy-rejected",
+      "passed": true,
+      "field": "save_contract_expiry_alerts[0].account_id",
+      "rejected": true
+    }
+  ],
+  "saves": [
+    {
+      "saveId": "bf53ec06-d230-5e3a-be7a-d370ff4740c1",
+      "target": "2027-07-02",
+      "result": {
+        "save_date": "2027-07-02",
+        "world_date": "2027-07-02",
+        "jobs": 1,
+        "days": 182,
+        "duplicate_obligations": 0
+      },
+      "steps": 379
+    },
+    {
+      "saveId": "bd2dc89a-6989-584e-9c06-17b509f085e8",
+      "worldDate": "2027-01-01",
+      "revision": "2"
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "official_players": 78405,
+    "official_matches": 8232,
+    "active_catalog": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c"
+  },
+  "restart": {
+    "checkpoint": {
+      "confirmed_date": "2027-01-01",
+      "processing_date": "2027-01-02",
+      "cursor_date": "2027-01-01",
+      "status": "accepted"
+    },
+    "checkpointSteps": 2,
+    "newComposition": true
+  },
+  "finances": [
+    {
+      "date": "2027-01-31",
+      "source_type": "salary.player",
+      "count": 4,
+      "amount_cents": "1600000"
+    },
+    {
+      "date": "2027-02-28",
+      "source_type": "salary.player",
+      "count": 4,
+      "amount_cents": "1600000"
+    },
+    {
+      "date": "2027-03-31",
+      "source_type": "salary.player",
+      "count": 4,
+      "amount_cents": "1600000"
+    },
+    {
+      "date": "2027-04-30",
+      "source_type": "salary.player",
+      "count": 4,
+      "amount_cents": "1600000"
+    },
+    {
+      "date": "2027-05-31",
+      "source_type": "salary.player",
+      "count": 4,
+      "amount_cents": "1600000"
+    },
+    {
+      "date": "2027-06-30",
+      "source_type": "salary.player",
+      "count": 4,
+      "amount_cents": "1600000"
+    }
+  ],
+  "cash": {
+    "opening_cents": "5000000",
+    "cash_delta_cents": "-4800000",
+    "transactions": 24,
+    "overview_cents": "200000"
+  },
+  "alerts": [
+    {
+      "occurrence_id": "fixture-player-keeper",
+      "threshold_date": "2027-07-01",
+      "ends_on": "2028-01-01",
+      "created_game_date": "2027-07-01",
+      "active": true
+    }
+  ],
+  "recovery": {
+    "copyUsable": true,
+    "worldDate": "2027-07-02",
+    "hasActiveJobTable": false,
+    "alerts": {
+      "live": 1,
+      "copied": 1,
+      "activeLive": 1,
+      "activeCopied": 1
+    },
+    "finance": {
+      "live": {
+        "entries": 48,
+        "amount_cents": "0"
+      },
+      "copiedEntries": 48,
+      "copiedAmountCents": "0"
+    },
+    "corruption": {
+      "field": "save_contract_expiry_alerts[0].account_id",
+      "rejected": true
+    }
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "official_players": 78405,
+    "official_matches": 8232,
+    "active_catalog": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c"
+  },
+  "cleanupPassed": true
+}

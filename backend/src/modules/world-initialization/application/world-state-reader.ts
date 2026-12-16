@@ -24,7 +24,7 @@ export interface WorldRosterPlayer {
   initialState: unknown;
   financialData: unknown;
   contractData: unknown;
-  contract: { yearsRemaining: number; monthlySalaryCents: string; assignmentKind: string } | null;
+  contract: { yearsRemaining: number; monthlySalaryCents: string; assignmentKind: string; remaining: import("../../tactics/domain/contract-dates.js").ContractRemaining; precontractEligible: boolean } | null;
 }
 
 export interface WorldRosterResult {
@@ -122,6 +122,16 @@ export interface WorldPlayerSummary {
   primaryPosition: string;
   overall: number;
   marketStatus: WorldPlayerMarketStatus;
+  contract: WorldPlayerContract | null;
+}
+
+export interface WorldPlayerContract {
+  clubId: string;
+  yearsRemaining: number;
+  monthlySalaryCents: string;
+  assignmentKind: string;
+  remaining: import("../../tactics/domain/contract-dates.js").ContractRemaining;
+  precontractEligible: boolean;
 }
 
 export interface WorldPotentialEstimate {
@@ -149,7 +159,6 @@ export interface WorldPlayerProfile extends WorldPlayerSummary {
   summaryAttributes: unknown;
   overallByPosition: unknown;
   potential: WorldPotentialEstimate;
-  contract: { clubId: string; yearsRemaining: number; monthlySalaryCents: string; assignmentKind: string } | null;
   history: { preCareer: WorldPlayerHistoryFact; career: WorldPlayerHistoryFact };
 }
 

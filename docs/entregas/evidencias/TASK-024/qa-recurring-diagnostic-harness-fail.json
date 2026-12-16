@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-16T14:23:10.088Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "migrations": 29
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "job-accepted",
+      "passed": true,
+      "jobId": "13441a24-0bb6-4073-a81c-748345065fea"
+    },
+    {
+      "label": "permanent-invalid-override-repeats-without-date-or-revision",
+      "passed": false,
+      "errors": [
+        null,
+        null
+      ],
+      "job": {
+        "status": "accepted",
+        "failure_code": null,
+        "lease_cleared": true,
+        "cursor_date": "2027-01-01",
+        "processing_date": "2027-01-02",
+        "steps": 0
+      },
+      "worldDate": "2027-01-01",
+      "revision": "3",
+      "initialRevision": "2"
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "result": {
+    "errors": [
+      null,
+      null
+    ],
+    "job": {
+      "status": "accepted",
+      "failure_code": null,
+      "lease_cleared": true,
+      "cursor_date": "2027-01-01",
+      "processing_date": "2027-01-02",
+      "steps": 0
+    },
+    "worldDate": "2027-01-01",
+    "revision": "3",
+    "initialRevision": "2"
+  },
+  "error": {
+    "name": "Error",
+    "message": "permanent-invalid-override-repeats-without-date-or-revision"
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "cleanupPassed": true
+}

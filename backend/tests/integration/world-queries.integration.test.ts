@@ -250,8 +250,8 @@ it("consulta clubes e jogadores pela sessão HTTP, aplica o estado efetivo e man
 
   const released = await api(`/saves/${saveA}/world/players?marketStatus=free&minimumOverall=74&maximumOverall=74&position=RB`, owner.cookie);
   expect(released.status).toBe(200);
-  const releasedPage = await released.json() as { total: number; items: Array<{ occurrenceId: string; club: unknown; marketStatus: string }> };
-  expect(releasedPage).toMatchObject({ total: 1, items: [{ occurrenceId: homonymA, club: null, marketStatus: "free" }] });
+  const releasedPage = await released.json() as { total: number; items: Array<{ occurrenceId: string; club: unknown; contract: unknown; marketStatus: string }> };
+  expect(releasedPage).toMatchObject({ total: 1, items: [{ occurrenceId: homonymA, club: null, contract: null, marketStatus: "free" }] });
   const freeProfileResponse = await api(`/saves/${saveA}/world/players/${homonymA}`, owner.cookie);
   expect(freeProfileResponse.status).toBe(200);
   const freeProfile = await freeProfileResponse.json() as { ageYears: number; ageBasis: string; club: unknown; contract: unknown; potential: unknown; history: { preCareer: { status: string }; career: { status: string } } };
@@ -264,12 +264,13 @@ it("consulta clubes e jogadores pela sessão HTTP, aplica o estado efetivo e man
   const freeAResponse = await api(`/saves/${saveA}/world/players?marketStatus=free&name=Alex%20Example`, owner.cookie);
   expect((await clubRosterA.json() as { items: Array<{ occurrenceId: string }> }).items.some((item) => item.occurrenceId === homonymA)).toBe(false);
   expect((await freeAResponse.json() as { items: Array<{ occurrenceId: string }> }).items.map((item) => item.occurrenceId)).toContain(homonymA);
-  const bHomonym = await clubRosterB.json() as { items: Array<{ occurrenceId: string }> };
+  const bHomonym = await clubRosterB.json() as { items: Array<{ occurrenceId: string; contract: unknown }> };
   expect(bHomonym.items.map((item) => item.occurrenceId)).toContain(homonymA);
   const bProfileResponse = await api(`/saves/${saveB}/world/players/${homonymA}`, owner.cookie);
   const bProfile = await bProfileResponse.json() as { contract: { monthlySalaryCents: string; yearsRemaining: number } | null; club: { id: string; divisionName: string } | null };
   expect(bProfileResponse.status).toBe(200);
   expect(bProfile).toMatchObject({ club: { id: fixtureClub, divisionName: "Série A" }, contract: { monthlySalaryCents: athleteB.contract?.monthlySalaryCents, yearsRemaining: athleteB.contract?.yearsRemaining } });
+  expect(bHomonym.items.find(item => item.occurrenceId === homonymA)?.contract).toEqual(bProfile.contract);
 
   const combinedPlayerFilters = await api(`/saves/${saveB}/world/players?countryId=fixture-country-testland&clubId=${fixtureClub}&name=Alex%20Example&minimumOverall=60&maximumOverall=60`, owner.cookie);
   const combinedPlayers = await combinedPlayerFilters.json() as { total: number; items: Array<{ occurrenceId?: string; club?: { divisionName: string } | null } & Record<string, unknown>> };
@@ -280,9 +281,9 @@ it("consulta clubes e jogadores pela sessão HTTP, aplica o estado efetivo e man
   expect(combinedPlayers.items[0]).not.toHaveProperty("potential");
 
   const homonymsFirst = await api(`/saves/${saveB}/world/players?name=Alex%20Example&page=1&pageSize=1`, owner.cookie);
-  const firstPage = await homonymsFirst.json() as { total: number; items: Array<{ occurrenceId: string }> };
+  const firstPage = await homonymsFirst.json() as { total: number; items: Array<{ occurrenceId: string; contract: unknown }> };
   const homonymsSecond = await api(`/saves/${saveB}/world/players?name=Alex%20Example&page=2&pageSize=1`, owner.cookie);
-  const secondPage = await homonymsSecond.json() as { total: number; items: Array<{ occurrenceId: string }> };
+  const secondPage = await homonymsSecond.json() as { total: number; items: Array<{ occurrenceId: string; contract: unknown }> };
   const repeatedFirst = await api(`/saves/${saveB}/world/players?name=Alex%20Example&page=1&pageSize=1`, owner.cookie);
   expect(firstPage.total).toBe(2);
   expect(firstPage.items[0]?.occurrenceId).toBe(homonymA);
@@ -290,7 +291,9 @@ it("consulta clubes e jogadores pela sessão HTTP, aplica o estado efetivo e man
   expect((await repeatedFirst.json() as typeof firstPage).items).toEqual(firstPage.items);
   for (const id of [homonymA, homonymB]) {
     const profile = await api(`/saves/${saveB}/world/players/${id}`, owner.cookie);
-    expect((await profile.json() as { occurrenceId: string }).occurrenceId).toBe(id);
+    const body = await profile.json() as { occurrenceId: string; contract: unknown };
+    expect(body.occurrenceId).toBe(id);
+    expect((id === homonymA ? firstPage : secondPage).items[0]?.contract).toEqual(body.contract);
   }
 
   await migratorPool.query(
@@ -357,9 +360,12 @@ it("consulta clubes e jogadores pela sessão HTTP, aplica o estado efetivo e man
 
   const legacyList = await api(`/saves/${legacySave}/world/players?clubId=${fixtureClub}&name=Alex%20Example`, owner.cookie);
   expect(legacyList.status).toBe(200);
-  expect(await legacyList.json()).toMatchObject({ worldBaseVersion: 0, items: [{ occurrenceId: homonymA, marketStatus: "contracted" }] });
+  const legacyPage = await legacyList.json() as { worldBaseVersion: number; items: Array<{ occurrenceId: string; marketStatus: string; contract: unknown }> };
+  expect(legacyPage).toMatchObject({ worldBaseVersion: 0, items: [{ occurrenceId: homonymA, marketStatus: "contracted" }] });
   const legacyProfile = await api(`/saves/${legacySave}/world/players/${homonymA}`, owner.cookie);
-  expect(await legacyProfile.json()).toMatchObject({ worldBaseVersion: 0, club: { id: fixtureClub }, contract: { monthlySalaryCents: "400000" } });
+  const legacyBody = await legacyProfile.json() as { contract: unknown };
+  expect(legacyBody).toMatchObject({ worldBaseVersion: 0, club: { id: fixtureClub }, contract: { monthlySalaryCents: "400000" } });
+  expect(legacyPage.items.find(item => item.occurrenceId === homonymA)?.contract).toEqual(legacyBody.contract);
 
   const missingSession = await api(`/saves/${saveA}/world/players`);
   expect(missingSession.status).toBe(401);

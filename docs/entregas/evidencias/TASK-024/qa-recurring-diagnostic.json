@@ -1,0 +1,140 @@
+{
+  "at": "2026-12-16T14:28:46.348Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "migrations": 29
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "job-accepted",
+      "passed": true,
+      "jobId": "2b79bef2-bf32-44f4-874e-68b7a210a6bb"
+    },
+    {
+      "label": "permanent-invalid-override-stops-without-new-date-or-revision",
+      "passed": true,
+      "errors": [
+        "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE"
+      ],
+      "workSteps": 60,
+      "firstFailure": {
+        "status": "diagnostic",
+        "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE",
+        "lease_cleared": true,
+        "cursor_date": "2027-01-30",
+        "processing_date": "2027-01-31",
+        "steps": 29
+      },
+      "secondClaim": {
+        "claimed": false
+      },
+      "job": {
+        "status": "diagnostic",
+        "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE",
+        "lease_cleared": true,
+        "cursor_date": "2027-01-30",
+        "processing_date": "2027-01-31",
+        "steps": 29
+      },
+      "worldDate": "2027-01-30",
+      "revision": "61",
+      "firstDate": "2027-01-30",
+      "firstRevision": "61"
+    },
+    {
+      "label": "permanent-invalid-override-must-be-diagnostic-not-recoverable",
+      "passed": true,
+      "errors": [
+        "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE"
+      ],
+      "workSteps": 60,
+      "firstFailure": {
+        "status": "diagnostic",
+        "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE",
+        "lease_cleared": true,
+        "cursor_date": "2027-01-30",
+        "processing_date": "2027-01-31",
+        "steps": 29
+      },
+      "secondClaim": {
+        "claimed": false
+      },
+      "job": {
+        "status": "diagnostic",
+        "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE",
+        "lease_cleared": true,
+        "cursor_date": "2027-01-30",
+        "processing_date": "2027-01-31",
+        "steps": 29
+      },
+      "worldDate": "2027-01-30",
+      "revision": "61",
+      "firstDate": "2027-01-30",
+      "firstRevision": "61"
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "result": {
+    "errors": [
+      "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE"
+    ],
+    "workSteps": 60,
+    "firstFailure": {
+      "status": "diagnostic",
+      "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE",
+      "lease_cleared": true,
+      "cursor_date": "2027-01-30",
+      "processing_date": "2027-01-31",
+      "steps": 29
+    },
+    "secondClaim": {
+      "claimed": false
+    },
+    "job": {
+      "status": "diagnostic",
+      "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE",
+      "lease_cleared": true,
+      "cursor_date": "2027-01-30",
+      "processing_date": "2027-01-31",
+      "steps": 29
+    },
+    "worldDate": "2027-01-30",
+    "revision": "61",
+    "firstDate": "2027-01-30",
+    "firstRevision": "61"
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "cleanupPassed": true
+}

@@ -1,0 +1,137 @@
+{
+  "at": "2026-12-16T14:29:11.061Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "migrations": 29
+    },
+    {
+      "label": "fixture-club-found",
+      "passed": true
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "genuine-empty-agenda-no-salary-revenue-match-or-contract",
+      "passed": true,
+      "worldDate": "2027-01-01",
+      "nextCommitment": null,
+      "nextMatch": null,
+      "roster": 0,
+      "persisted": {
+        "obligations": 0,
+        "terms": 0,
+        "matches": 0
+      }
+    },
+    {
+      "label": "continue-no-op-without-fabricated-day-or-job",
+      "passed": true,
+      "first": {
+        "job": null,
+        "replayed": false,
+        "noCommitment": true,
+        "alertsUpdated": false
+      },
+      "replay": {
+        "job": null,
+        "replayed": true,
+        "noCommitment": true,
+        "alertsUpdated": false
+      },
+      "after": {
+        "date": "2027-01-01",
+        "revision": "2",
+        "job": null,
+        "nextCommitment": null
+      }
+    },
+    {
+      "label": "same-key-empty-agenda-replay-stable",
+      "passed": true,
+      "first": {
+        "job": null,
+        "replayed": false,
+        "noCommitment": true,
+        "alertsUpdated": false
+      },
+      "replay": {
+        "job": null,
+        "replayed": true,
+        "noCommitment": true,
+        "alertsUpdated": false
+      },
+      "after": {
+        "date": "2027-01-01",
+        "revision": "2",
+        "job": null,
+        "nextCommitment": null
+      }
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "initial": {
+    "worldDate": "2027-01-01",
+    "nextCommitment": null,
+    "nextMatch": null,
+    "roster": 0,
+    "persisted": {
+      "obligations": 0,
+      "terms": 0,
+      "matches": 0
+    }
+  },
+  "result": {
+    "first": {
+      "job": null,
+      "replayed": false,
+      "noCommitment": true,
+      "alertsUpdated": false
+    },
+    "replay": {
+      "job": null,
+      "replayed": true,
+      "noCommitment": true,
+      "alertsUpdated": false
+    },
+    "after": {
+      "date": "2027-01-01",
+      "revision": "2",
+      "job": null,
+      "nextCommitment": null
+    }
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "variantRemaining": 0,
+  "cleanupPassed": true
+}

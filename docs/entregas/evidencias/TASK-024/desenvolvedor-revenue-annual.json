@@ -1,0 +1,180 @@
+{
+  "at": "2026-12-16T12:48:35.209Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "migrations": 29
+    },
+    {
+      "label": "fixture-club-found",
+      "passed": true
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "no-positive-salary-no-materialized-obligation",
+      "passed": true,
+      "obligations": 0,
+      "recurring_progress": 0,
+      "schedule_progress": 0,
+      "positive_salary": 0
+    },
+    {
+      "label": "real-sponsor-term-due",
+      "passed": true,
+      "competence": "2027-12",
+      "dueDate": "2027-12-31",
+      "amountCents": "240000",
+      "installmentNumber": 1
+    },
+    {
+      "label": "sponsor-due-in-agenda-and-continue",
+      "passed": true,
+      "job": {
+        "targetDate": "2027-12-31",
+        "status": "accepted"
+      },
+      "noCommitment": false
+    },
+    {
+      "label": "no-cash-before-due",
+      "passed": true
+    },
+    {
+      "label": "sponsor-target-completed",
+      "passed": true
+    },
+    {
+      "0": {
+        "due_date": "2027-12-31",
+        "settled_date": "2027-12-31",
+        "amount_cents": "240000",
+        "transaction_date": "2027-12-31"
+      },
+      "label": "sponsor-cash-only-on-due",
+      "passed": true
+    },
+    {
+      "label": "second-annual-installment-visible-after-first",
+      "passed": true,
+      "nextCommitment": {
+        "date": "2028-12-31",
+        "kind": "finance"
+      },
+      "expectedDue": "2028-12-31"
+    },
+    {
+      "label": "second-annual-continue-target",
+      "passed": true
+    },
+    {
+      "label": "second-annual-target-completed",
+      "passed": true
+    },
+    {
+      "0": {
+        "due_date": "2027-12-31",
+        "settled_date": "2027-12-31",
+        "amount_cents": "240000",
+        "transaction_date": "2027-12-31"
+      },
+      "1": {
+        "due_date": "2028-12-31",
+        "settled_date": "2028-12-31",
+        "amount_cents": "240000",
+        "transaction_date": "2028-12-31"
+      },
+      "label": "two-annual-installments-on-correct-dates",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "scenario": {
+    "worldDate": "2027-01-01",
+    "nextMatch": null,
+    "nextCommitment": {
+      "date": "2027-12-31",
+      "kind": "finance"
+    },
+    "persisted": {
+      "obligations": 0,
+      "recurring_progress": 0,
+      "schedule_progress": 0,
+      "positive_salary": 0
+    },
+    "sponsor": {
+      "competence": "2027-12",
+      "dueDate": "2027-12-31",
+      "amountCents": "240000",
+      "installmentNumber": 1
+    }
+  },
+  "request": {
+    "job": {
+      "targetDate": "2027-12-31",
+      "status": "accepted"
+    },
+    "noCommitment": false
+  },
+  "settledSponsor": [
+    {
+      "due_date": "2027-12-31",
+      "settled_date": "2027-12-31",
+      "amount_cents": "240000",
+      "transaction_date": "2027-12-31"
+    }
+  ],
+  "second": {
+    "nextCommitment": {
+      "date": "2028-12-31",
+      "kind": "finance"
+    },
+    "expectedDue": "2028-12-31"
+  },
+  "bothInstallments": [
+    {
+      "due_date": "2027-12-31",
+      "settled_date": "2027-12-31",
+      "amount_cents": "240000",
+      "transaction_date": "2027-12-31"
+    },
+    {
+      "due_date": "2028-12-31",
+      "settled_date": "2028-12-31",
+      "amount_cents": "240000",
+      "transaction_date": "2028-12-31"
+    }
+  ],
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "cleanupPassed": true
+}

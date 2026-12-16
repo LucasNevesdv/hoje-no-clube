@@ -1,0 +1,29 @@
+{
+  "measurements": [
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "overflow": 0,
+      "touchPoints": 1,
+      "coarse": true,
+      "firstPanelBottom": 355.875
+    },
+    {
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "overflow": 0,
+      "touchPoints": 1,
+      "coarse": true,
+      "firstPanelBottom": 370.46875
+    }
+  ],
+  "continueHitbox": {
+    "width": 275.5,
+    "height": 44
+  },
+  "continueKeyboardFocused": true
+}

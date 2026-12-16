@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-16T13:03:03.961Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "actual-world-date-before-start",
+      "passed": true
+    },
+    {
+      "label": "login",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "label": "world-time-get",
+      "passed": true,
+      "status": 200,
+      "worldDate": "2027-01-02",
+      "contractAlerts": []
+    },
+    {
+      "label": "legacy-premature-alert-not-visible-before-checkpoint",
+      "passed": true,
+      "status": 200,
+      "worldDate": "2027-01-02",
+      "contractAlerts": []
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "http": {
+    "status": 200,
+    "worldDate": "2027-01-02",
+    "contractAlerts": []
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "cleanupPassed": true
+}

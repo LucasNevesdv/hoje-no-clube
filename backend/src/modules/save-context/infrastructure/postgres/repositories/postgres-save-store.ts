@@ -30,6 +30,15 @@ export class PostgresSaveStore implements SaveStore {
     return result.rows[0] ? toSaveRecord(result.rows[0]) : null;
   }
 
+  async isWorldAdvanceProcessing(context: SaveContext): Promise<boolean> {
+    assertSaveContext(context);
+    const result = await this.executor.query<{ active: boolean }>(`SELECT EXISTS(SELECT 1 FROM save_world_advance_jobs
+      WHERE account_id=$1 AND save_id=$2 AND processing_date IS NOT NULL
+        AND status IN ('accepted','running','recoverable','diagnostic')) AS active`,
+    [context.accountId,context.saveId]);
+    return result.rows[0]?.active ?? false;
+  }
+
   async advanceRevision(
     context: SaveContext,
     expectedRevision: bigint

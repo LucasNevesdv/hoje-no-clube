@@ -43,3 +43,44 @@ export function resolveContractDates(data:unknown,contract:{yearsRemaining:numbe
     startsOnSource:explicitStart?"effective_contract_date":origin?.source??"unknown",
     endsOnSource:explicitEnd?"effective_contract_date":endsOn?"initial_duration":"unknown",origin};
 }
+
+function addMonthsClamped(date: string, months: number): string {
+  const [year, month, day] = date.split("-").map(Number) as [number, number, number];
+  const first = new Date(Date.UTC(year, month - 1 + months, 1));
+  const last = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+  first.setUTCDate(Math.min(day, last));
+  return first.toISOString().slice(0, 10);
+}
+export const shiftCalendarMonths = addMonthsClamped;
+export const contractSixMonthThreshold = (endsOn: string): string => addMonthsClamped(endsOn, -6);
+
+export interface ContractRemaining {
+  startsOn: string | null; endsOn: string | null; state: "active" | "future" | "expired" | "unknown";
+  years: number | null; months: number | null; totalMonths: number | null; days: number | null; text: string; withinSixMonths: boolean;
+}
+export function contractRemaining(worldDate: string, startsOn: string | null, endsOn: string | null): ContractRemaining {
+  if (!calendarDate(worldDate) || !startsOn || !calendarDate(startsOn) ||
+      !endsOn || !calendarDate(endsOn) || startsOn >= endsOn) return {
+    startsOn, endsOn, state: "unknown", years: null, months: null, totalMonths: null, days: null,
+    text: "Prazo não informado", withinSixMonths: false
+  };
+  if (worldDate >= endsOn) return { startsOn, endsOn, state: "expired", years: 0, months: 0, totalMonths: 0, days: 0,
+    text: "Contrato vencido", withinSixMonths: false };
+  if (worldDate < startsOn) return {
+    startsOn, endsOn, state: "future", years: null, months: null, totalMonths: null, days: null,
+    text: "Vínculo ainda não iniciado", withinSixMonths: false
+  };
+  let fullMonths = 0;
+  while (addMonthsClamped(endsOn, -(fullMonths + 1)) >= worldDate) fullMonths += 1;
+  const anchor = addMonthsClamped(endsOn, -fullMonths);
+  const days = Math.round((Date.parse(`${anchor}T00:00:00Z`) - Date.parse(`${worldDate}T00:00:00Z`)) / 86_400_000);
+  const years = Math.floor(fullMonths / 12), months = fullMonths % 12;
+  const pieces = [years ? `${years} ${years === 1 ? "ano" : "anos"}` : "", months ? `${months} ${months === 1 ? "mês" : "meses"}` : "", days ? `${days} ${days === 1 ? "dia" : "dias"}` : ""].filter(Boolean);
+  const suffix = pieces.length === 1 && (years === 1 || months === 1 || days === 1) ? "restante" : "restantes";
+  return { startsOn, endsOn, state: "active", years, months, totalMonths: fullMonths, days,
+    text: `${pieces.join(" e ")} ${suffix}`, withinSixMonths: worldDate >= contractSixMonthThreshold(endsOn) };
+}
+
+export function precontractTemporalEligibility(ageYears: number | null, remaining: ContractRemaining): boolean {
+  return ageYears !== null && ageYears >= 24 && remaining.state === "active" && remaining.withinSixMonths;
+}

@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-16T13:31:40.046Z",
+  "checks": [
+    {
+      "name": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "name": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c"
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "honest-loading-before-first-get",
+      "passed": true,
+      "blocked": 2,
+      "text": "Consultando calendário e próximos compromissos...",
+      "busy": "true"
+    },
+    {
+      "name": "real-commitment-after-get",
+      "passed": true,
+      "text": "Próximo vencimento: 31/01/2027"
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c"
+  },
+  "blocked": 2,
+  "beforeResponseText": "Consultando calendário e próximos compromissos...",
+  "beforeResponseBusy": "true",
+  "emptyVisibleBeforeGet": false,
+  "continueDisabledBeforeGet": true,
+  "afterResponseText": "Próximo vencimento: 31/01/2027",
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c"
+  },
+  "cleanupPassed": true
+}

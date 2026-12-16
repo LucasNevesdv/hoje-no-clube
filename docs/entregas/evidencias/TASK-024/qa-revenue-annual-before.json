@@ -1,0 +1,169 @@
+{
+  "at": "2026-12-16T12:42:24.663Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "migrations": 29
+    },
+    {
+      "label": "fixture-club-found",
+      "passed": true
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "no-positive-salary-no-materialized-obligation",
+      "passed": true,
+      "obligations": 0,
+      "recurring_progress": 0,
+      "schedule_progress": 0,
+      "positive_salary": 0
+    },
+    {
+      "label": "real-24-month-annual-terms",
+      "passed": true,
+      "worldDate": "2027-01-01",
+      "nextMatch": null,
+      "nextCommitment": {
+        "date": "2027-12-31",
+        "kind": "finance"
+      },
+      "persisted": {
+        "obligations": 0,
+        "recurring_progress": 0,
+        "schedule_progress": 0,
+        "positive_salary": 0
+      },
+      "sponsorFirst": {
+        "competence": "2027-12",
+        "dueDate": "2027-12-31",
+        "amountCents": "240000",
+        "installmentNumber": 1
+      },
+      "sponsorSecond": {
+        "competence": "2028-12",
+        "dueDate": "2028-12-31",
+        "amountCents": "240000",
+        "installmentNumber": 2
+      }
+    },
+    {
+      "label": "first-annual-due-in-agenda-and-continue",
+      "passed": true,
+      "job": {
+        "targetDate": "2027-12-31",
+        "status": "accepted"
+      },
+      "noCommitment": false
+    },
+    {
+      "label": "first-annual-paid",
+      "passed": true,
+      "steps": 764,
+      "dueState": {
+        "world_date": "2027-12-31",
+        "first_settled": 1,
+        "cash_delta": "240000"
+      }
+    },
+    {
+      "label": "second-annual-due-after-paid-first",
+      "passed": false,
+      "steps": 764,
+      "dueState": {
+        "world_date": "2027-12-31",
+        "first_settled": 1,
+        "cash_delta": "240000"
+      },
+      "nextCommitment": null,
+      "secondRequest": {
+        "job": null,
+        "noCommitment": true
+      }
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "scenario": {
+    "worldDate": "2027-01-01",
+    "nextMatch": null,
+    "nextCommitment": {
+      "date": "2027-12-31",
+      "kind": "finance"
+    },
+    "persisted": {
+      "obligations": 0,
+      "recurring_progress": 0,
+      "schedule_progress": 0,
+      "positive_salary": 0
+    },
+    "sponsorFirst": {
+      "competence": "2027-12",
+      "dueDate": "2027-12-31",
+      "amountCents": "240000",
+      "installmentNumber": 1
+    },
+    "sponsorSecond": {
+      "competence": "2028-12",
+      "dueDate": "2028-12-31",
+      "amountCents": "240000",
+      "installmentNumber": 2
+    }
+  },
+  "request": {
+    "job": {
+      "targetDate": "2027-12-31",
+      "status": "accepted"
+    },
+    "noCommitment": false
+  },
+  "afterFirst": {
+    "steps": 764,
+    "dueState": {
+      "world_date": "2027-12-31",
+      "first_settled": 1,
+      "cash_delta": "240000"
+    },
+    "nextCommitment": null,
+    "secondRequest": {
+      "job": null,
+      "noCommitment": true
+    }
+  },
+  "error": {
+    "name": "Error",
+    "message": "second-annual-due-after-paid-first"
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29,
+    "variant_versions": 0
+  },
+  "cleanupPassed": true
+}

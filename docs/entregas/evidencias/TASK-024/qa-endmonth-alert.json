@@ -1,0 +1,699 @@
+{
+  "at": "2026-12-16T14:18:52.384Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "migrations": 29
+    },
+    {
+      "label": "domain-jan31-feb-common-leap-and-feb29-origin",
+      "passed": true,
+      "leapOrigin": {
+        "startsOn": "2028-02-29",
+        "endsOn": "2029-02-28",
+        "dateSource": "initial_duration_anchored",
+        "startsOnSource": "initialization_event",
+        "endsOnSource": "initial_duration",
+        "origin": {
+          "date": "2028-02-29",
+          "source": "initialization_event",
+          "referenceId": "qa-origin"
+        }
+      },
+      "jan31": {
+        "startsOn": "2026-01-01",
+        "endsOn": "2027-01-31",
+        "state": "active",
+        "years": 0,
+        "months": 0,
+        "totalMonths": 0,
+        "days": 1,
+        "text": "1 dia restante",
+        "withinSixMonths": true
+      },
+      "febCommon": {
+        "startsOn": "2026-01-01",
+        "endsOn": "2027-02-28",
+        "state": "active",
+        "years": 0,
+        "months": 0,
+        "totalMonths": 0,
+        "days": 1,
+        "text": "1 dia restante",
+        "withinSixMonths": true
+      },
+      "febLeap": {
+        "startsOn": "2026-01-01",
+        "endsOn": "2028-02-29",
+        "state": "active",
+        "years": 0,
+        "months": 0,
+        "totalMonths": 0,
+        "days": 1,
+        "text": "1 dia restante",
+        "withinSixMonths": true
+      }
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "common-six-month-threshold-day-before",
+      "passed": true,
+      "worldDate": "2027-02-27",
+      "next": {
+        "date": "2027-02-28",
+        "kind": "finance"
+      },
+      "active": [],
+      "a": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2027-08-31",
+        "state": "active",
+        "years": 0,
+        "months": 6,
+        "totalMonths": 6,
+        "days": 1,
+        "text": "6 meses e 1 dia restantes",
+        "withinSixMonths": false
+      },
+      "b": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2028-08-31",
+        "state": "active",
+        "years": 1,
+        "months": 6,
+        "totalMonths": 18,
+        "days": 1,
+        "text": "1 ano e 6 meses e 1 dia restantes",
+        "withinSixMonths": false
+      },
+      "alerts": []
+    },
+    {
+      "label": "common-endmonth-alert-exact-threshold",
+      "passed": true,
+      "worldDate": "2027-02-28",
+      "next": {
+        "date": "2027-03-31",
+        "kind": "finance"
+      },
+      "active": [
+        {
+          "occurrenceId": "fixture-player-homonym-a",
+          "name": "Alex Example",
+          "thresholdDate": "2027-02-28",
+          "endsOn": "2027-08-31"
+        }
+      ],
+      "a": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2027-08-31",
+        "state": "active",
+        "years": 0,
+        "months": 6,
+        "totalMonths": 6,
+        "days": 0,
+        "text": "6 meses restantes",
+        "withinSixMonths": true
+      },
+      "b": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2028-08-31",
+        "state": "active",
+        "years": 1,
+        "months": 6,
+        "totalMonths": 18,
+        "days": 0,
+        "text": "1 ano e 6 meses restantes",
+        "withinSixMonths": false
+      },
+      "alerts": [
+        {
+          "occurrence_id": "fixture-player-homonym-a",
+          "threshold_date": "2027-02-28",
+          "created_game_date": "2027-02-28",
+          "ends_on": "2027-08-31",
+          "active": true
+        }
+      ]
+    },
+    {
+      "label": "day-after-common-threshold-no-duplicate",
+      "passed": true,
+      "worldDate": "2027-03-01",
+      "next": {
+        "date": "2027-03-31",
+        "kind": "finance"
+      },
+      "active": [
+        {
+          "occurrenceId": "fixture-player-homonym-a",
+          "name": "Alex Example",
+          "thresholdDate": "2027-02-28",
+          "endsOn": "2027-08-31"
+        }
+      ],
+      "a": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2027-08-31",
+        "state": "active",
+        "years": 0,
+        "months": 5,
+        "totalMonths": 5,
+        "days": 30,
+        "text": "5 meses e 30 dias restantes",
+        "withinSixMonths": true
+      },
+      "b": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2028-08-31",
+        "state": "active",
+        "years": 1,
+        "months": 5,
+        "totalMonths": 17,
+        "days": 30,
+        "text": "1 ano e 5 meses e 30 dias restantes",
+        "withinSixMonths": false
+      },
+      "alerts": [
+        {
+          "occurrence_id": "fixture-player-homonym-a",
+          "threshold_date": "2027-02-28",
+          "created_game_date": "2027-02-28",
+          "ends_on": "2027-08-31",
+          "active": true
+        }
+      ]
+    },
+    {
+      "label": "leap-six-month-threshold-day-before",
+      "passed": true,
+      "steps": 974,
+      "worldDate": "2028-02-28",
+      "next": {
+        "date": "2028-02-29",
+        "kind": "finance"
+      },
+      "active": [],
+      "a": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2027-08-31",
+        "state": "expired",
+        "years": 0,
+        "months": 0,
+        "totalMonths": 0,
+        "days": 0,
+        "text": "Contrato vencido",
+        "withinSixMonths": false
+      },
+      "b": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2028-08-31",
+        "state": "active",
+        "years": 0,
+        "months": 6,
+        "totalMonths": 6,
+        "days": 1,
+        "text": "6 meses e 1 dia restantes",
+        "withinSixMonths": false
+      },
+      "alerts": [
+        {
+          "occurrence_id": "fixture-player-homonym-a",
+          "threshold_date": "2027-02-28",
+          "created_game_date": "2027-02-28",
+          "ends_on": "2027-08-31",
+          "active": false
+        }
+      ]
+    },
+    {
+      "label": "leap-endmonth-alert-exact-threshold-old-expired",
+      "passed": true,
+      "common": {
+        "worldDate": "2027-02-28",
+        "next": {
+          "date": "2027-03-31",
+          "kind": "finance"
+        },
+        "active": [
+          {
+            "occurrenceId": "fixture-player-homonym-a",
+            "name": "Alex Example",
+            "thresholdDate": "2027-02-28",
+            "endsOn": "2027-08-31"
+          }
+        ],
+        "a": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-08-31",
+          "state": "active",
+          "years": 0,
+          "months": 6,
+          "totalMonths": 6,
+          "days": 0,
+          "text": "6 meses restantes",
+          "withinSixMonths": true
+        },
+        "b": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-08-31",
+          "state": "active",
+          "years": 1,
+          "months": 6,
+          "totalMonths": 18,
+          "days": 0,
+          "text": "1 ano e 6 meses restantes",
+          "withinSixMonths": false
+        },
+        "alerts": [
+          {
+            "occurrence_id": "fixture-player-homonym-a",
+            "threshold_date": "2027-02-28",
+            "created_game_date": "2027-02-28",
+            "ends_on": "2027-08-31",
+            "active": true
+          }
+        ]
+      },
+      "afterCommon": {
+        "worldDate": "2027-03-01",
+        "next": {
+          "date": "2027-03-31",
+          "kind": "finance"
+        },
+        "active": [
+          {
+            "occurrenceId": "fixture-player-homonym-a",
+            "name": "Alex Example",
+            "thresholdDate": "2027-02-28",
+            "endsOn": "2027-08-31"
+          }
+        ],
+        "a": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-08-31",
+          "state": "active",
+          "years": 0,
+          "months": 5,
+          "totalMonths": 5,
+          "days": 30,
+          "text": "5 meses e 30 dias restantes",
+          "withinSixMonths": true
+        },
+        "b": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-08-31",
+          "state": "active",
+          "years": 1,
+          "months": 5,
+          "totalMonths": 17,
+          "days": 30,
+          "text": "1 ano e 5 meses e 30 dias restantes",
+          "withinSixMonths": false
+        },
+        "alerts": [
+          {
+            "occurrence_id": "fixture-player-homonym-a",
+            "threshold_date": "2027-02-28",
+            "created_game_date": "2027-02-28",
+            "ends_on": "2027-08-31",
+            "active": true
+          }
+        ]
+      },
+      "beforeLeap": {
+        "worldDate": "2028-02-28",
+        "next": {
+          "date": "2028-02-29",
+          "kind": "finance"
+        },
+        "active": [],
+        "a": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-08-31",
+          "state": "expired",
+          "years": 0,
+          "months": 0,
+          "totalMonths": 0,
+          "days": 0,
+          "text": "Contrato vencido",
+          "withinSixMonths": false
+        },
+        "b": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-08-31",
+          "state": "active",
+          "years": 0,
+          "months": 6,
+          "totalMonths": 6,
+          "days": 1,
+          "text": "6 meses e 1 dia restantes",
+          "withinSixMonths": false
+        },
+        "alerts": [
+          {
+            "occurrence_id": "fixture-player-homonym-a",
+            "threshold_date": "2027-02-28",
+            "created_game_date": "2027-02-28",
+            "ends_on": "2027-08-31",
+            "active": false
+          }
+        ]
+      },
+      "leap": {
+        "worldDate": "2028-02-29",
+        "next": {
+          "date": "2028-03-31",
+          "kind": "finance"
+        },
+        "active": [
+          {
+            "occurrenceId": "fixture-player-keeper",
+            "name": "Morgan Keeper",
+            "thresholdDate": "2028-02-29",
+            "endsOn": "2028-08-31"
+          }
+        ],
+        "a": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-08-31",
+          "state": "expired",
+          "years": 0,
+          "months": 0,
+          "totalMonths": 0,
+          "days": 0,
+          "text": "Contrato vencido",
+          "withinSixMonths": false
+        },
+        "b": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2028-08-31",
+          "state": "active",
+          "years": 0,
+          "months": 6,
+          "totalMonths": 6,
+          "days": 0,
+          "text": "6 meses restantes",
+          "withinSixMonths": true
+        },
+        "alerts": [
+          {
+            "occurrence_id": "fixture-player-homonym-a",
+            "threshold_date": "2027-02-28",
+            "created_game_date": "2027-02-28",
+            "ends_on": "2027-08-31",
+            "active": false
+          },
+          {
+            "occurrence_id": "fixture-player-keeper",
+            "threshold_date": "2028-02-29",
+            "created_game_date": "2028-02-29",
+            "ends_on": "2028-08-31",
+            "active": true
+          }
+        ]
+      },
+      "steps": [
+        118,
+        4,
+        3,
+        974,
+        5
+      ]
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "pureBoundary": {
+    "leapOrigin": {
+      "startsOn": "2028-02-29",
+      "endsOn": "2029-02-28",
+      "dateSource": "initial_duration_anchored",
+      "startsOnSource": "initialization_event",
+      "endsOnSource": "initial_duration",
+      "origin": {
+        "date": "2028-02-29",
+        "source": "initialization_event",
+        "referenceId": "qa-origin"
+      }
+    },
+    "jan31": {
+      "startsOn": "2026-01-01",
+      "endsOn": "2027-01-31",
+      "state": "active",
+      "years": 0,
+      "months": 0,
+      "totalMonths": 0,
+      "days": 1,
+      "text": "1 dia restante",
+      "withinSixMonths": true
+    },
+    "febCommon": {
+      "startsOn": "2026-01-01",
+      "endsOn": "2027-02-28",
+      "state": "active",
+      "years": 0,
+      "months": 0,
+      "totalMonths": 0,
+      "days": 1,
+      "text": "1 dia restante",
+      "withinSixMonths": true
+    },
+    "febLeap": {
+      "startsOn": "2026-01-01",
+      "endsOn": "2028-02-29",
+      "state": "active",
+      "years": 0,
+      "months": 0,
+      "totalMonths": 0,
+      "days": 1,
+      "text": "1 dia restante",
+      "withinSixMonths": true
+    }
+  },
+  "integrated": {
+    "common": {
+      "worldDate": "2027-02-28",
+      "next": {
+        "date": "2027-03-31",
+        "kind": "finance"
+      },
+      "active": [
+        {
+          "occurrenceId": "fixture-player-homonym-a",
+          "name": "Alex Example",
+          "thresholdDate": "2027-02-28",
+          "endsOn": "2027-08-31"
+        }
+      ],
+      "a": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2027-08-31",
+        "state": "active",
+        "years": 0,
+        "months": 6,
+        "totalMonths": 6,
+        "days": 0,
+        "text": "6 meses restantes",
+        "withinSixMonths": true
+      },
+      "b": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2028-08-31",
+        "state": "active",
+        "years": 1,
+        "months": 6,
+        "totalMonths": 18,
+        "days": 0,
+        "text": "1 ano e 6 meses restantes",
+        "withinSixMonths": false
+      },
+      "alerts": [
+        {
+          "occurrence_id": "fixture-player-homonym-a",
+          "threshold_date": "2027-02-28",
+          "created_game_date": "2027-02-28",
+          "ends_on": "2027-08-31",
+          "active": true
+        }
+      ]
+    },
+    "afterCommon": {
+      "worldDate": "2027-03-01",
+      "next": {
+        "date": "2027-03-31",
+        "kind": "finance"
+      },
+      "active": [
+        {
+          "occurrenceId": "fixture-player-homonym-a",
+          "name": "Alex Example",
+          "thresholdDate": "2027-02-28",
+          "endsOn": "2027-08-31"
+        }
+      ],
+      "a": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2027-08-31",
+        "state": "active",
+        "years": 0,
+        "months": 5,
+        "totalMonths": 5,
+        "days": 30,
+        "text": "5 meses e 30 dias restantes",
+        "withinSixMonths": true
+      },
+      "b": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2028-08-31",
+        "state": "active",
+        "years": 1,
+        "months": 5,
+        "totalMonths": 17,
+        "days": 30,
+        "text": "1 ano e 5 meses e 30 dias restantes",
+        "withinSixMonths": false
+      },
+      "alerts": [
+        {
+          "occurrence_id": "fixture-player-homonym-a",
+          "threshold_date": "2027-02-28",
+          "created_game_date": "2027-02-28",
+          "ends_on": "2027-08-31",
+          "active": true
+        }
+      ]
+    },
+    "beforeLeap": {
+      "worldDate": "2028-02-28",
+      "next": {
+        "date": "2028-02-29",
+        "kind": "finance"
+      },
+      "active": [],
+      "a": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2027-08-31",
+        "state": "expired",
+        "years": 0,
+        "months": 0,
+        "totalMonths": 0,
+        "days": 0,
+        "text": "Contrato vencido",
+        "withinSixMonths": false
+      },
+      "b": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2028-08-31",
+        "state": "active",
+        "years": 0,
+        "months": 6,
+        "totalMonths": 6,
+        "days": 1,
+        "text": "6 meses e 1 dia restantes",
+        "withinSixMonths": false
+      },
+      "alerts": [
+        {
+          "occurrence_id": "fixture-player-homonym-a",
+          "threshold_date": "2027-02-28",
+          "created_game_date": "2027-02-28",
+          "ends_on": "2027-08-31",
+          "active": false
+        }
+      ]
+    },
+    "leap": {
+      "worldDate": "2028-02-29",
+      "next": {
+        "date": "2028-03-31",
+        "kind": "finance"
+      },
+      "active": [
+        {
+          "occurrenceId": "fixture-player-keeper",
+          "name": "Morgan Keeper",
+          "thresholdDate": "2028-02-29",
+          "endsOn": "2028-08-31"
+        }
+      ],
+      "a": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2027-08-31",
+        "state": "expired",
+        "years": 0,
+        "months": 0,
+        "totalMonths": 0,
+        "days": 0,
+        "text": "Contrato vencido",
+        "withinSixMonths": false
+      },
+      "b": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2028-08-31",
+        "state": "active",
+        "years": 0,
+        "months": 6,
+        "totalMonths": 6,
+        "days": 0,
+        "text": "6 meses restantes",
+        "withinSixMonths": true
+      },
+      "alerts": [
+        {
+          "occurrence_id": "fixture-player-homonym-a",
+          "threshold_date": "2027-02-28",
+          "created_game_date": "2027-02-28",
+          "ends_on": "2027-08-31",
+          "active": false
+        },
+        {
+          "occurrence_id": "fixture-player-keeper",
+          "threshold_date": "2028-02-29",
+          "created_game_date": "2028-02-29",
+          "ends_on": "2028-08-31",
+          "active": true
+        }
+      ]
+    },
+    "steps": [
+      118,
+      4,
+      3,
+      974,
+      5
+    ]
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "cleanupPassed": true
+}

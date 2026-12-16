@@ -1,0 +1,151 @@
+﻿{
+  "at": "2026-12-16T11:53:09.549Z",
+  "identity": {
+    "saveId": "50b9a48c-3298-5674-ad6f-851483c59ac9",
+    "worldDate": "2027-07-30",
+    "processingDate": "2027-07-31"
+  },
+  "due": 68055,
+  "plan": {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 18777.6,
+      "Total Cost": 19924.5,
+      "Plan Rows": 256,
+      "Plan Width": 247,
+      "Actual Startup Time": 43.193,
+      "Actual Total Time": 43.194,
+      "Actual Rows": 0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Shared Hit Blocks": 69122,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Incremental Sort",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 18777.6,
+          "Total Cost": 37607.37,
+          "Plan Rows": 4203,
+          "Plan Width": 247,
+          "Actual Startup Time": 43.192,
+          "Actual Total Time": 43.193,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Sort Key": [
+            "due_date",
+            "club_id COLLATE \"C\"",
+            "((beneficiary_sort_key)::text) COLLATE \"C\"",
+            "((beneficiary_id)::text) COLLATE \"C\"",
+            "obligation_id"
+          ],
+          "Presorted Key": [
+            "due_date"
+          ],
+          "Full-sort Groups": {
+            "Group Count": 1,
+            "Sort Methods Used": [
+              "quicksort"
+            ],
+            "Sort Space Memory": {
+              "Average Sort Space Used": 25,
+              "Peak Sort Space Used": 25
+            }
+          },
+          "Shared Hit Blocks": 69122,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "save_finance_obligations_due_idx",
+              "Relation Name": "save_finance_obligations",
+              "Alias": "o",
+              "Startup Cost": 0.42,
+              "Total Cost": 37365.66,
+              "Plan Rows": 4203,
+              "Plan Width": 247,
+              "Actual Startup Time": 43.172,
+              "Actual Total Time": 43.172,
+              "Actual Rows": 0,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Index Cond": "((account_id = '69d55545-38a5-4464-aa49-cc00073e2647'::uuid) AND (save_id = '50b9a48c-3298-5674-ad6f-851483c59ac9'::uuid) AND (due_date <= '2027-07-31'::date))",
+              "Rows Removed by Index Recheck": 0,
+              "Filter": "((counterparty_type <> 'club'::text) AND (direction = 'receivable'::text))",
+              "Rows Removed by Filter": 68055,
+              "Index Searches": 1,
+              "Shared Hit Blocks": 69113,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 47,
+      "Shared Read Blocks": 7,
+      "Shared Dirtied Blocks": 2,
+      "Shared Written Blocks": 7,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.478,
+    "Triggers": [],
+    "Execution Time": 43.218
+  },
+  "activity": [
+    {
+      "pid": 624,
+      "state": "idle in transaction",
+      "wait_event_type": "Client",
+      "wait_event": "ClientRead",
+      "query_seconds": "0.077",
+      "query": "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)\n    SELECT o.obligation_id,o.account_id,o.save_id,o.club_id,o.direction,o.counterparty_type,\n      o.counterparty_id,o.category,o.amount_cents,o.due_date,o.stat"
+    },
+    {
+      "pid": 21960,
+      "state": "active",
+      "wait_event_type": null,
+      "wait_event": null,
+      "query_seconds": "0.011",
+      "query": "INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,aggregate_revision,\n         event_index,event_type,schema_version,effective_game_date,payload)\n       SELECT r.\"eventId\"::uuid"
+    }
+  ]
+}

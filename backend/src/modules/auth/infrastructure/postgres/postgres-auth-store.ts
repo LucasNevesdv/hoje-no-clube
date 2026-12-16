@@ -6,6 +6,17 @@ import type { AuthenticatedPrincipal, LoginCredential } from "../../domain/model
 export class PostgresAuthStore implements AuthStore {
   constructor(private readonly pool: Pool) {}
 
+  async isSaveProcessing(accountId: string, saveId: string): Promise<boolean> {
+    const result = await this.pool.query<{ active: boolean }>(`SELECT EXISTS(SELECT 1 FROM save_world_advance_jobs
+      WHERE account_id=$1 AND save_id=$2 AND processing_date IS NOT NULL AND status IN ('accepted','running','recoverable','diagnostic')) AS active`, [accountId, saveId]);
+    return result.rows[0]?.active ?? false;
+  }
+  async isAccountProcessing(accountId: string): Promise<boolean> {
+    const result = await this.pool.query<{ active: boolean }>(`SELECT EXISTS(SELECT 1 FROM save_world_advance_jobs
+      WHERE account_id=$1 AND processing_date IS NOT NULL AND status IN ('accepted','running','recoverable','diagnostic')) AS active`, [accountId]);
+    return result.rows[0]?.active ?? false;
+  }
+
   async findCredential(loginNormalized: string): Promise<LoginCredential | null> {
     const result = await this.pool.query<{
       account_id: string;

@@ -1191,16 +1191,20 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       await expect(page.locator('[data-panel-id="next-match"]')).toBeVisible();
       const firstPanel = await page.locator('[data-panel-id="next-match"]').boundingBox();
       expect(firstPanel).not.toBeNull();
+      await page.screenshot({ path: resolve(evidenceDirectory, "TASK-024/landscape-after-844x390.png"), scale: "css" });
       expect(firstPanel!.y + firstPanel!.height).toBeLessThanOrEqual(390);
 
+      const landscapeMeasurements: Array<{ viewport: { width: number; height: number }; overflow: number; touchPoints: number; coarse: boolean; firstPanelBottom: number }> = [];
       for (const viewport of [{ width: 844, height: 390 }, { width: 667, height: 375 }]) {
         await page.setViewportSize(viewport);
+        if (viewport.width === 667) await page.screenshot({ path: resolve(evidenceDirectory, "TASK-024/landscape-after-667x375.png"), scale: "css" });
         const layout = await page.evaluate(() => ({
           overflow: document.documentElement.scrollWidth - window.innerWidth,
           touchPoints: navigator.maxTouchPoints,
           coarse: matchMedia("(pointer: coarse)").matches,
           firstPanelBottom: document.querySelector('[data-panel-id="next-match"]')?.getBoundingClientRect().bottom ?? Infinity
         }));
+        landscapeMeasurements.push({ viewport, ...layout });
         expect(layout.overflow).toBe(0);
         expect(layout.touchPoints).toBeGreaterThan(0);
         expect(layout.coarse).toBe(true);
@@ -1208,6 +1212,21 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.screenshot({ path: resolve(evidenceDirectory, `TASK-015-revisao-telefone-${viewport.width}x${viewport.height}-primeira-dobra.png`), scale: "css" });
       }
+      const continueButton = page.getByRole("button", { name: "Continuar", exact: true });
+      await expect(continueButton).toBeEnabled();
+      const continueBox = await continueButton.boundingBox();
+      expect(continueBox).not.toBeNull();
+      expect(continueBox!.width).toBeGreaterThanOrEqual(44);
+      expect(continueBox!.height).toBeGreaterThanOrEqual(44);
+      for (let tab = 0; tab < 6 && !(await continueButton.evaluate(element => element === document.activeElement)); tab += 1) {
+        await page.keyboard.press("Tab");
+      }
+      await expect(continueButton).toBeFocused();
+      await writeFile(resolve(evidenceDirectory, "TASK-024/landscape-layout.json"), JSON.stringify({
+        measurements: landscapeMeasurements,
+        continueHitbox: { width: continueBox!.width, height: continueBox!.height },
+        continueKeyboardFocused: true
+      }, null, 2));
       await page.setViewportSize({ width: 667, height: 375 });
       const model = await migratorPool.query<{ world_model: number }>(
         "SELECT world_model FROM saves WHERE account_id = $1 AND id = $2",

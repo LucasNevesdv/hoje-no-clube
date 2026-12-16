@@ -1,0 +1,141 @@
+{
+  "at": "2026-12-16T13:45:51.683Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "job-requested",
+      "passed": true,
+      "target": "2027-01-02"
+    },
+    {
+      "label": "processing-day-open-before-injected-error",
+      "passed": true,
+      "steps": 1,
+      "partial": {
+        "save_date": "2027-01-01",
+        "revision": "3",
+        "world_date": "2027-01-01",
+        "cursor_date": "2027-01-01",
+        "processing_date": "2027-01-02",
+        "status": "accepted",
+        "job_id": "6333e37d-ca0b-4589-9a27-d99ab138b7fe",
+        "events": 3,
+        "receipts": 4,
+        "transactions": 0
+      }
+    },
+    {
+      "label": "injected-error-was-raised-and-job-recoverable",
+      "passed": true,
+      "errorText": "QA024_FORCE_ROLLBACK",
+      "state": {
+        "save_date": "2027-01-01",
+        "revision": "3",
+        "world_date": "2027-01-01",
+        "cursor_date": "2027-01-01",
+        "processing_date": "2027-01-02",
+        "status": "recoverable",
+        "job_id": "6333e37d-ca0b-4589-9a27-d99ab138b7fe",
+        "events": 3,
+        "receipts": 4,
+        "transactions": 0
+      }
+    },
+    {
+      "label": "failed-day-transaction-rolled-back-date-revision-events-receipts-and-finance",
+      "passed": true,
+      "before": {
+        "save_date": "2027-01-01",
+        "revision": "3",
+        "world_date": "2027-01-01",
+        "cursor_date": "2027-01-01",
+        "processing_date": "2027-01-02",
+        "status": "accepted",
+        "job_id": "6333e37d-ca0b-4589-9a27-d99ab138b7fe",
+        "events": 3,
+        "receipts": 4,
+        "transactions": 0
+      },
+      "after": {
+        "save_date": "2027-01-01",
+        "revision": "3",
+        "world_date": "2027-01-01",
+        "cursor_date": "2027-01-01",
+        "processing_date": "2027-01-02",
+        "status": "recoverable",
+        "job_id": "6333e37d-ca0b-4589-9a27-d99ab138b7fe",
+        "events": 3,
+        "receipts": 4,
+        "transactions": 0
+      }
+    },
+    {
+      "label": "qa-trigger-and-function-removed",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "partial": {
+    "save_date": "2027-01-01",
+    "revision": "3",
+    "world_date": "2027-01-01",
+    "cursor_date": "2027-01-01",
+    "processing_date": "2027-01-02",
+    "status": "accepted",
+    "job_id": "6333e37d-ca0b-4589-9a27-d99ab138b7fe",
+    "events": 3,
+    "receipts": 4,
+    "transactions": 0
+  },
+  "afterError": {
+    "errorText": "QA024_FORCE_ROLLBACK",
+    "state": {
+      "save_date": "2027-01-01",
+      "revision": "3",
+      "world_date": "2027-01-01",
+      "cursor_date": "2027-01-01",
+      "processing_date": "2027-01-02",
+      "status": "recoverable",
+      "job_id": "6333e37d-ca0b-4589-9a27-d99ab138b7fe",
+      "events": 3,
+      "receipts": 4,
+      "transactions": 0
+    }
+  },
+  "triggerRemaining": 0,
+  "functionRemaining": 0,
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "cleanupPassed": true
+}

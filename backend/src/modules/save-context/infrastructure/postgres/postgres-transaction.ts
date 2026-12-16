@@ -12,6 +12,8 @@ import { PostgresSaveStore } from "./repositories/postgres-save-store.js";
 import { PostgresSaveLifecycleStore } from "./repositories/postgres-save-lifecycle-store.js";
 import { PostgresSaveSlotStore } from "./repositories/postgres-save-slot-store.js";
 import { PostgresCatalogSaveReferenceStore } from "./repositories/postgres-catalog-save-reference-store.js";
+import { PostgresWorldTimeStore } from "../../../world-time/infrastructure/postgres/postgres-world-time-store.js";
+import type { WorldTimeStore } from "../../../world-time/application/ports.js";
 
 export interface PostgresQueryExecutor {
   query<Row extends QueryResultRow = QueryResultRow>(
@@ -28,6 +30,7 @@ export class PostgresTransaction implements SaveTransaction, PostgresQueryExecut
   readonly commandReceipts: CommandReceiptStore;
   readonly events: EventStore;
   readonly initialization: InitializationTransitionStore;
+  readonly worldTime: WorldTimeStore;
   private active = true;
 
   constructor(private readonly client: PoolClient) {
@@ -37,6 +40,7 @@ export class PostgresTransaction implements SaveTransaction, PostgresQueryExecut
     this.catalogReferences = new PostgresCatalogSaveReferenceStore(this);
     this.commandReceipts = new PostgresCommandReceiptStore(this);
     this.events = new PostgresEventStore(this);
+    this.worldTime = new PostgresWorldTimeStore(this);
     this.initialization = {
       publishReady: async (context, leaseOwner) => {
         const world = await this.query(

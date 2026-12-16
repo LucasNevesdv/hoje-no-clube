@@ -1,0 +1,157 @@
+{
+  "at": "2026-12-16T14:15:53.526Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "migrations": 29
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "domain-exclusive-end-and-prorata",
+      "passed": true,
+      "expectedJan": {
+        "competence": "2027-01",
+        "dueDate": "2027-01-31",
+        "amountCents": "4516",
+        "installmentNumber": 1
+      },
+      "expectedFeb": null
+    },
+    {
+      "label": "two-month-requested",
+      "passed": true,
+      "target": "2027-03-01"
+    },
+    {
+      "label": "world-after-expiration",
+      "passed": true,
+      "steps": 124,
+      "terminal": {
+        "claimed": true,
+        "jobId": "f695fa9d-3d0c-4aaf-9472-3ffe745b454c",
+        "status": "completed"
+      },
+      "worldDate": "2027-03-01",
+      "remaining": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2027-01-15",
+        "state": "expired",
+        "years": 0,
+        "months": 0,
+        "totalMonths": 0,
+        "days": 0,
+        "text": "Contrato vencido",
+        "withinSixMonths": false
+      },
+      "obligations": [
+        {
+          "source_type": "salary.player",
+          "beneficiary_id": "fixture-player-homonym-a",
+          "amount_cents": "4516",
+          "due_date": "2027-01-31",
+          "state": "settled",
+          "settled_game_date": "2027-01-31"
+        }
+      ],
+      "transactions": 1
+    },
+    {
+      "label": "worker-pays-prorata-once-and-zero-next-competence",
+      "passed": true,
+      "steps": 124,
+      "terminal": {
+        "claimed": true,
+        "jobId": "f695fa9d-3d0c-4aaf-9472-3ffe745b454c",
+        "status": "completed"
+      },
+      "worldDate": "2027-03-01",
+      "remaining": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2027-01-15",
+        "state": "expired",
+        "years": 0,
+        "months": 0,
+        "totalMonths": 0,
+        "days": 0,
+        "text": "Contrato vencido",
+        "withinSixMonths": false
+      },
+      "obligations": [
+        {
+          "source_type": "salary.player",
+          "beneficiary_id": "fixture-player-homonym-a",
+          "amount_cents": "4516",
+          "due_date": "2027-01-31",
+          "state": "settled",
+          "settled_game_date": "2027-01-31"
+        }
+      ],
+      "transactions": 1
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "result": {
+    "steps": 124,
+    "terminal": {
+      "claimed": true,
+      "jobId": "f695fa9d-3d0c-4aaf-9472-3ffe745b454c",
+      "status": "completed"
+    },
+    "worldDate": "2027-03-01",
+    "remaining": {
+      "startsOn": "2027-01-01",
+      "endsOn": "2027-01-15",
+      "state": "expired",
+      "years": 0,
+      "months": 0,
+      "totalMonths": 0,
+      "days": 0,
+      "text": "Contrato vencido",
+      "withinSixMonths": false
+    },
+    "obligations": [
+      {
+        "source_type": "salary.player",
+        "beneficiary_id": "fixture-player-homonym-a",
+        "amount_cents": "4516",
+        "due_date": "2027-01-31",
+        "state": "settled",
+        "settled_game_date": "2027-01-31"
+      }
+    ],
+    "transactions": 1
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "cleanupPassed": true
+}

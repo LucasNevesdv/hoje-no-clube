@@ -4,7 +4,11 @@ export interface SquadPlayer {
   primaryPosition: string; secondaryPositions: string[]; overall: number;
   attributes: Record<string, number>; initialState: Record<string, unknown> | null;
   profile: Record<string, unknown> | null;
-  contract: { yearsRemaining: number; monthlySalaryCents: string } | null;
+  contract: { yearsRemaining: number; monthlySalaryCents: string; remaining: {
+    startsOn: string | null; endsOn: string | null; state: "active" | "future" | "expired" | "unknown";
+    years: number | null; months: number | null; totalMonths: number | null; days: number | null;
+    text: string; withinSixMonths: boolean
+  }; precontractEligible: boolean } | null;
 }
 export interface PlayerProfile extends Omit<SquadPlayer, "profile" | "initialState" | "clubId"> {
   club: { id: string; name: string } | null;

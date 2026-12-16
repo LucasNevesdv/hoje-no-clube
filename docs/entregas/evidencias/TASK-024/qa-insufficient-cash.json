@@ -1,0 +1,141 @@
+{
+  "at": "2026-12-16T13:36:07.388Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405
+    },
+    {
+      "label": "save-99-ready",
+      "passed": true
+    },
+    {
+      "label": "opening-own-save-99",
+      "passed": true,
+      "rows": 1
+    },
+    {
+      "label": "request-99-accepted",
+      "passed": true,
+      "target": "2027-01-02"
+    },
+    {
+      "label": "world-progresses-with-insufficient-99",
+      "passed": true,
+      "worldDate": "2027-01-02",
+      "status": "completed"
+    },
+    {
+      "label": "no-partial-or-impossible-debit-99",
+      "passed": true,
+      "obligation": {
+        "state": "overdue",
+        "amount_cents": "100",
+        "settlement_transaction_id": null,
+        "cash_delta": "0",
+        "open_alerts": 1,
+        "transactions": 0
+      }
+    },
+    {
+      "label": "save-0-ready",
+      "passed": true
+    },
+    {
+      "label": "opening-own-save-0",
+      "passed": true,
+      "rows": 1
+    },
+    {
+      "label": "request-0-accepted",
+      "passed": true,
+      "target": "2027-01-02"
+    },
+    {
+      "label": "world-progresses-with-insufficient-0",
+      "passed": true,
+      "worldDate": "2027-01-02",
+      "status": "completed"
+    },
+    {
+      "label": "no-partial-or-impossible-debit-0",
+      "passed": true,
+      "obligation": {
+        "state": "overdue",
+        "amount_cents": "100",
+        "settlement_transaction_id": null,
+        "cash_delta": "0",
+        "open_alerts": 1,
+        "transactions": 0
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "cash": 99,
+      "steps": 4,
+      "terminal": {
+        "claimed": true,
+        "jobId": "274ca46c-134c-46b7-8747-70f57ac6d9a4",
+        "status": "completed"
+      },
+      "worldDate": "2027-01-02",
+      "jobStatus": "completed",
+      "obligation": {
+        "state": "overdue",
+        "amount_cents": "100",
+        "settlement_transaction_id": null,
+        "cash_delta": "0",
+        "open_alerts": 1,
+        "transactions": 0
+      }
+    },
+    {
+      "cash": 0,
+      "steps": 4,
+      "terminal": {
+        "claimed": true,
+        "jobId": "9b4a16b2-3a57-4434-a564-38ff72a5b706",
+        "status": "completed"
+      },
+      "worldDate": "2027-01-02",
+      "jobStatus": "completed",
+      "obligation": {
+        "state": "overdue",
+        "amount_cents": "100",
+        "settlement_transaction_id": null,
+        "cash_delta": "0",
+        "open_alerts": 1,
+        "transactions": 0
+      }
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "cleanupPassed": true
+}

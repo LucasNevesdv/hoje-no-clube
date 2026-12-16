@@ -92,7 +92,8 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   const preparedBase = world?.storage_model === "catalog_base_v2";
   if (!world || world.status !== "ready" || world.world_date !== save.world_date || world.source_sha256 !== save.catalog_version_sha256) issues.push("WORLD_STATE_INVALID");
   for (const [table, records] of Object.entries(snapshot.tables)) {
-    if (table.startsWith("save_world") || table.startsWith("save_finance") || ["save_tactics","save_tactics_choices","events","command_receipts","event_outbox"].includes(table)) {
+    if (table.startsWith("save_world") || table.startsWith("save_finance") ||
+        ["save_tactics","save_tactics_choices","save_contract_expiry_alerts","events","command_receipts","event_outbox"].includes(table)) {
       if (records.some(row=>row.account_id!==save.account_id || row.save_id!==save.id)) issues.push(`CROSS_SAVE_REFERENCE:${table}`);
     }
   }
@@ -212,6 +213,19 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   const commandsById = new Map(commandRows.map(command => [String(command.command_id), command]));
   const outboxEventIds = new Set(rows("event_outbox").map(row => String(row.event_id)));
   const worldDate = typeof save.world_date === "string" ? save.world_date : "";
+  const contractAlertKeys = new Set<string>();
+  for (const alert of rows("save_contract_expiry_alerts")) {
+    const key = `${String(alert.occurrence_id)}:${String(alert.term_key)}`;
+    const threshold = alert.threshold_date, endsOn = alert.ends_on, created = alert.created_game_date;
+    if (typeof alert.occurrence_id !== "string" || !alert.occurrence_id ||
+        typeof alert.term_key !== "string" || !/^[a-f0-9]{64}$/.test(alert.term_key) ||
+        !isCalendarDate(threshold) || !isCalendarDate(endsOn) || !isCalendarDate(created) ||
+        threshold >= endsOn || created < threshold || created >= endsOn || created > worldDate ||
+        typeof alert.active !== "boolean" || (alert.active && endsOn <= worldDate) || contractAlertKeys.has(key)) {
+      issues.push("CONTRACT_ALERT_INVALID");
+    }
+    contractAlertKeys.add(key);
+  }
   const recurringBatchEvents = new Map(eventRows.filter(event => event.event_type === "finance.recurring-batch-recorded")
     .map(event => [String(event.command_id), event]));
   for (const event of recurringBatchEvents.values()) {

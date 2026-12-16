@@ -1,0 +1,494 @@
+{
+  "at": "2026-12-16T14:09:42.914Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "migrations": 29
+    },
+    {
+      "label": "two-saves-ready",
+      "passed": true
+    },
+    {
+      "label": "homonyms-ages-23-24-identity-and-precontract",
+      "passed": true,
+      "worldDate": "2027-01-01",
+      "next": {
+        "date": "2027-01-01",
+        "kind": "contract"
+      },
+      "athletes": [
+        {
+          "id": "fixture-player-homonym-a",
+          "name": "Alex Example",
+          "age": 23,
+          "contract": {
+            "yearsRemaining": 1,
+            "monthlySalaryCents": "0",
+            "assignmentKind": "career-change",
+            "remaining": {
+              "startsOn": "2027-01-01",
+              "endsOn": "2027-07-01",
+              "state": "active",
+              "years": 0,
+              "months": 6,
+              "totalMonths": 6,
+              "days": 0,
+              "text": "6 meses restantes",
+              "withinSixMonths": true
+            },
+            "precontractEligible": false
+          }
+        },
+        {
+          "id": "fixture-player-homonym-b",
+          "name": "Alex Example",
+          "age": 24,
+          "contract": {
+            "yearsRemaining": 1,
+            "monthlySalaryCents": "0",
+            "assignmentKind": "career-change",
+            "remaining": {
+              "startsOn": "2027-01-01",
+              "endsOn": "2027-07-01",
+              "state": "active",
+              "years": 0,
+              "months": 6,
+              "totalMonths": 6,
+              "days": 0,
+              "text": "6 meses restantes",
+              "withinSixMonths": true
+            },
+            "precontractEligible": true
+          }
+        }
+      ]
+    },
+    {
+      "label": "same-day-contract-alert-due",
+      "passed": true,
+      "worldDate": "2027-01-01",
+      "next": {
+        "date": "2027-01-01",
+        "kind": "contract"
+      },
+      "athletes": [
+        {
+          "id": "fixture-player-homonym-a",
+          "name": "Alex Example",
+          "age": 23,
+          "contract": {
+            "yearsRemaining": 1,
+            "monthlySalaryCents": "0",
+            "assignmentKind": "career-change",
+            "remaining": {
+              "startsOn": "2027-01-01",
+              "endsOn": "2027-07-01",
+              "state": "active",
+              "years": 0,
+              "months": 6,
+              "totalMonths": 6,
+              "days": 0,
+              "text": "6 meses restantes",
+              "withinSixMonths": true
+            },
+            "precontractEligible": false
+          }
+        },
+        {
+          "id": "fixture-player-homonym-b",
+          "name": "Alex Example",
+          "age": 24,
+          "contract": {
+            "yearsRemaining": 1,
+            "monthlySalaryCents": "0",
+            "assignmentKind": "career-change",
+            "remaining": {
+              "startsOn": "2027-01-01",
+              "endsOn": "2027-07-01",
+              "state": "active",
+              "years": 0,
+              "months": 6,
+              "totalMonths": 6,
+              "days": 0,
+              "text": "6 meses restantes",
+              "withinSixMonths": true
+            },
+            "precontractEligible": true
+          }
+        }
+      ]
+    },
+    {
+      "label": "two-homonym-alerts-distinct-other-club-and-save-isolated",
+      "passed": true,
+      "request": {
+        "job": null,
+        "replayed": false,
+        "noCommitment": false,
+        "alertsUpdated": true
+      },
+      "janAlerts": [
+        {
+          "occurrence_id": "fixture-player-homonym-a",
+          "term_key": "ef4e90b0093c6c40752eaca7cf3cbaf45715de8bde17d3a8f82fd377685189d8",
+          "threshold_date": "2027-01-01",
+          "ends_on": "2027-07-01",
+          "created_game_date": "2027-01-01",
+          "active": true
+        },
+        {
+          "occurrence_id": "fixture-player-homonym-b",
+          "term_key": "6d063184ec5b52a442b69564c22fe0a073d4ace45ecd0c48af42cb0dbe4ff224",
+          "threshold_date": "2027-01-01",
+          "ends_on": "2027-07-01",
+          "created_game_date": "2027-01-01",
+          "active": true
+        }
+      ],
+      "otherBefore": {
+        "alerts": 0,
+        "events": 2,
+        "receipts": 2
+      }
+    },
+    {
+      "label": "restart-and-five-gets-read-only",
+      "passed": true,
+      "stable": [
+        {
+          "occurrenceId": "fixture-player-homonym-a",
+          "name": "Alex Example",
+          "thresholdDate": "2027-01-01",
+          "endsOn": "2027-07-01"
+        },
+        {
+          "occurrenceId": "fixture-player-homonym-b",
+          "name": "Alex Example",
+          "thresholdDate": "2027-01-01",
+          "endsOn": "2027-07-01"
+        }
+      ],
+      "beforeReads": {
+        "alerts": 2,
+        "events": 3,
+        "receipts": 3
+      },
+      "afterReads": {
+        "alerts": 2,
+        "events": 3,
+        "receipts": 3
+      }
+    },
+    {
+      "label": "next-day-requested",
+      "passed": true,
+      "next": {
+        "date": "2027-01-02",
+        "kind": "contract"
+      },
+      "job": "baf0fc6c-e748-4c52-a17c-8f0a2457c69d"
+    },
+    {
+      "label": "birthday-24-and-world-date-confirmed",
+      "passed": true,
+      "worldDate": "2027-01-02",
+      "steps": 2,
+      "terminal": {
+        "claimed": true,
+        "jobId": "baf0fc6c-e748-4c52-a17c-8f0a2457c69d",
+        "status": "completed"
+      },
+      "athlete": {
+        "age": 24,
+        "contract": {
+          "yearsRemaining": 1,
+          "monthlySalaryCents": "0",
+          "assignmentKind": "career-change",
+          "remaining": {
+            "startsOn": "2027-01-01",
+            "endsOn": "2027-07-02",
+            "state": "active",
+            "years": 0,
+            "months": 6,
+            "totalMonths": 6,
+            "days": 0,
+            "text": "6 meses restantes",
+            "withinSixMonths": true
+          },
+          "precontractEligible": true
+        }
+      },
+      "alerts": [
+        {
+          "occurrence_id": "fixture-player-homonym-a",
+          "term_key": "ef4e90b0093c6c40752eaca7cf3cbaf45715de8bde17d3a8f82fd377685189d8",
+          "threshold_date": "2027-01-01",
+          "ends_on": "2027-07-01",
+          "created_game_date": "2027-01-01",
+          "active": false
+        },
+        {
+          "occurrence_id": "fixture-player-homonym-a",
+          "term_key": "83274ef9ff7ffb60d2c959a1c3fc1e77866aab86f107cf91494bc3f9f59f0292",
+          "threshold_date": "2027-01-02",
+          "ends_on": "2027-07-02",
+          "created_game_date": "2027-01-02",
+          "active": true
+        },
+        {
+          "occurrence_id": "fixture-player-homonym-b",
+          "term_key": "6d063184ec5b52a442b69564c22fe0a073d4ace45ecd0c48af42cb0dbe4ff224",
+          "threshold_date": "2027-01-01",
+          "ends_on": "2027-07-01",
+          "created_game_date": "2027-01-01",
+          "active": true
+        }
+      ],
+      "otherBefore": {
+        "alerts": 0,
+        "events": 2,
+        "receipts": 2
+      },
+      "otherAfter": {
+        "alerts": 0,
+        "events": 2,
+        "receipts": 2
+      }
+    },
+    {
+      "label": "renewal-deactivates-old-term-and-new-threshold-alert-isolated",
+      "passed": true,
+      "worldDate": "2027-01-02",
+      "steps": 2,
+      "terminal": {
+        "claimed": true,
+        "jobId": "baf0fc6c-e748-4c52-a17c-8f0a2457c69d",
+        "status": "completed"
+      },
+      "athlete": {
+        "age": 24,
+        "contract": {
+          "yearsRemaining": 1,
+          "monthlySalaryCents": "0",
+          "assignmentKind": "career-change",
+          "remaining": {
+            "startsOn": "2027-01-01",
+            "endsOn": "2027-07-02",
+            "state": "active",
+            "years": 0,
+            "months": 6,
+            "totalMonths": 6,
+            "days": 0,
+            "text": "6 meses restantes",
+            "withinSixMonths": true
+          },
+          "precontractEligible": true
+        }
+      },
+      "alerts": [
+        {
+          "occurrence_id": "fixture-player-homonym-a",
+          "term_key": "ef4e90b0093c6c40752eaca7cf3cbaf45715de8bde17d3a8f82fd377685189d8",
+          "threshold_date": "2027-01-01",
+          "ends_on": "2027-07-01",
+          "created_game_date": "2027-01-01",
+          "active": false
+        },
+        {
+          "occurrence_id": "fixture-player-homonym-a",
+          "term_key": "83274ef9ff7ffb60d2c959a1c3fc1e77866aab86f107cf91494bc3f9f59f0292",
+          "threshold_date": "2027-01-02",
+          "ends_on": "2027-07-02",
+          "created_game_date": "2027-01-02",
+          "active": true
+        },
+        {
+          "occurrence_id": "fixture-player-homonym-b",
+          "term_key": "6d063184ec5b52a442b69564c22fe0a073d4ace45ecd0c48af42cb0dbe4ff224",
+          "threshold_date": "2027-01-01",
+          "ends_on": "2027-07-01",
+          "created_game_date": "2027-01-01",
+          "active": true
+        }
+      ],
+      "otherBefore": {
+        "alerts": 0,
+        "events": 2,
+        "receipts": 2
+      },
+      "otherAfter": {
+        "alerts": 0,
+        "events": 2,
+        "receipts": 2
+      }
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "initial": {
+    "worldDate": "2027-01-01",
+    "next": {
+      "date": "2027-01-01",
+      "kind": "contract"
+    },
+    "athletes": [
+      {
+        "id": "fixture-player-homonym-a",
+        "name": "Alex Example",
+        "age": 23,
+        "contract": {
+          "yearsRemaining": 1,
+          "monthlySalaryCents": "0",
+          "assignmentKind": "career-change",
+          "remaining": {
+            "startsOn": "2027-01-01",
+            "endsOn": "2027-07-01",
+            "state": "active",
+            "years": 0,
+            "months": 6,
+            "totalMonths": 6,
+            "days": 0,
+            "text": "6 meses restantes",
+            "withinSixMonths": true
+          },
+          "precontractEligible": false
+        }
+      },
+      {
+        "id": "fixture-player-homonym-b",
+        "name": "Alex Example",
+        "age": 24,
+        "contract": {
+          "yearsRemaining": 1,
+          "monthlySalaryCents": "0",
+          "assignmentKind": "career-change",
+          "remaining": {
+            "startsOn": "2027-01-01",
+            "endsOn": "2027-07-01",
+            "state": "active",
+            "years": 0,
+            "months": 6,
+            "totalMonths": 6,
+            "days": 0,
+            "text": "6 meses restantes",
+            "withinSixMonths": true
+          },
+          "precontractEligible": true
+        }
+      }
+    ]
+  },
+  "janAlerts": [
+    {
+      "occurrence_id": "fixture-player-homonym-a",
+      "term_key": "ef4e90b0093c6c40752eaca7cf3cbaf45715de8bde17d3a8f82fd377685189d8",
+      "threshold_date": "2027-01-01",
+      "ends_on": "2027-07-01",
+      "created_game_date": "2027-01-01",
+      "active": true
+    },
+    {
+      "occurrence_id": "fixture-player-homonym-b",
+      "term_key": "6d063184ec5b52a442b69564c22fe0a073d4ace45ecd0c48af42cb0dbe4ff224",
+      "threshold_date": "2027-01-01",
+      "ends_on": "2027-07-01",
+      "created_game_date": "2027-01-01",
+      "active": true
+    }
+  ],
+  "final": {
+    "worldDate": "2027-01-02",
+    "steps": 2,
+    "terminal": {
+      "claimed": true,
+      "jobId": "baf0fc6c-e748-4c52-a17c-8f0a2457c69d",
+      "status": "completed"
+    },
+    "athlete": {
+      "age": 24,
+      "contract": {
+        "yearsRemaining": 1,
+        "monthlySalaryCents": "0",
+        "assignmentKind": "career-change",
+        "remaining": {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-07-02",
+          "state": "active",
+          "years": 0,
+          "months": 6,
+          "totalMonths": 6,
+          "days": 0,
+          "text": "6 meses restantes",
+          "withinSixMonths": true
+        },
+        "precontractEligible": true
+      }
+    },
+    "alerts": [
+      {
+        "occurrence_id": "fixture-player-homonym-a",
+        "term_key": "ef4e90b0093c6c40752eaca7cf3cbaf45715de8bde17d3a8f82fd377685189d8",
+        "threshold_date": "2027-01-01",
+        "ends_on": "2027-07-01",
+        "created_game_date": "2027-01-01",
+        "active": false
+      },
+      {
+        "occurrence_id": "fixture-player-homonym-a",
+        "term_key": "83274ef9ff7ffb60d2c959a1c3fc1e77866aab86f107cf91494bc3f9f59f0292",
+        "threshold_date": "2027-01-02",
+        "ends_on": "2027-07-02",
+        "created_game_date": "2027-01-02",
+        "active": true
+      },
+      {
+        "occurrence_id": "fixture-player-homonym-b",
+        "term_key": "6d063184ec5b52a442b69564c22fe0a073d4ace45ecd0c48af42cb0dbe4ff224",
+        "threshold_date": "2027-01-01",
+        "ends_on": "2027-07-01",
+        "created_game_date": "2027-01-01",
+        "active": true
+      }
+    ],
+    "otherBefore": {
+      "alerts": 0,
+      "events": 2,
+      "receipts": 2
+    },
+    "otherAfter": {
+      "alerts": 0,
+      "events": 2,
+      "receipts": 2
+    }
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "cleanupPassed": true
+}

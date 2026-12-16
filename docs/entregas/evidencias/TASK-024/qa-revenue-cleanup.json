@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-16T12:36:34.857Z",
+  "deleted": [
+    {
+      "table": "catalog_world_match_templates",
+      "count": 0
+    },
+    {
+      "table": "catalog_world_edition_templates",
+      "count": 0
+    },
+    {
+      "table": "catalog_world_calendar_templates",
+      "count": 24
+    },
+    {
+      "table": "catalog_world_player_base",
+      "count": 5
+    },
+    {
+      "table": "catalog_world_club_base",
+      "count": 3
+    },
+    {
+      "table": "catalog_world_base_versions",
+      "count": 1
+    },
+    {
+      "table": "catalog_alignment_editions",
+      "count": 0
+    },
+    {
+      "table": "catalog_players",
+      "count": 5
+    },
+    {
+      "table": "catalog_import_versions",
+      "count": 1
+    }
+  ],
+  "gate": {
+    "db": "gestor_futebol_test",
+    "role": "futebas_migrator",
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "versions": [
+    {
+      "source_sha256": "f4a4d8a15f8767dd517b060b3d875b1854128b4ee5d5e3fdea4a20c4ab7b1a1d",
+      "source_file": "qa/task024-revenue-agenda",
+      "is_active": false
+    }
+  ],
+  "after": {
+    "variant_versions": 0,
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "cleanupPassed": true
+}

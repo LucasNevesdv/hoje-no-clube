@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-16T12:38:33.647Z",
+  "worldDate": "2027-03-01",
+  "startsOn": "2027-07-01",
+  "endsOn": "2027-08-01",
+  "ageYears": 24,
+  "remaining": {
+    "startsOn": "2027-07-01",
+    "endsOn": "2027-08-01",
+    "state": "active",
+    "years": 0,
+    "months": 5,
+    "totalMonths": 5,
+    "days": 0,
+    "text": "5 meses restantes",
+    "withinSixMonths": true
+  },
+  "eligible": true,
+  "preStart": true,
+  "invariantPassed": false
+}

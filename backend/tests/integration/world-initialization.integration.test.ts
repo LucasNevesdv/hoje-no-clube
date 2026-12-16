@@ -126,9 +126,16 @@ describe("inicialização retomável de mundo em PostgreSQL", () => {
     if (!pool) return;
     await migratorPool.query("DELETE FROM accounts WHERE id = $1", [accountId]);
     if (activeCatalogVariantVersion) {
-      await migratorPool.query("UPDATE catalog_import_versions SET is_active = false WHERE is_active");
+      await migratorPool.query(
+        "UPDATE catalog_import_versions SET is_active = false WHERE source_sha256 = $1 AND is_active",
+        [activeCatalogVariantVersion]
+      );
       if (previousActiveCatalogVersion) {
-        await migratorPool.query("UPDATE catalog_import_versions SET is_active = true WHERE source_sha256 = $1 AND status = 'complete'", [previousActiveCatalogVersion]);
+        const restored = await migratorPool.query(
+          "UPDATE catalog_import_versions SET is_active = true WHERE source_sha256 = $1 AND status = 'complete'",
+          [previousActiveCatalogVersion]
+        );
+        if (restored.rowCount !== 1) throw new Error("Catálogo anteriormente ativo não pôde ser restaurado.");
       }
       await removeCatalogVersion(activeCatalogVariantVersion);
     }

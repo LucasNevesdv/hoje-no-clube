@@ -35,6 +35,7 @@ const fixtureHashes: string[] = [];
 let runtimePool: Pool;
 let migratorPool: Pool;
 let catalogStore: PostgresCatalogStore;
+let previousActiveCatalogVersion: string | null = null;
 
 function player(
   id: string,
@@ -212,35 +213,47 @@ beforeAll(async () => {
   await verifyDatabaseIdentity(runtimePool, "test", "futebas_app");
   await verifyDatabaseIdentity(migratorPool, "test", "futebas_migrator");
   await runMigrations(migratorPool, "test", migrationDirectory);
+  const active = await migratorPool.query<{ source_sha256: string }>(
+    "SELECT source_sha256 FROM catalog_import_versions WHERE status='complete' AND is_active"
+  );
+  previousActiveCatalogVersion = active.rows[0]?.source_sha256 ?? null;
   catalogStore = new PostgresCatalogStore(migratorPool, runtimePool);
 });
 
 afterAll(async () => {
   if (migratorPool) {
     await verifyDatabaseIdentity(migratorPool, "test", "futebas_migrator");
-    const stale = await migratorPool.query<{ source_sha256: string }>(
-      "SELECT source_sha256 FROM catalog_import_versions WHERE source_file = 'integration-test/catalog-fixture.json'"
-    );
-    const cleanupHashes = [...new Set([
-      ...fixtureHashes,
-      ...stale.rows.map((row) => row.source_sha256)
-    ])];
-    const retained=await migratorPool.query<{source_sha256:string}>(
-      `SELECT source_sha256 FROM catalog_world_base_versions WHERE source_sha256=ANY($1::text[])
-       UNION SELECT catalog_version_sha256 AS source_sha256 FROM saves WHERE catalog_version_sha256=ANY($1::text[])`,
-      [cleanupHashes]
-    );
-    const retainedHashes=new Set(retained.rows.map(row=>row.source_sha256));
-    const removable=cleanupHashes.filter(hash=>!retainedHashes.has(hash));
-    if (removable.length > 0) {
-      await migratorPool.query(
-        "DELETE FROM catalog_players WHERE source_sha256 = ANY($1::text[])",
-        [removable]
+    const client = await migratorPool.connect();
+    try {
+      await client.query("BEGIN");
+      const cleanupHashes = [...new Set(fixtureHashes)];
+      const retained = await client.query<{ source_sha256: string }>(
+        `SELECT source_sha256 FROM catalog_world_base_versions WHERE source_sha256=ANY($1::text[])
+         UNION SELECT catalog_version_sha256 AS source_sha256 FROM saves WHERE catalog_version_sha256=ANY($1::text[])`,
+        [cleanupHashes]
       );
-      await migratorPool.query(
-        "DELETE FROM catalog_import_versions WHERE source_sha256 = ANY($1::text[])",
-        [removable]
-      );
+      const retainedHashes = new Set(retained.rows.map((row) => row.source_sha256));
+      const removable = cleanupHashes.filter((hash) => !retainedHashes.has(hash));
+      if (cleanupHashes.length > 0) {
+        await client.query("UPDATE catalog_import_versions SET is_active=false WHERE source_sha256=ANY($1::text[]) AND is_active", [cleanupHashes]);
+      }
+      if (removable.length > 0) {
+        await client.query("DELETE FROM catalog_players WHERE source_sha256 = ANY($1::text[])", [removable]);
+        await client.query("DELETE FROM catalog_import_versions WHERE source_sha256 = ANY($1::text[])", [removable]);
+      }
+      if (previousActiveCatalogVersion) {
+        const restored = await client.query(
+          "UPDATE catalog_import_versions SET is_active=true WHERE source_sha256=$1 AND status='complete'",
+          [previousActiveCatalogVersion]
+        );
+        if (restored.rowCount !== 1) throw new Error("Catálogo anteriormente ativo não pôde ser restaurado.");
+      }
+      await client.query("COMMIT");
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
     }
   }
   await Promise.all([runtimePool?.end(), migratorPool?.end()]);

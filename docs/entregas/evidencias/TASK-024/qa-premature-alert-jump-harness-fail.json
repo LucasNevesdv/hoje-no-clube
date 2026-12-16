@@ -1,0 +1,291 @@
+{
+  "at": "2026-12-16T13:17:31.128Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "advanced-to-day-before-start",
+      "passed": true,
+      "steps": 377,
+      "date": "2027-06-30"
+    },
+    {
+      "label": "login",
+      "passed": true,
+      "http": 200
+    },
+    {
+      "label": "http-roster-profile",
+      "passed": true,
+      "rosterHttp": 200,
+      "profileHttp": 200
+    },
+    {
+      "label": "effective-future-term-in-api",
+      "passed": true
+    },
+    {
+      "label": "future-term-not-eligible-or-alerted-before-start",
+      "passed": true,
+      "date": "2027-06-30",
+      "startsOn": "2027-07-01",
+      "endsOn": "2027-08-01",
+      "ageYears": 26,
+      "rosterContract": {
+        "yearsRemaining": 2,
+        "monthlySalaryCents": "400000",
+        "assignmentKind": "chosen-club-even-split",
+        "remaining": {
+          "startsOn": "2027-07-01",
+          "endsOn": "2027-08-01",
+          "state": "future",
+          "years": null,
+          "months": null,
+          "totalMonths": null,
+          "days": null,
+          "text": "Vínculo ainda não iniciado",
+          "withinSixMonths": false
+        },
+        "precontractEligible": false
+      },
+      "profileContract": {
+        "clubId": "fixture-club-northvale",
+        "yearsRemaining": 2,
+        "monthlySalaryCents": "400000",
+        "assignmentKind": "chosen-club-even-split",
+        "remaining": {
+          "startsOn": "2027-07-01",
+          "endsOn": "2027-08-01",
+          "state": "future",
+          "years": null,
+          "months": null,
+          "totalMonths": null,
+          "days": null,
+          "text": "Vínculo ainda não iniciado",
+          "withinSixMonths": false
+        },
+        "precontractEligible": false
+      },
+      "alerts": []
+    },
+    {
+      "label": "legacy-premature-alert-hidden-before-new-checkpoint",
+      "passed": true,
+      "date": "2027-06-30",
+      "visibleAlerts": []
+    },
+    {
+      "label": "normal-continue-targets-start-date",
+      "passed": true,
+      "nextCommitment": {
+        "date": "2027-07-01",
+        "kind": "contract"
+      },
+      "targetDate": "2027-07-01"
+    },
+    {
+      "label": "old-active-alert-metadata-updated-without-repeat-loop",
+      "passed": false,
+      "beforeCheckpoint": {
+        "date": "2027-06-30",
+        "visibleAlerts": []
+      },
+      "atStart": {
+        "date": "2027-07-01",
+        "rows": [
+          {
+            "active": true,
+            "created_game_date": "2027-07-01",
+            "threshold_date": "2027-07-01",
+            "ends_on": "2027-08-01"
+          }
+        ]
+      },
+      "gets": [
+        {
+          "date": "2027-07-01",
+          "nextCommitment": {
+            "date": "2027-07-31",
+            "kind": "finance"
+          },
+          "alerts": [
+            {
+              "occurrenceId": "fixture-player-homonym-a",
+              "name": "Alex Example",
+              "thresholdDate": "2027-07-01",
+              "endsOn": "2027-08-01"
+            },
+            {
+              "occurrenceId": "fixture-player-keeper",
+              "name": "Morgan Keeper",
+              "thresholdDate": "2027-07-01",
+              "endsOn": "2028-01-01"
+            }
+          ]
+        },
+        {
+          "date": "2027-07-01",
+          "nextCommitment": {
+            "date": "2027-07-31",
+            "kind": "finance"
+          },
+          "alerts": [
+            {
+              "occurrenceId": "fixture-player-homonym-a",
+              "name": "Alex Example",
+              "thresholdDate": "2027-07-01",
+              "endsOn": "2027-08-01"
+            },
+            {
+              "occurrenceId": "fixture-player-keeper",
+              "name": "Morgan Keeper",
+              "thresholdDate": "2027-07-01",
+              "endsOn": "2028-01-01"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "scenario": {
+    "date": "2027-06-30",
+    "startsOn": "2027-07-01",
+    "endsOn": "2027-08-01",
+    "ageYears": 26,
+    "rosterContract": {
+      "yearsRemaining": 2,
+      "monthlySalaryCents": "400000",
+      "assignmentKind": "chosen-club-even-split",
+      "remaining": {
+        "startsOn": "2027-07-01",
+        "endsOn": "2027-08-01",
+        "state": "future",
+        "years": null,
+        "months": null,
+        "totalMonths": null,
+        "days": null,
+        "text": "Vínculo ainda não iniciado",
+        "withinSixMonths": false
+      },
+      "precontractEligible": false
+    },
+    "profileContract": {
+      "clubId": "fixture-club-northvale",
+      "yearsRemaining": 2,
+      "monthlySalaryCents": "400000",
+      "assignmentKind": "chosen-club-even-split",
+      "remaining": {
+        "startsOn": "2027-07-01",
+        "endsOn": "2027-08-01",
+        "state": "future",
+        "years": null,
+        "months": null,
+        "totalMonths": null,
+        "days": null,
+        "text": "Vínculo ainda não iniciado",
+        "withinSixMonths": false
+      },
+      "precontractEligible": false
+    },
+    "alerts": []
+  },
+  "prematureOldAlert": {
+    "beforeCheckpoint": {
+      "date": "2027-06-30",
+      "visibleAlerts": []
+    },
+    "atStart": {
+      "date": "2027-07-01",
+      "rows": [
+        {
+          "active": true,
+          "created_game_date": "2027-07-01",
+          "threshold_date": "2027-07-01",
+          "ends_on": "2027-08-01"
+        }
+      ]
+    },
+    "gets": [
+      {
+        "date": "2027-07-01",
+        "nextCommitment": {
+          "date": "2027-07-31",
+          "kind": "finance"
+        },
+        "alerts": [
+          {
+            "occurrenceId": "fixture-player-homonym-a",
+            "name": "Alex Example",
+            "thresholdDate": "2027-07-01",
+            "endsOn": "2027-08-01"
+          },
+          {
+            "occurrenceId": "fixture-player-keeper",
+            "name": "Morgan Keeper",
+            "thresholdDate": "2027-07-01",
+            "endsOn": "2028-01-01"
+          }
+        ]
+      },
+      {
+        "date": "2027-07-01",
+        "nextCommitment": {
+          "date": "2027-07-31",
+          "kind": "finance"
+        },
+        "alerts": [
+          {
+            "occurrenceId": "fixture-player-homonym-a",
+            "name": "Alex Example",
+            "thresholdDate": "2027-07-01",
+            "endsOn": "2027-08-01"
+          },
+          {
+            "occurrenceId": "fixture-player-keeper",
+            "name": "Morgan Keeper",
+            "thresholdDate": "2027-07-01",
+            "endsOn": "2028-01-01"
+          }
+        ]
+      }
+    ]
+  },
+  "error": {
+    "name": "Error",
+    "message": "old-active-alert-metadata-updated-without-repeat-loop"
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "cleanupPassed": true
+}

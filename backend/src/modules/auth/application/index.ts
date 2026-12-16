@@ -28,6 +28,8 @@ export interface AuthApplication {
     saveId: string,
     operation: SaveAccessOperation
   ): Promise<AuthorizedSaveContext>;
+  isSaveProcessing(accountId: string, saveId: string): Promise<boolean>;
+  isAccountProcessing(accountId: string): Promise<boolean>;
 }
 
 export interface AuthApplicationOptions {
@@ -46,6 +48,8 @@ export function createAuthApplication(
   const now = options.now ?? (() => new Date());
 
   return {
+    isSaveProcessing(accountId, saveId) { return store.isSaveProcessing?.(accountId, saveId) ?? Promise.resolve(false); },
+    isAccountProcessing(accountId) { return store.isAccountProcessing?.(accountId) ?? Promise.resolve(false); },
     async createInitialAccount(login, password) {
       const displayLogin = login.normalize("NFC").trim();
       const loginNormalized = normalizeLogin(displayLogin);

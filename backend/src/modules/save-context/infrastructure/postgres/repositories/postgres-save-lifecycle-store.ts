@@ -127,7 +127,10 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
 
   private selectColumns(includeClubCash = false): string {
     return `SELECT s.save_schema_version, s.account_id, s.id, COALESCE(s.manager_name, s.name) AS manager_name, s.catalog_version_sha256, s.club_id,
-       c.name AS club_name, ${includeClubCash ? `CASE WHEN finance_opening.club_id IS NOT NULL
+       c.name AS club_name, ${includeClubCash ? `CASE WHEN EXISTS(SELECT 1 FROM save_world_advance_jobs world_job
+         WHERE world_job.account_id=s.account_id AND world_job.save_id=s.id AND world_job.processing_date IS NOT NULL
+           AND world_job.status IN ('accepted','running','recoverable','diagnostic')) THEN NULL::text
+         WHEN finance_opening.club_id IS NOT NULL
          THEN (finance_opening.opening_balance_cents::numeric + COALESCE(finance_cash.cash_delta, 0))::text
          WHEN s.world_model = 2
          THEN CASE WHEN club_override.field_overrides ? 'balanceCents' THEN club_override.field_overrides->>'balanceCents' ELSE base_club.balance_cents::text END

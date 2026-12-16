@@ -150,7 +150,8 @@ export function requireJsonContentType(
 export function requireSaveAccess(
   application: AuthApplication,
   operation: "read" | "mutate",
-  config: ApiConfig
+  config: ApiConfig,
+  allowProcessing = false
 ): preHandlerHookHandler {
   return async (request, reply) => {
     if (operation === "mutate" && request.headers.origin !== config.authAllowedOrigin) {
@@ -169,6 +170,9 @@ export function requireSaveAccess(
     try {
       request.authPrincipal = principal;
       request.authorizedSaveContext = await application.authorizeSaveAccess(principal, saveId, operation);
+      if (!allowProcessing && await application.isSaveProcessing(principal.accountId, saveId)) {
+        return reply.code(409).send({ error: "career_calendar_processing" });
+      }
     } catch (error) {
       if (error instanceof SaveAccessDeniedError) {
         reply.code(404).send({ error: "save_not_found" });

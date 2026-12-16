@@ -1,0 +1,126 @@
+{
+  "at": "2026-12-16T13:52:02.660Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "authenticated-http-before-restart",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "label": "http-world-state-before-restart",
+      "passed": true,
+      "status": 200,
+      "date": "2027-01-01"
+    },
+    {
+      "label": "job-accepted-by-first-backend-process",
+      "passed": true,
+      "status": 202,
+      "target": "2027-01-31"
+    },
+    {
+      "label": "server-process-stopped",
+      "passed": true,
+      "code": null,
+      "signal": "SIGTERM"
+    },
+    {
+      "label": "same-session-and-persisted-job-after-real-backend-restart",
+      "passed": true,
+      "status": 200,
+      "date": "2027-01-01",
+      "revision": "2",
+      "job": {
+        "id": "8124a6a2-4de0-4b13-905a-e01e7e9b5190",
+        "status": "accepted",
+        "targetDate": "2027-01-31"
+      }
+    },
+    {
+      "label": "same-key-http-replay-after-server-restart",
+      "passed": true,
+      "status": 202,
+      "replayed": "true"
+    },
+    {
+      "label": "job-completes-once-after-backend-restart",
+      "passed": true,
+      "steps": 62,
+      "status": "completed",
+      "http": 200,
+      "date": "2027-01-31",
+      "jobId": "8124a6a2-4de0-4b13-905a-e01e7e9b5190",
+      "jobs": 1
+    },
+    {
+      "label": "server-process-stopped",
+      "passed": true,
+      "code": null,
+      "signal": "SIGTERM"
+    }
+  ],
+  "servers": [
+    {
+      "code": null,
+      "signal": "SIGTERM"
+    },
+    {
+      "code": null,
+      "signal": "SIGTERM"
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "afterRestart": {
+    "status": 200,
+    "date": "2027-01-01",
+    "revision": "2",
+    "job": {
+      "id": "8124a6a2-4de0-4b13-905a-e01e7e9b5190",
+      "status": "accepted",
+      "targetDate": "2027-01-31"
+    }
+  },
+  "completed": {
+    "steps": 62,
+    "status": "completed",
+    "http": 200,
+    "date": "2027-01-31",
+    "jobId": "8124a6a2-4de0-4b13-905a-e01e7e9b5190",
+    "jobs": 1
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "cleanupPassed": true
+}

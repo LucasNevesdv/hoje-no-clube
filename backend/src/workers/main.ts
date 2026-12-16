@@ -82,7 +82,16 @@ try {
         error instanceof Error ? `${error.name}: ${error.message}` : "Falha desconhecida");
       if (options.once || options.maxSteps !== undefined) process.exitCode = 1;
     }
-    return step.claimed || financeClaimed;
+    let worldClaimed = false;
+    try {
+      const worldStep = await composition.worldAdvance.runStep(options.saveId);
+      worldClaimed = worldStep.claimed;
+      if (worldStep.claimed && worldStep.jobId) console.info(`Calendário da carreira: ${worldStep.status ?? "em processamento"}.`);
+    } catch (error) {
+      console.error("Falha transitória no avanço do calendário; o job permanece retomável.", error instanceof Error ? error.message : "Falha desconhecida");
+      if (options.once || options.maxSteps !== undefined) process.exitCode = 1;
+    }
+    return step.claimed || financeClaimed || worldClaimed;
   };
 
   if (options.maxSteps !== undefined) {

@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-16T14:37:29.037Z",
+  "identity": {
+    "db": "gestor_futebol_test",
+    "port": 5433,
+    "role": "futebas_migrator",
+    "cluster_id": "7719575185206327136"
+  },
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 2,
+    "active": 0,
+    "official_players": 78405,
+    "official_matches": 8232
+  },
+  "copies": [
+    {
+      "id": "50b012f7-c05c-4739-be90-0cce78bc838b",
+      "destination": "task021-obligations-v2-af8005b2-94aa-4a5f-93a8-cbd7e7f1e946"
+    },
+    {
+      "id": "9893ad4e-7ef2-4470-95dc-3943582f4ef1",
+      "destination": "task021-alert-date-rollover-1db8f7bc-fb1e-4fc0-a7d0-fc15078e975f"
+    }
+  ],
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": 1,
+    "active_sha": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "official_matches": 8232
+  }
+}

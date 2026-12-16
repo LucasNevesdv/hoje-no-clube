@@ -22,6 +22,7 @@
     "typecheck": "tsc --noEmit",
     "verify:architecture": "node backend/scripts/check-architecture.mjs",
     "test": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run",
+    "test:world-time:official": "node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run --config vitest.official.config.ts",
     "test:e2e": "node --env-file-if-exists=.env node_modules/@playwright/test/cli.js test",
     "test:e2e:watch-db": "node --env-file-if-exists=.env scripts/e2e-db-watch.mjs",
     "test:e2e:snapshot": "node --env-file-if-exists=.env scripts/e2e-db-snapshot.mjs",

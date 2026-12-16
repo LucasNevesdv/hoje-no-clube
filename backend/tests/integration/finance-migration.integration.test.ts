@@ -53,7 +53,12 @@ it("provisiona o esquema novo e atualiza um mundo snapshot sem duplicar nem rein
   const freshSchema = `task020_new_${randomUUID().replaceAll("-", "")}`;
   const fresh = await createSchemaPools(freshSchema);
   const freshRun = await runMigrations(fresh.migrator, "test", migrationDirectory);
-  expect(freshRun.applied).toHaveLength(27);
+  const migrationVersions = (await readdir(migrationDirectory))
+    .filter((name) => /^\d{4}_[a-z0-9_-]+\.sql$/i.test(name))
+    .map((name) => basename(name, ".sql"))
+    .sort();
+  expect(freshRun.applied).toEqual(migrationVersions);
+  expect(freshRun.versions).toEqual(migrationVersions);
   await fresh.migrator.query(`GRANT USAGE ON SCHEMA ${freshSchema} TO futebas_app`);
   const tablePrivileges = await fresh.runtime.query<{ select_ok: boolean; insert_ok: boolean; update_ok: boolean; delete_ok: boolean }>(
     `SELECT has_table_privilege(current_user,'${freshSchema}.save_finance_openings','SELECT') AS select_ok,
@@ -128,7 +133,8 @@ it("provisiona o esquema novo e atualiza um mundo snapshot sem duplicar nem rein
   );
 
   const update = await runMigrations(old.migrator, "test", migrationDirectory);
-  expect(update.applied).toEqual(["0020_finance_ledger", "0021_tactics_choices_and_order", "0022_world_base_statement_invalidation", "0023_finance_obligations", "0024_validate_interclub_obligations", "0025_recurring_contract_terms", "0026_salary_term_overlap_guard", "0027_recurring_schedule_progress"]);
+  expect(update.applied).toEqual(migrationVersions.filter((version) => version >= "0020_finance_ledger"));
+  expect(update.versions).toEqual(migrationVersions);
   await old.migrator.query(`GRANT USAGE ON SCHEMA ${oldSchema} TO futebas_app`);
   const openings = await old.runtime.query<{ club_id: string; opening_balance_cents: string; opening_source: string }>(
     `SELECT club_id,opening_balance_cents::text,opening_source FROM save_finance_openings WHERE account_id=$1 AND save_id=$2 ORDER BY club_id`,

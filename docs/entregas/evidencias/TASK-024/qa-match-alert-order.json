@@ -1,0 +1,347 @@
+{
+  "at": "2026-12-16T13:37:32.297Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405
+    },
+    {
+      "label": "variant-club-and-player",
+      "passed": true
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "fixture-edition-and-clubs",
+      "passed": true,
+      "division": "fixture-division-annual",
+      "clubs": [
+        "fixture-club-eastfield",
+        "fixture-club-northvale"
+      ]
+    },
+    {
+      "label": "physical-insertion-order-does-not-beat-civil-date",
+      "passed": true,
+      "state": {
+        "worldDate": "2027-01-01",
+        "revision": "2",
+        "nextMatch": {
+          "id": "qa024-z-early-8d05fa71-5910-4491-883f-05bc5cdc27ee",
+          "date": "2027-01-31"
+        },
+        "job": null,
+        "nextCommitment": {
+          "date": "2027-01-31",
+          "kind": "finance"
+        },
+        "contractAlerts": []
+      },
+      "beforeEffects": {
+        "world_date": "2027-01-01",
+        "revision": "2",
+        "events": 2,
+        "receipts": 2,
+        "jobs": 0,
+        "settled": 0,
+        "transactions": 0,
+        "opening_cents": "5000000",
+        "cash_delta_cents": "0"
+      },
+      "matchId": "qa024-z-early-8d05fa71-5910-4491-883f-05bc5cdc27ee",
+      "laterMatchId": "qa024-a-late-72cbb68f-dc96-4ced-9bdd-3655a0876d0c",
+      "alertPlayerId": "fixture-player-homonym-a"
+    },
+    {
+      "label": "cannot-request-past-manual-match",
+      "passed": true,
+      "barrierCode": "MANUAL_MATCH_BARRIER",
+      "afterRejected": {
+        "world_date": "2027-01-01",
+        "revision": "2",
+        "events": 2,
+        "receipts": 2,
+        "jobs": 0,
+        "settled": 0,
+        "transactions": 0,
+        "opening_cents": "5000000",
+        "cash_delta_cents": "0"
+      }
+    },
+    {
+      "label": "continue-targets-match-day",
+      "passed": true,
+      "request": {
+        "job": {
+          "id": "f306ebf3-4e70-4d9b-845e-5b72215f2110",
+          "saveId": "a2ca840a-4822-5c8d-995b-5eb6d5b139d2",
+          "originDate": "2027-01-01",
+          "targetDate": "2027-01-31",
+          "worldDate": "2027-01-01",
+          "status": "accepted",
+          "steps": 0,
+          "manualMatchId": null,
+          "failureCode": null
+        },
+        "replayed": false,
+        "noCommitment": false,
+        "alertsUpdated": false
+      }
+    },
+    {
+      "label": "stops-on-manual-match-date",
+      "passed": true,
+      "steps": 62,
+      "terminal": {
+        "claimed": true,
+        "jobId": "f306ebf3-4e70-4d9b-845e-5b72215f2110",
+        "status": "manual_stop"
+      },
+      "after": {
+        "worldDate": "2027-01-31",
+        "revision": "64",
+        "nextMatch": {
+          "id": "qa024-z-early-8d05fa71-5910-4491-883f-05bc5cdc27ee",
+          "date": "2027-01-31"
+        },
+        "job": {
+          "id": "f306ebf3-4e70-4d9b-845e-5b72215f2110",
+          "saveId": "a2ca840a-4822-5c8d-995b-5eb6d5b139d2",
+          "originDate": "2027-01-01",
+          "targetDate": "2027-01-31",
+          "worldDate": "2027-01-31",
+          "status": "manual_stop",
+          "steps": 30,
+          "manualMatchId": "qa024-z-early-8d05fa71-5910-4491-883f-05bc5cdc27ee",
+          "failureCode": null
+        },
+        "nextCommitment": {
+          "date": "2027-01-31",
+          "kind": "match"
+        },
+        "contractAlerts": [
+          {
+            "occurrenceId": "fixture-player-homonym-a",
+            "name": "Alex Example",
+            "thresholdDate": "2027-01-31",
+            "endsOn": "2027-07-31"
+          }
+        ]
+      },
+      "finance": {
+        "world_date": "2027-01-31",
+        "revision": "64",
+        "events": 71,
+        "receipts": 65,
+        "jobs": 1,
+        "settled": 4,
+        "transactions": 4,
+        "opening_cents": "5000000",
+        "cash_delta_cents": "-800000"
+      },
+      "match": {
+        "state": "scheduled",
+        "home_goals": null,
+        "away_goals": null,
+        "result_origin": null
+      },
+      "settled": 2,
+      "alerts": [
+        {
+          "occurrence_id": "fixture-player-homonym-a",
+          "threshold_date": "2027-01-31",
+          "ends_on": "2027-07-31",
+          "created_game_date": "2027-01-31",
+          "active": true
+        }
+      ]
+    },
+    {
+      "label": "no-fictitious-match-result",
+      "passed": true,
+      "match": {
+        "state": "scheduled",
+        "home_goals": null,
+        "away_goals": null,
+        "result_origin": null
+      }
+    },
+    {
+      "label": "finance-settled-before-manual-stop",
+      "passed": true,
+      "settled": 2,
+      "beforeCashDelta": "0",
+      "afterCashDelta": "-800000",
+      "openingCents": "5000000"
+    },
+    {
+      "label": "contract-alert-at-same-date-before-manual-stop",
+      "passed": true,
+      "alerts": [
+        {
+          "occurrence_id": "fixture-player-homonym-a",
+          "threshold_date": "2027-01-31",
+          "ends_on": "2027-07-31",
+          "created_game_date": "2027-01-31",
+          "active": true
+        }
+      ]
+    },
+    {
+      "label": "second-continue-does-not-skip-manual-match",
+      "passed": true,
+      "pendingCode": "MANUAL_MATCH_PENDING",
+      "final": {
+        "world_date": "2027-01-31",
+        "revision": "64",
+        "events": 71,
+        "receipts": 65,
+        "jobs": 1,
+        "settled": 4,
+        "transactions": 4,
+        "opening_cents": "5000000",
+        "cash_delta_cents": "-800000"
+      }
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "initial": {
+    "state": {
+      "worldDate": "2027-01-01",
+      "revision": "2",
+      "nextMatch": {
+        "id": "qa024-z-early-8d05fa71-5910-4491-883f-05bc5cdc27ee",
+        "date": "2027-01-31"
+      },
+      "job": null,
+      "nextCommitment": {
+        "date": "2027-01-31",
+        "kind": "finance"
+      },
+      "contractAlerts": []
+    },
+    "beforeEffects": {
+      "world_date": "2027-01-01",
+      "revision": "2",
+      "events": 2,
+      "receipts": 2,
+      "jobs": 0,
+      "settled": 0,
+      "transactions": 0,
+      "opening_cents": "5000000",
+      "cash_delta_cents": "0"
+    },
+    "matchId": "qa024-z-early-8d05fa71-5910-4491-883f-05bc5cdc27ee",
+    "laterMatchId": "qa024-a-late-72cbb68f-dc96-4ced-9bdd-3655a0876d0c",
+    "alertPlayerId": "fixture-player-homonym-a"
+  },
+  "rejected": {
+    "barrierCode": "MANUAL_MATCH_BARRIER",
+    "afterRejected": {
+      "world_date": "2027-01-01",
+      "revision": "2",
+      "events": 2,
+      "receipts": 2,
+      "jobs": 0,
+      "settled": 0,
+      "transactions": 0,
+      "opening_cents": "5000000",
+      "cash_delta_cents": "0"
+    }
+  },
+  "result": {
+    "steps": 62,
+    "terminal": {
+      "claimed": true,
+      "jobId": "f306ebf3-4e70-4d9b-845e-5b72215f2110",
+      "status": "manual_stop"
+    },
+    "after": {
+      "worldDate": "2027-01-31",
+      "revision": "64",
+      "nextMatch": {
+        "id": "qa024-z-early-8d05fa71-5910-4491-883f-05bc5cdc27ee",
+        "date": "2027-01-31"
+      },
+      "job": {
+        "id": "f306ebf3-4e70-4d9b-845e-5b72215f2110",
+        "saveId": "a2ca840a-4822-5c8d-995b-5eb6d5b139d2",
+        "originDate": "2027-01-01",
+        "targetDate": "2027-01-31",
+        "worldDate": "2027-01-31",
+        "status": "manual_stop",
+        "steps": 30,
+        "manualMatchId": "qa024-z-early-8d05fa71-5910-4491-883f-05bc5cdc27ee",
+        "failureCode": null
+      },
+      "nextCommitment": {
+        "date": "2027-01-31",
+        "kind": "match"
+      },
+      "contractAlerts": [
+        {
+          "occurrenceId": "fixture-player-homonym-a",
+          "name": "Alex Example",
+          "thresholdDate": "2027-01-31",
+          "endsOn": "2027-07-31"
+        }
+      ]
+    },
+    "finance": {
+      "world_date": "2027-01-31",
+      "revision": "64",
+      "events": 71,
+      "receipts": 65,
+      "jobs": 1,
+      "settled": 4,
+      "transactions": 4,
+      "opening_cents": "5000000",
+      "cash_delta_cents": "-800000"
+    },
+    "match": {
+      "state": "scheduled",
+      "home_goals": null,
+      "away_goals": null,
+      "result_origin": null
+    },
+    "settled": 2,
+    "alerts": [
+      {
+        "occurrence_id": "fixture-player-homonym-a",
+        "threshold_date": "2027-01-31",
+        "ends_on": "2027-07-31",
+        "created_game_date": "2027-01-31",
+        "active": true
+      }
+    ]
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405
+  },
+  "cleanupPassed": true
+}

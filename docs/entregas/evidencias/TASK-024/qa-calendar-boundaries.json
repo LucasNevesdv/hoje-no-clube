@@ -1,0 +1,178 @@
+{
+  "at": "2026-12-16T14:17:19.668Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 78405,
+      "migrations": 29
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "one-civil-day-committed",
+      "passed": true,
+      "steps": 3,
+      "worldDate": "2027-01-02"
+    },
+    {
+      "label": "past-target-rejected-without-write",
+      "passed": true,
+      "invalidCode": "MANUAL_MATCH_PENDING",
+      "beforeInvalid": {
+        "revision": "4",
+        "world_date": "2027-01-02"
+      },
+      "afterInvalid": {
+        "revision": "4",
+        "world_date": "2027-01-02"
+      }
+    },
+    {
+      "label": "cross-year-and-leap-target-completed",
+      "passed": true,
+      "steps": 1105,
+      "status": "completed",
+      "date": "2028-03-01"
+    },
+    {
+      "label": "common-february-year-boundary-leap-day-exact-once",
+      "passed": true,
+      "expectedDays": 425,
+      "dates": [
+        {
+          "date": "2027-02-28",
+          "from_date": "2027-02-27",
+          "to_date": "2027-02-28",
+          "n": 1
+        },
+        {
+          "date": "2027-03-01",
+          "from_date": "2027-02-28",
+          "to_date": "2027-03-01",
+          "n": 1
+        },
+        {
+          "date": "2027-12-31",
+          "from_date": "2027-12-30",
+          "to_date": "2027-12-31",
+          "n": 1
+        },
+        {
+          "date": "2028-01-01",
+          "from_date": "2027-12-31",
+          "to_date": "2028-01-01",
+          "n": 1
+        },
+        {
+          "date": "2028-02-28",
+          "from_date": "2028-02-27",
+          "to_date": "2028-02-28",
+          "n": 1
+        },
+        {
+          "date": "2028-02-29",
+          "from_date": "2028-02-28",
+          "to_date": "2028-02-29",
+          "n": 1
+        },
+        {
+          "date": "2028-03-01",
+          "from_date": "2028-02-29",
+          "to_date": "2028-03-01",
+          "n": 1
+        }
+      ],
+      "allDays": {
+        "n": 425,
+        "unique_dates": 425
+      }
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "long": {
+    "steps": 1105,
+    "status": "completed",
+    "date": "2028-03-01"
+  },
+  "boundaries": {
+    "dates": [
+      {
+        "date": "2027-02-28",
+        "from_date": "2027-02-27",
+        "to_date": "2027-02-28",
+        "n": 1
+      },
+      {
+        "date": "2027-03-01",
+        "from_date": "2027-02-28",
+        "to_date": "2027-03-01",
+        "n": 1
+      },
+      {
+        "date": "2027-12-31",
+        "from_date": "2027-12-30",
+        "to_date": "2027-12-31",
+        "n": 1
+      },
+      {
+        "date": "2028-01-01",
+        "from_date": "2027-12-31",
+        "to_date": "2028-01-01",
+        "n": 1
+      },
+      {
+        "date": "2028-02-28",
+        "from_date": "2028-02-27",
+        "to_date": "2028-02-28",
+        "n": 1
+      },
+      {
+        "date": "2028-02-29",
+        "from_date": "2028-02-28",
+        "to_date": "2028-02-29",
+        "n": 1
+      },
+      {
+        "date": "2028-03-01",
+        "from_date": "2028-02-29",
+        "to_date": "2028-03-01",
+        "n": 1
+      }
+    ],
+    "allDays": {
+      "n": 425,
+      "unique_dates": 425
+    }
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 78405,
+    "migrations": 29
+  },
+  "cleanupPassed": true
+}

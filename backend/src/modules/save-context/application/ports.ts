@@ -24,6 +24,7 @@ export interface NewCommandReceipt extends CommandReceipt {
 export interface SaveStore {
   find(context: SaveContext): Promise<SaveRecord | null>;
   lockAndFind(context: SaveContext): Promise<SaveRecord | null>;
+  isWorldAdvanceProcessing(context: SaveContext): Promise<boolean>;
   advanceRevision(context: SaveContext, expectedRevision: bigint): Promise<bigint>;
 }
 
