@@ -740,13 +740,13 @@
       "Cobrir duas carreiras em datas diferentes, salto de dias, reabertura e renovação; pré-contrato mantém 24 anos completos e até seis meses, separado do alerta universal."
     ],
     "excluded": "Autogerenciar o clube do usuário; manter mundo correndo em tempo real fora do save.",
-    "extra": "docs/decisoes/2026-12-12-aceite-task-017.1-e-diretrizes-task-018.md. Entrega TASK-024 em docs/entregas/TASK-024.md, código publicado em fc783ab036d72c0b9787261647b22ee5615b015b; Actions #62 aprovado. QA 76 IDs: 73 provados, 2 parciais no domínio, 1 futuro. Revisor não bloqueia com ressalvas. PRONTA_PARA_REVISAO; aceite de Lucas em aberto; TASK-025 não iniciada.",
+    "extra": "docs/decisoes/2026-12-12-aceite-task-017.1-e-diretrizes-task-018.md. Implementação original fc783ab e Actions #62 aprovadas; retomada independente corrigiu dois defeitos e está documentada em docs/entregas/evidencias/TASK-024/retomada-2026-12-17.md. Candidato local sem push; publicação e CI do SHA corrigido pendentes; sem aceite de Lucas; TASK-025 não iniciada.",
     "deps": [
       "TASK-013",
       "TASK-021",
       "TASK-022"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "EM_ANDAMENTO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-024"
   },

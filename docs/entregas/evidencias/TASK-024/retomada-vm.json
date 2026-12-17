@@ -1,0 +1,175 @@
+{
+  "productBase": "fc783ab036d72c0b9787261647b22ee5615b015b",
+  "patchSha256": "daef91cb55a3a76377bb5bc1db23f510c6cb15fb90f87a0ebba12f6c6d8e8b22",
+  "official": {
+    "at": "2026-12-17T16:15:57.751Z",
+    "before": {
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0
+    },
+    "catalogCounts": {
+      "players": 78405,
+      "matches": 8232
+    },
+    "catalogSha": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "probes": [
+      {
+        "model": "annual",
+        "worldDate": "2027-01-01",
+        "nextCommitment": {
+          "date": "2027-01-31",
+          "kind": "finance"
+        },
+        "selectedClubScheduledMatches": 0,
+        "totalSteps": 722,
+        "completedDate": "2027-01-31",
+        "jobStatus": "completed",
+        "elapsedMs": 121811,
+        "finance": {
+          "opening": "823200000",
+          "cash_delta": "43875000",
+          "transactions": 88326,
+          "obligations": 88326,
+          "future_events": 0,
+          "duplicate_origins": 0,
+          "cashCents": "867075000"
+        }
+      },
+      {
+        "model": "crossed",
+        "worldDate": "2027-07-01",
+        "nextCommitment": {
+          "date": "2027-07-31",
+          "kind": "finance"
+        },
+        "selectedClubScheduledMatches": 0,
+        "totalSteps": 722,
+        "completedDate": "2027-07-31",
+        "jobStatus": "completed",
+        "elapsedMs": 136872,
+        "finance": {
+          "opening": "102100000",
+          "cash_delta": "7195000",
+          "transactions": 88326,
+          "obligations": 88326,
+          "future_events": 0,
+          "duplicate_origins": 0,
+          "cashCents": "109295000"
+        }
+      }
+    ],
+    "after": {
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "players": 78405,
+      "matches": 8232
+    },
+    "testPassed": true,
+    "elapsedSecondsWithCleanup": 353.57
+  },
+  "alertChecks": [
+    {
+      "label": "qa-identity",
+      "passed": true
+    },
+    {
+      "label": "qa-before",
+      "passed": true
+    },
+    {
+      "label": "fixture-club-found",
+      "passed": true
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "first-post-committed-response-lost",
+      "passed": true
+    },
+    {
+      "label": "poll-observed-alert-and-new-revision-after-lost-response",
+      "passed": true
+    },
+    {
+      "label": "retry-after-poll-replays-same-alert-with-original-key-and-revision",
+      "passed": true
+    },
+    {
+      "label": "browser-no-pageerror",
+      "passed": true
+    },
+    {
+      "label": "alert-after-reload-1",
+      "passed": true
+    },
+    {
+      "label": "alert-after-reload-2",
+      "passed": true
+    },
+    {
+      "label": "alert-after-reload-3",
+      "passed": true
+    },
+    {
+      "label": "alert-after-reload-4",
+      "passed": true
+    },
+    {
+      "label": "alert-after-reload-5",
+      "passed": true
+    },
+    {
+      "label": "alert-after-browser-back",
+      "passed": true
+    },
+    {
+      "label": "expired-session-redirects-to-login",
+      "passed": true
+    }
+  ],
+  "alertDbAfterRetry": {
+    "jobs": 0,
+    "receipts": 1,
+    "events": 3,
+    "alerts": 1,
+    "world_date": "2027-01-01"
+  },
+  "alertCleanupPassed": true,
+  "partialDay": {
+    "before": {
+      "confirmedDate": "2027-01-30",
+      "processingDate": "2027-01-31",
+      "cashCents": null,
+      "settled": 4,
+      "jobs": 1
+    },
+    "after": {
+      "confirmedDate": "2027-01-31",
+      "cashCents": "4200000",
+      "settled": 4,
+      "jobs": 1
+    },
+    "headerUpdatedWithoutReload": true
+  },
+  "vitest": {
+    "files": 37,
+    "passed": 219,
+    "failed": 0,
+    "elapsedSeconds": 114.36
+  },
+  "e2e": {
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "elapsedMinutesReported": 2.8,
+    "twoTabsRegressionSeconds": 5.5
+  },
+  "infrastructureRetry": {
+    "fault": "ENOSPC in disposable QA concurrent first runs",
+    "sequentialRetry": "passed"
+  }
+}

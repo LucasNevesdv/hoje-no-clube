@@ -444,8 +444,23 @@ it("TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesm
     const first = await composition.worldAdvance.runStep(saveId);
     expect(first.claimed).toBe(true);
     expect((await composition.worldAdvance.state(context)).worldDate).toBe(before.worldDate);
-    const denied = await api.inject({ method: "GET", url: `/saves/${saveId}`, headers: { cookie } });
-    expect(denied.statusCode).toBe(409);
+    const detailUrl = `/saves/${saveId}`;
+    const detail = await api.inject({ method: "GET", url: detailUrl, headers: { cookie } });
+    expect(detail.statusCode).toBe(200);
+    expect(detail.json().save).toMatchObject({ worldDate: before.worldDate, clubCashCents: null });
+    expect((await api.inject({ method: "GET", url: detailUrl })).statusCode).toBe(401);
+    expect((await api.inject({ method: "GET", url: detailUrl, headers: { cookie: otherCookie } })).statusCode).toBe(404);
+    const financeWhileProcessing = await api.inject({
+      method: "GET", url: `${detailUrl}/finance/clubs/${clubA}`, headers: { cookie }
+    });
+    expect(financeWhileProcessing.statusCode).toBe(409);
+    expect(financeWhileProcessing.json().error).toBe("career_calendar_processing");
+    const renameWhileProcessing = await api.inject({
+      method: "PATCH", url: detailUrl, headers: { cookie, origin: trustedOrigin, "idempotency-key": randomUUID() },
+      payload: { expectedRevision: before.revision, managerName: "Blocked rename" }
+    });
+    expect(renameWhileProcessing.statusCode).toBe(409);
+    expect(renameWhileProcessing.json().error).toBe("career_calendar_processing");
     await expect(new PostgresSaveRecovery(adminPool).copy(saveId, `task024-${randomUUID()}`)).rejects.toThrow(/calendário/);
     const partial = await adminPool.query<{ processing_date: string; world_date: string }>(`SELECT j.processing_date::text,s.world_date::text
       FROM save_world_advance_jobs j JOIN saves s ON s.account_id=j.account_id AND s.id=j.save_id WHERE j.id=$1`, [requested.job!.id]);

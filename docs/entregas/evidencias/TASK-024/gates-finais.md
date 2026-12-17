@@ -18,3 +18,5 @@ Logs integrais dos três comandos longos permanecem locais no PC T em `AppData\L
 O postflight do QA test após as três suítes confirmou 29 migrations, zero contas/saves/cópias/sessões, fixture ativa, catálogo oficial 78.405 atletas/8.232 partidas e base preparada. Os [pré](original-pre-migrate.json)/[pós](original-post-migrate.json) dos originais 5432 e os [pré](qa-before-dev-migrate.json)/[pós](qa-after-dev-migrate.json) do QA dev documentam apenas a aplicação incremental das migrations 0028 e 0029, sem alteração dos dados preservados.
 
 As primeiras rodadas com falha e os retestes causais estão separados no [relatório](../../TASK-024.md), na [matriz](matriz-qa.md) e no [parecer](parecer-revisor.md). O [workflow #62 do commit de produto](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/49842302222) concluiu `success`, inclusive suíte, E2E e build. O commit documental de fechamento terá sua própria execução de CI conferida antes da entrega.
+
+O [relatório de 17/12/2026](retomada-2026-12-17.md) registra os testes independentes das duas correções. A CI #63 passou para o fechamento documental anterior; não inclui os ajustes locais.

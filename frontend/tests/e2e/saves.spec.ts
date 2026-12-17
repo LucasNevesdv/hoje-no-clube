@@ -179,6 +179,44 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     );
   });
 
+  test("reconcilia o cabeçalho quando o primeiro polling já encontra o avanço concluído", async ({ page, context }) => {
+    const account = await createAccount();
+    await signIn(page, account);
+    await startAnnualCareer(page, "QA calendário em duas abas");
+    await expect(page).toHaveURL(/\/career\/[0-9a-f-]+$/i, { timeout: 30_000 });
+    const careerUrl = page.url();
+    const saveId = new URL(careerUrl).pathname.split("/").at(-1)!;
+    const reopened = await context.newPage();
+    await redirectLegacyApiRequestsForPage(reopened);
+    let releaseCalendar!: () => void;
+    const calendarBarrier = new Promise<void>(resolveBarrier => { releaseCalendar = resolveBarrier; });
+    await reopened.route("**/world-time", async route => {
+      await calendarBarrier;
+      await route.continue();
+    });
+    try {
+      await reopened.goto(careerUrl);
+      const reopenedDate = reopened.locator(".career-essential-date dd");
+      await expect(reopenedDate).toHaveText("1 de janeiro de 2027");
+      await page.getByRole("button", { name: "Continuar", exact: true }).click();
+      await expect(page.locator(".career-essential-date dd")).toHaveText("31 de janeiro de 2027", { timeout: 30_000 });
+      releaseCalendar();
+      await expect(reopened.getByText("Sua carreira foi atualizada.")).toBeVisible();
+      await expect(reopenedDate).toHaveText("31 de janeiro de 2027");
+      const result = await migratorPool.query(
+        `SELECT (SELECT count(*)::int FROM save_world_advance_jobs WHERE account_id=$1 AND save_id=$2) jobs,
+                (SELECT count(*)::int FROM command_receipts WHERE account_id=$1 AND save_id=$2 AND command_type='world.advance-request') receipts,
+                world_date::text
+           FROM saves WHERE account_id=$1 AND id=$2`,
+        [account.accountId, saveId]
+      );
+      expect(result.rows[0]).toEqual({ jobs: 1, receipts: 1, world_date: "2027-01-31" });
+    } finally {
+      releaseCalendar();
+      await reopened.close();
+    }
+  });
+
   test.beforeEach(async () => {
     e2eProgress("beforeEach:verify-database", "start");
     await verifyDatabaseIdentity(migratorPool, "test", "futebas_migrator");

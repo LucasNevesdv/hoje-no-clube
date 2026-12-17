@@ -231,7 +231,7 @@ export function CareerHome({ save, login, notice, logoutPending, onLogout, onMyS
               : <article className={`career-panel career-panel--${panel.featured ?? "standard"}`} data-panel-id={panel.id} onPointerMove={updatePanelPointer}>{content}</article>;
             return <Fragment key={panel.id}>
               {element}
-              {panel.id === "calendar" && <WorldTimeControls saveId={save.id} onUpdated={onRetry} />}
+              {panel.id === "calendar" && <WorldTimeControls saveId={save.id} saveWorldDate={save.worldDate} saveRevision={save.revision} onUpdated={onRetry} />}
             </Fragment>;
           })}
         </div>

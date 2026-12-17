@@ -1,6 +1,6 @@
 # TASK-024 — Relógio mundial e processamento de eventos
 
-**Estado:** PRONTA_PARA_REVISAO, sem aceite técnico ou visual de Lucas. **Baseline:** `02d8a0f401971aa5f56a55a99c15f13319285745`, branch `homologação`, PC T em 16/12/2026. A TASK-025 permanece `NAO_INICIADA`.
+**Estado do candidato local:** EM_ANDAMENTO até publicação autorizada e CI do SHA corrigido, sem aceite técnico ou visual de Lucas. **Baseline:** `02d8a0f401971aa5f56a55a99c15f13319285745`, branch `homologação`, PC T em 16/12/2026. A TASK-025 permanece `NAO_INICIADA`.
 
 ## Preparação e segurança
 
@@ -165,3 +165,7 @@ As falhas ocorridas durante a construção permanecem documentadas acima e em [b
 O [QA independente](evidencias/TASK-024/qa-operacional.md) avaliou 76 IDs: 73 com prova, D13/D15 parciais apenas no domínio e B15 futuro por falta de produtor genérico de eventos recursivos. Permanecem não exercitados em navegador cinco reloads visuais do alerta, expiração de sessão, histórico/voltar e um save pessoal histórico; o `snapshot_v1` oficial testado foi sintético. A carga anual/cruzada cobriu **um mês em cada modelo**, não temporadas completas; o avanço de dois meses oficiais levou vários minutos e demanda medição causal de SQL/commit antes de qualquer ajuste de pool ou timeout. A obrigação de 15 carreiras/15 países por quatro temporadas e entrada na quinta continua na TASK-075. Os pontos de integração para competição, mercado, lesões, evolução e eventos esportivos estão descritos no [modelo temporal](evidencias/TASK-024/modelo-temporal.md); nenhuma dessas regras futuras foi inventada nesta task.
 
 O [plano do engenheiro](evidencias/TASK-024/plano-engenharia.md), [relatório do desenvolvedor](evidencias/TASK-024/relatorio-desenvolvedor.md), [matriz de QA](evidencias/TASK-024/matriz-qa.md) e [parecer do revisor](evidencias/TASK-024/parecer-revisor.md) registram as responsabilidades e os limites de cada validação. A [CI #62 do commit de produto `fc783ab`](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/49842302222) aprovou provisionamento, migrations, lint, tipos, arquitetura, suíte, Chromium E2E, limpeza do banco efêmero e build. A TASK-023 recebeu somente o [aceite técnico autorizado](../decisoes/2026-12-16-aceite-tecnico-task-023.md); o aceite visual segue aberto. A TASK-024 está `PRONTA_PARA_REVISAO`, com aceite por Lucas em aberto. TASK-025 segue `NAO_INICIADA`.
+
+## Retomada independente de 17/12/2026
+
+A conferência posterior reproduziu e corrigiu dois defeitos de reabertura e reconciliação do cabeçalho durante o avanço. O [relatório da retomada](evidencias/TASK-024/retomada-2026-12-17.md) separa as provas do código corrigido das execuções #62 e #63 anteriores. O estado PRONTA_PARA_REVISAO acima registra o fechamento anterior à descoberta; o candidato não foi publicado, não tem CI própria no GitHub e não há aceite novo. TASK-025 continua NAO_INICIADA.

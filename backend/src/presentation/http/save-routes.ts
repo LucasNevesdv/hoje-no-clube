@@ -123,7 +123,9 @@ export function registerSaveRoutes(
   server.get<{ Params: { saveId: string } }>(
     "/saves/:saveId",
     {
-      preHandler: requireSaveAccess(authApplication, "read", config),
+      // The career snapshot exposes only the confirmed date and masks cash while a day is partial.
+      // It must remain accessible so a reopened career can display and observe the advance job.
+      preHandler: requireSaveAccess(authApplication, "read", config, true),
       schema: {
         params: {
           type: "object",

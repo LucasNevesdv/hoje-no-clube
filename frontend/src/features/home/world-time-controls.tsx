@@ -12,7 +12,9 @@ const active = (status: NonNullable<WorldTimeState["job"]>["status"] | undefined
 const civilDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value)
   ? `${value.slice(8, 10)}/${value.slice(5, 7)}/${value.slice(0, 4)}` : value;
 
-export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpdated(): void }) {
+export function WorldTimeControls({ saveId, saveWorldDate, saveRevision, onUpdated }: {
+  saveId: string; saveWorldDate: string | null; saveRevision: string; onUpdated(): void;
+}) {
   const [state, setState] = useState<WorldTimeState | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -28,9 +30,12 @@ export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpd
         if (cancelled) return;
         setState(result); setError(null);
         const status = result.job?.status ?? null;
-        if (previousStatus.current && active(previousStatus.current as NonNullable<WorldTimeState["job"]>["status"]) &&
-            (status === "completed" || status === "manual_stop")) onUpdated();
+        const hadActiveJob = active(previousStatus.current as NonNullable<WorldTimeState["job"]>["status"] | null);
+        const saveIsBehind = (saveWorldDate !== null && result.worldDate > saveWorldDate) ||
+          BigInt(result.revision) > BigInt(saveRevision);
         previousStatus.current = status;
+        // The detail may have loaded before the first calendar request saw the job finish.
+        if ((status === "completed" || status === "manual_stop") && (hadActiveJob || saveIsBehind)) onUpdated();
       } catch (cause) {
         if (!cancelled) setError(cause instanceof SavesApiError && cause.code === "network_unavailable"
           ? "Sem conexão. Tente consultar novamente." : "Não foi possível consultar o calendário.");
@@ -38,7 +43,7 @@ export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpd
     };
     void refresh();
     return () => { cancelled = true; if (timer) clearTimeout(timer); };
-  }, [saveId, onUpdated]);
+  }, [saveId, saveWorldDate, saveRevision, onUpdated]);
   const continueCareer = async () => {
     if (!state || busy || (active(state.job?.status) && !pending.current)) return;
     setBusy(true); setError(null);
