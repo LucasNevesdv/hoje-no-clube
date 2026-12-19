@@ -34,7 +34,7 @@ try {
     FROM pg_database WHERE datname=current_database()`)).rows[0];
   check(identity.db === 'gestor_futebol_test' && identity.role === 'futebas_migrator' && identity.owner === 'futebas_migrator' &&
     identity.port === expectedPort && identity.cluster === expectedCluster && identity.marker === 'futebas:task-004:test', 'isolated-qa-identity', identity);
-  const before = report.before = await inventory();
+  report.before = await inventory();
   const fixtureState = (await db.query(`SELECT (SELECT source_sha256 FROM catalog_import_versions WHERE is_active) active,
     (SELECT count(*)::int FROM catalog_players WHERE source_sha256=$1) players`, [fixture])).rows[0];
   check(fixtureState.active === fixture && fixtureState.players === 5, 'fixture-active-and-prepared', fixtureState);
