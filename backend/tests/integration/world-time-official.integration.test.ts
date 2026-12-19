@@ -54,11 +54,17 @@ async function runNormalWorker(saveId: string, model: string): Promise<number> {
   } finally { await log.close(); }
 }
 async function sqlCounters() {
+  const extension = await admin.query<{ relation: string | null }>(
+    "SELECT to_regclass('pg_stat_statements')::text AS relation"
+  );
+  if (!extension.rows[0]?.relation) {
+    return { available: false, reason: "pg_stat_statements is not installed in this QA cluster", rows: [] };
+  }
   const result = await admin.query(`SELECT queryid::text,regexp_replace(query,'\\s+',' ','g') query,
     calls::text,total_exec_time,rows::text,shared_blk_read_time,shared_blk_write_time
     FROM pg_stat_statements WHERE dbid=(SELECT oid FROM pg_database WHERE datname=current_database())
     ORDER BY total_exec_time DESC`);
-  return result.rows;
+  return { available: true, rows: result.rows };
 }
 afterAll(async () => {
   try {

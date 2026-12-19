@@ -1,0 +1,181 @@
+{
+  "at": "2026-12-19T17:06:21.666Z",
+  "codeSha": "435f7e21fe385b1b65f7b393ec7a8a0ad2456eba",
+  "runtime": "v24.16.0",
+  "checks": [
+    {
+      "id": "runtime-source-safe",
+      "passed": true,
+      "protocol": "postgresql:",
+      "host": "localhost",
+      "user": "futebas_app",
+      "database": "gestor_futebol_test"
+    },
+    {
+      "id": "runtime-target-qa5438",
+      "passed": true,
+      "host": "127.0.0.1",
+      "port": 5438,
+      "user": "futebas_app",
+      "database": "gestor_futebol_test"
+    },
+    {
+      "id": "migrator-source-safe",
+      "passed": true,
+      "protocol": "postgresql:",
+      "host": "localhost",
+      "user": "futebas_migrator",
+      "database": "gestor_futebol_test"
+    },
+    {
+      "id": "migrator-target-qa5438",
+      "passed": true,
+      "host": "127.0.0.1",
+      "port": 5438,
+      "user": "futebas_migrator",
+      "database": "gestor_futebol_test"
+    },
+    {
+      "id": "database-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5438,
+      "cluster": "7721002215889191840",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    },
+    {
+      "id": "empty-qa-and-prepared-small-fixture",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "catalog_versions": 27,
+      "fixture_players": 5,
+      "fixture_projection_players": 15,
+      "migrations": 30
+    },
+    {
+      "id": "fixture-clubs-present",
+      "passed": true
+    },
+    {
+      "id": "http-login",
+      "passed": true
+    },
+    {
+      "id": "http-session-issued",
+      "passed": true
+    },
+    {
+      "id": "source-control-created-via-http",
+      "passed": true,
+      "source": 201,
+      "control": 201
+    },
+    {
+      "id": "snapshot-save-ready",
+      "passed": true
+    },
+    {
+      "id": "snapshot-save-ready",
+      "passed": true
+    },
+    {
+      "id": "both-saves-are-ready-snapshot-v1",
+      "passed": true,
+      "saves": 2,
+      "model": "snapshot_v1",
+      "worldDate": "2027-01-01"
+    },
+    {
+      "id": "both-snapshot-rosters-present",
+      "passed": true
+    },
+    {
+      "id": "new-query-matches-old-case-oracle",
+      "passed": true,
+      "actualCount": 3,
+      "oracleCount": 3,
+      "actualLabels": [
+        "obligation-2",
+        "obligation-1",
+        "obligation-3"
+      ],
+      "oracleLabels": [
+        "obligation-2",
+        "obligation-1",
+        "obligation-3"
+      ],
+      "actualPayers": [
+        "fixture-club-northvale",
+        "fixture-club-northvale",
+        "fixture-club-northvale"
+      ],
+      "oraclePayers": [
+        "fixture-club-northvale",
+        "fixture-club-northvale",
+        "fixture-club-northvale"
+      ]
+    },
+    {
+      "id": "control-save-has-zero-matching-rows",
+      "passed": true,
+      "newQueryRows": 0,
+      "oldOracleRows": 0
+    },
+    {
+      "id": "aggregate-inventory-restored",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "catalog_versions": 27,
+      "fixture_players": 5,
+      "fixture_projection_players": 15,
+      "migrations": 30
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "catalog_versions": 27,
+    "fixture_players": 5,
+    "fixture_projection_players": 15,
+    "migrations": 30
+  },
+  "apiBase": "http://127.0.0.1:49171",
+  "result": {
+    "model": "snapshot_v1",
+    "dueDate": "2027-01-31",
+    "payerClub": "fixture-club-northvale",
+    "sourceRows": 3,
+    "sourceIdsInOrder": [
+      "obligation-2",
+      "obligation-1",
+      "obligation-3"
+    ],
+    "payerIdsInOrder": [
+      "fixture-club-northvale",
+      "fixture-club-northvale",
+      "fixture-club-northvale"
+    ],
+    "oldOracleEquivalent": true,
+    "controlRows": 0,
+    "controlOracleRows": 0
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "catalog_versions": 27,
+    "fixture_players": 5,
+    "fixture_projection_players": 15,
+    "migrations": 30
+  },
+  "cleanupPassed": true,
+  "completedAt": "2026-12-19T17:06:23.385Z",
+  "durationMs": 1719
+}

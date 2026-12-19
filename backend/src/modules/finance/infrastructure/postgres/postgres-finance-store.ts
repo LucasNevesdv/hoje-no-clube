@@ -626,23 +626,39 @@ export class PostgresFinanceStore implements FinanceStore {
 
   private async readDueScoped(context: SaveContext, gameDate: string, scope: "external" | "payers",
     payerClubIds: string[], limit: number): Promise<FinanceObligation[]> {
-    const result = await this.executor.query<ObligationRow>(
-      `SELECT o.obligation_id,o.account_id,o.save_id,o.club_id,o.direction,o.direction AS perspective,
-              CASE WHEN o.direction='payable' THEN o.club_id
-                   WHEN o.counterparty_type='club' THEN o.counterparty_id ELSE NULL END AS payer_club_id,
-              o.counterparty_type,o.counterparty_id,o.counterparty_name,o.beneficiary_id,
-              o.beneficiary_name,o.category,o.source_type,o.source_id,o.origin_fingerprint,o.installment_number,
-              o.amount_cents::text,o.currency,o.due_date::text,o.state,o.created_game_date::text,
-              o.created_event_id,o.settled_game_date::text,o.settlement_transaction_id,
-              o.settlement_event_id,o.settled_by_type,o.settled_by_id
-         FROM save_finance_obligations o
-        WHERE o.account_id=$1 AND o.save_id=$2 AND o.state='scheduled' AND o.due_date<=$3
-          AND (($4='external' AND o.direction='receivable' AND o.counterparty_type<>'club')
-            OR ($4='payers' AND CASE WHEN o.direction='payable' THEN o.club_id
-                ELSE o.counterparty_id END = ANY($5::text[])))
-        ORDER BY o.due_date,o.club_id COLLATE "C",o.beneficiary_sort_key COLLATE "C",
-                 o.beneficiary_id COLLATE "C",o.obligation_id LIMIT $6`,
-      [context.accountId, context.saveId, gameDate, scope, payerClubIds, limit]);
+    const projection = `o.obligation_id,o.account_id,o.save_id,o.club_id,o.direction,o.direction AS perspective,
+      CASE WHEN o.direction='payable' THEN o.club_id
+           WHEN o.counterparty_type='club' THEN o.counterparty_id ELSE NULL END AS payer_club_id,
+      o.counterparty_type,o.counterparty_id,o.counterparty_name,o.beneficiary_id,
+      o.beneficiary_name,o.category,o.source_type,o.source_id,o.origin_fingerprint,o.installment_number,
+      o.amount_cents::text,o.currency,o.due_date::text,o.state,o.created_game_date::text,
+      o.created_event_id,o.settled_game_date::text,o.settlement_transaction_id,
+      o.settlement_event_id,o.settled_by_type,o.settled_by_id`;
+    const columns = `obligation_id,account_id,save_id,club_id,direction,perspective,payer_club_id,counterparty_type,
+      counterparty_id,counterparty_name,beneficiary_id,beneficiary_name,category,source_type,source_id,origin_fingerprint,
+      installment_number,amount_cents,currency,due_date,state,created_game_date,created_event_id,settled_game_date,
+      settlement_transaction_id,settlement_event_id,settled_by_type,settled_by_id`;
+    const ordering = `ORDER BY due_date,club_id COLLATE "C",order_beneficiary_sort_key COLLATE "C",
+      beneficiary_id COLLATE "C",obligation_id LIMIT $5`;
+    const result = scope === "payers"
+      ? await this.executor.query<ObligationRow>(
+        `SELECT ${columns} FROM (
+           SELECT ${projection},o.beneficiary_sort_key AS order_beneficiary_sort_key FROM save_finance_obligations o
+            WHERE o.account_id=$1 AND o.save_id=$2 AND o.state='scheduled' AND o.due_date<=$3
+              AND o.direction='payable' AND o.club_id=ANY($4::text[])
+           UNION ALL
+           SELECT ${projection},o.beneficiary_sort_key AS order_beneficiary_sort_key FROM save_finance_obligations o
+            WHERE o.account_id=$1 AND o.save_id=$2 AND o.state='scheduled' AND o.due_date<=$3
+              AND o.direction='receivable' AND o.counterparty_type='club' AND o.counterparty_id=ANY($4::text[])
+         ) due ${ordering}`,
+        [context.accountId, context.saveId, gameDate, payerClubIds, limit])
+      : await this.executor.query<ObligationRow>(
+        `SELECT ${projection} FROM save_finance_obligations o
+          WHERE o.account_id=$1 AND o.save_id=$2 AND o.state='scheduled' AND o.due_date<=$3
+            AND o.direction='receivable' AND o.counterparty_type<>'club'
+          ORDER BY o.due_date,o.club_id COLLATE "C",o.beneficiary_sort_key COLLATE "C",
+                   o.beneficiary_id COLLATE "C",o.obligation_id LIMIT $4`,
+        [context.accountId, context.saveId, gameDate, limit]);
     return result.rows.map(toFinanceObligation);
   }
 

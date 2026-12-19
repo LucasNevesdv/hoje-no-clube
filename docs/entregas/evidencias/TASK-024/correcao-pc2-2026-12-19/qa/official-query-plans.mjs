@@ -216,5 +216,12 @@ try {
     if (accountId && pool) await pool.query('DELETE FROM accounts WHERE id=$1', [accountId]);
     if (pool) { report.after = await inventory(); report.cleanupPassed = report.after.accounts === report.before?.accounts && report.after.saves === report.before?.saves && report.after.copies === report.before?.copies && report.after.catalog_versions === report.before?.catalog_versions && report.after.official_players === report.before?.official_players && report.after.official_matches === report.before?.official_matches; check(report.cleanupPassed, 'aggregate-inventory-restored', report.after); await pool.end(); }
   } catch (error) { report.cleanupError = { name: error?.name, message: error?.message }; process.exitCode = 1; }
-  await writeFile(evidenceUrl, `${JSON.stringify(report, null, 2)}\n`);
+  report.completedAt = new Date().toISOString();
+  report.durationMs = Date.parse(report.completedAt) - Date.parse(report.at);
+  const sanitize = value => {
+    if (Array.isArray(value)) return value.map(sanitize);
+    if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, sanitize(item)]));
+    return typeof value === 'string' ? value.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '[qa-id]') : value;
+  };
+  await writeFile(evidenceUrl, `${JSON.stringify(sanitize(report), null, 2)}\n`);
 }

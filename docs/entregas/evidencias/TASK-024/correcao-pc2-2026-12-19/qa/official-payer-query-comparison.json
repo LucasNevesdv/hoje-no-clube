@@ -1,0 +1,687 @@
+{
+  "at": "2026-12-19T17:18:04.489Z",
+  "codeSha": "working tree post-patch",
+  "runtime": "v24.16.0",
+  "cluster": "7721002215889191840",
+  "port": 5438,
+  "checks": [
+    {
+      "id": "runtime-source-is-local-test-role-and-database",
+      "passed": true,
+      "protocol": "postgresql:",
+      "host": "localhost",
+      "user": "futebas_app",
+      "database": "gestor_futebol_test"
+    },
+    {
+      "id": "runtime-target-is-qa5438",
+      "passed": true,
+      "host": "127.0.0.1",
+      "port": 5438,
+      "database": "gestor_futebol_test",
+      "user": "futebas_app"
+    },
+    {
+      "id": "migrator-source-is-local-test-role-and-database",
+      "passed": true,
+      "protocol": "postgresql:",
+      "host": "localhost",
+      "user": "futebas_migrator",
+      "database": "gestor_futebol_test"
+    },
+    {
+      "id": "migrator-target-is-qa5438",
+      "passed": true,
+      "host": "127.0.0.1",
+      "port": 5438,
+      "database": "gestor_futebol_test",
+      "user": "futebas_migrator"
+    },
+    {
+      "id": "database-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5438,
+      "cluster": "7721002215889191840",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    },
+    {
+      "id": "fresh-qa-official-catalog",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "catalog_versions": 27,
+      "official_players": 78405,
+      "official_matches": 8232,
+      "migrations": 30
+    },
+    {
+      "id": "known-official-club-exists",
+      "passed": true
+    },
+    {
+      "id": "http-login",
+      "passed": true
+    },
+    {
+      "id": "http-session-issued",
+      "passed": true
+    },
+    {
+      "id": "save-created-via-http",
+      "passed": true
+    },
+    {
+      "id": "official-save-ready",
+      "passed": true
+    },
+    {
+      "id": "prepared-model-and-annual-start",
+      "passed": true,
+      "storage_model": "catalog_base_v2",
+      "world_date": "2027-01-01",
+      "world_base_version": 1,
+      "rules_version": 2,
+      "occurrences": 0
+    },
+    {
+      "id": "http-world-date-before-advance",
+      "passed": true
+    },
+    {
+      "id": "http-request-to-jan31",
+      "passed": true
+    },
+    {
+      "id": "world-worker-stopped-before-jan31-due-step",
+      "passed": true,
+      "processingDate": "2027-01-31",
+      "cursorDate": "2027-01-30",
+      "status": "accepted"
+    },
+    {
+      "id": "all-january-salaries-scheduled-and-unsettled",
+      "passed": true,
+      "obligations": 88326,
+      "januarySalaries": 78348,
+      "settled": 0
+    },
+    {
+      "id": "no-due-settlement",
+      "passed": true
+    },
+    {
+      "id": "ledger-empty-before-due-settlement",
+      "passed": true,
+      "rows": 0,
+      "cents": "0",
+      "cash_rows": 0,
+      "representativeness": "empty: cash_delta plan measures an empty save ledger"
+    },
+    {
+      "id": "select-first-16-real-payers-in-stable-order",
+      "passed": true,
+      "duePayerGroups": 3326,
+      "selectedPayers": [
+        "c_000b22ada279b05f",
+        "c_00190b8166af917c",
+        "c_002fd6b9c1a27d98",
+        "c_0065e425189e0358",
+        "c_0076c9df35c978fc",
+        "c_00bee5090b35ccec",
+        "c_00e8baaaa9cfe1c7",
+        "c_0101653d6afd23c9",
+        "c_010b2fdb7f2089db",
+        "c_01274d4f258649c6",
+        "c_012c803eebb67ec6",
+        "c_0154042ff220b54d",
+        "c_0154424b221a2031",
+        "c_019f41356c6f8a9a",
+        "c_01a74f07adc13b53",
+        "c_01b76e6ce9121335"
+      ]
+    },
+    {
+      "id": "new-store-equals-old-case-ids-order-payer",
+      "passed": true,
+      "oldCaseRows": 382,
+      "unionStoreRows": 382,
+      "idsAndOrderEqual": true,
+      "payerValuesEqual": true,
+      "fullRowsEqual": true,
+      "oldRowsSha256": "842edf973b650ea45dec5781e13f32337fc94152a62209b226b2e9274351ebfd",
+      "unionRowsSha256": "842edf973b650ea45dec5781e13f32337fc94152a62209b226b2e9274351ebfd",
+      "oldClientRoundTripMs": 132.753,
+      "unionStoreClientRoundTripMs": 12.923
+    },
+    {
+      "id": "explain-row-counts-match-select-results",
+      "passed": true,
+      "oldCaseRows": 382,
+      "unionStoreRows": 382,
+      "oldExplainRows": 382,
+      "unionExplainRows": 382
+    },
+    {
+      "id": "aggregate-inventory-restored",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "catalog_versions": 27,
+      "official_players": 78405,
+      "official_matches": 8232,
+      "migrations": 30
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "catalog_versions": 27,
+    "official_players": 78405,
+    "official_matches": 8232,
+    "migrations": 30
+  },
+  "apiBase": "http://127.0.0.1:58658",
+  "scenario": {
+    "model": "catalog_base_v2",
+    "seed": "generated by product; not fixed",
+    "startDate": "2027-01-01",
+    "storageModel": "catalog_base_v2",
+    "projectionVersion": 1,
+    "rulesVersion": 2,
+    "occurrenceOverrides": 0
+  },
+  "pendingState": {
+    "processingDate": "2027-01-31",
+    "cursorDate": "2027-01-30",
+    "status": "accepted"
+  },
+  "advanceWorkerSteps": 267,
+  "schedule": {
+    "runStepCalls": 208,
+    "effectiveDate": "2027-01-31",
+    "expectedSalaries": 78348,
+    "materialized": [
+      {
+        "state": "scheduled",
+        "source_type": "salary.player",
+        "rows": 78348,
+        "cents": "568541245000",
+        "first_due": "2027-01-31",
+        "last_due": "2027-01-31"
+      },
+      {
+        "state": "scheduled",
+        "source_type": "sponsor.initial-catalog",
+        "rows": 6652,
+        "cents": "306301630000",
+        "first_due": "2027-01-31",
+        "last_due": "2027-01-31"
+      },
+      {
+        "state": "scheduled",
+        "source_type": "tv.initial-catalog",
+        "rows": 3326,
+        "cents": "486280290000",
+        "first_due": "2027-01-31",
+        "last_due": "2027-01-31"
+      }
+    ],
+    "counts": {
+      "obligations": 88326,
+      "januarySalaries": 78348,
+      "settled": 0
+    }
+  },
+  "ledger": {
+    "rows": 0,
+    "cents": "0",
+    "cash_rows": 0,
+    "representativeness": "empty: cash_delta plan measures an empty save ledger"
+  },
+  "payerSelection": {
+    "count": 16,
+    "source": "first 16 readDuePayerGroups IDs, already ordered by COLLATE C",
+    "payerClubIds": [
+      "c_000b22ada279b05f",
+      "c_00190b8166af917c",
+      "c_002fd6b9c1a27d98",
+      "c_0065e425189e0358",
+      "c_0076c9df35c978fc",
+      "c_00bee5090b35ccec",
+      "c_00e8baaaa9cfe1c7",
+      "c_0101653d6afd23c9",
+      "c_010b2fdb7f2089db",
+      "c_01274d4f258649c6",
+      "c_012c803eebb67ec6",
+      "c_0154042ff220b54d",
+      "c_0154424b221a2031",
+      "c_019f41356c6f8a9a",
+      "c_01a74f07adc13b53",
+      "c_01b76e6ce9121335"
+    ]
+  },
+  "queryComparison": {
+    "oldCaseRows": 382,
+    "unionStoreRows": 382,
+    "idsAndOrderEqual": true,
+    "payerValuesEqual": true,
+    "fullRowsEqual": true,
+    "oldRowsSha256": "842edf973b650ea45dec5781e13f32337fc94152a62209b226b2e9274351ebfd",
+    "unionRowsSha256": "842edf973b650ea45dec5781e13f32337fc94152a62209b226b2e9274351ebfd",
+    "oldClientRoundTripMs": 132.753,
+    "unionStoreClientRoundTripMs": 12.923
+  },
+  "plans": {
+    "oldCaseSummary": {
+      "clientRoundTripMs": 133.163,
+      "planningMs": 0.587,
+      "executionMs": 126.136,
+      "rootOperator": "Limit",
+      "actualRows": 382,
+      "sharedHitBlocks": 1898,
+      "sharedReadBlocks": 3743,
+      "tempReadBlocks": 0,
+      "tempWrittenBlocks": 0
+    },
+    "newUnionSummary": {
+      "clientRoundTripMs": 6.438,
+      "planningMs": 0.438,
+      "executionMs": 4.244,
+      "rootOperator": "Limit",
+      "actualRows": 382,
+      "sharedHitBlocks": 269,
+      "sharedReadBlocks": 0,
+      "tempReadBlocks": 0,
+      "tempWrittenBlocks": 0
+    },
+    "oldCase": {
+      "clientRoundTripMs": 133.163,
+      "plan": {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 7756.7,
+          "Total Cost": 8559.16,
+          "Plan Rows": 6890,
+          "Plan Width": 731,
+          "Actual Startup Time": 115.522,
+          "Actual Total Time": 125.919,
+          "Actual Rows": 382,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Shared Hit Blocks": 1898,
+          "Shared Read Blocks": 3743,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 9,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Gather Merge",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 7756.7,
+              "Total Cost": 8559.16,
+              "Plan Rows": 6890,
+              "Plan Width": 731,
+              "Actual Startup Time": 115.52,
+              "Actual Total Time": 125.843,
+              "Actual Rows": 382,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Workers Planned": 2,
+              "Workers Launched": 2,
+              "Shared Hit Blocks": 1898,
+              "Shared Read Blocks": 3743,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 9,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Sort",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 6756.68,
+                  "Total Cost": 6763.86,
+                  "Plan Rows": 2871,
+                  "Plan Width": 731,
+                  "Actual Startup Time": 40.78,
+                  "Actual Total Time": 40.799,
+                  "Actual Rows": 127.33,
+                  "Actual Loops": 3,
+                  "Disabled": false,
+                  "Sort Key": [
+                    "due_date",
+                    "club_id COLLATE \"C\"",
+                    "((beneficiary_sort_key)::text) COLLATE \"C\"",
+                    "beneficiary_id COLLATE \"C\"",
+                    "obligation_id"
+                  ],
+                  "Sort Method": "quicksort",
+                  "Sort Space Used": 219,
+                  "Sort Space Type": "Memory",
+                  "Shared Hit Blocks": 1898,
+                  "Shared Read Blocks": 3743,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 9,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Workers": [
+                    {
+                      "Worker Number": 0,
+                      "Sort Method": "quicksort",
+                      "Sort Space Used": 25,
+                      "Sort Space Type": "Memory"
+                    },
+                    {
+                      "Worker Number": 1,
+                      "Sort Method": "quicksort",
+                      "Sort Space Used": 25,
+                      "Sort Space Type": "Memory"
+                    }
+                  ],
+                  "Plans": [
+                    {
+                      "Node Type": "Seq Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": true,
+                      "Async Capable": false,
+                      "Relation Name": "save_finance_obligations",
+                      "Alias": "o",
+                      "Startup Cost": 0.04,
+                      "Total Cost": 6591.78,
+                      "Plan Rows": 2871,
+                      "Plan Width": 731,
+                      "Actual Startup Time": 14.162,
+                      "Actual Total Time": 39.604,
+                      "Actual Rows": 127.33,
+                      "Actual Loops": 3,
+                      "Disabled": false,
+                      "Filter": "((due_date <= '2027-01-31'::date) AND (account_id = '[qa-id]'::uuid) AND (save_id = '[qa-id]'::uuid) AND (state = 'scheduled'::text) AND (CASE WHEN (direction = 'payable'::text) THEN club_id ELSE counterparty_id END = ANY ('{c_000b22ada279b05f,c_00190b8166af917c,c_002fd6b9c1a27d98,c_0065e425189e0358,c_0076c9df35c978fc,c_00bee5090b35ccec,c_00e8baaaa9cfe1c7,c_0101653d6afd23c9,c_010b2fdb7f2089db,c_01274d4f258649c6,c_012c803eebb67ec6,c_0154042ff220b54d,c_0154424b221a2031,c_019f41356c6f8a9a,c_01a74f07adc13b53,c_01b76e6ce9121335}'::text[])))",
+                      "Rows Removed by Filter": 29315,
+                      "Shared Hit Blocks": 1790,
+                      "Shared Read Blocks": 3743,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 9,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Workers": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.587,
+        "Triggers": [],
+        "Execution Time": 126.136
+      }
+    },
+    "newUnion": {
+      "clientRoundTripMs": 6.438,
+      "plan": {
+        "Plan": {
+          "Node Type": "Limit",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 1307.59,
+          "Total Cost": 1307.59,
+          "Plan Rows": 2,
+          "Plan Width": 619,
+          "Actual Startup Time": 3.786,
+          "Actual Total Time": 3.876,
+          "Actual Rows": 382,
+          "Actual Loops": 1,
+          "Disabled": false,
+          "Shared Hit Blocks": 269,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 1307.59,
+              "Total Cost": 1307.59,
+              "Plan Rows": 2,
+              "Plan Width": 619,
+              "Actual Startup Time": 3.784,
+              "Actual Total Time": 3.821,
+              "Actual Rows": 382,
+              "Actual Loops": 1,
+              "Disabled": false,
+              "Sort Key": [
+                "o.due_date",
+                "o.club_id COLLATE \"C\"",
+                "((o.beneficiary_sort_key)::text) COLLATE \"C\"",
+                "o.beneficiary_id COLLATE \"C\"",
+                "o.obligation_id"
+              ],
+              "Sort Method": "quicksort",
+              "Sort Space Used": 218,
+              "Sort Space Type": "Memory",
+              "Shared Hit Blocks": 269,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Result",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 0.42,
+                  "Total Cost": 1307.58,
+                  "Plan Rows": 2,
+                  "Plan Width": 619,
+                  "Actual Startup Time": 0.088,
+                  "Actual Total Time": 0.942,
+                  "Actual Rows": 382,
+                  "Actual Loops": 1,
+                  "Disabled": false,
+                  "Shared Hit Blocks": 269,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Append",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 0.42,
+                      "Total Cost": 1307.56,
+                      "Plan Rows": 2,
+                      "Plan Width": 537,
+                      "Actual Startup Time": 0.087,
+                      "Actual Total Time": 0.798,
+                      "Actual Rows": 382,
+                      "Actual Loops": 1,
+                      "Disabled": false,
+                      "Shared Hit Blocks": 269,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0,
+                      "Subplans Removed": 0,
+                      "Plans": [
+                        {
+                          "Node Type": "Index Scan",
+                          "Parent Relationship": "Member",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Scan Direction": "Forward",
+                          "Index Name": "save_finance_obligations_agenda_idx",
+                          "Relation Name": "save_finance_obligations",
+                          "Alias": "o",
+                          "Startup Cost": 0.42,
+                          "Total Cost": 1301.63,
+                          "Plan Rows": 1,
+                          "Plan Width": 537,
+                          "Actual Startup Time": 0.086,
+                          "Actual Total Time": 0.708,
+                          "Actual Rows": 382,
+                          "Actual Loops": 1,
+                          "Disabled": false,
+                          "Index Cond": "((account_id = '[qa-id]'::uuid) AND (save_id = '[qa-id]'::uuid) AND (club_id = ANY ('{c_000b22ada279b05f,c_00190b8166af917c,c_002fd6b9c1a27d98,c_0065e425189e0358,c_0076c9df35c978fc,c_00bee5090b35ccec,c_00e8baaaa9cfe1c7,c_0101653d6afd23c9,c_010b2fdb7f2089db,c_01274d4f258649c6,c_012c803eebb67ec6,c_0154042ff220b54d,c_0154424b221a2031,c_019f41356c6f8a9a,c_01a74f07adc13b53,c_01b76e6ce9121335}'::text[])) AND (due_date <= '2027-01-31'::date) AND (state = 'scheduled'::text))",
+                          "Rows Removed by Index Recheck": 0,
+                          "Filter": "(direction = 'payable'::text)",
+                          "Rows Removed by Filter": 48,
+                          "Index Searches": 1,
+                          "Shared Hit Blocks": 268,
+                          "Shared Read Blocks": 0,
+                          "Shared Dirtied Blocks": 0,
+                          "Shared Written Blocks": 0,
+                          "Local Hit Blocks": 0,
+                          "Local Read Blocks": 0,
+                          "Local Dirtied Blocks": 0,
+                          "Local Written Blocks": 0,
+                          "Temp Read Blocks": 0,
+                          "Temp Written Blocks": 0
+                        },
+                        {
+                          "Node Type": "Index Scan",
+                          "Parent Relationship": "Member",
+                          "Parallel Aware": false,
+                          "Async Capable": false,
+                          "Scan Direction": "Forward",
+                          "Index Name": "save_finance_obligations_counterparty_idx",
+                          "Relation Name": "save_finance_obligations",
+                          "Alias": "o_1",
+                          "Startup Cost": 0.12,
+                          "Total Cost": 5.91,
+                          "Plan Rows": 1,
+                          "Plan Width": 537,
+                          "Actual Startup Time": 0.034,
+                          "Actual Total Time": 0.034,
+                          "Actual Rows": 0,
+                          "Actual Loops": 1,
+                          "Disabled": false,
+                          "Index Cond": "((account_id = '[qa-id]'::uuid) AND (save_id = '[qa-id]'::uuid) AND (counterparty_id = ANY ('{c_000b22ada279b05f,c_00190b8166af917c,c_002fd6b9c1a27d98,c_0065e425189e0358,c_0076c9df35c978fc,c_00bee5090b35ccec,c_00e8baaaa9cfe1c7,c_0101653d6afd23c9,c_010b2fdb7f2089db,c_01274d4f258649c6,c_012c803eebb67ec6,c_0154042ff220b54d,c_0154424b221a2031,c_019f41356c6f8a9a,c_01a74f07adc13b53,c_01b76e6ce9121335}'::text[])) AND (due_date <= '2027-01-31'::date) AND (state = 'scheduled'::text))",
+                          "Rows Removed by Index Recheck": 0,
+                          "Filter": "(direction = 'receivable'::text)",
+                          "Rows Removed by Filter": 0,
+                          "Index Searches": 1,
+                          "Shared Hit Blocks": 1,
+                          "Shared Read Blocks": 0,
+                          "Shared Dirtied Blocks": 0,
+                          "Shared Written Blocks": 0,
+                          "Local Hit Blocks": 0,
+                          "Local Read Blocks": 0,
+                          "Local Dirtied Blocks": 0,
+                          "Local Written Blocks": 0,
+                          "Temp Read Blocks": 0,
+                          "Temp Written Blocks": 0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "Planning": {
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.438,
+        "Triggers": [],
+        "Execution Time": 4.244
+      }
+    }
+  },
+  "explainAfter": [
+    {
+      "state": "scheduled",
+      "obligations": 88326,
+      "min_due": "2027-01-31",
+      "max_due": "2027-01-31",
+      "settled": 0
+    }
+  ],
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "catalog_versions": 27,
+    "official_players": 78405,
+    "official_matches": 8232,
+    "migrations": 30
+  },
+  "cleanupPassed": true,
+  "completedAt": "2026-12-19T17:20:37.864Z",
+  "durationMs": 153375
+}
