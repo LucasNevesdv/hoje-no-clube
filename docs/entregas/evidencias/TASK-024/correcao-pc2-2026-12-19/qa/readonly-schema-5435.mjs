@@ -1,0 +1,2 @@
+import pg from 'pg'; const db=new pg.Pool({connectionString:process.env.TEST_MIGRATOR_DATABASE_URL,max:1}); try { await db.query('BEGIN READ ONLY'); const r=await db.query(`SELECT table_name,column_name,data_type FROM information_schema.columns WHERE table_schema='public' AND table_name IN ('save_worlds','saves','save_finance_obligations','save_finance_entries') ORDER BY table_name,ordinal_position`); await db.query('ROLLBACK'); console.log(JSON.stringify(r.rows)); } finally { await db.end(); }
+/* global process, console */

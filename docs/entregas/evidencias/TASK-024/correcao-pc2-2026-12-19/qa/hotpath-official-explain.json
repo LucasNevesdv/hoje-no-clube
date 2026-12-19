@@ -1,0 +1,100 @@
+{
+  "startedAt": "2026-12-19T16:00:57.170Z",
+  "node": "v26.14.0",
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "official_players": 78405,
+    "prepared_players": 78405,
+    "match_templates": 8232,
+    "migrations": 30
+  },
+  "preflight": {
+    "dbOk": true,
+    "roleOk": true,
+    "port": 5438,
+    "cluster": "7721002215889191840",
+    "ownerOk": true,
+    "markerOk": true,
+    "before": {
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "official_players": 78405,
+      "prepared_players": 78405,
+      "match_templates": 8232,
+      "migrations": 30
+    },
+    "catalog": {
+      "complete": 1
+    },
+    "projection": {
+      "ready": 1
+    }
+  },
+  "initialization": {
+    "ready": true,
+    "steps": 5,
+    "elapsedMs": 762.6733999999999
+  },
+  "recurringSchedule": {
+    "steps": 208,
+    "idle": true,
+    "elapsedMs": 38504.1394
+  },
+  "start": {
+    "worldDate": "2027-01-01",
+    "revision": "210",
+    "nextCommitment": {
+      "date": "2027-01-31",
+      "kind": "finance"
+    },
+    "nextMatch": null
+  },
+  "request": {
+    "targetDate": "2027-01-31",
+    "status": "accepted"
+  },
+  "advanceToProcessingDate": {
+    "steps": 59,
+    "elapsedMs": 1617.3076999999976,
+    "processing": {
+      "processing_date": "2027-01-31",
+      "cursor_date": "2027-01-30",
+      "status": "accepted"
+    },
+    "lastJob": {
+      "processing_date": "2027-01-31",
+      "cursor_date": "2027-01-30",
+      "status": "accepted"
+    }
+  },
+  "recurringSalary": {
+    "steps": 208,
+    "idle": true,
+    "elapsedMs": 69116.9903
+  },
+  "obligations": {
+    "total": 88326,
+    "payable": 78348,
+    "interclub": 0,
+    "external": 9978,
+    "scheduled_jan31": 88326
+  },
+  "error": {
+    "name": "error",
+    "message": "column \"payer_club_id\" does not exist"
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "official_players": 78405,
+    "prepared_players": 78405,
+    "match_templates": 8232,
+    "migrations": 30
+  },
+  "cleanupPassed": true,
+  "finishedAt": "2026-12-19T16:03:39.674Z"
+}

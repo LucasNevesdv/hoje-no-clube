@@ -1,0 +1,74 @@
+{
+  "startedAt": "2026-12-19T15:51:52.042Z",
+  "node": "v26.14.0",
+  "preflight": {
+    "identity": {
+      "db": "gestor_futebol_test",
+      "roleOk": true,
+      "port": 5438,
+      "cluster": "7721002215889191840",
+      "ownerOk": true,
+      "markerOk": true
+    },
+    "before": {
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "official_players": 78405,
+      "prepared_players": 78405,
+      "match_templates": 8232,
+      "migrations": 30
+    },
+    "catalog": {
+      "active": 0,
+      "complete": 1
+    },
+    "projection": {
+      "versions": 1
+    }
+  },
+  "fixture": {
+    "model": "catalog_base_v2",
+    "clubId": "c_000b22ada279b05f",
+    "worldDate": "2027-01-01",
+    "initialization": {
+      "ready": true,
+      "steps": 5,
+      "elapsedMs": 894.0606999999998
+    },
+    "world": {
+      "world_date": "2027-01-01",
+      "storage_model": "catalog_base_v2",
+      "world_base_version": 1,
+      "rules_version": 2,
+      "seed": "1c34bd823686106b76ed9669d92d7acc4f383fc2d7c0a27d288d41e10eb53a3f"
+    },
+    "recurring": {
+      "steps": 208,
+      "idle": true,
+      "elapsedMs": 39305.418300000005
+    },
+    "obligations": {
+      "obligations": 9978,
+      "scheduled": 9978,
+      "scheduled_due_jan31": 9978,
+      "payable": 0,
+      "interclub_receivables": 0,
+      "external_receivables": 9978
+    }
+  },
+  "error": {
+    "name": "error",
+    "message": "for SELECT DISTINCT, ORDER BY expressions must appear in select list"
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "official_players": 78405,
+    "prepared_players": 78405,
+    "match_templates": 8232,
+    "migrations": 30
+  },
+  "cleanupPassed": true
+}

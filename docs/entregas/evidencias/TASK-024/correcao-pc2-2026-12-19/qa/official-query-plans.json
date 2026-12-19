@@ -1,0 +1,212 @@
+{
+    "at":  "2026-12-19T16:21:38.852Z",
+    "codeSha":  "435f7e21fe385b1b65f7b393ec7a8a0ad2456eba",
+    "runtime":  "v24.16.0",
+    "cluster":  "7721002215889191840",
+    "port":  5438,
+    "checks":  [
+                   {
+                       "id":  "runtime-source-is-local-test-role-and-database",
+                       "passed":  true,
+                       "protocol":  "postgresql:",
+                       "host":  "localhost",
+                       "user":  "futebas_app",
+                       "database":  "gestor_futebol_test"
+                   },
+                   {
+                       "id":  "runtime-target-is-qa5438",
+                       "passed":  true,
+                       "host":  "127.0.0.1",
+                       "port":  5438,
+                       "database":  "gestor_futebol_test",
+                       "user":  "futebas_app"
+                   },
+                   {
+                       "id":  "migrator-source-is-local-test-role-and-database",
+                       "passed":  true,
+                       "protocol":  "postgresql:",
+                       "host":  "localhost",
+                       "user":  "futebas_migrator",
+                       "database":  "gestor_futebol_test"
+                   },
+                   {
+                       "id":  "migrator-target-is-qa5438",
+                       "passed":  true,
+                       "host":  "127.0.0.1",
+                       "port":  5438,
+                       "database":  "gestor_futebol_test",
+                       "user":  "futebas_migrator"
+                   },
+                   {
+                       "id":  "database-identity",
+                       "passed":  true,
+                       "db":  "gestor_futebol_test",
+                       "role":  "futebas_migrator",
+                       "port":  5438,
+                       "cluster":  "7721002215889191840",
+                       "owner":  "futebas_migrator",
+                       "marker":  "futebas:task-004:test"
+                   },
+                   {
+                       "id":  "fresh-qa-official-catalog",
+                       "passed":  true,
+                       "accounts":  0,
+                       "saves":  0,
+                       "copies":  0,
+                       "catalog_versions":  27,
+                       "official_players":  78405,
+                       "official_matches":  8232,
+                       "migrations":  30
+                   },
+                   {
+                       "id":  "known-official-club-exists",
+                       "passed":  true
+                   },
+                   {
+                       "id":  "http-login",
+                       "passed":  true
+                   },
+                   {
+                       "id":  "http-session-issued",
+                       "passed":  true
+                   },
+                   {
+                       "id":  "save-created-via-http",
+                       "passed":  true
+                   },
+                   {
+                       "id":  "official-save-ready",
+                       "passed":  true
+                   },
+                   {
+                       "id":  "prepared-model-and-annual-start",
+                       "passed":  true,
+                       "storage_model":  "catalog_base_v2",
+                       "world_date":  "2027-01-01",
+                       "world_base_version":  1,
+                       "rules_version":  2,
+                       "occurrences":  0
+                   },
+                   {
+                       "id":  "http-world-date-before-advance",
+                       "passed":  true
+                   },
+                   {
+                       "id":  "http-request-to-jan31",
+                       "passed":  true
+                   },
+                   {
+                       "id":  "world-worker-stopped-before-jan31-due-step",
+                       "passed":  true,
+                       "processingDate":  "2027-01-31",
+                       "cursorDate":  "2027-01-30",
+                       "status":  "accepted"
+                   },
+                   {
+                       "id":  "all-january-salaries-scheduled-and-unsettled",
+                       "passed":  false,
+                       "obligations":  88326,
+                       "januarysalaries":  78348,
+                       "settled":  0
+                   },
+                   {
+                       "id":  "aggregate-inventory-restored",
+                       "passed":  true,
+                       "accounts":  0,
+                       "saves":  0,
+                       "copies":  0,
+                       "catalog_versions":  27,
+                       "official_players":  78405,
+                       "official_matches":  8232,
+                       "migrations":  30
+                   }
+               ],
+    "before":  {
+                   "accounts":  0,
+                   "saves":  0,
+                   "copies":  0,
+                   "catalog_versions":  27,
+                   "official_players":  78405,
+                   "official_matches":  8232,
+                   "migrations":  30
+               },
+    "apiBase":  "http://127.0.0.1:54656",
+    "scenario":  {
+                     "model":  "catalog_base_v2",
+                     "seed":  "generated by product; not fixed",
+                     "startDate":  "2027-01-01",
+                     "storageModel":  "catalog_base_v2",
+                     "projectionVersion":  1,
+                     "rulesVersion":  2,
+                     "occurrenceOverrides":  0
+                 },
+    "pendingState":  {
+                         "processingDate":  "2027-01-31",
+                         "cursorDate":  "2027-01-30",
+                         "status":  "accepted"
+                     },
+    "advanceWorkerSteps":  267,
+    "schedule":  {
+                     "runStepCalls":  208,
+                     "effectiveDate":  "2027-01-31",
+                     "expectedSalaries":  78348,
+                     "materialized":  [
+                                          {
+                                              "state":  "scheduled",
+                                              "source_type":  "salary.player",
+                                              "rows":  78348,
+                                              "cents":  "568541245000",
+                                              "first_due":  "2027-01-31",
+                                              "last_due":  "2027-01-31"
+                                          },
+                                          {
+                                              "state":  "scheduled",
+                                              "source_type":  "sponsor.initial-catalog",
+                                              "rows":  6652,
+                                              "cents":  "306301630000",
+                                              "first_due":  "2027-01-31",
+                                              "last_due":  "2027-01-31"
+                                          },
+                                          {
+                                              "state":  "scheduled",
+                                              "source_type":  "tv.initial-catalog",
+                                              "rows":  3326,
+                                              "cents":  "486280290000",
+                                              "first_due":  "2027-01-31",
+                                              "last_due":  "2027-01-31"
+                                          }
+                                      ],
+                     "counts":  {
+                                    "obligations":  88326,
+                                    "januarysalaries":  78348,
+                                    "settled":  0
+                                }
+                 },
+    "error":  {
+                  "name":  "Error",
+                  "message":  "all-january-salaries-scheduled-and-unsettled"
+              },
+    "ledger":  {
+                   "status":  "NOT_TESTED",
+                   "reason":  "run stopped before ledger verification"
+               },
+    "plans":  {
+                  "status":  "NOT_TESTED",
+                  "reason":  "run stopped before EXPLAIN"
+              },
+    "after":  {
+                  "accounts":  0,
+                  "saves":  0,
+                  "copies":  0,
+                  "catalog_versions":  27,
+                  "official_players":  78405,
+                  "official_matches":  8232,
+                  "migrations":  30
+              },
+    "cleanupPassed":  true,
+    "completedAt":  "2026-12-19T16:24:28.592Z",
+    "durationMs":  169740,
+    "failureClassification":  "HARNESS_ASSERTION",
+    "failureDiagnosis":  "The count result has januarysalaries=78348 and settled=0; PostgreSQL folds the unquoted alias januarySalaries to lowercase, while the harness checked the camel-case property. This false assertion stopped before ledger count and EXPLAIN.",
+    "stoppedBefore":  "ledger count and both EXPLAIN ANALYZE queries"
+}

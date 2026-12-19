@@ -1,0 +1,119 @@
+{
+  "at": "2026-12-19T15:42:00.763Z",
+  "environment": {
+    "node": "v26.14.0",
+    "cluster": "7721002215889191840",
+    "port": 5438
+  },
+  "checks": [
+    {
+      "id": "db-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5438,
+      "cluster": "7721002215889191840",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    },
+    {
+      "id": "empty-qa-and-official-catalog",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "catalog_versions": 27,
+      "official_players": 78405,
+      "migrations": 30
+    },
+    {
+      "id": "fixture-club-present",
+      "passed": true
+    },
+    {
+      "id": "http-authenticated-login",
+      "passed": true
+    },
+    {
+      "id": "session-cookie-issued",
+      "passed": true
+    },
+    {
+      "id": "saves-created-via-http",
+      "passed": true,
+      "sourceStatus": 201,
+      "controlStatus": 201
+    },
+    {
+      "id": "real-worker-cli-exit",
+      "passed": true,
+      "code": 0,
+      "tail": "Worker pronto para gestor_futebol_test.\nInicialização [qa-id]: etapa world.\nInicialização [qa-id]: etapa simulate_past.\nInicialização [qa-id]: etapa verify.\nInicialização [qa-id]: etapa publish (ready).\nCarreira [qa-id]: geração financeira recorrente bloqueada (Valor monetário do catálogo inválido.).\nWorker encerrado (execução única).\n"
+    },
+    {
+      "id": "snapshot-save-ready",
+      "passed": true
+    },
+    {
+      "id": "real-worker-cli-exit",
+      "passed": true,
+      "code": 0,
+      "tail": "Worker pronto para gestor_futebol_test.\nInicialização [qa-id]: etapa world.\nInicialização [qa-id]: etapa simulate_past.\nInicialização [qa-id]: etapa verify.\nInicialização [qa-id]: etapa publish (ready).\nCarreira [qa-id]: geração financeira recorrente bloqueada (Valor monetário do catálogo inválido.).\nWorker encerrado (execução única).\nWorker pronto para gestor_futebol_test.\nInicialização [qa-id]: etapa world.\nInicialização [qa-id]: etapa simulate_past.\nInicialização [qa-id]: etapa verify.\nInicialização [qa-id]: etapa publish (ready).\nCarreira [qa-id]: geração financeira recorrente bloqueada (Valor monetário do catálogo inválido.).\nWorker encerrado (execução única).\n"
+    },
+    {
+      "id": "snapshot-save-ready",
+      "passed": true
+    },
+    {
+      "id": "pre-advance-http-reads",
+      "passed": false,
+      "world": 500,
+      "finance": 200,
+      "control": 200
+    },
+    {
+      "id": "preexisting-aggregate-inventory-restored",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "catalog_versions": 27,
+      "official_players": 78405,
+      "migrations": 30
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "catalog_versions": 27,
+    "official_players": 78405,
+    "migrations": 30
+  },
+  "apiBase": "http://127.0.0.1:49202",
+  "auth": {
+    "status": 200,
+    "account": "[qa-id]"
+  },
+  "cookieIssued": true,
+  "id": {
+    "sourceId": "2265c13c-d283-5be7-b42f-ac1bdce8e65a",
+    "controlId": "a5faf5c6-b6b7-5bb3-bf28-5417fead16a9",
+    "model": "snapshot_v1",
+    "fixture": "catalog-small-v1, derived disposable fixture"
+  },
+  "error": {
+    "name": "Error",
+    "message": "pre-advance-http-reads"
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "catalog_versions": 27,
+    "official_players": 78405,
+    "migrations": 30
+  },
+  "cleanupPassed": true,
+  "workerOutput": "Worker pronto para gestor_futebol_test.\nInicialização [qa-id]: etapa world.\nInicialização [qa-id]: etapa simulate_past.\nInicialização [qa-id]: etapa verify.\nInicialização [qa-id]: etapa publish (ready).\nCarreira [qa-id]: geração financeira recorrente bloqueada (Valor monetário do catálogo inválido.).\nWorker encerrado (execução única).\nWorker pronto para gestor_futebol_test.\nInicialização [qa-id]: etapa world.\nInicialização [qa-id]: etapa simulate_past.\nInicialização [qa-id]: etapa verify.\nInicialização [qa-id]: etapa publish (ready).\nCarreira [qa-id]: geração financeira recorrente bloqueada (Valor monetário do catálogo inválido.).\nWorker encerrado (execução única).\n"
+}

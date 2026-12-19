@@ -1,0 +1,1160 @@
+{
+  "source": "official-crossed-diagnostic-2026-12-19/crossed-sql.json",
+  "method": "after-before por queryid; métricas não exclusivas, total_exec_time pode incluir trigger/funções; não representa tempo de cliente/commit",
+  "queryCountBefore": 359,
+  "queryCountAfter": 362,
+  "queries": [
+    {
+      "queryid": "-6366507628749530803",
+      "classification": "produto",
+      "delta": {
+        "calls": 455,
+        "total_exec_time": 44966.554099999965,
+        "rows": 88326,
+        "shared_blk_read_time": 11741.180899999988,
+        "shared_blk_write_time": 1830.5872000000004
+      },
+      "query": "SELECT o.obligation_id,o.account_id,o.save_id,o.club_id,o.direction,o.direction AS perspective, CASE WHEN o.direction=$7 THEN o.club_id WHEN o.counterparty_type=$8 THEN o.counterparty_id ELSE $9 END AS payer_club_id, o.counterparty_type,o.counterparty_id,o.counterparty_name,o.beneficiary_id, o.beneficiary_name,o.category,o.source_type,o.source_id,o.origin_fingerprint,o.installment_number, o.amount_cents::text,o.currency,o.due_date::text,o.state,o.created_game_date::text, o.created_event_id,o.settled_game_date::text,o.settlement_transaction_id, o.settlement_event_id,o.settled_by_type,o.settled_by_id FROM save_finance_obligations o WHERE o.account_id=$1 AND o.save_id=$2 AND o.state=$10 AND o.d"
+    },
+    {
+      "queryid": "8713341839656423200",
+      "classification": "produto",
+      "delta": {
+        "calls": 623,
+        "total_exec_time": 43149.248300000014,
+        "rows": 235168,
+        "shared_blk_read_time": 33297.379299999964,
+        "shared_blk_write_time": 231.25150000000002
+      },
+      "query": "SELECT b.occurrence_id,b.original_club_id AS club_id, CASE WHEN COALESCE(po.club_override_present,$6) THEN po.club_id ELSE b.original_club_id END AS current_club_id, p.name,p.contract_data,$7::smallint AS years_remaining, COALESCE(po.club_override_present,$8) AS club_override_present,$9::text AS monthly_salary_cents, $10::text AS assignment_kind,p.financial_data->>$11 AS initial_salary, co.state AS override_state,co.club_id AS contract_override_club_id FROM catalog_world_player_base b JOIN catalog_players p ON p.source_sha256=b.source_sha256 AND p.id=b.occurrence_id LEFT JOIN save_world_player_overrides po ON po.account_id=$1 AND po.save_id=$2 AND po.occurrence_id=b.occurrence_id LEFT JOIN s"
+    },
+    {
+      "queryid": "-7834716788455029113",
+      "classification": "produto",
+      "delta": {
+        "calls": 208,
+        "total_exec_time": 39456.864400000006,
+        "rows": 347360,
+        "shared_blk_read_time": 3834.723199999992,
+        "shared_blk_write_time": 1676.638300000002
+      },
+      "query": "WITH due_groups AS MATERIALIZED ( SELECT CASE WHEN direction=$4 THEN club_id ELSE counterparty_id END AS payer_club_id, sum(amount_cents)::numeric AS total_cents FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND state=$5 AND due_date<=$3 AND NOT (direction=$6 AND counterparty_type<>$7) GROUP BY 1 ), cash_delta AS MATERIALIZED ( SELECT e.club_id,sum(e.amount_cents)::numeric AS cents FROM save_finance_entries e JOIN due_groups g ON g.payer_club_id=e.club_id WHERE e.account_id=$1 AND e.save_id=$2 AND e.account_code=$8 GROUP BY e.club_id ) SELECT g.payer_club_id,g.total_cents::text, (opening.opening_balance_cents::numeric+COALESCE(cash_delta.cents,$9))::text AS balance_cents F"
+    },
+    {
+      "queryid": "-5010054398502281845",
+      "classification": "produto",
+      "delta": {
+        "calls": 247,
+        "total_exec_time": 35925.19100000001,
+        "rows": 88326,
+        "shared_blk_read_time": 6580.89929999999,
+        "shared_blk_write_time": 3077.1717999999983
+      },
+      "query": "UPDATE save_finance_obligations o SET state=$5,settled_game_date=$3::date, settled_by_type=$6,settled_by_id=$7, settlement_transaction_id=r.\"transactionId\"::uuid,settlement_event_id=r.\"eventId\"::uuid, settled_at=clock_timestamp() FROM jsonb_to_recordset($4::jsonb) AS r(\"obligationId\" text,\"transactionId\" text,\"eventId\" text) WHERE o.account_id=$1 AND o.save_id=$2 AND o.obligation_id=r.\"obligationId\"::uuid AND o.state=$8"
+    },
+    {
+      "queryid": "6923447172304017392",
+      "classification": "produto",
+      "delta": {
+        "calls": 416,
+        "total_exec_time": 27599.46010000012,
+        "rows": 88326,
+        "shared_blk_read_time": 393.30070000000205,
+        "shared_blk_write_time": 282.0660999999998
+      },
+      "query": "INSERT INTO save_finance_obligations(obligation_id,account_id,save_id,source_sha256, club_id,direction,counterparty_type,counterparty_id,counterparty_name,beneficiary_id,beneficiary_name, beneficiary_sort_key,category,source_type,source_id,installment_number,amount_cents,due_date, origin_fingerprint,created_game_date,created_by_type,created_by_id,created_event_id) SELECT r.\"obligationId\"::uuid,$1,$2,$3,r.\"clubId\",r.direction,r.\"counterpartyType\",r.\"counterpartyId\", r.\"counterpartyName\",r.\"beneficiaryId\",r.\"beneficiaryName\",r.\"beneficiarySortKey\",r.category, r.\"sourceType\",r.\"sourceId\",r.\"installmentNumber\",r.\"amountCents\"::bigint,r.\"dueDate\"::date, r.\"originFingerprint\",$4,$6,$7,r.\"eventId\":"
+    },
+    {
+      "queryid": "5627044938602613316",
+      "classification": "produto",
+      "delta": {
+        "calls": 247,
+        "total_exec_time": 26329.282199999994,
+        "rows": 176652,
+        "shared_blk_read_time": 883.139099999998,
+        "shared_blk_write_time": 753.4022999999997
+      },
+      "query": "INSERT INTO save_finance_entries(account_id,save_id,transaction_id,source_sha256, entry_number,club_id,account_code,amount_cents,counterparty_club_id) SELECT $1,$2,r.\"transactionId\"::uuid,$3,entry.entry_number, entry.club_id,entry.account_code,entry.amount_cents,entry.\"counterpartyClubId\" FROM jsonb_to_recordset($4::jsonb) AS r(\"transactionId\" text,direction text, \"clubId\" text,\"payerClubId\" text,\"recipientClubId\" text,\"counterpartyType\" text, \"amountCents\" text,\"counterpartyId\" text) CROSS JOIN LATERAL ( VALUES ($5,COALESCE(r.\"payerClubId\",r.\"recipientClubId\"),$6::text, CASE WHEN r.\"payerClubId\" IS NOT NULL THEN -r.\"amountCents\"::bigint ELSE r.\"amountCents\"::bigint END, CASE WHEN r.\"counter"
+    },
+    {
+      "queryid": "-1625599457391862685",
+      "classification": "produto",
+      "delta": {
+        "calls": 247,
+        "total_exec_time": 25646.87860000002,
+        "rows": 88326,
+        "shared_blk_read_time": 2732.2510000000048,
+        "shared_blk_write_time": 2176.956400000001
+      },
+      "query": "INSERT INTO save_finance_transactions(transaction_id,account_id,save_id,source_sha256, transaction_type,game_date,amount_cents,source_type,source_id,source_fingerprint, original_transaction_id,command_id,event_id) SELECT r.\"transactionId\"::uuid,$1,$2,$3, CASE WHEN r.direction=$7 THEN $8 ELSE $9 END, $4::date,r.\"amountCents\"::bigint,$10,r.\"obligationId\", r.\"sourceFingerprint\",$11,$5::uuid,r.\"eventId\"::uuid FROM jsonb_to_recordset($6::jsonb) AS r(\"transactionId\" text,\"eventId\" text, direction text,\"amountCents\" text,\"obligationId\" text,\"sourceFingerprint\" text)"
+    },
+    {
+      "queryid": "787454490367655958",
+      "classification": "produto",
+      "delta": {
+        "calls": 2070,
+        "total_exec_time": 15958.179499999986,
+        "rows": 4140,
+        "shared_blk_read_time": 489.1786,
+        "shared_blk_write_time": 11.905899999999999
+      },
+      "query": "SELECT event_id,event_type,effective_game_date::text,payload,aggregate_revision::text FROM events WHERE account_id=$1 AND save_id=$2 AND event_type IN ($3 /*, ... */) ORDER BY aggregate_revision,event_index"
+    },
+    {
+      "queryid": "4435055782230147149",
+      "classification": "produto",
+      "delta": {
+        "calls": 663,
+        "total_exec_time": 12394.513600000024,
+        "rows": 176652,
+        "shared_blk_read_time": 323.5318000000025,
+        "shared_blk_write_time": 283.1051
+      },
+      "query": "INSERT INTO event_outbox(event_id,account_id,save_id) SELECT r.\"eventId\"::uuid,$1,$2 FROM jsonb_to_recordset($3::jsonb) AS r(\"eventId\" text)"
+    },
+    {
+      "queryid": "4299449779340363725",
+      "classification": "produto",
+      "delta": {
+        "calls": 247,
+        "total_exec_time": 11191.56850000002,
+        "rows": 88326,
+        "shared_blk_read_time": 1697.0574999999963,
+        "shared_blk_write_time": 1044.0936000000008
+      },
+      "query": "INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,aggregate_revision, event_index,event_type,schema_version,effective_game_date,payload) SELECT r.\"eventId\"::uuid,$1,$2,$3,$3,$4,r.\"eventIndex\",$7,$8,$5::date, jsonb_build_object($9,r.\"obligationId\",$10,r.direction, $11,r.\"payerClubId\",$12,r.\"recipientClubId\", $13,r.\"amountCents\",$14,$15,$16,r.\"dueDate\", $17,($5::date)::text,$18,r.\"transactionId\", $19,r.\"sourceType\",$20,r.\"sourceId\", $21,r.\"installmentNumber\",$22,r.\"counterpartyType\", $23,r.\"counterpartyId\") FROM jsonb_to_recordset($6::jsonb) AS r(\"eventId\" text,\"eventIndex\" integer, \"obligationId\" text,direction text,\"payerClubId\" text,\"recipientClubId\" text, \"amountCent"
+    },
+    {
+      "queryid": "3716283151424257142",
+      "classification": "produto",
+      "delta": {
+        "calls": 264978,
+        "total_exec_time": 8711.791599983082,
+        "rows": 264978,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT * FROM save_finance_transactions WHERE account_id = NEW.account_id AND save_id = NEW.save_id AND transaction_id = NEW.transaction_id"
+    },
+    {
+      "queryid": "3232041075471496180",
+      "classification": "produto",
+      "delta": {
+        "calls": 416,
+        "total_exec_time": 8654.4607,
+        "rows": 88326,
+        "shared_blk_read_time": 125.13390000000095,
+        "shared_blk_write_time": 324.41160000000036
+      },
+      "query": "INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,aggregate_revision, event_index,event_type,schema_version,effective_game_date,payload) SELECT r.\"eventId\"::uuid,$1,$2,$3,$3,$4,r.\"eventIndex\",$7,$8,$5, jsonb_build_object($9,r.\"obligationId\",$10,r.direction,$11,r.\"clubId\", $12,r.\"counterpartyType\",$13,r.\"counterpartyId\", $14,r.\"beneficiaryId\",$15,r.\"beneficiaryName\",$16,r.category, $17,r.\"sourceType\",$18,r.\"sourceId\",$19,r.\"installmentNumber\", $20,r.\"amountCents\",$21,$22,$23,r.\"dueDate\") FROM jsonb_to_recordset($6::jsonb) AS r(\"eventId\" text,\"obligationId\" text,\"eventIndex\" integer, direction text,\"clubId\" text,\"counterpartyType\" text,\"counterpartyId\" text, \"beneficiary"
+    },
+    {
+      "queryid": "6207035604955748006",
+      "classification": "produto",
+      "delta": {
+        "calls": 176652,
+        "total_exec_time": 8264.21450000012,
+        "rows": 176652,
+        "shared_blk_read_time": 1042.0899999999385,
+        "shared_blk_write_time": 9.838500000000007
+      },
+      "query": "SELECT e.event_type, e.payload FROM events e WHERE e.account_id = obligation.account_id AND e.save_id = obligation.save_id AND e.event_id = obligation.created_event_id"
+    },
+    {
+      "queryid": "5937953308990450870",
+      "classification": "produto",
+      "delta": {
+        "calls": 235044,
+        "total_exec_time": 5807.83909999841,
+        "rows": 235044,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "entry_count <> $31 OR cash_count <> $32 OR negative_cash_count <> $33 OR expense_count <> $34 OR (SELECT count(DISTINCT club_id) FROM save_finance_entries WHERE account_id = tx.account_id AND save_id = tx.save_id AND transaction_id = tx.transaction_id) <> $35 OR EXISTS (SELECT $36 FROM save_finance_entries WHERE account_id = tx.account_id AND save_id = tx.save_id AND transaction_id = tx.transaction_id AND counterparty_club_id IS NOT NULL)"
+    },
+    {
+      "queryid": "2854456776116437443",
+      "classification": "produto",
+      "delta": {
+        "calls": 264978,
+        "total_exec_time": 3818.6668000052496,
+        "rows": 264978,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT count(*), COALESCE(sum(amount_cents), $31) FROM save_finance_entries WHERE account_id = tx.account_id AND save_id = tx.save_id AND transaction_id = tx.transaction_id"
+    },
+    {
+      "queryid": "-4559302096991156489",
+      "classification": "produto",
+      "delta": {
+        "calls": 20034,
+        "total_exec_time": 3494.699799999981,
+        "rows": 20034,
+        "shared_blk_read_time": 10.626899999999921,
+        "shared_blk_write_time": 3.8827999999999983
+      },
+      "query": "SELECT COALESCE(opening.opening_balance_cents, initial.balance_cents)::text AS opening_balance_cents, COALESCE(opening.opening_source, CASE WHEN s.world_model = $4 THEN $5 WHEN club_override.field_overrides ? $6 THEN $7 ELSE $8 END) AS opening_source, (opening.club_id IS NOT NULL) AS opening_persisted, COALESCE(movements.cash_delta, $9)::text AS net_cash_movements_cents, COALESCE(-movements.debt_delta, $10)::text AS infrastructure_debt_cents, COALESCE(-movements.operational_revenue_delta, $11)::text AS operational_revenue_cents, COALESCE(movements.operational_expense_delta, $12)::text AS operational_expense_cents, (COALESCE(opening.opening_balance_cents, initial.balance_cents)::numeric + COA"
+    },
+    {
+      "queryid": "3199071893721557059",
+      "classification": "produto",
+      "delta": {
+        "calls": 13330,
+        "total_exec_time": 3028.8593000000237,
+        "rows": 3326,
+        "shared_blk_read_time": 50.06949999999938,
+        "shared_blk_write_time": 14.1404
+      },
+      "query": "INSERT INTO save_finance_openings ( account_id, save_id, source_sha256, club_id, opening_balance_cents, opening_source, source_reference ) SELECT s.account_id, s.id, s.catalog_version_sha256, $3, CASE WHEN s.world_model = $4 THEN snapshot_club.balance_cents WHEN club_override.field_overrides ? $5 THEN (club_override.field_overrides->>$6)::bigint ELSE base_club.balance_cents END, CASE WHEN s.world_model = $7 THEN $8 WHEN club_override.field_overrides ? $9 THEN $10 ELSE $11 END, jsonb_build_object( $12, s.world_model, $13, s.catalog_version_sha256, $14, s.world_base_version, $15, s.world_date::text, $16, CASE WHEN s.world_model = $17 THEN $18 WHEN club_override.field_overrides ? $19 THEN $20 E"
+    },
+    {
+      "queryid": "5845992898884797878",
+      "classification": "produto",
+      "delta": {
+        "calls": 235044,
+        "total_exec_time": 3020.4865000052405,
+        "rows": 235044,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT count(*) FILTER (WHERE account_code = $33), count(*) FILTER (WHERE account_code = $34 AND amount_cents = -tx.amount_cents), count(*) FILTER (WHERE account_code = $35 AND amount_cents = tx.amount_cents), count(*) FILTER (WHERE counterparty_club_id IS NOT NULL) FROM save_finance_entries WHERE account_id = tx.account_id AND save_id = tx.save_id AND transaction_id = tx.transaction_id"
+    },
+    {
+      "queryid": "-5131881699262023299",
+      "classification": "produto",
+      "delta": {
+        "calls": 88326,
+        "total_exec_time": 2837.6919000014277,
+        "rows": 88326,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT * FROM save_finance_transactions WHERE account_id = obligation.account_id AND save_id = obligation.save_id AND transaction_id = obligation.settlement_transaction_id"
+    },
+    {
+      "queryid": "8127579465523837536",
+      "classification": "produto",
+      "delta": {
+        "calls": 176652,
+        "total_exec_time": 2716.5104000026936,
+        "rows": 176652,
+        "shared_blk_read_time": 343.4262999999998,
+        "shared_blk_write_time": 4.0745
+      },
+      "query": "NOT FOUND OR recorded_event_type <> $34 OR event_payload->>$35 <> obligation.obligation_id::text OR event_payload->>$36 <> obligation.source_type OR event_payload->>$37 <> obligation.source_id OR event_payload->>$38 <> obligation.installment_number::text OR event_payload->>$39 <> obligation.amount_cents::text OR NOT EXISTS (SELECT $40 FROM event_outbox o WHERE o.account_id=obligation.account_id AND o.save_id=obligation.save_id AND o.event_id=obligation.created_event_id)"
+    },
+    {
+      "queryid": "-4190690260940970026",
+      "classification": "produto",
+      "delta": {
+        "calls": 416,
+        "total_exec_time": 1784.465299999989,
+        "rows": 0,
+        "shared_blk_read_time": 21.36840000000018,
+        "shared_blk_write_time": 1.4378000000000029
+      },
+      "query": "SELECT o.source_sha256 AS \"sourceSha256\",jsonb_build_object( $4,o.source_type,$5,o.source_id,$6,o.installment_number, $7,o.club_id,$8,o.direction,$9,o.counterparty_type, $10,o.counterparty_id,$11,o.counterparty_name, $12,o.beneficiary_id,$13,o.beneficiary_name,$14,o.category, $15,o.amount_cents::text,$16,o.currency,$17,o.due_date::text) AS input FROM jsonb_to_recordset($3::jsonb) AS requested(\"sourceType\" text,\"sourceId\" text,\"installmentNumber\" integer) JOIN save_finance_obligations o ON o.account_id=$1 AND o.save_id=$2 AND o.source_type=requested.\"sourceType\" AND o.source_id=requested.\"sourceId\" AND o.installment_number=requested.\"installmentNumber\""
+    },
+    {
+      "queryid": "-3941543440991519138",
+      "classification": "produto",
+      "delta": {
+        "calls": 176652,
+        "total_exec_time": 1724.4807000025412,
+        "rows": 176652,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT * FROM save_finance_obligations WHERE obligation_id = NEW.obligation_id"
+    },
+    {
+      "queryid": "-8579730277453362322",
+      "classification": "produto",
+      "delta": {
+        "calls": 88326,
+        "total_exec_time": 1400.2630000005315,
+        "rows": 88326,
+        "shared_blk_read_time": 3.9926000000000004,
+        "shared_blk_write_time": 0
+      },
+      "query": "NOT FOUND OR recorded_event_type <> $45 OR event_payload->>$46 <> obligation.obligation_id::text OR event_payload->>$47 <> obligation.settlement_transaction_id::text OR event_payload->>$48 <> obligation.amount_cents::text OR event_payload->>$49 <> obligation.direction OR event_payload->>$50 <> obligation.settled_game_date::text OR event_payload->>$51 IS DISTINCT FROM expected_payer OR event_payload->>$52 IS DISTINCT FROM expected_recipient OR NOT EXISTS (SELECT $53 FROM event_outbox o WHERE o.account_id=obligation.account_id AND o.save_id=obligation.save_id AND o.event_id=obligation.settlement_event_id)"
+    },
+    {
+      "queryid": "5815245020709607995",
+      "classification": "produto",
+      "delta": {
+        "calls": 78348,
+        "total_exec_time": 1303.2525000001926,
+        "rows": 78348,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT count(*) FROM save_finance_entries e WHERE e.account_id=obligation.account_id AND e.save_id=obligation.save_id AND e.transaction_id=obligation.settlement_transaction_id AND e.club_id=obligation.club_id AND e.counterparty_club_id IS NULL AND ((e.account_code=$46 AND e.amount_cents=-obligation.amount_cents) OR (e.account_code=$47 AND e.amount_cents=obligation.amount_cents))"
+    },
+    {
+      "queryid": "-1319852785934594947",
+      "classification": "produto",
+      "delta": {
+        "calls": 416,
+        "total_exec_time": 1289.123899999995,
+        "rows": 6652,
+        "shared_blk_read_time": 4.4646000000000186,
+        "shared_blk_write_time": 10.5678
+      },
+      "query": "SELECT id,name,financial_data FROM catalog_clubs WHERE source_sha256=$1 AND ($2::text IS NULL OR id COLLATE \"C\">$2 COLLATE \"C\") ORDER BY id COLLATE \"C\" LIMIT $3"
+    },
+    {
+      "queryid": "9106972269408218453",
+      "classification": "produto",
+      "delta": {
+        "calls": 724,
+        "total_exec_time": 1240.0866000000003,
+        "rows": 724,
+        "shared_blk_read_time": 11.272899999999971,
+        "shared_blk_write_time": 66.21869999999988
+      },
+      "query": "UPDATE command_receipts SET result = $1::jsonb WHERE account_id = $2 AND save_id = $3 AND command_id = $4"
+    },
+    {
+      "queryid": "-3586506239382744192",
+      "classification": "produto",
+      "delta": {
+        "calls": 2070,
+        "total_exec_time": 1088.3212000000005,
+        "rows": 4140,
+        "shared_blk_read_time": 378.15909999999974,
+        "shared_blk_write_time": 13.101099999999999
+      },
+      "query": "SELECT command_id,command_type,expected_revision::text,result FROM command_receipts WHERE account_id=$1 AND save_id=$2 AND command_type IN ($3 /*, ... */) ORDER BY expected_revision,recorded_at"
+    },
+    {
+      "queryid": "-6862696027933674895",
+      "classification": "produto",
+      "delta": {
+        "calls": 88326,
+        "total_exec_time": 1060.8302999994853,
+        "rows": 88326,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT e.event_type, e.payload FROM events e WHERE account_id = obligation.account_id AND save_id = obligation.save_id AND event_id = obligation.settlement_event_id"
+    },
+    {
+      "queryid": "982085740734655537",
+      "classification": "produto",
+      "delta": {
+        "calls": 823,
+        "total_exec_time": 773.6040999999987,
+        "rows": 247,
+        "shared_blk_read_time": 330.97299999999996,
+        "shared_blk_write_time": 11.262799999999999
+      },
+      "query": "SELECT s.account_id, s.id AS save_id, COALESCE($1::date,s.world_date)::text AS world_date, s.revision::text AS revision FROM saves s WHERE s.lifecycle_state=$2 AND s.world_date IS NOT NULL AND ($3::uuid IS NULL OR s.id=$4) AND ($5::date IS NOT NULL OR NOT EXISTS (SELECT $6 FROM save_world_advance_jobs j WHERE j.account_id=s.account_id AND j.save_id=s.id AND j.processing_date IS NOT NULL AND j.status IN ($7 /*, ... */))) AND ( EXISTS ( SELECT $8 FROM save_finance_obligations o WHERE o.account_id=s.account_id AND o.save_id=s.id AND o.state=$9 AND o.due_date<=COALESCE($10::date,s.world_date) ) OR EXISTS ( SELECT $11 FROM save_finance_obligation_alerts alert WHERE alert.account_id=s.account_id A"
+    },
+    {
+      "queryid": "-997567292329259016",
+      "classification": "produto",
+      "delta": {
+        "calls": 29934,
+        "total_exec_time": 728.7676000009269,
+        "rows": 29934,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "entry_count <> $31 OR cash_count <> $32 OR positive_cash_count <> $33 OR revenue_count <> $34 OR (SELECT count(DISTINCT club_id) FROM save_finance_entries WHERE account_id = tx.account_id AND save_id = tx.save_id AND transaction_id = tx.transaction_id) <> $35 OR EXISTS (SELECT $36 FROM save_finance_entries WHERE account_id = tx.account_id AND save_id = tx.save_id AND transaction_id = tx.transaction_id AND counterparty_club_id IS NOT NULL)"
+    },
+    {
+      "queryid": "-5148807898499701077",
+      "classification": "produto",
+      "delta": {
+        "calls": 29934,
+        "total_exec_time": 368.1885999999158,
+        "rows": 29934,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT count(*) FILTER (WHERE account_code = $33), count(*) FILTER (WHERE account_code = $34 AND amount_cents = tx.amount_cents), count(*) FILTER (WHERE account_code = $35 AND amount_cents = -tx.amount_cents), count(*) FILTER (WHERE counterparty_club_id IS NOT NULL) FROM save_finance_entries WHERE account_id = tx.account_id AND save_id = tx.save_id AND transaction_id = tx.transaction_id"
+    },
+    {
+      "queryid": "-6500843424158694257",
+      "classification": "produto",
+      "delta": {
+        "calls": 13330,
+        "total_exec_time": 336.49299999999505,
+        "rows": 13330,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT opening_balance_cents::text, opening_source FROM save_finance_openings WHERE account_id = $1 AND save_id = $2 AND club_id = $3"
+    },
+    {
+      "queryid": "-68958953801191251",
+      "classification": "produto",
+      "delta": {
+        "calls": 6678,
+        "total_exec_time": 301.3786000000041,
+        "rows": 0,
+        "shared_blk_read_time": 0.0697000000000001,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT o.obligation_id, o.account_id, o.save_id, o.club_id, o.direction, $6::text AS perspective, $3::text AS payer_club_id, o.counterparty_type, o.counterparty_id, o.counterparty_name, o.beneficiary_id, o.beneficiary_name, o.category, o.source_type, o.source_id, o.origin_fingerprint, o.installment_number, o.amount_cents::text, o.currency, o.due_date::text, o.state, o.created_game_date::text, o.created_event_id, o.settled_game_date::text, o.settlement_transaction_id, o.settlement_event_id, o.settled_by_type, o.settled_by_id FROM save_finance_obligations o WHERE o.account_id=$1 AND o.save_id=$2 AND o.state=$7 AND o.due_date<=$5 AND ($4::text IS NULL OR o.category=$4) AND ((o.direction=$8 AND "
+    },
+    {
+      "queryid": "2416252433355443381",
+      "classification": "produto",
+      "delta": {
+        "calls": 723,
+        "total_exec_time": 235.97429999999872,
+        "rows": 723,
+        "shared_blk_read_time": 4.661399999999965,
+        "shared_blk_write_time": 1.5431999999999988
+      },
+      "query": "UPDATE saves SET revision = revision + $4, last_persisted_at = clock_timestamp(), updated_at = clock_timestamp() WHERE account_id = $1 AND id = $2 AND revision = $3 RETURNING revision"
+    },
+    {
+      "queryid": "7373375238991366202",
+      "classification": "produto",
+      "delta": {
+        "calls": 724,
+        "total_exec_time": 223.1587000000004,
+        "rows": 724,
+        "shared_blk_read_time": 16.897099999999952,
+        "shared_blk_write_time": 1.9452999999999996
+      },
+      "query": "INSERT INTO command_receipts (command_id, account_id, save_id, idempotency_key, command_type, schema_version, expected_revision, payload_hash, result) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9::jsonb)"
+    },
+    {
+      "queryid": "-6537535162107316287",
+      "classification": "produto",
+      "delta": {
+        "calls": 6678,
+        "total_exec_time": 199.6616999999992,
+        "rows": 0,
+        "shared_blk_read_time": 0.1936,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT club_id,game_date::text,due_cents::text,cash_cents::text,shortfall_cents::text,state FROM save_finance_obligation_alerts WHERE account_id=$1 AND save_id=$2 AND club_id=$3 AND game_date<=$4 AND state=$5 ORDER BY game_date DESC LIMIT $6"
+    },
+    {
+      "queryid": "-7141935455206837674",
+      "classification": "produto",
+      "delta": {
+        "calls": 476,
+        "total_exec_time": 185.21219999999926,
+        "rows": 476,
+        "shared_blk_read_time": 1.720399999999998,
+        "shared_blk_write_time": 0.5033
+      },
+      "query": "INSERT INTO event_outbox (event_id, account_id, save_id) VALUES ($1, $2, $3)"
+    },
+    {
+      "queryid": "6677551133344714845",
+      "classification": "produto",
+      "delta": {
+        "calls": 9978,
+        "total_exec_time": 164.0430999999944,
+        "rows": 9978,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT count(*) FROM save_finance_entries e WHERE e.account_id=obligation.account_id AND e.save_id=obligation.save_id AND e.transaction_id=obligation.settlement_transaction_id AND e.club_id=obligation.club_id AND e.counterparty_club_id IS NULL AND ((e.account_code=$46 AND e.amount_cents=obligation.amount_cents) OR (e.account_code=$47 AND e.amount_cents=-obligation.amount_cents))"
+    },
+    {
+      "queryid": "4399745509607192194",
+      "classification": "produto",
+      "delta": {
+        "calls": 620,
+        "total_exec_time": 145.28319999999968,
+        "rows": 619,
+        "shared_blk_read_time": 0.16740000000000066,
+        "shared_blk_write_time": 0.1398999999999999
+      },
+      "query": "WITH candidate AS ( SELECT id FROM save_world_advance_jobs WHERE status IN ($1 /*, ... */) AND (lease_until IS NULL OR lease_until < clock_timestamp()) AND ($2::uuid IS NULL OR save_id=$3) ORDER BY updated_at,id FOR UPDATE SKIP LOCKED LIMIT $4) UPDATE save_world_advance_jobs j SET status=$5,lease_owner=$6,lease_until=clock_timestamp()+interval $7,updated_at=clock_timestamp() FROM candidate WHERE j.id=candidate.id RETURNING j.id,j.account_id,j.save_id,j.origin_date::text,j.target_date::text, j.cursor_date::text,j.processing_date::text,j.status,j.stop_match_id,j.failure_code,j.steps"
+    },
+    {
+      "queryid": "5165280997363185136",
+      "classification": "produto",
+      "delta": {
+        "calls": 754,
+        "total_exec_time": 141.45989999999983,
+        "rows": 208,
+        "shared_blk_read_time": 0.6422000000000025,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT s.account_id,s.id,s.world_date::text AS world_date FROM saves s LEFT JOIN save_finance_recurring_schedule_progress schedule ON schedule.account_id=s.account_id AND schedule.save_id=s.id LEFT JOIN save_finance_recurring_progress due ON due.account_id=s.account_id AND due.save_id=s.id LEFT JOIN LATERAL ( SELECT COALESCE( (SELECT COALESCE((e.payload->>$1)::date,e.effective_game_date) FROM events e WHERE e.account_id=s.account_id AND e.save_id=s.id AND e.event_type IN ($2 /*, ... */) ORDER BY e.aggregate_revision,e.event_index LIMIT $3), (SELECT (r.result->>$4)::date FROM command_receipts r WHERE r.account_id=s.account_id AND r.save_id=s.id AND r.command_type IN ($5 /*, ... */) AND r.resu"
+    },
+    {
+      "queryid": "1488653087611985245",
+      "classification": "produto",
+      "delta": {
+        "calls": 559,
+        "total_exec_time": 125.67759999999987,
+        "rows": 559,
+        "shared_blk_read_time": 0.48189999999999955,
+        "shared_blk_write_time": 0
+      },
+      "query": "UPDATE save_world_advance_jobs SET status=$3,lease_owner=$4,lease_until=$5,updated_at=clock_timestamp() WHERE id=$1 AND lease_owner=$2 AND status=$6"
+    },
+    {
+      "queryid": "-4811042985642013480",
+      "classification": "produto",
+      "delta": {
+        "calls": 476,
+        "total_exec_time": 117.332999999999,
+        "rows": 476,
+        "shared_blk_read_time": 6.154800000000051,
+        "shared_blk_write_time": 2.7636999999999983
+      },
+      "query": "INSERT INTO events (event_id, account_id, save_id, command_id, correlation_id, aggregate_revision, event_index, event_type, schema_version, effective_game_date, payload) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11::jsonb)"
+    },
+    {
+      "queryid": "-8771464508616544074",
+      "classification": "produto",
+      "delta": {
+        "calls": 623,
+        "total_exec_time": 93.3187,
+        "rows": 0,
+        "shared_blk_read_time": 0.6769,
+        "shared_blk_write_time": 0.071
+      },
+      "query": "SELECT subject_id,min(effective_on)::text AS effective_on, bool_or(source_kind=$4) AS has_term,bool_or(source_kind=$5) AS has_cut, COALESCE(array_agg(DISTINCT club_id) FILTER (WHERE source_kind=$6),ARRAY[]::text[]) AS term_club_ids FROM ( SELECT subject_id,starts_on AS effective_on,club_id,$7::text AS source_kind FROM save_finance_salary_terms WHERE account_id=$1 AND save_id=$2 AND kind=$8 AND subject_id=ANY($3::text[]) UNION ALL SELECT subject_id,effective_on,$9::text AS club_id,$10::text AS source_kind FROM save_finance_salary_cuts WHERE account_id=$1 AND save_id=$2 AND kind=$11 AND subject_id=ANY($3::text[]) ) x GROUP BY subject_id"
+    },
+    {
+      "queryid": "2335126222365600448",
+      "classification": "produto",
+      "delta": {
+        "calls": 620,
+        "total_exec_time": 84.94900000000001,
+        "rows": 0,
+        "shared_blk_read_time": 34.928099999999944,
+        "shared_blk_write_time": 0.15850000000000009
+      },
+      "query": "WITH candidate AS ( SELECT j.account_id, j.save_id FROM save_world_initializations j JOIN saves s ON s.account_id = j.account_id AND s.id = j.save_id WHERE ($1::uuid IS NULL OR j.save_id = $2) AND s.lifecycle_state IN ($3 /*, ... */) AND (j.status = $4 OR (j.status = $5 AND j.lease_expires_at < clock_timestamp())) ORDER BY j.created_at, j.save_id FOR UPDATE OF j SKIP LOCKED LIMIT $6 ) UPDATE save_world_initializations j SET status = $7, lease_owner = $8, lease_expires_at = clock_timestamp() + ($9 * interval $10), attempts = attempts + $11, updated_at = clock_timestamp() FROM candidate c, saves s WHERE j.account_id = c.account_id AND j.save_id = c.save_id AND s.account_id = j.account_id AND s"
+    },
+    {
+      "queryid": "3368776959367655440",
+      "classification": "produto",
+      "delta": {
+        "calls": 30,
+        "total_exec_time": 82.3836,
+        "rows": 6000,
+        "shared_blk_read_time": 0.32680000000000003,
+        "shared_blk_write_time": 3.882600000000002
+      },
+      "query": "UPDATE save_world_division_states SET world_date=$3::date, temporal_state=CASE WHEN temporal_state=$4 AND season_start_date<=$3::date THEN $5 ELSE temporal_state END WHERE account_id=$1 AND save_id=$2"
+    },
+    {
+      "queryid": "-836391619696765125",
+      "classification": "produto",
+      "delta": {
+        "calls": 31,
+        "total_exec_time": 77.48380000000009,
+        "rows": 558,
+        "shared_blk_read_time": 31.464399999999998,
+        "shared_blk_write_time": 3.6322
+      },
+      "query": "WITH roster_candidates AS MATERIALIZED ( SELECT occurrence_id FROM catalog_world_player_base WHERE source_sha256=$3 AND projection_version=$4 AND original_club_id=$5 UNION SELECT occurrence_id FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND club_override_present AND club_id=$5 ) SELECT base.occurrence_id,base.person_id::text,base.original_club_id,p.name,p.birth_date::text,p.base_age_2026, p.overall,p.primary_position,p.secondary_positions,p.attributes,p.summary_attributes,p.overall_by_position,p.potential, p.profile,p.initial_state,p.financial_data,p.financial_data->>$6 AS initial_monthly_salary,p.contract_data, COALESCE(o.club_override_present,$7) AS club_override_pr"
+    },
+    {
+      "queryid": "4754308129483682736",
+      "classification": "produto",
+      "delta": {
+        "calls": 2200,
+        "total_exec_time": 74.12520000000035,
+        "rows": 2200,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT account_id, id, revision FROM saves WHERE account_id = $1 AND id = $2 FOR UPDATE"
+    },
+    {
+      "queryid": "6757478422409083105",
+      "classification": "produto",
+      "delta": {
+        "calls": 751,
+        "total_exec_time": 64.58269999999999,
+        "rows": 13998,
+        "shared_blk_read_time": 4.7748,
+        "shared_blk_write_time": 0.3106
+      },
+      "query": "SELECT occurrence_id FROM catalog_world_player_base WHERE source_sha256=$1 AND projection_version=$2 AND original_club_id=$3 ORDER BY occurrence_id"
+    },
+    {
+      "queryid": "5515302593080286387",
+      "classification": "produto",
+      "delta": {
+        "calls": 620,
+        "total_exec_time": 62.17040000000006,
+        "rows": 0,
+        "shared_blk_read_time": 6.505900000000002,
+        "shared_blk_write_time": 0.06720000000000001
+      },
+      "query": "WITH initialization_events AS MATERIALIZED ( SELECT event_id,event_type FROM events WHERE event_type IN ($1 /*, ... */) AND ($2::uuid IS NULL OR save_id=$3) ) SELECT o.event_id, o.account_id, o.save_id, e.event_type, s.lifecycle_state FROM initialization_events e JOIN event_outbox o ON e.event_id = o.event_id LEFT JOIN saves s ON s.account_id = o.account_id AND s.id = o.save_id WHERE o.dispatched_at IS NULL AND e.event_type IN ($4 /*, ... */) AND ($5::uuid IS NULL OR o.save_id = $6) ORDER BY o.queued_at, o.event_id FOR UPDATE OF o SKIP LOCKED LIMIT $7"
+    },
+    {
+      "queryid": "-1703426850489084696",
+      "classification": "produto",
+      "delta": {
+        "calls": 78,
+        "total_exec_time": 49.36169999999999,
+        "rows": 78,
+        "shared_blk_read_time": 0.1751,
+        "shared_blk_write_time": 0.0637
+      },
+      "query": "UPDATE saves SET world_date=$3::date WHERE account_id=$1 AND id=$2"
+    },
+    {
+      "queryid": "-2673193943334174473",
+      "classification": "produto",
+      "delta": {
+        "calls": 1,
+        "total_exec_time": 32.7809,
+        "rows": 1,
+        "shared_blk_read_time": 0.3151999999999999,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT current_database() AS database_name, shobj_description(d.oid, $1) AS database_marker, current_user, r.rolsuper AS is_superuser, r.rolcreatedb AS can_create_database, r.rolcreaterole AS can_create_roles, pg_get_userbyid(d.datdba) AS owner_name, EXISTS (SELECT $2 FROM pg_class AS c JOIN pg_namespace AS n ON n.oid = c.relnamespace JOIN pg_roles AS object_owner ON object_owner.oid = c.relowner WHERE n.nspname = $3 AND c.relkind IN ($4 /*, ... */) AND object_owner.rolname = current_user) AS owns_public_objects FROM pg_database AS d JOIN pg_roles AS r ON r.rolname = current_user WHERE d.datname = current_database()"
+    },
+    {
+      "queryid": "2738943491636583767",
+      "classification": "produto",
+      "delta": {
+        "calls": 623,
+        "total_exec_time": 30.732899999999958,
+        "rows": 623,
+        "shared_blk_read_time": 0.9566,
+        "shared_blk_write_time": 0.1346
+      },
+      "query": "SELECT encode(random_seed,$3) AS seed FROM save_worlds WHERE account_id=$1 AND save_id=$2"
+    },
+    {
+      "queryid": "-802040379726822408",
+      "classification": "produto",
+      "delta": {
+        "calls": 940,
+        "total_exec_time": 29.20089999999989,
+        "rows": 940,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT account_id, id AS save_id, catalog_version_sha256 AS catalog_version, club_id AS selected_club_id, world_base_version, world_model, world_date::text AS world_date, revision::text AS revision, lifecycle_state AS state FROM saves WHERE account_id = $1 AND id = $2 AND lifecycle_state IS NOT NULL AND lifecycle_state <> $3 FOR UPDATE"
+    },
+    {
+      "queryid": "-7610786251424593350",
+      "classification": "produto",
+      "delta": {
+        "calls": 2309,
+        "total_exec_time": 27.24420000000034,
+        "rows": 0,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "BEGIN ISOLATION LEVEL READ COMMITTED READ ONLY"
+    },
+    {
+      "queryid": "-2126950122402860060",
+      "classification": "produto",
+      "delta": {
+        "calls": 724,
+        "total_exec_time": 26.53990000000013,
+        "rows": 0,
+        "shared_blk_read_time": 0.08399999999999963,
+        "shared_blk_write_time": 0.039000000000000146
+      },
+      "query": "SELECT command_id, command_type, schema_version, expected_revision, payload_hash, result FROM command_receipts WHERE account_id = $1 AND save_id = $2 AND idempotency_key = $3 FOR UPDATE"
+    },
+    {
+      "queryid": "-1862853929593838186",
+      "classification": "produto",
+      "delta": {
+        "calls": 208,
+        "total_exec_time": 23.957700000000017,
+        "rows": 208,
+        "shared_blk_read_time": 0.739,
+        "shared_blk_write_time": 0
+      },
+      "query": "INSERT INTO save_finance_recurring_progress(account_id,save_id,competence,cursor_club_id,completed) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (account_id,save_id) DO UPDATE SET competence=EXCLUDED.competence,cursor_club_id=EXCLUDED.cursor_club_id, completed=EXCLUDED.completed,updated_at=clock_timestamp()"
+    },
+    {
+      "queryid": "-8633789343244662138",
+      "classification": "produto",
+      "delta": {
+        "calls": 2,
+        "total_exec_time": 23.1223,
+        "rows": 2,
+        "shared_blk_read_time": -4.9192,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT current_database() db,current_user role,inet_server_port() port, pg_get_userbyid(datdba) owner,shobj_description(oid,$1) marker FROM pg_database WHERE datname=current_database()"
+    },
+    {
+      "queryid": "-4990757085810895029",
+      "classification": "produto",
+      "delta": {
+        "calls": 208,
+        "total_exec_time": 22.26279999999997,
+        "rows": 208,
+        "shared_blk_read_time": 1.5621999999999998,
+        "shared_blk_write_time": 0
+      },
+      "query": "INSERT INTO save_finance_recurring_schedule_progress(account_id,save_id,competence,cursor_club_id,completed) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (account_id,save_id) DO UPDATE SET competence=EXCLUDED.competence,cursor_club_id=EXCLUDED.cursor_club_id, completed=EXCLUDED.completed,updated_at=clock_timestamp()"
+    },
+    {
+      "queryid": "-9027259304940704058",
+      "classification": "produto",
+      "delta": {
+        "calls": 247,
+        "total_exec_time": 22.196400000001177,
+        "rows": 247,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT CASE WHEN COALESCE(p.completed AND p.competence>=due_month.month_start,$1) THEN $2 WHEN origin.start_date IS NULL THEN $3 WHEN date_trunc($4,origin.start_date)::date > due_month.month_start THEN $5 ELSE $6 END AS ready FROM saves s LEFT JOIN save_finance_recurring_progress p ON p.account_id=s.account_id AND p.save_id=s.id LEFT JOIN LATERAL ( SELECT COALESCE( (SELECT COALESCE((e.payload->>$7)::date,e.effective_game_date) FROM events e WHERE e.account_id=s.account_id AND e.save_id=s.id AND e.event_type IN ($8 /*, ... */) ORDER BY e.aggregate_revision,e.event_index LIMIT $9), (SELECT (r.result->>$10)::date FROM command_receipts r WHERE r.account_id=s.account_id AND r.save_id=s.id AND r.c"
+    },
+    {
+      "queryid": "-4933873750698139085",
+      "classification": "produto",
+      "delta": {
+        "calls": 623,
+        "total_exec_time": 21.859799999999996,
+        "rows": -1,
+        "shared_blk_read_time": 0.3013,
+        "shared_blk_write_time": 0.0492
+      },
+      "query": "SELECT t.term_id,t.kind,t.subject_id,t.subject_name,t.club_id,t.starts_on::text,t.ends_on::text,t.monthly_salary_cents::text, COALESCE((SELECT array_agg(cut.effective_on::text ORDER BY cut.effective_on) FROM save_finance_salary_cuts cut WHERE cut.account_id=t.account_id AND cut.save_id=t.save_id AND cut.kind=t.kind AND cut.subject_id=t.subject_id),ARRAY[]::text[]) AS cut_dates FROM save_finance_salary_terms t WHERE t.account_id=$1 AND t.save_id=$2 AND t.club_id=ANY($3::text[]) AND t.starts_on<$4::date AND t.ends_on>$5::date"
+    },
+    {
+      "queryid": "-1817881177112329314",
+      "classification": "produto",
+      "delta": {
+        "calls": 693,
+        "total_exec_time": 20.300500000000135,
+        "rows": 692,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT competence::text,cursor_club_id,completed FROM save_finance_recurring_schedule_progress WHERE account_id=$1 AND save_id=$2 FOR UPDATE"
+    },
+    {
+      "queryid": "4667991874852884521",
+      "classification": "produto",
+      "delta": {
+        "calls": 693,
+        "total_exec_time": 20.276700000000034,
+        "rows": 455,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT competence::text,cursor_club_id,completed FROM save_finance_recurring_progress WHERE account_id=$1 AND save_id=$2 FOR UPDATE"
+    },
+    {
+      "queryid": "-1047816062513242381",
+      "classification": "produto",
+      "delta": {
+        "calls": 732,
+        "total_exec_time": 18.592300000000016,
+        "rows": 732,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT EXISTS(SELECT $1 FROM save_world_advance_jobs WHERE account_id=$2 AND save_id=$3 AND processing_date=$4::date AND status IN ($5 /*, ... */)) AS present"
+    },
+    {
+      "queryid": "6097083398544187049",
+      "classification": "produto",
+      "delta": {
+        "calls": 10981,
+        "total_exec_time": 16.74509999999992,
+        "rows": 0,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "COMMIT"
+    },
+    {
+      "queryid": "8157831621484963807",
+      "classification": "produto",
+      "delta": {
+        "calls": 1,
+        "total_exec_time": 15.2479,
+        "rows": 1,
+        "shared_blk_read_time": 4.7134,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT (SELECT count(*) FROM accounts) accounts,(SELECT count(*) FROM saves) saves,(SELECT count(*) FROM save_recovery_copies) copies,(SELECT count(*) FROM schema_migrations) migrations"
+    },
+    {
+      "queryid": "4281353065771140262",
+      "classification": "produto",
+      "delta": {
+        "calls": 485,
+        "total_exec_time": 13.013999999999946,
+        "rows": 485,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT account_id FROM saves WHERE id=$1 AND lifecycle_state=$2"
+    },
+    {
+      "queryid": "-6474614488610035315",
+      "classification": "produto",
+      "delta": {
+        "calls": 476,
+        "total_exec_time": 11.697799999999994,
+        "rows": 476,
+        "shared_blk_read_time": 0.05299999999999999,
+        "shared_blk_write_time": 0.028600000000000014
+      },
+      "query": "SELECT command_id FROM command_receipts WHERE account_id = $1 AND save_id = $2 AND command_id = $3"
+    },
+    {
+      "queryid": "7794940475187942356",
+      "classification": "produto",
+      "delta": {
+        "calls": 476,
+        "total_exec_time": 11.611600000000028,
+        "rows": 476,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT revision FROM saves WHERE account_id = $1 AND id = $2"
+    },
+    {
+      "queryid": "-6344390450969875803",
+      "classification": "instrumentacao",
+      "delta": {
+        "calls": 1,
+        "total_exec_time": 10.6508,
+        "rows": 359,
+        "shared_blk_read_time": 1.7795000000000005,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT queryid::text,regexp_replace(query,$1,$2,$3) query, calls::text,total_exec_time,rows::text,shared_blk_read_time,shared_blk_write_time FROM pg_stat_statements WHERE dbid=(SELECT oid FROM pg_database WHERE datname=current_database()) ORDER BY total_exec_time DESC"
+    },
+    {
+      "queryid": "-6074252445247851877",
+      "classification": "produto",
+      "delta": {
+        "calls": 30,
+        "total_exec_time": 8.679900000000004,
+        "rows": 0,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT match_id FROM save_world_matches WHERE account_id=$1 AND save_id=$2 AND state=$5 AND (home_club_id=$3 OR away_club_id=$3) AND match_date<=$4::date ORDER BY match_date,match_id LIMIT $6"
+    },
+    {
+      "queryid": "10391602965542377",
+      "classification": "produto",
+      "delta": {
+        "calls": 1001,
+        "total_exec_time": 7.228999999999981,
+        "rows": 0,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "BEGIN ISOLATION LEVEL READ COMMITTED"
+    },
+    {
+      "queryid": "1144413847729373815",
+      "classification": "produto",
+      "delta": {
+        "calls": 208,
+        "total_exec_time": 5.937599999999994,
+        "rows": 208,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT EXISTS(SELECT $1 FROM save_world_advance_jobs WHERE account_id=$2 AND save_id=$3 AND processing_date IS NOT NULL AND status IN ($4 /*, ... */)) AS active"
+    },
+    {
+      "queryid": "5293927807625851446",
+      "classification": "produto",
+      "delta": {
+        "calls": 724,
+        "total_exec_time": 4.806799999999981,
+        "rows": 724,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT pg_advisory_xact_lock(hashtextextended($1, $2))"
+    },
+    {
+      "queryid": "9159328254033860309",
+      "classification": "produto",
+      "delta": {
+        "calls": 30,
+        "total_exec_time": 4.165999999999993,
+        "rows": 30,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "UPDATE save_world_advance_jobs SET cursor_date=$3::date,processing_date=$7,status=$4,stop_match_id=$5, steps=steps+$8,lease_owner=$9,lease_until=$10,failure_code=$11,updated_at=clock_timestamp() WHERE id=$1 AND lease_owner=$2 AND cursor_date=$6::date AND processing_date=$3::date"
+    },
+    {
+      "queryid": "1652590673795166561",
+      "classification": "produto",
+      "delta": {
+        "calls": 30,
+        "total_exec_time": 4.110300000000006,
+        "rows": 30,
+        "shared_blk_read_time": 0.1305,
+        "shared_blk_write_time": 0.1326
+      },
+      "query": "UPDATE save_worlds SET world_date=$3::date WHERE account_id=$1 AND save_id=$2 AND world_date=$4::date AND status=$5"
+    },
+    {
+      "queryid": "5600848482018537926",
+      "classification": "produto",
+      "delta": {
+        "calls": 30,
+        "total_exec_time": 3.598200000000004,
+        "rows": 30,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "UPDATE save_world_advance_jobs SET processing_date=$3::date,status=$5,lease_owner=$6,lease_until=$7, updated_at=clock_timestamp() WHERE id=$1 AND lease_owner=$2 AND processing_date IS NULL AND cursor_date=$4::date"
+    },
+    {
+      "queryid": "4854991825702068830",
+      "classification": "produto",
+      "delta": {
+        "calls": 1859,
+        "total_exec_time": 3.4280999999999517,
+        "rows": 0,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "BEGIN"
+    },
+    {
+      "queryid": "-7696286869255313339",
+      "classification": "produto",
+      "delta": {
+        "calls": 5,
+        "total_exec_time": 2.7821000000000002,
+        "rows": 5,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT system_identifier::text AS id FROM pg_control_system()"
+    },
+    {
+      "queryid": "-646162200484533671",
+      "classification": "produto",
+      "delta": {
+        "calls": 31,
+        "total_exec_time": 2.3728999999999996,
+        "rows": 31,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT w.source_sha256,w.selected_club_id,w.world_date::text,w.random_seed,w.storage_model,w.world_base_version,w.rules_version, s.catalog_version_sha256 AS save_source_sha256,s.random_seed AS save_random_seed, s.world_base_version AS save_world_base_version,s.rules_version AS save_rules_version FROM saves s JOIN save_worlds w ON w.account_id=s.account_id AND w.save_id=s.id WHERE s.account_id=$1 AND s.id=$2 AND s.lifecycle_state=$3 AND w.status=$4"
+    },
+    {
+      "queryid": "-44870488010024155",
+      "classification": "produto",
+      "delta": {
+        "calls": 1,
+        "total_exec_time": 1.4430999999999994,
+        "rows": 1,
+        "shared_blk_read_time": 0.28780000000000006,
+        "shared_blk_write_time": 0
+      },
+      "query": "INSERT INTO save_world_advance_jobs (id,account_id,save_id,request_key,requested_revision,origin_date,target_date,cursor_date,status) VALUES($1,$2,$3,$4,$5,$6,$7,$6,$8)"
+    },
+    {
+      "queryid": "8915099427392833316",
+      "classification": "produto",
+      "delta": {
+        "calls": 61,
+        "total_exec_time": 1.0666000000000029,
+        "rows": 61,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT revision::text,world_date::text,lifecycle_state,club_id FROM saves WHERE account_id=$1 AND id=$2"
+    },
+    {
+      "queryid": "-1900582740512913385",
+      "classification": "produto",
+      "delta": {
+        "calls": 30,
+        "total_exec_time": 0.9059000000000017,
+        "rows": 30,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT EXISTS(SELECT $4 FROM save_finance_obligations o WHERE o.account_id=$1 AND o.save_id=$2 AND o.state=$5 AND o.due_date<=$3::date) OR EXISTS(SELECT $6 FROM save_finance_obligation_alerts a WHERE a.account_id=$1 AND a.save_id=$2 AND a.state=$7 AND a.game_date<$3::date) AS due"
+    },
+    {
+      "queryid": "-7676915344437841334",
+      "classification": "produto",
+      "delta": {
+        "calls": -5,
+        "total_exec_time": 0.7419999999999999,
+        "rows": 0,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "ROLLBACK"
+    },
+    {
+      "queryid": "3930728197068542309",
+      "classification": "produto",
+      "delta": {
+        "calls": 30,
+        "total_exec_time": 0.6120000000000005,
+        "rows": 0,
+        "shared_blk_read_time": 0.0404,
+        "shared_blk_write_time": 0.0717
+      },
+      "query": "SELECT match_id FROM save_world_matches WHERE account_id=$1 AND save_id=$2 AND state=$5 AND match_date=$3::date AND (home_club_id=$4 OR away_club_id=$4) ORDER BY match_id LIMIT $6"
+    },
+    {
+      "queryid": "2701067311532947626",
+      "classification": "produto",
+      "delta": {
+        "calls": 31,
+        "total_exec_time": 0.5842,
+        "rows": 31,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT $3 FROM catalog_clubs WHERE source_sha256=$1 AND id=$2"
+    },
+    {
+      "queryid": "6935242292218674234",
+      "classification": "produto",
+      "delta": {
+        "calls": 3,
+        "total_exec_time": 0.37,
+        "rows": 3,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT s.world_date::date,j.processing_date::date,j.target_date::date,j.steps,j.status FROM saves s JOIN save_world_advance_jobs j ON j.save_id=s.id WHERE s.id=$1"
+    },
+    {
+      "queryid": "1384320818340975102",
+      "classification": "produto",
+      "delta": {
+        "calls": 30,
+        "total_exec_time": 0.34109999999999996,
+        "rows": 0,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT occurrence_id,term_key,threshold_date::text,ends_on::text,created_game_date::text FROM save_contract_expiry_alerts WHERE account_id=$1 AND save_id=$2 AND active"
+    },
+    {
+      "queryid": "-3750358353951928157",
+      "classification": "produto",
+      "delta": {
+        "calls": 1,
+        "total_exec_time": 0.2633,
+        "rows": 1,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT s.id,s.world_date::date,j.processing_date::date,j.target_date::date,j.steps,j.status FROM saves s JOIN save_world_advance_jobs j ON j.save_id=s.id WHERE s.manager_name=$1 ORDER BY s.created_at DESC LIMIT $2"
+    },
+    {
+      "queryid": "2548587899628228488",
+      "classification": "produto",
+      "delta": {
+        "calls": 1,
+        "total_exec_time": 0.21550000000000002,
+        "rows": 0,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT match_id,match_date::text FROM save_world_matches WHERE account_id=$1 AND save_id=$2 AND state=$5 AND (home_club_id=$3 OR away_club_id=$3) AND match_date >= $4::date ORDER BY match_date,match_id LIMIT $6"
+    },
+    {
+      "queryid": "1841157237894241979",
+      "classification": "produto",
+      "delta": {
+        "calls": 1,
+        "total_exec_time": 0.0673,
+        "rows": 1,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT source_sha256,world_base_version,rules_version,encode(random_seed,$3) seed FROM save_worlds WHERE account_id=$1 AND save_id=$2"
+    },
+    {
+      "queryid": "-1260959643243777252",
+      "classification": "produto",
+      "delta": {
+        "calls": 1,
+        "total_exec_time": 0.04919999999999991,
+        "rows": 1,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT c.id,c.name,c.financial_data FROM saves s JOIN catalog_clubs c ON c.source_sha256=s.catalog_version_sha256 AND c.id=$3 WHERE s.account_id=$1 AND s.id=$2"
+    },
+    {
+      "queryid": "-6292292959102875189",
+      "classification": "produto",
+      "delta": {
+        "calls": 1,
+        "total_exec_time": 0.04410000000000003,
+        "rows": 0,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT t.term_id,t.kind,t.subject_id,t.subject_name,t.club_id,t.starts_on::text, COALESCE(first_cut.effective_on,t.ends_on)::text AS ends_on,t.monthly_salary_cents::text FROM save_finance_salary_terms t LEFT JOIN LATERAL ( SELECT min(c.effective_on) AS effective_on FROM save_finance_salary_cuts c WHERE c.account_id=t.account_id AND c.save_id=t.save_id AND c.kind=t.kind AND c.subject_id=t.subject_id AND c.effective_on>t.starts_on AND c.effective_on<t.ends_on ) first_cut ON $5 WHERE t.account_id=$1 AND t.save_id=$2 AND t.club_id=$3 AND t.monthly_salary_cents>$6 AND t.ends_on>date_trunc($7,$4::date)::date AND COALESCE(first_cut.effective_on,t.ends_on)>date_trunc($8,$4::date)::date ORDER BY t.st"
+    },
+    {
+      "queryid": "-6102567481594521182",
+      "classification": "produto",
+      "delta": {
+        "calls": 1,
+        "total_exec_time": 0.02689999999999998,
+        "rows": 1,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT id,account_id,save_id,origin_date::text,target_date::text,cursor_date::text, processing_date::text,status,stop_match_id,failure_code,steps FROM save_world_advance_jobs WHERE id=$1"
+    },
+    {
+      "queryid": "-6367863635310169724",
+      "classification": "produto",
+      "delta": {
+        "calls": 1,
+        "total_exec_time": 0.014899999999999913,
+        "rows": 1,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT min(due_date)::text AS due_date FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND state=$4 AND due_date>$3::date"
+    },
+    {
+      "queryid": "7989582041613863829",
+      "classification": "produto",
+      "delta": {
+        "calls": 1,
+        "total_exec_time": 0.012399999999999994,
+        "rows": 0,
+        "shared_blk_read_time": 0,
+        "shared_blk_write_time": 0
+      },
+      "query": "SELECT $1 FROM save_world_advance_jobs WHERE account_id=$2 AND save_id=$3 AND status IN ($4 /*, ... */) LIMIT $5"
+    },
+    {
+      "queryid": "1303803366466763946",
+      "classification": "produto",
+      "delta": {
+        "calls": -2,
+        "total_exec_time": -238.0705999999999,
+        "rows": -4,
+        "shared_blk_read_time": -198.6689,
+        "shared_blk_write_time": 36.5518
+      },
+      "query": "SELECT state,count(*) FROM save_finance_obligations WHERE save_id=$1 GROUP BY state"
+    }
+  ]
+}\n

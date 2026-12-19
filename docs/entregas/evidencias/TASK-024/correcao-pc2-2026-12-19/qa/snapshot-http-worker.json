@@ -1,0 +1,554 @@
+{
+  "at": "2026-12-19T16:17:38.444Z",
+  "environment": {
+    "node": "v24.16.0",
+    "cluster": "7721002215889191840",
+    "port": 5438
+  },
+  "checks": [
+    {
+      "id": "db-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5438,
+      "cluster": "7721002215889191840",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    },
+    {
+      "id": "empty-qa-and-official-catalog",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "catalog_versions": 27,
+      "official_players": 78405,
+      "migrations": 30
+    },
+    {
+      "id": "fixture-club-present",
+      "passed": true
+    },
+    {
+      "id": "http-authenticated-login",
+      "passed": true
+    },
+    {
+      "id": "session-cookie-issued",
+      "passed": true
+    },
+    {
+      "id": "saves-created-via-http",
+      "passed": true,
+      "sourceStatus": 201,
+      "controlStatus": 201
+    },
+    {
+      "id": "real-worker-cli-exit",
+      "passed": true,
+      "code": 0,
+      "tail": "Worker pronto para gestor_futebol_test.\nInicialização [qa-id]: etapa world.\nInicialização [qa-id]: etapa simulate_past.\nInicialização [qa-id]: etapa verify.\nInicialização [qa-id]: etapa publish (ready).\nReceitas e folha da carreira [qa-id]: 1 obrigações geradas.\nWorker encerrado (execução única).\n"
+    },
+    {
+      "id": "snapshot-save-ready",
+      "passed": true
+    },
+    {
+      "id": "real-worker-cli-exit",
+      "passed": true,
+      "code": 0,
+      "tail": "Worker pronto para gestor_futebol_test.\nInicialização [qa-id]: etapa world.\nInicialização [qa-id]: etapa simulate_past.\nInicialização [qa-id]: etapa verify.\nInicialização [qa-id]: etapa publish (ready).\nReceitas e folha da carreira [qa-id]: 1 obrigações geradas.\nWorker encerrado (execução única).\nWorker pronto para gestor_futebol_test.\nInicialização [qa-id]: etapa world.\nInicialização [qa-id]: etapa simulate_past.\nInicialização [qa-id]: etapa verify.\nInicialização [qa-id]: etapa publish (ready).\nReceitas e folha da carreira [qa-id]: 1 obrigações geradas.\nWorker encerrado (execução única).\n"
+    },
+    {
+      "id": "snapshot-save-ready",
+      "passed": true
+    },
+    {
+      "id": "pre-advance-http-reads",
+      "passed": true,
+      "world": 200,
+      "finance": 200,
+      "control": 200
+    },
+    {
+      "id": "independent-cents-oracle-due-date",
+      "passed": true,
+      "revenue": {
+        "competence": "2027-01",
+        "dueDate": "2027-01-31",
+        "amountCents": "100000",
+        "installmentNumber": 1
+      }
+    },
+    {
+      "id": "http-advance-request-to-finance-due-date",
+      "passed": true
+    },
+    {
+      "id": "real-worker-cli-exit",
+      "passed": true,
+      "code": 0,
+      "tail": "5-b434-9c97e73daa04: etapa world.\nInicialização [qa-id]: etapa simulate_past.\nInicialização [qa-id]: etapa verify.\nInicialização [qa-id]: etapa publish (ready).\nReceitas e folha da carreira [qa-id]: 1 obrigações geradas.\nWorker encerrado (execução única).\nWorker pronto para gestor_futebol_test.\nInicialização [qa-id]: etapa world.\nInicialização [qa-id]: etapa simulate_past.\nInicialização [qa-id]: etapa verify.\nInicialização [qa-id]: etapa publish (ready).\nReceitas e folha da carreira [qa-id]: 1 obrigações geradas.\nWorker encerrado (execução única).\nWorker pronto para gestor_futebol_test.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: running.\nCalendário da carreira: running.\nCalendário da carreira: running.\nCalendário da carreira: completed.\nWorker encerrado (execução única).\n"
+    },
+    {
+      "id": "world-job-completed-at-due-date",
+      "passed": true
+    },
+    {
+      "id": "finance-post-advance-and-ledger-match-independent-oracle",
+      "passed": true,
+      "paid": [
+        {
+          "due_date": "2027-01-31",
+          "amount_cents": "100000",
+          "state": "settled",
+          "transaction_date": "2027-01-31",
+          "transaction_id": "[qa-id]"
+        },
+        {
+          "due_date": "2027-01-31",
+          "amount_cents": "400000",
+          "state": "settled",
+          "transaction_date": "2027-01-31",
+          "transaction_id": "[qa-id]"
+        },
+        {
+          "due_date": "2027-01-31",
+          "amount_cents": "400000",
+          "state": "settled",
+          "transaction_date": "2027-01-31",
+          "transaction_id": "[qa-id]"
+        }
+      ],
+      "revenue": {
+        "competence": "2027-01",
+        "dueDate": "2027-01-31",
+        "amountCents": "100000",
+        "installmentNumber": 1
+      }
+    },
+    {
+      "id": "control-save-isolated",
+      "passed": true
+    },
+    {
+      "id": "same-key-replay-no-duplicate-effects",
+      "passed": true
+    },
+    {
+      "id": "preexisting-aggregate-inventory-restored",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "catalog_versions": 27,
+      "official_players": 78405,
+      "migrations": 30
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "catalog_versions": 27,
+    "official_players": 78405,
+    "migrations": 30
+  },
+  "apiBase": "http://127.0.0.1:58576",
+  "auth": {
+    "status": 200,
+    "accountCreatedForQa": true,
+    "cookieIssued": true
+  },
+  "saves": {
+    "source": "save-A",
+    "control": "save-B",
+    "model": "snapshot_v1",
+    "fixture": "catalog-small-v1, derived disposable fixture"
+  },
+  "preAdvanceResponses": {
+    "world": {
+      "status": 200,
+      "body": {
+        "worldDate": "2027-01-01",
+        "revision": "3",
+        "nextMatch": null,
+        "job": null,
+        "nextCommitment": {
+          "date": "2027-01-31",
+          "kind": "finance"
+        },
+        "contractAlerts": []
+      },
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "access-control-allow-origin": "http://127.0.0.1:5173",
+        "access-control-expose-headers": "idempotency-replayed",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-length": "145",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 19 Dec 2026 16:17:42 GMT",
+        "keep-alive": "timeout=72",
+        "vary": "Origin"
+      }
+    },
+    "finance": {
+      "status": 200,
+      "body": {
+        "finance": {
+          "accountId": "[qa-id]",
+          "saveId": "[qa-id]",
+          "clubId": "fixture-club-northvale",
+          "gameDate": "2027-01-01",
+          "openingBalanceCents": "5000000",
+          "openingSource": "catalog_base_v2",
+          "openingPersisted": true,
+          "netCashMovementsCents": "0",
+          "infrastructureDebtCents": "0",
+          "operationalRevenueCents": "0",
+          "operationalExpenseCents": "0",
+          "balanceCents": "5000000",
+          "entriesTotal": "0",
+          "entries": [],
+          "reconciled": true,
+          "entriesPage": 1,
+          "entriesPageSize": 50
+        }
+      },
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "access-control-allow-origin": "http://127.0.0.1:5173",
+        "access-control-expose-headers": "idempotency-replayed",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-length": "490",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 19 Dec 2026 16:17:42 GMT",
+        "keep-alive": "timeout=72",
+        "vary": "Origin"
+      }
+    },
+    "control": {
+      "status": 200,
+      "body": {
+        "worldDate": "2027-01-01",
+        "revision": "3",
+        "nextMatch": null,
+        "job": null,
+        "nextCommitment": {
+          "date": "2027-01-31",
+          "kind": "finance"
+        },
+        "contractAlerts": []
+      },
+      "headers": {
+        "access-control-allow-credentials": "true",
+        "access-control-allow-origin": "http://127.0.0.1:5173",
+        "access-control-expose-headers": "idempotency-replayed",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-length": "145",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 19 Dec 2026 16:17:42 GMT",
+        "keep-alive": "timeout=72",
+        "vary": "Origin"
+      }
+    }
+  },
+  "beforeAdvance": {
+    "world": {
+      "worldDate": "2027-01-01",
+      "revision": "3",
+      "nextMatch": null,
+      "job": null,
+      "nextCommitment": {
+        "date": "2027-01-31",
+        "kind": "finance"
+      },
+      "contractAlerts": []
+    },
+    "finance": {
+      "accountId": "[qa-id]",
+      "saveId": "[qa-id]",
+      "clubId": "fixture-club-northvale",
+      "gameDate": "2027-01-01",
+      "openingBalanceCents": "5000000",
+      "openingSource": "catalog_base_v2",
+      "openingPersisted": true,
+      "netCashMovementsCents": "0",
+      "infrastructureDebtCents": "0",
+      "operationalRevenueCents": "0",
+      "operationalExpenseCents": "0",
+      "balanceCents": "5000000",
+      "entriesTotal": "0",
+      "entries": [],
+      "reconciled": true,
+      "entriesPage": 1,
+      "entriesPageSize": 50
+    },
+    "controlWorld": {
+      "worldDate": "2027-01-01",
+      "revision": "3",
+      "nextMatch": null,
+      "job": null,
+      "nextCommitment": {
+        "date": "2027-01-31",
+        "kind": "finance"
+      },
+      "contractAlerts": []
+    },
+    "independentRevenue": {
+      "competence": "2027-01",
+      "dueDate": "2027-01-31",
+      "amountCents": "100000",
+      "installmentNumber": 1
+    }
+  },
+  "advanceRequest": {
+    "status": 202,
+    "targetDate": "2027-01-31",
+    "statusJob": "accepted"
+  },
+  "afterAdvance": {
+    "world": {
+      "worldDate": "2027-01-31",
+      "revision": "66",
+      "nextMatch": null,
+      "job": {
+        "id": "[qa-id]",
+        "saveId": "[qa-id]",
+        "originDate": "2027-01-01",
+        "targetDate": "2027-01-31",
+        "worldDate": "2027-01-31",
+        "status": "completed",
+        "steps": 30,
+        "manualMatchId": null,
+        "failureCode": null
+      },
+      "nextCommitment": {
+        "date": "2027-02-28",
+        "kind": "finance"
+      },
+      "contractAlerts": []
+    },
+    "finance": {
+      "accountId": "[qa-id]",
+      "saveId": "[qa-id]",
+      "clubId": "fixture-club-northvale",
+      "gameDate": "2027-01-31",
+      "openingBalanceCents": "5000000",
+      "openingSource": "catalog_base_v2",
+      "openingPersisted": true,
+      "netCashMovementsCents": "-700000",
+      "infrastructureDebtCents": "0",
+      "operationalRevenueCents": "100000",
+      "operationalExpenseCents": "800000",
+      "balanceCents": "4300000",
+      "entriesTotal": "3",
+      "entries": [
+        {
+          "type": "obligation_payment",
+          "entries": [
+            {
+              "clubId": "fixture-club-northvale",
+              "accountCode": "cash",
+              "amountCents": "-400000",
+              "entryNumber": 1,
+              "counterpartyClubId": null
+            },
+            {
+              "clubId": "fixture-club-northvale",
+              "accountCode": "operational_expense",
+              "amountCents": "400000",
+              "entryNumber": 2,
+              "counterpartyClubId": null
+            }
+          ],
+          "eventId": "[qa-id]",
+          "currency": "BRL",
+          "gameDate": "2027-01-31",
+          "sourceId": "[qa-id]",
+          "sourceType": "finance.obligation-settlement",
+          "amountCents": "400000",
+          "transactionId": "[qa-id]",
+          "originalTransactionId": null
+        },
+        {
+          "type": "obligation_payment",
+          "entries": [
+            {
+              "clubId": "fixture-club-northvale",
+              "accountCode": "cash",
+              "amountCents": "-400000",
+              "entryNumber": 1,
+              "counterpartyClubId": null
+            },
+            {
+              "clubId": "fixture-club-northvale",
+              "accountCode": "operational_expense",
+              "amountCents": "400000",
+              "entryNumber": 2,
+              "counterpartyClubId": null
+            }
+          ],
+          "eventId": "[qa-id]",
+          "currency": "BRL",
+          "gameDate": "2027-01-31",
+          "sourceId": "[qa-id]",
+          "sourceType": "finance.obligation-settlement",
+          "amountCents": "400000",
+          "transactionId": "[qa-id]",
+          "originalTransactionId": null
+        },
+        {
+          "type": "obligation_receipt",
+          "entries": [
+            {
+              "clubId": "fixture-club-northvale",
+              "accountCode": "cash",
+              "amountCents": "100000",
+              "entryNumber": 1,
+              "counterpartyClubId": null
+            },
+            {
+              "clubId": "fixture-club-northvale",
+              "accountCode": "operational_revenue",
+              "amountCents": "-100000",
+              "entryNumber": 2,
+              "counterpartyClubId": null
+            }
+          ],
+          "eventId": "[qa-id]",
+          "currency": "BRL",
+          "gameDate": "2027-01-31",
+          "sourceId": "[qa-id]",
+          "sourceType": "finance.obligation-settlement",
+          "amountCents": "100000",
+          "transactionId": "[qa-id]",
+          "originalTransactionId": null
+        }
+      ],
+      "reconciled": true,
+      "entriesPage": 1,
+      "entriesPageSize": 50
+    },
+    "control": {
+      "worldDate": "2027-01-01",
+      "revision": "3",
+      "nextMatch": null,
+      "job": null,
+      "nextCommitment": {
+        "date": "2027-01-31",
+        "kind": "finance"
+      },
+      "contractAlerts": []
+    },
+    "obligations": [
+      {
+        "due_date": "2027-01-31",
+        "amount_cents": "100000",
+        "state": "settled",
+        "transaction_date": "2027-01-31",
+        "transaction_id": "[qa-id]"
+      },
+      {
+        "due_date": "2027-01-31",
+        "amount_cents": "400000",
+        "state": "settled",
+        "transaction_date": "2027-01-31",
+        "transaction_id": "[qa-id]"
+      },
+      {
+        "due_date": "2027-01-31",
+        "amount_cents": "400000",
+        "state": "settled",
+        "transaction_date": "2027-01-31",
+        "transaction_id": "[qa-id]"
+      }
+    ]
+  },
+  "replay": {
+    "status": 202,
+    "replayed": "true",
+    "before": {
+      "receipts": 67,
+      "events": 74,
+      "transactions": 5
+    },
+    "after": {
+      "receipts": 67,
+      "events": 74,
+      "transactions": 5
+    }
+  },
+  "browser": {
+    "viewportRuns": [
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "hasTouch": false,
+        "visibleWorldDate": "31 de janeiro de 2027",
+        "financeDate": "2027-01-31",
+        "visibleCash": "R$ 43.000,00",
+        "reloadPreserved": true,
+        "badHttp5xx": 0,
+        "pageErrors": []
+      },
+      {
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "hasTouch": true,
+        "visibleWorldDate": "31 de janeiro de 2027",
+        "financeDate": "2027-01-31",
+        "visibleCash": "R$ 43.000,00",
+        "reloadPreserved": true,
+        "badHttp5xx": 0,
+        "pageErrors": []
+      },
+      {
+        "viewport": {
+          "width": 667,
+          "height": 375
+        },
+        "hasTouch": true,
+        "visibleWorldDate": "31 de janeiro de 2027",
+        "financeDate": "2027-01-31",
+        "visibleCash": "R$ 43.000,00",
+        "reloadPreserved": true,
+        "badHttp5xx": 0,
+        "pageErrors": []
+      }
+    ],
+    "checks": [
+      {
+        "id": "desktop-1440x900-no-http-or-page-errors",
+        "passed": true
+      },
+      {
+        "id": "landscape-844x390-no-http-or-page-errors",
+        "passed": true
+      },
+      {
+        "id": "landscape-667x375-no-http-or-page-errors",
+        "passed": true
+      }
+    ],
+    "cookieIssued": true
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "catalog_versions": 27,
+    "official_players": 78405,
+    "migrations": 30
+  },
+  "cleanupPassed": true,
+  "workerOutput": "Worker pronto para gestor_futebol_test.\nInicialização [qa-id]: etapa world.\nInicialização [qa-id]: etapa simulate_past.\nInicialização [qa-id]: etapa verify.\nInicialização [qa-id]: etapa publish (ready).\nReceitas e folha da carreira [qa-id]: 1 obrigações geradas.\nWorker encerrado (execução única).\nWorker pronto para gestor_futebol_test.\nInicialização [qa-id]: etapa world.\nInicialização [qa-id]: etapa simulate_past.\nInicialização [qa-id]: etapa verify.\nInicialização [qa-id]: etapa publish (ready).\nReceitas e folha da carreira [qa-id]: 1 obrigações geradas.\nWorker encerrado (execução única).\nWorker pronto para gestor_futebol_test.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: accepted.\nCalendário da carreira: running.\nCalendário da carreira: running.\nCalendário da carreira: running.\nCalendário da carreira: running.\nCalendário da carreira: completed.\nWorker encerrado (execução única).\n"
+}
