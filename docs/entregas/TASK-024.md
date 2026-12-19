@@ -12,6 +12,8 @@ A segunda medição chegou à precondição correta: avanço HTTP até `processi
 
 **Gate permanece bloqueado:** os benchmarks oficiais anual e cruzado anteriores continuam em minutos (anual incompleto após 540 s; cruzado reconciliado em 476,98 s), sem correção mensurada. Nenhum aceite foi registrado; TASK-025 não iniciada. Este checkpoint é documental e mantém a TASK-024 `EM_ANDAMENTO` até que haja causa medida, correção compatível com as regras financeiras, benchmark final completo e gates de integração/UI/revisão.
 
+O checkpoint documental foi publicado no commit `e37c283279e8278fb81f3d2ddce8ab82b59f5088`. A [Actions #70](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/50511653921) passou `npm ci`, provisionamento/migrations efêmeros, lint, typecheck, arquitetura, suíte completa, E2E Chromium, cleanup e build. A Actions valida o mesmo código de produto do SHA `435f7e2` mais esta documentação/harness; não substitui o plano SQL faltante nem o benchmark de desempenho.
+
 ## Revisão PC 2 — checkpoint de 19/12/2026
 
 O conflito entre uma obrigação materializada de 101 centavos e uma nova origem de 100 centavos era classificado como recuperável. A correção preserva o código estruturado nos dois caminhos de geração e o classifica como diagnóstico permanente. A reprodução anterior e os retestes PostgreSQL do desenvolvedor e QA confirmaram que data, revisão, obrigação e lançamentos não mudam, inclusive depois de expirar o lease. Falhas transitórias continuam retomáveis.

@@ -207,3 +207,4 @@ As provas focadas `snapshot_v1` (HTTP e leitura financeira) passaram; a rejeiç�
 - Cleanup dessa tentativa retornou a zero contas/saves/cópias e preservou as 27 versões de catálogo, 78.405 jogadores, 8.232 partidas e 30 migrations. A execução foi exclusivamente no QA5438; originais e saves pessoais não foram escritos.
 - Sem patch de produto, não há regressão funcional nova a atribuir. O bloqueio de desempenho anual/cruzado previamente reproduzido continua sem correção causal comprovada. **TASK-024 permanece EM_ANDAMENTO; TASK-025 não iniciada.**
 - O JSON integrado final foi varrido para padrões de sessão, cookie, senha, authorization, Bearer e URL PostgreSQL; zero ocorrências. O relatório sanitizado traz os três viewports e o cleanup final 0/0/0.
+- Publicação documental em `e37c283279e8278fb81f3d2ddce8ab82b59f5088`; Actions #70 passou CI completa, incluindo suíte, Chromium E2E, cleanup de DB efêmero e build. Nenhuma correção de produto compõe este commit.
