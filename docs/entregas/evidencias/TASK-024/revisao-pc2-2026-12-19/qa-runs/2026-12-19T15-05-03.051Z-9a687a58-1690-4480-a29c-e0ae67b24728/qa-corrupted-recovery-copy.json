@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-19T15:05:03.169Z",
+  "checks": [
+    {
+      "label": "isolated-qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5437,
+      "cluster": "7720998529297593604",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    },
+    {
+      "label": "fixture-active-and-prepared",
+      "passed": true,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "players": 5
+    },
+    {
+      "label": "both-own-saves-ready",
+      "passed": true,
+      "saveA": "f7c47ea1-cd35-507d-b49b-42e7d5883783",
+      "saveB": "ddd6fcea-c62e-5ba2-b6c7-6acc8aa72816"
+    },
+    {
+      "label": "source-copy-initially-usable",
+      "passed": true,
+      "destination": "qa-corrupt-65366fb1-1d20-4ba3-a3ec-03832f068edc",
+      "diagnostics": []
+    },
+    {
+      "label": "corrupted-copy-rejected",
+      "passed": false,
+      "rejection": "A cópia é somente diagnóstico e não pode ser carregada."
+    },
+    {
+      "label": "preexisting-inventory-preserved",
+      "passed": true,
+      "after": {
+        "accounts": 2,
+        "saves": 2,
+        "copies": 0,
+        "saves_digest": "e9fb2b80c8a50011d6038d8ac0d928d5",
+        "worlds_digest": "b392f5b134c647026bcb560279b978dd"
+      }
+    }
+  ],
+  "before": {
+    "accounts": 2,
+    "saves": 2,
+    "copies": 0,
+    "saves_digest": "e9fb2b80c8a50011d6038d8ac0d928d5",
+    "worlds_digest": "b392f5b134c647026bcb560279b978dd"
+  },
+  "error": {
+    "name": "Error",
+    "message": "corrupted-copy-rejected"
+  },
+  "after": {
+    "accounts": 2,
+    "saves": 2,
+    "copies": 0,
+    "saves_digest": "e9fb2b80c8a50011d6038d8ac0d928d5",
+    "worlds_digest": "b392f5b134c647026bcb560279b978dd"
+  },
+  "cleanupPassed": true
+}

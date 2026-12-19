@@ -252,6 +252,11 @@ it("consulta clubes e jogadores pela sessão HTTP, aplica o estado efetivo e man
   expect(released.status).toBe(200);
   const releasedPage = await released.json() as { total: number; items: Array<{ occurrenceId: string; club: unknown; contract: unknown; marketStatus: string }> };
   expect(releasedPage).toMatchObject({ total: 1, items: [{ occurrenceId: homonymA, club: null, contract: null, marketStatus: "free" }] });
+  const freeRoster = await reader.getRoster({ accountId: owner.accountId, saveId: saveA }, null);
+  expect(freeRoster.players.filter(player => player.occurrenceId === homonymA)).toHaveLength(1);
+  expect(freeRoster.players.find(player => player.occurrenceId === homonymA)).toMatchObject({ clubId: null, contract: null, overall: 74 });
+  expect((await reader.getRoster({ accountId: owner.accountId, saveId: saveA }, fixtureClub)).players.some(player => player.occurrenceId === homonymA)).toBe(false);
+  expect((await reader.getRoster({ accountId: owner.accountId, saveId: saveB }, fixtureClub)).players.find(player => player.occurrenceId === homonymA)).toEqual(athleteB);
   const freeProfileResponse = await api(`/saves/${saveA}/world/players/${homonymA}`, owner.cookie);
   expect(freeProfileResponse.status).toBe(200);
   const freeProfile = await freeProfileResponse.json() as { ageYears: number; ageBasis: string; club: unknown; contract: unknown; potential: unknown; history: { preCareer: { status: string }; career: { status: string } } };

@@ -1,0 +1,176 @@
+{
+  "at": "2026-12-19T13:12:20.151Z",
+  "fixture": "Synthetic persisted dates, own disposable catalog_base_v2 saves; no historical personal save",
+  "checks": [
+    {
+      "label": "real-http-login",
+      "passed": true
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/b6c93878-5399-586e-8af0-c6abf710eb1a/world/roster?clubId=fixture-club-northvale",
+      "status": 200
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/b6c93878-5399-586e-8af0-c6abf710eb1a/world/players/fixture-player-homonym-a",
+      "status": 200
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/b6c93878-5399-586e-8af0-c6abf710eb1a/world/players?clubId=fixture-club-northvale&pageSize=100",
+      "status": 200
+    },
+    {
+      "label": "january31-day-before-three-routes",
+      "passed": true,
+      "values": [
+        {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-01-31",
+          "state": "active",
+          "years": 0,
+          "months": 0,
+          "totalMonths": 0,
+          "days": 1,
+          "text": "1 dia restante",
+          "withinSixMonths": true
+        },
+        {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-01-31",
+          "state": "active",
+          "years": 0,
+          "months": 0,
+          "totalMonths": 0,
+          "days": 1,
+          "text": "1 dia restante",
+          "withinSixMonths": true
+        },
+        {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-01-31",
+          "state": "active",
+          "years": 0,
+          "months": 0,
+          "totalMonths": 0,
+          "days": 1,
+          "text": "1 dia restante",
+          "withinSixMonths": true
+        }
+      ],
+      "expected": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2027-01-31",
+        "state": "active",
+        "days": 1,
+        "totalMonths": 0
+      }
+    },
+    {
+      "label": "boundary-worker-completed",
+      "passed": true,
+      "target": "2027-01-31",
+      "status": "completed"
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/b6c93878-5399-586e-8af0-c6abf710eb1a/world-time",
+      "status": 200
+    },
+    {
+      "label": "http-checkpoint-date",
+      "passed": true
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/b6c93878-5399-586e-8af0-c6abf710eb1a/world/roster?clubId=fixture-club-northvale",
+      "status": 200
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/b6c93878-5399-586e-8af0-c6abf710eb1a/world/players/fixture-player-homonym-a",
+      "status": 200
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/b6c93878-5399-586e-8af0-c6abf710eb1a/world/players?clubId=fixture-club-northvale&pageSize=100",
+      "status": 200
+    },
+    {
+      "label": "january31-expiry-three-routes",
+      "passed": true,
+      "values": [
+        {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-01-31",
+          "state": "expired",
+          "years": 0,
+          "months": 0,
+          "totalMonths": 0,
+          "days": 0,
+          "text": "Contrato vencido",
+          "withinSixMonths": false
+        },
+        {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-01-31",
+          "state": "expired",
+          "years": 0,
+          "months": 0,
+          "totalMonths": 0,
+          "days": 0,
+          "text": "Contrato vencido",
+          "withinSixMonths": false
+        },
+        {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-01-31",
+          "state": "expired",
+          "years": 0,
+          "months": 0,
+          "totalMonths": 0,
+          "days": 0,
+          "text": "Contrato vencido",
+          "withinSixMonths": false
+        }
+      ],
+      "expected": {
+        "endsOn": "2027-01-31",
+        "state": "expired",
+        "days": 0,
+        "totalMonths": 0
+      }
+    },
+    {
+      "label": "one-year-initial-draw",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "players": 5,
+    "prepared_players": 5
+  },
+  "error": {
+    "name": "error",
+    "message": "inconsistent types deduced for parameter $3"
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "players": 5,
+    "prepared_players": 5
+  },
+  "preserved": true
+}

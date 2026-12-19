@@ -1,0 +1,216 @@
+
+> gestor-de-futebol@0.1.0 test
+> node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run
+
+
+ RUN  v5.1.0 C:/Users/Inclu/Projetos/FUTEBAS
+
+ ❯ backend/tests/integration/finance-ledger.integration.test.ts (7 tests | 7 skipped) 31ms
+ ❯ backend/tests/integration/world-queries.integration.test.ts (1 test | 1 skipped) 28ms
+ ❯ backend/tests/integration/tactics.integration.test.ts (0 test)
+ ❯ backend/tests/integration/catalog.integration.test.ts (5 tests | 5 skipped) 22ms
+ ❯ backend/tests/integration/save-lifecycle.integration.test.ts (6 tests | 6 skipped) 29ms
+ ❯ backend/tests/integration/prepared-world.integration.test.ts (2 tests | 2 skipped) 24ms
+ ❯ backend/tests/integration/world-initialization.integration.test.ts (2 tests | 2 skipped) 16ms
+ ❯ backend/tests/integration/persistence.integration.test.ts (10 tests | 10 skipped) 19ms
+ ❯ backend/tests/integration/auth.integration.test.ts (7 tests | 7 skipped) 28ms
+ ❯ backend/tests/integration/tactics-review.integration.test.ts (0 test)
+ ❯ backend/tests/integration/pre-entry-alignment.integration.test.ts (1 test | 1 skipped) 18ms
+ ❯ backend/tests/integration/finance-migration.integration.test.ts (1 test | 1 skipped) 16ms
+{"level":30,"time":1797690759863,"pid":2760,"hostname":"Notebook-Lucas","reqId":"req-1","req":{"method":"GET","url":"/healthz","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1797690759874,"pid":2760,"hostname":"Notebook-Lucas","reqId":"req-1","res":{"statusCode":200},"responseTime":7.728399999999965,"msg":"request completed"}
+node.exe : 
+No linha:2 caractere:802
++ ... itest.log'; & "$qaNode\node.exe" "$qaNpm\..\npm\bin\npm-cli.js" run t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯ Failed Suites 12 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  backend/tests/integration/auth.integration.test.ts [ backend/tests/integration/auth.integration.test.ts ]
+Error: A senha codificada em TEST_DATABASE_URL precisa corresponder à variável FUTEBAS_RUNTIME_PASSWORD.
+ ❯ readRoleSecret backend/src/shared/config/database-config.ts:92:11
+     90|   const secret = readSecret(env, key);
+     91|   if (decodeURIComponent(connection.url.password) !== (secret ?? "")) {
+     92|     throw new Error(
+       |           ^
+     93|       "A senha codificada em " + urlKey + " precisa corresponder à var…
+     94|     );
+ ❯ readTestDatabaseSettings backend/src/shared/config/database-config.ts:147:3
+ ❯ backend/tests/integration/auth.integration.test.ts:84:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  backend/tests/integration/catalog.integration.test.ts [ backend/tests/integration/catalog.integration.test.ts ]
+Error: A senha codificada em TEST_DATABASE_URL precisa corresponder à variável FUTEBAS_RUNTIME_PASSWORD.
+ ❯ readRoleSecret backend/src/shared/config/database-config.ts:92:11
+     90|   const secret = readSecret(env, key);
+     91|   if (decodeURIComponent(connection.url.password) !== (secret ?? "")) {
+     92|     throw new Error(
+       |           ^
+     93|       "A senha codificada em " + urlKey + " precisa corresponder à var…
+     94|     );
+ ❯ readTestDatabaseSettings backend/src/shared/config/database-config.ts:147:3
+ ❯ backend/tests/integration/catalog.integration.test.ts:210:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  backend/tests/integration/finance-ledger.integration.test.ts [ 
+backend/tests/integration/finance-ledger.integration.test.ts ]
+Error: A senha codificada em TEST_DATABASE_URL precisa corresponder à variável FUTEBAS_RUNTIME_PASSWORD.
+ ❯ readRoleSecret backend/src/shared/config/database-config.ts:92:11
+     90|   const secret = readSecret(env, key);
+     91|   if (decodeURIComponent(connection.url.password) !== (secret ?? "")) {
+     92|     throw new Error(
+       |           ^
+     93|       "A senha codificada em " + urlKey + " precisa corresponder à var…
+     94|     );
+ ❯ readTestDatabaseSettings backend/src/shared/config/database-config.ts:147:3
+ ❯ backend/tests/integration/finance-ledger.integration.test.ts:263:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  backend/tests/integration/finance-migration.integration.test.ts [ 
+backend/tests/integration/finance-migration.integration.test.ts ]
+Error: A senha codificada em TEST_DATABASE_URL precisa corresponder à variável FUTEBAS_RUNTIME_PASSWORD.
+ ❯ readRoleSecret backend/src/shared/config/database-config.ts:92:11
+     90|   const secret = readSecret(env, key);
+     91|   if (decodeURIComponent(connection.url.password) !== (secret ?? "")) {
+     92|     throw new Error(
+       |           ^
+     93|       "A senha codificada em " + urlKey + " precisa corresponder à var…
+     94|     );
+ ❯ readTestDatabaseSettings backend/src/shared/config/database-config.ts:147:3
+ ❯ backend/tests/integration/finance-migration.integration.test.ts:30:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  backend/tests/integration/persistence.integration.test.ts [ 
+backend/tests/integration/persistence.integration.test.ts ]
+Error: A senha codificada em TEST_DATABASE_URL precisa corresponder à variável FUTEBAS_RUNTIME_PASSWORD.
+ ❯ readRoleSecret backend/src/shared/config/database-config.ts:92:11
+     90|   const secret = readSecret(env, key);
+     91|   if (decodeURIComponent(connection.url.password) !== (secret ?? "")) {
+     92|     throw new Error(
+       |           ^
+     93|       "A senha codificada em " + urlKey + " precisa corresponder à var…
+     94|     );
+ ❯ readTestDatabaseSettings backend/src/shared/config/database-config.ts:147:3
+ ❯ backend/tests/integration/persistence.integration.test.ts:135:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  backend/tests/integration/pre-entry-alignment.integration.test.ts [ 
+backend/tests/integration/pre-entry-alignment.integration.test.ts ]
+Error: A senha codificada em TEST_DATABASE_URL precisa corresponder à variável FUTEBAS_RUNTIME_PASSWORD.
+ ❯ readRoleSecret backend/src/shared/config/database-config.ts:92:11
+     90|   const secret = readSecret(env, key);
+     91|   if (decodeURIComponent(connection.url.password) !== (secret ?? "")) {
+     92|     throw new Error(
+       |           ^
+     93|       "A senha codificada em " + urlKey + " precisa corresponder à var…
+     94|     );
+ ❯ readTestDatabaseSettings backend/src/shared/config/database-config.ts:147:3
+ ❯ backend/tests/integration/pre-entry-alignment.integration.test.ts:39:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  backend/tests/integration/prepared-world.integration.test.ts [ 
+backend/tests/integration/prepared-world.integration.test.ts ]
+Error: A senha codificada em TEST_DATABASE_URL precisa corresponder à variável FUTEBAS_RUNTIME_PASSWORD.
+ ❯ readRoleSecret backend/src/shared/config/database-config.ts:92:11
+     90|   const secret = readSecret(env, key);
+     91|   if (decodeURIComponent(connection.url.password) !== (secret ?? "")) {
+     92|     throw new Error(
+       |           ^
+     93|       "A senha codificada em " + urlKey + " precisa corresponder à var…
+     94|     );
+ ❯ readTestDatabaseSettings backend/src/shared/config/database-config.ts:147:3
+ ❯ backend/tests/integration/prepared-world.integration.test.ts:42:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  backend/tests/integration/save-lifecycle.integration.test.ts [ 
+backend/tests/integration/save-lifecycle.integration.test.ts ]
+Error: A senha codificada em TEST_DATABASE_URL precisa corresponder à variável FUTEBAS_RUNTIME_PASSWORD.
+ ❯ readRoleSecret backend/src/shared/config/database-config.ts:92:11
+     90|   const secret = readSecret(env, key);
+     91|   if (decodeURIComponent(connection.url.password) !== (secret ?? "")) {
+     92|     throw new Error(
+       |           ^
+     93|       "A senha codificada em " + urlKey + " precisa corresponder à var…
+     94|     );
+ ❯ readTestDatabaseSettings backend/src/shared/config/database-config.ts:147:3
+ ❯ backend/tests/integration/save-lifecycle.integration.test.ts:122:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  backend/tests/integration/tactics-review.integration.test.ts [ 
+backend/tests/integration/tactics-review.integration.test.ts ]
+Error: A senha codificada em TEST_DATABASE_URL precisa corresponder à variável FUTEBAS_RUNTIME_PASSWORD.
+ ❯ readRoleSecret backend/src/shared/config/database-config.ts:92:11
+     90|   const secret = readSecret(env, key);
+     91|   if (decodeURIComponent(connection.url.password) !== (secret ?? "")) {
+     92|     throw new Error(
+       |           ^
+     93|       "A senha codificada em " + urlKey + " precisa corresponder à var…
+     94|     );
+ ❯ readTestDatabaseSettings backend/src/shared/config/database-config.ts:147:3
+ ❯ backend/tests/integration/tactics-review.integration.test.ts:16:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  backend/tests/integration/tactics.integration.test.ts [ backend/tests/integration/tactics.integration.test.ts ]
+
+ Test Files  12 failed | 25 passed (37)
+      Tests  171 passed | 42 skipped (213)
+   Start at  11:32:20
+   Duration  28.78s (tests 42%, import 33%, transform 22%, worker 2%)
+
+    Isolate  37 workers spawned · ~288ms startup each (spawn + environment, per file)
+             at least ~10.38s faster with isolate: false — reuses workers across files instead of one per file
+
+Error: A senha codificada em TEST_DATABASE_URL precisa corresponder à variável FUTEBAS_RUNTIME_PASSWORD.
+ ❯ readRoleSecret backend/src/shared/config/database-config.ts:92:11
+     90|   const secret = readSecret(env, key);
+     91|   if (decodeURIComponent(connection.url.password) !== (secret ?? "")) {
+     92|     throw new Error(
+       |           ^
+     93|       "A senha codificada em " + urlKey + " precisa corresponder à var…
+     94|     );
+ ❯ readTestDatabaseSettings backend/src/shared/config/database-config.ts:147:3
+ ❯ backend/tests/integration/tactics.integration.test.ts:18:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  backend/tests/integration/world-initialization.integration.test.ts > inicialização retomável de mundo em 
+PostgreSQL
+Error: A senha codificada em TEST_DATABASE_URL precisa corresponder à variável FUTEBAS_RUNTIME_PASSWORD.
+ ❯ readRoleSecret backend/src/shared/config/database-config.ts:92:11
+     90|   const secret = readSecret(env, key);
+     91|   if (decodeURIComponent(connection.url.password) !== (secret ?? "")) {
+     92|     throw new Error(
+       |           ^
+     93|       "A senha codificada em " + urlKey + " precisa corresponder à var…
+     94|     );
+ ❯ readTestDatabaseSettings backend/src/shared/config/database-config.ts:147:3
+ ❯ backend/tests/integration/world-initialization.integration.test.ts:98:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  backend/tests/integration/world-queries.integration.test.ts [ 
+backend/tests/integration/world-queries.integration.test.ts ]
+Error: A senha codificada em TEST_DATABASE_URL precisa corresponder à variável FUTEBAS_RUNTIME_PASSWORD.
+ ❯ readRoleSecret backend/src/shared/config/database-config.ts:92:11
+     90|   const secret = readSecret(env, key);
+     91|   if (decodeURIComponent(connection.url.password) !== (secret ?? "")) {
+     92|     throw new Error(
+       |           ^
+     93|       "A senha codificada em " + urlKey + " precisa corresponder à var…
+     94|     );
+ ❯ readTestDatabaseSettings backend/src/shared/config/database-config.ts:147:3
+ ❯ backend/tests/integration/world-queries.integration.test.ts:127:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+

@@ -1,0 +1,14 @@
+
+ RUN  v5.1.0 C:/Users/Inclu/Projetos/FUTEBAS
+
+{"level":30,"time":1797686890565,"pid":6188,"hostname":"Notebook-Lucas","reqId":"req-1","req":{"method":"GET","url":"/healthz","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1797686890570,"pid":6188,"hostname":"Notebook-Lucas","reqId":"req-1","res":{"statusCode":200},"responseTime":3.9861000000000786,"msg":"request completed"}
+
+ Test Files  25 passed (25)
+      Tests  171 passed (171)
+   Start at  10:28:01
+   Duration  9.34s (tests 57%, import 27%, transform 14%, worker 3%)
+
+    Isolate  25 workers spawned · ~148ms startup each (spawn + environment, per file)
+             at least ~3.55s faster with isolate: false — reuses workers across files instead of one per file
+

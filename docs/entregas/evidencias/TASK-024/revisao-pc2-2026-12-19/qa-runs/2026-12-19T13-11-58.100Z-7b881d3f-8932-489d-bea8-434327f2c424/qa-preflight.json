@@ -1,0 +1,136 @@
+{
+  "at": "2026-12-19T13:11:58.397Z",
+  "identity": {
+    "db": "gestor_futebol_test",
+    "role": "futebas_migrator",
+    "port": 5437,
+    "cluster": "7720998529297593604",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "counts": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "players": 0,
+    "prepared_players": 0
+  },
+  "migrations": [
+    {
+      "version": "0001_persistence_core",
+      "checksum": "bc4068d5c053357375423ba7ef6378a78a239c39330067d62952ea40247d84f7"
+    },
+    {
+      "version": "0002_versioned_catalog",
+      "checksum": "8a7cd87fb7f494b8ddeb75346413748295f8678b69c7b45d4e5dcb096aa6e5b4"
+    },
+    {
+      "version": "0003_preserve_season_types",
+      "checksum": "2c54be719dcb06bb1b3c2418bdf5bc2527b7f29d5a79d8847c12ce35fdd45f84"
+    },
+    {
+      "version": "0004_identity_reconciliation",
+      "checksum": "4e8214dc17574c1af353f94146a9d609ece411a76e559d230f24ff773d456700"
+    },
+    {
+      "version": "0005_identity_reference_cascade",
+      "checksum": "efa2ac9db6cff197082de7dd645385b985373be5117b99d438a5494fbed546fd"
+    },
+    {
+      "version": "0006_identity_candidate_sources",
+      "checksum": "6fa127070e565553df0a9b45195aa36726848103521dc92fb546fb4dda3c8955"
+    },
+    {
+      "version": "0007_server_authentication",
+      "checksum": "644331acfc0c270f1e033448c7cc9f3a7b5b6b8a4a8832e74123fb6c1b5b148e"
+    },
+    {
+      "version": "0008_save_lifecycle",
+      "checksum": "d9cbf77057f93b1acd63b8063531604bcf9d79df927ac7a2f84e8dc109709d97"
+    },
+    {
+      "version": "0009_world_initialization",
+      "checksum": "fc5d9f24679c5d552935de2c38e4a7c8482c2ef7a606e24c230dc2392d48e6e6"
+    },
+    {
+      "version": "0010_world_initialization_cascade",
+      "checksum": "3d93f4c7a5f7c6060cd5e109eaa67d35c32331dc199ca5eaf16330c1c7542133"
+    },
+    {
+      "version": "0011_world_player_contracts_club_idx",
+      "checksum": "917bc562526550f6834898c96cf020bbf59ec739fd7110aea7223877e44c0a49"
+    },
+    {
+      "version": "0012_pre_entry_alignment",
+      "checksum": "15af8ed82eee574c239d537ab0cbe6fd192850f2635713bbdeae981d7b502c30"
+    },
+    {
+      "version": "0013_save_format_recovery",
+      "checksum": "19ce77d1fc3b02e624546dba43369600b71a534cf2d523ec1e46ecf035894d20"
+    },
+    {
+      "version": "0014_manager_name",
+      "checksum": "d4d3046e6dfdbdf3f09c4e982e2ba6ee081887d4b86c31a8c232bfb0264fe850"
+    },
+    {
+      "version": "0015_prepared_world_base",
+      "checksum": "9d47cf826bda1319ff3634cdb61949bb2f61253f16db81413332ae0d477107bc"
+    },
+    {
+      "version": "0016_prepared_world_current_version",
+      "checksum": "111f099fd6a949af39e3d086543e5470c22e27a9767c1d1e1e2a0b678c345b9e"
+    },
+    {
+      "version": "0017_pre_entry_match_discipline",
+      "checksum": "af1a10c162fdc8bb120f5fbff99f6b94df0cc7369d2fe980ff5046c18a91e4c6"
+    },
+    {
+      "version": "0018_world_player_directory_indexes",
+      "checksum": "520199b9c3cd63cadcb50b9d217ffe0aaf260890e8e5fb965d60013c4ab0e990"
+    },
+    {
+      "version": "0019_confirmed_tactics",
+      "checksum": "086823c5444f79953024cf984d345ae53944a8ccf4f2ce65aa1055d9263f17a8"
+    },
+    {
+      "version": "0020_finance_ledger",
+      "checksum": "3489300d2a667313f6656bd654a75ac7deba887dcb0d1cac6785f3540da08ddb"
+    },
+    {
+      "version": "0021_tactics_choices_and_order",
+      "checksum": "1502d16e040e4ffe5c693e277722edb8ffbb2495c49b57c621210e3b76daf65c"
+    },
+    {
+      "version": "0022_world_base_statement_invalidation",
+      "checksum": "57fc26d53f110bed473d4623ef5421f03c3cab5dc8f9b881ce4e394178bd4db8"
+    },
+    {
+      "version": "0023_finance_obligations",
+      "checksum": "957b17cdb92cbbd86f3120696e000803bfa1261bd5786f4d05eb2872030ec377"
+    },
+    {
+      "version": "0024_validate_interclub_obligations",
+      "checksum": "737232372284bb43cfac8f0c99b5e1ed33989db971d53bf14411766ddb6d8019"
+    },
+    {
+      "version": "0025_recurring_contract_terms",
+      "checksum": "96721f40d9be96465a52455d44048a7bc969e7d1b609fcf092b1be5635101d4a"
+    },
+    {
+      "version": "0026_salary_term_overlap_guard",
+      "checksum": "cd0aec29be068520df3f5adb63f7150a3b20385483d0926e27265791c03d8972"
+    },
+    {
+      "version": "0027_recurring_schedule_progress",
+      "checksum": "d2178003daf8292939ecaa14b7d8e71862b0cb07ed157157762243b115cc4fbd"
+    },
+    {
+      "version": "0028_world_advance",
+      "checksum": "f52e0ec59d82fee19388cc54d88db7c9420b559dcb22ff1d0f0fe70d575be0d3"
+    },
+    {
+      "version": "0029_finance_cascade_indexes",
+      "checksum": "4942d1d6a83a9b0692cdac6c3b28b6809351f67b76139f631411b8b7abca3d19"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+
+> gestor-de-futebol@0.1.0 db:migrate:dev
+> node --env-file-if-exists=.env --import tsx backend/scripts/database-cli.ts dev
+
+Migrations aplicadas: 0025_recurring_contract_terms, 0026_salary_term_overlap_guard, 0027_recurring_schedule_progress, 0028_world_advance, 0029_finance_cascade_indexes, 0030_world_time_lookup_indexes

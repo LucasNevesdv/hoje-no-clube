@@ -1,0 +1,10 @@
+{
+    "source":  "QA5435 catalog-only dump",
+    "destinationCluster":  "7721002215889191840",
+    "database":  "gestor_futebol_test",
+    "tables":  17,
+    "sessionSearchPath":  "pg_catalog, public",
+    "singleTransaction":  true,
+    "temporarySqlBytes":  175683165,
+    "sqlOutsideRepository":  true
+}

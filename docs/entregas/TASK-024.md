@@ -1,6 +1,31 @@
 # TASK-024 — Relógio mundial e processamento de eventos
 
-**Estado:** PRONTA_PARA_REVISAO, sem aceite técnico ou visual de Lucas. **Baseline:** `02d8a0f401971aa5f56a55a99c15f13319285745`, branch `homologação`, PC T em 16/12/2026. A TASK-025 permanece `NAO_INICIADA`.
+**Estado atual:** EM_ANDAMENTO — revisão independente no PC 2 em 19/12/2026, sobre `f891dcc0a41916b44bf2a59ce10847050281831f`. O novo pedido exige resolver o custo de avanços comuns e completar as provas essenciais antes do aceite técnico condicional e da TASK-025. [Preparação e preservação](evidencias/TASK-024/revisao-pc2-2026-12-19/preparacao.md), [matriz atual](evidencias/TASK-024/revisao-pc2-2026-12-19/matriz-qa.md). Nenhum aceite registrado; TASK-025 `NAO_INICIADA`, visual geral em aberto.
+
+## Revisão PC 2 — checkpoint de 19/12/2026
+
+O conflito entre uma obrigação materializada de 101 centavos e uma nova origem de 100 centavos era classificado como recuperável. A correção preserva o código estruturado nos dois caminhos de geração e o classifica como diagnóstico permanente. A reprodução anterior e os retestes PostgreSQL do desenvolvedor e QA confirmaram que data, revisão, obrigação e lançamentos não mudam, inclusive depois de expirar o lease. Falhas transitórias continuam retomáveis.
+
+Três correções de custo estão em avaliação: seleção prévia dos eventos de inicialização, lookup financeiro por PK com validação explícita de conta/save e seleção indexada de candidatos ao elenco. A migration aditiva `0030_world_time_lookup_indexes.sql` foi aplicada e verificada nos clusters QA; os bancos originais ainda mantêm suas 24 migrations, sem escrita nesta revisão. Transferências, liberação explícita, zero e ausência de override passaram nas provas focadas.
+
+**Desempenho ainda bloqueia o gate:** o anual foi repetido no mesmo cenário e atingiu o limite de540 s no mesmo ponto do baseline, em30/01 com31/01 em processamento. O cruzado completou a liquidação e reconciliou todos os clubes, mas levou476,98 s de worker (481,99 s na carreira;669,68 s incluindo limpeza do teste). Isso continua em minutos e não atende a meta de produto. [Diagnóstico e medições completas](evidencias/TASK-024/revisao-pc2-2026-12-19/desempenho.md).
+
+| Verificação desta revisão | Resultado no checkpoint |
+|---|---|
+| npm ci; lint; typecheck; arquitetura | Passaram |
+| Build | Passou |
+| Unitários | 25 arquivos, 171 testes passaram, 9,34 s |
+| PostgreSQL focado e QA adversarial | Provas aprovadas e limites na [matriz](evidencias/TASK-024/revisao-pc2-2026-12-19/matriz-qa.md) e no [relatório QA](evidencias/TASK-024/revisao-pc2-2026-12-19/qa-resultados-parciais.md) |
+| Suíte completa e E2E completo | Pendentes nesta revisão |
+| Navegador desktop/paisagem | Parcial; capturas reais, três jobs concluídos; roteiro ainda sem relatório terminal |
+| Catálogo oficial, calendário anual | Falhou: timeout de540 s em30/01, sem reconciliação final |
+| Catálogo oficial, calendário cruzado | Concluiu e reconciliou88.326 obrigações e todos os3.326 clubes; worker476,98 s |
+| Integridade dos bancos pessoais | Contagens e digests iguais nas 41 tabelas monitoradas de cada banco; [comparação](evidencias/TASK-024/revisao-pc2-2026-12-19/original-integrity-comparison.json) |
+| Revisão independente | Sem nova regressão comprovada; [gate bloqueado por provas pendentes](evidencias/TASK-024/revisao-pc2-2026-12-19/parecer-revisor-checkpoint.md) |
+
+A restauração de catálogo para um cluster QA novo ficou sem espaço em C e foi integralmente revertida. Esse cluster voltou vazio; os originais foram preservados. Depois de Lucas liberar espaço, foram executados o benchmark anual incompleto e o diagnóstico cruzado reconciliado. O espaço atual comporta a continuidade das verificações. [Incidente e manutenção limitada ao QA](evidencias/TASK-024/revisao-pc2-2026-12-19/incidente-disco.md). O gate continua bloqueado pelo desempenho anual e pelos gates de integração/E2E/navegador ainda pendentes; nenhum aceite foi registrado e a TASK-025 não foi iniciada.
+
+**Histórico da entrega PC T abaixo:** baseline `02d8a0f401971aa5f56a55a99c15f13319285745`, branch `homologação`, 16/12/2026. Os resultados e ressalvas históricos não equivalem a novas provas no PC 2.
 
 ## Preparação e segurança
 
@@ -165,3 +190,13 @@ As falhas ocorridas durante a construção permanecem documentadas acima e em [b
 O [QA independente](evidencias/TASK-024/qa-operacional.md) avaliou 76 IDs: 73 com prova, D13/D15 parciais apenas no domínio e B15 futuro por falta de produtor genérico de eventos recursivos. Permanecem não exercitados em navegador cinco reloads visuais do alerta, expiração de sessão, histórico/voltar e um save pessoal histórico; o `snapshot_v1` oficial testado foi sintético. A carga anual/cruzada cobriu **um mês em cada modelo**, não temporadas completas; o avanço de dois meses oficiais levou vários minutos e demanda medição causal de SQL/commit antes de qualquer ajuste de pool ou timeout. A obrigação de 15 carreiras/15 países por quatro temporadas e entrada na quinta continua na TASK-075. Os pontos de integração para competição, mercado, lesões, evolução e eventos esportivos estão descritos no [modelo temporal](evidencias/TASK-024/modelo-temporal.md); nenhuma dessas regras futuras foi inventada nesta task.
 
 O [plano do engenheiro](evidencias/TASK-024/plano-engenharia.md), [relatório do desenvolvedor](evidencias/TASK-024/relatorio-desenvolvedor.md), [matriz de QA](evidencias/TASK-024/matriz-qa.md) e [parecer do revisor](evidencias/TASK-024/parecer-revisor.md) registram as responsabilidades e os limites de cada validação. A [CI #62 do commit de produto `fc783ab`](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/49842302222) aprovou provisionamento, migrations, lint, tipos, arquitetura, suíte, Chromium E2E, limpeza do banco efêmero e build. A TASK-023 recebeu somente o [aceite técnico autorizado](../decisoes/2026-12-16-aceite-tecnico-task-023.md); o aceite visual segue aberto. A TASK-024 está `PRONTA_PARA_REVISAO`, com aceite por Lucas em aberto. TASK-025 segue `NAO_INICIADA`.
+
+### Atualização do checkpoint PC 2 — gates concluídos
+
+Depois do texto inicial deste checkpoint, a suíte completa passou em QA5438 (37 arquivos, 220 testes), e o E2E passou em banco fresco e reutilizado (18/18 em cada execução). Lint, typecheck, arquitetura e build também passaram nas verificações finais. O QA de navegador documenta 34/34 checks principais, além de retries de alerta e avanço e retomada após refresh; ainda há duas provas focadas sob execução de QA: leitura HTTP/PG de `snapshot_v1` e rejeição de cópia adulterada. Veja [relatório de execução](evidencias/TASK-024/revisao-pc2-2026-12-19/qa-resultados-parciais.md).
+
+Os bancos originais foram migrados pelo CLI oficial após novo preflight: migrations 0025–0030 aplicadas em dev e test. A comparação após a suíte e após migrations confirma que contagens/digests das 41 tabelas antigas permaneceram iguais em ambos os bancos; as cinco tabelas novas monitoradas estão vazias. Os bancos mantêm, respectivamente, 3 e 52 saves. Ver [inventários e comparação](evidencias/TASK-024/revisao-pc2-2026-12-19/preparacao.md).
+
+O gate da TASK-024 continua **BLOQUEADO** por `PC2-024-PERF-01`: o ensaio anual repetido atingiu 540 s sem terminar janeiro, e o cenário cruzado reconciliado levou 476,98 s de worker. A aprovação dos demais gates não remove esse bloqueio. Não registrar aceite, não marcar pronta e não iniciar TASK-025 ou TASK-026. Capturas, comandos e medições estão no diretório [revisão PC 2](evidencias/TASK-024/revisao-pc2-2026-12-19/).
+
+Atualização após o pós-check focado: `snapshot_v1` em HTTP/consulta financeira e rejeição de cópia adulterada foram executados; a cópia terminou em `diagnostic/SNAPSHOT_STRUCTURE_INVALID`, sem alteração da fonte ou do segundo save. O pós-check QA5437 preservou 2 contas/2 saves/0 cópias, as carreiras preexistentes e zero jobs ativos. Os gates completos E2E passaram no QA5438 (18/18 fresco e 18/18 reutilizado). Segue sem prova apenas o cenário combinado de avanço mundial snapshot_v1 via HTTP e consulta financeira posterior. O bloqueio S1 de desempenho anual permanece.

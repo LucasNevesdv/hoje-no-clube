@@ -1,0 +1,224 @@
+{
+  "at": "2026-12-19T13:12:55.615Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5437,
+      "cluster": "7720998529297593604"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 0
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "job-requested",
+      "passed": true,
+      "target": "2027-02-02"
+    },
+    {
+      "label": "before-first-checkpoint-process-exited",
+      "passed": true,
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    {
+      "label": "kill-before-step-keeps-job-and-world-unchanged",
+      "passed": true,
+      "world_date": "2027-01-01",
+      "revision": "2",
+      "cursor_date": "2027-01-01",
+      "processing_date": null,
+      "status": "accepted",
+      "job_id": "65d6cbee-fc84-4fc2-b844-d50a69bece0d",
+      "day_receipts": 0,
+      "january_settled": 0,
+      "transactions": 0
+    },
+    {
+      "label": "checkpoint-after-finance-before-date-commit",
+      "passed": true,
+      "world_date": "2027-01-30",
+      "revision": "63",
+      "cursor_date": "2027-01-30",
+      "processing_date": "2027-01-31",
+      "status": "accepted",
+      "job_id": "65d6cbee-fc84-4fc2-b844-d50a69bece0d",
+      "day_receipts": 29,
+      "january_settled": 4,
+      "transactions": 4
+    },
+    {
+      "label": "after-finance-checkpoint-process-exited",
+      "passed": true,
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    {
+      "label": "kill-after-checkpoint-preserves-partial-state",
+      "passed": true,
+      "world_date": "2027-01-30",
+      "revision": "63",
+      "cursor_date": "2027-01-30",
+      "processing_date": "2027-01-31",
+      "status": "accepted",
+      "job_id": "65d6cbee-fc84-4fc2-b844-d50a69bece0d",
+      "day_receipts": 29,
+      "january_settled": 4,
+      "transactions": 4
+    },
+    {
+      "label": "restart-resumes-same-job-without-duplicate-finance-or-days",
+      "passed": true,
+      "world_date": "2027-02-02",
+      "revision": "68",
+      "cursor_date": "2027-02-02",
+      "processing_date": null,
+      "status": "completed",
+      "job_id": "65d6cbee-fc84-4fc2-b844-d50a69bece0d",
+      "day_receipts": 32,
+      "january_settled": 4,
+      "transactions": 4
+    },
+    {
+      "label": "after-finish-process-exited",
+      "passed": true,
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    {
+      "label": "salary-settlement-identities-and-dates-stable-after-process-restart",
+      "passed": true,
+      "n": 4,
+      "first_date": "2027-01-31",
+      "last_date": "2027-01-31",
+      "unique_transactions": 4
+    }
+  ],
+  "workers": [
+    {
+      "label": "before-first-checkpoint",
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    {
+      "label": "after-finance-checkpoint",
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    {
+      "label": "after-finish",
+      "code": null,
+      "signal": "SIGKILL"
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 0
+  },
+  "accepted": {
+    "world_date": "2027-01-01",
+    "revision": "2",
+    "cursor_date": "2027-01-01",
+    "processing_date": null,
+    "status": "accepted",
+    "job_id": "65d6cbee-fc84-4fc2-b844-d50a69bece0d",
+    "day_receipts": 0,
+    "january_settled": 0,
+    "transactions": 0
+  },
+  "afterBeforeKill": {
+    "world_date": "2027-01-01",
+    "revision": "2",
+    "cursor_date": "2027-01-01",
+    "processing_date": null,
+    "status": "accepted",
+    "job_id": "65d6cbee-fc84-4fc2-b844-d50a69bece0d",
+    "day_receipts": 0,
+    "january_settled": 0,
+    "transactions": 0
+  },
+  "partialMessage": {
+    "type": "partial",
+    "steps": 61,
+    "row": {
+      "processing_date": "2027-01-31",
+      "cursor_date": "2027-01-30",
+      "status": "accepted",
+      "world_date": "2027-01-30",
+      "january_settled": 4
+    }
+  },
+  "partial": {
+    "world_date": "2027-01-30",
+    "revision": "63",
+    "cursor_date": "2027-01-30",
+    "processing_date": "2027-01-31",
+    "status": "accepted",
+    "job_id": "65d6cbee-fc84-4fc2-b844-d50a69bece0d",
+    "day_receipts": 29,
+    "january_settled": 4,
+    "transactions": 4
+  },
+  "finishedMessage": {
+    "type": "finished",
+    "steps": 5,
+    "row": {
+      "processing_date": null,
+      "cursor_date": "2027-02-02",
+      "status": "completed",
+      "world_date": "2027-02-02",
+      "january_settled": 4
+    }
+  },
+  "final": {
+    "world_date": "2027-02-02",
+    "revision": "68",
+    "cursor_date": "2027-02-02",
+    "processing_date": null,
+    "status": "completed",
+    "job_id": "65d6cbee-fc84-4fc2-b844-d50a69bece0d",
+    "day_receipts": 32,
+    "january_settled": 4,
+    "transactions": 4
+  },
+  "settlements": {
+    "n": 4,
+    "first_date": "2027-01-31",
+    "last_date": "2027-01-31",
+    "unique_transactions": 4
+  },
+  "workerCleanup": [
+    {
+      "status": "fulfilled"
+    },
+    {
+      "status": "fulfilled"
+    },
+    {
+      "status": "fulfilled"
+    }
+  ],
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 0
+  },
+  "cleanupPassed": true
+}

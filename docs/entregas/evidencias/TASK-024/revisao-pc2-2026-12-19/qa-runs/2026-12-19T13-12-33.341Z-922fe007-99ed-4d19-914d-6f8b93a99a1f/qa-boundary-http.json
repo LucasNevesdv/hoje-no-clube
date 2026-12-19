@@ -1,0 +1,392 @@
+{
+  "at": "2026-12-19T13:12:34.539Z",
+  "fixture": "Synthetic persisted dates, own disposable catalog_base_v2 saves; no historical personal save",
+  "checks": [
+    {
+      "label": "real-http-login",
+      "passed": true
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/79a2ba73-965d-5c74-bd99-7bc9899c230a/world/roster?clubId=fixture-club-northvale",
+      "status": 200
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/79a2ba73-965d-5c74-bd99-7bc9899c230a/world/players/fixture-player-homonym-a",
+      "status": 200
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/79a2ba73-965d-5c74-bd99-7bc9899c230a/world/players?clubId=fixture-club-northvale&pageSize=100",
+      "status": 200
+    },
+    {
+      "label": "january31-day-before-three-routes",
+      "passed": true,
+      "values": [
+        {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-01-31",
+          "state": "active",
+          "years": 0,
+          "months": 0,
+          "totalMonths": 0,
+          "days": 1,
+          "text": "1 dia restante",
+          "withinSixMonths": true
+        },
+        {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-01-31",
+          "state": "active",
+          "years": 0,
+          "months": 0,
+          "totalMonths": 0,
+          "days": 1,
+          "text": "1 dia restante",
+          "withinSixMonths": true
+        },
+        {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-01-31",
+          "state": "active",
+          "years": 0,
+          "months": 0,
+          "totalMonths": 0,
+          "days": 1,
+          "text": "1 dia restante",
+          "withinSixMonths": true
+        }
+      ],
+      "expected": {
+        "startsOn": "2027-01-01",
+        "endsOn": "2027-01-31",
+        "state": "active",
+        "days": 1,
+        "totalMonths": 0
+      }
+    },
+    {
+      "label": "boundary-worker-completed",
+      "passed": true,
+      "target": "2027-01-31",
+      "status": "completed"
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/79a2ba73-965d-5c74-bd99-7bc9899c230a/world-time",
+      "status": 200
+    },
+    {
+      "label": "http-checkpoint-date",
+      "passed": true
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/79a2ba73-965d-5c74-bd99-7bc9899c230a/world/roster?clubId=fixture-club-northvale",
+      "status": 200
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/79a2ba73-965d-5c74-bd99-7bc9899c230a/world/players/fixture-player-homonym-a",
+      "status": 200
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/79a2ba73-965d-5c74-bd99-7bc9899c230a/world/players?clubId=fixture-club-northvale&pageSize=100",
+      "status": 200
+    },
+    {
+      "label": "january31-expiry-three-routes",
+      "passed": true,
+      "values": [
+        {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-01-31",
+          "state": "expired",
+          "years": 0,
+          "months": 0,
+          "totalMonths": 0,
+          "days": 0,
+          "text": "Contrato vencido",
+          "withinSixMonths": false
+        },
+        {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-01-31",
+          "state": "expired",
+          "years": 0,
+          "months": 0,
+          "totalMonths": 0,
+          "days": 0,
+          "text": "Contrato vencido",
+          "withinSixMonths": false
+        },
+        {
+          "startsOn": "2027-01-01",
+          "endsOn": "2027-01-31",
+          "state": "expired",
+          "years": 0,
+          "months": 0,
+          "totalMonths": 0,
+          "days": 0,
+          "text": "Contrato vencido",
+          "withinSixMonths": false
+        }
+      ],
+      "expected": {
+        "endsOn": "2027-01-31",
+        "state": "expired",
+        "days": 0,
+        "totalMonths": 0
+      }
+    },
+    {
+      "label": "one-year-initial-draw",
+      "passed": true
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/d0be90dc-5728-5eed-8203-d4065631107e/world/roster?clubId=fixture-club-northvale",
+      "status": 200
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/d0be90dc-5728-5eed-8203-d4065631107e/world/players/fixture-player-homonym-a",
+      "status": 200
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/d0be90dc-5728-5eed-8203-d4065631107e/world/players?clubId=fixture-club-northvale&pageSize=100",
+      "status": 200
+    },
+    {
+      "label": "leap-origin-persisted-three-routes",
+      "passed": true,
+      "values": [
+        {
+          "startsOn": "2028-02-29",
+          "endsOn": "2029-02-28",
+          "state": "active",
+          "years": 0,
+          "months": 11,
+          "totalMonths": 11,
+          "days": 28,
+          "text": "11 meses e 28 dias restantes",
+          "withinSixMonths": false
+        },
+        {
+          "startsOn": "2028-02-29",
+          "endsOn": "2029-02-28",
+          "state": "active",
+          "years": 0,
+          "months": 11,
+          "totalMonths": 11,
+          "days": 28,
+          "text": "11 meses e 28 dias restantes",
+          "withinSixMonths": false
+        },
+        {
+          "startsOn": "2028-02-29",
+          "endsOn": "2029-02-28",
+          "state": "active",
+          "years": 0,
+          "months": 11,
+          "totalMonths": 11,
+          "days": 28,
+          "text": "11 meses e 28 dias restantes",
+          "withinSixMonths": false
+        }
+      ],
+      "expected": {
+        "startsOn": "2028-02-29",
+        "endsOn": "2029-02-28",
+        "state": "active"
+      }
+    },
+    {
+      "label": "boundary-worker-completed",
+      "passed": true,
+      "target": "2028-03-01",
+      "status": "completed"
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/d0be90dc-5728-5eed-8203-d4065631107e/world-time",
+      "status": 200
+    },
+    {
+      "label": "http-checkpoint-date",
+      "passed": true
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/d0be90dc-5728-5eed-8203-d4065631107e/world/roster?clubId=fixture-club-northvale",
+      "status": 200
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/d0be90dc-5728-5eed-8203-d4065631107e/world/players/fixture-player-homonym-a",
+      "status": 200
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/d0be90dc-5728-5eed-8203-d4065631107e/world/players?clubId=fixture-club-northvale&pageSize=100",
+      "status": 200
+    },
+    {
+      "label": "leap-origin-remains-anchored-after-worker",
+      "passed": true,
+      "values": [
+        {
+          "startsOn": "2028-02-29",
+          "endsOn": "2029-02-28",
+          "state": "active",
+          "years": 0,
+          "months": 11,
+          "totalMonths": 11,
+          "days": 27,
+          "text": "11 meses e 27 dias restantes",
+          "withinSixMonths": false
+        },
+        {
+          "startsOn": "2028-02-29",
+          "endsOn": "2029-02-28",
+          "state": "active",
+          "years": 0,
+          "months": 11,
+          "totalMonths": 11,
+          "days": 27,
+          "text": "11 meses e 27 dias restantes",
+          "withinSixMonths": false
+        },
+        {
+          "startsOn": "2028-02-29",
+          "endsOn": "2029-02-28",
+          "state": "active",
+          "years": 0,
+          "months": 11,
+          "totalMonths": 11,
+          "days": 27,
+          "text": "11 meses e 27 dias restantes",
+          "withinSixMonths": false
+        }
+      ],
+      "expected": {
+        "startsOn": "2028-02-29",
+        "endsOn": "2029-02-28",
+        "state": "active"
+      }
+    },
+    {
+      "label": "boundary-recovery-usable",
+      "passed": true
+    },
+    {
+      "label": "copy-preserves-persisted-leap-origin",
+      "passed": true
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/d0be90dc-5728-5eed-8203-d4065631107e",
+      "status": 200
+    },
+    {
+      "label": "reopen-via-http",
+      "passed": true
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/d0be90dc-5728-5eed-8203-d4065631107e/world/roster?clubId=fixture-club-northvale",
+      "status": 200
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/d0be90dc-5728-5eed-8203-d4065631107e/world/players/fixture-player-homonym-a",
+      "status": 200
+    },
+    {
+      "label": "http-200",
+      "passed": true,
+      "path": "/saves/d0be90dc-5728-5eed-8203-d4065631107e/world/players?clubId=fixture-club-northvale&pageSize=100",
+      "status": 200
+    },
+    {
+      "label": "reopen-retains-leap-origin",
+      "passed": true,
+      "values": [
+        {
+          "startsOn": "2028-02-29",
+          "endsOn": "2029-02-28",
+          "state": "active",
+          "years": 0,
+          "months": 11,
+          "totalMonths": 11,
+          "days": 27,
+          "text": "11 meses e 27 dias restantes",
+          "withinSixMonths": false
+        },
+        {
+          "startsOn": "2028-02-29",
+          "endsOn": "2029-02-28",
+          "state": "active",
+          "years": 0,
+          "months": 11,
+          "totalMonths": 11,
+          "days": 27,
+          "text": "11 meses e 27 dias restantes",
+          "withinSixMonths": false
+        },
+        {
+          "startsOn": "2028-02-29",
+          "endsOn": "2029-02-28",
+          "state": "active",
+          "years": 0,
+          "months": 11,
+          "totalMonths": 11,
+          "days": 27,
+          "text": "11 meses e 27 dias restantes",
+          "withinSixMonths": false
+        }
+      ],
+      "expected": {
+        "startsOn": "2028-02-29",
+        "endsOn": "2029-02-28",
+        "state": "active"
+      }
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "players": 5,
+    "prepared_players": 5
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "players": 5,
+    "prepared_players": 5
+  },
+  "preserved": true
+}

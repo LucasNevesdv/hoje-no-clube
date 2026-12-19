@@ -1,6 +1,9 @@
 import { randomBytes, randomUUID } from "node:crypto";
-import { writeFile } from "node:fs/promises";
-import { afterAll, expect, it } from "vitest";
+import { mkdir, writeFile, open } from "node:fs/promises";
+import { spawn, type ChildProcess } from "node:child_process";
+import { resolve } from "node:path";
+import { afterAll, expect, it, vi } from "vitest";
+import { nodeInitializationSeedGenerator } from "../../src/modules/save-context/infrastructure/postgres/node-runtime-services.js";
 import { createPostgresPool } from "../../src/modules/save-context/infrastructure/postgres/database-pool.js";
 import { readTestDatabaseSettings } from "../../src/shared/config/database-config.js";
 import { createBackendComposition } from "../../src/shared/composition.js";
@@ -10,18 +13,74 @@ const settings = readTestDatabaseSettings();
 const admin = createPostgresPool(settings.migratorUrl, 2);
 const composition = createBackendComposition("test");
 const accounts: string[] = [];
+const workers = new Set<ChildProcess>();
+let baseline: Record<string, unknown> | undefined;
+let workerDeadline = 0;
+const output = resolve(process.env.WORLD_TIME_EVIDENCE_DIR ?? `artifacts/world-time-${Date.now()}`);
+async function inventory(): Promise<Record<string, unknown>> {
+  const result = await admin.query(`SELECT
+    (SELECT count(*)::int FROM accounts) accounts,(SELECT count(*)::int FROM saves) saves,
+    (SELECT count(*)::int FROM save_recovery_copies) copies,
+    (SELECT md5(coalesce(string_agg(row_to_json(s)::text,'|' ORDER BY s.id),'')) FROM saves s) saves_digest,
+    (SELECT md5(coalesce(string_agg(row_to_json(w)::text,'|' ORDER BY w.save_id),'')) FROM save_worlds w) worlds_digest,
+    (SELECT md5(coalesce(string_agg(row_to_json(c)::text,'|' ORDER BY c.id),'')) FROM save_recovery_copies c) copies_digest,
+    (SELECT count(*)::int FROM catalog_players WHERE source_sha256=$1) players,
+    (SELECT count(*)::int FROM catalog_world_match_templates WHERE source_sha256=$1) matches`, [official]);
+  return result.rows[0] as Record<string, unknown>;
+}
+async function runNormalWorker(saveId: string, model: string): Promise<number> {
+  const log = await open(resolve(output, `${model}-worker.log`), "wx");
+  const started = performance.now();
+  try {
+    await new Promise<void>((done, reject) => {
+      const child = spawn(process.execPath, ["--import", "tsx", "backend/src/workers/main.ts", "--target=test", "--once", `--save-id=${saveId}`], {
+        stdio: ["ignore", log.fd, log.fd], env: process.env
+      });
+      workers.add(child);
+      let timedOut = false;
+      const timer = setTimeout(() => {
+        timedOut = true;
+        child.kill();
+      }, Math.max(1, workerDeadline - performance.now()));
+      child.once("error", reject);
+      child.once("exit", code => {
+        clearTimeout(timer);
+        workers.delete(child);
+        if (code === 0 && !timedOut) done();
+        else reject(new Error(timedOut ? "Official benchmark exceeded its measurement budget" : `Worker exit ${code}`));
+      });
+    });
+    return performance.now() - started;
+  } finally { await log.close(); }
+}
+async function sqlCounters() {
+  const result = await admin.query(`SELECT queryid::text,regexp_replace(query,'\\s+',' ','g') query,
+    calls::text,total_exec_time,rows::text,shared_blk_read_time,shared_blk_write_time
+    FROM pg_stat_statements WHERE dbid=(SELECT oid FROM pg_database WHERE datname=current_database())
+    ORDER BY total_exec_time DESC`);
+  return result.rows;
+}
 afterAll(async () => {
   try {
+    // Never race account cleanup against a worker after a failed/timed-out assertion.
+    for (const child of workers) {
+      await new Promise<void>(done => {
+        child.once("exit", () => done());
+        child.kill();
+      });
+    }
     if (accounts.length) await admin.query("DELETE FROM accounts WHERE id=ANY($1::uuid[])", [accounts]);
+    if (!baseline) return;
     const after = await admin.query<{ accounts: number; saves: number; copies: number; players: number; matches: number }>(`SELECT
       (SELECT count(*)::int FROM accounts) accounts,(SELECT count(*)::int FROM saves) saves,
       (SELECT count(*)::int FROM save_recovery_copies) copies,
       (SELECT count(*)::int FROM catalog_players WHERE source_sha256=$1) players,
       (SELECT count(*)::int FROM catalog_world_match_templates WHERE source_sha256=$1) matches`, [official]);
-    await writeFile("docs/entregas/evidencias/TASK-024/oficial-anual-cruzado-post.json", JSON.stringify({
-      at: new Date().toISOString(), after: after.rows[0]
+    const preserved = await inventory();
+    await writeFile(resolve(output, "oficial-anual-cruzado-post.json"), JSON.stringify({
+      at: new Date().toISOString(), after: after.rows[0], baseline, preserved
     }, null, 2));
-    expect(after.rows[0]).toEqual({ accounts: 0, saves: 0, copies: 0, players: 78405, matches: 8232 });
+    expect(preserved).toEqual(baseline);
   } finally {
     await composition.close();
     await admin.end();
@@ -29,12 +88,21 @@ afterAll(async () => {
 }, 240_000);
 
 it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida", async () => {
+  workerDeadline = performance.now() + 540_000;
   const identity = await admin.query<{ id: string }>("SELECT system_identifier::text AS id FROM pg_control_system()");
-  expect(identity.rows[0]?.id).toBe("7719575185206327136");
+  expect(process.env.WORLD_TIME_EXPECTED_CLUSTER).toMatch(/^\d+$/);
+  expect(identity.rows[0]?.id).toBe(process.env.WORLD_TIME_EXPECTED_CLUSTER);
+  const location = await admin.query(`SELECT current_database() db,current_user role,inet_server_port() port,
+    pg_get_userbyid(datdba) owner,shobj_description(oid,'pg_database') marker FROM pg_database WHERE datname=current_database()`);
+  expect(location.rows[0]).toEqual({ db: "gestor_futebol_test", role: "futebas_migrator", owner: "futebas_migrator",
+    marker: "futebas:task-004:test", port: Number(process.env.WORLD_TIME_EXPECTED_PORT) });
+  await mkdir(output, { recursive: true });
+  await writeFile(resolve(output, "run.json"), JSON.stringify({ cluster: identity.rows[0]?.id, location: location.rows[0] }), { flag: "wx" });
+  baseline = await inventory();
   const prior = await admin.query<{ accounts: number; saves: number; copies: number }>(`SELECT
     (SELECT count(*)::int FROM accounts) accounts,(SELECT count(*)::int FROM saves) saves,
     (SELECT count(*)::int FROM save_recovery_copies) copies`);
-  expect(prior.rows[0]).toEqual({ accounts: 0, saves: 0, copies: 0 });
+  expect(prior.rows[0]).toEqual({ accounts: baseline.accounts, saves: baseline.saves, copies: baseline.copies });
   const source = await admin.query<{ players: number; matches: number }>(`SELECT
     (SELECT count(*)::int FROM catalog_players WHERE source_sha256=$1) players,
     (SELECT count(*)::int FROM catalog_world_match_templates WHERE source_sha256=$1) matches`, [official]);
@@ -52,11 +120,18 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
     ORDER BY t.calendar_type,c.id`, [official]);
   expect(clubs.rows.map(row => row.calendar_type).sort()).toEqual(["annual","crossed"]);
   const probes: Array<Record<string, unknown>> = [];
-  for (const [index, club] of clubs.rows.entries()) {
+  const selectedClubs = process.env.WORLD_TIME_CALENDAR_TYPE
+    ? clubs.rows.filter(club => club.calendar_type === process.env.WORLD_TIME_CALENDAR_TYPE) : clubs.rows;
+  expect(selectedClubs.length).toBeGreaterThan(0);
+  for (const [index, club] of selectedClubs.entries()) {
     const started = performance.now();
+    const seed = process.env.WORLD_TIME_FIXTURE_SEED;
+    if (seed) expect(seed).toMatch(/^[a-f0-9]{64}$/);
+    // Inject only the seed port in this opt-in fixture; creation and processing remain real.
+    const seedPort = seed ? vi.spyOn(nodeInitializationSeedGenerator, "next").mockReturnValue(Buffer.from(seed, "hex")) : undefined;
     const created = await composition.savesApplication.create(accountId, randomUUID(), {
       managerName: `TASK-024 ${club.calendar_type}`, catalogVersion: official, clubId: club.id, slotNumber: index + 1
-    });
+    }).finally(() => seedPort?.mockRestore());
     const context = { accountId, saveId: created.save.id };
     let ready = false;
     for (let step = 0; step < 80; step += 1) {
@@ -65,6 +140,7 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
       await composition.worldInitializationWorker.runStep({ saveId: context.saveId });
     }
     expect(ready).toBe(true);
+    const creationMs = performance.now() - started;
     const state = await composition.worldAdvance.state(context);
     expect(state.worldDate).toBe(club.world_date);
     expect(state.nextMatch).toBeNull();
@@ -73,50 +149,99 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
     const count = await admin.query<{ n: number }>(`SELECT count(*)::int AS n FROM save_world_matches WHERE account_id=$1 AND save_id=$2 AND state='scheduled'
       AND (home_club_id=$3 OR away_club_id=$3)`, [accountId,context.saveId,club.id]);
     expect(count.rows[0]?.n).toBe(0);
+    const sqlBefore = await sqlCounters();
+    const requestStarted = performance.now();
     const request = await composition.worldAdvance.request(context, randomUUID(), BigInt(state.revision));
+    const requestMs = performance.now() - requestStarted;
+    await writeFile(resolve(output, `${club.calendar_type}-start.json`), JSON.stringify({
+      saveId: context.saveId, clubId: club.id, creationMs, requestMs, worldDate: state.worldDate,
+      targetDate: request.job?.targetDate, node: process.version,
+      metadata: (await admin.query(`SELECT source_sha256,world_base_version,rules_version,encode(random_seed,'hex') seed
+        FROM save_worlds WHERE account_id=$1 AND save_id=$2`, [accountId,context.saveId])).rows[0]
+    }, null, 2));
     expect(request.job?.targetDate).toBe(state.nextCommitment!.date);
     expect(request.noCommitment).toBe(false);
-    const first = await composition.worldAdvance.runStep(context.saveId);
-    expect(first.claimed).toBe(true);
-    expect((await composition.worldAdvance.state(context)).worldDate).toBe(club.world_date);
-    let steps = 1;
-    let terminal = false;
-    for (; steps < 6000; steps += 1) {
-      const stepStarted = performance.now();
-      const work = await composition.worldAdvance.runStep(context.saveId);
-      expect(work.claimed).toBe(true);
-      if (steps > 0 && steps % 100 === 0) process.stdout.write(`TASK-024 ${club.calendar_type} step=${steps} status=${work.status} elapsedMs=${Math.round(performance.now()-stepStarted)}\n`);
-      if (work.status === "completed" || work.status === "manual_stop") { terminal = true; break; }
-    }
-    expect(terminal).toBe(true);
+    const workerMs = await runNormalWorker(context.saveId, club.calendar_type);
+    const sqlAfter = await sqlCounters();
+    await writeFile(resolve(output, `${club.calendar_type}-sql.json`), JSON.stringify({ before: sqlBefore, after: sqlAfter }, null, 2));
     const after = await composition.worldAdvance.state(context);
     expect(after.job?.status).toBe("completed");
     expect(after.worldDate).toBe(state.nextCommitment!.date);
     const finance = await admin.query<{ opening: string; cash_delta: string; transactions: number; obligations: number; future_events: number; duplicate_origins: number }>(`SELECT
       COALESCE((SELECT opening_balance_cents::text FROM save_finance_openings WHERE account_id=$1 AND save_id=$2 AND club_id=$3),
-        (SELECT balance_cents::text FROM catalog_world_club_base WHERE source_sha256=$4 AND projection_version=1 AND club_id=$3)) AS opening,
+        (SELECT b.balance_cents::text FROM save_worlds w JOIN catalog_world_club_base b
+           ON b.source_sha256=w.source_sha256 AND b.projection_version=w.world_base_version
+          WHERE w.account_id=$1 AND w.save_id=$2 AND b.club_id=$3)) AS opening,
       (SELECT COALESCE(sum(amount_cents),0)::text FROM save_finance_entries WHERE account_id=$1 AND save_id=$2 AND club_id=$3 AND account_code='cash') AS cash_delta,
       (SELECT count(*)::int FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2) AS transactions,
       (SELECT count(*)::int FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2) AS obligations,
       (SELECT count(*)::int FROM events WHERE account_id=$1 AND save_id=$2 AND effective_game_date>(SELECT world_date FROM saves WHERE id=$2)) AS future_events,
       (SELECT count(*)::int FROM (SELECT source_type,source_id,installment_number FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2
-        GROUP BY source_type,source_id,installment_number HAVING count(*)>1) duplicates) AS duplicate_origins`, [accountId,context.saveId,club.id,official]);
+        GROUP BY source_type,source_id,installment_number HAVING count(*)>1) duplicates) AS duplicate_origins`, [accountId,context.saveId,club.id]);
     expect(finance.rows[0]?.future_events).toBe(0);
     expect(finance.rows[0]?.duplicate_origins).toBe(0);
-    expect(finance.rows[0]?.transactions).toBeGreaterThan(0);
-    expect(finance.rows[0]?.obligations).toBeGreaterThan(0);
+    // This immutable official fixture starts on the first of January/July, with no career overrides:
+    // 78,348 employed athletes, one TV contract and two sponsors for each of 3,326 clubs.
+    // Count the complete workload, so omitting both an obligation and its ledger entry cannot pass.
+    expect(finance.rows[0]?.transactions).toBe(88_326);
+    expect(finance.rows[0]?.obligations).toBe(88_326);
     const overview = await composition.financeApplication.overview(context,club.id,"month","summary");
     expect(overview?.summary.cashCents).toBe((BigInt(finance.rows[0]!.opening)+BigInt(finance.rows[0]!.cash_delta)).toString());
+    const categoryTotals = await admin.query(`SELECT category,source_type,state,count(*)::int rows,sum(amount_cents)::text cents
+      FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 GROUP BY category,source_type,state ORDER BY 1,2,3`, [accountId,context.saveId]);
+    // Independent oracle from raw catalog fields, not generateRecurringInputs or the produced ledger.
+    const expectedCategories = await admin.query(`WITH raw_amounts AS (
+      SELECT 'direitos_tv' category,'tv.initial-catalog' source_type,
+        (financial_data->'televisao'->>'valor_mensal')::numeric*100 cents
+        FROM catalog_clubs WHERE source_sha256=$1
+      UNION ALL SELECT 'patrocinio','sponsor.initial-catalog',(sponsor->>'valor_mensal')::numeric*100
+        FROM catalog_clubs c CROSS JOIN LATERAL jsonb_array_elements(c.financial_data->'patrocinios_iniciais') sponsor
+        WHERE c.source_sha256=$1 AND sponsor->>'categoria' IN ('master','comum')
+      UNION ALL SELECT 'salario_jogadores','salary.player',(financial_data->>'salario_mensal')::numeric*100
+        FROM catalog_players WHERE source_sha256=$1 AND club_id IS NOT NULL
+    ) SELECT category,source_type,'settled' state,count(*)::int rows,sum(cents)::bigint::text cents,
+        count(*) FILTER (WHERE cents IS NULL OR cents<=0 OR cents<>trunc(cents))::int invalid
+      FROM raw_amounts GROUP BY category,source_type ORDER BY 1,2`, [official]);
+    expect(expectedCategories.rows.map(row => ({ category: row.category, rows: row.rows, invalid: row.invalid }))).toEqual([
+      { category: "direitos_tv", rows: 3_326, invalid: 0 },
+      { category: "patrocinio", rows: 6_652, invalid: 0 },
+      { category: "salario_jogadores", rows: 78_348, invalid: 0 }
+    ]);
+    expect(categoryTotals.rows).toEqual(expectedCategories.rows.map(row => ({ category: row.category,
+      source_type: row.source_type, state: row.state, rows: row.rows, cents: row.cents })));
+    const ledgerIntegrity = await admin.query(`SELECT count(*)::int rows,sum(amount_cents)::text total,
+      count(DISTINCT club_id)::int clubs FROM save_finance_entries WHERE account_id=$1 AND save_id=$2`, [accountId,context.saveId]);
+    expect(ledgerIntegrity.rows[0]?.total).toBe("0");
+    const unbalanced = await admin.query(`SELECT transaction_id FROM save_finance_entries WHERE account_id=$1 AND save_id=$2
+      GROUP BY transaction_id HAVING sum(amount_cents)<>0`, [accountId,context.saveId]);
+    expect(unbalanced.rows).toHaveLength(0);
+    const reconciledClubs = await admin.query(`WITH movements AS (
+      SELECT club_id,CASE WHEN direction='receivable' THEN amount_cents ELSE -amount_cents END cents
+        FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND state='settled'
+      UNION ALL SELECT counterparty_id,CASE WHEN direction='payable' THEN amount_cents ELSE -amount_cents END
+        FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND state='settled' AND counterparty_type='club'
+    ), expected AS (SELECT club_id,sum(cents) cents FROM movements GROUP BY club_id),
+    actual AS (SELECT club_id,sum(amount_cents) cents FROM save_finance_entries
+      WHERE account_id=$1 AND save_id=$2 AND account_code='cash' GROUP BY club_id)
+    SELECT coalesce(e.club_id,a.club_id) club_id,coalesce(e.cents,0)::text expected,coalesce(a.cents,0)::text actual
+      FROM expected e FULL JOIN actual a USING(club_id) ORDER BY 1`, [accountId,context.saveId]);
+    expect(reconciledClubs.rows.length).toBeGreaterThan(0);
+    for (const row of reconciledClubs.rows) expect(row.actual).toBe(row.expected);
+    const metadata = await admin.query(`SELECT source_sha256,world_base_version,rules_version,encode(random_seed,'hex') seed
+      FROM save_worlds WHERE account_id=$1 AND save_id=$2`, [accountId,context.saveId]);
     probes.push({ model: club.calendar_type, saveId: context.saveId, clubId: club.id, worldDate: club.world_date,
+      categoryTotals: categoryTotals.rows, expectedCategories: expectedCategories.rows,
+      ledgerIntegrity: ledgerIntegrity.rows[0], metadata: metadata.rows[0],
+      reconciledClubs: reconciledClubs.rows,
       nextCommitment: state.nextCommitment, selectedClubScheduledMatches: count.rows[0]?.n,
-      totalSteps: steps, completedDate: after.worldDate, jobStatus: after.job?.status,
+      creationMs, requestMs, workerMs, completedDate: after.worldDate, jobStatus: after.job?.status,
       elapsedMs: Math.round(performance.now()-started), finance: { ...finance.rows[0], cashCents: overview?.summary.cashCents } });
-    await writeFile("docs/entregas/evidencias/TASK-024/oficial-anual-cruzado.json", JSON.stringify({
+    await writeFile(resolve(output, "oficial-anual-cruzado.json"), JSON.stringify({
       at: new Date().toISOString(), clusterId: identity.rows[0]?.id, catalogSha: official, catalogCounts: source.rows[0],
       before: prior.rows[0], probes
     }, null, 2));
   }
-  await writeFile("docs/entregas/evidencias/TASK-024/oficial-anual-cruzado.json", JSON.stringify({
+  await writeFile(resolve(output, "oficial-anual-cruzado.json"), JSON.stringify({
     at: new Date().toISOString(), clusterId: identity.rows[0]?.id, catalogSha: official, catalogCounts: source.rows[0],
     before: prior.rows[0], probes
   }, null, 2));

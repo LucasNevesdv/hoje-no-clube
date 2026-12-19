@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-19T14:29:09.717Z",
+  "label": "career-created",
+  "url": "http://127.0.0.1:5187/career/a1f019c7-b6fb-5599-bfa1-720348e598ff",
+  "title": "Gestor de Futebol",
+  "headings": [
+    "Northvale FC",
+    "Áreas do clube",
+    "Próxima partida",
+    "Calendário",
+    "Calendário da carreira",
+    "Elenco e táticas",
+    "Transferências",
+    "Funcionários",
+    "Treinamento e evolução",
+    "Redes sociais e notícias",
+    "Estádio",
+    "Categorias de base",
+    "Financeiro",
+    "Patrocínios",
+    "Competições",
+    "Estatísticas do clube"
+  ],
+  "alerts": [],
+  "checks": [
+    {
+      "label": "qa-db-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5437,
+      "cluster": "7720998529297593604"
+    },
+    {
+      "label": "qa-baseline-inventory-and-fixture-active",
+      "passed": true,
+      "accounts": 2,
+      "saves": 2,
+      "copies": 0,
+      "active_catalog": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "saves_digest": "e9fb2b80c8a50011d6038d8ac0d928d5",
+      "worlds_digest": "b392f5b134c647026bcb560279b978dd",
+      "copies_digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+      "label": "account-created",
+      "passed": true
+    },
+    {
+      "label": "other-account-created",
+      "passed": true
+    }
+  ],
+  "errors": [
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "expected": false
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "expected": false
+    }
+  ],
+  "lastHttp": {
+    "url": "http://127.0.0.1:3017/saves/a1f019c7-b6fb-5599-bfa1-720348e598ff",
+    "status": 200,
+    "method": "GET"
+  }
+}

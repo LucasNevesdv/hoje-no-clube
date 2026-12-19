@@ -1,0 +1,5 @@
+
+> gestor-de-futebol@0.1.0 verify:architecture
+> node backend/scripts/check-architecture.mjs
+
+Fronteiras Clean Architecture verificadas: domínio puro, aplicação via portas e adaptadores externos.

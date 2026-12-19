@@ -1,0 +1,80 @@
+{
+  "results": [
+    {
+      "mode": "current",
+      "saveId": "bd9ae0ea-5fa6-5ae4-81ae-cf08387b7526",
+      "start": "2027-01-31",
+      "job": {
+        "status": "diagnostic",
+        "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_OBLIGATION_ORIGIN_CONFLICT",
+        "cursor_date": "2027-01-31",
+        "processing_date": null
+      },
+      "error": "FINANCE_RECURRING_BLOCKED:FINANCE_OBLIGATION_ORIGIN_CONFLICT",
+      "retry": {
+        "claimed": false
+      },
+      "beforeFailure": {
+        "revision": "3",
+        "date": "2027-01-31",
+        "events": 3,
+        "receipts": 4,
+        "transactions": 0,
+        "entries": 0,
+        "obligations": 1,
+        "staff": "101",
+        "other_saves_digest": "8c052c7b4057beb3356b252859a7962c"
+      },
+      "afterFailure": {
+        "revision": "3",
+        "date": "2027-01-31",
+        "events": 3,
+        "receipts": 4,
+        "transactions": 0,
+        "entries": 0,
+        "obligations": 1,
+        "staff": "101",
+        "other_saves_digest": "8c052c7b4057beb3356b252859a7962c"
+      },
+      "expiredLeaseProbe": true
+    },
+    {
+      "mode": "processing",
+      "saveId": "fdfd1dd8-e82b-5f0d-b42c-6636e0f83dca",
+      "start": "2027-01-30",
+      "job": {
+        "status": "diagnostic",
+        "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_OBLIGATION_ORIGIN_CONFLICT",
+        "cursor_date": "2027-01-30",
+        "processing_date": "2027-01-31"
+      },
+      "error": "FINANCE_RECURRING_BLOCKED:FINANCE_OBLIGATION_ORIGIN_CONFLICT",
+      "retry": {
+        "claimed": false
+      },
+      "beforeFailure": {
+        "revision": "4",
+        "date": "2027-01-30",
+        "events": 4,
+        "receipts": 5,
+        "transactions": 0,
+        "entries": 0,
+        "obligations": 1,
+        "staff": "101",
+        "other_saves_digest": "8c052c7b4057beb3356b252859a7962c"
+      },
+      "afterFailure": {
+        "revision": "4",
+        "date": "2027-01-30",
+        "events": 4,
+        "receipts": 5,
+        "transactions": 0,
+        "entries": 0,
+        "obligations": 1,
+        "staff": "101",
+        "other_saves_digest": "8c052c7b4057beb3356b252859a7962c"
+      },
+      "expiredLeaseProbe": true
+    }
+  ]
+}

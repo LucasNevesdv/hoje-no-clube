@@ -1,0 +1,34 @@
+2026-12-19 10:17:19.787 -03 [3680] LOG:  starting PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+2026-12-19 10:17:19.790 -03 [3680] LOG:  listening on IPv4 address "127.0.0.1", port 5439
+2026-12-19 10:17:19.953 -03 [24984] LOG:  database system was shut down at 2026-12-19 10:17:14 -03
+2026-12-19 10:17:19.968 -03 [3680] LOG:  database system is ready to accept connections
+2026-12-19 10:19:31.563 -03 [26016] ERROR:  relation "catalog_world_base_versions" does not exist at character 8
+2026-12-19 10:19:31.563 -03 [26016] QUERY:  UPDATE catalog_world_base_versions base
+	    SET is_current = false
+	    WHERE base.is_current AND base.source_sha256 IN (
+	      SELECT DISTINCT source_sha256 FROM new_rows
+	    )
+2026-12-19 10:19:31.563 -03 [26016] CONTEXT:  PL/pgSQL function public.invalidate_prepared_world_base_for_statement_change() line 4 at SQL statement
+2026-12-19 10:19:31.563 -03 [26016] STATEMENT:  COPY public.identity_occurrence_assignments (source_sha256, occurrence_id, original_person_id, person_id, updated_at) FROM stdin;
+	
+2026-12-19 10:21:05.005 -03 [16024] LOG:  checkpoint starting: wal
+2026-12-19 10:21:29.127 -03 [28020] PANIC:  could not write to file "pg_wal/xlogtemp.28020": No space left on device
+2026-12-19 10:21:29.127 -03 [28020] CONTEXT:  writing block 18418 of relation "base/16386/16679"
+	while vacuuming block 18421 of relation "public.catalog_players"
+2026-12-19 10:21:32.074 -03 [3680] LOG:  autovacuum worker (PID 28020) was terminated by exception 0xC0000409
+2026-12-19 10:21:32.074 -03 [3680] DETAIL:  Failed process was running: autovacuum: VACUUM public.catalog_players
+2026-12-19 10:21:32.074 -03 [3680] HINT:  See C include file "ntstatus.h" for a description of the hexadecimal value.
+2026-12-19 10:21:32.074 -03 [3680] LOG:  terminating any other active server processes
+2026-12-19 10:21:32.831 -03 [3680] LOG:  all server processes terminated; reinitializing
+2026-12-19 10:21:32.953 -03 [3412] LOG:  database system was interrupted; last known up at 2026-12-19 10:17:19 -03
+2026-12-19 10:21:39.009 -03 [3412] LOG:  could not open file "./server.log": sharing violation
+2026-12-19 10:21:39.009 -03 [3412] DETAIL:  Continuing to retry for 30 seconds.
+2026-12-19 10:21:39.009 -03 [3412] HINT:  You might have antivirus, backup, or similar software interfering with the database system.
+2026-12-19 10:22:02.379 -03 [17244] FATAL:  the database system is in recovery mode
+2026-12-19 10:22:06.136 -03 [3412] LOG:  syncing data directory (fsync), elapsed time: 33.17 s, current path: .
+2026-12-19 10:22:06.141 -03 [3412] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-19 10:22:06.149 -03 [3412] LOG:  redo starts at 0/17F3258
+2026-12-19 10:22:15.932 -03 [3412] LOG:  redo done at 0/38FFF430 system usage: CPU: user: 2.81 s, system: 2.82 s, elapsed: 9.78 s
+2026-12-19 10:22:16.119 -03 [21240] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-19 10:22:19.300 -03 [21240] LOG:  checkpoint complete: wrote 16184 buffers (98.8%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 56 recycled; write=0.375 s, sync=2.691 s, total=3.182 s; sync files=939, longest=0.409 s, average=0.003 s; distance=909363 kB, estimate=909363 kB; lsn=0/39000058, redo lsn=0/39000058
+2026-12-19 10:22:19.337 -03 [3680] LOG:  database system is ready to accept connections

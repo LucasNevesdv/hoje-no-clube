@@ -1,0 +1,34 @@
+{
+  "results": [
+    {
+      "mode": "current",
+      "saveId": "c8a5121b-5eff-598b-bd66-32ebc6dc8cae",
+      "start": "2027-01-31",
+      "job": {
+        "status": "recoverable",
+        "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_OBLIGATION_ORIGIN_CONFLICT",
+        "cursor_date": "2027-01-31",
+        "processing_date": null
+      },
+      "error": "FINANCE_RECURRING_BLOCKED:FINANCE_OBLIGATION_ORIGIN_CONFLICT",
+      "retry": {
+        "claimed": false
+      }
+    },
+    {
+      "mode": "processing",
+      "saveId": "c7d3a4cf-d2c0-59db-9555-8dc3e8e1212c",
+      "start": "2027-01-30",
+      "job": {
+        "status": "recoverable",
+        "failure_code": "FINANCE_RECURRING_BLOCKED:A origem econômica e a parcela já existem com outros dados nesta carreira.",
+        "cursor_date": "2027-01-30",
+        "processing_date": "2027-01-31"
+      },
+      "error": "FINANCE_RECURRING_BLOCKED:A origem econômica e a parcela já existem com outros dados nesta carreira.",
+      "retry": {
+        "claimed": false
+      }
+    }
+  ]
+}

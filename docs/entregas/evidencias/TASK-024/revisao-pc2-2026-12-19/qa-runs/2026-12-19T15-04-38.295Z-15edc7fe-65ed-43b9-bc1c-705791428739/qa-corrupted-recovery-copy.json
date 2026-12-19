@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-19T15:04:38.387Z",
+  "checks": [
+    {
+      "label": "isolated-qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5437,
+      "cluster": "7720998529297593604",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    },
+    {
+      "label": "fixture-active-and-prepared",
+      "passed": true,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "players": 5
+    },
+    {
+      "label": "both-own-saves-ready",
+      "passed": true,
+      "saveA": "e3831fe0-1d65-50a6-af88-54dfd22ec60a",
+      "saveB": "0eb37c3e-78a8-57e0-be2a-0e5f1ff46c03"
+    },
+    {
+      "label": "source-copy-initially-usable",
+      "passed": true,
+      "destination": "qa-corrupt-c1b87bff-453c-4cf7-a4d5-ba88dfcab33b",
+      "diagnostics": []
+    },
+    {
+      "label": "preexisting-inventory-preserved",
+      "passed": true,
+      "after": {
+        "accounts": 2,
+        "saves": 2,
+        "copies": 0,
+        "saves_digest": "e9fb2b80c8a50011d6038d8ac0d928d5",
+        "worlds_digest": "b392f5b134c647026bcb560279b978dd"
+      }
+    }
+  ],
+  "before": {
+    "accounts": 2,
+    "saves": 2,
+    "copies": 0,
+    "saves_digest": "e9fb2b80c8a50011d6038d8ac0d928d5",
+    "worlds_digest": "b392f5b134c647026bcb560279b978dd"
+  },
+  "error": {
+    "name": "error",
+    "message": "column \"diagnostics\" is of type jsonb but expression is of type text[]"
+  },
+  "after": {
+    "accounts": 2,
+    "saves": 2,
+    "copies": 0,
+    "saves_digest": "e9fb2b80c8a50011d6038d8ac0d928d5",
+    "worlds_digest": "b392f5b134c647026bcb560279b978dd"
+  },
+  "cleanupPassed": true
+}

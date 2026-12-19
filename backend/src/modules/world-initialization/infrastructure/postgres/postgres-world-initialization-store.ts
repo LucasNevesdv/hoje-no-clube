@@ -59,9 +59,14 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
 
   private async consumeRequest(client: PoolClient, saveId?: string): Promise<void> {
     const eventResult = await client.query<{ event_id: string; account_id: string; save_id: string; event_type: string; lifecycle_state: string | null }>(
-      `SELECT o.event_id, o.account_id, o.save_id, e.event_type, s.lifecycle_state
-       FROM event_outbox o
-       JOIN events e ON e.event_id = o.event_id
+      `WITH initialization_events AS MATERIALIZED (
+         SELECT event_id,event_type FROM events
+         WHERE event_type IN ('save.initialization-requested', 'save.initialization-retried')
+           AND ($1::uuid IS NULL OR save_id=$1)
+       )
+       SELECT o.event_id, o.account_id, o.save_id, e.event_type, s.lifecycle_state
+       FROM initialization_events e
+       JOIN event_outbox o ON e.event_id = o.event_id
        LEFT JOIN saves s ON s.account_id = o.account_id AND s.id = o.save_id
        WHERE o.dispatched_at IS NULL
          AND e.event_type IN ('save.initialization-requested', 'save.initialization-retried')

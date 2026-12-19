@@ -1,0 +1,125 @@
+{
+  "at": "2026-12-19T14:35:18.079Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5437,
+      "cluster": "7720998529297593604"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 2,
+      "saves": 2,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 0
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "first-post-committed-response-lost",
+      "passed": true,
+      "status": 202
+    },
+    {
+      "label": "poll-observed-new-revision-after-lost-response",
+      "passed": true,
+      "date": "2027-01-31",
+      "revision": "64",
+      "jobId": "f6ff30f0-e740-48c9-b5fe-831df674a5c4"
+    },
+    {
+      "label": "first-idempotency-key-captured",
+      "passed": true,
+      "calls": [
+        {
+          "key": "203bde5e-7b77-4260-a047-a24d3595e3c1",
+          "expectedRevision": "2"
+        },
+        {
+          "key": "203bde5e-7b77-4260-a047-a24d3595e3c1",
+          "expectedRevision": "2"
+        }
+      ]
+    },
+    {
+      "label": "retry-after-poll-replays-same-job-with-original-key-and-revision",
+      "passed": true,
+      "requests": [
+        {
+          "key": "203bde5e-7b77-4260-a047-a24d3595e3c1",
+          "expectedRevision": "2"
+        },
+        {
+          "key": "203bde5e-7b77-4260-a047-a24d3595e3c1",
+          "expectedRevision": "2"
+        }
+      ],
+      "responses": {
+        "first": 202,
+        "replay": 202
+      },
+      "before": {
+        "jobs": 1,
+        "receipts": 1,
+        "events": 71
+      },
+      "db": {
+        "jobs": 1,
+        "receipts": 1,
+        "events": 71,
+        "world_date": "2027-01-31"
+      }
+    },
+    {
+      "label": "browser-no-pageerror",
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "requests": [
+    {
+      "key": "203bde5e-7b77-4260-a047-a24d3595e3c1",
+      "expectedRevision": "2"
+    },
+    {
+      "key": "203bde5e-7b77-4260-a047-a24d3595e3c1",
+      "expectedRevision": "2"
+    }
+  ],
+  "errors": [],
+  "before": {
+    "accounts": 2,
+    "saves": 2,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 0
+  },
+  "responses": {
+    "first": 202,
+    "replay": 202
+  },
+  "afterRetry": {
+    "db": {
+      "jobs": 1,
+      "receipts": 1,
+      "events": 71,
+      "world_date": "2027-01-31"
+    },
+    "firstJobId": "f6ff30f0-e740-48c9-b5fe-831df674a5c4"
+  },
+  "after": {
+    "accounts": 2,
+    "saves": 2,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 0
+  },
+  "cleanupPassed": true
+}

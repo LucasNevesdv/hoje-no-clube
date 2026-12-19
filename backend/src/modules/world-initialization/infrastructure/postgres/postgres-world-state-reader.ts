@@ -454,13 +454,23 @@ export class PostgresWorldStateReader implements WorldStateReader {
       contract_override_state: "active" | "released" | null; override_club_id: string | null;
       override_years: number | null; override_salary: string | null;
     }>(
-      `SELECT base.occurrence_id,base.person_id::text,base.original_club_id,p.name,p.birth_date::text,p.base_age_2026,
+      `WITH roster_candidates AS MATERIALIZED (
+         SELECT occurrence_id FROM catalog_world_player_base
+          WHERE source_sha256=$3 AND projection_version=$4
+            AND ${clubId === null ? "original_club_id IS NULL" : "original_club_id=$5"}
+         UNION
+         SELECT occurrence_id FROM save_world_player_overrides
+          WHERE account_id=$1 AND save_id=$2 AND club_override_present
+            AND ${clubId === null ? "club_id IS NULL" : "club_id=$5"}
+       )
+       SELECT base.occurrence_id,base.person_id::text,base.original_club_id,p.name,p.birth_date::text,p.base_age_2026,
         p.overall,p.primary_position,p.secondary_positions,p.attributes,p.summary_attributes,p.overall_by_position,p.potential,
         p.profile,p.initial_state,p.financial_data,p.financial_data->>'salario_mensal' AS initial_monthly_salary,p.contract_data,
         COALESCE(o.club_override_present,false) AS club_override_present,o.club_id AS overridden_club_id,o.state_overrides,
         co.state AS contract_override_state,co.club_id AS override_club_id,co.years_remaining AS override_years,
         co.monthly_salary_cents::text AS override_salary
        FROM catalog_world_player_base base
+       JOIN roster_candidates candidates ON candidates.occurrence_id=base.occurrence_id
        JOIN catalog_players p ON p.source_sha256=base.source_sha256 AND p.id=base.occurrence_id
        LEFT JOIN save_world_player_overrides o ON o.account_id=$1 AND o.save_id=$2 AND o.occurrence_id=base.occurrence_id
        LEFT JOIN save_world_player_contract_overrides co ON co.account_id=$1 AND co.save_id=$2 AND co.occurrence_id=base.occurrence_id

@@ -1,0 +1,28 @@
+{
+  "proof": [
+    {
+      "initializationConcurrent": true,
+      "saveId": "ca8bcac0-25b2-5fd6-b089-e926ab371acf",
+      "completed": 1
+    },
+    {
+      "initializationConcurrent": true,
+      "saveId": "aff9096e-44a9-5ca1-a070-250f60f77dd1",
+      "completed": 1
+    },
+    {
+      "transferred": "player-alignment-0-0-0",
+      "zeroSalary": true,
+      "zeroOverall": true,
+      "saveBUnchanged": true
+    },
+    {
+      "released": "player-alignment-0-0-0",
+      "nullContract": true,
+      "saveBUnchanged": true
+    },
+    {
+      "absentClubOverrideFallsBackToBase": true
+    }
+  ]
+}

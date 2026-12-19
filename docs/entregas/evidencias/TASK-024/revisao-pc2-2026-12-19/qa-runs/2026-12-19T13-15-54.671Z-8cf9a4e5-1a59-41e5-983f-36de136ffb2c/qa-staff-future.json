@@ -1,0 +1,133 @@
+{
+  "at": "2026-12-19T13:15:54.827Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5437,
+      "cluster": "7720998529297593604"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 0,
+      "migrations": 30
+    },
+    {
+      "label": "fixture-club-found",
+      "passed": true
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "no-player-salary-no-materialized-obligation",
+      "passed": true,
+      "obligations": 0,
+      "recurring_progress": 0,
+      "schedule_progress": 0,
+      "positive_salary": 0
+    },
+    {
+      "label": "real-staff-term-due",
+      "passed": true,
+      "competence": "2029-03",
+      "dueDate": "2029-03-31",
+      "amountCents": "5484",
+      "installmentNumber": 1
+    },
+    {
+      "label": "staff-due-in-agenda-and-continue",
+      "passed": true,
+      "job": {
+        "targetDate": "2029-03-31",
+        "status": "accepted"
+      },
+      "noCommitment": false
+    },
+    {
+      "label": "staff-target-completed",
+      "passed": true
+    },
+    {
+      "0": {
+        "due_date": "2029-03-31",
+        "settled_date": "2029-03-31",
+        "amount_cents": "5484",
+        "transaction_date": "2029-03-31"
+      },
+      "label": "staff-paid-only-on-due",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 0,
+    "migrations": 30
+  },
+  "scenario": {
+    "worldDate": "2027-01-01",
+    "nextMatch": null,
+    "nextCommitment": {
+      "date": "2029-03-31",
+      "kind": "finance"
+    },
+    "persisted": {
+      "obligations": 0,
+      "recurring_progress": 0,
+      "schedule_progress": 0,
+      "positive_salary": 0
+    },
+    "salary": {
+      "competence": "2029-03",
+      "dueDate": "2029-03-31",
+      "amountCents": "5484",
+      "installmentNumber": 1
+    },
+    "term": {
+      "termId": "qa-staff-term",
+      "kind": "staff",
+      "subjectId": "qa-staff",
+      "subjectName": "QA Staff",
+      "clubId": "fixture-club-northvale",
+      "startsOn": "2029-03-15",
+      "endsOn": "2030-03-15",
+      "monthlySalaryCents": "10000"
+    }
+  },
+  "request": {
+    "job": {
+      "targetDate": "2029-03-31",
+      "status": "accepted"
+    },
+    "noCommitment": false
+  },
+  "settledStaff": [
+    {
+      "due_date": "2029-03-31",
+      "settled_date": "2029-03-31",
+      "amount_cents": "5484",
+      "transaction_date": "2029-03-31"
+    }
+  ],
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 0,
+    "migrations": 30,
+    "variant_versions": 0
+  },
+  "cleanupPassed": true
+}

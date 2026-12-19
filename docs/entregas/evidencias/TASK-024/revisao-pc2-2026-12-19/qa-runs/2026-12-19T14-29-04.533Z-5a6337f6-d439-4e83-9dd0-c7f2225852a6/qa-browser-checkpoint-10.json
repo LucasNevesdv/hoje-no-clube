@@ -1,0 +1,260 @@
+{
+  "at": "2026-12-19T14:29:31.992Z",
+  "label": "failure",
+  "url": "http://127.0.0.1:5187/saves",
+  "title": "Gestor de Futebol",
+  "headings": [
+    "Meus jogos",
+    "Northvale FC · 2027",
+    "Northvale FC · 2027",
+    "Vaga livre",
+    "Vaga livre",
+    "Vaga livre"
+  ],
+  "alerts": [],
+  "checks": [
+    {
+      "label": "qa-db-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5437,
+      "cluster": "7720998529297593604"
+    },
+    {
+      "label": "qa-baseline-inventory-and-fixture-active",
+      "passed": true,
+      "accounts": 2,
+      "saves": 2,
+      "copies": 0,
+      "active_catalog": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "saves_digest": "e9fb2b80c8a50011d6038d8ac0d928d5",
+      "worlds_digest": "b392f5b134c647026bcb560279b978dd",
+      "copies_digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+      "label": "account-created",
+      "passed": true
+    },
+    {
+      "label": "other-account-created",
+      "passed": true
+    },
+    {
+      "label": "career-created-via-browser",
+      "passed": true
+    },
+    {
+      "label": "foreign-account-cannot-read-world-time",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "label": "before-advance-roster-profile-contract",
+      "passed": true,
+      "name": "Alex Example",
+      "rosterContract": "6 meses e 30 dias restantes",
+      "profileContract": "Contrato\n\nR$ 4.000,00 por mês\n\n6 meses e 30 dias restantes\n\nVigência até 2027-07-31"
+    },
+    {
+      "label": "qa-024-02-civil-date-before",
+      "passed": true,
+      "text": "Próximo vencimento: 31/01/2027"
+    },
+    {
+      "label": "api-before",
+      "passed": true,
+      "status": 200,
+      "date": "2027-01-01"
+    },
+    {
+      "label": "one-tab-started-advance",
+      "passed": true,
+      "clicks": [
+        "fulfilled",
+        "fulfilled"
+      ]
+    },
+    {
+      "label": "after-advance-roster-profile-contract",
+      "passed": true,
+      "name": "Alex Example",
+      "rosterContract": "6 meses restantes",
+      "profileContract": "Contrato\n\nR$ 4.000,00 por mês\n\n6 meses restantes\n\nVigência até 2027-07-31"
+    },
+    {
+      "label": "qa-024-02-civil-date-after",
+      "passed": true,
+      "text": "Próximo vencimento: 28/02/2027"
+    },
+    {
+      "label": "contract-duration-changes-with-world-date",
+      "passed": true
+    },
+    {
+      "label": "finance-cash-changes-after-due-date",
+      "passed": true
+    },
+    {
+      "label": "api-after",
+      "passed": true,
+      "status": 200,
+      "date": "2027-01-31",
+      "job": "completed"
+    },
+    {
+      "label": "db-after",
+      "passed": true,
+      "save_date": "2027-01-31",
+      "world_date": "2027-01-31",
+      "jobs": 1
+    },
+    {
+      "label": "alert-persisted-before-five-reloads",
+      "passed": true
+    },
+    {
+      "label": "visual-alert-reload-1",
+      "passed": true
+    },
+    {
+      "label": "visual-alert-reload-2",
+      "passed": true
+    },
+    {
+      "label": "visual-alert-reload-3",
+      "passed": true
+    },
+    {
+      "label": "visual-alert-reload-4",
+      "passed": true
+    },
+    {
+      "label": "visual-alert-reload-5",
+      "passed": true
+    },
+    {
+      "label": "five-visual-reloads-no-new-effects",
+      "passed": true
+    },
+    {
+      "label": "browser-history-back-forward",
+      "passed": true
+    },
+    {
+      "label": "phone-844-no-horizontal-overflow",
+      "passed": true,
+      "overflow": 0
+    },
+    {
+      "label": "qa-024-02-civil-date-844x390",
+      "passed": true,
+      "text": "Próximo vencimento: 28/02/2027"
+    },
+    {
+      "label": "touch-advance-real-worker",
+      "passed": true,
+      "date": "2027-01-31",
+      "jobs": 1
+    },
+    {
+      "label": "keyboard-activate-advance",
+      "passed": true
+    },
+    {
+      "label": "phone-667-no-horizontal-overflow",
+      "passed": true,
+      "overflow": 0
+    },
+    {
+      "label": "qa-024-02-civil-date-667x375",
+      "passed": true,
+      "text": "Próximo vencimento: 28/02/2027"
+    },
+    {
+      "label": "logout-login-persistence",
+      "passed": true
+    },
+    {
+      "label": "expired-session-returns-login",
+      "passed": true
+    },
+    {
+      "label": "expired-session-preserves-world-date",
+      "passed": true
+    },
+    {
+      "label": "browser-no-unexpected-errors",
+      "passed": false,
+      "errors": [
+        {
+          "type": "console",
+          "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "expected": false
+        },
+        {
+          "type": "console",
+          "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "expected": false
+        },
+        {
+          "type": "console",
+          "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "expected": true
+        },
+        {
+          "type": "console",
+          "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "expected": true
+        },
+        {
+          "type": "console",
+          "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "expected": true
+        },
+        {
+          "type": "console",
+          "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+          "expected": true
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "expected": false
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "expected": false
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "expected": true
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "expected": true
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "expected": true
+    },
+    {
+      "type": "console",
+      "message": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "expected": true
+    }
+  ],
+  "lastHttp": {
+    "url": "http://127.0.0.1:5187/src/assets/fonts/ibm-plex-sans-latin-600.woff2",
+    "status": 304,
+    "method": "GET"
+  }
+}

@@ -1,0 +1,56 @@
+
+> gestor-de-futebol@0.1.0 build
+> npm run build:backend && npm run build:frontend
+
+
+> gestor-de-futebol@0.1.0 build:backend
+> tsc -p backend/tsconfig.build.json
+
+
+> gestor-de-futebol@0.1.0 build:frontend
+> npm run build --workspace=@futebas/frontend
+
+
+> @futebas/frontend@0.1.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 51 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                              0.56 kB │ gzip:   0.33 kB
+dist/assets/barlow-condensed-latin-ext-800-DGNyg4u8.woff2   14.54 kB
+dist/assets/barlow-condensed-latin-ext-700-CwuXbfVR.woff2   14.64 kB
+dist/assets/ibm-plex-sans-latin-ext-400-C5H60-Va.woff2      15.98 kB
+dist/assets/ibm-plex-sans-latin-ext-700-aMgXseD4.woff2      16.18 kB
+dist/assets/ibm-plex-sans-latin-ext-600-DOrvGEcy.woff2      16.44 kB
+dist/assets/ibm-plex-sans-latin-ext-500-DakdToA3.woff2      16.45 kB
+dist/assets/barlow-condensed-latin-700-v1xN8_Wq.woff2       22.44 kB
+dist/assets/barlow-condensed-latin-800-BKzMuPgK.woff2       22.46 kB
+dist/assets/ibm-plex-sans-latin-400-CDDApCn2.woff2          22.58 kB
+dist/assets/ibm-plex-sans-latin-700-Bxkt5Cjx.woff2          22.83 kB
+dist/assets/ibm-plex-sans-latin-500-6ng42L7E.woff2          24.18 kB
+dist/assets/ibm-plex-sans-latin-600-CuJfVYMP.woff2          24.25 kB
+dist/assets/index-CfFvaIDK.css                              58.71 kB │ gzip:  12.66 kB
+dist/assets/index-BlFW5AS6.js                              363.98 kB │ gzip: 109.44 kB
+
+✓ built in 8.16s
+node.exe : [PLUGIN_TIMINGS] JavaScript callbacks ran for 7.9s of the 8.1s build (96%).
+No linha:2 caractere:187
++ ... +$env:PATH; & 'C:\Users\Inclu\AppData\Local\npm-cache\_npx\467e8368f0 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([PLUGIN_TIMINGS...1s build (96%).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+  total  %build  calls   avg   max  callback
+   6.5s     80%      1  6.5s  6.5s  plugin vite:prepare-out-dir · renderStart
+   1.2s     15%      1  1.2s  1.2s  plugin vite:css-post · renderChunk
+      -       -      8     -     -  plugin vite:css · transform
+
+A "-" means calls of that hook overlapped, so their times include other work.
+To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+

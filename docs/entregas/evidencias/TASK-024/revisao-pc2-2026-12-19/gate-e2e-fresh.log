@@ -1,0 +1,764 @@
+node.exe : [WebServer] (node:14896) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+No linha:2 caractere:1209
++ ... fresh.log'; & "$qaNode\node.exe" node_modules/@playwright/test/cli.js ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] Base de mundo E2E pronta: versão 1; reutilizada=true; atletas=5.
+[WebServer] [e2e-worker] (node:18736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [e2e-worker] Worker pronto para gestor_futebol_test.
+[WebServer] (node:24852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 18 tests using 1 worker
+
+[e2e] suíte iniciada: 18 cenários; 1 worker(s).
+(node:11704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[e2e] iniciando:  ›  › auth.spec.ts › protege a rota direta, entra pelo teclado, mantém sessão ao atualizar, sai e bloqueia Voltar
+  ok  1 frontend\tests\e2e\auth.spec.ts:77:1 › protege a rota direta, entra pelo teclado, mantém sessão ao atualizar, sai e bloqueia Voltar (3.0s)
+[e2e] passed (3.0 s):  ›  › auth.spec.ts › protege a rota direta, entra pelo teclado, mantém sessão ao atualizar, sai e bloqueia Voltar
+[e2e] iniciando:  ›  › auth.spec.ts › mostra credenciais inválidas e indisponibilidade da API com mensagens distintas
+  ok  2 frontend\tests\e2e\auth.spec.ts:144:1 › mostra credenciais inválidas e indisponibilidade da API com mensagens distintas (1.3s)
+[e2e] passed (1.3 s):  ›  › auth.spec.ts › mostra credenciais inválidas e indisponibilidade da API com mensagens distintas
+[e2e] iniciando:  ›  › auth.spec.ts › informa quando o servidor limita tentativas de login
+  ok  3 frontend\tests\e2e\auth.spec.ts:162:1 › informa quando o servidor limita tentativas de login (3.5s)
+[e2e] passed (3.5 s):  ›  › auth.spec.ts › informa quando o servidor limita tentativas de login
+[e2e] iniciando:  ›  › auth.spec.ts › remove a área protegida quando a sessão expira no PostgreSQL
+  ok  4 frontend\tests\e2e\auth.spec.ts:178:1 › remove a área protegida quando a sessão expira no PostgreSQL (1.4s)
+[e2e] passed (1.4 s):  ›  › auth.spec.ts › remove a área protegida quando a sessão expira no PostgreSQL
+[e2e] iniciando:  ›  › portraits.spec.ts › TASK-018.1: 25 retratos distintos, locais e decodificáveis
+  ok  5 frontend\tests\e2e\portraits.spec.ts:6:1 › TASK-018.1: 25 retratos distintos, locais e decodificáveis (600ms)
+[e2e] passed (0.6 s):  ›  › portraits.spec.ts › TASK-018.1: 25 retratos distintos, locais e decodificáveis
+[e2e] iniciando:  ›  › portraits.spec.ts › TASK-018.1: foto individual tem prioridade e falha retorna ao avatar sem loop
+  ok  6 frontend\tests\e2e\portraits.spec.ts:23:1 › TASK-018.1: foto individual tem prioridade e falha retorna ao avatar sem loop (919ms)
+[e2e] passed (0.9 s):  ›  › portraits.spec.ts › TASK-018.1: foto individual tem prioridade e falha retorna ao avatar sem loop
+[e2e] iniciando:  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:27.935Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"beforeEach:verify-database","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:27.939Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"beforeEach:verify-database","phase":"end"}
+[WebServer] [e2e-worker] Inicialização c9f830b9-89de-5599-a4db-9384bb0632ed: etapa world.
+[WebServer] [e2e-worker] Inicialização c9f830b9-89de-5599-a4db-9384bb0632ed: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização c9f830b9-89de-5599-a4db-9384bb0632ed: etapa verify.
+[WebServer] [e2e-worker] Inicialização c9f830b9-89de-5599-a4db-9384bb0632ed: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira c9f830b9-89de-5599-a4db-9384bb0632ed: 0 obrigações geradas.
+[WebServer] [e2e-worker] Obrigações da carreira c9f830b9-89de-5599-a4db-9384bb0632ed verificadas na data mundial.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:36.945Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"afterEach:start","phase":"start","trackedAccounts":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:36.945Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"afterEach:drop-fixture-trigger","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:36.946Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"afterEach:drop-fixture-trigger","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:36.947Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"afterEach:drop-fixture-function","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:36.948Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"afterEach:drop-fixture-function","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:36.948Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"afterEach:verify-test-target","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:36.951Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"afterEach:verify-test-target","phase":"end","durationMs":3}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:36.951Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"afterEach:wait-for-initialization-jobs","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:36.956Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"afterEach:wait-for-initialization-jobs","phase":"end","durationMs":5}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:36.956Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"afterEach:delete-login-attempts","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:36.962Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"afterEach:delete-login-attempts","phase":"end","durationMs":5}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:36.962Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"afterEach:delete-account-cascade","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:37.074Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"afterEach:delete-account-cascade","phase":"end","durationMs":112}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:37.075Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir","step":"afterEach:end","phase":"end","durationMs":130}
+  ok  7 frontend\tests\e2e\saves.spec.ts:240:3 › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir (9.5s)
+[e2e] passed (9.5 s):  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › cria no slot escolhido, mantém o nome do gestor e permite continuar, editar e excluir
+[e2e] iniciando:  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:37.457Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"beforeEach:verify-database","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:37.460Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"beforeEach:verify-database","phase":"end"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.447Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"afterEach:start","phase":"start","trackedAccounts":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.447Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"afterEach:drop-fixture-trigger","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.448Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"afterEach:drop-fixture-trigger","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.448Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"afterEach:drop-fixture-function","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.448Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"afterEach:drop-fixture-function","phase":"end","durationMs":0}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.448Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"afterEach:verify-test-target","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.450Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"afterEach:verify-test-target","phase":"end","durationMs":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.450Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"afterEach:wait-for-initialization-jobs","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.453Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"afterEach:wait-for-initialization-jobs","phase":"end","durationMs":3}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.453Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"afterEach:delete-login-attempts","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.455Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"afterEach:delete-login-attempts","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.455Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"afterEach:delete-account-cascade","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.460Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"afterEach:delete-account-cascade","phase":"end","durationMs":5}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.460Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor","step":"afterEach:end","phase":"end","durationMs":13}
+  ok  8 frontend\tests\e2e\saves.spec.ts:465:3 › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor (2.3s)
+[e2e] passed (2.3 s):  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › ocupa a quinta vaga, apresenta o limite no painel e mantém a recusa do servidor
+[e2e] iniciando:  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.783Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"beforeEach:verify-database","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:39.786Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"beforeEach:verify-database","phase":"end"}
+[WebServer] {"level":40,"time":1797691181525,"pid":14896,"hostname":"Notebook-Lucas","reqId":"req-49","err":{"type":"CatalogWorldBaseNotReadyError","message":"A preparação publicada desta versão do catálogo ainda não está disponível.","stack":"CatalogWorldBaseNotReadyError: A preparação publicada desta versão do catálogo ainda não está disponível.\n    at PostgresCatalogSaveReferenceStore.getWorldCreationContext (C:\\Users\\Inclu\\Projetos\\FUTEBAS\\backend\\src\\modules\\save-context\\infrastructure\\postgres\\repositories\\postgres-catalog-save-reference-store.ts:38:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async <anonymous> (C:\\Users\\Inclu\\Projetos\\FUTEBAS\\backend\\src\\modules\\save-context\\application\\use-cases\\manage-saves.ts:153:26)\n    at async PostgresUnitOfWork.execute (C:\\Users\\Inclu\\Projetos\\FUTEBAS\\backend\\src\\modules\\save-context\\infrastructure\\postgres\\postgres-unit-of-work.ts:22:22)\n    at async Object.<anonymous> (C:\\Users\\Inclu\\Projetos\\FUTEBAS\\backend\\src\\presentation\\http\\save-routes.ts:106:24)","code":"CATALOG_WORLD_BASE_NOT_READY","name":"CatalogWorldBaseNotReadyError"},"catalogVersion":"54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c","msg":"Save creation rejected because the prepared world base is unavailable"}
+[WebServer] [e2e-worker] Inicialização a73dbe2a-ee00-5fe6-9472-347c4dcdb3b0: etapa world (failed).
+[WebServer] [e2e-worker] Inicialização a73dbe2a-ee00-5fe6-9472-347c4dcdb3b0: etapa world.
+[WebServer] [e2e-worker] Inicialização a73dbe2a-ee00-5fe6-9472-347c4dcdb3b0: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização a73dbe2a-ee00-5fe6-9472-347c4dcdb3b0: etapa verify.
+[WebServer] [e2e-worker] Inicialização a73dbe2a-ee00-5fe6-9472-347c4dcdb3b0: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira a73dbe2a-ee00-5fe6-9472-347c4dcdb3b0: 0 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização d3933a39-0429-5652-b8b0-9eb14c84e2e8: etapa world.
+[WebServer] [e2e-worker] Inicialização d3933a39-0429-5652-b8b0-9eb14c84e2e8: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização d3933a39-0429-5652-b8b0-9eb14c84e2e8: etapa verify.
+[WebServer] [e2e-worker] Inicialização d3933a39-0429-5652-b8b0-9eb14c84e2e8: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira d3933a39-0429-5652-b8b0-9eb14c84e2e8: 0 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização c2984e48-7d29-5bf8-93a1-71e1718a7269: etapa world.
+[WebServer] [e2e-worker] Inicialização c2984e48-7d29-5bf8-93a1-71e1718a7269: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização c2984e48-7d29-5bf8-93a1-71e1718a7269: etapa verify.
+[WebServer] [e2e-worker] Inicialização c2984e48-7d29-5bf8-93a1-71e1718a7269: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira c2984e48-7d29-5bf8-93a1-71e1718a7269: 0 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização 7a9798c8-ff47-5a2a-97c6-1987a92fb946: etapa world.
+[WebServer] [e2e-worker] Inicialização 7a9798c8-ff47-5a2a-97c6-1987a92fb946: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização 7a9798c8-ff47-5a2a-97c6-1987a92fb946: etapa verify.
+[WebServer] [e2e-worker] Inicialização 7a9798c8-ff47-5a2a-97c6-1987a92fb946: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira 7a9798c8-ff47-5a2a-97c6-1987a92fb946: 0 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização 56fc977d-cbfc-5cef-8103-f6ca7a67b9ea: etapa world.
+[WebServer] [e2e-worker] Inicialização 56fc977d-cbfc-5cef-8103-f6ca7a67b9ea: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização 56fc977d-cbfc-5cef-8103-f6ca7a67b9ea: etapa verify.
+[WebServer] [e2e-worker] Inicialização 56fc977d-cbfc-5cef-8103-f6ca7a67b9ea: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira 56fc977d-cbfc-5cef-8103-f6ca7a67b9ea: 0 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.039Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"afterEach:start","phase":"start","trackedAccounts":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.039Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"afterEach:drop-fixture-trigger","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.040Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"afterEach:drop-fixture-trigger","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.040Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"afterEach:drop-fixture-function","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.041Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"afterEach:drop-fixture-function","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.041Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"afterEach:verify-test-target","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.043Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"afterEach:verify-test-target","phase":"end","durationMs":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.044Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"afterEach:wait-for-initialization-jobs","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.046Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"afterEach:wait-for-initialization-jobs","phase":"end","durationMs":3}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.046Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"afterEach:delete-login-attempts","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.047Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"afterEach:delete-login-attempts","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.047Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"afterEach:delete-account-cascade","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.056Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"afterEach:delete-account-cascade","phase":"end","durationMs":9}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.056Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta","step":"afterEach:end","phase":"end","durationMs":17}
+  ok  9 frontend\tests\e2e\saves.spec.ts:515:3 › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta (8.6s)
+[e2e] passed (8.6 s):  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta
+[e2e] iniciando:  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.370Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"beforeEach:verify-database","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:48.372Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"beforeEach:verify-database","phase":"end"}
+[WebServer] [e2e-worker] Inicialização 2a9af5f9-a55f-556c-82f5-6ce6c6f45cf0: etapa world.
+[WebServer] [e2e-worker] Inicialização 2a9af5f9-a55f-556c-82f5-6ce6c6f45cf0: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização 2a9af5f9-a55f-556c-82f5-6ce6c6f45cf0: etapa verify.
+[WebServer] [e2e-worker] Inicialização 2a9af5f9-a55f-556c-82f5-6ce6c6f45cf0: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira 2a9af5f9-a55f-556c-82f5-6ce6c6f45cf0: 0 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização e5872420-16c4-55f6-8c00-ae2562280efd: etapa world.
+[WebServer] [e2e-worker] Inicialização e5872420-16c4-55f6-8c00-ae2562280efd: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização e5872420-16c4-55f6-8c00-ae2562280efd: etapa verify.
+[WebServer] [e2e-worker] Inicialização e5872420-16c4-55f6-8c00-ae2562280efd: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira e5872420-16c4-55f6-8c00-ae2562280efd: 0 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.162Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"afterEach:start","phase":"start","trackedAccounts":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.162Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"afterEach:drop-fixture-trigger","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.163Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"afterEach:drop-fixture-trigger","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.163Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"afterEach:drop-fixture-function","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.164Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"afterEach:drop-fixture-function","phase":"end","durationMs":0}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.164Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"afterEach:verify-test-target","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.166Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"afterEach:verify-test-target","phase":"end","durationMs":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.166Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"afterEach:wait-for-initialization-jobs","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.169Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"afterEach:wait-for-initialization-jobs","phase":"end","durationMs":3}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.169Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"afterEach:delete-login-attempts","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.170Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"afterEach:delete-login-attempts","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.170Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"afterEach:delete-account-cascade","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.184Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"afterEach:delete-account-cascade","phase":"end","durationMs":13}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.184Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas","step":"afterEach:end","phase":"end","durationMs":22}
+  ok 10 frontend\tests\e2e\saves.spec.ts:742:3 › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas (10.3s)
+[e2e] passed (10.3 s):  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas
+[e2e] iniciando:  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.700Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"beforeEach:verify-database","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:39:58.703Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"beforeEach:verify-database","phase":"end"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:00.908Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"afterEach:start","phase":"start","trackedAccounts":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:00.908Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"afterEach:drop-fixture-trigger","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:00.909Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"afterEach:drop-fixture-trigger","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:00.909Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"afterEach:drop-fixture-function","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:00.909Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"afterEach:drop-fixture-function","phase":"end","durationMs":0}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:00.910Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"afterEach:verify-test-target","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:00.912Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"afterEach:verify-test-target","phase":"end","durationMs":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:00.912Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"afterEach:wait-for-initialization-jobs","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:00.914Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"afterEach:wait-for-initialization-jobs","phase":"end","durationMs":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:00.914Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"afterEach:delete-login-attempts","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:00.917Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"afterEach:delete-login-attempts","phase":"end","durationMs":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:00.917Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"afterEach:delete-account-cascade","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:00.919Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"afterEach:delete-account-cascade","phase":"end","durationMs":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:00.919Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar","step":"afterEach:end","phase":"end","durationMs":11}
+  ok 11 frontend\tests\e2e\saves.spec.ts:1001:3 › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar (2.5s)
+[e2e] passed (2.5 s):  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › preserva o rascunho entre abas e só envia uma criação ao confirmar
+[e2e] iniciando:  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:01.223Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"beforeEach:verify-database","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:01.226Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"beforeEach:verify-database","phase":"end"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:03.692Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"afterEach:start","phase":"start","trackedAccounts":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:03.692Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"afterEach:drop-fixture-trigger","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:03.693Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"afterEach:drop-fixture-trigger","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:03.693Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"afterEach:drop-fixture-function","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:03.694Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"afterEach:drop-fixture-function","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:03.694Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"afterEach:verify-test-target","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:03.698Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"afterEach:verify-test-target","phase":"end","durationMs":4}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:03.698Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"afterEach:wait-for-initialization-jobs","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:03.701Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"afterEach:wait-for-initialization-jobs","phase":"end","durationMs":3}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:03.701Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"afterEach:delete-login-attempts","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:03.702Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"afterEach:delete-login-attempts","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:03.702Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"afterEach:delete-account-cascade","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:03.705Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"afterEach:delete-account-cascade","phase":"end","durationMs":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:03.705Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo","step":"afterEach:end","phase":"end","durationMs":13}
+  ok 12 frontend\tests\e2e\saves.spec.ts:1059:3 › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo (2.8s)
+[e2e] passed (2.8 s):  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › atualiza a vaga ocupada por outra aba e deixa escolher outra sem deslocar o jogo
+[e2e] iniciando:  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:04.058Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"beforeEach:verify-database","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:04.061Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"beforeEach:verify-database","phase":"end"}
+[WebServer] [e2e-worker] Inicialização aa46dc24-df9e-5936-951e-1600e976830d: etapa world.
+[WebServer] [e2e-worker] Inicialização aa46dc24-df9e-5936-951e-1600e976830d: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização aa46dc24-df9e-5936-951e-1600e976830d: etapa verify.
+[WebServer] [e2e-worker] Inicialização aa46dc24-df9e-5936-951e-1600e976830d: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira aa46dc24-df9e-5936-951e-1600e976830d: 0 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.455Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"afterEach:start","phase":"start","trackedAccounts":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.455Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"afterEach:drop-fixture-trigger","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.456Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"afterEach:drop-fixture-trigger","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.456Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"afterEach:drop-fixture-function","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.457Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"afterEach:drop-fixture-function","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.457Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"afterEach:verify-test-target","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.459Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"afterEach:verify-test-target","phase":"end","durationMs":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.459Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"afterEach:wait-for-initialization-jobs","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.462Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"afterEach:wait-for-initialization-jobs","phase":"end","durationMs":3}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.462Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"afterEach:delete-login-attempts","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.463Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"afterEach:delete-login-attempts","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.463Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"afterEach:delete-account-cascade","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.465Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"afterEach:delete-account-cascade","phase":"end","durationMs":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.465Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem","step":"afterEach:end","phase":"end","durationMs":10}
+  ok 13 frontend\tests\e2e\saves.spec.ts:1110:3 › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem (6.6s)
+[e2e] passed (6.6 s):  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › orienta telefone em retrato, preserva o formulário ao girar e cria por toque em paisagem
+[e2e] iniciando:  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.613Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"beforeEach:verify-database","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:10.615Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"beforeEach:verify-database","phase":"end"}
+[WebServer] [e2e-worker] Inicialização bf31f92c-6316-5783-934f-bee73f6671d2: etapa world.
+[WebServer] [e2e-worker] Inicialização bf31f92c-6316-5783-934f-bee73f6671d2: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização bf31f92c-6316-5783-934f-bee73f6671d2: etapa verify.
+[WebServer] [e2e-worker] Inicialização bf31f92c-6316-5783-934f-bee73f6671d2: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira bf31f92c-6316-5783-934f-bee73f6671d2: 0 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização b9cc4f92-ee8b-5166-a946-94220d6beb8c: etapa world.
+[WebServer] [e2e-worker] Inicialização b9cc4f92-ee8b-5166-a946-94220d6beb8c: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização b9cc4f92-ee8b-5166-a946-94220d6beb8c: etapa verify.
+[WebServer] [e2e-worker] Inicialização b9cc4f92-ee8b-5166-a946-94220d6beb8c: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira b9cc4f92-ee8b-5166-a946-94220d6beb8c: 0 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.355Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"afterEach:start","phase":"start","trackedAccounts":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.355Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"afterEach:drop-fixture-trigger","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.356Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"afterEach:drop-fixture-trigger","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.356Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"afterEach:drop-fixture-function","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.357Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"afterEach:drop-fixture-function","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.357Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"afterEach:verify-test-target","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.360Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"afterEach:verify-test-target","phase":"end","durationMs":3}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.360Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"afterEach:wait-for-initialization-jobs","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.366Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"afterEach:wait-for-initialization-jobs","phase":"end","durationMs":7}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.367Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"afterEach:delete-login-attempts","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.368Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"afterEach:delete-login-attempts","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.368Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"afterEach:delete-account-cascade","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.407Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"afterEach:delete-account-cascade","phase":"end","durationMs":40}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.408Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque","step":"afterEach:end","phase":"end","durationMs":53}
+  ok 14 frontend\tests\e2e\saves.spec.ts:1262:3 › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque (21.2s)
+[e2e] passed (21.2 s):  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017: elenco completo, ficha, filtros, isolamento e toque
+[e2e] iniciando:  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.870Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"beforeEach:verify-database","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:31.872Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"beforeEach:verify-database","phase":"end"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:32.920Z","step":"crest-scenario:prepare-official-catalog","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:32.923Z","step":"crest-catalog:initialize-identities","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:35.294Z","step":"crest-catalog:initialize-identities","phase":"end","durationMs":2371}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:35.294Z","step":"crest-catalog:load-alignment-bundle","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:35.363Z","step":"crest-catalog:load-alignment-bundle","phase":"end","durationMs":68}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:35.363Z","step":"crest-catalog:analyze-world-base-join-statistics","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:39.363Z","step":"crest-catalog:analyze-world-base-join-statistics","phase":"end","durationMs":4001}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:39.364Z","step":"crest-catalog:prepare-world-base","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:39.657Z","step":"crest-catalog:prepare-world-base","phase":"end","durationMs":293}
+Base oficial E2E pronta: versão 1; reutilizada=true; atletas=78405.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:39.657Z","step":"crest-scenario:prepare-official-catalog","phase":"end","durationMs":6737}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:39.704Z","step":"crest-scenario:activate-official-catalog","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:39.708Z","step":"crest-scenario:activate-official-catalog","phase":"end","durationMs":4}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:39.709Z","step":"crest-scenario:install-legacy-model-fixture","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:39.712Z","step":"crest-scenario:install-legacy-model-fixture","phase":"end","durationMs":3}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:40:39.712Z","step":"crest-scenario:create-and-prepare-snapshot-v1-career","phase":"start"}
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa world.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa clubs.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa clubs.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa players.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa chosen_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa verify.
+[WebServer] [e2e-worker] Inicialização 943c52ae-4cdd-5ca8-bcf3-f134acb66644: etapa publish (ready).
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:41:43.331Z","step":"crest-scenario:create-and-prepare-snapshot-v1-career","phase":"end","durationMs":63619}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:41:43.331Z","step":"crest-scenario:remove-legacy-model-fixture","phase":"start"}
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:41:43.485Z","step":"crest-scenario:remove-legacy-model-fixture","phase":"end","durationMs":154}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:41:43.485Z","step":"crest-scenario:open-first-saves-list","phase":"start"}
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:41:44.150Z","step":"crest-scenario:open-first-saves-list","phase":"end","durationMs":666}
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:41:45.923Z","step":"crest-scenario:create-bayern-career-from-browser","phase":"start"}
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização f9470862-f76e-5f5e-9f30-a79cb155e2cf: etapa world.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização f9470862-f76e-5f5e-9f30-a79cb155e2cf: etapa simulate_past.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização f9470862-f76e-5f5e-9f30-a79cb155e2cf: etapa simulate_past.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização f9470862-f76e-5f5e-9f30-a79cb155e2cf: etapa verify.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização f9470862-f76e-5f5e-9f30-a79cb155e2cf: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:41:48.910Z","step":"crest-scenario:create-bayern-career-from-browser","phase":"end","durationMs":2987}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:41:49.021Z","step":"crest-scenario:create-and-prepare-catalog-base-v2-career","phase":"start"}
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização 759a667c-3717-5f44-a997-2c9abe44cc96: etapa world.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização 759a667c-3717-5f44-a997-2c9abe44cc96: etapa simulate_past.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização 759a667c-3717-5f44-a997-2c9abe44cc96: etapa simulate_past.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização 759a667c-3717-5f44-a997-2c9abe44cc96: etapa verify.
+[WebServer] [e2e-worker] Receitas e folha da carreira 943c52ae-4cdd-5ca8-bcf3-f134acb66644: 48 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização 759a667c-3717-5f44-a997-2c9abe44cc96: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:41:50.961Z","step":"crest-scenario:create-and-prepare-catalog-base-v2-career","phase":"end","durationMs":1941}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:41:50.965Z","step":"crest-scenario:browse-career-1-of-3","phase":"start"}
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:41:52.518Z","step":"crest-scenario:browse-career-1-of-3","phase":"end","durationMs":1553}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:41:52.518Z","step":"crest-scenario:browse-career-2-of-3","phase":"start"}
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:41:55.082Z","step":"crest-scenario:browse-career-2-of-3","phase":"end","durationMs":2563}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:41:55.082Z","step":"crest-scenario:browse-career-3-of-3","phase":"start"}
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:41:56.560Z","step":"crest-scenario:browse-career-3-of-3","phase":"end","durationMs":1479}
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:02.690Z","step":"crest-scenario:restore-catalog-activation","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:02.699Z","step":"crest-scenario:restore-catalog-activation","phase":"end","durationMs":10}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:02.701Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"afterEach:start","phase":"start","trackedAccounts":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:02.701Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"afterEach:drop-fixture-trigger","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:02.702Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"afterEach:drop-fixture-trigger","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:02.702Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"afterEach:drop-fixture-function","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:02.702Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"afterEach:drop-fixture-function","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:02.702Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"afterEach:verify-test-target","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:02.707Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"afterEach:verify-test-target","phase":"end","durationMs":4}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:02.707Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"afterEach:wait-for-initialization-jobs","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:02.714Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"afterEach:wait-for-initialization-jobs","phase":"end","durationMs":7}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:02.714Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"afterEach:delete-login-attempts","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:02.717Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"afterEach:delete-login-attempts","phase":"end","durationMs":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:02.717Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"afterEach:delete-account-cascade","phase":"start"}
+[WebServer] [e2e-worker] Receitas e folha da carreira 759a667c-3717-5f44-a997-2c9abe44cc96: 48 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:10.417Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"afterEach:delete-account-cascade","phase":"end","durationMs":7700}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:10.417Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco","step":"afterEach:end","phase":"end","durationMs":7717}
+  ok 15 frontend\tests\e2e\saves.spec.ts:1388:3 › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco (1.6m)
+[e2e] passed (99.0 s):  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-017.1: escudos oficiais por identidade em escolhas, saves e elenco
+[e2e] iniciando:  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:10.891Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"beforeEach:verify-database","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:10.894Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"beforeEach:verify-database","phase":"end"}
+[WebServer] [e2e-worker] Inicialização e5a5a60d-6097-5c9d-9e83-1f84d0c016a3: etapa world.
+[WebServer] [e2e-worker] Inicialização e5a5a60d-6097-5c9d-9e83-1f84d0c016a3: etapa clubs.
+[WebServer] [e2e-worker] Inicialização e5a5a60d-6097-5c9d-9e83-1f84d0c016a3: etapa clubs.
+[WebServer] [e2e-worker] Inicialização e5a5a60d-6097-5c9d-9e83-1f84d0c016a3: etapa players.
+[WebServer] [e2e-worker] Inicialização e5a5a60d-6097-5c9d-9e83-1f84d0c016a3: etapa players.
+[WebServer] [e2e-worker] Inicialização e5a5a60d-6097-5c9d-9e83-1f84d0c016a3: etapa chosen_contracts.
+[WebServer] [e2e-worker] Inicialização e5a5a60d-6097-5c9d-9e83-1f84d0c016a3: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização e5a5a60d-6097-5c9d-9e83-1f84d0c016a3: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização e5a5a60d-6097-5c9d-9e83-1f84d0c016a3: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização e5a5a60d-6097-5c9d-9e83-1f84d0c016a3: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização e5a5a60d-6097-5c9d-9e83-1f84d0c016a3: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização e5a5a60d-6097-5c9d-9e83-1f84d0c016a3: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização e5a5a60d-6097-5c9d-9e83-1f84d0c016a3: etapa verify.
+[WebServer] [e2e-worker] Inicialização e5a5a60d-6097-5c9d-9e83-1f84d0c016a3: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira e5a5a60d-6097-5c9d-9e83-1f84d0c016a3: 0 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização 3cf07e37-e213-5386-9f9b-f5311608a313: etapa world.
+[WebServer] [e2e-worker] Inicialização 3cf07e37-e213-5386-9f9b-f5311608a313: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização 3cf07e37-e213-5386-9f9b-f5311608a313: etapa verify.
+[WebServer] [e2e-worker] Inicialização 3cf07e37-e213-5386-9f9b-f5311608a313: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira 3cf07e37-e213-5386-9f9b-f5311608a313: 0 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.133Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"afterEach:start","phase":"start","trackedAccounts":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.133Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"afterEach:drop-fixture-trigger","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.134Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"afterEach:drop-fixture-trigger","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.134Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"afterEach:drop-fixture-function","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.135Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"afterEach:drop-fixture-function","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.135Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"afterEach:verify-test-target","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.136Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"afterEach:verify-test-target","phase":"end","durationMs":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.137Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"afterEach:wait-for-initialization-jobs","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.139Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"afterEach:wait-for-initialization-jobs","phase":"end","durationMs":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.139Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"afterEach:delete-login-attempts","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.140Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"afterEach:delete-login-attempts","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.140Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"afterEach:delete-account-cascade","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.158Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"afterEach:delete-account-cascade","phase":"end","durationMs":18}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.158Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque","step":"afterEach:end","phase":"end","durationMs":25}
+  ok 16 frontend\tests\e2e\saves.spec.ts:1397:3 › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque (16.7s)
+[e2e] passed (16.7 s):  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-018: formação confirmada na prévia nos dois modelos, recarga e toque
+[e2e] iniciando:  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.631Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"beforeEach:verify-database","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:27.632Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"beforeEach:verify-database","phase":"end"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:28.618Z","test":"TASK-019","stage":"scenario","phase":"start"}
+[WebServer] [e2e-worker] Inicialização a9626a07-0601-5c4d-9354-195349182589: etapa world.
+[WebServer] [e2e-worker] Inicialização a9626a07-0601-5c4d-9354-195349182589: etapa clubs.
+[WebServer] [e2e-worker] Inicialização a9626a07-0601-5c4d-9354-195349182589: etapa clubs.
+[WebServer] [e2e-worker] Inicialização a9626a07-0601-5c4d-9354-195349182589: etapa players.
+[WebServer] [e2e-worker] Inicialização a9626a07-0601-5c4d-9354-195349182589: etapa players.
+[WebServer] [e2e-worker] Inicialização a9626a07-0601-5c4d-9354-195349182589: etapa chosen_contracts.
+[WebServer] [e2e-worker] Inicialização a9626a07-0601-5c4d-9354-195349182589: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização a9626a07-0601-5c4d-9354-195349182589: etapa other_contracts.
+[WebServer] [e2e-worker] Inicialização a9626a07-0601-5c4d-9354-195349182589: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização a9626a07-0601-5c4d-9354-195349182589: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização a9626a07-0601-5c4d-9354-195349182589: etapa prepare_schedule.
+[WebServer] [e2e-worker] Inicialização a9626a07-0601-5c4d-9354-195349182589: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização a9626a07-0601-5c4d-9354-195349182589: etapa verify.
+[WebServer] [e2e-worker] Inicialização a9626a07-0601-5c4d-9354-195349182589: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira a9626a07-0601-5c4d-9354-195349182589: 0 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização fb694c99-e227-5f4c-bd9c-c2b2cd19d3ba: etapa world.
+[WebServer] [e2e-worker] Inicialização fb694c99-e227-5f4c-bd9c-c2b2cd19d3ba: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização fb694c99-e227-5f4c-bd9c-c2b2cd19d3ba: etapa verify.
+[WebServer] [e2e-worker] Inicialização fb694c99-e227-5f4c-bd9c-c2b2cd19d3ba: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira fb694c99-e227-5f4c-bd9c-c2b2cd19d3ba: 0 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:32.159Z","test":"TASK-019","stage":"fixture-center-matrix","phase":"start","rosterPlayers":50,"viewports":2,"formations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:32.159Z","test":"TASK-019","stage":"fixture-center-matrix-viewport","phase":"start","width":1440}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:44.035Z","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":1440,"completedFormations":6,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:42:53.407Z","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":1440,"completedFormations":12,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:43:01.532Z","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":1440,"completedFormations":18,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:43:12.008Z","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":1440,"completedFormations":24,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:43:12.008Z","test":"TASK-019","stage":"fixture-center-matrix-viewport","phase":"end","width":1440,"durationMs":39849,"centerTargets":264}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:43:12.008Z","test":"TASK-019","stage":"fixture-center-matrix-viewport","phase":"start","width":844}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:43:22.679Z","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":844,"completedFormations":6,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:43:32.731Z","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":844,"completedFormations":12,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:43:43.276Z","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":844,"completedFormations":18,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:43:53.120Z","test":"TASK-019","stage":"fixture-center-matrix-progress","phase":"end","width":844,"completedFormations":24,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:43:53.120Z","test":"TASK-019","stage":"fixture-center-matrix-viewport","phase":"end","width":844,"durationMs":41112,"centerTargets":264}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:43:53.125Z","test":"TASK-019","stage":"fixture-center-matrix","phase":"end","durationMs":80966,"centerTargets":528,"desktop":264,"landscape":264}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:44:09.945Z","test":"TASK-019","stage":"qa44","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:44:25.388Z","test":"TASK-019","stage":"qa44","phase":"end","durationMs":15443,"serverChoiceResaved":true,"keptDraftResaved":true,"refreshAndBack":true,"crossCompetitionDateConflict":true}
+[WebServer] [e2e-worker] Inicialização 27dd3e48-de7e-51b1-be66-d419723c85e7: etapa world.
+[WebServer] [e2e-worker] Inicialização 27dd3e48-de7e-51b1-be66-d419723c85e7: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização 27dd3e48-de7e-51b1-be66-d419723c85e7: etapa verify.
+[WebServer] [e2e-worker] Inicialização 27dd3e48-de7e-51b1-be66-d419723c85e7: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira 27dd3e48-de7e-51b1-be66-d419723c85e7: 0 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:44:41.587Z","test":"TASK-019","stage":"qa05-official-center-matrix","phase":"start","rosterPlayers":22,"viewports":2,"formations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:44:41.587Z","test":"TASK-019","stage":"qa05-official-center-matrix-viewport","phase":"start","width":1440}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:44:50.892Z","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":1440,"completedFormations":6,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:44:59.325Z","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":1440,"completedFormations":12,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:45:07.895Z","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":1440,"completedFormations":18,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:45:17.145Z","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":1440,"completedFormations":24,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:45:17.145Z","test":"TASK-019","stage":"qa05-official-center-matrix-viewport","phase":"end","width":1440,"durationMs":35558,"centerTargets":264}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:45:17.145Z","test":"TASK-019","stage":"qa05-official-center-matrix-viewport","phase":"start","width":844}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:45:26.118Z","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":844,"completedFormations":6,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:45:34.081Z","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":844,"completedFormations":12,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:45:42.647Z","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":844,"completedFormations":18,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:45:52.066Z","test":"TASK-019","stage":"qa05-official-center-matrix-progress","phase":"end","width":844,"completedFormations":24,"totalFormations":24}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:45:52.066Z","test":"TASK-019","stage":"qa05-official-center-matrix-viewport","phase":"end","width":844,"durationMs":34921,"centerTargets":264}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:45:52.159Z","test":"TASK-019","stage":"qa05-official-center-matrix","phase":"end","durationMs":70571,"centerTargets":528,"desktop":264,"landscape":264}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:45:54.100Z","test":"TASK-019","stage":"qa45","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:00.886Z","test":"TASK-019","stage":"qa45","phase":"end","durationMs":6786,"retryAfterFailedGet":true,"undoRevalidatedEligibility":true,"savedChoiceRevalidated":true,"leagueAndCupAvailability":true,"apiReadConfirmed":true}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.233Z","test":"TASK-019","stage":"scenario","phase":"end","durationMs":215615,"centerTargets":528,"errors":0}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.257Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"afterEach:start","phase":"start","trackedAccounts":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.257Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"afterEach:drop-fixture-trigger","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.259Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"afterEach:drop-fixture-trigger","phase":"end","durationMs":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.259Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"afterEach:drop-fixture-function","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.260Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"afterEach:drop-fixture-function","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.260Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"afterEach:verify-test-target","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.287Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"afterEach:verify-test-target","phase":"end","durationMs":27}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.287Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"afterEach:wait-for-initialization-jobs","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.294Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"afterEach:wait-for-initialization-jobs","phase":"end","durationMs":6}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.294Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"afterEach:delete-login-attempts","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.297Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"afterEach:delete-login-attempts","phase":"end","durationMs":3}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.297Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"afterEach:delete-account-cascade","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.468Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"afterEach:delete-account-cascade","phase":"end","durationMs":171}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.469Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos","step":"afterEach:end","phase":"end","durationMs":212}
+  ok 17 frontend\tests\e2e\saves.spec.ts:1402:3 › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos (3.6m)
+[e2e] passed (217.2 s):  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-019: escalação pelos controles, arraste, toque, conflitos e dois modelos
+[e2e] iniciando:  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.884Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"beforeEach:verify-database","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:04.887Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"beforeEach:verify-database","phase":"end"}
+[WebServer] [e2e-worker] Inicialização 4f7a5ad0-b818-5165-9f46-ea9e4bcc514e: etapa world.
+[WebServer] [e2e-worker] Inicialização 4f7a5ad0-b818-5165-9f46-ea9e4bcc514e: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização 4f7a5ad0-b818-5165-9f46-ea9e4bcc514e: etapa verify.
+[WebServer] [e2e-worker] Inicialização 4f7a5ad0-b818-5165-9f46-ea9e4bcc514e: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira 4f7a5ad0-b818-5165-9f46-ea9e4bcc514e: 0 obrigações geradas.
+[WebServer] [e2e-worker] Inicialização 3e258221-93af-569b-b227-e4476bc461ce: etapa world.
+[WebServer] [e2e-worker] Inicialização 3e258221-93af-569b-b227-e4476bc461ce: etapa simulate_past.
+[WebServer] [e2e-worker] Inicialização 3e258221-93af-569b-b227-e4476bc461ce: etapa verify.
+[WebServer] [e2e-worker] Inicialização 3e258221-93af-569b-b227-e4476bc461ce: etapa publish (ready).
+[WebServer] [e2e-worker] Receitas e folha da carreira 3e258221-93af-569b-b227-e4476bc461ce: 0 obrigações geradas.
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:22.144Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"afterEach:start","phase":"start","trackedAccounts":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:22.144Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"afterEach:drop-fixture-trigger","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:22.145Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"afterEach:drop-fixture-trigger","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:22.145Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"afterEach:drop-fixture-function","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:22.146Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"afterEach:drop-fixture-function","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:22.146Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"afterEach:verify-test-target","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:22.148Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"afterEach:verify-test-target","phase":"end","durationMs":2}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:22.148Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"afterEach:wait-for-initialization-jobs","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:22.151Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"afterEach:wait-for-initialization-jobs","phase":"end","durationMs":3}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:22.151Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"afterEach:delete-login-attempts","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:22.152Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"afterEach:delete-login-attempts","phase":"end","durationMs":1}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:22.152Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"afterEach:delete-account-cascade","phase":"start"}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:22.170Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"afterEach:delete-account-cascade","phase":"end","durationMs":18}
+FUTEBAS_E2E_PROGRESS {"at":"2026-12-19T14:46:22.170Z","test":"saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado","step":"afterEach:end","phase":"end","durationMs":26}
+  ok 18 frontend\tests\e2e\saves.spec.ts:1407:3 › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado (17.5s)
+[e2e] passed (17.5 s):  ›  › saves.spec.ts › painel de saves com API, worker e PostgreSQL reais › TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado
+
+  Slow test file: frontend\tests\e2e\saves.spec.ts (6.9m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  18 passed (7.2m)

@@ -1,0 +1,9 @@
+{
+    "beforeAt":  "2026-12-19T13:09:24.653Z",
+    "afterAt":  "2026-12-19T13:28:15.657Z",
+    "compared":  "identity and inventory: table counts + row digests; timestamps excluded",
+    "equal":  true,
+    "databases":  2,
+    "tablesPerDatabase":  41,
+    "mutationsOnOriginals":  0
+}

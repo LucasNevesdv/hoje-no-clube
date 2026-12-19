@@ -36,7 +36,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-021 | APROVADA | [Relatório](../../entregas/TASK-021.md); [validação final](../../entregas/evidencias/TASK-021/final-pc1/qa-report.md); [aceite técnico](../../decisoes/2026-12-15-aceite-tecnico-task-021.md) | Lucas autorizou o aceite técnico; incidente histórico monitorado, causa indeterminada |
 | TASK-022 | APROVADA | [Relatório e evidências](../../entregas/TASK-022.md) | Aceite técnico explícito de Lucas no pedido da TASK-023; visual em aberto |
 | TASK-023 | APROVADA | [Relatório e evidências](../../entregas/TASK-023.md); [aceite técnico](../../decisoes/2026-12-16-aceite-tecnico-task-023.md) | Aceite técnico explícito de Lucas no pedido da TASK-024; visual em aberto |
-| TASK-024 | PRONTA_PARA_REVISAO | [Relatório e evidências](../../entregas/TASK-024.md) | Relógio mundial e gates locais/CI #62 aprovados; parecer independente com ressalvas; aceite de Lucas em aberto |
+| TASK-024 | EM_ANDAMENTO | [Revisão PC 2 e evidências](../../entregas/TASK-024.md) | Revisão de 19/12 sobre f891dcc: desempenho e provas essenciais condicionam aceite técnico autorizado; ainda não registrado |
 | TASK-025 | NAO_INICIADA | — | — |
 | TASK-026 | NAO_INICIADA | — | — |
 | TASK-027 | NAO_INICIADA | — | — |

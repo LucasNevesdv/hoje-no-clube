@@ -11,6 +11,7 @@ describe("classificacao finita de falhas do relogio", () => {
     "FINANCE_RECURRING_CONTRACT_DATES_MISSING",
     "FINANCE_RECURRING_PLAYER_TERM_OCCURRENCE_INVALID",
     "FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID",
+    "FINANCE_OBLIGATION_ORIGIN_CONFLICT",
     "FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID:fixture-player"
   ])("para em diagnostic para integridade permanente %s", reason => {
     expect(isDiagnosticWorldAdvanceFailure(`FINANCE_RECURRING_BLOCKED:${reason}`)).toBe(true);
@@ -21,7 +22,6 @@ describe("classificacao finita de falhas do relogio", () => {
     "FINANCE_RECURRING_BLOCKED:FINANCE_EFFECTIVE_DATE_NOT_AUTHORIZED",
     "FINANCE_RECURRING_BLOCKED:FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE:timeout",
     "FINANCE_RECURRING_BLOCKED:40001 could not serialize access",
-    "FINANCE_RECURRING_BLOCKED:FINANCE_OBLIGATION_ORIGIN_CONFLICT",
     "WORLD_ADVANCE_STEP_FAILED"
   ])("preserva retry para falha transiente ou nao enumerada %s", code => {
     expect(isDiagnosticWorldAdvanceFailure(code)).toBe(false);
@@ -33,6 +33,7 @@ describe("classificacao finita de falhas do relogio", () => {
 
   it.each([
     ["FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE", "diagnostic"],
+    ["FINANCE_OBLIGATION_ORIGIN_CONFLICT", "diagnostic"],
     ["timeout exceeded when trying to connect", "recoverable"]
   ])("aplica %s ao status duravel %s sem confirmar data", async (reason, expectedStatus) => {
     const failures: Array<{ status: string; code: string }> = [];

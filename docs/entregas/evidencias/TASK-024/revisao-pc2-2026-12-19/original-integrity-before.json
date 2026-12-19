@@ -1,0 +1,439 @@
+{
+  "at": "2026-12-19T13:09:24.653Z",
+  "reports": [
+    {
+      "identity": {
+        "db": "gestor_futebol_dev",
+        "role": "futebas_migrator",
+        "port": 5432,
+        "cluster": "7693707778594683308",
+        "owner": "futebas_migrator",
+        "marker": "futebas:task-004:development"
+      },
+      "inventory": [
+        {
+          "table": "accounts",
+          "count": "1",
+          "digest": "5e71584b863342caa0f12d23ac79ae33"
+        },
+        {
+          "table": "catalog_alignment_editions",
+          "count": "3",
+          "digest": "a27ccf03f3e6a6cf9db1da0c44628d8b"
+        },
+        {
+          "table": "catalog_clubs",
+          "count": "3326",
+          "digest": "224212690d9afe830adedd8c0a79a8e1"
+        },
+        {
+          "table": "catalog_coaches",
+          "count": "3326",
+          "digest": "6b9bef148c45f45ec23178c58587030d"
+        },
+        {
+          "table": "catalog_countries",
+          "count": "96",
+          "digest": "82ca824984000abab30efe4d6646b6c2"
+        },
+        {
+          "table": "catalog_divisions",
+          "count": "200",
+          "digest": "2b348d094821c2af562a613c5f5fb4d5"
+        },
+        {
+          "table": "catalog_import_versions",
+          "count": "1",
+          "digest": "bcb0126e304e38f5d1acff1092801003"
+        },
+        {
+          "table": "catalog_player_positions",
+          "count": "140136",
+          "digest": "3afff42409acddb79f1566b3e86c6198"
+        },
+        {
+          "table": "catalog_players",
+          "count": "78405",
+          "digest": "33d6a93df0a2516c6e051b8b5430b867"
+        },
+        {
+          "table": "catalog_root_data",
+          "count": "5",
+          "digest": "2d26c3f709c137836039409f1ccde217"
+        },
+        {
+          "table": "catalog_stadiums",
+          "count": "3326",
+          "digest": "758d94f6ff0b5d27721b4843ad9f079c"
+        },
+        {
+          "table": "catalog_world_base_versions",
+          "count": "2",
+          "digest": "af9d4d2021ef39f7aaf24dda8a42fd3b"
+        },
+        {
+          "table": "catalog_world_calendar_templates",
+          "count": "4800",
+          "digest": "bc2f947f4913fefda4cff465c3fb3121"
+        },
+        {
+          "table": "catalog_world_club_base",
+          "count": "6652",
+          "digest": "79b89598208daa3b7357c8744bf28e25"
+        },
+        {
+          "table": "catalog_world_edition_templates",
+          "count": "24",
+          "digest": "3738b88026de68dd65cf7fecc2fd487f"
+        },
+        {
+          "table": "catalog_world_match_templates",
+          "count": "8232",
+          "digest": "c61d764dc86c8b17565aceb3aa9ba91b"
+        },
+        {
+          "table": "catalog_world_player_base",
+          "count": "156810",
+          "digest": "c627bffeca71ea4924680ab578a5dc9e"
+        },
+        {
+          "table": "command_receipts",
+          "count": "6",
+          "digest": "a3edf398761e61adc84ab1c4656d3841"
+        },
+        {
+          "table": "event_outbox",
+          "count": "6",
+          "digest": "9c050c6e03ab9b74cd1028c512795ff0"
+        },
+        {
+          "table": "events",
+          "count": "6",
+          "digest": "27ba70f7fcd74507cf374f481ff33840"
+        },
+        {
+          "table": "save_finance_entries",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_finance_obligation_alerts",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_finance_obligations",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_finance_openings",
+          "count": "3326",
+          "digest": "56e02b95b814fbc8b230eeb24efcdf2f"
+        },
+        {
+          "table": "save_finance_transactions",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_recovery_copies",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_tactics",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_tactics_choices",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_world_club_overrides",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_world_clubs",
+          "count": "3326",
+          "digest": "713f2d3a5fd3001908fc76f43ba147bb"
+        },
+        {
+          "table": "save_world_division_states",
+          "count": "600",
+          "digest": "7c9d1de51c3d1b5592c370d368da6731"
+        },
+        {
+          "table": "save_world_editions",
+          "count": "2",
+          "digest": "6803de8950175e988a0555316afd38b2"
+        },
+        {
+          "table": "save_world_initializations",
+          "count": "3",
+          "digest": "8a584d45a3324b18c6430651b4f8b515"
+        },
+        {
+          "table": "save_world_matches",
+          "count": "686",
+          "digest": "5d8406f4cb78c5ffa1060e0146adb9c6"
+        },
+        {
+          "table": "save_world_player_contract_overrides",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_world_player_contracts",
+          "count": "78348",
+          "digest": "b888b96ec76ed3e2a224b7aa2af6eebe"
+        },
+        {
+          "table": "save_world_player_overrides",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_world_players",
+          "count": "78405",
+          "digest": "ba1a72a83f14f42537508ef838ec1c40"
+        },
+        {
+          "table": "save_world_standings",
+          "count": "2",
+          "digest": "88bab7e12323cb80bcbf2e0a88b6bba6"
+        },
+        {
+          "table": "save_worlds",
+          "count": "3",
+          "digest": "26eef3694a7a8eeef4c0df26622f9369"
+        },
+        {
+          "table": "saves",
+          "count": "3",
+          "digest": "58eab560a3c6955506066a5b6f409644"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "db": "gestor_futebol_test",
+        "role": "futebas_migrator",
+        "port": 5432,
+        "cluster": "7693707778594683308",
+        "owner": "futebas_migrator",
+        "marker": "futebas:task-004:test"
+      },
+      "inventory": [
+        {
+          "table": "accounts",
+          "count": "26",
+          "digest": "cc9dc09fa75e11cff77ba633b14b52c1"
+        },
+        {
+          "table": "catalog_alignment_editions",
+          "count": "12",
+          "digest": "306168242baf9aa0b370d506e0695852"
+        },
+        {
+          "table": "catalog_clubs",
+          "count": "3377",
+          "digest": "72980eb1c89b23a39f943a488dddbc0c"
+        },
+        {
+          "table": "catalog_coaches",
+          "count": "3377",
+          "digest": "49a41b10afd4e8c82f47ce3c77dd3ce3"
+        },
+        {
+          "table": "catalog_countries",
+          "count": "108",
+          "digest": "4f2fe3c7fa0c8eaafb64fef7f1496e19"
+        },
+        {
+          "table": "catalog_divisions",
+          "count": "224",
+          "digest": "58b2fb47de0d53e0cb34e5f6a760f68e"
+        },
+        {
+          "table": "catalog_import_versions",
+          "count": "13",
+          "digest": "7e83571e6af1be5e4c8d45a50d8fce74"
+        },
+        {
+          "table": "catalog_player_positions",
+          "count": "140742",
+          "digest": "3cf97293f595d43b3bdbd02a4a761a7b"
+        },
+        {
+          "table": "catalog_players",
+          "count": "78882",
+          "digest": "518a45df760f3d31024b5583eb15d242"
+        },
+        {
+          "table": "catalog_root_data",
+          "count": "77",
+          "digest": "40adf0a016f4f6e5e9b7a8d2500fd423"
+        },
+        {
+          "table": "catalog_stadiums",
+          "count": "3377",
+          "digest": "8db61e2a773afbbf3d37ed5fb33d0996"
+        },
+        {
+          "table": "catalog_world_base_versions",
+          "count": "16",
+          "digest": "46ee1c63abac4f679e31ab6902adef28"
+        },
+        {
+          "table": "catalog_world_calendar_templates",
+          "count": "2760",
+          "digest": "fd960e68a241eedb9a5c2aa42815d95c"
+        },
+        {
+          "table": "catalog_world_club_base",
+          "count": "3391",
+          "digest": "648ff0c09a0e1a341129620d58097d36"
+        },
+        {
+          "table": "catalog_world_edition_templates",
+          "count": "120",
+          "digest": "e4c1ac1306c2b67f9b200c1544f44359"
+        },
+        {
+          "table": "catalog_world_match_templates",
+          "count": "9384",
+          "digest": "99aaa14ab572c37c159b4a74c69ba375"
+        },
+        {
+          "table": "catalog_world_player_base",
+          "count": "78908",
+          "digest": "31025566228afb6839d7aeb7c29a814e"
+        },
+        {
+          "table": "command_receipts",
+          "count": "142",
+          "digest": "a2aadbfda3a6353dd7f49bb2e2a749e5"
+        },
+        {
+          "table": "event_outbox",
+          "count": "142",
+          "digest": "8fa0f2b36063ff397eb6de47995ce75e"
+        },
+        {
+          "table": "events",
+          "count": "142",
+          "digest": "536660e3ff0f98facd055603281b3e65"
+        },
+        {
+          "table": "save_finance_entries",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_finance_obligation_alerts",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_finance_obligations",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_finance_openings",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_finance_transactions",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_recovery_copies",
+          "count": "0",
+          "digest": "d41d8cd98f00b204e9800998ecf8427e"
+        },
+        {
+          "table": "save_tactics",
+          "count": "8",
+          "digest": "d98a1216c5125be709645e671e012652"
+        },
+        {
+          "table": "save_tactics_choices",
+          "count": "8",
+          "digest": "3ec11f29d1e2ab8434a917e2b0d1772d"
+        },
+        {
+          "table": "save_world_club_overrides",
+          "count": "6",
+          "digest": "e9b0d3b2144575ec9b9d57559581e9af"
+        },
+        {
+          "table": "save_world_clubs",
+          "count": "6664",
+          "digest": "632d46d436cbd6ad39d29e8982bd17a9"
+        },
+        {
+          "table": "save_world_division_states",
+          "count": "1292",
+          "digest": "87e0e84e8e1c776dae62d53c68784e57"
+        },
+        {
+          "table": "save_world_editions",
+          "count": "16",
+          "digest": "e1fd124d3023e86fe231892a8ba655bc"
+        },
+        {
+          "table": "save_world_initializations",
+          "count": "52",
+          "digest": "28babc5c3215b75a0567678f3122d0f8"
+        },
+        {
+          "table": "save_world_matches",
+          "count": "4120",
+          "digest": "bf80b255e2ffa02713e0bdabe4beadda"
+        },
+        {
+          "table": "save_world_player_contract_overrides",
+          "count": "2",
+          "digest": "d0f85f91b1f0aa846e92b4b984aa9b71"
+        },
+        {
+          "table": "save_world_player_contracts",
+          "count": "156904",
+          "digest": "502ccec2fb3a065ce3e1c2e5d3690d40"
+        },
+        {
+          "table": "save_world_player_overrides",
+          "count": "166",
+          "digest": "9a13b2b445635f1e7b28e915a399b34f"
+        },
+        {
+          "table": "save_world_players",
+          "count": "157022",
+          "digest": "2a64cafe9df5d8cbfb9972e9a594047d"
+        },
+        {
+          "table": "save_world_standings",
+          "count": "12",
+          "digest": "a5f7b92b396bca613893a04b54a093d2"
+        },
+        {
+          "table": "save_worlds",
+          "count": "52",
+          "digest": "48e053a4cba16b96308cad536623c176"
+        },
+        {
+          "table": "saves",
+          "count": "52",
+          "digest": "19effe86817aaacde1378f2eec59586d"
+        }
+      ]
+    }
+  ]
+}

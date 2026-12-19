@@ -1,0 +1,59 @@
+{
+  "at": "2026-12-19T14:33:38.237Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5437,
+      "cluster": "7720998529297593604"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 2,
+      "saves": 2,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 0
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "first-post-committed-response-lost",
+      "passed": true,
+      "status": 202
+    },
+    {
+      "label": "poll-observed-new-revision-after-lost-response",
+      "passed": true,
+      "date": "2027-01-31",
+      "revision": "64",
+      "jobId": "4895eb2c-7eb4-47fd-ac3d-fa45f1f83326"
+    }
+  ],
+  "requests": [],
+  "errors": [],
+  "before": {
+    "accounts": 2,
+    "saves": 2,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 0
+  },
+  "error": {
+    "name": "TimeoutError",
+    "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Retomar solicitação', exact: true })\u001b[22m\n"
+  },
+  "after": {
+    "accounts": 2,
+    "saves": 2,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 0
+  },
+  "cleanupPassed": true
+}

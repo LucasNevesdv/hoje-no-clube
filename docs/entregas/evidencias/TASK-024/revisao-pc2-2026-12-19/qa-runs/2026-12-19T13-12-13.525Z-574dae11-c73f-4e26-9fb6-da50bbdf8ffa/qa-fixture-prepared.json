@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-19T13:12:14.109Z",
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": null
+  },
+  "prepared": {
+    "sourceSha256": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "projectionVersion": 1,
+    "rulesVersion": 2,
+    "reused": false,
+    "preparationMs": 53,
+    "playerCount": 5,
+    "clubCount": 3,
+    "divisionCount": 2,
+    "calendarRowCount": 24,
+    "editionCount": 0,
+    "matchCount": 0,
+    "preparedBytes": 6563
+  },
+  "source": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c"
+}

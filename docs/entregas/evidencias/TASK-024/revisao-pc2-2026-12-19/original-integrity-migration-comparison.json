@@ -1,0 +1,34 @@
+{
+    "compared":  "pre-existing table row counts and digests; schema identity; new tables listed separately",
+    "baselineAt":  "2026-12-19T13:09:24.653Z",
+    "afterAt":  "2026-12-19T15:02:16.366Z",
+    "databases":  [
+                      {
+                          "database":  "gestor_futebol_dev",
+                          "baselineTables":  41,
+                          "postTables":  46,
+                          "missing":  [
+
+                                      ],
+                          "changedExisting":  [
+
+                                              ],
+                          "addedTables":  5,
+                          "addedRows":  0
+                      },
+                      {
+                          "database":  "gestor_futebol_test",
+                          "baselineTables":  41,
+                          "postTables":  46,
+                          "missing":  [
+
+                                      ],
+                          "changedExisting":  [
+
+                                              ],
+                          "addedTables":  5,
+                          "addedRows":  0
+                      }
+                  ],
+    "preserved":  true
+}

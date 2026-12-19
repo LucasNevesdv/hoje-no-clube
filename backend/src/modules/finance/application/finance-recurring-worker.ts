@@ -65,7 +65,7 @@ export function createFinanceRecurringWorker(unitOfWork: UnitOfWork<RecurringTra
             { accountId: row.rows[0]!.account_id, saveId: options.saveId! }, services, options.effectiveDate));
           return { ...result, saveId: options.saveId };
         } catch (error) {
-          return { claimed: false, blocked: [{ saveId: options.saveId, reason: error instanceof Error ? error.message : "UNKNOWN_ERROR" }] };
+          return { claimed: false, blocked: [{ saveId: options.saveId, reason: error instanceof FinanceObligationOriginConflictError ? error.code : error instanceof Error ? error.message : "UNKNOWN_ERROR" }] };
         }
       }
       const blocked: Array<{ saveId: string; reason: string }> = [];

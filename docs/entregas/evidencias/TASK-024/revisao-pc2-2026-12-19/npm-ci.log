@@ -1,0 +1,18 @@
+
+added 212 packages, and audited 215 packages in 59s
+
+59 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+node.exe : npm notice
+No linha:4 caractere:1
++ & "$taskNodeBin\node.exe" 'C:\Users\Inclu\AppData\Local\npm-cache\_np ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm notice:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

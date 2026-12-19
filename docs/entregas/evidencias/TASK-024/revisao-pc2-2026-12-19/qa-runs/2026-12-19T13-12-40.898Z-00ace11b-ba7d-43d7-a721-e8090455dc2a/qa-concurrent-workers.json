@@ -1,0 +1,126 @@
+{
+  "at": "2026-12-19T13:12:41.113Z",
+  "checks": [
+    {
+      "label": "qa-identity",
+      "passed": true,
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5437,
+      "cluster": "7720998529297593604"
+    },
+    {
+      "label": "qa-before",
+      "passed": true,
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+      "official_players": 0
+    },
+    {
+      "label": "save-ready",
+      "passed": true
+    },
+    {
+      "label": "job-requested",
+      "passed": true,
+      "target": "2027-01-31"
+    },
+    {
+      "label": "two-worker-processes-one-day-and-one-settlement-per-source",
+      "passed": true,
+      "worldDate": "2027-01-31",
+      "status": "completed",
+      "jobId": "4ec2a2c6-8fda-4a0b-92be-dff714849c2e",
+      "money": {
+        "settled": 4,
+        "unique_settlements": 4,
+        "transactions": 4,
+        "cash_delta": "-800000",
+        "day_receipts": 30
+      }
+    },
+    {
+      "0": {
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      "1": {
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      "label": "two-worker-processes-terminated",
+      "passed": true
+    }
+  ],
+  "workers": [
+    {
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    {
+      "code": null,
+      "signal": "SIGKILL"
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 0
+  },
+  "finished": [
+    {
+      "type": "finished",
+      "steps": 100,
+      "row": {
+        "processing_date": null,
+        "cursor_date": "2027-01-31",
+        "status": "completed",
+        "world_date": "2027-01-31",
+        "january_settled": 4
+      }
+    },
+    {
+      "type": "finished",
+      "steps": 96,
+      "row": {
+        "processing_date": null,
+        "cursor_date": "2027-01-31",
+        "status": "completed",
+        "world_date": "2027-01-31",
+        "january_settled": 4
+      }
+    }
+  ],
+  "result": {
+    "worldDate": "2027-01-31",
+    "status": "completed",
+    "jobId": "4ec2a2c6-8fda-4a0b-92be-dff714849c2e",
+    "money": {
+      "settled": 4,
+      "unique_settlements": 4,
+      "transactions": 4,
+      "cash_delta": "-800000",
+      "day_receipts": 30
+    }
+  },
+  "workerCleanup": [
+    {
+      "status": "fulfilled"
+    },
+    {
+      "status": "fulfilled"
+    }
+  ],
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "active": "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "official_players": 0
+  },
+  "cleanupPassed": true
+}

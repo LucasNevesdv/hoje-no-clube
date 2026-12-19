@@ -1,0 +1,85 @@
+{
+  "at": "2026-12-19T13:14:37.797Z",
+  "results": [
+    {
+      "mode": "current",
+      "saveId": "13c506b0-08da-59bd-bef5-06d1d062db63",
+      "start": "2027-01-31",
+      "job": {
+        "status": "diagnostic",
+        "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_OBLIGATION_ORIGIN_CONFLICT",
+        "cursor_date": "2027-01-31",
+        "processing_date": null
+      },
+      "error": "FINANCE_RECURRING_BLOCKED:FINANCE_OBLIGATION_ORIGIN_CONFLICT",
+      "retry": {
+        "claimed": false
+      },
+      "beforeFailure": {
+        "revision": "3",
+        "world_date": "2027-01-31",
+        "events": 3,
+        "receipts": 4,
+        "outbox": 3,
+        "obligations": "1b9955b60ed9212f60db377529314f98",
+        "transactions": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "afterFailure": {
+        "revision": "3",
+        "world_date": "2027-01-31",
+        "events": 3,
+        "receipts": 4,
+        "outbox": 3,
+        "obligations": "1b9955b60ed9212f60db377529314f98",
+        "transactions": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "conflictRows": [
+        {
+          "amount_cents": "101",
+          "state": "scheduled",
+          "settlement_transaction_id": null
+        }
+      ]
+    },
+    {
+      "mode": "processing",
+      "saveId": "ff616880-3426-5f43-aac8-5cd978b6229c",
+      "start": "2027-01-30",
+      "job": {
+        "status": "diagnostic",
+        "failure_code": "FINANCE_RECURRING_BLOCKED:FINANCE_OBLIGATION_ORIGIN_CONFLICT",
+        "cursor_date": "2027-01-30",
+        "processing_date": "2027-01-31"
+      },
+      "error": "FINANCE_RECURRING_BLOCKED:FINANCE_OBLIGATION_ORIGIN_CONFLICT",
+      "retry": {
+        "claimed": false
+      },
+      "beforeFailure": {
+        "revision": "4",
+        "world_date": "2027-01-30",
+        "events": 4,
+        "receipts": 5,
+        "outbox": 4,
+        "obligations": "96b666c61b1cd8e90a3e3fd247a6bd58",
+        "transactions": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "afterFailure": {
+        "revision": "4",
+        "world_date": "2027-01-30",
+        "events": 4,
+        "receipts": 5,
+        "outbox": 4,
+        "obligations": "96b666c61b1cd8e90a3e3fd247a6bd58",
+        "transactions": "d41d8cd98f00b204e9800998ecf8427e"
+      },
+      "conflictRows": [
+        {
+          "amount_cents": "101",
+          "state": "scheduled",
+          "settlement_transaction_id": null
+        }
+      ]
+    }
+  ]
+}
