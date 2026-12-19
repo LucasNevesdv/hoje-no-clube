@@ -34,3 +34,7 @@ O launcher valida role, banco, porta, cluster, owner, marcador, catálogo, migra
 - Teste focado `postgres-finance-due-query.test.ts`: 2/2.
 - `npm run lint`, `npm run typecheck`, `npm run verify:architecture` e `npm run build`: aprovados localmente.
 - Suíte completa, migrations efêmeras e E2E serão atestados pelo workflow de CI no commit publicado; o banco local persistente não foi escolhido para execução destrutiva da suíte.
+
+## Publicação e CI
+
+Commit publicado em `origin/homologação`: `7934411a50bc02f81137aa1967341fdb1ea69499`. [Actions #72](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/50519705589) passou `npm ci`, provisionamento/migrations efêmeros, lint, typecheck, arquitetura, suíte completa, E2E Chromium, cleanup e build. TASK-024 permanece `EM_ANDAMENTO`: este CI valida o commit, mas a meta de desempenho continua não atendida.
