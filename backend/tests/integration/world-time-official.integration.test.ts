@@ -107,6 +107,34 @@ async function sqlCounters() {
     FROM pg_stat_user_functions WHERE schemaname='public' ORDER BY total_time DESC`);
   return { available: true, rows: result.rows, functions: functions.rows };
 }
+async function resetCleanProfileStats(): Promise<void> {
+  if (process.env.WORLD_TIME_CLEAN_PROFILE !== '1') return;
+  if (statsAdmin === admin || !statsIdentityVerified) throw new Error('Clean profile needs verified QA superuser connection');
+  await statsAdmin.query('SELECT pg_stat_statements_reset()');
+  await statsAdmin.query('SELECT pg_stat_reset()');
+}
+function sampleCleanProfileActivity(): { stop: () => Promise<{ samples: Array<Record<string, unknown>>; invalid: Array<Record<string, unknown>> }> } {
+  if (process.env.WORLD_TIME_CLEAN_PROFILE !== '1') return { stop: async () => ({ samples: [], invalid: [] }) };
+  const tag = process.env.PGAPPNAME;
+  if (!tag?.startsWith('task024-e0-')) throw new Error('Clean profile requires unique PGAPPNAME');
+  const samples: Array<Record<string, unknown>> = [];
+  const invalid: Array<Record<string, unknown>> = [];
+  let active: Promise<void> | null = null;
+  const sample = () => {
+    if (active) return;
+    active = (async () => {
+      const result = await statsAdmin.query<{ pid: number; datname: string | null; application_name: string; state: string | null }>(
+        `SELECT pid,datname,application_name,state FROM pg_stat_activity
+         WHERE backend_type='client backend' AND pid<>pg_backend_pid() ORDER BY pid`);
+      const observed = { at: new Date().toISOString(), clients: result.rows };
+      samples.push(observed);
+      if (result.rows.some(row => row.datname !== 'gestor_futebol_test' || row.application_name !== tag)) invalid.push(observed);
+    })().finally(() => { active = null; });
+  };
+  sample();
+  const interval = setInterval(sample, 1000);
+  return { stop: async () => { clearInterval(interval); if (active) await active; return { samples, invalid }; } };
+}
 afterAll(async () => {
   try {
     // Never race account cleanup against a worker after a failed/timed-out assertion.
@@ -209,8 +237,18 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
     }, null, 2));
     expect(request.job?.targetDate).toBe(state.nextCommitment!.date);
     expect(request.noCommitment).toBe(false);
-    const workerMs = await runNormalWorker(context.saveId, club.calendar_type);
+    await resetCleanProfileStats();
+    const activitySampler = sampleCleanProfileActivity();
+    let workerMs: number;
+    let activity: Awaited<ReturnType<typeof activitySampler.stop>>;
+    try { workerMs = await runNormalWorker(context.saveId, club.calendar_type); }
+    finally {
+      activity = await activitySampler.stop();
+      if (process.env.WORLD_TIME_CLEAN_PROFILE === '1')
+        await writeFile(resolve(output, `${club.calendar_type}-activity.json`), JSON.stringify(activity, null, 2));
+    }
     const sqlAfter = await sqlCounters();
+    if (process.env.WORLD_TIME_CLEAN_PROFILE === '1') expect(activity!.invalid).toHaveLength(0);
     await writeFile(resolve(output, `${club.calendar_type}-sql.json`), JSON.stringify({ before: sqlBefore, after: sqlAfter }, null, 2));
     const after = await composition.worldAdvance.state(context);
     if (process.env.WORLD_TIME_PROFILE_MAX_STEPS) {
