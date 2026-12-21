@@ -15,7 +15,9 @@ export class PostgresDailyFinanceProcessor {
 
   async process(transaction: WorldTimeTransaction, context: SaveContext, gameDate: string,
     effectiveDate: string | null): Promise<{ changed: boolean; finalRevision: string;
-      readMs: number; calculationMs: number; writeMs: number; writeStages: Record<string, number> }> {
+      readMs: number; calculationMs: number; writeMs: number;
+      readStages: Record<string, number>; calculationStages: Record<string, number>;
+      writeStages: Record<string, number> }> {
     const tx = transaction as FinanceWorldTransaction;
     if (!tx.finance || typeof tx.query !== 'function') throw new Error('FINANCE_DAILY_TRANSACTION_NOT_COMPOSED');
     const readStarted = performance.now();
@@ -32,6 +34,7 @@ export class PostgresDailyFinanceProcessor {
     const writeStages = changed ? await new PostgresDailyFinanceWriter(tx).write(context, current, plan) : {};
     return { changed, finalRevision: plan.finalRevision,
       readMs: calculationStarted - readStarted, calculationMs: writeStarted - calculationStarted,
-      writeMs: performance.now() - writeStarted, writeStages };
+      writeMs: performance.now() - writeStarted, readStages: loaded.readStages,
+      calculationStages: plan.calculationStages, writeStages };
   }
 }

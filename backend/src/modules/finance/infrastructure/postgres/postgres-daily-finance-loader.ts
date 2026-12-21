@@ -15,6 +15,7 @@ const parts = <T>(rows: readonly T[], size = 5000): T[][] => {
 };
 
 export interface LoadedDailyFinance {
+  readStages: Record<string, number>;
   originContracts: RecurringContracts;
   recurringProgress: { schedule: RecurringProgress | null; due: RecurringProgress | null };
   materialized: MaterializedRecurringInput[];
@@ -31,60 +32,68 @@ export class PostgresDailyFinanceLoader {
     private readonly hasher: PayloadHasher) {}
 
   async load(context: SaveContext, career: FinanceCareer, gameDate: string): Promise<LoadedDailyFinance> {
+    const readStages: Record<string, number> = {};
+    const measure = async <T>(name: string, work: () => Promise<T> | T): Promise<T> => {
+      const started = performance.now();
+      try { return await work(); }
+      finally { readStages[name] = performance.now() - started; }
+    };
     const dateCareer = { ...career, worldDate: gameDate };
-    const originEvents = await this.db.query<Record<string, unknown>>(
+    const originEvents = await measure('originEventsMs', () => this.db.query<Record<string, unknown>>(
       `SELECT event_id,event_type,effective_game_date::text,payload,aggregate_revision::text
          FROM events WHERE account_id=$1 AND save_id=$2
            AND event_type IN ('save.initialization-requested','save.initialization-completed')
-         ORDER BY aggregate_revision,event_index`, [context.accountId, context.saveId]);
-    const originReceipts = await this.db.query<Record<string, unknown>>(
+         ORDER BY aggregate_revision,event_index`, [context.accountId, context.saveId]));
+    const originReceipts = await measure('originReceiptsMs', () => this.db.query<Record<string, unknown>>(
       `SELECT command_id,command_type,expected_revision::text,result
          FROM command_receipts WHERE account_id=$1 AND save_id=$2
            AND command_type IN ('save.create','save.initialization-completed')
-         ORDER BY expected_revision,recorded_at`, [context.accountId, context.saveId]);
+         ORDER BY expected_revision,recorded_at`, [context.accountId, context.saveId]));
     const origin = resolveCareerOrigin(context.saveId, originEvents.rows, originReceipts.rows);
     if (!origin) throw new Error('FINANCE_RECURRING_CAREER_ORIGIN_MISSING');
-    const clubs = await this.db.query<RecurringClub & Record<string, unknown>>(
+    const clubs = await measure('catalogClubsMs', () => this.db.query<RecurringClub & Record<string, unknown>>(
       `SELECT id,name,financial_data FROM catalog_clubs WHERE source_sha256=$1
-         ORDER BY id COLLATE "C"`, [career.catalogVersion]);
+         ORDER BY id COLLATE "C"`, [career.catalogVersion]));
     const firstCompetence = origin.date.slice(0, 7), lastCompetence = gameDate.slice(0, 7);
-    const originContracts = await this.finance.loadRecurringContracts(context, dateCareer, origin,
-      clubs.rows, firstCompetence, lastCompetence);
-    const progressRows = await this.db.query<{ stage: string; competence: string; cursor_club_id: string | null; completed: boolean }>(
+    const originContracts = await measure('recurringContractsMs', () => this.finance.loadRecurringContracts(
+      context, dateCareer, origin, clubs.rows, firstCompetence, lastCompetence));
+    const progressRows = await measure('progressMs', () => this.db.query<{ stage: string; competence: string; cursor_club_id: string | null; completed: boolean }>(
       `SELECT 'schedule' AS stage,competence::text,cursor_club_id,completed
          FROM save_finance_recurring_schedule_progress WHERE account_id=$1 AND save_id=$2
        UNION ALL
        SELECT 'due' AS stage,competence::text,cursor_club_id,completed
          FROM save_finance_recurring_progress WHERE account_id=$1 AND save_id=$2`,
-      [context.accountId, context.saveId]);
+      [context.accountId, context.saveId]));
     const recurringProgress: LoadedDailyFinance['recurringProgress'] = { schedule: null, due: null };
     for (const row of progressRows.rows) {
       if (row.stage !== 'schedule' && row.stage !== 'due') throw new Error('FINANCE_RECURRING_PROGRESS_STAGE_INVALID');
       recurringProgress[row.stage] = { competence: row.competence,
         cursorClubId: row.cursor_club_id, completed: row.completed };
     }
-    const candidate = planDailyRecurringBatches(originContracts, gameDate, recurringProgress,
-      [], career.catalogVersion, this.hasher);
+    const candidate = await measure('recurringCandidateMs', () => planDailyRecurringBatches(
+      originContracts, gameDate, recurringProgress, [], career.catalogVersion, this.hasher));
     const allInputs = candidate.batches.flatMap(batch => batch.inputs);
     const materialized: MaterializedRecurringInput[] = [];
-    for (const batch of parts(allInputs)) materialized.push(
-      ...await this.finance.findRecurringObligationsByOrigins(context, batch));
+    await measure('materializedOriginsMs', async () => {
+      for (const batch of parts(allInputs)) materialized.push(
+        ...await this.finance.findRecurringObligationsByOrigins(context, batch));
+    });
 
     const receiptKeys = candidate.batches.map(batch => batch.key);
-    const receipts = await this.db.query<{
+    const receipts = await measure('existingReceiptsMs', () => this.db.query<{
       idempotency_key: string; command_type: string; schema_version: number;
       expected_revision: string; payload_hash: string; result: ExistingReceipt['result'];
     }>(
       `SELECT idempotency_key,command_type,schema_version,expected_revision::text,payload_hash,result
          FROM command_receipts WHERE account_id=$1 AND save_id=$2
            AND (idempotency_key=ANY($3::text[]) OR idempotency_key LIKE $4)`,
-      [context.accountId, context.saveId, receiptKeys, `finance-due:${gameDate}:%`]);
+      [context.accountId, context.saveId, receiptKeys, `finance-due:${gameDate}:%`]));
     const existingReceipts = new Map(receipts.rows.map(row => [row.idempotency_key, {
       key: row.idempotency_key, commandType: row.command_type, schemaVersion: row.schema_version,
       expectedRevision: row.expected_revision, payloadHash: row.payload_hash, result: row.result
     }]));
-    const balances = await this.loadBalances(context, career);
-    const openRows = await this.db.query<{
+    const balances = await measure('balancesMs', () => this.loadBalances(context, career));
+    const openRows = await measure('openAlertsMs', () => this.db.query<{
       club_id: string; game_date: string; due_cents: string; cash_cents: string;
       shortfall_cents: string; state: 'open';
     }>(
@@ -92,15 +101,15 @@ export class PostgresDailyFinanceLoader {
          FROM save_finance_obligation_alerts WHERE account_id=$1 AND save_id=$2
            AND state='open' AND game_date<=$3::date
          ORDER BY club_id COLLATE "C",game_date`,
-      [context.accountId, context.saveId, gameDate]);
+      [context.accountId, context.saveId, gameDate]));
     const openAlerts: FinanceObligationAlert[] = openRows.rows.map(row => ({
       clubId: row.club_id, gameDate: row.game_date, dueCents: row.due_cents,
       cashCents: row.cash_cents, shortfallCents: row.shortfall_cents, state: row.state
     }));
-    return { originContracts, recurringProgress, materialized,
-      scheduledDue: await this.finance.readDueObligations(context, gameDate),
-      overdue: await this.finance.readOverduePayablesForDay(context, gameDate),
-      openAlerts, balances, existingReceipts };
+    const scheduledDue = await measure('dueObligationsMs', () => this.finance.readDueObligations(context, gameDate));
+    const overdue = await measure('overduePayablesMs', () => this.finance.readOverduePayablesForDay(context, gameDate));
+    return { originContracts, recurringProgress, materialized, scheduledDue, overdue,
+      openAlerts, balances, existingReceipts, readStages };
   }
 
   private async loadBalances(context: SaveContext, career: FinanceCareer): Promise<Map<string, bigint>> {

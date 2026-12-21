@@ -73,6 +73,15 @@ export class PostgresDailyFinanceWriter {
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_RECEIPT_WRITE_CONFLICT');
     }
     mark('receiptsMs');
+    // The fresh batch of receipts has no useful planner statistics until commit.
+    // Keep RI probes from scanning the growing receipt table for every event.
+    const priorSeqScan = plan.events.length
+      ? (await this.measuredQuery('SELECT current_setting(\'enable_seqscan\') AS setting')).rows[0]?.setting
+      : null;
+    if (priorSeqScan !== null) {
+      if (priorSeqScan !== 'on' && priorSeqScan !== 'off') throw new Error('FINANCE_DAILY_SEQSCAN_SETTING_INVALID');
+      await this.measuredQuery('SET LOCAL enable_seqscan = off');
+    }
     for (const batch of chunks(plan.events)) {
       const result = await this.measuredQuery(
         `INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,
@@ -92,6 +101,7 @@ export class PostgresDailyFinanceWriter {
         [context.accountId, context.saveId, batch.map(row => row.eventId)]);
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_OUTBOX_WRITE_CONFLICT');
     }
+    if (priorSeqScan !== null) await this.measuredQuery(`SET LOCAL enable_seqscan = ${priorSeqScan}`);
     mark('outboxMs');
     for (const batch of chunks(plan.settlements)) {
       const result = await this.measuredQuery(

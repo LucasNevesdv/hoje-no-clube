@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-21T17:54:39.533Z",
+  "id": {
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "marker": "futebas:task-004:test"
+  },
+  "backend": {
+    "pid": 25124,
+    "datname": "gestor_futebol_test",
+    "usename": "futebas_app",
+    "application_name": "task024-e4-readcalc-one",
+    "state": "active",
+    "query": "INSERT INTO event_outbox(event_id,account_id,save_id)\n         SELECT id::uuid,$1,$2 FROM unnest($3::text[]) AS ids(id)",
+    "xact_age": {
+      "minutes": 4,
+      "seconds": 20,
+      "milliseconds": 680.814
+    }
+  },
+  "cancel": {
+    "canceled": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-21T17:54:26.603Z",
+  "identity": {
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "rows": [
+    {
+      "calls": "14",
+      "rows": "65186",
+      "total_exec_time": 202909.0437,
+      "mean_exec_time": 14493.503121428574,
+      "query": "INSERT INTO event_outbox(event_id,account_id,save_id)\n         SELECT id::uuid,$1,$2 FROM unnest($3::text[]) AS ids(id)"
+    },
+    {
+      "calls": "59",
+      "rows": "59",
+      "total_exec_time": 84.91419999999998,
+      "mean_exec_time": 1.4392237288135599,
+      "query": "INSERT INTO event_outbox (event_id, account_id, save_id) VALUES ($1, $2, $3)"
+    }
+  ]
+}

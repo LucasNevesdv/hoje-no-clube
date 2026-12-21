@@ -1,0 +1,104 @@
+{
+  "at": "2026-12-21T17:56:39.696Z",
+  "id": {
+    "db": "gestor_futebol_test",
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "marker": "futebas:task-004:test"
+  },
+  "counts": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "queue": 0,
+    "arm": 0
+  },
+  "fk": [
+    {
+      "calls": "319629",
+      "total_exec_time": 255926.794100032,
+      "mean_exec_time": 0.8006995425947018,
+      "rows": "319629",
+      "query": "SELECT $4 FROM ONLY \"public\".\"command_receipts\" x WHERE \"account_id\" OPERATOR(pg_catalog.=) $1 AND \"save_id\" OPERATOR(pg_catalog.=) $2 AND \"command_id\" OPERATOR(pg_catalog.=) $3 FOR KEY SHARE OF x"
+    },
+    {
+      "calls": "2",
+      "total_exec_time": 0.7447,
+      "mean_exec_time": 0.37235,
+      "rows": "481",
+      "query": "DELETE FROM ONLY \"public\".\"command_receipts\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\""
+    }
+  ],
+  "indexes": [
+    {
+      "relname": "command_receipts",
+      "indexrelname": "command_receipts_account_id_save_id_command_id_key",
+      "idx_scan": "230",
+      "idx_tup_read": "22890",
+      "idx_tup_fetch": "22679"
+    },
+    {
+      "relname": "command_receipts",
+      "indexrelname": "command_receipts_account_id_save_id_idempotency_key_key",
+      "idx_scan": "1",
+      "idx_tup_read": "212",
+      "idx_tup_fetch": "212"
+    },
+    {
+      "relname": "command_receipts",
+      "indexrelname": "command_receipts_pkey",
+      "idx_scan": "197492",
+      "idx_tup_read": "197491",
+      "idx_tup_fetch": "197491"
+    },
+    {
+      "relname": "event_outbox",
+      "indexrelname": "event_outbox_pending_idx",
+      "idx_scan": "30",
+      "idx_tup_read": "1",
+      "idx_tup_fetch": "0"
+    },
+    {
+      "relname": "event_outbox",
+      "indexrelname": "event_outbox_pkey",
+      "idx_scan": "40488",
+      "idx_tup_read": "50682",
+      "idx_tup_fetch": "40487"
+    },
+    {
+      "relname": "events",
+      "indexrelname": "events_account_id_save_id_aggregate_revision_event_index_key",
+      "idx_scan": "1",
+      "idx_tup_read": "10190",
+      "idx_tup_fetch": "10190"
+    },
+    {
+      "relname": "events",
+      "indexrelname": "events_account_id_save_id_event_id_key",
+      "idx_scan": "40321",
+      "idx_tup_read": "60697",
+      "idx_tup_fetch": "50510"
+    },
+    {
+      "relname": "events",
+      "indexrelname": "events_command_fk_idx",
+      "idx_scan": "102236",
+      "idx_tup_read": "2781619790",
+      "idx_tup_fetch": "2781609603"
+    },
+    {
+      "relname": "events",
+      "indexrelname": "events_initialization_lookup_idx",
+      "idx_scan": "212",
+      "idx_tup_read": "274",
+      "idx_tup_fetch": "274"
+    },
+    {
+      "relname": "events",
+      "indexrelname": "events_pkey",
+      "idx_scan": "9992",
+      "idx_tup_read": "12224",
+      "idx_tup_fetch": "9990"
+    }
+  ]
+}

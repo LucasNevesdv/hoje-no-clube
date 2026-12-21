@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-21T17:52:33.717Z",
+  "identity": {
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "rows": [
+    {
+      "relname": "command_receipts",
+      "n_live_tup": "269",
+      "n_dead_tup": "11",
+      "vacuum_count": "0",
+      "autovacuum_count": "0",
+      "last_vacuum": null,
+      "last_autovacuum": null,
+      "bytes": "4186112"
+    },
+    {
+      "relname": "event_outbox",
+      "n_live_tup": "10246",
+      "n_dead_tup": "10",
+      "vacuum_count": "0",
+      "autovacuum_count": "1",
+      "last_vacuum": null,
+      "last_autovacuum": "2026-12-21T17:50:41.403Z",
+      "bytes": "42934272"
+    },
+    {
+      "relname": "events",
+      "n_live_tup": "10246",
+      "n_dead_tup": "8",
+      "vacuum_count": "0",
+      "autovacuum_count": "1",
+      "last_vacuum": null,
+      "last_autovacuum": "2026-12-21T17:50:44.973Z",
+      "bytes": "228646912"
+    },
+    {
+      "relname": "save_finance_entries",
+      "n_live_tup": "0",
+      "n_dead_tup": "0",
+      "vacuum_count": "0",
+      "autovacuum_count": "0",
+      "last_vacuum": null,
+      "last_autovacuum": null,
+      "bytes": "83525632"
+    },
+    {
+      "relname": "save_finance_obligations",
+      "n_live_tup": "9978",
+      "n_dead_tup": "4",
+      "vacuum_count": "0",
+      "autovacuum_count": "1",
+      "last_vacuum": null,
+      "last_autovacuum": "2026-12-21T17:50:49.889Z",
+      "bytes": "225255424"
+    },
+    {
+      "relname": "save_finance_transactions",
+      "n_live_tup": "0",
+      "n_dead_tup": "0",
+      "vacuum_count": "0",
+      "autovacuum_count": "0",
+      "last_vacuum": null,
+      "last_autovacuum": null,
+      "bytes": "95756288"
+    }
+  ]
+}

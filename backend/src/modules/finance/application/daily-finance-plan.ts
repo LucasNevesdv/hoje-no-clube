@@ -64,6 +64,7 @@ export interface PlannedProgress {
   completed: boolean;
 }
 export interface DailyFinancePlan {
+  calculationStages: Record<string, number>;
   receipts: PlannedReceipt[];
   events: PlannedEvent[];
   obligations: PlannedObligation[];
@@ -92,6 +93,9 @@ export function planDailyFinance(input: {
   hasher: PayloadHasher;
 }): DailyFinancePlan {
   const { career, gameDate, ids, hasher } = input;
+  const calculationStages: Record<string, number> = {};
+  let stageStarted = performance.now();
+  const mark = (name: string) => { calculationStages[name] = performance.now() - stageStarted; stageStarted = performance.now(); };
   let revision = career.revision;
   const receipts: PlannedReceipt[] = [], events: PlannedEvent[] = [], obligations: PlannedObligation[] = [];
   const settlements: PlannedSettlement[] = [], overdue: PlannedOverdue[] = [], alerts: PlannedAlert[] = [];
@@ -120,6 +124,7 @@ export function planDailyFinance(input: {
 
   const recurring = planDailyRecurringBatches(input.originContracts, gameDate, input.recurringProgress,
     input.materialized, career.catalogVersion, hasher);
+  mark('recurringPlanMs');
   for (const batch of recurring.batches) {
     progress.push({ stage: batch.stage, competence: batch.competence,
       cursorClubId: batch.cursorClubId, completed: batch.completed });
@@ -146,6 +151,7 @@ export function planDailyFinance(input: {
         originFingerprint: hasher.hash(row as unknown as JsonValue), createdGameDate: gameDate });
     });
   }
+  mark('obligationReceiptsEventsMs');
 
   const newDue: FinanceObligation[] = obligations.filter(row => row.input.dueDate <= gameDate).map(row => ({
     obligationId: row.obligationId, accountId: career.accountId, saveId: career.saveId,
@@ -162,9 +168,12 @@ export function planDailyFinance(input: {
     settledGameDate: null, settlementTransactionId: null, settlementEventId: null,
     settledByType: null, settledById: null
   }));
+  mark('newDueMapMs');
   const duePlan = planDailyDueSteps([...input.scheduledDue, ...newDue], gameDate, input.balances);
+  mark('dueSelectionMs');
   const alertPlan = planDailyDueAlertState({ gameDate, steps: duePlan.steps,
     overdueAtStart: input.overdue, openAlertsAtStart: input.openAlerts, balancesAtStart: input.balances });
+  mark('alertPlanMs');
   const alertEffects = alertPlan.effects;
   const effectsByStep = new Map<number, DailyAlertEffect[]>();
   for (const effect of alertEffects) {
@@ -245,6 +254,7 @@ export function planDailyFinance(input: {
         commandId: receipt.commandId, revision: revision.toString() });
     }
   });
-  return { receipts, events, obligations, settlements, overdue, alerts, progress,
+  mark('dueReceiptsEventsMs');
+  return { calculationStages, receipts, events, obligations, settlements, overdue, alerts, progress,
     finalRevision: revision.toString(), finalBalances: duePlan.balances };
 }

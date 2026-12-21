@@ -1,0 +1,3505 @@
+{
+  "samples": [
+    {
+      "at": "2026-12-21T17:49:52.281Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:49:53.288Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle in transaction"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:49:54.295Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle in transaction"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:49:55.296Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:49:56.299Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:49:57.303Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:49:58.307Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:49:59.312Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:00.320Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:01.326Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:02.329Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:03.335Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:04.338Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:05.347Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:06.354Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:07.359Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:08.363Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:09.370Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:10.376Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:11.377Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:12.385Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:13.392Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:14.398Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:15.408Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:16.415Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:17.421Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:18.428Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:19.436Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle in transaction"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:20.444Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle in transaction"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:21.452Z",
+      "clients": [
+        {
+          "pid": 10652,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 24808,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle"
+        },
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle in transaction"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:22.457Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle in transaction"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:23.464Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle in transaction"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:24.472Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle in transaction"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:25.480Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle in transaction"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:26.486Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "idle in transaction"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:27.491Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:28.496Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:29.500Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:30.508Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:31.511Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:32.518Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:33.518Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:34.524Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:35.533Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:36.538Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:37.544Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:38.549Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:39.551Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:40.554Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:41.560Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:42.568Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:43.578Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:44.580Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:45.589Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:46.593Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:47.600Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:48.607Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:49.609Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:50.609Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:51.622Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:52.625Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:53.628Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:54.636Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:55.642Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:56.649Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:57.659Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:58.663Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:50:59.670Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:00.676Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:01.682Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:02.686Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:03.695Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:04.703Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:05.706Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:06.714Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:07.719Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:08.721Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:09.729Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:10.732Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:11.735Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:12.745Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:13.750Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:14.760Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:15.774Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:16.789Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:17.797Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:18.799Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:19.811Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:20.813Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:21.820Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:22.827Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:23.838Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:24.843Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:25.849Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:26.855Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:27.861Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:28.867Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:29.874Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:30.880Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:31.889Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:32.890Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:33.895Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:34.902Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:35.915Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:36.919Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:37.921Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:38.923Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:39.932Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:40.939Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:41.947Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:42.949Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:43.952Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:44.956Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:45.960Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:46.964Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:47.966Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:48.969Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:49.970Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:50.974Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:51.980Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:52.982Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:53.984Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:55.000Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:56.006Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:57.016Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:58.023Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:51:59.030Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:00.036Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:01.044Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:02.048Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:03.050Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:04.055Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:05.057Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:06.070Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:07.071Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:08.078Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:09.080Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:10.084Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:11.086Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:12.088Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:13.090Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:14.094Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:15.098Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:16.105Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:17.108Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:18.118Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:19.122Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:20.126Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:21.133Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:22.141Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:23.154Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:24.159Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:25.165Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:26.170Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:27.174Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:28.180Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:29.188Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:30.190Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:31.193Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:32.201Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:33.209Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:34.216Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:35.225Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:36.234Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:37.239Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:38.245Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:39.247Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:40.256Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:41.258Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:42.260Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:43.273Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:44.279Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:45.284Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:46.294Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:47.298Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:48.305Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:49.310Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:50.317Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:51.321Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:52.324Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:53.337Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:54.344Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:55.352Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:56.357Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:57.372Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:58.373Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:52:59.387Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:00.392Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:01.400Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:02.404Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:03.404Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:04.409Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:05.415Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:06.421Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:07.424Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:08.429Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:09.434Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:10.439Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:11.446Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:12.451Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:13.454Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:14.459Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:15.464Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:16.464Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:17.470Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:18.477Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:19.481Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:20.480Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:21.490Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:22.497Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:23.499Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:24.501Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:25.508Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:26.511Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:27.517Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:28.523Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:29.531Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:30.544Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:31.549Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:32.554Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:33.559Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:34.564Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:35.572Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:36.575Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:37.581Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:38.588Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:39.595Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:40.602Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:41.610Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:42.617Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:43.621Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:44.628Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:45.633Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:46.635Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:47.638Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:48.651Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:49.654Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:50.658Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:51.664Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:52.668Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:53.674Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:54.683Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:55.697Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:56.699Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:57.705Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:58.720Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:53:59.727Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:00.728Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:01.733Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:02.736Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:03.743Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:04.746Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:05.760Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:06.765Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:07.772Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:08.775Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:09.777Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:10.779Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:11.785Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:12.792Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:13.802Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:14.809Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:15.816Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:16.819Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:17.826Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:18.831Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:19.837Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:20.844Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:21.851Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:22.855Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:23.859Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:24.865Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:25.874Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:26.883Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:27.889Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:28.894Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:29.900Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:30.906Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:31.909Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:32.917Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:33.932Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:34.942Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:35.949Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:36.956Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:37.963Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T17:54:38.967Z",
+      "clients": [
+        {
+          "pid": 25124,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-readcalc-one",
+          "state": "active"
+        }
+      ]
+    }
+  ],
+  "invalid": []
+}
