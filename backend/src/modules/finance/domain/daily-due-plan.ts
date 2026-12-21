@@ -35,37 +35,40 @@ export function planDailyDueSteps(obligations: FinanceObligation[], gameDate: st
     if (balance === undefined) throw new Error('FINANCE_DUE_PAYER_OPENING_MISSING');
     return [id, balance.toString()];
   }));
-  while (pending.length) {
-    const external = pending.filter(row => row.direction === 'receivable' && row.counterpartyType !== 'club')
-      .sort(byStorageOrder).slice(0, 256);
+  const external = pending.filter(row => row.direction === 'receivable' && row.counterpartyType !== 'club')
+    .sort(byStorageOrder);
+  const grouped = new Map<string, { total: bigint; obligations: FinanceObligation[] }>();
+  for (const row of pending) {
+    if (row.direction === 'receivable' && row.counterpartyType !== 'club') continue;
+    const id = payer(row);
+    if (!id) throw new Error('FINANCE_DUE_PAYER_MISSING');
+    const group = grouped.get(id) ?? { total: 0n, obligations: [] };
+    group.total += BigInt(row.amountCents);
+    group.obligations.push(row);
+    grouped.set(id, group);
+  }
+  const payerIds = [...grouped.keys()].sort(compareFinanceText);
+  let externalCursor = 0;
+  while (externalCursor < external.length || payerIds.length) {
     let chosen: FinanceObligation[], payerClubIds: string[], kind: DailyDueStep['kind'];
-    if (external.length) {
-      chosen = external;
+    if (externalCursor < external.length) {
+      chosen = external.slice(externalCursor, externalCursor + 256);
+      externalCursor += chosen.length;
       payerClubIds = [];
       kind = 'external';
     } else {
-      const grouped = new Map<string, bigint>();
-      for (const row of pending) {
-        const id = payer(row);
-        if (!id) throw new Error('FINANCE_DUE_PAYER_MISSING');
-        grouped.set(id, (grouped.get(id) ?? 0n) + BigInt(row.amountCents));
-      }
-      const groups = [...grouped].sort(([a], [b]) => compareFinanceText(a, b));
-      const affordable = groups.filter(([id,total]) => {
+      const affordable = payerIds.filter(id => {
         const cash = balances.get(id);
         if (cash === undefined) throw new Error('FINANCE_DUE_PAYER_OPENING_MISSING');
-        return total <= cash;
+        return grouped.get(id)!.total <= cash;
       }).slice(0, 16);
-      const selected = affordable.length ? affordable : groups.slice(0, 16);
-      payerClubIds = selected.map(([id]) => id);
-      const selectedSet = new Set(payerClubIds);
-      chosen = pending.filter(row => selectedSet.has(payer(row)!)).sort(byStorageOrder);
+      payerClubIds = affordable.length ? affordable : payerIds.slice(0, 16);
+      chosen = payerClubIds.flatMap(id => grouped.get(id)!.obligations).sort(byStorageOrder);
       kind = affordable.length ? 'payer-settlement' : 'payer-overdue';
+      const selectedSet = new Set(payerClubIds);
+      for (let i = payerIds.length - 1; i >= 0; i--) if (selectedSet.has(payerIds[i]!)) payerIds.splice(i, 1);
+      for (const id of payerClubIds) grouped.delete(id);
     }
-    const selectedIds = new Set(chosen.map(row => row.obligationId));
-    const remaining = pending.filter(row => !selectedIds.has(row.obligationId));
-    pending.length = 0;
-    pending.push(...remaining);
     if (kind !== 'payer-overdue') chosen.sort(bySettlementOrder);
     const affectedClubIds = affected(chosen);
     const initialBalances = balanceRecord(affectedClubIds);
@@ -95,9 +98,9 @@ export function planDailyDueSteps(obligations: FinanceObligation[], gameDate: st
 }
 
 /** PostgreSQL COLLATE "C" compares UTF-8 bytes; valid Unicode scalar strings retain code point order. */
+const utf8Encoder = new TextEncoder();
 export function compareFinanceUtf8(a: string, b: string): number {
-  const encoder = new TextEncoder();
-  const left = encoder.encode(a), right = encoder.encode(b);
+  const left = utf8Encoder.encode(a), right = utf8Encoder.encode(b);
   for (let i = 0; i < Math.min(left.length, right.length); i++) {
     if (left[i]! < right[i]!) return -1;
     if (left[i]! > right[i]!) return 1;

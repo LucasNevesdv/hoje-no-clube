@@ -1,0 +1,91 @@
+{
+  "at": "2026-12-21T17:41:53.247Z",
+  "identity": {
+    "db": "gestor_futebol_test",
+    "role": "futebas_migrator",
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "counts": {
+    "accounts": 1,
+    "saves": 1,
+    "copies": 0,
+    "migrations": 40,
+    "players": 78405
+  },
+  "activity": [
+    {
+      "pid": 14188,
+      "datname": "gestor_futebol_test",
+      "application_name": "task024-e3-annual-one",
+      "state": "active",
+      "wait_event_type": null,
+      "wait_event": null,
+      "xact_age": {
+        "minutes": 1,
+        "seconds": 23,
+        "milliseconds": 633.802
+      },
+      "query": "DELETE FROM accounts WHERE id=ANY($1::uuid[])"
+    }
+  ],
+  "saves": [
+    {
+      "account_id": "8723aac6-c5a3-4597-a5a0-a98f64f5470e",
+      "save_id": "4496d9e4-69f0-5731-9d40-cafebb1e9a78",
+      "world_date": "2027-01-31",
+      "revision": "725",
+      "status": "completed",
+      "cursor_date": "2027-01-31",
+      "processing_date": null,
+      "steps": 30,
+      "obligations": 88326,
+      "transactions": 88326
+    }
+  ],
+  "locks": [
+    {
+      "pid": 14188,
+      "blockers": [],
+      "locktype": "transactionid",
+      "mode": "ExclusiveLock",
+      "granted": true,
+      "transactionid": "148027"
+    }
+  ],
+  "blockers": [],
+  "visibleBlockers": [],
+  "visibleActivity": [
+    {
+      "pid": 9004,
+      "datname": "gestor_futebol_test",
+      "usename": "futebas_migrator",
+      "application_name": "",
+      "backend_type": "client backend",
+      "state": "idle",
+      "wait_event_type": "Client",
+      "wait_event": "ClientRead",
+      "xact_age": null,
+      "query": "SELECT pid,datname,usename,backend_type,state,\n    wait_event_type,wait_event,now()-xact_start xact_age,left(query,240) query\n    FROM pg_stat_activity WHERE pid=ANY($1::int[])"
+    },
+    {
+      "pid": 14188,
+      "datname": "gestor_futebol_test",
+      "usename": "futebas_migrator",
+      "application_name": "task024-e3-annual-one",
+      "backend_type": "client backend",
+      "state": "active",
+      "wait_event_type": null,
+      "wait_event": null,
+      "xact_age": {
+        "minutes": 1,
+        "seconds": 23,
+        "milliseconds": 723.605
+      },
+      "query": "DELETE FROM accounts WHERE id=ANY($1::uuid[])"
+    }
+  ],
+  "prepared": []
+}
