@@ -1,0 +1,117 @@
+{
+  "at": "2026-12-21T18:12:43.028Z",
+  "checks": [
+    {
+      "name": "identity",
+      "passed": true
+    },
+    {
+      "name": "empty-m41",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "valid-group-ledger",
+      "passed": true,
+      "expected_count": 2,
+      "expected_amount_cents": "3",
+      "details": 2,
+      "detail_sum": "3",
+      "state": "settled",
+      "entries": 2,
+      "ledger_sum": "0"
+    },
+    {
+      "name": "duplicate-business-key",
+      "passed": true,
+      "sqlstate": "23505",
+      "expected": "23505"
+    },
+    {
+      "name": "detail-after-commit",
+      "passed": true,
+      "sqlstate": "23514",
+      "expected": "23514"
+    },
+    {
+      "name": "controlled-club",
+      "passed": true,
+      "sqlstate": "23514",
+      "expected": "23514"
+    },
+    {
+      "name": "sum-mismatch",
+      "passed": true,
+      "sqlstate": "23514",
+      "expected": "23514"
+    },
+    {
+      "name": "count-mismatch",
+      "passed": true,
+      "sqlstate": "23514",
+      "expected": "23514"
+    },
+    {
+      "name": "group-category-mismatch",
+      "passed": true,
+      "sqlstate": "23514",
+      "expected": "23514"
+    },
+    {
+      "name": "individual-origin-then-detail",
+      "passed": true,
+      "sqlstate": "23505",
+      "expected": "23505"
+    },
+    {
+      "name": "detail-origin-then-individual",
+      "passed": true,
+      "sqlstate": "23505"
+    },
+    {
+      "name": "update-group",
+      "passed": true,
+      "sqlstate": "55000",
+      "expected": "55000"
+    },
+    {
+      "name": "delete-group",
+      "passed": true,
+      "sqlstate": "55000",
+      "expected": "55000"
+    },
+    {
+      "name": "update-detail",
+      "passed": true,
+      "sqlstate": "55000",
+      "expected": "55000"
+    },
+    {
+      "name": "delete-detail",
+      "passed": true,
+      "sqlstate": "55000",
+      "expected": "55000"
+    },
+    {
+      "name": "cascade-clean",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 41,
+    "players": 78405
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 41,
+    "players": 78405
+  }
+}

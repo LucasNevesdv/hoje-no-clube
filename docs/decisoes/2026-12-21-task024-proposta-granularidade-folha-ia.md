@@ -16,6 +16,10 @@ No catálogo oficial, há 78.348 salários de jogadores por mês: 20 do clube co
 
 Uma candidata de armazenamento é um JSONB imutável por clube/competência com os cerca de 24 salários individuais, valor, origem e nome histórico. Isso reduziria as linhas de detalhe de 78.328 para cerca de 3.325, mas a unicidade de uma origem entre clubes/competências precisa de prova no banco; um índice GIN de consulta não impõe unicidade. Uma tabela estreita de identidades individuais resolveria esse ponto e acrescentaria 78.328 linhas, portanto seu custo deve ser medido. O pagamento automático atual é integral por grupo pagador quando há caixa; insuficiência deixa o grupo vencido. A quitação alfabética parcial é ação manual do clube controlado e não deve ser transferida silenciosamente para a IA.
 
+**Desenho escolhido para a candidata:** uma tabela de detalhes enxutos, com UNIQUE da origem individual por conta/save, ligada a uma obrigação agregada por clube/categoria/competência. A escolha protege a unicidade no PostgreSQL e permite consulta por jogador; o custo das 78.328 linhas leves será medido antes de alegar a meta. O JSONB puro permanece alternativa estudada, sem implementação.
+
+O código atual não muda `save_worlds.selected_club_id` após a inicialização; a proteção do grupo deve conferir o clube controlado na criação. Se uma task futura permitir trocar de clube durante uma competência já materializada, ela precisará definir como exibir e administrar os grupos históricos sem reescrever a auditoria.
+
 ## Gates da implementação autorizada
 
 Registrar decisão funcional, desenhar schema e eventos versionados, manter reversão de migrations e saves legados, comparar por clube/atleta os centavos com o motor atual, testar inadimplência, mudança de contrato, retry/duas abas, recuperação/cópia e conciliação. Medir ambos os calendários no fluxo normal, incluindo o clique e o COMMIT; a meta continua inferior a 10 s no PC T de referência.
