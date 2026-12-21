@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-21T18:02:44.098Z",
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "players": 78405,
+    "matches": 8232
+  },
+  "baseline": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "saves_digest": "d41d8cd98f00b204e9800998ecf8427e",
+    "worlds_digest": "d41d8cd98f00b204e9800998ecf8427e",
+    "copies_digest": "d41d8cd98f00b204e9800998ecf8427e",
+    "players": 78405,
+    "matches": 8232
+  },
+  "preserved": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "saves_digest": "d41d8cd98f00b204e9800998ecf8427e",
+    "worlds_digest": "d41d8cd98f00b204e9800998ecf8427e",
+    "copies_digest": "d41d8cd98f00b204e9800998ecf8427e",
+    "players": 78405,
+    "matches": 8232
+  }
+}

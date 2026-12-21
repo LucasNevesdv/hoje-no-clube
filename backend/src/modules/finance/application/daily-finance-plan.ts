@@ -3,7 +3,7 @@ import type { JsonValue } from '../../save-context/domain/model.js';
 import { IdempotencyConflictError } from '../../save-context/application/errors.js';
 import { financeBeneficiarySortKey, type FinanceObligation, type FinanceObligationAlert } from '../domain/obligations.js';
 import type { FinanceCareer, FinanceBatchOverdue, FinanceBatchSettlement } from './ports.js';
-import { planDailyRecurringBatches, type RecurringProgress } from './daily-recurring-plan.js';
+import { applyMaterializedRecurringInputs, planDailyRecurringBatches, type RecurringProgress } from './daily-recurring-plan.js';
 import type { MaterializedRecurringInput, RecurringContracts } from './recurring-inputs.js';
 import { planDailyDueSteps } from '../domain/daily-due-plan.js';
 import { planDailyDueAlertState, type DailyAlertEffect } from '../domain/daily-due-alert-plan.js';
@@ -80,6 +80,7 @@ export interface DailyFinancePlan {
 export function planDailyFinance(input: {
   career: FinanceCareer;
   originContracts: RecurringContracts;
+  recurringCandidate?: ReturnType<typeof planDailyRecurringBatches>;
   recurringProgress: { schedule: RecurringProgress | null; due: RecurringProgress | null };
   materialized: MaterializedRecurringInput[];
   scheduledDue: FinanceObligation[];
@@ -122,8 +123,10 @@ export function planDailyFinance(input: {
     return eventId;
   };
 
-  const recurring = planDailyRecurringBatches(input.originContracts, gameDate, input.recurringProgress,
-    input.materialized, career.catalogVersion, hasher);
+  const recurring = input.recurringCandidate
+    ? applyMaterializedRecurringInputs(input.recurringCandidate, input.materialized, career.catalogVersion)
+    : planDailyRecurringBatches(input.originContracts, gameDate, input.recurringProgress,
+      input.materialized, career.catalogVersion, hasher);
   mark('recurringPlanMs');
   for (const batch of recurring.batches) {
     progress.push({ stage: batch.stage, competence: batch.competence,

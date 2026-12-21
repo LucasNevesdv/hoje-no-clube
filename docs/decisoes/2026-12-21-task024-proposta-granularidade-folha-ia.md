@@ -1,6 +1,6 @@
 # Proposta de decisão — granularidade da folha dos clubes da IA (TASK-024)
 
-**Estado: proposta, sem decisão de Lucas e sem alteração do produto.**
+**Estado: opção B autorizada explicitamente por Lucas em 2026-12-21 para a TASK-024.** A task continua sem aceite; desenho, implementação e medição ainda dependem de validação.
 
 ## Evidência do PC T
 
@@ -12,11 +12,11 @@ No catálogo oficial, há 78.348 salários de jogadores por mês: 20 do clube co
 
 **A. Preservar um pagamento por atleta.** Manter contratos, obrigações, transações, partidas, eventos/outbox e extrato individuais. Buscar ganho em `COPY`/ingestão, FKs/índices medidos, leitura e cálculo, sem reduzir linhas. A medição atual não prova que isso atinja menos de 10 s; a escrita precisa cair de 30 s para cerca de 5 s e leitura/cálculo/COMMIT também precisam melhorar.
 
-**B. Agregar a folha mensal dos clubes da IA.** Um pagamento e lançamento por clube/categoria/mês, com total exato em centavos e detalhamento individual imutável consultável; o clube controlado mantém pagamentos individuais. Alteram-se granularidade de obrigações, transações, eventos, idempotência, extrato e auditoria dos clubes da IA. Requer especificar onde o detalhamento histórico será persistido, como se prova soma das parcelas igual ao pagamento, o que ocorre com inadimplência parcial, estorno, transferências e mudança de clube, e como saves antigos são lidos, copiados e recuperados. Não implementar antes da decisão explícita.
+**B. Agregar a folha mensal dos clubes da IA — autorizada.** Um pagamento e lançamento por clube/categoria/mês, com total exato em centavos e detalhamento individual imutável consultável; o clube controlado mantém pagamentos individuais. Alteram-se granularidade de obrigações, transações, eventos, idempotência, extrato e auditoria dos clubes da IA. O desenho deve especificar onde o detalhamento histórico será persistido, como se prova soma das parcelas igual ao pagamento, o que ocorre com inadimplência parcial, estorno, transferências e mudança de clube, e como saves antigos são lidos, copiados e recuperados.
 
 Uma candidata de armazenamento é um JSONB imutável por clube/competência com os cerca de 24 salários individuais, valor, origem e nome histórico. Isso reduziria as linhas de detalhe de 78.328 para cerca de 3.325, mas a unicidade de uma origem entre clubes/competências precisa de prova no banco; um índice GIN de consulta não impõe unicidade. Uma tabela estreita de identidades individuais resolveria esse ponto e acrescentaria 78.328 linhas, portanto seu custo deve ser medido. O pagamento automático atual é integral por grupo pagador quando há caixa; insuficiência deixa o grupo vencido. A quitação alfabética parcial é ação manual do clube controlado e não deve ser transferida silenciosamente para a IA.
 
-## Gates se B for escolhida
+## Gates da implementação autorizada
 
 Registrar decisão funcional, desenhar schema e eventos versionados, manter reversão de migrations e saves legados, comparar por clube/atleta os centavos com o motor atual, testar inadimplência, mudança de contrato, retry/duas abas, recuperação/cópia e conciliação. Medir ambos os calendários no fluxo normal, incluindo o clique e o COMMIT; a meta continua inferior a 10 s no PC T de referência.
 

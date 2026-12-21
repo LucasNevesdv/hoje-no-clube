@@ -17,6 +17,7 @@ const parts = <T>(rows: readonly T[], size = 5000): T[][] => {
 export interface LoadedDailyFinance {
   readStages: Record<string, number>;
   originContracts: RecurringContracts;
+  recurringCandidate: ReturnType<typeof planDailyRecurringBatches>;
   recurringProgress: { schedule: RecurringProgress | null; due: RecurringProgress | null };
   materialized: MaterializedRecurringInput[];
   scheduledDue: FinanceObligation[];
@@ -108,7 +109,7 @@ export class PostgresDailyFinanceLoader {
     }));
     const scheduledDue = await measure('dueObligationsMs', () => this.finance.readDueObligations(context, gameDate));
     const overdue = await measure('overduePayablesMs', () => this.finance.readOverduePayablesForDay(context, gameDate));
-    return { originContracts, recurringProgress, materialized, scheduledDue, overdue,
+    return { originContracts, recurringCandidate: candidate, recurringProgress, materialized, scheduledDue, overdue,
       openAlerts, balances, existingReceipts, readStages };
   }
 
