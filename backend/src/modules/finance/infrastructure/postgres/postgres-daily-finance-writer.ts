@@ -1,0 +1,235 @@
+import type { SaveContext } from '../../../save-context/domain/model.js';
+import type { PostgresQueryExecutor } from '../../../save-context/infrastructure/postgres/postgres-transaction.js';
+import type { FinanceCareer } from '../../application/ports.js';
+import type { DailyFinancePlan, PlannedAlert } from '../../application/daily-finance-plan.js';
+
+const chunks = <T>(rows: readonly T[], size = 5000): T[][] => {
+  const parts: T[][] = [];
+  for (let start = 0; start < rows.length; start += size) parts.push(rows.slice(start, start + size));
+  return parts;
+};
+
+/** Persists one planned civil date in the caller's transaction, in FK order. */
+export class PostgresDailyFinanceWriter {
+  constructor(private readonly db: PostgresQueryExecutor) {}
+
+  async write(context: SaveContext, career: FinanceCareer, plan: DailyFinancePlan): Promise<void> {
+    const openingClubs = new Set<string>();
+    for (const row of plan.obligations) openingClubs.add(row.input.clubId);
+    for (const row of plan.settlements) {
+      openingClubs.add(row.clubId);
+      if (row.payerClubId) openingClubs.add(row.payerClubId);
+      if (row.recipientClubId) openingClubs.add(row.recipientClubId);
+    }
+    for (const row of plan.overdue) openingClubs.add(row.clubId);
+    for (const row of plan.alerts) openingClubs.add(row.clubId);
+    if (openingClubs.size) await this.ensureOpenings(context, [...openingClubs]);
+    for (const batch of chunks(plan.receipts)) {
+      const result = await this.db.query(
+        `INSERT INTO command_receipts(command_id,account_id,save_id,idempotency_key,command_type,
+           schema_version,expected_revision,payload_hash,result)
+         SELECT r."commandId"::uuid,$1,$2,r.key,r."commandType",1,
+           r."expectedRevision"::bigint,r."payloadHash",r.result
+         FROM jsonb_to_recordset($3::jsonb) AS r("commandId" text,key text,"commandType" text,
+           "expectedRevision" text,"payloadHash" text,result jsonb)`,
+        [context.accountId, context.saveId, JSON.stringify(batch)]);
+      if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_RECEIPT_WRITE_CONFLICT');
+    }
+    for (const batch of chunks(plan.events)) {
+      const result = await this.db.query(
+        `INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,
+           aggregate_revision,event_index,event_type,schema_version,effective_game_date,payload)
+         SELECT r."eventId"::uuid,$1,$2,r."commandId"::uuid,r."commandId"::uuid,
+           r.revision::bigint,r."eventIndex",r."eventType",1,r."gameDate"::date,r.payload
+         FROM jsonb_to_recordset($3::jsonb) AS r("eventId" text,"commandId" text,
+           revision text,"eventIndex" integer,"eventType" text,"gameDate" text,payload jsonb)`,
+        [context.accountId, context.saveId, JSON.stringify(batch)]);
+      if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_EVENT_WRITE_CONFLICT');
+    }
+    for (const batch of chunks(plan.events)) {
+      const result = await this.db.query(
+        `INSERT INTO event_outbox(event_id,account_id,save_id)
+         SELECT r."eventId"::uuid,$1,$2
+         FROM jsonb_to_recordset($3::jsonb) AS r("eventId" text)`,
+        [context.accountId, context.saveId, JSON.stringify(batch)]);
+      if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_OUTBOX_WRITE_CONFLICT');
+    }
+    for (const batch of chunks(plan.obligations)) {
+      const result = await this.db.query(
+        `INSERT INTO save_finance_obligations(obligation_id,account_id,save_id,source_sha256,
+           club_id,direction,counterparty_type,counterparty_id,counterparty_name,
+           beneficiary_id,beneficiary_name,beneficiary_sort_key,category,source_type,source_id,
+           installment_number,amount_cents,due_date,origin_fingerprint,created_game_date,
+           created_by_type,created_by_id,created_event_id)
+         SELECT r."obligationId"::uuid,$1,$2,$3,r."clubId",r.direction,r."counterpartyType",
+           r."counterpartyId",r."counterpartyName",r."beneficiaryId",r."beneficiaryName",
+           r."beneficiarySortKey",r.category,r."sourceType",r."sourceId",
+           r."installmentNumber",r."amountCents"::bigint,r."dueDate"::date,
+           r."originFingerprint",r."createdGameDate"::date,'system','worker:finance-recurring',
+           r."eventId"::uuid
+         FROM jsonb_to_recordset($4::jsonb) AS r("obligationId" text,"eventId" text,
+           "clubId" text,direction text,"counterpartyType" text,"counterpartyId" text,
+           "counterpartyName" text,"beneficiaryId" text,"beneficiaryName" text,
+           "beneficiarySortKey" text,category text,"sourceType" text,"sourceId" text,
+           "installmentNumber" integer,"amountCents" text,"dueDate" text,
+           "originFingerprint" text,"createdGameDate" text)`,
+        [context.accountId, context.saveId, career.catalogVersion, JSON.stringify(batch.map(row => ({
+          ...row.input, obligationId: row.obligationId, eventId: row.eventId,
+          beneficiarySortKey: row.beneficiarySortKey, originFingerprint: row.originFingerprint,
+          createdGameDate: row.createdGameDate
+        })))]);
+      if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_OBLIGATION_WRITE_CONFLICT');
+    }
+    for (const batch of chunks(plan.settlements)) {
+      const result = await this.db.query(
+        `INSERT INTO save_finance_transactions(transaction_id,account_id,save_id,source_sha256,
+           transaction_type,game_date,amount_cents,source_type,source_id,source_fingerprint,
+           original_transaction_id,command_id,event_id)
+         SELECT r."transactionId"::uuid,$1,$2,$3,
+           CASE WHEN r.direction='payable' THEN 'obligation_payment' ELSE 'obligation_receipt' END,
+           r."gameDate"::date,r."amountCents"::bigint,'finance.obligation-settlement',
+           r."obligationId",r."sourceFingerprint",NULL,r."commandId"::uuid,r."eventId"::uuid
+         FROM jsonb_to_recordset($4::jsonb) AS r("transactionId" text,direction text,
+           "gameDate" text,"amountCents" text,"obligationId" text,
+           "sourceFingerprint" text,"commandId" text,"eventId" text)`,
+        [context.accountId, context.saveId, career.catalogVersion, JSON.stringify(batch)]);
+      if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_TRANSACTION_WRITE_CONFLICT');
+    }
+    for (const batch of chunks(plan.settlements, 2500)) {
+      const result = await this.db.query(
+        `INSERT INTO save_finance_entries(account_id,save_id,transaction_id,source_sha256,
+           entry_number,club_id,account_code,amount_cents,counterparty_club_id)
+         SELECT $1,$2,r."transactionId"::uuid,$3,e.entry_number,e.club_id,e.account_code,
+           e.amount_cents,e.counterparty_club_id
+         FROM jsonb_to_recordset($4::jsonb) AS r("transactionId" text,direction text,
+           "clubId" text,"payerClubId" text,"recipientClubId" text,
+           "counterpartyType" text,"amountCents" text)
+         CROSS JOIN LATERAL (VALUES
+           (1,COALESCE(r."payerClubId",r."recipientClubId"),'cash'::text,
+             CASE WHEN r."payerClubId" IS NOT NULL THEN -r."amountCents"::bigint ELSE r."amountCents"::bigint END,
+             CASE WHEN r."counterpartyType"='club' THEN r."recipientClubId" ELSE NULL END),
+           (2,COALESCE(r."recipientClubId",r."payerClubId"),
+             CASE WHEN r."recipientClubId" IS NOT NULL AND r."payerClubId" IS NOT NULL THEN 'cash'
+               WHEN r.direction='payable' THEN 'operational_expense' ELSE 'operational_revenue' END,
+             CASE WHEN r."recipientClubId" IS NOT NULL AND r."payerClubId" IS NOT NULL THEN r."amountCents"::bigint
+               WHEN r.direction='payable' THEN r."amountCents"::bigint ELSE -r."amountCents"::bigint END,
+             CASE WHEN r."counterpartyType"='club' THEN r."payerClubId" ELSE NULL END)
+         ) AS e(entry_number,club_id,account_code,amount_cents,counterparty_club_id)`,
+        [context.accountId, context.saveId, career.catalogVersion, JSON.stringify(batch)]);
+      if (result.rowCount !== 2 * batch.length) throw new Error('FINANCE_DAILY_ENTRY_WRITE_CONFLICT');
+    }
+    for (const batch of chunks(plan.settlements)) {
+      const result = await this.db.query(
+        `UPDATE save_finance_obligations o SET state='settled',settled_game_date=r."gameDate"::date,
+           settled_by_type='system',settled_by_id='worker:finance-obligations',
+           settlement_transaction_id=r."transactionId"::uuid,settlement_event_id=r."eventId"::uuid,
+           settled_at=clock_timestamp()
+         FROM jsonb_to_recordset($3::jsonb) AS r("obligationId" text,"transactionId" text,
+           "eventId" text,"gameDate" text)
+         WHERE o.account_id=$1 AND o.save_id=$2 AND o.obligation_id=r."obligationId"::uuid
+           AND o.state='scheduled'`,
+        [context.accountId, context.saveId, JSON.stringify(batch)]);
+      if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_SETTLEMENT_STATE_CONFLICT');
+    }
+    for (const batch of chunks(plan.overdue)) {
+      const result = await this.db.query(
+        `UPDATE save_finance_obligations o SET state='overdue'
+         FROM jsonb_to_recordset($3::jsonb) AS r("obligationId" text)
+         WHERE o.account_id=$1 AND o.save_id=$2 AND o.obligation_id=r."obligationId"::uuid
+           AND o.state='scheduled'`,
+        [context.accountId, context.saveId, JSON.stringify(batch)]);
+      if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_OVERDUE_STATE_CONFLICT');
+    }
+    await this.writeAlerts(context, plan.alerts);
+    const byStage = new Map(plan.progress.map(row => [row.stage, row]));
+    for (const row of byStage.values()) {
+      const table = row.stage === 'schedule' ? 'save_finance_recurring_schedule_progress' : 'save_finance_recurring_progress';
+      await this.db.query(
+        `INSERT INTO ${table}(account_id,save_id,competence,cursor_club_id,completed)
+         VALUES ($1,$2,$3,$4,$5) ON CONFLICT (account_id,save_id) DO UPDATE
+         SET competence=EXCLUDED.competence,cursor_club_id=EXCLUDED.cursor_club_id,
+             completed=EXCLUDED.completed,updated_at=clock_timestamp()`,
+        [context.accountId, context.saveId, row.competence, row.cursorClubId, row.completed]);
+    }
+    if (plan.finalRevision !== career.revision.toString()) {
+      const result = await this.db.query(
+        `UPDATE saves SET revision=$3::bigint,updated_at=clock_timestamp()
+         WHERE account_id=$1 AND id=$2 AND revision=$4::bigint`,
+        [context.accountId, context.saveId, plan.finalRevision, career.revision.toString()]);
+      if (result.rowCount !== 1) throw new Error('FINANCE_DAILY_REVISION_CONFLICT');
+    }
+  }
+
+  private async ensureOpenings(context: SaveContext, clubIds: string[]): Promise<void> {
+    for (const batch of chunks(clubIds)) {
+      const result = await this.db.query(
+        `INSERT INTO save_finance_openings(account_id,save_id,source_sha256,club_id,
+           opening_balance_cents,opening_source,source_reference)
+         SELECT s.account_id,s.id,s.catalog_version_sha256,ids.club_id,
+           CASE WHEN s.world_model=1 THEN snapshot_club.balance_cents
+                WHEN club_override.field_overrides ? 'balanceCents'
+                  THEN (club_override.field_overrides->>'balanceCents')::bigint
+                ELSE base_club.balance_cents END,
+           CASE WHEN s.world_model=1 THEN 'snapshot_v1'
+                WHEN club_override.field_overrides ? 'balanceCents' THEN 'legacy_catalog_override'
+                ELSE 'catalog_base_v2' END,
+           jsonb_build_object('worldModel',s.world_model,'catalogVersion',s.catalog_version_sha256,
+             'worldBaseVersion',s.world_base_version,'worldDate',s.world_date::text,
+             'balanceSource',CASE WHEN s.world_model=1 THEN 'save_world_clubs.balance_cents'
+               WHEN club_override.field_overrides ? 'balanceCents'
+                 THEN 'save_world_club_overrides.balanceCents'
+               ELSE 'catalog_world_club_base.balance_cents' END)
+         FROM unnest($3::text[]) AS ids(club_id)
+         JOIN saves s ON s.account_id=$1 AND s.id=$2 AND s.lifecycle_state='ready'
+           AND s.world_date IS NOT NULL
+         LEFT JOIN save_world_clubs snapshot_club ON snapshot_club.account_id=s.account_id
+           AND snapshot_club.save_id=s.id AND snapshot_club.club_id=ids.club_id AND s.world_model=1
+         LEFT JOIN catalog_world_club_base base_club ON base_club.source_sha256=s.catalog_version_sha256
+           AND base_club.projection_version=s.world_base_version AND base_club.club_id=ids.club_id
+           AND s.world_model=2
+         LEFT JOIN save_world_club_overrides club_override ON club_override.account_id=s.account_id
+           AND club_override.save_id=s.id AND club_override.club_id=ids.club_id AND s.world_model=2
+         WHERE (s.world_model=1 AND snapshot_club.club_id IS NOT NULL)
+            OR (s.world_model=2 AND base_club.club_id IS NOT NULL)
+         ON CONFLICT (account_id,save_id,club_id) DO NOTHING`,
+        [context.accountId, context.saveId, batch]);
+      if (result.rowCount === null) throw new Error('FINANCE_DAILY_OPENING_WRITE_FAILED');
+    }
+  }
+
+  private async writeAlerts(context: SaveContext, actions: PlannedAlert[]): Promise<void> {
+    // Multiple steps can update one day's alert. Only the final row is needed;
+    // every intermediate event has already been appended in event order.
+    const finalByKey = new Map<string, PlannedAlert>();
+    const clears = new Map<string, PlannedAlert>();
+    for (const action of actions) {
+      if (action.write === 'upsert') finalByKey.set(`${action.clubId}|${action.alert!.gameDate}`, action);
+      else clears.set(`${action.clubId}|${action.write}`, action);
+    }
+    for (const batch of chunks([...finalByKey.values()])) {
+      const result = await this.db.query(
+        `INSERT INTO save_finance_obligation_alerts(account_id,save_id,club_id,game_date,
+           due_cents,cash_cents,shortfall_cents,state,event_id)
+         SELECT $1,$2,r."clubId",r."gameDate"::date,r."dueCents"::bigint,
+           r."cashCents"::bigint,r."shortfallCents"::bigint,'open',r."eventId"::uuid
+         FROM jsonb_to_recordset($3::jsonb) AS r("clubId" text,"gameDate" text,
+           "dueCents" text,"cashCents" text,"shortfallCents" text,"eventId" text)
+         ON CONFLICT (account_id,save_id,club_id,game_date) DO UPDATE SET
+           due_cents=EXCLUDED.due_cents,cash_cents=EXCLUDED.cash_cents,
+           shortfall_cents=EXCLUDED.shortfall_cents,state=EXCLUDED.state,
+           event_id=EXCLUDED.event_id,updated_at=clock_timestamp()`,
+        [context.accountId, context.saveId, JSON.stringify(batch.map(row => ({
+          ...row.alert, eventId: row.eventId
+        })))]);
+      if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_ALERT_WRITE_CONFLICT');
+    }
+    for (const action of clears.values()) {
+      await this.db.query(
+        `UPDATE save_finance_obligation_alerts SET due_cents=0,shortfall_cents=0,
+           state='cleared',event_id=$5::uuid,updated_at=clock_timestamp()
+         WHERE account_id=$1 AND save_id=$2 AND club_id=$3 AND state='open'
+           AND game_date ${action.write === 'clear-before' ? '<' : '<='} $4::date`,
+        [context.accountId, context.saveId, action.clubId, action.payload.gameDate, action.eventId]);
+    }
+  }
+}

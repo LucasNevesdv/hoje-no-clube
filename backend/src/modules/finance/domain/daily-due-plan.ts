@@ -1,0 +1,106 @@
+import { compareFinanceText, financeBeneficiarySortKey, type FinanceObligation } from './obligations.js';
+import { assertRepresentableBalance } from './ledger.js';
+
+export interface DailyDueStep {
+  kind: 'external' | 'payer-settlement' | 'payer-overdue';
+  obligations: FinanceObligation[];
+  payerClubIds: string[];
+  affectedClubIds: string[];
+  initialBalances: Record<string, string>;
+  finalBalances: Record<string, string>;
+}
+
+/** Pure representation of the legacy external-first, then payer-group selection. */
+export function planDailyDueSteps(obligations: FinanceObligation[], gameDate: string,
+  openingBalances: ReadonlyMap<string, bigint>): { steps: DailyDueStep[]; balances: Map<string, bigint> } {
+  const pending = obligations.filter(row => row.state === 'scheduled' && row.dueDate <= gameDate);
+  const balances = new Map(openingBalances);
+  const steps: DailyDueStep[] = [];
+  const byStorageOrder = (a: FinanceObligation, b: FinanceObligation) =>
+    compareFinanceText(a.dueDate, b.dueDate) || compareFinanceText(a.clubId, b.clubId) ||
+    compareFinanceText(a.beneficiarySortKey ?? financeBeneficiarySortKey(a.beneficiaryName),
+      b.beneficiarySortKey ?? financeBeneficiarySortKey(b.beneficiaryName)) ||
+    compareFinanceText(a.beneficiaryId, b.beneficiaryId) || compareFinanceText(a.obligationId, b.obligationId);
+  const bySettlementOrder = (a: FinanceObligation, b: FinanceObligation) =>
+    compareFinanceText(a.dueDate, b.dueDate) ||
+    compareFinanceText(a.beneficiarySortKey ?? financeBeneficiarySortKey(a.beneficiaryName),
+      b.beneficiarySortKey ?? financeBeneficiarySortKey(b.beneficiaryName)) ||
+    compareFinanceText(a.beneficiaryId, b.beneficiaryId) || compareFinanceText(a.obligationId, b.obligationId);
+  const payer = (row: FinanceObligation) => row.direction === 'payable' ? row.clubId : row.counterpartyId;
+  const affected = (rows: FinanceObligation[]) => [...new Set(rows.flatMap(row =>
+    row.counterpartyType === 'club' && row.counterpartyId ? [row.clubId, row.counterpartyId] : [row.clubId]))]
+    .sort(compareFinanceText);
+  const balanceRecord = (ids: string[]) => Object.fromEntries(ids.map(id => {
+    const balance = balances.get(id);
+    if (balance === undefined) throw new Error('FINANCE_DUE_PAYER_OPENING_MISSING');
+    return [id, balance.toString()];
+  }));
+  while (pending.length) {
+    const external = pending.filter(row => row.direction === 'receivable' && row.counterpartyType !== 'club')
+      .sort(byStorageOrder).slice(0, 256);
+    let chosen: FinanceObligation[], payerClubIds: string[], kind: DailyDueStep['kind'];
+    if (external.length) {
+      chosen = external;
+      payerClubIds = [];
+      kind = 'external';
+    } else {
+      const grouped = new Map<string, bigint>();
+      for (const row of pending) {
+        const id = payer(row);
+        if (!id) throw new Error('FINANCE_DUE_PAYER_MISSING');
+        grouped.set(id, (grouped.get(id) ?? 0n) + BigInt(row.amountCents));
+      }
+      const groups = [...grouped].sort(([a], [b]) => compareFinanceText(a, b));
+      const affordable = groups.filter(([id,total]) => {
+        const cash = balances.get(id);
+        if (cash === undefined) throw new Error('FINANCE_DUE_PAYER_OPENING_MISSING');
+        return total <= cash;
+      }).slice(0, 16);
+      const selected = affordable.length ? affordable : groups.slice(0, 16);
+      payerClubIds = selected.map(([id]) => id);
+      const selectedSet = new Set(payerClubIds);
+      chosen = pending.filter(row => selectedSet.has(payer(row)!)).sort(byStorageOrder);
+      kind = affordable.length ? 'payer-settlement' : 'payer-overdue';
+    }
+    const selectedIds = new Set(chosen.map(row => row.obligationId));
+    const remaining = pending.filter(row => !selectedIds.has(row.obligationId));
+    pending.length = 0;
+    pending.push(...remaining);
+    if (kind !== 'payer-overdue') chosen.sort(bySettlementOrder);
+    const affectedClubIds = affected(chosen);
+    const initialBalances = balanceRecord(affectedClubIds);
+    if (kind !== 'payer-overdue') {
+      for (const row of chosen) {
+        const amount = BigInt(row.amountCents);
+        const payerId = payer(row);
+        const recipientId = row.direction === 'receivable' ? row.clubId :
+          row.counterpartyType === 'club' ? row.counterpartyId : null;
+        if (payerId) {
+          const next = (balances.get(payerId) ?? 0n) - amount;
+          assertRepresentableBalance(next);
+          balances.set(payerId, next);
+        }
+        if (recipientId) {
+          const next = (balances.get(recipientId) ?? 0n) + amount;
+          assertRepresentableBalance(next);
+          balances.set(recipientId, next);
+        }
+      }
+      for (const id of affectedClubIds) if ((balances.get(id) ?? 0n) < 0n) throw new Error('FINANCE_INSUFFICIENT_FUNDS');
+    }
+    steps.push({ kind, obligations: chosen, payerClubIds, affectedClubIds,
+      initialBalances, finalBalances: balanceRecord(affectedClubIds) });
+  }
+  return { steps, balances };
+}
+
+/** PostgreSQL COLLATE "C" compares UTF-8 bytes; valid Unicode scalar strings retain code point order. */
+export function compareFinanceUtf8(a: string, b: string): number {
+  const encoder = new TextEncoder();
+  const left = encoder.encode(a), right = encoder.encode(b);
+  for (let i = 0; i < Math.min(left.length, right.length); i++) {
+    if (left[i]! < right[i]!) return -1;
+    if (left[i]! > right[i]!) return 1;
+  }
+  return left.length - right.length;
+}

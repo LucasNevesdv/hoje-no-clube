@@ -32,6 +32,7 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
   lastCompetence: string): Promise<RecurringContracts> {
   const terms: EffectiveSalaryTerm[] = [];
   const clubIds = clubs.map(club => club.id);
+  const clubIdSet = new Set(clubIds);
   const players = career.worldModel === 1
     ? await tx.query<PlayerRow>(
       `SELECT sp.occurrence_id,p.club_id,sp.club_id AS current_club_id,p.name,
@@ -166,7 +167,7 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
     }
     // A prepared-base contract override is a save-specific effective term. Its salary
     // is emitted only by save_finance_salary_terms; never reuse its salary as a base term.
-    if (player.club_id === null || !clubIds.includes(player.club_id)) continue;
+    if (player.club_id === null || !clubIdSet.has(player.club_id)) continue;
     // catalog_base_v2 has no mutable initial-term duration: derive it from the
     // original roster and immutable seed, even when a later contract override exists.
     // A future signed term/cut does not replace today's initial snapshot contract.

@@ -87,6 +87,13 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
     return result.rows[0] ?? null;
   }
 
+  async lockClaimedJob(id: string, owner: string): Promise<boolean> {
+    const result = await this.executor.query<{ id: string }>(
+      `SELECT id FROM save_world_advance_jobs WHERE id=$1 AND lease_owner=$2
+         AND status='running' FOR UPDATE`, [id, owner]);
+    return result.rows.length === 1;
+  }
+
   async hasActiveJob(context: SaveContext) {
     const result = await this.executor.query(`SELECT 1 FROM save_world_advance_jobs WHERE account_id=$1 AND save_id=$2
       AND status IN ('accepted','running','recoverable','diagnostic') LIMIT 1`,[context.accountId,context.saveId]);
@@ -128,6 +135,51 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
     return result.rows[0]?.due ?? false;
   }
 
+  async hasCurrentDayFinanceWork(context: SaveContext, date: string): Promise<boolean> {
+    const result = await this.executor.query<{ work: boolean }>(
+      `SELECT
+         EXISTS(SELECT 1 FROM save_finance_obligations o
+           WHERE o.account_id=s.account_id AND o.save_id=s.id
+             AND o.state='scheduled' AND o.due_date<=$3::date)
+         OR EXISTS(SELECT 1 FROM save_finance_obligation_alerts a
+           WHERE a.account_id=s.account_id AND a.save_id=s.id
+             AND a.state='open' AND a.game_date<$3::date)
+         OR (origin.start_date IS NOT NULL
+           AND date_trunc('month',origin.start_date)::date<=months.current_month
+           AND (schedule.account_id IS NULL OR NOT schedule.completed
+             OR schedule.competence<months.current_month))
+         OR (origin.start_date IS NOT NULL
+           AND date_trunc('month',origin.start_date)::date<=months.due_month
+           AND (due.account_id IS NULL OR NOT due.completed OR due.competence<months.due_month)) AS work
+       FROM saves s
+       LEFT JOIN save_finance_recurring_schedule_progress schedule
+         ON schedule.account_id=s.account_id AND schedule.save_id=s.id
+       LEFT JOIN save_finance_recurring_progress due
+         ON due.account_id=s.account_id AND due.save_id=s.id
+       LEFT JOIN LATERAL (
+         SELECT COALESCE(
+           (SELECT COALESCE((e.payload->>'worldDate')::date,e.effective_game_date)
+              FROM events e WHERE e.account_id=s.account_id AND e.save_id=s.id
+                AND e.event_type IN ('save.initialization-requested','save.initialization-completed')
+              ORDER BY e.aggregate_revision,e.event_index LIMIT 1),
+           (SELECT (r.result->>'worldDate')::date FROM command_receipts r
+              WHERE r.account_id=s.account_id AND r.save_id=s.id
+                AND r.command_type IN ('save.create','save.initialization-completed')
+                AND r.result ? 'worldDate'
+              ORDER BY r.expected_revision,r.recorded_at LIMIT 1)) AS start_date
+       ) origin ON true
+       CROSS JOIN LATERAL (
+         SELECT date_trunc('month',$3::date)::date current_month,
+           CASE WHEN $3::date >= (date_trunc('month',$3::date)+interval '1 month - 1 day')::date
+             THEN date_trunc('month',$3::date)::date
+             ELSE (date_trunc('month',$3::date)-interval '1 month')::date END due_month
+       ) months
+       WHERE s.account_id=$1 AND s.id=$2 AND s.lifecycle_state='ready'`,
+      [context.accountId, context.saveId, date]);
+    if (!result.rows[0]) throw new Error('WORLD_FINANCE_SAVE_MISSING');
+    return result.rows[0].work;
+  }
+
   async releaseUnstarted(jobId: string, owner: string) {
     const result = await this.executor.query(`UPDATE save_world_advance_jobs SET status='accepted',lease_owner=NULL,
       lease_until=NULL,updated_at=clock_timestamp() WHERE id=$1 AND lease_owner=$2 AND processing_date IS NULL`,
@@ -145,6 +197,14 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
     const result = await this.executor.query(`UPDATE save_world_advance_jobs SET processing_date=$3::date,status='accepted',lease_owner=NULL,lease_until=NULL,
       updated_at=clock_timestamp() WHERE id=$1 AND lease_owner=$2 AND processing_date IS NULL AND cursor_date=$4::date`,
     [job.id,owner,next,job.cursor_date]);
+    return result.rowCount === 1;
+  }
+
+  async startProcessingInLease(job: WorldAdvanceJobRecord, owner: string, next: string) {
+    const result = await this.executor.query(
+      `UPDATE save_world_advance_jobs SET processing_date=$3::date,updated_at=clock_timestamp()
+         WHERE id=$1 AND lease_owner=$2 AND status='running' AND processing_date IS NULL
+           AND cursor_date=$4::date`, [job.id, owner, next, job.cursor_date]);
     return result.rowCount === 1;
   }
 

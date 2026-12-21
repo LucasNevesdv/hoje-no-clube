@@ -10,7 +10,11 @@ export function recurringIdentity(input: Pick<CreateFinanceObligationInput,"sour
 /** A future installment may already have been recorded by another legitimate command. */
 export function unmaterializedRecurringInputs(inputs: CreateFinanceObligationInput[], existing: MaterializedRecurringInput[],
   sourceSha256: string): CreateFinanceObligationInput[] {
-  const persisted = new Map(existing.map(row=>[recurringIdentity(row.input),row]));
+  return unmaterializedRecurringInputsIndexed(inputs,
+    new Map(existing.map(row=>[recurringIdentity(row.input),row])), sourceSha256);
+}
+export function unmaterializedRecurringInputsIndexed(inputs: CreateFinanceObligationInput[],
+  persisted: ReadonlyMap<string, MaterializedRecurringInput>, sourceSha256: string): CreateFinanceObligationInput[] {
   const economicFields = ["sourceType","sourceId","installmentNumber","clubId","direction","counterpartyType",
     "counterpartyId","beneficiaryId","category","amountCents","currency","dueDate"] as const;
   return inputs.filter(input=>{

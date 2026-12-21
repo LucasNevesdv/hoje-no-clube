@@ -1,0 +1,94 @@
+Worker pronto para gestor_futebol_test.
+FUTEBAS_C5_CURRENT_FINANCE_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-01","readMs":1544.9361000000001,"calculationMs":342.41510000000017,"writeMs":1693.1819999999998,"otherMs":7.183099999999968,"commitMs":150.19180000000006}
+Calendário da carreira: running.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-02","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":28.270899999999983,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-02","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":28.270899999999983,"commitMs":0.4975000000004002}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-03","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":19.32009999999991,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-03","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":19.32009999999991,"commitMs":0.3958999999995285}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-04","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":18.225800000000163,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-04","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":18.225800000000163,"commitMs":0.40349999999943975}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-05","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":18.444099999999708,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-05","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":18.444099999999708,"commitMs":0.3905000000004293}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-06","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":18.14850000000024,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-06","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":18.14850000000024,"commitMs":0.39730000000054133}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-07","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":17.568100000000413,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-07","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":17.568100000000413,"commitMs":0.28039999999964493}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-08","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":18.334900000000744,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-08","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":18.334900000000744,"commitMs":0.3954999999996289}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-09","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":18.040200000000368,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-09","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":18.040200000000368,"commitMs":0.42409999999927095}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-10","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":18.279900000000453,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-10","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":18.279900000000453,"commitMs":0.3653999999996813}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-11","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":16.634499999999207,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-11","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":16.634499999999207,"commitMs":0.31820000000061555}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-12","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":16.353800000000774,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-12","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":16.353800000000774,"commitMs":0.3017999999992753}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-13","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":17.075600000000122,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-13","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":17.075600000000122,"commitMs":0.33480000000054133}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-14","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":17.109300000000076,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-14","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":17.109300000000076,"commitMs":0.31009999999969295}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-15","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.693599999999606,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-15","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.693599999999606,"commitMs":0.2838000000001557}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-16","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":16.11750000000029,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-16","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":16.11750000000029,"commitMs":0.29069999999956053}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-17","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":16.815200000000004,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-17","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":16.815200000000004,"commitMs":0.3063000000001921}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-18","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":16.664700000000266,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-18","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":16.664700000000266,"commitMs":0.315799999999399}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-19","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":19.657000000000153,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-19","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":19.657000000000153,"commitMs":3.011700000000019}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-20","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":16.177099999999882,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-20","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":16.177099999999882,"commitMs":0.2807999999995445}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-21","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.478699999999662,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-21","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.478699999999662,"commitMs":0.2800999999999476}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-22","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.691600000000108,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-22","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.691600000000108,"commitMs":0.284099999999853}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-23","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.785400000000664,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-23","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.785400000000664,"commitMs":0.2896999999993568}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-24","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.382800000000316,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-24","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.382800000000316,"commitMs":0.28359999999975116}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-25","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.468899999999849,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-25","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.468899999999849,"commitMs":0.2721000000001368}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-26","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.88720000000012,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-26","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.88720000000012,"commitMs":0.26850000000013097}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-27","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.807200000000194,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-27","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.807200000000194,"commitMs":0.30639999999948486}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-28","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":16.1875,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-28","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":16.1875,"commitMs":0.31229999999959546}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-29","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.261099999999715,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-29","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.261099999999715,"commitMs":0.2606000000005224}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-30","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.240600000000086,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-30","readMs":0,"calculationMs":0,"writeMs":0,"otherMs":15.240600000000086,"commitMs":0.26710000000002765}
+Calendário da carreira: accepted.
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-31","readMs":3919.386200000001,"calculationMs":10905.3971,"writeMs":40687.5689,"otherMs":27.30279999999766,"committed":false}
+FUTEBAS_C5_DAY_COMMIT {"saveId":"7aa4b4f8-185a-51df-bb1c-264039f265d5","jobId":"01a299aa-1403-78d2-bf67-8945fe1e228c","date":"2027-01-31","readMs":3919.386200000001,"calculationMs":10905.3971,"writeMs":40687.5689,"otherMs":27.30279999999766,"commitMs":3007.0988999999972}
+Calendário da carreira: completed.
+Worker encerrado (execução única).

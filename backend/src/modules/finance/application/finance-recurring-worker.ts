@@ -93,7 +93,7 @@ export function createFinanceRecurringWorker(unitOfWork: UnitOfWork<RecurringTra
                ) AS start_date
              ) origin ON true
             WHERE s.lifecycle_state='ready' AND s.world_date IS NOT NULL
-              AND NOT EXISTS (SELECT 1 FROM save_world_advance_jobs j WHERE j.account_id=s.account_id AND j.save_id=s.id AND j.processing_date IS NOT NULL AND j.status IN ('accepted','running','recoverable','diagnostic'))
+              AND NOT EXISTS (SELECT 1 FROM save_world_advance_jobs j WHERE j.account_id=s.account_id AND j.save_id=s.id AND j.status IN ('accepted','running','recoverable','diagnostic'))
               AND ($1::uuid IS NULL OR s.id=$1)
               AND ($2::date IS NULL OR (s.world_date,s.id)>($2::date,$3::uuid))
               AND origin.start_date IS NOT NULL
@@ -136,6 +136,13 @@ export function createFinanceRecurringWorker(unitOfWork: UnitOfWork<RecurringTra
 }
 
 async function processOne(tx: RecurringTransaction, context: SaveContext, services: Services, effectiveDate?: string): Promise<{ claimed: boolean; obligations?: number }> {
+  // Standalone finance work never waits behind a calendar commit for this save.
+  if (!effectiveDate) {
+    const lock = await tx.query<{ id: string }>(
+      `SELECT id FROM saves WHERE account_id=$1 AND id=$2 FOR UPDATE SKIP LOCKED`,
+      [context.accountId, context.saveId]);
+    if (!lock.rows.length) return { claimed: false };
+  }
   // This lock serializes two workers and all commands changing the save revision.
   await tx.saves.lockAndFind(context);
   if (effectiveDate) {

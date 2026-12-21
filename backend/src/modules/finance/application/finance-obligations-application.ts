@@ -49,7 +49,7 @@ export interface FinanceObligationsApplication {
   createObligation(context: SaveContext, idempotencyKey: string, expectedRevision: bigint,
     input: CreateFinanceObligationInput, actor?: FinanceObligationActor): Promise<FinanceCreateObligationResult>;
   processDue(context: SaveContext, idempotencyKey: string, expectedRevision: bigint): Promise<FinanceDueProcessingResult>;
-  processDueStep(context: SaveContext, idempotencyKey: string, expectedRevision: bigint, effectiveDate?: string): Promise<FinanceDueProcessingResult>;
+  processDueStep(context: SaveContext, idempotencyKey: string, expectedRevision: bigint, effectiveDate?: string): Promise<FinanceDueProcessingResult | null>;
   payCategory(context: SaveContext, idempotencyKey: string, expectedRevision: bigint,
     clubId: string, category: string): Promise<FinanceCategoryPaymentResult>;
   listDueWork(saveId?: string, effectiveDate?: string): Promise<FinanceDueWork[]>;
@@ -302,7 +302,9 @@ export function createFinanceObligationsApplication(
     },
 
     processDueStep(context, idempotencyKey, expectedRevision, effectiveDate) {
-      return unitOfWork.execute((tx) => executeIdempotentCommand(
+      return unitOfWork.execute(async (tx) => {
+        if (!effectiveDate && !await tx.finance.tryLockSaveForWorker(context)) return null;
+        return executeIdempotentCommand(
         tx, context,
         { idempotencyKey, commandType: "finance.obligations-process-due-step", schemaVersion: 1,
           expectedRevision, payload: { saveId: context.saveId, effectiveDate: effectiveDate ?? null } },
@@ -352,8 +354,9 @@ export function createFinanceObligationsApplication(
           return { revision: revision.toString(), gameDate: career.worldDate, settled, overdue, alerts,
             initialBalances, finalBalances } as unknown as JsonValue;
         }, services.ids, services.payloadHasher
-      )).then(value => ({ commandId: value.commandId,
-        ...(value.result as unknown as Omit<FinanceDueProcessingResult, "commandId" | "replayed">), replayed: value.replayed }));
+      );
+      }).then(value => value ? ({ commandId: value.commandId,
+        ...(value.result as unknown as Omit<FinanceDueProcessingResult, "commandId" | "replayed">), replayed: value.replayed }) : null);
     },
 
     payCategory(context, idempotencyKey, expectedRevision, clubId, category) {
@@ -439,8 +442,8 @@ export function createFinanceObligationWorker(application: FinanceObligationsApp
         worldDate: work.worldDate
       } as unknown as JsonValue);
       const idempotencyKey = `finance-due:${work.worldDate}:${work.revision}:${keyHash}`;
-      await application.processDueStep({ accountId: work.accountId, saveId: work.saveId }, idempotencyKey, BigInt(work.revision), options.effectiveDate);
-      return { claimed: true, saveId: work.saveId };
+      const result = await application.processDueStep({ accountId: work.accountId, saveId: work.saveId }, idempotencyKey, BigInt(work.revision), options.effectiveDate);
+      return result ? { claimed: true, saveId: work.saveId } : { claimed: false };
     }
   };
 }

@@ -35,6 +35,7 @@ export interface FinanceObligation {
   counterpartyName: string;
   beneficiaryId: string;
   beneficiaryName: string;
+  beneficiarySortKey?: string;
   category: string;
   sourceType: string;
   sourceId: string;

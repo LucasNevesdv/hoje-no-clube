@@ -12,6 +12,11 @@ import { isDiagnosticWorldAdvanceFailure } from "./failure-classification.js";
 type JobRow = WorldAdvanceJobRecord;
 type SaveRow = WorldAdvanceSaveRecord;
 type Status = WorldAdvanceStatus;
+interface DailyFinanceProcessor {
+  process(tx: WorldTimeTransaction, context: SaveContext, gameDate: string,
+    effectiveDate: string | null): Promise<{ changed: boolean; finalRevision: string;
+      readMs: number; calculationMs: number; writeMs: number }>;
+}
 export interface AdvanceJob { id: string; saveId: string; originDate: string; targetDate: string; worldDate: string; status: Status; steps: number; manualMatchId: string | null; failureCode: string | null; }
 export class WorldAdvanceError extends Error { constructor(readonly code: string) { super(code); } }
 const mapJob = (row: JobRow): AdvanceJob => ({ id: row.id, saveId: row.save_id, originDate: row.origin_date, targetDate: row.target_date, worldDate: row.cursor_date, status: row.status, steps: row.steps, manualMatchId: row.stop_match_id, failureCode: row.failure_code });
@@ -23,7 +28,8 @@ export class WorldAdvance {
   constructor(private readonly jobs: WorldAdvanceJobQueue, private readonly unitOfWork: UnitOfWork<WorldTimeTransaction>,
     private readonly ids: IdGenerator, private readonly hasher: PayloadHasher,
     private readonly recurring: { runStep(options: { saveId?: string; effectiveDate?: string }): Promise<{ claimed: boolean; blocked?: Array<{ saveId: string; reason: string }> }> },
-    private readonly due: { runStep(options: { saveId?: string; effectiveDate?: string }): Promise<{ claimed: boolean }> }) {}
+    private readonly due: { runStep(options: { saveId?: string; effectiveDate?: string }): Promise<{ claimed: boolean }> },
+    private readonly daily?: DailyFinanceProcessor, private readonly dailyDiagnostics = false) {}
 
   async state(context: SaveContext): Promise<{ worldDate: string; revision: string; nextMatch: { id: string; date: string } | null; job: AdvanceJob | null;
     nextCommitment: { date: string; kind: "match" | "finance" | "contract" } | null;
@@ -163,6 +169,21 @@ export class WorldAdvance {
     const job = await this.jobs.claim(saveId ?? null, owner);
     if (!job) return { claimed: false };
     try {
+      if (this.daily) {
+        const step = await this.runAtomicDay(job, owner);
+        if (step.release) await this.release(job.id, owner);
+        if (step.release && this.dailyDiagnostics) console.info('FUTEBAS_C5_CURRENT_FINANCE_COMMIT ' + JSON.stringify({
+          saveId: job.save_id, jobId: job.id, date: step.date, readMs: step.readMs,
+          calculationMs: step.calculationMs, writeMs: step.writeMs,
+          otherMs: step.otherMs, commitMs: step.commitMs
+        }));
+        if (step.dayCommitted && this.dailyDiagnostics) console.info('FUTEBAS_C5_DAY_COMMIT ' + JSON.stringify({
+          saveId: job.save_id, jobId: job.id, date: step.date, readMs: step.readMs,
+          calculationMs: step.calculationMs, writeMs: step.writeMs,
+          otherMs: step.otherMs, commitMs: step.commitMs
+        }));
+        return { claimed: true, jobId: job.id, status: step.status };
+      }
       if (!job.processing_date) {
         const currentRecurring = await this.recurring.runStep({ saveId: job.save_id });
         if (currentRecurring.blocked?.length) throw new WorldAdvanceError(`FINANCE_RECURRING_BLOCKED:${currentRecurring.blocked[0]?.reason}`);
@@ -184,6 +205,100 @@ export class WorldAdvance {
       await this.jobs.fail(job.id, owner, isDiagnosticWorldAdvanceFailure(code) ? "diagnostic" : "recoverable", code);
       throw error;
     }
+  }
+
+  private async runAtomicDay(job: JobRow, owner: string): Promise<{ status: Status; release: boolean;
+    dayCommitted: boolean; date: string; readMs: number; calculationMs: number;
+    writeMs: number; otherMs: number; commitMs: number }> {
+    const started = performance.now();
+    const result = await this.unitOfWork.execute(async tx => {
+      const context = { accountId: job.account_id, saveId: job.save_id };
+      const save = await tx.saves.lockAndFind(context);
+      if (!save) throw new WorldAdvanceError('SAVE_MISSING');
+      if (!await tx.worldTime.lockClaimedJob(job.id, owner)) throw new WorldAdvanceError('JOB_LEASE_LOST');
+      const row = await tx.worldTime.readSave(context);
+      if (!row || row.lifecycle_state !== 'ready' || row.world_date !== job.cursor_date)
+        throw new WorldAdvanceError('WORLD_DATE_DIVERGED');
+      let next = job.processing_date;
+      let latestRevision = save.revision;
+      if (!next) {
+        // An indexed eligibility query avoids loading the full world again for a
+        // date whose recurring cursors, due work and stale alerts are drained.
+        const current = await tx.worldTime.hasCurrentDayFinanceWork(context, row.world_date)
+          ? await this.daily!.process(tx, context, row.world_date, null) : null;
+        if (current?.changed) return { status: 'running' as Status, release: true,
+          dayCommitted: false, date: row.world_date, readMs: current.readMs,
+          calculationMs: current.calculationMs, writeMs: current.writeMs,
+          beforeCommitMs: performance.now() - started };
+        const barrier = await tx.worldTime.findMatchBarrier(context, row.club_id, row.world_date);
+        if (barrier) {
+          if (!await tx.worldTime.markManualStop(job.id, owner, barrier.match_id))
+            throw new WorldAdvanceError('JOB_LEASE_LOST');
+          return { status: 'manual_stop' as Status, release: false,
+            dayCommitted: false, date: row.world_date, readMs: current?.readMs ?? 0,
+            calculationMs: current?.calculationMs ?? 0, writeMs: current?.writeMs ?? 0,
+            beforeCommitMs: performance.now() - started };
+        }
+        if (await tx.worldTime.hasCurrentDayDueWork(context, row.world_date))
+          throw new WorldAdvanceError('FINANCE_CURRENT_DAY_NOT_DRAINED');
+        next = nextCivilDay(row.world_date);
+        if (next > job.target_date) throw new WorldAdvanceError('TARGET_ALREADY_PASSED');
+        const startCommand = await executeIdempotentCommand(tx, context, {
+          idempotencyKey: `world-day-start:${job.id}:${next}`,
+          commandType: 'world.day-processing-started', schemaVersion: 1,
+          expectedRevision: BigInt(row.revision), payload: { jobId: job.id, date: next }
+        }, async ({ transaction, commandId }) => {
+          const revision = await transaction.saves.advanceRevision(context, BigInt(row.revision));
+          await transaction.events.append(context, { eventType: 'world.day-processing-started',
+            schemaVersion: 1, correlationId: commandId, causationId: commandId,
+            aggregateRevision: revision, eventIndex: 0, effectiveGameDate: row.world_date,
+            payload: { processingDate: next!, jobId: job.id } });
+          return { revision: revision.toString(), processingDate: next! };
+        }, this.ids, this.hasher);
+        if (startCommand.replayed) throw new WorldAdvanceError('DAY_ALREADY_STARTED');
+        latestRevision = BigInt((startCommand.result as { revision: string }).revision);
+        if (!await tx.worldTime.startProcessingInLease(job, owner, next))
+          throw new WorldAdvanceError('JOB_LEASE_LOST');
+      }
+      if (next > job.target_date) throw new WorldAdvanceError('TARGET_ALREADY_PASSED');
+      if (next !== nextCivilDay(row.world_date)) throw new WorldAdvanceError('PROCESSING_DATE_DIVERGED');
+      const finance = await tx.worldTime.hasCurrentDayFinanceWork(context, next)
+        ? await this.daily!.process(tx, context, next, next)
+        : { changed: false, finalRevision: latestRevision.toString(),
+          readMs: 0, calculationMs: 0, writeMs: 0 };
+      const command = await executeIdempotentCommand(tx, context, {
+        idempotencyKey: `world-day:${job.id}:${next}`, commandType: 'world.advance-day',
+        schemaVersion: 1, expectedRevision: BigInt(finance.finalRevision),
+        payload: { jobId: job.id, from: row.world_date, to: next }
+      }, async ({ transaction, commandId }) => {
+        const revision = await transaction.saves.advanceRevision(context, BigInt(finance.finalRevision));
+        if (!await transaction.worldTime.advanceWorldDate(context, row.world_date, next!))
+          throw new WorldAdvanceError('WORLD_DATE_DIVERGED');
+        await this.reconcileAlerts(transaction, context, row.club_id, next!, job.origin_date);
+        await transaction.events.append(context, { eventType: 'world.date-advanced', schemaVersion: 1,
+          correlationId: commandId, causationId: commandId, aggregateRevision: revision,
+          eventIndex: 0, effectiveGameDate: next!, payload: { from: row.world_date, to: next!, jobId: job.id } });
+        return { revision: revision.toString(), worldDate: next! };
+      }, this.ids, this.hasher);
+      if (command.replayed) throw new WorldAdvanceError('DAY_ALREADY_CONFIRMED');
+      const match = await tx.worldTime.findMatchOnDate(context, row.club_id, next);
+      const status: Status = match ? 'manual_stop' : next === job.target_date ? 'completed' : 'accepted';
+      if (!await tx.worldTime.finishDay(job, owner, next, status, match?.match_id ?? null))
+        throw new WorldAdvanceError('JOB_LEASE_LOST');
+      const beforeCommitMs = performance.now() - started;
+      if (this.dailyDiagnostics) console.info('FUTEBAS_C5_DAY_PRECOMMIT ' + JSON.stringify({
+        saveId: job.save_id, jobId: job.id, date: next,
+        readMs: finance.readMs, calculationMs: finance.calculationMs, writeMs: finance.writeMs,
+        otherMs: Math.max(0, beforeCommitMs - finance.readMs - finance.calculationMs - finance.writeMs),
+        committed: false
+      }));
+      return { status, release: false, dayCommitted: true, date: next,
+        readMs: finance.readMs, calculationMs: finance.calculationMs, writeMs: finance.writeMs,
+        beforeCommitMs };
+    });
+    return { ...result,
+      otherMs: Math.max(0, result.beforeCommitMs - result.readMs - result.calculationMs - result.writeMs),
+      commitMs: Math.max(0, performance.now() - started - result.beforeCommitMs) };
   }
 
   private async release(id: string, owner: string): Promise<void> {

@@ -25,14 +25,17 @@ export interface WorldTimeStore {
   readSalaryTerms(context: SaveContext, clubId: string, worldDate: string): Promise<EffectiveSalaryTerm[]>;
   readLatestJob(context: SaveContext): Promise<WorldAdvanceJobRecord | null>;
   readJob(id: string): Promise<WorldAdvanceJobRecord | null>;
+  lockClaimedJob(id: string, owner: string): Promise<boolean>;
   hasActiveJob(context: SaveContext): Promise<boolean>;
   readActiveAlerts(context: SaveContext, occurrenceIds: string[]): Promise<WorldAdvanceAlert[]>;
   insertJob(context: SaveContext, jobId: string, key: string, revision: string, from: string, target: string): Promise<void>;
   findMatchBarrier(context: SaveContext, clubId: string, onOrBefore: string): Promise<{ match_id: string } | null>;
   hasCurrentDayDueWork(context: SaveContext, date: string): Promise<boolean>;
+  hasCurrentDayFinanceWork(context: SaveContext, date: string): Promise<boolean>;
   releaseUnstarted(jobId: string, owner: string): Promise<boolean>;
   markManualStop(jobId: string, owner: string, matchId: string): Promise<boolean>;
   startProcessing(job: WorldAdvanceJobRecord, owner: string, next: string): Promise<boolean>;
+  startProcessingInLease(job: WorldAdvanceJobRecord, owner: string, next: string): Promise<boolean>;
   advanceWorldDate(context: SaveContext, from: string, to: string): Promise<boolean>;
   readStoredAlerts(context: SaveContext): Promise<WorldAdvanceStoredAlert[]>;
   deactivateAlert(context: SaveContext, occurrenceId: string, termKey: string): Promise<boolean>;

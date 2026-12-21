@@ -23,6 +23,7 @@ import {PostgresTacticsStore} from "../modules/tactics/infrastructure/postgres-t
 import {createTacticsApplication} from "../modules/tactics/application/manage-tactics.js";
 import {createFinanceApplication} from "../modules/finance/application/index.js";
 import {PostgresFinanceStore} from "../modules/finance/infrastructure/postgres/postgres-finance-store.js";
+import { PostgresDailyFinanceProcessor } from "../modules/finance/infrastructure/postgres/postgres-daily-finance-processor.js";
 import {createFinanceObligationWorker} from "../modules/finance/application/finance-obligations-application.js";
 import {createFinanceRecurringWorker} from "../modules/finance/application/finance-recurring-worker.js";
 import { WorldAdvance } from "../modules/world-time/application/world-advance.js";
@@ -78,10 +79,13 @@ export function createBackendComposition(target: DatabaseTarget = "development")
   const financeRecurringWorker=createFinanceRecurringWorker(financeWorkerUnit,{ids:nodeIdGenerator,payloadHasher:nodePayloadHasher});
   const financeObligationWorker=createFinanceObligationWorker(financeWorkerApplication,nodePayloadHasher,
     (saveId,effectiveDate)=>financeRecurringWorker.isReadyForDue(saveId,effectiveDate));
-  const worldWorkerUnit=new PostgresUnitOfWork(pool,client=>new PostgresTransaction(client),32,
+  const worldWorkerUnit=new PostgresUnitOfWork(pool,client=>Object.assign(new PostgresTransaction(client),{
+    finance:new PostgresFinanceStore(client)
+  }),32,
     target==='test' && process.env.FUTEBAS_QA_AUTO_EXPLAIN==='1');
   const worldAdvance = new WorldAdvance(new PostgresWorldAdvanceJobQueue(pool), worldWorkerUnit, nodeIdGenerator, nodePayloadHasher,
-    financeRecurringWorker, financeObligationWorker);
+    financeRecurringWorker, financeObligationWorker,
+    new PostgresDailyFinanceProcessor(nodeIdGenerator,nodePayloadHasher),target==='test');
   return {
     application,
     savesApplication,

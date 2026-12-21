@@ -98,6 +98,7 @@ interface ObligationRow {
   counterparty_name: string;
   beneficiary_id: string;
   beneficiary_name: string;
+  beneficiary_sort_key?: string;
   category: string;
   source_type: string;
   source_id: string;
@@ -565,7 +566,7 @@ export class PostgresFinanceStore implements FinanceStore {
               CASE WHEN o.direction='payable' THEN o.club_id
                    WHEN o.counterparty_type='club' THEN o.counterparty_id ELSE NULL END AS payer_club_id,
               o.counterparty_type, o.counterparty_id, o.counterparty_name, o.beneficiary_id,
-              o.beneficiary_name, o.category, o.source_type, o.source_id, o.origin_fingerprint, o.installment_number,
+              o.beneficiary_name, o.beneficiary_sort_key, o.category, o.source_type, o.source_id, o.origin_fingerprint, o.installment_number,
               o.amount_cents::text, o.currency, o.due_date::text, o.state, o.created_game_date::text,
               o.created_event_id, o.settled_game_date::text, o.settlement_transaction_id,
               o.settlement_event_id, o.settled_by_type, o.settled_by_id
@@ -615,6 +616,32 @@ export class PostgresFinanceStore implements FinanceStore {
     return result.rows.map(toFinanceObligation);
   }
 
+  async tryLockSaveForWorker(context: SaveContext): Promise<boolean> {
+    const result = await this.executor.query<{ id: string }>(
+      `SELECT id FROM saves WHERE account_id=$1 AND id=$2 FOR UPDATE SKIP LOCKED`,
+      [context.accountId, context.saveId]);
+    return result.rows.length === 1;
+  }
+
+  async readOverduePayablesForDay(context: SaveContext, gameDate: string): Promise<FinanceObligation[]> {
+    const result = await this.executor.query<ObligationRow>(
+      `SELECT o.obligation_id,o.account_id,o.save_id,o.club_id,o.direction,
+              'payable'::text AS perspective,
+              CASE WHEN o.direction='payable' THEN o.club_id ELSE o.counterparty_id END AS payer_club_id,
+              o.counterparty_type,o.counterparty_id,o.counterparty_name,
+              o.beneficiary_id,o.beneficiary_name,o.beneficiary_sort_key,o.category,o.source_type,
+              o.source_id,o.origin_fingerprint,o.installment_number,o.amount_cents::text,o.currency,
+              o.due_date::text,o.state,o.created_game_date::text,o.created_event_id,
+              o.settled_game_date::text,o.settlement_transaction_id,o.settlement_event_id,
+              o.settled_by_type,o.settled_by_id
+         FROM save_finance_obligations o
+        WHERE o.account_id=$1 AND o.save_id=$2 AND o.state='overdue'
+          AND (o.direction='payable' OR (o.direction='receivable' AND o.counterparty_type='club'))
+          AND o.due_date<=$3::date`,
+      [context.accountId, context.saveId, gameDate]);
+    return result.rows.map(toFinanceObligation);
+  }
+
   async readDueExternalBatch(context: SaveContext, gameDate: string, limit: number): Promise<FinanceObligation[]> {
     return this.readDueScoped(context, gameDate, "external", [], limit);
   }
@@ -630,12 +657,12 @@ export class PostgresFinanceStore implements FinanceStore {
       CASE WHEN o.direction='payable' THEN o.club_id
            WHEN o.counterparty_type='club' THEN o.counterparty_id ELSE NULL END AS payer_club_id,
       o.counterparty_type,o.counterparty_id,o.counterparty_name,o.beneficiary_id,
-      o.beneficiary_name,o.category,o.source_type,o.source_id,o.origin_fingerprint,o.installment_number,
+      o.beneficiary_name,o.beneficiary_sort_key,o.category,o.source_type,o.source_id,o.origin_fingerprint,o.installment_number,
       o.amount_cents::text,o.currency,o.due_date::text,o.state,o.created_game_date::text,
       o.created_event_id,o.settled_game_date::text,o.settlement_transaction_id,
       o.settlement_event_id,o.settled_by_type,o.settled_by_id`;
     const columns = `obligation_id,account_id,save_id,club_id,direction,perspective,payer_club_id,counterparty_type,
-      counterparty_id,counterparty_name,beneficiary_id,beneficiary_name,category,source_type,source_id,origin_fingerprint,
+      counterparty_id,counterparty_name,beneficiary_id,beneficiary_name,beneficiary_sort_key,category,source_type,source_id,origin_fingerprint,
       installment_number,amount_cents,currency,due_date,state,created_game_date,created_event_id,settled_game_date,
       settlement_transaction_id,settlement_event_id,settled_by_type,settled_by_id`;
     const ordering = `ORDER BY due_date,club_id COLLATE "C",order_beneficiary_sort_key COLLATE "C",
@@ -901,7 +928,7 @@ export class PostgresFinanceStore implements FinanceStore {
       `SELECT s.account_id, s.id AS save_id, COALESCE($2::date,s.world_date)::text AS world_date, s.revision::text AS revision
          FROM saves s
         WHERE s.lifecycle_state='ready' AND s.world_date IS NOT NULL AND ($1::uuid IS NULL OR s.id=$1)
-          AND ($2::date IS NOT NULL OR NOT EXISTS (SELECT 1 FROM save_world_advance_jobs j WHERE j.account_id=s.account_id AND j.save_id=s.id AND j.processing_date IS NOT NULL AND j.status IN ('accepted','running','recoverable','diagnostic')))
+          AND ($2::date IS NOT NULL OR NOT EXISTS (SELECT 1 FROM save_world_advance_jobs j WHERE j.account_id=s.account_id AND j.save_id=s.id AND j.status IN ('accepted','running','recoverable','diagnostic')))
           AND (
             EXISTS (
               SELECT 1 FROM save_finance_obligations o
@@ -929,7 +956,7 @@ export class PostgresFinanceStore implements FinanceStore {
 
   async isWorldAdvanceProcessing(context: SaveContext): Promise<boolean> {
     const result = await this.executor.query<{ present: boolean }>(`SELECT EXISTS(SELECT 1 FROM save_world_advance_jobs
-      WHERE account_id=$1 AND save_id=$2 AND processing_date IS NOT NULL AND status IN ('accepted','running','recoverable','diagnostic')) AS present`,
+      WHERE account_id=$1 AND save_id=$2 AND status IN ('accepted','running','recoverable','diagnostic')) AS present`,
       [context.accountId,context.saveId]);
     return result.rows[0]?.present ?? false;
   }
@@ -1046,6 +1073,7 @@ function toFinanceObligation(row: ObligationRow): FinanceObligation {
     counterpartyName: row.counterparty_name,
     beneficiaryId: row.beneficiary_id,
     beneficiaryName: row.beneficiary_name,
+    ...(row.beneficiary_sort_key === undefined ? {} : { beneficiarySortKey: row.beneficiary_sort_key }),
     category: row.category,
     sourceType: row.source_type,
     sourceId: row.source_id,

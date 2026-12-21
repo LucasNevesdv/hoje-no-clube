@@ -1,0 +1,250 @@
+import type { IdGenerator, PayloadHasher } from '../../save-context/application/ports.js';
+import type { JsonValue } from '../../save-context/domain/model.js';
+import { IdempotencyConflictError } from '../../save-context/application/errors.js';
+import { financeBeneficiarySortKey, type FinanceObligation, type FinanceObligationAlert } from '../domain/obligations.js';
+import type { FinanceCareer, FinanceBatchOverdue, FinanceBatchSettlement } from './ports.js';
+import { planDailyRecurringBatches, type RecurringProgress } from './daily-recurring-plan.js';
+import type { MaterializedRecurringInput, RecurringContracts } from './recurring-inputs.js';
+import { planDailyDueSteps } from '../domain/daily-due-plan.js';
+import { planDailyDueAlertState, type DailyAlertEffect } from '../domain/daily-due-alert-plan.js';
+
+export interface PlannedReceipt {
+  commandId: string;
+  key: string;
+  commandType: string;
+  expectedRevision: string;
+  payloadHash: string;
+  result: JsonValue;
+}
+export interface ExistingReceipt {
+  key: string;
+  commandType: string;
+  schemaVersion: number;
+  expectedRevision: string;
+  payloadHash: string;
+  result: JsonValue;
+}
+export interface PlannedEvent {
+  eventId: string;
+  commandId: string;
+  revision: string;
+  eventIndex: number;
+  eventType: string;
+  gameDate: string;
+  payload: JsonValue;
+}
+export interface PlannedObligation {
+  obligationId: string;
+  eventId: string;
+  input: import('../domain/obligations.js').CreateFinanceObligationInput;
+  beneficiarySortKey: string;
+  originFingerprint: string;
+  createdGameDate: string;
+}
+export interface PlannedSettlement extends FinanceBatchSettlement {
+  commandId: string;
+  revision: string;
+  gameDate: string;
+}
+export interface PlannedOverdue extends FinanceBatchOverdue {
+  commandId: string;
+  revision: string;
+  gameDate: string;
+}
+export interface PlannedAlert extends DailyAlertEffect {
+  commandId: string;
+  revision: string;
+  eventId: string;
+  eventIndex: number;
+}
+export interface PlannedProgress {
+  stage: 'schedule' | 'due';
+  competence: string;
+  cursorClubId: string | null;
+  completed: boolean;
+}
+export interface DailyFinancePlan {
+  receipts: PlannedReceipt[];
+  events: PlannedEvent[];
+  obligations: PlannedObligation[];
+  settlements: PlannedSettlement[];
+  overdue: PlannedOverdue[];
+  alerts: PlannedAlert[];
+  progress: PlannedProgress[];
+  finalRevision: string;
+  finalBalances: Map<string, bigint>;
+}
+
+/** Builds the exact logical writes before any table is changed. The caller holds the save lock. */
+export function planDailyFinance(input: {
+  career: FinanceCareer;
+  originContracts: RecurringContracts;
+  recurringProgress: { schedule: RecurringProgress | null; due: RecurringProgress | null };
+  materialized: MaterializedRecurringInput[];
+  scheduledDue: FinanceObligation[];
+  overdue: FinanceObligation[];
+  openAlerts: FinanceObligationAlert[];
+  balances: ReadonlyMap<string, bigint>;
+  gameDate: string;
+  effectiveDate: string | null;
+  existingReceipts: ReadonlyMap<string, ExistingReceipt>;
+  ids: IdGenerator;
+  hasher: PayloadHasher;
+}): DailyFinancePlan {
+  const { career, gameDate, ids, hasher } = input;
+  let revision = career.revision;
+  const receipts: PlannedReceipt[] = [], events: PlannedEvent[] = [], obligations: PlannedObligation[] = [];
+  const settlements: PlannedSettlement[] = [], overdue: PlannedOverdue[] = [], alerts: PlannedAlert[] = [];
+  const progress: PlannedProgress[] = [];
+  const command = (key: string, commandType: string, payload: JsonValue, result: JsonValue): PlannedReceipt => {
+    const expectedRevision = revision.toString();
+    const payloadHash = hasher.hash({ commandType, schemaVersion: 1, expectedRevision, payload });
+    const prior = input.existingReceipts.get(key);
+    if (prior) {
+      if (prior.commandType !== commandType || prior.schemaVersion !== 1 ||
+          prior.expectedRevision !== expectedRevision || prior.payloadHash !== payloadHash)
+        throw new IdempotencyConflictError();
+      throw new Error('FINANCE_DAILY_REPLAY_REQUIRES_RELOAD');
+    }
+    const receipt: PlannedReceipt = { commandId: ids.next(), key, commandType, expectedRevision, payloadHash, result };
+    receipts.push(receipt);
+    revision += 1n;
+    return receipt;
+  };
+  const event = (receipt: PlannedReceipt, index: number, eventType: string, payload: JsonValue): string => {
+    const eventId = ids.next();
+    events.push({ eventId, commandId: receipt.commandId, revision: revision.toString(),
+      eventIndex: index, eventType, gameDate, payload });
+    return eventId;
+  };
+
+  const recurring = planDailyRecurringBatches(input.originContracts, gameDate, input.recurringProgress,
+    input.materialized, career.catalogVersion, hasher);
+  for (const batch of recurring.batches) {
+    progress.push({ stage: batch.stage, competence: batch.competence,
+      cursorClubId: batch.cursorClubId, completed: batch.completed });
+    if (batch.inputs.length === 0) continue;
+    const receipt = command(batch.key, 'finance.recurring-batch',
+      { stage: batch.stage, competence: batch.competence, cursor: batch.cursorClubId, count: batch.inputs.length },
+      { revision: (revision + 1n).toString(), count: batch.inputs.length });
+    event(receipt, 0, 'finance.recurring-batch-recorded', {
+      stage: batch.stage, competence: batch.competence, cursor: batch.cursorClubId,
+      count: batch.inputs.length, completed: batch.completed
+    });
+    batch.inputs.forEach((row, index) => {
+      const obligationId = ids.next();
+      const eventId = event(receipt, index + 1, 'finance.obligation-recorded', {
+        obligationId, direction: row.direction, clubId: row.clubId,
+        counterpartyType: row.counterpartyType, counterpartyId: row.counterpartyId,
+        beneficiaryId: row.beneficiaryId, beneficiaryName: row.beneficiaryName,
+        category: row.category, sourceType: row.sourceType, sourceId: row.sourceId,
+        installmentNumber: row.installmentNumber, amountCents: row.amountCents,
+        currency: 'BRL', dueDate: row.dueDate
+      });
+      obligations.push({ obligationId, eventId, input: row,
+        beneficiarySortKey: financeBeneficiarySortKey(row.beneficiaryName),
+        originFingerprint: hasher.hash(row as unknown as JsonValue), createdGameDate: gameDate });
+    });
+  }
+
+  const newDue: FinanceObligation[] = obligations.filter(row => row.input.dueDate <= gameDate).map(row => ({
+    obligationId: row.obligationId, accountId: career.accountId, saveId: career.saveId,
+    clubId: row.input.clubId, direction: row.input.direction, perspective: row.input.direction,
+    payerClubId: row.input.direction === 'payable' ? row.input.clubId :
+      row.input.counterpartyType === 'club' ? row.input.counterpartyId : null,
+    counterpartyType: row.input.counterpartyType, counterpartyId: row.input.counterpartyId,
+    counterpartyName: row.input.counterpartyName, beneficiaryId: row.input.beneficiaryId,
+    beneficiaryName: row.input.beneficiaryName, beneficiarySortKey: row.beneficiarySortKey,
+    category: row.input.category, sourceType: row.input.sourceType, sourceId: row.input.sourceId,
+    originFingerprint: row.originFingerprint, installmentNumber: row.input.installmentNumber,
+    amountCents: row.input.amountCents, currency: 'BRL', dueDate: row.input.dueDate,
+    state: 'scheduled', createdGameDate: gameDate, createdEventId: row.eventId,
+    settledGameDate: null, settlementTransactionId: null, settlementEventId: null,
+    settledByType: null, settledById: null
+  }));
+  const duePlan = planDailyDueSteps([...input.scheduledDue, ...newDue], gameDate, input.balances);
+  const alertPlan = planDailyDueAlertState({ gameDate, steps: duePlan.steps,
+    overdueAtStart: input.overdue, openAlertsAtStart: input.openAlerts, balancesAtStart: input.balances });
+  const alertEffects = alertPlan.effects;
+  const effectsByStep = new Map<number, DailyAlertEffect[]>();
+  for (const effect of alertEffects) {
+    const list = effectsByStep.get(effect.afterStep) ?? [];
+    list.push(effect);
+    effectsByStep.set(effect.afterStep, list);
+  }
+  const dueSteps = [...duePlan.steps];
+  if (effectsByStep.has(dueSteps.length)) dueSteps.push({ kind: 'payer-overdue', obligations: [],
+    payerClubIds: [], affectedClubIds: [], initialBalances: {}, finalBalances: {} });
+  dueSteps.forEach((step, stepIndex) => {
+    const stepEffects = effectsByStep.get(stepIndex) ?? [];
+    const staleOnly = stepIndex === duePlan.steps.length;
+    const affected = staleOnly ? [...new Set(stepEffects.map(effect => effect.clubId))] : step.affectedClubIds;
+    const initialBalances = staleOnly ? Object.fromEntries(affected.map(id => [id,
+      (duePlan.balances.get(id) ?? input.balances.get(id) ?? 0n).toString()])) : step.initialBalances;
+    const finalBalances = staleOnly ? initialBalances : step.finalBalances;
+    const dueKeyHash = hasher.hash({ revision: revision.toString(), saveId: career.saveId, worldDate: gameDate });
+    const key = `finance-due:${gameDate}:${revision}:${dueKeyHash}`;
+    const plannedSettled: Array<{ obligationId: string; amountCents: string; transactionId: string; eventId: string }> = [];
+    const plannedOverdue: Array<{ obligationId: string; payerClubId: string; amountCents: string }> = [];
+    const plannedAlerts: FinanceObligationAlert[] = alertPlan.observations
+      .filter(observation => observation.afterStep === stepIndex && observation.alert !== null)
+      .map(observation => observation.alert!);
+    const result = { revision: (revision + 1n).toString(), gameDate,
+      settled: plannedSettled, overdue: plannedOverdue, alerts: plannedAlerts,
+      initialBalances, finalBalances };
+    const receipt = command(key, 'finance.obligations-process-due-step',
+      { saveId: career.saveId, effectiveDate: input.effectiveDate }, result as unknown as JsonValue);
+    let eventIndex = 0;
+    if (!staleOnly && step.kind !== 'payer-overdue') for (const row of step.obligations) {
+      const amount = BigInt(row.amountCents);
+      const payerClubId = row.direction === 'payable' ? row.clubId : row.counterpartyId;
+      const recipientClubId = row.direction === 'receivable' ? row.clubId :
+        row.counterpartyType === 'club' ? row.counterpartyId : null;
+      if (row.counterpartyType === 'club' && (!payerClubId || !recipientClubId || payerClubId === recipientClubId))
+        throw new Error('FINANCE_DUE_INVALID_INTERCLUB_SETTLEMENT');
+      const transactionId = ids.next();
+      const eventId = event(receipt, eventIndex++, 'finance.obligation-settled', {
+        obligationId: row.obligationId, direction: row.direction, payerClubId, recipientClubId,
+        amountCents: row.amountCents, currency: row.currency, dueDate: row.dueDate,
+        settledGameDate: gameDate, transactionId, sourceType: row.sourceType, sourceId: row.sourceId,
+        installmentNumber: row.installmentNumber, counterpartyType: row.counterpartyType,
+        counterpartyId: row.counterpartyId
+      });
+      settlements.push({ obligationId: row.obligationId, direction: row.direction, clubId: row.clubId,
+        counterpartyType: row.counterpartyType, counterpartyId: row.counterpartyId,
+        payerClubId, recipientClubId, sourceType: row.sourceType, sourceId: row.sourceId,
+        installmentNumber: row.installmentNumber, amountCents: row.amountCents, dueDate: row.dueDate,
+        transactionId, eventId, eventIndex: eventIndex - 1,
+        sourceFingerprint: hasher.hash({ obligationId: row.obligationId,
+          amountCents: row.amountCents, gameDate }), commandId: receipt.commandId,
+        revision: revision.toString(), gameDate });
+      plannedSettled.push({ obligationId: row.obligationId, amountCents: row.amountCents, transactionId, eventId });
+      void amount;
+    }
+    if (!staleOnly && step.kind === 'payer-overdue') for (const row of step.obligations) {
+      const salary = row.sourceType === 'salary.player' || row.sourceType === 'salary.staff';
+      const payerClubId = row.payerClubId ?? row.clubId;
+      const daysLate = Math.max(0, Math.floor((Date.parse(`${gameDate}T00:00:00.000Z`) -
+        Date.parse(`${row.dueDate}T00:00:00.000Z`)) / 86_400_000));
+      const eventId = salary ? event(receipt, eventIndex++, 'finance.salary-overdue', {
+        obligationId: row.obligationId, clubId: payerClubId,
+        subjectKind: row.sourceType === 'salary.player' ? 'player' : 'staff',
+        subjectId: row.beneficiaryId, amountCents: row.amountCents,
+        competence: row.dueDate.slice(0, 7), dueDate: row.dueDate,
+        daysLate, state: 'overdue'
+      }) : null;
+      overdue.push({ obligationId: row.obligationId, sourceType: row.sourceType,
+        clubId: payerClubId, beneficiaryId: row.beneficiaryId, amountCents: row.amountCents,
+        dueDate: row.dueDate, eventId, eventIndex: salary ? eventIndex - 1 : null,
+        daysLate, commandId: receipt.commandId, revision: revision.toString(), gameDate });
+      plannedOverdue.push({ obligationId: row.obligationId, payerClubId, amountCents: row.amountCents });
+    }
+    for (const effect of stepEffects) {
+      const eventId = event(receipt, eventIndex++, effect.eventType, effect.payload as JsonValue);
+      alerts.push({ ...effect, eventId, eventIndex: eventIndex - 1,
+        commandId: receipt.commandId, revision: revision.toString() });
+    }
+  });
+  return { receipts, events, obligations, settlements, overdue, alerts, progress,
+    finalRevision: revision.toString(), finalBalances: duePlan.balances };
+}

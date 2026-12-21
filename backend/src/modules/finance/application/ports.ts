@@ -161,6 +161,8 @@ export interface FinanceStore {
   findObligationByOrigin(context: SaveContext, sourceType: string, sourceId: string, installmentNumber: number): Promise<FinanceObligation | null>;
   insertObligation(context: SaveContext, obligation: FinanceNewObligation): Promise<void>;
   readDueObligations(context: SaveContext, gameDate: string): Promise<FinanceObligation[]>;
+  tryLockSaveForWorker(context: SaveContext): Promise<boolean>;
+  readOverduePayablesForDay(context: SaveContext, gameDate: string): Promise<FinanceObligation[]>;
   readDueExternalBatch(context: SaveContext, gameDate: string, limit: number): Promise<FinanceObligation[]>;
   readDuePayerGroups(context: SaveContext, gameDate: string): Promise<Array<{ payerClubId: string; totalCents: string; balanceCents: string }>>;
   readDuePayerBatch(context: SaveContext, gameDate: string, payerClubIds: string[]): Promise<FinanceObligation[]>;
