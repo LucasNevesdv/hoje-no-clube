@@ -1,0 +1,106 @@
+{
+  "at": "2026-12-21T14:19:25.773Z",
+  "checks": [
+    {
+      "name": "qa-identity",
+      "passed": true
+    },
+    {
+      "name": "qa-empty-and-schema32",
+      "passed": true
+    },
+    {
+      "name": "catalog-clubs-exist",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "transfer-persisted",
+      "passed": true
+    },
+    {
+      "name": "second-entry-persisted",
+      "passed": true
+    },
+    {
+      "name": "delete-second-entry",
+      "passed": true,
+      "sqlstate": "55000",
+      "expected": "55000"
+    },
+    {
+      "name": "update-entry-amount",
+      "passed": true,
+      "sqlstate": "55000",
+      "expected": "55000"
+    },
+    {
+      "name": "update-header-amount",
+      "passed": true,
+      "sqlstate": "55000",
+      "expected": "55000"
+    },
+    {
+      "name": "delete-header",
+      "passed": true,
+      "sqlstate": "55000",
+      "expected": "55000"
+    },
+    {
+      "name": "delete-origin-event-cascade",
+      "passed": true,
+      "sqlstate": "55000",
+      "expected": "55000"
+    },
+    {
+      "name": "delete-command-receipt-cascade",
+      "passed": true,
+      "sqlstate": "55000",
+      "expected": "55000"
+    },
+    {
+      "name": "third-slot",
+      "passed": true,
+      "sqlstate": "23514",
+      "expected": "23514"
+    },
+    {
+      "name": "guard-with-immediate-constraints-and-savepoint",
+      "passed": true,
+      "sqlstate": "55000"
+    },
+    {
+      "name": "ledger-still-balanced",
+      "passed": true,
+      "rows": 2,
+      "cents": "0"
+    },
+    {
+      "name": "own-fixture-cleaned",
+      "passed": true
+    }
+  ],
+  "identity": {
+    "db": "gestor_futebol_test",
+    "role": "futebas_migrator",
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 32
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 32
+  }
+}
