@@ -1,0 +1,28 @@
+{
+  "at": "2026-12-21T17:43:58.077Z",
+  "identity": {
+    "db": "gestor_futebol_test",
+    "role": "futebas_migrator",
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "official": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "controlledClubId": "c_000b22ada279b05f",
+  "volume": {
+    "paying_clubs": 3326,
+    "individual_rows": 78348,
+    "player_club_rows": 20,
+    "ai_clubs": 3325,
+    "ai_individual_rows": 78328,
+    "retained_player_rows": 20,
+    "retained_player_payments": 20,
+    "min_salaries_per_club": 16,
+    "max_salaries_per_club": 50,
+    "total_cents": "568541245000",
+    "ai_total_cents": "568435450000"
+  },
+  "hypotheticalPaymentsAfterAiAggregation": 13323,
+  "note": "Read-only catalog volume; hypothetical count assumes 9978 unchanged TV/sponsor payments. No product change applied."
+}

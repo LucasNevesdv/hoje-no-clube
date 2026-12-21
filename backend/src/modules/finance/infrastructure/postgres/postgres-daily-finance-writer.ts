@@ -11,12 +11,36 @@ const chunks = <T>(rows: readonly T[], size = 5000): T[][] => {
 
 /** Persists one planned civil date in the caller's transaction, in FK order. */
 export class PostgresDailyFinanceWriter {
+  private queryMs = 0;
   constructor(private readonly db: PostgresQueryExecutor) {}
+
+  private async measuredQuery(text: string, values?: readonly unknown[]) {
+    const started = performance.now();
+    try { return await this.db.query(text, values); }
+    finally { this.queryMs += performance.now() - started; }
+  }
 
   async write(context: SaveContext, career: FinanceCareer, plan: DailyFinancePlan): Promise<Record<string, number>> {
     const stages: Record<string, number> = {};
     let stageStarted = performance.now();
-    const mark = (name: string) => { stages[name] = performance.now() - stageStarted; stageStarted = performance.now(); };
+    let queryAtMark = this.queryMs;
+    let serializedSinceMark = 0;
+    const serialize = (value: unknown): string => {
+      const started = performance.now();
+      const json = JSON.stringify(value);
+      serializedSinceMark += performance.now() - started;
+      return json;
+    };
+    const mark = (name: string) => {
+      const elapsed = performance.now() - stageStarted;
+      stages[name] = elapsed;
+      stages[`${name}SerializationMs`] = serializedSinceMark;
+      stages[`${name}SqlMs`] = this.queryMs - queryAtMark;
+      stages[`${name}OtherMs`] = elapsed - serializedSinceMark - stages[`${name}SqlMs`]!;
+      stageStarted = performance.now();
+      serializedSinceMark = 0;
+      queryAtMark = this.queryMs;
+    };
     const createdIds = new Set(plan.obligations.map(row => row.obligationId));
     const settledOnCreation = new Map(plan.settlements.filter(row => createdIds.has(row.obligationId))
       .map(row => [row.obligationId, row]));
@@ -38,31 +62,31 @@ export class PostgresDailyFinanceWriter {
     if (openingClubs.size) await this.ensureOpenings(context, [...openingClubs]);
     mark('openingsMs');
     for (const batch of chunks(plan.receipts)) {
-      const result = await this.db.query(
+      const result = await this.measuredQuery(
         `INSERT INTO command_receipts(command_id,account_id,save_id,idempotency_key,command_type,
            schema_version,expected_revision,payload_hash,result)
          SELECT r."commandId"::uuid,$1,$2,r.key,r."commandType",1,
            r."expectedRevision"::bigint,r."payloadHash",r.result
          FROM jsonb_to_recordset($3::jsonb) AS r("commandId" text,key text,"commandType" text,
            "expectedRevision" text,"payloadHash" text,result jsonb)`,
-        [context.accountId, context.saveId, JSON.stringify(batch)]);
+        [context.accountId, context.saveId, serialize(batch)]);
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_RECEIPT_WRITE_CONFLICT');
     }
     mark('receiptsMs');
     for (const batch of chunks(plan.events)) {
-      const result = await this.db.query(
+      const result = await this.measuredQuery(
         `INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,
            aggregate_revision,event_index,event_type,schema_version,effective_game_date,payload)
          SELECT r."eventId"::uuid,$1,$2,r."commandId"::uuid,r."commandId"::uuid,
            r.revision::bigint,r."eventIndex",r."eventType",1,r."gameDate"::date,r.payload
          FROM jsonb_to_recordset($3::jsonb) AS r("eventId" text,"commandId" text,
            revision text,"eventIndex" integer,"eventType" text,"gameDate" text,payload jsonb)`,
-        [context.accountId, context.saveId, JSON.stringify(batch)]);
+        [context.accountId, context.saveId, serialize(batch)]);
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_EVENT_WRITE_CONFLICT');
     }
     mark('eventsMs');
     for (const batch of chunks(plan.events)) {
-      const result = await this.db.query(
+      const result = await this.measuredQuery(
         `INSERT INTO event_outbox(event_id,account_id,save_id)
          SELECT id::uuid,$1,$2 FROM unnest($3::text[]) AS ids(id)`,
         [context.accountId, context.saveId, batch.map(row => row.eventId)]);
@@ -70,7 +94,7 @@ export class PostgresDailyFinanceWriter {
     }
     mark('outboxMs');
     for (const batch of chunks(plan.settlements)) {
-      const result = await this.db.query(
+      const result = await this.measuredQuery(
         `INSERT INTO save_finance_transactions(transaction_id,account_id,save_id,source_sha256,
            transaction_type,game_date,amount_cents,source_type,source_id,source_fingerprint,
            original_transaction_id,command_id,event_id)
@@ -81,12 +105,12 @@ export class PostgresDailyFinanceWriter {
          FROM jsonb_to_recordset($4::jsonb) AS r("transactionId" text,direction text,
            "gameDate" text,"amountCents" text,"obligationId" text,
            "sourceFingerprint" text,"commandId" text,"eventId" text)`,
-        [context.accountId, context.saveId, career.catalogVersion, JSON.stringify(batch)]);
+        [context.accountId, context.saveId, career.catalogVersion, serialize(batch)]);
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_TRANSACTION_WRITE_CONFLICT');
     }
     mark('transactionsMs');
     for (const batch of chunks(plan.settlements, 2500)) {
-      const result = await this.db.query(
+      const result = await this.measuredQuery(
         `INSERT INTO save_finance_entries(account_id,save_id,transaction_id,source_sha256,
            entry_number,club_id,account_code,amount_cents,counterparty_club_id)
          SELECT $1,$2,r."transactionId"::uuid,$3,e.entry_number,e.club_id,e.account_code,
@@ -105,12 +129,12 @@ export class PostgresDailyFinanceWriter {
                WHEN r.direction='payable' THEN r."amountCents"::bigint ELSE -r."amountCents"::bigint END,
              CASE WHEN r."counterpartyType"='club' THEN r."payerClubId" ELSE NULL END)
          ) AS e(entry_number,club_id,account_code,amount_cents,counterparty_club_id)`,
-        [context.accountId, context.saveId, career.catalogVersion, JSON.stringify(batch)]);
+        [context.accountId, context.saveId, career.catalogVersion, serialize(batch)]);
       if (result.rowCount !== 2 * batch.length) throw new Error('FINANCE_DAILY_ENTRY_WRITE_CONFLICT');
     }
     mark('entriesMs');
     for (const batch of chunks(plan.obligations)) {
-      const result = await this.db.query(
+      const result = await this.measuredQuery(
         `INSERT INTO save_finance_obligations(obligation_id,account_id,save_id,source_sha256,
            club_id,direction,counterparty_type,counterparty_id,counterparty_name,
            beneficiary_id,beneficiary_name,beneficiary_sort_key,category,source_type,source_id,
@@ -134,7 +158,7 @@ export class PostgresDailyFinanceWriter {
            "originFingerprint" text,"createdGameDate" text,state text,
            "settledGameDate" text,"settledByType" text,"settledById" text,
            "settlementTransactionId" text,"settlementEventId" text)`,
-        [context.accountId, context.saveId, career.catalogVersion, JSON.stringify(batch.map(row => ({
+        [context.accountId, context.saveId, career.catalogVersion, serialize(batch.map(row => ({
           ...row.input, obligationId: row.obligationId, eventId: row.eventId,
           beneficiarySortKey: row.beneficiarySortKey, originFingerprint: row.originFingerprint,
           createdGameDate: row.createdGameDate,
@@ -150,7 +174,7 @@ export class PostgresDailyFinanceWriter {
     }
     mark('obligationInsertsMs');
     for (const batch of chunks(existingSettlements)) {
-      const result = await this.db.query(
+      const result = await this.measuredQuery(
         `UPDATE save_finance_obligations o SET state='settled',settled_game_date=r."gameDate"::date,
            settled_by_type='system',settled_by_id='worker:finance-obligations',
            settlement_transaction_id=r."transactionId"::uuid,settlement_event_id=r."eventId"::uuid,
@@ -159,26 +183,26 @@ export class PostgresDailyFinanceWriter {
            "eventId" text,"gameDate" text)
          WHERE o.account_id=$1 AND o.save_id=$2 AND o.obligation_id=r."obligationId"::uuid
            AND o.state='scheduled'`,
-        [context.accountId, context.saveId, JSON.stringify(batch)]);
+        [context.accountId, context.saveId, serialize(batch)]);
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_SETTLEMENT_STATE_CONFLICT');
     }
     mark('existingSettlementUpdatesMs');
     for (const batch of chunks(existingOverdue)) {
-      const result = await this.db.query(
+      const result = await this.measuredQuery(
         `UPDATE save_finance_obligations o SET state='overdue'
          FROM jsonb_to_recordset($3::jsonb) AS r("obligationId" text)
          WHERE o.account_id=$1 AND o.save_id=$2 AND o.obligation_id=r."obligationId"::uuid
            AND o.state='scheduled'`,
-        [context.accountId, context.saveId, JSON.stringify(batch)]);
+        [context.accountId, context.saveId, serialize(batch)]);
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_OVERDUE_STATE_CONFLICT');
     }
     mark('existingOverdueUpdatesMs');
-    await this.writeAlerts(context, plan.alerts);
+    await this.writeAlerts(context, plan.alerts, serialize);
     mark('alertsMs');
     const byStage = new Map(plan.progress.map(row => [row.stage, row]));
     for (const row of byStage.values()) {
       const table = row.stage === 'schedule' ? 'save_finance_recurring_schedule_progress' : 'save_finance_recurring_progress';
-      await this.db.query(
+      await this.measuredQuery(
         `INSERT INTO ${table}(account_id,save_id,competence,cursor_club_id,completed)
          VALUES ($1,$2,$3,$4,$5) ON CONFLICT (account_id,save_id) DO UPDATE
          SET competence=EXCLUDED.competence,cursor_club_id=EXCLUDED.cursor_club_id,
@@ -186,7 +210,7 @@ export class PostgresDailyFinanceWriter {
         [context.accountId, context.saveId, row.competence, row.cursorClubId, row.completed]);
     }
     if (plan.finalRevision !== career.revision.toString()) {
-      const result = await this.db.query(
+      const result = await this.measuredQuery(
         `UPDATE saves SET revision=$3::bigint,updated_at=clock_timestamp()
          WHERE account_id=$1 AND id=$2 AND revision=$4::bigint`,
         [context.accountId, context.saveId, plan.finalRevision, career.revision.toString()]);
@@ -198,7 +222,7 @@ export class PostgresDailyFinanceWriter {
 
   private async ensureOpenings(context: SaveContext, clubIds: string[]): Promise<void> {
     for (const batch of chunks(clubIds)) {
-      const result = await this.db.query(
+      const result = await this.measuredQuery(
         `INSERT INTO save_finance_openings(account_id,save_id,source_sha256,club_id,
            opening_balance_cents,opening_source,source_reference)
          SELECT s.account_id,s.id,s.catalog_version_sha256,ids.club_id,
@@ -233,7 +257,7 @@ export class PostgresDailyFinanceWriter {
     }
   }
 
-  private async writeAlerts(context: SaveContext, actions: PlannedAlert[]): Promise<void> {
+  private async writeAlerts(context: SaveContext, actions: PlannedAlert[], serialize: (value: unknown) => string): Promise<void> {
     // Multiple steps can update one day's alert. Only the final row is needed;
     // every intermediate event has already been appended in event order.
     const finalByKey = new Map<string, PlannedAlert>();
@@ -243,7 +267,7 @@ export class PostgresDailyFinanceWriter {
       else clears.set(`${action.clubId}|${action.write}`, action);
     }
     for (const batch of chunks([...finalByKey.values()])) {
-      const result = await this.db.query(
+      const result = await this.measuredQuery(
         `INSERT INTO save_finance_obligation_alerts(account_id,save_id,club_id,game_date,
            due_cents,cash_cents,shortfall_cents,state,event_id)
          SELECT $1,$2,r."clubId",r."gameDate"::date,r."dueCents"::bigint,
@@ -254,13 +278,13 @@ export class PostgresDailyFinanceWriter {
            due_cents=EXCLUDED.due_cents,cash_cents=EXCLUDED.cash_cents,
            shortfall_cents=EXCLUDED.shortfall_cents,state=EXCLUDED.state,
            event_id=EXCLUDED.event_id,updated_at=clock_timestamp()`,
-        [context.accountId, context.saveId, JSON.stringify(batch.map(row => ({
+        [context.accountId, context.saveId, serialize(batch.map(row => ({
           ...row.alert, eventId: row.eventId
         })))]);
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_ALERT_WRITE_CONFLICT');
     }
     for (const action of clears.values()) {
-      await this.db.query(
+      await this.measuredQuery(
         `UPDATE save_finance_obligation_alerts SET due_cents=0,shortfall_cents=0,
            state='cleared',event_id=$5::uuid,updated_at=clock_timestamp()
          WHERE account_id=$1 AND save_id=$2 AND club_id=$3 AND state='open'

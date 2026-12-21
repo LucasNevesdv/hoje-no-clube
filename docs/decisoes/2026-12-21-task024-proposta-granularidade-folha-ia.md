@@ -1,0 +1,21 @@
+# Proposta de decisão — granularidade da folha dos clubes da IA (TASK-024)
+
+**Estado: proposta, sem decisão de Lucas e sem alteração do produto.**
+
+## Evidência do PC T
+
+O mês anual oficial em PostgreSQL QA 18.7 concluiu com 88.326 obrigações/pagamentos individuais, 176.652 partidas e 3.326 clubes conciliados. Após E3, o worker levou 45,390 s (leitura 3,264 s, cálculo 4,909 s, escrita 30,006 s e COMMIT 2,462 s no dia de fechamento). Enviar JSON menor não reduziu o tempo; a serialização medida dos quatro lotes principais ficou em ~0,86 s e a execução SQL ficou em ~26,7 s. Os índices de vencimento tiveram uso real; removê-los sem teste de leitura não se justifica.
+
+No catálogo oficial, há 78.348 salários de jogadores por mês: 20 do clube controlado no cenário anual e 78.328 em 3.325 clubes da IA. Esses 78.328 salários geram hoje o mesmo número de obrigações, pagamentos e eventos individuais. TV e patrocínio somam 9.978 pagamentos. Uma folha por clube da IA e mês, mantendo os 20 salários do clube controlado e TV/patrocínio, projetaria **13.323 pagamentos** em vez de 88.326; é contagem hipotética, não benchmark de implementação.
+
+## Alternativas
+
+**A. Preservar um pagamento por atleta.** Manter contratos, obrigações, transações, partidas, eventos/outbox e extrato individuais. Buscar ganho em `COPY`/ingestão, FKs/índices medidos, leitura e cálculo, sem reduzir linhas. A medição atual não prova que isso atinja menos de 10 s; a escrita precisa cair de 30 s para cerca de 5 s e leitura/cálculo/COMMIT também precisam melhorar.
+
+**B. Agregar a folha mensal dos clubes da IA.** Um pagamento e lançamento por clube/categoria/mês, com total exato em centavos e detalhamento individual imutável consultável; o clube controlado mantém pagamentos individuais. Alteram-se granularidade de obrigações, transações, eventos, idempotência, extrato e auditoria dos clubes da IA. Requer especificar onde o detalhamento histórico será persistido, como se prova soma das parcelas igual ao pagamento, o que ocorre com inadimplência parcial, estorno, transferências e mudança de clube, e como saves antigos são lidos, copiados e recuperados. Não implementar antes da decisão explícita.
+
+## Gates se B for escolhida
+
+Registrar decisão funcional, desenhar schema e eventos versionados, manter reversão de migrations e saves legados, comparar por clube/atleta os centavos com o motor atual, testar inadimplência, mudança de contrato, retry/duas abas, recuperação/cópia e conciliação. Medir ambos os calendários no fluxo normal, incluindo o clique e o COMMIT; a meta continua inferior a 10 s no PC T de referência.
+
+Evidências: `docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/e3-annual-clean-c5/`, `e4-payload-annual-clean/` e `qa-e4-aggregation-volume.json`.

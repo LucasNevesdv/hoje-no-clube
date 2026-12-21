@@ -116,7 +116,7 @@ async function resetCleanProfileStats(): Promise<void> {
 function sampleCleanProfileActivity(): { stop: () => Promise<{ samples: Array<Record<string, unknown>>; invalid: Array<Record<string, unknown>> }> } {
   if (process.env.WORLD_TIME_CLEAN_PROFILE !== '1') return { stop: async () => ({ samples: [], invalid: [] }) };
   const tag = process.env.PGAPPNAME;
-  if (!/^task024-(e0|e1|e2|e3)-[a-z0-9-]+$/.test(tag ?? '')) throw new Error('Clean profile requires unique PGAPPNAME');
+  if (!/^task024-(e0|e1|e2|e3|e4)-[a-z0-9-]+$/.test(tag ?? '')) throw new Error('Clean profile requires unique PGAPPNAME');
   const samples: Array<Record<string, unknown>> = [];
   const invalid: Array<Record<string, unknown>> = [];
   let active: Promise<void> | null = null;

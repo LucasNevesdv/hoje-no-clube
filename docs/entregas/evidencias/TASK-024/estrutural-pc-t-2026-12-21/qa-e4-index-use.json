@@ -1,0 +1,270 @@
+{
+  "at": "2026-12-21T17:43:24.906Z",
+  "identity": {
+    "db": "gestor_futebol_test",
+    "role": "futebas_migrator",
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "counts": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0
+  },
+  "indexes": [
+    {
+      "table_name": "command_receipts",
+      "index_name": "command_receipts_account_id_save_id_command_id_key",
+      "idx_scan": "88546",
+      "idx_tup_read": "113771",
+      "idx_tup_fetch": "113769",
+      "bytes": "385024",
+      "definition": "CREATE UNIQUE INDEX command_receipts_account_id_save_id_command_id_key ON public.command_receipts USING btree (account_id, save_id, command_id)"
+    },
+    {
+      "table_name": "command_receipts",
+      "index_name": "command_receipts_account_id_save_id_idempotency_key_key",
+      "idx_scan": "0",
+      "idx_tup_read": "0",
+      "idx_tup_fetch": "0",
+      "bytes": "851968",
+      "definition": "CREATE UNIQUE INDEX command_receipts_account_id_save_id_idempotency_key_key ON public.command_receipts USING btree (account_id, save_id, idempotency_key)"
+    },
+    {
+      "table_name": "command_receipts",
+      "index_name": "command_receipts_pkey",
+      "idx_scan": "177123",
+      "idx_tup_read": "177123",
+      "idx_tup_fetch": "177123",
+      "bytes": "163840",
+      "definition": "CREATE UNIQUE INDEX command_receipts_pkey ON public.command_receipts USING btree (command_id)"
+    },
+    {
+      "table_name": "event_outbox",
+      "index_name": "event_outbox_pending_idx",
+      "idx_scan": "31",
+      "idx_tup_read": "1",
+      "idx_tup_fetch": "0",
+      "bytes": "18096128",
+      "definition": "CREATE INDEX event_outbox_pending_idx ON public.event_outbox USING btree (queued_at, event_id) WHERE (dispatched_at IS NULL)"
+    },
+    {
+      "table_name": "event_outbox",
+      "index_name": "event_outbox_pkey",
+      "idx_scan": "363838",
+      "idx_tup_read": "363847",
+      "idx_tup_fetch": "363838",
+      "bytes": "19611648",
+      "definition": "CREATE UNIQUE INDEX event_outbox_pkey ON public.event_outbox USING btree (event_id)"
+    },
+    {
+      "table_name": "events",
+      "index_name": "events_account_id_save_id_aggregate_revision_event_index_key",
+      "idx_scan": "0",
+      "idx_tup_read": "0",
+      "idx_tup_fetch": "0",
+      "bytes": "40140800",
+      "definition": "CREATE UNIQUE INDEX events_account_id_save_id_aggregate_revision_event_index_key ON public.events USING btree (account_id, save_id, aggregate_revision, event_index)"
+    },
+    {
+      "table_name": "events",
+      "index_name": "events_account_id_save_id_event_id_key",
+      "idx_scan": "442086",
+      "idx_tup_read": "442086",
+      "idx_tup_fetch": "442086",
+      "bytes": "42647552",
+      "definition": "CREATE UNIQUE INDEX events_account_id_save_id_event_id_key ON public.events USING btree (account_id, save_id, event_id)"
+    },
+    {
+      "table_name": "events",
+      "index_name": "events_command_fk_idx",
+      "idx_scan": "747",
+      "idx_tup_read": "1293355",
+      "idx_tup_fetch": "1293355",
+      "bytes": "4546560",
+      "definition": "CREATE INDEX events_command_fk_idx ON public.events USING btree (account_id, save_id, command_id)"
+    },
+    {
+      "table_name": "events",
+      "index_name": "events_initialization_lookup_idx",
+      "idx_scan": "217",
+      "idx_tup_read": "281",
+      "idx_tup_fetch": "281",
+      "bytes": "57344",
+      "definition": "CREATE INDEX events_initialization_lookup_idx ON public.events USING btree (account_id, save_id, aggregate_revision, event_index) INCLUDE (event_id, event_type) WHERE (event_type = ANY (ARRAY['save.initialization-requested'::text, 'save.initialization-retried'::text, 'save.initialization-completed'::text]))"
+    },
+    {
+      "table_name": "events",
+      "index_name": "events_pkey",
+      "idx_scan": "186634",
+      "idx_tup_read": "186635",
+      "idx_tup_fetch": "186634",
+      "bytes": "19611648",
+      "definition": "CREATE UNIQUE INDEX events_pkey ON public.events USING btree (event_id)"
+    },
+    {
+      "table_name": "save_finance_entries",
+      "index_name": "save_finance_entries_club_account_cover_idx",
+      "idx_scan": "3329",
+      "idx_tup_read": "353373",
+      "idx_tup_fetch": "353373",
+      "bytes": "45244416",
+      "definition": "CREATE INDEX save_finance_entries_club_account_cover_idx ON public.save_finance_entries USING btree (account_id, save_id, club_id, account_code) INCLUDE (amount_cents)"
+    },
+    {
+      "table_name": "save_finance_entries",
+      "index_name": "save_finance_entries_pkey",
+      "idx_scan": "421700",
+      "idx_tup_read": "1040002",
+      "idx_tup_fetch": "863350",
+      "bytes": "38182912",
+      "definition": "CREATE UNIQUE INDEX save_finance_entries_pkey ON public.save_finance_entries USING btree (account_id, save_id, transaction_id, entry_number)"
+    },
+    {
+      "table_name": "save_finance_obligations",
+      "index_name": "save_finance_obligations_account_id_save_id_obligation_id_s_key",
+      "idx_scan": "98304",
+      "idx_tup_read": "118260",
+      "idx_tup_fetch": "98304",
+      "bytes": "54812672",
+      "definition": "CREATE UNIQUE INDEX save_finance_obligations_account_id_save_id_obligation_id_s_key ON public.save_finance_obligations USING btree (account_id, save_id, obligation_id, source_sha256)"
+    },
+    {
+      "table_name": "save_finance_obligations",
+      "index_name": "save_finance_obligations_account_id_save_id_settlement_even_key",
+      "idx_scan": "177130",
+      "idx_tup_read": "88326",
+      "idx_tup_fetch": "0",
+      "bytes": "20365312",
+      "definition": "CREATE UNIQUE INDEX save_finance_obligations_account_id_save_id_settlement_even_key ON public.save_finance_obligations USING btree (account_id, save_id, settlement_event_id)"
+    },
+    {
+      "table_name": "save_finance_obligations",
+      "index_name": "save_finance_obligations_account_id_save_id_settlement_tran_key",
+      "idx_scan": "88326",
+      "idx_tup_read": "88326",
+      "idx_tup_fetch": "0",
+      "bytes": "20365312",
+      "definition": "CREATE UNIQUE INDEX save_finance_obligations_account_id_save_id_settlement_tran_key ON public.save_finance_obligations USING btree (account_id, save_id, settlement_transaction_id)"
+    },
+    {
+      "table_name": "save_finance_obligations",
+      "index_name": "save_finance_obligations_account_id_save_id_source_type_sou_key",
+      "idx_scan": "2",
+      "idx_tup_read": "194184",
+      "idx_tup_fetch": "176652",
+      "bytes": "56336384",
+      "definition": "CREATE UNIQUE INDEX save_finance_obligations_account_id_save_id_source_type_sou_key ON public.save_finance_obligations USING btree (account_id, save_id, source_type, source_id, installment_number)"
+    },
+    {
+      "table_name": "save_finance_obligations",
+      "index_name": "save_finance_obligations_agenda_idx",
+      "idx_scan": "0",
+      "idx_tup_read": "0",
+      "idx_tup_fetch": "0",
+      "bytes": "9732096",
+      "definition": "CREATE INDEX save_finance_obligations_agenda_idx ON public.save_finance_obligations USING btree (account_id, save_id, club_id, due_date, state, category)"
+    },
+    {
+      "table_name": "save_finance_obligations",
+      "index_name": "save_finance_obligations_counterparty_idx",
+      "idx_scan": "1",
+      "idx_tup_read": "0",
+      "idx_tup_fetch": "0",
+      "bytes": "16384",
+      "definition": "CREATE INDEX save_finance_obligations_counterparty_idx ON public.save_finance_obligations USING btree (account_id, save_id, counterparty_id, due_date, state) WHERE (counterparty_type = 'club'::text)"
+    },
+    {
+      "table_name": "save_finance_obligations",
+      "index_name": "save_finance_obligations_created_event_fk_idx",
+      "idx_scan": "183802",
+      "idx_tup_read": "595913480",
+      "idx_tup_fetch": "512952",
+      "bytes": "26435584",
+      "definition": "CREATE INDEX save_finance_obligations_created_event_fk_idx ON public.save_finance_obligations USING btree (account_id, save_id, created_event_id)"
+    },
+    {
+      "table_name": "save_finance_obligations",
+      "index_name": "save_finance_obligations_due_idx",
+      "idx_scan": "91",
+      "idx_tup_read": "9978",
+      "idx_tup_fetch": "9978",
+      "bytes": "18096128",
+      "definition": "CREATE INDEX save_finance_obligations_due_idx ON public.save_finance_obligations USING btree (account_id, save_id, due_date, obligation_id) WHERE (state = 'scheduled'::text)"
+    },
+    {
+      "table_name": "save_finance_obligations",
+      "index_name": "save_finance_obligations_open_due_idx",
+      "idx_scan": "3",
+      "idx_tup_read": "29934",
+      "idx_tup_fetch": "24934",
+      "bytes": "819200",
+      "definition": "CREATE INDEX save_finance_obligations_open_due_idx ON public.save_finance_obligations USING btree (account_id, save_id, due_date) WHERE (state = ANY (ARRAY['scheduled'::text, 'overdue'::text]))"
+    },
+    {
+      "table_name": "save_finance_obligations",
+      "index_name": "save_finance_obligations_pkey",
+      "idx_scan": "9978",
+      "idx_tup_read": "9978",
+      "idx_tup_fetch": "9978",
+      "bytes": "12754944",
+      "definition": "CREATE UNIQUE INDEX save_finance_obligations_pkey ON public.save_finance_obligations USING btree (obligation_id)"
+    },
+    {
+      "table_name": "save_finance_transactions",
+      "index_name": "save_finance_single_full_reversal_idx",
+      "idx_scan": "88326",
+      "idx_tup_read": "0",
+      "idx_tup_fetch": "0",
+      "bytes": "16384",
+      "definition": "CREATE UNIQUE INDEX save_finance_single_full_reversal_idx ON public.save_finance_transactions USING btree (account_id, save_id, original_transaction_id) WHERE (original_transaction_id IS NOT NULL)"
+    },
+    {
+      "table_name": "save_finance_transactions",
+      "index_name": "save_finance_transactions_account_id_save_id_event_id_key",
+      "idx_scan": "177130",
+      "idx_tup_read": "88326",
+      "idx_tup_fetch": "0",
+      "bytes": "16801792",
+      "definition": "CREATE UNIQUE INDEX save_finance_transactions_account_id_save_id_event_id_key ON public.save_finance_transactions USING btree (account_id, save_id, event_id)"
+    },
+    {
+      "table_name": "save_finance_transactions",
+      "index_name": "save_finance_transactions_account_id_save_id_source_type_so_key",
+      "idx_scan": "0",
+      "idx_tup_read": "0",
+      "idx_tup_fetch": "0",
+      "bytes": "31883264",
+      "definition": "CREATE UNIQUE INDEX save_finance_transactions_account_id_save_id_source_type_so_key ON public.save_finance_transactions USING btree (account_id, save_id, source_type, source_id)"
+    },
+    {
+      "table_name": "save_finance_transactions",
+      "index_name": "save_finance_transactions_account_id_save_id_transaction_id_key",
+      "idx_scan": "343316",
+      "idx_tup_read": "343316",
+      "idx_tup_fetch": "343316",
+      "bytes": "36888576",
+      "definition": "CREATE UNIQUE INDEX save_finance_transactions_account_id_save_id_transaction_id_key ON public.save_finance_transactions USING btree (account_id, save_id, transaction_id, source_sha256)"
+    },
+    {
+      "table_name": "save_finance_transactions",
+      "index_name": "save_finance_transactions_command_fk_idx",
+      "idx_scan": "760",
+      "idx_tup_read": "431291",
+      "idx_tup_fetch": "431291",
+      "bytes": "1982464",
+      "definition": "CREATE INDEX save_finance_transactions_command_fk_idx ON public.save_finance_transactions USING btree (account_id, save_id, command_id)"
+    },
+    {
+      "table_name": "save_finance_transactions",
+      "index_name": "save_finance_transactions_pkey",
+      "idx_scan": "88328",
+      "idx_tup_read": "88329",
+      "idx_tup_fetch": "88328",
+      "bytes": "8019968",
+      "definition": "CREATE UNIQUE INDEX save_finance_transactions_pkey ON public.save_finance_transactions USING btree (transaction_id)"
+    }
+  ]
+}

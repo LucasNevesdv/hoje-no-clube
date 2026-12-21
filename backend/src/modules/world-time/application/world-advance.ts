@@ -15,7 +15,7 @@ type Status = WorldAdvanceStatus;
 interface DailyFinanceProcessor {
   process(tx: WorldTimeTransaction, context: SaveContext, gameDate: string,
     effectiveDate: string | null): Promise<{ changed: boolean; finalRevision: string;
-      readMs: number; calculationMs: number; writeMs: number }>;
+      readMs: number; calculationMs: number; writeMs: number; writeStages?: Record<string, number> }>;
 }
 export interface AdvanceJob { id: string; saveId: string; originDate: string; targetDate: string; worldDate: string; status: Status; steps: number; manualMatchId: string | null; failureCode: string | null; }
 export class WorldAdvanceError extends Error { constructor(readonly code: string) { super(code); } }
@@ -174,12 +174,12 @@ export class WorldAdvance {
         if (step.release) await this.release(job.id, owner);
         if (step.release && this.dailyDiagnostics) console.info('FUTEBAS_C5_CURRENT_FINANCE_COMMIT ' + JSON.stringify({
           saveId: job.save_id, jobId: job.id, date: step.date, readMs: step.readMs,
-          calculationMs: step.calculationMs, writeMs: step.writeMs,
+          calculationMs: step.calculationMs, writeMs: step.writeMs, writeStages: step.writeStages,
           otherMs: step.otherMs, commitMs: step.commitMs
         }));
         if (step.dayCommitted && this.dailyDiagnostics) console.info('FUTEBAS_C5_DAY_COMMIT ' + JSON.stringify({
           saveId: job.save_id, jobId: job.id, date: step.date, readMs: step.readMs,
-          calculationMs: step.calculationMs, writeMs: step.writeMs,
+          calculationMs: step.calculationMs, writeMs: step.writeMs, writeStages: step.writeStages,
           otherMs: step.otherMs, commitMs: step.commitMs
         }));
         return { claimed: true, jobId: job.id, status: step.status };
@@ -209,7 +209,7 @@ export class WorldAdvance {
 
   private async runAtomicDay(job: JobRow, owner: string): Promise<{ status: Status; release: boolean;
     dayCommitted: boolean; date: string; readMs: number; calculationMs: number;
-    writeMs: number; otherMs: number; commitMs: number }> {
+    writeMs: number; writeStages?: Record<string, number>; otherMs: number; commitMs: number }> {
     const started = performance.now();
     const result = await this.unitOfWork.execute(async tx => {
       const context = { accountId: job.account_id, saveId: job.save_id };
@@ -228,7 +228,7 @@ export class WorldAdvance {
           ? await this.daily!.process(tx, context, row.world_date, null) : null;
         if (current?.changed) return { status: 'running' as Status, release: true,
           dayCommitted: false, date: row.world_date, readMs: current.readMs,
-          calculationMs: current.calculationMs, writeMs: current.writeMs,
+          calculationMs: current.calculationMs, writeMs: current.writeMs, writeStages: current.writeStages,
           beforeCommitMs: performance.now() - started };
         const barrier = await tx.worldTime.findMatchBarrier(context, row.club_id, row.world_date);
         if (barrier) {
@@ -237,6 +237,7 @@ export class WorldAdvance {
           return { status: 'manual_stop' as Status, release: false,
             dayCommitted: false, date: row.world_date, readMs: current?.readMs ?? 0,
             calculationMs: current?.calculationMs ?? 0, writeMs: current?.writeMs ?? 0,
+            writeStages: current?.writeStages,
             beforeCommitMs: performance.now() - started };
         }
         if (await tx.worldTime.hasCurrentDayDueWork(context, row.world_date))
@@ -265,7 +266,7 @@ export class WorldAdvance {
       const finance = await tx.worldTime.hasCurrentDayFinanceWork(context, next)
         ? await this.daily!.process(tx, context, next, next)
         : { changed: false, finalRevision: latestRevision.toString(),
-          readMs: 0, calculationMs: 0, writeMs: 0 };
+          readMs: 0, calculationMs: 0, writeMs: 0, writeStages: {} };
       const command = await executeIdempotentCommand(tx, context, {
         idempotencyKey: `world-day:${job.id}:${next}`, commandType: 'world.advance-day',
         schemaVersion: 1, expectedRevision: BigInt(finance.finalRevision),
@@ -289,11 +290,13 @@ export class WorldAdvance {
       if (this.dailyDiagnostics) console.info('FUTEBAS_C5_DAY_PRECOMMIT ' + JSON.stringify({
         saveId: job.save_id, jobId: job.id, date: next,
         readMs: finance.readMs, calculationMs: finance.calculationMs, writeMs: finance.writeMs,
+        writeStages: finance.writeStages,
         otherMs: Math.max(0, beforeCommitMs - finance.readMs - finance.calculationMs - finance.writeMs),
         committed: false
       }));
       return { status, release: false, dayCommitted: true, date: next,
         readMs: finance.readMs, calculationMs: finance.calculationMs, writeMs: finance.writeMs,
+        writeStages: finance.writeStages,
         beforeCommitMs };
     });
     return { ...result,
