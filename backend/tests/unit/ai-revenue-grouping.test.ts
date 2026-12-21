@@ -1,0 +1,72 @@
+import { expect, it } from 'vitest';
+import { aiRevenueGroupKey, groupAiRevenueInputs } from '../../src/modules/finance/application/recurring-inputs.js';
+import type { CreateFinanceObligationInput } from '../../src/modules/finance/domain/obligations.js';
+import { nodePayloadHasher } from '../../src/modules/save-context/infrastructure/postgres/node-runtime-services.js';
+import { planDailyFinance } from '../../src/modules/finance/application/daily-finance-plan.js';
+import type { FinanceCareer } from '../../src/modules/finance/application/ports.js';
+
+function revenue(clubId: string, sourceType: 'tv.initial-catalog' | 'sponsor.initial-catalog',
+  sourceId: string, amountCents: string, dueDate = '2027-01-31'): CreateFinanceObligationInput {
+  return { direction: 'receivable', clubId, counterpartyType: 'organization', counterpartyId: null,
+    counterpartyName: sourceType.startsWith('tv.') ? 'TV' : sourceId,
+    beneficiaryId: clubId, beneficiaryName: clubId, category: sourceType.startsWith('tv.') ? 'direitos_tv' : 'patrocinio',
+    sourceType, sourceId, installmentNumber: 1, amountCents, dueDate, currency: 'BRL' };
+}
+
+it('groups same-date AI revenue into one exact receivable while controlled sources remain individual', () => {
+  const original = [revenue('user', 'tv.initial-catalog', 'user-tv', '5'),
+    revenue('ai', 'tv.initial-catalog', 'ai-tv', '11'),
+    revenue('ai', 'sponsor.initial-catalog', 'ai-master', '13'),
+    revenue('ai', 'sponsor.initial-catalog', 'ai-common', '17')];
+  const result = groupAiRevenueInputs(original, 'user', '2027-01-01', nodePayloadHasher);
+  expect(result.inputs).toHaveLength(2);
+  expect(result.inputs[0]).toBe(original[0]);
+  expect(result.groups).toHaveLength(1);
+  expect(result.groups[0]!.input).toMatchObject({ clubId: 'ai', direction: 'receivable',
+    sourceType: 'revenue.ai-catalog-group', category: 'receitas_ia', dueDate: '2027-01-31', amountCents: '41' });
+  expect(result.groups[0]!.members).toEqual(original.slice(1));
+  expect(result.groups[0]!.members.reduce((sum, row) => sum + BigInt(row.amountCents), 0n)).toBe(41n);
+});
+
+it('keeps different due dates separate and continues partially materialized legacy revenue individually', () => {
+  const members = [revenue('ai', 'tv.initial-catalog', 'tv', '11'),
+    revenue('ai', 'sponsor.initial-catalog', 'sponsor', '13'),
+    revenue('ai', 'sponsor.initial-catalog', 'later', '17', '2027-01-30')];
+  const result = groupAiRevenueInputs(members, 'user', '2027-01-01', nodePayloadHasher);
+  expect(result.groups).toHaveLength(2);
+  expect(result.groups.map(group => group.input.amountCents)).toEqual(['24', '17']);
+  const legacy = groupAiRevenueInputs([members[1]!, members[2]!], 'user', '2027-01-01',
+    nodePayloadHasher, members);
+  expect(legacy.inputs[0]).toBe(members[1]);
+  expect(legacy.groups).toHaveLength(1);
+  expect(legacy.groups[0]!.members).toEqual([members[2]]);
+  const key = aiRevenueGroupKey('ai', '2027-01-01', '2027-01-31');
+  expect(() => groupAiRevenueInputs([members[1]!], 'user', '2027-01-01',
+    nodePayloadHasher, members, new Set([key]))).toThrow('FINANCE_AI_REVENUE_GROUP_ALREADY_EXISTS');
+});
+
+it('plans one auditable AI obligation with three member origins and keeps controlled receipts separate', () => {
+  const generated = [revenue('user', 'tv.initial-catalog', 'user-tv', '5'),
+    revenue('ai', 'tv.initial-catalog', 'tv', '11'),
+    revenue('ai', 'sponsor.initial-catalog', 'master', '13'),
+    revenue('ai', 'sponsor.initial-catalog', 'common', '17')];
+  const career: FinanceCareer = { accountId: 'a', saveId: 's', catalogVersion: 'catalog',
+    worldBaseVersion: 1, worldModel: 2, worldDate: '2027-01-01', selectedClubId: 'user',
+    revision: 0n, state: 'ready' };
+  let serial = 0;
+  const plan = planDailyFinance({ career,
+    originContracts: { origin: '2027-01-01', clubs: [], terms: [] },
+    recurringCandidate: { batches: [{ stage: 'schedule', competence: '2027-01-01',
+      cursorClubId: null, completed: true, key: 'batch', inputs: generated }],
+    finalProgress: { schedule: { competence: '2027-01-01', cursorClubId: null, completed: true }, due: null } },
+    recurringProgress: { schedule: null, due: null }, materialized: [], scheduledDue: [], overdue: [],
+    openAlerts: [], balances: new Map([['user', 0n], ['ai', 0n]]),
+    gameDate: '2027-01-01', effectiveDate: '2027-01-01', existingReceipts: new Map(),
+    ids: { next: () => `id-${++serial}` }, hasher: nodePayloadHasher });
+  expect(plan.obligations).toHaveLength(2);
+  expect(plan.aiRevenueGroups).toMatchObject([{ clubId: 'ai', amountCents: '41',
+    members: [{ input: { sourceId: 'tv' } }, { input: { sourceId: 'master' } },
+      { input: { sourceId: 'common' } }] }]);
+  expect(plan.obligations.find(row => row.input.clubId === 'user')?.input.sourceId).toBe('user-tv');
+  expect(plan.events.filter(row => row.eventType === 'finance.obligation-recorded')).toHaveLength(2);
+});

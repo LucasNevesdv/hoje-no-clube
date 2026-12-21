@@ -20,6 +20,7 @@ export interface LoadedDailyFinance {
   originContracts: RecurringContracts;
   recurringCandidate: ReturnType<typeof planDailyRecurringBatches>;
   existingAiGroupKeys: Set<string>;
+  existingAiRevenueGroupKeys: Set<string>;
   recurringProgress: { schedule: RecurringProgress | null; due: RecurringProgress | null };
   materialized: MaterializedRecurringInput[];
   scheduledDue: FinanceObligation[];
@@ -87,6 +88,9 @@ export class PostgresDailyFinanceLoader {
     const existingAiGroupKeys = new Set(await measure('aiGroupKeysMs', () =>
       this.finance.readAiPayrollGroupKeys(context,
         [...new Set(candidate.batches.filter(batch => batch.stage === 'due').map(batch => batch.competence))])));
+    const existingAiRevenueGroupKeys = new Set(await measure('aiRevenueGroupKeysMs', () =>
+      this.finance.readAiRevenueGroupKeys(context,
+        [...new Set(candidate.batches.filter(batch => batch.stage === 'schedule').map(batch => batch.competence))])));
     const allInputs = candidate.batches.flatMap(batch => batch.inputs);
     const materialized: MaterializedRecurringInput[] = [];
     await measure('materializedOriginsMs', async () => {
@@ -123,7 +127,7 @@ export class PostgresDailyFinanceLoader {
     }));
     const scheduledDue = await measure('dueObligationsMs', () => this.finance.readDueObligations(context, gameDate));
     const overdue = await measure('overduePayablesMs', () => this.finance.readOverduePayablesForDay(context, gameDate));
-    return { originContracts, recurringCandidate: candidate, existingAiGroupKeys,
+    return { originContracts, recurringCandidate: candidate, existingAiGroupKeys, existingAiRevenueGroupKeys,
       recurringProgress, materialized, scheduledDue, overdue,
       openAlerts, balances, existingReceipts, readStages };
   }

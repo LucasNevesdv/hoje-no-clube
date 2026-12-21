@@ -92,6 +92,20 @@ export interface AiPayrollDetailsPage {
     beneficiaryId: string; beneficiaryName: string; amountCents: string; dueDate: string }>;
 }
 
+export interface AiRevenueDetailsPage {
+  groupObligationId: string;
+  clubId: string;
+  competence: string;
+  dueDate: string;
+  state: FinanceObligationState;
+  total: number;
+  amountCents: string;
+  page: number;
+  pageSize: number;
+  details: Array<{ sourceType: string; sourceId: string; installmentNumber: number;
+    category: string; counterpartyName: string; amountCents: string; dueDate: string }>;
+}
+
 export interface FinanceDueWork {
   accountId: string;
   saveId: string;

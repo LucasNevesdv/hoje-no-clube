@@ -169,6 +169,38 @@ export function registerFinanceRoutes(
     }
   );
 
+  server.get<{ Params: { saveId: string; clubId: string; obligationId: string };
+    Querystring: { page?: number; pageSize?: number } }>(
+    "/saves/:saveId/finance/clubs/:clubId/obligations/:obligationId/revenue-details",
+    {
+      preHandler: requireSaveAccess(authApplication, "read", config),
+      schema: {
+        params: { type: "object", required: ["saveId", "clubId", "obligationId"],
+          properties: { saveId: { type: "string", format: "uuid" },
+            clubId: { type: "string", minLength: 1, maxLength: 200 },
+            obligationId: { type: "string", format: "uuid" } } },
+        querystring: { type: "object", additionalProperties: false,
+          properties: { page: { type: "integer", minimum: 1, maximum: 1_000_000 },
+            pageSize: { type: "integer", minimum: 1, maximum: 100 } } }
+      }
+    },
+    async (request, reply) => {
+      const context = request.authorizedSaveContext;
+      if (!context) return reply.code(404).send({ error: "save_not_found" });
+      reply.header("cache-control", "no-store");
+      try {
+        const details = await application.aiRevenueDetails(context, request.params.clubId,
+          request.params.obligationId, request.query.page, request.query.pageSize);
+        if (!details) return reply.code(404).send({ error: "revenue_group_not_found" });
+        return reply.send({ revenueDetails: details });
+      } catch (error) {
+        const handled = sendFinanceError(reply, error);
+        if (handled) return handled;
+        throw error;
+      }
+    }
+  );
+
   server.post<{
     Params: { saveId: string; clubId: string };
     Headers: { "idempotency-key": string };

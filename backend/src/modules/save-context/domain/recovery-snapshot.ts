@@ -308,7 +308,8 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     const createdEvent = eventsById.get(String(obligation.created_event_id));
     const createdCommand = commandsById.get(String(createdEvent?.command_id));
     const recurringCreation = createdCommand?.command_type === "finance.recurring-batch" &&
-      ["salary.player", "salary.staff", "salary.ai-payroll-group", "tv.initial-catalog", "sponsor.initial-catalog"].includes(String(obligation.source_type)) &&
+      ["salary.player", "salary.staff", "salary.ai-payroll-group", "tv.initial-catalog", "sponsor.initial-catalog",
+        "revenue.ai-catalog-group"].includes(String(obligation.source_type)) &&
       obligation.created_by_type === "system" && obligation.created_by_id === "worker:finance-recurring" &&
       createdEvent?.correlation_id === createdEvent?.command_id &&
       recurringBatchEvents.has(String(createdEvent?.command_id)) &&
@@ -421,6 +422,68 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     if (obligation.source_type === "salary.ai-payroll-group" &&
         !payrollById.has(String(obligation.obligation_id)))
       issues.push("FINANCE_AI_PAYROLL_GROUP_MISSING");
+  }
+  const revenueGroups = rows("save_finance_ai_revenue_groups");
+  const revenueDetails = rows("save_finance_ai_revenue_details");
+  const revenueById = new Map<string, SnapshotRow>();
+  const revenueBusinessKeys = new Set<string>();
+  const revenueDetailsByGroup = new Map<string, { count: number; sum: bigint }>();
+  const revenueDetailOrigins = new Set<string>();
+  for (const group of revenueGroups) {
+    const id = String(group.group_obligation_id ?? "");
+    const obligation = obligationById.get(id);
+    const amount = parseStoredInteger(group.expected_amount_cents, false, false);
+    const count = group.expected_count;
+    const competence = group.competence;
+    const due = group.due_date;
+    const businessKey = `${String(group.club_id)}\u0000${String(competence)}\u0000${String(due)}`;
+    if (!id || revenueById.has(id) || revenueBusinessKeys.has(businessKey) ||
+        group.source_sha256 !== save.catalog_version_sha256 ||
+        !hasCatalogClub(String(group.club_id)) || !openingsByClub.has(String(group.club_id)) ||
+        group.club_id === world?.selected_club_id ||
+        !isCalendarDate(competence) || !competence.endsWith("-01") ||
+        !isCalendarDate(due) || String(due).slice(0, 7) !== String(competence).slice(0, 7) ||
+        typeof count !== "number" || !Number.isSafeInteger(count) || count < 1 || amount === null ||
+        !obligation || obligation.source_type !== "revenue.ai-catalog-group" ||
+        obligation.direction !== "receivable" || obligation.counterparty_type !== "organization" ||
+        obligation.club_id !== group.club_id || obligation.category !== "receitas_ia" ||
+        obligation.due_date !== due || obligation.amount_cents !== group.expected_amount_cents) {
+      issues.push("FINANCE_AI_REVENUE_GROUP_INVALID");
+    }
+    revenueById.set(id, group);
+    revenueBusinessKeys.add(businessKey);
+  }
+  for (const detail of revenueDetails) {
+    const id = String(detail.group_obligation_id ?? "");
+    const group = revenueById.get(id);
+    const sourceType = String(detail.source_type ?? "");
+    const origin = `${sourceType}\u0000${String(detail.source_id)}\u0000${String(detail.installment_number)}`;
+    const amount = parseStoredInteger(detail.amount_cents, false, false);
+    if (!group || revenueDetailOrigins.has(origin) || obligationOrigins.has(origin) || amount === null ||
+        !["tv.initial-catalog", "sponsor.initial-catalog"].includes(sourceType) ||
+        (sourceType === "tv.initial-catalog" ? "direitos_tv" : "patrocinio") !== detail.category ||
+        detail.club_id !== group.club_id || detail.due_date !== group.due_date ||
+        typeof detail.source_id !== "string" || !detail.source_id ||
+        typeof detail.counterparty_name !== "string" || !detail.counterparty_name.trim() ||
+        typeof detail.origin_fingerprint !== "string" || !/^[0-9a-f]{64}$/.test(detail.origin_fingerprint) ||
+        typeof detail.installment_number !== "number" || !Number.isSafeInteger(detail.installment_number) ||
+        detail.installment_number < 1) issues.push("FINANCE_AI_REVENUE_DETAIL_INVALID");
+    revenueDetailOrigins.add(origin);
+    const totals = revenueDetailsByGroup.get(id) ?? { count: 0, sum: 0n };
+    totals.count += 1;
+    totals.sum += amount ?? 0n;
+    revenueDetailsByGroup.set(id, totals);
+  }
+  for (const [id, group] of revenueById) {
+    const totals = revenueDetailsByGroup.get(id);
+    if (!totals || totals.count !== group.expected_count ||
+        totals.sum.toString() !== String(group.expected_amount_cents))
+      issues.push("FINANCE_AI_REVENUE_RECONCILIATION_INVALID");
+  }
+  for (const obligation of obligations) {
+    if (obligation.source_type === "revenue.ai-catalog-group" &&
+        !revenueById.has(String(obligation.obligation_id)))
+      issues.push("FINANCE_AI_REVENUE_GROUP_MISSING");
   }
   const salaryOverdueObligationIds = new Set<string>();
   const aiPayrollOverdueIds = new Set<string>();

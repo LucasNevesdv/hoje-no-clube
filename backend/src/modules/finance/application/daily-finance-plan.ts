@@ -4,7 +4,8 @@ import { IdempotencyConflictError } from '../../save-context/application/errors.
 import { financeBeneficiarySortKey, type FinanceObligation, type FinanceObligationAlert } from '../domain/obligations.js';
 import type { FinanceCareer, FinanceBatchOverdue, FinanceBatchSettlement } from './ports.js';
 import { applyMaterializedRecurringInputs, planDailyRecurringBatches, type RecurringProgress } from './daily-recurring-plan.js';
-import { groupAiPayrollInputs, type MaterializedRecurringInput, type RecurringContracts } from './recurring-inputs.js';
+import { groupAiPayrollInputs, groupAiRevenueInputs,
+  type MaterializedRecurringInput, type RecurringContracts } from './recurring-inputs.js';
 import { planDailyDueSteps } from '../domain/daily-due-plan.js';
 import { planDailyDueAlertState, type DailyAlertEffect } from '../domain/daily-due-alert-plan.js';
 
@@ -51,6 +52,15 @@ export interface PlannedAiPayrollGroup {
   members: Array<{ input: import('../domain/obligations.js').CreateFinanceObligationInput;
     originFingerprint: string }>;
 }
+export interface PlannedAiRevenueGroup {
+  groupObligationId: string;
+  clubId: string;
+  competence: string;
+  dueDate: string;
+  amountCents: string;
+  members: Array<{ input: import('../domain/obligations.js').CreateFinanceObligationInput;
+    originFingerprint: string }>;
+}
 export interface PlannedSettlement extends FinanceBatchSettlement {
   commandId: string;
   revision: string;
@@ -79,6 +89,7 @@ export interface DailyFinancePlan {
   events: PlannedEvent[];
   obligations: PlannedObligation[];
   aiPayrollGroups: PlannedAiPayrollGroup[];
+  aiRevenueGroups: PlannedAiRevenueGroup[];
   settlements: PlannedSettlement[];
   overdue: PlannedOverdue[];
   alerts: PlannedAlert[];
@@ -95,6 +106,7 @@ export function planDailyFinance(input: {
   recurringProgress: { schedule: RecurringProgress | null; due: RecurringProgress | null };
   materialized: MaterializedRecurringInput[];
   existingAiGroupKeys?: ReadonlySet<string>;
+  existingAiRevenueGroupKeys?: ReadonlySet<string>;
   scheduledDue: FinanceObligation[];
   overdue: FinanceObligation[];
   openAlerts: FinanceObligationAlert[];
@@ -112,6 +124,7 @@ export function planDailyFinance(input: {
   let revision = career.revision;
   const receipts: PlannedReceipt[] = [], events: PlannedEvent[] = [], obligations: PlannedObligation[] = [];
   const aiPayrollGroups: PlannedAiPayrollGroup[] = [];
+  const aiRevenueGroups: PlannedAiRevenueGroup[] = [];
   const settlements: PlannedSettlement[] = [], overdue: PlannedOverdue[] = [], alerts: PlannedAlert[] = [];
   const progress: PlannedProgress[] = [];
   const command = (key: string, commandType: string, payload: JsonValue, result: JsonValue): PlannedReceipt => {
@@ -145,10 +158,14 @@ export function planDailyFinance(input: {
     progress.push({ stage: batch.stage, competence: batch.competence,
       cursorClubId: batch.cursorClubId, completed: batch.completed });
     if (batch.inputs.length === 0) continue;
-    const grouped = groupAiPayrollInputs(batch.inputs, career.selectedClubId, batch.competence, hasher,
+    const revenueGrouped = groupAiRevenueInputs(batch.inputs, career.selectedClubId, batch.competence, hasher,
+      input.recurringCandidate?.batches[batchIndex]?.inputs ?? batch.inputs,
+      input.existingAiRevenueGroupKeys);
+    const grouped = groupAiPayrollInputs(revenueGrouped.inputs, career.selectedClubId, batch.competence, hasher,
       input.recurringCandidate?.batches[batchIndex]?.inputs ?? batch.inputs,
       input.existingAiGroupKeys);
     const groupsBySource = new Map(grouped.groups.map(group => [group.input.sourceId, group]));
+    const revenueGroupsBySource = new Map(revenueGrouped.groups.map(group => [group.input.sourceId, group]));
     const receipt = command(batch.key, 'finance.recurring-batch',
       { stage: batch.stage, competence: batch.competence, cursor: batch.cursorClubId, count: grouped.inputs.length },
       { revision: (revision + 1n).toString(), count: grouped.inputs.length });
@@ -173,6 +190,11 @@ export function planDailyFinance(input: {
       if (group) aiPayrollGroups.push({ groupObligationId: obligationId, clubId: row.clubId,
         category: row.category, competence: group.competence, dueDate: row.dueDate,
         amountCents: row.amountCents, members: group.members.map(member => ({ input: member,
+          originFingerprint: hasher.hash(member as unknown as JsonValue) })) });
+      const revenueGroup = revenueGroupsBySource.get(row.sourceId);
+      if (revenueGroup) aiRevenueGroups.push({ groupObligationId: obligationId, clubId: row.clubId,
+        competence: revenueGroup.competence, dueDate: row.dueDate,
+        amountCents: row.amountCents, members: revenueGroup.members.map(member => ({ input: member,
           originFingerprint: hasher.hash(member as unknown as JsonValue) })) });
     });
   }
@@ -293,7 +315,7 @@ export function planDailyFinance(input: {
     }
   });
   mark('dueReceiptsEventsMs');
-  return { calculationStages, receipts, events, obligations, aiPayrollGroups,
+  return { calculationStages, receipts, events, obligations, aiPayrollGroups, aiRevenueGroups,
     settlements, overdue, alerts, progress,
     finalRevision: revision.toString(), finalBalances: duePlan.balances };
 }

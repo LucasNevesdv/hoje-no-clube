@@ -125,6 +125,7 @@ export interface FinanceBatchOverdue {
 
 export interface FinanceStore {
   readAiPayrollGroupKeys(context: SaveContext, competences: string[]): Promise<string[]>;
+  readAiRevenueGroupKeys(context: SaveContext, competences: string[]): Promise<string[]>;
   findRecurringObligationsByOrigins(context: SaveContext, inputs: import("../domain/obligations.js").CreateFinanceObligationInput[]):
     Promise<import("./recurring-inputs.js").MaterializedRecurringInput[]>;
   loadRecurringContracts(context: SaveContext, career: FinanceCareer,
@@ -165,6 +166,8 @@ export interface FinanceStore {
   readObligationAgenda(context: SaveContext, clubId: string, gameDate: string, page: number, pageSize: number): Promise<FinanceObligationAgenda | null>;
   readAiPayrollDetails(context: SaveContext, clubId: string, groupObligationId: string,
     page: number, pageSize: number): Promise<import('../domain/obligations.js').AiPayrollDetailsPage | null>;
+  readAiRevenueDetails(context: SaveContext, clubId: string, groupObligationId: string,
+    page: number, pageSize: number): Promise<import('../domain/obligations.js').AiRevenueDetailsPage | null>;
   findObligationByOrigin(context: SaveContext, sourceType: string, sourceId: string, installmentNumber: number): Promise<FinanceObligation | null>;
   insertObligation(context: SaveContext, obligation: FinanceNewObligation): Promise<void>;
   readDueObligations(context: SaveContext, gameDate: string): Promise<FinanceObligation[]>;

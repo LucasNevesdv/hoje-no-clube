@@ -11,6 +11,69 @@ export interface AiPayrollGroup {
   members: CreateFinanceObligationInput[];
   competence: string;
 }
+export interface AiRevenueGroup {
+  input: CreateFinanceObligationInput;
+  members: CreateFinanceObligationInput[];
+  competence: string;
+}
+export function aiRevenueGroupKey(clubId: string, competence: string, dueDate: string): string {
+  return JSON.stringify([clubId,competence,dueDate]);
+}
+/** Only installments due on the same real date can become one receivable. */
+export function groupAiRevenueInputs(inputs: CreateFinanceObligationInput[], selectedClubId: string,
+  competence: string, hasher: PayloadHasher,
+  allGenerated: CreateFinanceObligationInput[] = inputs,
+  existingGroupKeys: ReadonlySet<string> = new Set()): { inputs: CreateFinanceObligationInput[]; groups: AiRevenueGroup[] } {
+  const isAiRevenue = (row: CreateFinanceObligationInput) => row.clubId !== selectedClubId &&
+    (row.sourceType === "tv.initial-catalog" || row.sourceType === "sponsor.initial-catalog");
+  const keyOf = (row: CreateFinanceObligationInput) => aiRevenueGroupKey(row.clubId, competence, row.dueDate);
+  const generatedCounts = new Map<string, number>();
+  for (const row of allGenerated) if (isAiRevenue(row)) {
+    const key = keyOf(row);
+    generatedCounts.set(key, (generatedCounts.get(key) ?? 0) + 1);
+  }
+  const remainingCounts = new Map<string, number>();
+  for (const row of inputs) if (isAiRevenue(row)) {
+    const key = keyOf(row);
+    remainingCounts.set(key, (remainingCounts.get(key) ?? 0) + 1);
+  }
+  const legacyPartialKeys = new Set<string>();
+  for (const [key, count] of remainingCounts) {
+    if (existingGroupKeys.has(key)) throw new Error("FINANCE_AI_REVENUE_GROUP_ALREADY_EXISTS");
+    if (count !== generatedCounts.get(key)) legacyPartialKeys.add(key);
+  }
+  const output: CreateFinanceObligationInput[] = [];
+  const groups = new Map<string, AiRevenueGroup>();
+  for (const input of inputs) {
+    const key = keyOf(input);
+    if (!isAiRevenue(input) || legacyPartialKeys.has(key)) {
+      output.push(input);
+      continue;
+    }
+    if (input.direction !== "receivable" || input.currency !== "BRL" ||
+        input.category !== (input.sourceType === "tv.initial-catalog" ? "direitos_tv" : "patrocinio") ||
+        input.dueDate.slice(0, 7) !== competence.slice(0, 7))
+      throw new Error("FINANCE_AI_REVENUE_SOURCE_MISMATCH");
+    let group = groups.get(key);
+    const isNew = group === undefined;
+    if (!group) {
+      const sourceId = hasher.hash(["ai-catalog-revenue", input.clubId, competence, input.dueDate]);
+      group = { input: normalizeFinanceObligationInput({ direction: "receivable", clubId: input.clubId,
+        counterpartyType: "organization", counterpartyId: null, counterpartyName: "Receitas de TV e patrocínio",
+        beneficiaryId: input.clubId, beneficiaryName: input.beneficiaryName, category: "receitas_ia",
+        sourceType: "revenue.ai-catalog-group", sourceId, installmentNumber: 1,
+        amountCents: input.amountCents, dueDate: input.dueDate, currency: "BRL" }),
+      members: [], competence };
+      groups.set(key, group);
+      output.push(group.input);
+    }
+    group.members.push(input);
+    const sum = BigInt(group.input.amountCents) + (isNew ? 0n : BigInt(input.amountCents));
+    if (sum > POSTGRES_BIGINT_MAX) throw new Error("FINANCE_AI_REVENUE_TOTAL_OVERFLOW");
+    group.input.amountCents = sum.toString();
+  }
+  return { inputs: output, groups: [...groups.values()] };
+}
 export function aiPayrollGroupKey(clubId: string, category: string, competence: string): string {
   return JSON.stringify([clubId,category,competence]);
 }

@@ -130,6 +130,15 @@ export class PostgresFinanceStore implements FinanceStore {
     return rows.rows.map(row => JSON.stringify([row.club_id,row.category,row.competence]));
   }
 
+  async readAiRevenueGroupKeys(context: SaveContext, competences: string[]): Promise<string[]> {
+    if (!competences.length) return [];
+    const rows = await this.executor.query<{ club_id: string; competence: string; due_date: string }>(
+      `SELECT club_id,competence::text,due_date::text FROM save_finance_ai_revenue_groups
+       WHERE account_id=$1 AND save_id=$2 AND competence=ANY($3::date[])`,
+      [context.accountId,context.saveId,competences]);
+    return rows.rows.map(row => JSON.stringify([row.club_id,row.competence,row.due_date]));
+  }
+
   async findRecurringObligationsByOrigins(context: SaveContext,
     inputs: import("../../domain/obligations.js").CreateFinanceObligationInput[]) {
     if (!inputs.length) return [];
@@ -159,7 +168,20 @@ export class PostgresFinanceStore implements FinanceStore {
          AND d.source_type=requested."sourceType" AND d.source_id=requested."sourceId"
          AND d.installment_number=requested."installmentNumber"
        JOIN save_finance_ai_payroll_groups g ON g.account_id=d.account_id AND g.save_id=d.save_id
-         AND g.group_obligation_id=d.group_obligation_id`,
+         AND g.group_obligation_id=d.group_obligation_id
+       UNION ALL
+       SELECT g.source_sha256 AS "sourceSha256",jsonb_build_object(
+         'sourceType',d.source_type,'sourceId',d.source_id,'installmentNumber',d.installment_number,
+         'clubId',d.club_id,'direction','receivable','counterpartyType','organization',
+         'counterpartyId',NULL,'counterpartyName',d.counterparty_name,
+         'beneficiaryId',d.club_id,'beneficiaryName',c.name,'category',d.category,
+         'amountCents',d.amount_cents::text,'currency','BRL','dueDate',d.due_date::text) AS input
+       FROM requested JOIN save_finance_ai_revenue_details d ON d.account_id=$1 AND d.save_id=$2
+         AND d.source_type=requested."sourceType" AND d.source_id=requested."sourceId"
+         AND d.installment_number=requested."installmentNumber"
+       JOIN save_finance_ai_revenue_groups g ON g.account_id=d.account_id AND g.save_id=d.save_id
+         AND g.group_obligation_id=d.group_obligation_id
+       JOIN catalog_clubs c ON c.source_sha256=g.source_sha256 AND c.id=d.club_id`,
       [context.accountId,context.saveId,JSON.stringify(origins)])).rows;
   }
 
@@ -207,6 +229,9 @@ export class PostgresFinanceStore implements FinanceStore {
         CASE WHEN o.source_type='salary.ai-payroll-group' THEN o.obligation_id
           WHEN original_obligation.source_type='salary.ai-payroll-group' THEN original_obligation.obligation_id
           ELSE NULL END AS group_obligation_id,
+        CASE WHEN o.source_type='revenue.ai-catalog-group' THEN o.obligation_id
+          WHEN original_obligation.source_type='revenue.ai-catalog-group' THEN original_obligation.obligation_id
+          ELSE NULL END AS revenue_group_obligation_id,
         accounts.revenue,accounts.expense,
         CASE WHEN COALESCE(original.transaction_type,t.transaction_type)='infrastructure_financing' THEN e.amount_cents ELSE 0 END AS financing,
         (o.obligation_id IS NULL AND t.transaction_type IN ('obligation_receipt','obligation_payment')
@@ -233,16 +258,28 @@ export class PostgresFinanceStore implements FinanceStore {
         COALESCE(sum(expense) FILTER(WHERE date>=$5),0)::text AS expense,
         count(*) FILTER(WHERE date>=$5)::int AS total FROM cash`, params);
     const entries = full ? (await this.executor.query<{
-      id: string; date: string; recordedAt: string; cents: string; classification: string; category: string; originalTransactionId: string | null; originalDate: string | null; originalClassification: string | null; groupObligationId: string | null;
+      id: string; date: string; recordedAt: string; cents: string; classification: string; category: string; originalTransactionId: string | null; originalDate: string | null; originalClassification: string | null; groupObligationId: string | null; revenueGroupObligationId: string | null;
     }>(cashCte + ` SELECT id::text||':'||entry_number::text AS id,date::text,recorded_at::text AS "recordedAt",
         cents::text,classification,category,group_obligation_id AS "groupObligationId",
+        revenue_group_obligation_id AS "revenueGroupObligationId",
         original_transaction_id AS "originalTransactionId",
         original_date::text AS "originalDate",original_classification AS "originalClassification" FROM cash WHERE date>=$5
         ORDER BY date DESC,recorded_at DESC,id DESC,entry_number DESC LIMIT $6 OFFSET $7`,
       [...params, pageSize, (page - 1) * pageSize])).rows : [];
     const categoryTotals = full ? (await this.executor.query<{category:string;revenueCents:string;expenseCents:string;resultCents:string}>(cashCte + `
       SELECT category,sum(revenue)::text AS "revenueCents",sum(expense)::text AS "expenseCents",
-        (sum(revenue)-sum(expense))::text AS "resultCents" FROM cash WHERE date>=$5
+        (sum(revenue)-sum(expense))::text AS "resultCents" FROM (
+          SELECT category,revenue,expense FROM cash WHERE date>=$5 AND category<>'receitas_ia'
+          UNION ALL
+          SELECT d.category,
+            CASE WHEN c.revenue>0 THEN d.amount_cents
+              WHEN c.revenue<0 THEN -d.amount_cents ELSE 0 END AS revenue,
+            0::bigint AS expense
+          FROM cash c JOIN save_finance_ai_revenue_details d
+            ON d.account_id=$1 AND d.save_id=$2
+           AND d.group_obligation_id=c.revenue_group_obligation_id
+          WHERE c.date>=$5 AND c.category='receitas_ia' AND c.revenue<>0
+        ) split
         GROUP BY category ORDER BY category COLLATE "C"`,params)).rows : [];
     const movements = full ? (await this.executor.query<{nonOperationalCents:string;financingCents:string}>(cashCte + `
       SELECT COALESCE(sum(cents-revenue+expense),0)::text AS "nonOperationalCents",
@@ -258,6 +295,16 @@ export class PostgresFinanceStore implements FinanceStore {
          d.due_date::text AS date,'payable' AS direction,o.state
        FROM save_finance_ai_payroll_details d
        JOIN save_finance_ai_payroll_groups g ON g.account_id=d.account_id AND g.save_id=d.save_id
+         AND g.group_obligation_id=d.group_obligation_id
+       JOIN save_finance_obligations o ON o.account_id=g.account_id AND o.save_id=g.save_id
+         AND o.obligation_id=g.group_obligation_id
+       WHERE d.account_id=$1 AND d.save_id=$2 AND g.club_id=$3
+       UNION ALL
+       SELECT d.source_type AS "sourceType",d.source_id AS "sourceId",
+         d.installment_number AS "installmentNumber",d.amount_cents::text AS cents,
+         d.due_date::text AS date,'receivable' AS direction,o.state
+       FROM save_finance_ai_revenue_details d
+       JOIN save_finance_ai_revenue_groups g ON g.account_id=d.account_id AND g.save_id=d.save_id
          AND g.group_obligation_id=d.group_obligation_id
        JOIN save_finance_obligations o ON o.account_id=g.account_id AND o.save_id=g.save_id
          AND o.obligation_id=g.group_obligation_id
@@ -572,6 +619,41 @@ export class PostgresFinanceStore implements FinanceStore {
       page, pageSize, details: rows.rows.map(row => ({ sourceType: row.source_type,
         sourceId: row.source_id, installmentNumber: row.installment_number,
         beneficiaryId: row.beneficiary_id, beneficiaryName: row.beneficiary_name,
+        amountCents: row.amount_cents, dueDate: row.due_date })) };
+  }
+
+  async readAiRevenueDetails(context: SaveContext, clubId: string, groupObligationId: string,
+    page: number, pageSize: number): Promise<import('../../domain/obligations.js').AiRevenueDetailsPage | null> {
+    const group = await this.executor.query<{
+      group_obligation_id: string; club_id: string; competence: string;
+      due_date: string; state: FinanceObligationState; expected_count: number; amount_cents: string;
+    }>(
+      `SELECT g.group_obligation_id,g.club_id,g.competence::text,g.due_date::text,
+         o.state,g.expected_count,g.expected_amount_cents::text AS amount_cents
+       FROM save_finance_ai_revenue_groups g JOIN save_finance_obligations o
+         ON o.account_id=g.account_id AND o.save_id=g.save_id AND o.obligation_id=g.group_obligation_id
+       WHERE g.account_id=$1 AND g.save_id=$2 AND g.club_id=$3 AND g.group_obligation_id=$4::uuid`,
+      [context.accountId,context.saveId,clubId,groupObligationId]);
+    const header = group.rows[0];
+    if (!header) return null;
+    const rows = await this.executor.query<{
+      source_type: string; source_id: string; installment_number: number;
+      category: string; counterparty_name: string; amount_cents: string; due_date: string;
+    }>(
+      `SELECT d.source_type,d.source_id,d.installment_number,d.category,d.counterparty_name,
+         d.amount_cents::text,d.due_date::text
+       FROM save_finance_ai_revenue_details d
+       WHERE d.account_id=$1 AND d.save_id=$2 AND d.group_obligation_id=$3::uuid
+       ORDER BY d.category COLLATE "C",d.counterparty_name COLLATE "C",
+         d.source_type COLLATE "C",d.source_id COLLATE "C",d.installment_number
+       LIMIT $4 OFFSET $5`,
+      [context.accountId,context.saveId,groupObligationId,pageSize,(page-1)*pageSize]);
+    return { groupObligationId: header.group_obligation_id, clubId: header.club_id,
+      competence: header.competence, dueDate: header.due_date,
+      state: header.state, total: header.expected_count, amountCents: header.amount_cents,
+      page, pageSize, details: rows.rows.map(row => ({ sourceType: row.source_type,
+        sourceId: row.source_id, installmentNumber: row.installment_number,
+        category: row.category, counterpartyName: row.counterparty_name,
         amountCents: row.amount_cents, dueDate: row.due_date })) };
   }
 

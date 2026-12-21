@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-21T19:39:50.415Z",
+  "cluster": "7719575185206327136",
+  "database": "gestor_futebol_test",
+  "marker": "futebas:task-004:test",
+  "port": 5433,
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0
+  },
+  "samples": [
+    {
+      "withFk": true,
+      "rows": 78328,
+      "elapsedMs": 977.3615
+    },
+    {
+      "withFk": true,
+      "rows": 78328,
+      "elapsedMs": 890.0217
+    },
+    {
+      "withFk": false,
+      "rows": 78328,
+      "elapsedMs": 520.6596000000002
+    },
+    {
+      "withFk": false,
+      "rows": 78328,
+      "elapsedMs": 515.6086
+    },
+    {
+      "withFk": true,
+      "rows": 78328,
+      "elapsedMs": 896.2478999999998
+    },
+    {
+      "withFk": true,
+      "rows": 78328,
+      "elapsedMs": 969.3803999999996
+    }
+  ],
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0
+  }
+}

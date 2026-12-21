@@ -176,6 +176,38 @@ export class PostgresDailyFinanceWriter {
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_AI_DETAIL_WRITE_CONFLICT');
     }
     mark('aiGroupDetailsMs');
+    for (const batch of chunks(plan.aiRevenueGroups)) {
+      const result = await this.measuredQuery(
+        `INSERT INTO save_finance_ai_revenue_groups(account_id,save_id,group_obligation_id,
+           source_sha256,club_id,competence,due_date,expected_count,expected_amount_cents)
+         SELECT $1,$2,r."groupObligationId"::uuid,$3,r."clubId",
+           r.competence::date,r."dueDate"::date,r."memberCount",r."amountCents"::bigint
+         FROM jsonb_to_recordset($4::jsonb) AS r("groupObligationId" text,"clubId" text,
+           competence text,"dueDate" text,"memberCount" integer,"amountCents" text)`,
+        [context.accountId, context.saveId, career.catalogVersion,
+          serialize(batch.map(group => ({ ...group, memberCount: group.members.length, members: undefined })))]);
+      if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_AI_REVENUE_GROUP_WRITE_CONFLICT');
+    }
+    mark('aiRevenueGroupHeadersMs');
+    const aiRevenueDetails = plan.aiRevenueGroups.flatMap(group => group.members.map(member => ({
+      ...member.input, groupObligationId: group.groupObligationId,
+      originFingerprint: member.originFingerprint
+    })));
+    for (const batch of chunks(aiRevenueDetails)) {
+      const result = await this.measuredQuery(
+        `INSERT INTO save_finance_ai_revenue_details(account_id,save_id,group_obligation_id,
+           source_type,source_id,installment_number,club_id,category,due_date,
+           counterparty_name,amount_cents,origin_fingerprint)
+         SELECT $1,$2,r."groupObligationId"::uuid,r."sourceType",r."sourceId",
+           r."installmentNumber",r."clubId",r.category,r."dueDate"::date,
+           r."counterpartyName",r."amountCents"::bigint,r."originFingerprint"
+         FROM jsonb_to_recordset($3::jsonb) AS r("groupObligationId" text,"sourceType" text,
+           "sourceId" text,"installmentNumber" integer,"clubId" text,category text,
+           "dueDate" text,"counterpartyName" text,"amountCents" text,"originFingerprint" text)`,
+        [context.accountId, context.saveId, serialize(batch)]);
+      if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_AI_REVENUE_DETAIL_WRITE_CONFLICT');
+    }
+    mark('aiRevenueGroupDetailsMs');
     for (const batch of chunks(plan.obligations)) {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_obligations(obligation_id,account_id,save_id,source_sha256,

@@ -1,0 +1,127 @@
+{
+  "at": "2026-12-21T19:23:38.982Z",
+  "checks": [
+    {
+      "name": "qa-identity",
+      "passed": true
+    },
+    {
+      "name": "qa-empty-m44",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "R2-payroll-late-detail-after-immediate",
+      "passed": true,
+      "sqlstate": "23514",
+      "expected": "23514",
+      "message": "AI payroll detail count or amount exceeds its group",
+      "elapsedMs": 54
+    },
+    {
+      "name": "R2-revenue-late-detail-after-immediate",
+      "passed": true,
+      "sqlstate": "23514",
+      "expected": "23514",
+      "message": "AI revenue detail count or amount exceeds its group",
+      "elapsedMs": 33
+    },
+    {
+      "name": "R3-payroll-group-commit",
+      "passed": true,
+      "sqlstate": null,
+      "expected": null,
+      "message": null,
+      "elapsedMs": 24
+    },
+    {
+      "name": "R3-payroll-group-then-individual",
+      "passed": true,
+      "sqlstate": "23505",
+      "expected": "23505",
+      "message": "salary origin already exists in an AI payroll group",
+      "elapsedMs": 3
+    },
+    {
+      "name": "R3-revenue-group-commit",
+      "passed": true,
+      "sqlstate": null,
+      "expected": null,
+      "message": null,
+      "elapsedMs": 24
+    },
+    {
+      "name": "R3-revenue-group-then-individual",
+      "passed": true,
+      "sqlstate": "23505",
+      "expected": "23505",
+      "message": "revenue origin already exists in an AI group",
+      "elapsedMs": 3
+    },
+    {
+      "name": "R3-payroll-individual-commit",
+      "passed": true,
+      "sqlstate": null,
+      "expected": null,
+      "message": null,
+      "elapsedMs": 21
+    },
+    {
+      "name": "R3-payroll-individual-then-group",
+      "passed": true,
+      "sqlstate": "23505",
+      "expected": "23505",
+      "message": "AI payroll origin already exists as an individual obligation",
+      "elapsedMs": 3
+    },
+    {
+      "name": "R3-revenue-individual-commit",
+      "passed": true,
+      "sqlstate": null,
+      "expected": null,
+      "message": null,
+      "elapsedMs": 26
+    },
+    {
+      "name": "R3-revenue-individual-then-group",
+      "passed": true,
+      "sqlstate": "23505",
+      "expected": "23505",
+      "message": "AI revenue origin already exists as an individual obligation",
+      "elapsedMs": 3
+    },
+    {
+      "name": "rollback-preserved-only-valid-groups",
+      "passed": true,
+      "payroll_groups": 1,
+      "revenue_groups": 1,
+      "payroll_details": 2,
+      "revenue_details": 2
+    },
+    {
+      "name": "qa-clean-after",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 44,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 44,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  }
+}

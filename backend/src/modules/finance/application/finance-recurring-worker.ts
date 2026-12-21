@@ -6,8 +6,8 @@ import type { FinanceTransaction } from "./transaction.js";
 import type { FinanceCareer } from "./ports.js";
 import { FinanceObligationOriginConflictError, financeBeneficiarySortKey, type CreateFinanceObligationInput } from "../domain/obligations.js";
 import { addCalendarMonths, monthBounds } from "../domain/recurring-contracts.js";
-import { generateRecurringInputs, groupAiPayrollInputs, unmaterializedRecurringInputs,
-  type AiPayrollGroup } from "./recurring-inputs.js";
+import { generateRecurringInputs, groupAiPayrollInputs, groupAiRevenueInputs, unmaterializedRecurringInputs,
+  type AiPayrollGroup, type AiRevenueGroup } from "./recurring-inputs.js";
 
 interface QueryRows {
   query<Row extends Record<string, unknown>>(text: string, values?: readonly unknown[]): Promise<{ rows: Row[] }>;
@@ -196,7 +196,11 @@ async function processOne(tx: RecurringTransaction, context: SaveContext, servic
     await tx.finance.findRecurringObligationsByOrigins(context,generated),career.catalogVersion);
   const existingGroupKeys = new Set(await tx.finance.readAiPayrollGroupKeys(context,
     stage === 'due' ? [competence] : []));
-  const grouped = groupAiPayrollInputs(inputs,career.selectedClubId,competence,services.payloadHasher,
+  const existingRevenueGroupKeys = new Set(await tx.finance.readAiRevenueGroupKeys(context,
+    stage === 'schedule' ? [competence] : []));
+  const revenueGrouped = groupAiRevenueInputs(inputs,career.selectedClubId,competence,services.payloadHasher,
+    generated,existingRevenueGroupKeys);
+  const grouped = groupAiPayrollInputs(revenueGrouped.inputs,career.selectedClubId,competence,services.payloadHasher,
     generated,existingGroupKeys);
   const writeInputs = grouped.inputs;
   const completed = clubs.rows.length < 16;
@@ -227,7 +231,7 @@ async function processOne(tx: RecurringTransaction, context: SaveContext, servic
       await transaction.finance.ensureOpening(context, career, clubId);
     }
     if (writeInputs.length) await insertBatch(transaction, context, career, commandId, revision,
-      writeInputs, grouped.groups, services);
+      writeInputs, grouped.groups, revenueGrouped.groups, services);
     await persistRecurringProgress(transaction, context, stage, competence, cursor, completed);
     return { revision: revision.toString(), count: writeInputs.length } as JsonValue;
   }, services.ids, services.payloadHasher);
@@ -247,7 +251,7 @@ async function persistRecurringProgress(tx: QueryRows, context: SaveContext,
 
 async function insertBatch(tx: RecurringTransaction, context: SaveContext, career: FinanceCareer,
   commandId: string, revision: bigint, inputs: CreateFinanceObligationInput[],
-  aiGroups: AiPayrollGroup[], services: Services): Promise<void> {
+  aiGroups: AiPayrollGroup[], revenueGroups: AiRevenueGroup[], services: Services): Promise<void> {
   const rows = inputs.map((input, index) => ({ ...input, obligationId: services.ids.next(),
     eventId: services.ids.next(), eventIndex: index + 1,
     beneficiarySortKey: financeBeneficiarySortKey(input.beneficiaryName),
@@ -298,6 +302,33 @@ async function insertBatch(tx: RecurringTransaction, context: SaveContext, caree
        "dueDate" text,"beneficiaryId" text,"beneficiaryName" text,
        "amountCents" text,"originFingerprint" text)`,
     [context.accountId,context.saveId,JSON.stringify(detailRows)]);
+  const revenueGroupRows = revenueGroups.map(group => ({ groupObligationId: obligationBySource.get(group.input.sourceId),
+    clubId: group.input.clubId, competence: group.competence,
+    dueDate: group.input.dueDate, memberCount: group.members.length, amountCents: group.input.amountCents }));
+  if (revenueGroupRows.some(row => !row.groupObligationId)) throw new Error('FINANCE_AI_REVENUE_GROUP_ID_MISSING');
+  if (revenueGroupRows.length) await tx.query(
+    `INSERT INTO save_finance_ai_revenue_groups(account_id,save_id,group_obligation_id,
+       source_sha256,club_id,competence,due_date,expected_count,expected_amount_cents)
+     SELECT $1,$2,r."groupObligationId"::uuid,$3,r."clubId",
+       r.competence::date,r."dueDate"::date,r."memberCount",r."amountCents"::bigint
+     FROM jsonb_to_recordset($4::jsonb) AS r("groupObligationId" text,"clubId" text,
+       competence text,"dueDate" text,"memberCount" integer,"amountCents" text)`,
+    [context.accountId,context.saveId,career.catalogVersion,JSON.stringify(revenueGroupRows)]);
+  const revenueDetails = revenueGroups.flatMap(group => group.members.map(member => ({
+    ...member, groupObligationId: obligationBySource.get(group.input.sourceId),
+    originFingerprint: services.payloadHasher.hash(member as unknown as JsonValue)
+  })));
+  if (revenueDetails.length) await tx.query(
+    `INSERT INTO save_finance_ai_revenue_details(account_id,save_id,group_obligation_id,
+       source_type,source_id,installment_number,club_id,category,due_date,
+       counterparty_name,amount_cents,origin_fingerprint)
+     SELECT $1,$2,r."groupObligationId"::uuid,r."sourceType",r."sourceId",
+       r."installmentNumber",r."clubId",r.category,r."dueDate"::date,
+       r."counterpartyName",r."amountCents"::bigint,r."originFingerprint"
+     FROM jsonb_to_recordset($3::jsonb) AS r("groupObligationId" text,"sourceType" text,
+       "sourceId" text,"installmentNumber" integer,"clubId" text,category text,
+       "dueDate" text,"counterpartyName" text,"amountCents" text,"originFingerprint" text)`,
+    [context.accountId,context.saveId,JSON.stringify(revenueDetails)]);
   await tx.query(`INSERT INTO save_finance_obligations(obligation_id,account_id,save_id,source_sha256,
       club_id,direction,counterparty_type,counterparty_id,counterparty_name,beneficiary_id,beneficiary_name,
       beneficiary_sort_key,category,source_type,source_id,installment_number,amount_cents,due_date,

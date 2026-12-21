@@ -27,6 +27,7 @@ import {
   type FinanceObligationAlert,
   type FinanceObligationAgenda,
   type AiPayrollDetailsPage
+  , type AiRevenueDetailsPage
 } from "../domain/obligations.js";
 import type { FinanceCareer, FinanceNewEntry, FinanceNewTransaction, FinanceBatchSettlement, FinanceBatchOverdue } from "./ports.js";
 import type { FinanceTransaction } from "./transaction.js";
@@ -39,6 +40,8 @@ export interface FinanceObligationActor {
 export interface FinanceObligationsApplication {
   aiPayrollDetails(context: SaveContext, clubId: string, groupObligationId: string,
     page?: number, pageSize?: number): Promise<AiPayrollDetailsPage | null>;
+  aiRevenueDetails(context: SaveContext, clubId: string, groupObligationId: string,
+    page?: number, pageSize?: number): Promise<AiRevenueDetailsPage | null>;
   agenda(context: SaveContext, clubId: string, page?: number, pageSize?: number): Promise<{
     accountId: string;
     saveId: string;
@@ -103,6 +106,16 @@ export function createFinanceObligationsApplication(
   services: Services
 ): FinanceObligationsApplication {
   return {
+    async aiRevenueDetails(context, clubId, groupObligationId, page = 1, pageSize = 50) {
+      const normalizedClubId = normalizeClubId(clubId);
+      validatePage(page, pageSize);
+      return unitOfWork.execute(async tx => {
+        const career = await tx.finance.getCareer(context);
+        if (!career || career.state !== 'ready') return null;
+        await requireClub(tx, context, career, normalizedClubId);
+        return tx.finance.readAiRevenueDetails(context, normalizedClubId, groupObligationId, page, pageSize);
+      }, { readOnly: true });
+    },
     async aiPayrollDetails(context, clubId, groupObligationId, page = 1, pageSize = 50) {
       const normalizedClubId = normalizeClubId(clubId);
       validatePage(page, pageSize);

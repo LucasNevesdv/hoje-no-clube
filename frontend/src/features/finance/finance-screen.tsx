@@ -2,8 +2,8 @@ import { CategoryPaymentPanel, categoryLabel } from "./category-payment.js";
 import { useEffect, useState } from "react";
 import type { SaveView } from "../../api/saves-api.js";
 import { navigateCareer } from "../squad/squad-screen.js";
-import { getAiPayrollDetails, getFinance, money, searchFinanceClubs, simulateImpact,
-  type AiPayrollDetailsPage, type FinanceClubSearch, type ImpactResult, type Overview, type Projection } from "./finance-api.js";
+import { getAiPayrollDetails, getAiRevenueDetails, getFinance, money, searchFinanceClubs, simulateImpact,
+  type AiPayrollDetailsPage, type AiRevenueDetailsPage, type FinanceClubSearch, type ImpactResult, type Overview, type Projection } from "./finance-api.js";
 import { decimalCents, type Impact } from "./impact.js";
 import "./finance.css";
 
@@ -92,6 +92,30 @@ function PayrollDetailDisclosure({saveId,clubId,obligationId}:{saveId:string;clu
       </>)}
   </details>;
 }
+function RevenueDetailDisclosure({saveId,clubId,obligationId}:{saveId:string;clubId:string;obligationId:string}) {
+  const [opened,setOpened]=useState(false),[page,setPage]=useState(1);
+  const [result,setResult]=useState<AiRevenueDetailsPage|null>(null),[error,setError]=useState(false);
+  useEffect(()=>{if(!opened)return;const controller=new AbortController();setResult(null);setError(false);
+    getAiRevenueDetails(saveId,clubId,obligationId,page,controller.signal)
+      .then(value=>{if(!controller.signal.aborted)setResult(value);})
+      .catch(()=>{if(!controller.signal.aborted)setError(true);});
+    return()=>controller.abort();},[opened,page,saveId,clubId,obligationId]);
+  return <details className="finance-payroll-details" onToggle={event=>setOpened(event.currentTarget.open)}>
+    <summary>Ver TV e patrocínios deste crédito</summary>
+    {opened&&(error?<p role="alert">Não foi possível consultar as receitas. Feche e abra para tentar novamente.</p>:!result?
+      <p role="status">Consultando as receitas deste crédito…</p>:<>
+        <p>{result.total} receitas · Total {money(result.amountCents)} · Vencimento {result.dueDate}</p>
+        <ul>{result.details.map(row=><li key={`${row.sourceType}:${row.sourceId}:${row.installmentNumber}`}>
+          <span>{categoryLabel(row.category)} · {row.counterpartyName}</span><strong>{money(row.amountCents)}</strong>
+        </li>)}</ul>
+        <nav className="finance-actions" aria-label="Paginação das receitas individuais">
+          <button type="button" disabled={page<=1} onClick={()=>setPage(value=>value-1)}>Anterior</button>
+          <span>Página {page} de {Math.max(1,Math.ceil(result.total/result.pageSize))}</span>
+          <button type="button" disabled={page*result.pageSize>=result.total} onClick={()=>setPage(value=>value+1)}>Próxima</button>
+        </nav>
+      </>)}
+  </details>;
+}
 export function FinanceScreen({save}:{save:SaveView}) {return <FinanceScreenContent key={save.id+":"+save.club.id} save={save}/>;}
 function FinanceScreenContent({save}:{save:SaveView}) {
   const [period,setPeriod]=useState<'month'|'year'>('month'),[page,setPage]=useState(1),[pageSize,setPageSize]=useState(25),[attempt,setAttempt]=useState(0);
@@ -135,7 +159,7 @@ function FinanceScreenContent({save}:{save:SaveView}) {
         <p>Líquido no caixa: <strong>{money(data.composition.netCents)}</strong>. Resultado operacional + movimentos não operacionais.</p>
       </section>}
       <section className="finance-section" aria-labelledby="statement-heading"><h2 id="statement-heading">Extrato</h2><p>Abertura {money(data.summary.openingCents)} · Valores realizados até {data.gameDate}</p>
-        <div className="finance-ledger">{data.entries?.length?data.entries.map(row=><article key={row.id}><time>{row.date}</time><div><strong>{row.classification}</strong><p>{categoryLabel(row.category)}</p>{row.originalTransactionId&&<small>Estorno de {row.originalClassification??"movimento"} · {categoryLabel(row.category)} · {row.originalDate??"data indisponível"}</small>}{row.groupObligationId&&<PayrollDetailDisclosure saveId={save.id} clubId={viewClub.id} obligationId={row.groupObligationId}/>}</div><strong className={BigInt(row.cents)<0n?'finance-negative':'finance-positive'}>{money(row.cents)}</strong></article>):<p>Sem movimentos neste período.</p>}</div>
+        <div className="finance-ledger">{data.entries?.length?data.entries.map(row=><article key={row.id}><time>{row.date}</time><div><strong>{row.classification}</strong><p>{categoryLabel(row.category)}</p>{row.originalTransactionId&&<small>Estorno de {row.originalClassification??"movimento"} · {categoryLabel(row.category)} · {row.originalDate??"data indisponível"}</small>}{row.groupObligationId&&<PayrollDetailDisclosure saveId={save.id} clubId={viewClub.id} obligationId={row.groupObligationId}/>} {row.revenueGroupObligationId&&<RevenueDetailDisclosure saveId={save.id} clubId={viewClub.id} obligationId={row.revenueGroupObligationId}/>}</div><strong className={BigInt(row.cents)<0n?'finance-negative':'finance-positive'}>{money(row.cents)}</strong></article>):<p>Sem movimentos neste período.</p>}</div>
         <nav className="finance-actions" aria-label="Paginação do extrato"><button disabled={page<=1} onClick={()=>setPage(p=>p-1)}>Anterior</button><span>Página {page} de {Math.max(1,Math.ceil(data.pagination.total/pageSize))} · {data.pagination.total} movimentos</span><button disabled={page*pageSize>=data.pagination.total} onClick={()=>setPage(p=>p+1)}>Próxima</button><label>Movimentos por página<select value={pageSize} onChange={e=>{setPageSize(Number(e.target.value));setPage(1);}}>{[1,10,25,50].map(n=><option key={n}>{n}</option>)}</select></label></nav>
       </section>
       <section className="finance-section"><h2>Agenda</h2>{['Vence hoje','Em atraso','A vencer'].map(group=>{const rows=data.agenda?.filter(row=>group==='Vence hoje'?row.date===data.gameDate:group==='Em atraso'?row.date<data.gameDate:row.date>data.gameDate)??[];return <div key={group}><h3>{group}</h3>{rows.length?rows.map(row=><p className="finance-due" key={row.id}><time>{row.date}</time> · {row.direction==='payable'?'Pagar':'Receber'} · {row.beneficiary} · {categoryLabel(row.category)} <strong>{money(row.cents)}</strong>{row.date<data.gameDate&&<small>{row.state==='overdue'?'Atraso registrado':'Vencido · aguardando processamento'}</small>}</p>):<p>Sem obrigações neste grupo.</p>}</div>;})}</section>
