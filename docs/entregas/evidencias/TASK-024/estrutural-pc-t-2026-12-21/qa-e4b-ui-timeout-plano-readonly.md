@@ -1,0 +1,13 @@
+# TASK-024 — prova discriminante do timeout da UI de receita IA
+
+Análise somente leitura. `qa-e4b-ui-revenue.mjs` abre Vite em porta fixa 5187 com `--strictPort`, descarta stdout/stderr e apenas espera `fetch(5187)` retornar 200. Isso **não prova que o processo recém-criado é quem atende a porta**; uma instância Vite antiga poderia responder com `VITE_API_BASE_URL` diferente. É hipótese, não causa comprovada. O script também usa fallback de clique de 30 s em Meus jogos e navega logo após login no telefone, sem registrar cada request/status. O `catch` descarta o call log, deixando apenas `locator.tap`/`waitFor`.
+
+## Próxima execução pequena e sequencial
+
+1. Preflight QA5433/migrations/catalog/0/0/0; criar uma fixture oficial descartável e pagá-la uma vez. Reservar porta Vite exclusiva efêmera ou provar que 5187 estava livre; capturar PID/exit code e URL real. Backend em porta efêmera. Nunca reutilizar silenciosamente processo antigo.
+2. Em **um único** contexto autenticado, após o login esperar Meus jogos e a sessão válida; navegar pelo menu. Registrar para cada etapa `performance.now()`, viewport, URL, locator alvo/contagem/visibilidade, foco, texto de `role=status`/`alert` e screenshot no primeiro erro. Limitar cada locator a 5–10 s.
+3. Escutar `page.on('request')`, `response` e `requestfailed` apenas para `/finance/...overview` e `/revenue-details`; registrar URL sem credencial, status, início/fim e duração. Após selecionar IA, aguardar **a resposta da própria UI** e conferir `revenueGroupObligationId`; não iniciar `page.request.get` em paralelo. Só então abrir disclosure por teclado ou toque e aguardar a resposta de detalhe da própria UI.
+4. Repetir sequencialmente no contexto 844×390 e depois 667×375 com `hasTouch/isMobile`; usar `tap` apenas no disclosure e registrar `isVisible`, bounding box, hit target e screenshot antes/depois. Navegação pode usar click. Conferir 3 detalhes e ausência de overflow. Testar GET anônimo separadamente, depois dos fluxos visuais.
+5. Sempre limpar a fixture em `finally` e comprovar 0 contas/saves/cópias/queue/arm, 45 migrations e catálogo preservado.
+
+**Interpretação falsificável:** sem request da UI, investigar React/navegação; request pendente com SQL ativo, investigar PostgreSQL; resposta 200 rápida e disclosure ausente, investigar estado/renderização; resposta 401/404, investigar sessão/rota/autorização; locator visível mas `tap` bloqueado, inspecionar hit target/overlay e viewport. Uma única rodada com esses sinais basta para decidir se há bug de produto ou defeito do harness; nenhum timeout deve ser chamado de corrigido sem reprodução comparável.

@@ -1,0 +1,13 @@
+# TASK-024 E4d — proxy compacto com guardas: NO-GO
+
+Execução exclusiva no cluster QA `5433`, banco `gestor_futebol_test`, owner `futebas_migrator`, marker `futebas:task-004:test`, migration 45. Pré e pós: 0 contas, 0 saves, 0 cópias, 0 fila/arm; catálogo oficial 78.405 jogadores. Nenhuma migration ou arquivo de produto foi alterado. O script criou apenas tabelas/funções `qa_e4d_*` e uma fixture própria; confirmou ausência desses objetos após a limpeza.
+
+O proxy inseriu e confirmou por COMMIT 3.325 grupos com 78.328 membros, 78.328 centavos e chaves de origem derivadas pelo trigger, ignorando a chave forjada enviada pelo chamador. Tempo de inserção: **25,030 s**; COMMIT: **4,891 ms**; WAL: **16.444.600 bytes**. Lotes de 500 grupos cresceram de **0,368 s** para **6,375 s** (último lote de 325: 4,895 s). A consulta entre lotes é candidata a custo quadrático; esta execução não isolou o plano causal.
+
+Negativos executados: origem duplicada inserida depois de `SET CONSTRAINTS ALL IMMEDIATE` rejeitada com `23505`; UPDATE de grupo rejeitado com `55000`. Um primeiro ensaio falhou por ambiguidade do alias `old` no SQL do proxy (`42702`), foi corrigido, e o pós-ensaio também ficou limpo.
+
+**Decisão técnica: NO-GO para esta implementação do proxy.** O custo de 25 s supera sozinho a meta de mês <10 s e o detalhamento físico oficial (~2,9 s de SQL). Por isso foram interrompidos os testes de concorrência `REPEATABLE READ`, colisão com obrigação individual/legado, cópia/recovery e comparação física equivalente. O esquema do proxy também ainda não representa todo o contrato canônico financeiro; os negativos executados não provam segurança para produção. Não extrapolar o resultado antigo sem guardas (0,875 s) para esta versão.
+
+Análise estática posterior: o tempo cresce com os grupos já inseridos, enquanto cada lote novo tem aproximadamente o mesmo número de membros. Candidatos são a busca GIN `origin_keys && array_agg(DISTINCT key)` com ~11,5 mil termos por lote e o join de origem contra as formas antigas por concatenação sem índice funcional. O ensaio não separou tempos ou planos dessas subconsultas, portanto a causa específica segue **hipótese**. Uma reescrita candidata é comparar, em conjunto, `unnest(origin_keys)` de todo o save com `GROUP BY key HAVING count(*)>1`, junto de anti-join tipado contra obrigações individuais. Exige plano e medição pequena antes de rodar 78 mil membros; varrer todo o histórico mensal em 60 competências pode se tornar quadrático. Esta análise não altera o NO-GO.
+
+Dados auditáveis: [script](qa-e4d-compact-guard-proxy.mjs), [resultado JSON](qa-e4d-compact-guard-proxy.json).

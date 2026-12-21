@@ -1,0 +1,114 @@
+{
+  "at": "2026-12-21T19:54:52.275Z",
+  "expected": {
+    "groups": 3325,
+    "members": 78328
+  },
+  "steps": [
+    {
+      "name": "batch",
+      "start": 0,
+      "groups": 500,
+      "wallMs": 367.71670000000006
+    },
+    {
+      "name": "batch",
+      "start": 500,
+      "groups": 500,
+      "wallMs": 1652.0278999999998
+    },
+    {
+      "name": "batch",
+      "start": 1000,
+      "groups": 500,
+      "wallMs": 2672.6587999999997
+    },
+    {
+      "name": "batch",
+      "start": 1500,
+      "groups": 500,
+      "wallMs": 3969.9089000000004
+    },
+    {
+      "name": "batch",
+      "start": 2000,
+      "groups": 500,
+      "wallMs": 5097.5794000000005
+    },
+    {
+      "name": "batch",
+      "start": 2500,
+      "groups": 500,
+      "wallMs": 6375.305699999999
+    },
+    {
+      "name": "batch",
+      "start": 3000,
+      "groups": 325,
+      "wallMs": 4894.633299999998
+    },
+    {
+      "name": "db-derived-key",
+      "verified": true
+    },
+    {
+      "name": "late-duplicate-after-set-constraints",
+      "sqlstate": "23505"
+    },
+    {
+      "name": "immutable-update",
+      "sqlstate": "55000"
+    }
+  ],
+  "preflight": {
+    "identity": {
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    },
+    "counts": {
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "migrations": 45,
+      "players": 78405,
+      "queue": 0,
+      "arm": 0
+    },
+    "objects": 0,
+    "otherSessions": 0
+  },
+  "insertMs": 25029.9978,
+  "commitMs": 4.891399999996793,
+  "walBytes": 16444600,
+  "persisted": {
+    "groups": 3325,
+    "members": 78328,
+    "cents": "78328",
+    "unique_groups": 3325
+  },
+  "postflight": {
+    "identity": {
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    },
+    "counts": {
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "migrations": 45,
+      "players": 78405,
+      "queue": 0,
+      "arm": 0
+    },
+    "objects": 0,
+    "otherSessions": 0
+  }
+}

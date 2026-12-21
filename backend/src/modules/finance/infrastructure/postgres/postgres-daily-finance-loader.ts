@@ -92,9 +92,24 @@ export class PostgresDailyFinanceLoader {
       this.finance.readAiRevenueGroupKeys(context,
         [...new Set(candidate.batches.filter(batch => batch.stage === 'schedule').map(batch => batch.competence))])));
     const allInputs = candidate.batches.flatMap(batch => batch.inputs);
+    let originsToCheck = allInputs;
+    if (allInputs.some(input => input.sourceType === 'salary.player' || input.sourceType === 'salary.staff')) {
+      // A save with no salary obligation or AI detail cannot have a previously
+      // materialized salary origin. This only skips the first salary lookup;
+      // retries and legacy/older competencies retain the full identity check.
+      const salaryOrigins = await measure('salaryOriginPresenceMs', () => this.db.query<{ present: boolean }>(
+        `SELECT EXISTS (
+           SELECT 1 FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2
+             AND source_type IN ('salary.player','salary.staff','salary.ai-payroll-group')
+           UNION ALL
+           SELECT 1 FROM save_finance_ai_payroll_details WHERE account_id=$1 AND save_id=$2
+         ) AS present`, [context.accountId,context.saveId]));
+      if (!salaryOrigins.rows[0]?.present) originsToCheck = allInputs.filter(input =>
+        input.sourceType !== 'salary.player' && input.sourceType !== 'salary.staff');
+    }
     const materialized: MaterializedRecurringInput[] = [];
     await measure('materializedOriginsMs', async () => {
-      for (const batch of parts(allInputs)) materialized.push(
+      for (const batch of parts(originsToCheck)) materialized.push(
         ...await this.finance.findRecurringObligationsByOrigins(context, batch));
     });
 
@@ -111,7 +126,7 @@ export class PostgresDailyFinanceLoader {
       key: row.idempotency_key, commandType: row.command_type, schemaVersion: row.schema_version,
       expectedRevision: row.expected_revision, payloadHash: row.payload_hash, result: row.result
     }]));
-    const balances = await measure('balancesMs', () => this.loadBalances(context, career));
+    const balances = await measure('balancesMs', () => this.loadBalances(context, career, clubs.rows.map(club => club.id)));
     const openRows = await measure('openAlertsMs', () => this.db.query<{
       club_id: string; game_date: string; due_cents: string; cash_cents: string;
       shortfall_cents: string; state: 'open';
@@ -132,7 +147,26 @@ export class PostgresDailyFinanceLoader {
       openAlerts, balances, existingReceipts, readStages };
   }
 
-  private async loadBalances(context: SaveContext, career: FinanceCareer): Promise<Map<string, bigint>> {
+  private async loadBalances(context: SaveContext, career: FinanceCareer, clubIds: string[]): Promise<Map<string, bigint>> {
+    // Once every club has a financial opening, the opening is the authoritative
+    // base for cash. Older and partially initialized saves use the original
+    // catalog/snapshot fallback below.
+    const openings = await this.db.query<{ club_id: string; cents: string }>(
+      `WITH cash AS (
+         SELECT club_id,sum(amount_cents)::numeric AS cents FROM save_finance_entries
+          WHERE account_id=$1 AND save_id=$2 AND account_code='cash' GROUP BY club_id
+       )
+       SELECT o.club_id,(o.opening_balance_cents::numeric+COALESCE(cash.cents,0))::text AS cents
+         FROM save_finance_openings o LEFT JOIN cash ON cash.club_id=o.club_id
+        WHERE o.account_id=$1 AND o.save_id=$2`, [context.accountId,context.saveId]);
+    const expected = new Set(clubIds);
+    if (expected.size > 0 && openings.rows.length === expected.size &&
+        openings.rows.every(row => expected.delete(row.club_id))) {
+      const balances = new Map(openings.rows.map(row => [row.club_id,BigInt(row.cents)]));
+      if (career.selectedClubId && !balances.has(career.selectedClubId))
+        throw new Error('FINANCE_DAILY_SELECTED_CLUB_MISSING');
+      return balances;
+    }
     const result = await this.db.query<{ club_id: string; cents: string | null }>(
       `WITH cash AS (
          SELECT club_id,sum(amount_cents)::numeric AS cents

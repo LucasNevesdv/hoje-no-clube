@@ -70,11 +70,8 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
          LEFT JOIN save_world_player_contract_overrides co
            ON co.account_id=$1 AND co.save_id=$2 AND co.occurrence_id=b.occurrence_id
         WHERE b.source_sha256=$3 AND b.projection_version=$4
-          AND b.occurrence_id IN (
-            SELECT occurrence_id FROM catalog_world_player_base
-             WHERE source_sha256=$3 AND projection_version=$4 AND original_club_id=ANY($5::text[])
-            UNION SELECT occurrence_id FROM save_world_player_overrides
-             WHERE account_id=$1 AND save_id=$2 AND club_override_present AND club_id=ANY($5::text[]))
+          AND (b.original_club_id=ANY($5::text[])
+            OR (po.club_override_present AND po.club_id=ANY($5::text[])))
         ORDER BY b.occurrence_id`, [context.accountId, context.saveId, career.catalogVersion, career.worldBaseVersion, clubIds]);
   mark('players');
   const seedResult = await tx.query<{ seed: string }>(
