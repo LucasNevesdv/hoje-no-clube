@@ -4,7 +4,9 @@ import { PostgresTransaction } from "./postgres-transaction.js";
 import { profile } from "../../../../shared/perf-profile.js";
 
 export class PostgresUnitOfWork<Transaction extends PostgresTransaction = PostgresTransaction> implements UnitOfWork<Transaction> {
-  constructor(private readonly pool: Pool,private readonly factory:(client:PoolClient)=>Transaction = client=>new PostgresTransaction(client) as Transaction) {}
+  constructor(private readonly pool: Pool,
+    private readonly factory:(client:PoolClient)=>Transaction = client=>new PostgresTransaction(client) as Transaction,
+    private readonly workerWorkMemMb?: 32) {}
 
   async execute<Result>(
     operation: (transaction: Transaction) => Promise<Result>,
@@ -20,6 +22,7 @@ export class PostgresUnitOfWork<Transaction extends PostgresTransaction = Postgr
       const readOnly = options.readOnly ? " READ ONLY" : "";
       await profile("uow.begin", () => client.query(`BEGIN ISOLATION LEVEL ${isolationLevel}${readOnly}`));
       active = true;
+      if (this.workerWorkMemMb === 32) await client.query("SET LOCAL work_mem = '32MB'");
       const result = await profile("uow.body", () => operation(transaction));
       await profile("uow.commit", () => client.query("COMMIT"));
       active = false;

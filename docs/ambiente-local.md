@@ -6,6 +6,15 @@
 - Node.js 26.14.0 e npm 11.21.3.
 - PostgreSQL 18 local acessível por TCP. Docker não é necessário.
 
+Para uma instalação dedicada com o mínimo provisório do PC T (Ryzen 5 5600GT,
+15,37 GiB de RAM e SSD NVMe), aplique o template
+[`config/postgresql/futebas.conf`](../config/postgresql/futebas.conf) ao cluster do
+FUTEBAS e reinicie o PostgreSQL. Confirme os valores efetivos em `pg_settings`
+após o reinício. `wal_compression=lz4` exige que o build liste `lz4` nos valores
+aceitos; se não listar, mantenha `off` e registre o ambiente. O `work_mem` de
+32 MB vale apenas nas transações dos workers de avanço; demais sessões retêm
+o padrão do servidor. `fsync` e `synchronous_commit` permanecem ligados.
+
 Instale as versões fixadas pelo lockfile:
 
 ~~~powershell

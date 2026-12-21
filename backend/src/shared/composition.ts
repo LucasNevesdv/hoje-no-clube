@@ -71,10 +71,15 @@ export function createBackendComposition(target: DatabaseTarget = "development")
     finance:new PostgresFinanceStore(client)
   }));
   const financeApplication=createFinanceApplication(financeUnit,{ids:nodeIdGenerator,payloadHasher:nodePayloadHasher});
-  const financeRecurringWorker=createFinanceRecurringWorker(financeUnit,{ids:nodeIdGenerator,payloadHasher:nodePayloadHasher});
-  const financeObligationWorker=createFinanceObligationWorker(financeApplication,nodePayloadHasher,
+  const financeWorkerUnit=new PostgresUnitOfWork(pool,client=>Object.assign(new PostgresTransaction(client),{
+    finance:new PostgresFinanceStore(client)
+  }),32);
+  const financeWorkerApplication=createFinanceApplication(financeWorkerUnit,{ids:nodeIdGenerator,payloadHasher:nodePayloadHasher});
+  const financeRecurringWorker=createFinanceRecurringWorker(financeWorkerUnit,{ids:nodeIdGenerator,payloadHasher:nodePayloadHasher});
+  const financeObligationWorker=createFinanceObligationWorker(financeWorkerApplication,nodePayloadHasher,
     (saveId,effectiveDate)=>financeRecurringWorker.isReadyForDue(saveId,effectiveDate));
-  const worldAdvance = new WorldAdvance(new PostgresWorldAdvanceJobQueue(pool), unitOfWork, nodeIdGenerator, nodePayloadHasher,
+  const worldWorkerUnit=new PostgresUnitOfWork(pool,client=>new PostgresTransaction(client),32);
+  const worldAdvance = new WorldAdvance(new PostgresWorldAdvanceJobQueue(pool), worldWorkerUnit, nodeIdGenerator, nodePayloadHasher,
     financeRecurringWorker, financeObligationWorker);
   return {
     application,
