@@ -1,0 +1,70 @@
+{
+  "at": "2026-12-21T14:38:18.906Z",
+  "checks": [
+    {
+      "name": "qa-identity",
+      "passed": true
+    },
+    {
+      "name": "qa-empty-schema35-catalog",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "insert-update-same-obligation-and-on-conflict-committed",
+      "passed": true
+    },
+    {
+      "name": "one-final-obligation",
+      "passed": true,
+      "stored": [
+        {
+          "state": "overdue"
+        }
+      ]
+    },
+    {
+      "name": "validation-control-drained",
+      "passed": true
+    },
+    {
+      "name": "second-save-ready",
+      "passed": true
+    },
+    {
+      "name": "concurrent-saves-isolated",
+      "passed": true,
+      "concurrent": [
+        {
+          "save_id": "524e3df8-d50d-5711-8452-5e1c59e40c90",
+          "n": 1
+        },
+        {
+          "save_id": "f6c71d9c-25bb-5889-86b6-a3b7831bc73e",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "name": "own-fixture-cleaned",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 35,
+    "players": 78405
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 35,
+    "players": 78405
+  }
+}

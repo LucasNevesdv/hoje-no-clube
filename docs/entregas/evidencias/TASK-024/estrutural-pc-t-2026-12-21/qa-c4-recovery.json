@@ -1,0 +1,61 @@
+{
+  "at": "2026-12-21T14:33:28.688Z",
+  "checks": [
+    {
+      "name": "qa-identity",
+      "passed": true
+    },
+    {
+      "name": "qa-empty-and-migration34",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "immediate-drained-first-arm",
+      "passed": true
+    },
+    {
+      "name": "immediate-rearmed-and-drained",
+      "passed": true
+    },
+    {
+      "name": "savepoint-final-state",
+      "passed": true
+    },
+    {
+      "name": "copy-catalog_base_v2-usable",
+      "passed": true,
+      "diagnostics": []
+    },
+    {
+      "name": "copy-catalog_base_v2-has-obligation",
+      "passed": true
+    },
+    {
+      "name": "copy-snapshot_v1-usable",
+      "passed": false,
+      "sqlstate": "54000",
+      "message": "total size of jsonb object elements exceeds the maximum of 268435455 bytes"
+    },
+    {
+      "name": "own-fixture-cleaned",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 34
+  },
+  "unresolved": true,
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 34
+  }
+}
