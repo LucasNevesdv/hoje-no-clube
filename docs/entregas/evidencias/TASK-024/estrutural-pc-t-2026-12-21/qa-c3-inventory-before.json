@@ -1,0 +1,231 @@
+{
+  "identity": {
+    "db": "gestor_futebol_test",
+    "role": "futebas_migrator",
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "marker": "futebas:task-004:test"
+  },
+  "constraints": [
+    {
+      "relation": "command_receipts",
+      "conname": "command_receipts_account_id_save_id_fkey",
+      "referenced": "saves",
+      "confdeltype": "c",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "relation": "events",
+      "conname": "events_account_id_save_id_command_id_fkey",
+      "referenced": "command_receipts",
+      "confdeltype": "c",
+      "definition": "FOREIGN KEY (account_id, save_id, command_id) REFERENCES command_receipts(account_id, save_id, command_id) ON DELETE CASCADE"
+    },
+    {
+      "relation": "events",
+      "conname": "events_account_id_save_id_fkey",
+      "referenced": "saves",
+      "confdeltype": "c",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "relation": "save_finance_obligations",
+      "conname": "save_finance_obligations_account_id_save_id_club_id_fkey",
+      "referenced": "save_finance_openings",
+      "confdeltype": "c",
+      "definition": "FOREIGN KEY (account_id, save_id, club_id) REFERENCES save_finance_openings(account_id, save_id, club_id) ON DELETE CASCADE"
+    },
+    {
+      "relation": "save_finance_obligations",
+      "conname": "save_finance_obligations_account_id_save_id_counterparty_i_fkey",
+      "referenced": "save_finance_openings",
+      "confdeltype": "r",
+      "definition": "FOREIGN KEY (account_id, save_id, counterparty_id) REFERENCES save_finance_openings(account_id, save_id, club_id) ON DELETE RESTRICT"
+    },
+    {
+      "relation": "save_finance_obligations",
+      "conname": "save_finance_obligations_account_id_save_id_created_event__fkey",
+      "referenced": "events",
+      "confdeltype": "c",
+      "definition": "FOREIGN KEY (account_id, save_id, created_event_id) REFERENCES events(account_id, save_id, event_id) ON DELETE CASCADE"
+    },
+    {
+      "relation": "save_finance_obligations",
+      "conname": "save_finance_obligations_account_id_save_id_fkey",
+      "referenced": "saves",
+      "confdeltype": "c",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "relation": "save_finance_obligations",
+      "conname": "save_finance_obligations_account_id_save_id_settlement_eve_fkey",
+      "referenced": "events",
+      "confdeltype": "r",
+      "definition": "FOREIGN KEY (account_id, save_id, settlement_event_id) REFERENCES events(account_id, save_id, event_id) ON DELETE RESTRICT"
+    },
+    {
+      "relation": "save_finance_obligations",
+      "conname": "save_finance_obligations_account_id_save_id_settlement_tra_fkey",
+      "referenced": "save_finance_transactions",
+      "confdeltype": "r",
+      "definition": "FOREIGN KEY (account_id, save_id, settlement_transaction_id, source_sha256) REFERENCES save_finance_transactions(account_id, save_id, transaction_id, source_sha256) ON DELETE RESTRICT"
+    },
+    {
+      "relation": "save_finance_obligations",
+      "conname": "save_finance_obligations_source_sha256_club_id_fkey",
+      "referenced": "catalog_clubs",
+      "confdeltype": "r",
+      "definition": "FOREIGN KEY (source_sha256, club_id) REFERENCES catalog_clubs(source_sha256, id) ON DELETE RESTRICT"
+    },
+    {
+      "relation": "save_finance_obligations",
+      "conname": "save_finance_obligations_source_sha256_counterparty_id_fkey",
+      "referenced": "catalog_clubs",
+      "confdeltype": "r",
+      "definition": "FOREIGN KEY (source_sha256, counterparty_id) REFERENCES catalog_clubs(source_sha256, id) ON DELETE RESTRICT"
+    },
+    {
+      "relation": "save_finance_obligations",
+      "conname": "save_finance_obligations_source_sha256_fkey",
+      "referenced": "catalog_import_versions",
+      "confdeltype": "r",
+      "definition": "FOREIGN KEY (source_sha256) REFERENCES catalog_import_versions(source_sha256) ON DELETE RESTRICT"
+    },
+    {
+      "relation": "save_finance_openings",
+      "conname": "save_finance_openings_account_id_save_id_fkey",
+      "referenced": "saves",
+      "confdeltype": "c",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "relation": "save_finance_openings",
+      "conname": "save_finance_openings_source_sha256_club_id_fkey",
+      "referenced": "catalog_clubs",
+      "confdeltype": "r",
+      "definition": "FOREIGN KEY (source_sha256, club_id) REFERENCES catalog_clubs(source_sha256, id) ON DELETE RESTRICT"
+    },
+    {
+      "relation": "save_finance_transactions",
+      "conname": "save_finance_transactions_account_id_save_id_command_id_fkey",
+      "referenced": "command_receipts",
+      "confdeltype": "c",
+      "definition": "FOREIGN KEY (account_id, save_id, command_id) REFERENCES command_receipts(account_id, save_id, command_id) ON DELETE CASCADE"
+    },
+    {
+      "relation": "save_finance_transactions",
+      "conname": "save_finance_transactions_account_id_save_id_event_id_fkey",
+      "referenced": "events",
+      "confdeltype": "c",
+      "definition": "FOREIGN KEY (account_id, save_id, event_id) REFERENCES events(account_id, save_id, event_id) ON DELETE CASCADE"
+    },
+    {
+      "relation": "save_finance_transactions",
+      "conname": "save_finance_transactions_account_id_save_id_fkey",
+      "referenced": "saves",
+      "confdeltype": "c",
+      "definition": "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+    },
+    {
+      "relation": "save_finance_transactions",
+      "conname": "save_finance_transactions_account_id_save_id_original_tran_fkey",
+      "referenced": "save_finance_transactions",
+      "confdeltype": "c",
+      "definition": "FOREIGN KEY (account_id, save_id, original_transaction_id, source_sha256) REFERENCES save_finance_transactions(account_id, save_id, transaction_id, source_sha256) ON DELETE CASCADE"
+    },
+    {
+      "relation": "save_finance_transactions",
+      "conname": "save_finance_transactions_source_sha256_fkey",
+      "referenced": "catalog_import_versions",
+      "confdeltype": "r",
+      "definition": "FOREIGN KEY (source_sha256) REFERENCES catalog_import_versions(source_sha256) ON DELETE RESTRICT"
+    }
+  ],
+  "indexes": [
+    {
+      "tablename": "events",
+      "indexname": "events_account_id_save_id_aggregate_revision_event_index_key",
+      "indexdef": "CREATE UNIQUE INDEX events_account_id_save_id_aggregate_revision_event_index_key ON public.events USING btree (account_id, save_id, aggregate_revision, event_index)"
+    },
+    {
+      "tablename": "events",
+      "indexname": "events_account_id_save_id_event_id_key",
+      "indexdef": "CREATE UNIQUE INDEX events_account_id_save_id_event_id_key ON public.events USING btree (account_id, save_id, event_id)"
+    },
+    {
+      "tablename": "events",
+      "indexname": "events_command_fk_idx",
+      "indexdef": "CREATE INDEX events_command_fk_idx ON public.events USING btree (account_id, save_id, command_id)"
+    },
+    {
+      "tablename": "events",
+      "indexname": "events_initialization_lookup_idx",
+      "indexdef": "CREATE INDEX events_initialization_lookup_idx ON public.events USING btree (account_id, save_id, aggregate_revision, event_index) INCLUDE (event_id, event_type) WHERE (event_type = ANY (ARRAY['save.initialization-requested'::text, 'save.initialization-retried'::text, 'save.initialization-completed'::text]))"
+    },
+    {
+      "tablename": "events",
+      "indexname": "events_pkey",
+      "indexdef": "CREATE UNIQUE INDEX events_pkey ON public.events USING btree (event_id)"
+    },
+    {
+      "tablename": "events",
+      "indexname": "events_save_sequence_idx",
+      "indexdef": "CREATE INDEX events_save_sequence_idx ON public.events USING btree (account_id, save_id, aggregate_revision, event_index)"
+    },
+    {
+      "tablename": "save_finance_entries",
+      "indexname": "save_finance_entries_club_account_idx",
+      "indexdef": "CREATE INDEX save_finance_entries_club_account_idx ON public.save_finance_entries USING btree (account_id, save_id, club_id, account_code, transaction_id)"
+    },
+    {
+      "tablename": "save_finance_entries",
+      "indexname": "save_finance_entries_pkey",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_entries_pkey ON public.save_finance_entries USING btree (account_id, save_id, transaction_id, entry_number)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_account_id_save_id_obligation_id_s_key",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_obligations_account_id_save_id_obligation_id_s_key ON public.save_finance_obligations USING btree (account_id, save_id, obligation_id, source_sha256)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_account_id_save_id_settlement_even_key",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_obligations_account_id_save_id_settlement_even_key ON public.save_finance_obligations USING btree (account_id, save_id, settlement_event_id)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_account_id_save_id_settlement_tran_key",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_obligations_account_id_save_id_settlement_tran_key ON public.save_finance_obligations USING btree (account_id, save_id, settlement_transaction_id)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_account_id_save_id_source_type_sou_key",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_obligations_account_id_save_id_source_type_sou_key ON public.save_finance_obligations USING btree (account_id, save_id, source_type, source_id, installment_number)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_agenda_idx",
+      "indexdef": "CREATE INDEX save_finance_obligations_agenda_idx ON public.save_finance_obligations USING btree (account_id, save_id, club_id, due_date, state, category)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_counterparty_idx",
+      "indexdef": "CREATE INDEX save_finance_obligations_counterparty_idx ON public.save_finance_obligations USING btree (account_id, save_id, counterparty_id, due_date, state) WHERE (counterparty_type = 'club'::text)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_created_event_fk_idx",
+      "indexdef": "CREATE INDEX save_finance_obligations_created_event_fk_idx ON public.save_finance_obligations USING btree (account_id, save_id, created_event_id)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_due_idx",
+      "indexdef": "CREATE INDEX save_finance_obligations_due_idx ON public.save_finance_obligations USING btree (account_id, save_id, due_date, obligation_id) WHERE (state = 'scheduled'::text)"
+    },
+    {
+      "tablename": "save_finance_obligations",
+      "indexname": "save_finance_obligations_pkey",
+      "indexdef": "CREATE UNIQUE INDEX save_finance_obligations_pkey ON public.save_finance_obligations USING btree (obligation_id)"
+    }
+  ]
+}
