@@ -1,4 +1,4 @@
-/* global process */
+/* global URL, process */
 import pg from 'pg';
 import { randomBytes,randomUUID } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
