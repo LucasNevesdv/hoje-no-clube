@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-21T16:35:22.903Z",
+  "id": {
+    "db": "gestor_futebol_test",
+    "role": "postgres",
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "counts": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0
+  },
+  "settingsBefore": [
+    {
+      "setconfig": [
+        "session_preload_libraries=auto_explain"
+      ]
+    }
+  ],
+  "privilegesBefore": [
+    {
+      "name": "auto_explain.log_min_duration",
+      "allowed": true
+    },
+    {
+      "name": "auto_explain.log_nested_statements",
+      "allowed": true
+    },
+    {
+      "name": "auto_explain.log_analyze",
+      "allowed": true
+    },
+    {
+      "name": "auto_explain.log_buffers",
+      "allowed": true
+    },
+    {
+      "name": "auto_explain.log_parameter_max_length",
+      "allowed": true
+    }
+  ],
+  "settingsAfter": [],
+  "privilegesAfter": [
+    {
+      "name": "auto_explain.log_min_duration",
+      "allowed": false
+    },
+    {
+      "name": "auto_explain.log_nested_statements",
+      "allowed": false
+    },
+    {
+      "name": "auto_explain.log_analyze",
+      "allowed": false
+    },
+    {
+      "name": "auto_explain.log_buffers",
+      "allowed": false
+    },
+    {
+      "name": "auto_explain.log_parameter_max_length",
+      "allowed": false
+    }
+  ],
+  "restored": true
+}

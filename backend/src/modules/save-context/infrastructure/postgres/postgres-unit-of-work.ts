@@ -6,7 +6,8 @@ import { profile } from "../../../../shared/perf-profile.js";
 export class PostgresUnitOfWork<Transaction extends PostgresTransaction = PostgresTransaction> implements UnitOfWork<Transaction> {
   constructor(private readonly pool: Pool,
     private readonly factory:(client:PoolClient)=>Transaction = client=>new PostgresTransaction(client) as Transaction,
-    private readonly workerWorkMemMb?: 32) {}
+    private readonly workerWorkMemMb?: 32,
+    private readonly qaAutoExplain = false) {}
 
   async execute<Result>(
     operation: (transaction: Transaction) => Promise<Result>,
@@ -23,6 +24,13 @@ export class PostgresUnitOfWork<Transaction extends PostgresTransaction = Postgr
       await profile("uow.begin", () => client.query(`BEGIN ISOLATION LEVEL ${isolationLevel}${readOnly}`));
       active = true;
       if (this.workerWorkMemMb === 32) await client.query("SET LOCAL work_mem = '32MB'");
+      if (this.qaAutoExplain) {
+        await client.query("SET LOCAL auto_explain.log_min_duration = '0'");
+        await client.query("SET LOCAL auto_explain.log_nested_statements = 'on'");
+        await client.query("SET LOCAL auto_explain.log_analyze = 'on'");
+        await client.query("SET LOCAL auto_explain.log_buffers = 'on'");
+        await client.query("SET LOCAL auto_explain.log_parameter_max_length = '0'");
+      }
       const result = await profile("uow.body", () => operation(transaction));
       await profile("uow.commit", () => client.query("COMMIT"));
       active = false;

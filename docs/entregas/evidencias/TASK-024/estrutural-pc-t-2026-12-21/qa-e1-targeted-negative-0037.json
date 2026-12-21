@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-21T16:34:45.560Z",
+  "checks": [
+    {
+      "name": "qa-identity",
+      "passed": true
+    },
+    {
+      "name": "preflight-empty-m37",
+      "passed": true
+    },
+    {
+      "name": "outbox-dispatcher-grants",
+      "passed": true,
+      "dispatch": true,
+      "attempts": true,
+      "event_id": false,
+      "account_id": false,
+      "save_id": false
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "self-fixture-api-input-normal",
+      "passed": true
+    },
+    {
+      "name": "self-fixture-stored",
+      "passed": true
+    },
+    {
+      "name": "same-club-settlement-rejected",
+      "passed": true,
+      "sqlstate": "23514",
+      "state": "scheduled"
+    },
+    {
+      "name": "app-outbox-identity-update-denied",
+      "passed": true,
+      "sqlstate": "42501"
+    },
+    {
+      "name": "owner-outbox-identity-trigger",
+      "passed": true,
+      "sqlstate": "55000"
+    },
+    {
+      "name": "postflight-clean",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 37,
+    "players": 78405
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 37,
+    "players": 78405
+  }
+}

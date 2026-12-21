@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-21T16:34:54.367Z",
+  "checks": [
+    {
+      "name": "qa-identity",
+      "passed": true
+    },
+    {
+      "name": "preflight-empty-m37",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "valid-settlement-baseline",
+      "passed": true
+    },
+    {
+      "name": "direct-settled-clone-rejected-atomically",
+      "passed": true,
+      "sqlstate": "23514",
+      "persisted": {
+        "obligations": 0,
+        "transactions": 0
+      }
+    },
+    {
+      "name": "postflight-clean",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 37,
+    "players": 78405
+  },
+  "directInsert": {
+    "sqlstate": "23514",
+    "message": "finance obligation does not match its recorded event and outbox",
+    "persisted": {
+      "obligations": 0,
+      "transactions": 0
+    }
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 37,
+    "players": 78405
+  }
+}

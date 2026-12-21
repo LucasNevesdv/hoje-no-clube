@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-21T16:30:43.332Z",
+  "before": {
+    "id": {
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    },
+    "counts": {
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "migrations": 35,
+      "players": 78405
+    },
+    "active": []
+  },
+  "migration": {
+    "applied": [
+      "0036_finance_validation_efficiency"
+    ],
+    "versions": [
+      "0001_persistence_core",
+      "0002_versioned_catalog",
+      "0003_preserve_season_types",
+      "0004_identity_reconciliation",
+      "0005_identity_reference_cascade",
+      "0006_identity_candidate_sources",
+      "0007_server_authentication",
+      "0008_save_lifecycle",
+      "0009_world_initialization",
+      "0010_world_initialization_cascade",
+      "0011_world_player_contracts_club_idx",
+      "0012_pre_entry_alignment",
+      "0013_save_format_recovery",
+      "0014_manager_name",
+      "0015_prepared_world_base",
+      "0016_prepared_world_current_version",
+      "0017_pre_entry_match_discipline",
+      "0018_world_player_directory_indexes",
+      "0019_confirmed_tactics",
+      "0020_finance_ledger",
+      "0021_tactics_choices_and_order",
+      "0022_world_base_statement_invalidation",
+      "0023_finance_obligations",
+      "0024_validate_interclub_obligations",
+      "0025_recurring_contract_terms",
+      "0026_salary_term_overlap_guard",
+      "0027_recurring_schedule_progress",
+      "0028_world_advance",
+      "0029_finance_cascade_indexes",
+      "0030_world_time_lookup_indexes",
+      "0031_validate_finance_event_payload",
+      "0032_finance_ledger_append_only",
+      "0033_finance_read_indexes_and_fk_cleanup",
+      "0034_finance_validation_batch",
+      "0035_restore_obligation_save_cascade",
+      "0036_finance_validation_efficiency"
+    ]
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "migrations": 36
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "at": "2026-12-21T16:31:05.397Z",
+  "checks": [
+    {
+      "name": "identity",
+      "passed": true
+    },
+    {
+      "name": "empty-qa-schema36",
+      "passed": true
+    },
+    {
+      "name": "exclusive-qa-before",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "recurring-batch",
+      "passed": true
+    },
+    {
+      "name": "due-settled",
+      "passed": true
+    },
+    {
+      "name": "ledger-balanced",
+      "passed": true,
+      "transactions": 1,
+      "entries": 2,
+      "total": "0"
+    },
+    {
+      "name": "nested-plans-present",
+      "passed": true,
+      "planNotices": 490,
+      "planBytes": 485250
+    },
+    {
+      "name": "own-fixture-cleaned",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 36,
+    "players": 78405
+  },
+  "recurring": {
+    "claimed": true,
+    "obligations": 48,
+    "saveId": "3feff8a2-94ef-5713-9d12-11772f112f21",
+    "blocked": [],
+    "ms": 83.65570000000002
+  },
+  "due": {
+    "settled": 1,
+    "overdue": 0,
+    "ms": 71.94540000000006
+  },
+  "planNotices": 490,
+  "planBytes": 485250,
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 36,
+    "players": 78405
+  }
+}
