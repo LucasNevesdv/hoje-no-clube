@@ -1,0 +1,84 @@
+{
+  "at": "2026-12-21T11:50:04.093Z",
+  "note": "Inclusive timings; nested labels must not be summed",
+  "samples": {
+    "worker.initialization": {
+      "calls": 1,
+      "totalMs": 5.755599999999987,
+      "maxMs": 5.755599999999987,
+      "rows": 0
+    },
+    "uow.checkout:worker.recurring": {
+      "calls": 1,
+      "totalMs": 0.058100000000024465,
+      "maxMs": 0.058100000000024465,
+      "rows": 0
+    },
+    "uow.begin:worker.recurring": {
+      "calls": 1,
+      "totalMs": 0.19309999999998695,
+      "maxMs": 0.19309999999998695,
+      "rows": 0
+    },
+    "uow.sql.SELECT:worker.recurring": {
+      "calls": 1,
+      "totalMs": 3.2427000000000135,
+      "maxMs": 3.2427000000000135,
+      "rows": 0
+    },
+    "uow.body:worker.recurring": {
+      "calls": 1,
+      "totalMs": 3.4383000000000266,
+      "maxMs": 3.4383000000000266,
+      "rows": 0
+    },
+    "uow.commit:worker.recurring": {
+      "calls": 1,
+      "totalMs": 0.1922999999999888,
+      "maxMs": 0.1922999999999888,
+      "rows": 0
+    },
+    "worker.recurring": {
+      "calls": 1,
+      "totalMs": 4.296500000000009,
+      "maxMs": 4.296500000000009,
+      "rows": 0
+    },
+    "uow.checkout:worker.due": {
+      "calls": 1,
+      "totalMs": 0.04630000000000223,
+      "maxMs": 0.04630000000000223,
+      "rows": 0
+    },
+    "uow.begin:worker.due": {
+      "calls": 1,
+      "totalMs": 0.13940000000002328,
+      "maxMs": 0.13940000000002328,
+      "rows": 0
+    },
+    "uow.body:worker.due": {
+      "calls": 1,
+      "totalMs": 1.8157999999999959,
+      "maxMs": 1.8157999999999959,
+      "rows": 0
+    },
+    "uow.commit:worker.due": {
+      "calls": 1,
+      "totalMs": 0.16540000000000532,
+      "maxMs": 0.16540000000000532,
+      "rows": 0
+    },
+    "worker.due": {
+      "calls": 1,
+      "totalMs": 2.3262,
+      "maxMs": 2.3262,
+      "rows": 0
+    },
+    "worker.world": {
+      "calls": 1,
+      "totalMs": 0.823900000000009,
+      "maxMs": 0.823900000000009,
+      "rows": 0
+    }
+  }
+}

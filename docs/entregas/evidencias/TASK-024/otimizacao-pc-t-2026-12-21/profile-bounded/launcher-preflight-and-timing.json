@@ -1,0 +1,31 @@
+{
+  "mode": "annual",
+  "startedAt": "2026-12-21T11:30:21.108Z",
+  "endedAt": "2026-12-21T11:33:36.004Z",
+  "elapsedMs": 194895,
+  "exitStatus": 1,
+  "signal": null,
+  "identity": {
+    "db": "gestor_futebol_test",
+    "role": "futebas_migrator",
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "runtime": {
+    "db": "gestor_futebol_test",
+    "role": "futebas_app",
+    "port": 5433
+  },
+  "preflight": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 30,
+    "official_players": 78405,
+    "official_clubs": 3326,
+    "official_matches": 8232,
+    "official_projections": 1
+  }
+}

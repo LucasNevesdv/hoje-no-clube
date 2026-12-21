@@ -1,6 +1,7 @@
 import type { Pool, PoolClient } from "pg";
 import type { UnitOfWork, UnitOfWorkOptions } from "../../application/ports.js";
 import { PostgresTransaction } from "./postgres-transaction.js";
+import { profile } from "../../../../shared/perf-profile.js";
 
 export class PostgresUnitOfWork<Transaction extends PostgresTransaction = PostgresTransaction> implements UnitOfWork<Transaction> {
   constructor(private readonly pool: Pool,private readonly factory:(client:PoolClient)=>Transaction = client=>new PostgresTransaction(client) as Transaction) {}
@@ -9,7 +10,7 @@ export class PostgresUnitOfWork<Transaction extends PostgresTransaction = Postgr
     operation: (transaction: Transaction) => Promise<Result>,
     options: UnitOfWorkOptions = {}
   ): Promise<Result> {
-    const client = await this.pool.connect();
+    const client = await profile("uow.checkout", () => this.pool.connect());
     const transaction = this.factory(client);
     let active = false;
     let destroyClient = false;
@@ -17,10 +18,10 @@ export class PostgresUnitOfWork<Transaction extends PostgresTransaction = Postgr
     try {
       const isolationLevel = options.isolationLevel ?? "READ COMMITTED";
       const readOnly = options.readOnly ? " READ ONLY" : "";
-      await client.query(`BEGIN ISOLATION LEVEL ${isolationLevel}${readOnly}`);
+      await profile("uow.begin", () => client.query(`BEGIN ISOLATION LEVEL ${isolationLevel}${readOnly}`));
       active = true;
-      const result = await operation(transaction);
-      await client.query("COMMIT");
+      const result = await profile("uow.body", () => operation(transaction));
+      await profile("uow.commit", () => client.query("COMMIT"));
       active = false;
       transaction.markInactive();
       return result;

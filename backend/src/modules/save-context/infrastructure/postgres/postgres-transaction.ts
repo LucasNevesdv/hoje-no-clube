@@ -14,6 +14,7 @@ import { PostgresSaveSlotStore } from "./repositories/postgres-save-slot-store.j
 import { PostgresCatalogSaveReferenceStore } from "./repositories/postgres-catalog-save-reference-store.js";
 import { PostgresWorldTimeStore } from "../../../world-time/infrastructure/postgres/postgres-world-time-store.js";
 import type { WorldTimeStore } from "../../../world-time/application/ports.js";
+import { profile } from "../../../../shared/perf-profile.js";
 
 export interface PostgresQueryExecutor {
   query<Row extends QueryResultRow = QueryResultRow>(
@@ -74,7 +75,8 @@ export class PostgresTransaction implements SaveTransaction, PostgresQueryExecut
     values?: readonly unknown[]
   ): Promise<QueryResult<Row>> {
     this.assertActive();
-    return this.client.query<Row>(text, values ? [...values] : undefined);
+    const operation = /^\s*(\w+)/.exec(text)?.[1]?.toUpperCase() ?? "OTHER";
+    return profile(`uow.sql.${operation}`, () => this.client.query<Row>(text, values ? [...values] : undefined));
   }
 
   markInactive(): void {

@@ -1,0 +1,17 @@
+{
+  "mode": "bounded diagnostic, not complete benchmark",
+  "workerMs": 97088.7599,
+  "steps": 375,
+  "confirmedDate": "2027-01-30",
+  "processingDate": "2027-01-31",
+  "obligations": [
+    {
+      "state": "scheduled",
+      "rows": 87302
+    },
+    {
+      "state": "settled",
+      "rows": 1024
+    }
+  ]
+}

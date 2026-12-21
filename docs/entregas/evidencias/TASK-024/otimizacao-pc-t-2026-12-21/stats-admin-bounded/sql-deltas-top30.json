@@ -1,0 +1,343 @@
+[
+    {
+        "queryid":  "6923447172304017392",
+        "signature":  "3288078afbcdc6afb24552051675f1882906482deb3cb8a527771489c3137c08",
+        "verb":  "INSERT",
+        "relations":  [
+                          "save_finance_obligations"
+                      ],
+        "calls":  416,
+        "rows":  88326,
+        "totalMs":  13013.230,
+        "walBytes":  163786261
+    },
+    {
+        "queryid":  "-3941543440991519138",
+        "signature":  "5d6fd834767fcd9d113662465c1591f6c36582e32e2aece622916eacd97511ef",
+        "verb":  "SELECT",
+        "relations":  [
+                          "save_finance_obligations"
+                      ],
+        "calls":  89350,
+        "rows":  89350,
+        "totalMs":  10514.426,
+        "walBytes":  0
+    },
+    {
+        "queryid":  "-4016585190887850185",
+        "signature":  "5deb60d131f246d6ecf97d76764553822aef7b19a835e0b0741c30e06cf5a2b1",
+        "verb":  "SELECT",
+        "relations":  [
+
+                      ],
+        "calls":  271048,
+        "rows":  271048,
+        "totalMs":  9235.697,
+        "walBytes":  4876486
+    },
+    {
+        "queryid":  "4435055782230147149",
+        "signature":  "55891253e58b51690fd03402d50d192314a3552d3dfca78da5b0efc5d5754917",
+        "verb":  "INSERT",
+        "relations":  [
+                          "event_outbox"
+                      ],
+        "calls":  420,
+        "rows":  89350,
+        "totalMs":  5268.531,
+        "walBytes":  30789913
+    },
+    {
+        "queryid":  "6207035604955748006",
+        "signature":  "b938ce64887d74ea7a1cfe49576d564ee7c7a6c2f57822f858b59530ec0fbe33",
+        "verb":  "SELECT",
+        "relations":  [
+                          "events"
+                      ],
+        "calls":  89350,
+        "rows":  89350,
+        "totalMs":  5120.412,
+        "walBytes":  0
+    },
+    {
+        "queryid":  "8127579465523837536",
+        "signature":  "657d2dabfa956788bd07b4338fd59b504e48f1ed6d3151366d5c5fa66af80a1a",
+        "verb":  "OTHER",
+        "relations":  [
+                          "event_outbox"
+                      ],
+        "calls":  89350,
+        "rows":  89350,
+        "totalMs":  3958.679,
+        "walBytes":  56
+    },
+    {
+        "queryid":  "982085740734655537",
+        "signature":  "c18048725471e33ee44456f014344a84ccfec9e8cbcbd851368683d85222b847",
+        "verb":  "SELECT",
+        "relations":  [
+                          "save_world_advance_jobs",
+                          "save_finance_obligations"
+                      ],
+        "calls":  334,
+        "rows":  4,
+        "totalMs":  3875.739,
+        "walBytes":  4282
+    },
+    {
+        "queryid":  "3232041075471496180",
+        "signature":  "1242e976dd2baef0683d9bd7893b25a3ec680411340c72cfd691309c3538b224",
+        "verb":  "INSERT",
+        "relations":  [
+                          "events"
+                      ],
+        "calls":  416,
+        "rows":  88326,
+        "totalMs":  3145.804,
+        "walBytes":  112030106
+    },
+    {
+        "queryid":  "-1206907851240623520",
+        "signature":  "adbe8c5009f85897fee596e376b94dce955527cdfcb0ba5a7df3c2a000500fc8",
+        "verb":  "SELECT",
+        "relations":  [
+                          "save_finance_openings"
+                      ],
+        "calls":  90374,
+        "rows":  90374,
+        "totalMs":  1764.540,
+        "walBytes":  377784
+    },
+    {
+        "queryid":  "-4190690260940970026",
+        "signature":  "65ac7b8dbbb71f83858b0fb1d8df4b8b67a43ab5a2a550487eabcc4e78041ad9",
+        "verb":  "SELECT",
+        "relations":  [
+                          "save_finance_obligations"
+                      ],
+        "calls":  416,
+        "rows":  0,
+        "totalMs":  1473.334,
+        "walBytes":  0
+    },
+    {
+        "queryid":  "8713341839656423200",
+        "signature":  "faac79fbf5a052d26218e8dc5e60c44ff1e348dc5c378947ae326bf81e03aa6c",
+        "verb":  "SELECT",
+        "relations":  [
+                          "catalog_players"
+                      ],
+        "calls":  208,
+        "rows":  78348,
+        "totalMs":  1458.860,
+        "walBytes":  0
+    },
+    {
+        "queryid":  "4294847404471945687",
+        "signature":  "49262f3b98df7bafbfdc43803192983d0c6a17f56e869c8b28a8c9c818331373",
+        "verb":  "SELECT",
+        "relations":  [
+
+                      ],
+        "calls":  183464,
+        "rows":  183464,
+        "totalMs":  755.198,
+        "walBytes":  0
+    },
+    {
+        "queryid":  "-1319852785934594947",
+        "signature":  "a14b4632183bc1f8739b8545d866bd2e974df3c8118a67a102ce5c2dcb896bc1",
+        "verb":  "SELECT",
+        "relations":  [
+
+                      ],
+        "calls":  416,
+        "rows":  6652,
+        "totalMs":  736.810,
+        "walBytes":  0
+    },
+    {
+        "queryid":  "3199071893721557059",
+        "signature":  "196fbb7a3ccc7efdd24df27ca9b1a02c65a28d7f7a94b815a3b03a8148a4446a",
+        "verb":  "INSERT",
+        "relations":  [
+                          "save_finance_openings"
+                      ],
+        "calls":  6996,
+        "rows":  3326,
+        "totalMs":  602.753,
+        "walBytes":  7512399
+    },
+    {
+        "queryid":  "-997567292329259016",
+        "signature":  "2cd2565d092dd2f9edfe5e132a2286ace72d10042fa7ce1377d14e407f3a8c5f",
+        "verb":  "OTHER",
+        "relations":  [
+                          "save_finance_entries"
+                      ],
+        "calls":  3072,
+        "rows":  3072,
+        "totalMs":  580.058,
+        "walBytes":  0
+    },
+    {
+        "queryid":  "-1394367212906558942",
+        "signature":  "164ad6c0c205946cbc9f654e1c623d8655a8c46855b258cd43050f47f753589f",
+        "verb":  "SELECT",
+        "relations":  [
+                          "save_finance_obligations"
+                      ],
+        "calls":  4,
+        "rows":  1024,
+        "totalMs":  366.946,
+        "walBytes":  0
+    },
+    {
+        "queryid":  "2854456776116437443",
+        "signature":  "d00a1c04f28c4ca6a292dccd043a4972bef39388ed9d7e4baf8668cc2e77ea24",
+        "verb":  "SELECT",
+        "relations":  [
+                          "save_finance_entries"
+                      ],
+        "calls":  3072,
+        "rows":  3072,
+        "totalMs":  341.508,
+        "walBytes":  0
+    },
+    {
+        "queryid":  "-3928427830127310378",
+        "signature":  "0762298ecce4f46ab73ee96356f55a24fe3238c5c371c44f6baf634062c08e83",
+        "verb":  "SELECT",
+        "relations":  [
+
+                      ],
+        "calls":  93729,
+        "rows":  93729,
+        "totalMs":  335.329,
+        "walBytes":  5646065
+    },
+    {
+        "queryid":  "-5148807898499701077",
+        "signature":  "4f0f77fa85820ebaf6dff2cb95307ecdd456bc8ed41c0d80ec9a0124ec1357f0",
+        "verb":  "SELECT",
+        "relations":  [
+                          "save_finance_entries"
+                      ],
+        "calls":  3072,
+        "rows":  3072,
+        "totalMs":  331.982,
+        "walBytes":  0
+    },
+    {
+        "queryid":  "1627145536710649302",
+        "signature":  "76c6675e53b28f0efdccaa0ae5c16df4dd71152e9bfe18a99db72af6a81ffe03",
+        "verb":  "SELECT",
+        "relations":  [
+
+                      ],
+        "calls":  89350,
+        "rows":  89350,
+        "totalMs":  306.887,
+        "walBytes":  29333
+    },
+    {
+        "queryid":  "-7141935455206837674",
+        "signature":  null,
+        "verb":  null,
+        "relations":  null,
+        "calls":  475,
+        "rows":  475,
+        "totalMs":  257.065,
+        "walBytes":  162457
+    },
+    {
+        "queryid":  "5627044938602613316",
+        "signature":  null,
+        "verb":  null,
+        "relations":  null,
+        "calls":  4,
+        "rows":  2048,
+        "totalMs":  247.306,
+        "walBytes":  1334626
+    },
+    {
+        "queryid":  "-5010054398502281845",
+        "signature":  null,
+        "verb":  null,
+        "relations":  null,
+        "calls":  4,
+        "rows":  1024,
+        "totalMs":  167.510,
+        "walBytes":  1902833
+    },
+    {
+        "queryid":  "-4559302096991156489",
+        "signature":  null,
+        "verb":  null,
+        "relations":  null,
+        "calls":  1032,
+        "rows":  1032,
+        "totalMs":  147.032,
+        "walBytes":  0
+    },
+    {
+        "queryid":  "-1900582740512913385",
+        "signature":  null,
+        "verb":  null,
+        "relations":  null,
+        "calls":  30,
+        "rows":  30,
+        "totalMs":  135.235,
+        "walBytes":  0
+    },
+    {
+        "queryid":  "6677551133344714845",
+        "signature":  null,
+        "verb":  null,
+        "relations":  null,
+        "calls":  1024,
+        "rows":  1024,
+        "totalMs":  127.918,
+        "walBytes":  0
+    },
+    {
+        "queryid":  "-7901755189149545484",
+        "signature":  null,
+        "verb":  null,
+        "relations":  null,
+        "calls":  3072,
+        "rows":  3072,
+        "totalMs":  106.767,
+        "walBytes":  55296
+    },
+    {
+        "queryid":  "3716283151424257142",
+        "signature":  null,
+        "verb":  null,
+        "relations":  null,
+        "calls":  3072,
+        "rows":  3072,
+        "totalMs":  94.636,
+        "walBytes":  0
+    },
+    {
+        "queryid":  "-1625599457391862685",
+        "signature":  null,
+        "verb":  null,
+        "relations":  null,
+        "calls":  4,
+        "rows":  1024,
+        "totalMs":  87.021,
+        "walBytes":  1286161
+    },
+    {
+        "queryid":  "-6500843424158694257",
+        "signature":  null,
+        "verb":  null,
+        "relations":  null,
+        "calls":  6996,
+        "rows":  6996,
+        "totalMs":  59.844,
+        "walBytes":  0
+    }
+]

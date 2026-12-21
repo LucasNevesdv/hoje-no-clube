@@ -1,0 +1,20 @@
+{
+  "identity": {
+    "db": "gestor_futebol_test",
+    "port": 5433,
+    "cluster": "7719575185206327136"
+  },
+  "startedAt": "2026-12-21T11:12:56.324Z",
+  "endedAt": "2026-12-21T11:13:55.813Z",
+  "samples": 60,
+  "distribution": [
+    {
+      "key": "unknown|CPU|-|other",
+      "n": 148
+    },
+    {
+      "key": "idle|Client|ClientRead|roster",
+      "n": 60
+    }
+  ]
+}

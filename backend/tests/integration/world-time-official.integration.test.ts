@@ -11,6 +11,25 @@ import { createBackendComposition } from "../../src/shared/composition.js";
 const official = "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987";
 const settings = readTestDatabaseSettings();
 const admin = createPostgresPool(settings.migratorUrl, 2);
+const statsAdmin = process.env.DATABASE_ADMIN_URL ? (() => {
+  const url = new URL(process.env.DATABASE_ADMIN_URL!);
+  const migrator = new URL(settings.migratorUrl);
+  const expectedPort = process.env.WORLD_TIME_EXPECTED_PORT;
+  const expectedCluster = process.env.WORLD_TIME_EXPECTED_CLUSTER;
+  if (!expectedPort || !/^\d{4,5}$/.test(expectedPort) || !expectedCluster || !/^\d+$/.test(expectedCluster)) {
+    throw new Error("QA statistics expected port/cluster missing");
+  }
+  if (url.hostname !== migrator.hostname || url.port !== migrator.port ||
+      !["127.0.0.1", "localhost"].includes(url.hostname) || url.port !== expectedPort ||
+      decodeURIComponent(url.username) !== "postgres" ||
+      decodeURIComponent(migrator.username) !== "futebas_migrator" ||
+      decodeURIComponent(migrator.pathname) !== "/gestor_futebol_test") {
+    throw new Error("QA statistics URL does not match the verified migrator target");
+  }
+  url.pathname = "/gestor_futebol_test";
+  return createPostgresPool(url.toString(), 1);
+})() : admin;
+let statsIdentityVerified = false;
 const composition = createBackendComposition("test");
 const accounts: string[] = [];
 const workers = new Set<ChildProcess>();
@@ -33,7 +52,9 @@ async function runNormalWorker(saveId: string, model: string): Promise<number> {
   const started = performance.now();
   try {
     await new Promise<void>((done, reject) => {
-      const child = spawn(process.execPath, ["--import", "tsx", "backend/src/workers/main.ts", "--target=test", "--once", `--save-id=${saveId}`], {
+      const profileSteps = process.env.WORLD_TIME_PROFILE_MAX_STEPS;
+      if (profileSteps && (!/^\d+$/.test(profileSteps) || Number(profileSteps) > 1000)) throw new Error("Invalid profile step bound");
+      const child = spawn(process.execPath, ["--import", "tsx", "backend/src/workers/main.ts", "--target=test", "--once", ...(profileSteps ? [`--max-steps=${profileSteps}`] : []), `--save-id=${saveId}`], {
         stdio: ["ignore", log.fd, log.fd], env: process.env
       });
       workers.add(child);
@@ -54,17 +75,37 @@ async function runNormalWorker(saveId: string, model: string): Promise<number> {
   } finally { await log.close(); }
 }
 async function sqlCounters() {
-  const extension = await admin.query<{ relation: string | null }>(
+  if (statsAdmin !== admin && !statsIdentityVerified) {
+    const { rows: [target] } = await admin.query<{ cluster: string; port: number }>(`SELECT
+      (SELECT system_identifier::text FROM pg_control_system()) cluster, inet_server_port() port`);
+    const { rows: [source] } = await statsAdmin.query<{ cluster: string; port: number; db: string; role: string; owner: string; marker: string }>(`SELECT
+      (SELECT system_identifier::text FROM pg_control_system()) cluster,
+      inet_server_port() port, current_database() db, current_user role,
+      pg_get_userbyid(datdba) owner, shobj_description(oid,'pg_database') marker
+      FROM pg_database WHERE datname=current_database()`);
+    if (target?.cluster !== process.env.WORLD_TIME_EXPECTED_CLUSTER ||
+        target?.port !== Number(process.env.WORLD_TIME_EXPECTED_PORT) ||
+        source?.cluster !== target?.cluster || source?.port !== target?.port ||
+        source?.db !== "gestor_futebol_test" || source?.role !== "postgres" ||
+        source?.owner !== "futebas_migrator" || source?.marker !== "futebas:task-004:test") {
+      throw new Error("QA statistics connection identity/owner/marker mismatch");
+    }
+    statsIdentityVerified = true;
+  }
+  const extension = await statsAdmin.query<{ relation: string | null }>(
     "SELECT to_regclass('pg_stat_statements')::text AS relation"
   );
   if (!extension.rows[0]?.relation) {
     return { available: false, reason: "pg_stat_statements is not installed in this QA cluster", rows: [] };
   }
-  const result = await admin.query(`SELECT queryid::text,regexp_replace(query,'\\s+',' ','g') query,
-    calls::text,total_exec_time,rows::text,shared_blk_read_time,shared_blk_write_time
-    FROM pg_stat_statements WHERE dbid=(SELECT oid FROM pg_database WHERE datname=current_database())
+  const result = await statsAdmin.query(`SELECT queryid::text,
+    calls::text,total_exec_time,rows::text,shared_blks_hit::text,shared_blks_read::text,
+    shared_blk_read_time,shared_blk_write_time,wal_bytes::text
+    FROM pg_stat_statements WHERE dbid=(SELECT oid FROM pg_database WHERE datname='gestor_futebol_test')
     ORDER BY total_exec_time DESC`);
-  return { available: true, rows: result.rows };
+  const functions = await statsAdmin.query(`SELECT funcid::text,schemaname,funcname,calls::text,total_time,self_time
+    FROM pg_stat_user_functions WHERE schemaname='public' ORDER BY total_time DESC`);
+  return { available: true, rows: result.rows, functions: functions.rows };
 }
 afterAll(async () => {
   try {
@@ -90,6 +131,7 @@ afterAll(async () => {
   } finally {
     await composition.close();
     await admin.end();
+    if (statsAdmin !== admin) await statsAdmin.end();
   }
 }, 240_000);
 
@@ -171,6 +213,17 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
     const sqlAfter = await sqlCounters();
     await writeFile(resolve(output, `${club.calendar_type}-sql.json`), JSON.stringify({ before: sqlBefore, after: sqlAfter }, null, 2));
     const after = await composition.worldAdvance.state(context);
+    if (process.env.WORLD_TIME_PROFILE_MAX_STEPS) {
+      const partial = await admin.query(`SELECT state,count(*)::int rows FROM save_finance_obligations
+        WHERE account_id=$1 AND save_id=$2 GROUP BY state ORDER BY state`, [accountId, context.saveId]);
+      expect(["accepted", "running"]).toContain(after.job?.status);
+      expect(after.worldDate < state.nextCommitment!.date).toBe(true);
+      await writeFile(resolve(output, "profile-checkpoint.json"), JSON.stringify({
+        mode: "bounded diagnostic, not complete benchmark", workerMs, steps: Number(process.env.WORLD_TIME_PROFILE_MAX_STEPS),
+        confirmedDate: after.worldDate, processingDate: after.job?.targetDate, obligations: partial.rows
+      }, null, 2));
+      return;
+    }
     expect(after.job?.status).toBe("completed");
     expect(after.worldDate).toBe(state.nextCommitment!.date);
     const finance = await admin.query<{ opening: string; cash_delta: string; transactions: number; obligations: number; future_events: number; duplicate_origins: number }>(`SELECT

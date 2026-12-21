@@ -1,0 +1,378 @@
+{
+  "at": "2026-12-21T11:33:09.386Z",
+  "note": "Inclusive timings; nested labels must not be summed",
+  "samples": {
+    "worker.initialization": {
+      "calls": 500,
+      "totalMs": 771.4924999999494,
+      "maxMs": 6.321400000000011,
+      "rows": 0
+    },
+    "uow.checkout:worker.recurring": {
+      "calls": 604,
+      "totalMs": 7.588399999902606,
+      "maxMs": 0.0805000000000291,
+      "rows": 0
+    },
+    "uow.begin:worker.recurring": {
+      "calls": 604,
+      "totalMs": 47.02950000013752,
+      "maxMs": 1.0883000000030734,
+      "rows": 0
+    },
+    "uow.sql.SELECT:worker.recurring": {
+      "calls": 1748,
+      "totalMs": 1221.2476000001384,
+      "maxMs": 11.344900000000052,
+      "rows": 0
+    },
+    "uow.body:worker.recurring": {
+      "calls": 604,
+      "totalMs": 4252.801100000041,
+      "maxMs": 60.34309999999823,
+      "rows": 0
+    },
+    "uow.commit:worker.recurring": {
+      "calls": 604,
+      "totalMs": 2244.058700000027,
+      "maxMs": 57.058500000001004,
+      "rows": 0
+    },
+    "uow.sql.INSERT:worker.recurring": {
+      "calls": 728,
+      "totalMs": 1000.7402000000073,
+      "maxMs": 9.332300000000032,
+      "rows": 0
+    },
+    "uow.sql.UPDATE:worker.recurring": {
+      "calls": 208,
+      "totalMs": 59.942000000007624,
+      "maxMs": 0.6409000000003289,
+      "rows": 0
+    },
+    "worker.recurring": {
+      "calls": 500,
+      "totalMs": 6576.463700000061,
+      "maxMs": 97.27219999999943,
+      "rows": 0
+    },
+    "world.claim": {
+      "calls": 500,
+      "totalMs": 371.99360000004316,
+      "maxMs": 7.758700000000317,
+      "rows": 0
+    },
+    "uow.checkout:world.current.recurring": {
+      "calls": 238,
+      "totalMs": 3.589900000015348,
+      "maxMs": 0.058100000000194996,
+      "rows": 0
+    },
+    "uow.begin:world.current.recurring": {
+      "calls": 238,
+      "totalMs": 19.507199999983698,
+      "maxMs": 0.17259999999987485,
+      "rows": 0
+    },
+    "uow.sql.SELECT:world.current.recurring": {
+      "calls": 1382,
+      "totalMs": 655.4338999999886,
+      "maxMs": 3.631399999999985,
+      "rows": 0
+    },
+    "uow.body:world.current.recurring": {
+      "calls": 238,
+      "totalMs": 3705.322799999996,
+      "maxMs": 62.46379999999954,
+      "rows": 0
+    },
+    "uow.commit:world.current.recurring": {
+      "calls": 238,
+      "totalMs": 2199.706899999999,
+      "maxMs": 53.948199999998906,
+      "rows": 0
+    },
+    "uow.sql.INSERT:world.current.recurring": {
+      "calls": 728,
+      "totalMs": 993.5501999999933,
+      "maxMs": 8.914899999999761,
+      "rows": 0
+    },
+    "uow.sql.UPDATE:world.current.recurring": {
+      "calls": 208,
+      "totalMs": 61.71340000000714,
+      "maxMs": 1.639699999999948,
+      "rows": 0
+    },
+    "world.current.recurring": {
+      "calls": 134,
+      "totalMs": 5939.387199999991,
+      "maxMs": 120.22290000000066,
+      "rows": 0
+    },
+    "worker.world": {
+      "calls": 500,
+      "totalMs": 158405.0841,
+      "maxMs": 6631.736000000004,
+      "rows": 0
+    },
+    "uow.checkout:worker.due": {
+      "calls": 396,
+      "totalMs": 4.19549999991068,
+      "maxMs": 0.04550000000017462,
+      "rows": 0
+    },
+    "uow.begin:worker.due": {
+      "calls": 396,
+      "totalMs": 30.27420000015627,
+      "maxMs": 0.463900000002468,
+      "rows": 0
+    },
+    "uow.body:worker.due": {
+      "calls": 396,
+      "totalMs": 804.1747999998479,
+      "maxMs": 65.49589999999444,
+      "rows": 0
+    },
+    "uow.commit:worker.due": {
+      "calls": 396,
+      "totalMs": 34.819700000081866,
+      "maxMs": 0.41640000000188593,
+      "rows": 0
+    },
+    "worker.due": {
+      "calls": 396,
+      "totalMs": 885.1860000001925,
+      "maxMs": 65.90550000000803,
+      "rows": 0
+    },
+    "uow.checkout:world.current.due": {
+      "calls": 30,
+      "totalMs": 0.25780000000486325,
+      "maxMs": 0.024000000001251465,
+      "rows": 0
+    },
+    "uow.begin:world.current.due": {
+      "calls": 30,
+      "totalMs": 2.0313999999962107,
+      "maxMs": 0.09430000000065775,
+      "rows": 0
+    },
+    "uow.body:world.current.due": {
+      "calls": 30,
+      "totalMs": 18.527500000001965,
+      "maxMs": 1.004800000000614,
+      "rows": 0
+    },
+    "uow.commit:world.current.due": {
+      "calls": 30,
+      "totalMs": 2.3985000000066066,
+      "maxMs": 0.11149999999906868,
+      "rows": 0
+    },
+    "world.current.due": {
+      "calls": 30,
+      "totalMs": 24.039200000002893,
+      "maxMs": 1.2501000000011118,
+      "rows": 0
+    },
+    "uow.checkout:world.beginDay": {
+      "calls": 30,
+      "totalMs": 0.2441000000017084,
+      "maxMs": 0.011800000000221189,
+      "rows": 0
+    },
+    "uow.begin:world.beginDay": {
+      "calls": 30,
+      "totalMs": 1.919499999998152,
+      "maxMs": 0.07840000000032887,
+      "rows": 0
+    },
+    "uow.sql.SELECT:world.beginDay": {
+      "calls": 300,
+      "totalMs": 57.65290000002642,
+      "maxMs": 0.7106999999996333,
+      "rows": 0
+    },
+    "uow.sql.INSERT:world.beginDay": {
+      "calls": 90,
+      "totalMs": 19.46449999998913,
+      "maxMs": 0.5266999999985273,
+      "rows": 0
+    },
+    "uow.sql.UPDATE:world.beginDay": {
+      "calls": 90,
+      "totalMs": 23.291800000000876,
+      "maxMs": 0.5225000000009459,
+      "rows": 0
+    },
+    "uow.body:world.beginDay": {
+      "calls": 30,
+      "totalMs": 105.62460000000101,
+      "maxMs": 4.257300000001123,
+      "rows": 0
+    },
+    "uow.commit:world.beginDay": {
+      "calls": 30,
+      "totalMs": 18.476799999998548,
+      "maxMs": 7.002500000000509,
+      "rows": 0
+    },
+    "world.beginDay": {
+      "calls": 30,
+      "totalMs": 127.16700000000128,
+      "maxMs": 10.324100000001636,
+      "rows": 0
+    },
+    "uow.checkout:world.processing.recurring": {
+      "calls": 732,
+      "totalMs": 6.358800000365591,
+      "maxMs": 0.04400000000168802,
+      "rows": 0
+    },
+    "uow.begin:world.processing.recurring": {
+      "calls": 732,
+      "totalMs": 55.660099999986414,
+      "maxMs": 1.1448999999993248,
+      "rows": 0
+    },
+    "uow.sql.SELECT:world.processing.recurring": {
+      "calls": 4018,
+      "totalMs": 1448.3146999999117,
+      "maxMs": 18.733500000002095,
+      "rows": 0
+    },
+    "uow.body:world.processing.recurring": {
+      "calls": 732,
+      "totalMs": 41583.67919999989,
+      "maxMs": 511.53900000000067,
+      "rows": 0
+    },
+    "uow.commit:world.processing.recurring": {
+      "calls": 732,
+      "totalMs": 11247.85429999998,
+      "maxMs": 1372.0959999999977,
+      "rows": 0
+    },
+    "world.processing.recurring": {
+      "calls": 366,
+      "totalMs": 52913.25299999986,
+      "maxMs": 1648.3803000000007,
+      "rows": 0
+    },
+    "uow.checkout:world.processing.due": {
+      "calls": 416,
+      "totalMs": 3.828800000032061,
+      "maxMs": 0.03390000000035798,
+      "rows": 0
+    },
+    "uow.begin:world.processing.due": {
+      "calls": 416,
+      "totalMs": 28.242900000008376,
+      "maxMs": 0.1956999999965774,
+      "rows": 0
+    },
+    "uow.body:world.processing.due": {
+      "calls": 416,
+      "totalMs": 57527.9849999999,
+      "maxMs": 6318.077099999995,
+      "rows": 0
+    },
+    "uow.commit:world.processing.due": {
+      "calls": 416,
+      "totalMs": 40870.39390000004,
+      "maxMs": 2298.1101000000053,
+      "rows": 0
+    },
+    "world.processing.due": {
+      "calls": 158,
+      "totalMs": 98446.66330000022,
+      "maxMs": 6627.661399999997,
+      "rows": 0
+    },
+    "uow.checkout:world.advanceDay": {
+      "calls": 29,
+      "totalMs": 0.21759999999812862,
+      "maxMs": 0.010400000001027365,
+      "rows": 0
+    },
+    "uow.begin:world.advanceDay": {
+      "calls": 29,
+      "totalMs": 1.8354999999974098,
+      "maxMs": 0.09569999999985157,
+      "rows": 0
+    },
+    "uow.sql.SELECT:world.advanceDay": {
+      "calls": 435,
+      "totalMs": 90.27390000000378,
+      "maxMs": 0.7759999999998399,
+      "rows": 0
+    },
+    "uow.sql.INSERT:world.advanceDay": {
+      "calls": 87,
+      "totalMs": 19.204100000000835,
+      "maxMs": 0.41519999999945867,
+      "rows": 0
+    },
+    "uow.sql.UPDATE:world.advanceDay": {
+      "calls": 174,
+      "totalMs": 83.14820000000873,
+      "maxMs": 2.8400000000001455,
+      "rows": 0
+    },
+    "uow.sql.WITH:world.advanceDay": {
+      "calls": 29,
+      "totalMs": 54.75689999999486,
+      "maxMs": 4.028200000000652,
+      "rows": 0
+    },
+    "uow.body:world.advanceDay": {
+      "calls": 29,
+      "totalMs": 311.00009999999565,
+      "maxMs": 16.117599999999584,
+      "rows": 0
+    },
+    "uow.commit:world.advanceDay": {
+      "calls": 29,
+      "totalMs": 14.737800000006246,
+      "maxMs": 7.250700000000506,
+      "rows": 0
+    },
+    "world.advanceDay": {
+      "calls": 29,
+      "totalMs": 328.693600000006,
+      "maxMs": 17.83680000000095,
+      "rows": 0
+    },
+    "uow.sql.INSERT:world.processing.recurring": {
+      "calls": 1456,
+      "totalMs": 15424.669499999856,
+      "maxMs": 254.72139999999854,
+      "rows": 0
+    },
+    "uow.sql.UPDATE:world.processing.recurring": {
+      "calls": 416,
+      "totalMs": 162.47339999995893,
+      "maxMs": 2.200300000000425,
+      "rows": 0
+    },
+    "uow.sql.SELECT:world.processing.due": {
+      "calls": 645,
+      "totalMs": 185.334800000026,
+      "maxMs": 2.774200000014389,
+      "rows": 0
+    },
+    "uow.sql.INSERT:world.processing.due": {
+      "calls": 129,
+      "totalMs": 32.11239999983809,
+      "maxMs": 0.5464000000065425,
+      "rows": 0
+    },
+    "uow.sql.UPDATE:world.processing.due": {
+      "calls": 258,
+      "totalMs": 292.1134999999049,
+      "maxMs": 3.2666000000026543,
+      "rows": 0
+    }
+  }
+}

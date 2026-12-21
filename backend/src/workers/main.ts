@@ -1,5 +1,6 @@
 import { createBackendComposition } from "../shared/composition.js";
 import type { DatabaseTarget } from "../shared/config/database-config.js";
+import { flushProfile, profile } from "../shared/perf-profile.js";
 
 interface WorkerArguments {
   target: DatabaseTarget;
@@ -31,6 +32,7 @@ function readArguments(args: string[]): WorkerArguments {
 }
 
 const options = readArguments(process.argv.slice(2));
+if (process.env.FUTEBAS_PERF_PROFILE_FILE && options.target !== "test") throw new Error("Performance profile is restricted to test worker");
 const composition = createBackendComposition(options.target);
 let stopping = false;
 let runningStep: Promise<boolean> | null = null;
@@ -44,6 +46,7 @@ async function close(signal: string): Promise<void> {
   closing = (async () => {
     if (runningStep) await runningStep.catch(() => false);
     await composition.close();
+    flushProfile();
     console.info(`Worker encerrado (${signal}).`);
   })();
   return closing;
@@ -61,11 +64,11 @@ try {
   await composition.verifyRuntimeDatabase();
   console.info(`Worker pronto para ${options.target === "test" ? "gestor_futebol_test" : "gestor_futebol_dev"}.`);
   const run = async (): Promise<boolean> => {
-    const step = await composition.worldInitializationWorker.runStep({ saveId: options.saveId, batchSize: options.batchSize });
+    const step = await profile("worker.initialization", () => composition.worldInitializationWorker.runStep({ saveId: options.saveId, batchSize: options.batchSize }));
     if (step.claimed && step.saveId) console.info(`Inicialização ${step.saveId}: etapa ${step.stage ?? "final"}${step.terminal ? ` (${step.terminal})` : ""}.`);
     let financeClaimed = false;
     try {
-      const recurringStep = await composition.financeRecurringWorker.runStep({ saveId: options.saveId });
+      const recurringStep = await profile("worker.recurring", () => composition.financeRecurringWorker.runStep({ saveId: options.saveId }));
       for (const blocked of recurringStep.blocked ?? []) {
         console.error(`Carreira ${blocked.saveId}: geração financeira recorrente bloqueada (${blocked.reason}).`);
       }
@@ -73,7 +76,7 @@ try {
       if (recurringStep.claimed && recurringStep.saveId) {
         console.info(`Receitas e folha da carreira ${recurringStep.saveId}: ${recurringStep.obligations ?? 0} obrigações geradas.`);
       } else {
-        const financeStep = await composition.financeObligationWorker.runStep({ saveId: options.saveId });
+        const financeStep = await profile("worker.due", () => composition.financeObligationWorker.runStep({ saveId: options.saveId }));
         financeClaimed = financeStep.claimed;
         if (financeStep.claimed && financeStep.saveId) console.info(`Obrigações da carreira ${financeStep.saveId} verificadas na data mundial.`);
       }
@@ -84,7 +87,7 @@ try {
     }
     let worldClaimed = false;
     try {
-      const worldStep = await composition.worldAdvance.runStep(options.saveId);
+      const worldStep = await profile("worker.world", () => composition.worldAdvance.runStep(options.saveId));
       worldClaimed = worldStep.claimed;
       if (worldStep.claimed && worldStep.jobId) console.info(`Calendário da carreira: ${worldStep.status ?? "em processamento"}.`);
     } catch (error) {

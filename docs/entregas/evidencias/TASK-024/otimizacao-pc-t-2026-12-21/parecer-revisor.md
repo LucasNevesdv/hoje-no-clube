@@ -1,0 +1,18 @@
+# TASK-024 — parecer independente do checkpoint PC T
+
+**Objeto:** diff local desde `fee6c4bf2d426a28282cbd7cefd396d019458818`, limitado a instrumentação opt-in de worker/UoW/executor, guarda do harness oficial e evidências. **Método:** revisão somente de leitura pelo agente `revisor`; ele não executou banco, navegador ou testes e não editou produto/documentação. **Decisão final pré-CI:** **NÃO BLOQUEIA COM RESSALVAS** a publicação do checkpoint diagnóstico, desde que os gates finais sejam observados. Não é aceite da TASK-024.
+
+## Achado e reteste do delta
+
+| ID | Severidade | Evidência e impacto | Estado |
+| --- | --- | --- | --- |
+| REV-024-PC-T-01 | S2, diagnóstico | `world-time-official.integration.test.ts` inicialmente trocava apenas o pathname de `DATABASE_ADMIN_URL` e poderia ler deltas de outro cluster; o wrapper QA empregado nas provas fixava 5433 e não invalidou os resultados já obtidos. | Corrigido: host local, porta igual ao migrator e `WORLD_TIME_EXPECTED_PORT`, cluster igual a `WORLD_TIME_EXPECTED_CLUSTER`, role/db/owner/marker conferidos antes de SELECT de estatísticas. Revisor confirmou por leitura. |
+| REV-024-PC-T-02 | S2, compatibilidade | A primeira correção fixava porta 5433/ID do PC T, quebrando o harness opt-in do PC casa QA5438 com `DATABASE_ADMIN_URL`. | Corrigido usando os parâmetros esperados já fornecidos ao teste; revisor confirmou a ausência de hardcode PC T. |
+
+O revisor não encontrou defeito S0/S1 no diff nem alteração da liquidação. A opção de perfil requer variável explícita e é recusada no worker de desenvolvimento; agrega tempos/contagens, sem parâmetros SQL. O código econômico/migrations publicados permanecem iguais ao baseline. O revisor confirmou que os tempos de função, SQL e COMMIT são aninhados; a evidência do trigger não prova que uma mudança isolada alcançará 10 s.
+
+## Limites e decisão
+
+O [baseline QA](qa-baseline.md) mediu 209,988 s anual e 236,819 s cruzado até save pronto. O [perfil](perfil-desenvolvedor.md) confirmou 89.350 chamadas da função diferida de obrigação e 21–37 s de tempo próprio em amostras parciais, além de custos de recorrência, corpo e COMMIT. A meta de 10 s segue **BLOQUEADA**, sem benchmark pós-correção econômica porque nenhuma correção econômica foi implementada. Validar por statement/lote exigirá inventário de writers e provas de evento/outbox/ledger, rollback e recovery antes de migration. O revisor considera seguro publicar a instrumentação e o diagnóstico após QA/regressão e CI, mantendo TASK-024 `EM_ANDAMENTO`, aceite técnico e visual em aberto e TASK-025 `NAO_INICIADA`.
+
+**Revisão adicional dos planos reais:** o revisor conferiu [QA final](qa-final.md), [plano oficial](official-payer-plan-pc-t.json) e [controle antes/depois de ANALYZE](official-payer-analyze-pc-t.json), sem consultar o banco. Confirmou 88.326 obrigações agendadas e zero liquidadas, `readDuePayerGroups` com 3.326 grupos e 404/405 blocos temporários no **sort filho**, não no sort raiz. Estatísticas de obrigação estavam defasadas (`reltuples=7.970`); após `ANALYZE` somente no QA, o scan passou de estimativa 1/real 78.348 a estimativa 78.454/real 78.348 e o plano mudou para `HashAggregate` sem temporários. A queda observada 97,908→59,840 ms pode refletir cache aquecido e não prova ganho causal no calendário; a estimativa de grupos ainda foi 8.833 contra 3.326 reais. Lookups pontuais usam índices; o teste não mede commits/liquidação. O QA passou 222/222 testes, E2E fresco/reutilizado 18/18 cada, prova snapshot_v1 19/19 e guardas 4/4, com 0/0/0 e digests preservados. **Parecer inalterado: não bloqueia checkpoint, mantém TASK-024 EM_ANDAMENTO.**
