@@ -4,7 +4,8 @@ import type { PostgresQueryExecutor } from '../../../save-context/infrastructure
 import { resolveCareerOrigin } from '../../../tactics/domain/contract-dates.js';
 import type { FinanceCareer, FinanceStore } from '../../application/ports.js';
 import type { ExistingReceipt } from '../../application/daily-finance-plan.js';
-import { planDailyRecurringBatches, type RecurringProgress } from '../../application/daily-recurring-plan.js';
+import { planDailyRecurringBatches, recurringDueStageEligible,
+  type RecurringProgress } from '../../application/daily-recurring-plan.js';
 import type { MaterializedRecurringInput, RecurringClub, RecurringContracts } from '../../application/recurring-inputs.js';
 import type { FinanceObligation, FinanceObligationAlert } from '../../domain/obligations.js';
 
@@ -18,6 +19,7 @@ export interface LoadedDailyFinance {
   readStages: Record<string, number>;
   originContracts: RecurringContracts;
   recurringCandidate: ReturnType<typeof planDailyRecurringBatches>;
+  existingAiGroupKeys: Set<string>;
   recurringProgress: { schedule: RecurringProgress | null; due: RecurringProgress | null };
   materialized: MaterializedRecurringInput[];
   scheduledDue: FinanceObligation[];
@@ -52,12 +54,6 @@ export class PostgresDailyFinanceLoader {
          ORDER BY expected_revision,recorded_at`, [context.accountId, context.saveId]));
     const origin = resolveCareerOrigin(context.saveId, originEvents.rows, originReceipts.rows);
     if (!origin) throw new Error('FINANCE_RECURRING_CAREER_ORIGIN_MISSING');
-    const clubs = await measure('catalogClubsMs', () => this.db.query<RecurringClub & Record<string, unknown>>(
-      `SELECT id,name,financial_data FROM catalog_clubs WHERE source_sha256=$1
-         ORDER BY id COLLATE "C"`, [career.catalogVersion]));
-    const firstCompetence = origin.date.slice(0, 7), lastCompetence = gameDate.slice(0, 7);
-    const originContracts = await measure('recurringContractsMs', () => this.finance.loadRecurringContracts(
-      context, dateCareer, origin, clubs.rows, firstCompetence, lastCompetence));
     const progressRows = await measure('progressMs', () => this.db.query<{ stage: string; competence: string; cursor_club_id: string | null; completed: boolean }>(
       `SELECT 'schedule' AS stage,competence::text,cursor_club_id,completed
          FROM save_finance_recurring_schedule_progress WHERE account_id=$1 AND save_id=$2
@@ -71,8 +67,26 @@ export class PostgresDailyFinanceLoader {
       recurringProgress[row.stage] = { competence: row.competence,
         cursorClubId: row.cursor_club_id, completed: row.completed };
     }
+    const includeSalaryTerms = recurringDueStageEligible(origin.date, gameDate, recurringProgress.due);
+    const clubs = await measure('catalogClubsMs', () => this.db.query<RecurringClub & Record<string, unknown>>(
+      `SELECT id,name,financial_data FROM catalog_clubs WHERE source_sha256=$1
+         ORDER BY id COLLATE "C"`, [career.catalogVersion]));
+    const firstCompetence = origin.date.slice(0, 7), lastCompetence = gameDate.slice(0, 7);
+    const reportContracts = process.env.FUTEBAS_PERF_PROFILE_FILE
+      ? (name: string, elapsedMs: number) => { readStages[`contracts.${name}Ms`] = elapsedMs; }
+      : undefined;
+    const originContracts = await measure('recurringContractsMs', () => this.finance.loadRecurringContracts(
+      context, dateCareer, origin, clubs.rows, firstCompetence, lastCompetence,
+      includeSalaryTerms, reportContracts));
+    const reportCandidate = process.env.FUTEBAS_PERF_PROFILE_FILE
+      ? (name: string, elapsedMs: number) => { readStages[`candidate.${name}Ms`] = elapsedMs; }
+      : undefined;
     const candidate = await measure('recurringCandidateMs', () => planDailyRecurringBatches(
-      originContracts, gameDate, recurringProgress, [], career.catalogVersion, this.hasher));
+      originContracts, gameDate, recurringProgress, [], career.catalogVersion, this.hasher,
+      reportCandidate));
+    const existingAiGroupKeys = new Set(await measure('aiGroupKeysMs', () =>
+      this.finance.readAiPayrollGroupKeys(context,
+        [...new Set(candidate.batches.filter(batch => batch.stage === 'due').map(batch => batch.competence))])));
     const allInputs = candidate.batches.flatMap(batch => batch.inputs);
     const materialized: MaterializedRecurringInput[] = [];
     await measure('materializedOriginsMs', async () => {
@@ -109,7 +123,8 @@ export class PostgresDailyFinanceLoader {
     }));
     const scheduledDue = await measure('dueObligationsMs', () => this.finance.readDueObligations(context, gameDate));
     const overdue = await measure('overduePayablesMs', () => this.finance.readOverduePayablesForDay(context, gameDate));
-    return { originContracts, recurringCandidate: candidate, recurringProgress, materialized, scheduledDue, overdue,
+    return { originContracts, recurringCandidate: candidate, existingAiGroupKeys,
+      recurringProgress, materialized, scheduledDue, overdue,
       openAlerts, balances, existingReceipts, readStages };
   }
 

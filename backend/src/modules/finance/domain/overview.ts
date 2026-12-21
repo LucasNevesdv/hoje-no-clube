@@ -6,6 +6,7 @@ export interface PeriodComposition {
 export interface CashMovement {
   id: string; date: string; recordedAt: string; cents: string;
   classification: string; category: string; originalTransactionId: string | null;
+  groupObligationId?: string | null;
   originalDate?: string | null; originalClassification?: string | null;
 }
 export interface OpenCommitment {

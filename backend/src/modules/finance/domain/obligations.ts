@@ -40,6 +40,7 @@ export interface FinanceObligation {
   sourceType: string;
   sourceId: string;
   originFingerprint: string;
+  aiPayrollMemberCount?: number | null;
   installmentNumber: number;
   amountCents: string;
   currency: "BRL";
@@ -74,6 +75,21 @@ export interface FinanceObligationAgenda {
   settledCents: string;
   overdueCategories: string[];
   alert: FinanceObligationAlert | null;
+}
+
+export interface AiPayrollDetailsPage {
+  groupObligationId: string;
+  clubId: string;
+  category: string;
+  competence: string;
+  dueDate: string;
+  state: FinanceObligationState;
+  total: number;
+  amountCents: string;
+  page: number;
+  pageSize: number;
+  details: Array<{ sourceType: string; sourceId: string; installmentNumber: number;
+    beneficiaryId: string; beneficiaryName: string; amountCents: string; dueDate: string }>;
 }
 
 export interface FinanceDueWork {
@@ -176,14 +192,19 @@ export function compareFinanceText(a: string, b: string): number {
 }
 
 function compareCodePoints(a: string, b: string): number {
-  const left = Array.from(a, value => value.codePointAt(0)!);
-  const right = Array.from(b, value => value.codePointAt(0)!);
-  const length = Math.min(left.length, right.length);
-  for (let index = 0; index < length; index++) {
-    if (left[index]! < right[index]!) return -1;
-    if (left[index]! > right[index]!) return 1;
+  let left = 0, right = 0;
+  while (left < a.length && right < b.length) {
+    const aPoint = a.codePointAt(left)!;
+    const bPoint = b.codePointAt(right)!;
+    if (aPoint < bPoint) return -1;
+    if (aPoint > bPoint) return 1;
+    left += aPoint > 0xffff ? 2 : 1;
+    right += bPoint > 0xffff ? 2 : 1;
   }
-  return left.length - right.length;
+  let remaining = 0;
+  while (left < a.length) { left += a.codePointAt(left)! > 0xffff ? 2 : 1; remaining++; }
+  while (right < b.length) { right += b.codePointAt(right)! > 0xffff ? 2 : 1; remaining--; }
+  return remaining;
 }
 
 export function planCategoryPayments(cashCents: string, obligations: FinanceObligation[]): CategoryPaymentPlan {

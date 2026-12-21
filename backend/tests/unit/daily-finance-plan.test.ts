@@ -56,4 +56,49 @@ describe('one-date finance plan', () => {
       overdue: [{ obligationId: 'obligation', amountCents: '101' }],
       alerts: [{ clubId: 'club', shortfallCents: '1' }] });
   });
+
+  it('records one aggregate overdue event with exact AI payroll count and cents', () => {
+    let serial = 0;
+    const group: FinanceObligation = { ...due('101'), obligationId: 'ai-group', clubId: 'ai',
+      payerClubId: 'ai', sourceType: 'salary.ai-payroll-group', category: 'salario_jogadores',
+      aiPayrollMemberCount: 2 };
+    const plan = planDailyFinance({ career,
+      originContracts: { origin: '2027-01-01', clubs: [{ id: 'ai', name: 'AI', financial_data: {} }], terms: [] },
+      recurringProgress: { schedule: { competence: '2027-01-01', cursorClubId: null, completed: true },
+        due: { competence: '2027-01-01', cursorClubId: null, completed: true } },
+      materialized: [], scheduledDue: [group], overdue: [], openAlerts: [],
+      balances: new Map([['ai', 100n], ['club', 0n]]), gameDate: '2027-01-31',
+      effectiveDate: '2027-01-31', existingReceipts: new Map(),
+      ids: { next: () => `id-${++serial}` }, hasher: nodePayloadHasher });
+    expect(plan.events[0]).toMatchObject({ eventType: 'finance.ai-payroll-overdue',
+      payload: { obligationId: 'ai-group', memberCount: 2, amountCents: '101' } });
+    expect(plan.overdue).toMatchObject([{ obligationId: 'ai-group', memberCount: 2 }]);
+    expect(plan.settlements).toHaveLength(0);
+  });
+
+  it('records one AI group with individual audit detail while retaining controlled salary', () => {
+    let serial = 0;
+    const terms = [
+      { termId: 'ai-1', kind: 'player' as const, subjectId: 'ai-1', subjectName: 'AI One',
+        clubId: 'ai', startsOn: '2027-01-01', endsOn: '2027-02-01', monthlySalaryCents: '11' },
+      { termId: 'user-1', kind: 'player' as const, subjectId: 'user-1', subjectName: 'User One',
+        clubId: 'club', startsOn: '2027-01-01', endsOn: '2027-02-01', monthlySalaryCents: '13' },
+      { termId: 'ai-2', kind: 'player' as const, subjectId: 'ai-2', subjectName: 'AI Two',
+        clubId: 'ai', startsOn: '2027-01-01', endsOn: '2027-02-01', monthlySalaryCents: '19' }
+    ];
+    const plan = planDailyFinance({ career,
+      originContracts: { origin: '2027-01-01', clubs: [
+        { id: 'ai', name: 'AI', financial_data: {} }, { id: 'club', name: 'Club', financial_data: {} }
+      ], terms }, recurringProgress: { schedule: null, due: null },
+      materialized: [], scheduledDue: [], overdue: [], openAlerts: [],
+      balances: new Map([['ai', 100n], ['club', 100n]]), gameDate: '2027-01-31',
+      effectiveDate: '2027-01-31', existingReceipts: new Map(),
+      ids: { next: () => `id-${++serial}` }, hasher: nodePayloadHasher });
+    expect(plan.obligations).toHaveLength(2);
+    expect(plan.aiPayrollGroups).toMatchObject([{ clubId: 'ai', category: 'salario_jogadores',
+      amountCents: '30', members: [{ input: { amountCents: '11' } }, { input: { amountCents: '19' } }] }]);
+    expect(plan.obligations.find(row => row.input.clubId === 'club')?.input.amountCents).toBe('13');
+    expect(plan.settlements).toHaveLength(2);
+    expect(plan.settlements.reduce((sum, row) => sum + BigInt(row.amountCents), 0n)).toBe(43n);
+  });
 });

@@ -7,7 +7,7 @@ export interface Overview {
   saveId:string;clubId:string;gameDate:string;revision:string;period:{kind:"month"|"year";start:string;end:string};
   summary:{openingCents:string;cashCents:string;netCents:string;revenueCents:string;expenseCents:string;overdueCents:string;pendingProcessingCents:string;next:Commitment|null};
   pagination:{page:number;pageSize:number;total:number};
-  entries?:{id:string;date:string;recordedAt:string;cents:string;classification:string;category:string;originalTransactionId:string|null;originalDate:string|null;originalClassification:string|null}[];
+  entries?:{id:string;date:string;recordedAt:string;cents:string;classification:string;category:string;groupObligationId?:string|null;originalTransactionId:string|null;originalDate:string|null;originalClassification:string|null}[];
   composition?:{categories:{category:string;revenueCents:string;expenseCents:string;resultCents:string}[];
     operationalResultCents:string;nonOperationalCents:string;financingCents:string;netCents:string};
   agenda?:Commitment[];projections?:Projection[];
@@ -15,6 +15,18 @@ export interface Overview {
 export async function getFinance(saveId:string,clubId:string,period:"month"|"year",view:"summary"|"full",page:number,signal:AbortSignal,pageSize=25) {
   return (await request<{finance:Overview}>(`/saves/${encodeURIComponent(saveId)}/finance/clubs/${encodeURIComponent(clubId)}/overview?`+
     new URLSearchParams({period,view,page:String(page),pageSize:String(pageSize)}),{signal})).finance;
+}
+export interface FinanceClubSearch {items:Array<{id:string;name:string;countryName:string;divisionName:string}>;total:number}
+export async function searchFinanceClubs(saveId:string,name:string,signal:AbortSignal):Promise<FinanceClubSearch> {
+  const query=new URLSearchParams({name,page:"1",pageSize:"20"});
+  return request<FinanceClubSearch>(`/saves/${encodeURIComponent(saveId)}/world/clubs?${query}`,{signal});
+}
+export interface AiPayrollDetailsPage {groupObligationId:string;clubId:string;category:string;competence:string;dueDate:string;
+ state:string;total:number;amountCents:string;page:number;pageSize:number;
+ details:Array<{sourceType:string;sourceId:string;installmentNumber:number;beneficiaryId:string;beneficiaryName:string;amountCents:string;dueDate:string}>}
+export async function getAiPayrollDetails(saveId:string,clubId:string,obligationId:string,page:number,signal:AbortSignal):Promise<AiPayrollDetailsPage> {
+  return (await request<{payrollDetails:AiPayrollDetailsPage}>(`/saves/${encodeURIComponent(saveId)}/finance/clubs/${encodeURIComponent(clubId)}/obligations/${encodeURIComponent(obligationId)}/payroll-details?`+
+    new URLSearchParams({page:String(page),pageSize:"50"}),{signal})).payrollDetails;
 }
 export function money(cents:string) {
   const value=BigInt(cents),absolute=value<0n?-value:value;

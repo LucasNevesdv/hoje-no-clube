@@ -119,14 +119,19 @@ export interface FinanceBatchOverdue {
   eventId: string | null;
   eventIndex: number | null;
   daysLate: number;
+  category?: string;
+  memberCount?: number | null;
 }
 
 export interface FinanceStore {
+  readAiPayrollGroupKeys(context: SaveContext, competences: string[]): Promise<string[]>;
   findRecurringObligationsByOrigins(context: SaveContext, inputs: import("../domain/obligations.js").CreateFinanceObligationInput[]):
     Promise<import("./recurring-inputs.js").MaterializedRecurringInput[]>;
   loadRecurringContracts(context: SaveContext, career: FinanceCareer,
     origin: NonNullable<ReturnType<typeof import("../../tactics/domain/contract-dates.js").resolveCareerOrigin>>,
-    clubs: import("./recurring-inputs.js").RecurringClub[], firstCompetence: string, lastCompetence: string): Promise<import("./recurring-inputs.js").RecurringContracts>;
+    clubs: import("./recurring-inputs.js").RecurringClub[], firstCompetence: string, lastCompetence: string,
+    includeSalaryTerms?: boolean, reportStage?: (name: string, elapsedMs: number) => void):
+    Promise<import("./recurring-inputs.js").RecurringContracts>;
   readProjectionContracts(context: SaveContext, career: FinanceCareer, clubId: string, end: string): Promise<import("./recurring-inputs.js").RecurringContracts>;
 
   readOverviewData(context: SaveContext, clubId: string, gameDate: string, start: string, page: number, pageSize: number, full: boolean): Promise<{
@@ -158,6 +163,8 @@ export interface FinanceStore {
   insertTransaction(context: SaveContext, transaction: FinanceNewTransaction): Promise<void>;
   insertEntry(context: SaveContext, entry: FinanceNewEntry): Promise<void>;
   readObligationAgenda(context: SaveContext, clubId: string, gameDate: string, page: number, pageSize: number): Promise<FinanceObligationAgenda | null>;
+  readAiPayrollDetails(context: SaveContext, clubId: string, groupObligationId: string,
+    page: number, pageSize: number): Promise<import('../domain/obligations.js').AiPayrollDetailsPage | null>;
   findObligationByOrigin(context: SaveContext, sourceType: string, sourceId: string, installmentNumber: number): Promise<FinanceObligation | null>;
   insertObligation(context: SaveContext, obligation: FinanceNewObligation): Promise<void>;
   readDueObligations(context: SaveContext, gameDate: string): Promise<FinanceObligation[]>;

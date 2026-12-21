@@ -29,7 +29,14 @@ interface PlayerSalaryTermStateRow extends SalaryTermRow {
 
 export async function loadRecurringContracts(tx: QueryRows, context: SaveContext, career: FinanceCareer,
   origin: NonNullable<ReturnType<typeof resolveCareerOrigin>>, clubs: ClubRow[], firstCompetence: string,
-  lastCompetence: string): Promise<RecurringContracts> {
+  lastCompetence: string, includeSalaryTerms = true,
+  reportStage?: (name: string, elapsedMs: number) => void): Promise<RecurringContracts> {
+  if (!includeSalaryTerms) return { origin: origin.date, clubs, terms: [] };
+  let stageStarted = performance.now();
+  const mark = (name: string) => {
+    reportStage?.(name, performance.now() - stageStarted);
+    stageStarted = performance.now();
+  };
   const terms: EffectiveSalaryTerm[] = [];
   const clubIds = clubs.map(club => club.id);
   const clubIdSet = new Set(clubIds);
@@ -69,6 +76,7 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
             UNION SELECT occurrence_id FROM save_world_player_overrides
              WHERE account_id=$1 AND save_id=$2 AND club_override_present AND club_id=ANY($5::text[]))
         ORDER BY b.occurrence_id`, [context.accountId, context.saveId, career.catalogVersion, career.worldBaseVersion, clubIds]);
+  mark('players');
   const seedResult = await tx.query<{ seed: string }>(
     `SELECT encode(random_seed,'hex') AS seed FROM save_worlds WHERE account_id=$1 AND save_id=$2`,
     [context.accountId, context.saveId]);
@@ -86,6 +94,7 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
       [career.catalogVersion, career.worldBaseVersion, career.selectedClubId])).rows.map(player => player.occurrence_id);
   const chosen = new Map(assignChosenClubContracts(seed, career.selectedClubId, selectedClubRoster)
     .map(assignment => [assignment.occurrenceId, assignment]));
+  mark('seedAndSelectedRoster');
   const termRows = await tx.query<SalaryTermRow>(
     `SELECT t.term_id,t.kind,t.subject_id,t.subject_name,t.club_id,t.starts_on::text,t.ends_on::text,t.monthly_salary_cents::text,
             COALESCE((SELECT array_agg(cut.effective_on::text ORDER BY cut.effective_on)
@@ -95,6 +104,7 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
        FROM save_finance_salary_terms t WHERE t.account_id=$1 AND t.save_id=$2
          AND t.club_id=ANY($3::text[]) AND t.starts_on<$4::date AND t.ends_on>$5::date`,
     [context.accountId, context.saveId, clubIds, monthBounds(lastCompetence).end, monthBounds(firstCompetence).start]);
+  mark('salaryTermRows');
   const effectiveTermRows = termRows.rows.map(truncateSalaryTermAtFirstCut);
   const playerTermSubjectIds = [...new Set(termRows.rows.filter(row => row.kind === "player").map(row => row.subject_id))];
   if (playerTermSubjectIds.length) {
@@ -136,6 +146,7 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
         [context.accountId, context.saveId, career.catalogVersion, career.worldBaseVersion, playerTermSubjectIds]);
     validatePlayerSalaryTermTrajectory(career.worldModel, career.worldDate, termStates.rows.map(truncateSalaryTermAtFirstCut));
   }
+  mark('salaryTermStatesAndValidation');
   const affectedIds = players.rows.map(player => player.occurrence_id);
   const cuts = await tx.query<{ subject_id: string; effective_on: string; has_term: boolean; has_cut: boolean; term_club_ids: string[] }>(
     `SELECT subject_id,min(effective_on)::text AS effective_on,
@@ -146,6 +157,7 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
        UNION ALL SELECT subject_id,effective_on,NULL::text AS club_id,'cut'::text AS source_kind FROM save_finance_salary_cuts
         WHERE account_id=$1 AND save_id=$2 AND kind='player' AND subject_id=ANY($3::text[])
       ) x GROUP BY subject_id`, [context.accountId, context.saveId, affectedIds]);
+  mark('contractCuts');
   const firstCut = new Map(cuts.rows.map(row => [row.subject_id, row]));
   for (const player of players.rows) {
     const transition = firstCut.get(player.occurrence_id);
@@ -195,6 +207,7 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
       subjectName: row.subject_name, clubId: row.club_id, startsOn: row.starts_on,
       endsOn: row.ends_on, monthlySalaryCents: row.monthly_salary_cents });
   }
+  mark('projection');
   return { origin: origin.date, clubs, terms };
 }
 

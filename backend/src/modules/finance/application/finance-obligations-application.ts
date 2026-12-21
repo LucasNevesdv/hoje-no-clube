@@ -25,7 +25,8 @@ import {
   type FinanceDueWork,
   type FinanceObligation,
   type FinanceObligationAlert,
-  type FinanceObligationAgenda
+  type FinanceObligationAgenda,
+  type AiPayrollDetailsPage
 } from "../domain/obligations.js";
 import type { FinanceCareer, FinanceNewEntry, FinanceNewTransaction, FinanceBatchSettlement, FinanceBatchOverdue } from "./ports.js";
 import type { FinanceTransaction } from "./transaction.js";
@@ -36,6 +37,8 @@ export interface FinanceObligationActor {
 }
 
 export interface FinanceObligationsApplication {
+  aiPayrollDetails(context: SaveContext, clubId: string, groupObligationId: string,
+    page?: number, pageSize?: number): Promise<AiPayrollDetailsPage | null>;
   agenda(context: SaveContext, clubId: string, page?: number, pageSize?: number): Promise<{
     accountId: string;
     saveId: string;
@@ -100,6 +103,16 @@ export function createFinanceObligationsApplication(
   services: Services
 ): FinanceObligationsApplication {
   return {
+    async aiPayrollDetails(context, clubId, groupObligationId, page = 1, pageSize = 50) {
+      const normalizedClubId = normalizeClubId(clubId);
+      validatePage(page, pageSize);
+      return unitOfWork.execute(async tx => {
+        const career = await tx.finance.getCareer(context);
+        if (!career || career.state !== 'ready') return null;
+        await requireClub(tx, context, career, normalizedClubId);
+        return tx.finance.readAiPayrollDetails(context, normalizedClubId, groupObligationId, page, pageSize);
+      });
+    },
     async agenda(context, clubId, page = 1, pageSize = 50) {
       const normalizedClubId = normalizeClubId(clubId);
       validatePage(page, pageSize);
@@ -530,11 +543,15 @@ async function markOverdueBatch(
   commandId: string, eventState: { index: number }, obligations: FinanceObligation[], services: Services
 ): Promise<FinanceDueProcessingResult["overdue"]> {
   const rows: FinanceBatchOverdue[] = obligations.map(item => {
-    const salary = item.sourceType === "salary.player" || item.sourceType === "salary.staff";
+    const aiPayroll = item.sourceType === 'salary.ai-payroll-group';
+    if (aiPayroll && (!Number.isInteger(item.aiPayrollMemberCount) || !item.aiPayrollMemberCount))
+      throw new Error('FINANCE_AI_PAYROLL_MEMBER_COUNT_MISSING');
+    const salary = item.sourceType === "salary.player" || item.sourceType === "salary.staff" || aiPayroll;
     return {
       obligationId: item.obligationId, sourceType: item.sourceType,
       clubId: item.payerClubId ?? item.clubId, beneficiaryId: item.beneficiaryId,
       amountCents: item.amountCents, dueDate: item.dueDate,
+      category: item.category, memberCount: item.aiPayrollMemberCount,
       eventId: salary ? services.ids.next() : null,
       eventIndex: salary ? eventState.index++ : null,
       daysLate: Math.max(0, Math.floor((Date.parse(`${career.worldDate}T00:00:00.000Z`) -
@@ -666,9 +683,23 @@ async function appendSalaryOverdueIfApplicable(
   transaction: FinanceTransaction, context: SaveContext, career: FinanceCareer,
   revision: bigint, commandId: string, eventState: { index: number }, item: FinanceObligation
 ): Promise<void> {
-  if (item.sourceType !== "salary.player" && item.sourceType !== "salary.staff") return;
+  const aiPayroll = item.sourceType === 'salary.ai-payroll-group';
+  if (!aiPayroll && item.sourceType !== "salary.player" && item.sourceType !== "salary.staff") return;
   const dueAt = Date.parse(`${item.dueDate}T00:00:00.000Z`);
   const worldAt = Date.parse(`${career.worldDate}T00:00:00.000Z`);
+  if (aiPayroll) {
+    if (!Number.isInteger(item.aiPayrollMemberCount) || !item.aiPayrollMemberCount)
+      throw new Error('FINANCE_AI_PAYROLL_MEMBER_COUNT_MISSING');
+    await appendAlertEvent(transaction, context, career, revision, commandId, eventState,
+      'finance.ai-payroll-overdue', {
+        obligationId: item.obligationId, clubId: item.payerClubId ?? item.clubId,
+        category: item.category, memberCount: item.aiPayrollMemberCount,
+        amountCents: item.amountCents, competence: item.dueDate.slice(0, 7),
+        dueDate: item.dueDate, daysLate: Math.max(0, Math.floor((worldAt - dueAt) / 86_400_000)),
+        state: 'overdue'
+      });
+    return;
+  }
   await appendAlertEvent(transaction, context, career, revision, commandId, eventState,
     "finance.salary-overdue", {
       obligationId: item.obligationId,

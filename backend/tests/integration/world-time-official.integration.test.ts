@@ -277,35 +277,61 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
         GROUP BY source_type,source_id,installment_number HAVING count(*)>1) duplicates) AS duplicate_origins`, [accountId,context.saveId,club.id]);
     expect(finance.rows[0]?.future_events).toBe(0);
     expect(finance.rows[0]?.duplicate_origins).toBe(0);
-    // This immutable official fixture starts on the first of January/July, with no career overrides:
-    // 78,348 employed athletes, one TV contract and two sponsors for each of 3,326 clubs.
-    // Count the complete workload, so omitting both an obligation and its ledger entry cannot pass.
-    expect(finance.rows[0]?.transactions).toBe(88_326);
-    expect(finance.rows[0]?.obligations).toBe(88_326);
+    // Count both economic obligations and individual AI payroll details. Aggregation must
+    // preserve every athlete's cents and origin, while the controlled club stays individual.
     const overview = await composition.financeApplication.overview(context,club.id,"month","summary");
     expect(overview?.summary.cashCents).toBe((BigInt(finance.rows[0]!.opening)+BigInt(finance.rows[0]!.cash_delta)).toString());
     const categoryTotals = await admin.query(`SELECT category,source_type,state,count(*)::int rows,sum(amount_cents)::text cents
       FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 GROUP BY category,source_type,state ORDER BY 1,2,3`, [accountId,context.saveId]);
     // Independent oracle from raw catalog fields, not generateRecurringInputs or the produced ledger.
     const expectedCategories = await admin.query(`WITH raw_amounts AS (
-      SELECT 'direitos_tv' category,'tv.initial-catalog' source_type,
+      SELECT id club_id,'direitos_tv' category,'tv.initial-catalog' source_type,
         (financial_data->'televisao'->>'valor_mensal')::numeric*100 cents
         FROM catalog_clubs WHERE source_sha256=$1
-      UNION ALL SELECT 'patrocinio','sponsor.initial-catalog',(sponsor->>'valor_mensal')::numeric*100
+      UNION ALL SELECT c.id,'patrocinio','sponsor.initial-catalog',(sponsor->>'valor_mensal')::numeric*100
         FROM catalog_clubs c CROSS JOIN LATERAL jsonb_array_elements(c.financial_data->'patrocinios_iniciais') sponsor
         WHERE c.source_sha256=$1 AND sponsor->>'categoria' IN ('master','comum')
-      UNION ALL SELECT 'salario_jogadores','salary.player',(financial_data->>'salario_mensal')::numeric*100
+      UNION ALL SELECT club_id,'salario_jogadores',
+          CASE WHEN club_id=$2 THEN 'salary.player' ELSE 'salary.ai-payroll-group' END,
+          (financial_data->>'salario_mensal')::numeric*100
         FROM catalog_players WHERE source_sha256=$1 AND club_id IS NOT NULL
+    ), economic_rows AS (
+      SELECT category,source_type,cents FROM raw_amounts WHERE source_type<>'salary.ai-payroll-group'
+      UNION ALL
+      SELECT category,source_type,sum(cents) FROM raw_amounts
+        WHERE source_type='salary.ai-payroll-group' GROUP BY club_id,category,source_type
     ) SELECT category,source_type,'settled' state,count(*)::int rows,sum(cents)::bigint::text cents,
         count(*) FILTER (WHERE cents IS NULL OR cents<=0 OR cents<>trunc(cents))::int invalid
-      FROM raw_amounts GROUP BY category,source_type ORDER BY 1,2`, [official]);
-    expect(expectedCategories.rows.map(row => ({ category: row.category, rows: row.rows, invalid: row.invalid }))).toEqual([
-      { category: "direitos_tv", rows: 3_326, invalid: 0 },
-      { category: "patrocinio", rows: 6_652, invalid: 0 },
-      { category: "salario_jogadores", rows: 78_348, invalid: 0 }
-    ]);
+      FROM economic_rows GROUP BY category,source_type ORDER BY 1,2`, [official,club.id]);
+    expect(expectedCategories.rows.every(row => row.invalid === 0)).toBe(true);
+    const expectedRows = expectedCategories.rows.reduce((sum,row) => sum + row.rows,0);
+    expect(finance.rows[0]?.transactions).toBe(expectedRows);
+    expect(finance.rows[0]?.obligations).toBe(expectedRows);
     expect(categoryTotals.rows).toEqual(expectedCategories.rows.map(row => ({ category: row.category,
       source_type: row.source_type, state: row.state, rows: row.rows, cents: row.cents })));
+    const salaryOracle = await admin.query<{ expected_members: number; actual_members: number;
+      mismatched_clubs: number; duplicate_origins: number }>(`WITH expected AS (
+        SELECT club_id,count(*)::int members,sum(((financial_data->>'salario_mensal')::numeric*100)::bigint) cents
+          FROM catalog_players WHERE source_sha256=$3 AND club_id IS NOT NULL AND club_id<>$4
+          GROUP BY club_id
+      ), actual AS (
+        SELECT g.club_id,count(d.*)::int members,coalesce(sum(d.amount_cents),0) cents
+          FROM save_finance_ai_payroll_groups g LEFT JOIN save_finance_ai_payroll_details d
+            ON d.account_id=g.account_id AND d.save_id=g.save_id AND d.group_obligation_id=g.group_obligation_id
+          WHERE g.account_id=$1 AND g.save_id=$2 AND g.category='salario_jogadores'
+          GROUP BY g.club_id
+      ) SELECT
+        (SELECT coalesce(sum(members),0)::int FROM expected) expected_members,
+        (SELECT count(*)::int FROM save_finance_ai_payroll_details WHERE account_id=$1 AND save_id=$2) actual_members,
+        (SELECT count(*)::int FROM expected e FULL JOIN actual a USING(club_id)
+          WHERE e.members IS DISTINCT FROM a.members OR e.cents IS DISTINCT FROM a.cents) mismatched_clubs,
+        (SELECT count(*)::int FROM (SELECT source_type,source_id,installment_number
+          FROM save_finance_ai_payroll_details WHERE account_id=$1 AND save_id=$2
+          GROUP BY 1,2,3 HAVING count(*)>1) x) duplicate_origins`,
+      [accountId,context.saveId,official,club.id]);
+    expect(salaryOracle.rows[0]?.actual_members).toBe(salaryOracle.rows[0]?.expected_members);
+    expect(salaryOracle.rows[0]?.mismatched_clubs).toBe(0);
+    expect(salaryOracle.rows[0]?.duplicate_origins).toBe(0);
     const ledgerIntegrity = await admin.query(`SELECT count(*)::int rows,sum(amount_cents)::text total,
       count(DISTINCT club_id)::int clubs FROM save_finance_entries WHERE account_id=$1 AND save_id=$2`, [accountId,context.saveId]);
     expect(ledgerIntegrity.rows[0]?.total).toBe("0");
@@ -328,6 +354,7 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
       FROM save_worlds WHERE account_id=$1 AND save_id=$2`, [accountId,context.saveId]);
     probes.push({ model: club.calendar_type, saveId: context.saveId, clubId: club.id, worldDate: club.world_date,
       categoryTotals: categoryTotals.rows, expectedCategories: expectedCategories.rows,
+      salaryOracle: salaryOracle.rows[0],
       ledgerIntegrity: ledgerIntegrity.rows[0], metadata: metadata.rows[0],
       reconciledClubs: reconciledClubs.rows,
       nextCommitment: state.nextCommitment, selectedClubScheduledMatches: count.rows[0]?.n,

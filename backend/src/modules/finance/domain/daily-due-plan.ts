@@ -97,13 +97,24 @@ export function planDailyDueSteps(obligations: FinanceObligation[], gameDate: st
   return { steps, balances };
 }
 
-/** PostgreSQL COLLATE "C" compares UTF-8 bytes; valid Unicode scalar strings retain code point order. */
-const utf8Encoder = new TextEncoder();
+/** TextEncoder replaces lone UTF-16 surrogates with U+FFFD. */
+const scalar = (text: string, offset: number) => {
+  const point = text.codePointAt(offset)!;
+  return point >= 0xd800 && point <= 0xdfff ? 0xfffd : point;
+};
+const utf8Bytes = (point: number) => point <= 0x7f ? 1 : point <= 0x7ff ? 2 : point <= 0xffff ? 3 : 4;
+/** PostgreSQL COLLATE "C" compares UTF-8 bytes; scalar order is equivalent. */
 export function compareFinanceUtf8(a: string, b: string): number {
-  const left = utf8Encoder.encode(a), right = utf8Encoder.encode(b);
-  for (let i = 0; i < Math.min(left.length, right.length); i++) {
-    if (left[i]! < right[i]!) return -1;
-    if (left[i]! > right[i]!) return 1;
+  let left = 0, right = 0;
+  while (left < a.length && right < b.length) {
+    const aPoint = scalar(a, left), bPoint = scalar(b, right);
+    if (aPoint < bPoint) return -1;
+    if (aPoint > bPoint) return 1;
+    left += a.codePointAt(left)! > 0xffff ? 2 : 1;
+    right += b.codePointAt(right)! > 0xffff ? 2 : 1;
   }
-  return left.length - right.length;
+  let remaining = 0;
+  while (left < a.length) { const point = scalar(a,left); remaining += utf8Bytes(point); left += a.codePointAt(left)! > 0xffff ? 2 : 1; }
+  while (right < b.length) { const point = scalar(b,right); remaining -= utf8Bytes(point); right += b.codePointAt(right)! > 0xffff ? 2 : 1; }
+  return remaining;
 }

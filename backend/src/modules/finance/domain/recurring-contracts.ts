@@ -42,16 +42,28 @@ export function addCalendarMonths(date: string, count: number): string {
 }
 
 /** Responsibility is [startsOn, endsOn). Half cents round up. */
-export function salaryForCompetence(term: EffectiveSalaryTerm, competence: string): RecurringInstallment | null {
-  assertCalendarDate(term.startsOn);
-  assertCalendarDate(term.endsOn);
+export function salaryForCompetence(term: EffectiveSalaryTerm, competence: string,
+  knownBounds?: ReturnType<typeof monthBounds>, validatedDates?: Set<string>): RecurringInstallment | null {
+  if (!validatedDates?.has(term.startsOn)) {
+    assertCalendarDate(term.startsOn);
+    validatedDates?.add(term.startsOn);
+  }
+  if (!validatedDates?.has(term.endsOn)) {
+    assertCalendarDate(term.endsOn);
+    validatedDates?.add(term.endsOn);
+  }
   if (term.endsOn <= term.startsOn) throw new FinanceInputError("Vigência salarial inválida.");
-  const bounds = monthBounds(competence);
+  const bounds = knownBounds ?? monthBounds(competence);
   const first = term.startsOn > bounds.start ? term.startsOn : bounds.start;
   const last = term.endsOn < bounds.end ? term.endsOn : bounds.end;
   if (first >= last) return null;
   const monthly = BigInt(term.monthlySalaryCents);
   if (monthly < 0n || monthly > POSTGRES_BIGINT_MAX) throw new FinanceInputError("Salário inválido.");
+  // An entire civil month produces exactly the stored monthly amount.
+  if (first === bounds.start && last === bounds.end) {
+    if (monthly === 0n) return null;
+    return { competence, dueDate: bounds.dueDate, amountCents: monthly.toString(), installmentNumber: 1 };
+  }
   const days = (Date.parse(`${last}T00:00:00Z`) - Date.parse(`${first}T00:00:00Z`)) / 86_400_000;
   const amount = (monthly * BigInt(days) + BigInt(bounds.days) / 2n) / BigInt(bounds.days);
   if (amount === 0n) return null;

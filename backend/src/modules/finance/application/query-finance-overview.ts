@@ -17,7 +17,8 @@ export function createFinanceOverviewQuery(unitOfWork: UnitOfWork<FinanceTransac
     return unitOfWork.execute(async tx => {
       if (await tx.finance.isWorldAdvanceProcessing(context)) throw new SaveLifecycleConflictError("Aguarde o calendário concluir os efeitos deste dia.");
       const career = await tx.finance.getCareer(context);
-      if (!career || career.state !== "ready" || career.selectedClubId !== clubId || !career.worldDate) return null;
+      if (!career || career.state !== "ready" || !career.worldDate ||
+          !await tx.finance.isClubInSave(context, career, clubId)) return null;
       const bounds = calendarBounds(career.worldDate, period);
       const data = await tx.finance.readOverviewData(context, clubId, career.worldDate, bounds.start, page, pageSize, view === "full");
       if (!data) return null;

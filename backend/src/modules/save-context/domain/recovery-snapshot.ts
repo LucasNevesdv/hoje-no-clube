@@ -44,7 +44,7 @@ const financeEventTypes = new Set(financeCommandEventTypes.values());
 const obligationEventTypes = new Set([
   "finance.obligation-recorded", "finance.obligation-settled",
   "finance.obligation-insufficient-funds", "finance.obligation-shortfall-updated",
-  "finance.obligation-alert-cleared", "finance.salary-overdue"
+  "finance.obligation-alert-cleared", "finance.salary-overdue", "finance.ai-payroll-overdue"
 ]);
 
 function parseStoredInteger(value: JsonValue | undefined, allowNegative: boolean, allowZero: boolean): bigint | null {
@@ -308,7 +308,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     const createdEvent = eventsById.get(String(obligation.created_event_id));
     const createdCommand = commandsById.get(String(createdEvent?.command_id));
     const recurringCreation = createdCommand?.command_type === "finance.recurring-batch" &&
-      ["salary.player", "salary.staff", "tv.initial-catalog", "sponsor.initial-catalog"].includes(String(obligation.source_type)) &&
+      ["salary.player", "salary.staff", "salary.ai-payroll-group", "tv.initial-catalog", "sponsor.initial-catalog"].includes(String(obligation.source_type)) &&
       obligation.created_by_type === "system" && obligation.created_by_id === "worker:finance-recurring" &&
       createdEvent?.correlation_id === createdEvent?.command_id &&
       recurringBatchEvents.has(String(createdEvent?.command_id)) &&
@@ -352,7 +352,78 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     obligationById.set(id, obligation);
     obligationOrigins.add(origin);
   }
+  const payrollGroups = rows("save_finance_ai_payroll_groups");
+  const payrollDetails = rows("save_finance_ai_payroll_details");
+  const payrollById = new Map<string, SnapshotRow>();
+  const payrollBusinessKeys = new Set<string>();
+  const payrollDetailsByGroup = new Map<string, { count: number; sum: bigint }>();
+  for (const group of payrollGroups) {
+    const id = String(group.group_obligation_id ?? "");
+    const obligation = obligationById.get(id);
+    const amount = parseStoredInteger(group.expected_amount_cents, false, false);
+    const count = group.expected_count;
+    const competence = group.competence;
+    const due = group.due_date;
+    const businessKey = `${String(group.club_id)}\u0000${String(group.category)}\u0000${String(competence)}`;
+    const expectedDue = isCalendarDate(competence)
+      ? new Date(Date.parse(`${competence.slice(0, 7)}-01T00:00:00Z`) +
+          32 * 86_400_000).toISOString().slice(0, 7) : "";
+    const monthEnd = expectedDue ? new Date(Date.parse(`${expectedDue}-01T00:00:00Z`) -
+      86_400_000).toISOString().slice(0, 10) : "";
+    if (!id || payrollById.has(id) || payrollBusinessKeys.has(businessKey) ||
+        group.source_sha256 !== save.catalog_version_sha256 ||
+        !hasCatalogClub(String(group.club_id)) || !openingsByClub.has(String(group.club_id)) ||
+        group.club_id === world?.selected_club_id ||
+        !["salario_jogadores", "salario_funcionarios"].includes(String(group.category)) ||
+        !isCalendarDate(competence) || !competence.endsWith("-01") ||
+        !isCalendarDate(due) || due !== monthEnd ||
+        typeof count !== "number" || !Number.isSafeInteger(count) || count < 1 || amount === null ||
+        !obligation || obligation.source_type !== "salary.ai-payroll-group" ||
+        obligation.direction !== "payable" || obligation.counterparty_type !== "organization" ||
+        obligation.club_id !== group.club_id || obligation.category !== group.category ||
+        obligation.due_date !== due || obligation.amount_cents !== group.expected_amount_cents) {
+      issues.push("FINANCE_AI_PAYROLL_GROUP_INVALID");
+    }
+    payrollById.set(id, group);
+    payrollBusinessKeys.add(businessKey);
+  }
+  const detailOrigins = new Set<string>();
+  for (const detail of payrollDetails) {
+    const id = String(detail.group_obligation_id ?? "");
+    const group = payrollById.get(id);
+    const sourceType = String(detail.source_type ?? "");
+    const origin = `${sourceType}\u0000${String(detail.source_id)}\u0000${String(detail.installment_number)}`;
+    const amount = parseStoredInteger(detail.amount_cents, false, false);
+    if (!group || detailOrigins.has(origin) || obligationOrigins.has(origin) || amount === null ||
+        !["salary.player", "salary.staff"].includes(sourceType) ||
+        (sourceType === "salary.player" ? "salario_jogadores" : "salario_funcionarios") !== detail.category ||
+        detail.club_id !== group.club_id || detail.category !== group.category ||
+        detail.due_date !== group.due_date ||
+        typeof detail.source_id !== "string" || !detail.source_id ||
+        typeof detail.beneficiary_id !== "string" || !detail.beneficiary_id ||
+        typeof detail.beneficiary_name !== "string" || !detail.beneficiary_name ||
+        typeof detail.origin_fingerprint !== "string" || !/^[0-9a-f]{64}$/.test(detail.origin_fingerprint) ||
+        typeof detail.installment_number !== "number" || !Number.isSafeInteger(detail.installment_number) ||
+        detail.installment_number < 1) issues.push("FINANCE_AI_PAYROLL_DETAIL_INVALID");
+    detailOrigins.add(origin);
+    const totals = payrollDetailsByGroup.get(id) ?? { count: 0, sum: 0n };
+    totals.count += 1;
+    totals.sum += amount ?? 0n;
+    payrollDetailsByGroup.set(id, totals);
+  }
+  for (const [id, group] of payrollById) {
+    const totals = payrollDetailsByGroup.get(id);
+    if (!totals || totals.count !== group.expected_count ||
+        totals.sum.toString() !== String(group.expected_amount_cents))
+      issues.push("FINANCE_AI_PAYROLL_RECONCILIATION_INVALID");
+  }
+  for (const obligation of obligations) {
+    if (obligation.source_type === "salary.ai-payroll-group" &&
+        !payrollById.has(String(obligation.obligation_id)))
+      issues.push("FINANCE_AI_PAYROLL_GROUP_MISSING");
+  }
   const salaryOverdueObligationIds = new Set<string>();
+  const aiPayrollOverdueIds = new Set<string>();
   for (const event of eventRows) {
     if (!obligationEventTypes.has(String(event.event_type))) continue;
     const payload = event.payload && typeof event.payload === "object" && !Array.isArray(event.payload)
@@ -364,6 +435,27 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
       if (!obligation || obligation.settlement_event_id !== event.event_id || payload?.transactionId !== obligation.settlement_transaction_id) {
         issues.push("FINANCE_OBLIGATION_EVENT_ORPHANED");
       }
+      if (!outboxEventIds.has(String(event.event_id))) issues.push("FINANCE_OBLIGATION_OUTBOX_MISSING");
+    } else if (event.event_type === "finance.ai-payroll-overdue") {
+      const id = String(payload?.obligationId ?? "");
+      const obligation = obligationById.get(id);
+      const group = payrollById.get(id);
+      const due = obligation?.due_date;
+      const effective = event.effective_game_date;
+      const elapsed = isCalendarDate(due) && isCalendarDate(effective)
+        ? Math.floor((Date.parse(`${effective}T00:00:00Z`) - Date.parse(`${due}T00:00:00Z`)) / 86_400_000) : -1;
+      if (!group || !obligation || aiPayrollOverdueIds.has(id) ||
+          obligation.source_type !== "salary.ai-payroll-group" ||
+          !["overdue", "settled"].includes(String(obligation.state)) ||
+          payload?.clubId !== obligation.club_id || payload?.category !== obligation.category ||
+          payload?.memberCount !== group.expected_count ||
+          payload?.amountCents !== String(obligation.amount_cents) || payload?.dueDate !== due ||
+          payload?.competence !== String(due).slice(0, 7) || payload?.daysLate !== elapsed ||
+          payload?.state !== "overdue" || elapsed < 0 ||
+          !["finance.obligations-process-due", "finance.obligations-process-due-step"].includes(
+            String(commandsById.get(String(event.command_id))?.command_type)))
+        issues.push("FINANCE_AI_PAYROLL_OVERDUE_EVENT_INVALID");
+      aiPayrollOverdueIds.add(id);
       if (!outboxEventIds.has(String(event.event_id))) issues.push("FINANCE_OBLIGATION_OUTBOX_MISSING");
     } else if (event.event_type === "finance.salary-overdue") {
       const id = String(payload?.obligationId ?? "");

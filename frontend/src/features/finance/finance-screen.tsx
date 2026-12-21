@@ -2,7 +2,8 @@ import { CategoryPaymentPanel, categoryLabel } from "./category-payment.js";
 import { useEffect, useState } from "react";
 import type { SaveView } from "../../api/saves-api.js";
 import { navigateCareer } from "../squad/squad-screen.js";
-import { getFinance, money, simulateImpact, type ImpactResult, type Overview, type Projection } from "./finance-api.js";
+import { getAiPayrollDetails, getFinance, money, searchFinanceClubs, simulateImpact,
+  type AiPayrollDetailsPage, type FinanceClubSearch, type ImpactResult, type Overview, type Projection } from "./finance-api.js";
 import { decimalCents, type Impact } from "./impact.js";
 import "./finance.css";
 
@@ -67,19 +68,66 @@ function ProjectionView({value}:{value:Projection}) {
     <label>Cenário<select value={scenario} onChange={e=>setScenario(e.target.value)}>{value.scenarios.map(row=><option key={row.name}>{row.name}</option>)}</select></label>
     <p>Estimativas sem contrato: receitas {selected.incomePercent}% e despesas {selected.expensePercent}% da média. Salário, TV e patrocínio contratados não são extrapolados.</p><p>Estimado: {money(selected.estimatedCents)} · Saldo: <strong>{money(selected.balanceCents)}</strong></p></article>;
 }
+function PayrollDetailDisclosure({saveId,clubId,obligationId}:{saveId:string;clubId:string;obligationId:string}) {
+  const [opened,setOpened]=useState(false),[page,setPage]=useState(1);
+  const [result,setResult]=useState<AiPayrollDetailsPage|null>(null),[error,setError]=useState(false);
+  useEffect(()=>{if(!opened)return;const controller=new AbortController();setResult(null);setError(false);
+    getAiPayrollDetails(saveId,clubId,obligationId,page,controller.signal)
+      .then(value=>{if(!controller.signal.aborted)setResult(value);})
+      .catch(()=>{if(!controller.signal.aborted)setError(true);});
+    return()=>controller.abort();},[opened,page,saveId,clubId,obligationId]);
+  return <details className="finance-payroll-details" onToggle={event=>setOpened(event.currentTarget.open)}>
+    <summary>Ver salários individuais desta folha</summary>
+    {opened&&(error?<p role="alert">Não foi possível consultar os salários. Feche e abra para tentar novamente.</p>:!result?
+      <p role="status">Consultando os salários desta folha…</p>:<>
+        <p>{result.total} salários · Total {money(result.amountCents)} · Vencimento {result.dueDate}</p>
+        <ul>{result.details.map(row=><li key={`${row.sourceType}:${row.sourceId}:${row.installmentNumber}`}>
+          <span>{row.beneficiaryName}</span><strong>{money(row.amountCents)}</strong>
+        </li>)}</ul>
+        <nav className="finance-actions" aria-label="Paginação dos salários individuais">
+          <button type="button" disabled={page<=1} onClick={()=>setPage(value=>value-1)}>Anterior</button>
+          <span>Página {page} de {Math.max(1,Math.ceil(result.total/result.pageSize))}</span>
+          <button type="button" disabled={page*result.pageSize>=result.total} onClick={()=>setPage(value=>value+1)}>Próxima</button>
+        </nav>
+      </>)}
+  </details>;
+}
 export function FinanceScreen({save}:{save:SaveView}) {return <FinanceScreenContent key={save.id+":"+save.club.id} save={save}/>;}
 function FinanceScreenContent({save}:{save:SaveView}) {
   const [period,setPeriod]=useState<'month'|'year'>('month'),[page,setPage]=useState(1),[pageSize,setPageSize]=useState(25),[attempt,setAttempt]=useState(0);
+  const [viewClub,setViewClub]=useState(save.club),[clubSearch,setClubSearch]=useState(''),[clubSearchAttempt,setClubSearchAttempt]=useState(0);
+  const [clubResults,setClubResults]=useState<FinanceClubSearch|null>(null),[clubSearchError,setClubSearchError]=useState(false),[clubSearching,setClubSearching]=useState(false);
   const [data,setData]=useState<Overview|null>(null),[error,setError]=useState(false),[refreshing,setRefreshing]=useState(true);
   useEffect(()=>{const controller=new AbortController();setRefreshing(true);setError(false);
-    getFinance(save.id,save.club.id,period,'full',page,controller.signal,pageSize).then(value=>{if(!controller.signal.aborted){setData(value);setRefreshing(false);}}).catch(()=>{if(!controller.signal.aborted){setError(true);setRefreshing(false);}});
-    return()=>controller.abort();},[save.id,save.club.id,period,page,pageSize,attempt]);
+    getFinance(save.id,viewClub.id,period,'full',page,controller.signal,pageSize).then(value=>{if(!controller.signal.aborted){setData(value);setRefreshing(false);}}).catch(()=>{if(!controller.signal.aborted){setError(true);setRefreshing(false);}});
+    return()=>controller.abort();},[save.id,viewClub.id,period,page,pageSize,attempt]);
+  useEffect(()=>{if(!clubSearchAttempt)return;const controller=new AbortController();setClubSearching(true);setClubSearchError(false);
+    searchFinanceClubs(save.id,clubSearch.trim(),controller.signal).then(value=>{if(!controller.signal.aborted){setClubResults(value);setClubSearching(false);}})
+      .catch(()=>{if(!controller.signal.aborted){setClubSearchError(true);setClubSearching(false);}});
+    return()=>controller.abort();},[save.id,clubSearchAttempt]);
   useEffect(()=>{document.getElementById('finance-heading')?.focus();},[save.id]);
-  return <main className="finance-screen"><a href={`/career/${save.id}`} onClick={navigateCareer}>← Voltar à central</a><header><p className="auth-eyebrow">{save.club.name} · {data?.gameDate??save.worldDate}</p><h1 id="finance-heading" tabIndex={-1}>Financeiro</h1></header>
+  const isControlled=viewClub.id===save.club.id;
+  const selectClub=(club:{id:string;name:string})=>{setViewClub(club);setPage(1);setData(null);setError(false);setClubResults(null);};
+  return <main className="finance-screen"><a href={`/career/${save.id}`} onClick={navigateCareer}>← Voltar à central</a><header><p className="auth-eyebrow">{viewClub.name} · {data?.gameDate??save.worldDate}</p><h1 id="finance-heading" tabIndex={-1}>Financeiro</h1></header>
+    <section className="finance-club-lookup" aria-label="Consultar finanças de outro clube">
+      <form onSubmit={event=>{event.preventDefault();setClubSearchAttempt(value=>value+1);}}>
+        <label>Consultar clube da IA<input value={clubSearch} maxLength={80} onChange={event=>setClubSearch(event.target.value)} placeholder="Nome do clube"/></label>
+        <button type="submit">Buscar clube</button>
+        {!isControlled&&<button type="button" onClick={()=>selectClub(save.club)}>Voltar ao meu clube</button>}
+      </form>
+      {clubSearching&&<p role="status">Buscando clubes…</p>}
+      {clubSearchError&&<p role="alert">Não foi possível buscar clubes. Tente novamente.</p>}
+      {clubResults&&<div className="finance-club-results"><p>{clubResults.total} clubes encontrados. Mostrando até 20.</p>
+        {clubResults.items.length?clubResults.items.map(club=><button key={club.id} type="button" onClick={()=>selectClub(club)}>
+          {club.name} <small>{club.countryName} · {club.divisionName}</small>
+        </button>):<p>Nenhum clube encontrado. Confira o nome.</p>}
+      </div>}
+    </section>
     <div className="finance-actions"><label>Período<select aria-label="Período" value={period} onChange={e=>{setPeriod(e.target.value as 'month'|'year');setPage(1);}}><option value="month">Mês civil</option><option value="year">Ano civil</option></select></label><button onClick={()=>setAttempt(a=>a+1)}>Atualizar financeiro</button></div>
     {error?<div role="alert"><p>Não foi possível consultar o financeiro desta carreira.</p><button onClick={()=>setAttempt(a=>a+1)}>Tentar novamente</button></div>:!data?<p role="status">Consultando o livro financeiro…</p>:<>
       <section className="finance-summary" aria-label="Resumo financeiro"><div><span>Caixa disponível</span><strong>{money(data.summary.cashCents)}</strong><small>Compromissos futuros não bloqueiam o caixa.</small></div><div><span>Líquido do período</span><strong>{money(data.summary.netCents)}</strong><small>{data.period.start} a {data.gameDate}</small></div><div><span>Receita operacional</span><strong>{money(data.summary.revenueCents)}</strong><small>Despesa: {money(data.summary.expenseCents)}</small></div></section>
-      <CategoryPaymentPanel key={data.saveId} overview={data} refreshing={refreshing} refresh={()=>setAttempt(a=>a+1)}/>
+      {isControlled?<CategoryPaymentPanel key={data.saveId} overview={data} refreshing={refreshing} refresh={()=>setAttempt(a=>a+1)}/>:
+        <p>Consulta do clube da IA. Os pagamentos deste clube são processados pelo calendário.</p>}
       {data.composition&&<section className="finance-section" aria-labelledby="composition-heading"><h2 id="composition-heading">Composição do período</h2>
         {data.composition.categories.map(row=><div className="finance-category" key={row.category}><strong>{categoryLabel(row.category)}</strong><p>Receitas {money(row.revenueCents)} · Despesas {money(row.expenseCents)} · Resultado {money(row.resultCents)}</p></div>)}
         <p>Resultado operacional: <strong>{money(data.composition.operationalResultCents)}</strong></p>
@@ -87,11 +135,11 @@ function FinanceScreenContent({save}:{save:SaveView}) {
         <p>Líquido no caixa: <strong>{money(data.composition.netCents)}</strong>. Resultado operacional + movimentos não operacionais.</p>
       </section>}
       <section className="finance-section" aria-labelledby="statement-heading"><h2 id="statement-heading">Extrato</h2><p>Abertura {money(data.summary.openingCents)} · Valores realizados até {data.gameDate}</p>
-        <div className="finance-ledger">{data.entries?.length?data.entries.map(row=><article key={row.id}><time>{row.date}</time><div><strong>{row.classification}</strong><p>{categoryLabel(row.category)}</p>{row.originalTransactionId&&<small>Estorno de {row.originalClassification??"movimento"} · {categoryLabel(row.category)} · {row.originalDate??"data indisponível"}</small>}</div><strong className={BigInt(row.cents)<0n?'finance-negative':'finance-positive'}>{money(row.cents)}</strong></article>):<p>Sem movimentos neste período.</p>}</div>
+        <div className="finance-ledger">{data.entries?.length?data.entries.map(row=><article key={row.id}><time>{row.date}</time><div><strong>{row.classification}</strong><p>{categoryLabel(row.category)}</p>{row.originalTransactionId&&<small>Estorno de {row.originalClassification??"movimento"} · {categoryLabel(row.category)} · {row.originalDate??"data indisponível"}</small>}{row.groupObligationId&&<PayrollDetailDisclosure saveId={save.id} clubId={viewClub.id} obligationId={row.groupObligationId}/>}</div><strong className={BigInt(row.cents)<0n?'finance-negative':'finance-positive'}>{money(row.cents)}</strong></article>):<p>Sem movimentos neste período.</p>}</div>
         <nav className="finance-actions" aria-label="Paginação do extrato"><button disabled={page<=1} onClick={()=>setPage(p=>p-1)}>Anterior</button><span>Página {page} de {Math.max(1,Math.ceil(data.pagination.total/pageSize))} · {data.pagination.total} movimentos</span><button disabled={page*pageSize>=data.pagination.total} onClick={()=>setPage(p=>p+1)}>Próxima</button><label>Movimentos por página<select value={pageSize} onChange={e=>{setPageSize(Number(e.target.value));setPage(1);}}>{[1,10,25,50].map(n=><option key={n}>{n}</option>)}</select></label></nav>
       </section>
       <section className="finance-section"><h2>Agenda</h2>{['Vence hoje','Em atraso','A vencer'].map(group=>{const rows=data.agenda?.filter(row=>group==='Vence hoje'?row.date===data.gameDate:group==='Em atraso'?row.date<data.gameDate:row.date>data.gameDate)??[];return <div key={group}><h3>{group}</h3>{rows.length?rows.map(row=><p className="finance-due" key={row.id}><time>{row.date}</time> · {row.direction==='payable'?'Pagar':'Receber'} · {row.beneficiary} · {categoryLabel(row.category)} <strong>{money(row.cents)}</strong>{row.date<data.gameDate&&<small>{row.state==='overdue'?'Atraso registrado':'Vencido · aguardando processamento'}</small>}</p>):<p>Sem obrigações neste grupo.</p>}</div>;})}</section>
-      <section className="finance-section"><h2>Projeções</h2><div className="finance-projections">{data.projections?.map((value,i)=><ProjectionView key={i} value={value}/>)}</div><ImpactSimulator key={data.saveId+data.revision} overview={data}/></section>
+      <section className="finance-section"><h2>Projeções</h2><div className="finance-projections">{data.projections?.map((value,i)=><ProjectionView key={i} value={value}/>)}</div>{isControlled&&<ImpactSimulator key={data.saveId+data.revision} overview={data}/>}</section>
     </>}
   </main>;
 }

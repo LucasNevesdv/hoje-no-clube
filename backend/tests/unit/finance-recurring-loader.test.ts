@@ -6,6 +6,18 @@ import {assignChosenClubContracts} from "../../src/modules/world-initialization/
 const context={accountId:"account",saveId:"save"},clubA={id:"A",name:"A",financial_data:{}},clubB={id:"B",name:"B",financial_data:{}};
 const origin={date:"2027-01-01",source:"initialization_event" as const,referenceId:"event"};
 const hasher={hash:(value:unknown)=>JSON.stringify(value)};
+it('returns schedule contracts without querying salary state when due is not eligible', async () => {
+  const calls: string[] = [];
+  const tx = { query: async <Row extends Record<string, unknown>>(sql: string): Promise<{rows:Row[]}> => {
+    calls.push(sql);
+    throw new Error('Salary state must not be queried before due');
+  } };
+  const career = { worldDate:'2027-01-01' } as FinanceCareer;
+  const result = await loadRecurringContracts(tx, context, career, origin,
+    [clubA,clubB], '2027-01', '2027-01', false);
+  expect(result).toEqual({ origin:'2027-01-01', clubs:[clubA,clubB], terms:[] });
+  expect(calls).toEqual([]);
+});
 function fixture(model:1|2,scenario:"future"|"transferred"|"zero",options:{salary?:string;years?:number;futureCut?:boolean;termStart?:string}={}){
  const future=scenario==="future",zero=scenario==="zero",current=future||zero?"A":"B",start=options.termStart??(future?"2027-07-01":"2027-01-16");
  const career:FinanceCareer={accountId:context.accountId,saveId:context.saveId,catalogVersion:"pinned",worldBaseVersion:1,worldModel:model,

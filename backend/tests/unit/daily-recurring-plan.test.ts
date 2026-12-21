@@ -1,7 +1,34 @@
 import { expect, it } from 'vitest';
-import { applyMaterializedRecurringInputs, planDailyRecurringBatches } from '../../src/modules/finance/application/daily-recurring-plan.js';
+import { applyMaterializedRecurringInputs, planDailyRecurringBatches,
+  recurringDueStageEligible } from '../../src/modules/finance/application/daily-recurring-plan.js';
 import { generateRecurringInputs } from '../../src/modules/finance/application/recurring-inputs.js';
 import { nodePayloadHasher } from '../../src/modules/save-context/infrastructure/postgres/node-runtime-services.js';
+
+it('skips salary term loading only while no due-stage batch is payable', () => {
+  expect(recurringDueStageEligible('2027-01-01', '2027-01-01', null)).toBe(false);
+  expect(recurringDueStageEligible('2027-01-01', '2027-01-30', null)).toBe(false);
+  expect(recurringDueStageEligible('2027-01-01', '2027-01-31', null)).toBe(true);
+  expect(recurringDueStageEligible('2027-01-01', '2027-02-01',
+    { competence: '2027-01-01', cursorClubId: 'club-15', completed: false })).toBe(true);
+  expect(recurringDueStageEligible('2027-01-01', '2027-02-01',
+    { competence: '2027-01-01', cursorClubId: null, completed: true })).toBe(false);
+  expect(recurringDueStageEligible('2027-01-01', '2027-02-28',
+    { competence: '2027-01-01', cursorClubId: null, completed: true })).toBe(true);
+});
+
+it('produces identical schedule batches with salary terms deferred until due', () => {
+  const clubs = [{ id:'club-a', name:'Club A', financial_data:{
+    televisao:{ pagamento:'mensal', valor_anual:120, valor_mensal:10 } } }];
+  const terms = [{ termId:'player-a', kind:'player' as const, subjectId:'player-a',
+    subjectName:'Player A', clubId:'club-a', startsOn:'2027-01-01', endsOn:'2028-01-01',
+    monthlySalaryCents:'100' }];
+  const full = planDailyRecurringBatches({origin:'2027-01-01',clubs,terms},'2027-01-01',
+    {schedule:null,due:null},[],'catalog',nodePayloadHasher);
+  const scheduleOnly = planDailyRecurringBatches({origin:'2027-01-01',clubs,terms:[]},'2027-01-01',
+    {schedule:null,due:null},[],'catalog',nodePayloadHasher);
+  expect(scheduleOnly).toEqual(full);
+  expect(full.batches.some(batch => batch.stage === 'due')).toBe(false);
+});
 
 it('reproduces 16-club cursors, including the final partial batch and both stages', () => {
   const clubs = Array.from({length:17},(_,i)=>({id:`club-${String(i).padStart(2,'0')}`,

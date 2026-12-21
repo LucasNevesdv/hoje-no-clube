@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-21T19:12:17.623Z",
+  "checks": [
+    {
+      "name": "qa-identity",
+      "passed": true
+    },
+    {
+      "name": "qa-clean-official",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "official-worker-paid-day",
+      "passed": true,
+      "worldDate": "2027-01-31"
+    },
+    {
+      "name": "paid-ai-group-reconciled",
+      "passed": true,
+      "group": {
+        "group_obligation_id": "01a29a04-e7b9-7e65-bfc2-ab377b1929bb",
+        "expected_count": 18,
+        "expected_amount_cents": "11815000",
+        "state": "settled",
+        "settlement_transaction_id": "01a29a04-ea28-7246-a052-c4778f40352e",
+        "detail_count": 18,
+        "detail_sum": "11815000"
+      }
+    },
+    {
+      "name": "paid-ai-ledger-exact",
+      "passed": true,
+      "entries": 2,
+      "total": "0",
+      "debit": "-11815000",
+      "credit": "11815000"
+    },
+    {
+      "name": "qa-clean-after",
+      "passed": true
+    }
+  ],
+  "screenshots": [],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 42,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  },
+  "clubs": {
+    "controlled": "Sandefjord Fotball",
+    "ai": "APEA Akrotiriou"
+  },
+  "targetDate": "2027-01-31",
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 42,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  }
+}

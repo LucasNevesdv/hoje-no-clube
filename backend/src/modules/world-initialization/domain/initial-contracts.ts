@@ -49,12 +49,17 @@ export function seededIndex(seed: string, purpose: string, upperBound: number): 
 }
 
 function seededValue(seed: string, purpose: string): bigint {
-  let value = 0xcbf29ce484222325n;
+  // FNV-1a 64-bit, represented as two unsigned 32-bit halves. This keeps the
+  // historical code-point hash exactly while avoiding BigInt in the hot loop.
+  let high = 0xcbf29ce4;
+  let low = 0x84222325;
   const input = `${seed}:${purpose}`;
-  const mask = 0xffffffffffffffffn;
   for (const character of input) {
-    value ^= BigInt(character.codePointAt(0) ?? 0);
-    value = (value * 0x100000001b3n) & mask;
+    low = (low ^ (character.codePointAt(0) ?? 0)) >>> 0;
+    const product = low * 0x1b3;
+    high = (Math.imul(high, 0x1b3) + Math.imul(low, 0x100) +
+      Math.floor(product / 0x100000000)) >>> 0;
+    low = product >>> 0;
   }
-  return value;
+  return (BigInt(high) << 32n) | BigInt(low);
 }

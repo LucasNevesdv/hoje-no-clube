@@ -16,6 +16,15 @@ export interface DailyRecurringBatch {
   inputs: CreateFinanceObligationInput[];
 }
 
+/** Salary contracts are needed only once the due-stage cursor reaches a payable date. */
+export function recurringDueStageEligible(origin: string, gameDate: string,
+  dueProgress: RecurringProgress | null): boolean {
+  const nextCompetence = dueProgress?.completed
+    ? addCalendarMonths(dueProgress.competence, 1)
+    : dueProgress?.competence ?? `${origin.slice(0, 7)}-01`;
+  return monthBounds(nextCompetence.slice(0, 7)).dueDate <= gameDate;
+}
+
 /** Applies saved origins to an already generated candidate without regenerating 88k terms. */
 export function applyMaterializedRecurringInputs(
   candidate: ReturnType<typeof planDailyRecurringBatches>,
@@ -38,7 +47,9 @@ export function applyMaterializedRecurringInputs(
 export function planDailyRecurringBatches(contracts: RecurringContracts, gameDate: string,
   progress: { schedule: RecurringProgress | null; due: RecurringProgress | null },
   existing: MaterializedRecurringInput[], catalogVersion: string,
-  hasher: PayloadHasher): { batches: DailyRecurringBatch[]; finalProgress: typeof progress } {
+  hasher: PayloadHasher, reportStage?: (name: string, elapsedMs: number) => void):
+  { batches: DailyRecurringBatch[]; finalProgress: typeof progress } {
+  const indexedAt = reportStage ? performance.now() : 0;
   const clubs = [...contracts.clubs].sort((a,b)=>compareFinanceUtf8(a.id,b.id));
   const termsByClub = new Map<string, Array<{ order: number; term: EffectiveSalaryTerm }>>();
   contracts.terms.forEach((term, order) => {
@@ -46,6 +57,8 @@ export function planDailyRecurringBatches(contracts: RecurringContracts, gameDat
     rows.push({ order, term });
     termsByClub.set(term.clubId, rows);
   });
+  if (reportStage) reportStage('index', performance.now() - indexedAt);
+  let generationMs = 0, originFilterMs = 0, cursorMs = 0, buildMs = 0, normalizeMs = 0;
   const persisted = new Map(existing.map(row=>[recurringIdentity(row.input),row]));
   const finalProgress = { schedule: progress.schedule ? {...progress.schedule} : null,
     due: progress.due ? {...progress.due} : null };
@@ -54,6 +67,7 @@ export function planDailyRecurringBatches(contracts: RecurringContracts, gameDat
     addCalendarMonths(prior.competence,1) : prior?.competence ?? initialCompetence;
   const batches: DailyRecurringBatch[] = [];
   while (true) {
+    const cursorAt = reportStage ? performance.now() : 0;
     const nextSchedule = next(finalProgress.schedule), nextDue = next(finalProgress.due);
     const stage: 'schedule' | 'due' = nextSchedule <= nextDue ? 'schedule' : 'due';
     const competence = stage === 'schedule' ? nextSchedule : nextDue;
@@ -68,7 +82,15 @@ export function planDailyRecurringBatches(contracts: RecurringContracts, gameDat
       terms: stage === 'due' ? selectedClubs.flatMap(club=>termsByClub.get(club.id) ?? [])
         .sort((a,b)=>a.order-b.order).map(row=>row.term) : []
     };
-    const generated = generateRecurringInputs(scopedContracts,competence.slice(0,7),stage,hasher);
+    if (reportStage) cursorMs += performance.now() - cursorAt;
+    const generationAt = reportStage ? performance.now() : 0;
+    const generated = generateRecurringInputs(scopedContracts,competence.slice(0,7),stage,hasher,
+      reportStage ? (name, elapsedMs) => {
+        if (name === 'build') buildMs += elapsedMs;
+        else if (name === 'normalize') normalizeMs += elapsedMs;
+      } : undefined);
+    if (reportStage) generationMs += performance.now() - generationAt;
+    const filterAt = reportStage ? performance.now() : 0;
     const inputs = unmaterializedRecurringInputsIndexed(generated,persisted,catalogVersion);
     const completed = selectedClubs.length < 16;
     const cursorClubId = completed ? null : selectedClubs.at(-1)?.id ?? prior?.cursorClubId ?? null;
@@ -81,6 +103,12 @@ export function planDailyRecurringBatches(contracts: RecurringContracts, gameDat
       if (persisted.has(identity)) throw new Error('FINANCE_RECURRING_DUPLICATE_IDENTITY');
       persisted.set(identity,{input,sourceSha256:catalogVersion});
     }
+    if (reportStage) originFilterMs += performance.now() - filterAt;
   }
+  reportStage?.('cursor',cursorMs);
+  reportStage?.('generation',generationMs);
+  reportStage?.('build',buildMs);
+  reportStage?.('normalize',normalizeMs);
+  reportStage?.('originFilter',originFilterMs);
   return {batches,finalProgress};
 }
