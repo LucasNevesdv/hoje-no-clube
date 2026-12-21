@@ -1,0 +1,156 @@
+{
+  "at": "2026-12-21T17:48:31.190Z",
+  "checks": [
+    {
+      "name": "qa-identity",
+      "passed": true
+    },
+    {
+      "name": "preflight-empty-m40",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "fault-injected-after-write",
+      "passed": true,
+      "fault": "QA_E3_FAULT_BEFORE_COMMIT"
+    },
+    {
+      "name": "atomic-rollback-no-side-effects",
+      "passed": true
+    },
+    {
+      "name": "retry-settles-once",
+      "passed": true
+    },
+    {
+      "name": "replay-no-duplicates",
+      "passed": true
+    },
+    {
+      "name": "postflight-clean",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 40,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  },
+  "baseline": {
+    "revision": "3",
+    "obligation_state": "scheduled",
+    "transactions": 0,
+    "entries": 0,
+    "receipts": 3,
+    "events": 3,
+    "outbox": 3,
+    "recurring": 0,
+    "queue": 0,
+    "arm": 0
+  },
+  "afterFault": {
+    "revision": "3",
+    "obligation_state": "scheduled",
+    "transactions": 0,
+    "entries": 0,
+    "receipts": 3,
+    "events": 3,
+    "outbox": 3,
+    "recurring": 0,
+    "queue": 0,
+    "arm": 0
+  },
+  "first": {
+    "changed": true,
+    "writeStages": {
+      "openingsMs": 90.26420000000053,
+      "openingsMsSerializationMs": 0,
+      "openingsMsSqlMs": 80.1900999999998,
+      "openingsMsOtherMs": 10.074100000000726,
+      "receiptsMs": 6.044600000000173,
+      "receiptsMsSerializationMs": 0.44059999999990396,
+      "receiptsMsSqlMs": 5.588199999999233,
+      "receiptsMsOtherMs": 0.015800000001036096,
+      "eventsMs": 325.1219000000001,
+      "eventsMsSerializationMs": 36.32839999999851,
+      "eventsMsSqlMs": 288.7381999999998,
+      "eventsMsOtherMs": 0.05530000000180735,
+      "outboxMs": 105.9380000000001,
+      "outboxMsSerializationMs": 0,
+      "outboxMsSqlMs": 105.27200000000084,
+      "outboxMsOtherMs": 0.6659999999992579,
+      "transactionsMs": 2.3944000000001324,
+      "transactionsMsSerializationMs": 0.012899999999717693,
+      "transactionsMsSqlMs": 2.369300000000294,
+      "transactionsMsOtherMs": 0.012200000000120781,
+      "entriesMs": 0.9705999999996493,
+      "entriesMsSerializationMs": 0.00800000000072032,
+      "entriesMsSqlMs": 0.9531999999999243,
+      "entriesMsOtherMs": 0.009399999999004649,
+      "obligationInsertsMs": 960.1638000000003,
+      "obligationInsertsMsSerializationMs": 33.482199999999466,
+      "obligationInsertsMsSqlMs": 922.8217000000004,
+      "obligationInsertsMsOtherMs": 3.85990000000038,
+      "existingSettlementUpdatesMs": 12.44840000000022,
+      "existingSettlementUpdatesMsSerializationMs": 0.015099999999620195,
+      "existingSettlementUpdatesMsSqlMs": 12.417199999999866,
+      "existingSettlementUpdatesMsOtherMs": 0.016100000000733417,
+      "existingOverdueUpdatesMs": 0.0027999999992971425,
+      "existingOverdueUpdatesMsSerializationMs": 0,
+      "existingOverdueUpdatesMsSqlMs": 0,
+      "existingOverdueUpdatesMsOtherMs": 0.0027999999992971425,
+      "alertsMs": 0.014400000000023283,
+      "alertsMsSerializationMs": 0,
+      "alertsMsSqlMs": 0,
+      "alertsMsOtherMs": 0.014400000000023283,
+      "progressAndRevisionMs": 0.6837999999997919,
+      "progressAndRevisionMsSerializationMs": 0,
+      "progressAndRevisionMsSqlMs": 0.6540000000004511,
+      "progressAndRevisionMsOtherMs": 0.029799999999340798
+    }
+  },
+  "afterSuccess": {
+    "revision": "212",
+    "obligation_state": "settled",
+    "transactions": 1,
+    "entries": 2,
+    "receipts": 212,
+    "events": 10190,
+    "outbox": 10190,
+    "recurring": 0,
+    "queue": 0,
+    "arm": 0
+  },
+  "replay": {
+    "changed": false
+  },
+  "afterReplay": {
+    "revision": "212",
+    "obligation_state": "settled",
+    "transactions": 1,
+    "entries": 2,
+    "receipts": 212,
+    "events": 10190,
+    "outbox": 10190,
+    "recurring": 0,
+    "queue": 0,
+    "arm": 0
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 40,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  }
+}
