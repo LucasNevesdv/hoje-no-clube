@@ -11,6 +11,11 @@ interface WorldTimeState {
 const active = (status: NonNullable<WorldTimeState["job"]>["status"] | undefined | null) => status === "accepted" || status === "running" || status === "recoverable";
 const civilDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value)
   ? `${value.slice(8, 10)}/${value.slice(5, 7)}/${value.slice(0, 4)}` : value;
+const nextCivilDate = (value: string) => {
+  const date = new Date(`${value}T00:00:00.000Z`);
+  date.setUTCDate(date.getUTCDate() + 1);
+  return date.toISOString().slice(0, 10);
+};
 
 export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpdated(): void }) {
   const [state, setState] = useState<WorldTimeState | null>(null);
@@ -66,6 +71,7 @@ export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpd
   return <section className="career-world-time" aria-label="Calendário da carreira" aria-busy={!state && !error}>
     <h2>Calendário da carreira</h2>
     {!state && !error && <p role="status">Consultando calendário e próximos compromissos...</p>}
+    {state && <p>Próximo dia a processar: {civilDate(nextCivilDate(state.worldDate))}</p>}
     {state && <p>{state.nextCommitment ? `${state.nextCommitment.kind === "match" ? "Próximo jogo" : state.nextCommitment.kind === "finance" ? "Próximo vencimento" : currentAlert ? "Alerta contratual para registrar" : "Próximo alerta contratual"}: ${civilDate(state.nextCommitment.date)}` : "Ainda não há próximo compromisso confirmado."}</p>}
     {state?.job && active(state.job.status) && <p role="status">Avançando calendário · dia confirmado {civilDate(state.job.worldDate)}</p>}
     {state?.job?.status === "manual_stop" && <p role="status">Próximo jogo alcançado. Confirme sua escalação antes de iniciar a partida.</p>}
@@ -73,10 +79,10 @@ export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpd
     {state?.job?.status === "diagnostic" && <p role="alert">O avanço precisa de conferência. Os dados confirmados foram preservados.</p>}
     {error && <p role="alert">{error}</p>}
     <button type="button" className="primary-button" onClick={() => void continueCareer()}
-      disabled={busy || (!hasPending && (!state?.nextCommitment ||
-        (state.nextCommitment.kind === "match" && state.nextCommitment.date <= state.worldDate) ||
+      disabled={busy || (!hasPending && (!state ||
+        (state.nextMatch !== null && state.nextMatch.date <= state.worldDate) ||
         active(state?.job?.status) || state?.job?.status === "diagnostic"))}>
-      {busy ? "Consultando solicitação" : hasPending ? "Retomar solicitação" : !state && !error ? "Consultando calendário" : active(state?.job?.status) ? "Avançando calendário" : currentAlert ? "Registrar alerta" : "Continuar"}
+      {busy ? "Consultando solicitação" : hasPending ? "Retomar solicitação" : !state && !error ? "Consultando calendário" : active(state?.job?.status) ? "Avançando calendário" : currentAlert ? "Registrar alerta" : "Avançar um dia"}
     </button>
     {!!state?.contractAlerts.length && <div><h3>Contratos próximos do vencimento</h3><ul>
       {state.contractAlerts.map(alert => <li key={`${alert.occurrenceId}:${alert.endsOn}`}>{alert.name} · até {civilDate(alert.endsOn)}</li>)}

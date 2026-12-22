@@ -74,9 +74,17 @@ export function planDailyRecurringBatches(contracts: RecurringContracts, gameDat
     const bounds = monthBounds(competence.slice(0,7));
     if ((stage === 'schedule' ? bounds.start : bounds.dueDate) > gameDate) break;
     const prior = finalProgress[stage];
-    const candidateClubs = prior?.completed || !prior?.cursorClubId ? clubs :
-      clubs.filter(club => compareFinanceUtf8(club.id, prior.cursorClubId!) > 0);
-    const selectedClubs = candidateClubs.slice(0,16);
+    let firstClub = 0;
+    if (prior?.cursorClubId && !prior.completed) {
+      let low = 0, high = clubs.length;
+      while (low < high) {
+        const middle = (low + high) >>> 1;
+        if (compareFinanceUtf8(clubs[middle]!.id, prior.cursorClubId) <= 0) low = middle + 1;
+        else high = middle;
+      }
+      firstClub = low;
+    }
+    const selectedClubs = clubs.slice(firstClub, firstClub + 16);
     const scopedContracts: RecurringContracts = {
       origin: contracts.origin, clubs: selectedClubs,
       terms: stage === 'due' ? selectedClubs.flatMap(club=>termsByClub.get(club.id) ?? [])

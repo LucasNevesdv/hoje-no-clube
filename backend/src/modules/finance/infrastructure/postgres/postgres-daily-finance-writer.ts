@@ -160,7 +160,7 @@ export class PostgresDailyFinanceWriter {
       ...member.input, groupObligationId: group.groupObligationId,
       originFingerprint: member.originFingerprint
     })));
-    for (const batch of chunks(aiDetails)) {
+    for (const batch of chunks(aiDetails, 10000)) {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_ai_payroll_details(account_id,save_id,group_obligation_id,
            source_type,source_id,installment_number,club_id,category,due_date,

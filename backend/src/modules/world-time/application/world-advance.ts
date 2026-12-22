@@ -89,7 +89,6 @@ export class WorldAdvance {
         const match = await transaction.worldTime.readNextMatch(context, row.club_id, row.world_date);
         const nextMatch = match?.match_date ?? null;
         const nextCommitment = await this.findNextCommitment(transaction, context, row, nextMatch);
-        if (!testTarget && !nextCommitment) return { jobId: null, noCommitment: true, alertsUpdated: false };
         if (!testTarget && nextCommitment?.kind === "contract" && nextCommitment.date === row.world_date) {
           const roster = await transaction.worldTime.readRosterContracts(context, row.club_id);
           const changed = await this.reconcileAlerts(transaction, context, row.club_id, row.world_date, row.world_date, roster);
@@ -100,7 +99,9 @@ export class WorldAdvance {
             effectiveGameDate: row.world_date, payload: { worldDate: row.world_date } });
           return { jobId: null, noCommitment: false, alertsUpdated: true };
         }
-        const target = testTarget ?? nextCommitment!.date;
+        // A player command confirms exactly one civil day. Commitments remain
+        // visible through state(), but never batch multiple days into a job.
+        const target = testTarget ?? nextCivilDay(row.world_date);
         if (target <= row.world_date) throw new WorldAdvanceError("MANUAL_MATCH_PENDING");
         if (nextMatch && target > nextMatch) throw new WorldAdvanceError("MANUAL_MATCH_BARRIER");
         const id = this.ids.next();

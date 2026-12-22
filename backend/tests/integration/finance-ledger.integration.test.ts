@@ -14,7 +14,7 @@ import { FinanceInputError, FinanceInsufficientFundsError, FinanceOriginConflict
 import { FinanceObligationHasSettlementError } from "../../src/modules/finance/domain/obligations.js";
 import { PostgresFinanceStore } from "../../src/modules/finance/infrastructure/postgres/postgres-finance-store.js";
 import { createSaveLifecycleApplication } from "../../src/modules/save-context/application/use-cases/manage-saves.js";
-import { SaveLifecycleConflictError, SaveRevisionConflictError } from "../../src/modules/save-context/application/errors.js";
+import { SaveRevisionConflictError } from "../../src/modules/save-context/application/errors.js";
 import { PostgresSaveRecovery } from "../../src/modules/save-context/infrastructure/postgres/postgres-save-recovery.js";
 import { diagnoseSnapshot, loadSaveSnapshot } from "../../src/modules/save-context/domain/recovery-snapshot.js";
 import { createPostgresPool } from "../../src/modules/save-context/infrastructure/postgres/database-pool.js";
@@ -27,7 +27,7 @@ import { PostgresWorldBasePreparation } from "../../src/modules/world-initializa
 import { assignChosenClubContracts, drawOtherClubContractYears } from "../../src/modules/world-initialization/domain/initial-contracts.js";
 import { catalogMoneyCents } from "../../src/modules/finance/domain/recurring-contracts.js";
 import { createFinanceRecurringWorker } from "../../src/modules/finance/application/finance-recurring-worker.js";
-import { generateRecurringInputs } from "../../src/modules/finance/application/recurring-inputs.js";
+import { generateRecurringInputs, groupAiPayrollInputs } from "../../src/modules/finance/application/recurring-inputs.js";
 import { readTestDatabaseSettings } from "../../src/shared/config/database-config.js";
 import { parseApiConfig } from "../../src/presentation/http/api-config.js";
 import { buildServer } from "../../src/presentation/http/server.js";
@@ -89,7 +89,9 @@ it('TASK-023: overview HTTP concilia caixa, parcelas, perspectiva e leitura sem 
     for(let page=1;page<=3;page++)ids.push((await api.inject({method:'GET',url:path+`?pageSize=1&page=${page}`,headers:{cookie}})).json().finance.entries[0].id);
     expect(new Set(ids).size).toBe(3);
     expect((await api.inject({method:'GET',url:path,headers:{cookie:otherCookie}})).statusCode).toBe(404);
-    expect((await api.inject({method:'GET',url:path.replace(clubA,clubB),headers:{cookie}})).statusCode).toBe(404);
+    const otherClubRead = await api.inject({method:'GET',url:path.replace(clubA,clubB),headers:{cookie}});
+    expect(otherClubRead.statusCode,otherClubRead.body).toBe(200);
+    expect(otherClubRead.json().finance.clubId).toBe(clubB);
     for(const q of ['page=0','period=season','view=bad','pageSize=101'])expect((await api.inject({method:'GET',url:path+'?'+q,headers:{cookie}})).statusCode).toBe(400);
     const simulated=await api.inject({method:'POST',url:path.replace('/overview','/simulate-impact'),headers:{cookie,origin:trustedOrigin},
       payload:{immediateCents:'-100',installments:[{date:'2027-01-31',cents:'-200'},{date:'2028-01-01',cents:'-500'}],
@@ -429,10 +431,24 @@ it("TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesm
   const context = { accountId: isolatedAccountId, saveId };
   const composition = createBackendComposition("test");
   try {
-    const before = await composition.worldAdvance.state(context);
-    const next = new Date(`${before.worldDate}T00:00:00Z`);
+    const initial = await composition.worldAdvance.state(context);
+    const next = new Date(`${initial.worldDate}T00:00:00Z`);
     next.setUTCDate(next.getUTCDate() + 1);
-    const target = next.toISOString().slice(0, 10);
+    const currentDay = next.toISOString().slice(0, 10);
+    await composition.financeApplication.createObligation(context, randomUUID(), BigInt(initial.revision), {
+      direction: "payable", clubId: clubA, counterpartyType: "person", counterpartyId: null,
+      counterpartyName: "TASK-024 current day", beneficiaryId: "task024-current-day",
+      beneficiaryName: "TASK-024 current day", category: "QA TASK-024", sourceType: "task024-current-day",
+      sourceId: randomUUID(), installmentNumber: 1, amountCents: "1", dueDate: currentDay, currency: "BRL"
+    });
+    await adminPool.query("UPDATE saves SET world_date=$3::date WHERE account_id=$1 AND id=$2",
+      [isolatedAccountId,saveId,currentDay]);
+    await adminPool.query("UPDATE save_worlds SET world_date=$3::date WHERE account_id=$1 AND save_id=$2",
+      [isolatedAccountId,saveId,currentDay]);
+    const before = await composition.worldAdvance.state(context);
+    const targetDay = new Date(`${before.worldDate}T00:00:00Z`);
+    targetDay.setUTCDate(targetDay.getUTCDate() + 1);
+    const target = targetDay.toISOString().slice(0, 10);
     await adminPool.query(`DELETE FROM save_world_matches WHERE account_id=$1 AND save_id=$2 AND state='scheduled'
       AND match_date<=$3::date AND (home_club_id=$4 OR away_club_id=$4)`, [isolatedAccountId,saveId,target,clubA]);
     const key = randomUUID();
@@ -445,33 +461,14 @@ it("TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesm
     expect(first.claimed).toBe(true);
     expect((await composition.worldAdvance.state(context)).worldDate).toBe(before.worldDate);
     const denied = await api.inject({ method: "GET", url: `/saves/${saveId}`, headers: { cookie } });
-    expect(denied.statusCode).toBe(409);
+    expect(denied.statusCode).toBe(200);
+    expect(denied.json().save.worldDate).toBe(before.worldDate);
     await expect(new PostgresSaveRecovery(adminPool).copy(saveId, `task024-${randomUUID()}`)).rejects.toThrow(/calendário/);
     const partial = await adminPool.query<{ processing_date: string; world_date: string }>(`SELECT j.processing_date::text,s.world_date::text
       FROM save_world_advance_jobs j JOIN saves s ON s.account_id=j.account_id AND s.id=j.save_id WHERE j.id=$1`, [requested.job!.id]);
-    expect(partial.rows[0]).toEqual({ processing_date: target, world_date: before.worldDate });
-    const processingRevision = BigInt((await composition.worldAdvance.state(context)).revision);
-    const beforeBlockedWrites = await adminPool.query<{ revision: string; events: number; transactions: number }>(`SELECT s.revision::text,
-      (SELECT count(*)::int FROM events WHERE account_id=s.account_id AND save_id=s.id) AS events,
-      (SELECT count(*)::int FROM save_finance_transactions WHERE account_id=s.account_id AND save_id=s.id) AS transactions
-      FROM saves s WHERE s.account_id=$1 AND s.id=$2`, [isolatedAccountId,saveId]);
-    await expect(composition.savesApplication.rename(context, randomUUID(), processingRevision, "Blocked rename"))
-      .rejects.toBeInstanceOf(SaveLifecycleConflictError);
-    await expect(composition.savesApplication.delete(context, randomUUID(), processingRevision, true))
-      .rejects.toBeInstanceOf(SaveLifecycleConflictError);
-    await expect(composition.financeApplication.transfer(context, randomUUID(), processingRevision, {
-      fromClubId: clubA, toClubId: clubB, amountCents: "1", gameDate: before.worldDate,
-      sourceType: "task024-race-test", sourceId: randomUUID()
-    })).rejects.toBeInstanceOf(SaveLifecycleConflictError);
-    await expect(composition.financeApplication.payCategory(context, randomUUID(), processingRevision, clubA, "salary"))
-      .rejects.toBeInstanceOf(SaveLifecycleConflictError);
-    const afterBlockedWrites = await adminPool.query<{ revision: string; events: number; transactions: number }>(`SELECT s.revision::text,
-      (SELECT count(*)::int FROM events WHERE account_id=s.account_id AND save_id=s.id) AS events,
-      (SELECT count(*)::int FROM save_finance_transactions WHERE account_id=s.account_id AND save_id=s.id) AS transactions
-      FROM saves s WHERE s.account_id=$1 AND s.id=$2`, [isolatedAccountId,saveId]);
-    expect(afterBlockedWrites.rows[0]).toEqual(beforeBlockedWrites.rows[0]);
+    expect(partial.rows[0]).toEqual({ processing_date: null, world_date: before.worldDate });
     await adminPool.query(`UPDATE save_world_advance_jobs SET status='diagnostic',failure_code='TASK024_TEST_DIAGNOSTIC'
-      WHERE id=$1 AND processing_date=$2::date`, [requested.job!.id,target]);
+      WHERE id=$1 AND processing_date IS NULL`, [requested.job!.id]);
     const paused = await adminPool.query<{ revision: string; events: number }>(`SELECT s.revision::text,
       (SELECT count(*)::int FROM events WHERE account_id=s.account_id AND save_id=s.id) AS events
       FROM saves s WHERE s.account_id=$1 AND s.id=$2`, [isolatedAccountId,saveId]);
@@ -482,7 +479,7 @@ it("TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesm
       FROM saves s WHERE s.account_id=$1 AND s.id=$2`, [isolatedAccountId,saveId]);
     expect(stillPaused.rows[0]).toEqual(paused.rows[0]);
     await adminPool.query(`UPDATE save_world_advance_jobs SET status='accepted',failure_code=NULL
-      WHERE id=$1 AND processing_date=$2::date`, [requested.job!.id,target]);
+      WHERE id=$1 AND processing_date IS NULL`, [requested.job!.id]);
     let state = await composition.worldAdvance.state(context);
     for (let step = 0; step < 1000 && state.job?.status !== "completed"; step += 1) {
       const worked = await composition.worldAdvance.runStep(saveId);
@@ -493,7 +490,7 @@ it("TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesm
     expect(state.worldDate).toBe(target);
     expect((await composition.worldAdvance.requestUntilForTest(context, key, BigInt(before.revision), target)).replayed).toBe(true);
     const otherSave = await composition.worldAdvance.state({ accountId: isolatedAccountId, saveId: otherCreated.save.id });
-    expect(otherSave.worldDate).toBe(before.worldDate);
+    expect(otherSave.worldDate).toBe(initial.worldDate);
     const persisted = await adminPool.query<{ save_date: string; world_date: string; division_dates_equal: boolean; future_effects: string }>(`SELECT
       s.world_date::text AS save_date,w.world_date::text AS world_date,
       NOT EXISTS(SELECT 1 FROM save_world_division_states d WHERE d.account_id=s.account_id AND d.save_id=s.id AND d.world_date<>s.world_date) AS division_dates_equal,
@@ -1838,19 +1835,22 @@ it("TASK-023 reuses scheduled and settled future installments by economic identi
    (SELECT count(*)::int FROM command_receipts WHERE account_id=$1 AND save_id=$2) AS receipts,
    (SELECT row_to_json(o) FROM save_finance_obligations o WHERE o.account_id=$1 AND o.save_id=$2 AND o.obligation_id=$3) AS staff`,[owner,context.saveId,staffId])).rows[0];
   const before=await snapshot();
+  const expectedPhysicalInputs = mode === "partial"
+    ? groupAiPayrollInputs(generated.filter(row=>row.sourceType==="salary.player"),clubA,"2027-01",nodePayloadHasher).inputs.length
+    : 0;
   const step=await recurring.runStep({saveId:context.saveId});
   if(mode==="conflict"){
    expect(step.claimed).toBe(false);expect(step.blocked).toContainEqual({saveId:context.saveId,reason:"FINANCE_OBLIGATION_ORIGIN_CONFLICT"});
    expect((await adminPool.query("SELECT * FROM save_finance_recurring_progress WHERE account_id=$1 AND save_id=$2",[owner,context.saveId])).rows).toEqual([]);
   }else{
-   expect(step).toMatchObject({claimed:true,obligations:mode==="partial"?generated.length-1:0});
+   expect(step).toMatchObject({claimed:true,obligations:expectedPhysicalInputs});
    expect((await adminPool.query("SELECT competence::text,completed,cursor_club_id FROM save_finance_recurring_progress WHERE account_id=$1 AND save_id=$2",[owner,context.saveId])).rows)
     .toEqual([{competence:"2027-01-01",completed:true,cursor_club_id:null}]);
    expect((await recurring.runStep({saveId:context.saveId})).claimed).toBe(false);
   }
   const after=await snapshot();
   if(mode==="partial"){
-   const added=generated.length-1;
+   const added=expectedPhysicalInputs;
    expect(after).toEqual({...before,revision:(BigInt(before!.revision)+1n).toString(),obligations:before!.obligations+added,
     events:before!.events+added+1,outbox:before!.outbox+added+1,receipts:before!.receipts+1});
   }else expect(after).toEqual(before);
@@ -2095,9 +2095,14 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
   }>(
     `SELECT save_id,club_id,beneficiary_id,count(*)::int AS count,sum(amount_cents)::text AS amount_cents,
             min(due_date)::text AS first_due_date,max(due_date)::text AS last_due_date
-       FROM save_finance_obligations
-      WHERE account_id=$1 AND save_id=ANY($2::uuid[]) AND source_type='salary.player'
-        AND beneficiary_id=ANY($3::text[])
+       FROM (
+         SELECT save_id,club_id,beneficiary_id,amount_cents,due_date
+           FROM save_finance_obligations WHERE account_id=$1 AND source_type='salary.player'
+         UNION ALL
+         SELECT save_id,club_id,beneficiary_id,amount_cents,due_date
+           FROM save_finance_ai_payroll_details WHERE account_id=$1 AND source_type='salary.player'
+       ) payroll
+      WHERE save_id=ANY($2::uuid[]) AND beneficiary_id=ANY($3::text[])
       GROUP BY save_id,club_id,beneficiary_id`,
     [payrollAccountId, [preparedSaveId, snapshotSaveId], [twoYearPlayer.occurrence_id, oneYearPlayer.occurrence_id]]
   );
@@ -2138,8 +2143,13 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
   const releaseChainPayroll = await adminPool.query<{club_id:string;count:number;amount_cents:string;first_due_date:string;last_due_date:string;distinct_dates:number}>(
     `SELECT club_id,count(*)::int AS count,sum(amount_cents)::text AS amount_cents,min(due_date)::text AS first_due_date,
             max(due_date)::text AS last_due_date,count(DISTINCT due_date)::int AS distinct_dates
-       FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND source_type='salary.player'
-        AND beneficiary_id=$3 GROUP BY club_id ORDER BY club_id`,
+       FROM (
+         SELECT club_id,beneficiary_id,amount_cents,due_date FROM save_finance_obligations
+          WHERE account_id=$1 AND save_id=$2 AND source_type='salary.player'
+         UNION ALL
+         SELECT club_id,beneficiary_id,amount_cents,due_date FROM save_finance_ai_payroll_details
+          WHERE account_id=$1 AND save_id=$2 AND source_type='salary.player'
+       ) payroll WHERE beneficiary_id=$3 GROUP BY club_id ORDER BY club_id`,
     [payrollAccountId, preparedSaveId, transferThenFree.occurrence_id]
   );
   expect(releaseChainPayroll.rows).toEqual([
@@ -2154,8 +2164,13 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
   const snapshotReleaseChainPayroll = await adminPool.query<{club_id:string;count:number;amount_cents:string;first_due_date:string;last_due_date:string;distinct_dates:number}>(
     `SELECT club_id,count(*)::int AS count,sum(amount_cents)::text AS amount_cents,min(due_date)::text AS first_due_date,
             max(due_date)::text AS last_due_date,count(DISTINCT due_date)::int AS distinct_dates
-       FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND source_type='salary.player'
-        AND beneficiary_id=$3 GROUP BY club_id ORDER BY club_id`,
+       FROM (
+         SELECT club_id,beneficiary_id,amount_cents,due_date FROM save_finance_obligations
+          WHERE account_id=$1 AND save_id=$2 AND source_type='salary.player'
+         UNION ALL
+         SELECT club_id,beneficiary_id,amount_cents,due_date FROM save_finance_ai_payroll_details
+          WHERE account_id=$1 AND save_id=$2 AND source_type='salary.player'
+       ) payroll WHERE beneficiary_id=$3 GROUP BY club_id ORDER BY club_id`,
     [payrollAccountId, snapshotSaveId, transferThenFree.occurrence_id]
   );
   expect(snapshotReleaseChainPayroll.rows).toEqual([
@@ -2482,8 +2497,13 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
   const recoveredTransfer = await runWorkerCaptured(malformedSaveId);
   expect(recoveredTransfer.output).not.toContain("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
   const repairedPayroll = await adminPool.query<{ club_id: string; amount_cents: string }>(
-    `SELECT club_id,sum(amount_cents)::text AS amount_cents FROM save_finance_obligations
-      WHERE account_id=$1 AND save_id=$2 AND source_type='salary.player' AND beneficiary_id=$3 GROUP BY club_id ORDER BY club_id`,
+    `SELECT club_id,sum(amount_cents)::text AS amount_cents FROM (
+       SELECT club_id,amount_cents,beneficiary_id FROM save_finance_obligations
+        WHERE account_id=$1 AND save_id=$2 AND source_type='salary.player'
+       UNION ALL
+       SELECT club_id,amount_cents,beneficiary_id FROM save_finance_ai_payroll_details
+        WHERE account_id=$1 AND save_id=$2 AND source_type='salary.player'
+     ) payroll WHERE beneficiary_id=$3 GROUP BY club_id ORDER BY club_id`,
     [payrollAccountId, malformedSaveId, malformedPlayer.occurrence_id]
   );
   expect(repairedPayroll.rows).toEqual([

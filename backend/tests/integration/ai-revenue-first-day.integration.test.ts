@@ -57,7 +57,7 @@ it('records one exact AI receivable per club, keeps controlled sources, and copi
       (SELECT count(*)::int FROM save_recovery_copies) copies,
       (SELECT count(*)::int FROM schema_migrations) migrations,
       (SELECT count(*)::int FROM catalog_players WHERE source_sha256=$1) players`, [official]);
-  expect(pre.rows[0]).toEqual({ accounts: 0, saves: 0, copies: 0, migrations: 45, players: 78405 });
+  expect(pre.rows[0]).toEqual({ accounts: 0, saves: 0, copies: 0, migrations: 49, players: 78405 });
   const login = `qa_revenue_${randomUUID().replaceAll('-', '')}`;
   await composition.authApplication.createInitialAccount(login, `${randomBytes(24).toString('base64url')}A7!`);
   accountId = (await admin.query<{ account_id: string }>(

@@ -152,7 +152,7 @@ export class PostgresDailyFinanceLoader {
     // base for cash. Older and partially initialized saves use the original
     // catalog/snapshot fallback below.
     const openings = await this.db.query<{ club_id: string; cents: string }>(
-      `WITH cash AS (
+      `WITH cash AS MATERIALIZED (
          SELECT club_id,sum(amount_cents)::numeric AS cents FROM save_finance_entries
           WHERE account_id=$1 AND save_id=$2 AND account_code='cash' GROUP BY club_id
        )
@@ -168,7 +168,7 @@ export class PostgresDailyFinanceLoader {
       return balances;
     }
     const result = await this.db.query<{ club_id: string; cents: string | null }>(
-      `WITH cash AS (
+      `WITH cash AS MATERIALIZED (
          SELECT club_id,sum(amount_cents)::numeric AS cents
            FROM save_finance_entries
           WHERE account_id=$1 AND save_id=$2 AND account_code='cash'

@@ -88,15 +88,27 @@ test('TASK-024 C5: Continuar real grava pagamentos e extrato reconciliado', asyn
   const before = (await admin.query<{world_date:string,revision:string}>(
     'SELECT world_date::text,revision::text FROM saves WHERE account_id=$1 AND id=$2',
     [accountId, saveId])).rows[0]!;
-  await expect(page.getByRole('button', { name: 'Continuar', exact: true })).toBeEnabled();
-  await page.getByRole('button', { name: 'Continuar', exact: true }).click();
-  await expect.poll(async () => (await admin.query<{status:string}>(
-    'SELECT status FROM save_world_advance_jobs WHERE account_id=$1 AND save_id=$2 ORDER BY created_at DESC LIMIT 1',
-    [accountId, saveId])).rows[0]?.status, { timeout: 120_000, intervals: [250, 500, 1_000] }).toBe('completed');
+  let currentDate = before.world_date;
+  const lastJanuaryDay = '2027-01-31';
+  while (currentDate < lastJanuaryDay) {
+    const expectedDate = new Date(`${currentDate}T00:00:00.000Z`);
+    expectedDate.setUTCDate(expectedDate.getUTCDate() + 1);
+    const nextDate = expectedDate.toISOString().slice(0, 10);
+    const advance = page.getByRole('button', { name: 'Avançar um dia', exact: true });
+    await expect(advance).toBeEnabled();
+    await advance.click();
+    await expect.poll(async () => (await admin.query<{world_date:string,status:string}>(`
+      SELECT s.world_date::text,j.status FROM saves s JOIN LATERAL (
+        SELECT status FROM save_world_advance_jobs WHERE account_id=s.account_id AND save_id=s.id
+        ORDER BY created_at DESC LIMIT 1
+      ) j ON true WHERE s.account_id=$1 AND s.id=$2`, [accountId, saveId])).rows[0],
+    { timeout: 120_000, intervals: [250, 500, 1_000] }).toEqual({ world_date: nextDate, status: 'completed' });
+    currentDate = nextDate;
+  }
   const after = (await admin.query<{world_date:string,revision:string}>(
     'SELECT world_date::text,revision::text FROM saves WHERE account_id=$1 AND id=$2',
     [accountId, saveId])).rows[0]!;
-  expect(after.world_date > before.world_date).toBe(true);
+  expect(after.world_date).toBe(lastJanuaryDay);
   expect(BigInt(after.revision) > BigInt(before.revision)).toBe(true);
 
   const { rows: [ledger] } = await admin.query<{payments:number,entries:number,balance:string}>(`

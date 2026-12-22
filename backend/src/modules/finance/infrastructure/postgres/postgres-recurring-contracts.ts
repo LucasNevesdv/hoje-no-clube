@@ -156,6 +156,7 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
       ) x GROUP BY subject_id`, [context.accountId, context.saveId, affectedIds]);
   mark('contractCuts');
   const firstCut = new Map(cuts.rows.map(row => [row.subject_id, row]));
+  const initialYearEndCache = new Map<number,string>();
   for (const player of players.rows) {
     const transition = firstCut.get(player.occurrence_id);
     const clubChanged = player.current_club_id !== player.club_id;
@@ -188,7 +189,8 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
       : drawOtherClubContractYears(seed, player.club_id, player.occurrence_id));
     if (!years) throw new Error("FINANCE_RECURRING_INITIAL_CONTRACT_MISSING");
     const dates = resolveContractDates(player.contract_data, { yearsRemaining: years,
-      assignmentKind: storedInitial ? player.assignment_kind ?? "other-club-draw" : "other-club-draw" }, origin);
+      assignmentKind: storedInitial ? player.assignment_kind ?? "other-club-draw" : "other-club-draw" }, origin,
+      initialYearEndCache);
     if (!dates.startsOn || !dates.endsOn) throw new Error("FINANCE_RECURRING_CONTRACT_DATES_MISSING");
     const cut = transition?.effective_on;
     const end = cut && cut < dates.endsOn ? cut : dates.endsOn;

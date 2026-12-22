@@ -89,4 +89,32 @@ describe("sorteio determinístico de contratos", () => {
     }
     expect(distribution).toEqual(new Set([2, 3, 4]));
   });
+
+  it("preserva o FNV histórico para prefixos repetidos, Unicode e separadores", () => {
+    const historical = (seed: string, club: string, player: string): number => {
+      let hash = 0xcbf29ce484222325n;
+      for (const character of `${seed}:other-player:${club}:${player}`) {
+        hash = ((hash ^ BigInt(character.codePointAt(0) ?? 0)) * 0x100000001b3n) & 0xffffffffffffffffn;
+      }
+      return 2 + Number(hash % 3n);
+    };
+    const inputs = [
+      ["", "", ""], ["seed", "club", "player"], ["seed:part", "club:id", "player:id"],
+      ["⚽🌍", "São Paulo", "atleta-😀"], ["\ud800", "\udc00", "\ud800\udc00"],
+      ["a", "b", "c"], ["another", "b", "c"], ["a", "b", "c"]
+    ] as const;
+    for (const [seed, club, player] of inputs) {
+      expect(drawOtherClubContractYears(seed, club, player)).toBe(historical(seed, club, player));
+    }
+    const distribution = new Map<number, number>();
+    for (let index = 0; index < 10_000; index += 1) {
+      const seed = index % 13 === 0 ? `seed-${index}` : "shared-seed";
+      const club = `c-${Math.floor(index / 24)}`;
+      const player = `p-${index}😀`;
+      const years = drawOtherClubContractYears(seed, club, player);
+      expect(years).toBe(historical(seed, club, player));
+      distribution.set(years, (distribution.get(years) ?? 0) + 1);
+    }
+    for (const years of [2, 3, 4]) expect(distribution.get(years)).toBeGreaterThan(2_000);
+  });
 });

@@ -33,12 +33,24 @@ function addYears(origin:string,years:number):string {
   const d=new Date(`${origin}T00:00:00Z`);const month=d.getUTCMonth();d.setUTCFullYear(d.getUTCFullYear()+years);
   if(d.getUTCMonth()!==month)d.setUTCDate(0);return d.toISOString().slice(0,10);
 }
-export function resolveContractDates(data:unknown,contract:{yearsRemaining:number;assignmentKind:string}|null,careerOrigin:CareerOrigin|null) {
+export function resolveContractDates(data:unknown,contract:{yearsRemaining:number;assignmentKind:string}|null,careerOrigin:CareerOrigin|null,
+  initialYearEndCache?:Map<number,string>) {
   const fields=object(data);const explicitStart=calendarDate(fields.startsOn),explicitEnd=calendarDate(fields.endsOn);
   const initial=contract&&["chosen-club-even-split","chosen-club-odd-split","other-club-draw"].includes(contract.assignmentKind);
   const origin=!explicitStart&&initial?careerOrigin:null;
   const startsOn=explicitStart??origin?.date??null;
-  const endsOn=explicitEnd??(startsOn&&contract?addYears(startsOn,contract.yearsRemaining):null);
+  let endsOn=explicitEnd;
+  if(!endsOn&&startsOn&&contract) {
+    // Initial catalog contracts share the same immutable career origin. Cache
+    // only that case; explicit player dates still use their own start date.
+    if(!explicitStart&&origin&&initialYearEndCache) {
+      endsOn=initialYearEndCache.get(contract.yearsRemaining)??null;
+      if(!endsOn) {
+        endsOn=addYears(startsOn,contract.yearsRemaining);
+        initialYearEndCache.set(contract.yearsRemaining,endsOn);
+      }
+    } else endsOn=addYears(startsOn,contract.yearsRemaining);
+  }
   return {startsOn,endsOn,dateSource:!startsOn||!endsOn?"unknown":explicitEnd?"effective_contract_dates":explicitStart?"effective_start_duration":"initial_duration_anchored",
     startsOnSource:explicitStart?"effective_contract_date":origin?.source??"unknown",
     endsOnSource:explicitEnd?"effective_contract_date":endsOn?"initial_duration":"unknown",origin};

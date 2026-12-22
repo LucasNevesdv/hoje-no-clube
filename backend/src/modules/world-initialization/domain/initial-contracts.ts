@@ -38,7 +38,14 @@ export function drawOtherClubContractYears(
   clubId: string,
   occurrenceId: string
 ): OtherClubContractYears {
-  return (2 + seededIndex(seed, `other-player:${clubId}:${occurrenceId}`, 3)) as OtherClubContractYears;
+  if (!otherPrefixReady || otherPrefixSeed !== seed) {
+    otherPrefixState = hashText(`${seed}:other-player:`, FNV_OFFSET);
+    otherPrefixSeed = seed;
+    otherPrefixReady = true;
+  }
+  const clubState = hashText(clubId, otherPrefixState);
+  const playerState = hashText(occurrenceId, hashText(":", clubState));
+  return (2 + Number(hashValue(playerState) % 3n)) as OtherClubContractYears;
 }
 
 export function seededIndex(seed: string, purpose: string, upperBound: number): number {
@@ -51,9 +58,18 @@ export function seededIndex(seed: string, purpose: string, upperBound: number): 
 function seededValue(seed: string, purpose: string): bigint {
   // FNV-1a 64-bit, represented as two unsigned 32-bit halves. This keeps the
   // historical code-point hash exactly while avoiding BigInt in the hot loop.
-  let high = 0xcbf29ce4;
-  let low = 0x84222325;
-  const input = `${seed}:${purpose}`;
+  return hashValue(hashText(`${seed}:${purpose}`, FNV_OFFSET));
+}
+
+type FnvState = readonly [high: number, low: number];
+const FNV_OFFSET: FnvState = [0xcbf29ce4, 0x84222325];
+let otherPrefixSeed: string | undefined;
+let otherPrefixState: FnvState = FNV_OFFSET;
+let otherPrefixReady = false;
+
+function hashText(input: string, [initialHigh, initialLow]: FnvState): FnvState {
+  let high = initialHigh;
+  let low = initialLow;
   for (const character of input) {
     low = (low ^ (character.codePointAt(0) ?? 0)) >>> 0;
     const product = low * 0x1b3;
@@ -61,5 +77,9 @@ function seededValue(seed: string, purpose: string): bigint {
       Math.floor(product / 0x100000000)) >>> 0;
     low = product >>> 0;
   }
+  return [high, low];
+}
+
+function hashValue([high, low]: FnvState): bigint {
   return (BigInt(high) << 32n) | BigInt(low);
 }

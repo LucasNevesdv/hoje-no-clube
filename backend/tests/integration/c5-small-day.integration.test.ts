@@ -53,8 +53,10 @@ it('commits one normal C5 world day with its finance rows and clean rollback bou
         '0038_finance_validation_direct_queue','0039_finance_validation_set_based_tx_coverage',
         '0040_finance_validation_set_difference','0041_ai_payroll_groups',
         '0042_ai_payroll_header_lookup','0043_ai_catalog_revenue_groups',
-        '0044_guard_ai_payroll_detail_cardinality','0045_ai_revenue_header_lookup')`);
-  expect(migrations.rows[0]?.count).toBe(10);
+        '0044_guard_ai_payroll_detail_cardinality','0045_ai_revenue_header_lookup',
+        '0046_ai_payroll_detail_integrity_without_fk','0047_batch_ai_group_integrity',
+        '0048_finance_cash_balance_lookup','0049_ai_group_validation_set_aggregate')`);
+  expect(migrations.rows[0]?.count).toBe(14);
   const catalog = await admin.query<{ source_sha256: string; clubs: number; players: number }>(
     `SELECT DISTINCT c.source_sha256,
        (SELECT count(*)::int FROM catalog_clubs other WHERE other.source_sha256=c.source_sha256) clubs,
