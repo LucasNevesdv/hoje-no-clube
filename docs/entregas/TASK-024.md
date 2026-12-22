@@ -1,8 +1,8 @@
 # TASK-024 — Relógio mundial e processamento de eventos
 
-## Compatibilidade da guarda de QA com o Actions — 22/12/2026
+## Gates de QA no GitHub Actions — 22/12/2026
 
-O primeiro workflow do commit `8eb173ad508c3e720b9bd1f87b284b9bec8646c8` passou setup, migrations, lint, typecheck e arquitetura, mas a suíte parou em duas guardas de integração: esperavam a porta 5433 local enquanto o PostgreSQL descartável do GitHub Actions usa 5432. Os testes não chegaram a escrever. A guarda agora seleciona 5432 somente quando `GITHUB_ACTIONS=true`, mantendo host, banco, papel, owner e marcador exigidos e a verificação do cluster local fora do CI. Lint e typecheck passaram após a alteração; o novo workflow ainda precisa confirmar a suíte completa. [Registro e causa](evidencias/TASK-024/estrutural-pc-t-2026-12-21/ci-follow-up-2026-12-22.md).
+O workflow #76 revelou uma guarda que assumia a porta 5433 do QA PC T enquanto o PostgreSQL descartável do GitHub Actions está em 5432. A correção passou lint/typecheck, e o workflow #77 validou a porta e passou em 259 de 260 testes. O teste restante dependia do catálogo oficial não semeado no CI; foi alterado para usar a fixture versionada e já preparada pelo próprio workflow. O workflow do commit atual precisa concluir a suíte completa antes do gate de publicação ser considerado verde. [Registro e evidências](evidencias/TASK-024/estrutural-pc-t-2026-12-21/ci-follow-up-2026-12-22.md).
 
 **Estado:** `EM_ANDAMENTO`; não registrar aceite enquanto o workflow da correção estiver pendente.
 

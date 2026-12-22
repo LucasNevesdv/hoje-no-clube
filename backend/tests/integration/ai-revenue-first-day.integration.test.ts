@@ -7,8 +7,7 @@ import { readTestDatabaseSettings } from '../../src/shared/config/database-confi
 import { createBackendComposition } from '../../src/shared/composition.js';
 import { nextCivilDay } from '../../src/modules/world-time/domain/calendar.js';
 
-const official = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987';
-const selectedClubId = 'c_000b22ada279b05f';
+const selectedClubId = 'fixture-club-northvale';
 const isGitHubActions = process.env.GITHUB_ACTIONS === 'true';
 const expectedQaPort = Number(process.env.WORLD_TIME_EXPECTED_PORT ?? (isGitHubActions ? '5432' : '5433'));
 const expectedQaCluster = process.env.WORLD_TIME_EXPECTED_CLUSTER ??
@@ -56,20 +55,26 @@ it('records one exact AI receivable per club, keeps controlled sources, and copi
   expect(identity.rows[0]).toMatchObject({ port: expectedQaPort,
     owner: 'futebas_migrator', marker: 'futebas:task-004:test' });
   if (expectedQaCluster) expect(identity.rows[0]?.cluster).toBe(expectedQaCluster);
-  const pre = await admin.query<{ accounts: number; saves: number; copies: number; migrations: number; players: number }>(
+  const pre = await admin.query<{ accounts: number; saves: number; copies: number; migrations: number }>(
     `SELECT (SELECT count(*)::int FROM accounts) accounts,
       (SELECT count(*)::int FROM saves) saves,
       (SELECT count(*)::int FROM save_recovery_copies) copies,
-      (SELECT count(*)::int FROM schema_migrations) migrations,
-      (SELECT count(*)::int FROM catalog_players WHERE source_sha256=$1) players`, [official]);
-  expect(pre.rows[0]).toEqual({ accounts: 0, saves: 0, copies: 0, migrations: 50, players: 78405 });
+      (SELECT count(*)::int FROM schema_migrations) migrations`);
+  expect(pre.rows[0]).toEqual({ accounts: 0, saves: 0, copies: 0, migrations: 50 });
+  const catalog = await admin.query<{ source_sha256: string; players: number }>(
+    `SELECT c.source_sha256,
+       (SELECT count(*)::int FROM catalog_players p WHERE p.source_sha256=c.source_sha256) players
+       FROM catalog_clubs c WHERE c.id=$1 ORDER BY c.source_order LIMIT 1`, [selectedClubId]);
+  expect(catalog.rows[0]).toBeDefined();
+  expect(catalog.rows[0]?.players).toBeGreaterThan(0);
   const login = `qa_revenue_${randomUUID().replaceAll('-', '')}`;
   await composition.authApplication.createInitialAccount(login, `${randomBytes(24).toString('base64url')}A7!`);
   accountId = (await admin.query<{ account_id: string }>(
     'SELECT account_id FROM account_credentials WHERE login_normalized=$1', [login])).rows[0]?.account_id ?? null;
   expect(accountId).not.toBeNull();
   const created = await composition.savesApplication.create(accountId!, randomUUID(), {
-    managerName: 'QA revenue first day', catalogVersion: official, clubId: selectedClubId, slotNumber: 1
+    managerName: 'QA revenue first day', catalogVersion: catalog.rows[0]!.source_sha256,
+    clubId: selectedClubId, slotNumber: 1
   });
   const context = { accountId: accountId!, saveId: created.save.id };
   saveId = context.saveId;

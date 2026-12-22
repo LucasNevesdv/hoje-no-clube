@@ -18,4 +18,14 @@ As duas guardas reconhecem `GITHUB_ACTIONS=true` para selecionar a porta 5432 do
 - `npm run typecheck`: passou.
 - A suíte completa será reexecutada pelo workflow disparado pelo commit desta correção. Ainda não há resultado desse segundo workflow neste registro.
 
+## Segundo workflow e ajuste da fixture
+
+- Commit testado: `cb3fdc09ed1da7acccbab0fffd89b1fd34b26d7e`.
+- Workflow [#77](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/51140176910) validou a nova guarda: o teste C5 passou e 259/260 testes passaram.
+- O teste de receita falhou antes de criar conta porque esperava 78.405 jogadores do catálogo oficial, que não é semeado pelo provisionamento do CI. A fixture `fixture-club-northvale` usada pelo teste C5 está disponível.
+- Ajustado `ai-revenue-first-day.integration.test.ts` para resolver o SHA e os jogadores a partir do clube fixture já presente. O teste continua verificando criação, avanço real, ledger e recuperação de cópia, sem tornar a semente oficial uma pré-condição.
+- `npm run lint`: passou após a troca para a fixture.
+- `npm run typecheck`: passou após a troca para a fixture.
+- Não há resultado final do workflow do commit atual neste checkpoint.
+
 Nenhum banco local foi acessado ou alterado nesta correção. A TASK-024 não está aceita; TASK-025 continua não iniciada.
