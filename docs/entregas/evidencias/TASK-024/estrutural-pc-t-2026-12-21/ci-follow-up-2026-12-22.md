@@ -28,6 +28,12 @@ As duas guardas reconhecem `GITHUB_ACTIONS=true` para selecionar a porta 5432 do
 - `npm run typecheck`: passou após a troca para a fixture.
 - Não há resultado final do workflow do commit atual neste checkpoint.
 
+## Quarto workflow e campos monetários obrigatórios
+
+- Commit testado: `e5617839b0fa557b2a7b12a11c65045e9ef137ca`.
+- Workflow [#79](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/51142870661) passou em 259/260 testes. O teste isolou a causa: o contrato de receita lê `valor_anual` mesmo quando o pagamento é mensal.
+- Incluídos os valores anuais correspondentes à TV e aos dois patrocínios sintéticos. O próximo Actions valida essa correção.
+
 ## Terceiro workflow e catálogo financeiro autocontido
 
 - Commit testado: `9714848da3f4430fe803e79ef62cf20ed98b57d9`.

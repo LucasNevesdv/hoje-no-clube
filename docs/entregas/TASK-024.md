@@ -2,7 +2,7 @@
 
 ## Gates de QA no GitHub Actions — 22/12/2026
 
-O workflow #76 revelou a guarda de porta local; o #77 confirmou o ajuste da porta e o #78 confirmou 259/260 testes. A fixture genérica do workflow não tem receitas iniciais, então o teste agora cria e remove uma versão financeira sintética isolada para conferir dois grupos e seis detalhes de IA, além de três receitas controladas. Lint e typecheck passaram. O Actions para o commit dessa última correção ainda precisa terminar antes do gate ser considerado verde. [Registro e evidências](evidencias/TASK-024/estrutural-pc-t-2026-12-21/ci-follow-up-2026-12-22.md).
+Os workflows #76–#79 revelaram sequencialmente a guarda local de porta, a ausência de catálogo oficial na CI, a ausência de receitas na fixture genérica e o requisito de `valor_anual` nos contratos de receita. O teste agora cria/remove uma versão financeira sintética isolada com ambos os valores mensais e anuais, conferindo dois grupos/seis detalhes de IA e três receitas controladas. Lint/typecheck passaram; a execução do commit mais recente ainda precisa concluir para fechar o gate. [Registro e evidências](evidencias/TASK-024/estrutural-pc-t-2026-12-21/ci-follow-up-2026-12-22.md).
 
 **Estado:** `EM_ANDAMENTO`; não registrar aceite enquanto o workflow da correção estiver pendente.
 

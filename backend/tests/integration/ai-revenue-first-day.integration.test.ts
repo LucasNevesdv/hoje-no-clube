@@ -97,10 +97,10 @@ it('records one exact AI receivable per club, keeps controlled sources, and copi
   source._fixture = { ...source._fixture, variant: `ai-revenue-${randomUUID()}` };
   for (const country of source.paises) for (const division of country.divisoes) for (const club of division.clubes) {
     club.financeiro = { ...club.financeiro,
-      televisao: { pagamento: 'mensal', valor_mensal: 10000 },
+      televisao: { pagamento: 'mensal', valor_anual: 120000, valor_mensal: 10000 },
       patrocinios_iniciais: [
-        { categoria: 'master', empresa: 'QA Master', duracao_anos: 2, pagamento: 'mensal', valor_mensal: 5000 },
-        { categoria: 'comum', empresa: 'QA Partner', duracao_anos: 2, pagamento: 'mensal', valor_mensal: 2000 }
+        { categoria: 'master', empresa: 'QA Master', duracao_anos: 2, pagamento: 'mensal', valor_anual: 60000, valor_mensal: 5000 },
+        { categoria: 'comum', empresa: 'QA Partner', duracao_anos: 2, pagamento: 'mensal', valor_anual: 24000, valor_mensal: 2000 }
       ] };
   }
   const catalogBytes = Buffer.from(JSON.stringify(source));
