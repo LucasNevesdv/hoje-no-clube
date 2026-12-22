@@ -34,6 +34,13 @@ As duas guardas reconhecem `GITHUB_ACTIONS=true` para selecionar a porta 5432 do
 - Workflow [#79](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/51142870661) passou em 259/260 testes. O teste isolou a causa: o contrato de receita lê `valor_anual` mesmo quando o pagamento é mensal.
 - Incluídos os valores anuais correspondentes à TV e aos dois patrocínios sintéticos. O próximo Actions valida essa correção.
 
+## Resultado final da CI — workflow #80
+
+- Commit: `62173551014460f73d79df61ec2ca9c24328fd16`.
+- [Workflow #80 passou integralmente](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/51144062135): migrations/provisionamento, lint, typecheck, arquitetura, `npm test` (52 arquivos/260 testes), Browser E2E (18/18), limpeza do banco E2E e build.
+- A variante financeira sintética do teste passou e foi removida pelo `afterAll`; a limpeza do banco E2E também passou.
+- Nenhum aceite de Lucas foi registrado. TASK-024 fica `PRONTA_PARA_REVISAO`; TASK-025 continua `NAO_INICIADA`.
+
 ## Terceiro workflow e catálogo financeiro autocontido
 
 - Commit testado: `9714848da3f4430fe803e79ef62cf20ed98b57d9`.

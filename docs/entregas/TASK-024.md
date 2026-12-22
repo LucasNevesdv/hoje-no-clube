@@ -2,9 +2,9 @@
 
 ## Gates de QA no GitHub Actions — 22/12/2026
 
-Os workflows #76–#79 revelaram sequencialmente a guarda local de porta, a ausência de catálogo oficial na CI, a ausência de receitas na fixture genérica e o requisito de `valor_anual` nos contratos de receita. O teste agora cria/remove uma versão financeira sintética isolada com ambos os valores mensais e anuais, conferindo dois grupos/seis detalhes de IA e três receitas controladas. Lint/typecheck passaram; a execução do commit mais recente ainda precisa concluir para fechar o gate. [Registro e evidências](evidencias/TASK-024/estrutural-pc-t-2026-12-21/ci-follow-up-2026-12-22.md).
+Os workflows #76–#79 revelaram sequencialmente a guarda local de porta, a ausência de catálogo oficial na CI, a ausência de receitas na fixture genérica e o requisito de `valor_anual` nos contratos de receita. O teste agora cria/remove uma versão financeira sintética isolada com ambos os valores mensais e anuais, conferindo dois grupos/seis detalhes de IA e três receitas controladas. O workflow #80 do commit `62173551014460f73d79df61ec2ca9c24328fd16` passou integralmente: migrations, lint, typecheck, arquitetura, 52 arquivos/260 testes, Browser E2E 18/18, limpeza do DB e build. [Registro e evidências](evidencias/TASK-024/estrutural-pc-t-2026-12-21/ci-follow-up-2026-12-22.md).
 
-**Estado:** `EM_ANDAMENTO`; não registrar aceite enquanto o workflow da correção estiver pendente.
+**Estado:** `PRONTA_PARA_REVISAO`, sem aceite de Lucas. TASK-025 permanece `NAO_INICIADA`.
 
 ## Retomada PC T e validação do avanço diário — 22/12/2026
 
@@ -14,7 +14,7 @@ O cenário Chromium dedicado passou em [recovery-final](evidencias/TASK-024/estr
 
 As medições oficiais preservadas incluem três séries anual e três cruzadas; todas as 60 (anual) ou 63 (cruzado) ações individuais em cada série ficaram em até 10 s. Máximos: anual 7,631944 s; cruzado 9,234568 s. A regra é por avanço diário utilizável no navegador, conforme decisão do usuário; não é limite para a soma mensal. O cenário de resiliência acima comprova comportamento e integridade, não substitui essas medições de desempenho.
 
-**Estado:** `EM_ANDAMENTO` até revisão independente final, gates do repositório, commit/push e confirmação do workflow publicado. Nenhum aceite de Lucas foi registrado. TASK-025 permanece `NAO_INICIADA`.
+**Estado após os gates PC T:** `PRONTA_PARA_REVISAO`, no commit publicado `62173551014460f73d79df61ec2ca9c24328fd16`; [Actions #80 verde](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/51144062135). Nenhum aceite de Lucas foi registrado. TASK-025 permanece `NAO_INICIADA`.
 
 ## Avanço diário, indicador e critério de 10 s — PC T, 22/12/2026
 
