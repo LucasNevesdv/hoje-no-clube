@@ -1,5 +1,11 @@
 # TASK-024 — Relógio mundial e processamento de eventos
 
+## Compatibilidade da guarda de QA com o Actions — 22/12/2026
+
+O primeiro workflow do commit `8eb173ad508c3e720b9bd1f87b284b9bec8646c8` passou setup, migrations, lint, typecheck e arquitetura, mas a suíte parou em duas guardas de integração: esperavam a porta 5433 local enquanto o PostgreSQL descartável do GitHub Actions usa 5432. Os testes não chegaram a escrever. A guarda agora seleciona 5432 somente quando `GITHUB_ACTIONS=true`, mantendo host, banco, papel, owner e marcador exigidos e a verificação do cluster local fora do CI. Lint e typecheck passaram após a alteração; o novo workflow ainda precisa confirmar a suíte completa. [Registro e causa](evidencias/TASK-024/estrutural-pc-t-2026-12-21/ci-follow-up-2026-12-22.md).
+
+**Estado:** `EM_ANDAMENTO`; não registrar aceite enquanto o workflow da correção estiver pendente.
+
 ## Retomada PC T e validação do avanço diário — 22/12/2026
 
 O QA autorizado foi preparado isoladamente em `127.0.0.1:5434` (system identifier `7722108184948354668`), banco `gestor_futebol_test`, owner `futebas_migrator`, marcador oficial de teste, migration `0050_ai_payroll_aggregate_details` e catálogo oficial ativo: 96 países, 200 divisões, 3.326 clubes, 78.405 jogadores e 8.232 partidas. As portas protegidas 5432/5433 não foram usadas. O wrapper verificou identidade e estado vazio antes/depois de cada ensaio, restringiu trust temporário ao banco/papéis QA e restaurou `pg_hba.conf` ao SHA256 `31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647`.
