@@ -28,4 +28,12 @@ As duas guardas reconhecem `GITHUB_ACTIONS=true` para selecionar a porta 5432 do
 - `npm run typecheck`: passou após a troca para a fixture.
 - Não há resultado final do workflow do commit atual neste checkpoint.
 
+## Terceiro workflow e catálogo financeiro autocontido
+
+- Commit testado: `9714848da3f4430fe803e79ef62cf20ed98b57d9`.
+- Workflow [#78](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/51141366807) passou em 259/260 testes. O avanço funcionou, mas a fixture genérica não contém TV/patrocínios; por isso não gerou os grupos financeiros que o teste precisava auditar.
+- A correção cria uma variante exclusiva do fixture dentro do banco temporário de teste, com TV mensal e dois patrocínios sintéticos por clube. Importa e prepara essa versão sem ativá-la, executa o avanço, confere dois grupos de IA, seis detalhes e as três receitas do clube controlado, e remove as linhas/projeções daquela versão no `afterAll`.
+- O arquivo fixture compartilhado e o catálogo oficial não são alterados. `npm run lint` e `npm run typecheck` passaram após essa alteração.
+- A confirmação da suíte/Actions dessa correção continua pendente neste checkpoint.
+
 Nenhum banco local foi acessado ou alterado nesta correção. A TASK-024 não está aceita; TASK-025 continua não iniciada.

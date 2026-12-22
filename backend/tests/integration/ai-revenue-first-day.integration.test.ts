@@ -1,4 +1,6 @@
-import { randomBytes, randomUUID } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { afterAll, expect, it } from 'vitest';
 import { createPostgresPool } from '../../src/modules/save-context/infrastructure/postgres/database-pool.js';
 import { verifyDatabaseIdentity } from '../../src/modules/save-context/infrastructure/postgres/migration-runner.js';
@@ -6,8 +8,14 @@ import { PostgresSaveRecovery } from '../../src/modules/save-context/infrastruct
 import { readTestDatabaseSettings } from '../../src/shared/config/database-config.js';
 import { createBackendComposition } from '../../src/shared/composition.js';
 import { nextCivilDay } from '../../src/modules/world-time/domain/calendar.js';
+import { ImportCatalog } from '../../src/modules/catalog/application/use-cases/import-catalog.js';
+import { validateCatalog } from '../../src/modules/catalog/domain/validate-catalog.js';
+import { PostgresCatalogStore } from '../../src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js';
+import { PostgresIdentityReconciliationStore } from '../../src/modules/identity-reconciliation/infrastructure/postgres/postgres-identity-reconciliation-store.js';
+import { PostgresWorldBasePreparation } from '../../src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js';
 
 const selectedClubId = 'fixture-club-northvale';
+const fixturePath = resolve('backend/tests/fixtures/catalog/catalog-small-v1.json');
 const isGitHubActions = process.env.GITHUB_ACTIONS === 'true';
 const expectedQaPort = Number(process.env.WORLD_TIME_EXPECTED_PORT ?? (isGitHubActions ? '5432' : '5433'));
 const expectedQaCluster = process.env.WORLD_TIME_EXPECTED_CLUSTER ??
@@ -22,6 +30,7 @@ const composition = createBackendComposition('test');
 let accountId: string | null = null;
 let saveId: string | null = null;
 let copyId: string | null = null;
+let catalogVersion: string | null = null;
 
 afterAll(async () => {
   try {
@@ -39,6 +48,19 @@ afterAll(async () => {
           (SELECT count(*)::int FROM saves) saves,
           (SELECT count(*)::int FROM save_recovery_copies) copies`);
       expect(post.rows[0]).toEqual({ accounts: 0, saves: 0, copies: 0 });
+    }
+    if (catalogVersion) {
+      for (const table of ['catalog_world_match_templates', 'catalog_world_edition_templates',
+        'catalog_world_calendar_templates', 'catalog_world_club_base', 'catalog_world_player_base'])
+        await admin.query(`DELETE FROM ${table} WHERE source_sha256=$1`, [catalogVersion]);
+      await admin.query('DELETE FROM catalog_world_base_versions WHERE source_sha256=$1', [catalogVersion]);
+      await admin.query('DELETE FROM identity_occurrence_assignments WHERE source_sha256=$1', [catalogVersion]);
+      await admin.query('DELETE FROM catalog_players WHERE source_sha256=$1', [catalogVersion]);
+      await admin.query('DELETE FROM catalog_clubs WHERE source_sha256=$1', [catalogVersion]);
+      await admin.query('DELETE FROM catalog_divisions WHERE source_sha256=$1', [catalogVersion]);
+      await admin.query('DELETE FROM catalog_countries WHERE source_sha256=$1', [catalogVersion]);
+      await admin.query('DELETE FROM catalog_root_data WHERE source_sha256=$1', [catalogVersion]);
+      await admin.query('DELETE FROM catalog_import_versions WHERE source_sha256=$1 AND is_active=false', [catalogVersion]);
     }
   } finally {
     await composition.close();
@@ -67,13 +89,36 @@ it('records one exact AI receivable per club, keeps controlled sources, and copi
        FROM catalog_clubs c WHERE c.id=$1 ORDER BY c.source_order LIMIT 1`, [selectedClubId]);
   expect(catalog.rows[0]).toBeDefined();
   expect(catalog.rows[0]?.players).toBeGreaterThan(0);
+  const source = JSON.parse((await readFile(fixturePath)).toString('utf8')) as {
+    _fixture: Record<string, unknown>;
+    paises: Array<{ divisoes: Array<{ clubes: Array<{ financeiro: Record<string, unknown> }> }> }>;
+    formato: string;
+  };
+  source._fixture = { ...source._fixture, variant: `ai-revenue-${randomUUID()}` };
+  for (const country of source.paises) for (const division of country.divisoes) for (const club of division.clubes) {
+    club.financeiro = { ...club.financeiro,
+      televisao: { pagamento: 'mensal', valor_mensal: 10000 },
+      patrocinios_iniciais: [
+        { categoria: 'master', empresa: 'QA Master', duracao_anos: 2, pagamento: 'mensal', valor_mensal: 5000 },
+        { categoria: 'comum', empresa: 'QA Partner', duracao_anos: 2, pagamento: 'mensal', valor_mensal: 2000 }
+      ] };
+  }
+  const catalogBytes = Buffer.from(JSON.stringify(source));
+  catalogVersion = createHash('sha256').update(catalogBytes).digest('hex');
+  const validated = validateCatalog(source);
+  await new ImportCatalog(new PostgresCatalogStore(admin, admin, false)).execute({
+    sourceSha256: catalogVersion, sourceFile: 'integration-test/ai-revenue-first-day.json',
+    sourceBytes: catalogBytes.byteLength, format: validated.document.formato
+  }, validated.document, false);
+  await new PostgresIdentityReconciliationStore(admin).initializeAssignments(catalogVersion);
+  await new PostgresWorldBasePreparation(admin).prepare(catalogVersion);
   const login = `qa_revenue_${randomUUID().replaceAll('-', '')}`;
   await composition.authApplication.createInitialAccount(login, `${randomBytes(24).toString('base64url')}A7!`);
   accountId = (await admin.query<{ account_id: string }>(
     'SELECT account_id FROM account_credentials WHERE login_normalized=$1', [login])).rows[0]?.account_id ?? null;
   expect(accountId).not.toBeNull();
   const created = await composition.savesApplication.create(accountId!, randomUUID(), {
-    managerName: 'QA revenue first day', catalogVersion: catalog.rows[0]!.source_sha256,
+    managerName: 'QA revenue first day', catalogVersion,
     clubId: selectedClubId, slotNumber: 1
   });
   const context = { accountId: accountId!, saveId: created.save.id };
@@ -128,7 +173,7 @@ it('records one exact AI receivable per club, keeps controlled sources, and copi
     (SELECT coalesce(sum(amount_cents),0)::text FROM save_finance_entries
       WHERE account_id=$1 AND save_id=$2) ledger_total`,
   [context.accountId, context.saveId, selectedClubId]);
-  expect(rows.rows[0]).toMatchObject({ groups: 3325, details: 9975, controlled: 3, ledger_total: '0' });
+  expect(rows.rows[0]).toMatchObject({ groups: 2, details: 6, controlled: 3, ledger_total: '0' });
   expect(rows.rows[0]?.parent_total).toBe(rows.rows[0]?.detail_total);
   const group = await admin.query<{ group_obligation_id: string; club_id: string; expected_amount_cents: string }>(
     `SELECT group_obligation_id,club_id,expected_amount_cents::text

@@ -2,7 +2,7 @@
 
 ## Gates de QA no GitHub Actions — 22/12/2026
 
-O workflow #76 revelou uma guarda que assumia a porta 5433 do QA PC T enquanto o PostgreSQL descartável do GitHub Actions está em 5432. A correção passou lint/typecheck, e o workflow #77 validou a porta e passou em 259 de 260 testes. O teste restante dependia do catálogo oficial não semeado no CI; foi alterado para usar a fixture versionada e já preparada pelo próprio workflow. O workflow do commit atual precisa concluir a suíte completa antes do gate de publicação ser considerado verde. [Registro e evidências](evidencias/TASK-024/estrutural-pc-t-2026-12-21/ci-follow-up-2026-12-22.md).
+O workflow #76 revelou a guarda de porta local; o #77 confirmou o ajuste da porta e o #78 confirmou 259/260 testes. A fixture genérica do workflow não tem receitas iniciais, então o teste agora cria e remove uma versão financeira sintética isolada para conferir dois grupos e seis detalhes de IA, além de três receitas controladas. Lint e typecheck passaram. O Actions para o commit dessa última correção ainda precisa terminar antes do gate ser considerado verde. [Registro e evidências](evidencias/TASK-024/estrutural-pc-t-2026-12-21/ci-follow-up-2026-12-22.md).
 
 **Estado:** `EM_ANDAMENTO`; não registrar aceite enquanto o workflow da correção estiver pendente.
 
