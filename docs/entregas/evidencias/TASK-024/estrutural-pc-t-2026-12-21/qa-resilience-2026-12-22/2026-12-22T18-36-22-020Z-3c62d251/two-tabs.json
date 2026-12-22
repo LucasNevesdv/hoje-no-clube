@@ -1,0 +1,8 @@
+{
+  "before": "2027-07-02",
+  "after": "2027-07-03",
+  "continueRequests": 2,
+  "jobsBefore": 1,
+  "jobsAfter": 2,
+  "outcome": "CONFIRMADO: duas abas enviaram e criaram apenas um job de um dia"
+}

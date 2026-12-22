@@ -67,7 +67,36 @@ export class WorldAdvance {
 
   async request(context: SaveContext, key: string, expectedRevision: bigint): Promise<{
     job: AdvanceJob | null; replayed: boolean; noCommitment: boolean; alertsUpdated: boolean }> {
-    return this.requestInternal(context, key, expectedRevision, null);
+    const requestStartedAt = new Date().toISOString();
+    const requestStarted = performance.now();
+    const result = await this.requestInternal(context, key, expectedRevision, null);
+    if (this.dailyDiagnostics && result.job) console.info('FUTEBAS_C5_JOB_ACCEPTED ' + JSON.stringify({
+      jobId: result.job.id, requestStartedAt, acceptedAt: new Date().toISOString(),
+      requestMs: performance.now() - requestStarted,
+      targetDate: result.job.targetDate, replayed: result.replayed
+    }));
+    return result;
+  }
+
+  async retry(context: SaveContext, key: string, jobId: string): Promise<{ job: AdvanceJob; replayed: boolean }> {
+    if (!key.trim()) throw new WorldAdvanceError("IDEMPOTENCY_KEY_REQUIRED");
+    return this.unitOfWork.execute(async tx => {
+      const save = await tx.saves.lockAndFind(context);
+      if (!save) throw new WorldAdvanceError("CAREER_NOT_READY");
+      const command = await executeIdempotentCommand(tx, context, {
+        idempotencyKey: key, commandType: "world.advance-retry", schemaVersion: 1,
+        // Retry is scoped to the immutable job id, not the current save revision.
+        expectedRevision: 0n, payload: { jobId }
+      }, async ({ transaction }) => {
+        const job = await transaction.worldTime.retryRecoverableJob(context, jobId);
+        if (!job) throw new WorldAdvanceError("ADVANCE_JOB_NOT_FOUND");
+        if (job.status === "diagnostic") throw new WorldAdvanceError("ADVANCE_DIAGNOSTIC");
+        return { jobId: job.id };
+      }, this.ids, this.hasher);
+      const job = await tx.worldTime.readJob((command.result as { jobId: string }).jobId);
+      if (!job || job.account_id !== context.accountId || job.save_id !== context.saveId) throw new WorldAdvanceError("ADVANCE_JOB_NOT_FOUND");
+      return { job: mapJob(job), replayed: command.replayed };
+    });
   }
 
   /** Only test harnesses may call this method; no HTTP route exposes an arbitrary target. */
@@ -168,8 +197,19 @@ export class WorldAdvance {
   }
 
   async runStep(saveId?: string): Promise<{ claimed: boolean; jobId?: string; status?: Status }> {
+    const workerRunStartedAt = new Date().toISOString();
+    if (this.dailyDiagnostics) console.info('FUTEBAS_C5_WORKER_RUN_START ' + JSON.stringify({
+      startedAt: workerRunStartedAt, saveScoped: Boolean(saveId)
+    }));
     const owner = this.ids.next();
+    const claimStartedAt = new Date().toISOString();
+    const claimStarted = performance.now();
+    if (this.dailyDiagnostics) console.info('FUTEBAS_C5_CLAIM_START ' + JSON.stringify({ startedAt: claimStartedAt }));
     const job = await this.jobs.claim(saveId ?? null, owner);
+    if (this.dailyDiagnostics) console.info('FUTEBAS_C5_CLAIM_END ' + JSON.stringify({
+      startedAt: claimStartedAt, endedAt: new Date().toISOString(), claimMs: performance.now() - claimStarted,
+      claimed: Boolean(job), ...(job ? { jobId: job.id } : {})
+    }));
     if (!job) return { claimed: false };
     try {
       if (this.daily) {
@@ -218,6 +258,10 @@ export class WorldAdvance {
     calculationStages?: Record<string, number>; writeStages?: Record<string, number>;
     otherMs: number; commitMs: number }> {
     const started = performance.now();
+    const atomicStartedAt = new Date().toISOString();
+    if (this.dailyDiagnostics) console.info('FUTEBAS_C5_ATOMIC_START ' + JSON.stringify({
+      jobId: job.id, date: job.processing_date ?? job.cursor_date, startedAt: atomicStartedAt
+    }));
     const result = await this.unitOfWork.execute(async tx => {
       const context = { accountId: job.account_id, saveId: job.save_id };
       const save = await tx.saves.lockAndFind(context);
@@ -298,8 +342,10 @@ export class WorldAdvance {
       if (!await tx.worldTime.finishDay(job, owner, next, status, match?.match_id ?? null))
         throw new WorldAdvanceError('JOB_LEASE_LOST');
       const beforeCommitMs = performance.now() - started;
+      const precommitAt = new Date().toISOString();
       if (this.dailyDiagnostics) console.info('FUTEBAS_C5_DAY_PRECOMMIT ' + JSON.stringify({
         saveId: job.save_id, jobId: job.id, date: next,
+        precommitAt,
         readMs: finance.readMs, calculationMs: finance.calculationMs, writeMs: finance.writeMs,
         readStages: finance.readStages, calculationStages: finance.calculationStages,
         writeStages: finance.writeStages,
@@ -312,9 +358,16 @@ export class WorldAdvance {
         writeStages: finance.writeStages,
         beforeCommitMs };
     });
+    const committedAt = new Date().toISOString();
+    const commitMs = Math.max(0, performance.now() - started - result.beforeCommitMs);
+    if (this.dailyDiagnostics) console.info('FUTEBAS_C5_ATOMIC_END ' + JSON.stringify({
+      jobId: job.id, date: result.date, startedAt: atomicStartedAt, committedAt,
+      beforeCommitMs: result.beforeCommitMs, commitMs, totalMs: performance.now() - started,
+      dayCommitted: result.dayCommitted, status: result.status
+    }));
     return { ...result,
       otherMs: Math.max(0, result.beforeCommitMs - result.readMs - result.calculationMs - result.writeMs),
-      commitMs: Math.max(0, performance.now() - started - result.beforeCommitMs) };
+      commitMs };
   }
 
   private async release(id: string, owner: string): Promise<void> {

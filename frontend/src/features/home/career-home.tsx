@@ -2,6 +2,7 @@ import { ClubCrest } from "../club-crest/club-crest.js";
 import { SquadPreview, navigateCareer } from "../squad/squad-screen.js";
 import { Brand } from "../auth/login-screen.js";
 import { FinancePreview } from "../finance/finance-screen.js";
+import type { Overview } from "../finance/finance-api.js";
 import { WorldTimeControls } from "./world-time-controls.js";
 import type { SaveView } from "../../api/saves-api.js";
 import { Fragment, type PointerEvent as ReactPointerEvent } from "react";
@@ -40,10 +41,12 @@ interface CareerHomeProps {
   save: SaveView;
   login: string;
   notice: string | null;
+  refreshError: string | null;
   logoutPending: boolean;
   onLogout(): void;
   onMySaves(): void;
-  onRetry(): void;
+  onRetry(): Promise<void>;
+  confirmedFinance: Overview | null;
 }
 
 function formatWorldDate(value: string | null): string {
@@ -155,7 +158,7 @@ function PanelIllustration({ id }: { id: CareerPanelId }) {
   }
 }
 
-export function CareerHome({ save, login, notice, logoutPending, onLogout, onMySaves, onRetry }: CareerHomeProps) {
+export function CareerHome({ save, login, notice, refreshError, logoutPending, onLogout, onMySaves, onRetry, confirmedFinance }: CareerHomeProps) {
   const clubCash = formatClubCash(save.clubCashCents);
 
   return (
@@ -191,7 +194,10 @@ export function CareerHome({ save, login, notice, logoutPending, onLogout, onMyS
             {clubCash === null ? (
               <dd className="career-cash-unavailable">
                 <span>Saldo indisponível</span>
-                <button className="career-inline-retry" type="button" onClick={onRetry}>Atualizar dados da carreira</button>
+                {refreshError && <p role="alert">{refreshError}</p>}
+                <button className="career-inline-retry" type="button" onClick={() => void onRetry()}>
+                  {refreshError ? "Tentar novamente" : "Atualizar dados da carreira"}
+                </button>
               </dd>
             ) : <dd className="money-value career-money-value" title={clubCash}>{clubCash}</dd>}
           </div>
@@ -214,7 +220,7 @@ export function CareerHome({ save, login, notice, logoutPending, onLogout, onMyS
                   <h3>{panel.title}</h3>
                   {panel.id === "squad-tactics" ? <SquadPreview save={save} /> : <p className="career-panel-description">{panel.description}</p>}
                   {panel.summary === "club-cash" && (
-                    <FinancePreview save={save}/>
+                    <FinancePreview save={save} confirmedOverview={confirmedFinance}/>
                   )}
                   {panel.destination ? (
                     <span className="career-panel-destination">{panel.destination.label}</span>

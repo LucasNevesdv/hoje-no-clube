@@ -29,11 +29,12 @@ export function ImpactComparison({overview,impact}:{overview:Overview;impact:Imp
   </div>;
 }
 
-export function FinancePreview({save}:{save:SaveView}) {
+export function FinancePreview({save,confirmedOverview}:{save:SaveView;confirmedOverview?:Overview|null}) {
   const [result,setResult]=useState<Overview|null>(null),[error,setError]=useState(false);
   useEffect(()=>{const controller=new AbortController();setResult(null);setError(false);
+    if(confirmedOverview?.saveId===save.id&&confirmedOverview.clubId===save.club.id&&confirmedOverview.revision===save.revision){setResult(confirmedOverview);return()=>controller.abort();}
     getFinance(save.id,save.club.id,'month','summary',1,controller.signal).then(value=>{if(!controller.signal.aborted)setResult(value);}).catch(()=>{if(!controller.signal.aborted)setError(true);});
-    return()=>controller.abort();},[save.id,save.club.id,save.revision]);
+    return()=>controller.abort();},[save.id,save.club.id,save.revision,confirmedOverview]);
   return <div className="finance-preview"><p className="career-panel-cash"><span>Caixa atual</span><strong className="money-value">{result?money(result.summary.cashCents):save.clubCashCents!==null?money(save.clubCashCents):'Saldo indisponível'}</strong></p>
     {result&&<><p>Líquido do mês <strong>{money(result.summary.netCents)}</strong></p><p>{result.summary.overdueCents!=='0'?`Em atraso: ${money(result.summary.overdueCents)}`:result.summary.pendingProcessingCents!=='0'?`Vencido · aguardando processamento: ${money(result.summary.pendingProcessingCents)}`:result.summary.next?`Próximo vencimento: ${result.summary.next.date} · ${money(result.summary.next.cents)}`:'Sem próxima obrigação'}</p></>}
     {!result&&<p>{error?'Não foi possível atualizar o movimento e os vencimentos.':'Consultando movimento e vencimentos…'}</p>}</div>;
@@ -77,18 +78,22 @@ function PayrollDetailDisclosure({saveId,clubId,obligationId}:{saveId:string;clu
       .catch(()=>{if(!controller.signal.aborted)setError(true);});
     return()=>controller.abort();},[opened,page,saveId,clubId,obligationId]);
   return <details className="finance-payroll-details" onToggle={event=>setOpened(event.currentTarget.open)}>
-    <summary>Ver salários individuais desta folha</summary>
+    <summary>Ver folha salarial</summary>
     {opened&&(error?<p role="alert">Não foi possível consultar os salários. Feche e abra para tentar novamente.</p>:!result?
       <p role="status">Consultando os salários desta folha…</p>:<>
-        <p>{result.total} salários · Total {money(result.amountCents)} · Vencimento {result.dueDate}</p>
-        <ul>{result.details.map(row=><li key={`${row.sourceType}:${row.sourceId}:${row.installmentNumber}`}>
-          <span>{row.beneficiaryName}</span><strong>{money(row.amountCents)}</strong>
-        </li>)}</ul>
-        <nav className="finance-actions" aria-label="Paginação dos salários individuais">
-          <button type="button" disabled={page<=1} onClick={()=>setPage(value=>value-1)}>Anterior</button>
-          <span>Página {page} de {Math.max(1,Math.ceil(result.total/result.pageSize))}</span>
-          <button type="button" disabled={page*result.pageSize>=result.total} onClick={()=>setPage(value=>value+1)}>Próxima</button>
-        </nav>
+        <p>{result.detailsMode === "aggregate" ? `${result.total} salários agrupados` : `${result.total} salários`} · Total {money(result.amountCents)} · Vencimento {result.dueDate}</p>
+        {result.detailsMode === "aggregate"
+          ? <p>Folha dos clubes da IA apresentada em valor agregado; não há discriminação individual neste extrato.</p>
+          : <>
+              <ul>{result.details.map(row=><li key={`${row.sourceType}:${row.sourceId}:${row.installmentNumber}`}>
+                <span>{row.beneficiaryName}</span><strong>{money(row.amountCents)}</strong>
+              </li>)}</ul>
+              <nav className="finance-actions" aria-label="Paginação dos salários individuais">
+                <button type="button" disabled={page<=1} onClick={()=>setPage(value=>value-1)}>Anterior</button>
+                <span>Página {page} de {Math.max(1,Math.ceil(result.total/result.pageSize))}</span>
+                <button type="button" disabled={page*result.pageSize>=result.total} onClick={()=>setPage(value=>value+1)}>Próxima</button>
+              </nav>
+            </>}
       </>)}
   </details>;
 }

@@ -84,23 +84,7 @@ function monthEnd(date: string): string {
     .toISOString().slice(0, 10);
 }
 async function sqlCounters() {
-  if (statsAdmin !== admin && !statsIdentityVerified) {
-    const { rows: [target] } = await admin.query<{ cluster: string; port: number }>(`SELECT
-      (SELECT system_identifier::text FROM pg_control_system()) cluster, inet_server_port() port`);
-    const { rows: [source] } = await statsAdmin.query<{ cluster: string; port: number; db: string; role: string; owner: string; marker: string }>(`SELECT
-      (SELECT system_identifier::text FROM pg_control_system()) cluster,
-      inet_server_port() port, current_database() db, current_user role,
-      pg_get_userbyid(datdba) owner, shobj_description(oid,'pg_database') marker
-      FROM pg_database WHERE datname=current_database()`);
-    if (target?.cluster !== process.env.WORLD_TIME_EXPECTED_CLUSTER ||
-        target?.port !== Number(process.env.WORLD_TIME_EXPECTED_PORT) ||
-        source?.cluster !== target?.cluster || source?.port !== target?.port ||
-        source?.db !== "gestor_futebol_test" || source?.role !== "postgres" ||
-        source?.owner !== "futebas_migrator" || source?.marker !== "futebas:task-004:test") {
-      throw new Error("QA statistics connection identity/owner/marker mismatch");
-    }
-    statsIdentityVerified = true;
-  }
+  await verifyStatsConnection();
   const extension = await statsAdmin.query<{ relation: string | null }>(
     "SELECT to_regclass('pg_stat_statements')::text AS relation"
   );
@@ -120,25 +104,73 @@ async function sqlCounters() {
     FROM pg_stat_user_functions WHERE schemaname='public' ORDER BY total_time DESC`);
   return { available: true, rows: result.rows, functions: functions.rows };
 }
-async function resetCleanProfileStats(): Promise<void> {
-  if (process.env.WORLD_TIME_CLEAN_PROFILE !== '1') return;
+async function verifyStatsConnection() {
+  if (statsAdmin !== admin && !statsIdentityVerified) {
+    const { rows: [target] } = await admin.query<{ cluster: string; port: number }>(`SELECT
+      (SELECT system_identifier::text FROM pg_control_system()) cluster, inet_server_port() port`);
+    const { rows: [source] } = await statsAdmin.query<{ cluster: string; port: number; db: string; role: string; owner: string; marker: string }>(`SELECT
+      (SELECT system_identifier::text FROM pg_control_system()) cluster,
+      inet_server_port() port, current_database() db, current_user role,
+      pg_get_userbyid(datdba) owner, shobj_description(oid,'pg_database') marker
+      FROM pg_database WHERE datname=current_database()`);
+    if (target?.cluster !== process.env.WORLD_TIME_EXPECTED_CLUSTER ||
+        target?.port !== Number(process.env.WORLD_TIME_EXPECTED_PORT) ||
+        source?.cluster !== target?.cluster || source?.port !== target?.port ||
+        source?.db !== "gestor_futebol_test" || source?.role !== "postgres" ||
+        source?.owner !== "futebas_migrator" || source?.marker !== "futebas:task-004:test") {
+      throw new Error("QA statistics connection identity/owner/marker mismatch");
+    }
+    statsIdentityVerified = true;
+  }
+}
+async function functionSnapshot(): Promise<{ trackFunctions: string; rows: Array<{ key: string; calls: number; totalTime: number; selfTime: number }> } | null> {
+  if (process.env.WORLD_TIME_FUNCTION_STATS !== "1") return null;
+  await verifyStatsConnection();
+  const setting = await statsAdmin.query<{ track_functions: string }>("SHOW track_functions");
+  const result = await statsAdmin.query<{ schemaname: string; funcname: string; calls: string; total_time: number; self_time: number }>(
+    "SELECT schemaname,funcname,calls::text,total_time,self_time FROM pg_stat_user_functions ORDER BY schemaname,funcname");
+  return { trackFunctions: setting.rows[0]?.track_functions ?? "unknown",
+    rows: result.rows.map(row => ({ key: `${row.schemaname}.${row.funcname}`, calls: Number(row.calls),
+      totalTime: Number(row.total_time), selfTime: Number(row.self_time) })) };
+}
+function functionDelta(before: Awaited<ReturnType<typeof functionSnapshot>>, after: Awaited<ReturnType<typeof functionSnapshot>>) {
+  if (!before || !after) return null;
+  const prior = new Map(before.rows.map(row => [row.key, row]));
+  return { trackFunctions: after.trackFunctions, functions: after.rows.map(row => {
+    const old = prior.get(row.key);
+    return { function: row.key, calls: row.calls - (old?.calls ?? 0), totalTimeMs: row.totalTime - (old?.totalTime ?? 0),
+      selfTimeMs: row.selfTime - (old?.selfTime ?? 0) };
+  }).filter(row => row.calls !== 0 || row.totalTimeMs !== 0 || row.selfTimeMs !== 0) };
+}
+async function resetCleanProfileStats(): Promise<{ pgStatStatementsReset: boolean; pgStatStatementsAvailable: boolean; functionsReset: boolean }> {
+  if (process.env.WORLD_TIME_CLEAN_PROFILE !== '1' && process.env.WORLD_TIME_FUNCTION_STATS !== '1') {
+    return { pgStatStatementsReset: false, pgStatStatementsAvailable: false, functionsReset: false };
+  }
   if (statsAdmin === admin || !statsIdentityVerified) throw new Error('Clean profile needs verified QA superuser connection');
-  await statsAdmin.query('SELECT pg_stat_statements_reset()');
+  const extension = await statsAdmin.query<{ relation: string | null; reset_function: string | null }>(
+    `SELECT to_regclass('pg_stat_statements')::text relation,to_regprocedure('pg_stat_statements_reset()')::text reset_function`);
+  const pgStatStatementsAvailable = !!extension.rows[0]?.relation && !!extension.rows[0]?.reset_function;
+  if (pgStatStatementsAvailable) await statsAdmin.query('SELECT pg_stat_statements_reset()');
   await statsAdmin.query('SELECT pg_stat_reset()');
+  return { pgStatStatementsReset: pgStatStatementsAvailable, pgStatStatementsAvailable, functionsReset: true };
 }
 function sampleCleanProfileActivity(): { stop: () => Promise<{ samples: Array<Record<string, unknown>>; invalid: Array<Record<string, unknown>> }> } {
-  if (process.env.WORLD_TIME_CLEAN_PROFILE !== '1') return { stop: async () => ({ samples: [], invalid: [] }) };
+  const sampleWaitEvents = process.env.WORLD_TIME_FUNCTION_STATS === '1';
+  if (process.env.WORLD_TIME_CLEAN_PROFILE !== '1' && !sampleWaitEvents) return { stop: async () => ({ samples: [], invalid: [] }) };
   const tag = process.env.PGAPPNAME;
-  if (!/^task024-(e0|e1|e2|e3|e4)-[a-z0-9-]+$/.test(tag ?? '')) throw new Error('Clean profile requires unique PGAPPNAME');
+  if (!/^task024-(e0|e1|e2|e3|e4)-[a-z0-9-]+$/.test(tag ?? '')) throw new Error('Profile sampling requires unique PGAPPNAME');
   const samples: Array<Record<string, unknown>> = [];
   const invalid: Array<Record<string, unknown>> = [];
   let active: Promise<void> | null = null;
   const sample = () => {
     if (active) return;
     active = (async () => {
-      const result = await statsAdmin.query<{ pid: number; datname: string | null; application_name: string; state: string | null }>(
-        `SELECT pid,datname,application_name,state FROM pg_stat_activity
-         WHERE backend_type='client backend' AND pid<>pg_backend_pid() ORDER BY pid`);
+      const result = await statsAdmin.query<{ pid: number; datname: string | null; application_name: string;
+        backend_type: string; state: string | null; wait_event_type: string | null; wait_event: string | null; query: string }>(
+        `SELECT pid,datname,application_name,backend_type,state,wait_event_type,wait_event,
+          left(regexp_replace(query,'[[:space:]]+',' ','g'),500) query
+         FROM pg_stat_activity WHERE backend_type='client backend' AND pid<>pg_backend_pid()
+           AND datname='gestor_futebol_test' AND application_name=$1 ORDER BY pid`, [tag]);
       const observed = { at: new Date().toISOString(), clients: result.rows };
       samples.push(observed);
       if (result.rows.some(row => row.datname !== 'gestor_futebol_test' || row.application_name !== tag)) invalid.push(observed);
@@ -234,10 +266,11 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
       AND (home_club_id=$3 OR away_club_id=$3)`, [accountId,context.saveId,club.id]);
     expect(count.rows[0]?.n).toBe(0);
     const sqlBefore = await sqlCounters();
-    await resetCleanProfileStats();
+    const statsReset = await resetCleanProfileStats();
     const activitySampler = sampleCleanProfileActivity();
     const dayMeasurements: Array<{ date: string; requestMs: number; workerMs: number; totalMs: number;
-      phase: "month" | "rollover"; stages: Array<Record<string, unknown>> }> = [];
+      phase: "month" | "rollover"; stages: Array<Record<string, unknown>>;
+      functionStats: ReturnType<typeof functionDelta> }> = [];
     let activity: Awaited<ReturnType<typeof activitySampler.stop>>;
     let after = state;
     try {
@@ -250,26 +283,29 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
         expect(request.job?.targetDate).toBe(nextDate(after.worldDate));
         expect(request.noCommitment).toBe(false);
         const targetDate = request.job!.targetDate;
+        const functionsBefore = await functionSnapshot();
         const worker = await runNormalWorker(context.saveId, `${club.calendar_type}-${after.worldDate}`);
+        const functionsAfter = await functionSnapshot();
+        const measuredFunctionDelta = functionDelta(functionsBefore, functionsAfter);
         const next = await composition.worldAdvance.state(context);
         if (process.env.WORLD_TIME_PROFILE_MAX_STEPS) {
           expect(["accepted", "running"]).toContain(next.job?.status);
           expect(next.worldDate < targetDate).toBe(true);
           dayMeasurements.push({ date: targetDate, requestMs, workerMs: worker.workerMs,
-            totalMs: requestMs + worker.workerMs, phase, stages: worker.stages });
+            totalMs: requestMs + worker.workerMs, phase, stages: worker.stages, functionStats: measuredFunctionDelta });
           after = next;
           break;
         }
         expect(next.job?.status).toBe("completed");
         expect(next.worldDate).toBe(targetDate);
         dayMeasurements.push({ date: targetDate, requestMs, workerMs: worker.workerMs,
-          totalMs: requestMs + worker.workerMs, phase, stages: worker.stages });
+          totalMs: requestMs + worker.workerMs, phase, stages: worker.stages, functionStats: measuredFunctionDelta });
         after = next;
         if (after.worldDate === lastDay) phase = "rollover";
       }
     } finally {
       activity = await activitySampler.stop();
-      if (process.env.WORLD_TIME_CLEAN_PROFILE === '1')
+      if (process.env.WORLD_TIME_CLEAN_PROFILE === '1' || process.env.WORLD_TIME_FUNCTION_STATS === '1')
         await writeFile(resolve(output, `${club.calendar_type}-activity.json`), JSON.stringify(activity, null, 2));
     }
     const sqlAfter = await sqlCounters();
@@ -280,7 +316,7 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
     await writeFile(resolve(output, `${club.calendar_type}-daily-timings.json`), JSON.stringify({
       saveId: context.saveId, clubId: club.id, originDate: state.worldDate, monthEnd: monthEnd(state.worldDate),
       days: dayMeasurements, monthProcessingMs: monthMs, monthRolloverMs: rolloverMs,
-      monthlyTotalMs: monthMs + rolloverMs, node: process.version,
+      monthlyTotalMs: monthMs + rolloverMs, statsReset, node: process.version,
       metadata: (await admin.query(`SELECT source_sha256,world_base_version,rules_version,encode(random_seed,'hex') seed
         FROM save_worlds WHERE account_id=$1 AND save_id=$2`, [accountId,context.saveId])).rows[0]
     }, null, 2));
@@ -322,8 +358,8 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
         GROUP BY source_type,source_id,installment_number HAVING count(*)>1) duplicates) AS duplicate_origins`, [accountId,context.saveId,club.id]);
     expect(finance.rows[0]?.future_events).toBe(0);
     expect(finance.rows[0]?.duplicate_origins).toBe(0);
-    // The controlled club stays individual; AI payroll and external revenue retain
-    // their economic origins in audited detail tables.
+    // The controlled club remains individual. AI payroll is represented by
+    // reconciled group headers; per-player detail rows are omitted for AI clubs.
     const overview = await composition.financeApplication.overview(context,club.id,"month","summary");
     expect(overview?.summary.cashCents).toBe((BigInt(finance.rows[0]!.opening)+BigInt(finance.rows[0]!.cash_delta)).toString());
     const categoryTotals = await admin.query(`SELECT category,source_type,state,count(*)::int rows,sum(amount_cents)::text cents
@@ -362,32 +398,58 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
     expect(categoryTotals.rows).toEqual(expectedCategories.rows.map(row => ({ category: row.category,
       source_type: row.source_type, state: row.state, rows: row.rows, cents: row.cents })));
     const salaryOracle = await admin.query<{ expected_members: number; actual_members: number;
-      mismatched_clubs: number; duplicate_origins: number }>(`WITH expected AS (
+      detail_rows: number; aggregate_groups: number; individual_groups: number;
+      mismatched_clubs: number; invalid_aggregate_groups: number }>(`WITH expected AS (
         SELECT club_id,count(*)::int members,sum(((financial_data->>'salario_mensal')::numeric*100)::bigint) cents
           FROM catalog_players WHERE source_sha256=$3 AND club_id IS NOT NULL AND club_id<>$4
           GROUP BY club_id
+      ), detail_totals AS (
+        SELECT d.account_id,d.save_id,d.group_obligation_id,count(*)::int detail_count,
+          sum(d.amount_cents)::numeric detail_amount
+          FROM save_finance_ai_payroll_details d JOIN save_finance_ai_payroll_groups g
+            ON g.account_id=d.account_id AND g.save_id=d.save_id AND g.group_obligation_id=d.group_obligation_id
+          WHERE d.account_id=$1 AND d.save_id=$2 AND g.category='salario_jogadores' AND g.due_date<=$5::date
+          GROUP BY d.account_id,d.save_id,d.group_obligation_id
       ), actual AS (
-        SELECT g.club_id,count(d.*)::int members,coalesce(sum(d.amount_cents),0) cents
-          FROM save_finance_ai_payroll_groups g LEFT JOIN save_finance_ai_payroll_details d
+        SELECT g.club_id,sum(g.expected_count)::int members,sum(g.expected_amount_cents)::numeric cents,
+          count(*) FILTER (WHERE g.details_mode='aggregate')::int aggregate_groups,
+          count(*) FILTER (WHERE g.details_mode='individual')::int individual_groups,
+          coalesce(sum(d.detail_count),0)::int detail_rows,
+          count(*) FILTER (WHERE g.details_mode='aggregate' AND coalesce(d.detail_count,0)<>0 OR
+            g.details_mode='individual' AND (coalesce(d.detail_count,0)<>g.expected_count OR
+              coalesce(d.detail_amount,0)<>g.expected_amount_cents::numeric))::int invalid_detail_groups
+          FROM save_finance_ai_payroll_groups g LEFT JOIN detail_totals d
             ON d.account_id=g.account_id AND d.save_id=g.save_id AND d.group_obligation_id=g.group_obligation_id
           WHERE g.account_id=$1 AND g.save_id=$2 AND g.category='salario_jogadores' AND g.due_date<=$5::date
           GROUP BY g.club_id
       ) SELECT
         (SELECT coalesce(sum(members),0)::int FROM expected) expected_members,
-        (SELECT count(*)::int FROM save_finance_ai_payroll_details d JOIN save_finance_ai_payroll_groups g
-          ON g.account_id=d.account_id AND g.save_id=d.save_id AND g.group_obligation_id=d.group_obligation_id
-          WHERE d.account_id=$1 AND d.save_id=$2 AND g.due_date<=$5::date) actual_members,
+        (SELECT coalesce(sum(members),0)::int FROM actual) actual_members,
+        (SELECT coalesce(sum(detail_rows),0)::int FROM actual) detail_rows,
+        (SELECT coalesce(sum(aggregate_groups),0)::int FROM actual) aggregate_groups,
+        (SELECT coalesce(sum(individual_groups),0)::int FROM actual) individual_groups,
         (SELECT count(*)::int FROM expected e FULL JOIN actual a USING(club_id)
           WHERE e.members IS DISTINCT FROM a.members OR e.cents IS DISTINCT FROM a.cents) mismatched_clubs,
-        (SELECT count(*)::int FROM (SELECT source_type,source_id,installment_number
-          FROM save_finance_ai_payroll_details d JOIN save_finance_ai_payroll_groups g
-            ON g.account_id=d.account_id AND g.save_id=d.save_id AND g.group_obligation_id=d.group_obligation_id
-          WHERE d.account_id=$1 AND d.save_id=$2 AND g.due_date<=$5::date
-          GROUP BY 1,2,3 HAVING count(*)>1) x) duplicate_origins`,
+        (SELECT coalesce(sum(invalid_detail_groups),0)::int FROM actual) invalid_aggregate_groups`,
       [accountId,context.saveId,official,club.id,monthEnd(state.worldDate)]);
     expect(salaryOracle.rows[0]?.actual_members).toBe(salaryOracle.rows[0]?.expected_members);
+    expect(salaryOracle.rows[0]?.detail_rows).toBe(0);
+    expect(salaryOracle.rows[0]?.aggregate_groups).toBeGreaterThan(0);
+    expect(salaryOracle.rows[0]?.individual_groups).toBe(0);
     expect(salaryOracle.rows[0]?.mismatched_clubs).toBe(0);
-    expect(salaryOracle.rows[0]?.duplicate_origins).toBe(0);
+    expect(salaryOracle.rows[0]?.invalid_aggregate_groups).toBe(0);
+    const aggregateGroup = await admin.query<{ club_id: string; group_obligation_id: string;
+      expected_count: number; amount_cents: string }>(`SELECT club_id,group_obligation_id,expected_count,
+        expected_amount_cents::text amount_cents FROM save_finance_ai_payroll_groups
+       WHERE account_id=$1 AND save_id=$2 AND details_mode='aggregate' AND category='salario_jogadores'
+         AND due_date<=$3::date ORDER BY club_id LIMIT 1`,
+      [accountId,context.saveId,monthEnd(state.worldDate)]);
+    const group = aggregateGroup.rows[0];
+    expect(group).toBeDefined();
+    const aggregatePage = await composition.financeApplication.aiPayrollDetails(context,group!.club_id,
+      group!.group_obligation_id,1,50);
+    expect(aggregatePage).toMatchObject({ detailsMode: 'aggregate', total: group!.expected_count,
+      amountCents: group!.amount_cents, details: [] });
     const revenueOracle = await admin.query<{ expected_members: number; actual_members: number;
       mismatched_clubs: number; duplicate_origins: number }>(`WITH raw AS (
         SELECT id club_id,'direitos_tv' category,

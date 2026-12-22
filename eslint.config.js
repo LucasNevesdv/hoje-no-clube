@@ -7,7 +7,8 @@ export default tseslint.config(
       "**/dist/**",
       "**/node_modules/**",
       "playwright-report/**",
-      "test-results/**"
+      "test-results/**",
+      "docs/entregas/evidencias/**"
     ]
   },
   eslint.configs.recommended,

@@ -84,6 +84,7 @@ export interface AiPayrollDetailsPage {
   competence: string;
   dueDate: string;
   state: FinanceObligationState;
+  detailsMode: "individual" | "aggregate";
   total: number;
   amountCents: string;
   page: number;

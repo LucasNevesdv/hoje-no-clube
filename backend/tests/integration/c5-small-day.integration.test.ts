@@ -7,12 +7,13 @@ import { createBackendComposition } from '../../src/shared/composition.js';
 import { nextCivilDay } from '../../src/modules/world-time/domain/calendar.js';
 import { PostgresWorldTimeStore } from '../../src/modules/world-time/infrastructure/postgres/postgres-world-time-store.js';
 
-const qaCluster = '7719575185206327136';
+const expectedQaPort = Number(process.env.WORLD_TIME_EXPECTED_PORT ?? '5433');
+const qaCluster = process.env.WORLD_TIME_EXPECTED_CLUSTER ?? '7719575185206327136';
 const settings = readTestDatabaseSettings();
 const url = new URL(settings.migratorUrl);
-if (url.hostname !== '127.0.0.1' || url.port !== '5433' ||
+if (url.hostname !== '127.0.0.1' || Number(url.port) !== expectedQaPort ||
     url.pathname !== '/gestor_futebol_test' || url.username !== 'futebas_migrator')
-  throw new Error('C5 small-day probe requires isolated QA 5433');
+  throw new Error(`C5 small-day probe requires isolated QA port ${expectedQaPort}`);
 const admin = createPostgresPool(settings.migratorUrl, 2);
 const composition = createBackendComposition('test');
 let accountId: string | null = null;
@@ -40,7 +41,7 @@ it('commits one normal C5 world day with its finance rows and clean rollback bou
     `SELECT inet_server_port() port,(SELECT system_identifier::text FROM pg_control_system()) cluster,
        pg_get_userbyid(datdba) owner,shobj_description(oid,'pg_database') marker
        FROM pg_database WHERE datname=current_database()`);
-  expect(identity.rows[0]).toEqual({ port: 5433, cluster: qaCluster,
+  expect(identity.rows[0]).toEqual({ port: expectedQaPort, cluster: qaCluster,
     owner: 'futebas_migrator', marker: 'futebas:task-004:test' });
   const baseline = await admin.query<{ accounts: number; saves: number; copies: number }>(
     `SELECT (SELECT count(*)::int FROM accounts) accounts,
@@ -55,8 +56,9 @@ it('commits one normal C5 world day with its finance rows and clean rollback bou
         '0042_ai_payroll_header_lookup','0043_ai_catalog_revenue_groups',
         '0044_guard_ai_payroll_detail_cardinality','0045_ai_revenue_header_lookup',
         '0046_ai_payroll_detail_integrity_without_fk','0047_batch_ai_group_integrity',
-        '0048_finance_cash_balance_lookup','0049_ai_group_validation_set_aggregate')`);
-  expect(migrations.rows[0]?.count).toBe(14);
+        '0048_finance_cash_balance_lookup','0049_ai_group_validation_set_aggregate',
+        '0050_ai_payroll_aggregate_details')`);
+  expect(migrations.rows[0]?.count).toBe(15);
   const catalog = await admin.query<{ source_sha256: string; clubs: number; players: number }>(
     `SELECT DISTINCT c.source_sha256,
        (SELECT count(*)::int FROM catalog_clubs other WHERE other.source_sha256=c.source_sha256) clubs,

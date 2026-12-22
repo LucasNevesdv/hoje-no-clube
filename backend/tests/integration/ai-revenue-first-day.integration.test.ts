@@ -9,11 +9,13 @@ import { nextCivilDay } from '../../src/modules/world-time/domain/calendar.js';
 
 const official = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987';
 const selectedClubId = 'c_000b22ada279b05f';
+const expectedQaPort = Number(process.env.WORLD_TIME_EXPECTED_PORT ?? '5433');
+const expectedQaCluster = process.env.WORLD_TIME_EXPECTED_CLUSTER ?? '7719575185206327136';
 const settings = readTestDatabaseSettings();
 const url = new URL(settings.migratorUrl);
-if (url.hostname !== '127.0.0.1' || url.port !== '5433' ||
+if (url.hostname !== '127.0.0.1' || Number(url.port) !== expectedQaPort ||
     url.pathname !== '/gestor_futebol_test' || url.username !== 'futebas_migrator')
-  throw new Error('AI revenue probe requires isolated QA 5433');
+  throw new Error(`AI revenue probe requires isolated QA port ${expectedQaPort}`);
 const admin = createPostgresPool(settings.migratorUrl, 2);
 const composition = createBackendComposition('test');
 let accountId: string | null = null;
@@ -49,7 +51,7 @@ it('records one exact AI receivable per club, keeps controlled sources, and copi
     `SELECT inet_server_port() port,(SELECT system_identifier::text FROM pg_control_system()) cluster,
        pg_get_userbyid(datdba) owner,shobj_description(oid,'pg_database') marker
        FROM pg_database WHERE datname=current_database()`);
-  expect(identity.rows[0]).toEqual({ port: 5433, cluster: '7719575185206327136',
+  expect(identity.rows[0]).toEqual({ port: expectedQaPort, cluster: expectedQaCluster,
     owner: 'futebas_migrator', marker: 'futebas:task-004:test' });
   const pre = await admin.query<{ accounts: number; saves: number; copies: number; migrations: number; players: number }>(
     `SELECT (SELECT count(*)::int FROM accounts) accounts,
@@ -57,7 +59,7 @@ it('records one exact AI receivable per club, keeps controlled sources, and copi
       (SELECT count(*)::int FROM save_recovery_copies) copies,
       (SELECT count(*)::int FROM schema_migrations) migrations,
       (SELECT count(*)::int FROM catalog_players WHERE source_sha256=$1) players`, [official]);
-  expect(pre.rows[0]).toEqual({ accounts: 0, saves: 0, copies: 0, migrations: 49, players: 78405 });
+  expect(pre.rows[0]).toEqual({ accounts: 0, saves: 0, copies: 0, migrations: 50, players: 78405 });
   const login = `qa_revenue_${randomUUID().replaceAll('-', '')}`;
   await composition.authApplication.createInitialAccount(login, `${randomBytes(24).toString('base64url')}A7!`);
   accountId = (await admin.query<{ account_id: string }>(

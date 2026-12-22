@@ -1,0 +1,16 @@
+﻿{
+    "db":  "gestor_futebol_test",
+    "port":  5434,
+    "cluster":  "7722108184948354668",
+    "accounts":  0,
+    "saves":  0,
+    "copies":  0,
+    "jobs":  0,
+    "active_catalogs":  1,
+    "active_catalog_sha":  "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "countries":  96,
+    "divisions":  200,
+    "clubs":  3326,
+    "players":  78405,
+    "matches":  8232
+}

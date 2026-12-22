@@ -26,7 +26,11 @@ export default defineConfig({
       reuseExistingServer: false,
       timeout: 30_000,
       stdout: "pipe",
-      env: { API_HOST: "127.0.0.1", API_PORT: apiPort, API_LOG_LEVEL: "warn", AUTH_ALLOWED_ORIGIN: webBaseUrl }
+      env: {
+        API_HOST: "127.0.0.1", API_PORT: apiPort, API_LOG_LEVEL: "warn", AUTH_ALLOWED_ORIGIN: webBaseUrl,
+        ...(process.env.E2E_USE_OFFICIAL_CATALOG === "1" ? { E2E_USE_OFFICIAL_CATALOG: "1" } : {}),
+        ...(process.env.E2E_C5_STAGE_LOG_PATH ? { E2E_C5_STAGE_LOG_PATH: process.env.E2E_C5_STAGE_LOG_PATH } : {})
+      }
     },
     {
       command: `npm run dev --workspace=@futebas/frontend -- --port ${webPort} --bypass-lock`,

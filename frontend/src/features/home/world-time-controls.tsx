@@ -17,13 +17,26 @@ const nextCivilDate = (value: string) => {
   return date.toISOString().slice(0, 10);
 };
 
-export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpdated(): void }) {
+export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpdated(): Promise<void> }) {
   const [state, setState] = useState<WorldTimeState | null>(null);
   const [busy, setBusy] = useState(false);
+  const [submittingTarget, setSubmittingTarget] = useState<string | null>(null);
+  const [viewRefreshError, setViewRefreshError] = useState<"career" | "finance" | null>(null);
+  const [viewRefreshPending, setViewRefreshPending] = useState(false);
+  const [refreshedJobId, setRefreshedJobId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const pending = useRef<{ key: string; expectedRevision: string } | null>(null);
+  const pendingRetry = useRef<{ jobId: string; key: string } | null>(null);
   const previousStatus = useRef<string | null>(null);
-  useEffect(() => { pending.current = null; previousStatus.current = null; }, [saveId]);
+  const onUpdatedRef = useRef(onUpdated);
+  useEffect(() => { onUpdatedRef.current = onUpdated; }, [onUpdated]);
+  const refreshView = async (jobId?: string) => {
+    setViewRefreshPending(true);
+    try { await onUpdatedRef.current(); setViewRefreshError(null); if (jobId) setRefreshedJobId(jobId); }
+    catch (cause) { setViewRefreshError(cause instanceof Error && cause.message === "finance-refresh-failed" ? "finance" : "career"); }
+    finally { setViewRefreshPending(false); }
+  };
+  useEffect(() => { pending.current = null; pendingRetry.current = null; previousStatus.current = null; setRefreshedJobId(null); }, [saveId]);
   useEffect(() => {
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | null = null;
@@ -33,9 +46,10 @@ export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpd
         if (cancelled) return;
         setState(result); setError(null);
         const status = result.job?.status ?? null;
-        if (previousStatus.current && active(previousStatus.current as NonNullable<WorldTimeState["job"]>["status"]) &&
-            (status === "completed" || status === "manual_stop")) onUpdated();
+        const completedAfterActive = previousStatus.current && active(previousStatus.current as NonNullable<WorldTimeState["job"]>["status"]) &&
+          (status === "completed" || status === "manual_stop");
         previousStatus.current = status;
+        if (completedAfterActive && result.job) await refreshView(result.job.id);
       } catch (cause) {
         if (!cancelled) setError(cause instanceof SavesApiError && cause.code === "network_unavailable"
           ? "Sem conexão. Tente consultar novamente." : "Não foi possível consultar o calendário.");
@@ -43,10 +57,11 @@ export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpd
     };
     void refresh();
     return () => { cancelled = true; if (timer) clearTimeout(timer); };
-  }, [saveId, onUpdated]);
+  }, [saveId]);
   const continueCareer = async () => {
     if (!state || busy || (active(state.job?.status) && !pending.current)) return;
     setBusy(true); setError(null);
+    setSubmittingTarget(nextCivilDate(state.worldDate));
     pending.current ??= { key: crypto.randomUUID(), expectedRevision: state.revision };
     try {
       const result = await request<{ job: WorldTimeState["job"]; noCommitment: boolean; alertsUpdated: boolean }>(`/saves/${encodeURIComponent(saveId)}/world-time/continue`, {
@@ -57,33 +72,74 @@ export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpd
       const latest = await request<WorldTimeState>(`/saves/${encodeURIComponent(saveId)}/world-time`);
       setState(latest);
       pending.current = null;
-      if (result.alertsUpdated) onUpdated();
+      if (result.alertsUpdated) await refreshView();
       if (result.job && (latest.job?.status === "completed" || latest.job?.status === "manual_stop")) {
-        pending.current = null; onUpdated();
+        pending.current = null; await refreshView(result.job.id);
       }
     } catch (cause) {
       if (cause instanceof SavesApiError && cause.code === "network_unavailable") setError("A resposta não chegou. Tente novamente para recuperar o mesmo avanço.");
       else { pending.current = null; setError("O calendário mudou ou a solicitação não pôde começar. Atualize e tente novamente."); }
-    } finally { setBusy(false); }
+    } finally { setBusy(false); setSubmittingTarget(null); }
+  };
+  const retryRecoverable = async () => {
+    if (busy || state?.job?.status !== "recoverable") return;
+    setBusy(true); setError(null);
+    if (pendingRetry.current?.jobId !== state.job.id) pendingRetry.current = { jobId: state.job.id, key: crypto.randomUUID() };
+    setSubmittingTarget(state.job.targetDate);
+    try {
+      await request(`/saves/${encodeURIComponent(saveId)}/world-time/jobs/${encodeURIComponent(pendingRetry.current.jobId)}/retry`, {
+        method: "POST", headers: { "idempotency-key": pendingRetry.current.key }
+      });
+      const latest = await request<WorldTimeState>(`/saves/${encodeURIComponent(saveId)}/world-time`);
+      setState(latest);
+      pendingRetry.current = null;
+    } catch (cause) {
+      if (cause instanceof SavesApiError && cause.code === "network_unavailable") setError("A resposta não chegou. Tente novamente para retomar o mesmo avanço.");
+      else { pendingRetry.current = null; setError("Não foi possível retomar este avanço. Atualize o calendário para conferir o estado."); }
+    } finally { setBusy(false); setSubmittingTarget(null); }
   };
   const currentAlert = state?.nextCommitment?.kind === "contract" && state.nextCommitment.date === state.worldDate;
   const hasPending = pending.current !== null;
-  return <section className="career-world-time" aria-label="Calendário da carreira" aria-busy={!state && !error}>
+  const jobActive = !!state?.job && active(state.job.status);
+  const advancing = busy || jobActive;
+  const targetDate = submittingTarget ?? (jobActive ? state.job!.targetDate : state ? nextCivilDate(state.worldDate) : null);
+  const statusText = busy && targetDate
+    ? `Avançando para ${civilDate(targetDate)}...`
+    : state?.job?.status === "recoverable"
+      ? `O avanço para ${civilDate(state.job.targetDate)} será retomado automaticamente.`
+      : jobActive && targetDate
+        ? `Avançando para ${civilDate(targetDate)}...`
+          : state?.job?.status === "completed" && refreshedJobId === state.job.id && !viewRefreshPending && !viewRefreshError
+            ? "Avanço confirmado. Calendário e financeiro atualizados."
+            : state?.job?.status === "completed" && refreshedJobId !== state.job.id && viewRefreshPending
+              ? "Dia confirmado. Atualizando calendário e financeiro..."
+            : null;
+  return <section className="career-world-time" aria-label="Calendário da carreira" aria-busy={!state && !error || advancing}>
     <h2>Calendário da carreira</h2>
     {!state && !error && <p role="status">Consultando calendário e próximos compromissos...</p>}
     {state && <p>Próximo dia a processar: {civilDate(nextCivilDate(state.worldDate))}</p>}
     {state && <p>{state.nextCommitment ? `${state.nextCommitment.kind === "match" ? "Próximo jogo" : state.nextCommitment.kind === "finance" ? "Próximo vencimento" : currentAlert ? "Alerta contratual para registrar" : "Próximo alerta contratual"}: ${civilDate(state.nextCommitment.date)}` : "Ainda não há próximo compromisso confirmado."}</p>}
-    {state?.job && active(state.job.status) && <p role="status">Avançando calendário · dia confirmado {civilDate(state.job.worldDate)}</p>}
+    {advancing && targetDate && <div className="career-world-time-progress">
+      <p role="status" aria-live="polite">{statusText}</p>
+      <div className="career-world-time-progress-track" role="progressbar" aria-label={`Processamento do dia ${civilDate(targetDate)}`} aria-valuetext="Processamento em andamento" />
+    </div>}
+    {!advancing && statusText && <p role="status" aria-live="polite">{statusText}</p>}
     {state?.job?.status === "manual_stop" && <p role="status">Próximo jogo alcançado. Confirme sua escalação antes de iniciar a partida.</p>}
-    {state?.job?.status === "completed" && <p role="status">Sua carreira foi atualizada.</p>}
     {state?.job?.status === "diagnostic" && <p role="alert">O avanço precisa de conferência. Os dados confirmados foram preservados.</p>}
     {error && <p role="alert">{error}</p>}
+    {viewRefreshError && <p role="alert">{viewRefreshError === "finance"
+      ? "O dia foi confirmado, mas o financeiro não respondeu. Atualize o extrato sem repetir o avanço."
+      : "O dia foi confirmado, mas os dados da carreira não atualizaram. Tente atualizar sem repetir o avanço."}</p>}
+    {viewRefreshError && <button type="button" className="secondary-button" onClick={() => void refreshView(state?.job?.id)}>
+      {viewRefreshError === "finance" ? "Atualizar financeiro" : "Atualizar dados da carreira"}
+    </button>}
     <button type="button" className="primary-button" onClick={() => void continueCareer()}
       disabled={busy || (!hasPending && (!state ||
         (state.nextMatch !== null && state.nextMatch.date <= state.worldDate) ||
         active(state?.job?.status) || state?.job?.status === "diagnostic"))}>
       {busy ? "Consultando solicitação" : hasPending ? "Retomar solicitação" : !state && !error ? "Consultando calendário" : active(state?.job?.status) ? "Avançando calendário" : currentAlert ? "Registrar alerta" : "Avançar um dia"}
     </button>
+    {state?.job?.status === "recoverable" && <button type="button" className="secondary-button" onClick={() => void retryRecoverable()} disabled={busy}>Tentar novamente</button>}
     {!!state?.contractAlerts.length && <div><h3>Contratos próximos do vencimento</h3><ul>
       {state.contractAlerts.map(alert => <li key={`${alert.occurrenceId}:${alert.endsOn}`}>{alert.name} · até {civilDate(alert.endsOn)}</li>)}
     </ul></div>}

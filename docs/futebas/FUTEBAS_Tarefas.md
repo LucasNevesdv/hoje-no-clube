@@ -1325,6 +1325,8 @@ Criar lançamentos só para a tela; prometer lucro garantido.
 
 ## TASK-024 — Relógio mundial e processamento de eventos
 
+**Estado atual PC T, 22/12/2026:** implementação local em validação final. O limite observado de 10 s por avanço individual passou em três séries anual e três cruzadas. QA Chromium isolado 5434 passou nos cenários de dblclick, duas abas, reload, polling offline/reconexão e retry após falha SQL; evidências em `docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/qa-resilience-2026-12-22/`. Publicação e CI deste checkpoint ainda pendentes; não há aceite de Lucas. TASK-025 segue `NAO_INICIADA`.
+
 **Diretriz adicional de Lucas (12/12/2026), documentada na TASK-018:**
 
 - Derivar vencimento e meses/dias restantes da data final do vínculo e da data mundial. Compatibilizar contratos iniciais/legados ancorando duração na data de origem; propagar a leitura para elenco, perfil e mercado.
@@ -1345,13 +1347,14 @@ Criar lançamentos só para a tela; prometer lucro garantido.
 - Relógio de jogo separado do relógio do computador
 - Agenda ordenada por instante e precedência explícita: vencimentos, entradas/saídas, elegibilidade, partida e efeitos
 - Jobs por save com retomada por lotes; evento único e outbox transacional quando necessário
-- Comando avançar até próximo compromisso; parar diante de decisão manual impeditiva; avisos por cruzamento de limiar
+- Cada comando normal avança exatamente um dia civil em um job próprio; o fechamento e a virada de mês são processados por seus dias correspondentes. Parar diante de decisão manual impeditiva; avisos por cruzamento de limiar.
 
 ### Critérios de aceite verificáveis
 
 - Avançar 20 dias não perde alerta de contrato a seis meses
 - Reinício no meio do dia retoma sem crédito duplicado
 - Duas abas não avançam o mesmo save duas vezes; sem ciclo de eventos infinito
+- Cada avanço individual, medido do clique até o dia utilizável no navegador com seus efeitos duráveis, leva até 10 segundos; o indicador de processamento corresponde ao job real. A soma mensal pode superar 10 segundos.
 - As regras transversais de persistência, autorização, datas, dinheiro e idempotência aplicáveis foram verificadas.
 - O relatório docs/entregas/TASK-024.md informa os testes realmente executados e um roteiro de conferência.
 

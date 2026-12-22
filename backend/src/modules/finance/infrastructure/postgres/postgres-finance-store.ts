@@ -592,16 +592,20 @@ export class PostgresFinanceStore implements FinanceStore {
     const group = await this.executor.query<{
       group_obligation_id: string; club_id: string; category: string; competence: string;
       due_date: string; state: FinanceObligationState; expected_count: number; amount_cents: string;
+      details_mode: "individual" | "aggregate";
     }>(
       `SELECT g.group_obligation_id,g.club_id,g.category,g.competence::text,g.due_date::text,
-         o.state,g.expected_count,g.expected_amount_cents::text AS amount_cents
+         o.state,g.expected_count,g.expected_amount_cents::text AS amount_cents,
+         coalesce(g.details_mode,'individual') details_mode
        FROM save_finance_ai_payroll_groups g JOIN save_finance_obligations o
          ON o.account_id=g.account_id AND o.save_id=g.save_id AND o.obligation_id=g.group_obligation_id
        WHERE g.account_id=$1 AND g.save_id=$2 AND g.club_id=$3 AND g.group_obligation_id=$4::uuid`,
       [context.accountId,context.saveId,clubId,groupObligationId]);
     const header = group.rows[0];
     if (!header) return null;
-    const rows = await this.executor.query<{
+    const rows = header.details_mode === "aggregate" ? { rows: [] as Array<{ source_type: string;
+      source_id: string; installment_number: number; beneficiary_id: string; beneficiary_name: string;
+      amount_cents: string; due_date: string }> } : await this.executor.query<{
       source_type: string; source_id: string; installment_number: number;
       beneficiary_id: string; beneficiary_name: string; amount_cents: string; due_date: string;
     }>(
@@ -616,6 +620,7 @@ export class PostgresFinanceStore implements FinanceStore {
     return { groupObligationId: header.group_obligation_id, clubId: header.club_id,
       category: header.category, competence: header.competence, dueDate: header.due_date,
       state: header.state, total: header.expected_count, amountCents: header.amount_cents,
+      detailsMode: header.details_mode,
       page, pageSize, details: rows.rows.map(row => ({ sourceType: row.source_type,
         sourceId: row.source_id, installmentNumber: row.installment_number,
         beneficiaryId: row.beneficiary_id, beneficiaryName: row.beneficiary_name,

@@ -414,8 +414,11 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   }
   for (const [id, group] of payrollById) {
     const totals = payrollDetailsByGroup.get(id);
-    if (!totals || totals.count !== group.expected_count ||
-        totals.sum.toString() !== String(group.expected_amount_cents))
+    const detailsMode = group.details_mode ?? "individual";
+    if ((detailsMode !== "individual" && detailsMode !== "aggregate") ||
+        (detailsMode === "individual" && (!totals || totals.count !== group.expected_count ||
+          totals.sum.toString() !== String(group.expected_amount_cents))) ||
+        (detailsMode === "aggregate" && totals !== undefined))
       issues.push("FINANCE_AI_PAYROLL_RECONCILIATION_INVALID");
   }
   for (const obligation of obligations) {

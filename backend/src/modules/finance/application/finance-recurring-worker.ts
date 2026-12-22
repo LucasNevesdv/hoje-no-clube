@@ -276,20 +276,22 @@ async function insertBatch(tx: RecurringTransaction, context: SaveContext, caree
   const obligationBySource = new Map(rows.map(row => [row.sourceId,row.obligationId]));
   const groupRows = aiGroups.map(group => ({ groupObligationId: obligationBySource.get(group.input.sourceId),
     clubId: group.input.clubId, category: group.input.category, competence: group.competence,
-    dueDate: group.input.dueDate, memberCount: group.members.length, amountCents: group.input.amountCents }));
+    dueDate: group.input.dueDate, memberCount: group.members.length, amountCents: group.input.amountCents,
+    detailsMode: group.input.clubId === career.selectedClubId ? 'individual' : 'aggregate' }));
   if (groupRows.some(row => !row.groupObligationId)) throw new Error('FINANCE_AI_PAYROLL_GROUP_ID_MISSING');
   if (groupRows.length) await tx.query(
     `INSERT INTO save_finance_ai_payroll_groups(account_id,save_id,group_obligation_id,
-       source_sha256,club_id,category,competence,due_date,expected_count,expected_amount_cents)
+       source_sha256,club_id,category,competence,due_date,expected_count,expected_amount_cents,details_mode)
      SELECT $1,$2,r."groupObligationId"::uuid,$3,r."clubId",r.category,
-       r.competence::date,r."dueDate"::date,r."memberCount",r."amountCents"::bigint
+       r.competence::date,r."dueDate"::date,r."memberCount",r."amountCents"::bigint,r."detailsMode"
      FROM jsonb_to_recordset($4::jsonb) AS r("groupObligationId" text,"clubId" text,
-       category text,competence text,"dueDate" text,"memberCount" integer,"amountCents" text)`,
+       category text,competence text,"dueDate" text,"memberCount" integer,"amountCents" text,"detailsMode" text)`,
     [context.accountId,context.saveId,career.catalogVersion,JSON.stringify(groupRows)]);
-  const detailRows = aiGroups.flatMap(group => group.members.map(member => ({
-    ...member, groupObligationId: obligationBySource.get(group.input.sourceId),
-    originFingerprint: services.payloadHasher.hash(member as unknown as JsonValue)
-  })));
+  const detailRows = aiGroups.filter(group => group.input.clubId === career.selectedClubId)
+    .flatMap(group => group.members.map(member => ({
+      ...member, groupObligationId: obligationBySource.get(group.input.sourceId),
+      originFingerprint: services.payloadHasher.hash(member as unknown as JsonValue)
+    })));
   if (detailRows.length) await tx.query(
     `INSERT INTO save_finance_ai_payroll_details(account_id,save_id,group_obligation_id,
        source_type,source_id,installment_number,club_id,category,due_date,

@@ -25,6 +25,7 @@ export interface WorldTimeStore {
   readSalaryTerms(context: SaveContext, clubId: string, worldDate: string): Promise<EffectiveSalaryTerm[]>;
   readLatestJob(context: SaveContext): Promise<WorldAdvanceJobRecord | null>;
   readJob(id: string): Promise<WorldAdvanceJobRecord | null>;
+  retryRecoverableJob(context: SaveContext, id: string): Promise<WorldAdvanceJobRecord | null>;
   lockClaimedJob(id: string, owner: string): Promise<boolean>;
   hasActiveJob(context: SaveContext): Promise<boolean>;
   readActiveAlerts(context: SaveContext, occurrenceIds: string[]): Promise<WorldAdvanceAlert[]>;

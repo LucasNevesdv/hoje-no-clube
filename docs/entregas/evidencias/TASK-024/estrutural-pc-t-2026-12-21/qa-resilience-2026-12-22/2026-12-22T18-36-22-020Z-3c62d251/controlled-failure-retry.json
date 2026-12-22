@@ -1,0 +1,9 @@
+{
+  "from": "2027-07-05",
+  "to": "2027-07-06",
+  "injectedCode": "WORLD_ADVANCE_STEP_FAILED",
+  "statusBeforeRetry": "recoverable",
+  "jobsBefore": 4,
+  "jobsAfter": 5,
+  "outcome": "CONFIRMADO: falha isolada virou recoverable; retry retomou o mesmo job"
+}

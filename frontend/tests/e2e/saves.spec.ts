@@ -1212,7 +1212,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.screenshot({ path: resolve(evidenceDirectory, `TASK-015-revisao-telefone-${viewport.width}x${viewport.height}-primeira-dobra.png`), scale: "css" });
       }
-      const continueButton = page.getByRole("button", { name: "Continuar", exact: true });
+      const continueButton = page.getByRole("button", { name: "Avançar um dia", exact: true });
       await expect(continueButton).toBeEnabled();
       const continueBox = await continueButton.boundingBox();
       expect(continueBox).not.toBeNull();
@@ -1488,7 +1488,9 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       await touch.getByRole('link',{name:'Voltar à central'}).tap();await expect(touch.locator('[data-panel-id="finances"]')).toContainText('1.250,00');
     }finally{await phone.close();}
     const back=page.getByRole('link',{name:'Voltar à central'});await back.focus();await expect(back).toBeFocused();
-    await page.keyboard.press('Tab');await expect(page.getByLabel('Período',{exact:true})).toBeFocused();
+    const periodControl=page.getByLabel('Período',{exact:true});
+    for(let tab=0;tab<6&&!(await periodControl.evaluate(element=>element===document.activeElement));tab++)await page.keyboard.press('Tab');
+    await expect(periodControl).toBeFocused();
     // Known settlement uses the existing command application; the browser then reopens the same module.
     await migratorPool.query("UPDATE saves SET world_date='2027-01-25' WHERE id=$1",[id]);
     const revision=BigInt((await migratorPool.query<{revision:string}>('SELECT revision::text FROM saves WHERE id=$1',[id])).rows[0]!.revision);

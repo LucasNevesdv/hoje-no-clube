@@ -146,32 +146,31 @@ export class PostgresDailyFinanceWriter {
     for (const batch of chunks(plan.aiPayrollGroups)) {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_ai_payroll_groups(account_id,save_id,group_obligation_id,
-           source_sha256,club_id,category,competence,due_date,expected_count,expected_amount_cents)
+           source_sha256,club_id,category,competence,due_date,expected_count,expected_amount_cents,details_mode)
          SELECT $1,$2,r."groupObligationId"::uuid,$3,r."clubId",r.category,
-           r.competence::date,r."dueDate"::date,r."memberCount",r."amountCents"::bigint
+           r.competence::date,r."dueDate"::date,r."memberCount",r."amountCents"::bigint,r."detailsMode"
          FROM jsonb_to_recordset($4::jsonb) AS r("groupObligationId" text,"clubId" text,
-           category text,competence text,"dueDate" text,"memberCount" integer,"amountCents" text)`,
+           category text,competence text,"dueDate" text,"memberCount" integer,"amountCents" text,"detailsMode" text)`,
         [context.accountId, context.saveId, career.catalogVersion,
-          serialize(batch.map(group => ({ ...group, memberCount: group.members.length, members: undefined })))]);
+          serialize(batch.map(group => ({ ...group, memberCount: group.members.length,
+            detailsMode: group.clubId === career.selectedClubId ? 'individual' : 'aggregate', members: undefined })))]);
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_AI_GROUP_WRITE_CONFLICT');
     }
     mark('aiGroupHeadersMs');
-    const aiDetails = plan.aiPayrollGroups.flatMap(group => group.members.map(member => ({
-      ...member.input, groupObligationId: group.groupObligationId,
-      originFingerprint: member.originFingerprint
-    })));
+    const aiDetails = plan.aiPayrollGroups.filter(group => group.clubId === career.selectedClubId)
+      .flatMap(group => group.members.map(member => ({ ...member.input,
+        groupObligationId: group.groupObligationId, originFingerprint: member.originFingerprint })));
     for (const batch of chunks(aiDetails, 10000)) {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_ai_payroll_details(account_id,save_id,group_obligation_id,
            source_type,source_id,installment_number,club_id,category,due_date,
            beneficiary_id,beneficiary_name,amount_cents,origin_fingerprint)
-         SELECT $1,$2,r."groupObligationId"::uuid,r."sourceType",r."sourceId",
-           r."installmentNumber",r."clubId",r.category,r."dueDate"::date,
-           r."beneficiaryId",r."beneficiaryName",r."amountCents"::bigint,r."originFingerprint"
+         SELECT $1,$2,r."groupObligationId"::uuid,r."sourceType",r."sourceId",r."installmentNumber",
+           r."clubId",r.category,r."dueDate"::date,r."beneficiaryId",r."beneficiaryName",
+           r."amountCents"::bigint,r."originFingerprint"
          FROM jsonb_to_recordset($3::jsonb) AS r("groupObligationId" text,"sourceType" text,
-           "sourceId" text,"installmentNumber" integer,"clubId" text,category text,
-           "dueDate" text,"beneficiaryId" text,"beneficiaryName" text,
-           "amountCents" text,"originFingerprint" text)`,
+           "sourceId" text,"installmentNumber" integer,"clubId" text,category text,"dueDate" text,
+           "beneficiaryId" text,"beneficiaryName" text,"amountCents" text,"originFingerprint" text)`,
         [context.accountId, context.saveId, serialize(batch)]);
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_AI_DETAIL_WRITE_CONFLICT');
     }

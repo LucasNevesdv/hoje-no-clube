@@ -16,6 +16,7 @@ import {
   type SaveView
 } from "../../api/saves-api.js";
 import type { AuthSession } from "../../api/auth-api.js";
+import { getFinance, type Overview } from "../finance/finance-api.js";
 import { Brand } from "../auth/login-screen.js";
 import { SquadScreen } from "../squad/squad-screen.js";
 import { TacticsScreen } from "../tactics/tactics-screen.js";
@@ -131,9 +132,20 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
   const [detail, setDetail] = useState<SaveView | null>(null);
   const [detailState, setDetailState] = useState<"loading" | "loaded" | "error">("loading");
   const [detailError, setDetailError] = useState<string | null>(null);
+  const [careerRefreshError, setCareerRefreshError] = useState<string | null>(null);
   const [detailAttempt, setDetailAttempt] = useState(0);
   const refreshSequence = useRef(0);
+  const currentDetailRefreshSequence = useRef(0);
   const route = parseRoute(pathname, location.search);
+  const routeIdentity = `${pathname}?${location.search}`;
+  const routeIdentityRef = useRef(routeIdentity);
+  if (routeIdentityRef.current !== routeIdentity) {
+    routeIdentityRef.current = routeIdentity;
+    currentDetailRefreshSequence.current += 1;
+  }
+  const currentRoute = useRef(route);
+  currentRoute.current = route;
+  const [confirmedFinance, setConfirmedFinance] = useState<{ saveId: string; overview: Overview } | null>(null);
   const routeDetail = detail?.id === (route.kind === "preparing" || route.kind === "career" ? route.saveId : null)
     ? detail
     : null;
@@ -148,6 +160,10 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
       window.removeEventListener("futebas:navigate", onNavigate);
     };
   }, []);
+
+  useEffect(() => {
+    setCareerRefreshError(null);
+  }, [routeIdentity]);
 
   const refreshList = async () => {
     const sequence = ++refreshSequence.current;
@@ -230,6 +246,33 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
       return updated;
     } catch {
       return null;
+    }
+  };
+
+  const refreshCurrentDetail = async (): Promise<void> => {
+    if (route.kind !== "career") return;
+    const requestedSaveId = route.saveId;
+    const sequence = ++currentDetailRefreshSequence.current;
+    try {
+      const updated = await getSave(requestedSaveId);
+      if (sequence !== currentDetailRefreshSequence.current) return;
+      const controller = new AbortController();
+      const overview = await getFinance(updated.id, updated.club.id, "month", "summary", 1, controller.signal);
+      if (overview.saveId !== updated.id || overview.clubId !== updated.club.id || overview.revision !== updated.revision) {
+        throw new Error("finance-refresh-stale");
+      }
+      const latestRoute = currentRoute.current;
+      if (sequence !== currentDetailRefreshSequence.current || latestRoute.kind !== "career" || latestRoute.saveId !== requestedSaveId || updated.id !== requestedSaveId) {
+        return;
+      }
+      setDetail(updated);
+      setDetailState("loaded");
+      setDetailError(null);
+      setSaves((items) => items.map((item) => item.id === updated.id ? updated : item));
+      setConfirmedFinance({ saveId: updated.id, overview });
+      setCareerRefreshError(null);
+    } catch (error) {
+      if (sequence === currentDetailRefreshSequence.current) setCareerRefreshError(apiMessage(error));
     }
   };
 
@@ -334,10 +377,12 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
             save={routeDetail}
             login={session.login}
             notice={notice}
+            refreshError={careerRefreshError}
             logoutPending={logoutPending}
             onLogout={onLogout}
             onMySaves={() => goTo("/saves")}
-            onRetry={() => setDetailAttempt((attempt) => attempt + 1)}
+            onRetry={refreshCurrentDetail}
+            confirmedFinance={confirmedFinance?.saveId === routeDetail.id ? confirmedFinance.overview : null}
           />
         )}
 

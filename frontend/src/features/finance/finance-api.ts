@@ -22,7 +22,7 @@ export async function searchFinanceClubs(saveId:string,name:string,signal:AbortS
   return request<FinanceClubSearch>(`/saves/${encodeURIComponent(saveId)}/world/clubs?${query}`,{signal});
 }
 export interface AiPayrollDetailsPage {groupObligationId:string;clubId:string;category:string;competence:string;dueDate:string;
- state:string;total:number;amountCents:string;page:number;pageSize:number;
+ state:string;detailsMode:"individual"|"aggregate";total:number;amountCents:string;page:number;pageSize:number;
  details:Array<{sourceType:string;sourceId:string;installmentNumber:number;beneficiaryId:string;beneficiaryName:string;amountCents:string;dueDate:string}>}
 export async function getAiPayrollDetails(saveId:string,clubId:string,obligationId:string,page:number,signal:AbortSignal):Promise<AiPayrollDetailsPage> {
   return (await request<{payrollDetails:AiPayrollDetailsPage}>(`/saves/${encodeURIComponent(saveId)}/finance/clubs/${encodeURIComponent(clubId)}/obligations/${encodeURIComponent(obligationId)}/payroll-details?`+

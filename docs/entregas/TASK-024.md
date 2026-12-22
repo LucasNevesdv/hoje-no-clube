@@ -1,5 +1,25 @@
 # TASK-024 — Relógio mundial e processamento de eventos
 
+## Retomada PC T e validação do avanço diário — 22/12/2026
+
+O QA autorizado foi preparado isoladamente em `127.0.0.1:5434` (system identifier `7722108184948354668`), banco `gestor_futebol_test`, owner `futebas_migrator`, marcador oficial de teste, migration `0050_ai_payroll_aggregate_details` e catálogo oficial ativo: 96 países, 200 divisões, 3.326 clubes, 78.405 jogadores e 8.232 partidas. As portas protegidas 5432/5433 não foram usadas. O wrapper verificou identidade e estado vazio antes/depois de cada ensaio, restringiu trust temporário ao banco/papéis QA e restaurou `pg_hba.conf` ao SHA256 `31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647`.
+
+O cenário Chromium dedicado passou em [recovery-final](evidencias/TASK-024/estrutural-pc-t-2026-12-21/qa-resilience-2026-12-22/recovery-final/), com os resultados por cenário em [evidência normalizada](evidencias/TASK-024/estrutural-pc-t-2026-12-21/qa-resilience-2026-12-22/2026-12-22T18-06-28-770Z-c2168921/): dblclick avançou 01→02/07 e criou um único job; duas abas enviaram duas requisições, com apenas um job para 02→03/07; reload durante worker concluiu 03→04/07; polling offline/reconectado recuperou a mesma chave/job em 04→05/07; uma falha SQL injetada deixou o job `recoverable`, sem adiantar a data, e o retry concluiu 05→06/07 sem criar outro job. Pós-check registrou 0 contas/saves/cópias/jobs e catálogo/migrations intactos. O teste é opt-in e roda somente pelo wrapper QA 5434.
+
+As medições oficiais preservadas incluem três séries anual e três cruzadas; todas as 60 (anual) ou 63 (cruzado) ações individuais em cada série ficaram em até 10 s. Máximos: anual 7,631944 s; cruzado 9,234568 s. A regra é por avanço diário utilizável no navegador, conforme decisão do usuário; não é limite para a soma mensal. O cenário de resiliência acima comprova comportamento e integridade, não substitui essas medições de desempenho.
+
+**Estado:** `EM_ANDAMENTO` até revisão independente final, gates do repositório, commit/push e confirmação do workflow publicado. Nenhum aceite de Lucas foi registrado. TASK-025 permanece `NAO_INICIADA`.
+
+## Avanço diário, indicador e critério de 10 s — PC T, 22/12/2026
+
+Lucas definiu que o critério é **até 10 segundos por avanço individual**, medido do clique até o dia e seus efeitos ficarem utilizáveis no navegador. A soma de vários dias pode ultrapassar 10 segundos. O comando normal agora mira um único dia civil; fechamento e virada usam jobs das próprias datas. A decisão está registrada em [`2026-12-22-task024-avanco-diario-limite-10s.md`](../decisoes/2026-12-22-task024-avanco-diario-limite-10s.md) e no protocolo operativo.
+
+O commit local `e7a1a3059e6478399461b96debf2c18bcb4fa865` reportou 30 avanços de janeiro somando 10,691 s, virada 01/02 em 3,051 s e maior avanço em 7,627 s. Isso é histórico de uma execução do autor, ainda sem série independente de aceite nem medida clique→tela. O SHA e os tempos só passam a ser publicados depois dos gates desta continuação.
+
+O indicador visual e o retry idempotente do mesmo job recuperável estão implementados localmente. O retry conserva job/cursor/alvo/processing_date e não cria transações financeiras; cinco testes unitários cobrem replay, concorrência e isolamento. A prova de retry e corrida com worker em PostgreSQL e navegador ainda está pendente.
+
+**Estado nesta etapa: `EM_ANDAMENTO`, sem aceite.** O preflight parou antes de qualquer teste com escrita: a URL de teste local aponta à porta protegida 5432, enquanto o cluster isolado em 5433 rejeitou as credenciais configuradas para papel runtime e administrador. Nenhuma contagem de dados foi consultada nem houve escrita em qualquer banco. Typecheck, arquitetura, build e lint passaram. O lint exclui `docs/entregas/evidencias/**`, que contém scripts avulsos de diagnóstico e não código-fonte do produto; todos esses arquivos foram preservados. Ainda faltam QA com identidade e acesso válidos, medições anual/cruzado repetidas, E2E/viewport, revisão independente, matriz final e Actions do SHA publicado.
+
 **Estado atual, PC T em 21/12/2026:** `EM_ANDAMENTO`, sem aceite técnico nem visual. O HEAD remoto `fee6c4bf2d426a28282cbd7cefd396d019458818` foi sincronizado por fast-forward. A meta vigente de até 10 s para os avanços mensais oficiais **não foi atingida**; TASK-025 segue `NAO_INICIADA`. Os resultados do PC 2 abaixo são históricos e não são o baseline controlado desta máquina.
 
 ## Otimização sistêmica — PC T, 21/12/2026
@@ -242,3 +262,11 @@ Os bancos originais foram migrados pelo CLI oficial após novo preflight: migrat
 O gate da TASK-024 continua **BLOQUEADO** por `PC2-024-PERF-01`: o ensaio anual repetido atingiu 540 s sem terminar janeiro, e o cenário cruzado reconciliado levou 476,98 s de worker. A aprovação dos demais gates não remove esse bloqueio. Não registrar aceite, não marcar pronta e não iniciar TASK-025 ou TASK-026. Capturas, comandos e medições estão no diretório [revisão PC 2](evidencias/TASK-024/revisao-pc2-2026-12-19/).
 
 Atualização após o pós-check focado: `snapshot_v1` em HTTP/consulta financeira e rejeição de cópia adulterada foram executados; a cópia terminou em `diagnostic/SNAPSHOT_STRUCTURE_INVALID`, sem alteração da fonte ou do segundo save. O pós-check QA5437 preservou 2 contas/2 saves/0 cópias, as carreiras preexistentes e zero jobs ativos. Os gates completos E2E passaram no QA5438 (18/18 fresco e 18/18 reutilizado). Segue sem prova apenas o cenário combinado de avanço mundial snapshot_v1 via HTTP e consulta financeira posterior. O bloqueio S1 de desempenho anual permanece.
+
+## Gate final PC T — 22/12/2026
+
+Depois dos ajustes de E2E, `npm run lint`, `npm run typecheck`, `npm run verify:architecture`, `npm run build` e `npm test` passaram; Vitest: 52 arquivos / 260 testes. Playwright integral: 18 passaram e dois cenários ficaram pulados por configuração explícita (C5 oficial, coberto pelas seis séries; recovery, executado pelo wrapper 5434). O E2E focal financeiro passou 1/1 depois de corrigir a rejeição sem estado de erro/retry no refresh do caixa. A verificação de teclado percorre o foco até o seletor de período; a ação de carreira usa o rótulo diário atual.
+
+Revisão independente da correção de refresh: sem bloqueador, com ressalva de que o recovery é opt-in e depende do wrapper isolado. As seis séries oficiais estão resumidas em [AVANCO-DIARIO-E-VIRADA.md](evidencias/TASK-024/estrutural-pc-t-2026-12-21/AVANCO-DIARIO-E-VIRADA.md). O E2E fixture alterou temporariamente o apontador de catálogo ativo no QA; a versão oficial foi reativada sem remover linhas, e o postflight está em [qa-final-postflight.json](evidencias/TASK-024/estrutural-pc-t-2026-12-21/qa-resilience-2026-12-22/qa-final-postflight.json), com o procedimento em [catalog-restore-after-e2e.md](evidencias/TASK-024/estrutural-pc-t-2026-12-21/qa-resilience-2026-12-22/catalog-restore-after-e2e.md).
+
+Estado até commit/push/Actions: `EM_ANDAMENTO`; TASK-025 `NAO_INICIADA`. Nenhum aceite de Lucas foi registrado.

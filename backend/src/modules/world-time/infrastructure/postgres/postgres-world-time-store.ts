@@ -100,6 +100,19 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
     return result.rows.length > 0;
   }
 
+  async retryRecoverableJob(context: SaveContext, id: string) {
+    const result = await this.executor.query<WorldAdvanceJobRecord>(`UPDATE save_world_advance_jobs
+      SET status='accepted',lease_owner=NULL,lease_until=NULL,failure_code=NULL,updated_at=clock_timestamp()
+      WHERE id=$1 AND account_id=$2 AND save_id=$3 AND status='recoverable'
+      RETURNING id,account_id,save_id,origin_date::text,target_date::text,cursor_date::text,processing_date::text,
+        status,stop_match_id,failure_code,steps`, [id, context.accountId, context.saveId]);
+    if (result.rows[0]) return result.rows[0];
+    const existing = await this.executor.query<WorldAdvanceJobRecord>(`SELECT id,account_id,save_id,origin_date::text,target_date::text,
+      cursor_date::text,processing_date::text,status,stop_match_id,failure_code,steps FROM save_world_advance_jobs
+      WHERE id=$1 AND account_id=$2 AND save_id=$3`, [id, context.accountId, context.saveId]);
+    return existing.rows[0] ?? null;
+  }
+
   async readActiveAlerts(context: SaveContext, occurrenceIds: string[]): Promise<WorldAdvanceAlert[]> {
     if (!occurrenceIds.length) return [];
     const result = await this.executor.query<{ occurrence_id: string; name: string; term_key: string; threshold_date: string; ends_on: string }>(`SELECT a.occurrence_id,p.name,a.term_key,

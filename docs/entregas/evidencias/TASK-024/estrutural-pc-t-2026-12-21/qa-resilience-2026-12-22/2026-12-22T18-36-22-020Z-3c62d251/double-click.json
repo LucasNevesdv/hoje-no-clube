@@ -1,0 +1,17 @@
+{
+  "runId": "2026-12-22T18-36-22-020Z-3c62d251",
+  "runtimeRole": "futebas_app",
+  "database": "gestor_futebol_test",
+  "port": 5434,
+  "scenario": "double-click",
+  "selectedClub": "dinamo city",
+  "before": "2027-07-01",
+  "expected": "2027-07-02",
+  "after": "2027-07-02",
+  "jobsBefore": 0,
+  "jobsAfter": 1,
+  "continueHttpStatuses": [
+    202
+  ],
+  "result": "CONFIRMADO"
+}

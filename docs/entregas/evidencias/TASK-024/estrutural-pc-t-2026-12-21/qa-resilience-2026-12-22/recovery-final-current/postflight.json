@@ -1,0 +1,20 @@
+﻿{
+    "db":  "gestor_futebol_test",
+    "role":  "futebas_migrator",
+    "port":  5434,
+    "owner":  "futebas_migrator",
+    "marker":  "futebas:task-004:test",
+    "cluster":  "7722108184948354668",
+    "accounts":  0,
+    "saves":  0,
+    "copies":  0,
+    "jobs":  0,
+    "active_catalogs":  1,
+    "countries":  96,
+    "divisions":  200,
+    "clubs":  3326,
+    "players":  78405,
+    "matches":  8232,
+    "migrations":  50,
+    "latest_migration":  "0050_ai_payroll_aggregate_details"
+}

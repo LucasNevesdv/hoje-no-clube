@@ -1,4 +1,6 @@
-# TASK-024 — matriz adversarial de QA (planejamento)
+# TASK-024 — matriz adversarial de QA
+
+**Atualização PC T, 22/12/2026:** o cluster usado nesta retomada é o QA isolado em 5434 (ID `7722108184948354668`), não os clusters QA do PC CASA. Catálogo oficial e migration 0050 foram verificados antes/depois; zero contas, saves, cópias e jobs no postflight. A prova de Chromium com dblclick, duas abas, reload, desconexão/reconexão e falha controlada/retry passou em [recovery-final](estrutural-pc-t-2026-12-21/qa-resilience-2026-12-22/recovery-final/) e seus oráculos de domínio em [2026-12-22T18-06-28-770Z-c2168921](estrutural-pc-t-2026-12-21/qa-resilience-2026-12-22/2026-12-22T18-06-28-770Z-c2168921/). HBA restaurado ao hash baseline e trust temporário ausente. As seis séries oficiais (três anual e três cruzadas, 60/63 avanços por série) estão referenciadas no relatório de avanço; máximo de cada série <=10 s. Os IDs abaixo são o inventário adversarial histórico; resultados limitados e não testados permanecem explicitados, sem ampliar cobertura por inferência.
 
 **Estado em 16/12/2026:** rodadas operacionais independentes executadas sobre o draft local, baseline `02d8a0f401971aa5f56a55a99c15f13319285745`. As tabelas iniciais abaixo preservam o plano; seus campos `—` não significam aprovação. A seção **Resultado operacional por ID** registra 76 resultados correntes: 73 com prova, 2 parciais e 1 futuro. Falhas históricas e retestes estão separados nas evidências. Gates finais da TASK ainda pertencem ao coordenador.
 
@@ -240,3 +242,14 @@ Caso adicional **QA-024-04 PASSOU NO RETESTE**: [falha histórica](qa-expired-al
 **QA-024-11 PASSOU NO RETESTE**: [falha histórica](qa-recovery-alerts-before.json) aceitava alerta com owner adulterado; [nova prova 25/25](qa-recovery-alerts.json) rejeitou a cópia QA adulterada e preservou a cópia íntegra com 1 alerta/48 lançamentos. Limite: restauração viva de cópia não é uma operação entregue nesta TASK.
 
 **QA-024-02 PASSOU NO CHROMIUM**: [22/22 checks](qa-browser.json) validaram datas civis em desktop e dois telefones, com UI/API/DB e cleanup. **T24-REV-005 PASSOU EM DUAS ROTAS**: [job](qa-browser-retry.json) e [alerta corrente sem job](qa-browser-alert-retry.json) recuperaram resposta perdida após poll, sem duplicar efeito. **T24-REV-006 PASSOU NO RETESTE**: [falha original](qa-browser-loading-before.json) de agenda vazia prematura; [reteste 5/5](qa-browser-loading.json) mostrou carregamento explícito até o GET.
+
+## Complemento de QA — avanço civil e barra — 22/12/2026
+
+| Caso | Estado | Evidência/limite |
+|---|---|---|
+| Um job mira exatamente o próximo dia; fechamento e virada em jobs separados | Implementado localmente; prova histórica do autor não independente | [AVANCO-DIARIO-E-VIRADA.md](estrutural-pc-t-2026-12-21/AVANCO-DIARIO-E-VIRADA.md); faltam três séries por calendário medidas de clique até tela. |
+| Barra indeterminada, data-alvo, aria-busy, estado terminal | Implementado localmente; teste E2E ainda não executado nesta revisão | E2E focal atualizado; falta Chromium real em desktop e telefone paisagem e conferência visual de resultado. |
+| Retry idempotente do mesmo job recuperável, escopo por save, diagnóstico recusado | Unitário 5/5; PostgreSQL/HTTP/navegador pendentes | `backend/tests/unit/world-advance-retry.test.ts`; corrida real com worker ainda não provada. |
+| Cluster QA oficial com migrations até 0049, dados próprios vazios e catálogo fixado | Bloqueado no primeiro preflight; novo cluster 5434 autorizado e em preparação | URL anterior apontava ao cluster protegido 5432 e não foi usada para escrita. A prova do novo cluster será anexada após identidade e preflight. |
+| Saldo insuficiente, salários, TV, patrocínio, créditos entre clubes, alertas e ledger comparados por obrigação/clube | Não testado nesta retomada | A prova anterior annual reporta 3.326 clubes; ainda faltam as séries atuais, snapshots `snapshot_v1`/`catalog_base_v2` e extração completa por data. |
+| Lint, typecheck, arquitetura, suíte, build e E2E | Parcial | Lint, typecheck, arquitetura, build e unit retry 5/5 passaram. Suíte completa, E2E e QA de DB aguardam QA 5434. |
