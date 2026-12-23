@@ -48,5 +48,26 @@
       "durationSeconds": 0.766
     }
   ],
+  "githubActions": {
+    "run": 84,
+    "url": "https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/51331662058",
+    "commit": "bf2eaeb2b83292ac9ae88f1a62500b46cf6242fc",
+    "conclusion": "success",
+    "unitAndIntegration": {
+      "filesPassed": 54,
+      "filesTotal": 54,
+      "testsPassed": 278,
+      "testsTotal": 278
+    },
+    "browserE2e": {
+      "passed": 18,
+      "skipped": [
+        "task024-c5.spec.ts: official catalog browser flow",
+        "task024-resilience-qa.spec.ts: two-tab/reload/reconnect/retry"
+      ]
+    },
+    "e2eDatabaseCleanup": "success",
+    "build": "success"
+  },
   "hbaBaselineSha256Restored": "31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647"
 }

@@ -21,8 +21,8 @@ Executado em série por `controlled-club-qa-preflight.ps1`, exclusivamente no cl
 
 | Teste | Resultado | Duração |
 |---|---:|---:|
-| `controlled-club.integration.test.ts` completo | 11/11 passaram | 36,95 s |
-| `ai-revenue-first-day.integration.test.ts` completo | 1/1 passou | 0,795 s |
+| `controlled-club.integration.test.ts` completo | 11/11 passaram | 1,67 s |
+| `ai-revenue-first-day.integration.test.ts` completo | 1/1 passou | 0,766 s |
 
 O pós-flight dos dois testes encontrou zero contas, saves, cópias de recuperação, jobs e clientes. O cluster manteve o identificador `7722108184948354668`, a migration `0053_recovery_chunk_limit` (53 migrations), e o catálogo oficial em 96 países, 200 divisões, 3.326 clubes, 78.405 jogadores e 8.232 partidas; uma versão ativa.
 
@@ -34,7 +34,9 @@ Saídas e resumo da identificação/pre/pós-flight anteriores estão em [qa-reg
 - `npm run lint` — passou.
 - `npm run verify:architecture` — passou.
 - Revisão independente — sem bloqueio identificado; ressalva S2 registrada abaixo.
-- Workflow GitHub Actions do commit de correção — pendente do push.
+- GitHub Actions [run #84](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/51331662058), commit `bf2eaeb2b83292ac9ae88f1a62500b46cf6242fc` — workflow verde: `npm test` 54/54 arquivos e 278/278 testes; Browser E2E 18 passaram e 2 foram pulados; limpeza da base E2E e build passaram.
+
+Os dois E2E pulados foram `task024-c5.spec.ts` (fluxo oficial com catálogo completo) e `task024-resilience-qa.spec.ts` (resiliência). O workflow efêmero não prepara o catálogo oficial usado por esses dois testes. Nenhum E2E foi removido ou enfraquecido por esta correção; a evidência TASK-024 no QA PC T está em `c5-performance-final-2026-12-23.md` e inclui 432 avanços medidos com todos os valores formais abaixo de 10 s.
 
 ## Cobertura de recuperação
 
@@ -44,4 +46,4 @@ O teste de troca de clube continua cobrindo ambos os modelos de save, pagamentos
 
 ## Limites
 
-O workflow completo ainda precisa ser executado sobre o commit desta correção. A execução local focal confirma os testes modificados no cluster QA do PC T, mas não substitui o `npm test`, E2E e build executados no GitHub Actions.
+O workflow completo #84 foi executado sobre o commit `bf2eaeb2b83292ac9ae88f1a62500b46cf6242fc` e terminou verde. O commit documental desta evidência dispara nova verificação do CI; o resultado dessa execução ainda será confirmado.
