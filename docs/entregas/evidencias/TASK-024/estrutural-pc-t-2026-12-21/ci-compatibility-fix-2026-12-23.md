@@ -13,6 +13,8 @@ O GitHub Actions run **#82** (`51325126700`) executou lint, typecheck e arquitet
 
 Essas falhas eram guards de ambiente obsoletos, não falhas nos fluxos de domínio. Os testes agora derivam a porta da URL configurada, com override explícito opcional, e verificam o cluster apenas quando ele é fixado por variável de ambiente. Continuam exigindo loopback, banco `gestor_futebol_test`, usuário e proprietário `futebas_migrator` e marcador QA. O teste de receita exige ao menos 53 migrations e verifica que a contagem não mudou durante a execução.
 
+O workflow **#83** (`51330034288`) passou os guards de identidade, mas mostrou a premissa local em `controlled-club.integration.test.ts`: o teste procurava clubes pelo hash do catálogo oficial, ausente no PostgreSQL efêmero do CI. O teste agora importa `catalog-small-v1.json` como variante exclusiva, prepara as atribuições e a base de mundo que usa, e remove somente o catálogo criado por aquela execução. A revisão também identificou que `ai-revenue-first-day.integration.test.ts` verificava um clube antes de importar seu próprio fixture; essa consulta foi movida para depois da importação e agora filtra pelo hash próprio. Ambos os testes deixam de depender da ordem ou do catálogo semeado por outros arquivos. A causa foi reproduzida pelo CI; as correções passaram localmente e aguardam novo workflow.
+
 ## Verificação no QA isolado PC T
 
 Executado em série por `controlled-club-qa-preflight.ps1`, exclusivamente no cluster QA `127.0.0.1:5434`:
@@ -24,7 +26,7 @@ Executado em série por `controlled-club-qa-preflight.ps1`, exclusivamente no cl
 
 O pós-flight dos dois testes encontrou zero contas, saves, cópias de recuperação, jobs e clientes. O cluster manteve o identificador `7722108184948354668`, a migration `0053_recovery_chunk_limit` (53 migrations), e o catálogo oficial em 96 países, 200 divisões, 3.326 clubes, 78.405 jogadores e 8.232 partidas; uma versão ativa.
 
-Saídas e resumo da identificação/pre/pós-flight anteriores estão em [qa-regression-82-controlled-club-2026-12-23.log](qa-regression-82-controlled-club-2026-12-23.log), [qa-regression-82-ai-revenue-2026-12-23.log](qa-regression-82-ai-revenue-2026-12-23.log) e [qa-regression-82-summary-2026-12-23.json](qa-regression-82-summary-2026-12-23.json). Depois do ajuste final de fallback para a porta PostgreSQL padrão e da limpeza do teste, ambos os arquivos foram repetidos: 11/11 em 22,41 s e 1/1 em 0,951 s. Identidade, catálogo, migration e limpeza pre/pós-flight constam em [qa-ci-compat-final-2026-12-23.json](qa-ci-compat-final-2026-12-23.json).
+Saídas e resumo da identificação/pre/pós-flight anteriores estão em [qa-regression-82-controlled-club-2026-12-23.log](qa-regression-82-controlled-club-2026-12-23.log), [qa-regression-82-ai-revenue-2026-12-23.log](qa-regression-82-ai-revenue-2026-12-23.log) e [qa-regression-82-summary-2026-12-23.json](qa-regression-82-summary-2026-12-23.json). Após os guards dinâmicos, self-bootstrap do catálogo e cleanup exclusivo dos fixtures, a rodada QA final passou: 11/11 em 1,67 s e 1/1 em 0,766 s. Identidade, catálogo oficial preservado, migration e limpeza pre/pós-flight constam em [qa-ci-compat-final-2026-12-23.json](qa-ci-compat-final-2026-12-23.json).
 
 ## Verificações de código
 

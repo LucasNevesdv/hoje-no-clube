@@ -85,12 +85,6 @@ it('records one exact AI receivable per club, keeps controlled sources, and copi
   expect(pre.rows[0]).toMatchObject({ accounts: 0, saves: 0, copies: 0 });
   expect(pre.rows[0]?.migrations).toBeGreaterThanOrEqual(53);
   baselineMigrationCount = pre.rows[0]?.migrations ?? null;
-  const catalog = await admin.query<{ source_sha256: string; players: number }>(
-    `SELECT c.source_sha256,
-       (SELECT count(*)::int FROM catalog_players p WHERE p.source_sha256=c.source_sha256) players
-       FROM catalog_clubs c WHERE c.id=$1 ORDER BY c.source_order LIMIT 1`, [selectedClubId]);
-  expect(catalog.rows[0]).toBeDefined();
-  expect(catalog.rows[0]?.players).toBeGreaterThan(0);
   const source = JSON.parse((await readFile(fixturePath)).toString('utf8')) as {
     _fixture: Record<string, unknown>;
     paises: Array<{ divisoes: Array<{ clubes: Array<{ financeiro: Record<string, unknown> }> }> }>;
@@ -114,6 +108,12 @@ it('records one exact AI receivable per club, keeps controlled sources, and copi
   }, validated.document, false);
   await new PostgresIdentityReconciliationStore(admin).initializeAssignments(catalogVersion);
   await new PostgresWorldBasePreparation(admin).prepare(catalogVersion);
+  const catalog = await admin.query<{ source_sha256: string; players: number }>(
+    `SELECT c.source_sha256,
+       (SELECT count(*)::int FROM catalog_players p WHERE p.source_sha256=c.source_sha256) players
+       FROM catalog_clubs c WHERE c.source_sha256=$1 AND c.id=$2 LIMIT 1`, [catalogVersion, selectedClubId]);
+  expect(catalog.rows[0]).toMatchObject({ source_sha256: catalogVersion });
+  expect(catalog.rows[0]?.players).toBeGreaterThan(0);
   const login = `qa_revenue_${randomUUID().replaceAll('-', '')}`;
   await composition.authApplication.createInitialAccount(login, `${randomBytes(24).toString('base64url')}A7!`);
   accountId = (await admin.query<{ account_id: string }>(

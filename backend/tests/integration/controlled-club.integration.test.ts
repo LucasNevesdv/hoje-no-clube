@@ -1,8 +1,16 @@
-import { randomBytes, randomUUID } from "node:crypto";
-import { afterAll, expect, test } from "vitest";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { afterAll, beforeAll, expect, test } from "vitest";
 import { createPostgresPool } from "../../src/modules/save-context/infrastructure/postgres/database-pool.js";
+import { verifyDatabaseIdentity } from "../../src/modules/save-context/infrastructure/postgres/migration-runner.js";
 import { readTestDatabaseSettings } from "../../src/shared/config/database-config.js";
 import { createBackendComposition } from "../../src/shared/composition.js";
+import { ImportCatalog } from "../../src/modules/catalog/application/use-cases/import-catalog.js";
+import { validateCatalog } from "../../src/modules/catalog/domain/validate-catalog.js";
+import { PostgresCatalogStore } from "../../src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
+import { PostgresIdentityReconciliationStore } from "../../src/modules/identity-reconciliation/infrastructure/postgres/postgres-identity-reconciliation-store.js";
+import { PostgresWorldBasePreparation } from "../../src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js";
 import { PostgresSaveRecovery } from "../../src/modules/save-context/infrastructure/postgres/postgres-save-recovery.js";
 import { diagnoseSnapshot, loadSaveSnapshot, upgradeRecoveryCopy, type SnapshotRow } from "../../src/modules/save-context/domain/recovery-snapshot.js";
 import { PostgresDailyFinanceProcessor } from "../../src/modules/finance/infrastructure/postgres/postgres-daily-finance-processor.js";
@@ -12,7 +20,8 @@ import { PostgresUnitOfWork } from "../../src/modules/save-context/infrastructur
 import { PostgresTransaction } from "../../src/modules/save-context/infrastructure/postgres/postgres-transaction.js";
 import { nodeIdGenerator, nodePayloadHasher } from "../../src/modules/save-context/infrastructure/postgres/node-runtime-services.js";
 
-const source = "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987";
+const fixturePath = resolve("backend/tests/fixtures/catalog/catalog-small-v1.json");
+let source: string;
 const settings = readTestDatabaseSettings();
 const migratorUrl = new URL(settings.migratorUrl);
 const expectedQaPort = Number(process.env.WORLD_TIME_EXPECTED_PORT ?? (migratorUrl.port || "5432"));
@@ -25,14 +34,48 @@ const admin = createPostgresPool(settings.migratorUrl, 1);
 const composition = createBackendComposition("test");
 const ownedAccounts: string[] = [];
 
+beforeAll(async () => {
+  await verifyDatabaseIdentity(admin, "test", "futebas_migrator");
+  const document = JSON.parse((await readFile(fixturePath)).toString("utf8")) as {
+    _fixture: Record<string, unknown>;
+  };
+  document._fixture = { ...document._fixture, variant: `controlled-club-${randomUUID()}` };
+  const bytes = Buffer.from(JSON.stringify(document));
+  source = createHash("sha256").update(bytes).digest("hex");
+  const validated = validateCatalog(document);
+  await new ImportCatalog(new PostgresCatalogStore(admin, admin, false)).execute({
+    sourceSha256: source,
+    sourceFile: "integration-test/controlled-club.json",
+    sourceBytes: bytes.byteLength,
+    format: validated.document.formato
+  }, validated.document, false);
+  await new PostgresIdentityReconciliationStore(admin).initializeAssignments(source);
+  await new PostgresWorldBasePreparation(admin).prepare(source);
+}, 180_000);
+
 afterAll(async () => {
-  for (const accountId of ownedAccounts) {
-    await admin.query("DELETE FROM save_recovery_copies WHERE source_account_id=$1 AND destination LIKE 'qa-control-%'",[accountId]);
-    await admin.query("DELETE FROM save_world_player_contracts WHERE account_id=$1",[accountId]);
-    await admin.query("DELETE FROM save_world_players WHERE account_id=$1",[accountId]);
-    await admin.query("DELETE FROM accounts WHERE id=$1", [accountId]);
+  try {
+    for (const accountId of ownedAccounts) {
+      await admin.query("DELETE FROM save_recovery_copies WHERE source_account_id=$1 AND destination LIKE 'qa-control-%'",[accountId]);
+      await admin.query("DELETE FROM save_world_player_contracts WHERE account_id=$1",[accountId]);
+      await admin.query("DELETE FROM save_world_players WHERE account_id=$1",[accountId]);
+      await admin.query("DELETE FROM accounts WHERE id=$1", [accountId]);
+    }
+    if (source) {
+      for (const table of ["catalog_world_match_templates", "catalog_world_edition_templates",
+        "catalog_world_calendar_templates", "catalog_world_club_base", "catalog_world_player_base"])
+        await admin.query(`DELETE FROM ${table} WHERE source_sha256=$1`, [source]);
+      await admin.query("DELETE FROM catalog_world_base_versions WHERE source_sha256=$1", [source]);
+      await admin.query("DELETE FROM identity_occurrence_assignments WHERE source_sha256=$1", [source]);
+      for (const table of ["catalog_player_positions", "catalog_players", "catalog_clubs", "catalog_divisions",
+        "catalog_countries", "catalog_stadiums", "catalog_coaches", "catalog_alignment_editions",
+        "catalog_root_data"])
+        await admin.query(`DELETE FROM ${table} WHERE source_sha256=$1`, [source]);
+      await admin.query("DELETE FROM catalog_import_versions WHERE source_sha256=$1 AND is_active=false", [source]);
+    }
+  } finally {
+    await Promise.all([composition.close(), admin.end()]);
   }
-  await Promise.all([composition.close(), admin.end()]);
 },600000);
 
 async function fixture(model: 1 | 2) {

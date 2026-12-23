@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "verification": "after default-port fallback change",
+  "verification": "after CI catalog self-bootstrap and self-contained lookup changes",
   "command": "controlled-club-qa-preflight.ps1 -RunFocusedTest53 -ExpectedMigrations 53 -ExpectedLatest 0053_recovery_chunk_limit",
   "qa": {
     "host": "127.0.0.1",
@@ -39,13 +39,13 @@
       "file": "backend/tests/integration/controlled-club.integration.test.ts",
       "passed": 11,
       "failed": 0,
-      "durationSeconds": 22.41
+      "durationSeconds": 1.67
     },
     {
       "file": "backend/tests/integration/ai-revenue-first-day.integration.test.ts",
       "passed": 1,
       "failed": 0,
-      "durationSeconds": 0.951
+      "durationSeconds": 0.766
     }
   ],
   "hbaBaselineSha256Restored": "31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647"
