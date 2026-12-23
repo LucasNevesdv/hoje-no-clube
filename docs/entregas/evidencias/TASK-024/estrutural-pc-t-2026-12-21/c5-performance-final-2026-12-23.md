@@ -30,7 +30,7 @@ O cliente agora relê o estado após esse conflito. Se a data mudou ou outro job
 
 Nas séries cruzadas, o Playwright conferiu o extrato após o avanço, salário liquidado, partida contábil igual ao valor devido, transação balanceada e evento/outbox/recibo persistidos. Foram guardadas capturas desktop e telefone em paisagem. O worker foi observado pelo log C5 de estágios. Cada pós-flight confirmou zero contas, saves, cópias e clientes; migrations 53 (`0053_recovery_chunk_limit`); catálogo oficial 96 países, 200 divisões, 3.326 clubes, 78.405 jogadores e 8.232 partidas; SHA256 do HBA restaurado ao baseline `31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647`.
 
-O build de backend/frontend, `npm run verify:architecture`, `npm run typecheck` e o ESLint integral (`npm run lint`) passaram; os sete testes focados passaram. A suíte integral não foi repetida nesta rodada, pois as execuções anteriores registradas no relatório cobriram os testes gerais, enquanto aqui a alteração final foi exercitada com testes focados e quatro fluxos E2E reais no PostgreSQL QA.
+O build de backend/frontend, `npm run verify:architecture`, `npm run typecheck` e o ESLint integral (`npm run lint`) passaram. No GitHub Actions [run #85](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/51333695303), commit `54128d1340bdd2f4386b8706806a34bd83557e90`, passaram os 54 arquivos e 278 testes de unidade/integração, Browser E2E (18 passaram; 2 pulados), limpeza da base E2E e build. Os dois E2E pulados precisam do catálogo oficial no runner; os fluxos C5 foram executados no QA 5434 e estão nas evidências desta pasta. A rodada também repetiu localmente os arquivos de integração alterados, com guards de identidade e limpeza pre/pós-flight.
 
 ## Evidências
 
@@ -40,4 +40,4 @@ O build de backend/frontend, `npm run verify:architecture`, `npm run typecheck` 
 - Unit tests da recuperação de revisão: `frontend/tests/unit/world-time-stale-revision.test.ts`.
 - Checkpoint de decisões e implementação: `c5-checkpoint.md`.
 
-**Publicação:** pendente do commit/push e da confirmação do workflow deste checkpoint. TASK-025 continua `NAO_INICIADA`.
+**Publicação:** implementação e correções publicadas em `origin/homologação`; HEAD `54128d1340bdd2f4386b8706806a34bd83557e90`, confirmado pelo run #85 verde. TASK-024 permanece `PRONTA_PARA_REVISAO`, sem aceite de Lucas. TASK-025 continua `NAO_INICIADA`.
