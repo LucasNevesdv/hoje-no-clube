@@ -152,12 +152,12 @@ export class PostgresDailyFinanceLoader {
     // base for cash. Older and partially initialized saves use the original
     // catalog/snapshot fallback below.
     const openings = await this.db.query<{ club_id: string; cents: string }>(
-      `WITH cash AS MATERIALIZED (
-         SELECT club_id,sum(amount_cents)::numeric AS cents FROM save_finance_entries
-          WHERE account_id=$1 AND save_id=$2 AND account_code='cash' GROUP BY club_id
-       )
-       SELECT o.club_id,(o.opening_balance_cents::numeric+COALESCE(cash.cents,0))::text AS cents
-         FROM save_finance_openings o LEFT JOIN cash ON cash.club_id=o.club_id
+      `SELECT o.club_id,(o.opening_balance_cents::numeric+COALESCE((
+           SELECT sum(e.amount_cents)::numeric FROM save_finance_entries e
+            WHERE e.account_id=o.account_id AND e.save_id=o.save_id
+              AND e.club_id=o.club_id AND e.account_code='cash'
+         ),0))::text AS cents
+         FROM save_finance_openings o
         WHERE o.account_id=$1 AND o.save_id=$2`, [context.accountId,context.saveId]);
     const expected = new Set(clubIds);
     if (expected.size > 0 && openings.rows.length === expected.size &&
@@ -168,18 +168,16 @@ export class PostgresDailyFinanceLoader {
       return balances;
     }
     const result = await this.db.query<{ club_id: string; cents: string | null }>(
-      `WITH cash AS MATERIALIZED (
-         SELECT club_id,sum(amount_cents)::numeric AS cents
-           FROM save_finance_entries
-          WHERE account_id=$1 AND save_id=$2 AND account_code='cash'
-          GROUP BY club_id
-       )
-       SELECT c.id AS club_id,
+      `SELECT c.id AS club_id,
          (COALESCE(o.opening_balance_cents,
            CASE WHEN s.world_model=1 THEN snapshot_club.balance_cents
                 WHEN club_override.field_overrides ? 'balanceCents'
                   THEN (club_override.field_overrides->>'balanceCents')::bigint
-                ELSE base_club.balance_cents END)::numeric + COALESCE(cash.cents,0))::text AS cents
+                ELSE base_club.balance_cents END)::numeric + COALESCE((
+           SELECT sum(e.amount_cents)::numeric FROM save_finance_entries e
+            WHERE e.account_id=s.account_id AND e.save_id=s.id
+              AND e.club_id=c.id AND e.account_code='cash'
+         ),0))::text AS cents
          FROM saves s JOIN catalog_clubs c ON c.source_sha256=s.catalog_version_sha256
          LEFT JOIN save_finance_openings o ON o.account_id=s.account_id AND o.save_id=s.id
            AND o.club_id=c.id
@@ -190,7 +188,6 @@ export class PostgresDailyFinanceLoader {
            AND s.world_model=2
          LEFT JOIN save_world_club_overrides club_override ON club_override.account_id=s.account_id
            AND club_override.save_id=s.id AND club_override.club_id=c.id AND s.world_model=2
-         LEFT JOIN cash ON cash.club_id=c.id
         WHERE s.account_id=$1 AND s.id=$2`, [context.accountId, context.saveId]);
     const balances = new Map<string, bigint>();
     for (const row of result.rows) {

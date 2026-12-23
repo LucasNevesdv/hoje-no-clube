@@ -99,6 +99,39 @@ export class WorldAdvance {
     });
   }
 
+  /** Internal transition; no HTTP route accepts an arbitrary club target. */
+  async transitionControlledClub(context: SaveContext, key: string, expectedRevision: bigint,
+    targetClubId: string): Promise<{ fromClubId: string; toClubId: string; revision: string; epoch: string; replayed: boolean }> {
+    return this.unitOfWork.execute(async tx => {
+      const command = await executeIdempotentCommand(tx, context, {
+        idempotencyKey: key, commandType: "world.controlled-club-transition", schemaVersion: 1,
+        expectedRevision, payload: { targetClubId }
+      }, async ({ transaction, commandId }) => {
+        const save = await transaction.worldTime.readSave(context);
+        if (!save || save.lifecycle_state !== "ready" || !save.world_date || !save.club_id)
+          throw new WorldAdvanceError("CAREER_NOT_READY");
+        if (BigInt(save.revision) !== expectedRevision)
+          throw new SaveRevisionConflictError(expectedRevision.toString(), save.revision);
+        if (await transaction.worldTime.hasActiveJob(context)) throw new WorldAdvanceError("ADVANCE_ALREADY_RUNNING");
+        if (!targetClubId.trim() || targetClubId.length > 200 ||
+          !(await transaction.worldTime.isClubInCareer(context, targetClubId)))
+          throw new WorldAdvanceError("TARGET_CLUB_INVALID");
+        if (targetClubId === save.club_id) throw new WorldAdvanceError("CLUB_ALREADY_CONTROLLED");
+        const changed = await transaction.worldTime.transitionControlledClub(context, save.club_id, targetClubId,
+          expectedRevision, commandId);
+        if (!changed) throw new SaveRevisionConflictError(expectedRevision.toString(), save.revision);
+        await transaction.events.append(context, { eventType: "world.controlled-club-transitioned", schemaVersion: 1,
+          correlationId: commandId, causationId: commandId, aggregateRevision: changed.revision, eventIndex: 0,
+          effectiveGameDate: save.world_date, payload: { fromClubId: save.club_id, toClubId: targetClubId,
+            controlEpoch: changed.epoch.toString() } });
+        return { fromClubId: save.club_id, toClubId: targetClubId, revision: changed.revision.toString(),
+          epoch: changed.epoch.toString() };
+      }, this.ids, this.hasher);
+      return { ...command.result as { fromClubId: string; toClubId: string; revision: string; epoch: string },
+        replayed: command.replayed };
+    });
+  }
+
   /** Only test harnesses may call this method; no HTTP route exposes an arbitrary target. */
   async requestUntilForTest(context: SaveContext, key: string, expectedRevision: bigint, target: string) {
     if (!calendarDate(target)) throw new WorldAdvanceError("INVALID_TARGET_DATE");

@@ -136,9 +136,48 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
     financeKeys: string[]; entryCount: number | null }>> = [];
   const financeRequestFailures: Array<{ path: string; error: string | null }> = [];
   const pageErrors: string[] = [];
+  const continueResponses: Array<Promise<Record<string, unknown>>> = [];
+  const continueRequestFailures: Array<{ error: string | null }> = [];
+  const continueRequests: Array<{ expectedRevision: string | null; idempotencyKey: string | null }> = [];
+  const continueHttpTraces: Array<Promise<{
+    expectedRevision: string | null;
+    idempotencyKey: string | null;
+    status: number;
+    response: string;
+  }>> = [];
   page.on('pageerror', error => pageErrors.push(error.message.slice(0, 500)));
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (request.method() !== 'POST' || !/\/saves\/[^/]+\/world-time\/continue$/.test(url.pathname)) return;
+    let expectedRevision: string | null = null;
+    try {
+      const body = JSON.parse(request.postData() ?? 'null') as { expectedRevision?: unknown } | null;
+      if (typeof body?.expectedRevision === 'string') expectedRevision = body.expectedRevision;
+    } catch { /* Keep null in diagnostics when the request body is malformed. */ }
+    continueRequests.push({ expectedRevision, idempotencyKey: request.headers()['idempotency-key'] ?? null });
+  });
   page.on('response', response => {
     const url = new URL(response.url());
+    if (response.request().method() === 'POST' && /\/saves\/[^/]+\/world-time\/continue$/.test(url.pathname)) {
+      continueResponses.push((async () => {
+        try { return { status: response.status(), body: await response.text() }; }
+        catch (error) { return { status: response.status(), bodyReadError: String(error) }; }
+      })());
+      continueHttpTraces.push((async () => {
+        const request = response.request();
+        let expectedRevision: string | null = null;
+        try {
+          const body = JSON.parse(request.postData() ?? 'null') as { expectedRevision?: unknown } | null;
+          if (typeof body?.expectedRevision === 'string') expectedRevision = body.expectedRevision;
+        } catch { /* Preserve a null revision in diagnostics when the request is malformed. */ }
+        return {
+          expectedRevision,
+          idempotencyKey: request.headers()['idempotency-key'] ?? null,
+          status: response.status(),
+          response: await response.text().catch(error => `READ_ERROR: ${String(error)}`)
+        };
+      })());
+    }
     if (/\/saves\/[^/]+\/finance\//.test(url.pathname)) financeResponses.push((async () => {
       let body: unknown;
       try { body = await response.json(); } catch { body = null; }
@@ -151,9 +190,34 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
   });
   page.on('requestfailed', request => {
     const pathname = new URL(request.url()).pathname;
+    if (request.method() === 'POST' && /\/saves\/[^/]+\/world-time\/continue$/.test(pathname))
+      continueRequestFailures.push({ error: request.failure()?.errorText ?? null });
     if (/\/saves\/[^/]+\/finance\//.test(pathname))
       financeRequestFailures.push({ path: pathname, error: request.failure()?.errorText ?? null });
   });
+  const captureContinueFailure = async (from: string, to: string, assertion: unknown) => {
+    const persisted = await admin.query(`
+      SELECT s.world_date::text,s.revision::text,s.lifecycle_state,
+        s.club_id,s.current_club_id,
+        j.id::text AS job_id,j.status AS job_status,j.requested_revision::text,
+        j.origin_date::text,j.target_date::text,j.cursor_date::text,
+        j.processing_date::text,j.failure_code AS job_failure_code,j.steps,
+        j.created_at::text AS job_created_at,j.updated_at::text AS job_updated_at
+      FROM saves s LEFT JOIN LATERAL (
+        SELECT * FROM save_world_advance_jobs
+         WHERE account_id=s.account_id AND save_id=s.id
+         ORDER BY created_at DESC,id DESC LIMIT 1
+      ) j ON true WHERE s.account_id=$1 AND s.id=$2`, [accountId,saveId])
+      .then(result => result.rows[0] ?? null)
+      .catch(error => ({ queryError: String(error) }));
+    const uiErrors = await page.getByRole('alert').allTextContents().catch(error => [`READ_ERROR: ${String(error)}`]);
+    const uiStatuses = await page.getByRole('status').allTextContents().catch(error => [`READ_ERROR: ${String(error)}`]);
+    await writeFile(resolve(runEvidence, 'continue-assertion-failure.json'), JSON.stringify({
+      runId, at: new Date().toISOString(), from, to, assertion: String(assertion),
+      continueRequests, continueResponses: await Promise.all(continueResponses), continueRequestFailures,
+      uiErrors, uiStatuses, persisted
+    }, null, 2));
+  };
   const extractCheckpoint = async (step: string, extra: Record<string, unknown> = {}) => {
     const responses = await Promise.all(financeResponses);
     await writeFile(resolve(runEvidence, 'finance-extract-checkpoints.json'), JSON.stringify({
@@ -178,9 +242,14 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
     const startedAt = performance.now();
     await advance.click();
     if (currentDate === before.world_date) {
-      await expect(page.getByRole('progressbar', { name: /Processamento do dia/ })).toBeVisible();
-      await page.screenshot({ path: resolve(runEvidence, 'progress-desktop.png'), fullPage: true });
+      try {
+        await expect(page.getByRole('progressbar', { name: /Processamento do dia/ })).toBeVisible();
+        await page.screenshot({ path: resolve(runEvidence, 'progress-desktop.png'), fullPage: true });
       await expect(page.getByRole('status').filter({ hasText: /Avançando para/ })).toBeVisible();
+      } catch (error) {
+        await captureContinueFailure(currentDate,nextDate,error);
+        throw error;
+      }
     }
     let firstDurableCompletedAt: number | null = null;
     await expect.poll(async () => {
@@ -410,6 +479,10 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
     runId, measuredAt: new Date().toISOString(), calendar: calendarType, catalogSha: officialCatalogSha,
     startDate: before.world_date, monthEnd, rolloverDate: firstDayNextMonth, secondMonthEnd, secondRollover,
     source: 'official catalog via UI, Playwright browser + PostgreSQL QA', limitMs: 10_000, timings
+  }, null, 2));
+  await writeFile(resolve(runEvidence, 'continue-http-trace.json'), JSON.stringify({
+    runId, calendar: calendarType, count: continueHttpTraces.length,
+    requests: await Promise.all(continueHttpTraces)
   }, null, 2));
 });
 });

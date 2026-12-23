@@ -1325,7 +1325,7 @@ Criar lançamentos só para a tela; prometer lucro garantido.
 
 ## TASK-024 — Relógio mundial e processamento de eventos
 
-**Estado atual PC T, 22/12/2026:** implementação local em validação final. O limite observado de 10 s por avanço individual passou em três séries anual e três cruzadas. QA Chromium isolado 5434 passou nos cenários de dblclick, duas abas, reload, polling offline/reconexão e retry após falha SQL; evidências em `docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/qa-resilience-2026-12-22/`. Publicação e CI deste checkpoint ainda pendentes; não há aceite de Lucas. TASK-025 segue `NAO_INICIADA`.
+**Estado atual PC T, 23/12/2026:** validação local concluída. Três séries anuais e quatro cruzadas mediram 432 avanços individuais; nenhum excedeu 10 s e o máximo foi 9,265 s. Quatro séries cruzadas passaram após a reprodução e correção do conflito `career_changed`; extrato, ledger, UI mobile e pós-flight do QA 5434 foram conferidos. Build, typecheck, lint integral e arquitetura passaram. Resultados, soma mensal de ações diárias + virada e limitações estão em `docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/c5-performance-final-2026-12-23.md`. Publicação/CI deste fechamento pendentes; sem aceite de Lucas. TASK-025 segue `NAO_INICIADA`.
 
 **Diretriz adicional de Lucas (12/12/2026), documentada na TASK-018:**
 

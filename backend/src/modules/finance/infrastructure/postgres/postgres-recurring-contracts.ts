@@ -84,12 +84,12 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
     ? (await tx.query<{ occurrence_id: string }>(
       `SELECT sp.occurrence_id FROM save_world_players sp JOIN catalog_players p ON p.source_sha256=$3 AND p.id=sp.occurrence_id
         WHERE sp.account_id=$1 AND sp.save_id=$2 AND p.club_id=$4 ORDER BY sp.occurrence_id`,
-      [context.accountId,context.saveId,career.catalogVersion,career.selectedClubId])).rows.map(player=>player.occurrence_id)
+      [context.accountId,context.saveId,career.catalogVersion,career.initialClubId ?? career.selectedClubId])).rows.map(player=>player.occurrence_id)
     : (await tx.query<{ occurrence_id: string }>(
       `SELECT occurrence_id FROM catalog_world_player_base
         WHERE source_sha256=$1 AND projection_version=$2 AND original_club_id=$3 ORDER BY occurrence_id`,
-      [career.catalogVersion, career.worldBaseVersion, career.selectedClubId])).rows.map(player => player.occurrence_id);
-  const chosen = new Map(assignChosenClubContracts(seed, career.selectedClubId, selectedClubRoster)
+      [career.catalogVersion, career.worldBaseVersion, career.initialClubId ?? career.selectedClubId])).rows.map(player => player.occurrence_id);
+  const chosen = new Map(assignChosenClubContracts(seed, career.initialClubId ?? career.selectedClubId, selectedClubRoster)
     .map(assignment => [assignment.occurrenceId, assignment]));
   mark('seedAndSelectedRoster');
   const termRows = await tx.query<SalaryTermRow>(
@@ -184,7 +184,7 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
     // Keep its persisted zero salary and duration until that dated transition takes effect.
     const storedInitial = career.worldModel === 1 && !clubChanged &&
       (!transition || transition.effective_on > career.worldDate);
-    const years = (storedInitial ? player.years_remaining : null) ?? (player.club_id === career.selectedClubId
+    const years = (storedInitial ? player.years_remaining : null) ?? (player.club_id === (career.initialClubId ?? career.selectedClubId)
       ? chosen.get(player.occurrence_id)?.yearsRemaining
       : drawOtherClubContractYears(seed, player.club_id, player.occurrence_id));
     if (!years) throw new Error("FINANCE_RECURRING_INITIAL_CONTRACT_MISSING");

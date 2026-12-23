@@ -17,6 +17,54 @@ const nextCivilDate = (value: string) => {
   return date.toISOString().slice(0, 10);
 };
 
+type ContinueResult = { job: WorldTimeState["job"]; noCommitment: boolean; alertsUpdated: boolean };
+type ContinueCommand = { key: string; expectedRevision: string };
+type ContinueSubmission =
+  | { kind: "submitted"; result: ContinueResult; latest: WorldTimeState; command: ContinueCommand }
+  | { kind: "adopted"; latest: WorldTimeState };
+
+export function adoptedStateFollowUp(latest: WorldTimeState, attemptedWorldDate: string): {
+  trackedStatus: NonNullable<WorldTimeState["job"]>["status"] | null;
+  refreshJobId: string | null;
+} {
+  const job = latest.job;
+  return {
+    trackedStatus: job && active(job.status) ? job.status : null,
+    refreshJobId: job && latest.worldDate !== attemptedWorldDate &&
+      (job.status === "completed" || job.status === "manual_stop") ? job.id : null
+  };
+}
+
+/**
+ * A recurring worker may revise a ready save between the polling GET and the
+ * click. Retry that stale-revision conflict once, but only while the same day
+ * is still current and no other advance is active.
+ */
+export async function submitContinueWithFreshRevision(input: {
+  worldDate: string;
+  command: ContinueCommand;
+  newKey(): string;
+  onRetryCommand?(command: ContinueCommand): void;
+  post(command: ContinueCommand): Promise<ContinueResult>;
+  readState(): Promise<WorldTimeState>;
+}): Promise<ContinueSubmission> {
+  try {
+    const result = await input.post(input.command);
+    return { kind: "submitted", result, latest: await input.readState(), command: input.command };
+  } catch (cause) {
+    if (!(cause instanceof SavesApiError) || cause.code !== "career_changed") throw cause;
+    const latest = await input.readState();
+    if (latest.worldDate !== input.worldDate || active(latest.job?.status)) {
+      return { kind: "adopted", latest };
+    }
+    if (latest.revision === input.command.expectedRevision) throw cause;
+    const command = { key: input.newKey(), expectedRevision: latest.revision };
+    input.onRetryCommand?.(command);
+    const result = await input.post(command);
+    return { kind: "submitted", result, latest: await input.readState(), command };
+  }
+}
+
 export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpdated(): Promise<void> }) {
   const [state, setState] = useState<WorldTimeState | null>(null);
   const [busy, setBusy] = useState(false);
@@ -64,12 +112,26 @@ export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpd
     setSubmittingTarget(nextCivilDate(state.worldDate));
     pending.current ??= { key: crypto.randomUUID(), expectedRevision: state.revision };
     try {
-      const result = await request<{ job: WorldTimeState["job"]; noCommitment: boolean; alertsUpdated: boolean }>(`/saves/${encodeURIComponent(saveId)}/world-time/continue`, {
-        method: "POST", headers: { "content-type": "application/json", "idempotency-key": pending.current.key },
-        body: JSON.stringify({ expectedRevision: pending.current.expectedRevision })
+      const submitted = await submitContinueWithFreshRevision({
+        worldDate: state.worldDate, command: pending.current, newKey: () => crypto.randomUUID(),
+        onRetryCommand: command => { pending.current = command; },
+        post: command => request<ContinueResult>(`/saves/${encodeURIComponent(saveId)}/world-time/continue`, {
+          method: "POST", headers: { "content-type": "application/json", "idempotency-key": command.key },
+          body: JSON.stringify({ expectedRevision: command.expectedRevision })
+        }),
+        readState: () => request<WorldTimeState>(`/saves/${encodeURIComponent(saveId)}/world-time`)
       });
+      if (submitted.kind === "adopted") {
+        setState(submitted.latest);
+        pending.current = null;
+        const followUp = adoptedStateFollowUp(submitted.latest, state.worldDate);
+        previousStatus.current = followUp.trackedStatus;
+        if (followUp.refreshJobId) await refreshView(followUp.refreshJobId);
+        return;
+      }
+      const { result, latest } = submitted;
+      pending.current = submitted.command;
       if (result.job && active(result.job.status)) previousStatus.current = result.job.status;
-      const latest = await request<WorldTimeState>(`/saves/${encodeURIComponent(saveId)}/world-time`);
       setState(latest);
       pending.current = null;
       if (result.alertsUpdated) await refreshView();

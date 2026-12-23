@@ -28,6 +28,9 @@ export interface WorldTimeStore {
   retryRecoverableJob(context: SaveContext, id: string): Promise<WorldAdvanceJobRecord | null>;
   lockClaimedJob(id: string, owner: string): Promise<boolean>;
   hasActiveJob(context: SaveContext): Promise<boolean>;
+  isClubInCareer(context: SaveContext, clubId: string): Promise<boolean>;
+  transitionControlledClub(context: SaveContext, fromClubId: string, toClubId: string,
+    expectedRevision: bigint, commandId: string): Promise<{ revision: bigint; epoch: bigint } | null>;
   readActiveAlerts(context: SaveContext, occurrenceIds: string[]): Promise<WorldAdvanceAlert[]>;
   insertJob(context: SaveContext, jobId: string, key: string, revision: string, from: string, target: string): Promise<void>;
   findMatchBarrier(context: SaveContext, clubId: string, onOrBefore: string): Promise<{ match_id: string } | null>;

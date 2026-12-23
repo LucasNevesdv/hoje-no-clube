@@ -1,9 +1,14 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import { diagnoseSnapshot, loadSaveSnapshot, upgradeRecoveryCopy, type RecoverySnapshot, type SnapshotRow } from "../../domain/recovery-snapshot.js";
 
-const worldTables = ["save_world_initializations","save_worlds","save_world_division_states","save_world_clubs","save_world_players","save_world_player_contracts","save_world_player_overrides","save_world_player_contract_overrides","save_world_club_overrides","save_world_editions","save_world_matches","save_world_standings","save_tactics","save_tactics_choices","save_finance_openings","save_finance_transactions","save_finance_entries","save_finance_obligations","save_finance_ai_payroll_groups","save_finance_ai_payroll_details","save_finance_ai_revenue_groups","save_finance_ai_revenue_details","save_finance_obligation_alerts","save_finance_salary_terms","save_finance_salary_cuts","save_finance_recurring_progress","save_finance_recurring_schedule_progress","save_contract_expiry_alerts","command_receipts","events","event_outbox"] as const;
+const worldTables = ["save_world_initializations","save_worlds","save_controlled_club_history","save_world_division_states","save_world_clubs","save_world_players","save_world_player_contracts","save_world_player_overrides","save_world_player_contract_overrides","save_world_club_overrides","save_world_editions","save_world_matches","save_world_standings","save_tactics","save_tactics_choices","save_finance_openings","save_finance_transactions","save_finance_entries","save_finance_obligations","save_finance_ai_payroll_groups","save_finance_ai_payroll_details","save_finance_ai_revenue_groups","save_finance_ai_revenue_details","save_finance_obligation_alerts","save_finance_salary_terms","save_finance_salary_cuts","save_finance_recurring_progress","save_finance_recurring_schedule_progress","save_contract_expiry_alerts","command_receipts","events","event_outbox"] as const;
 const catalogTables = ["catalog_import_versions","catalog_root_data","catalog_countries","catalog_divisions","catalog_clubs","catalog_stadiums","catalog_coaches","catalog_players","catalog_player_positions","identity_occurrence_assignments","catalog_alignment_editions"] as const;
+const chunkBytes = 4 * 1024 * 1024;
+// A full official QA snapshot_v1 measured 360,226,111 UTF-8 bytes. The 512 MiB
+// ceiling leaves 49% headroom while bounding copy/load memory before allocation.
+const maxSnapshotBytes = 512 * 1024 * 1024;
+const sha256 = (value: Buffer) => createHash("sha256").update(value).digest("hex");
 
 export class PostgresSaveRecovery {
   constructor(private readonly pool: Pool) {}
@@ -20,18 +25,104 @@ export class PostgresSaveRecovery {
       const report = this.report(snapshot);
       if (report.usable) loadSaveSnapshot(snapshot);
       const id = randomUUID();
-      await client.query(`INSERT INTO save_recovery_copies(id,destination,source_save_id,source_account_id,source_revision,source_format_version,catalog_version,status,diagnostics,snapshot)
-        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`, [id,destination,saveId,original.save.account_id,String(original.save.revision),original.sourceFormatVersion,original.save.catalog_version_sha256,report.usable?"usable":"diagnostic",JSON.stringify(report.diagnostics),JSON.stringify(snapshot)]);
+      const serialized = JSON.stringify(snapshot);
+      const serializedBytes=Buffer.byteLength(serialized,"utf8");
+      if (serializedBytes > maxSnapshotBytes)
+        throw new Error(`RECOVERY_SNAPSHOT_SIZE_LIMIT_EXCEEDED:${serializedBytes}`);
+      const encoded = Buffer.from(serialized, "utf8");
+      if (encoded.length <= chunkBytes) {
+        await client.query(`INSERT INTO save_recovery_copies(id,destination,source_save_id,source_account_id,source_revision,source_format_version,catalog_version,status,diagnostics,snapshot)
+          VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`, [id,destination,saveId,original.save.account_id,String(original.save.revision),original.sourceFormatVersion,original.save.catalog_version_sha256,report.usable?"usable":"diagnostic",JSON.stringify(report.diagnostics),encoded.toString("utf8")]);
+      } else {
+        const count = Math.ceil(encoded.length / chunkBytes);
+        await client.query(`INSERT INTO save_recovery_copies(id,destination,source_save_id,source_account_id,source_revision,source_format_version,catalog_version,status,diagnostics,snapshot,storage_mode,chunk_count,total_bytes,payload_sha256)
+          VALUES($1,$2,$3,$4,$5,$6,$7,'diagnostic',$8,NULL,'chunked',$9,$10,$11)`,
+          [id,destination,saveId,original.save.account_id,String(original.save.revision),original.sourceFormatVersion,
+            original.save.catalog_version_sha256,JSON.stringify(report.diagnostics),count,encoded.length,sha256(encoded)]);
+        for (let ordinal=0;ordinal<count;ordinal++) {
+          const part=encoded.subarray(ordinal*chunkBytes,Math.min((ordinal+1)*chunkBytes,encoded.length));
+          await client.query(`INSERT INTO save_recovery_copy_chunks(copy_id,ordinal,bytes_len,sha256,payload)
+            VALUES($1,$2,$3,$4,$5::jsonb)`,[id,ordinal,part.length,sha256(part),JSON.stringify({base64:part.toString("base64")})]);
+        }
+        const written=await client.query<{count:string;bytes:string}>(`SELECT count(*)::text count,
+          COALESCE(sum(bytes_len),0)::text bytes FROM save_recovery_copy_chunks WHERE copy_id=$1`,[id]);
+        if (Number(written.rows[0]?.count)!==count || written.rows[0]?.bytes!==String(encoded.length))
+          throw new Error("RECOVERY_CHUNK_WRITE_INCOMPLETE");
+        await client.query("UPDATE save_recovery_copies SET status=$2 WHERE id=$1",[id,report.usable?"usable":"diagnostic"]);
+      }
       return {...report,id,destination};
     });
   }
 
   async loadCopy(destination: string): Promise<RecoverySnapshot> {
-    const result = await this.pool.query<{status:string;snapshot:RecoverySnapshot}>("SELECT status,snapshot FROM save_recovery_copies WHERE destination=$1",[destination]);
-    const row = result.rows[0];
-    if (!row) throw new Error("Cópia de recuperação não encontrada.");
-    if (row.status!=="usable") throw new Error("A cópia é somente diagnóstico e não pode ser carregada.");
-    return loadSaveSnapshot(row.snapshot);
+    return this.transaction(async client=>{
+      const result = await client.query<{id:string;status:string;snapshot:RecoverySnapshot|null;
+        storage_mode:string;chunk_count:number|null;total_bytes:string|null;payload_sha256:string|null}>(
+        "SELECT id,status,snapshot,storage_mode,chunk_count,total_bytes::text,payload_sha256 FROM save_recovery_copies WHERE destination=$1",[destination]);
+      const row = result.rows[0];
+      if (!row) throw new Error("Cópia de recuperação não encontrada.");
+      if (row.status!=="usable") throw new Error("A cópia é somente diagnóstico e não pode ser carregada.");
+      if (row.storage_mode==="inline" && row.snapshot) {
+        const snapshot=loadSaveSnapshot(row.snapshot);
+        await this.ensurePreparedBaseAvailable(client,snapshot);
+        return snapshot;
+      }
+      if (row.storage_mode!=="chunked" || row.snapshot!==null || !Number.isSafeInteger(row.chunk_count) ||
+          !row.chunk_count || !row.total_bytes || !/^[0-9a-f]{64}$/.test(row.payload_sha256??""))
+        throw new Error("RECOVERY_MANIFEST_INVALID");
+      if (!/^\d+$/.test(row.total_bytes) || BigInt(row.total_bytes)>BigInt(maxSnapshotBytes) ||
+          row.chunk_count>Math.ceil(maxSnapshotBytes/chunkBytes)) throw new Error("RECOVERY_SNAPSHOT_SIZE_LIMIT_EXCEEDED");
+      const count=await client.query<{count:string}>(
+        "SELECT count(*)::text count FROM save_recovery_copy_chunks WHERE copy_id=$1",[row.id]);
+      if (Number(count.rows[0]?.count)!==row.chunk_count) throw new Error("RECOVERY_CHUNK_COUNT_MISMATCH");
+      const parts:Buffer[]=[];
+      const total=createHash("sha256");
+      let totalBytes=0n;
+      for(let ordinal=0;ordinal<row.chunk_count;ordinal++) {
+        const result=await client.query<{ordinal:number;bytes_len:number;sha256:string;payload:{base64?:unknown}}>(
+          "SELECT ordinal,bytes_len,sha256,payload FROM save_recovery_copy_chunks WHERE copy_id=$1 AND ordinal=$2",[row.id,ordinal]);
+        const part=result.rows[0];
+        if (!part) throw new Error("RECOVERY_CHUNK_SEQUENCE_MISMATCH");
+        const base64=part.payload?.base64;
+        if(part.ordinal!==ordinal || !Number.isSafeInteger(part.bytes_len) || part.bytes_len<1 ||
+           part.bytes_len>chunkBytes || typeof base64!=="string" ||
+           base64.length>Math.ceil(chunkBytes/3)*4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(base64))
+          throw new Error("RECOVERY_CHUNK_INVALID");
+        const bytes=Buffer.from(base64,"base64");
+        if(bytes.length!==part.bytes_len || bytes.toString("base64")!==base64 || sha256(bytes)!==part.sha256)
+          throw new Error("RECOVERY_CHUNK_HASH_MISMATCH");
+        total.update(bytes);totalBytes+=BigInt(bytes.length);
+        if(totalBytes>BigInt(maxSnapshotBytes)) throw new Error("RECOVERY_SNAPSHOT_SIZE_LIMIT_EXCEEDED");
+        parts.push(bytes);
+      }
+      if(totalBytes!==BigInt(row.total_bytes) || total.digest("hex")!==row.payload_sha256)
+        throw new Error("RECOVERY_MANIFEST_HASH_MISMATCH");
+      let snapshot:RecoverySnapshot;
+      try { snapshot=JSON.parse(Buffer.concat(parts).toString("utf8")) as RecoverySnapshot; }
+      catch { throw new Error("RECOVERY_SNAPSHOT_JSON_INVALID"); }
+      const loaded=loadSaveSnapshot(snapshot);
+      await this.ensurePreparedBaseAvailable(client,loaded);
+      return loaded;
+    });
+  }
+
+  private async ensurePreparedBaseAvailable(client:PoolClient,snapshot:RecoverySnapshot):Promise<void> {
+    if (snapshot.tables.save_worlds?.[0]?.storage_model!=="catalog_base_v2") return;
+    const base=snapshot.sharedWorldBase;
+    if (!base) throw new Error("RECOVERY_PREPARED_BASE_UNAVAILABLE");
+    const result=await client.query<{present:boolean}>(`SELECT EXISTS (
+      SELECT 1 FROM catalog_import_versions i JOIN catalog_world_base_versions b
+        ON b.source_sha256=i.source_sha256
+       WHERE i.source_sha256=$1 AND b.projection_version=$2 AND b.rules_version=$3
+         AND (SELECT count(*) FROM catalog_world_player_base p
+              WHERE p.source_sha256=b.source_sha256 AND p.projection_version=b.projection_version)=$4
+         AND (SELECT count(*) FROM catalog_world_club_base c
+              WHERE c.source_sha256=b.source_sha256 AND c.projection_version=b.projection_version)=$5
+         AND (SELECT count(*) FROM catalog_world_calendar_templates d
+              WHERE d.source_sha256=b.source_sha256 AND d.projection_version=b.projection_version)=$6
+    ) AS present`,[base.sourceSha256,base.projectionVersion,base.rulesVersion,
+      base.playerCount,base.clubCount,base.calendarRowCount]);
+    if (!result.rows[0]?.present) throw new Error("RECOVERY_PREPARED_BASE_UNAVAILABLE");
   }
 
   private report(snapshot: RecoverySnapshot) {
@@ -117,9 +208,11 @@ export class PostgresSaveRecovery {
                UNION SELECT counterparty_club_id FROM save_finance_entries
                       WHERE account_id=$1 AND save_id=$2 AND counterparty_club_id IS NOT NULL
                UNION SELECT $4::text
+               UNION SELECT $5::text
              ) referenced ON referenced.club_id=catalog.id
             WHERE catalog.source_sha256=$3`,
-          [source.row.account_id, saveId, source.row.catalog_version_sha256, source.row.club_id]
+          [source.row.account_id, saveId, source.row.catalog_version_sha256, source.row.club_id,
+            source.row.current_club_id ?? source.row.club_id]
         );
         sharedWorldBase.referencedCatalogClubIds = referenced.rows.map(entry => entry.club_id);
       }

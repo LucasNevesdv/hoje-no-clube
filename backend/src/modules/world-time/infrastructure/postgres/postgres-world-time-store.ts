@@ -15,7 +15,7 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
   constructor(private readonly executor: PostgresQueryExecutor) {}
 
   async readSave(context: SaveContext): Promise<WorldAdvanceSaveRecord | null> {
-    const result = await this.executor.query<WorldAdvanceSaveRecord>(`SELECT revision::text,world_date::text,lifecycle_state,club_id
+    const result = await this.executor.query<WorldAdvanceSaveRecord>(`SELECT revision::text,world_date::text,lifecycle_state,current_club_id AS club_id
       FROM saves WHERE account_id=$1 AND id=$2`, [context.accountId, context.saveId]);
     return result.rows[0] ?? null;
   }
@@ -98,6 +98,31 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
     const result = await this.executor.query(`SELECT 1 FROM save_world_advance_jobs WHERE account_id=$1 AND save_id=$2
       AND status IN ('accepted','running','recoverable','diagnostic') LIMIT 1`,[context.accountId,context.saveId]);
     return result.rows.length > 0;
+  }
+
+  async isClubInCareer(context: SaveContext, clubId: string): Promise<boolean> {
+    const result = await this.executor.query(`SELECT 1 FROM saves s JOIN catalog_clubs c
+      ON c.source_sha256=s.catalog_version_sha256 AND c.id=$3
+      WHERE s.account_id=$1 AND s.id=$2 AND s.lifecycle_state='ready'`,
+    [context.accountId,context.saveId,clubId]);
+    return result.rows.length === 1;
+  }
+
+  async transitionControlledClub(context: SaveContext, fromClubId: string, toClubId: string,
+    expectedRevision: bigint, commandId: string): Promise<{ revision: bigint; epoch: bigint } | null> {
+    const result = await this.executor.query<{ revision: string; control_epoch: string; world_date: string }>(
+      `UPDATE saves SET current_club_id=$3,control_epoch=control_epoch+1,
+        revision=revision+1,updated_at=clock_timestamp()
+       WHERE account_id=$1 AND id=$2 AND current_club_id=$4 AND revision=$5 AND lifecycle_state='ready'
+       RETURNING revision::text,control_epoch::text,world_date::text`,
+      [context.accountId,context.saveId,toClubId,fromClubId,expectedRevision.toString()]);
+    const row = result.rows[0];
+    if (!row) return null;
+    await this.executor.query(`INSERT INTO save_controlled_club_history
+      (account_id,save_id,epoch,club_id,command_id,effective_game_date)
+      VALUES ($1,$2,$3,$4,$5,$6::date)`,
+      [context.accountId,context.saveId,row.control_epoch,toClubId,commandId,row.world_date]);
+    return { revision: BigInt(row.revision), epoch: BigInt(row.control_epoch) };
   }
 
   async retryRecoverableJob(context: SaveContext, id: string) {

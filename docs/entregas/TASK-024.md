@@ -276,3 +276,11 @@ Depois dos ajustes de E2E, `npm run lint`, `npm run typecheck`, `npm run verify:
 Revisão independente da correção de refresh: sem bloqueador, com ressalva de que o recovery é opt-in e depende do wrapper isolado. As seis séries oficiais estão resumidas em [AVANCO-DIARIO-E-VIRADA.md](evidencias/TASK-024/estrutural-pc-t-2026-12-21/AVANCO-DIARIO-E-VIRADA.md). O E2E fixture alterou temporariamente o apontador de catálogo ativo no QA; a versão oficial foi reativada sem remover linhas, e o postflight está em [qa-final-postflight.json](evidencias/TASK-024/estrutural-pc-t-2026-12-21/qa-resilience-2026-12-22/qa-final-postflight.json), com o procedimento em [catalog-restore-after-e2e.md](evidencias/TASK-024/estrutural-pc-t-2026-12-21/qa-resilience-2026-12-22/catalog-restore-after-e2e.md).
 
 Estado até commit/push/Actions: `EM_ANDAMENTO`; TASK-025 `NAO_INICIADA`. Nenhum aceite de Lucas foi registrado.
+
+## Fechamento C5 PC T — 23/12/2026
+
+As evidencias mais recentes estao em [c5-performance-final-2026-12-23.md](evidencias/TASK-024/estrutural-pc-t-2026-12-21/c5-performance-final-2026-12-23.md). Foram realizadas tres series anuais e quatro cruzadas, 432 avancos diarios no total; nenhum ultrapassou 10 s. Maior tempo: 9,265 s. A tabela registra o total de cada periodo mensal como soma dos avancos diarios click-to-usable e da virada. Nas seis series principais, a virada ficou entre 2,837 s e 4,678 s.
+
+O primeiro fluxo cruzado depois da limpeza reproduziu `HTTP 409 career_changed`, sem job ou dia gravado. Revisao obsoleta e a hipotese principal, mas a captura nao guardou `expectedRevision`, portanto a causa exata nao foi provada. O frontend agora faz no maximo uma tentativa condicional com revisao e chave novas, ou adota o estado se outro job avancou. Sete testes unitarios, lint, typecheck e revisao independente passaram. Quatro fluxos cruzados oficiais posteriores passaram no navegador e PostgreSQL, com extrato/ledger reconciliados, capturas desktop/mobile e pos-flight limpo; migration 0053 e catalogo preservados. O trace do ultimo run gravou 62 POSTs desktop, todos HTTP 202; o avanco mobile foi medido em pagina separada.
+
+Estado tecnico: `PRONTA_PARA_REVISAO`, sem aceite de Lucas. TASK-025 `NAO_INICIADA`. A confirmacao do commit e workflow sera registrada apos push.

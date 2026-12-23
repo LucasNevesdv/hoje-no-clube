@@ -1,0 +1,26 @@
+﻿{
+    "identity":  {
+                     "db":  "gestor_futebol_test",
+                     "role":  "postgres",
+                     "port":  5434,
+                     "cluster":  "7722108184948354668",
+                     "owner":  "futebas_migrator",
+                     "marker":  "futebas:task-004:test",
+                     "data_directory":  "C:/Users/user/AppData/Local/FUTEBAS/qa-task024-2026-12-22-5434"
+                 },
+    "counts":  {
+                   "accounts":  0,
+                   "saves":  0,
+                   "copies":  0,
+                   "jobs":  0,
+                   "clients":  0,
+                   "migrations":  50,
+                   "latest":  "0050_ai_payroll_aggregate_details",
+                   "countries":  96,
+                   "divisions":  200,
+                   "clubs":  3326,
+                   "players":  78405,
+                   "matches":  8232,
+                   "active_catalog":  1
+               }
+}

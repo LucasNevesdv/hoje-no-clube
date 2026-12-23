@@ -83,7 +83,7 @@ function PayrollDetailDisclosure({saveId,clubId,obligationId}:{saveId:string;clu
       <p role="status">Consultando os salários desta folha…</p>:<>
         <p>{result.detailsMode === "aggregate" ? `${result.total} salários agrupados` : `${result.total} salários`} · Total {money(result.amountCents)} · Vencimento {result.dueDate}</p>
         {result.detailsMode === "aggregate"
-          ? <p>Folha dos clubes da IA apresentada em valor agregado; não há discriminação individual neste extrato.</p>
+          ? <p>{result.aggregateBeforeManagement ? "Folha agregada anterior à sua gestão" : "Folha dos clubes da IA apresentada em valor agregado"}; não há discriminação individual neste extrato.</p>
           : <>
               <ul>{result.details.map(row=><li key={`${row.sourceType}:${row.sourceId}:${row.installmentNumber}`}>
                 <span>{row.beneficiaryName}</span><strong>{money(row.amountCents)}</strong>

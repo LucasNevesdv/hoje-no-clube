@@ -105,6 +105,29 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   const hasCatalogClub = (clubId: string) => preparedBase
     ? hasFinanceClubEvidence && referencedCatalogClubIds.has(clubId)
     : catalogClubs.has(clubId);
+  const currentClubId = String(save.current_club_id ?? save.club_id);
+  const controlEpoch = Number(save.control_epoch ?? 0);
+  const controlHistory = rows("save_controlled_club_history");
+  const controlByEpoch = new Map<number,string>();
+  if (!Number.isSafeInteger(controlEpoch) || controlEpoch < 0 || !hasCatalogClub(currentClubId))
+    issues.push("CURRENT_CLUB_INVALID");
+  for (const row of controlHistory) {
+    const epoch = Number(row.epoch);
+    const club = String(row.club_id);
+    if (!Number.isSafeInteger(epoch) || epoch < 0 || controlByEpoch.has(epoch) || !hasCatalogClub(club) ||
+      (epoch === 0 && (club !== world?.selected_club_id || row.command_id !== null)) ||
+      (epoch > 0 && typeof row.command_id !== "string")) issues.push("CONTROL_HISTORY_INVALID");
+    controlByEpoch.set(epoch, club);
+  }
+  if (controlHistory.length > 0 || controlEpoch > 0 || currentClubId !== save.club_id) {
+    if (controlByEpoch.size !== controlEpoch + 1 || controlByEpoch.get(0) !== save.club_id ||
+      controlByEpoch.get(controlEpoch) !== currentClubId ||
+      Array.from({length: Math.min(controlEpoch + 1, 10000)}, (_, epoch) => epoch).some(epoch => !controlByEpoch.has(epoch)))
+      issues.push("CONTROL_HISTORY_INVALID");
+  }
+  const controlledAtGroup = (group: SnapshotRow): string | undefined =>
+    controlByEpoch.get(Number(group.control_epoch ?? 0)) ??
+    (group.control_epoch === undefined && controlHistory.length === 0 ? String(save.club_id) : undefined);
   for(const row of rows("save_tactics")) {
     try {
       const confirmed=row.confirmed as Record<string,JsonValue>;
@@ -374,7 +397,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     if (!id || payrollById.has(id) || payrollBusinessKeys.has(businessKey) ||
         group.source_sha256 !== save.catalog_version_sha256 ||
         !hasCatalogClub(String(group.club_id)) || !openingsByClub.has(String(group.club_id)) ||
-        group.club_id === world?.selected_club_id ||
+        group.club_id === controlledAtGroup(group) || !controlledAtGroup(group) ||
         !["salario_jogadores", "salario_funcionarios"].includes(String(group.category)) ||
         !isCalendarDate(competence) || !competence.endsWith("-01") ||
         !isCalendarDate(due) || due !== monthEnd ||
@@ -443,7 +466,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     if (!id || revenueById.has(id) || revenueBusinessKeys.has(businessKey) ||
         group.source_sha256 !== save.catalog_version_sha256 ||
         !hasCatalogClub(String(group.club_id)) || !openingsByClub.has(String(group.club_id)) ||
-        group.club_id === world?.selected_club_id ||
+        group.club_id === controlledAtGroup(group) || !controlledAtGroup(group) ||
         !isCalendarDate(competence) || !competence.endsWith("-01") ||
         !isCalendarDate(due) || String(due).slice(0, 7) !== String(competence).slice(0, 7) ||
         typeof count !== "number" || !Number.isSafeInteger(count) || count < 1 || amount === null ||

@@ -38,6 +38,7 @@ interface CareerRow {
   world_model: number;
   world_date: string;
   selected_club_id: string;
+  initial_club_id: string;
   revision: string;
   state: string;
 }
@@ -351,7 +352,7 @@ export class PostgresFinanceStore implements FinanceStore {
   async getCareer(context: SaveContext, lock = false): Promise<FinanceCareer | null> {
     const result = await this.executor.query<CareerRow>(
       `SELECT account_id, id AS save_id, catalog_version_sha256 AS catalog_version,
-              club_id AS selected_club_id,
+              current_club_id AS selected_club_id, club_id AS initial_club_id,
               world_base_version, world_model, world_date::text AS world_date,
               revision::text AS revision, lifecycle_state AS state
          FROM saves
@@ -370,6 +371,7 @@ export class PostgresFinanceStore implements FinanceStore {
         worldModel: row.world_model as 1 | 2,
         worldDate: "",
         selectedClubId: row.selected_club_id,
+        initialClubId: row.initial_club_id,
         revision: BigInt(row.revision),
         state: row.state
       };
@@ -382,6 +384,7 @@ export class PostgresFinanceStore implements FinanceStore {
       worldModel: row.world_model as 1 | 2,
       worldDate: row.world_date,
       selectedClubId: row.selected_club_id,
+      initialClubId: row.initial_club_id,
       revision: BigInt(row.revision),
       state: row.state
     };
@@ -592,13 +595,15 @@ export class PostgresFinanceStore implements FinanceStore {
     const group = await this.executor.query<{
       group_obligation_id: string; club_id: string; category: string; competence: string;
       due_date: string; state: FinanceObligationState; expected_count: number; amount_cents: string;
-      details_mode: "individual" | "aggregate";
+      details_mode: "individual" | "aggregate"; aggregate_before_management: boolean;
     }>(
       `SELECT g.group_obligation_id,g.club_id,g.category,g.competence::text,g.due_date::text,
          o.state,g.expected_count,g.expected_amount_cents::text AS amount_cents,
-         coalesce(g.details_mode,'individual') details_mode
+         coalesce(g.details_mode,'individual') details_mode,
+         (g.details_mode='aggregate' AND s.current_club_id=g.club_id) AS aggregate_before_management
        FROM save_finance_ai_payroll_groups g JOIN save_finance_obligations o
          ON o.account_id=g.account_id AND o.save_id=g.save_id AND o.obligation_id=g.group_obligation_id
+       JOIN saves s ON s.account_id=g.account_id AND s.id=g.save_id
        WHERE g.account_id=$1 AND g.save_id=$2 AND g.club_id=$3 AND g.group_obligation_id=$4::uuid`,
       [context.accountId,context.saveId,clubId,groupObligationId]);
     const header = group.rows[0];
@@ -621,6 +626,7 @@ export class PostgresFinanceStore implements FinanceStore {
       category: header.category, competence: header.competence, dueDate: header.due_date,
       state: header.state, total: header.expected_count, amountCents: header.amount_cents,
       detailsMode: header.details_mode,
+      aggregateBeforeManagement: header.aggregate_before_management,
       page, pageSize, details: rows.rows.map(row => ({ sourceType: row.source_type,
         sourceId: row.source_id, installmentNumber: row.installment_number,
         beneficiaryId: row.beneficiary_id, beneficiaryName: row.beneficiary_name,

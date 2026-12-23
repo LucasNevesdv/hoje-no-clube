@@ -21,6 +21,8 @@ export interface FinanceCareer {
   worldModel: 1 | 2;
   worldDate: string;
   selectedClubId: string;
+  /** Original club for deterministic founding contracts; selectedClubId is the current managed club. */
+  initialClubId?: string;
   revision: bigint;
   state: string;
 }

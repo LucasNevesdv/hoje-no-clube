@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-23T11:34:59.708Z",
+  "identity": {
+    "db": "gestor_futebol_test",
+    "role": "futebas_migrator",
+    "port": 5434,
+    "cluster": "7722108184948354668",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "server": {
+    "data_directory": "C:/Users/user/AppData/Local/FUTEBAS/qa-task024-2026-12-22-5434",
+    "cluster": "7722108184948354668",
+    "address": "127.0.0.1",
+    "port": 5434
+  },
+  "counts": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 53,
+    "latest_migration": "0053_recovery_chunk_limit",
+    "players": 78405,
+    "clubs": 3326,
+    "matches": 8232,
+    "countries": 96,
+    "divisions": 200,
+    "active": 1
+  },
+  "activity": {
+    "clients": 0
+  }
+}

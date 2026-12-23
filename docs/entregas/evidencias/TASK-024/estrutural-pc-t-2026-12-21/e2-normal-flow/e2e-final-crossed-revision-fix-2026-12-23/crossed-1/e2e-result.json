@@ -1,0 +1,64 @@
+﻿{
+    "name":  "crossed-1",
+    "calendar":  "crossed",
+    "exitCode":  0,
+    "elapsedMs":  135012,
+    "at":  "2026-12-23T11:34:59.1506494Z",
+    "scramHashRestored":  true,
+    "timingPath":  "C:\\Pj\\FUTEBAS\\docs\\entregas\\evidencias\\TASK-024\\estrutural-pc-t-2026-12-21\\e2-normal-flow\\2026-12-23T11-32-48-799Z-a30497ff\\per-day-click-to-ui.json",
+    "timingRows":  63,
+    "maxDay":  "2027-07-30 to 2027-07-31",
+    "maxMs":  7724.834300000002,
+    "over10s":  0,
+    "monthEnds":  [
+                      {
+                          "from":  "2027-07-30",
+                          "to":  "2027-07-31",
+                          "phase":  "month_end_1",
+                          "status":  "completed_and_ui_refreshed",
+                          "clickToFirstDurableCompletedMs":  6866.665399999998,
+                          "clickToUsableUiMs":  7724.834300000002,
+                          "elapsedMs":  7724.83
+                      },
+                      {
+                          "from":  "2027-08-30",
+                          "to":  "2027-08-31",
+                          "phase":  "month_end_2",
+                          "status":  "completed_and_ui_refreshed",
+                          "clickToFirstDurableCompletedMs":  5874.310400000002,
+                          "clickToUsableUiMs":  6190.599700000006,
+                          "elapsedMs":  6190.6
+                      }
+                  ],
+    "rollovers":  [
+                      {
+                          "from":  "2027-07-31",
+                          "to":  "2027-08-01",
+                          "phase":  "rollover_1",
+                          "status":  "completed_and_ui_refreshed",
+                          "clickToFirstDurableCompletedMs":  3814.9951999999976,
+                          "clickToUsableUiMs":  4654.710699999996,
+                          "elapsedMs":  4654.71
+                      },
+                      {
+                          "from":  "2027-08-31",
+                          "to":  "2027-09-01",
+                          "phase":  "rollover_2",
+                          "status":  "completed_and_ui_refreshed",
+                          "clickToFirstDurableCompletedMs":  2836.2715000000026,
+                          "clickToUsableUiMs":  3065.0602999999974,
+                          "elapsedMs":  3065.06
+                      }
+                  ],
+    "mobile":  [
+                   {
+                       "from":  "2027-09-01",
+                       "to":  "2027-09-02",
+                       "phase":  "mobile_touch",
+                       "status":  "completed_and_ui_refreshed",
+                       "clickToFirstDurableCompletedMs":  1152.2666000000027,
+                       "clickToUsableUiMs":  1388.672900000005,
+                       "elapsedMs":  1388.67
+                   }
+               ]
+}
