@@ -1,6 +1,8 @@
 param([switch]$ApplyMigration, [switch]$RunFocusedTest, [switch]$ApplyMigration52,
   [switch]$RunFocusedTest52, [switch]$ApplyMigration53, [switch]$RunFocusedTest53,
   [int]$ExpectedMigrations = 50, [string]$TestNamePattern = '',
+  [string]$TestFile = 'backend/tests/integration/controlled-club.integration.test.ts',
+  [int]$TestTimeoutMs = 120000,
   [string]$ExpectedLatest = '0050_ai_payroll_aggregate_details')
 $ErrorActionPreference = 'Stop'
 $data = 'C:\Users\user\AppData\Local\FUTEBAS\qa-task024-2026-12-22-5434'
@@ -90,6 +92,7 @@ SELECT json_build_object(
     }
     @{ before = $state; after = $after; migration = $afterLatest } | ConvertTo-Json -Depth 6
   } elseif ($RunFocusedTest -or $RunFocusedTest52 -or $RunFocusedTest53) {
+    if ($TestFile -notmatch '^backend/tests/integration/[A-Za-z0-9._-]+\.test\.ts$' -or $TestTimeoutMs -lt 1000 -or $TestTimeoutMs -gt 600000) { throw 'Focused QA test file or timeout is invalid.' }
     if ($RunFocusedTest53) {
       if ($ExpectedMigrations -ne 53 -or $ExpectedLatest -ne '0053_recovery_chunk_limit') { throw 'Unexpected focused-test migration 0053 baseline' }
     } elseif ($RunFocusedTest52) {
@@ -104,11 +107,11 @@ SELECT json_build_object(
     $nodeDir = 'C:\Users\user\AppData\Local\FUTEBAS\tools\node-v26.14.0-win-x64'
     $env:PATH = $nodeDir + ';' + $env:PATH
     if ($RunFocusedTest53 -and $TestNamePattern) {
-      & (Join-Path $nodeDir 'node.exe') --max-old-space-size=4096 node_modules/vitest/vitest.mjs run backend/tests/integration/controlled-club.integration.test.ts -t $TestNamePattern
+      & (Join-Path $nodeDir 'node.exe') --max-old-space-size=4096 node_modules/vitest/vitest.mjs run $TestFile -t $TestNamePattern --testTimeout $TestTimeoutMs
     } elseif ($RunFocusedTest53) {
-      & (Join-Path $nodeDir 'node.exe') --max-old-space-size=4096 node_modules/vitest/vitest.mjs run backend/tests/integration/controlled-club.integration.test.ts
+      & (Join-Path $nodeDir 'node.exe') --max-old-space-size=4096 node_modules/vitest/vitest.mjs run $TestFile --testTimeout $TestTimeoutMs
     } else {
-      & (Join-Path $nodeDir 'node.exe') node_modules/vitest/vitest.mjs run backend/tests/integration/controlled-club.integration.test.ts
+      & (Join-Path $nodeDir 'node.exe') node_modules/vitest/vitest.mjs run $TestFile --testTimeout $TestTimeoutMs
     }
     $testExit = $LASTEXITCODE
     $afterRaw = & $psql -X -w -A -t -h 127.0.0.1 -p 5434 -U postgres -d gestor_futebol_test -v ON_ERROR_STOP=1 -c $sql

@@ -1,0 +1,74 @@
+﻿{
+    "date":  "2026-12-23",
+    "node":  "v26.14.0",
+    "npm":  "11.21.3",
+    "postgresqlInstalled":  "postgres (PostgreSQL) 18.7",
+    "psqlClient":  "psql (PostgreSQL) 18.7",
+    "qa":  {
+               "cluster":  "7722108184948354668",
+               "migrations":  53,
+               "marker":  "futebas:task-004:test",
+               "post":  {
+                            "clients":  0,
+                            "jobs":  0,
+                            "saves":  0,
+                            "copies":  0,
+                            "accounts":  0
+                        },
+               "latestMigration":  "0053_recovery_chunk_limit",
+               "pre":  {
+                           "clients":  0,
+                           "jobs":  0,
+                           "saves":  0,
+                           "copies":  0,
+                           "accounts":  0
+                       },
+               "owner":  "futebas_migrator",
+               "host":  "127.0.0.1",
+               "hbaBaselineSha256":  "31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647",
+               "port":  5434,
+               "catalog":  {
+                               "clubs":  3326,
+                               "divisions":  200,
+                               "active":  1,
+                               "matches":  8232,
+                               "countries":  96,
+                               "players":  78405
+                           },
+               "database":  "gestor_futebol_test"
+           },
+    "runs":  [
+                 {
+                     "passed":  11,
+                     "durationSeconds":  36.95,
+                     "failed":  0,
+                     "log":  "qa-regression-82-controlled-club-2026-12-23.log",
+                     "skipped":  0,
+                     "file":  "controlled-club.integration.test.ts"
+                 },
+                 {
+                     "passed":  1,
+                     "durationSeconds":  0.795,
+                     "failed":  0,
+                     "log":  "qa-regression-82-ai-revenue-2026-12-23.log",
+                     "skipped":  0,
+                     "file":  "ai-revenue-first-day.integration.test.ts"
+                 }
+             ],
+    "oldModel1FocusedBeforeChange":  {
+                                         "scope":  "single named test only",
+                                         "durationSeconds":  185.29,
+                                         "skipped":  10,
+                                         "passed":  1
+                                     },
+    "postChangeModel1Focused":  {
+                                    "durationSeconds":  0.473,
+                                    "skipped":  10,
+                                    "passed":  1
+                                },
+    "postChangeModel2Focused":  {
+                                    "durationSeconds":  0.608,
+                                    "skipped":  10,
+                                    "passed":  1
+                                }
+}

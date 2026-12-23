@@ -16,13 +16,11 @@ import { PostgresWorldBasePreparation } from '../../src/modules/world-initializa
 
 const selectedClubId = 'fixture-club-northvale';
 const fixturePath = resolve('backend/tests/fixtures/catalog/catalog-small-v1.json');
-const isGitHubActions = process.env.GITHUB_ACTIONS === 'true';
-const expectedQaPort = Number(process.env.WORLD_TIME_EXPECTED_PORT ?? (isGitHubActions ? '5432' : '5433'));
-const expectedQaCluster = process.env.WORLD_TIME_EXPECTED_CLUSTER ??
-  (isGitHubActions ? null : '7719575185206327136');
 const settings = readTestDatabaseSettings();
 const url = new URL(settings.migratorUrl);
-if (url.hostname !== '127.0.0.1' || Number(url.port) !== expectedQaPort ||
+const expectedQaPort = Number(process.env.WORLD_TIME_EXPECTED_PORT ?? (url.port || '5432'));
+const expectedQaCluster = process.env.WORLD_TIME_EXPECTED_CLUSTER;
+if (url.hostname !== '127.0.0.1' || Number(url.port || '5432') !== expectedQaPort ||
     url.pathname !== '/gestor_futebol_test' || url.username !== 'futebas_migrator')
   throw new Error(`AI revenue probe requires isolated QA port ${expectedQaPort}`);
 const admin = createPostgresPool(settings.migratorUrl, 2);
@@ -31,6 +29,7 @@ let accountId: string | null = null;
 let saveId: string | null = null;
 let copyId: string | null = null;
 let catalogVersion: string | null = null;
+let baselineMigrationCount: number | null = null;
 
 afterAll(async () => {
   try {
@@ -43,11 +42,12 @@ afterAll(async () => {
         expect(removed.rowCount).toBe(1);
       }
       await admin.query('DELETE FROM accounts WHERE id=$1', [accountId]);
-      const post = await admin.query<{ accounts: number; saves: number; copies: number }>(
+      const post = await admin.query<{ accounts: number; saves: number; copies: number; migrations: number }>(
         `SELECT (SELECT count(*)::int FROM accounts) accounts,
           (SELECT count(*)::int FROM saves) saves,
-          (SELECT count(*)::int FROM save_recovery_copies) copies`);
-      expect(post.rows[0]).toEqual({ accounts: 0, saves: 0, copies: 0 });
+          (SELECT count(*)::int FROM save_recovery_copies) copies,
+          (SELECT count(*)::int FROM schema_migrations) migrations`);
+      expect(post.rows[0]).toEqual({ accounts: 0, saves: 0, copies: 0, migrations: baselineMigrationCount });
     }
     if (catalogVersion) {
       for (const table of ['catalog_world_match_templates', 'catalog_world_edition_templates',
@@ -76,13 +76,15 @@ it('records one exact AI receivable per club, keeps controlled sources, and copi
        FROM pg_database WHERE datname=current_database()`);
   expect(identity.rows[0]).toMatchObject({ port: expectedQaPort,
     owner: 'futebas_migrator', marker: 'futebas:task-004:test' });
-  if (expectedQaCluster) expect(identity.rows[0]?.cluster).toBe(expectedQaCluster);
+  if (expectedQaCluster !== undefined) expect(identity.rows[0]?.cluster).toBe(expectedQaCluster);
   const pre = await admin.query<{ accounts: number; saves: number; copies: number; migrations: number }>(
     `SELECT (SELECT count(*)::int FROM accounts) accounts,
       (SELECT count(*)::int FROM saves) saves,
       (SELECT count(*)::int FROM save_recovery_copies) copies,
       (SELECT count(*)::int FROM schema_migrations) migrations`);
-  expect(pre.rows[0]).toEqual({ accounts: 0, saves: 0, copies: 0, migrations: 50 });
+  expect(pre.rows[0]).toMatchObject({ accounts: 0, saves: 0, copies: 0 });
+  expect(pre.rows[0]?.migrations).toBeGreaterThanOrEqual(53);
+  baselineMigrationCount = pre.rows[0]?.migrations ?? null;
   const catalog = await admin.query<{ source_sha256: string; players: number }>(
     `SELECT c.source_sha256,
        (SELECT count(*)::int FROM catalog_players p WHERE p.source_sha256=c.source_sha256) players
