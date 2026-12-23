@@ -1,0 +1,12 @@
+﻿{
+    "runDir":  "C:\\Pj\\FUTEBAS\\docs\\entregas\\evidencias\\TASK-024\\estrutural-pc-t-2026-12-21\\latencia-dia-comum-2026-12-23\\qa-diagnostic\\series-06-20261223T172627Z-ba393c14",
+    "exitCode":  1,
+    "operationError":  null,
+    "restoreErrors":  [
+
+                      ],
+    "preflight":  true,
+    "postflight":  true,
+    "hbaBaseline":  "31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647",
+    "hbaRestored":  "31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647"
+}

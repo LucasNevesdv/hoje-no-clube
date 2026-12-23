@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { SavesApiError } from "../../src/api/saves-api.js";
-import { adoptedStateFollowUp, submitContinueWithFreshRevision } from "../../src/features/home/world-time-controls.js";
+import { adoptedStateFollowUp, createWorldTimePollScheduler, submitContinueWithFreshRevision, worldTimePollDelayMs } from "../../src/features/home/world-time-controls.js";
 
 type WorldTimeState = Awaited<ReturnType<Parameters<typeof submitContinueWithFreshRevision>[0]["readState"]>>;
 const state = (overrides: Partial<WorldTimeState> = {}): WorldTimeState => ({
@@ -15,6 +15,55 @@ const state = (overrides: Partial<WorldTimeState> = {}): WorldTimeState => ({
 const accepted = { job: { id: "job-1", worldDate: "2027-07-01", targetDate: "2027-07-02", status: "accepted" as const, steps: 0 }, noCommitment: false, alertsUpdated: false };
 
 describe("world-time stale revision recovery", () => {
+  it.each(["accepted", "running", "recoverable"] as const)("polls active %s jobs with a bounded short delay", status => {
+    expect(worldTimePollDelayMs(status)).toBe(250);
+  });
+
+  it.each([null, "completed", "manual_stop", "diagnostic"] as const)("keeps idle cadence for %s jobs", status => {
+    expect(worldTimePollDelayMs(status)).toBe(1500);
+  });
+
+  it("backs off a failed active-job fetch to the idle cadence", async () => {
+    vi.useFakeTimers();
+    const poll = vi.fn().mockRejectedValueOnce(new Error("temporary network failure")).mockResolvedValue(null);
+    const scheduler = createWorldTimePollScheduler({ poll });
+    scheduler.start();
+    expect(poll).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(0);
+    await vi.advanceTimersByTimeAsync(1499);
+    expect(poll).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(poll).toHaveBeenCalledTimes(2);
+    scheduler.stop();
+    vi.useRealTimers();
+  });
+
+  it("coalesces immediate requests while a poll is in flight and never overlaps", async () => {
+    vi.useFakeTimers();
+    let resolveFirst!: (status: "running") => void;
+    let concurrent = 0;
+    let maxConcurrent = 0;
+    const poll = vi.fn(async () => {
+      concurrent++;
+      maxConcurrent = Math.max(maxConcurrent, concurrent);
+      if (poll.mock.calls.length === 1)
+        await new Promise<void>(resolve => { resolveFirst = () => resolve(); });
+      concurrent--;
+      return "running" as const;
+    });
+    const scheduler = createWorldTimePollScheduler({ poll });
+    scheduler.start();
+    scheduler.requestNow();
+    scheduler.requestNow();
+    expect(poll).toHaveBeenCalledTimes(1);
+    resolveFirst("running");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(poll).toHaveBeenCalledTimes(2);
+    expect(maxConcurrent).toBe(1);
+    scheduler.stop();
+    vi.useRealTimers();
+  });
+
   it("refetches and retries once with a fresh key and revision while preserving one-day advancement", async () => {
     const post = vi.fn()
       .mockRejectedValueOnce(new SavesApiError("career_changed", 409))

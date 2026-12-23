@@ -373,6 +373,197 @@ beforeAll(async () => {
   for (const slot of [1, 2, 3, 4, 5]) await newCareer(slot);
 }, 90_000);
 
+it("TASK-024 0054: settlement novo e antigo mantêm conciliação; transação avulsa inválida é rejeitada", async () => {
+  const { accountId: isolatedAccountId, saveId } = await newIsolatedTask024Career("Validação 0054");
+  const context = { accountId: isolatedAccountId, saveId };
+  const oldSourceId = randomUUID();
+  const old = await finance.createObligation(context, randomUUID(), BigInt((await saves.get(context))!.revision), {
+    direction: "payable", clubId: clubA, counterpartyType: "organization", counterpartyId: null,
+    counterpartyName: "QA", beneficiaryId: "qa-0054", beneficiaryName: "QA",
+    category: "QA 0054", sourceType: "qa.0054.old", sourceId: oldSourceId,
+    installmentNumber: 1, amountCents: "1", dueDate: "2027-01-01", currency: "BRL"
+  });
+  const oldId = old.obligation.obligationId;
+  const newId = randomUUID(), newSourceId = randomUUID();
+  const oldTx = randomUUID(), newTx = randomUUID();
+  const recordEvent = randomUUID(), oldSettleEvent = randomUUID(), newSettleEvent = randomUUID();
+  const client = await adminPool.connect();
+  try {
+    await client.query("BEGIN");
+    const revision = (await client.query<{ revision: string }>(
+      "UPDATE saves SET revision=revision+1 WHERE account_id=$1 AND id=$2 RETURNING revision::text",
+      [isolatedAccountId, saveId])).rows[0]!.revision;
+    const commandId = randomUUID();
+    await client.query(`INSERT INTO command_receipts(command_id,account_id,save_id,idempotency_key,
+      command_type,schema_version,expected_revision,payload_hash,result)
+      VALUES($1,$2,$3,$4,'qa.0054-settle',1,$5,$6,'{}'::jsonb)`,
+    [commandId,isolatedAccountId,saveId,randomUUID(),String(BigInt(revision)-1n),"a".repeat(64)]);
+    const events = [
+      {id:recordEvent,index:0,type:"finance.obligation-recorded",payload:{obligationId:newId,
+        sourceType:"qa.0054.new",sourceId:newSourceId,installmentNumber:1,amountCents:"1",clubId:clubA}},
+      {id:oldSettleEvent,index:1,type:"finance.obligation-settled",payload:{obligationId:oldId,
+        transactionId:oldTx,amountCents:"1",direction:"payable",settledGameDate:"2027-01-01",
+        payerClubId:clubA,recipientClubId:null,dueDate:"2027-01-01",sourceType:"qa.0054.old",sourceId:oldSourceId}},
+      {id:newSettleEvent,index:2,type:"finance.obligation-settled",payload:{obligationId:newId,
+        transactionId:newTx,amountCents:"1",direction:"payable",settledGameDate:"2027-01-01",
+        payerClubId:clubA,recipientClubId:null,dueDate:"2027-01-01",sourceType:"qa.0054.new",sourceId:newSourceId}}
+    ];
+    for (const event of events) {
+      await client.query(`INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,
+        aggregate_revision,event_index,event_type,schema_version,effective_game_date,payload)
+        VALUES($1,$2,$3,$4,$4,$5,$6,$7,1,'2027-01-01',$8::jsonb)`,
+      [event.id,isolatedAccountId,saveId,commandId,revision,event.index,event.type,JSON.stringify(event.payload)]);
+      await client.query("INSERT INTO event_outbox(event_id,account_id,save_id) VALUES($1,$2,$3)",
+        [event.id,isolatedAccountId,saveId]);
+    }
+    for (const [obligationId,transactionId,eventId] of [[oldId,oldTx,oldSettleEvent],[newId,newTx,newSettleEvent]]) {
+      await client.query(`INSERT INTO save_finance_transactions(transaction_id,account_id,save_id,source_sha256,
+        transaction_type,game_date,amount_cents,source_type,source_id,source_fingerprint,command_id,event_id)
+        VALUES($1,$2,$3,$4,'obligation_payment','2027-01-01',1,
+          'finance.obligation-settlement',$5,$6,$7,$8)`,
+      [transactionId,isolatedAccountId,saveId,sourceSha256,obligationId,"b".repeat(64),commandId,eventId]);
+      await client.query(`INSERT INTO save_finance_entries(account_id,save_id,transaction_id,source_sha256,
+        entry_number,club_id,account_code,amount_cents,counterparty_club_id)
+        VALUES($1,$2,$3,$4,1,$5,'cash',-1,NULL),
+              ($1,$2,$3,$4,2,$5,'operational_expense',1,NULL)`,
+      [isolatedAccountId,saveId,transactionId,sourceSha256,clubA]);
+    }
+    await client.query(`UPDATE save_finance_obligations SET state='settled',settled_game_date='2027-01-01',
+      settled_by_type='system',settled_by_id='qa:0054',settlement_transaction_id=$1,
+      settlement_event_id=$2,settled_at=clock_timestamp()
+      WHERE account_id=$3 AND save_id=$4 AND obligation_id=$5`,
+    [oldTx,oldSettleEvent,isolatedAccountId,saveId,oldId]);
+    await client.query(`INSERT INTO save_finance_obligations(obligation_id,account_id,save_id,source_sha256,
+      club_id,direction,counterparty_type,counterparty_id,counterparty_name,beneficiary_id,
+      beneficiary_name,beneficiary_sort_key,category,source_type,source_id,installment_number,
+      amount_cents,due_date,origin_fingerprint,created_game_date,created_by_type,created_by_id,
+      created_event_id,state,settled_game_date,settled_by_type,settled_by_id,
+      settlement_transaction_id,settlement_event_id,settled_at)
+      SELECT $1,account_id,save_id,source_sha256,club_id,direction,counterparty_type,counterparty_id,
+        counterparty_name,beneficiary_id,beneficiary_name,beneficiary_sort_key,category,
+        'qa.0054.new',$2,installment_number,amount_cents,due_date,$3,created_game_date,
+        'system','qa:0054',$4,'settled','2027-01-01','system','qa:0054',$5,$6,clock_timestamp()
+      FROM save_finance_obligations WHERE account_id=$7 AND save_id=$8 AND obligation_id=$9`,
+    [newId,newSourceId,"c".repeat(64),recordEvent,newTx,newSettleEvent,isolatedAccountId,saveId,oldId]);
+    const queued = (await client.query<{kind:string;count:number}>(`SELECT kind,count(*)::int count
+      FROM finance_validation_queue WHERE xid=pg_current_xact_id() GROUP BY kind ORDER BY kind`)).rows;
+    expect(Object.fromEntries(queued.map(row=>[row.kind,row.count]))).toEqual({tx:2,obligation_insert:1,obligation_update:1});
+    await client.query("COMMIT");
+  } catch (error) { await client.query("ROLLBACK"); throw error; }
+  finally { client.release(); }
+  const settled = await adminPool.query<{obligations:number;transactions:number;entries:number;balance:string}>(`SELECT
+    (SELECT count(*)::int FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND state='settled'
+      AND source_type IN ('qa.0054.old','qa.0054.new')) obligations,
+    (SELECT count(*)::int FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2
+      AND source_type='finance.obligation-settlement' AND source_id=ANY($3::text[])) transactions,
+    (SELECT count(*)::int FROM save_finance_entries WHERE account_id=$1 AND save_id=$2
+      AND transaction_id=ANY($4::uuid[])) entries,
+    (SELECT coalesce(sum(amount_cents),0)::text FROM save_finance_entries WHERE account_id=$1 AND save_id=$2
+      AND transaction_id=ANY($4::uuid[])) balance`,
+  [isolatedAccountId,saveId,[oldId,newId],[oldTx,newTx]]);
+  expect(settled.rows[0]).toEqual({obligations:2,transactions:2,entries:4,balance:"0"});
+  expect((await finance.reconcile(context,clubA))?.reconciled).toBe(true);
+
+  const standaloneId = randomUUID();
+  const rejection = await adminPool.connect();
+  try {
+    await rejection.query("BEGIN");
+    const revision = (await rejection.query<{revision:string}>(
+      "UPDATE saves SET revision=revision+1 WHERE account_id=$1 AND id=$2 RETURNING revision::text",
+      [isolatedAccountId,saveId])).rows[0]!.revision;
+    const commandId=randomUUID(), eventId=randomUUID();
+    await rejection.query(`INSERT INTO command_receipts(command_id,account_id,save_id,idempotency_key,
+      command_type,schema_version,expected_revision,payload_hash,result)
+      VALUES($1,$2,$3,$4,'qa.0054-standalone',1,$5,$6,'{}'::jsonb)`,
+    [commandId,isolatedAccountId,saveId,randomUUID(),String(BigInt(revision)-1n),"d".repeat(64)]);
+    await rejection.query(`INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,
+      aggregate_revision,event_index,event_type,schema_version,effective_game_date,payload)
+      VALUES($1,$2,$3,$4,$4,$5,0,'finance.infrastructure-financing-recorded',1,'2027-01-01','{}'::jsonb)`,
+    [eventId,isolatedAccountId,saveId,commandId,revision]);
+    await rejection.query("INSERT INTO event_outbox(event_id,account_id,save_id) VALUES($1,$2,$3)",
+      [eventId,isolatedAccountId,saveId]);
+    await rejection.query(`INSERT INTO save_finance_transactions(transaction_id,account_id,save_id,source_sha256,
+      transaction_type,game_date,amount_cents,source_type,source_id,source_fingerprint,command_id,event_id)
+      VALUES($1,$2,$3,$4,'infrastructure_financing','2027-01-01',1,'qa.0054-standalone',$5,$6,$7,$8)`,
+    [standaloneId,isolatedAccountId,saveId,sourceSha256,randomUUID(),"e".repeat(64),commandId,eventId]);
+    await rejection.query(`INSERT INTO save_finance_entries(account_id,save_id,transaction_id,source_sha256,
+      entry_number,club_id,account_code,amount_cents,counterparty_club_id)
+      VALUES($1,$2,$3,$4,1,$5,'cash',1,NULL)`,
+    [isolatedAccountId,saveId,standaloneId,sourceSha256,clubA]);
+    const queued=(await rejection.query<{kind:string}>(
+      "SELECT kind FROM finance_validation_queue WHERE xid=pg_current_xact_id()")).rows;
+    expect(queued.map(row=>row.kind)).toEqual(["tx"]);
+    await expect(rejection.query("COMMIT")).rejects.toMatchObject({code:"23514"});
+  } finally { await rejection.query("ROLLBACK"); rejection.release(); }
+  expect((await adminPool.query<{count:number}>(
+    "SELECT count(*)::int count FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2 AND transaction_id=$3",
+    [isolatedAccountId,saveId,standaloneId])).rows[0]?.count).toBe(0);
+
+  const badObligationId=randomUUID(),badTransactionId=randomUUID();
+  const badRecordedEvent=randomUUID(),badSettlementEvent=randomUUID(),badSourceId=randomUUID();
+  const bad = await adminPool.connect();
+  try {
+    await bad.query("BEGIN");
+    const revision=(await bad.query<{revision:string}>(
+      "UPDATE saves SET revision=revision+1 WHERE account_id=$1 AND id=$2 RETURNING revision::text",
+      [isolatedAccountId,saveId])).rows[0]!.revision;
+    const commandId=randomUUID();
+    await bad.query(`INSERT INTO command_receipts(command_id,account_id,save_id,idempotency_key,
+      command_type,schema_version,expected_revision,payload_hash,result)
+      VALUES($1,$2,$3,$4,'qa.0054-bad-insert',1,$5,$6,'{}'::jsonb)`,
+    [commandId,isolatedAccountId,saveId,randomUUID(),String(BigInt(revision)-1n),"f".repeat(64)]);
+    const badEvents=[
+      {id:badRecordedEvent,index:0,type:"finance.obligation-recorded",payload:{
+        obligationId:badObligationId,sourceType:"qa.0054.bad",sourceId:badSourceId,
+        installmentNumber:1,amountCents:"1",clubId:clubA}},
+      {id:badSettlementEvent,index:1,type:"finance.obligation-settled",payload:{
+        obligationId:badObligationId,transactionId:badTransactionId,amountCents:"1",
+        direction:"payable",settledGameDate:"2027-01-01",payerClubId:clubA,
+        recipientClubId:null,dueDate:"2027-01-01",sourceType:"qa.0054.bad",sourceId:badSourceId}}
+    ];
+    for(const event of badEvents){
+      await bad.query(`INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,
+        aggregate_revision,event_index,event_type,schema_version,effective_game_date,payload)
+        VALUES($1,$2,$3,$4,$4,$5,$6,$7,1,'2027-01-01',$8::jsonb)`,
+      [event.id,isolatedAccountId,saveId,commandId,revision,event.index,event.type,JSON.stringify(event.payload)]);
+      await bad.query("INSERT INTO event_outbox(event_id,account_id,save_id) VALUES($1,$2,$3)",
+        [event.id,isolatedAccountId,saveId]);
+    }
+    await bad.query(`INSERT INTO save_finance_transactions(transaction_id,account_id,save_id,source_sha256,
+      transaction_type,game_date,amount_cents,source_type,source_id,source_fingerprint,command_id,event_id)
+      VALUES($1,$2,$3,$4,'obligation_payment','2027-01-01',1,
+        'finance.obligation-settlement',$5,$6,$7,$8)`,
+    [badTransactionId,isolatedAccountId,saveId,sourceSha256,badObligationId,"a".repeat(64),commandId,badSettlementEvent]);
+    await bad.query(`INSERT INTO save_finance_entries(account_id,save_id,transaction_id,source_sha256,
+      entry_number,club_id,account_code,amount_cents,counterparty_club_id)
+      VALUES($1,$2,$3,$4,1,$5,'cash',-1,NULL)`,
+    [isolatedAccountId,saveId,badTransactionId,sourceSha256,clubA]);
+    await bad.query(`INSERT INTO save_finance_obligations(obligation_id,account_id,save_id,source_sha256,
+      club_id,direction,counterparty_type,counterparty_id,counterparty_name,beneficiary_id,
+      beneficiary_name,beneficiary_sort_key,category,source_type,source_id,installment_number,
+      amount_cents,due_date,origin_fingerprint,created_game_date,created_by_type,created_by_id,
+      created_event_id,state,settled_game_date,settled_by_type,settled_by_id,
+      settlement_transaction_id,settlement_event_id,settled_at)
+      SELECT $1,account_id,save_id,source_sha256,club_id,direction,counterparty_type,counterparty_id,
+        counterparty_name,beneficiary_id,beneficiary_name,beneficiary_sort_key,category,
+        'qa.0054.bad',$2,installment_number,amount_cents,due_date,$3,created_game_date,
+        'system','qa:0054',$4,'settled','2027-01-01','system','qa:0054',$5,$6,clock_timestamp()
+      FROM save_finance_obligations WHERE account_id=$7 AND save_id=$8 AND obligation_id=$9`,
+    [badObligationId,badSourceId,"b".repeat(64),badRecordedEvent,badTransactionId,badSettlementEvent,
+      isolatedAccountId,saveId,oldId]);
+    const kinds=(await bad.query<{kind:string}>(
+      "SELECT kind FROM finance_validation_queue WHERE xid=pg_current_xact_id() ORDER BY kind")).rows;
+    expect(kinds.map(row=>row.kind)).toEqual(["obligation_insert","tx"]);
+    // The generic transaction branch excludes this key; the obligation branch
+    // must still reject its missing expense leg at deferred validation.
+    await expect(bad.query("COMMIT")).rejects.toMatchObject({code:"23514",
+      message:expect.stringContaining("external obligation payment does not match its cash and expense legs")});
+  } finally { await bad.query("ROLLBACK"); bad.release(); }
+  expect((await adminPool.query<{count:number}>(
+    "SELECT count(*)::int count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND obligation_id=$3",
+    [isolatedAccountId,saveId,badObligationId])).rows[0]?.count).toBe(0);
+}, 90_000);
+
 it("TASK-024: drena obrigação já vencida na data confirmada antes da próxima data", async () => {
   const { accountId: isolatedAccountId, saveId } = await newIsolatedTask024Career("Data financeira inicial");
   const context = { accountId: isolatedAccountId, saveId };
@@ -413,13 +604,77 @@ it("TASK-024: drena obrigação já vencida na data confirmada antes da próxima
 
 afterAll(async () => {
   for (const child of children) if (child.exitCode === null && !child.killed) child.kill();
+  try {
   if (adminPool && accountId) {
     const ownAccounts = [accountId, otherAccountId, obligationsAccountId, ...transientTestAccountIds].filter(Boolean);
     await adminPool.query("DELETE FROM save_recovery_copies WHERE source_account_id = ANY($1::uuid[])", [ownAccounts]);
     await adminPool.query("DELETE FROM accounts WHERE id = ANY($1::uuid[])", [ownAccounts]);
   }
-  await api?.close();
-  await Promise.all([runtimePool?.end(), adminPool?.end()]);
+  if (process.env.FUTEBAS_QA_CLEANUP_FINANCE_0054 === "1" && adminPool) {
+    const baselineCatalogShas = process.env.FUTEBAS_QA_BASELINE_CATALOG_SHAS?.split(",") ?? [];
+    const baselineSet = new Set(baselineCatalogShas);
+    if (!/^[a-f0-9]{64}$/.test(sourceSha256) ||
+        sourceSha256 === "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987" ||
+        baselineCatalogShas.length === 0 || baselineSet.size !== baselineCatalogShas.length ||
+        baselineCatalogShas.some(sha => !/^[a-f0-9]{64}$/.test(sha)) ||
+        !baselineSet.has("d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987") ||
+        process.env.WORLD_TIME_EXPECTED_PORT !== "5434" ||
+        process.env.WORLD_TIME_EXPECTED_CLUSTER !== "7722108184948354668")
+      throw new Error("QA 0054 catalog cleanup target is not the owned isolated fixture");
+    const cleanup = await adminPool.connect();
+    try {
+      await cleanup.query("BEGIN");
+      await cleanup.query("SET LOCAL lock_timeout='5s'");
+      await cleanup.query("SET LOCAL statement_timeout='60000ms'");
+      const identity = (await cleanup.query<{cluster:string;port:number;db:string;role:string;owner:string;marker:string}>(`SELECT
+        (SELECT system_identifier::text FROM pg_control_system()) cluster,inet_server_port() port,
+        current_database() db,current_user role,pg_get_userbyid(datdba) owner,
+        shobj_description(oid,'pg_database') marker FROM pg_database WHERE datname=current_database()`)).rows[0];
+      if (!identity || identity.cluster !== process.env.WORLD_TIME_EXPECTED_CLUSTER ||
+          identity.port !== 5434 || identity.db !== "gestor_futebol_test" ||
+          identity.role !== "futebas_migrator" || identity.owner !== "futebas_migrator" ||
+          identity.marker !== "futebas:task-004:test")
+        throw new Error("QA 0054 catalog cleanup database identity mismatch");
+      const owned = (await cleanup.query<{source_sha256:string;source_file:string;status:string;is_active:boolean}>(
+        "SELECT source_sha256,source_file,status,is_active FROM catalog_import_versions WHERE source_sha256=$1 FOR UPDATE",
+        [sourceSha256])).rows;
+      const counts = (await cleanup.query<{accounts:number;saves:number;copies:number}>(`SELECT
+        (SELECT count(*)::int FROM accounts) accounts,(SELECT count(*)::int FROM saves) saves,
+        (SELECT count(*)::int FROM save_recovery_copies) copies`)).rows[0];
+      const currentVersions = (await cleanup.query<{sha:string}>(
+        "SELECT source_sha256 sha FROM catalog_import_versions ORDER BY source_sha256"))
+        .rows.map(row=>row.sha);
+      const fixtureWasInBaseline = baselineSet.has(sourceSha256);
+      const versionsMatch = currentVersions.length === baselineSet.size + (fixtureWasInBaseline ? 0 : 1) &&
+        currentVersions.every(sha=>baselineSet.has(sha) || (!fixtureWasInBaseline && sha === sourceSha256)) &&
+        baselineCatalogShas.every(sha=>currentVersions.includes(sha));
+      if (owned.length !== 1 || owned[0]!.source_file !== "integration-test/task020-finance.json" ||
+          owned[0]!.status !== "complete" || owned[0]!.is_active ||
+          counts?.accounts !== 0 || counts.saves !== 0 || counts.copies !== 0 || !versionsMatch)
+        throw new Error("QA 0054 catalog cleanup fixture or owned-row guard mismatch");
+      if (!fixtureWasInBaseline) {
+        // Remove dependent rows first. catalog_players.previous_club_id is a
+        // self-reference, so the complete owned player set must be deleted before
+        // deleting its clubs; parent catalog rows follow afterward.
+        for (const table of ["catalog_world_match_templates","catalog_world_edition_templates",
+          "catalog_world_calendar_templates","catalog_world_player_base","catalog_world_club_base",
+          "catalog_world_base_versions","catalog_players","catalog_clubs","catalog_divisions",
+          "catalog_countries"]) {
+          await cleanup.query(`DELETE FROM ${table} WHERE source_sha256=$1`, [sourceSha256]);
+        }
+        const removed = await cleanup.query(`DELETE FROM catalog_import_versions
+          WHERE source_sha256=$1 AND source_file='integration-test/task020-finance.json'
+            AND status='complete' AND NOT is_active RETURNING source_sha256`, [sourceSha256]);
+        if (removed.rowCount !== 1) throw new Error("QA 0054 catalog cleanup did not remove exactly one owned version");
+      }
+      await cleanup.query("COMMIT");
+    } catch (error) { await cleanup.query("ROLLBACK"); throw error; }
+    finally { cleanup.release(); }
+  }
+  } finally {
+    await api?.close();
+    await Promise.all([runtimePool?.end(), adminPool?.end()]);
+  }
 });
 
 it("TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesmo job", async () => {

@@ -1,0 +1,556 @@
+﻿{
+    "identity":  {
+                     "database":  "gestor_futebol_test",
+                     "role":  "postgres",
+                     "port":  5434,
+                     "address":  "127.0.0.1",
+                     "cluster":  "7722108184948354668",
+                     "data_directory":  "C:/Users/user/AppData/Local/FUTEBAS/qa-task024-2026-12-22-5434",
+                     "owner":  "futebas_migrator",
+                     "marker":  "futebas:task-004:test",
+                     "postmaster_start":  "2026-12-23 08:21:14.557409-03"
+                 },
+    "counts":  {
+                   "accounts":  0,
+                   "saves":  0,
+                   "worlds":  0,
+                   "copies":  0,
+                   "jobs":  0,
+                   "queue":  0,
+                   "arm":  0
+               },
+    "catalog":  {
+                    "players":  78405,
+                    "clubs":  3326,
+                    "matches":  8232,
+                    "countries":  96,
+                    "divisions":  200,
+                    "active":  1
+                },
+    "catalog_versions":  [
+                             {
+                                 "sha":  "07c4cd7ad5a4a028cf9c049a8fbbd334e1d02788c6b0a657895a3d7133a4a092",
+                                 "source_file":  "synthetic-fixture/task018-v1",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  3,
+                                 "players":  53,
+                                 "base_versions":  1,
+                                 "matches":  0
+                             },
+                             {
+                                 "sha":  "17588081bd9a3fc03862167a8da96d5d8ddd36de3b9c554c1a7128dc12031da0",
+                                 "source_file":  "integration-test/alignment-v1",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  8,
+                                 "players":  16,
+                                 "base_versions":  1,
+                                 "matches":  288
+                             },
+                             {
+                                 "sha":  "1a76f7a8c39a0badfe8a3c5d0f8425d9b5a1512bde6572cca94b3e30ed2fbc91",
+                                 "source_file":  "integration-test/task020-finance.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  8,
+                                 "players":  18,
+                                 "base_versions":  1,
+                                 "matches":  288
+                             },
+                             {
+                                 "sha":  "1afd281ce8ee63fdc2810b13ee58ba44f4e5ac19df548c29068faeb1c2c72740",
+                                 "source_file":  "official-catalog-sample/kf teuta",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  3,
+                                 "players":  25,
+                                 "base_versions":  1,
+                                 "matches":  0
+                             },
+                             {
+                                 "sha":  "2388e85112c94afc34c9bea28444bf3519d17029a0e0151cfe30fbd9ce5ff243",
+                                 "source_file":  "synthetic-fixture/task018-v1",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  3,
+                                 "players":  53,
+                                 "base_versions":  1,
+                                 "matches":  0
+                             },
+                             {
+                                 "sha":  "34be9b029d080fea730ca6fddd6cc47f63dc0f07d28f0cbb283829340e318cb2",
+                                 "source_file":  "synthetic-fixture/task018-v1",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  3,
+                                 "players":  53,
+                                 "base_versions":  1,
+                                 "matches":  0
+                             },
+                             {
+                                 "sha":  "41603ac7ccdf61b9c0b92ca5f5e564cb84247ac2605c39cc608feb970dee0a13",
+                                 "source_file":  "synthetic-fixture/task018-v1",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  3,
+                                 "players":  53,
+                                 "base_versions":  1,
+                                 "matches":  0
+                             },
+                             {
+                                 "sha":  "45312b333ac8773eae31bbe87d48a1fab1cd63a500bdaf0b9bbc9726f82f820d",
+                                 "source_file":  "integration-test/task020-finance.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  8,
+                                 "players":  18,
+                                 "base_versions":  1,
+                                 "matches":  288
+                             },
+                             {
+                                 "sha":  "4d722c469be1379b3ee0a659a59fb0d2a27293fac6366b6628265e397eab126f",
+                                 "source_file":  "integration-test/task020-finance.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  8,
+                                 "players":  18,
+                                 "base_versions":  1,
+                                 "matches":  288
+                             },
+                             {
+                                 "sha":  "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+                                 "source_file":  "backend/tests/fixtures/catalog/catalog-small-v1.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  3,
+                                 "players":  5,
+                                 "base_versions":  5,
+                                 "matches":  0
+                             },
+                             {
+                                 "sha":  "596cf9e3d61c128308d3e2d518d9f3bb658082f4148a098e7022e0016e8ba0a0",
+                                 "source_file":  "integration-test/task020-finance.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  8,
+                                 "players":  18,
+                                 "base_versions":  1,
+                                 "matches":  288
+                             },
+                             {
+                                 "sha":  "5de2e19a78b477e2a5e7c00aaf213563455c755bb5aa80aaf132135057aee654",
+                                 "source_file":  "integration-test/prepared-world.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  17,
+                                 "players":  16,
+                                 "base_versions":  2,
+                                 "matches":  576
+                             },
+                             {
+                                 "sha":  "6c02183ff9ebe664bfb465008693620961baa9e11b6085b6c2f7b4c44e562eaf",
+                                 "source_file":  "integration-test/task020-finance.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  8,
+                                 "players":  18,
+                                 "base_versions":  1,
+                                 "matches":  288
+                             },
+                             {
+                                 "sha":  "8b848877784357f41c5502166dde9ad9330513ff3f28a56a88454cb64d0d8300",
+                                 "source_file":  "integration-test/task020-finance.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  8,
+                                 "players":  18,
+                                 "base_versions":  1,
+                                 "matches":  288
+                             },
+                             {
+                                 "sha":  "8c1e7dc93b95ceafe7860dbedc8f5c9381bb74fda969050ca2d0e634039e111a",
+                                 "source_file":  "integration-test/prepared-world.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  17,
+                                 "players":  16,
+                                 "base_versions":  2,
+                                 "matches":  576
+                             },
+                             {
+                                 "sha":  "8faa2642d85e45ea23b1e34503e4edbf88b0a8d514e00bdd1dcd69624cfc7621",
+                                 "source_file":  "integration-test/task020-finance.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  8,
+                                 "players":  18,
+                                 "base_versions":  1,
+                                 "matches":  288
+                             },
+                             {
+                                 "sha":  "a633fb83036cc3da7922560e08108d1e86c5af9f4854dd467210874e9c06c515",
+                                 "source_file":  "task017-variant.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  3,
+                                 "players":  53,
+                                 "base_versions":  1,
+                                 "matches":  0
+                             },
+                             {
+                                 "sha":  "a8a9b831557af6e7d9420dd4db2683b5a5392f8f116b3a5e8f44b13e729df4ae",
+                                 "source_file":  "integration-test/prepared-world.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  17,
+                                 "players":  16,
+                                 "base_versions":  2,
+                                 "matches":  576
+                             },
+                             {
+                                 "sha":  "b02d05fc41c14efed91c13a6208a1ed69c5b59069fd034e07f499716f4c3c6a5",
+                                 "source_file":  "task017-variant.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  3,
+                                 "players":  53,
+                                 "base_versions":  1,
+                                 "matches":  0
+                             },
+                             {
+                                 "sha":  "d50160382bb5e2bcc164915e47e8387a8076755bb7295c4a74ea550213ea0051",
+                                 "source_file":  "integration-test/task020-finance.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  8,
+                                 "players":  18,
+                                 "base_versions":  1,
+                                 "matches":  288
+                             },
+                             {
+                                 "sha":  "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+                                 "source_file":  "data/source/futebas_base_completa.json.gz",
+                                 "status":  "complete",
+                                 "active":  true,
+                                 "countries":  96,
+                                 "divisions":  200,
+                                 "clubs":  3326,
+                                 "players":  78405,
+                                 "base_versions":  1,
+                                 "matches":  8232
+                             },
+                             {
+                                 "sha":  "dc660c7f641e34cef05137dbb6c661c8c4663baa085a10fe1a9481b0ad6e13d6",
+                                 "source_file":  "integration-test/task016-world-queries.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  3,
+                                 "players":  5,
+                                 "base_versions":  1,
+                                 "matches":  0
+                             },
+                             {
+                                 "sha":  "de24ebc360b284922ca8f1d11a55ff1840feba386b3d4bcc8075782b59aef5b6",
+                                 "source_file":  "synthetic-fixture/task018-v1",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  3,
+                                 "players":  53,
+                                 "base_versions":  1,
+                                 "matches":  0
+                             },
+                             {
+                                 "sha":  "de35a4c226ca5f3bcc644b055f7660b56902645bc8831970d72ba7dcc79954f7",
+                                 "source_file":  "integration-test/task020-finance.json",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  8,
+                                 "players":  18,
+                                 "base_versions":  1,
+                                 "matches":  288
+                             },
+                             {
+                                 "sha":  "df1a9b027dbf3cbac582b9f71368d476c9c19c9d89e6868d844b1f525e4ac5f6",
+                                 "source_file":  "synthetic-fixture/task018-v1",
+                                 "status":  "complete",
+                                 "active":  false,
+                                 "countries":  1,
+                                 "divisions":  2,
+                                 "clubs":  3,
+                                 "players":  53,
+                                 "base_versions":  1,
+                                 "matches":  0
+                             }
+                         ],
+    "migrations":  [
+                       {
+                           "version":  "0001_persistence_core",
+                           "checksum":  "bc4068d5c053357375423ba7ef6378a78a239c39330067d62952ea40247d84f7"
+                       },
+                       {
+                           "version":  "0002_versioned_catalog",
+                           "checksum":  "8a7cd87fb7f494b8ddeb75346413748295f8678b69c7b45d4e5dcb096aa6e5b4"
+                       },
+                       {
+                           "version":  "0003_preserve_season_types",
+                           "checksum":  "2c54be719dcb06bb1b3c2418bdf5bc2527b7f29d5a79d8847c12ce35fdd45f84"
+                       },
+                       {
+                           "version":  "0004_identity_reconciliation",
+                           "checksum":  "4e8214dc17574c1af353f94146a9d609ece411a76e559d230f24ff773d456700"
+                       },
+                       {
+                           "version":  "0005_identity_reference_cascade",
+                           "checksum":  "efa2ac9db6cff197082de7dd645385b985373be5117b99d438a5494fbed546fd"
+                       },
+                       {
+                           "version":  "0006_identity_candidate_sources",
+                           "checksum":  "6fa127070e565553df0a9b45195aa36726848103521dc92fb546fb4dda3c8955"
+                       },
+                       {
+                           "version":  "0007_server_authentication",
+                           "checksum":  "644331acfc0c270f1e033448c7cc9f3a7b5b6b8a4a8832e74123fb6c1b5b148e"
+                       },
+                       {
+                           "version":  "0008_save_lifecycle",
+                           "checksum":  "d9cbf77057f93b1acd63b8063531604bcf9d79df927ac7a2f84e8dc109709d97"
+                       },
+                       {
+                           "version":  "0009_world_initialization",
+                           "checksum":  "fc5d9f24679c5d552935de2c38e4a7c8482c2ef7a606e24c230dc2392d48e6e6"
+                       },
+                       {
+                           "version":  "0010_world_initialization_cascade",
+                           "checksum":  "3d93f4c7a5f7c6060cd5e109eaa67d35c32331dc199ca5eaf16330c1c7542133"
+                       },
+                       {
+                           "version":  "0011_world_player_contracts_club_idx",
+                           "checksum":  "917bc562526550f6834898c96cf020bbf59ec739fd7110aea7223877e44c0a49"
+                       },
+                       {
+                           "version":  "0012_pre_entry_alignment",
+                           "checksum":  "97a346cbffab5f8878cbc1fa83ea4b38735ae73cf8587f670438c4faf46d3f98"
+                       },
+                       {
+                           "version":  "0013_save_format_recovery",
+                           "checksum":  "d48575892b0d54e04048804ad246f220c895f37de8364ce5146d14965181cfb8"
+                       },
+                       {
+                           "version":  "0014_manager_name",
+                           "checksum":  "7ce01116ce36dd085487145178866de7b0c9ece7607a0505353da511ba9703ad"
+                       },
+                       {
+                           "version":  "0015_prepared_world_base",
+                           "checksum":  "f61d061cd264f844123ca175574dc391a357a7219fed6fdeb1c87d72b35bf875"
+                       },
+                       {
+                           "version":  "0016_prepared_world_current_version",
+                           "checksum":  "9f652bf354ce4badc65a1b560b794458596a9db04977c657109fccf0bd7b1243"
+                       },
+                       {
+                           "version":  "0017_pre_entry_match_discipline",
+                           "checksum":  "1a7e85bd558a5e0e765d7e15c7c25d81b3df7d582e35c2eb2da00f274558a9d8"
+                       },
+                       {
+                           "version":  "0018_world_player_directory_indexes",
+                           "checksum":  "29954158276083c4af915fdb955079e3b48a25ae3d4a9a870b0bdefaadd6c550"
+                       },
+                       {
+                           "version":  "0019_confirmed_tactics",
+                           "checksum":  "29a109b5c96a581969a2a3cc75a59faab68e26c5f150829249c4d1bae62835e0"
+                       },
+                       {
+                           "version":  "0020_finance_ledger",
+                           "checksum":  "02cc561862f4d4698f783c55116457c532951d473e264ccfebcabd06ee09d4ec"
+                       },
+                       {
+                           "version":  "0021_tactics_choices_and_order",
+                           "checksum":  "af2f18ef4a4dc77ccfbfa5c862e1e8d1768b8e429a0aca66f984453122fcce57"
+                       },
+                       {
+                           "version":  "0022_world_base_statement_invalidation",
+                           "checksum":  "0ea4f6d25dd567f46a0fd768787e9f96936c6bc439fbac199be6cf38d03bc899"
+                       },
+                       {
+                           "version":  "0023_finance_obligations",
+                           "checksum":  "957b17cdb92cbbd86f3120696e000803bfa1261bd5786f4d05eb2872030ec377"
+                       },
+                       {
+                           "version":  "0024_validate_interclub_obligations",
+                           "checksum":  "737232372284bb43cfac8f0c99b5e1ed33989db971d53bf14411766ddb6d8019"
+                       },
+                       {
+                           "version":  "0025_recurring_contract_terms",
+                           "checksum":  "ace12d8254f65213d6213828630e8229a6843496fa010db530955bafa9b98f11"
+                       },
+                       {
+                           "version":  "0026_salary_term_overlap_guard",
+                           "checksum":  "93420f264376868d321c7b1bd982495f661e1111bee68ba7058d7c11c217fd31"
+                       },
+                       {
+                           "version":  "0027_recurring_schedule_progress",
+                           "checksum":  "aa37b411b30327b72e97836ebfef6f2b9747805c8bd1d70cf6a7b6b606484ea5"
+                       },
+                       {
+                           "version":  "0028_world_advance",
+                           "checksum":  "5b577b9f77ff41a98201a3715b45f7d9c9f9de6915ad9ae3fea238664272001a"
+                       },
+                       {
+                           "version":  "0029_finance_cascade_indexes",
+                           "checksum":  "09b8c4c345e229297f406c62560c60fb9a6dc0a76c522f4c56177f39c1977f05"
+                       },
+                       {
+                           "version":  "0030_world_time_lookup_indexes",
+                           "checksum":  "e245088b7d4303ba8f79a64d1e3267142c0a08ad23786f0953080c1e02a425e5"
+                       },
+                       {
+                           "version":  "0031_validate_finance_event_payload",
+                           "checksum":  "ab628f5c5f794ba8e217f38a3066f2dad39d92265693ce549a2ec49d2f580c4e"
+                       },
+                       {
+                           "version":  "0032_finance_ledger_append_only",
+                           "checksum":  "2de7ad6a5fffa865c6a8c252bbeec7dbdeee61f7b326cf3eda3d71b1f44bf54c"
+                       },
+                       {
+                           "version":  "0033_finance_read_indexes_and_fk_cleanup",
+                           "checksum":  "2d86212447e64181bf612ce7ef9b31c005e3dc00e783880a043f9450c81ec8fd"
+                       },
+                       {
+                           "version":  "0034_finance_validation_batch",
+                           "checksum":  "b2a88c3d1bcdcbabdb4e5703f93d90df11dcaa319974a597dde3ffe2de43e118"
+                       },
+                       {
+                           "version":  "0035_restore_obligation_save_cascade",
+                           "checksum":  "849dd9ba133903763ae19e938e126b45094982e0684470e4abe7dddff467c069"
+                       },
+                       {
+                           "version":  "0036_finance_validation_efficiency",
+                           "checksum":  "94d768bc4e0a7fc02643c862325d86cd1bbb8d4ab58c30720186b8daacfdf590"
+                       },
+                       {
+                           "version":  "0037_restore_obligation_creation_revalidation",
+                           "checksum":  "ac1dce60d844252f8f4f166699fa338a86769f6b564144b2fc32e2b986ac51cc"
+                       },
+                       {
+                           "version":  "0038_finance_validation_direct_queue",
+                           "checksum":  "076b37fa4df8acdef97c05661b75d95d78e4293806a7de602a4d7550109a7ae9"
+                       },
+                       {
+                           "version":  "0039_finance_validation_set_based_tx_coverage",
+                           "checksum":  "2295b3f9a473ef012e84c24485a0e8c9ba7e8084a2fc87041288844477034147"
+                       },
+                       {
+                           "version":  "0040_finance_validation_set_difference",
+                           "checksum":  "b65c1ef71eece5eb38f121a2d7bf59781853a4a1762c3445933ba90ee1a5a516"
+                       },
+                       {
+                           "version":  "0041_ai_payroll_groups",
+                           "checksum":  "35d2222bc846451a7f27e19087654a8fbddf6e8b9770c8658bef59a9d2255291"
+                       },
+                       {
+                           "version":  "0042_ai_payroll_header_lookup",
+                           "checksum":  "9b022783ed6037dae3495183031759846cafc85ac7c89a499e27dff2bd538507"
+                       },
+                       {
+                           "version":  "0043_ai_catalog_revenue_groups",
+                           "checksum":  "39fc4bbb681d7fc888e69d5ea2706877e500a2981feaa3e4a03690941f1793bf"
+                       },
+                       {
+                           "version":  "0044_guard_ai_payroll_detail_cardinality",
+                           "checksum":  "9ab26224df8c3040ef1363679d3909950f4c9c1fc552ad9db91b840f909f8689"
+                       },
+                       {
+                           "version":  "0045_ai_revenue_header_lookup",
+                           "checksum":  "9f9613d63a051ba7648c9fd3d63e8c16c5dbcdba299bfa49e25571ec55f87614"
+                       },
+                       {
+                           "version":  "0046_ai_payroll_detail_integrity_without_fk",
+                           "checksum":  "af39050a2ee9ab3070affd35177f53d9c9683215c4de60a447e3f4f20cd882a8"
+                       },
+                       {
+                           "version":  "0047_batch_ai_group_integrity",
+                           "checksum":  "134b88273b72b563a1e79f467c37e76bc5794bacc880a597bff7fba1d9f1ae36"
+                       },
+                       {
+                           "version":  "0048_finance_cash_balance_lookup",
+                           "checksum":  "2226b62e179e656f9b855d241ef7c1a6c8bdd6526c22a530b27abbcf12485c9f"
+                       },
+                       {
+                           "version":  "0049_ai_group_validation_set_aggregate",
+                           "checksum":  "839b1a67de768cfcb206bc4de96cff533ec5f99180b7929f108d5e186b018f53"
+                       },
+                       {
+                           "version":  "0050_ai_payroll_aggregate_details",
+                           "checksum":  "8d8ba6cd5a798cd83372cff63e797d79a1a68dc0a010e6aeb874f4b327feb107"
+                       },
+                       {
+                           "version":  "0051_controlled_club_history",
+                           "checksum":  "8aaabb61fdbbc9afa9060e3497dc6583ac80f260e85846064239c34227e888c1"
+                       },
+                       {
+                           "version":  "0052_recovery_chunked_snapshot",
+                           "checksum":  "b57818c9333fb5cb493241f7be34bfc67918e6df27c463702caefd9008423066"
+                       },
+                       {
+                           "version":  "0053_recovery_chunk_limit",
+                           "checksum":  "6e5a2056cc323f8d341075dcfdd81cd866ba96a71f4254e94ed14bc8abdace04"
+                       },
+                       {
+                           "version":  "0054_finance_validation_insert_settlement_coverage",
+                           "checksum":  "bdb621ab39e34ad2481572e33cba8d13c7c407d4c11eb33f77ea1b88ac373954"
+                       }
+                   ],
+    "role_settings":  [
+
+                      ],
+    "auto_explain_parameter_acl":  null,
+    "queue_acl":  "{futebas_migrator=arwdDxtm/futebas_migrator}",
+    "clients":  0
+}

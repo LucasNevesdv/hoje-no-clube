@@ -106,6 +106,33 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
   expect(officialClub, `official ${calendarType} calendar/club must exist`).toBeDefined();
   if (!officialClub) throw new Error(`No official ${calendarType} calendar/club was found for the browser flow.`);
 
+  const initialWorldTime: { method: string; url: string; requestStartedAtMs: number; responseAtMs?: number;
+    responseMs?: number; status?: number; failedAtMs?: number; failure?: string | null }[] = [];
+  const initialRequestAt = new WeakMap<import('@playwright/test').Request, number>();
+  let captureInitialWorldTime = false;
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (!captureInitialWorldTime || request.method() !== 'GET' || !/\/saves\/[^/]+\/world-time$/.test(url.pathname) || initialWorldTime.length > 0) return;
+    const requestStartedAtMs = performance.now();
+    initialRequestAt.set(request, requestStartedAtMs);
+    initialWorldTime.push({ method: request.method(), url: url.pathname, requestStartedAtMs });
+  });
+  page.on('response', response => {
+    const requestStartedAtMs = initialRequestAt.get(response.request());
+    if (requestStartedAtMs === undefined) return;
+    const record = initialWorldTime[0];
+    if (!record) return;
+    const responseAtMs = performance.now();
+    Object.assign(record, { responseAtMs, responseMs: responseAtMs - requestStartedAtMs, status: response.status() });
+  });
+  page.on('requestfailed', request => {
+    const requestStartedAtMs = initialRequestAt.get(request);
+    if (requestStartedAtMs === undefined) return;
+    const record = initialWorldTime[0];
+    if (!record) return;
+    Object.assign(record, { failedAtMs: performance.now(), failure: request.failure()?.errorText ?? null });
+  });
+
   await page.goto('/login');
   await page.getByLabel('Login').fill(login);
   await page.getByLabel('Senha').fill(password);
@@ -119,9 +146,37 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
   await page.getByRole('option', { name: officialClub.division_name, exact: true }).click();
   await page.getByLabel('Buscar clube').fill(officialClub.club_name);
   await page.getByRole('button', { name: officialClub.club_name, exact: true }).click();
-  await page.getByRole('button', { name: 'Iniciar jogo' }).click();
-  await expect(page).toHaveURL(/\/career\/[0-9a-f-]+$/, { timeout: 60_000 });
-  const saveId = page.url().split('/').at(-1)!;
+  captureInitialWorldTime = true;
+  let careerNavigationStartedAt: number | null = null;
+  let careerRouteReadyAt: number | null = null;
+  let saveId: string | null = null;
+  let careerReadyToCalendarUiMs: number | null = null;
+  let calendarReadinessError: string | null = null;
+  try {
+    careerNavigationStartedAt = performance.now();
+    await page.getByRole('button', { name: 'Iniciar jogo' }).click();
+    await expect(page).toHaveURL(/\/career\/[0-9a-f-]+$/, { timeout: 60_000 });
+    careerRouteReadyAt = performance.now();
+    saveId = page.url().split('/').at(-1)!;
+    const deadline = performance.now() + 30_000;
+    const remaining = () => Math.max(1, deadline - performance.now());
+    await expect(page.getByRole('heading', { name: 'Calendário da carreira' })).toBeVisible({ timeout: remaining() });
+    await expect(page.getByText(/^Próximo dia a processar:/)).toBeVisible({ timeout: remaining() });
+    await expect(page.getByRole('button', { name: 'Avançar um dia', exact: true })).toBeEnabled({ timeout: remaining() });
+    careerReadyToCalendarUiMs = performance.now() - careerRouteReadyAt;
+  } catch (error) {
+    calendarReadinessError = String(error);
+  } finally {
+    await writeFile(resolve(runEvidence, 'initial-calendar-readiness.json'), JSON.stringify({
+      runId, calendar: calendarType, saveId, careerNavigationStartedAt,
+      careerRouteReadyAt, careerReadyToCalendarUiMs, calendarReadinessError,
+      initialWorldTimeRequest: initialWorldTime[0] ?? null,
+      measuredAt: new Date().toISOString()
+    }, null, 2));
+  }
+  if (calendarReadinessError) throw new Error(`Initial career calendar did not become usable: ${calendarReadinessError}`);
+  if (process.env.E2E_C5_READINESS_ONLY === '1') return;
+  if (!saveId) throw new Error('Career route did not provide a save ID after readiness succeeded.');
   const before = (await admin.query<{world_date:string,revision:string,club_id:string}>(
     'SELECT world_date::text,revision::text,club_id FROM saves WHERE account_id=$1 AND id=$2',
     [accountId, saveId])).rows[0]!;

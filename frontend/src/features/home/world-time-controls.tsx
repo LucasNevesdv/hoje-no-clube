@@ -9,6 +9,53 @@ interface WorldTimeState {
   contractAlerts: Array<{ occurrenceId: string; name: string; thresholdDate: string; endsOn: string }>;
 }
 const active = (status: NonNullable<WorldTimeState["job"]>["status"] | undefined | null) => status === "accepted" || status === "running" || status === "recoverable";
+export const worldTimePollDelayMs = (
+  status: NonNullable<WorldTimeState["job"]>["status"] | undefined | null,
+  failed = false
+) => failed ? 1500 : active(status) ? 250 : 1500;
+
+export function createWorldTimePollScheduler(input: {
+  poll(): Promise<NonNullable<WorldTimeState["job"]>["status"] | null>;
+  schedule?(callback: () => void, delay: number): ReturnType<typeof setTimeout>;
+  cancel?(timer: ReturnType<typeof setTimeout>): void;
+}) {
+  const schedule = input.schedule ?? ((callback, delay) => setTimeout(callback, delay));
+  const cancel = input.cancel ?? (timer => clearTimeout(timer));
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  let inFlight = false;
+  let requested = false;
+  let stopped = false;
+  const queue = (delay: number) => {
+    if (stopped) return;
+    if (timer) cancel(timer);
+    timer = schedule(() => { timer = null; void run(); }, delay);
+  };
+  const run = async () => {
+    if (stopped || inFlight) return;
+    inFlight = true;
+    let status: NonNullable<WorldTimeState["job"]>["status"] | null = null;
+    let failed = false;
+    try { status = await input.poll(); }
+    catch { failed = true; }
+    finally {
+      inFlight = false;
+      if (!stopped) {
+        const delay = requested ? 0 : worldTimePollDelayMs(status, failed);
+        requested = false;
+        queue(delay);
+      }
+    }
+  };
+  return {
+    start: () => { void run(); },
+    requestNow: () => {
+      if (stopped) return;
+      if (inFlight) { requested = true; return; }
+      queue(0);
+    },
+    stop: () => { stopped = true; requested = false; if (timer) cancel(timer); timer = null; }
+  };
+}
 const civilDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value)
   ? `${value.slice(8, 10)}/${value.slice(5, 7)}/${value.slice(0, 4)}` : value;
 const nextCivilDate = (value: string) => {
@@ -76,6 +123,7 @@ export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpd
   const pending = useRef<{ key: string; expectedRevision: string } | null>(null);
   const pendingRetry = useRef<{ jobId: string; key: string } | null>(null);
   const previousStatus = useRef<string | null>(null);
+  const pollNow = useRef<() => void>(() => undefined);
   const onUpdatedRef = useRef(onUpdated);
   useEffect(() => { onUpdatedRef.current = onUpdated; }, [onUpdated]);
   const refreshView = async (jobId?: string) => {
@@ -86,25 +134,28 @@ export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpd
   };
   useEffect(() => { pending.current = null; pendingRetry.current = null; previousStatus.current = null; setRefreshedJobId(null); }, [saveId]);
   useEffect(() => {
-    let cancelled = false;
-    let timer: ReturnType<typeof setTimeout> | null = null;
-    const refresh = async () => {
+    const scheduler = createWorldTimePollScheduler({ poll: async () => {
+      if (stopped) return null;
       try {
         const result = await request<WorldTimeState>(`/saves/${encodeURIComponent(saveId)}/world-time`);
-        if (cancelled) return;
+        if (stopped) return null;
         setState(result); setError(null);
         const status = result.job?.status ?? null;
         const completedAfterActive = previousStatus.current && active(previousStatus.current as NonNullable<WorldTimeState["job"]>["status"]) &&
           (status === "completed" || status === "manual_stop");
         previousStatus.current = status;
         if (completedAfterActive && result.job) await refreshView(result.job.id);
+        return status;
       } catch (cause) {
-        if (!cancelled) setError(cause instanceof SavesApiError && cause.code === "network_unavailable"
+        if (!stopped) setError(cause instanceof SavesApiError && cause.code === "network_unavailable"
           ? "Sem conexão. Tente consultar novamente." : "Não foi possível consultar o calendário.");
-      } finally { if (!cancelled) timer = setTimeout(refresh, 1500); }
-    };
-    void refresh();
-    return () => { cancelled = true; if (timer) clearTimeout(timer); };
+        throw cause;
+      }
+    }});
+    let stopped = false;
+    pollNow.current = scheduler.requestNow;
+    scheduler.start();
+    return () => { stopped = true; scheduler.stop(); pollNow.current = () => undefined; };
   }, [saveId]);
   const continueCareer = async () => {
     if (!state || busy || (active(state.job?.status) && !pending.current)) return;
@@ -133,6 +184,7 @@ export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpd
       pending.current = submitted.command;
       if (result.job && active(result.job.status)) previousStatus.current = result.job.status;
       setState(latest);
+      pollNow.current();
       pending.current = null;
       if (result.alertsUpdated) await refreshView();
       if (result.job && (latest.job?.status === "completed" || latest.job?.status === "manual_stop")) {
@@ -154,6 +206,7 @@ export function WorldTimeControls({ saveId, onUpdated }: { saveId: string; onUpd
       });
       const latest = await request<WorldTimeState>(`/saves/${encodeURIComponent(saveId)}/world-time`);
       setState(latest);
+      pollNow.current();
       pendingRetry.current = null;
     } catch (cause) {
       if (cause instanceof SavesApiError && cause.code === "network_unavailable") setError("A resposta não chegou. Tente novamente para retomar o mesmo avanço.");

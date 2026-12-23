@@ -1,0 +1,16 @@
+﻿{
+    "outputDirectory":  "C:\\Pj\\FUTEBAS\\docs\\entregas\\evidencias\\TASK-024\\estrutural-pc-t-2026-12-21\\latencia-dia-comum-2026-12-23\\qa-diagnostic\\finance-validation-0054-20261223T171244Z-2f30d738",
+    "testExitCode":  0,
+    "operationError":  null,
+    "restoreErrors":  [
+
+                      ],
+    "watchdogTimedOut":  false,
+    "preflight":  true,
+    "postflight":  true,
+    "preflightAbortPostflightRecorded":  false,
+    "hbaExpectedHash":  "31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647",
+    "hbaTemporaryHash":  "673A13B28E8A9B6FEDB11BD44FB700C457F3C52B73749E17D9F86CAE7ADB672A",
+    "hbaBeforeRestoreHash":  "673A13B28E8A9B6FEDB11BD44FB700C457F3C52B73749E17D9F86CAE7ADB672A",
+    "hbaRestoredHash":  "31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647"
+}
