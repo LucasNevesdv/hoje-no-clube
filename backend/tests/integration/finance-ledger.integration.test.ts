@@ -80,7 +80,8 @@ it('TASK-023: overview HTTP concilia caixa, parcelas, perspectiva e leitura sem 
       expect(value.projections.map((p:{contractedCents:string})=>p.contractedCents)).toEqual(['-1063000','-14263000']);
       expect(value.composition).toMatchObject({operationalResultCents:'5000',nonOperationalCents:'20000',financingCents:'20000',netCents:'25000'});
       expect(value.composition.categories).toContainEqual({category:'Folha',revenueCents:'0',expenseCents:'5000',resultCents:'-5000'});
-      expect(value.agenda).toHaveLength(2);
+      expect(value.agenda.filter((row:{state:string})=>row.state==='scheduled')).toHaveLength(2);
+      expect(value.agenda.filter((row:{state:string})=>row.state==='projected')).toHaveLength(36);
       if(pageSize===25)expect(value.entries.find((r:{classification:string})=>r.classification==='Financiamento').cents).toBe('20000');
     }
     const summary=(await api.inject({method:'GET',url:path+'?view=summary',headers:{cookie}})).json().finance;
@@ -743,7 +744,8 @@ it("TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesm
     }
     expect(state.job?.status).toBe("completed");
     expect(state.worldDate).toBe(target);
-    expect((await composition.worldAdvance.requestUntilForTest(context, key, BigInt(before.revision), target)).replayed).toBe(true);
+    expect((await composition.worldAdvance.requestUntilForTest(context, key, BigInt(before.revision), target,
+      before.worldDate)).replayed).toBe(true);
     const otherSave = await composition.worldAdvance.state({ accountId: isolatedAccountId, saveId: otherCreated.save.id });
     expect(otherSave.worldDate).toBe(initial.worldDate);
     const persisted = await adminPool.query<{ save_date: string; world_date: string; division_dates_equal: boolean; future_effects: string }>(`SELECT
@@ -2369,10 +2371,11 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
   expect(find(snapshotSaveId, clubA, twoYearPlayer.occurrence_id)).toMatchObject({
     count: 24, amount_cents: "9600000", first_due_date: "2027-01-31", last_due_date: "2028-12-31"
   });
-  // Payroll at the manager's club remains individually inspectable. The same
-  // player's later AI-club payroll is intentionally represented by that club's
-  // aggregate header, so it must not leak back into individual detail rows.
-  expect(find(preparedSaveId, clubB, twoYearPlayer.occurrence_id)).toBeUndefined();
+  // The controlled club keeps individual obligations; the AI club retains
+  // immutable individual details linked to its monthly aggregate payment.
+  expect(find(preparedSaveId, clubB, twoYearPlayer.occurrence_id)).toMatchObject({
+    count: 12, amount_cents: "6000000", first_due_date: "2030-01-31", last_due_date: "2030-12-31"
+  });
   const aggregatedTwoYearPayroll = await adminPool.query<{ groups: number; aggregate_groups: number; first_due_date: string; last_due_date: string }>(
     `SELECT count(*)::int AS groups,count(*) FILTER(WHERE g.details_mode='aggregate')::int AS aggregate_groups,
             min(g.due_date)::text AS first_due_date,max(g.due_date)::text AS last_due_date
@@ -2382,8 +2385,22 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
     [payrollAccountId, preparedSaveId, clubB]
   );
   expect(aggregatedTwoYearPayroll.rows[0]).toEqual({
-    groups: 12, aggregate_groups: 12, first_due_date: "2030-01-31", last_due_date: "2030-12-31"
+    groups: 12, aggregate_groups: 0, first_due_date: "2030-01-31", last_due_date: "2030-12-31"
   });
+  const payrollCounterMismatches = await adminPool.query<{ count: number }>(
+    `SELECT count(*)::int AS count FROM save_finance_ai_payroll_groups g
+      CROSS JOIN LATERAL (
+        SELECT count(*)::bigint AS detail_count,coalesce(sum(d.amount_cents),0)::numeric AS detail_amount
+          FROM save_finance_ai_payroll_details d
+         WHERE d.account_id=g.account_id AND d.save_id=g.save_id
+           AND d.group_obligation_id=g.group_obligation_id
+      ) details
+     WHERE g.account_id=$1 AND g.save_id=ANY($2::uuid[]) AND g.details_mode='individual'
+       AND (g.inserted_detail_count IS DISTINCT FROM details.detail_count
+         OR g.inserted_detail_amount_cents IS DISTINCT FROM details.detail_amount)`,
+    [payrollAccountId, [preparedSaveId, snapshotSaveId]]
+  );
+  expect(payrollCounterMismatches.rows[0]?.count).toBe(0);
   const initialAndHistoricalTerms = await adminPool.query<{ count: number; amount_cents: string; first_due_date: string; last_due_date: string; distinct_dates: number }>(
     `SELECT count(*)::int AS count,sum(amount_cents)::text AS amount_cents,min(due_date)::text AS first_due_date,
             max(due_date)::text AS last_due_date,count(DISTINCT due_date)::int AS distinct_dates
@@ -2420,7 +2437,8 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
     [payrollAccountId, preparedSaveId, transferThenFree.occurrence_id]
   );
   expect(releaseChainPayroll.rows).toEqual([
-    {club_id:clubA,count:18,amount_cents:"7500000",first_due_date:"2027-01-31",last_due_date:"2028-06-30",distinct_dates:18}
+    {club_id:clubA,count:18,amount_cents:"7500000",first_due_date:"2027-01-31",last_due_date:"2028-06-30",distinct_dates:18},
+    {club_id:clubB,count:24,amount_cents:"12000000",first_due_date:"2029-01-31",last_due_date:"2030-12-31",distinct_dates:24}
   ]);
   const groupedReleaseChainPayroll = await adminPool.query<{ groups: number; aggregate_groups: number; first_due_date: string; last_due_date: string }>(
     `SELECT count(*)::int AS groups,count(*) FILTER(WHERE g.details_mode='aggregate')::int AS aggregate_groups,
@@ -2431,7 +2449,7 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
     [payrollAccountId, preparedSaveId, clubB]
   );
   expect(groupedReleaseChainPayroll.rows[0]).toEqual({
-    groups: 24, aggregate_groups: 24, first_due_date: "2029-01-31", last_due_date: "2030-12-31"
+    groups: 24, aggregate_groups: 0, first_due_date: "2029-01-31", last_due_date: "2030-12-31"
   });
   expect((await adminPool.query<{count:number}>(
     `SELECT count(*)::int AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2
@@ -2451,7 +2469,8 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
     [payrollAccountId, snapshotSaveId, transferThenFree.occurrence_id]
   );
   expect(snapshotReleaseChainPayroll.rows).toEqual([
-    {club_id:clubA,count:18,amount_cents:"7500000",first_due_date:"2027-01-31",last_due_date:"2028-06-30",distinct_dates:18}
+    {club_id:clubA,count:18,amount_cents:"7500000",first_due_date:"2027-01-31",last_due_date:"2028-06-30",distinct_dates:18},
+    {club_id:clubB,count:24,amount_cents:"12000000",first_due_date:"2029-01-31",last_due_date:"2030-12-31",distinct_dates:24}
   ]);
   const groupedSnapshotReleaseChainPayroll = await adminPool.query<{ groups: number; aggregate_groups: number; first_due_date: string; last_due_date: string }>(
     `SELECT count(*)::int AS groups,count(*) FILTER(WHERE g.details_mode='aggregate')::int AS aggregate_groups,
@@ -2462,7 +2481,7 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
     [payrollAccountId, snapshotSaveId, clubB]
   );
   expect(groupedSnapshotReleaseChainPayroll.rows[0]).toEqual({
-    groups: 24, aggregate_groups: 24, first_due_date: "2029-01-31", last_due_date: "2030-12-31"
+    groups: 24, aggregate_groups: 0, first_due_date: "2029-01-31", last_due_date: "2030-12-31"
   });
   expect((await adminPool.query<{count:number}>(
     `SELECT count(*)::int AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2
@@ -2793,13 +2812,16 @@ it("preserves initial payroll through renewal and blocks undated club changes", 
      ) payroll WHERE beneficiary_id=$3 GROUP BY club_id ORDER BY club_id`,
     [payrollAccountId, malformedSaveId, malformedPlayer.occurrence_id]
   );
-  expect(repairedPayroll.rows).toEqual([{ club_id: clubA, amount_cents: "180645" }]);
+  expect(repairedPayroll.rows).toEqual([
+    { club_id: clubA, amount_cents: "180645" },
+    { club_id: clubB, amount_cents: "274194" }
+  ]);
   expect((await adminPool.query<{ count: number; aggregate_count: number }>(
     `SELECT count(*)::int AS count,count(*) FILTER(WHERE details_mode='aggregate')::int AS aggregate_count
        FROM save_finance_ai_payroll_groups
       WHERE account_id=$1 AND save_id=$2 AND club_id=$3 AND category='salario_jogadores' AND due_date='2027-01-31'`,
     [payrollAccountId, malformedSaveId, clubB]
-  )).rows[0]).toEqual({ count: 1, aggregate_count: 1 });
+  )).rows[0]).toEqual({ count: 1, aggregate_count: 0 });
 
   const insertDueSchedule = async (saveId: string) => adminPool.query(
     `INSERT INTO save_finance_recurring_schedule_progress(account_id,save_id,competence,cursor_club_id,completed)

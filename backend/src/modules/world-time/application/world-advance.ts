@@ -5,6 +5,8 @@ import { SaveRevisionConflictError } from "../../save-context/application/errors
 import { calendarDate, shiftCalendarMonths, contractSixMonthThreshold } from "../../tactics/domain/contract-dates.js";
 import { nextCivilDay, nextSalaryDue } from "../domain/calendar.js";
 import { generateRecurringInputs } from "../../finance/application/recurring-inputs.js";
+import { FinanceObligationOriginConflictError } from "../../finance/domain/obligations.js";
+import { IdempotencyConflictError } from "../../save-context/application/errors.js";
 import type { EffectiveSalaryTerm } from "../../finance/domain/recurring-contracts.js";
 import type { WorldAdvanceJobQueue, WorldAdvanceJobRecord, WorldAdvanceRosterContract, WorldAdvanceSaveRecord, WorldAdvanceStatus, WorldTimeTransaction } from "./ports.js";
 import { isDiagnosticWorldAdvanceFailure } from "./failure-classification.js";
@@ -12,10 +14,21 @@ import { isDiagnosticWorldAdvanceFailure } from "./failure-classification.js";
 type JobRow = WorldAdvanceJobRecord;
 type SaveRow = WorldAdvanceSaveRecord;
 type Status = WorldAdvanceStatus;
+type DailyFinanceCardinality = {
+  receipts: number; events: number; newObligations: number;
+  newObligationsBySourceAndDirection: Record<string, number>;
+  settlements: number; overdue: number; alerts: number;
+  progressEntries: number; progressRows: number;
+  aiPayrollGroups: number; aiPayrollDetails: number;
+  aiRevenueGroups: number; aiRevenueDetails: number;
+};
 interface DailyFinanceProcessor {
   process(tx: WorldTimeTransaction, context: SaveContext, gameDate: string,
     effectiveDate: string | null): Promise<{ changed: boolean; finalRevision: string;
       readMs: number; calculationMs: number; writeMs: number;
+      identityQueryMs?: number;
+      cardinality?: DailyFinanceCardinality;
+      transactionIdentity?: { backendPid: string; xid: string };
       readStages?: Record<string, number>; calculationStages?: Record<string, number>;
       writeStages?: Record<string, number> }>;
 }
@@ -65,11 +78,14 @@ export class WorldAdvance {
     }, { isolationLevel: "REPEATABLE READ", readOnly: true });
   }
 
-  async request(context: SaveContext, key: string, expectedRevision: bigint): Promise<{
+  async request(context: SaveContext, key: string, expectedRevision: bigint, expectedWorldDate?: string): Promise<{
     job: AdvanceJob | null; replayed: boolean; noCommitment: boolean; alertsUpdated: boolean }> {
+    if (expectedWorldDate !== undefined && !calendarDate(expectedWorldDate))
+      throw new WorldAdvanceError("EXPECTED_WORLD_DATE_REQUIRED");
     const requestStartedAt = new Date().toISOString();
     const requestStarted = performance.now();
-    const result = await this.requestInternal(context, key, expectedRevision, null);
+    const result = await this.requestInternal(context, key, expectedRevision,
+      expectedWorldDate, null, expectedWorldDate === undefined);
     if (this.dailyDiagnostics && result.job) console.info('FUTEBAS_C5_JOB_ACCEPTED ' + JSON.stringify({
       jobId: result.job.id, requestStartedAt, acceptedAt: new Date().toISOString(),
       requestMs: performance.now() - requestStarted,
@@ -133,20 +149,53 @@ export class WorldAdvance {
   }
 
   /** Only test harnesses may call this method; no HTTP route exposes an arbitrary target. */
-  async requestUntilForTest(context: SaveContext, key: string, expectedRevision: bigint, target: string) {
+  async requestUntilForTest(context: SaveContext, key: string, expectedRevision: bigint, target: string,
+    expectedWorldDate?: string) {
     if (!calendarDate(target)) throw new WorldAdvanceError("INVALID_TARGET_DATE");
-    return this.requestInternal(context, key, expectedRevision, target);
+    const current = expectedWorldDate ?? (await this.state(context)).worldDate;
+    return this.requestInternal(context, key, expectedRevision, current, target);
   }
 
-  private async requestInternal(context: SaveContext, key: string, expectedRevision: bigint, testTarget: string | null) {
+  private async requestInternal(context: SaveContext, key: string, expectedRevision: bigint,
+    expectedWorldDate: string | undefined, testTarget: string | null, legacyPayload = false) {
+    if (!legacyPayload && !expectedWorldDate) throw new WorldAdvanceError("EXPECTED_WORLD_DATE_REQUIRED");
     return this.unitOfWork.execute(async (tx) => {
+      // Receipts created before expectedWorldDate entered the request hash must
+      // remain replayable after an upgrade, including after the day has advanced.
+      if (!await tx.saves.lockAndFind(context)) throw new WorldAdvanceError("CAREER_NOT_READY");
+      await tx.commandReceipts.lockKey(context, key);
+      const legacyReceipt = await tx.commandReceipts.findByKey(context, key);
+      const legacyHash = this.hasher.hash({ commandType: "world.advance-request", schemaVersion: 1,
+        expectedRevision: expectedRevision.toString(), payload: { testTarget } });
+      if (legacyReceipt?.commandType === "world.advance-request" &&
+          legacyReceipt.schemaVersion === 1 && legacyReceipt.expectedRevision === expectedRevision &&
+          legacyReceipt.payloadHash === legacyHash) {
+        const result = legacyReceipt.result as { jobId: string | null; noCommitment: boolean; alertsUpdated: boolean };
+        const job = result.jobId ? await tx.worldTime.readJob(result.jobId) : null;
+        if (job && (job.account_id !== context.accountId || job.save_id !== context.saveId ||
+            (expectedWorldDate !== undefined && job.origin_date !== expectedWorldDate)))
+          throw new IdempotencyConflictError();
+        if (!job && expectedWorldDate !== undefined &&
+            await tx.worldTime.readContractAlertReceiptDate(context, legacyReceipt.commandId) !== expectedWorldDate)
+          throw new IdempotencyConflictError();
+        return { job: job ? mapJob(job) : null, replayed: true,
+          noCommitment: result.noCommitment, alertsUpdated: result.alertsUpdated };
+      }
       const command = await executeIdempotentCommand(tx, context, {
         idempotencyKey: key, commandType: "world.advance-request", schemaVersion: 1, expectedRevision,
-        payload: { testTarget }
+        payload: legacyPayload ? { testTarget } : { expectedWorldDate: expectedWorldDate ?? "", testTarget }
       }, async ({ transaction, commandId }) => {
         const row = await transaction.worldTime.readSave(context);
         if (!row || row.lifecycle_state !== "ready" || !row.world_date) throw new WorldAdvanceError("CAREER_NOT_READY");
-        if (BigInt(row.revision) !== expectedRevision) throw new SaveRevisionConflictError(expectedRevision.toString(), row.revision);
+        if (expectedWorldDate && row.world_date !== expectedWorldDate)
+          throw new SaveRevisionConflictError(expectedRevision.toString(), row.revision);
+        const currentRevision = BigInt(row.revision);
+        if (currentRevision !== expectedRevision) {
+          if (currentRevision < expectedRevision ||
+              !await transaction.worldTime.hasOnlyRecurringBatchEventsBetween(context, expectedRevision, currentRevision)) {
+            throw new SaveRevisionConflictError(expectedRevision.toString(), row.revision);
+          }
+        }
         if (await transaction.worldTime.hasActiveJob(context)) throw new WorldAdvanceError("ADVANCE_ALREADY_RUNNING");
         const match = await transaction.worldTime.readNextMatch(context, row.club_id, row.world_date);
         const nextMatch = match?.match_date ?? null;
@@ -230,16 +279,11 @@ export class WorldAdvance {
   }
 
   async runStep(saveId?: string): Promise<{ claimed: boolean; jobId?: string; status?: Status }> {
-    const workerRunStartedAt = new Date().toISOString();
-    if (this.dailyDiagnostics) console.info('FUTEBAS_C5_WORKER_RUN_START ' + JSON.stringify({
-      startedAt: workerRunStartedAt, saveScoped: Boolean(saveId)
-    }));
     const owner = this.ids.next();
     const claimStartedAt = new Date().toISOString();
     const claimStarted = performance.now();
-    if (this.dailyDiagnostics) console.info('FUTEBAS_C5_CLAIM_START ' + JSON.stringify({ startedAt: claimStartedAt }));
     const job = await this.jobs.claim(saveId ?? null, owner);
-    if (this.dailyDiagnostics) console.info('FUTEBAS_C5_CLAIM_END ' + JSON.stringify({
+    if (this.dailyDiagnostics && job) console.info('FUTEBAS_C5_CLAIM_END ' + JSON.stringify({
       startedAt: claimStartedAt, endedAt: new Date().toISOString(), claimMs: performance.now() - claimStarted,
       claimed: Boolean(job), ...(job ? { jobId: job.id } : {})
     }));
@@ -252,12 +296,16 @@ export class WorldAdvance {
           saveId: job.save_id, jobId: job.id, date: step.date, readMs: step.readMs,
           calculationMs: step.calculationMs, writeMs: step.writeMs,
           readStages: step.readStages, calculationStages: step.calculationStages, writeStages: step.writeStages,
+          cardinality: step.cardinality, transactionIdentity: step.transactionIdentity,
+          identityQueryMs: step.identityQueryMs,
           otherMs: step.otherMs, commitMs: step.commitMs
         }));
         if (step.dayCommitted && this.dailyDiagnostics) console.info('FUTEBAS_C5_DAY_COMMIT ' + JSON.stringify({
           saveId: job.save_id, jobId: job.id, date: step.date, readMs: step.readMs,
           calculationMs: step.calculationMs, writeMs: step.writeMs,
           readStages: step.readStages, calculationStages: step.calculationStages, writeStages: step.writeStages,
+          cardinality: step.cardinality, transactionIdentity: step.transactionIdentity,
+          identityQueryMs: step.identityQueryMs,
           otherMs: step.otherMs, commitMs: step.commitMs
         }));
         return { claimed: true, jobId: job.id, status: step.status };
@@ -279,7 +327,8 @@ export class WorldAdvance {
       const result = await this.advanceOneDay(job, owner);
       return { claimed: true, jobId: job.id, status: result };
     } catch (error) {
-      const code = error instanceof WorldAdvanceError ? error.code : "WORLD_ADVANCE_STEP_FAILED";
+      const code = error instanceof WorldAdvanceError || error instanceof FinanceObligationOriginConflictError
+        ? error.code : "WORLD_ADVANCE_STEP_FAILED";
       await this.jobs.fail(job.id, owner, isDiagnosticWorldAdvanceFailure(code) ? "diagnostic" : "recoverable", code);
       throw error;
     }
@@ -289,6 +338,9 @@ export class WorldAdvance {
     dayCommitted: boolean; date: string; readMs: number; calculationMs: number;
     writeMs: number; readStages?: Record<string, number>;
     calculationStages?: Record<string, number>; writeStages?: Record<string, number>;
+    cardinality?: DailyFinanceCardinality;
+    transactionIdentity?: { backendPid: string; xid: string };
+    identityQueryMs?: number;
     otherMs: number; commitMs: number }> {
     const started = performance.now();
     const atomicStartedAt = new Date().toISOString();
@@ -310,12 +362,16 @@ export class WorldAdvance {
         // date whose recurring cursors, due work and stale alerts are drained.
         const current = await tx.worldTime.hasCurrentDayFinanceWork(context, row.world_date)
           ? await this.daily!.process(tx, context, row.world_date, null) : null;
-        if (current?.changed) return { status: 'running' as Status, release: true,
-          dayCommitted: false, date: row.world_date, readMs: current.readMs,
-          calculationMs: current.calculationMs, writeMs: current.writeMs,
-          readStages: current.readStages, calculationStages: current.calculationStages,
-          writeStages: current.writeStages,
-          beforeCommitMs: performance.now() - started };
+        if (current?.changed) {
+          return { status: 'running' as Status, release: true,
+            dayCommitted: false, date: row.world_date, readMs: current.readMs,
+            calculationMs: current.calculationMs, writeMs: current.writeMs,
+            readStages: current.readStages, calculationStages: current.calculationStages,
+            writeStages: current.writeStages, cardinality: current.cardinality,
+            transactionIdentity: current.transactionIdentity,
+            identityQueryMs: current.identityQueryMs,
+            beforeCommitMs: performance.now() - started };
+        }
         const barrier = await tx.worldTime.findMatchBarrier(context, row.club_id, row.world_date);
         if (barrier) {
           if (!await tx.worldTime.markManualStop(job.id, owner, barrier.match_id))
@@ -374,6 +430,7 @@ export class WorldAdvance {
       const status: Status = match ? 'manual_stop' : next === job.target_date ? 'completed' : 'accepted';
       if (!await tx.worldTime.finishDay(job, owner, next, status, match?.match_id ?? null))
         throw new WorldAdvanceError('JOB_LEASE_LOST');
+      const transactionIdentity = finance.transactionIdentity;
       const beforeCommitMs = performance.now() - started;
       const precommitAt = new Date().toISOString();
       if (this.dailyDiagnostics) console.info('FUTEBAS_C5_DAY_PRECOMMIT ' + JSON.stringify({
@@ -381,14 +438,16 @@ export class WorldAdvance {
         precommitAt,
         readMs: finance.readMs, calculationMs: finance.calculationMs, writeMs: finance.writeMs,
         readStages: finance.readStages, calculationStages: finance.calculationStages,
-        writeStages: finance.writeStages,
+        writeStages: finance.writeStages, cardinality: finance.cardinality, transactionIdentity,
+        identityQueryMs: finance.identityQueryMs,
         otherMs: Math.max(0, beforeCommitMs - finance.readMs - finance.calculationMs - finance.writeMs),
         committed: false
       }));
       return { status, release: false, dayCommitted: true, date: next,
         readMs: finance.readMs, calculationMs: finance.calculationMs, writeMs: finance.writeMs,
         readStages: finance.readStages, calculationStages: finance.calculationStages,
-        writeStages: finance.writeStages,
+        writeStages: finance.writeStages, cardinality: finance.cardinality, transactionIdentity,
+        identityQueryMs: finance.identityQueryMs,
         beforeCommitMs };
     });
     const committedAt = new Date().toISOString();
@@ -396,6 +455,8 @@ export class WorldAdvance {
     if (this.dailyDiagnostics) console.info('FUTEBAS_C5_ATOMIC_END ' + JSON.stringify({
       jobId: job.id, date: result.date, startedAt: atomicStartedAt, committedAt,
       beforeCommitMs: result.beforeCommitMs, commitMs, totalMs: performance.now() - started,
+      transactionIdentity: result.transactionIdentity,
+      identityQueryMs: result.identityQueryMs,
       dayCommitted: result.dayCommitted, status: result.status
     }));
     return { ...result,

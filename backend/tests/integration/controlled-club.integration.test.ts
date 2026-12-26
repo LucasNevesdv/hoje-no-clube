@@ -323,7 +323,31 @@ test("legacy recurring due writer uses the new current club for the next compete
   const rows=await admin.query<{club_id:string;details_mode:string;total:string}>(`SELECT club_id,details_mode,
     count(*)::text total FROM save_finance_ai_payroll_groups WHERE account_id=$1 AND save_id=$2
     AND competence='2026-02-01' GROUP BY club_id,details_mode`,[accountId,saveId]);
-  expect(rows.rows).toContainEqual({club_id:a,details_mode:"aggregate",total:"1"});
+  expect(rows.rows).toContainEqual({club_id:a,details_mode:"individual",total:"1"});
+  const aDetails=await admin.query<{count:string}>(`SELECT count(*)::text count
+    FROM save_finance_ai_payroll_details WHERE account_id=$1 AND save_id=$2 AND club_id=$3
+      AND due_date='2026-02-28'`,[accountId,saveId,a]);
+  expect(Number(aDetails.rows[0]?.count)).toBeGreaterThan(0);
+  const expectedPayrollIdentity=await admin.query<{sourceType:string;sourceId:string;installmentNumber:number;
+    cents:string;date:string;direction:string;state:string}>(`SELECT d.source_type "sourceType",d.source_id "sourceId",
+      d.installment_number "installmentNumber",d.amount_cents::text cents,d.due_date::text date,
+      'payable' direction,o.state
+    FROM save_finance_ai_payroll_groups g JOIN save_finance_ai_payroll_details d
+      ON d.account_id=g.account_id AND d.save_id=g.save_id AND d.group_obligation_id=g.group_obligation_id
+    JOIN save_finance_obligations o ON o.account_id=g.account_id AND o.save_id=g.save_id
+      AND o.obligation_id=g.group_obligation_id
+    WHERE g.account_id=$1 AND g.save_id=$2 AND g.club_id=$3 AND g.due_date='2026-02-28'`,
+  [accountId,saveId,a]);
+  const overviewData=await new PostgresFinanceStore(admin).readOverviewData(context,a,'2026-02-28',
+    '2026-02-01',1,25,false);
+  const observedPayroll=overviewData?.identities.filter(row=>row.sourceType==='salary.player' && row.date==='2026-02-28');
+  expect(observedPayroll).toHaveLength(expectedPayrollIdentity.rows.length);
+  expect(observedPayroll).toEqual(expect.arrayContaining(expectedPayrollIdentity.rows));
+  const laterOverview=await new PostgresFinanceStore(admin).readOverviewData(context,a,'2026-03-01',
+    '2026-03-01',1,25,false);
+  // Old origins must remain visible even when their stored due date belongs
+  // to a previous month; otherwise projection can duplicate an installment.
+  expect(laterOverview?.identities).toEqual(expect.arrayContaining(expectedPayrollIdentity.rows));
   expect(rows.rows.some(row=>row.club_id===b)).toBe(false);
   const bIndividual=await admin.query<{count:string}>(`SELECT count(*)::text count FROM save_finance_obligations
     WHERE account_id=$1 AND save_id=$2 AND club_id=$3 AND source_type='salary.player'
@@ -360,7 +384,11 @@ test("daily finance planner and writer use the new current club",async()=>{
     const groups=await admin.query<{club_id:string;details_mode:string;count:string}>(`SELECT club_id,details_mode,
       count(*)::text count FROM save_finance_ai_payroll_groups WHERE account_id=$1 AND save_id=$2
       AND competence='2026-02-01' AND club_id=ANY($3::text[]) GROUP BY club_id,details_mode`,[accountId,saveId,[a,b]]);
-    expect(groups.rows).toContainEqual({club_id:a,details_mode:"aggregate",count:"1"});
+    expect(groups.rows).toContainEqual({club_id:a,details_mode:"individual",count:"1"});
+    const aDetails=await admin.query<{count:string}>(`SELECT count(*)::text count
+      FROM save_finance_ai_payroll_details WHERE account_id=$1 AND save_id=$2 AND club_id=$3
+        AND due_date='2026-02-28'`,[accountId,saveId,a]);
+    expect(Number(aDetails.rows[0]?.count)).toBeGreaterThan(0);
     expect(groups.rows.some(row=>row.club_id===b)).toBe(false);
     const bIndividual=await admin.query<{count:string}>(`SELECT count(*)::text count FROM save_finance_obligations
       WHERE account_id=$1 AND save_id=$2 AND club_id=$3 AND source_type='salary.player'
@@ -428,10 +456,33 @@ async function seedOldAiPayroll(accountId: string, saveId: string, clubId: strin
   }
 }
 
-async function seedOldAiRevenue(accountId:string,saveId:string,clubId:string) {
+test("runtime cannot create a new AI payroll group without individual detail", async () => {
+  const {accountId,saveId,b}=await fixture(2);
+  const runtime=createPostgresPool(settings.runtimeUrl,1);
+  const groupId=randomUUID();
+  try {
+    await expect(runtime.query(`INSERT INTO save_finance_ai_payroll_groups
+      (account_id,save_id,group_obligation_id,source_sha256,club_id,category,
+       competence,due_date,expected_count,expected_amount_cents,details_mode)
+      VALUES($1,$2,$3,$4,$5,'salario_jogadores','2027-01-01','2027-01-31',1,100,'aggregate')`,
+    [accountId,saveId,groupId,source,b])).rejects.toMatchObject({code:"23514"});
+    const groups=await admin.query<{count:number}>(`SELECT count(*)::int AS count
+      FROM save_finance_ai_payroll_groups WHERE account_id=$1 AND save_id=$2 AND group_obligation_id=$3`,
+    [accountId,saveId,groupId]);
+    expect(groups.rows[0]?.count).toBe(0);
+  } finally { await runtime.end(); }
+});
+
+async function seedOldAiRevenue(accountId:string,saveId:string,clubId:string,options: {
+  expectedCount?: number; expectedAmount?: number | string; detailAmounts?: Array<number | string>;
+  detailClubIds?: string[]; detailDueDates?: string[];
+} = {}) {
   const client=await admin.connect();
   const commandId=randomUUID(),eventId=randomUUID(),obligationId=randomUUID();
   const sourceId=`qa-old-revenue-${randomUUID()}`;
+  const expectedCount=options.expectedCount ?? 1;
+  const expectedAmount=options.expectedAmount ?? 100;
+  const detailAmounts=options.detailAmounts ?? [100];
   try {
     await client.query("BEGIN");
     await client.query(`INSERT INTO save_finance_openings
@@ -445,7 +496,7 @@ async function seedOldAiRevenue(accountId:string,saveId:string,clubId:string) {
       aggregate_revision,event_index,event_type,schema_version,effective_game_date,payload)
       VALUES($1,$2,$3,$4,$4,1,0,'finance.obligation-recorded',1,'2026-01-31',$5::jsonb)`,
       [eventId,accountId,saveId,commandId,JSON.stringify({obligationId,clubId,
-        sourceType:"revenue.ai-catalog-group",sourceId,installmentNumber:1,amountCents:"100",
+        sourceType:"revenue.ai-catalog-group",sourceId,installmentNumber:1,amountCents:String(expectedAmount),
         direction:"receivable",dueDate:"2026-01-31",currency:"BRL"})]);
     await client.query("INSERT INTO event_outbox(event_id,account_id,save_id) VALUES($1,$2,$3)",
       [eventId,accountId,saveId]);
@@ -455,25 +506,93 @@ async function seedOldAiRevenue(accountId:string,saveId:string,clubId:string) {
        source_id,installment_number,amount_cents,due_date,origin_fingerprint,state,created_game_date,
        created_by_type,created_by_id,created_event_id)
       VALUES($1,$2,$3,$4,$5,'receivable','organization','QA Broadcaster',$5,'QA Broadcaster',
-       'QA Broadcaster','receitas_ia','revenue.ai-catalog-group',$6,1,100,'2026-01-31',$7,
+       'QA Broadcaster','receitas_ia','revenue.ai-catalog-group',$6,1,$9,'2026-01-31',$7,
        'scheduled','2026-01-31','system','qa-controlled-club',$8)`,
-      [obligationId,accountId,saveId,source,clubId,sourceId,"2".repeat(64),eventId]);
+       [obligationId,accountId,saveId,source,clubId,sourceId,"2".repeat(64),eventId,expectedAmount]);
     await client.query(`INSERT INTO save_finance_ai_revenue_groups
       (account_id,save_id,group_obligation_id,source_sha256,club_id,competence,due_date,
        expected_count,expected_amount_cents,created_xid)
-      VALUES($1,$2,$3,$4,$5,'2026-01-01','2026-01-31',1,100,pg_current_xact_id())`,
-      [accountId,saveId,obligationId,source,clubId]);
-    await client.query(`INSERT INTO save_finance_ai_revenue_details
-      (account_id,save_id,group_obligation_id,source_type,source_id,installment_number,
-       club_id,category,due_date,counterparty_name,amount_cents,origin_fingerprint)
-      VALUES($1,$2,$3,'tv.initial-catalog',$4,1,$5,'direitos_tv','2026-01-31',
-       'QA Broadcaster',100,$6)`,[accountId,saveId,obligationId,`qa-tv-${randomUUID()}`,clubId,"3".repeat(64)]);
+       VALUES($1,$2,$3,$4,$5,'2026-01-01','2026-01-31',$6,$7,pg_current_xact_id())`,
+       [accountId,saveId,obligationId,source,clubId,expectedCount,expectedAmount]);
+    for (const [index,amount] of detailAmounts.entries()) {
+      await client.query(`INSERT INTO save_finance_ai_revenue_details
+        (account_id,save_id,group_obligation_id,source_type,source_id,installment_number,
+         club_id,category,due_date,counterparty_name,amount_cents,origin_fingerprint)
+        VALUES($1,$2,$3,'tv.initial-catalog',$4,1,$5,'direitos_tv',$6::date,
+         'QA Broadcaster',$7,$8)`,
+      [accountId,saveId,obligationId,`qa-tv-${randomUUID()}`,options.detailClubIds?.[index] ?? clubId,
+        options.detailDueDates?.[index] ?? "2026-01-31",amount,String(amount).padStart(64,"0")]);
+    }
     await client.query("UPDATE saves SET revision=1 WHERE account_id=$1 AND id=$2",[accountId,saveId]);
     await client.query("COMMIT");
     return obligationId;
   } catch(error) { await client.query("ROLLBACK");throw error; }
   finally { client.release(); }
 }
+
+test("AI revenue detail counters accumulate split statements and reject count or amount overflow",async()=>{
+  const {accountId,saveId,b}=await fixture(2);
+  await expect(seedOldAiRevenue(accountId,saveId,b,{expectedCount:1,expectedAmount:100,detailAmounts:[50,50]}))
+    .rejects.toMatchObject({code:"23514"});
+  await expect(seedOldAiRevenue(accountId,saveId,b,{expectedCount:1,expectedAmount:100,detailAmounts:[101]}))
+    .rejects.toMatchObject({code:"23514"});
+  const afterRejects=await admin.query<{obligations:number;groups:number;details:number}>(`SELECT
+    (SELECT count(*)::int FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2
+      AND source_type='revenue.ai-catalog-group') obligations,
+    (SELECT count(*)::int FROM save_finance_ai_revenue_groups WHERE account_id=$1 AND save_id=$2) groups,
+    (SELECT count(*)::int FROM save_finance_ai_revenue_details WHERE account_id=$1 AND save_id=$2) details`,
+  [accountId,saveId]);
+  expect(afterRejects.rows[0]).toEqual({obligations:0,groups:0,details:0});
+
+  const obligationId=await seedOldAiRevenue(accountId,saveId,b,
+    {expectedCount:2,expectedAmount:100,detailAmounts:[40,60]});
+  const counters=await admin.query<{inserted_detail_count:string;inserted_detail_amount_cents:string;
+    persisted_detail_count:string;persisted_detail_amount_cents:string}>(`SELECT
+    g.inserted_detail_count::text inserted_detail_count,g.inserted_detail_amount_cents::text inserted_detail_amount_cents,
+    count(d.*)::text persisted_detail_count,coalesce(sum(d.amount_cents),0)::text persisted_detail_amount_cents
+    FROM save_finance_ai_revenue_groups g LEFT JOIN save_finance_ai_revenue_details d
+      ON d.account_id=g.account_id AND d.save_id=g.save_id AND d.group_obligation_id=g.group_obligation_id
+    WHERE g.account_id=$1 AND g.save_id=$2 AND g.group_obligation_id=$3
+    GROUP BY g.inserted_detail_count,g.inserted_detail_amount_cents`,[accountId,saveId,obligationId]);
+  expect(counters.rows[0]).toEqual({inserted_detail_count:"2",inserted_detail_amount_cents:"100",
+    persisted_detail_count:"2",persisted_detail_amount_cents:"100"});
+});
+
+test("recovery copy preserves revenue detail counters above JavaScript's safe integer",async()=>{
+  const {accountId,saveId,b}=await fixture(2);
+  const exact = "9007199254740993";
+  const obligationId = await seedOldAiRevenue(accountId,saveId,b,
+    {expectedAmount:exact,detailAmounts:[exact]});
+  const recovery = new PostgresSaveRecovery(admin);
+  const destination = `qa-control-${randomUUID()}`;
+  const report = await recovery.copy(saveId,destination);
+  expect(report.usable,report.diagnostics.join("; ")).toBe(true);
+  const loaded = await recovery.loadCopy(destination);
+  const group = loaded.tables.save_finance_ai_revenue_groups.find(row => row.group_obligation_id === obligationId);
+  expect(group).toMatchObject({ expected_amount_cents:exact,
+    inserted_detail_amount_cents:exact, inserted_detail_count:1 });
+  expect(loaded.tables.save_finance_ai_revenue_details).toEqual([
+    expect.objectContaining({ group_obligation_id:obligationId, amount_cents:exact })
+  ]);
+  const falsified=structuredClone(loaded);
+  falsified.tables.save_finance_ai_revenue_groups[0]!.inserted_detail_amount_cents="1";
+  expect(diagnoseSnapshot(falsified)).toContain("FINANCE_AI_REVENUE_RECONCILIATION_INVALID");
+},120_000);
+
+test("AI revenue detail guard rejects a wrong club or due date and rolls the transaction back",async()=>{
+  const {accountId,saveId,a,b}=await fixture(2);
+  await expect(seedOldAiRevenue(accountId,saveId,b,{expectedCount:2,expectedAmount:100,
+    detailAmounts:[50,50],detailClubIds:[b,a]})).rejects.toMatchObject({code:"23514"});
+  await expect(seedOldAiRevenue(accountId,saveId,b,{expectedCount:2,expectedAmount:100,
+    detailAmounts:[50,50],detailDueDates:["2026-01-31","2026-02-01"]})).rejects.toMatchObject({code:"23514"});
+  const after=await admin.query<{obligations:number;groups:number;details:number}>(`SELECT
+    (SELECT count(*)::int FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2
+      AND source_type='revenue.ai-catalog-group') obligations,
+    (SELECT count(*)::int FROM save_finance_ai_revenue_groups WHERE account_id=$1 AND save_id=$2) groups,
+    (SELECT count(*)::int FROM save_finance_ai_revenue_details WHERE account_id=$1 AND save_id=$2) details`,
+    [accountId,saveId]);
+  expect(after.rows[0]).toEqual({obligations:0,groups:0,details:0});
+});
 
 test("old AI revenue group settles exactly once after assuming its club",async()=>{
   const {accountId,saveId,a,b,context}=await fixture(2);
@@ -484,15 +603,18 @@ test("old AI revenue group settles exactly once after assuming its club",async()
   expect(settled).toBeDefined();
   const replay=await composition.financeApplication.processDue(context,key,2n);
   expect(replay).toMatchObject({replayed:true});
-  const state=await admin.query<{state:string;epoch:string;settlements:string}>(`SELECT
+  const state=await admin.query<{state:string;epoch:string;settlements:string;inserted_detail_count:string;
+    inserted_detail_amount_cents:string}>(`SELECT
     o.state,g.control_epoch::text epoch,
+    g.inserted_detail_count::text inserted_detail_count,g.inserted_detail_amount_cents::text inserted_detail_amount_cents,
     (SELECT count(*)::text FROM save_finance_transactions t WHERE t.account_id=o.account_id
       AND t.save_id=o.save_id AND t.source_id=o.obligation_id::text
       AND t.source_type='finance.obligation-settlement') settlements
     FROM save_finance_obligations o JOIN save_finance_ai_revenue_groups g
       ON g.account_id=o.account_id AND g.save_id=o.save_id AND g.group_obligation_id=o.obligation_id
     WHERE o.account_id=$1 AND o.save_id=$2 AND o.obligation_id=$3`,[accountId,saveId,obligationId]);
-  expect(state.rows[0]).toEqual({state:"settled",epoch:"0",settlements:"1"});
+  expect(state.rows[0]).toEqual({state:"settled",epoch:"0",settlements:"1",
+    inserted_detail_count:"1",inserted_detail_amount_cents:"100"});
   const finance=await composition.financeApplication.reconcile(context,b);
   expect(finance).toMatchObject({balanceCents:"1100",operationalRevenueCents:"100",reconciled:true});
   expect(a).not.toBe(b);
@@ -501,6 +623,10 @@ test("old AI revenue group settles exactly once after assuming its club",async()
 for (const model of [1,2] as const) test(`old AI payroll remains payable after assuming its club in model ${model}`, async () => {
   const {accountId,saveId,a,b,context} = await fixture(model);
   const obligationId = await seedOldAiPayroll(accountId,saveId,b,model);
+  await expect(admin.query(`UPDATE save_finance_ai_payroll_groups
+    SET inserted_detail_count=1,inserted_detail_amount_cents=1
+    WHERE account_id=$1 AND save_id=$2 AND group_obligation_id=$3`,
+  [accountId,saveId,obligationId])).rejects.toMatchObject({code:"55000"});
   const moved = await composition.worldAdvance.transitionControlledClub(context,randomUUID(),1n,b);
   expect(moved).toMatchObject({fromClubId:a,toClubId:b,revision:"2",epoch:"1"});
   const page = await composition.financeApplication.aiPayrollDetails(context,b,obligationId,1,50);
@@ -576,6 +702,10 @@ for (const model of [1,2] as const) test(`old AI payroll remains payable after a
       .toBe(true);
     expect(loadSaveSnapshot(upgraded).tables.save_finance_ai_payroll_groups?.[0])
       .toMatchObject({club_id:b,control_epoch:0});
+    const falsifiedPayroll=structuredClone(upgraded);
+    falsifiedPayroll.tables.save_finance_ai_payroll_groups![0]!.inserted_detail_count=1;
+    falsifiedPayroll.tables.save_finance_ai_payroll_groups![0]!.inserted_detail_amount_cents="1";
+    expect(diagnoseSnapshot(falsifiedPayroll)).toContain("FINANCE_AI_PAYROLL_RECONCILIATION_INVALID");
     const stored = await admin.query<{snapshot:{save:Record<string,unknown>;tables:Record<string,Array<Record<string,unknown>>>}|null;
       storage_mode:string;chunk_count:number|null;total_bytes:string|null}>(
       "SELECT snapshot,storage_mode,chunk_count,total_bytes::text FROM save_recovery_copies WHERE source_save_id=$1 ORDER BY created_at DESC LIMIT 1",[saveId]);

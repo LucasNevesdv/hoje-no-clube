@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isDiagnosticWorldAdvanceFailure } from "../../src/modules/world-time/application/failure-classification.js";
 import { WorldAdvance } from "../../src/modules/world-time/application/world-advance.js";
+import { FinanceObligationOriginConflictError } from "../../src/modules/finance/domain/obligations.js";
 
 describe("classificacao finita de falhas do relogio", () => {
   it.each([
@@ -29,6 +30,22 @@ describe("classificacao finita de falhas do relogio", () => {
 
   it("mantem divergencia de cursor como diagnostico", () => {
     expect(isDiagnosticWorldAdvanceFailure("WORLD_DATE_DIVERGED")).toBe(true);
+    expect(isDiagnosticWorldAdvanceFailure("FINANCE_OBLIGATION_ORIGIN_CONFLICT")).toBe(true);
+  });
+
+  it("classifica conflito de origem no dia atomico como diagnostico duravel", async () => {
+    const failures: Array<{status:string;code:string}> = [];
+    const job = { id:"job", account_id:"account", save_id:"save", origin_date:"2027-01-01",
+      target_date:"2027-01-02", cursor_date:"2027-01-01", processing_date:null,
+      status:"running", stop_match_id:null, failure_code:null, steps:0 };
+    const advance = new WorldAdvance({ claim:async()=>job,
+      fail:async (_id:string,_owner:string,status:string,code:string)=>{ failures.push({status,code}); } } as never,
+      { execute:async()=>{ throw new FinanceObligationOriginConflictError(); } } as never,
+      { next:()=>"owner" } as never, {} as never,
+      { runStep:async()=>({claimed:false}) }, { runStep:async()=>({claimed:false}) },
+      { process:async()=>{ throw new Error("unreachable"); } });
+    await expect(advance.runStep("save")).rejects.toBeInstanceOf(FinanceObligationOriginConflictError);
+    expect(failures).toEqual([{status:"diagnostic",code:"FINANCE_OBLIGATION_ORIGIN_CONFLICT"}]);
   });
 
   it.each([

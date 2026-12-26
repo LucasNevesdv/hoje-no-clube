@@ -438,10 +438,17 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   for (const [id, group] of payrollById) {
     const totals = payrollDetailsByGroup.get(id);
     const detailsMode = group.details_mode ?? "individual";
+    const storedCount = group.inserted_detail_count;
+    const storedAmount = group.inserted_detail_amount_cents;
+    const hasCount = storedCount !== undefined && storedCount !== null;
+    const hasAmount = storedAmount !== undefined && storedAmount !== null;
     if ((detailsMode !== "individual" && detailsMode !== "aggregate") ||
         (detailsMode === "individual" && (!totals || totals.count !== group.expected_count ||
           totals.sum.toString() !== String(group.expected_amount_cents))) ||
-        (detailsMode === "aggregate" && totals !== undefined))
+        (detailsMode === "aggregate" && totals !== undefined) || hasCount !== hasAmount ||
+        (hasCount && (typeof storedCount !== "number" || !Number.isSafeInteger(storedCount) ||
+          storedCount !== (totals?.count ?? 0) ||
+          parseStoredInteger(storedAmount, false, true) !== (totals?.sum ?? 0n))))
       issues.push("FINANCE_AI_PAYROLL_RECONCILIATION_INVALID");
   }
   for (const obligation of obligations) {
@@ -502,8 +509,15 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   }
   for (const [id, group] of revenueById) {
     const totals = revenueDetailsByGroup.get(id);
+    const storedCount = group.inserted_detail_count;
+    const storedAmount = group.inserted_detail_amount_cents;
+    const hasCount = storedCount !== undefined && storedCount !== null;
+    const hasAmount = storedAmount !== undefined && storedAmount !== null;
     if (!totals || totals.count !== group.expected_count ||
-        totals.sum.toString() !== String(group.expected_amount_cents))
+        totals.sum.toString() !== String(group.expected_amount_cents) || hasCount !== hasAmount ||
+        (hasCount && (typeof storedCount !== "number" || !Number.isSafeInteger(storedCount) ||
+          storedCount !== (totals?.count ?? 0) ||
+          parseStoredInteger(storedAmount, false, true) !== (totals?.sum ?? 0n))))
       issues.push("FINANCE_AI_REVENUE_RECONCILIATION_INVALID");
   }
   for (const obligation of obligations) {

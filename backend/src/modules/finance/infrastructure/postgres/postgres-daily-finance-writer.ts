@@ -12,16 +12,28 @@ const chunks = <T>(rows: readonly T[], size = 5000): T[][] => {
 /** Persists one planned civil date in the caller's transaction, in FK order. */
 export class PostgresDailyFinanceWriter {
   private queryMs = 0;
-  constructor(private readonly db: PostgresQueryExecutor) {}
+  private diagnosticQueryCount = 0;
+  private diagnosticSerializedJsonUtf8Bytes = 0;
+  constructor(private readonly db: PostgresQueryExecutor, private readonly collectDiagnostics = false,
+    private readonly measureDeferredConstraints = false) {}
 
   private async measuredQuery(text: string, values?: readonly unknown[]) {
     const started = performance.now();
+    if (this.collectDiagnostics) this.diagnosticQueryCount += 1;
     try { return await this.db.query(text, values); }
     finally { this.queryMs += performance.now() - started; }
   }
 
   async write(context: SaveContext, career: FinanceCareer, plan: DailyFinancePlan): Promise<Record<string, number>> {
+    this.diagnosticQueryCount = 0;
+    this.diagnosticSerializedJsonUtf8Bytes = 0;
     const stages: Record<string, number> = {};
+    const diagnosticCounts: Record<string, number> | null = this.collectDiagnostics ? {} : null;
+    const recordRows = (name: string, rows: number, chunkSize?: number) => {
+      if (!diagnosticCounts) return;
+      diagnosticCounts[`diagnostics.${name}.rows`] = rows;
+      if (chunkSize !== undefined) diagnosticCounts[`diagnostics.${name}.chunks`] = Math.ceil(rows / chunkSize);
+    };
     let stageStarted = performance.now();
     let queryAtMark = this.queryMs;
     let serializedSinceMark = 0;
@@ -29,6 +41,7 @@ export class PostgresDailyFinanceWriter {
       const started = performance.now();
       const json = JSON.stringify(value);
       serializedSinceMark += performance.now() - started;
+      if (this.collectDiagnostics) this.diagnosticSerializedJsonUtf8Bytes += Buffer.byteLength(json, 'utf8');
       return json;
     };
     const mark = (name: string) => {
@@ -59,8 +72,12 @@ export class PostgresDailyFinanceWriter {
     }
     for (const row of plan.overdue) openingClubs.add(row.clubId);
     for (const row of plan.alerts) openingClubs.add(row.clubId);
-    if (openingClubs.size) await this.ensureOpenings(context, [...openingClubs]);
+    recordRows('openingCandidates', openingClubs.size, 5000);
+    const openingRowsInserted = openingClubs.size
+      ? await this.ensureOpenings(context, [...openingClubs]) : 0;
+    recordRows('openingRowsInserted', openingRowsInserted);
     mark('openingsMs');
+    recordRows('receipts', plan.receipts.length, 5000);
     for (const batch of chunks(plan.receipts)) {
       const result = await this.measuredQuery(
         `INSERT INTO command_receipts(command_id,account_id,save_id,idempotency_key,command_type,
@@ -82,6 +99,7 @@ export class PostgresDailyFinanceWriter {
       if (priorSeqScan !== 'on' && priorSeqScan !== 'off') throw new Error('FINANCE_DAILY_SEQSCAN_SETTING_INVALID');
       await this.measuredQuery('SET LOCAL enable_seqscan = off');
     }
+    recordRows('events', plan.events.length, 5000);
     for (const batch of chunks(plan.events)) {
       const result = await this.measuredQuery(
         `INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,
@@ -94,6 +112,7 @@ export class PostgresDailyFinanceWriter {
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_EVENT_WRITE_CONFLICT');
     }
     mark('eventsMs');
+    recordRows('outbox', plan.events.length, 5000);
     for (const batch of chunks(plan.events)) {
       const result = await this.measuredQuery(
         `INSERT INTO event_outbox(event_id,account_id,save_id)
@@ -103,6 +122,7 @@ export class PostgresDailyFinanceWriter {
     }
     if (priorSeqScan !== null) await this.measuredQuery(`SET LOCAL enable_seqscan = ${priorSeqScan}`);
     mark('outboxMs');
+    recordRows('transactions', plan.settlements.length, 5000);
     for (const batch of chunks(plan.settlements)) {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_transactions(transaction_id,account_id,save_id,source_sha256,
@@ -119,6 +139,7 @@ export class PostgresDailyFinanceWriter {
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_TRANSACTION_WRITE_CONFLICT');
     }
     mark('transactionsMs');
+    recordRows('entries', plan.settlements.length * 2, 5000);
     for (const batch of chunks(plan.settlements, 2500)) {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_entries(account_id,save_id,transaction_id,source_sha256,
@@ -143,6 +164,9 @@ export class PostgresDailyFinanceWriter {
       if (result.rowCount !== 2 * batch.length) throw new Error('FINANCE_DAILY_ENTRY_WRITE_CONFLICT');
     }
     mark('entriesMs');
+    if (plan.aiPayrollGroups.some(group => group.clubId === career.selectedClubId))
+      throw new Error('FINANCE_DAILY_CONTROLLED_CLUB_PAYROLL_GROUP_INVALID');
+    recordRows('payrollGroups', plan.aiPayrollGroups.length, 5000);
     for (const batch of chunks(plan.aiPayrollGroups)) {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_ai_payroll_groups(account_id,save_id,group_obligation_id,
@@ -153,13 +177,15 @@ export class PostgresDailyFinanceWriter {
            category text,competence text,"dueDate" text,"memberCount" integer,"amountCents" text,"detailsMode" text)`,
         [context.accountId, context.saveId, career.catalogVersion,
           serialize(batch.map(group => ({ ...group, memberCount: group.members.length,
-            detailsMode: group.clubId === career.selectedClubId ? 'individual' : 'aggregate', members: undefined })))]);
+            detailsMode: 'individual', members: undefined })))]);
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_AI_GROUP_WRITE_CONFLICT');
     }
     mark('aiGroupHeadersMs');
-    const aiDetails = plan.aiPayrollGroups.filter(group => group.clubId === career.selectedClubId)
-      .flatMap(group => group.members.map(member => ({ ...member.input,
-        groupObligationId: group.groupObligationId, originFingerprint: member.originFingerprint })));
+    const aiDetails = plan.aiPayrollGroups.flatMap(group => group.members.map(member => ({
+      ...member.input, groupObligationId: group.groupObligationId,
+      originFingerprint: member.originFingerprint
+    })));
+    recordRows('payrollDetails', aiDetails.length, 10000);
     for (const batch of chunks(aiDetails, 10000)) {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_ai_payroll_details(account_id,save_id,group_obligation_id,
@@ -169,12 +195,14 @@ export class PostgresDailyFinanceWriter {
            r."clubId",r.category,r."dueDate"::date,r."beneficiaryId",r."beneficiaryName",
            r."amountCents"::bigint,r."originFingerprint"
          FROM jsonb_to_recordset($3::jsonb) AS r("groupObligationId" text,"sourceType" text,
-           "sourceId" text,"installmentNumber" integer,"clubId" text,category text,"dueDate" text,
-           "beneficiaryId" text,"beneficiaryName" text,"amountCents" text,"originFingerprint" text)`,
+           "sourceId" text,"installmentNumber" integer,"clubId" text,category text,
+           "dueDate" text,"beneficiaryId" text,"beneficiaryName" text,
+           "amountCents" text,"originFingerprint" text)`,
         [context.accountId, context.saveId, serialize(batch)]);
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_AI_DETAIL_WRITE_CONFLICT');
     }
     mark('aiGroupDetailsMs');
+    recordRows('revenueGroups', plan.aiRevenueGroups.length, 5000);
     for (const batch of chunks(plan.aiRevenueGroups)) {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_ai_revenue_groups(account_id,save_id,group_obligation_id,
@@ -192,6 +220,7 @@ export class PostgresDailyFinanceWriter {
       ...member.input, groupObligationId: group.groupObligationId,
       originFingerprint: member.originFingerprint
     })));
+    recordRows('revenueDetails', aiRevenueDetails.length, 5000);
     for (const batch of chunks(aiRevenueDetails)) {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_ai_revenue_details(account_id,save_id,group_obligation_id,
@@ -207,6 +236,7 @@ export class PostgresDailyFinanceWriter {
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_AI_REVENUE_DETAIL_WRITE_CONFLICT');
     }
     mark('aiRevenueGroupDetailsMs');
+    recordRows('obligations', plan.obligations.length, 5000);
     for (const batch of chunks(plan.obligations)) {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_obligations(obligation_id,account_id,save_id,source_sha256,
@@ -247,6 +277,7 @@ export class PostgresDailyFinanceWriter {
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_OBLIGATION_WRITE_CONFLICT');
     }
     mark('obligationInsertsMs');
+    recordRows('settlementUpdates', existingSettlements.length, 5000);
     for (const batch of chunks(existingSettlements)) {
       const result = await this.measuredQuery(
         `UPDATE save_finance_obligations o SET state='settled',settled_game_date=r."gameDate"::date,
@@ -261,6 +292,7 @@ export class PostgresDailyFinanceWriter {
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_SETTLEMENT_STATE_CONFLICT');
     }
     mark('existingSettlementUpdatesMs');
+    recordRows('overdueUpdates', existingOverdue.length, 5000);
     for (const batch of chunks(existingOverdue)) {
       const result = await this.measuredQuery(
         `UPDATE save_finance_obligations o SET state='overdue'
@@ -271,7 +303,7 @@ export class PostgresDailyFinanceWriter {
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_OVERDUE_STATE_CONFLICT');
     }
     mark('existingOverdueUpdatesMs');
-    await this.writeAlerts(context, plan.alerts, serialize);
+    await this.writeAlerts(context, plan.alerts, serialize, diagnosticCounts);
     mark('alertsMs');
     const byStage = new Map(plan.progress.map(row => [row.stage, row]));
     for (const row of byStage.values()) {
@@ -291,10 +323,24 @@ export class PostgresDailyFinanceWriter {
       if (result.rowCount !== 1) throw new Error('FINANCE_DAILY_REVISION_CONFLICT');
     }
     mark('progressAndRevisionMs');
+    if (this.measureDeferredConstraints) {
+      let validationStarted = performance.now();
+      await this.measuredQuery('SET CONSTRAINTS finance_validation_at_commit IMMEDIATE');
+      stages['diagnostics.financeValidationConstraintMs'] = performance.now() - validationStarted;
+      validationStarted = performance.now();
+      await this.measuredQuery('SET CONSTRAINTS ai_group_validation_at_commit IMMEDIATE');
+      stages['diagnostics.aiGroupValidationConstraintMs'] = performance.now() - validationStarted;
+    }
+    if (diagnosticCounts) {
+      diagnosticCounts['diagnostics.writerQueries'] = this.diagnosticQueryCount;
+      diagnosticCounts['diagnostics.serializedJsonUtf8Bytes'] = this.diagnosticSerializedJsonUtf8Bytes;
+      for (const [key, value] of Object.entries(diagnosticCounts)) stages[key] = value;
+    }
     return stages;
   }
 
-  private async ensureOpenings(context: SaveContext, clubIds: string[]): Promise<void> {
+  private async ensureOpenings(context: SaveContext, clubIds: string[]): Promise<number> {
+    let inserted = 0;
     for (const batch of chunks(clubIds)) {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_openings(account_id,save_id,source_sha256,club_id,
@@ -328,10 +374,13 @@ export class PostgresDailyFinanceWriter {
          ON CONFLICT (account_id,save_id,club_id) DO NOTHING`,
         [context.accountId, context.saveId, batch]);
       if (result.rowCount === null) throw new Error('FINANCE_DAILY_OPENING_WRITE_FAILED');
+      inserted += result.rowCount;
     }
+    return inserted;
   }
 
-  private async writeAlerts(context: SaveContext, actions: PlannedAlert[], serialize: (value: unknown) => string): Promise<void> {
+  private async writeAlerts(context: SaveContext, actions: PlannedAlert[], serialize: (value: unknown) => string,
+    diagnosticCounts: Record<string, number> | null): Promise<void> {
     // Multiple steps can update one day's alert. Only the final row is needed;
     // every intermediate event has already been appended in event order.
     const finalByKey = new Map<string, PlannedAlert>();
@@ -339,6 +388,11 @@ export class PostgresDailyFinanceWriter {
     for (const action of actions) {
       if (action.write === 'upsert') finalByKey.set(`${action.clubId}|${action.alert!.gameDate}`, action);
       else clears.set(`${action.clubId}|${action.write}`, action);
+    }
+    if (diagnosticCounts) {
+      diagnosticCounts['diagnostics.alertActions.rows'] = finalByKey.size + clears.size;
+      diagnosticCounts['diagnostics.alertActions.upsertChunks'] = Math.ceil(finalByKey.size / 5000);
+      diagnosticCounts['diagnostics.alertActions.clearQueries'] = clears.size;
     }
     for (const batch of chunks([...finalByKey.values()])) {
       const result = await this.measuredQuery(

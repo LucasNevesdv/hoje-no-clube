@@ -3,8 +3,10 @@ import type { SaveContext } from "../../save-context/domain/model.js";
 import type { FinanceTransaction } from "./transaction.js";
 import { FinanceInputError } from "../domain/ledger.js";
 import { addCalendarMonths } from "../domain/recurring-contracts.js";
-import { generateRecurringInputs } from "./recurring-inputs.js";
+import { aiPayrollGroupKey, generateRecurringInputs, groupAiPayrollInputs, groupAiRevenueInputs,
+  recurringIdentity } from "./recurring-inputs.js";
 import { calendarBounds, projectFinance, type FinanceOverview } from "../domain/overview.js";
+import { compareFinanceUtf8 } from "../domain/daily-due-plan.js";
 import { SaveLifecycleConflictError } from "../../save-context/application/errors.js";
 
 export function createFinanceOverviewQuery(unitOfWork: UnitOfWork<FinanceTransaction>, hasher: PayloadHasher) {
@@ -23,34 +25,58 @@ export function createFinanceOverviewQuery(unitOfWork: UnitOfWork<FinanceTransac
       const data = await tx.finance.readOverviewData(context, clubId, career.worldDate, bounds.start, page, pageSize, view === "full");
       if (!data) return null;
       const projected = [...data.commitments];
-      if (view === "full") {
-        const end = calendarBounds(career.worldDate, "year").end;
-        const contracts = await tx.finance.readProjectionContracts(context,career,clubId,end);
-        const identities = new Map(data.identities.map(row => [JSON.stringify([row.sourceType,row.sourceId,row.installmentNumber]),row]));
-        for (let cursor = contracts.origin.slice(0,7) + "-01"; cursor <= end; cursor = addCalendarMonths(cursor,1)) {
-          for (const stage of ["schedule","due"] as const) for (const row of generateRecurringInputs(contracts,cursor.slice(0,7),stage,hasher)) {
-            const identity = JSON.stringify([row.sourceType,row.sourceId,row.installmentNumber]);
-            const persisted = identities.get(identity);
-            if (persisted) {
-              if (persisted.cents !== row.amountCents || persisted.date !== row.dueDate || persisted.direction !== row.direction) {
-                throw new FinanceInputError("A projeção encontrou uma origem contratual divergente. Atualize a carreira e solicite a conferência do contrato.");
-              }
-              continue;
-            }
-            projected.push({id:identity,date:row.dueDate,cents:row.amountCents,direction:row.direction,
-              state:"projected",category:row.category,beneficiary:row.beneficiaryName});
+      const end = calendarBounds(career.worldDate, "year").end;
+      const contracts = await tx.finance.readProjectionContracts(context, career, clubId, end);
+      const identities = new Map(data.identities.map(row => [recurringIdentity(row), row]));
+      const legacyAggregatePayrollKeys = new Set(data.legacyAggregatePayrollKeys);
+      for (let cursor = career.worldDate.slice(0, 7) + "-01"; cursor <= end;
+        cursor = addCalendarMonths(cursor, 1)) {
+        if (cursor.slice(0, 7) < contracts.origin.slice(0, 7)) continue;
+        const generated = (["schedule", "due"] as const).flatMap(stage =>
+          generateRecurringInputs(contracts, cursor.slice(0, 7), stage, hasher)).filter(row =>
+            // An immutable aggregate-only legacy group is the historical
+            // authority for this club/category/month. Its members cannot be
+            // reconstructed after cuts or transfers from today's contracts.
+            !((row.sourceType === "salary.player" || row.sourceType === "salary.staff") &&
+              legacyAggregatePayrollKeys.has(aiPayrollGroupKey(row.clubId, row.category, cursor))));
+        const missing = generated.filter(row => {
+          const persisted = identities.get(recurringIdentity(row));
+          if (!persisted) return true;
+          if (persisted.cents !== row.amountCents || persisted.date !== row.dueDate ||
+              persisted.direction !== row.direction) {
+            throw new FinanceInputError("A projeção encontrou uma origem contratual divergente. Atualize a carreira e solicite a conferência do contrato.");
           }
+          return false;
+        });
+        const revenue = groupAiRevenueInputs(missing, career.selectedClubId, cursor,
+          hasher, generated);
+        const grouped = groupAiPayrollInputs(revenue.inputs, career.selectedClubId, cursor,
+          hasher, generated);
+        for (const row of grouped.inputs) {
+          const identity = recurringIdentity(row);
+          const persisted = identities.get(identity);
+          if (persisted) {
+            if (persisted.cents !== row.amountCents || persisted.date !== row.dueDate ||
+                persisted.direction !== row.direction) {
+              throw new FinanceInputError("A projeção encontrou uma origem contratual divergente. Atualize a carreira e solicite a conferência do contrato.");
+            }
+            continue;
+          }
+          projected.push({ id: identity, date: row.dueDate, cents: row.amountCents,
+            direction: row.direction, state: "projected", category: row.category,
+            beneficiary: row.beneficiaryName });
         }
       }
+      projected.sort((a, b) => compareFinanceUtf8(a.date, b.date) || compareFinanceUtf8(a.id, b.id));
       const sum = (state: string) => data.commitments.filter(row => row.direction === "payable" &&
         (state === "overdue" ? row.state === state : row.state === "scheduled" && row.date < career.worldDate))
         .reduce((total, row) => total + BigInt(row.cents), 0n).toString();
       return { saveId: context.saveId, clubId, gameDate: career.worldDate, revision: career.revision.toString(), period: bounds,
         summary: { openingCents: data.openingCents, cashCents: data.cashCents, netCents: data.netCents,
           revenueCents: data.revenueCents, expenseCents: data.expenseCents, overdueCents: sum("overdue"),
-          pendingProcessingCents: sum("pending"), next: data.commitments.find(row => row.date >= career.worldDate) ?? null },
+          pendingProcessingCents: sum("pending"), next: projected.find(row => row.date >= career.worldDate) ?? null },
         pagination: { page, pageSize, total: data.total },
-        ...(view === "full" ? { entries: data.entries, agenda: data.commitments, composition: data.composition,
+        ...(view === "full" ? { entries: data.entries, agenda: projected, composition: data.composition,
           projections: (["month", "year"] as const).map(kind => projectFinance(data.cashCents, career.worldDate,
             calendarBounds(career.worldDate, kind).end, projected, data.history)) } : {}) };
     }, { isolationLevel: "REPEATABLE READ", readOnly: true });

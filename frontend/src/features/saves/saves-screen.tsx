@@ -254,10 +254,17 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
     const requestedSaveId = route.saveId;
     const sequence = ++currentDetailRefreshSequence.current;
     try {
+      const controller = new AbortController();
+      const knownClubId = detail?.id === requestedSaveId ? detail.club.id : null;
+      const overlappingFinance = knownClubId
+        ? getFinance(requestedSaveId, knownClubId, "month", "summary", 1, controller.signal).catch(() => null)
+        : Promise.resolve(null);
       const updated = await getSave(requestedSaveId);
       if (sequence !== currentDetailRefreshSequence.current) return;
-      const controller = new AbortController();
-      const overview = await getFinance(updated.id, updated.club.id, "month", "summary", 1, controller.signal);
+      const candidate = await overlappingFinance;
+      const overview = candidate && candidate.saveId === updated.id && candidate.clubId === updated.club.id &&
+        candidate.revision === updated.revision
+        ? candidate : await getFinance(updated.id, updated.club.id, "month", "summary", 1, controller.signal);
       if (overview.saveId !== updated.id || overview.clubId !== updated.club.id || overview.revision !== updated.revision) {
         throw new Error("finance-refresh-stale");
       }

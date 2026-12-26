@@ -20,6 +20,37 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
     return result.rows[0] ?? null;
   }
 
+  async hasOnlyRecurringBatchEventsBetween(context: SaveContext, afterRevision: bigint, throughRevision: bigint): Promise<boolean> {
+    if (afterRevision < 0n || throughRevision <= afterRevision) return false;
+    const result = await this.executor.query<{ safe: boolean }>(`WITH revisions AS (
+      SELECT e.aggregate_revision, e.event_index, e.event_type, e.command_id, r.command_type
+      FROM events e
+      LEFT JOIN command_receipts r ON r.account_id=e.account_id AND r.save_id=e.save_id AND r.command_id=e.command_id
+      WHERE e.account_id=$1 AND e.save_id=$2
+        AND e.aggregate_revision>$3::bigint AND e.aggregate_revision<=$4::bigint
+    ), per_revision AS (
+      SELECT aggregate_revision, count(*) AS event_count,
+        count(DISTINCT event_index) AS distinct_indexes, min(event_index) AS min_index, max(event_index) AS max_index,
+        count(*) FILTER (WHERE event_type='finance.recurring-batch-recorded' AND event_index=0) AS batch_markers,
+        count(*) FILTER (WHERE NOT (
+          (event_type='finance.recurring-batch-recorded' AND event_index=0) OR
+          (event_type='finance.obligation-recorded' AND event_index>0)
+        )) AS invalid_events,
+        count(DISTINCT command_id) AS command_count,
+        count(*) FILTER (WHERE command_type='finance.recurring-batch') AS valid_receipts,
+        count(*) FILTER (WHERE command_type IS DISTINCT FROM 'finance.recurring-batch') AS invalid_receipts
+      FROM revisions GROUP BY aggregate_revision
+    )
+    SELECT count(*)=$4::bigint-$3::bigint
+      AND coalesce(min(aggregate_revision)=$3::bigint+1,FALSE)
+      AND coalesce(max(aggregate_revision)=$4::bigint,FALSE)
+      AND coalesce(bool_and(event_count=distinct_indexes AND min_index=0 AND max_index=event_count-1
+        AND batch_markers=1 AND invalid_events=0 AND command_count=1 AND valid_receipts=event_count
+        AND invalid_receipts=0),FALSE) AS safe
+    FROM per_revision`, [context.accountId, context.saveId, afterRevision.toString(), throughRevision.toString()]);
+    return result.rows[0]?.safe === true;
+  }
+
   async readNextMatch(context: SaveContext, clubId: string, from: string) {
     const result = await this.executor.query<{ match_id: string; match_date: string }>(`SELECT match_id,match_date::text FROM save_world_matches
       WHERE account_id=$1 AND save_id=$2 AND state='scheduled' AND (home_club_id=$3 OR away_club_id=$3)
@@ -85,6 +116,15 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
   async readJob(id: string) {
     const result = await this.executor.query<WorldAdvanceJobRecord>(`SELECT ${jobColumns} FROM save_world_advance_jobs WHERE id=$1`,[id]);
     return result.rows[0] ?? null;
+  }
+
+  async readContractAlertReceiptDate(context: SaveContext, commandId: string): Promise<string | null> {
+    const result = await this.executor.query<{date:string}>(
+      `SELECT effective_game_date::text AS date FROM events
+       WHERE account_id=$1 AND save_id=$2 AND command_id=$3::uuid
+         AND event_type='world.contract-alerts-recorded' LIMIT 1`,
+      [context.accountId,context.saveId,commandId]);
+    return result.rows[0]?.date ?? null;
   }
 
   async lockClaimedJob(id: string, owner: string): Promise<boolean> {
@@ -184,6 +224,13 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
              AND a.state='open' AND a.game_date<$3::date)
          OR (origin.start_date IS NOT NULL
            AND date_trunc('month',origin.start_date)::date<=months.current_month
+           AND $3::date >= CASE
+             WHEN date_trunc('month',origin.start_date)::date=months.current_month
+               OR extract(day FROM origin.start_date)=1 THEN months.current_end
+             ELSE (months.current_month +
+               (least(extract(day FROM origin.start_date)::int,
+                 extract(day FROM months.current_end)::int)-2)*interval '1 day')::date
+             END
            AND (schedule.account_id IS NULL OR NOT schedule.completed
              OR schedule.competence<months.current_month))
          OR (origin.start_date IS NOT NULL
@@ -208,6 +255,7 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
        ) origin ON true
        CROSS JOIN LATERAL (
          SELECT date_trunc('month',$3::date)::date current_month,
+           (date_trunc('month',$3::date)+interval '1 month - 1 day')::date current_end,
            CASE WHEN $3::date >= (date_trunc('month',$3::date)+interval '1 month - 1 day')::date
              THEN date_trunc('month',$3::date)::date
              ELSE (date_trunc('month',$3::date)-interval '1 month')::date END due_month

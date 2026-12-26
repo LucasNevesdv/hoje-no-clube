@@ -19,25 +19,27 @@ export default defineConfig({
     timezoneId: "America/Sao_Paulo",
     ...(diagnosticMode ? { trace: "retain-on-failure", screenshot: "only-on-failure" } : {})
   },
-  webServer: [
-    {
-      command: "node --import tsx backend/scripts/auth-e2e-server.ts",
-      url: `${apiBaseUrl}/healthz`,
-      reuseExistingServer: false,
-      timeout: 30_000,
-      stdout: "pipe",
-      env: {
-        API_HOST: "127.0.0.1", API_PORT: apiPort, API_LOG_LEVEL: "warn", AUTH_ALLOWED_ORIGIN: webBaseUrl,
-        ...(process.env.E2E_USE_OFFICIAL_CATALOG === "1" ? { E2E_USE_OFFICIAL_CATALOG: "1" } : {}),
-        ...(process.env.E2E_C5_STAGE_LOG_PATH ? { E2E_C5_STAGE_LOG_PATH: process.env.E2E_C5_STAGE_LOG_PATH } : {})
+  ...(process.env.E2E_C5_EXTERNAL_DEV === "1" ? {} : {
+    webServer: [
+      {
+        command: "node --import tsx backend/scripts/auth-e2e-server.ts",
+        url: `${apiBaseUrl}/healthz`,
+        reuseExistingServer: false,
+        timeout: 30_000,
+        stdout: "pipe",
+        env: {
+          API_HOST: "127.0.0.1", API_PORT: apiPort, API_LOG_LEVEL: "warn", AUTH_ALLOWED_ORIGIN: webBaseUrl,
+          ...(process.env.E2E_USE_OFFICIAL_CATALOG === "1" ? { E2E_USE_OFFICIAL_CATALOG: "1" } : {}),
+          ...(process.env.E2E_C5_STAGE_LOG_PATH ? { E2E_C5_STAGE_LOG_PATH: process.env.E2E_C5_STAGE_LOG_PATH } : {})
+        }
+      },
+      {
+        command: `npm run dev --workspace=@futebas/frontend -- --port ${webPort} --bypass-lock`,
+        url: webBaseUrl,
+        reuseExistingServer: false,
+        timeout: 30_000,
+        env: { VITE_API_BASE_URL: apiBaseUrl }
       }
-    },
-    {
-      command: `npm run dev --workspace=@futebas/frontend -- --port ${webPort} --bypass-lock`,
-      url: webBaseUrl,
-      reuseExistingServer: false,
-      timeout: 30_000,
-      env: { VITE_API_BASE_URL: apiBaseUrl }
-    }
-  ]
+    ]
+  })
 });

@@ -18,6 +18,7 @@ export interface WorldAdvanceRevenueProjection { origin: string; club: { id: str
 
 export interface WorldTimeStore {
   readSave(context: SaveContext): Promise<WorldAdvanceSaveRecord | null>;
+  hasOnlyRecurringBatchEventsBetween(context: SaveContext, afterRevision: bigint, throughRevision: bigint): Promise<boolean>;
   readNextMatch(context: SaveContext, clubId: string, from: string): Promise<{ match_id: string; match_date: string } | null>;
   readNextDueDate(context: SaveContext, after: string): Promise<string | null>;
   readRevenueProjection(context: SaveContext, clubId: string): Promise<WorldAdvanceRevenueProjection | null>;
@@ -25,6 +26,7 @@ export interface WorldTimeStore {
   readSalaryTerms(context: SaveContext, clubId: string, worldDate: string): Promise<EffectiveSalaryTerm[]>;
   readLatestJob(context: SaveContext): Promise<WorldAdvanceJobRecord | null>;
   readJob(id: string): Promise<WorldAdvanceJobRecord | null>;
+  readContractAlertReceiptDate(context: SaveContext, commandId: string): Promise<string | null>;
   retryRecoverableJob(context: SaveContext, id: string): Promise<WorldAdvanceJobRecord | null>;
   lockClaimedJob(id: string, owner: string): Promise<boolean>;
   hasActiveJob(context: SaveContext): Promise<boolean>;

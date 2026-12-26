@@ -33,15 +33,17 @@ function readArguments(args: string[]): WorkerArguments {
 
 const options = readArguments(process.argv.slice(2));
 if (process.env.FUTEBAS_PERF_PROFILE_FILE && options.target !== "test") throw new Error("Performance profile is restricted to test worker");
-const c5TelemetryEnabled = options.target === "test";
+const c5TelemetryEnabled = options.target === "test" || process.env.FUTEBAS_C5_DIAGNOSTICS === "1";
+const IDLE_POLL_INTERVAL_MS = 250;
 async function profileC5Phase<T>(phase: "worker.recurring" | "worker.due" | "worker.world", action: () => Promise<T>): Promise<T> {
   if (!c5TelemetryEnabled) return profile(phase, action);
   const startedAt = new Date().toISOString();
   const started = performance.now();
-  console.info("FUTEBAS_C5_PHASE_START " + JSON.stringify({ phase, startedAt }));
-  try { return await profile(phase, action); }
-  finally { console.info("FUTEBAS_C5_PHASE_END " + JSON.stringify({ phase, startedAt,
-    endedAt: new Date().toISOString(), durationMs: performance.now() - started })); }
+  const result = await profile(phase, action);
+  if (result && typeof result === 'object' && 'claimed' in result && result.claimed)
+    console.info("FUTEBAS_C5_PHASE_END " + JSON.stringify({ phase, startedAt,
+      endedAt: new Date().toISOString(), durationMs: performance.now() - started }));
+  return result;
 }
 const composition = createBackendComposition(options.target);
 let stopping = false;
@@ -76,6 +78,15 @@ try {
   const run = async (): Promise<boolean> => {
     const step = await profile("worker.initialization", () => composition.worldInitializationWorker.runStep({ saveId: options.saveId, batchSize: options.batchSize }));
     if (step.claimed && step.saveId) console.info(`Inicialização ${step.saveId}: etapa ${step.stage ?? "final"}${step.terminal ? ` (${step.terminal})` : ""}.`);
+    let worldClaimed = false;
+    try {
+      const worldStep = await profileC5Phase("worker.world", () => composition.worldAdvance.runStep(options.saveId));
+      worldClaimed = worldStep.claimed;
+      if (worldStep.claimed && worldStep.jobId) console.info(`Calendário da carreira: ${worldStep.status ?? "em processamento"}.`);
+    } catch (error) {
+      console.error("Falha transitória no avanço do calendário; o job permanece retomável.", error instanceof Error ? error.message : "Falha desconhecida");
+      if (options.once || options.maxSteps !== undefined) process.exitCode = 1;
+    }
     let financeClaimed = false;
     try {
       const recurringStep = await profileC5Phase("worker.recurring", () => composition.financeRecurringWorker.runStep({ saveId: options.saveId }));
@@ -93,15 +104,6 @@ try {
     } catch (error) {
       console.error("Falha transitória no processamento de obrigações; a inicialização do mundo continuará retomável.",
         error instanceof Error ? `${error.name}: ${error.message}` : "Falha desconhecida");
-      if (options.once || options.maxSteps !== undefined) process.exitCode = 1;
-    }
-    let worldClaimed = false;
-    try {
-      const worldStep = await profileC5Phase("worker.world", () => composition.worldAdvance.runStep(options.saveId));
-      worldClaimed = worldStep.claimed;
-      if (worldStep.claimed && worldStep.jobId) console.info(`Calendário da carreira: ${worldStep.status ?? "em processamento"}.`);
-    } catch (error) {
-      console.error("Falha transitória no avanço do calendário; o job permanece retomável.", error instanceof Error ? error.message : "Falha desconhecida");
       if (options.once || options.maxSteps !== undefined) process.exitCode = 1;
     }
     return step.claimed || financeClaimed || worldClaimed;
@@ -132,7 +134,7 @@ try {
       } finally {
         runningStep = null;
       }
-      schedule(worked ? 0 : 1000);
+      schedule(worked ? 0 : IDLE_POLL_INTERVAL_MS);
     };
     await poll();
   }

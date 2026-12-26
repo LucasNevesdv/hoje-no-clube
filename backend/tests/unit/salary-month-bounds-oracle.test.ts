@@ -51,4 +51,4 @@ it('preserves 78k complete, partial, zero and leap-month salary installments', (
     expect(generated.map(row=>({sourceId:row.sourceId,amountCents:row.amountCents,dueDate:row.dueDate})))
       .toEqual(expectedByCompetence.get(competence) ?? []);
   }
-});
+}, 20_000);

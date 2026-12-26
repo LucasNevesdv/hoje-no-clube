@@ -278,7 +278,7 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
       let phase: "month" | "rollover" = "month";
       while (after.worldDate < nextDate(lastDay)) {
         const requestStarted = performance.now();
-        const request = await composition.worldAdvance.request(context, randomUUID(), BigInt(after.revision));
+        const request = await composition.worldAdvance.request(context, randomUUID(), BigInt(after.revision), after.worldDate);
         const requestMs = performance.now() - requestStarted;
         expect(request.job?.targetDate).toBe(nextDate(after.worldDate));
         expect(request.noCommitment).toBe(false);

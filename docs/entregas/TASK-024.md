@@ -1,5 +1,221 @@
 # TASK-024 — Relógio mundial e processamento de eventos
 
+## Continuação e pesquisa aplicada — PC 2, 26/12/2026
+
+Lucas autorizou expressamente o protótipo de preparação financeira antes do vencimento. A [decisão de protótipo](../decisoes/2026-12-26-task024-prototipo-preparacao-financeira.md) registra invariantes e fontes examinadas: estado pendente/publicado, identidade idempotente, lançamentos balanceados, outbox transacional e exclusão de origens sob concorrência. A revisão arquitetural concluiu que um estado `pending` nas tabelas atuais é possível, mas exige ajustar FK grupo→obrigação, validação diferida, guardas de origem, invalidação por mudança salarial, consultas e recuperação. Nenhuma ativação antecipada foi publicada neste checkpoint.
+
+A migration 0057 substituiu a recontagem repetida dos detalhes de folha IA por contadores incrementais por instrução. A migration 0058 restringiu grupos novos do papel de runtime ao modo com detalhe individual e impediu atualizar contadores depois da transação de criação; grupos históricos em modo agregado continuam restauráveis pelo migrator. O snapshot de recuperação agora compara os contadores, quando existentes, aos detalhes físicos, também para receita IA. Integrações `controlled-club` e `finance-ledger` passaram 22/22 após 0057; `controlled-club` passou 15/15 após 0058 e a validação de cópia. Typecheck passou. A suíte integral **anterior a 0057/0058** passou 56 arquivos/301 testes em 435,11 s; não representa a regressão final da nova migration.
+
+O [ensaio anual oficial após 0057](evidencias/TASK-024/pc2-c5/2026-12-26T20-34-47-198Z-37627b8d/) usou `npm run dev`, Chromium e PostgreSQL QA com 3.326 clubes. Em 60 avanços, dois dias comuns excederam 1.500 ms: 01→02/01 levou 1.596 ms e 02→03/02 levou 1.900 ms. Os fechamentos 30→31/01 e 27→28/02 levaram 27.929 e 30.208 ms; as viradas 31→01 sem fechamento levaram 557 e 884 ms. O teste correu com limites diagnósticos de 120 s para coletar todas as evidências; **ambos os limites de produto falharam**. A conta, o save e os jobs descartáveis terminaram em 0/0/0. Comparada à série final anterior (28.643/32.264 ms), a redução mensal foi pequena e não autoriza extrapolar ganho estável; ainda faltam ensaios pareados. A nova guarda 0058 não estava presente nessa medição e não altera o fluxo normal de gravação individual.
+
+**Estado:** TASK-024 `EM_ANDAMENTO`, sem publicação ou aceite; TASK-025 `NAO_INICIADA`. O próximo passo é provar uma preparação pendente e publicação atômica com exclusão mútua de origens, incluindo o custo nos dias comuns, antes de repetir os gates completos.
+
+## Checkpoint de integridade e desempenho — PC 2, 26/12/2026
+
+O candidato atual permanece **EM_ANDAMENTO**. A revisão independente com
+GPT-6.2 Sol rejeitou o fast path salarial experimental: a busca limitada por
+data podia ignorar uma origem já materializada com vencimento diferente; a
+gravação `details_mode='aggregate'` sem detalhes individuais contrariava a
+[decisão de granularidade](../decisoes/2026-12-21-task024-proposta-granularidade-folha-ia.md).
+O fast path foi revertido. Os dois writers agora gravam grupos com detalhes
+individuais imutáveis e origem única. O leitor financeiro reconcilia grupos
+legados sem detalhes quando o gestor assume o clube após a competência.
+Recibos antigos de avanço continuam reproduzíveis; conflito permanente de
+origem no dia atômico vira diagnóstico, sem confirmar a data.
+
+O caminho real `npm run dev` → Chromium → clique → PostgreSQL, catálogo oficial
+de 3.326 clubes, com séries anuais e cruzadas e limpeza comprovada das contas,
+saves e jobs descartáveis:
+
+| Série | Pior dia comum | Fechamento 30→31/01 | Fechamento 27→28/02 | Viradas sem diagnóstico | Resultado |
+|---|---:|---:|---:|---:|---|
+| Sem telemetria, detalhes individuais | 1.385 ms | 30.283 ms | 29.213 ms | 757 / 605 ms | Gate de 10 s falhou |
+| Telemetria, detalhes individuais, lote de 10 mil | 1.598 ms | 30.346 ms | 34.162 ms | 1.229 / 887 ms | Perfil diagnóstico; ambos os tetos falharam |
+| Telemetria, lote experimental de 30 mil | 7.279 ms | 26.680 ms | 31.321 ms | 743 / 899 ms | Lote revertido |
+| Candidato final anual, 60 avanços | 1.207 ms | 28.701 ms | 29.184 ms | 903 / 614 ms | Dia comum passou; fechamentos falharam |
+| Integridade revisada, primeira UI utilizável, 60 avanços | 1.217 ms | 28.643 ms | 32.264 ms | 815 / 842 ms | Dia comum passou; fechamentos falharam |
+
+Na [série anual final](evidencias/TASK-024/pc2-c5/2026-12-26T19-06-02-736Z-23fd82c2/),
+o teste atribuiu ao próprio job 11.656 efeitos financeiros em 31/01 e 12.552
+em 28/02; o limite de 10 s foi aplicado a esses fechamentos. Os demais 55
+dias comuns tiveram máximo de 1.207 ms. O toque em telefone deitado levou
+987 ms. A UI e o livro foram conferidos; o teardown registrou zero contas,
+saves e jobs residuais.
+
+| Série cruzada final | Pior dia comum | Fechamento 30→31/07 | Fechamento 30→31/08 | Viradas sem diagnóstico | Resultado |
+|---|---:|---:|---:|---:|---|
+| 63 avanços, detalhes individuais | 10.514 ms | 26.605 ms | 30.382 ms | 881 / 876 ms | Ambos os tetos falharam |
+| Leitura de identidades por grupo, 63 avanços sem telemetria | 1.517 ms | 36.289 ms | 34.279 ms | 931 / 882 ms | Leitura corrigida; ambos os tetos ainda falharam |
+| Leitura e polling adaptativo, 63 avanços sem telemetria | 1.203 ms | 46.575 ms | 32.511 ms | 830 / 901 ms | Dias comuns passaram; fechamentos falharam |
+| Integridade revisada, primeira UI utilizável, 63 avanços | 1.252 ms | 29.306 ms | 29.129 ms | 620 / 515 ms | Dias comuns passaram; fechamentos falharam |
+
+Na [série cruzada](evidencias/TASK-024/pc2-c5/2026-12-26T19-17-12-188Z-5d001148/),
+os fechamentos tiveram respectivamente 10.038 e 12.436 efeitos financeiros
+atribuídos aos jobs. O toque levou 1.123 ms. Entre 20 e 24/07, o job do dia
+foi confirmado em menos de 1 s, mas a consulta HTTP do resumo financeiro
+chegou a 9.781 ms e a UI a 10.514 ms; em 25/07 essa consulta levou 77 ms.
+A variação foi investigada na etapa SQL `identities` abaixo. A série terminou com conciliação,
+capturas reais e zero resíduos da conta descartável. Os limites diagnósticos
+de 120.000 ms permitiram coletar o percurso; o `pass` do Playwright **não
+representa aprovação dos limites de produto**.
+
+A [instrumentação temporária](evidencias/TASK-024/pc2-c5/finance-profile-cross-20261226.jsonl)
+isolou a consulta `identities`: ela cresceu até 4.029 ms em 22/07 e caiu a
+9,66 ms em 23/07, ainda no mesmo mês. A leitura agora começa nos grupos do
+clube consultado e usa o índice existente para buscar seus detalhes. Na
+[repetição instrumentada](evidencias/TASK-024/pc2-c5/finance-profile-cross-after-20261226.jsonl),
+a etapa de 22/07 levou 3,4 ms. Os testes PostgreSQL de grupo salarial e de
+receita passaram 15/15; não foi necessário adicionar índice nem alterar os
+dados financeiros. Na [repetição sem telemetria](evidencias/TASK-024/pc2-c5/2026-12-26T19-42-55-749Z-b5b87021/),
+o GET financeiro antes lento levou 63 ms, mas o clique ainda chegou a
+1.517 ms, 17 ms acima do limite de dia comum. Os fechamentos continuaram
+acima de 10 s. As séries terminaram com zero conta/save/job residual.
+A [série final após ajustar a cadência de consulta](evidencias/TASK-024/pc2-c5/2026-12-26T19-49-20-891Z-3aebe3ba/)
+registrou 58 dias comuns com pior tempo de 1.203 ms, toque em 1.028 ms e
+fechamentos em 46.575 e 32.511 ms. O polling consulta mais cedo durante
+os dois primeiros segundos de um job e reduz a frequência em jobs longos.
+Não há resultado atribuído à mudança de plano do PostgreSQL ou ganho mensal
+alegado: os fechamentos seguem muito acima do teto, e o pior observado nesta
+série foi 46.575 ms. A instrumentação temporária foi retirada do código;
+seus dois arquivos JSONL permanecem somente como evidência diagnóstica.
+
+As séries [anual definitiva](evidencias/TASK-024/pc2-c5/2026-12-26T20-16-47-791Z-a5e47203/)
+e [cruzada definitiva](evidencias/TASK-024/pc2-c5/2026-12-26T20-13-56-756Z-ff51cbdd/)
+incluem a correção posterior da leitura de origens com vencimento em mês
+divergente, a observação de dois avanços em outra aba sem reload e a medição
+do primeiro quadro em que data, confirmação e financeiro estão juntos.
+Anual: 55 dias comuns até 1.217 ms, fechamentos 28.643/32.264 ms e toque
+1.032 ms. Cruzada: 58 dias comuns até 1.252 ms, fechamentos 29.306/29.129 ms
+e toque 912 ms. Os arquivos `observer-two-tabs.json` mostram a data mundial e
+o financeiro da aba observadora atualizados em ambas as séries; conta, save e
+jobs descartáveis foram removidos em cada teardown. O maior fechamento
+observado em qualquer série deste candidato foi 46.575 ms.
+
+A [série instrumentada com lotes de 10 mil](evidencias/TASK-024/pc2-c5/2026-12-26T18-26-24-865Z-0e0b62dc/)
+registra o perfil detalhado, separado da execução sem telemetria.
+
+A [série sem telemetria](evidencias/TASK-024/pc2-c5/2026-12-26T18-23-08-161Z-32fe0613/) foi medida com limites
+diagnósticos de 120.000 ms, exclusivamente para coletar todos os dias e a
+conciliação; o `pass` do Playwright **não representa aprovação dos tetos**.
+O primeiro clique medido separadamente em
+[ensaio de um dia](evidencias/TASK-024/pc2-c5/2026-12-26T18-22-39-012Z-6c980fee/)
+foi 1.101 ms até a UI. A série instrumentada de lote maior fica em
+[`2026-12-26T18-30-20-742Z-b0799a5e`](evidencias/TASK-024/pc2-c5/2026-12-26T18-30-20-742Z-b0799a5e/).
+Na medição anterior, a consulta contava 6.669 efeitos por fechamento. A
+consulta final restringe a janela ao job e inclui efeitos da competência,
+por isso suas contagens acima são a evidência vigente. Viradas sem efeito
+correspondente receberam o limite de dia comum. A telemetria não
+serve para atribuir ganho de desempenho à versão sem telemetria.
+
+Perfil do fechamento conforme a gravação detalhada: 78.332 linhas individuais
+de folha custaram 8,2–8,5 s na escrita SQL, com 6.669 liquidações, 13.338
+partidas contábeis, eventos/outbox e COMMIT de 3,6–4,0 s. Lotes de 30 mil
+reduziram essa etapa em menos de 0,6 s e foram revertidos. A prova do
+calendário cruzado agora existe, mas o fechamento mensal falha no teto. Não há
+solução comprovada para o teto mensal de 10 s neste candidato. A TASK-025
+permanece **NAO_INICIADA**; não houve publicação ou
+aceite técnico da TASK-024.
+
+Análise de arquitetura somente leitura: `COPY`/ingestão mais rápida dos
+detalhes, mesmo que eliminasse seus 8,5 s, deixaria cerca de 20 s de leitura,
+cálculo, demais escritas e COMMIT. Uma candidata exigiria preparar os detalhes
+individuais por save/competência/época salarial antes do vencimento, com origem
+única e resumo exato; alterações efetivas de clube, contrato, corte e override
+invalidariam a época. Só no vencimento seriam publicados grupo, obrigação,
+evento e livro, vinculados à projeção pronta. Projeção incompleta cairia no
+caminho síncrono para preservar centavos e recuperação. O schema atual exige
+detalhe e grupo canônicos na mesma transação. Uma projeção **provisória e
+descartável** anterior ao vencimento cabe na opção B já aprovada, desde que
+o fechamento confira versão e completude sob lock e publique os registros
+canônicos atomicamente. Ela sozinha não resolve o custo medido da escrita
+e do COMMIT. Antecipar os registros canônicos ou mudar sua visibilidade e
+guarda exigiria outra decisão de produto e migration. **São hipóteses, não
+soluções implementadas nem desempenho aprovado.**
+
+Verificações focadas após a revisão de integridade: unidade de avanço/visão
+financeira e integrações PostgreSQL de troca de clube/receita IA, 34/34.
+O cenário HTTP/worker sintético nos dois formatos passou 1/1. Uma suíte
+integral intermediária passou 56 arquivos/299 testes, antes das duas
+correções finais de mês divergente e aba observadora. Lint, typecheck,
+arquitetura e build passaram antes dessas duas correções; as verificações
+integrais finais ainda serão repetidas. O teste-oráculo de 78 mil termos
+teve seu timeout próprio ampliado de 5 para 20 s após execução isolada.
+
+### Histórico do experimento rejeitado
+
+O checkpoint seguinte registra medidas anteriores do fast path descartado;
+suas afirmações de implementação não descrevem o candidato atual.
+
+## Checkpoint PC 2 — 26/12/2026, ainda sem gate de desempenho
+
+O trabalho segue em `C:\FUTEBAS-SOL`, branch `codex/task024-task025-sol`, sobre
+`35ec60121d6529780a925bb69ece4c1126707a19`. Os ensaios escreveram somente
+no cluster QA `127.0.0.1:5433` (system identifier `7723584197814071980`), com
+conta e carreira descartáveis. O banco original, os saves pessoais e a carreira
+do Novorizontino não foram usados. O teste de navegador valida runtime e migrator,
+owner, marcador, cluster, catálogo oficial e 0 contas/saves/jobs antes de gravar.
+Cada série completa abaixo terminou com teardown comprovado em 0/0/0.
+
+| Candidato em `npm run dev` + Chromium, catálogo oficial | Dias | Pior dia comum, clique→UI | 30→31/01, clique→UI | 27→28/02, clique→UI | Evidência |
+|---|---:|---:|---:|---:|---|
+| Antes do fast path salarial, sem diagnóstico | 60 | 3.152 ms | 16.144 ms | 17.482 ms | [série](evidencias/TASK-024/pc2-c5/2026-12-26T17-49-38-690Z-52cef08e/) |
+| Fast path salarial, sem diagnóstico | 60 | 4.653 ms | 12.980 ms | 15.242 ms | [série, reconciliação e capturas](evidencias/TASK-024/pc2-c5/2026-12-26T18-01-33-608Z-7df7302d/) |
+| Fast path, telemetria ativada | 60 | 1.538 ms | 15.579 ms | 15.066 ms | [série](evidencias/TASK-024/pc2-c5/2026-12-26T18-04-54-592Z-f438e89d/) |
+
+O teto é 1.500 ms por dia comum e 10.000 ms no fechamento/virada legítimos.
+O E2E recebeu limite **diagnóstico** de 120.000 ms para completar a série e
+recolher a conciliação; o seu `pass` não equivale ao aceite de desempenho. O
+fast path calcula salário na data de vencimento e agrega apenas clubes IA em
+competências sem salário materializado, preservando indivíduos do clube
+controlado. Dados legados/parciais retornam ao caminho de origem individual.
+Na série oficial, os grupos, eventos, outbox, obrigações e partidas contábeis
+foram reconciliados, o toque em 844×390 funcionou e as capturas reais desktop
+e celular constam da evidência. A série anual ainda falha nos dois tetos;
+o calendário cruzado e a revisão independente do candidato ainda não passaram.
+
+O perfil do fechamento com fast path registrou, em 31/01, leitura 2,43 s
+(contratos 1,61 s, geração 0,52 s), cálculo 0,74 s, escrita 10,43 s e commit
+1,09 s; em 28/02, leitura 2,48 s (contratos 1,48 s, geração 0,67 s), cálculo
+0,78 s, escrita 9,49 s e commit 1,24 s. A escrita preserva 6.669 liquidações,
+13.338 partidas e eventos próprios por obrigação; consolidar várias obrigações
+numa transação violaria as unicidades e o validador do livro atual. Um ensaio
+com pausa de 50 ms entre lotes de segundo plano agravou o pior dia comum até
+9.918 ms em 29 dias; foi interrompido, a carreira própria foi removida após
+concluir o job ativo, o QA voltou a 0/0/0 e a pausa foi revertida.
+
+Testes focados após o fast path: `daily-recurring-plan`, `c5-small-day`,
+`ai-revenue-first-day` e `controlled-club` **21/21**. O teste de replay
+idempotente do dia parcial passou isoladamente. `typecheck` e `git diff --check`
+passaram antes da última edição de validação; devem ser repetidos. Os gates
+integrais, a série cruzada, a auditoria QA/Sol e a CI do candidato estão
+pendentes. **Estado: TASK-024 `EM_ANDAMENTO`, sem aceite; TASK-025
+`NAO_INICIADA`.**
+
+## Diagnóstico C5 atual no PC 2 — 26/12/2026
+
+O caminho `npm run dev` → Chromium → “Avançar um dia” com o catálogo oficial continua acima da meta. O teste C5 usou uma conta descartável, PostgreSQL QA na porta 5433, base preparada, calendário anual e `E2E_C5_FIRST_ADVANCE_ONLY=1`. O limite de 120.000 ms foi **somente diagnóstico** para recolher tempos; a meta vigente permanece 1.500 ms por dia comum. A última execução confirmou 0 contas, 0 saves e 0 jobs após o teardown. A carreira pessoal não foi usada.
+
+| Candidato | Dia 01→02/01: durável / UI | Toque 02→03/01: durável / UI | Evidência |
+|---|---:|---:|---|
+| 0055, segunda medição | 42.339,62 / 42.706,84 ms | 1.331,24 / 3.538,50 ms | [15:57:51](evidencias/TASK-024/pc2-c5/2026-12-26T15-57-51-348Z-adaea9c9/) |
+| 0055 + 0056, primeira medição | 110.514,02 / 116.019,30 ms | 3.657,59 / 7.079,64 ms | [16:24:25](evidencias/TASK-024/pc2-c5/2026-12-26T16-24-25-852Z-398e80dc/) |
+
+Na primeira medição de 0055, o primeiro dia marcou 61.337,60 ms duráveis e 61.563,82 ms até a UI; o cronômetro dessa rodada ainda aguardava uma captura. Os dois ensaios posteriores iniciaram capturas de progresso durante o intervalo cronometrado, o que também pode afetar seus tempos. No trace pareado de 0055, a fase financeira foi leitura 2.948,99 ms, cálculo 1.523,06 ms, escrita 32.423,69 ms e commit 3.104,82 ms. No trace de 0055 + 0056, foi leitura 12.036,12 ms, cálculo 3.595,93 ms, escrita 71.471,41 ms e commit 16.659,25 ms. A escrita de eventos, outbox, detalhes e obrigações ficou toda mais lenta; havia cerca de 570–710 MB de memória física livre no PC durante as verificações posteriores. **Não há A/B controlado que atribua a regressão à 0056.** Em ambos os ensaios, o teto diário falhou. O segundo trace registra **3.309 grupos/9.927 detalhes gravados naquele passo**; a auditoria SQL posterior registra **3.325/9.975** e zero divergências entre counters e linhas naquele momento. Os dois artefatos têm momentos e escopos diferentes; não somamos suas contagens como se fossem a mesma transação.
+
+A migração 0055 mantém contadores transacionais de quantidade e centavos para os novos grupos de receita da IA e fallback de leitura para grupos legados; 0056 agrega os detalhes por grupo antes de validar clube/data e avançar os contadores. Os testes focados passaram: `controlled-club` 13/13, `ai-revenue-first-day` 1/1, `world-time-stale-revision` 13/13 e `c5-small-day` 1/1. O último cenário passou após corrigir a dependência de fixture instalada manualmente: ele agora importa, prepara e remove sua própria versão sintética em `gestor_futebol_test`. O primeiro retry após essa correção teve timeout de conexão antes de qualquer escrita; o seguinte passou. `lint` e `typecheck` passaram antes da última alteração nesse teste e serão repetidos no gate final.
+
+Na UI, o botão de novo avanço foi bloqueado durante a atualização confirmatória ou após erro dela, e a carreira e o resumo financeiro passaram a ser buscados em paralelo, com fallback quando as revisões divergem. A medição de 0056 acima **precede** esta última otimização de leitura da UI. Falta a prova posterior no navegador, as séries anuais/cruzadas completas, o limite mensal, a suíte integral, a CI e a revisão independente GPT-6.2 Sol. TASK-024 permanece `EM_ANDAMENTO`; TASK-025 permanece `NAO_INICIADA`.
+
+## Retomada e gates estritos PC 2 — 26/12/2026
+
+O critério vigente para esta rodada é **até 1.500 ms** do clique até o dia durável e utilizável para cada dia comum, incluindo toque, e **até 10.000 ms** somente para a virada mensal legítima que executa o fechamento. O baseline oficial anterior do PC 2 não passa: mediu até 19.058 ms em 30→31/01, que é avanço comum, e 6.874 ms em 31/01→01/02, que é a virada. A classificação do teste C5 foi ajustada para não conceder o limite de fechamento à passagem até o último dia.
+
+Na execução normal via Chromium, um clique em “Avançar um dia” gerou dois POSTs `career_changed` (revisões esperadas 4 e 5), sem criar job nem alterar a data de 01/01/2027. O segundo POST veio do retry genérico no cliente; os artefatos não capturaram o valor de revisão lido no GET e não provam qual writer produziu a divergência. A hipótese em investigação é uma revisão publicada pelo worker recorrente entre polling e clique. A correção em andamento adiciona rebase restrito a revisões intermediárias cobertas por eventos do lote recorrente, mantém conflito para qualquer outro evento e remove o segundo POST automático.
+
+O teste de integração HTTP/worker passou pelos casos snapshot_v1 e catalog_base_v2, inclusive asserções de conciliação e teardown. A primeira prova de corrida não avançou: o primeiro passo real de recorrência foi somente progresso de cursor e gerou zero obrigações. A QA está ajustando a preparação do cenário para aguardar um lote produtivo real, sem atualizar revisão artificialmente. O catálogo ativo oficial e os dados preservados não foram alterados. Evidências desta rodada ficam em `docs/entregas/evidencias/TASK-024/pc2-c5/` e no teste `backend/tests/integration/task024-finance-http-worker.integration.test.ts`.
+
+**Estado:** `EM_ANDAMENTO`. Ainda não há aprovação dos gates estritos de 1,5 s, das séries anuais/cruzadas, da conciliação completa, das verificações integrais nem da auditoria independente Sol. TASK-025 continua `NAO_INICIADA` até a liberação técnica independente da TASK-024.
+
 ## Checkpoint de latência PC T — 23/12/2026
 
 A série crossed 06 mediu o avanço 30/07→31/07 em **20.946,32 ms até a interface utilizável** e **20.937,79 ms até a conclusão durável no PostgreSQL**. O fechamento não passou do limite de 10 s. A fase financeira registrou 18.062,67 ms; a gravação SQL, 16.017,60 ms; e o COMMIT, 2.107 ms. Esses valores localizam o custo, mas não provam uma causa isolada nem um ganho atribuível à migration 0054.

@@ -31,6 +31,17 @@ import { PostgresWorldAdvanceJobQueue } from "../modules/world-time/infrastructu
 
 export function createBackendComposition(target: DatabaseTarget = "development") {
   const runtimeDatabaseUrl = readRuntimeDatabaseUrl(target);
+  const c5DiagnosticsRequested = process.env.FUTEBAS_C5_DIAGNOSTICS === '1';
+  const c5ConstraintDiagnosticsRequested = process.env.FUTEBAS_C5_CONSTRAINTS_DIAGNOSTICS === '1';
+  if (c5ConstraintDiagnosticsRequested && !c5DiagnosticsRequested)
+    throw new Error('FUTEBAS_C5_CONSTRAINTS_DIAGNOSTICS requires FUTEBAS_C5_DIAGNOSTICS=1.');
+  if (c5DiagnosticsRequested || c5ConstraintDiagnosticsRequested) {
+    const diagnosticTarget = new URL(runtimeDatabaseUrl);
+    if (target !== 'development' || diagnosticTarget.hostname !== '127.0.0.1' ||
+        diagnosticTarget.port !== '5433' || diagnosticTarget.pathname !== '/gestor_futebol_dev') {
+      throw new Error('TASK-024 C5 diagnostics require isolated QA gestor_futebol_dev on 127.0.0.1:5433.');
+    }
+  }
   const pool = createPostgresPool(runtimeDatabaseUrl);
   const unitOfWork = new PostgresUnitOfWork(pool);
   const application = createSaveContextApplication(unitOfWork, {
@@ -83,9 +94,13 @@ export function createBackendComposition(target: DatabaseTarget = "development")
     finance:new PostgresFinanceStore(client)
   }),32,
     target==='test' && process.env.FUTEBAS_QA_AUTO_EXPLAIN==='1');
+  const dailyDiagnostics = target==='test' || process.env.FUTEBAS_C5_DIAGNOSTICS==='1';
+  const dailyConstraintDiagnostics = target === 'development' && dailyDiagnostics &&
+    process.env.FUTEBAS_C5_CONSTRAINTS_DIAGNOSTICS === '1';
   const worldAdvance = new WorldAdvance(new PostgresWorldAdvanceJobQueue(pool), worldWorkerUnit, nodeIdGenerator, nodePayloadHasher,
     financeRecurringWorker, financeObligationWorker,
-    new PostgresDailyFinanceProcessor(nodeIdGenerator,nodePayloadHasher),target==='test');
+    new PostgresDailyFinanceProcessor(nodeIdGenerator,nodePayloadHasher,dailyDiagnostics,dailyConstraintDiagnostics,
+      dailyDiagnostics), dailyDiagnostics);
   return {
     application,
     savesApplication,

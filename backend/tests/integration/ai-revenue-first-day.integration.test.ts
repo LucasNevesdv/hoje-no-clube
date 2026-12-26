@@ -13,15 +13,19 @@ import { validateCatalog } from '../../src/modules/catalog/domain/validate-catal
 import { PostgresCatalogStore } from '../../src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js';
 import { PostgresIdentityReconciliationStore } from '../../src/modules/identity-reconciliation/infrastructure/postgres/postgres-identity-reconciliation-store.js';
 import { PostgresWorldBasePreparation } from '../../src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js';
+import { PostgresFinanceStore } from '../../src/modules/finance/infrastructure/postgres/postgres-finance-store.js';
 
 const selectedClubId = 'fixture-club-northvale';
 const fixturePath = resolve('backend/tests/fixtures/catalog/catalog-small-v1.json');
 const settings = readTestDatabaseSettings();
 const url = new URL(settings.migratorUrl);
+const runtimeUrl = new URL(settings.runtimeUrl);
 const expectedQaPort = Number(process.env.WORLD_TIME_EXPECTED_PORT ?? (url.port || '5432'));
 const expectedQaCluster = process.env.WORLD_TIME_EXPECTED_CLUSTER;
 if (url.hostname !== '127.0.0.1' || Number(url.port || '5432') !== expectedQaPort ||
-    url.pathname !== '/gestor_futebol_test' || url.username !== 'futebas_migrator')
+    url.pathname !== '/gestor_futebol_test' || url.username !== 'futebas_migrator' ||
+    runtimeUrl.hostname !== '127.0.0.1' || Number(runtimeUrl.port || '5432') !== expectedQaPort ||
+    runtimeUrl.pathname !== '/gestor_futebol_test' || runtimeUrl.username !== 'futebas_app')
   throw new Error(`AI revenue probe requires isolated QA port ${expectedQaPort}`);
 const admin = createPostgresPool(settings.migratorUrl, 2);
 const composition = createBackendComposition('test');
@@ -138,7 +142,7 @@ it('records one exact AI receivable per club, keeps controlled sources, and copi
       beneficiaryId: 'qa-revenue-one-day', beneficiaryName: 'QA one day', category: 'QA one day',
       sourceType: 'task024.ai-revenue-day', sourceId: randomUUID(), installmentNumber: 1,
       amountCents: '1', dueDate, currency: 'BRL' });
-  const requested = await composition.worldAdvance.request(context, randomUUID(), BigInt(shortDue.revision));
+  const requested = await composition.worldAdvance.request(context, randomUUID(), BigInt(shortDue.revision), before.worldDate);
   expect(requested.job).not.toBeNull();
   expect(requested.job?.targetDate).toBe(dueDate);
   for (let i = 0; i < 5; i += 1) {
@@ -177,11 +181,37 @@ it('records one exact AI receivable per club, keeps controlled sources, and copi
   [context.accountId, context.saveId, selectedClubId]);
   expect(rows.rows[0]).toMatchObject({ groups: 2, details: 6, controlled: 3, ledger_total: '0' });
   expect(rows.rows[0]?.parent_total).toBe(rows.rows[0]?.detail_total);
+  const detailCounterAudit = await admin.query<{ groups: number; mismatches: number }>(`WITH totals AS (
+    SELECT group_obligation_id,count(*)::bigint AS detail_count,sum(amount_cents)::numeric AS detail_amount
+    FROM save_finance_ai_revenue_details WHERE account_id=$1 AND save_id=$2 GROUP BY group_obligation_id
+  ) SELECT count(*)::int groups,
+      count(*) FILTER (WHERE g.inserted_detail_count IS DISTINCT FROM coalesce(t.detail_count,0)
+        OR g.inserted_detail_amount_cents IS DISTINCT FROM coalesce(t.detail_amount,0))::int mismatches
+    FROM save_finance_ai_revenue_groups g LEFT JOIN totals t
+      ON t.group_obligation_id=g.group_obligation_id
+    WHERE g.account_id=$1 AND g.save_id=$2`, [context.accountId, context.saveId]);
+  expect(detailCounterAudit.rows[0]).toEqual({ groups: 2, mismatches: 0 });
   const group = await admin.query<{ group_obligation_id: string; club_id: string; expected_amount_cents: string }>(
     `SELECT group_obligation_id,club_id,expected_amount_cents::text
      FROM save_finance_ai_revenue_groups WHERE account_id=$1 AND save_id=$2
      ORDER BY club_id LIMIT 1`, [context.accountId, context.saveId]);
   const header = group.rows[0]!;
+  const expectedRevenueIdentity = await admin.query<{sourceType:string;sourceId:string;installmentNumber:number;
+    cents:string;date:string;direction:string;state:string}>(`SELECT d.source_type "sourceType",d.source_id "sourceId",
+      d.installment_number "installmentNumber",d.amount_cents::text cents,d.due_date::text date,
+      'receivable' direction,o.state
+    FROM save_finance_ai_revenue_groups g JOIN save_finance_ai_revenue_details d
+      ON d.account_id=g.account_id AND d.save_id=g.save_id AND d.group_obligation_id=g.group_obligation_id
+    JOIN save_finance_obligations o ON o.account_id=g.account_id AND o.save_id=g.save_id
+      AND o.obligation_id=g.group_obligation_id
+    WHERE g.account_id=$1 AND g.save_id=$2 AND g.club_id=$3 AND g.group_obligation_id=$4`,
+  [context.accountId,context.saveId,header.club_id,header.group_obligation_id]);
+  const overviewData = await new PostgresFinanceStore(admin).readOverviewData(context,header.club_id,after.worldDate,
+    `${after.worldDate.slice(0,7)}-01`,1,25,false);
+  const observedRevenue = overviewData?.identities.filter(row => expectedRevenueIdentity.rows.some(expected =>
+    row.sourceType===expected.sourceType && row.sourceId===expected.sourceId));
+  expect(observedRevenue).toHaveLength(expectedRevenueIdentity.rows.length);
+  expect(observedRevenue).toEqual(expect.arrayContaining(expectedRevenueIdentity.rows));
   const page1 = await composition.financeApplication.aiRevenueDetails(
     context, header.club_id, header.group_obligation_id, 1, 2);
   const page2 = await composition.financeApplication.aiRevenueDetails(

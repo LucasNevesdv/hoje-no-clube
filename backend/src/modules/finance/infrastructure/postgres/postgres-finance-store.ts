@@ -286,7 +286,9 @@ export class PostgresFinanceStore implements FinanceStore {
       SELECT COALESCE(sum(cents-revenue+expense),0)::text AS "nonOperationalCents",
         COALESCE(sum(financing),0)::text AS "financingCents" FROM cash WHERE date>=$5`,params)).rows[0]!
       : {nonOperationalCents:"0",financingCents:"0"};
-    const identities = full ? (await this.executor.query<import("../../domain/overview.js").CommitmentIdentity>(
+    // Keep every materialized origin for this club. A legacy installment with
+    // a different due month must be compared, never projected a second time.
+    const identities = (await this.executor.query<import("../../domain/overview.js").CommitmentIdentity>(
       `SELECT source_type AS "sourceType",source_id AS "sourceId",installment_number AS "installmentNumber",
         amount_cents::text AS cents,due_date::text AS date,direction,state FROM save_finance_obligations
        WHERE account_id=$1 AND save_id=$2 AND club_id=$3
@@ -294,23 +296,42 @@ export class PostgresFinanceStore implements FinanceStore {
        SELECT d.source_type AS "sourceType",d.source_id AS "sourceId",
          d.installment_number AS "installmentNumber",d.amount_cents::text AS cents,
          d.due_date::text AS date,'payable' AS direction,o.state
-       FROM save_finance_ai_payroll_details d
-       JOIN save_finance_ai_payroll_groups g ON g.account_id=d.account_id AND g.save_id=d.save_id
-         AND g.group_obligation_id=d.group_obligation_id
+       FROM save_finance_ai_payroll_groups g
+       -- OFFSET 0 keeps this lookup dependent on the selected club's groups.
+       -- Without it, the planner can start from all details in the save.
+       JOIN LATERAL (
+         SELECT d.source_type,d.source_id,d.installment_number,d.amount_cents,d.due_date
+         FROM save_finance_ai_payroll_details d
+         WHERE d.account_id=g.account_id AND d.save_id=g.save_id
+           AND d.group_obligation_id=g.group_obligation_id
+         OFFSET 0
+       ) d ON true
        JOIN save_finance_obligations o ON o.account_id=g.account_id AND o.save_id=g.save_id
          AND o.obligation_id=g.group_obligation_id
-       WHERE d.account_id=$1 AND d.save_id=$2 AND g.club_id=$3
+       WHERE g.account_id=$1 AND g.save_id=$2 AND g.club_id=$3
        UNION ALL
        SELECT d.source_type AS "sourceType",d.source_id AS "sourceId",
          d.installment_number AS "installmentNumber",d.amount_cents::text AS cents,
          d.due_date::text AS date,'receivable' AS direction,o.state
-       FROM save_finance_ai_revenue_details d
-       JOIN save_finance_ai_revenue_groups g ON g.account_id=d.account_id AND g.save_id=d.save_id
-         AND g.group_obligation_id=d.group_obligation_id
+       FROM save_finance_ai_revenue_groups g
+       JOIN LATERAL (
+         SELECT d.source_type,d.source_id,d.installment_number,d.amount_cents,d.due_date
+         FROM save_finance_ai_revenue_details d
+         WHERE d.account_id=g.account_id AND d.save_id=g.save_id
+           AND d.group_obligation_id=g.group_obligation_id
+         OFFSET 0
+       ) d ON true
        JOIN save_finance_obligations o ON o.account_id=g.account_id AND o.save_id=g.save_id
          AND o.obligation_id=g.group_obligation_id
-       WHERE d.account_id=$1 AND d.save_id=$2 AND g.club_id=$3`,
-      [context.accountId,context.saveId,clubId])).rows : [];
+       WHERE g.account_id=$1 AND g.save_id=$2 AND g.club_id=$3`,
+      [context.accountId,context.saveId,clubId])).rows;
+    const legacyAggregatePayrollKeys = (await this.executor.query<{club_id: string; category: string; competence: string}>(
+      `SELECT g.club_id,g.category,g.competence::text
+       FROM save_finance_ai_payroll_groups g
+       WHERE g.account_id=$1 AND g.save_id=$2 AND g.club_id=$3
+         AND g.details_mode='aggregate' AND g.competence>=date_trunc('month',$4::date)::date`,
+      [context.accountId,context.saveId,clubId,gameDate])).rows.map(row =>
+      JSON.stringify([row.club_id,row.category,row.competence]));
     const commitments = await this.executor.query<import("../../domain/overview.js").OpenCommitment>(
       `SELECT obligation_id::text AS id,due_date::text AS date,amount_cents::text AS cents,
         CASE WHEN club_id=$3 THEN direction WHEN direction='payable' THEN 'receivable' ELSE 'payable' END AS direction,
@@ -345,7 +366,7 @@ export class PostgresFinanceStore implements FinanceStore {
     return { openingCents: opening.openingBalanceCents,
       cashCents:(BigInt(opening.openingBalanceCents)+BigInt(aggregate.cash)).toString(),netCents:aggregate.net,
       revenueCents:aggregate.revenue,expenseCents:aggregate.expense,total:aggregate.total,entries,commitments:commitments.rows,history,
-      identities,composition:{categories:categoryTotals,...movements,netCents:aggregate.net,
+      identities,legacyAggregatePayrollKeys,composition:{categories:categoryTotals,...movements,netCents:aggregate.net,
         operationalResultCents:(BigInt(aggregate.revenue)-BigInt(aggregate.expense)).toString()} };
   }
 

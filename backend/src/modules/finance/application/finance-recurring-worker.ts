@@ -277,7 +277,7 @@ async function insertBatch(tx: RecurringTransaction, context: SaveContext, caree
   const groupRows = aiGroups.map(group => ({ groupObligationId: obligationBySource.get(group.input.sourceId),
     clubId: group.input.clubId, category: group.input.category, competence: group.competence,
     dueDate: group.input.dueDate, memberCount: group.members.length, amountCents: group.input.amountCents,
-    detailsMode: group.input.clubId === career.selectedClubId ? 'individual' : 'aggregate' }));
+    detailsMode: 'individual' }));
   if (groupRows.some(row => !row.groupObligationId)) throw new Error('FINANCE_AI_PAYROLL_GROUP_ID_MISSING');
   if (groupRows.length) await tx.query(
     `INSERT INTO save_finance_ai_payroll_groups(account_id,save_id,group_obligation_id,
@@ -287,8 +287,7 @@ async function insertBatch(tx: RecurringTransaction, context: SaveContext, caree
      FROM jsonb_to_recordset($4::jsonb) AS r("groupObligationId" text,"clubId" text,
        category text,competence text,"dueDate" text,"memberCount" integer,"amountCents" text,"detailsMode" text)`,
     [context.accountId,context.saveId,career.catalogVersion,JSON.stringify(groupRows)]);
-  const detailRows = aiGroups.filter(group => group.input.clubId === career.selectedClubId)
-    .flatMap(group => group.members.map(member => ({
+  const detailRows = aiGroups.flatMap(group => group.members.map(member => ({
       ...member, groupObligationId: obligationBySource.get(group.input.sourceId),
       originFingerprint: services.payloadHasher.hash(member as unknown as JsonValue)
     })));

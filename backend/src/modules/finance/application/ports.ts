@@ -141,6 +141,7 @@ export interface FinanceStore {
     openingCents: string; cashCents: string; netCents: string; revenueCents: string; expenseCents: string; total: number;
     composition: import("../domain/overview.js").PeriodComposition;
     identities: import("../domain/overview.js").CommitmentIdentity[];
+    legacyAggregatePayrollKeys: string[];
     entries: import("../domain/overview.js").CashMovement[]; commitments: import("../domain/overview.js").OpenCommitment[];
     history: { months: number; start: string; end: string; incomeCents: string; expenseCents: string };
   } | null>;
