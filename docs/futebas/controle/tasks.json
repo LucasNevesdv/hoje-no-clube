@@ -769,12 +769,12 @@
       "Último resultado encerra liga uma vez; junho é tão válido quanto dezembro"
     ],
     "excluded": "Copas, catálogo de todos os países, sorteio de campeão sem partidas.",
-    "extra": "",
+    "extra": "Produto df0de65 aprovado tecnicamente pelo Sol para revisão de Lucas. Relatório e evidências em docs/entregas/TASK-025.md.",
     "deps": [
       "TASK-007",
       "TASK-024"
     ],
-    "status": "EM_ANDAMENTO",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-025"
   },

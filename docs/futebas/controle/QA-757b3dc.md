@@ -253,3 +253,7 @@ As provas focadas `snapshot_v1` (HTTP e leitura financeira) passaram; a rejeiç�
 ## TASK-024 · revisão de 27/12/2026
 
 A duplicação de valores e partidas da IA, a dívida herdada na cópia, o vínculo ao catálogo e a liberação prematura do POST pelo teste de duas abas receberam regressões. O Chromium confirmou um avanço, um evento e uma publicação após 409 e após perda da resposta. O Sol revisou o SHA `8ad75bd` e reconferiu as 13.304 linhas financeiras. Os dois runners mediram 984 avanços com zero violações, inclusive após reinício. [Relatório e evidências](../../entregas/TASK-024.md) · [Parecer completo](../../entregas/evidencias/TASK-024/revisao-sol/rodada-3/parecer.md)
+
+## TASK-025 · QA e revisão independente
+
+O QA reproduziu um evento de encerramento cujo conteúdo variava sob replay de IDs Unicode. O Sol reproduziu a atribuição indevida de título a grupo classificatório, a dependência da ordem das fases e a recusa do calendário publicado sem turno explícito. As correções em `df0de65` passaram na segunda revisão, no oráculo de resultados e na regressão oficial de avanço. [Relatório, CI e evidências](../../entregas/TASK-025.md)

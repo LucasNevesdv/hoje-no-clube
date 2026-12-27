@@ -1,0 +1,343 @@
+{
+  "results": [
+    {
+      "accountId": "qa",
+      "saveId": "temporada",
+      "editionId": "liga-2027",
+      "id": "resultado-1",
+      "fixtureId": "jogo-1",
+      "phaseId": "unica",
+      "groupId": "principal",
+      "home": "A",
+      "away": "B",
+      "status": "confirmed",
+      "date": "2027-06-11",
+      "homeGoals": 2,
+      "awayGoals": 0
+    },
+    {
+      "accountId": "qa",
+      "saveId": "temporada",
+      "editionId": "liga-2027",
+      "id": "resultado-2",
+      "fixtureId": "jogo-2",
+      "phaseId": "unica",
+      "groupId": "principal",
+      "home": "C",
+      "away": "D",
+      "status": "confirmed",
+      "date": "2027-06-11",
+      "homeGoals": 1,
+      "awayGoals": 1
+    },
+    {
+      "accountId": "qa",
+      "saveId": "temporada",
+      "editionId": "liga-2027",
+      "id": "resultado-3",
+      "fixtureId": "jogo-3",
+      "phaseId": "unica",
+      "groupId": "principal",
+      "home": "A",
+      "away": "C",
+      "status": "confirmed",
+      "date": "2027-06-12",
+      "homeGoals": 0,
+      "awayGoals": 1
+    },
+    {
+      "accountId": "qa",
+      "saveId": "temporada",
+      "editionId": "liga-2027",
+      "id": "resultado-4",
+      "fixtureId": "jogo-4",
+      "phaseId": "unica",
+      "groupId": "principal",
+      "home": "B",
+      "away": "D",
+      "status": "confirmed",
+      "date": "2027-06-12",
+      "homeGoals": 3,
+      "awayGoals": 1
+    },
+    {
+      "accountId": "qa",
+      "saveId": "temporada",
+      "editionId": "liga-2027",
+      "id": "resultado-5",
+      "fixtureId": "jogo-5",
+      "phaseId": "unica",
+      "groupId": "principal",
+      "home": "D",
+      "away": "A",
+      "status": "confirmed",
+      "date": "2027-06-13",
+      "homeGoals": 0,
+      "awayGoals": 0
+    },
+    {
+      "accountId": "qa",
+      "saveId": "temporada",
+      "editionId": "liga-2027",
+      "id": "resultado-6",
+      "fixtureId": "jogo-6",
+      "phaseId": "unica",
+      "groupId": "principal",
+      "home": "B",
+      "away": "C",
+      "status": "confirmed",
+      "date": "2027-06-13",
+      "homeGoals": 1,
+      "awayGoals": 2
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "standings": [
+        {
+          "clubId": "A",
+          "position": 1,
+          "played": 1,
+          "wins": 1,
+          "draws": 0,
+          "losses": 0,
+          "goalsFor": 2,
+          "goalsAgainst": 0,
+          "goalDifference": 2,
+          "points": 3
+        },
+        {
+          "clubId": "C",
+          "position": 2,
+          "played": 1,
+          "wins": 0,
+          "draws": 1,
+          "losses": 0,
+          "goalsFor": 1,
+          "goalsAgainst": 1,
+          "goalDifference": 0,
+          "points": 1
+        },
+        {
+          "clubId": "D",
+          "position": 2,
+          "played": 1,
+          "wins": 0,
+          "draws": 1,
+          "losses": 0,
+          "goalsFor": 1,
+          "goalsAgainst": 1,
+          "goalDifference": 0,
+          "points": 1
+        },
+        {
+          "clubId": "B",
+          "position": 4,
+          "played": 1,
+          "wins": 0,
+          "draws": 0,
+          "losses": 1,
+          "goalsFor": 0,
+          "goalsAgainst": 2,
+          "goalDifference": -2,
+          "points": 0
+        }
+      ],
+      "closures": 0
+    },
+    {
+      "round": 2,
+      "standings": [
+        {
+          "clubId": "C",
+          "position": 1,
+          "played": 2,
+          "wins": 1,
+          "draws": 1,
+          "losses": 0,
+          "goalsFor": 2,
+          "goalsAgainst": 1,
+          "goalDifference": 1,
+          "points": 4
+        },
+        {
+          "clubId": "A",
+          "position": 2,
+          "played": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "goalsFor": 2,
+          "goalsAgainst": 1,
+          "goalDifference": 1,
+          "points": 3
+        },
+        {
+          "clubId": "B",
+          "position": 3,
+          "played": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "goalsFor": 3,
+          "goalsAgainst": 3,
+          "goalDifference": 0,
+          "points": 3
+        },
+        {
+          "clubId": "D",
+          "position": 4,
+          "played": 2,
+          "wins": 0,
+          "draws": 1,
+          "losses": 1,
+          "goalsFor": 2,
+          "goalsAgainst": 4,
+          "goalDifference": -2,
+          "points": 1
+        }
+      ],
+      "closures": 0
+    },
+    {
+      "round": 3,
+      "standings": [
+        {
+          "clubId": "C",
+          "position": 1,
+          "played": 3,
+          "wins": 2,
+          "draws": 1,
+          "losses": 0,
+          "goalsFor": 4,
+          "goalsAgainst": 2,
+          "goalDifference": 2,
+          "points": 7
+        },
+        {
+          "clubId": "A",
+          "position": 2,
+          "played": 3,
+          "wins": 1,
+          "draws": 1,
+          "losses": 1,
+          "goalsFor": 2,
+          "goalsAgainst": 1,
+          "goalDifference": 1,
+          "points": 4
+        },
+        {
+          "clubId": "B",
+          "position": 3,
+          "played": 3,
+          "wins": 1,
+          "draws": 0,
+          "losses": 2,
+          "goalsFor": 4,
+          "goalsAgainst": 5,
+          "goalDifference": -1,
+          "points": 3
+        },
+        {
+          "clubId": "D",
+          "position": 4,
+          "played": 3,
+          "wins": 0,
+          "draws": 2,
+          "losses": 1,
+          "goalsFor": 2,
+          "goalsAgainst": 4,
+          "goalDifference": -2,
+          "points": 2
+        }
+      ],
+      "closures": 3
+    }
+  ],
+  "final": {
+    "accountId": "qa",
+    "saveId": "temporada",
+    "editionId": "liga-2027",
+    "id": "[\"league.edition-completed\",\"qa\",\"temporada\",\"liga-2027\",\"regra-2027\",\"unica\",null]",
+    "type": "league.edition-completed",
+    "phaseId": "unica",
+    "groupId": null,
+    "rulesVersion": "regra-2027",
+    "championClubId": "C",
+    "effectiveDate": "2027-06-13",
+    "tables": [
+      {
+        "phaseId": "unica",
+        "groupId": "principal",
+        "rows": [
+          {
+            "clubId": "C",
+            "played": 3,
+            "wins": 2,
+            "draws": 1,
+            "losses": 0,
+            "goalsFor": 4,
+            "goalsAgainst": 2,
+            "goalDifference": 2,
+            "points": 7,
+            "awayGoals": 3,
+            "redCards": null,
+            "yellowCards": null,
+            "fairPlay": null,
+            "position": 1
+          },
+          {
+            "clubId": "A",
+            "played": 3,
+            "wins": 1,
+            "draws": 1,
+            "losses": 1,
+            "goalsFor": 2,
+            "goalsAgainst": 1,
+            "goalDifference": 1,
+            "points": 4,
+            "awayGoals": 0,
+            "redCards": null,
+            "yellowCards": null,
+            "fairPlay": null,
+            "position": 2
+          },
+          {
+            "clubId": "B",
+            "played": 3,
+            "wins": 1,
+            "draws": 0,
+            "losses": 2,
+            "goalsFor": 4,
+            "goalsAgainst": 5,
+            "goalDifference": -1,
+            "points": 3,
+            "awayGoals": 0,
+            "redCards": null,
+            "yellowCards": null,
+            "fairPlay": null,
+            "position": 3
+          },
+          {
+            "clubId": "D",
+            "played": 3,
+            "wins": 0,
+            "draws": 2,
+            "losses": 1,
+            "goalsFor": 2,
+            "goalsAgainst": 4,
+            "goalDifference": -2,
+            "points": 2,
+            "awayGoals": 2,
+            "redCards": null,
+            "yellowCards": null,
+            "fairPlay": null,
+            "position": 4
+          }
+        ]
+      }
+    ]
+  },
+  "replayedEffects": []
+}

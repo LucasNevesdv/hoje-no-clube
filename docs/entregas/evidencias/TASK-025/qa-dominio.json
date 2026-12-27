@@ -1,0 +1,28 @@
+{
+    "baseline":  "a16fd12fd6116a84f758d5724ebb4d0d4d094f84",
+    "runtime":  "v24.16.0",
+    "tool":  "Vitest 5.1.0",
+    "mode":  "isolated in-memory league unit test",
+    "tests":  15,
+    "passed":  15,
+    "failed":  0,
+    "skipped":  0,
+    "coverage":  [
+                     "Manual A, B and 2/1/0",
+                     "Scopes and 18 atomic rejections",
+                     "Explicit postponed fixture and June/December close",
+                     "Parallel groups; identical local fixture IDs",
+                     "Four fixed PRNG seeds and standings/statistics rebuilt after each prefix",
+                     "Returned/input mutation isolation",
+                     "992 published fixtures in German and Brazilian leagues; first round de-duplicated"
+                 ],
+    "confirmedBug":  {
+                         "id":  "QA-025-REPLAY-01",
+                         "status":  "fixed and independently reproduced",
+                         "scenario":  "group IDs U+00E9 and U+0065 U+0301 on the same day",
+                         "before":  "identical edition completion ID but tables and event-query sequence depended on result order",
+                         "after":  "reversing the event order produced identical closure IDs, payloads and event-query sequence"
+                     },
+    "databasesUsed":  0,
+    "savesWritten":  0
+}

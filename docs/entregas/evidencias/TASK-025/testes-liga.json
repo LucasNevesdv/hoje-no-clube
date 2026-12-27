@@ -1,0 +1,295 @@
+{
+    "sha":  "df0de65f805661829eb17d819887d630369c0e19",
+    "runtime":  "v24.16.0",
+    "vitest":  "5.1.0",
+    "passed":  65,
+    "failed":  0,
+    "skipped":  0,
+    "files":  [
+                  {
+                      "file":  "league-cost.test.ts",
+                      "tests":  [
+                                    {
+                                        "name":  "processes a 380-match league beside 31 independent groups",
+                                        "status":  "passed"
+                                    }
+                                ]
+                  },
+                  {
+                      "file":  "league-engine.test.ts",
+                      "tests":  [
+                                    {
+                                        "name":  "league engine, manual scorecards six scorecards reconcile each round and close the edition once in June",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league engine, manual scorecards alternate scoring changes the table with the same six results",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league engine, manual scorecards configured order resolves a three-way tie and can reverse the champion for two tied leaders",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "receipts are scoped and reject new keys, stale payloads and invalid scores atomically",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "a postponed final waits for its actual date and replay reconstructs the same immutable closure",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "shared sporting rank stays unresolved after a genuine scoreless draw",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "parallel groups with identical local match IDs finish independently without electing a champion by group order",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "a second save or edition can diverge without sharing receipts, rows or closure identifiers",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "the same closure ID has the same payload when two distinct group IDs compare equally in a locale",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "mutating caller-owned input, returned rows or event payloads cannot rewrite an already recorded game",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "seed 28, 3 clubs and 1 legs agree with an independent scorecard after every event",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "seed 71, 4 clubs and 2 legs agree with an independent scorecard after every event",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "seed 803, 5 clubs and 2 legs agree with an independent scorecard after every event",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "seed 1647, 8 clubs and 1 legs agree with an independent scorecard after every event",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "the three versioned pre-entry schedules retain their published identities and historical results replay once",
+                                        "status":  "passed"
+                                    }
+                                ]
+                  },
+                  {
+                      "file":  "league-fixtures.test.ts",
+                      "tests":  [
+                                    {
+                                        "name":  "confrontos da liga 5 clubes em 1 turno(s) geram 10 jogos, com uma aparição por clube por rodada",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga 5 clubes em 2 turno(s) geram 20 jogos, com uma aparição por clube por rodada",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga 18 clubes em 2 turno(s) geram 306 jogos, com uma aparição por clube por rodada",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga 20 clubes em 2 turno(s) geram 380 jogos, com uma aparição por clube por rodada",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga preserva a ordem publicada, IDs, adiamentos e mandos mesmo quando a rodada é disputada depois",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga infere turnos por confronto com rodadas intercaladas e preserva a ordem da lista",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga respeita turno explícito mesmo quando apenas parte da lista contém o campo",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga conserva mandos publicados e só exige a inversão quando declarada no regulamento",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga recusa lista incompleta",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga recusa ID repetido",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga recusa clube desconhecido",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga recusa jogo contra si",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga recusa grupo vizinho",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga recusa fase errada",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga recusa edição errada",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga recusa turno inexistente",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga recusa rodada fracionária",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga recusa data inválida",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga recusa estado desconhecido",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga recusa duas aparições na rodada",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga recusa par com quantidade incorreta de partidas",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga confere os inscritos do grupo com a fase e os IDs do catálogo da carreira",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "confrontos da liga mantém a identidade gerada da carreira com adversários ímpares e folgas intercaladas",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "mantém o calendário publicado e gerado de de-bundesliga-2026-27-dfl-v1 byte a byte",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "mantém o calendário publicado e gerado de de-bundesliga-2027-28-dfl-framework-v1 byte a byte",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "mantém o calendário publicado e gerado de br-serie-a-2027-cbf-v1 byte a byte",
+                                        "status":  "passed"
+                                    }
+                                ]
+                  },
+                  {
+                      "file":  "league-match-state.test.ts",
+                      "tests":  [
+                                    {
+                                        "name":  "preserves scheduled before explicit confirmation",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "preserves postponed before explicit confirmation",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "preserves unconfirmed before explicit confirmation",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "a qualifying group cannot crown the winner of a subsequent knockout phase",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "a declared qualification-only group ends without issuing a league title or an award signal",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "a published group\u0027s fixtures coexist with a generated schedule for a different group",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "the transition graph determines the title table regardless of phase array or delivery order",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "invalid phase scoring and a cycle in the catalog fail before any result",
+                                        "status":  "passed"
+                                    }
+                                ]
+                  },
+                  {
+                      "file":  "league-tiebreakers.test.ts",
+                      "tests":  [
+                                    {
+                                        "name":  "league standings three-way mini-table uses all three games, including the 4–0",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league standings changing precedence changes the top club in the two-way test",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league standings QA-42 preserves an overall criterion placed between two head-to-head criteria",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league standings an incomplete two-leg mini-table obeys each edition\u0027s policy",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league standings a criterion limited to two teams cannot resolve a three-way tie",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league standings regulation needed when recalculating a smaller mini-table would change its standings",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league standings only declared red_cards data separates clubs",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league standings only declared yellow_cards data separates clubs",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league standings only declared fair_play data separates clubs",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league standings missing discipline stays unknown after a subsequent match with known cards",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league standings unresolved draw_lots preserves shared rank",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league standings unresolved playoff_match preserves shared rank",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league standings unresolved other_configured preserves shared rank",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league standings away goals isolate the visiting club, both generally and within the mini-table",
+                                        "status":  "passed"
+                                    },
+                                    {
+                                        "name":  "league standings malformed or overflowing results cannot mutate either row",
+                                        "status":  "passed"
+                                    }
+                                ]
+                  }
+              ]
+}
