@@ -1535,3 +1535,62 @@ test('daily balances compare opening club identities for empty, duplicate and mi
   expect(empty.get(a)).toBe(0n);
   expect(empty.get(b)).toBe(BigInt(await store.readBalanceCents(context,b)));
 });
+
+test('monthly AI posting belongs to the save catalog and a club in that catalog',async()=>{
+  const first=await fixture(1), second=await fixture(1);
+  const otherCatalog=randomBytes(32).toString('hex');
+  const client=await admin.connect();
+  try {
+    await client.query('BEGIN');
+    // Copy the fixture catalog's parent chain in this transaction so the same
+    // club ID genuinely exists in a second catalog version.
+    for (const table of ['catalog_import_versions','catalog_countries','catalog_divisions','catalog_clubs']) {
+      await client.query(`INSERT INTO ${table}
+        SELECT (jsonb_populate_record(NULL::${table},to_jsonb(c)||
+          jsonb_build_object('source_sha256',$2::text))).*
+        FROM ${table} c WHERE source_sha256=$1`,[source,otherCatalog]);
+    }
+    const insertPosting=`INSERT INTO save_finance_ai_daily_postings(account_id,save_id,source_sha256,
+      club_id,competence,due_date,posted_game_date,event_id,tv_cents,tv_count)
+      VALUES($1,$2,$3,$4,'2026-01-01','2026-01-31','2026-01-31',$5,1,1)`;
+    const eventIds:string[]=[];
+    for (const own of [first,second]) {
+      const commandId=randomUUID(), eventId=randomUUID();
+      eventIds.push(eventId);
+      await client.query(`INSERT INTO command_receipts(command_id,account_id,save_id,idempotency_key,
+        command_type,schema_version,expected_revision,payload_hash)
+        VALUES($1,$2,$3,$4,'qa.ai-posting',1,0,$5)`,[commandId,own.accountId,own.saveId,randomUUID(),'0'.repeat(64)]);
+      await client.query(`INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,
+        aggregate_revision,event_index,event_type,schema_version,effective_game_date,payload)
+        VALUES($1,$2,$3,$4,$4,1,0,'finance.ai-monthly-posted',1,'2026-01-31',
+          '{"clubCount":1,"revenueCents":"1","salaryCents":"0","paidSalaryCents":"0"}')`,
+      [eventId,own.accountId,own.saveId,commandId]);
+      await client.query('INSERT INTO event_outbox(event_id,account_id,save_id) VALUES($1,$2,$3)',
+        [eventId,own.accountId,own.saveId]);
+    }
+    const attempts=[
+      {label:'absent club',values:[first.accountId,first.saveId,source,randomUUID(),eventIds[0]]},
+      {label:'same club in another catalog',values:[first.accountId,first.saveId,otherCatalog,first.b,eventIds[0]]},
+      {label:'account and save from different careers',values:[second.accountId,first.saveId,source,first.b,eventIds[0]]}
+    ];
+    for (const attempt of attempts) {
+      await client.query('SAVEPOINT invalid_posting');
+      const outcome=await client.query(insertPosting,attempt.values)
+        .then(()=> 'accepted',(error: {code:string})=>error.code);
+      await client.query('ROLLBACK TO SAVEPOINT invalid_posting');
+      expect.soft(outcome,attempt.label).toBe('23503');
+    }
+    for (const [n,own] of [first,second].entries()) {
+      await client.query(insertPosting,[own.accountId,own.saveId,source,own.b,eventIds[n]]);
+    }
+    const facts=await client.query(`SELECT save_id,source_sha256,club_id,cash_delta_cents::text AS cash
+      FROM save_finance_ai_daily_postings WHERE save_id=ANY($1::uuid[])`,[[first.saveId,second.saveId]]);
+    expect(facts.rows).toHaveLength(2);
+    for (const own of [first,second]) expect(facts.rows).toContainEqual({
+      save_id:own.saveId,source_sha256:source,club_id:own.b,cash:'1'
+    });
+  } finally {
+    await client.query('ROLLBACK');
+    client.release();
+  }
+});

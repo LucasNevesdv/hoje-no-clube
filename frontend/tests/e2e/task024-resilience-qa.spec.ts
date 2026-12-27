@@ -2,6 +2,7 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { expect, test } from "@playwright/test";
+import type { Page, Route } from "@playwright/test";
 import type { Pool } from "pg";
 import { createPostgresPool } from "../../../backend/src/modules/save-context/infrastructure/postgres/database-pool.js";
 import { readTestDatabaseSettings } from "../../../backend/src/shared/config/database-config.js";
@@ -258,8 +259,102 @@ test("TASK-024 QA: two tabs, reload, reconnect and retry remain one civil day", 
   await writeFile(resolve(dir, "controlled-failure-retry.json"), JSON.stringify({ from: failureBase, to: afterCivilDay(failureBase),
     injectedCode: failedState.failure_code, statusBeforeRetry: failedState.status, jobsBefore: jobsBeforeFailure,
     jobsAfter: jobsAfterFailure, outcome: "CONFIRMADO: falha isolada virou recoverable; retry retomou o mesmo job" }, null, 2) + "\n");
+
+  const persisted = async (target: string) => (await admin.query<{
+    date: string; revision: string; jobs: number; job_id: string; job_status: string; advances: number; outbox: number
+  }>(`SELECT s.world_date::text date,s.revision::text,
+      (SELECT count(*)::int FROM save_world_advance_jobs WHERE account_id=s.account_id AND save_id=s.id) jobs,
+      last_job.id job_id,last_job.status job_status,count(e.event_id)::int advances,count(o.event_id)::int outbox
+    FROM saves s
+    LEFT JOIN LATERAL (SELECT id,status FROM save_world_advance_jobs WHERE account_id=s.account_id AND save_id=s.id
+      ORDER BY created_at DESC LIMIT 1) last_job ON true
+    LEFT JOIN events e ON e.account_id=s.account_id AND e.save_id=s.id AND e.event_type='world.date-advanced'
+      AND e.effective_game_date=$3 AND e.payload->>'jobId'=last_job.id::text
+    LEFT JOIN event_outbox o ON o.account_id=e.account_id AND o.save_id=e.save_id AND o.event_id=e.event_id
+    WHERE s.account_id=$1 AND s.id=$2 GROUP BY s.account_id,s.id,s.world_date,s.revision,last_job.id,last_job.status`,
+    [accountId,saveId,target])).rows[0]!;
+  const nextLabel = (date: string) => `Próximo dia a processar: ${afterCivilDay(date).split("-").reverse().join("/")}`;
+  const base = afterCivilDay(failureBase);
+  const conflictTarget = afterCivilDay(base);
+  const advance = page.getByRole("button", { name: "Avançar um dia", exact: true });
+  await Promise.all([page.reload(),secondTab.reload()]);
+  await expect(page.getByText(nextLabel(base), { exact:true })).toBeVisible();
+  await expect(secondTab.getByText(nextLabel(base), { exact:true })).toBeVisible();
+  const beforeConflict = await persisted(conflictTarget);
+  const held = await holdContinue(page,async () => {
+    await advance.focus();
+    await expect(advance).toBeFocused();
+    await advance.press("Enter");
+  });
+  const stale = held.request();
+  expect(stale.postDataJSON()).toEqual({ expectedRevision:beforeConflict.revision,expectedWorldDate:base });
+  const [winning] = await Promise.all([
+    secondTab.waitForResponse(response => response.url() === stale.url() && response.request().method() === "POST"),
+    secondTab.getByRole("button",{name:"Avançar um dia",exact:true}).click()
+  ]);
+  expect(winning.status()).toBe(202);
+  const winnerId = (await winning.json()).job.id;
+  await expect.poll(() => persisted(conflictTarget)).toMatchObject({date:conflictTarget,jobs:jobsAfterFailure+1,
+    job_id:winnerId,job_status:"completed",advances:1,outbox:1});
+  await held.continue();
+  const rejected = await stale.response();
+  expect(rejected?.status()).toBe(409);
+  expect(await rejected!.json()).toEqual({error:"career_changed"});
+  await expect(page.getByRole("alert").filter({ hasText:"O calendário foi atualizado por outra operação." })).toBeVisible();
+  await expect(page.getByText(nextLabel(conflictTarget),{exact:true})).toBeVisible();
+  await expect(advance).toBeEnabled();
+  const afterConflict = await persisted(conflictTarget);
+  expect(afterConflict).toMatchObject({date:conflictTarget,jobs:jobsAfterFailure+1,job_id:winnerId,advances:1,outbox:1});
+  await writeFile(resolve(dir,"stale-revision-409.json"),JSON.stringify({ activation:"Enter",staleDate:base,
+    staleRevision:beforeConflict.revision,http:409,error:"career_changed",after:afterConflict },null,2));
+
+  const lostTarget = afterCivilDay(conflictTarget);
+  const undelivered = await holdContinue(page,() => advance.click());
+  const original = undelivered.request();
+  const accepted = await undelivered.fetch(); // real authenticated POST, response withheld from the page
+  expect(accepted.status()).toBe(202);
+  const originalResult = await accepted.json();
+  expect(originalResult.replayed).toBe(false);
+  const jobId = originalResult.job.id;
+  await expect.poll(() => persisted(lostTarget)).toMatchObject({date:lostTarget,jobs:afterConflict.jobs+1,
+    job_id:jobId,job_status:"completed",advances:1,outbox:1});
+  const committed = await persisted(lostTarget);
+  await undelivered.abort("connectionreset");
+  await accepted.dispose();
+  const resume = page.getByRole("button",{name:"Retomar solicitação",exact:true});
+  await expect(resume).toBeEnabled();
+  const [replayResponse] = await Promise.all([
+    page.waitForResponse(response => response.url() === original.url() && response.request().method() === "POST"),
+    resume.click()
+  ]);
+  expect(replayResponse.status()).toBe(202);
+  const replayKey = replayResponse.request().headers()["idempotency-key"];
+  expect(replayKey).toBeTruthy();
+  expect(replayKey).toBe(original.headers()["idempotency-key"]);
+  expect(replayResponse.request().postDataJSON()).toEqual(original.postDataJSON());
+  expect(await replayResponse.json()).toMatchObject({replayed:true,job:{id:jobId}});
+  await page.reload();
+  await expect(page.getByText(nextLabel(lostTarget),{exact:true})).toBeVisible();
+  await expect(advance).toBeEnabled();
+  expect(await persisted(lostTarget)).toEqual(committed);
+  await writeFile(resolve(dir,"lost-post-after-commit.json"),JSON.stringify({from:conflictTarget,to:lostTarget,
+    serverStatus:202,abortedAfterCommit:true,matchedReplayKey:true,replayStatus:replayResponse.status(),
+    beforeAbort:committed,afterReload:await persisted(lostTarget) },null,2));
   await secondTab.close();
 });
+
+async function holdContinue(page: Page, submit: () => Promise<void>): Promise<Route> {
+  const pattern = "**/world-time/continue";
+  let capture!: (route: Route) => void;
+  const captured = new Promise<Route>(resolveRoute => { capture=resolveRoute; });
+  const handler = (route: Route) => {
+    if (route.request().method() === "POST") capture(route);
+    else return route.continue();
+  };
+  await page.route(pattern,handler);
+  try { await submit(); return await captured; }
+  finally { await page.unroute(pattern,handler); }
+}
 
 function afterCivilDay(value: string): string {
   const date = new Date(`${value}T00:00:00.000Z`);

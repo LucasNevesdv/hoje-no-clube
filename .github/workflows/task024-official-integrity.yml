@@ -153,10 +153,14 @@ jobs:
           npm run test:e2e -- frontend/tests/e2e/task024-resilience-qa.spec.ts
           jq -se '[.[]|select(.event=="test-end")|.status] == ["passed"] and
             any(.[]; .event=="suite-end" and .status=="passed")' "$E2E_DIAGNOSTICS_FILE"
-          for proof in double-click two-tabs reload-during-job poll-reconnect controlled-failure-retry; do
+          for proof in double-click two-tabs reload-during-job poll-reconnect controlled-failure-retry stale-revision-409 lost-post-after-commit; do
             files=("$TASK024_RESILIENCE_EVIDENCE_DIR"/*/"$proof.json")
             [[ ${#files[@]} == 1 && -s "${files[0]}" ]]
           done
+          jq -e '.http == 409 and .error == "career_changed" and .activation == "Enter"
+            and .after.advances == 1 and .after.outbox == 1' "$TASK024_RESILIENCE_EVIDENCE_DIR"/*/stale-revision-409.json
+          jq -e '.abortedAfterCommit and .matchedReplayKey and .beforeAbort == .afterReload
+            and .afterReload.advances == 1 and .afterReload.outbox == 1' "$TASK024_RESILIENCE_EVIDENCE_DIR"/*/lost-post-after-commit.json
       - name: Conferir contas, saves, cópias, jobs e catálogo após o último teste
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: |

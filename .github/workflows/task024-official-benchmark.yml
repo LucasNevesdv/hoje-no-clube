@@ -11,13 +11,10 @@ on:
     branches: [homologação]
     paths:
       - .github/workflows/task024-official-benchmark.yml
-      - backend/migrations/0075_ai_aggregate_journal_entries.sql
-      - backend/migrations/0076_ai_journal_catchup_date.sql
-      - backend/migrations/0077_ai_journal_legacy_insert_guard.sql
-      - backend/migrations/0078_ai_compact_payroll_settlements.sql
-      - backend/migrations/0079_ai_inline_journal.sql
-      - backend/migrations/0080_ai_daily_virtual_paid_and_cash.sql
+      - backend/migrations/**
       - backend/src/modules/finance/**
+      - backend/src/modules/world-time/**
+      - frontend/src/features/home/**
       - frontend/src/features/finance/**
       - frontend/tests/e2e/task024-c5.spec.ts
       - frontend/tests/helpers/task024-c5-day.ts
