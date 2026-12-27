@@ -741,7 +741,7 @@ async function proveRecurringRevisionRace(cookie: string, career: CareerRef): Pr
   for (let attempt = 0; attempt < maxBatches; attempt += 1) {
     const progressBefore = await readRecurringRaceProgress(career);
     const recurring = await app().financeRecurringWorker.runStep({ saveId: career.saveId });
-    expect(recurring.claimed).toBe(true);
+    expect(recurring.claimed, JSON.stringify({ attempt, recurring, progressBefore })).toBe(true);
     const obligationCount = recurring.obligations ?? 0;
     const progressAfter = await readRecurringRaceProgress(career);
     expect(progressAfter.world_date).toBe(before.worldDate);
@@ -841,15 +841,16 @@ async function proveRecurringRevisionRace(cookie: string, career: CareerRef): Pr
   });
   const completedScope = await financialScopeSnapshot(career);
   expect(completedScope).toMatchObject({
-    world_date: targetDate,
-    obligations: beforeStaleRequest.obligations,
-    transactions: beforeStaleRequest.transactions,
-    entries: beforeStaleRequest.entries
+    world_date: targetDate, active_jobs: 0
   });
-  expect(completedScope.active_jobs).toBe(0);
-  expect((await getFinanceOverview(cookie, career)).summary).toMatchObject({ openingCents, cashCents: openingCents });
-  expect((await getFinanceLedger(cookie, career)).balanceCents).toBe(openingCents);
-  expect((await getObligations(cookie, career)).agenda.obligations).toHaveLength(beforeStaleRequest.obligations);
+  expect(completedScope.obligations).toBeGreaterThanOrEqual(beforeStaleRequest.obligations);
+  expect(completedScope.transactions).toBeGreaterThan(beforeStaleRequest.transactions);
+  expect(completedScope.entries).toBe(completedScope.transactions * 2);
+  const overview = await getFinanceOverview(cookie, career);
+  const ledger = await getFinanceLedger(cookie, career);
+  expect(overview.summary.openingCents).toBe(openingCents);
+  expect(overview.summary.cashCents).toBe(ledger.balanceCents);
+  expect((await getObligations(cookie, career)).agenda.obligations.length).toBeLessThanOrEqual(completedScope.obligations);
 
   // A real non-financial revision at the same world date must remain fail-closed.
   const beforeControlTransition = await getWorldState(cookie, career.saveId);
@@ -915,6 +916,12 @@ async function proveRecurringRevisionRace(cookie: string, career: CareerRef): Pr
   const controlCountsBefore = await financialScopeSnapshot(control);
   await proveOneCareer(ownerCookie, snapshot, "snapshot_v1");
   await proveOneCareer(ownerCookie, prepared, "catalog_base_v2");
+  // Catalog revenue is now scheduled on its actual monthly due date. Keep this
+  // synthetic race career at that date so the standalone worker has real work.
+  await adminPool.query(`UPDATE saves SET world_date='2027-01-31'
+    WHERE account_id=$1 AND id=$2`, [race.accountId, race.saveId]);
+  await adminPool.query(`UPDATE save_worlds SET world_date='2027-01-31'
+    WHERE account_id=$1 AND save_id=$2`, [race.accountId, race.saveId]);
   await proveRecurringRevisionRace(ownerCookie, race);
   const controlAfter = await getWorldState(ownerCookie, control.saveId);
   const controlCountsAfter = await financialScopeSnapshot(control);

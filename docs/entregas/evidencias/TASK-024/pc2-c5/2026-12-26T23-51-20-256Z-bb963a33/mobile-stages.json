@@ -1,0 +1,52 @@
+[
+  {
+    "stage": "navigated",
+    "atMs": 57641.5752
+  },
+  {
+    "stage": "career-visible",
+    "atMs": 59245.2821
+  },
+  {
+    "stage": "before-tap",
+    "atMs": 59274.5579,
+    "details": {
+      "expectedDate": "2027-03-02"
+    }
+  },
+  {
+    "stage": "after-tap",
+    "atMs": 59553.5459
+  },
+  {
+    "stage": "progress-observed",
+    "atMs": 59987.4832
+  },
+  {
+    "stage": "database-completed",
+    "atMs": 60268.4847
+  },
+  {
+    "stage": "ui-confirmed",
+    "atMs": 60421.3969
+  },
+  {
+    "stage": "next-day-and-finance-visible",
+    "atMs": 60447.2505
+  },
+  {
+    "stage": "timing-persisted",
+    "atMs": 60456.726,
+    "details": {
+      "elapsedMs": 1174.9804999999978
+    }
+  },
+  {
+    "stage": "finance-opened",
+    "atMs": 60637.4237
+  },
+  {
+    "stage": "finance-captured",
+    "atMs": 62499.9226
+  }
+]

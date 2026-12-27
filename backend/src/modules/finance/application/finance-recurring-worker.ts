@@ -5,7 +5,7 @@ import { resolveCareerOrigin } from "../../tactics/domain/contract-dates.js";
 import type { FinanceTransaction } from "./transaction.js";
 import type { FinanceCareer } from "./ports.js";
 import { FinanceObligationOriginConflictError, financeBeneficiarySortKey, type CreateFinanceObligationInput } from "../domain/obligations.js";
-import { addCalendarMonths, monthBounds } from "../domain/recurring-contracts.js";
+import { addCalendarMonths, catalogRevenueDueDate, monthBounds } from "../domain/recurring-contracts.js";
 import { generateRecurringInputs, groupAiPayrollInputs, groupAiRevenueInputs, unmaterializedRecurringInputs,
   type AiPayrollGroup, type AiRevenueGroup } from "./recurring-inputs.js";
 
@@ -182,14 +182,16 @@ async function processOne(tx: RecurringTransaction, context: SaveContext, servic
   const prior = stage === "schedule" ? scheduleProgress.rows[0] : dueProgress.rows[0];
   const competence = stage === "schedule" ? nextSchedule : nextDue;
   const bounds = monthBounds(competence.slice(0, 7));
-  if ((stage === "schedule" ? bounds.start : bounds.dueDate) > career.worldDate) return { claimed: false };
+  if ((stage === "schedule" ? catalogRevenueDueDate(origin.date, competence.slice(0, 7))
+    : bounds.dueDate) > career.worldDate) return { claimed: false };
   const clubs = await tx.query<ClubRow>(
     `SELECT id,name,financial_data FROM catalog_clubs WHERE source_sha256=$1 AND ($2::text IS NULL OR id COLLATE "C">$2 COLLATE "C")
       ORDER BY id COLLATE "C" LIMIT 16`, [career.catalogVersion, prior?.completed ? null : prior?.cursor_club_id ?? null]);
   const contracts = stage === "due" && clubs.rows.length
     ? await tx.finance.loadRecurringContracts(context, career, origin, clubs.rows, competence.slice(0, 7), competence.slice(0, 7))
     : { origin: origin.date, clubs: clubs.rows, terms: [] };
-  const generated = generateRecurringInputs(contracts, competence.slice(0, 7), stage, services.payloadHasher);
+  const generated = generateRecurringInputs(contracts, competence.slice(0, 7), stage,
+    services.payloadHasher);
   // All finance writers hold this save lock. Check indexed economic identities once per batch,
   // including settled rows, before emitting any new revision, receipt, event or opening.
   const inputs = unmaterializedRecurringInputs(generated,
@@ -198,9 +200,19 @@ async function processOne(tx: RecurringTransaction, context: SaveContext, servic
     stage === 'due' ? [competence] : []));
   const existingRevenueGroupKeys = new Set(await tx.finance.readAiRevenueGroupKeys(context,
     stage === 'schedule' ? [competence] : []));
-  const revenueGrouped = groupAiRevenueInputs(inputs,career.selectedClubId,competence,services.payloadHasher,
+  const dueDate=generated[0]?.dueDate ?? (stage==='due'?bounds.dueDate:
+    catalogRevenueDueDate(origin.date,competence.slice(0,7)));
+  if (generated.some(row=>row.dueDate!==dueDate))
+    throw new Error('FINANCE_RECURRING_MIXED_DUE_DATES');
+  const control=await tx.query<{club_id:string}>(
+    `SELECT club_id FROM save_controlled_club_history
+      WHERE account_id=$1 AND save_id=$2 AND effective_game_date<=$3::date
+      ORDER BY effective_game_date DESC,epoch DESC LIMIT 1`,
+    [context.accountId,context.saveId,dueDate]);
+  const controlledAtDue=control.rows[0]?.club_id ?? career.initialClubId ?? career.selectedClubId;
+  const revenueGrouped = groupAiRevenueInputs(inputs,controlledAtDue,competence,services.payloadHasher,
     generated,existingRevenueGroupKeys);
-  const grouped = groupAiPayrollInputs(revenueGrouped.inputs,career.selectedClubId,competence,services.payloadHasher,
+  const grouped = groupAiPayrollInputs(revenueGrouped.inputs,controlledAtDue,competence,services.payloadHasher,
     generated,existingGroupKeys);
   const writeInputs = grouped.inputs;
   const completed = clubs.rows.length < 16;
@@ -277,7 +289,7 @@ async function insertBatch(tx: RecurringTransaction, context: SaveContext, caree
   const groupRows = aiGroups.map(group => ({ groupObligationId: obligationBySource.get(group.input.sourceId),
     clubId: group.input.clubId, category: group.input.category, competence: group.competence,
     dueDate: group.input.dueDate, memberCount: group.members.length, amountCents: group.input.amountCents,
-    detailsMode: 'individual' }));
+    detailsMode: 'aggregate' }));
   if (groupRows.some(row => !row.groupObligationId)) throw new Error('FINANCE_AI_PAYROLL_GROUP_ID_MISSING');
   if (groupRows.length) await tx.query(
     `INSERT INTO save_finance_ai_payroll_groups(account_id,save_id,group_obligation_id,
@@ -287,10 +299,7 @@ async function insertBatch(tx: RecurringTransaction, context: SaveContext, caree
      FROM jsonb_to_recordset($4::jsonb) AS r("groupObligationId" text,"clubId" text,
        category text,competence text,"dueDate" text,"memberCount" integer,"amountCents" text,"detailsMode" text)`,
     [context.accountId,context.saveId,career.catalogVersion,JSON.stringify(groupRows)]);
-  const detailRows = aiGroups.flatMap(group => group.members.map(member => ({
-      ...member, groupObligationId: obligationBySource.get(group.input.sourceId),
-      originFingerprint: services.payloadHasher.hash(member as unknown as JsonValue)
-    })));
+  const detailRows: Array<Record<string, unknown>> = [];
   if (detailRows.length) await tx.query(
     `INSERT INTO save_finance_ai_payroll_details(account_id,save_id,group_obligation_id,
        source_type,source_id,installment_number,club_id,category,due_date,
@@ -309,16 +318,13 @@ async function insertBatch(tx: RecurringTransaction, context: SaveContext, caree
   if (revenueGroupRows.some(row => !row.groupObligationId)) throw new Error('FINANCE_AI_REVENUE_GROUP_ID_MISSING');
   if (revenueGroupRows.length) await tx.query(
     `INSERT INTO save_finance_ai_revenue_groups(account_id,save_id,group_obligation_id,
-       source_sha256,club_id,competence,due_date,expected_count,expected_amount_cents)
+       source_sha256,club_id,competence,due_date,expected_count,expected_amount_cents,details_mode)
      SELECT $1,$2,r."groupObligationId"::uuid,$3,r."clubId",
-       r.competence::date,r."dueDate"::date,r."memberCount",r."amountCents"::bigint
+       r.competence::date,r."dueDate"::date,r."memberCount",r."amountCents"::bigint,'aggregate'
      FROM jsonb_to_recordset($4::jsonb) AS r("groupObligationId" text,"clubId" text,
        competence text,"dueDate" text,"memberCount" integer,"amountCents" text)`,
     [context.accountId,context.saveId,career.catalogVersion,JSON.stringify(revenueGroupRows)]);
-  const revenueDetails = revenueGroups.flatMap(group => group.members.map(member => ({
-    ...member, groupObligationId: obligationBySource.get(group.input.sourceId),
-    originFingerprint: services.payloadHasher.hash(member as unknown as JsonValue)
-  })));
+  const revenueDetails: Array<Record<string, unknown>> = [];
   if (revenueDetails.length) await tx.query(
     `INSERT INTO save_finance_ai_revenue_details(account_id,save_id,group_obligation_id,
        source_type,source_id,installment_number,club_id,category,due_date,

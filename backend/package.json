@@ -5,6 +5,10 @@
   "type": "module",
   "dependencies": {
     "fastify": "5.12.8",
-    "pg": "8.23.1"
+    "pg": "8.23.1",
+    "pg-copy-streams": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/pg-copy-streams": "^1.2.5"
   }
 }

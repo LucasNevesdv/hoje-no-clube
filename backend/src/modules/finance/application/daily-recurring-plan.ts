@@ -1,5 +1,5 @@
 import type { PayloadHasher } from '../../save-context/application/ports.js';
-import { addCalendarMonths, monthBounds } from '../domain/recurring-contracts.js';
+import { addCalendarMonths, catalogRevenueDueDate, monthBounds } from '../domain/recurring-contracts.js';
 import { generateRecurringInputs, recurringIdentity, unmaterializedRecurringInputsIndexed,
   type MaterializedRecurringInput, type RecurringContracts } from './recurring-inputs.js';
 import type { CreateFinanceObligationInput } from '../domain/obligations.js';
@@ -14,6 +14,11 @@ export interface DailyRecurringBatch {
   completed: boolean;
   key: string;
   inputs: CreateFinanceObligationInput[];
+}
+export interface PreparedAiPayrollGroup {
+  obligationId: string;
+  memberCount: number;
+  input: CreateFinanceObligationInput;
 }
 
 /** Salary contracts are needed only once the due-stage cursor reaches a payable date. */
@@ -47,7 +52,8 @@ export function applyMaterializedRecurringInputs(
 export function planDailyRecurringBatches(contracts: RecurringContracts, gameDate: string,
   progress: { schedule: RecurringProgress | null; due: RecurringProgress | null },
   existing: MaterializedRecurringInput[], catalogVersion: string,
-  hasher: PayloadHasher, reportStage?: (name: string, elapsedMs: number) => void):
+  hasher: PayloadHasher, reportStage?: (name: string, elapsedMs: number) => void,
+  preparedGroups?: ReadonlyMap<string, readonly PreparedAiPayrollGroup[]>):
   { batches: DailyRecurringBatch[]; finalProgress: typeof progress } {
   const indexedAt = reportStage ? performance.now() : 0;
   const clubs = [...contracts.clubs].sort((a,b)=>compareFinanceUtf8(a.id,b.id));
@@ -72,7 +78,8 @@ export function planDailyRecurringBatches(contracts: RecurringContracts, gameDat
     const stage: 'schedule' | 'due' = nextSchedule <= nextDue ? 'schedule' : 'due';
     const competence = stage === 'schedule' ? nextSchedule : nextDue;
     const bounds = monthBounds(competence.slice(0,7));
-    if ((stage === 'schedule' ? bounds.start : bounds.dueDate) > gameDate) break;
+    if ((stage === 'schedule' ? catalogRevenueDueDate(contracts.origin, competence.slice(0,7))
+      : bounds.dueDate) > gameDate) break;
     const prior = finalProgress[stage];
     let firstClub = 0;
     if (prior?.cursorClubId && !prior.completed) {
@@ -92,11 +99,17 @@ export function planDailyRecurringBatches(contracts: RecurringContracts, gameDat
     };
     if (reportStage) cursorMs += performance.now() - cursorAt;
     const generationAt = reportStage ? performance.now() : 0;
-    const generated = generateRecurringInputs(scopedContracts,competence.slice(0,7),stage,hasher,
+    const generated = stage === 'schedule'
+      ? generateRecurringInputs(scopedContracts,competence.slice(0,7),'schedule',hasher)
+      : generateRecurringInputs(scopedContracts,competence.slice(0,7),'due',hasher,
       reportStage ? (name, elapsedMs) => {
         if (name === 'build') buildMs += elapsedMs;
         else if (name === 'normalize') normalizeMs += elapsedMs;
       } : undefined);
+    if (stage === 'due' && preparedGroups) for (const club of selectedClubs)
+      generated.push(...(preparedGroups.get(club.id) ?? [])
+        .filter(group => group.input.dueDate.slice(0,7) === competence.slice(0,7))
+        .map(group => group.input));
     if (reportStage) generationMs += performance.now() - generationAt;
     const filterAt = reportStage ? performance.now() : 0;
     const inputs = unmaterializedRecurringInputsIndexed(generated,persisted,catalogVersion);

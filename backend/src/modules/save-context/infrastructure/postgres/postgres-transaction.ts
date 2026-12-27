@@ -1,4 +1,7 @@
 import type { PoolClient, QueryResult, QueryResultRow } from "pg";
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
+import { from as copyFrom } from 'pg-copy-streams';
 import type {
   CommandReceiptStore,
   EventStore,
@@ -21,6 +24,7 @@ export interface PostgresQueryExecutor {
     text: string,
     values?: readonly unknown[]
   ): Promise<QueryResult<Row>>;
+  copyFromLines?(sql: string, lines: string): Promise<number>;
 }
 
 export class PostgresTransaction implements SaveTransaction, PostgresQueryExecutor {
@@ -77,6 +81,13 @@ export class PostgresTransaction implements SaveTransaction, PostgresQueryExecut
     this.assertActive();
     const operation = /^\s*(\w+)/.exec(text)?.[1]?.toUpperCase() ?? "OTHER";
     return profile(`uow.sql.${operation}`, () => this.client.query<Row>(text, values ? [...values] : undefined));
+  }
+
+  async copyFromLines(sql: string, lines: string): Promise<number> {
+    this.assertActive();
+    const stream = this.client.query(copyFrom(sql));
+    await profile('uow.sql.COPY', () => pipeline(Readable.from([lines]), stream));
+    return stream.rowCount;
   }
 
   markInactive(): void {

@@ -1,0 +1,1127 @@
+{
+  "runId": "2026-12-27T00-12-28-564Z-99fdd5d7",
+  "calendar": "annual",
+  "step": "selected-payment-visible",
+  "at": "2026-12-27T00:13:26.991Z",
+  "financeResponses": [
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=month&view=summary&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination"
+      ],
+      "entryCount": null
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=year&view=full&page=1&pageSize=25",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination",
+        "entries",
+        "agenda",
+        "composition",
+        "projections"
+      ],
+      "entryCount": 25
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "query": "?period=year&view=full&page=1&pageSize=50",
+      "status": 200,
+      "bodyKeys": [
+        "finance"
+      ],
+      "financeKeys": [
+        "saveId",
+        "clubId",
+        "gameDate",
+        "revision",
+        "period",
+        "summary",
+        "pagination",
+        "entries",
+        "agenda",
+        "composition",
+        "projections"
+      ],
+      "entryCount": 38
+    }
+  ],
+  "financeRequestFailures": [
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/saves/fdcb5afb-84fb-560e-a35e-3be5f532a184/finance/clubs/c_12c2a69d8e78b53b/overview",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "pageErrors": [],
+  "amountCents": "10210000",
+  "dueDate": "2027-02-28"
+}

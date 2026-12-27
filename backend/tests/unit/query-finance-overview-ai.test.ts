@@ -11,7 +11,7 @@ const context = { accountId:'account-a', saveId:'save-a' };
 const data = { openingCents:'100',cashCents:'100',netCents:'0',revenueCents:'0',
   expenseCents:'0',total:0,composition:{categories:[],operationalResultCents:'0',
     nonOperationalCents:'0',financingCents:'0',netCents:'0'},
-  identities:[],legacyAggregatePayrollKeys:[],entries:[],commitments:[],history:{months:0,start:'2027-01-01',
+  identities:[],legacyAggregatePayrollKeys:[],legacyAggregateRevenueKeys:[],entries:[],commitments:[],history:{months:0,start:'2027-01-01',
     end:'2027-01-31',incomeCents:'0',expenseCents:'0'} };
 const career = { accountId:context.accountId,saveId:context.saveId,
   selectedClubId:'controlled',state:'ready',worldDate:'2027-01-31',revision:4n };

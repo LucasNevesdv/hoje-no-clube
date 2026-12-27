@@ -24,6 +24,7 @@ import {createTacticsApplication} from "../modules/tactics/application/manage-ta
 import {createFinanceApplication} from "../modules/finance/application/index.js";
 import {PostgresFinanceStore} from "../modules/finance/infrastructure/postgres/postgres-finance-store.js";
 import { PostgresDailyFinanceProcessor } from "../modules/finance/infrastructure/postgres/postgres-daily-finance-processor.js";
+import { PostgresAiPayrollPreparer } from "../modules/finance/infrastructure/postgres/postgres-ai-payroll-preparer.js";
 import {createFinanceObligationWorker} from "../modules/finance/application/finance-obligations-application.js";
 import {createFinanceRecurringWorker} from "../modules/finance/application/finance-recurring-worker.js";
 import { WorldAdvance } from "../modules/world-time/application/world-advance.js";
@@ -90,6 +91,7 @@ export function createBackendComposition(target: DatabaseTarget = "development")
   const financeRecurringWorker=createFinanceRecurringWorker(financeWorkerUnit,{ids:nodeIdGenerator,payloadHasher:nodePayloadHasher});
   const financeObligationWorker=createFinanceObligationWorker(financeWorkerApplication,nodePayloadHasher,
     (saveId,effectiveDate)=>financeRecurringWorker.isReadyForDue(saveId,effectiveDate));
+  const aiPayrollPreparer=new PostgresAiPayrollPreparer(pool,nodeIdGenerator,nodePayloadHasher);
   const worldWorkerUnit=new PostgresUnitOfWork(pool,client=>Object.assign(new PostgresTransaction(client),{
     finance:new PostgresFinanceStore(client)
   }),32,
@@ -111,6 +113,7 @@ export function createBackendComposition(target: DatabaseTarget = "development")
     financeApplication,
     financeRecurringWorker,
     financeObligationWorker,
+    aiPayrollPreparer,
     worldAdvance,
     authApplication,
     verifyRuntimeDatabase: () => verifyDatabaseIdentity(pool, target, "futebas_app"),

@@ -1,5 +1,7 @@
 # TASK-024 — protótipo de preparação financeira antes do vencimento
 
+**Direção atualizada por Lucas:** a [decisão posterior de folha agregada](2026-12-26-task024-folha-ia-agregada-sem-detalhe-retroativo.md) dispensa detalhes individuais para os clubes da IA. Os invariantes abaixo descrevem a hipótese anterior com detalhes; a publicação atômica, a época dos insumos e a idempotência continuam válidas.
+
 **Estado:** Lucas autorizou explicitamente em 26/12/2026 desenhar e testar, dentro da TASK-024, registros financeiros preparados antes do vencimento e invisíveis até ativação atômica. A autorização abrange migration, leitura, cópia, recuperação e revisão de integridade. Não é aceite da TASK-024 nem aprovação de um desenho específico.
 
 ## Motivo

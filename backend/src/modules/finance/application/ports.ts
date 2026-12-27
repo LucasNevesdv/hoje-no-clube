@@ -142,6 +142,7 @@ export interface FinanceStore {
     composition: import("../domain/overview.js").PeriodComposition;
     identities: import("../domain/overview.js").CommitmentIdentity[];
     legacyAggregatePayrollKeys: string[];
+    legacyAggregateRevenueKeys: string[];
     entries: import("../domain/overview.js").CashMovement[]; commitments: import("../domain/overview.js").OpenCommitment[];
     history: { months: number; start: string; end: string; incomeCents: string; expenseCents: string };
   } | null>;
@@ -176,6 +177,8 @@ export interface FinanceStore {
   readDueObligations(context: SaveContext, gameDate: string): Promise<FinanceObligation[]>;
   tryLockSaveForWorker(context: SaveContext): Promise<boolean>;
   readOverduePayablesForDay(context: SaveContext, gameDate: string): Promise<FinanceObligation[]>;
+  readCompactOverdue(context: SaveContext, gameDate: string, clubId?: string,
+    category?: string | null): Promise<FinanceObligation[]>;
   readDueExternalBatch(context: SaveContext, gameDate: string, limit: number): Promise<FinanceObligation[]>;
   readDuePayerGroups(context: SaveContext, gameDate: string): Promise<Array<{ payerClubId: string; totalCents: string; balanceCents: string }>>;
   readDuePayerBatch(context: SaveContext, gameDate: string, payerClubIds: string[]): Promise<FinanceObligation[]>;

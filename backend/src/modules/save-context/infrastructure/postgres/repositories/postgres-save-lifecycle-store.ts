@@ -126,12 +126,14 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
   }
 
   private selectColumns(includeClubCash = false): string {
-    return `SELECT s.save_schema_version, s.account_id, s.id, COALESCE(s.manager_name, s.name) AS manager_name, s.catalog_version_sha256, s.club_id,
+    return `SELECT s.save_schema_version, s.account_id, s.id, COALESCE(s.manager_name, s.name) AS manager_name, s.catalog_version_sha256,
+       COALESCE(s.current_club_id,s.club_id) AS club_id,
        c.name AS club_name, ${includeClubCash ? `CASE WHEN EXISTS(SELECT 1 FROM save_world_advance_jobs world_job
          WHERE world_job.account_id=s.account_id AND world_job.save_id=s.id AND world_job.processing_date IS NOT NULL
            AND world_job.status IN ('accepted','running','recoverable','diagnostic')) THEN NULL::text
          WHEN finance_opening.club_id IS NOT NULL
-         THEN (finance_opening.opening_balance_cents::numeric + COALESCE(finance_cash.cash_delta, 0))::text
+         THEN (finance_opening.opening_balance_cents::numeric + COALESCE(finance_cash.cash_delta, 0)
+           +COALESCE(ai_cash.cash_delta,0)-COALESCE(ai_late.amount_cents,0))::text
          WHEN s.world_model = 2
          THEN CASE WHEN club_override.field_overrides ? 'balanceCents' THEN club_override.field_overrides->>'balanceCents' ELSE base_club.balance_cents::text END
          ELSE world_club.balance_cents::text END` : "NULL::text"} AS club_cash_cents,
@@ -140,12 +142,14 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
        s.initialization_completed_at, s.last_persisted_at, s.failure_code,
        s.deleted_at, slots.slot_number, jobs.stage AS initialization_stage, s.created_at
      FROM saves s
-     JOIN catalog_clubs c ON c.source_sha256 = s.catalog_version_sha256 AND c.id = s.club_id
-     ${includeClubCash ? "LEFT JOIN save_world_clubs world_club ON world_club.account_id = s.account_id AND world_club.save_id = s.id AND world_club.club_id = s.club_id AND s.lifecycle_state = 'ready'" : ""}
-     ${includeClubCash ? "LEFT JOIN catalog_world_club_base base_club ON base_club.source_sha256 = s.catalog_version_sha256 AND base_club.projection_version = s.world_base_version AND base_club.club_id = s.club_id AND s.lifecycle_state = 'ready'" : ""}
-     ${includeClubCash ? "LEFT JOIN save_world_club_overrides club_override ON club_override.account_id = s.account_id AND club_override.save_id = s.id AND club_override.club_id = s.club_id AND s.lifecycle_state = 'ready'" : ""}
-     ${includeClubCash ? "LEFT JOIN save_finance_openings finance_opening ON finance_opening.account_id = s.account_id AND finance_opening.save_id = s.id AND finance_opening.club_id = s.club_id AND s.lifecycle_state = 'ready'" : ""}
-     ${includeClubCash ? "LEFT JOIN LATERAL (SELECT COALESCE(SUM(entry.amount_cents), 0) AS cash_delta FROM save_finance_entries entry WHERE entry.account_id = s.account_id AND entry.save_id = s.id AND entry.club_id = s.club_id AND entry.account_code = 'cash') finance_cash ON true" : ""}
+     JOIN catalog_clubs c ON c.source_sha256 = s.catalog_version_sha256 AND c.id = COALESCE(s.current_club_id,s.club_id)
+     ${includeClubCash ? "LEFT JOIN save_world_clubs world_club ON world_club.account_id = s.account_id AND world_club.save_id = s.id AND world_club.club_id = COALESCE(s.current_club_id,s.club_id) AND s.lifecycle_state = 'ready'" : ""}
+     ${includeClubCash ? "LEFT JOIN catalog_world_club_base base_club ON base_club.source_sha256 = s.catalog_version_sha256 AND base_club.projection_version = s.world_base_version AND base_club.club_id = COALESCE(s.current_club_id,s.club_id) AND s.lifecycle_state = 'ready'" : ""}
+     ${includeClubCash ? "LEFT JOIN save_world_club_overrides club_override ON club_override.account_id = s.account_id AND club_override.save_id = s.id AND club_override.club_id = COALESCE(s.current_club_id,s.club_id) AND s.lifecycle_state = 'ready'" : ""}
+     ${includeClubCash ? "LEFT JOIN save_finance_openings finance_opening ON finance_opening.account_id = s.account_id AND finance_opening.save_id = s.id AND finance_opening.club_id = COALESCE(s.current_club_id,s.club_id) AND s.lifecycle_state = 'ready'" : ""}
+     ${includeClubCash ? "LEFT JOIN LATERAL (SELECT COALESCE(SUM(entry.amount_cents), 0) AS cash_delta FROM save_finance_entries entry WHERE entry.account_id = s.account_id AND entry.save_id = s.id AND entry.club_id = COALESCE(s.current_club_id,s.club_id) AND entry.account_code = 'cash') finance_cash ON true" : ""}
+     ${includeClubCash ? "LEFT JOIN LATERAL (SELECT SUM(p.cash_delta_cents)::numeric AS cash_delta FROM save_finance_ai_daily_postings p WHERE p.account_id=s.account_id AND p.save_id=s.id AND p.club_id=COALESCE(s.current_club_id,s.club_id)) ai_cash ON true" : ""}
+     ${includeClubCash ? "LEFT JOIN LATERAL (SELECT SUM(l.amount_cents)::numeric AS amount_cents FROM save_finance_ai_late_settlements l WHERE l.account_id=s.account_id AND l.save_id=s.id AND l.club_id=COALESCE(s.current_club_id,s.club_id)) ai_late ON true" : ""}
      LEFT JOIN account_save_slots slots ON slots.account_id = s.account_id AND slots.save_id = s.id
      LEFT JOIN save_world_initializations jobs ON jobs.account_id = s.account_id AND jobs.save_id = s.id`;
   }

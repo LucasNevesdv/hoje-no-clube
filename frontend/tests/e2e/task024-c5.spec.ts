@@ -10,6 +10,7 @@ import { createAuthApplication } from '../../../backend/src/modules/auth/applica
 import { PostgresAuthStore } from '../../../backend/src/modules/auth/infrastructure/postgres/postgres-auth-store.js';
 import { createNodeAuthCrypto, nodePasswordHasher } from '../../../backend/src/modules/auth/infrastructure/node-auth-crypto.js';
 import { redirectLegacyApiRequestsForPage } from './test-urls.js';
+import { task024LimitMs } from '../helpers/task024-c5-limits.js';
 import { formatDivisionDisplayName } from '../../../backend/src/modules/catalog/domain/display-names.js';
 
 const expectedQaPort = Number(process.env.WORLD_TIME_EXPECTED_PORT ?? '5433');
@@ -39,8 +40,7 @@ const dailyLimitMs = readPositiveLimit('TASK024_C5_DAILY_LIMIT_MS', 1_500);
 const boundaryLimitMs = readPositiveLimit('TASK024_C5_BOUNDARY_LIMIT_MS', 10_000);
 const captureProgressScreenshots = process.env.E2E_C5_CAPTURE_PROGRESS === '1';
 function limitForPhase(phase: string, closingEffects: number): number {
-  return closingEffects > 0 && (phase.startsWith('rollover_') || phase.startsWith('month_end_'))
-    ? boundaryLimitMs : dailyLimitMs;
+  return task024LimitMs(phase, closingEffects, dailyLimitMs, boundaryLimitMs);
 }
 const evidence = resolve('docs/entregas/evidencias/TASK-024/pc2-c5');
 let admin: Pool;
@@ -140,7 +140,7 @@ test.afterAll(async () => {
 });
 
 test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page, browser }) => {
-  test.setTimeout(900_000);
+  test.setTimeout(180_000);
   await redirectLegacyApiRequestsForPage(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   const runId = `${new Date().toISOString().replaceAll(':', '-').replaceAll('.', '-')}-${randomUUID().slice(0, 8)}`;
@@ -452,27 +452,13 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
     await writeFile(resolve(runEvidence, 'save-get-network-timings.json'), JSON.stringify(networkTimings, null, 2));
   };
   const closingEffects = async (date: string): Promise<number> => (await admin.query<{count:number}>(
-    `WITH target_job AS (
-       SELECT id FROM save_world_advance_jobs
-       WHERE account_id=$1 AND save_id=$2 AND target_date=$3::date AND status='completed'
-       ORDER BY created_at DESC LIMIT 1
-     ), bounds AS (
-       SELECT min(e.aggregate_revision) FILTER (WHERE e.event_type='world.day-processing-started'
-         AND e.payload->>'processingDate'=$3::text) started,
-         max(e.aggregate_revision) FILTER (WHERE e.event_type='world.date-advanced'
-           AND e.payload->>'to'=$3::text) finished
-       FROM events e JOIN target_job j ON e.payload->>'jobId'=j.id::text
-       WHERE e.account_id=$1 AND e.save_id=$2
-     ) SELECT count(*)::int count FROM events e CROSS JOIN bounds b
-       WHERE e.account_id=$1 AND e.save_id=$2 AND b.started IS NOT NULL AND b.finished IS NOT NULL
-         AND e.aggregate_revision>b.started AND e.aggregate_revision<b.finished
-         AND e.effective_game_date=$3::date
-         AND date_trunc('month',(e.payload->>'dueDate')::date)=date_trunc('month',$3::date)
-         AND ((e.payload->>'sourceType' IN ('salary.player','salary.staff','salary.ai-payroll-group',
-             'tv.initial-catalog','sponsor.initial-catalog','revenue.ai-catalog-group')
-           AND e.event_type IN ('finance.obligation-recorded','finance.obligation-settled'))
-           OR (e.event_type IN ('finance.ai-payroll-overdue','finance.salary-overdue')
-             AND (e.payload->>'dueDate')::date=$3::date))`,
+    `SELECT ((SELECT count(*) FROM save_finance_obligations o
+       WHERE o.account_id=$1 AND o.save_id=$2 AND o.created_game_date=$3::date
+         AND o.due_date=$3::date AND o.source_type IN (
+           'salary.player','salary.staff','salary.ai-payroll-group',
+           'tv.initial-catalog','sponsor.initial-catalog','revenue.ai-catalog-group'))
+       +(SELECT count(*) FROM save_finance_ai_daily_postings p
+         WHERE p.account_id=$1 AND p.save_id=$2 AND p.due_date=$3::date))::int count`,
     [accountId,saveId,date])).rows[0]?.count ?? 0;
   let desktopProgressScreenshot: Promise<Buffer> | null = null;
   while (currentDate < monthEnd) {
@@ -739,15 +725,37 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
   expect(BigInt(after.revision) > BigInt(before.revision)).toBe(true);
 
   const { rows: [ledger] } = await admin.query<{payments:number,entries:number,balance:string}>(`
-    SELECT count(DISTINCT t.transaction_id)::int payments,count(e.entry_number)::int entries,
-      coalesce(sum(e.amount_cents),0)::text balance
-    FROM save_finance_transactions t JOIN save_finance_entries e
-      ON e.account_id=t.account_id AND e.save_id=t.save_id AND e.transaction_id=t.transaction_id
-    WHERE t.account_id=$1 AND t.save_id=$2 AND t.source_type='finance.obligation-settlement'`,
+    SELECT (SELECT count(*)::int FROM save_finance_transactions t
+      WHERE t.account_id=$1 AND t.save_id=$2 AND t.source_type='finance.obligation-settlement') payments,
+      (SELECT count(*)::int FROM save_finance_entries e
+       WHERE e.account_id=$1 AND e.save_id=$2) entries,
+      (SELECT coalesce(sum(e.amount_cents),0)::text FROM save_finance_entries e
+       WHERE e.account_id=$1 AND e.save_id=$2) balance`,
   [accountId, saveId]);
   expect(ledger.payments).toBeGreaterThan(0);
   expect(ledger.entries).toBe(ledger.payments * 2);
   expect(ledger.balance).toBe('0');
+  const aiSummary = await admin.query<{competence:string;clubs:number;tv:string;sponsor:string;
+    playerSalary:string;staffSalary:string;paidSalary:string;cashDelta:string;details:number}>(`
+    SELECT p.competence::text competence,count(DISTINCT p.club_id)::int clubs,
+      sum(p.tv_cents)::text tv,sum(p.sponsor_cents)::text sponsor,
+      sum(p.player_salary_cents)::text "playerSalary",
+      sum(p.staff_salary_cents)::text "staffSalary",
+      sum(p.paid_player_salary_cents+p.paid_staff_salary_cents)::text "paidSalary",
+      sum(p.cash_delta_cents)::text "cashDelta",
+      ((SELECT count(*) FROM save_finance_ai_payroll_details d
+        WHERE d.account_id=$1 AND d.save_id=$2)+
+       (SELECT count(*) FROM save_finance_ai_revenue_details d
+        WHERE d.account_id=$1 AND d.save_id=$2))::int details
+    FROM save_finance_ai_daily_postings p WHERE p.account_id=$1 AND p.save_id=$2
+    GROUP BY p.competence ORDER BY p.competence`,[accountId,saveId]);
+  expect(aiSummary.rows).toHaveLength(2);
+  for (const month of aiSummary.rows) {
+    expect(month.clubs).toBe(3325);
+    expect(month.details).toBe(0);
+    expect(BigInt(month.cashDelta)).toBe(BigInt(month.tv)+BigInt(month.sponsor)-BigInt(month.paidSalary));
+  }
+  await writeFile(resolve(runEvidence,'ai-summary-audit.json'),JSON.stringify(aiSummary.rows,null,2));
   const { rows: [origin] } = await admin.query<{beneficiary_name:string,amount_cents:string,entry_cents:string,due_date:string}>(`
     SELECT o.beneficiary_name,o.amount_cents::text,e.amount_cents::text entry_cents,o.due_date::text due_date
     FROM save_finance_obligations o JOIN save_finance_entries e
@@ -797,59 +805,87 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
   const storageState = await page.context().storageState();
   const phoneContext = await browser.newContext({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 1,
     isMobile: true, hasTouch: true, storageState });
+  const mobileTraceEnabled = process.env.E2E_C5_MOBILE_TRACE === '1';
+  const mobileStages: Array<{ stage: string; atMs: number; details?: unknown }> = [];
+  const mobileStage = async (stage: string, details?: unknown) => {
+    if (!mobileTraceEnabled) return;
+    mobileStages.push({ stage, atMs: performance.now(), details });
+    await writeFile(resolve(runEvidence, 'mobile-stages.json'), JSON.stringify(mobileStages, null, 2));
+  };
   try {
     const phone = await phoneContext.newPage();
     await redirectLegacyApiRequestsForPage(phone);
     await phone.goto(`${appOrigin}/career/${saveId}`);
+    await mobileStage('navigated');
     await expect(phone.getByRole('heading', { name: officialClub.club_name, exact: true })).toBeVisible();
     await phone.screenshot({ path: resolve(runEvidence, 'career-mobile-landscape-844x390.png'), fullPage: true });
+    await mobileStage('career-visible');
     const mobileAdvance = phone.getByRole('button', { name: 'Avançar um dia', exact: true });
     await expect(mobileAdvance).toBeEnabled();
     const mobileStartedAt = performance.now();
     const mobileExpectedDateValue = new Date(`${secondRollover}T00:00:00.000Z`);
     mobileExpectedDateValue.setUTCDate(mobileExpectedDateValue.getUTCDate() + 1);
     const mobileExpectedDate = mobileExpectedDateValue.toISOString().slice(0, 10);
+    await mobileStage('before-tap', { expectedDate: mobileExpectedDate });
     await mobileAdvance.tap();
+    await mobileStage('after-tap');
     const mobileProgress = phone.getByRole('progressbar', { name: /Processamento do dia/ });
-    // A short day may finish between two locator assertions. Accept its final
-    // state; the long monthly steps separately prove the progress bar.
-    await expect.poll(async () => {
-      const value = await mobileProgress.getAttribute('aria-valuetext').catch(() => null);
-      if (value && /Avançando para .* (solicitação aceita|processamento do dia|retomada automática)/.test(value))
-        return 'progress';
-      return await phone.getByRole('status').filter({ hasText: 'Avanço confirmado. Calendário e financeiro atualizados.' }).isVisible()
-        ? 'finished' : 'pending';
-    }, { timeout: 5_000 }).toMatch(/^(progress|finished)$/);
-    if (captureProgressScreenshots && await mobileProgress.isVisible())
-      await phone.screenshot({ path: resolve(runEvidence, 'progress-mobile-landscape-844x390.png'), fullPage: true });
-    let mobileDurableAt: number | null = null;
-    await expect.poll(async () => {
-      const observed = (await admin.query<{world_date:string,status:string}>(`
-      SELECT s.world_date::text,j.status FROM saves s JOIN LATERAL (
-        SELECT status FROM save_world_advance_jobs WHERE account_id=s.account_id AND save_id=s.id
-        ORDER BY created_at DESC LIMIT 1
-      ) j ON true WHERE s.account_id=$1 AND s.id=$2`, [accountId, saveId])).rows[0];
-      if (observed?.world_date === mobileExpectedDate && observed.status === 'completed' && mobileDurableAt === null)
-        mobileDurableAt = performance.now();
-      return observed;
-    }, { timeout: 120_000, intervals: [250, 500, 1_000] }).toEqual({ world_date: mobileExpectedDate, status: 'completed' });
-    await expect(phone.getByRole('status').filter({ hasText: 'Avanço confirmado. Calendário e financeiro atualizados.' })).toBeVisible();
     const followingDateValue = new Date(`${mobileExpectedDate}T00:00:00.000Z`);
     followingDateValue.setUTCDate(followingDateValue.getUTCDate() + 1);
     const followingDate = `${String(followingDateValue.getUTCDate()).padStart(2, '0')}/${String(followingDateValue.getUTCMonth() + 1).padStart(2, '0')}/${followingDateValue.getUTCFullYear()}`;
-    await expect(phone.getByText(`Próximo dia a processar: ${followingDate}`, { exact: true })).toBeVisible();
-    await expect(phone.locator('.finance-preview')).toContainText('Líquido do mês');
+    let mobileDurableAt: number | null = null;
+    // Observe the committed date and usable screen concurrently. A fast day
+    // may finish before the progress bar can be observed.
+    try { await Promise.all([
+      expect.poll(async () => {
+        const observed = (await admin.query<{world_date:string,status:string}>(`
+        SELECT s.world_date::text,j.status FROM saves s JOIN LATERAL (
+          SELECT status FROM save_world_advance_jobs WHERE account_id=s.account_id AND save_id=s.id
+          ORDER BY created_at DESC LIMIT 1
+        ) j ON true WHERE s.account_id=$1 AND s.id=$2`, [accountId, saveId])).rows[0];
+        if (observed?.world_date === mobileExpectedDate && observed.status === 'completed' && mobileDurableAt === null)
+          mobileDurableAt = performance.now();
+        return observed;
+      }, { timeout: 120_000, intervals: [250, 500, 1_000] }).toEqual({ world_date: mobileExpectedDate, status: 'completed' }),
+      (async () => {
+        await expect(phone.getByRole('status').filter({ hasText: 'Avanço confirmado. Calendário e financeiro atualizados.' })).toBeVisible();
+        await expect(phone.getByText(`Próximo dia a processar: ${followingDate}`, { exact: true })).toBeVisible();
+        await expect(phone.locator('.finance-preview')).toContainText('Líquido do mês');
+      })()
+    ]); }
+    catch (cause) {
+      const observed = (await admin.query<{ world_date: string; status: string | null }>(`
+        SELECT s.world_date::text world_date,
+          (SELECT status FROM save_world_advance_jobs j WHERE j.account_id=s.account_id AND j.save_id=s.id
+           ORDER BY created_at DESC LIMIT 1) status
+        FROM saves s WHERE s.account_id=$1 AND s.id=$2`, [accountId, saveId])).rows[0];
+      await writeFile(resolve(runEvidence, 'mobile-progress-diagnostic.json'), JSON.stringify({
+        expectedDate: mobileExpectedDate, observed,
+        alerts: await phone.getByRole('alert').allTextContents(),
+        statuses: await phone.getByRole('status').allTextContents(),
+        button: await phone.locator('.career-world-time button.primary-button').allTextContents(),
+        progress: await mobileProgress.getAttribute('aria-valuetext', { timeout: 250 }).catch(() => null)
+      }, null, 2));
+      await phone.screenshot({ path: resolve(runEvidence, 'mobile-progress-failed.png'), fullPage: true }).catch(() => undefined);
+      throw cause;
+    }
     const mobileElapsedMs = performance.now() - mobileStartedAt;
+    await mobileStage('durable-and-ui-confirmed', { elapsedMs: mobileElapsedMs });
+    if (captureProgressScreenshots && await mobileProgress.isVisible())
+      await phone.screenshot({ path: resolve(runEvidence, 'progress-mobile-landscape-844x390.png'), fullPage: true });
     await persistTiming({ from: secondRollover, to: mobileExpectedDate, phase: 'mobile_touch',
       closingEffects: 0, status: 'completed_and_ui_refreshed',
       clickToFirstDurableCompletedMs: mobileDurableAt === null ? null : mobileDurableAt - mobileStartedAt,
       clickToUsableUiMs: mobileElapsedMs });
+    await mobileStage('timing-persisted', { elapsedMs: mobileElapsedMs });
     expect(mobileElapsedMs, `mobile advance ${secondRollover}→${mobileExpectedDate} exceeded ${dailyLimitMs} ms to usable UI`).toBeLessThanOrEqual(dailyLimitMs);
     await phone.locator('[data-panel-id="finances"]').tap();
+    await mobileStage('finance-opened');
     await expect(phone.getByRole('heading', { name: 'Financeiro', exact: true })).toBeVisible();
     await phone.getByLabel('Período', { exact: true }).selectOption('year');
     await expect(phone.locator('.finance-ledger article').first()).toBeVisible();
     await phone.screenshot({ path: resolve(runEvidence, 'finance-mobile-landscape-844x390.png'), fullPage: true });
+    await mobileStage('finance-captured');
   } finally { await phoneContext.close(); }
   await writeFile(resolve(runEvidence, 'per-day-click-to-ui.json'), JSON.stringify({
     runId, measuredAt: new Date().toISOString(), calendar: calendarType, catalogSha: officialCatalogSha,
@@ -861,5 +897,38 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
     runId, calendar: calendarType, count: continueHttpTraces.length,
     requests: await Promise.all(continueHttpTraces)
   }, null, 2));
+  if (process.env.E2E_C5_FINANCE_REFRESH_FAILURE === '1') {
+    await page.goto(`${appOrigin}/career/${saveId}`);
+    await expect(page.getByRole('button', { name: 'Avançar um dia', exact: true })).toBeEnabled();
+    let blockFinance = false;
+    let failedFinanceGets = 0;
+    await page.route('**/finance/clubs/**/overview?*', async route => {
+      if (blockFinance && route.request().method() === 'GET') {
+        failedFinanceGets += 1;
+        await route.abort('failed');
+      } else await route.continue();
+    });
+    const nextValue = new Date(`${secondRollover}T00:00:00.000Z`);
+    nextValue.setUTCDate(nextValue.getUTCDate() + 2);
+    const expectedAfterFailure = nextValue.toISOString().slice(0, 10);
+    blockFinance = true;
+    await page.getByRole('button', { name: 'Avançar um dia', exact: true }).click();
+    await expect.poll(async () => (await admin.query<{ world_date: string }>(
+      'SELECT world_date::text world_date FROM saves WHERE account_id=$1 AND id=$2',
+      [accountId, saveId])).rows[0]?.world_date, { timeout: 30_000 }).toBe(expectedAfterFailure);
+    await expect.poll(() => failedFinanceGets, { timeout: 10_000 }).toBeGreaterThan(0);
+    const refreshAlert = page.getByRole('alert').filter({ hasText: 'O dia foi confirmado, mas o financeiro não respondeu.' });
+    try { await expect(refreshAlert).toBeVisible({ timeout: 10_000 }); }
+    finally { await page.screenshot({ path: resolve(runEvidence, 'finance-refresh-error-desktop.png'), fullPage: true }); }
+    await expect(page.getByRole('status').filter({ hasText: 'Avanço confirmado. Calendário e financeiro atualizados.' })).toBeHidden();
+    blockFinance = false;
+    await page.unroute('**/finance/clubs/**/overview?*');
+    await page.getByRole('button', { name: 'Atualizar financeiro', exact: true }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Avanço confirmado. Calendário e financeiro atualizados.' })).toBeVisible();
+    await page.screenshot({ path: resolve(runEvidence, 'finance-refresh-recovered-desktop.png'), fullPage: true });
+    await writeFile(resolve(runEvidence, 'finance-refresh-failure.json'), JSON.stringify({
+      expectedAfterFailure, failedFinanceGets, recovered: true
+    }, null, 2));
+  }
 });
 });

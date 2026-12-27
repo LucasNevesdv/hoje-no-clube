@@ -1,4 +1,6 @@
 import { loadRecurringContracts } from "./postgres-recurring-contracts.js";
+import { nodePayloadHasher } from "../../../save-context/infrastructure/postgres/node-runtime-services.js";
+import { financeBeneficiarySortKey } from "../../domain/obligations.js";
 import { resolveCareerOrigin } from "../../../tactics/domain/contract-dates.js";
 import type { RecurringClub } from "../../application/recurring-inputs.js";
 import type { SaveContext } from "../../../save-context/domain/model.js";
@@ -126,7 +128,16 @@ export class PostgresFinanceStore implements FinanceStore {
     if (!competences.length) return [];
     const rows = await this.executor.query<{ club_id: string; category: string; competence: string }>(
       `SELECT club_id,category,competence::text FROM save_finance_ai_payroll_groups
-       WHERE account_id=$1 AND save_id=$2 AND competence=ANY($3::date[])`,
+       WHERE account_id=$1 AND save_id=$2 AND competence=ANY($3::date[])
+         AND posting_state='posted'
+       UNION ALL
+       SELECT p.club_id,v.category,p.competence::text
+       FROM save_finance_ai_daily_postings p
+       CROSS JOIN LATERAL (VALUES
+         ('salario_jogadores'::text,p.player_salary_cents),
+         ('salario_funcionarios'::text,p.staff_salary_cents)) v(category,cents)
+       WHERE p.account_id=$1 AND p.save_id=$2 AND p.competence=ANY($3::date[])
+         AND v.cents>0`,
       [context.accountId,context.saveId,competences]);
     return rows.rows.map(row => JSON.stringify([row.club_id,row.category,row.competence]));
   }
@@ -135,7 +146,11 @@ export class PostgresFinanceStore implements FinanceStore {
     if (!competences.length) return [];
     const rows = await this.executor.query<{ club_id: string; competence: string; due_date: string }>(
       `SELECT club_id,competence::text,due_date::text FROM save_finance_ai_revenue_groups
-       WHERE account_id=$1 AND save_id=$2 AND competence=ANY($3::date[])`,
+       WHERE account_id=$1 AND save_id=$2 AND competence=ANY($3::date[])
+       UNION ALL
+       SELECT club_id,competence::text,due_date::text FROM save_finance_ai_daily_postings
+       WHERE account_id=$1 AND save_id=$2 AND competence=ANY($3::date[])
+         AND (tv_cents>0 OR sponsor_cents>0)`,
       [context.accountId,context.saveId,competences]);
     return rows.rows.map(row => JSON.stringify([row.club_id,row.competence,row.due_date]));
   }
@@ -169,7 +184,7 @@ export class PostgresFinanceStore implements FinanceStore {
          AND d.source_type=requested."sourceType" AND d.source_id=requested."sourceId"
          AND d.installment_number=requested."installmentNumber"
        JOIN save_finance_ai_payroll_groups g ON g.account_id=d.account_id AND g.save_id=d.save_id
-         AND g.group_obligation_id=d.group_obligation_id
+         AND g.group_obligation_id=d.group_obligation_id AND g.posting_state='posted'
        UNION ALL
        SELECT g.source_sha256 AS "sourceSha256",jsonb_build_object(
          'sourceType',d.source_type,'sourceId',d.source_id,'installmentNumber',d.installment_number,
@@ -250,6 +265,28 @@ export class PostgresFinanceStore implements FinanceStore {
         FROM save_finance_entries oe WHERE oe.account_id=e.account_id AND oe.save_id=e.save_id
           AND oe.transaction_id=e.transaction_id AND oe.club_id=e.club_id) accounts
       WHERE e.account_id=$1 AND e.save_id=$2 AND e.club_id=$3 AND e.account_code='cash' AND t.game_date<=$4
+      UNION ALL
+      SELECT p.event_id,p.posted_game_date,p.recorded_at,v.entry_number,v.cents,
+        NULL::uuid,NULL::date,v.classification,NULL::text,v.category,
+        NULL::uuid,NULL::uuid,v.revenue,v.expense,0::bigint,false
+      FROM save_finance_ai_daily_postings p
+      CROSS JOIN LATERAL (VALUES
+        (1,p.tv_cents,'Receita'::text,'direitos_tv'::text,p.tv_cents,0::bigint),
+        (2,p.sponsor_cents,'Receita'::text,'patrocinio'::text,p.sponsor_cents,0::bigint),
+        (3,-p.paid_player_salary_cents,'Despesa'::text,'salario_jogadores'::text,
+          0::bigint,p.paid_player_salary_cents),
+        (4,-p.paid_staff_salary_cents,'Despesa'::text,'salario_funcionarios'::text,
+          0::bigint,p.paid_staff_salary_cents)
+      ) v(entry_number,cents,classification,category,revenue,expense)
+      WHERE p.account_id=$1 AND p.save_id=$2 AND p.club_id=$3
+        AND p.posted_game_date<=$4 AND v.cents<>0
+      UNION ALL
+      SELECT l.event_id,l.payment_date,l.recorded_at,
+        CASE l.category WHEN 'salario_jogadores' THEN 5 ELSE 6 END,
+        -l.amount_cents,NULL::uuid,NULL::date,'Despesa'::text,NULL::text,
+        l.category,NULL::uuid,NULL::uuid,0::bigint,l.amount_cents,0::bigint,false
+      FROM save_finance_ai_late_settlements l
+      WHERE l.account_id=$1 AND l.save_id=$2 AND l.club_id=$3 AND l.payment_date<=$4
     )`;
     const params = [context.accountId, context.saveId, clubId, gameDate, start];
     const totals = await this.executor.query<{ cash: string; net: string; revenue: string; expense: string; total: number }>(cashCte + `
@@ -280,6 +317,13 @@ export class PostgresFinanceStore implements FinanceStore {
             ON d.account_id=$1 AND d.save_id=$2
            AND d.group_obligation_id=c.revenue_group_obligation_id
           WHERE c.date>=$5 AND c.category='receitas_ia' AND c.revenue<>0
+          UNION ALL
+          SELECT 'receitas_ia',c.revenue,0::bigint AS expense
+          FROM cash c JOIN save_finance_ai_revenue_groups g
+            ON g.account_id=$1 AND g.save_id=$2
+           AND g.group_obligation_id=c.revenue_group_obligation_id
+          WHERE c.date>=$5 AND c.category='receitas_ia' AND c.revenue<>0
+            AND g.details_mode='aggregate'
         ) split
         GROUP BY category ORDER BY category COLLATE "C"`,params)).rows : [];
     const movements = full ? (await this.executor.query<{nonOperationalCents:string;financingCents:string}>(cashCte + `
@@ -308,7 +352,7 @@ export class PostgresFinanceStore implements FinanceStore {
        ) d ON true
        JOIN save_finance_obligations o ON o.account_id=g.account_id AND o.save_id=g.save_id
          AND o.obligation_id=g.group_obligation_id
-       WHERE g.account_id=$1 AND g.save_id=$2 AND g.club_id=$3
+       WHERE g.account_id=$1 AND g.save_id=$2 AND g.club_id=$3 AND g.posting_state='posted'
        UNION ALL
        SELECT d.source_type AS "sourceType",d.source_id AS "sourceId",
          d.installment_number AS "installmentNumber",d.amount_cents::text AS cents,
@@ -329,9 +373,32 @@ export class PostgresFinanceStore implements FinanceStore {
       `SELECT g.club_id,g.category,g.competence::text
        FROM save_finance_ai_payroll_groups g
        WHERE g.account_id=$1 AND g.save_id=$2 AND g.club_id=$3
-         AND g.details_mode='aggregate' AND g.competence>=date_trunc('month',$4::date)::date`,
+         AND g.details_mode='aggregate' AND g.posting_state='posted'
+         AND g.competence>=date_trunc('month',$4::date)::date
+       UNION ALL
+       SELECT p.club_id,v.category,p.competence::text FROM save_finance_ai_daily_postings p
+       CROSS JOIN LATERAL (VALUES
+         ('salario_jogadores'::text,p.player_salary_cents),
+         ('salario_funcionarios'::text,p.staff_salary_cents)) v(category,cents)
+       WHERE p.account_id=$1 AND p.save_id=$2 AND p.club_id=$3
+         AND p.competence>=date_trunc('month',$4::date)::date AND v.cents>0`,
       [context.accountId,context.saveId,clubId,gameDate])).rows.map(row =>
       JSON.stringify([row.club_id,row.category,row.competence]));
+    const legacyAggregateRevenueKeys = (await this.executor.query<{
+      club_id: string; competence: string; due_date: string }>(
+      `SELECT g.club_id,g.competence::text,g.due_date::text
+       FROM save_finance_ai_revenue_groups g
+       WHERE g.account_id=$1 AND g.save_id=$2 AND g.club_id=$3
+         AND g.details_mode='aggregate'
+         AND g.competence>=date_trunc('month',$4::date)::date
+       UNION ALL
+       SELECT p.club_id,p.competence::text,p.due_date::text
+         FROM save_finance_ai_daily_postings p
+        WHERE p.account_id=$1 AND p.save_id=$2 AND p.club_id=$3
+          AND p.competence>=date_trunc('month',$4::date)::date
+          AND (p.tv_cents>0 OR p.sponsor_cents>0)`,
+      [context.accountId,context.saveId,clubId,gameDate])).rows.map(row =>
+      JSON.stringify([row.club_id,row.competence,row.due_date]));
     const commitments = await this.executor.query<import("../../domain/overview.js").OpenCommitment>(
       `SELECT obligation_id::text AS id,due_date::text AS date,amount_cents::text AS cents,
         CASE WHEN club_id=$3 THEN direction WHEN direction='payable' THEN 'receivable' ELSE 'payable' END AS direction,
@@ -339,6 +406,10 @@ export class PostgresFinanceStore implements FinanceStore {
        WHERE account_id=$1 AND save_id=$2 AND state<>'settled'
         AND (club_id=$3 OR (counterparty_type='club' AND counterparty_id=$3))
        ORDER BY due_date,obligation_id`, [context.accountId, context.saveId, clubId]);
+    const compactCommitments=(await this.readCompactOverdue(context,gameDate,clubId)).map(row=>({
+      id:row.obligationId,date:row.dueDate,cents:row.amountCents,direction:'payable' as const,
+      state:'overdue',category:row.category,beneficiary:row.beneficiaryName
+    }));
     const history = { months: 0, start: gameDate.slice(0, 7) + '-01', end: gameDate, incomeCents: '0', expenseCents: '0' };
     if (full) {
       const window = await this.executor.query<{ start: string; end: string; months: number }>(
@@ -365,8 +436,9 @@ export class PostgresFinanceStore implements FinanceStore {
     const aggregate=totals.rows[0]!;
     return { openingCents: opening.openingBalanceCents,
       cashCents:(BigInt(opening.openingBalanceCents)+BigInt(aggregate.cash)).toString(),netCents:aggregate.net,
-      revenueCents:aggregate.revenue,expenseCents:aggregate.expense,total:aggregate.total,entries,commitments:commitments.rows,history,
-      identities,legacyAggregatePayrollKeys,composition:{categories:categoryTotals,...movements,netCents:aggregate.net,
+      revenueCents:aggregate.revenue,expenseCents:aggregate.expense,total:aggregate.total,entries,
+      commitments:[...commitments.rows,...compactCommitments],history,
+      identities,legacyAggregatePayrollKeys,legacyAggregateRevenueKeys,composition:{categories:categoryTotals,...movements,netCents:aggregate.net,
         operationalResultCents:(BigInt(aggregate.revenue)-BigInt(aggregate.expense)).toString()} };
   }
 
@@ -508,12 +580,16 @@ export class PostgresFinanceStore implements FinanceStore {
                      WHEN club_override.field_overrides ? 'balanceCents' THEN 'legacy_catalog_override'
                      ELSE 'catalog_base_v2' END) AS opening_source,
               (opening.club_id IS NOT NULL) AS opening_persisted,
-              COALESCE(movements.cash_delta, 0)::text AS net_cash_movements_cents,
+              (COALESCE(movements.cash_delta, 0)+COALESCE(ai_postings.cash_delta,0)
+                -COALESCE(ai_late.amount_cents,0))::text AS net_cash_movements_cents,
               COALESCE(-movements.debt_delta, 0)::text AS infrastructure_debt_cents,
-              COALESCE(-movements.operational_revenue_delta, 0)::text AS operational_revenue_cents,
-              COALESCE(movements.operational_expense_delta, 0)::text AS operational_expense_cents,
+              (COALESCE(-movements.operational_revenue_delta, 0)
+                +COALESCE(ai_postings.revenue,0))::text AS operational_revenue_cents,
+              (COALESCE(movements.operational_expense_delta, 0)
+                +COALESCE(ai_postings.paid_salary,0)+COALESCE(ai_late.amount_cents,0))::text AS operational_expense_cents,
               (COALESCE(opening.opening_balance_cents, initial.balance_cents)::numeric
-                + COALESCE(movements.cash_delta, 0))::text AS balance_cents
+                + COALESCE(movements.cash_delta, 0)+COALESCE(ai_postings.cash_delta,0)
+                -COALESCE(ai_late.amount_cents,0))::text AS balance_cents
          FROM saves s
          LEFT JOIN save_world_clubs snapshot_club
            ON snapshot_club.account_id = s.account_id AND snapshot_club.save_id = s.id
@@ -541,6 +617,18 @@ export class PostgresFinanceStore implements FinanceStore {
              FROM save_finance_entries entry
             WHERE entry.account_id = s.account_id AND entry.save_id = s.id AND entry.club_id = $3
          ) movements ON true
+         LEFT JOIN LATERAL (
+           SELECT sum(p.cash_delta_cents)::numeric AS cash_delta,
+             sum(p.tv_cents::numeric+p.sponsor_cents::numeric) AS revenue,
+             sum(p.paid_player_salary_cents::numeric+p.paid_staff_salary_cents::numeric) AS paid_salary
+             FROM save_finance_ai_daily_postings p
+            WHERE p.account_id=s.account_id AND p.save_id=s.id AND p.club_id=$3
+         ) ai_postings ON true
+         LEFT JOIN LATERAL (
+           SELECT sum(l.amount_cents)::numeric AS amount_cents
+             FROM save_finance_ai_late_settlements l
+            WHERE l.account_id=s.account_id AND l.save_id=s.id AND l.club_id=$3
+         ) ai_late ON true
         WHERE s.account_id = $1 AND s.id = $2 AND s.lifecycle_state = 'ready'
           AND initial.balance_cents IS NOT NULL`,
       [context.accountId, context.saveId, clubId]
@@ -659,16 +747,20 @@ export class PostgresFinanceStore implements FinanceStore {
     const group = await this.executor.query<{
       group_obligation_id: string; club_id: string; competence: string;
       due_date: string; state: FinanceObligationState; expected_count: number; amount_cents: string;
+      details_mode: "individual" | "aggregate";
     }>(
       `SELECT g.group_obligation_id,g.club_id,g.competence::text,g.due_date::text,
-         o.state,g.expected_count,g.expected_amount_cents::text AS amount_cents
+         o.state,g.expected_count,g.expected_amount_cents::text AS amount_cents,g.details_mode
        FROM save_finance_ai_revenue_groups g JOIN save_finance_obligations o
          ON o.account_id=g.account_id AND o.save_id=g.save_id AND o.obligation_id=g.group_obligation_id
        WHERE g.account_id=$1 AND g.save_id=$2 AND g.club_id=$3 AND g.group_obligation_id=$4::uuid`,
       [context.accountId,context.saveId,clubId,groupObligationId]);
     const header = group.rows[0];
     if (!header) return null;
-    const rows = await this.executor.query<{
+    const rows = header.details_mode === "aggregate" ? { rows: [] as Array<{
+      source_type: string; source_id: string; installment_number: number;
+      category: string; counterparty_name: string; amount_cents: string; due_date: string;
+    }> } : await this.executor.query<{
       source_type: string; source_id: string; installment_number: number;
       category: string; counterparty_name: string; amount_cents: string; due_date: string;
     }>(
@@ -682,7 +774,8 @@ export class PostgresFinanceStore implements FinanceStore {
       [context.accountId,context.saveId,groupObligationId,pageSize,(page-1)*pageSize]);
     return { groupObligationId: header.group_obligation_id, clubId: header.club_id,
       competence: header.competence, dueDate: header.due_date,
-      state: header.state, total: header.expected_count, amountCents: header.amount_cents,
+      state: header.state, detailsMode: header.details_mode,
+      total: header.expected_count, amountCents: header.amount_cents,
       page, pageSize, details: rows.rows.map(row => ({ sourceType: row.source_type,
         sourceId: row.source_id, installmentNumber: row.installment_number,
         category: row.category, counterpartyName: row.counterparty_name,
@@ -730,23 +823,29 @@ export class PostgresFinanceStore implements FinanceStore {
            FROM save_finance_obligations o
           WHERE o.account_id=$1 AND o.save_id=$2
             AND (o.club_id=$3 OR (o.counterparty_type='club' AND o.counterparty_id=$3))
-          ORDER BY o.due_date, o.beneficiary_sort_key COLLATE "C", o.beneficiary_id COLLATE "C", o.obligation_id
-          LIMIT $5 OFFSET $6`,
-        [context.accountId, context.saveId, clubId, gameDate, pageSize, (page - 1) * pageSize]
+          ORDER BY o.due_date, o.beneficiary_sort_key COLLATE "C", o.beneficiary_id COLLATE "C", o.obligation_id`,
+        [context.accountId, context.saveId, clubId, gameDate]
       );
     const alert = await this.readObligationAlert(context, clubId, gameDate);
     const aggregate = summary.rows[0];
     if (!aggregate) return null;
+    const compact=await this.readCompactOverdue(context,gameDate,clubId);
+    const obligations=[...rows.rows.map(toFinanceObligation),...compact]
+      .sort((a,b)=>a.dueDate.localeCompare(b.dueDate) ||
+        (a.beneficiarySortKey??a.beneficiaryName).localeCompare(b.beneficiarySortKey??b.beneficiaryName) ||
+        a.obligationId.localeCompare(b.obligationId));
     return {
-      obligations: rows.rows.map(toFinanceObligation),
-      total: aggregate.total,
+      obligations: obligations.slice((page-1)*pageSize,page*pageSize),
+      total: aggregate.total+compact.length,
       futurePayablesCents: aggregate.future_payables,
       futureReceivablesCents: aggregate.future_receivables,
       duePayablesCents: aggregate.due_payables,
-      overduePayablesCents: aggregate.overdue_payables,
+      overduePayablesCents: (BigInt(aggregate.overdue_payables)+compact.reduce(
+        (sum,row)=>sum+BigInt(row.amountCents),0n)).toString(),
       overdueReceivablesCents: aggregate.overdue_receivables,
       settledCents: aggregate.settled,
-      overdueCategories: aggregate.overdue_categories ?? [],
+      overdueCategories: [...new Set([...(aggregate.overdue_categories??[]),
+        ...compact.map(row=>row.category)])].sort(),
       alert
     };
   }
@@ -907,19 +1006,77 @@ export class PostgresFinanceStore implements FinanceStore {
            FROM save_finance_entries e JOIN due_groups g ON g.payer_club_id=e.club_id
           WHERE e.account_id=$1 AND e.save_id=$2 AND e.account_code='cash'
           GROUP BY e.club_id
+       ), compact_delta AS MATERIALIZED (
+         SELECT p.club_id,sum(p.cash_delta_cents)::numeric AS cents
+           FROM save_finance_ai_daily_postings p JOIN due_groups g ON g.payer_club_id=p.club_id
+          WHERE p.account_id=$1 AND p.save_id=$2
+          GROUP BY p.club_id
+       ), late_delta AS MATERIALIZED (
+         SELECT l.club_id,sum(l.amount_cents)::numeric AS cents
+           FROM save_finance_ai_late_settlements l JOIN due_groups g ON g.payer_club_id=l.club_id
+          WHERE l.account_id=$1 AND l.save_id=$2
+          GROUP BY l.club_id
        )
        SELECT g.payer_club_id,g.total_cents::text,
-              (opening.opening_balance_cents::numeric+COALESCE(cash_delta.cents,0))::text AS balance_cents
+              (opening.opening_balance_cents::numeric+COALESCE(cash_delta.cents,0)
+                +COALESCE(compact_delta.cents,0)-COALESCE(late_delta.cents,0))::text AS balance_cents
          FROM due_groups g
          LEFT JOIN save_finance_openings opening
            ON opening.account_id=$1 AND opening.save_id=$2 AND opening.club_id=g.payer_club_id
          LEFT JOIN cash_delta ON cash_delta.club_id=g.payer_club_id
+         LEFT JOIN compact_delta ON compact_delta.club_id=g.payer_club_id
+         LEFT JOIN late_delta ON late_delta.club_id=g.payer_club_id
         ORDER BY g.payer_club_id COLLATE "C"`,
       [context.accountId, context.saveId, gameDate]);
     return result.rows.map(row => {
       if (row.balance_cents === null) throw new Error("FINANCE_DUE_PAYER_OPENING_MISSING");
       return { payerClubId: row.payer_club_id,
         totalCents: row.total_cents, balanceCents: row.balance_cents };
+    });
+  }
+
+  async readCompactOverdue(context: SaveContext, gameDate: string, clubId?: string,
+    category?: string | null): Promise<FinanceObligation[]> {
+    const result=await this.executor.query<{
+      club_id:string;competence:string;due_date:string;category:string;amount_cents:string;event_id:string;
+    }>(`WITH remaining AS (
+      SELECT p.club_id,p.competence::text,p.due_date::text,p.event_id::text,
+        v.category,(v.total_cents-v.paid_cents-COALESCE((
+          SELECT sum(l.amount_cents) FROM save_finance_ai_late_settlements l
+           WHERE l.account_id=p.account_id AND l.save_id=p.save_id AND l.club_id=p.club_id
+             AND l.competence=p.competence AND l.due_date=p.due_date
+             AND l.category=v.category),0)-COALESCE((
+          SELECT sum(t.amount_cents) FROM save_finance_transactions t
+           WHERE t.account_id=p.account_id AND t.save_id=p.save_id
+             AND t.source_type='finance.ai-summary-settlement'
+             AND t.source_id::jsonb=jsonb_build_array(p.club_id,p.competence::text,p.due_date::text,v.category)
+        ),0))::bigint AS amount_cents
+      FROM save_finance_ai_daily_postings p
+      CROSS JOIN LATERAL (VALUES
+        ('salario_jogadores'::text,p.player_salary_cents,p.paid_player_salary_cents),
+        ('salario_funcionarios'::text,p.staff_salary_cents,p.paid_staff_salary_cents)
+      ) v(category,total_cents,paid_cents)
+      WHERE p.account_id=$1 AND p.save_id=$2 AND p.due_date<$3::date
+        AND ($4::text IS NULL OR p.club_id=$4)
+        AND ($5::text IS NULL OR v.category=$5)
+    ) SELECT club_id,competence,due_date,category,amount_cents::text,event_id
+        FROM remaining WHERE amount_cents>0 ORDER BY due_date,club_id,category`,
+      [context.accountId,context.saveId,gameDate,clubId??null,category??null]);
+    return result.rows.map(row=>{
+      const sourceId=JSON.stringify([row.club_id,row.competence,row.due_date,row.category]);
+      const hash=nodePayloadHasher.hash(['ai-daily-posting',context.saveId,sourceId]);
+      const obligationId=`${hash.slice(0,8)}-${hash.slice(8,12)}-${hash.slice(12,16)}-${hash.slice(16,20)}-${hash.slice(20,32)}`;
+      const name=row.category==='salario_jogadores'?'Folha de jogadores da IA':'Folha de funcionários da IA';
+      return {obligationId,accountId:context.accountId,saveId:context.saveId,clubId:row.club_id,
+        direction:'payable' as const,perspective:'payable' as const,payerClubId:row.club_id,
+        counterpartyType:'organization' as const,counterpartyId:null,counterpartyName:name,
+        beneficiaryId:sourceId,beneficiaryName:name,beneficiarySortKey:financeBeneficiarySortKey(name),
+        category:row.category,sourceType:'salary.ai-summary',sourceId,
+        originFingerprint:nodePayloadHasher.hash([context.saveId,sourceId,row.amount_cents]),
+        installmentNumber:1,amountCents:row.amount_cents,currency:'BRL' as const,dueDate:row.due_date,
+        state:'overdue' as const,createdGameDate:row.due_date,createdEventId:row.event_id,
+        settledGameDate:null,settlementTransactionId:null,settlementEventId:null,
+        settledByType:null,settledById:null};
     });
   }
 
@@ -941,7 +1098,10 @@ export class PostgresFinanceStore implements FinanceStore {
         ORDER BY o.beneficiary_sort_key COLLATE "C", o.beneficiary_id COLLATE "C", o.obligation_id`,
       [context.accountId, context.saveId, payerClubId, category, gameDate]
     );
-    return result.rows.map(toFinanceObligation);
+    return [...result.rows.map(toFinanceObligation),
+      ...await this.readCompactOverdue(context,gameDate,payerClubId,category)]
+      .sort((a,b)=>a.beneficiaryName.localeCompare(b.beneficiaryName,'pt-BR') ||
+        a.obligationId.localeCompare(b.obligationId,'en'));
   }
 
   async setObligationOverdue(context: SaveContext, obligationId: string): Promise<void> {
@@ -1207,19 +1367,8 @@ export class PostgresFinanceStore implements FinanceStore {
     entriesTotal: string;
     entries: FinanceMovement[];
   }> {
-    const count = await this.executor.query<{ entries_total: string }>(
-      `SELECT count(*)::text AS entries_total
-         FROM save_finance_transactions tx
-        WHERE tx.account_id = $1 AND tx.save_id = $2
-          AND EXISTS (
-            SELECT 1 FROM save_finance_entries club_entry
-             WHERE club_entry.account_id = tx.account_id AND club_entry.save_id = tx.save_id
-               AND club_entry.transaction_id = tx.transaction_id AND club_entry.club_id = $3
-          )`,
-      [context.accountId, context.saveId, clubId]
-    );
-    const result = await this.executor.query<{ movement: MovementJsonRow }>(
-      `SELECT jsonb_build_object(
+    const movementsSql=`WITH movements AS (
+      SELECT tx.transaction_id,tx.game_date,tx.recorded_at,jsonb_build_object(
                 'transactionId', tx.transaction_id,
                 'type', tx.transaction_type,
                 'gameDate', tx.game_date::text,
@@ -1248,10 +1397,51 @@ export class PostgresFinanceStore implements FinanceStore {
                AND club_entry.transaction_id = tx.transaction_id AND club_entry.club_id = $3
           )
         GROUP BY tx.transaction_id
-        ORDER BY tx.game_date DESC, tx.recorded_at DESC, tx.transaction_id
+      UNION ALL
+      SELECT md5(jsonb_build_array(p.event_id,p.club_id,v.category)::text)::uuid,
+        p.posted_game_date,p.recorded_at,jsonb_build_object(
+          'transactionId',md5(jsonb_build_array(p.event_id,p.club_id,v.category)::text)::uuid,
+          'type',CASE WHEN v.cash_cents>0 THEN 'obligation_receipt' ELSE 'obligation_payment' END,
+          'gameDate',p.posted_game_date::text,'amountCents',abs(v.cash_cents)::text,
+          'currency','BRL','sourceType','finance.ai-daily-summary',
+          'sourceId',jsonb_build_array(p.club_id,p.competence::text,p.due_date::text,v.category)::text,
+          'originalTransactionId',NULL,'eventId',p.event_id,
+          'entries',jsonb_build_array(
+            jsonb_build_object('entryNumber',1,'clubId',p.club_id,'accountCode','cash',
+              'amountCents',v.cash_cents::text,'counterpartyClubId',NULL),
+            jsonb_build_object('entryNumber',2,'clubId',p.club_id,
+              'accountCode',CASE WHEN v.cash_cents>0 THEN 'operational_revenue' ELSE 'operational_expense' END,
+              'amountCents',(-v.cash_cents)::text,'counterpartyClubId',NULL)))
+      FROM save_finance_ai_daily_postings p CROSS JOIN LATERAL (VALUES
+        ('direitos_tv'::text,p.tv_cents),('patrocinio'::text,p.sponsor_cents),
+        ('salario_jogadores'::text,-p.paid_player_salary_cents),
+        ('salario_funcionarios'::text,-p.paid_staff_salary_cents)
+      ) v(category,cash_cents)
+      WHERE p.account_id=$1 AND p.save_id=$2 AND p.club_id=$3 AND v.cash_cents<>0
+      UNION ALL
+      SELECT md5(jsonb_build_array(l.event_id,l.club_id,l.category)::text)::uuid,
+        l.payment_date,l.recorded_at,jsonb_build_object(
+          'transactionId',md5(jsonb_build_array(l.event_id,l.club_id,l.category)::text)::uuid,
+          'type','obligation_payment','gameDate',l.payment_date::text,
+          'amountCents',l.amount_cents::text,'currency','BRL',
+          'sourceType','finance.ai-late-summary',
+          'sourceId',jsonb_build_array(l.club_id,l.competence::text,l.due_date::text,l.category)::text,
+          'originalTransactionId',NULL,'eventId',l.event_id,
+          'entries',jsonb_build_array(
+            jsonb_build_object('entryNumber',1,'clubId',l.club_id,'accountCode','cash',
+              'amountCents',(-l.amount_cents)::text,'counterpartyClubId',NULL),
+            jsonb_build_object('entryNumber',2,'clubId',l.club_id,'accountCode','operational_expense',
+              'amountCents',l.amount_cents::text,'counterpartyClubId',NULL)))
+      FROM save_finance_ai_late_settlements l
+      WHERE l.account_id=$1 AND l.save_id=$2 AND l.club_id=$3
+    )`;
+    const count=await this.executor.query<{entries_total:string}>(movementsSql+
+      ` SELECT count(*)::text AS entries_total FROM movements`,
+      [context.accountId,context.saveId,clubId]);
+    const result=await this.executor.query<{movement:MovementJsonRow}>(movementsSql+
+      ` SELECT movement FROM movements ORDER BY game_date DESC,recorded_at DESC,transaction_id
         LIMIT $4 OFFSET $5`,
-      [context.accountId, context.saveId, clubId, pageSize, (page - 1) * pageSize]
-    );
+      [context.accountId,context.saveId,clubId,pageSize,(page-1)*pageSize]);
     return {
       entriesTotal: count.rows[0]?.entries_total ?? "0",
       entries: result.rows.map((row) => row.movement)

@@ -188,6 +188,11 @@ it("validates the exported partial-cursor copy and separately resumes the source
     }
     expect(initialized).toBe(true);
     expect((await cursorSaves.get({accountId,saveId}))?.status).toBe("ready");
+    // The recurring schedule is due at month end, not on the entry date.
+    await admin.query("UPDATE saves SET world_date='2027-01-31' WHERE account_id=$1 AND id=$2",
+      [accountId,saveId]);
+    await admin.query("UPDATE save_worlds SET world_date='2027-01-31' WHERE account_id=$1 AND save_id=$2",
+      [accountId,saveId]);
 
     revisionBeforeEmptyBatches=(await admin.query<{revision:string}>(
       "SELECT revision::text FROM saves WHERE account_id=$1 AND id=$2",[accountId,saveId]
@@ -265,15 +270,28 @@ it("validates the exported partial-cursor copy and separately resumes the source
       "SELECT count(*)::int AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2",
       [accountId,saveId]
     )).rows[0]?.count;
+    // January payroll is also due on the 31st; drain its own cursor after the
+    // empty schedule cursor, then prove a repeat is idle.
+    let dueSteps=0;
+    for(;dueSteps<4;dueSteps+=1){
+      if(!(await composition.financeRecurringWorker.runStep({saveId})).claimed)break;
+    }
+    expect(dueSteps).toBeGreaterThan(0);
+    expect(dueSteps).toBeLessThan(4);
+    const afterDueCount=(await admin.query<{count:number}>(
+      "SELECT count(*)::int AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2",
+      [accountId,saveId]
+    )).rows[0]?.count;
+    expect(afterDueCount).toBeGreaterThan(obligationCount??0);
     expect(await composition.financeRecurringWorker.runStep({saveId})).toMatchObject({claimed:false});
     expect((await admin.query<{count:number}>(
       "SELECT count(*)::int AS count FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2",
       [accountId,saveId]
-    )).rows[0]?.count).toBe(obligationCount);
+    )).rows[0]?.count).toBe(afterDueCount);
     expect((await admin.query<{count:number}>(
       "SELECT count(*)::int AS count FROM events WHERE account_id=$1 AND save_id=$2 AND event_type='finance.recurring-batch-recorded'",
       [accountId,saveId]
-    )).rows[0]?.count).toBe(0);
+    )).rows[0]?.count).toBeGreaterThan(0);
   }finally{
     await composition.close();
   }

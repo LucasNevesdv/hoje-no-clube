@@ -1,5 +1,7 @@
 # Proposta de decisão — granularidade da folha dos clubes da IA (TASK-024)
 
+**Atualização posterior:** Lucas definiu em 26/12 que novas folhas da IA devem ser agregadas sem armazenar detalhes individuais anteriores à sua entrada no clube. Ver [decisão vigente](2026-12-26-task024-folha-ia-agregada-sem-detalhe-retroativo.md). O texto abaixo preserva a alternativa e a medição históricas.
+
 **Estado: opção B autorizada explicitamente por Lucas em 2026-12-21 para a TASK-024.** A task continua sem aceite; desenho, implementação e medição ainda dependem de validação.
 
 ## Evidência do PC T

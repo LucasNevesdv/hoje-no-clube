@@ -1,0 +1,631 @@
+{
+  "runId": "2026-12-27T00-39-31-855Z-1bcfc948",
+  "calendar": "annual",
+  "loginRenderMs": 525.2915999999998,
+  "error": null,
+  "network": [
+    {
+      "event": "request",
+      "atMs": 7.504999999999882,
+      "method": "GET",
+      "url": "/login"
+    },
+    {
+      "event": "response",
+      "atMs": 22.384399999999914,
+      "url": "/login",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 47.28469999999993,
+      "method": "GET",
+      "url": "/@vite/client"
+    },
+    {
+      "event": "request",
+      "atMs": 47.56009999999992,
+      "method": "GET",
+      "url": "/src/main.tsx"
+    },
+    {
+      "event": "request",
+      "atMs": 48.44569999999999,
+      "method": "GET",
+      "url": "/@react-refresh"
+    },
+    {
+      "event": "response",
+      "atMs": 51.44029999999998,
+      "url": "/src/main.tsx",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 51.593799999999874,
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/react.js"
+    },
+    {
+      "event": "request",
+      "atMs": 51.7688999999998,
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/react-dom_client.js"
+    },
+    {
+      "event": "request",
+      "atMs": 51.85919999999987,
+      "method": "GET",
+      "url": "/src/app.tsx"
+    },
+    {
+      "event": "request",
+      "atMs": 51.90639999999985,
+      "method": "GET",
+      "url": "/src/styles.css"
+    },
+    {
+      "event": "request",
+      "atMs": 51.953899999999976,
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/react_jsx-dev-runtime.js"
+    },
+    {
+      "event": "response",
+      "atMs": 54.80969999999979,
+      "url": "/node_modules/.vite/deps/react.js",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 54.9686999999999,
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/react-DbLnWMJr.js"
+    },
+    {
+      "event": "response",
+      "atMs": 55.835599999999886,
+      "url": "/@react-refresh",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 106.57119999999986,
+      "url": "/src/app.tsx",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 108.44409999999993,
+      "method": "GET",
+      "url": "/src/features/auth/login-screen.tsx"
+    },
+    {
+      "event": "request",
+      "atMs": 108.5435,
+      "method": "GET",
+      "url": "/src/features/auth/use-auth-session.ts"
+    },
+    {
+      "event": "request",
+      "atMs": 108.60579999999982,
+      "method": "GET",
+      "url": "/src/features/saves/saves-screen.tsx"
+    },
+    {
+      "event": "request",
+      "atMs": 108.66209999999978,
+      "method": "GET",
+      "url": "/src/features/orientation/orientation-gate.tsx"
+    },
+    {
+      "event": "response",
+      "atMs": 108.80939999999987,
+      "url": "/src/styles.css",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 109.62479999999982,
+      "url": "/node_modules/.vite/deps/react_jsx-dev-runtime.js",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 110.84649999999988,
+      "url": "/node_modules/.vite/deps/react-DbLnWMJr.js",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 113.53559999999993,
+      "url": "/src/features/auth/use-auth-session.ts",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 114.9246999999998,
+      "url": "/src/features/auth/login-screen.tsx",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 115.43439999999987,
+      "method": "GET",
+      "url": "/src/api/auth-api.ts"
+    },
+    {
+      "event": "response",
+      "atMs": 127.39939999999979,
+      "url": "/src/features/orientation/orientation-gate.tsx",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 127.58629999999994,
+      "url": "/src/api/auth-api.ts",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 132.41389999999978,
+      "url": "/src/features/saves/saves-screen.tsx",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 136.34659999999985,
+      "method": "GET",
+      "url": "/src/features/club-crest/club-crest.tsx"
+    },
+    {
+      "event": "request",
+      "atMs": 136.5519999999999,
+      "method": "GET",
+      "url": "/src/api/saves-api.ts"
+    },
+    {
+      "event": "request",
+      "atMs": 136.70439999999985,
+      "method": "GET",
+      "url": "/src/features/finance/finance-api.ts"
+    },
+    {
+      "event": "request",
+      "atMs": 136.77779999999984,
+      "method": "GET",
+      "url": "/src/features/squad/squad-screen.tsx"
+    },
+    {
+      "event": "request",
+      "atMs": 136.85379999999986,
+      "method": "GET",
+      "url": "/src/features/tactics/tactics-screen.tsx"
+    },
+    {
+      "event": "request",
+      "atMs": 136.9373999999998,
+      "method": "GET",
+      "url": "/src/features/home/career-home.tsx"
+    },
+    {
+      "event": "request",
+      "atMs": 137.05679999999984,
+      "method": "GET",
+      "url": "/src/features/finance/finance-screen.tsx"
+    },
+    {
+      "event": "request",
+      "atMs": 137.2027999999998,
+      "method": "GET",
+      "url": "/src/features/saves/catalog-picker.tsx"
+    },
+    {
+      "event": "response",
+      "atMs": 162.53509999999983,
+      "url": "/src/features/club-crest/club-crest.tsx",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 164.35029999999983,
+      "method": "GET",
+      "url": "/src/api/crest-api.ts"
+    },
+    {
+      "event": "request",
+      "atMs": 166.17239999999993,
+      "method": "GET",
+      "url": "/src/features/club-crest/crest-index.ts"
+    },
+    {
+      "event": "request",
+      "atMs": 166.27369999999996,
+      "method": "GET",
+      "url": "/src/features/club-crest/club-crest.css"
+    },
+    {
+      "event": "response",
+      "atMs": 166.61639999999989,
+      "url": "/src/features/finance/finance-api.ts",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 166.8671999999999,
+      "url": "/src/api/saves-api.ts",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 167.83579999999984,
+      "url": "/src/features/squad/squad-screen.tsx",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 168.90999999999985,
+      "method": "GET",
+      "url": "/src/features/player-portrait/player-portrait.tsx"
+    },
+    {
+      "event": "request",
+      "atMs": 168.9994999999999,
+      "method": "GET",
+      "url": "/src/features/squad/squad-api.ts"
+    },
+    {
+      "event": "request",
+      "atMs": 169.1262999999999,
+      "method": "GET",
+      "url": "/src/api/tactics-api.ts"
+    },
+    {
+      "event": "request",
+      "atMs": 169.19489999999996,
+      "method": "GET",
+      "url": "/src/features/squad/position-presentation.ts"
+    },
+    {
+      "event": "request",
+      "atMs": 169.31309999999985,
+      "method": "GET",
+      "url": "/src/features/squad/squad.css"
+    },
+    {
+      "event": "response",
+      "atMs": 173.93629999999985,
+      "url": "/src/features/home/career-home.tsx",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 175.4318999999998,
+      "method": "GET",
+      "url": "/src/features/home/world-time-controls.tsx"
+    },
+    {
+      "event": "request",
+      "atMs": 175.58219999999983,
+      "method": "GET",
+      "url": "/src/features/home/career-home.css"
+    },
+    {
+      "event": "response",
+      "atMs": 176.5741999999998,
+      "url": "/src/features/tactics/tactics-screen.tsx",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 178.3191999999999,
+      "method": "GET",
+      "url": "/src/features/tactics/tactics-field.tsx"
+    },
+    {
+      "event": "request",
+      "atMs": 178.5698,
+      "method": "GET",
+      "url": "/src/features/tactics/use-lineup-editor.ts"
+    },
+    {
+      "event": "request",
+      "atMs": 178.66169999999988,
+      "method": "GET",
+      "url": "/src/features/tactics/lineup-draft.ts"
+    },
+    {
+      "event": "request",
+      "atMs": 178.7353999999998,
+      "method": "GET",
+      "url": "/src/features/squad/position-presentation.css"
+    },
+    {
+      "event": "request",
+      "atMs": 178.79739999999993,
+      "method": "GET",
+      "url": "/src/features/tactics/tactics.css"
+    },
+    {
+      "event": "response",
+      "atMs": 193.75139999999988,
+      "url": "/node_modules/.vite/deps/react-dom_client.js",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 195.86329999999998,
+      "method": "GET",
+      "url": "/node_modules/.vite/deps/react-dom-DrGMGerj.js"
+    },
+    {
+      "event": "response",
+      "atMs": 196.03359999999998,
+      "url": "/src/features/finance/finance-screen.tsx",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 199.16689999999994,
+      "url": "/src/features/saves/catalog-picker.tsx",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 199.40549999999985,
+      "method": "GET",
+      "url": "/src/features/finance/category-payment.tsx"
+    },
+    {
+      "event": "request",
+      "atMs": 199.5202999999999,
+      "method": "GET",
+      "url": "/src/features/finance/impact.ts"
+    },
+    {
+      "event": "request",
+      "atMs": 199.62779999999998,
+      "method": "GET",
+      "url": "/src/features/finance/finance.css"
+    },
+    {
+      "event": "request",
+      "atMs": 199.70649999999978,
+      "method": "GET",
+      "url": "/src/features/saves/country-flags.ts"
+    },
+    {
+      "event": "response",
+      "atMs": 208.05119999999988,
+      "url": "/src/features/club-crest/crest-index.ts",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 208.27229999999986,
+      "url": "/src/features/player-portrait/player-portrait.tsx",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 208.41449999999986,
+      "url": "/src/features/squad/squad-api.ts",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 212.7394999999999,
+      "url": "/src/api/crest-api.ts",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 212.8431999999998,
+      "url": "/src/features/club-crest/club-crest.css",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 212.92459999999983,
+      "url": "/src/features/squad/position-presentation.ts",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 213.05089999999996,
+      "url": "/src/api/tactics-api.ts",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 213.1887999999999,
+      "url": "/src/features/home/career-home.css",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 213.32629999999995,
+      "url": "/src/features/home/world-time-controls.tsx",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 213.4321,
+      "url": "/src/features/squad/squad.css",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 213.56259999999997,
+      "url": "/src/features/tactics/tactics-field.tsx",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 215.01649999999995,
+      "method": "GET",
+      "url": "/src/features/player-portrait/portrait-identity.ts"
+    },
+    {
+      "event": "request",
+      "atMs": 215.14629999999988,
+      "method": "GET",
+      "url": "/src/features/player-portrait/player-portrait.css"
+    },
+    {
+      "event": "response",
+      "atMs": 215.28229999999985,
+      "url": "/src/features/tactics/use-lineup-editor.ts",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 215.43269999999984,
+      "method": "GET",
+      "url": "/src/features/club-crest/registry.json"
+    },
+    {
+      "event": "response",
+      "atMs": 226.3621999999998,
+      "url": "/src/features/squad/position-presentation.css",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 227.72859999999991,
+      "url": "/src/features/finance/impact.ts",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 227.8503999999998,
+      "url": "/src/features/tactics/lineup-draft.ts",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 227.92449999999985,
+      "url": "/node_modules/.vite/deps/react-dom-DrGMGerj.js",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 229.78999999999996,
+      "url": "/src/features/finance/finance.css",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 229.91169999999988,
+      "url": "/src/features/saves/country-flags.ts",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 229.97549999999978,
+      "url": "/src/features/player-portrait/portrait-identity.ts",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 230.06639999999993,
+      "url": "/src/features/tactics/tactics.css",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 230.14579999999978,
+      "url": "/src/features/player-portrait/player-portrait.css",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 230.2380999999998,
+      "url": "/src/features/club-crest/registry.json",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 231.5514999999998,
+      "url": "/src/features/finance/category-payment.tsx",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 231.67959999999994,
+      "url": "/@vite/client",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 231.7561999999998,
+      "method": "GET",
+      "url": "/@fs/C:/FUTEBAS-SOL/node_modules/vite/dist/client/env.mjs"
+    },
+    {
+      "event": "response",
+      "atMs": 233.76649999999995,
+      "url": "/@fs/C:/FUTEBAS-SOL/node_modules/vite/dist/client/env.mjs",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 331.0888,
+      "method": "GET",
+      "url": "/src/assets/fonts/ibm-plex-sans-latin-400.woff2"
+    },
+    {
+      "event": "response",
+      "atMs": 360.0297999999998,
+      "url": "/src/assets/fonts/ibm-plex-sans-latin-400.woff2",
+      "status": 200
+    },
+    {
+      "event": "request",
+      "atMs": 386.7739999999999,
+      "method": "GET",
+      "url": "/src/assets/fonts/barlow-condensed-latin-800.woff2"
+    },
+    {
+      "event": "request",
+      "atMs": 389.7027999999998,
+      "method": "GET",
+      "url": "/src/assets/fonts/barlow-condensed-latin-700.woff2"
+    },
+    {
+      "event": "response",
+      "atMs": 404.2836,
+      "url": "/src/assets/fonts/barlow-condensed-latin-800.woff2",
+      "status": 200
+    },
+    {
+      "event": "response",
+      "atMs": 404.4169999999999,
+      "url": "/src/assets/fonts/barlow-condensed-latin-700.woff2",
+      "status": 200
+    },
+    {
+      "event": "console.error",
+      "atMs": 414.40459999999985,
+      "failure": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "event": "console.error",
+      "atMs": 415.3558999999998,
+      "failure": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    },
+    {
+      "event": "request",
+      "atMs": 487.85299999999984,
+      "method": "GET",
+      "url": "/src/assets/fonts/ibm-plex-sans-latin-700.woff2"
+    },
+    {
+      "event": "response",
+      "atMs": 499.2573,
+      "url": "/src/assets/fonts/ibm-plex-sans-latin-700.woff2",
+      "status": 200
+    }
+  ],
+  "measuredAt": "2026-12-27T00:39:32.734Z"
+}

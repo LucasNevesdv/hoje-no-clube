@@ -1,0 +1,441 @@
+{
+  "runId": "2026-12-27T00-40-41-625Z-70fd6490",
+  "calendar": "crossed",
+  "count": 62,
+  "requests": [
+    {
+      "expectedRevision": "2",
+      "expectedWorldDate": "2027-07-01",
+      "idempotencyKey": "4bbbf589-839f-4072-ade2-2fce1ab5c923",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-6159-7ff8-9330-6a8794306556\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-01\",\"targetDate\":\"2027-07-02\",\"worldDate\":\"2027-07-01\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "4",
+      "expectedWorldDate": "2027-07-02",
+      "idempotencyKey": "8f754f24-9649-4797-815a-37b65e1d3148",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-677f-7f2d-b00c-f2b1bd2a6572\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-02\",\"targetDate\":\"2027-07-03\",\"worldDate\":\"2027-07-02\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "6",
+      "expectedWorldDate": "2027-07-03",
+      "idempotencyKey": "e1173ae7-10db-4109-983b-f578980384ed",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-6d84-7ca9-8c62-1bf44277abf7\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-03\",\"targetDate\":\"2027-07-04\",\"worldDate\":\"2027-07-03\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "8",
+      "expectedWorldDate": "2027-07-04",
+      "idempotencyKey": "2724e696-f17d-4774-ad12-2002f0a0be41",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-7086-7624-8b24-78c54968f8bd\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-04\",\"targetDate\":\"2027-07-05\",\"worldDate\":\"2027-07-04\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "10",
+      "expectedWorldDate": "2027-07-05",
+      "idempotencyKey": "eebecaf8-93c9-47b8-874e-4a18bf0d149f",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-72fd-72d8-8e42-0537f00cda4b\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-05\",\"targetDate\":\"2027-07-06\",\"worldDate\":\"2027-07-05\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "12",
+      "expectedWorldDate": "2027-07-06",
+      "idempotencyKey": "c5308355-d801-4f87-a9b9-318abf61bc31",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-74fb-7a89-9b88-d594f2923b28\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-06\",\"targetDate\":\"2027-07-07\",\"worldDate\":\"2027-07-06\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "14",
+      "expectedWorldDate": "2027-07-07",
+      "idempotencyKey": "ebcf42d1-18ed-434c-b75f-d23c2e4a8155",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-7782-7a6d-9b1b-c846cc4b7a67\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-07\",\"targetDate\":\"2027-07-08\",\"worldDate\":\"2027-07-07\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "16",
+      "expectedWorldDate": "2027-07-08",
+      "idempotencyKey": "72d06c84-bd52-4b76-b9ab-766a78c8bc74",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-79eb-735c-bd1e-42acf481b456\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-08\",\"targetDate\":\"2027-07-09\",\"worldDate\":\"2027-07-08\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "18",
+      "expectedWorldDate": "2027-07-09",
+      "idempotencyKey": "53b44a0d-7475-464f-8674-23c07a21818c",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-7c49-7571-9272-5205ca7bf95c\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-09\",\"targetDate\":\"2027-07-10\",\"worldDate\":\"2027-07-09\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "20",
+      "expectedWorldDate": "2027-07-10",
+      "idempotencyKey": "9548c585-7564-42c6-9e5a-9f26fdf26d13",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-7ece-7dc1-baff-ba2f6449eb83\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-10\",\"targetDate\":\"2027-07-11\",\"worldDate\":\"2027-07-10\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "22",
+      "expectedWorldDate": "2027-07-11",
+      "idempotencyKey": "e214c8f8-388c-4620-b842-97d9bc6acb10",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-816a-70c5-a060-da4d5c137bbd\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-11\",\"targetDate\":\"2027-07-12\",\"worldDate\":\"2027-07-11\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "24",
+      "expectedWorldDate": "2027-07-12",
+      "idempotencyKey": "e6e4941a-1169-4c58-8756-9df3c9850cd9",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-8399-7658-9aef-b44af6799d8d\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-12\",\"targetDate\":\"2027-07-13\",\"worldDate\":\"2027-07-12\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "26",
+      "expectedWorldDate": "2027-07-13",
+      "idempotencyKey": "69e0c64b-0b44-4083-b3a9-ace7e09be219",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-8632-7b58-8f34-28529da27a2d\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-13\",\"targetDate\":\"2027-07-14\",\"worldDate\":\"2027-07-13\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "28",
+      "expectedWorldDate": "2027-07-14",
+      "idempotencyKey": "a1f1d2f8-0264-46c3-bcb7-52bacf4a0ad6",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-886c-75df-8d52-c2e24ddceca7\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-14\",\"targetDate\":\"2027-07-15\",\"worldDate\":\"2027-07-14\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "30",
+      "expectedWorldDate": "2027-07-15",
+      "idempotencyKey": "2c932c4e-9a32-454d-8028-da7e4b379394",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-8a9e-7269-981a-2676c88215fe\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-15\",\"targetDate\":\"2027-07-16\",\"worldDate\":\"2027-07-15\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "32",
+      "expectedWorldDate": "2027-07-16",
+      "idempotencyKey": "154e0397-5095-4af4-a5ee-d05f380c14b1",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-8ce9-7de5-bda9-edaec61eb3c0\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-16\",\"targetDate\":\"2027-07-17\",\"worldDate\":\"2027-07-16\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "34",
+      "expectedWorldDate": "2027-07-17",
+      "idempotencyKey": "03cfbdbd-f3a5-45f5-a05b-2141d50a5aa4",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-8f3e-7469-a4e9-ce32830dcae2\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-17\",\"targetDate\":\"2027-07-18\",\"worldDate\":\"2027-07-17\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "36",
+      "expectedWorldDate": "2027-07-18",
+      "idempotencyKey": "b471c59f-5d3b-463b-bc15-32dc05bf2424",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-90dd-713e-a8a5-347a2bf7f0e0\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-18\",\"targetDate\":\"2027-07-19\",\"worldDate\":\"2027-07-18\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "38",
+      "expectedWorldDate": "2027-07-19",
+      "idempotencyKey": "a7ad5123-d699-46d1-a97c-80881db0ba02",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-933f-7b08-b027-2775687a79a6\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-19\",\"targetDate\":\"2027-07-20\",\"worldDate\":\"2027-07-19\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "40",
+      "expectedWorldDate": "2027-07-20",
+      "idempotencyKey": "01c2b696-50f3-42c2-b908-e6a1d2abc6c6",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-95d7-7263-9b3b-7ea13fb488f1\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-20\",\"targetDate\":\"2027-07-21\",\"worldDate\":\"2027-07-20\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "42",
+      "expectedWorldDate": "2027-07-21",
+      "idempotencyKey": "034c3aa3-6b00-475a-b019-bc543b554091",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-981d-79c6-8dfa-3c93c2017a70\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-21\",\"targetDate\":\"2027-07-22\",\"worldDate\":\"2027-07-21\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "44",
+      "expectedWorldDate": "2027-07-22",
+      "idempotencyKey": "6819d9d3-6093-4e7e-a81e-9adacd5a6607",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-9b08-7ebc-8de5-e98100be55e8\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-22\",\"targetDate\":\"2027-07-23\",\"worldDate\":\"2027-07-22\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "46",
+      "expectedWorldDate": "2027-07-23",
+      "idempotencyKey": "4921695f-5e15-4723-89fa-5544e32f8c93",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-9d51-707f-977c-6e8ff0ec2f64\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-23\",\"targetDate\":\"2027-07-24\",\"worldDate\":\"2027-07-23\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "48",
+      "expectedWorldDate": "2027-07-24",
+      "idempotencyKey": "a7364a64-afe1-48be-bcde-8ad0cc62447b",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-9fa7-72fb-b260-8a6abf5fb494\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-24\",\"targetDate\":\"2027-07-25\",\"worldDate\":\"2027-07-24\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "50",
+      "expectedWorldDate": "2027-07-25",
+      "idempotencyKey": "9250dd65-1688-4208-8c36-189f99a94ccd",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-a1e1-7a14-b783-66503388522b\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-25\",\"targetDate\":\"2027-07-26\",\"worldDate\":\"2027-07-25\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "52",
+      "expectedWorldDate": "2027-07-26",
+      "idempotencyKey": "02d35d0d-329b-427d-b627-d2ecc4f1b3b0",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-a422-7473-ab39-c8724f499ffa\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-26\",\"targetDate\":\"2027-07-27\",\"worldDate\":\"2027-07-26\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "54",
+      "expectedWorldDate": "2027-07-27",
+      "idempotencyKey": "9d01b72f-6a06-408a-bc8c-55a7effec35b",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-a683-781c-8c32-b553ba7fa6d2\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-27\",\"targetDate\":\"2027-07-28\",\"worldDate\":\"2027-07-27\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "56",
+      "expectedWorldDate": "2027-07-28",
+      "idempotencyKey": "bfd6acff-6f77-4cdd-b5a5-c0fb2db3b906",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-a905-771c-a91b-21bbfa7b99c9\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-28\",\"targetDate\":\"2027-07-29\",\"worldDate\":\"2027-07-28\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "58",
+      "expectedWorldDate": "2027-07-29",
+      "idempotencyKey": "93a81fe5-2ab0-4263-ad3e-45f157185135",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-ab49-7618-b812-e5e21603c457\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-29\",\"targetDate\":\"2027-07-30\",\"worldDate\":\"2027-07-29\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "60",
+      "expectedWorldDate": "2027-07-30",
+      "idempotencyKey": "473dc551-433a-4fcb-8914-ad8564ebfe9b",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-ad98-7c5d-9cca-7d68a4df4f84\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-30\",\"targetDate\":\"2027-07-31\",\"worldDate\":\"2027-07-30\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "699",
+      "expectedWorldDate": "2027-07-31",
+      "idempotencyKey": "1f8e150a-6097-45a2-949b-3f11190f3e43",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-c58c-74eb-bcda-e1e36734bc3b\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-07-31\",\"targetDate\":\"2027-08-01\",\"worldDate\":\"2027-07-31\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "701",
+      "expectedWorldDate": "2027-08-01",
+      "idempotencyKey": "70ef88ba-180d-411d-9177-287686d7e2c5",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-c77e-7be4-8982-8f6faf4307ce\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-01\",\"targetDate\":\"2027-08-02\",\"worldDate\":\"2027-08-01\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "703",
+      "expectedWorldDate": "2027-08-02",
+      "idempotencyKey": "f7803da5-5a22-41ca-81c2-6097be832635",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-cab9-7d84-b193-3091cdfeb3d0\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-02\",\"targetDate\":\"2027-08-03\",\"worldDate\":\"2027-08-02\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "705",
+      "expectedWorldDate": "2027-08-03",
+      "idempotencyKey": "c2538efc-b2c0-4ac1-a25d-e07ef2df4fe1",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-ccba-7f9a-a6fd-2dc9379394a3\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-03\",\"targetDate\":\"2027-08-04\",\"worldDate\":\"2027-08-03\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "707",
+      "expectedWorldDate": "2027-08-04",
+      "idempotencyKey": "78e86413-0e32-4036-b802-cc41016916b3",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-cfe2-75b2-a2b2-3c86ba15a443\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-04\",\"targetDate\":\"2027-08-05\",\"worldDate\":\"2027-08-04\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "709",
+      "expectedWorldDate": "2027-08-05",
+      "idempotencyKey": "8fe9f470-5233-408e-b204-8a2df725850f",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-d246-7aef-aabb-cf4514cef999\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-05\",\"targetDate\":\"2027-08-06\",\"worldDate\":\"2027-08-05\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "711",
+      "expectedWorldDate": "2027-08-06",
+      "idempotencyKey": "230f1a1b-b7f5-4866-bfd7-612065444ce9",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-d6b9-75bf-aa49-4ec57e7afa15\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-06\",\"targetDate\":\"2027-08-07\",\"worldDate\":\"2027-08-06\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "713",
+      "expectedWorldDate": "2027-08-07",
+      "idempotencyKey": "10bdc975-8178-4bc2-8bab-faeb2161fb9f",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-da65-7e0e-bb9c-bd9679bf2098\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-07\",\"targetDate\":\"2027-08-08\",\"worldDate\":\"2027-08-07\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "715",
+      "expectedWorldDate": "2027-08-08",
+      "idempotencyKey": "5a0dc0d4-19f1-4de5-a08b-93b239a543d8",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-de86-7dfa-84a5-5b676e4cb21f\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-08\",\"targetDate\":\"2027-08-09\",\"worldDate\":\"2027-08-08\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "717",
+      "expectedWorldDate": "2027-08-09",
+      "idempotencyKey": "fa1a8518-7ad5-4551-b786-cec0ead294e1",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-e143-73e1-83dd-77f283755e8b\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-09\",\"targetDate\":\"2027-08-10\",\"worldDate\":\"2027-08-09\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "719",
+      "expectedWorldDate": "2027-08-10",
+      "idempotencyKey": "e8361af2-4606-4c96-97f6-0f345d5ba279",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-e39e-7275-b26b-deee4e8d6498\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-10\",\"targetDate\":\"2027-08-11\",\"worldDate\":\"2027-08-10\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "721",
+      "expectedWorldDate": "2027-08-11",
+      "idempotencyKey": "7d48885a-cc78-4498-8ba2-0ed6f8449424",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-e5c5-72a7-9d65-26a4c29fc293\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-11\",\"targetDate\":\"2027-08-12\",\"worldDate\":\"2027-08-11\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "723",
+      "expectedWorldDate": "2027-08-12",
+      "idempotencyKey": "77d5eb98-4300-4a6f-a6f1-9a9cfd7c9076",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-e8e7-747e-89a3-1888614a36e2\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-12\",\"targetDate\":\"2027-08-13\",\"worldDate\":\"2027-08-12\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "725",
+      "expectedWorldDate": "2027-08-13",
+      "idempotencyKey": "d4828f80-5dfc-458a-8b8c-26903fcc1ed6",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-eaf0-7ad4-8b91-02ac70b4eda5\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-13\",\"targetDate\":\"2027-08-14\",\"worldDate\":\"2027-08-13\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "727",
+      "expectedWorldDate": "2027-08-14",
+      "idempotencyKey": "66f89993-c72a-4279-b0b0-36fc072de947",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-ee22-7a3e-849f-d0d20f810d3e\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-14\",\"targetDate\":\"2027-08-15\",\"worldDate\":\"2027-08-14\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "729",
+      "expectedWorldDate": "2027-08-15",
+      "idempotencyKey": "ce25cbab-8e60-4d79-a577-f92276dc0c39",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-f03c-7600-9f30-e4dbb5d84e5b\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-15\",\"targetDate\":\"2027-08-16\",\"worldDate\":\"2027-08-15\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "731",
+      "expectedWorldDate": "2027-08-16",
+      "idempotencyKey": "5f0f1855-9e39-4e17-870b-25b244583b46",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-f279-71fe-9806-7dc030fa78c4\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-16\",\"targetDate\":\"2027-08-17\",\"worldDate\":\"2027-08-16\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "733",
+      "expectedWorldDate": "2027-08-17",
+      "idempotencyKey": "ecde359a-1fc0-434f-8c79-3845e8ab5f3b",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-f5b7-7628-ae90-0add53fc6f2b\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-17\",\"targetDate\":\"2027-08-18\",\"worldDate\":\"2027-08-17\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "735",
+      "expectedWorldDate": "2027-08-18",
+      "idempotencyKey": "f577225f-4759-4fd0-92c1-9671edbb481a",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-f7fd-7b5b-a508-3d50cd2f560e\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-18\",\"targetDate\":\"2027-08-19\",\"worldDate\":\"2027-08-18\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "737",
+      "expectedWorldDate": "2027-08-19",
+      "idempotencyKey": "de41b7f6-317c-4839-8c7e-16ac52d4427a",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-fa44-795e-86cb-8b665b2d9d97\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-19\",\"targetDate\":\"2027-08-20\",\"worldDate\":\"2027-08-19\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "739",
+      "expectedWorldDate": "2027-08-20",
+      "idempotencyKey": "d48bbab4-df89-42cd-957a-5fba281ec00d",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f1-fd6d-7b87-b7cc-f6439464051f\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-20\",\"targetDate\":\"2027-08-21\",\"worldDate\":\"2027-08-20\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "741",
+      "expectedWorldDate": "2027-08-21",
+      "idempotencyKey": "6a26fcc3-33eb-40a0-a7b3-bec2b582d465",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f2-00a1-7e17-8b19-844bb1677ea6\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-21\",\"targetDate\":\"2027-08-22\",\"worldDate\":\"2027-08-21\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "743",
+      "expectedWorldDate": "2027-08-22",
+      "idempotencyKey": "24b41ac6-2500-4d33-a344-861439f73c92",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f2-02a7-7ff1-a072-101f34f7ad4d\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-22\",\"targetDate\":\"2027-08-23\",\"worldDate\":\"2027-08-22\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "745",
+      "expectedWorldDate": "2027-08-23",
+      "idempotencyKey": "5cddd1a8-5c71-4052-b95c-11742e16f6f2",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f2-05c4-7717-9219-2c31663ad786\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-23\",\"targetDate\":\"2027-08-24\",\"worldDate\":\"2027-08-23\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "747",
+      "expectedWorldDate": "2027-08-24",
+      "idempotencyKey": "d500006a-e4db-4aab-ae14-95f0789585e5",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f2-079c-719c-a906-16bc659f2183\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-24\",\"targetDate\":\"2027-08-25\",\"worldDate\":\"2027-08-24\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "749",
+      "expectedWorldDate": "2027-08-25",
+      "idempotencyKey": "c9da4b4d-6b66-434d-a865-e245b81a0906",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f2-0b1d-7b9a-b630-9e40807a3b0f\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-25\",\"targetDate\":\"2027-08-26\",\"worldDate\":\"2027-08-25\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "751",
+      "expectedWorldDate": "2027-08-26",
+      "idempotencyKey": "57d85a54-28a6-4ca3-a323-d61b620a7877",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f2-0d33-752f-948e-c90755bcf2ba\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-26\",\"targetDate\":\"2027-08-27\",\"worldDate\":\"2027-08-26\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "753",
+      "expectedWorldDate": "2027-08-27",
+      "idempotencyKey": "e9a574c1-ae09-4c00-8fbd-f83670489313",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f2-0f1c-71a3-8562-7d30c6b05084\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-27\",\"targetDate\":\"2027-08-28\",\"worldDate\":\"2027-08-27\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "755",
+      "expectedWorldDate": "2027-08-28",
+      "idempotencyKey": "f4f0c4ca-123c-4130-a34e-28ca9dadcaac",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f2-1249-7467-a0be-626416ad1bfa\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-28\",\"targetDate\":\"2027-08-29\",\"worldDate\":\"2027-08-28\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "757",
+      "expectedWorldDate": "2027-08-29",
+      "idempotencyKey": "6f5af0d6-6c70-4d22-b915-ee83a3927657",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f2-1485-770e-a9da-8f5f3b57a1ca\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-29\",\"targetDate\":\"2027-08-30\",\"worldDate\":\"2027-08-29\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "759",
+      "expectedWorldDate": "2027-08-30",
+      "idempotencyKey": "3d86fb5a-9c7b-4c41-9c9f-1b5f010893b9",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f2-1755-797e-906e-c708b45658ec\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-30\",\"targetDate\":\"2027-08-31\",\"worldDate\":\"2027-08-30\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    },
+    {
+      "expectedRevision": "1398",
+      "expectedWorldDate": "2027-08-31",
+      "idempotencyKey": "ccf40e81-32ec-4396-9760-f41865ac8a5e",
+      "status": 202,
+      "response": "{\"job\":{\"id\":\"01a2b4f2-2f40-7b95-95aa-fe19ea8004dc\",\"saveId\":\"deb57b81-712f-5e34-80a6-9590b6de9f75\",\"originDate\":\"2027-08-31\",\"targetDate\":\"2027-09-01\",\"worldDate\":\"2027-08-31\",\"status\":\"accepted\",\"steps\":0,\"manualMatchId\":null,\"failureCode\":null},\"replayed\":false,\"noCommitment\":false,\"alertsUpdated\":false}"
+    }
+  ]
+}

@@ -5,9 +5,11 @@ import { resolveCareerOrigin } from '../../../tactics/domain/contract-dates.js';
 import type { FinanceCareer, FinanceStore } from '../../application/ports.js';
 import type { ExistingReceipt } from '../../application/daily-finance-plan.js';
 import { planDailyRecurringBatches, recurringDueStageEligible,
-  type RecurringProgress } from '../../application/daily-recurring-plan.js';
+  type RecurringProgress, type PreparedAiPayrollGroup } from '../../application/daily-recurring-plan.js';
 import type { MaterializedRecurringInput, RecurringClub, RecurringContracts } from '../../application/recurring-inputs.js';
 import type { FinanceObligation, FinanceObligationAlert } from '../../domain/obligations.js';
+import { normalizeFinanceObligationInput } from '../../domain/obligations.js';
+import { addCalendarMonths } from '../../domain/recurring-contracts.js';
 
 const parts = <T>(rows: readonly T[], size = 5000): T[][] => {
   const result: T[][] = [];
@@ -19,6 +21,8 @@ export interface LoadedDailyFinance {
   readStages: Record<string, number>;
   originContracts: RecurringContracts;
   recurringCandidate: ReturnType<typeof planDailyRecurringBatches>;
+  preparedAiPayroll: ReadonlyMap<string, PreparedAiPayrollGroup>;
+  preparedAiPayrollCompetence: string | null;
   existingAiGroupKeys: Set<string>;
   existingAiRevenueGroupKeys: Set<string>;
   recurringProgress: { schedule: RecurringProgress | null; due: RecurringProgress | null };
@@ -28,6 +32,7 @@ export interface LoadedDailyFinance {
   openAlerts: FinanceObligationAlert[];
   balances: Map<string, bigint>;
   existingReceipts: Map<string, ExistingReceipt>;
+  controlHistory: Array<{clubId:string;effectiveGameDate:string}>;
 }
 
 /** All finance inputs are read while the caller holds the save row lock. */
@@ -43,6 +48,13 @@ export class PostgresDailyFinanceLoader {
       finally { readStages[name] = performance.now() - started; }
     };
     const dateCareer = { ...career, worldDate: gameDate };
+    const controlHistory=await measure('controlHistoryMs',async()=>
+      (await this.db.query<{club_id:string;effective_game_date:string}>(
+        `SELECT club_id,effective_game_date::text FROM save_controlled_club_history
+          WHERE account_id=$1 AND save_id=$2 ORDER BY effective_game_date,epoch`,
+        [context.accountId,context.saveId])).rows.map(row=>({
+          clubId:row.club_id,effectiveGameDate:row.effective_game_date
+        })));
     const originEvents = await measure('originEventsMs', () => this.db.query<Record<string, unknown>>(
       `SELECT event_id,event_type,effective_game_date::text,payload,aggregate_revision::text
          FROM events WHERE account_id=$1 AND save_id=$2
@@ -69,6 +81,60 @@ export class PostgresDailyFinanceLoader {
         cursorClubId: row.cursor_club_id, completed: row.completed };
     }
     const includeSalaryTerms = recurringDueStageEligible(origin.date, gameDate, recurringProgress.due);
+    const dueCompetence = `${gameDate.slice(0,7)}-01`;
+    const nextDueCompetence = recurringProgress.due?.completed ?
+      addCalendarMonths(recurringProgress.due.competence,1) :
+      recurringProgress.due?.competence ?? `${origin.date.slice(0,7)}-01`;
+    const preparedAiPayroll = new Map<string, PreparedAiPayrollGroup>();
+    const preparedByClub = new Map<string, PreparedAiPayrollGroup[]>();
+    let preparedAiPayrollCompetence: string | null = null;
+    if (includeSalaryTerms && nextDueCompetence === dueCompetence) {
+      const manifest = await measure('aiPayrollPreparationManifestMs', () => this.db.query<{
+        input_epoch: string; control_epoch: string; completed: boolean; posted: boolean;
+        salary_input_epoch: string; current_control_epoch: string; prepared_group_count: number;
+      }>(`SELECT p.input_epoch::text,p.control_epoch::text,p.completed,p.posted,
+             s.salary_input_epoch::text,s.control_epoch::text AS current_control_epoch,
+             p.prepared_group_count FROM saves s LEFT JOIN save_finance_ai_payroll_preparations p
+               ON p.account_id=s.account_id AND p.save_id=s.id AND p.competence=$3::date
+            WHERE s.account_id=$1 AND s.id=$2`,
+        [context.accountId,context.saveId,dueCompetence]));
+      const row = manifest.rows[0];
+      if (row?.completed && !row.posted && row.input_epoch === row.salary_input_epoch &&
+          row.control_epoch === row.current_control_epoch) {
+        const groups = await measure('aiPayrollPreparationHeadersMs', () => this.db.query<{
+          group_obligation_id: string; club_id: string; category: string; due_date: string;
+          expected_count: number; expected_amount_cents: string;
+        }>(`SELECT group_obligation_id::text,club_id,category,due_date::text,
+                expected_count,expected_amount_cents::text
+               FROM save_finance_ai_payroll_groups
+              WHERE account_id=$1 AND save_id=$2 AND competence=$3::date AND posting_state='pending'
+              ORDER BY club_id COLLATE "C",category`,
+          [context.accountId,context.saveId,dueCompetence]));
+        if (groups.rows.length !== row.prepared_group_count)
+          throw new Error('FINANCE_AI_PREPARATION_GROUP_COUNT_MISMATCH');
+        for (const group of groups.rows) {
+          const sourceId = this.hasher.hash(['ai-payroll',group.club_id,group.category,dueCompetence]);
+          const name = group.category === 'salario_jogadores' ? 'Folha salarial de jogadores' :
+            'Folha salarial de funcionários';
+          const prepared: PreparedAiPayrollGroup = { obligationId: group.group_obligation_id,
+            memberCount: group.expected_count,
+            input: normalizeFinanceObligationInput({ direction: 'payable', clubId: group.club_id,
+              counterpartyType: 'organization', counterpartyId: null, counterpartyName: name,
+              beneficiaryId: sourceId, beneficiaryName: name, category: group.category,
+              sourceType: 'salary.ai-payroll-group', sourceId, installmentNumber: 1,
+              amountCents: group.expected_amount_cents, dueDate: group.due_date, currency: 'BRL' }) };
+          preparedAiPayroll.set(sourceId,prepared);
+          preparedByClub.set(group.club_id,[...(preparedByClub.get(group.club_id) ?? []),prepared]);
+        }
+        preparedAiPayrollCompetence = dueCompetence;
+      } else if (row?.input_epoch != null && !row.posted) {
+        // An incomplete/stale projection is disposable. The old synchronous path
+        // remains available and must not collide with its provisional origins.
+        await measure('aiPayrollPreparationResetMs', () => this.db.query(
+          'SELECT reset_pending_ai_payroll($1,$2,$3::date)',
+          [context.accountId,context.saveId,dueCompetence]));
+      }
+    }
     const clubs = await measure('catalogClubsMs', () => this.db.query<RecurringClub & Record<string, unknown>>(
       `SELECT id,name,financial_data FROM catalog_clubs WHERE source_sha256=$1
          ORDER BY id COLLATE "C"`, [career.catalogVersion]));
@@ -77,14 +143,16 @@ export class PostgresDailyFinanceLoader {
       ? (name: string, elapsedMs: number) => { readStages[`contracts.${name}Ms`] = elapsedMs; }
       : undefined;
     const originContracts = await measure('recurringContractsMs', () => this.finance.loadRecurringContracts(
-      context, dateCareer, origin, clubs.rows, firstCompetence, lastCompetence,
+      context, dateCareer, origin, preparedAiPayrollCompetence ?
+        clubs.rows.filter(club => club.id === career.selectedClubId) : clubs.rows, firstCompetence, lastCompetence,
       includeSalaryTerms, reportContracts));
+    if (preparedAiPayrollCompetence) originContracts.clubs = clubs.rows;
     const reportCandidate = process.env.FUTEBAS_PERF_PROFILE_FILE
       ? (name: string, elapsedMs: number) => { readStages[`candidate.${name}Ms`] = elapsedMs; }
       : undefined;
     const candidate = await measure('recurringCandidateMs', () => planDailyRecurringBatches(
       originContracts, gameDate, recurringProgress, [], career.catalogVersion, this.hasher,
-      reportCandidate));
+      reportCandidate, preparedAiPayrollCompetence ? preparedByClub : undefined));
     const existingAiGroupKeys = new Set(await measure('aiGroupKeysMs', () =>
       this.finance.readAiPayrollGroupKeys(context,
         [...new Set(candidate.batches.filter(batch => batch.stage === 'due').map(batch => batch.competence))])));
@@ -102,7 +170,10 @@ export class PostgresDailyFinanceLoader {
            SELECT 1 FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2
              AND source_type IN ('salary.player','salary.staff','salary.ai-payroll-group')
            UNION ALL
-           SELECT 1 FROM save_finance_ai_payroll_details WHERE account_id=$1 AND save_id=$2
+           SELECT 1 FROM save_finance_ai_payroll_details d
+             JOIN save_finance_ai_payroll_groups g ON g.account_id=d.account_id
+               AND g.save_id=d.save_id AND g.group_obligation_id=d.group_obligation_id
+            WHERE d.account_id=$1 AND d.save_id=$2 AND g.posting_state='posted'
          ) AS present`, [context.accountId,context.saveId]));
       if (!salaryOrigins.rows[0]?.present) originsToCheck = allInputs.filter(input =>
         input.sourceType !== 'salary.player' && input.sourceType !== 'salary.staff');
@@ -142,9 +213,18 @@ export class PostgresDailyFinanceLoader {
     }));
     const scheduledDue = await measure('dueObligationsMs', () => this.finance.readDueObligations(context, gameDate));
     const overdue = await measure('overduePayablesMs', () => this.finance.readOverduePayablesForDay(context, gameDate));
-    return { originContracts, recurringCandidate: candidate, existingAiGroupKeys, existingAiRevenueGroupKeys,
+    const compactOutstanding = await measure('aiCompactOutstandingMs', () =>
+      this.finance.readCompactOverdue(context,gameDate));
+    for (const row of compactOutstanding) {
+      // Debt inherited at takeover is exposed to D02 for category choice.
+      // Other AI clubs continue autonomous payment when funded.
+      if (row.clubId !== career.selectedClubId) scheduledDue.push({ ...row,state:'scheduled' });
+      overdue.push(row);
+    }
+    return { originContracts, recurringCandidate: candidate, preparedAiPayroll,
+      preparedAiPayrollCompetence, existingAiGroupKeys, existingAiRevenueGroupKeys,
       recurringProgress, materialized, scheduledDue, overdue,
-      openAlerts, balances, existingReceipts, readStages };
+      openAlerts, balances, existingReceipts, controlHistory, readStages };
   }
 
   private async loadBalances(context: SaveContext, career: FinanceCareer, clubIds: string[]): Promise<Map<string, bigint>> {
@@ -156,7 +236,11 @@ export class PostgresDailyFinanceLoader {
            SELECT sum(e.amount_cents)::numeric FROM save_finance_entries e
             WHERE e.account_id=o.account_id AND e.save_id=o.save_id
               AND e.club_id=o.club_id AND e.account_code='cash'
-         ),0))::text AS cents
+         ),0)+COALESCE((SELECT sum(p.cash_delta_cents)::numeric
+           FROM save_finance_ai_daily_postings p WHERE p.account_id=o.account_id
+             AND p.save_id=o.save_id AND p.club_id=o.club_id),0)
+           -COALESCE((SELECT sum(l.amount_cents)::numeric FROM save_finance_ai_late_settlements l
+             WHERE l.account_id=o.account_id AND l.save_id=o.save_id AND l.club_id=o.club_id),0))::text AS cents
          FROM save_finance_openings o
         WHERE o.account_id=$1 AND o.save_id=$2`, [context.accountId,context.saveId]);
     const expected = new Set(clubIds);
@@ -177,7 +261,11 @@ export class PostgresDailyFinanceLoader {
            SELECT sum(e.amount_cents)::numeric FROM save_finance_entries e
             WHERE e.account_id=s.account_id AND e.save_id=s.id
               AND e.club_id=c.id AND e.account_code='cash'
-         ),0))::text AS cents
+         ),0)+COALESCE((SELECT sum(p.cash_delta_cents)::numeric
+           FROM save_finance_ai_daily_postings p WHERE p.account_id=s.account_id
+             AND p.save_id=s.id AND p.club_id=c.id),0)
+           -COALESCE((SELECT sum(l.amount_cents)::numeric FROM save_finance_ai_late_settlements l
+             WHERE l.account_id=s.account_id AND l.save_id=s.id AND l.club_id=c.id),0))::text AS cents
          FROM saves s JOIN catalog_clubs c ON c.source_sha256=s.catalog_version_sha256
          LEFT JOIN save_finance_openings o ON o.account_id=s.account_id AND o.save_id=s.id
            AND o.club_id=c.id

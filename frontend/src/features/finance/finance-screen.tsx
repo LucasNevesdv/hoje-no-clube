@@ -110,14 +110,14 @@ function RevenueDetailDisclosure({saveId,clubId,obligationId}:{saveId:string;clu
     {opened&&(error?<p role="alert">Não foi possível consultar as receitas. Feche e abra para tentar novamente.</p>:!result?
       <p role="status">Consultando as receitas deste crédito…</p>:<>
         <p>{result.total} receitas · Total {money(result.amountCents)} · Vencimento {result.dueDate}</p>
-        <ul>{result.details.map(row=><li key={`${row.sourceType}:${row.sourceId}:${row.installmentNumber}`}>
+        {result.detailsMode==='aggregate'?<p>Este clube era gerido pela IA neste mês. O valor foi guardado por clube, sem detalhes individuais anteriores à sua chegada.</p>:<><ul>{result.details.map(row=><li key={`${row.sourceType}:${row.sourceId}:${row.installmentNumber}`}>
           <span>{categoryLabel(row.category)} · {row.counterpartyName}</span><strong>{money(row.amountCents)}</strong>
         </li>)}</ul>
         <nav className="finance-actions" aria-label="Paginação das receitas individuais">
           <button type="button" disabled={page<=1} onClick={()=>setPage(value=>value-1)}>Anterior</button>
           <span>Página {page} de {Math.max(1,Math.ceil(result.total/result.pageSize))}</span>
           <button type="button" disabled={page*result.pageSize>=result.total} onClick={()=>setPage(value=>value+1)}>Próxima</button>
-        </nav>
+        </nav></>}
       </>)}
   </details>;
 }

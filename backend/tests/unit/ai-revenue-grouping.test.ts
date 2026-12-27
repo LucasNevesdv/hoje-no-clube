@@ -45,7 +45,7 @@ it('keeps different due dates separate and continues partially materialized lega
     nodePayloadHasher, members, new Set([key]))).toThrow('FINANCE_AI_REVENUE_GROUP_ALREADY_EXISTS');
 });
 
-it('plans one auditable AI obligation with three member origins and keeps controlled receipts separate', () => {
+it('plans one aggregate AI revenue obligation with exact category counts and keeps controlled receipts separate', () => {
   const generated = [revenue('user', 'tv.initial-catalog', 'user-tv', '5'),
     revenue('ai', 'tv.initial-catalog', 'tv', '11'),
     revenue('ai', 'sponsor.initial-catalog', 'master', '13'),
@@ -65,8 +65,7 @@ it('plans one auditable AI obligation with three member origins and keeps contro
     ids: { next: () => `id-${++serial}` }, hasher: nodePayloadHasher });
   expect(plan.obligations).toHaveLength(2);
   expect(plan.aiRevenueGroups).toMatchObject([{ clubId: 'ai', amountCents: '41',
-    members: [{ input: { sourceId: 'tv' } }, { input: { sourceId: 'master' } },
-      { input: { sourceId: 'common' } }] }]);
+    memberCount:3,tvCount:1,sponsorCount:2,tvCents:'11',sponsorCents:'30' }]);
   expect(plan.obligations.find(row => row.input.clubId === 'user')?.input.sourceId).toBe('user-tv');
   expect(plan.events.filter(row => row.eventType === 'finance.obligation-recorded')).toHaveLength(2);
 });

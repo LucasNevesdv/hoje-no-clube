@@ -41,6 +41,20 @@ export function addCalendarMonths(date: string, count: number): string {
   return result.toISOString().slice(0, 10);
 }
 
+/** Calendar revenue is materialized on its actual due day, never at month opening. */
+export function catalogRevenueDueDate(origin: string, competence: string): string {
+  assertCalendarDate(origin);
+  const bounds = monthBounds(competence);
+  if (competence === origin.slice(0, 7)) return bounds.dueDate;
+  const months = (Number(competence.slice(0, 4)) - Number(origin.slice(0, 4))) * 12
+    + Number(competence.slice(5, 7)) - Number(origin.slice(5, 7));
+  if (months < 0) throw new FinanceInputError("Competência anterior ao início da carreira.");
+  const next = new Date(`${addCalendarMonths(origin, months + 1)}T00:00:00.000Z`);
+  next.setUTCDate(next.getUTCDate() - 1);
+  const dueDate = next.toISOString().slice(0, 10);
+  return dueDate >= bounds.start && dueDate < bounds.end ? dueDate : bounds.dueDate;
+}
+
 /** Responsibility is [startsOn, endsOn). Half cents round up. */
 export function salaryForCompetence(term: EffectiveSalaryTerm, competence: string,
   knownBounds?: ReturnType<typeof monthBounds>, validatedDates?: Set<string>): RecurringInstallment | null {

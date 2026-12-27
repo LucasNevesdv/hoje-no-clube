@@ -29,7 +29,7 @@ export async function getAiPayrollDetails(saveId:string,clubId:string,obligation
     new URLSearchParams({page:String(page),pageSize:"50"}),{signal})).payrollDetails;
 }
 export interface AiRevenueDetailsPage {groupObligationId:string;clubId:string;competence:string;dueDate:string;
- state:string;total:number;amountCents:string;page:number;pageSize:number;
+ state:string;detailsMode:"individual"|"aggregate";total:number;amountCents:string;page:number;pageSize:number;
  details:Array<{sourceType:string;sourceId:string;installmentNumber:number;category:string;counterpartyName:string;amountCents:string;dueDate:string}>}
 export async function getAiRevenueDetails(saveId:string,clubId:string,obligationId:string,page:number,signal:AbortSignal):Promise<AiRevenueDetailsPage> {
   return (await request<{revenueDetails:AiRevenueDetailsPage}>(`/saves/${encodeURIComponent(saveId)}/finance/clubs/${encodeURIComponent(clubId)}/obligations/${encodeURIComponent(obligationId)}/revenue-details?`+

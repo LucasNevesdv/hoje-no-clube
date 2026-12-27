@@ -3,6 +3,7 @@ import type { IdGenerator, PayloadHasher } from '../../../save-context/applicati
 import type { PostgresQueryExecutor } from '../../../save-context/infrastructure/postgres/postgres-transaction.js';
 import type { WorldTimeTransaction } from '../../../world-time/application/ports.js';
 import { planDailyFinance } from '../../application/daily-finance-plan.js';
+import { compactAiFinancePlan } from '../../application/compact-ai-finance-plan.js';
 import type { FinanceStore } from '../../application/ports.js';
 import { PostgresDailyFinanceLoader } from './postgres-daily-finance-loader.js';
 import { PostgresDailyFinanceWriter } from './postgres-daily-finance-writer.js';
@@ -28,7 +29,8 @@ export class PostgresDailyFinanceProcessor {
         settlements: number; overdue: number; alerts: number;
         progressEntries: number; progressRows: number;
         aiPayrollGroups: number; aiPayrollDetails: number;
-        aiRevenueGroups: number; aiRevenueDetails: number;
+        aiRevenueGroups: number; aiRevenueDetails: number; aiDailyPostings: number;
+        aiLateSettlements: number;
       } }> {
     const tx = transaction as FinanceWorldTransaction;
     if (!tx.finance || typeof tx.query !== 'function') throw new Error('FINANCE_DAILY_TRANSACTION_NOT_COMPOSED');
@@ -38,8 +40,9 @@ export class PostgresDailyFinanceProcessor {
     const loaded = await new PostgresDailyFinanceLoader(tx, tx.finance, this.hasher)
       .load(context, current, gameDate);
     const calculationStarted = performance.now();
-    const plan = planDailyFinance({ career: current, ...loaded, gameDate, effectiveDate,
-      ids: this.ids, hasher: this.hasher });
+    const compacted = compactAiFinancePlan(planDailyFinance({ career: current, ...loaded,
+      gameDate, effectiveDate, ids: this.ids, hasher: this.hasher }));
+    const plan = compacted.plan;
     const cardinality = this.collectCardinality ? (() => {
       const newObligationsBySourceAndDirection: Record<string, number> = {};
       for (const obligation of plan.obligations) {
@@ -57,16 +60,19 @@ export class PostgresDailyFinanceProcessor {
         progressEntries: plan.progress.length,
         progressRows: new Set(plan.progress.map(row => row.stage)).size,
         aiPayrollGroups: plan.aiPayrollGroups.length,
-        aiPayrollDetails: plan.aiPayrollGroups.reduce((total, group) => total + group.members.length, 0),
+        aiPayrollDetails: 0,
         aiRevenueGroups: plan.aiRevenueGroups.length,
-        aiRevenueDetails: plan.aiRevenueGroups.reduce((total, group) => total + group.members.length, 0)
+        aiRevenueDetails: 0,
+        aiDailyPostings: compacted.postings.length,
+        aiLateSettlements: compacted.lateSettlements.length
       };
     })() : undefined;
     const writeStarted = performance.now();
     const changed = plan.receipts.length > 0 || plan.progress.length > 0 ||
       plan.settlements.length > 0 || plan.overdue.length > 0 || plan.alerts.length > 0;
     const writeStages = changed ? await new PostgresDailyFinanceWriter(tx, this.collectCardinality,
-      this.measureDeferredConstraints).write(context, current, plan) : {};
+      this.measureDeferredConstraints).write(context, current, plan,
+        compacted.postings, compacted.lateSettlements) : {};
     let transactionIdentity: { backendPid: string; xid: string } | undefined;
     let identityQueryMs = 0;
     if (this.collectTransactionIdentity) {

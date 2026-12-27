@@ -45,7 +45,7 @@ interface CareerHomeProps {
   logoutPending: boolean;
   onLogout(): void;
   onMySaves(): void;
-  onRetry(): Promise<void>;
+  onRetry(strict?: boolean): Promise<void>;
   confirmedFinance: Overview | null;
 }
 
@@ -238,7 +238,7 @@ export function CareerHome({ save, login, notice, refreshError, logoutPending, o
             return <Fragment key={panel.id}>
               {element}
               {panel.id === "calendar" && <WorldTimeControls key={save.id} saveId={save.id}
-                initialWorldDate={save.worldDate} onUpdated={onRetry} />}
+                initialWorldDate={save.worldDate} onUpdated={() => onRetry(true)} />}
             </Fragment>;
           })}
         </div>

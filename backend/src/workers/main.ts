@@ -106,7 +106,18 @@ try {
         error instanceof Error ? `${error.name}: ${error.message}` : "Falha desconhecida");
       if (options.once || options.maxSteps !== undefined) process.exitCode = 1;
     }
-    return step.claimed || financeClaimed || worldClaimed;
+    let preparationClaimed = false;
+    if (process.env.FUTEBAS_AI_PREPARE_BACKGROUND === '1' && !options.once && options.maxSteps === undefined) {
+      try {
+        const prepared = await profile('worker.ai-payroll-preparation', () =>
+          composition.aiPayrollPreparer.runStep(options.saveId));
+        preparationClaimed = prepared.claimed;
+      } catch (error) {
+        console.error('Falha transitória na preparação da folha da IA:',
+          error instanceof Error ? error.message : 'falha desconhecida');
+      }
+    }
+    return step.claimed || financeClaimed || worldClaimed || preparationClaimed;
   };
 
   if (options.maxSteps !== undefined) {

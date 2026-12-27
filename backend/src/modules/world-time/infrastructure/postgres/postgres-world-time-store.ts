@@ -207,9 +207,7 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
   async hasCurrentDayDueWork(context: SaveContext, date: string) {
     const result = await this.executor.query<{ due: boolean }>(`SELECT
       EXISTS(SELECT 1 FROM save_finance_obligations o WHERE o.account_id=$1 AND o.save_id=$2
-        AND o.state='scheduled' AND o.due_date<=$3::date)
-      OR EXISTS(SELECT 1 FROM save_finance_obligation_alerts a WHERE a.account_id=$1 AND a.save_id=$2
-        AND a.state='open' AND a.game_date<$3::date) AS due`,[context.accountId,context.saveId,date]);
+        AND o.state='scheduled' AND o.due_date<=$3::date) AS due`,[context.accountId,context.saveId,date]);
     return result.rows[0]?.due ?? false;
   }
 
@@ -219,6 +217,15 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
          EXISTS(SELECT 1 FROM save_finance_obligations o
            WHERE o.account_id=s.account_id AND o.save_id=s.id
              AND o.state='scheduled' AND o.due_date<=$3::date)
+         OR EXISTS(SELECT 1 FROM save_finance_ai_daily_postings p
+           WHERE p.account_id=s.account_id AND p.save_id=s.id AND p.due_date<$3::date
+             AND (p.player_salary_cents>p.paid_player_salary_cents
+               OR p.staff_salary_cents>p.paid_staff_salary_cents)
+             AND (p.player_salary_cents::numeric+p.staff_salary_cents::numeric
+               -p.paid_player_salary_cents::numeric-p.paid_staff_salary_cents::numeric)>
+               (SELECT COALESCE(sum(l.amount_cents),0) FROM save_finance_ai_late_settlements l
+                 WHERE l.account_id=p.account_id AND l.save_id=p.save_id AND l.club_id=p.club_id
+                   AND l.competence=p.competence AND l.due_date=p.due_date))
          OR EXISTS(SELECT 1 FROM save_finance_obligation_alerts a
            WHERE a.account_id=s.account_id AND a.save_id=s.id
              AND a.state='open' AND a.game_date<$3::date)

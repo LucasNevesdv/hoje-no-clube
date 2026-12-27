@@ -1,0 +1,18 @@
+{
+  "runId": "2026-12-27T00-40-41-625Z-70fd6490",
+  "calendar": "crossed",
+  "saveId": "deb57b81-712f-5e34-80a6-9590b6de9f75",
+  "careerNavigationStartedAt": 3828.7294,
+  "careerRouteReadyAt": 5336.3898,
+  "careerReadyToCalendarUiMs": 1058.3136999999997,
+  "calendarReadinessError": null,
+  "initialWorldTimeRequest": {
+    "method": "GET",
+    "url": "/saves/deb57b81-712f-5e34-80a6-9590b6de9f75/world-time",
+    "requestStartedAtMs": 5228.0493,
+    "responseAtMs": 5345.5226,
+    "responseMs": 117.47330000000056,
+    "status": 200
+  },
+  "measuredAt": "2026-12-27T00:40:46.369Z"
+}

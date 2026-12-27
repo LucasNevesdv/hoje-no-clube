@@ -235,6 +235,60 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   const eventsById = new Map(eventRows.map(event => [String(event.event_id), event]));
   const commandsById = new Map(commandRows.map(command => [String(command.command_id), command]));
   const outboxEventIds = new Set(rows("event_outbox").map(row => String(row.event_id)));
+  const aiDailyPostingKeys = new Map<string, SnapshotRow>();
+  for (const posting of rows("save_finance_ai_daily_postings")) {
+    const key = `${String(posting.club_id)}\u0000${String(posting.competence)}\u0000${String(posting.due_date)}`;
+    const event = eventsById.get(String(posting.event_id));
+    const tv = parseStoredInteger(posting.tv_cents, false, true);
+    const sponsor = parseStoredInteger(posting.sponsor_cents, false, true);
+    const players = parseStoredInteger(posting.player_salary_cents, false, true);
+    const staff = parseStoredInteger(posting.staff_salary_cents, false, true);
+    const paidPlayers = parseStoredInteger(posting.paid_player_salary_cents, false, true);
+    const paidStaff = parseStoredInteger(posting.paid_staff_salary_cents, false, true);
+    const cashDelta = parseStoredInteger(posting.cash_delta_cents, true, true);
+    const counts = [posting.tv_count, posting.sponsor_count, posting.player_salary_count, posting.staff_salary_count];
+    if (aiDailyPostingKeys.has(key) || posting.source_sha256 !== save.catalog_version_sha256 ||
+        !hasCatalogClub(String(posting.club_id)) || !openingsByClub.has(String(posting.club_id)) ||
+        !isCalendarDate(posting.competence) || !String(posting.competence).endsWith("-01") ||
+        !isCalendarDate(posting.due_date) || String(posting.due_date).slice(0, 7) !== String(posting.competence).slice(0, 7) ||
+        !isCalendarDate(posting.posted_game_date) || String(posting.posted_game_date) < String(posting.due_date) ||
+        [tv, sponsor, players, staff, paidPlayers, paidStaff, cashDelta].some(value => value === null) ||
+        (paidPlayers !== null && players !== null && paidPlayers > players) ||
+        (paidStaff !== null && staff !== null && paidStaff > staff) ||
+        counts.some(value => typeof value !== "number" || !Number.isSafeInteger(value) || value < 0) ||
+        (tv !== null && sponsor !== null && paidPlayers !== null && paidStaff !== null && cashDelta !== null &&
+          cashDelta !== tv + sponsor - paidPlayers - paidStaff) ||
+        event?.event_type !== "finance.ai-monthly-posted" || event.effective_game_date !== posting.posted_game_date ||
+        !outboxEventIds.has(String(posting.event_id))) {
+      issues.push("FINANCE_AI_DAILY_POSTING_INVALID");
+    }
+    aiDailyPostingKeys.set(key, posting);
+  }
+  const aiLateSettlementTotals = new Map<string, bigint>();
+  const aiLateSettlementKeys = new Set<string>();
+  for (const settlement of rows("save_finance_ai_late_settlements")) {
+    const postingKey = `${String(settlement.club_id)}\u0000${String(settlement.competence)}\u0000${String(settlement.due_date)}`;
+    const category = String(settlement.category);
+    const key = `${postingKey}\u0000${category}\u0000${String(settlement.payment_date)}`;
+    const posting = aiDailyPostingKeys.get(postingKey);
+    const event = eventsById.get(String(settlement.event_id));
+    const amount = parseStoredInteger(settlement.amount_cents, false, false);
+    if (!posting || aiLateSettlementKeys.has(key) || !["salario_jogadores", "salario_funcionarios"].includes(category) ||
+        !isCalendarDate(settlement.payment_date) || String(settlement.payment_date) <= String(settlement.due_date) ||
+        amount === null || event?.event_type !== "finance.ai-late-settled" || event.effective_game_date !== settlement.payment_date ||
+        !outboxEventIds.has(String(settlement.event_id))) {
+      issues.push("FINANCE_AI_LATE_SETTLEMENT_INVALID");
+    }
+    aiLateSettlementKeys.add(key);
+    aiLateSettlementTotals.set(`${postingKey}\u0000${category}`, (aiLateSettlementTotals.get(`${postingKey}\u0000${category}`) ?? 0n) + (amount ?? 0n));
+  }
+  for (const [key, totalLate] of aiLateSettlementTotals) {
+    const [clubId, competence, dueDate, category] = key.split("\u0000");
+    const posting = aiDailyPostingKeys.get(`${clubId}\u0000${competence}\u0000${dueDate}`);
+    const gross = parseStoredInteger(category === "salario_jogadores" ? posting?.player_salary_cents : posting?.staff_salary_cents, false, true);
+    const paid = parseStoredInteger(category === "salario_jogadores" ? posting?.paid_player_salary_cents : posting?.paid_staff_salary_cents, false, true);
+    if (gross === null || paid === null || totalLate > gross - paid) issues.push("FINANCE_AI_LATE_SETTLEMENT_OVERPAID");
+  }
   const worldDate = typeof save.world_date === "string" ? save.world_date : "";
   const contractAlertKeys = new Set<string>();
   for (const alert of rows("save_contract_expiry_alerts")) {
@@ -509,12 +563,15 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   }
   for (const [id, group] of revenueById) {
     const totals = revenueDetailsByGroup.get(id);
+    const detailsMode = group.details_mode ?? "individual";
     const storedCount = group.inserted_detail_count;
     const storedAmount = group.inserted_detail_amount_cents;
     const hasCount = storedCount !== undefined && storedCount !== null;
     const hasAmount = storedAmount !== undefined && storedAmount !== null;
-    if (!totals || totals.count !== group.expected_count ||
-        totals.sum.toString() !== String(group.expected_amount_cents) || hasCount !== hasAmount ||
+    if ((detailsMode !== "individual" && detailsMode !== "aggregate") ||
+        (detailsMode === "individual" && (!totals || totals.count !== group.expected_count ||
+          totals.sum.toString() !== String(group.expected_amount_cents))) ||
+        (detailsMode === "aggregate" && totals !== undefined) || hasCount !== hasAmount ||
         (hasCount && (typeof storedCount !== "number" || !Number.isSafeInteger(storedCount) ||
           storedCount !== (totals?.count ?? 0) ||
           parseStoredInteger(storedAmount, false, true) !== (totals?.sum ?? 0n))))

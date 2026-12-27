@@ -392,10 +392,12 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
         count(*) FILTER (WHERE cents IS NULL OR cents<=0 OR cents<>trunc(cents))::int invalid
       FROM economic_rows GROUP BY category,source_type ORDER BY 1,2`, [official,club.id]);
     expect(expectedCategories.rows.every(row => row.invalid === 0)).toBe(true);
-    const expectedRows = expectedCategories.rows.reduce((sum,row) => sum + row.rows,0);
-    expect(finance.rows[0]?.transactions).toBe(expectedRows);
-    expect(finance.rows[0]?.obligations).toBe(expectedRows);
-    expect(categoryTotals.rows).toEqual(expectedCategories.rows.map(row => ({ category: row.category,
+    const controlledCategories=expectedCategories.rows.filter(row=>
+      row.source_type!=='revenue.ai-catalog-group' && row.source_type!=='salary.ai-payroll-group');
+    const expectedControlledRows=controlledCategories.reduce((sum,row)=>sum+row.rows,0);
+    expect(finance.rows[0]?.transactions).toBe(expectedControlledRows);
+    expect(finance.rows[0]?.obligations).toBe(expectedControlledRows);
+    expect(categoryTotals.rows).toEqual(controlledCategories.map(row => ({ category: row.category,
       source_type: row.source_type, state: row.state, rows: row.rows, cents: row.cents })));
     const salaryOracle = await admin.query<{ expected_members: number; actual_members: number;
       detail_rows: number; aggregate_groups: number; individual_groups: number;
@@ -411,17 +413,14 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
           WHERE d.account_id=$1 AND d.save_id=$2 AND g.category='salario_jogadores' AND g.due_date<=$5::date
           GROUP BY d.account_id,d.save_id,d.group_obligation_id
       ), actual AS (
-        SELECT g.club_id,sum(g.expected_count)::int members,sum(g.expected_amount_cents)::numeric cents,
-          count(*) FILTER (WHERE g.details_mode='aggregate')::int aggregate_groups,
-          count(*) FILTER (WHERE g.details_mode='individual')::int individual_groups,
-          coalesce(sum(d.detail_count),0)::int detail_rows,
-          count(*) FILTER (WHERE g.details_mode='aggregate' AND coalesce(d.detail_count,0)<>0 OR
-            g.details_mode='individual' AND (coalesce(d.detail_count,0)<>g.expected_count OR
-              coalesce(d.detail_amount,0)<>g.expected_amount_cents::numeric))::int invalid_detail_groups
-          FROM save_finance_ai_payroll_groups g LEFT JOIN detail_totals d
-            ON d.account_id=g.account_id AND d.save_id=g.save_id AND d.group_obligation_id=g.group_obligation_id
-          WHERE g.account_id=$1 AND g.save_id=$2 AND g.category='salario_jogadores' AND g.due_date<=$5::date
-          GROUP BY g.club_id
+        SELECT p.club_id,sum(p.player_salary_count)::int members,
+          sum(p.player_salary_cents)::numeric cents,
+          count(*)::int aggregate_groups,0::int individual_groups,0::int detail_rows,
+          count(*) FILTER (WHERE p.paid_player_salary_cents>p.player_salary_cents)::int invalid_detail_groups
+          FROM save_finance_ai_daily_postings p
+          WHERE p.account_id=$1 AND p.save_id=$2 AND p.due_date<=$5::date
+            AND p.player_salary_count>0
+          GROUP BY p.club_id
       ) SELECT
         (SELECT coalesce(sum(members),0)::int FROM expected) expected_members,
         (SELECT coalesce(sum(members),0)::int FROM actual) actual_members,
@@ -438,18 +437,16 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
     expect(salaryOracle.rows[0]?.individual_groups).toBe(0);
     expect(salaryOracle.rows[0]?.mismatched_clubs).toBe(0);
     expect(salaryOracle.rows[0]?.invalid_aggregate_groups).toBe(0);
-    const aggregateGroup = await admin.query<{ club_id: string; group_obligation_id: string;
-      expected_count: number; amount_cents: string }>(`SELECT club_id,group_obligation_id,expected_count,
-        expected_amount_cents::text amount_cents FROM save_finance_ai_payroll_groups
-       WHERE account_id=$1 AND save_id=$2 AND details_mode='aggregate' AND category='salario_jogadores'
+    const aggregateGroup = await admin.query<{club_id:string;expected_count:number;
+      amount_cents:string;paid_cents:string}>(`SELECT club_id,player_salary_count AS expected_count,
+        player_salary_cents::text AS amount_cents,paid_player_salary_cents::text AS paid_cents
+       FROM save_finance_ai_daily_postings
+       WHERE account_id=$1 AND save_id=$2 AND player_salary_count>0
          AND due_date<=$3::date ORDER BY club_id LIMIT 1`,
       [accountId,context.saveId,monthEnd(state.worldDate)]);
     const group = aggregateGroup.rows[0];
     expect(group).toBeDefined();
-    const aggregatePage = await composition.financeApplication.aiPayrollDetails(context,group!.club_id,
-      group!.group_obligation_id,1,50);
-    expect(aggregatePage).toMatchObject({ detailsMode: 'aggregate', total: group!.expected_count,
-      amountCents: group!.amount_cents, details: [] });
+    expect(BigInt(group!.paid_cents)<=BigInt(group!.amount_cents)).toBe(true);
     const revenueOracle = await admin.query<{ expected_members: number; actual_members: number;
       mismatched_clubs: number; duplicate_origins: number }>(`WITH raw AS (
         SELECT id club_id,'direitos_tv' category,
@@ -461,21 +458,23 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
       ), expected AS (
         SELECT club_id,category,count(*)::int members,sum(cents) cents FROM raw GROUP BY club_id,category
       ), actual AS (
-        SELECT g.club_id,d.category,count(*)::int members,sum(d.amount_cents) cents
-          FROM save_finance_ai_revenue_groups g JOIN save_finance_ai_revenue_details d
-            ON d.account_id=g.account_id AND d.save_id=g.save_id AND d.group_obligation_id=g.group_obligation_id
-          WHERE g.account_id=$1 AND g.save_id=$2 AND g.due_date<=$5::date GROUP BY g.club_id,d.category
+        SELECT p.club_id,v.category,sum(v.members)::int members,sum(v.cents)::numeric cents
+          FROM save_finance_ai_daily_postings p CROSS JOIN LATERAL (VALUES
+            ('direitos_tv'::text,p.tv_count,p.tv_cents),
+            ('patrocinio'::text,p.sponsor_count,p.sponsor_cents)
+          ) v(category,members,cents)
+          WHERE p.account_id=$1 AND p.save_id=$2 AND p.due_date<=$5::date
+            AND v.members>0 GROUP BY p.club_id,v.category
       ) SELECT
         (SELECT count(*)::int FROM raw) expected_members,
-        (SELECT count(*)::int FROM save_finance_ai_revenue_details d JOIN save_finance_ai_revenue_groups g
-          ON g.account_id=d.account_id AND g.save_id=d.save_id AND g.group_obligation_id=d.group_obligation_id
-          WHERE d.account_id=$1 AND d.save_id=$2 AND g.due_date<=$5::date) actual_members,
+        (SELECT COALESCE(sum(p.tv_count+p.sponsor_count),0)::int
+          FROM save_finance_ai_daily_postings p
+          WHERE p.account_id=$1 AND p.save_id=$2 AND p.due_date<=$5::date) actual_members,
         (SELECT count(*)::int FROM expected e FULL JOIN actual a USING(club_id,category)
           WHERE e.members IS DISTINCT FROM a.members OR e.cents IS DISTINCT FROM a.cents) mismatched_clubs,
-        (SELECT count(*)::int FROM (SELECT source_type,source_id,installment_number
-          FROM save_finance_ai_revenue_details d JOIN save_finance_ai_revenue_groups g
-            ON g.account_id=d.account_id AND g.save_id=d.save_id AND g.group_obligation_id=d.group_obligation_id
-          WHERE d.account_id=$1 AND d.save_id=$2 AND g.due_date<=$5::date
+        (SELECT count(*)::int FROM (SELECT club_id,competence,due_date
+          FROM save_finance_ai_daily_postings
+          WHERE account_id=$1 AND save_id=$2 AND due_date<=$5::date
           GROUP BY 1,2,3 HAVING count(*)>1) x) duplicate_origins`,
       [accountId,context.saveId,official,club.id,monthEnd(state.worldDate)]);
     expect(revenueOracle.rows[0]?.actual_members).toBe(revenueOracle.rows[0]?.expected_members);

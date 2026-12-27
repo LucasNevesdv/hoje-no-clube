@@ -72,7 +72,7 @@ afterAll(async () => {
   }
 });
 
-it('records one exact AI receivable per club, keeps controlled sources, and copies the detail', async () => {
+it('posts aggregate AI revenue on its due day, keeps controlled detail, and copies the ledger', async () => {
   await verifyDatabaseIdentity(admin, 'test', 'futebas_migrator');
   const identity = await admin.query<{ port: number; cluster: string; owner: string; marker: string }>(
     `SELECT inet_server_port() port,(SELECT system_identifier::text FROM pg_control_system()) cluster,
@@ -164,68 +164,59 @@ it('records one exact AI receivable per club, keeps controlled sources, and copi
      WHERE account_id=$1 AND save_id=$2 AND status IN ('accepted','running','recoverable','diagnostic')`,
     [context.accountId, context.saveId]);
   expect(pending.rows[0]?.n).toBe(0);
+  const firstDayGroups = await admin.query<{ n: number }>(
+    `SELECT count(*)::int n FROM save_finance_ai_revenue_groups WHERE account_id=$1 AND save_id=$2`,
+    [context.accountId, context.saveId]);
+  expect(firstDayGroups.rows[0]?.n).toBe(0);
+  for (let day = after.worldDate; day < '2027-01-31';) {
+    const state = await composition.worldAdvance.state(context);
+    const next = nextCivilDay(state.worldDate);
+    const advance = await composition.worldAdvance.request(context, randomUUID(), BigInt(state.revision), state.worldDate);
+    expect(advance.job?.targetDate).toBe(next);
+    for (let step = 0; step < 25; step += 1) {
+      await composition.worldAdvance.runStep(context.saveId);
+      const current = await composition.worldAdvance.state(context);
+      if (current.worldDate === next) break;
+    }
+    const current = await composition.worldAdvance.state(context);
+    expect(current.worldDate).toBe(next);
+    day = current.worldDate;
+  }
   const rows = await admin.query<{
-    groups: number; details: number; parent_total: string; detail_total: string;
-    controlled: number; ledger_total: string;
+    postings: number; details: number; parent_total: string; controlled: number;
+    ledger_total: string; cash_delta: string;
   }>(`SELECT
-    (SELECT count(*)::int FROM save_finance_ai_revenue_groups WHERE account_id=$1 AND save_id=$2) groups,
+    (SELECT count(*)::int FROM save_finance_ai_daily_postings WHERE account_id=$1 AND save_id=$2) postings,
     (SELECT count(*)::int FROM save_finance_ai_revenue_details WHERE account_id=$1 AND save_id=$2) details,
-    (SELECT coalesce(sum(expected_amount_cents),0)::text FROM save_finance_ai_revenue_groups
+    (SELECT coalesce(sum(tv_cents::numeric+sponsor_cents::numeric),0)::text FROM save_finance_ai_daily_postings
       WHERE account_id=$1 AND save_id=$2) parent_total,
-    (SELECT coalesce(sum(amount_cents),0)::text FROM save_finance_ai_revenue_details
-      WHERE account_id=$1 AND save_id=$2) detail_total,
     (SELECT count(*)::int FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2
       AND club_id=$3 AND source_type IN ('tv.initial-catalog','sponsor.initial-catalog')) controlled,
     (SELECT coalesce(sum(amount_cents),0)::text FROM save_finance_entries
-      WHERE account_id=$1 AND save_id=$2) ledger_total`,
+      WHERE account_id=$1 AND save_id=$2) ledger_total,
+    (SELECT coalesce(sum(cash_delta_cents),0)::text FROM save_finance_ai_daily_postings
+      WHERE account_id=$1 AND save_id=$2) cash_delta`,
   [context.accountId, context.saveId, selectedClubId]);
-  expect(rows.rows[0]).toMatchObject({ groups: 2, details: 6, controlled: 3, ledger_total: '0' });
-  expect(rows.rows[0]?.parent_total).toBe(rows.rows[0]?.detail_total);
-  const detailCounterAudit = await admin.query<{ groups: number; mismatches: number }>(`WITH totals AS (
-    SELECT group_obligation_id,count(*)::bigint AS detail_count,sum(amount_cents)::numeric AS detail_amount
-    FROM save_finance_ai_revenue_details WHERE account_id=$1 AND save_id=$2 GROUP BY group_obligation_id
-  ) SELECT count(*)::int groups,
-      count(*) FILTER (WHERE g.inserted_detail_count IS DISTINCT FROM coalesce(t.detail_count,0)
-        OR g.inserted_detail_amount_cents IS DISTINCT FROM coalesce(t.detail_amount,0))::int mismatches
-    FROM save_finance_ai_revenue_groups g LEFT JOIN totals t
-      ON t.group_obligation_id=g.group_obligation_id
-    WHERE g.account_id=$1 AND g.save_id=$2`, [context.accountId, context.saveId]);
-  expect(detailCounterAudit.rows[0]).toEqual({ groups: 2, mismatches: 0 });
-  const group = await admin.query<{ group_obligation_id: string; club_id: string; expected_amount_cents: string }>(
-    `SELECT group_obligation_id,club_id,expected_amount_cents::text
-     FROM save_finance_ai_revenue_groups WHERE account_id=$1 AND save_id=$2
+  expect(rows.rows[0]).toMatchObject({ postings: 2, details: 0, controlled: 3, ledger_total: '0' });
+  expect(BigInt(rows.rows[0]!.parent_total)).toBeGreaterThan(0n);
+  const group = await admin.query<{ club_id: string; tv_cents: string; sponsor_cents: string; cash_delta_cents: string }>(
+    `SELECT club_id,tv_cents::text,sponsor_cents::text,cash_delta_cents::text
+     FROM save_finance_ai_daily_postings WHERE account_id=$1 AND save_id=$2
      ORDER BY club_id LIMIT 1`, [context.accountId, context.saveId]);
   const header = group.rows[0]!;
-  const expectedRevenueIdentity = await admin.query<{sourceType:string;sourceId:string;installmentNumber:number;
-    cents:string;date:string;direction:string;state:string}>(`SELECT d.source_type "sourceType",d.source_id "sourceId",
-      d.installment_number "installmentNumber",d.amount_cents::text cents,d.due_date::text date,
-      'receivable' direction,o.state
-    FROM save_finance_ai_revenue_groups g JOIN save_finance_ai_revenue_details d
-      ON d.account_id=g.account_id AND d.save_id=g.save_id AND d.group_obligation_id=g.group_obligation_id
-    JOIN save_finance_obligations o ON o.account_id=g.account_id AND o.save_id=g.save_id
-      AND o.obligation_id=g.group_obligation_id
-    WHERE g.account_id=$1 AND g.save_id=$2 AND g.club_id=$3 AND g.group_obligation_id=$4`,
-  [context.accountId,context.saveId,header.club_id,header.group_obligation_id]);
-  const overviewData = await new PostgresFinanceStore(admin).readOverviewData(context,header.club_id,after.worldDate,
-    `${after.worldDate.slice(0,7)}-01`,1,25,false);
-  const observedRevenue = overviewData?.identities.filter(row => expectedRevenueIdentity.rows.some(expected =>
-    row.sourceType===expected.sourceType && row.sourceId===expected.sourceId));
-  expect(observedRevenue).toHaveLength(expectedRevenueIdentity.rows.length);
-  expect(observedRevenue).toEqual(expect.arrayContaining(expectedRevenueIdentity.rows));
-  const page1 = await composition.financeApplication.aiRevenueDetails(
-    context, header.club_id, header.group_obligation_id, 1, 2);
-  const page2 = await composition.financeApplication.aiRevenueDetails(
-    context, header.club_id, header.group_obligation_id, 2, 2);
-  expect(page1?.total).toBe(3);
-  expect(page1?.details).toHaveLength(2);
-  expect(page2?.details).toHaveLength(1);
-  expect([...page1!.details, ...page2!.details].reduce((sum, row) => sum + BigInt(row.amountCents), 0n).toString())
-    .toBe(header.expected_amount_cents);
+  const overviewData = await new PostgresFinanceStore(admin).readOverviewData(context,header.club_id,'2027-01-31',
+    '2027-01-01',1,25,true);
+  expect(overviewData?.legacyAggregateRevenueKeys).toContain(
+    JSON.stringify([header.club_id,'2027-01-01','2027-01-31']));
+  expect(overviewData?.composition.categories.some(row => row.category === 'direitos_tv')).toBe(true);
+  expect(overviewData?.composition.categories.some(row => row.category === 'patrocinio')).toBe(true);
+  expect(BigInt(overviewData!.cashCents)-BigInt(overviewData!.openingCents))
+    .toBe(BigInt(header.cash_delta_cents));
   const recovery = new PostgresSaveRecovery(admin);
   const copy = await recovery.copy(context.saveId, `qa-revenue-${randomUUID()}`);
   copyId = copy.id;
   expect(copy.usable, JSON.stringify(copy.diagnostics)).toBe(true);
   console.error('AI_REVENUE_FIRST_DAY ' + JSON.stringify({ before: before.worldDate,
-    after: after.worldDate, rows: rows.rows[0], sampleGroup: header.group_obligation_id,
-    detailPageCounts: [page1?.details.length, page2?.details.length], recoveryUsable: copy.usable }));
+    after: after.worldDate, rows: rows.rows[0], sampleClub: header.club_id,
+    recoveryUsable: copy.usable }));
 }, 180_000);

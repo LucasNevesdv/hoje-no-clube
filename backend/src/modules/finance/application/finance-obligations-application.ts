@@ -588,6 +588,36 @@ async function settleOne(
   services: Services
 ): Promise<{ obligationId: string; beneficiaryName: string; amountCents: string; transactionId: string; eventId: string }> {
   const amount = parsePositiveCents(obligation.amountCents, "valor da obrigação");
+  if (obligation.sourceType === 'salary.ai-summary') {
+    if (obligation.clubId !== career.selectedClubId || obligation.direction !== 'payable' ||
+        obligation.counterpartyType !== 'organization')
+      throw new FinanceInputError('A dívida agregada não pertence ao clube controlado.');
+    const sourceType='finance.ai-summary-settlement';
+    const sourceId=obligation.sourceId;
+    const prior=await tx.finance.findByOrigin(context,sourceType,sourceId);
+    if (prior) throw new FinanceObligationHasSettlementError();
+    const transactionId=services.ids.next();
+    const eventId=await tx.events.append(context,{
+      eventType:'finance.ai-summary-settled',schemaVersion:1,
+      correlationId:commandId,causationId:commandId,aggregateRevision:revision,
+      eventIndex:eventState.index++,effectiveGameDate:career.worldDate,
+      payload:{clubId:obligation.clubId,category:obligation.category,
+        dueDate:obligation.dueDate,amountCents:amount.toString(),transactionId}
+    });
+    await tx.finance.insertTransaction(context,{
+      transactionId,sourceSha256:career.catalogVersion,type:'obligation_payment',
+      gameDate:career.worldDate,amountCents:amount.toString(),sourceType,sourceId,
+      sourceFingerprint:services.payloadHasher.hash({sourceType,sourceId,
+        amountCents:amount.toString(),gameDate:career.worldDate} as unknown as JsonValue),
+      originalTransactionId:null,commandId,eventId
+    });
+    await tx.finance.insertEntry(context,financeEntry(career,transactionId,1,
+      obligation.clubId,'cash',(-amount).toString(),null));
+    await tx.finance.insertEntry(context,financeEntry(career,transactionId,2,
+      obligation.clubId,'operational_expense',amount.toString(),null));
+    return {obligationId:obligation.obligationId,beneficiaryName:obligation.beneficiaryName,
+      amountCents:amount.toString(),transactionId,eventId};
+  }
   const sourceType = "finance.obligation-settlement";
   const sourceId = obligation.obligationId;
   const fingerprint = services.payloadHasher.hash({ obligationId: sourceId, amountCents: amount.toString(), gameDate: career.worldDate } as unknown as JsonValue);

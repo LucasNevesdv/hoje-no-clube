@@ -13,7 +13,8 @@ import { redirectLegacyApiRequestsForPage } from "./test-urls.js";
 import { formatDivisionDisplayName } from "../../../backend/src/modules/catalog/domain/display-names.js";
 
 const officialSha = "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987";
-const evidence = resolve("docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/qa-resilience-2026-12-22");
+const evidence = resolve(process.env.TASK024_RESILIENCE_EVIDENCE_DIR ??
+  "docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/qa-resilience-2026-12-22");
 let admin: Pool;
 let accountId: string | null = null;
 let loginAttemptHash: string | null = null;
@@ -23,28 +24,32 @@ let injectedTrigger: string | null = null;
 let injectedFunction: string | null = null;
 
 test.beforeAll(async () => {
+  const qaPort = Number(process.env.WORLD_TIME_EXPECTED_PORT);
+  const qaCluster = process.env.WORLD_TIME_EXPECTED_CLUSTER;
+  if (![5433, 5434].includes(qaPort) || !qaCluster || !/^\d{19}$/.test(qaCluster))
+    throw new Error("QA recovery requires an explicit isolated port and cluster");
   const settings = readTestDatabaseSettings();
   const runtimeUrl = new URL(settings.runtimeUrl);
   const migratorUrl = new URL(settings.migratorUrl);
-  if (runtimeUrl.hostname !== "127.0.0.1" || Number(runtimeUrl.port) !== 5434 ||
+  if (runtimeUrl.hostname !== "127.0.0.1" || Number(runtimeUrl.port) !== qaPort ||
       runtimeUrl.pathname !== "/gestor_futebol_test" || runtimeUrl.username !== "futebas_app" ||
-      migratorUrl.hostname !== "127.0.0.1" || Number(migratorUrl.port) !== 5434 ||
+      migratorUrl.hostname !== "127.0.0.1" || Number(migratorUrl.port) !== qaPort ||
       migratorUrl.pathname !== "/gestor_futebol_test" || migratorUrl.username !== "futebas_migrator") {
-    throw new Error("QA double-click requires app and migrator URLs on isolated 5434");
+    throw new Error("QA recovery database target mismatch");
   }
   admin = createPostgresPool(settings.migratorUrl, 2);
   await verifyDatabaseIdentity(admin, "test", "futebas_migrator");
-  const identity = (await admin.query("SELECT current_database() db,current_user role,inet_server_port() port,pg_get_userbyid(datdba) owner,shobj_description(oid,'pg_database') marker FROM pg_database WHERE datname=current_database()")).rows[0];
+  const identity = (await admin.query("SELECT current_database() db,current_user role,inet_server_port() port,pg_get_userbyid(datdba) owner,shobj_description(oid,'pg_database') marker,(SELECT system_identifier::text FROM pg_control_system()) cluster FROM pg_database WHERE datname=current_database()")).rows[0];
   if (identity.db !== "gestor_futebol_test" || identity.role !== "futebas_migrator" ||
-      identity.port !== 5434 || identity.owner !== "futebas_migrator" ||
-      identity.marker !== "futebas:task-004:test") {
-    throw new Error("QA 5434 identity mismatch");
+      identity.port !== qaPort || identity.cluster !== qaCluster ||
+      identity.owner !== "futebas_migrator" || identity.marker !== "futebas:task-004:test") {
+    throw new Error("QA recovery identity mismatch");
   }
   const runtime = createPostgresPool(settings.runtimeUrl, 1);
   try {
     const row = (await runtime.query("SELECT current_user role,inet_server_port() port,current_database() db")).rows[0];
-    if (row.role !== "futebas_app" || row.port !== 5434 || row.db !== "gestor_futebol_test") {
-      throw new Error("E2E backend runtime is not futebas_app on QA 5434");
+    if (row.role !== "futebas_app" || row.port !== qaPort || row.db !== "gestor_futebol_test") {
+      throw new Error("E2E backend runtime is not futebas_app on isolated QA");
     }
   } finally { await runtime.end(); }
   login = "qa_double_click_" + randomUUID().replaceAll("-", "");
@@ -71,7 +76,7 @@ test.afterAll(async () => {
   } finally { await admin?.end(); }
 });
 
-test.skip(process.env.TASK024_RESILIENCE_QA !== "1", "Dedicated recovery scenario runs only through its isolated 5434 wrapper");
+test.skip(process.env.TASK024_RESILIENCE_QA !== "1", "Dedicated recovery scenario requires an isolated QA cluster");
 test("TASK-024 QA: two tabs, reload, reconnect and retry remain one civil day", async ({ page }) => {
   test.setTimeout(120_000);
   page.setDefaultTimeout(15_000);
@@ -112,7 +117,7 @@ test("TASK-024 QA: two tabs, reload, reconnect and retry remain one civil day", 
     { timeout: 60_000, intervals: [250, 500, 1_000] }).toBe(expected);
   const after = (await admin.query("SELECT world_date::text world_date FROM saves WHERE account_id=$1 AND id=$2", [accountId, saveId])).rows[0].world_date as string;
   const jobsAfter = Number((await admin.query("SELECT count(*)::int n FROM save_world_advance_jobs WHERE account_id=$1 AND save_id=$2", [accountId, saveId])).rows[0].n);
-  const outcome = { runId, runtimeRole: "futebas_app", database: "gestor_futebol_test", port: 5434,
+  const outcome = { runId, runtimeRole: "futebas_app", database: "gestor_futebol_test", port: Number(process.env.WORLD_TIME_EXPECTED_PORT),
     scenario: "double-click", selectedClub: selected.club, before, expected, after, jobsBefore, jobsAfter,
     continueHttpStatuses: continueResponses, result: after === expected && jobsAfter === jobsBefore + 1 ? "CONFIRMADO" : "REPRODUZIDO" };
   await writeFile(resolve(dir, "double-click.json"), JSON.stringify(outcome, null, 2) + "\n");

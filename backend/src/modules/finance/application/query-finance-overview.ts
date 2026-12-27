@@ -3,7 +3,7 @@ import type { SaveContext } from "../../save-context/domain/model.js";
 import type { FinanceTransaction } from "./transaction.js";
 import { FinanceInputError } from "../domain/ledger.js";
 import { addCalendarMonths } from "../domain/recurring-contracts.js";
-import { aiPayrollGroupKey, generateRecurringInputs, groupAiPayrollInputs, groupAiRevenueInputs,
+import { aiPayrollGroupKey, aiRevenueGroupKey, generateRecurringInputs, groupAiPayrollInputs, groupAiRevenueInputs,
   recurringIdentity } from "./recurring-inputs.js";
 import { calendarBounds, projectFinance, type FinanceOverview } from "../domain/overview.js";
 import { compareFinanceUtf8 } from "../domain/daily-due-plan.js";
@@ -29,6 +29,7 @@ export function createFinanceOverviewQuery(unitOfWork: UnitOfWork<FinanceTransac
       const contracts = await tx.finance.readProjectionContracts(context, career, clubId, end);
       const identities = new Map(data.identities.map(row => [recurringIdentity(row), row]));
       const legacyAggregatePayrollKeys = new Set(data.legacyAggregatePayrollKeys);
+      const legacyAggregateRevenueKeys = new Set(data.legacyAggregateRevenueKeys);
       for (let cursor = career.worldDate.slice(0, 7) + "-01"; cursor <= end;
         cursor = addCalendarMonths(cursor, 1)) {
         if (cursor.slice(0, 7) < contracts.origin.slice(0, 7)) continue;
@@ -38,7 +39,9 @@ export function createFinanceOverviewQuery(unitOfWork: UnitOfWork<FinanceTransac
             // authority for this club/category/month. Its members cannot be
             // reconstructed after cuts or transfers from today's contracts.
             !((row.sourceType === "salary.player" || row.sourceType === "salary.staff") &&
-              legacyAggregatePayrollKeys.has(aiPayrollGroupKey(row.clubId, row.category, cursor))));
+              legacyAggregatePayrollKeys.has(aiPayrollGroupKey(row.clubId, row.category, cursor))) &&
+            !((row.sourceType === "tv.initial-catalog" || row.sourceType === "sponsor.initial-catalog") &&
+              legacyAggregateRevenueKeys.has(aiRevenueGroupKey(row.clubId, cursor, row.dueDate))));
         const missing = generated.filter(row => {
           const persisted = identities.get(recurringIdentity(row));
           if (!persisted) return true;

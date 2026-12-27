@@ -1,0 +1,134 @@
+﻿[
+    {
+        "calendar":  "annual",
+        "phase":  "daily",
+        "n":  165,
+        "medianMs":  549.75,
+        "p95Ms":  881.89,
+        "maxMs":  927.83,
+        "maxFrom":  "2027-02-23",
+        "maxTo":  "2027-02-24",
+        "violations":  0
+    },
+    {
+        "calendar":  "annual",
+        "phase":  "mobile_touch",
+        "n":  3,
+        "medianMs":  627.83,
+        "p95Ms":  703.34,
+        "maxMs":  703.34,
+        "maxFrom":  "2027-03-01",
+        "maxTo":  "2027-03-02",
+        "violations":  0
+    },
+    {
+        "calendar":  "annual",
+        "phase":  "month_end_1",
+        "n":  3,
+        "medianMs":  6408.56,
+        "p95Ms":  7353.77,
+        "maxMs":  7353.77,
+        "maxFrom":  "2027-01-30",
+        "maxTo":  "2027-01-31",
+        "violations":  0
+    },
+    {
+        "calendar":  "annual",
+        "phase":  "month_end_2",
+        "n":  3,
+        "medianMs":  5979.56,
+        "p95Ms":  6003.55,
+        "maxMs":  6003.55,
+        "maxFrom":  "2027-02-27",
+        "maxTo":  "2027-02-28",
+        "violations":  0
+    },
+    {
+        "calendar":  "annual",
+        "phase":  "rollover_1",
+        "n":  3,
+        "medianMs":  453.51,
+        "p95Ms":  938.05,
+        "maxMs":  938.05,
+        "maxFrom":  "2027-01-31",
+        "maxTo":  "2027-02-01",
+        "violations":  0
+    },
+    {
+        "calendar":  "annual",
+        "phase":  "rollover_2",
+        "n":  3,
+        "medianMs":  809.85,
+        "p95Ms":  863.42,
+        "maxMs":  863.42,
+        "maxFrom":  "2027-02-28",
+        "maxTo":  "2027-03-01",
+        "violations":  0
+    },
+    {
+        "calendar":  "crossed",
+        "phase":  "daily",
+        "n":  232,
+        "medianMs":  625.54,
+        "p95Ms":  931.67,
+        "maxMs":  1235.47,
+        "maxFrom":  "2027-08-14",
+        "maxTo":  "2027-08-15",
+        "violations":  0
+    },
+    {
+        "calendar":  "crossed",
+        "phase":  "mobile_touch",
+        "n":  4,
+        "medianMs":  1100.19,
+        "p95Ms":  1175.26,
+        "maxMs":  1175.26,
+        "maxFrom":  "2027-09-01",
+        "maxTo":  "2027-09-02",
+        "violations":  0
+    },
+    {
+        "calendar":  "crossed",
+        "phase":  "month_end_1",
+        "n":  4,
+        "medianMs":  7455.93,
+        "p95Ms":  7848.36,
+        "maxMs":  7848.36,
+        "maxFrom":  "2027-07-30",
+        "maxTo":  "2027-07-31",
+        "violations":  0
+    },
+    {
+        "calendar":  "crossed",
+        "phase":  "month_end_2",
+        "n":  4,
+        "medianMs":  7483.72,
+        "p95Ms":  7980.71,
+        "maxMs":  7980.71,
+        "maxFrom":  "2027-08-30",
+        "maxTo":  "2027-08-31",
+        "violations":  0
+    },
+    {
+        "calendar":  "crossed",
+        "phase":  "rollover_1",
+        "n":  4,
+        "medianMs":  763.05,
+        "p95Ms":  933.74,
+        "maxMs":  933.74,
+        "maxFrom":  "2027-07-31",
+        "maxTo":  "2027-08-01",
+        "violations":  0
+    },
+    {
+        "calendar":  "crossed",
+        "phase":  "rollover_2",
+        "n":  4,
+        "medianMs":  706.62,
+        "p95Ms":  975.39,
+        "maxMs":  975.39,
+        "maxFrom":  "2027-08-31",
+        "maxTo":  "2027-09-01",
+        "violations":  0
+    }
+]

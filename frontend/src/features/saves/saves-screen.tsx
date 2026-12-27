@@ -249,27 +249,40 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
     }
   };
 
-  const refreshCurrentDetail = async (): Promise<void> => {
-    if (route.kind !== "career") return;
+  const refreshCurrentDetail = async (strict = false): Promise<void> => {
+    if (route.kind !== "career") {
+      if (strict) throw new Error("career-refresh-route-changed");
+      return;
+    }
     const requestedSaveId = route.saveId;
     const sequence = ++currentDetailRefreshSequence.current;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 5_000);
     try {
-      const controller = new AbortController();
       const knownClubId = detail?.id === requestedSaveId ? detail.club.id : null;
       const overlappingFinance = knownClubId
         ? getFinance(requestedSaveId, knownClubId, "month", "summary", 1, controller.signal).catch(() => null)
         : Promise.resolve(null);
-      const updated = await getSave(requestedSaveId);
-      if (sequence !== currentDetailRefreshSequence.current) return;
-      const candidate = await overlappingFinance;
-      const overview = candidate && candidate.saveId === updated.id && candidate.clubId === updated.club.id &&
-        candidate.revision === updated.revision
-        ? candidate : await getFinance(updated.id, updated.club.id, "month", "summary", 1, controller.signal);
+      const updated = await getSave(requestedSaveId, controller.signal);
+      if (sequence !== currentDetailRefreshSequence.current) {
+        if (strict) throw new Error("career-refresh-superseded");
+        return;
+      }
+      let overview: Overview;
+      try {
+        const candidate = await overlappingFinance;
+        overview = candidate && candidate.saveId === updated.id && candidate.clubId === updated.club.id &&
+          candidate.revision === updated.revision
+          ? candidate : await getFinance(updated.id, updated.club.id, "month", "summary", 1, controller.signal);
+      } catch {
+        throw new Error("finance-refresh-failed");
+      }
       if (overview.saveId !== updated.id || overview.clubId !== updated.club.id || overview.revision !== updated.revision) {
-        throw new Error("finance-refresh-stale");
+        throw new Error("finance-refresh-failed");
       }
       const latestRoute = currentRoute.current;
       if (sequence !== currentDetailRefreshSequence.current || latestRoute.kind !== "career" || latestRoute.saveId !== requestedSaveId || updated.id !== requestedSaveId) {
+        if (strict) throw new Error("career-refresh-superseded");
         return;
       }
       setDetail(updated);
@@ -280,6 +293,9 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
       setCareerRefreshError(null);
     } catch (error) {
       if (sequence === currentDetailRefreshSequence.current) setCareerRefreshError(apiMessage(error));
+      if (strict) throw error;
+    } finally {
+      window.clearTimeout(timeout);
     }
   };
 

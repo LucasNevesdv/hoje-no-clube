@@ -186,8 +186,9 @@ it('commits one normal C5 world day with its finance rows and clean rollback bou
     const materializedRevenue = materializedOverview?.agenda?.filter(row =>
       row.date.slice(0, 7) === before.worldDate.slice(0, 7) &&
       (row.category === 'direitos_tv' || row.category === 'patrocinio')) ?? [];
-    expect(materializedRevenue.filter(row => row.state === 'projected')).toHaveLength(0);
-    expect(materializedRevenue.filter(row => row.state === 'scheduled')).toHaveLength(3);
+    // The ordinary January 3 payment cannot pull month-end catalog income forward.
+    expect(materializedRevenue.filter(row => row.state === 'projected')).toHaveLength(3);
+    expect(materializedRevenue.filter(row => row.state === 'scheduled')).toHaveLength(0);
     expect(materializedRevenue.reduce((sum, row) => sum + BigInt(row.cents), 0n)).toBe(1_700_000n);
     const audit = await admin.query<{ receipts: number; events: number; outbox: number;
       obligations: number; entries: number; balance: string }>(

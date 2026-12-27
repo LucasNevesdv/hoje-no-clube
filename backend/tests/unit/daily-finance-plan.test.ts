@@ -76,7 +76,7 @@ describe('one-date finance plan', () => {
     expect(plan.settlements).toHaveLength(0);
   });
 
-  it('records one AI group with individual audit detail while retaining controlled salary', () => {
+  it('records one AI group with member count while retaining controlled salary', () => {
     let serial = 0;
     const terms = [
       { termId: 'ai-1', kind: 'player' as const, subjectId: 'ai-1', subjectName: 'AI One',
@@ -96,7 +96,7 @@ describe('one-date finance plan', () => {
       ids: { next: () => `id-${++serial}` }, hasher: nodePayloadHasher });
     expect(plan.obligations).toHaveLength(2);
     expect(plan.aiPayrollGroups).toMatchObject([{ clubId: 'ai', category: 'salario_jogadores',
-      amountCents: '30', members: [{ input: { amountCents: '11' } }, { input: { amountCents: '19' } }] }]);
+      amountCents: '30', memberCount: 2 }]);
     expect(plan.obligations.find(row => row.input.clubId === 'club')?.input.amountCents).toBe('13');
     expect(plan.settlements).toHaveLength(2);
     expect(plan.settlements.reduce((sum, row) => sum + BigInt(row.amountCents), 0n)).toBe(43n);

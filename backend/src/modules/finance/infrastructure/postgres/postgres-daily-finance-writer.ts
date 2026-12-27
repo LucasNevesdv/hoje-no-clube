@@ -2,12 +2,17 @@ import type { SaveContext } from '../../../save-context/domain/model.js';
 import type { PostgresQueryExecutor } from '../../../save-context/infrastructure/postgres/postgres-transaction.js';
 import type { FinanceCareer } from '../../application/ports.js';
 import type { DailyFinancePlan, PlannedAlert } from '../../application/daily-finance-plan.js';
+import type { AiDailyPosting, AiLateSettlement } from '../../application/compact-ai-finance-plan.js';
+import { monthBounds } from '../../domain/recurring-contracts.js';
 
 const chunks = <T>(rows: readonly T[], size = 5000): T[][] => {
   const parts: T[][] = [];
   for (let start = 0; start < rows.length; start += size) parts.push(rows.slice(start, start + size));
   return parts;
 };
+const csvRow = (values: readonly (string | number | null)[]): string =>
+  values.map(value => value === null ? '' : `"${String(value).replaceAll('"', '""')}"`)
+    .join(',') + '\n';
 
 /** Persists one planned civil date in the caller's transaction, in FK order. */
 export class PostgresDailyFinanceWriter {
@@ -24,7 +29,17 @@ export class PostgresDailyFinanceWriter {
     finally { this.queryMs += performance.now() - started; }
   }
 
-  async write(context: SaveContext, career: FinanceCareer, plan: DailyFinancePlan): Promise<Record<string, number>> {
+  private async measuredCopy(sql: string, lines: string): Promise<number> {
+    if (!this.db.copyFromLines) throw new Error('FINANCE_DAILY_COPY_NOT_AVAILABLE');
+    const started = performance.now();
+    if (this.collectDiagnostics) this.diagnosticQueryCount += 1;
+    try { return await this.db.copyFromLines(sql, lines); }
+    finally { this.queryMs += performance.now() - started; }
+  }
+
+  async write(context: SaveContext, career: FinanceCareer, plan: DailyFinancePlan,
+    aiDailyPostings: readonly AiDailyPosting[] = [],
+    aiLateSettlements: readonly AiLateSettlement[] = []): Promise<Record<string, number>> {
     this.diagnosticQueryCount = 0;
     this.diagnosticSerializedJsonUtf8Bytes = 0;
     const stages: Record<string, number> = {};
@@ -65,6 +80,8 @@ export class PostgresDailyFinanceWriter {
       throw new Error('FINANCE_DAILY_OBLIGATION_FINAL_STATE_CONFLICT');
     const openingClubs = new Set<string>();
     for (const row of plan.obligations) openingClubs.add(row.input.clubId);
+    for (const row of aiDailyPostings) openingClubs.add(row.clubId);
+    for (const row of aiLateSettlements) openingClubs.add(row.clubId);
     for (const row of plan.settlements) {
       openingClubs.add(row.clubId);
       if (row.payerClubId) openingClubs.add(row.payerClubId);
@@ -101,67 +118,95 @@ export class PostgresDailyFinanceWriter {
     }
     recordRows('events', plan.events.length, 5000);
     for (const batch of chunks(plan.events)) {
-      const result = await this.measuredQuery(
-        `INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,
-           aggregate_revision,event_index,event_type,schema_version,effective_game_date,payload)
-         SELECT r."eventId"::uuid,$1,$2,r."commandId"::uuid,r."commandId"::uuid,
-           r.revision::bigint,r."eventIndex",r."eventType",1,r."gameDate"::date,r.payload
-         FROM jsonb_to_recordset($3::jsonb) AS r("eventId" text,"commandId" text,
-           revision text,"eventIndex" integer,"eventType" text,"gameDate" text,payload jsonb)`,
-        [context.accountId, context.saveId, serialize(batch)]);
-      if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_EVENT_WRITE_CONFLICT');
+      const lines = batch.map(row => csvRow([row.eventId,context.accountId,context.saveId,
+        row.commandId,row.commandId,row.revision,row.eventIndex,row.eventType,1,row.gameDate,
+        JSON.stringify(row.payload)])).join('');
+      const count = await this.measuredCopy(
+        'COPY events(event_id,account_id,save_id,command_id,correlation_id,aggregate_revision,event_index,event_type,schema_version,effective_game_date,payload) FROM STDIN WITH (FORMAT csv)',
+        lines);
+      if (count !== batch.length) throw new Error('FINANCE_DAILY_EVENT_WRITE_CONFLICT');
     }
     mark('eventsMs');
     recordRows('outbox', plan.events.length, 5000);
     for (const batch of chunks(plan.events)) {
-      const result = await this.measuredQuery(
-        `INSERT INTO event_outbox(event_id,account_id,save_id)
-         SELECT id::uuid,$1,$2 FROM unnest($3::text[]) AS ids(id)`,
-        [context.accountId, context.saveId, batch.map(row => row.eventId)]);
-      if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_OUTBOX_WRITE_CONFLICT');
+      const rows = batch.map(row => `${row.eventId},${context.accountId},${context.saveId}\n`).join('');
+      const count = await this.measuredCopy(
+        'COPY event_outbox(event_id,account_id,save_id) FROM STDIN WITH (FORMAT csv)', rows);
+      if (count !== batch.length) throw new Error('FINANCE_DAILY_OUTBOX_WRITE_CONFLICT');
     }
     if (priorSeqScan !== null) await this.measuredQuery(`SET LOCAL enable_seqscan = ${priorSeqScan}`);
     mark('outboxMs');
+    recordRows('aiDailyPostings', aiDailyPostings.length, 5000);
+    for (const batch of chunks(aiDailyPostings)) {
+      const result = await this.measuredQuery(
+        `INSERT INTO save_finance_ai_daily_postings(account_id,save_id,source_sha256,
+           club_id,competence,due_date,posted_game_date,event_id,tv_cents,sponsor_cents,
+           player_salary_cents,staff_salary_cents,paid_player_salary_cents,
+           paid_staff_salary_cents,tv_count,sponsor_count,player_salary_count,
+           staff_salary_count,cash_delta_cents)
+         SELECT $1,$2,$3,r."clubId",r.competence::date,r."dueDate"::date,r."postedGameDate"::date,
+           r."eventId"::uuid,r."tvCents"::bigint,r."sponsorCents"::bigint,
+           r."playerSalaryCents"::bigint,r."staffSalaryCents"::bigint,
+           r."paidPlayerSalaryCents"::bigint,r."paidStaffSalaryCents"::bigint,
+           r."tvCount",r."sponsorCount",r."playerSalaryCount",r."staffSalaryCount",
+           r."cashDeltaCents"::bigint
+         FROM jsonb_to_recordset($4::jsonb) AS r("clubId" text,competence text,
+           "dueDate" text,"postedGameDate" text,"eventId" text,"tvCents" text,"sponsorCents" text,
+           "playerSalaryCents" text,"staffSalaryCents" text,
+           "paidPlayerSalaryCents" text,"paidStaffSalaryCents" text,
+           "tvCount" integer,"sponsorCount" integer,"playerSalaryCount" integer,
+           "staffSalaryCount" integer,"cashDeltaCents" text)`,
+        [context.accountId,context.saveId,career.catalogVersion,serialize(batch)]);
+      if (result.rowCount !== batch.length) throw new Error('FINANCE_AI_DAILY_POSTING_WRITE_CONFLICT');
+    }
+    mark('aiDailyPostingsMs');
+    recordRows('aiLateSettlements',aiLateSettlements.length,5000);
+    for (const batch of chunks(aiLateSettlements)) {
+      const result = await this.measuredQuery(
+        `INSERT INTO save_finance_ai_late_settlements(account_id,save_id,club_id,
+          competence,due_date,category,payment_date,event_id,amount_cents)
+         SELECT $1,$2,r."clubId",r.competence::date,r."dueDate"::date,
+           r.category,r."paymentDate"::date,r."eventId"::uuid,r."amountCents"::bigint
+         FROM jsonb_to_recordset($3::jsonb) AS r("clubId" text,competence text,
+           "dueDate" text,category text,"paymentDate" text,"eventId" text,"amountCents" text)`,
+        [context.accountId,context.saveId,serialize(batch)]);
+      if (result.rowCount !== batch.length) throw new Error('FINANCE_AI_LATE_SETTLEMENT_WRITE_CONFLICT');
+    }
+    mark('aiLateSettlementsMs');
     recordRows('transactions', plan.settlements.length, 5000);
     for (const batch of chunks(plan.settlements)) {
-      const result = await this.measuredQuery(
-        `INSERT INTO save_finance_transactions(transaction_id,account_id,save_id,source_sha256,
-           transaction_type,game_date,amount_cents,source_type,source_id,source_fingerprint,
-           original_transaction_id,command_id,event_id)
-         SELECT r."transactionId"::uuid,$1,$2,$3,
-           CASE WHEN r.direction='payable' THEN 'obligation_payment' ELSE 'obligation_receipt' END,
-           r."gameDate"::date,r."amountCents"::bigint,'finance.obligation-settlement',
-           r."obligationId",r."sourceFingerprint",NULL,r."commandId"::uuid,r."eventId"::uuid
-         FROM jsonb_to_recordset($4::jsonb) AS r("transactionId" text,direction text,
-           "gameDate" text,"amountCents" text,"obligationId" text,
-           "sourceFingerprint" text,"commandId" text,"eventId" text)`,
-        [context.accountId, context.saveId, career.catalogVersion, serialize(batch)]);
-      if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_TRANSACTION_WRITE_CONFLICT');
+      const lines = batch.map(row => csvRow([row.transactionId,context.accountId,context.saveId,
+        career.catalogVersion,row.direction === 'payable' ? 'obligation_payment' : 'obligation_receipt',
+        row.gameDate,row.amountCents,'finance.obligation-settlement',row.obligationId,
+        row.sourceFingerprint,null,row.commandId,row.eventId])).join('');
+      const count = await this.measuredCopy(
+        'COPY save_finance_transactions(transaction_id,account_id,save_id,source_sha256,transaction_type,game_date,amount_cents,source_type,source_id,source_fingerprint,original_transaction_id,command_id,event_id) FROM STDIN WITH (FORMAT csv)',
+        lines);
+      if (count !== batch.length) throw new Error('FINANCE_DAILY_TRANSACTION_WRITE_CONFLICT');
     }
     mark('transactionsMs');
     recordRows('entries', plan.settlements.length * 2, 5000);
     for (const batch of chunks(plan.settlements, 2500)) {
-      const result = await this.measuredQuery(
-        `INSERT INTO save_finance_entries(account_id,save_id,transaction_id,source_sha256,
-           entry_number,club_id,account_code,amount_cents,counterparty_club_id)
-         SELECT $1,$2,r."transactionId"::uuid,$3,e.entry_number,e.club_id,e.account_code,
-           e.amount_cents,e.counterparty_club_id
-         FROM jsonb_to_recordset($4::jsonb) AS r("transactionId" text,direction text,
-           "clubId" text,"payerClubId" text,"recipientClubId" text,
-           "counterpartyType" text,"amountCents" text)
-         CROSS JOIN LATERAL (VALUES
-           (1,COALESCE(r."payerClubId",r."recipientClubId"),'cash'::text,
-             CASE WHEN r."payerClubId" IS NOT NULL THEN -r."amountCents"::bigint ELSE r."amountCents"::bigint END,
-             CASE WHEN r."counterpartyType"='club' THEN r."recipientClubId" ELSE NULL END),
-           (2,COALESCE(r."recipientClubId",r."payerClubId"),
-             CASE WHEN r."recipientClubId" IS NOT NULL AND r."payerClubId" IS NOT NULL THEN 'cash'
-               WHEN r.direction='payable' THEN 'operational_expense' ELSE 'operational_revenue' END,
-             CASE WHEN r."recipientClubId" IS NOT NULL AND r."payerClubId" IS NOT NULL THEN r."amountCents"::bigint
-               WHEN r.direction='payable' THEN r."amountCents"::bigint ELSE -r."amountCents"::bigint END,
-             CASE WHEN r."counterpartyType"='club' THEN r."payerClubId" ELSE NULL END)
-         ) AS e(entry_number,club_id,account_code,amount_cents,counterparty_club_id)`,
-        [context.accountId, context.saveId, career.catalogVersion, serialize(batch)]);
-      if (result.rowCount !== 2 * batch.length) throw new Error('FINANCE_DAILY_ENTRY_WRITE_CONFLICT');
+      const lines = batch.flatMap(row => {
+        const payer = row.payerClubId, recipient = row.recipientClubId;
+        const firstClub = payer ?? recipient, secondClub = recipient ?? payer;
+        if (!firstClub || !secondClub) throw new Error('FINANCE_DAILY_ENTRY_CLUB_MISSING');
+        const amount = BigInt(row.amountCents);
+        return [
+          csvRow([context.accountId,context.saveId,row.transactionId,career.catalogVersion,1,
+            firstClub,'cash',(payer ? -amount : amount).toString(),
+            row.counterpartyType === 'club' ? recipient : null]),
+          csvRow([context.accountId,context.saveId,row.transactionId,career.catalogVersion,2,
+            secondClub,payer && recipient ? 'cash' :
+              row.direction === 'payable' ? 'operational_expense' : 'operational_revenue',
+            (payer && recipient ? amount : row.direction === 'payable' ? amount : -amount).toString(),
+            row.counterpartyType === 'club' ? payer : null])
+        ];
+      }).join('');
+      const count = await this.measuredCopy(
+        'COPY save_finance_entries(account_id,save_id,transaction_id,source_sha256,entry_number,club_id,account_code,amount_cents,counterparty_club_id) FROM STDIN WITH (FORMAT csv)',
+        lines);
+      if (count !== 2 * batch.length) throw new Error('FINANCE_DAILY_ENTRY_WRITE_CONFLICT');
     }
     mark('entriesMs');
     if (plan.aiPayrollGroups.some(group => group.clubId === career.selectedClubId))
@@ -176,15 +221,11 @@ export class PostgresDailyFinanceWriter {
          FROM jsonb_to_recordset($4::jsonb) AS r("groupObligationId" text,"clubId" text,
            category text,competence text,"dueDate" text,"memberCount" integer,"amountCents" text,"detailsMode" text)`,
         [context.accountId, context.saveId, career.catalogVersion,
-          serialize(batch.map(group => ({ ...group, memberCount: group.members.length,
-            detailsMode: 'individual', members: undefined })))]);
+          serialize(batch.map(group => ({ ...group, detailsMode: 'aggregate' })))]);
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_AI_GROUP_WRITE_CONFLICT');
     }
     mark('aiGroupHeadersMs');
-    const aiDetails = plan.aiPayrollGroups.flatMap(group => group.members.map(member => ({
-      ...member.input, groupObligationId: group.groupObligationId,
-      originFingerprint: member.originFingerprint
-    })));
+    const aiDetails: Array<Record<string, unknown>> = [];
     recordRows('payrollDetails', aiDetails.length, 10000);
     for (const batch of chunks(aiDetails, 10000)) {
       const result = await this.measuredQuery(
@@ -206,20 +247,17 @@ export class PostgresDailyFinanceWriter {
     for (const batch of chunks(plan.aiRevenueGroups)) {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_ai_revenue_groups(account_id,save_id,group_obligation_id,
-           source_sha256,club_id,competence,due_date,expected_count,expected_amount_cents)
+           source_sha256,club_id,competence,due_date,expected_count,expected_amount_cents,details_mode)
          SELECT $1,$2,r."groupObligationId"::uuid,$3,r."clubId",
-           r.competence::date,r."dueDate"::date,r."memberCount",r."amountCents"::bigint
+           r.competence::date,r."dueDate"::date,r."memberCount",r."amountCents"::bigint,'aggregate'
          FROM jsonb_to_recordset($4::jsonb) AS r("groupObligationId" text,"clubId" text,
            competence text,"dueDate" text,"memberCount" integer,"amountCents" text)`,
         [context.accountId, context.saveId, career.catalogVersion,
-          serialize(batch.map(group => ({ ...group, memberCount: group.members.length, members: undefined })))]);
+          serialize(batch)]);
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_AI_REVENUE_GROUP_WRITE_CONFLICT');
     }
     mark('aiRevenueGroupHeadersMs');
-    const aiRevenueDetails = plan.aiRevenueGroups.flatMap(group => group.members.map(member => ({
-      ...member.input, groupObligationId: group.groupObligationId,
-      originFingerprint: member.originFingerprint
-    })));
+    const aiRevenueDetails: Array<Record<string, unknown>> = [];
     recordRows('revenueDetails', aiRevenueDetails.length, 5000);
     for (const batch of chunks(aiRevenueDetails)) {
       const result = await this.measuredQuery(
@@ -277,6 +315,14 @@ export class PostgresDailyFinanceWriter {
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_OBLIGATION_WRITE_CONFLICT');
     }
     mark('obligationInsertsMs');
+    if (plan.preparedAiPayrollCompetence) {
+      const posted = await this.measuredQuery(
+        `SELECT post_pending_ai_payroll($1,$2,$3::date,$4::date) AS count`,
+        [context.accountId,context.saveId,plan.preparedAiPayrollCompetence,
+          monthBounds(plan.preparedAiPayrollCompetence.slice(0,7)).dueDate]);
+      if (posted.rows.length !== 1) throw new Error('FINANCE_AI_PREPARATION_POST_FAILED');
+    }
+    mark('aiPayrollPostingMs');
     recordRows('settlementUpdates', existingSettlements.length, 5000);
     for (const batch of chunks(existingSettlements)) {
       const result = await this.measuredQuery(

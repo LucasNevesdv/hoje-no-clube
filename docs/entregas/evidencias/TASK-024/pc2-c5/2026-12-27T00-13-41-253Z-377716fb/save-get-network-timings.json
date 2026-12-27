@@ -1,0 +1,2938 @@
+[
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 8317.0722,
+    "completedAtMs": 8463.8662,
+    "elapsedMs": 146.79399999999987
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 8758.384,
+    "completedAtMs": 8812.8496,
+    "elapsedMs": 54.46559999999954
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 8813.7989,
+    "completedAtMs": 8860.0887,
+    "elapsedMs": 46.28980000000047
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 8974.7523,
+    "completedAtMs": 8998.5695,
+    "elapsedMs": 23.817199999999502
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 9000.1264,
+    "completedAtMs": 9008.1619,
+    "elapsedMs": 8.035499999999956
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 9000.0757,
+    "completedAtMs": 9116.2143,
+    "elapsedMs": 116.13860000000022
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 10101.7745,
+    "completedAtMs": 10178.0265,
+    "elapsedMs": 76.25200000000041
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 10180.0835,
+    "completedAtMs": 10240.9241,
+    "elapsedMs": 60.84059999999954
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 10351.1599,
+    "completedAtMs": 10369.1355,
+    "elapsedMs": 17.97559999999976
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 10369.9516,
+    "completedAtMs": 10379.9799,
+    "elapsedMs": 10.028299999999945
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 10369.8131,
+    "completedAtMs": 10455.5558,
+    "elapsedMs": 85.7427000000007
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 11933.8217,
+    "completedAtMs": 12007.5619,
+    "elapsedMs": 73.74020000000019
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 11969.8177,
+    "completedAtMs": 12050.7949,
+    "elapsedMs": 80.97720000000118
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 12054.9182,
+    "completedAtMs": 12123.165,
+    "elapsedMs": 68.2468000000008
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 12224.7081,
+    "completedAtMs": 12244.5729,
+    "elapsedMs": 19.864799999999377
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 12246.1055,
+    "completedAtMs": 12262.4236,
+    "elapsedMs": 16.318100000000413
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 12245.9757,
+    "completedAtMs": 12315.8733,
+    "elapsedMs": 69.89759999999842
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 12480.0111,
+    "completedAtMs": 12563.7055,
+    "elapsedMs": 83.69440000000031
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 12564.5874,
+    "completedAtMs": 12645.4323,
+    "elapsedMs": 80.84490000000005
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 12748.2254,
+    "completedAtMs": 12771.1437,
+    "elapsedMs": 22.91830000000118
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 12771.5393,
+    "completedAtMs": 12783.1698,
+    "elapsedMs": 11.630499999999302
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 12771.5049,
+    "completedAtMs": 12853.9264,
+    "elapsedMs": 82.42150000000038
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 13028.2295,
+    "completedAtMs": 13082.5331,
+    "elapsedMs": 54.3036000000011
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 13083.9807,
+    "completedAtMs": 13161.8712,
+    "elapsedMs": 77.89049999999952
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 13268.0026,
+    "completedAtMs": 13289.7874,
+    "elapsedMs": 21.78479999999945
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 13291.5734,
+    "completedAtMs": 13299.7462,
+    "elapsedMs": 8.17280000000028
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 13291.5198,
+    "completedAtMs": 13353.6395,
+    "elapsedMs": 62.119699999999284
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 13577.5755,
+    "completedAtMs": 13670.3729,
+    "elapsedMs": 92.79739999999947
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 13671.3734,
+    "completedAtMs": 13731.6078,
+    "elapsedMs": 60.23439999999937
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 13838.5668,
+    "completedAtMs": 13857.8396,
+    "elapsedMs": 19.272799999998824
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 13858.9466,
+    "completedAtMs": 13867.6652,
+    "elapsedMs": 8.718600000000151
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 13858.9165,
+    "completedAtMs": 13942.734,
+    "elapsedMs": 83.81750000000102
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 14140.9303,
+    "completedAtMs": 14219.8602,
+    "elapsedMs": 78.92989999999918
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 14220.4759,
+    "completedAtMs": 14276.5312,
+    "elapsedMs": 56.05529999999999
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 14391.5367,
+    "completedAtMs": 14419.6179,
+    "elapsedMs": 28.081199999998717
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 14524.5268,
+    "completedAtMs": 14538.379,
+    "elapsedMs": 13.852200000001176
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 14538.8586,
+    "completedAtMs": 14548.3032,
+    "elapsedMs": 9.444600000000719
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 14538.8173,
+    "completedAtMs": 14609.4667,
+    "elapsedMs": 70.64940000000024
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 14824.6884,
+    "completedAtMs": 14901.9464,
+    "elapsedMs": 77.25800000000163
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 14902.3428,
+    "completedAtMs": 14951.8577,
+    "elapsedMs": 49.514900000000125
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 15057.844,
+    "completedAtMs": 15087.2152,
+    "elapsedMs": 29.37120000000141
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 15089.1951,
+    "completedAtMs": 15102.4573,
+    "elapsedMs": 13.262199999999211
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 15089.1465,
+    "completedAtMs": 15171.3724,
+    "elapsedMs": 82.22589999999946
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 15496.5292,
+    "completedAtMs": 15590.7836,
+    "elapsedMs": 94.2543999999998
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 15591.5502,
+    "completedAtMs": 15669.0121,
+    "elapsedMs": 77.46190000000024
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 15772.0987,
+    "completedAtMs": 15795.3359,
+    "elapsedMs": 23.237199999999575
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 15796.0092,
+    "completedAtMs": 15806.3142,
+    "elapsedMs": 10.305000000000291
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 15795.9806,
+    "completedAtMs": 15864.9853,
+    "elapsedMs": 69.0046999999995
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 16051.2972,
+    "completedAtMs": 16128.3783,
+    "elapsedMs": 77.08109999999942
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 16128.608,
+    "completedAtMs": 16210.0325,
+    "elapsedMs": 81.42449999999917
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 16322.7634,
+    "completedAtMs": 16349.6079,
+    "elapsedMs": 26.844500000001062
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 16350.3956,
+    "completedAtMs": 16361.7802,
+    "elapsedMs": 11.38459999999941
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 16350.3693,
+    "completedAtMs": 16427.2005,
+    "elapsedMs": 76.83119999999872
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 16651.5705,
+    "completedAtMs": 16751.9462,
+    "elapsedMs": 100.37569999999687
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 16754.7382,
+    "completedAtMs": 16829.1906,
+    "elapsedMs": 74.45240000000194
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 16940.9982,
+    "completedAtMs": 16974.3588,
+    "elapsedMs": 33.36059999999998
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 16974.6499,
+    "completedAtMs": 16987.5858,
+    "elapsedMs": 12.935900000000402
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 16974.5065,
+    "completedAtMs": 17062.7327,
+    "elapsedMs": 88.22620000000097
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 17374.4478,
+    "completedAtMs": 17454.5962,
+    "elapsedMs": 80.14839999999822
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 17457.8719,
+    "completedAtMs": 17537.6172,
+    "elapsedMs": 79.74530000000232
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 17641.0499,
+    "completedAtMs": 17678.9366,
+    "elapsedMs": 37.88669999999911
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 17680.0217,
+    "completedAtMs": 17694.8511,
+    "elapsedMs": 14.829399999998714
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 17679.977,
+    "completedAtMs": 17789.4354,
+    "elapsedMs": 109.45839999999953
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 18034.4548,
+    "completedAtMs": 18130.6061,
+    "elapsedMs": 96.15130000000136
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 18131.7731,
+    "completedAtMs": 18207.8607,
+    "elapsedMs": 76.08760000000257
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 18308.3345,
+    "completedAtMs": 18354.2862,
+    "elapsedMs": 45.9516999999978
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 18458.6459,
+    "completedAtMs": 18505.3663,
+    "elapsedMs": 46.72040000000197
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 18506.473,
+    "completedAtMs": 18527.1127,
+    "elapsedMs": 20.63969999999972
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 18506.4189,
+    "completedAtMs": 18675.9812,
+    "elapsedMs": 169.56229999999778
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 18969.9599,
+    "completedAtMs": 19065.0907,
+    "elapsedMs": 95.130799999999
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 19072.705,
+    "completedAtMs": 19152.8355,
+    "elapsedMs": 80.1304999999993
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 19259.6969,
+    "completedAtMs": 19311.9255,
+    "elapsedMs": 52.22860000000219
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 19410.7843,
+    "completedAtMs": 19456.1933,
+    "elapsedMs": 45.40899999999965
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 19458.7511,
+    "completedAtMs": 19479.673,
+    "elapsedMs": 20.92189999999755
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 19458.7033,
+    "completedAtMs": 19559.5994,
+    "elapsedMs": 100.89609999999811
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 19984.6587,
+    "completedAtMs": 20060.7931,
+    "elapsedMs": 76.134399999999
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 20065.18,
+    "completedAtMs": 20134.9486,
+    "elapsedMs": 69.76859999999942
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 20242.2398,
+    "completedAtMs": 20280.2583,
+    "elapsedMs": 38.01850000000195
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 20281.3438,
+    "completedAtMs": 20297.651,
+    "elapsedMs": 16.307200000002922
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 20281.2419,
+    "completedAtMs": 20405.4637,
+    "elapsedMs": 124.22179999999935
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 20701.8072,
+    "completedAtMs": 20799.1508,
+    "elapsedMs": 97.34360000000015
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 20800.1702,
+    "completedAtMs": 20895.6221,
+    "elapsedMs": 95.45190000000002
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 21002.9684,
+    "completedAtMs": 21032.9006,
+    "elapsedMs": 29.932199999999284
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 21034.1715,
+    "completedAtMs": 21050.0385,
+    "elapsedMs": 15.86699999999837
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 21033.811,
+    "completedAtMs": 21177.7531,
+    "elapsedMs": 143.9421000000002
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 21454.2836,
+    "completedAtMs": 21545.1672,
+    "elapsedMs": 90.88360000000102
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 21550.0751,
+    "completedAtMs": 21636.3497,
+    "elapsedMs": 86.27460000000065
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 21741.1516,
+    "completedAtMs": 21778.1559,
+    "elapsedMs": 37.00430000000051
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 21780.0325,
+    "completedAtMs": 21800.8294,
+    "elapsedMs": 20.79689999999755
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 21779.5585,
+    "completedAtMs": 21928.6117,
+    "elapsedMs": 149.0532000000021
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 22198.7641,
+    "completedAtMs": 22284.4285,
+    "elapsedMs": 85.66440000000148
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 22285.4408,
+    "completedAtMs": 22361.4648,
+    "elapsedMs": 76.02400000000125
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 22473.7629,
+    "completedAtMs": 22508.1612,
+    "elapsedMs": 34.39829999999711
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 22509.532,
+    "completedAtMs": 22521.8657,
+    "elapsedMs": 12.333699999999226
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 22509.3853,
+    "completedAtMs": 22614.8932,
+    "elapsedMs": 105.50789999999688
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 22878.413,
+    "completedAtMs": 22945.2183,
+    "elapsedMs": 66.80529999999999
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 22945.4042,
+    "completedAtMs": 22997.0198,
+    "elapsedMs": 51.61559999999736
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 23107.0306,
+    "completedAtMs": 23140.4727,
+    "elapsedMs": 33.44210000000021
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 23144.9626,
+    "completedAtMs": 23161.1639,
+    "elapsedMs": 16.20130000000063
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 23144.3438,
+    "completedAtMs": 23260.6833,
+    "elapsedMs": 116.33950000000186
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 23520.2568,
+    "completedAtMs": 23609.7771,
+    "elapsedMs": 89.52030000000013
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 23611.3248,
+    "completedAtMs": 23751.6996,
+    "elapsedMs": 140.37480000000141
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 23853.4456,
+    "completedAtMs": 23883.977,
+    "elapsedMs": 30.53139999999985
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 23989.6109,
+    "completedAtMs": 24019.0311,
+    "elapsedMs": 29.420200000000477
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 24019.4644,
+    "completedAtMs": 24032.7012,
+    "elapsedMs": 13.236799999998766
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 24019.4275,
+    "completedAtMs": 24121.6169,
+    "elapsedMs": 102.1893999999993
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 24534.3755,
+    "completedAtMs": 24635.3327,
+    "elapsedMs": 100.95720000000074
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 24636.138,
+    "completedAtMs": 24709.896,
+    "elapsedMs": 73.75800000000163
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 24814.3005,
+    "completedAtMs": 24845.9574,
+    "elapsedMs": 31.65689999999813
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 24958.3577,
+    "completedAtMs": 24993.4373,
+    "elapsedMs": 35.07960000000094
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 24994.4195,
+    "completedAtMs": 25009.8985,
+    "elapsedMs": 15.47899999999936
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 24994.326,
+    "completedAtMs": 25101.1555,
+    "elapsedMs": 106.82949999999983
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 25329.6751,
+    "completedAtMs": 25423.342,
+    "elapsedMs": 93.66690000000017
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 25423.5937,
+    "completedAtMs": 25496.2407,
+    "elapsedMs": 72.6469999999972
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 25603.5617,
+    "completedAtMs": 25647.8449,
+    "elapsedMs": 44.28320000000167
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 25648.9428,
+    "completedAtMs": 25665.5707,
+    "elapsedMs": 16.6278999999995
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 25648.8435,
+    "completedAtMs": 25802.3663,
+    "elapsedMs": 153.52280000000246
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 26279.2939,
+    "completedAtMs": 26369.7482,
+    "elapsedMs": 90.45430000000124
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 26370.554,
+    "completedAtMs": 26449.4768,
+    "elapsedMs": 78.92280000000028
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 26556.7743,
+    "completedAtMs": 26595.6968,
+    "elapsedMs": 38.92250000000058
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 26700.22,
+    "completedAtMs": 26735.7607,
+    "elapsedMs": 35.54069999999774
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 26737.269,
+    "completedAtMs": 26755.6514,
+    "elapsedMs": 18.382399999998597
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 26736.7764,
+    "completedAtMs": 26854.066,
+    "elapsedMs": 117.28960000000006
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 27237.324,
+    "completedAtMs": 27309.1471,
+    "elapsedMs": 71.8230999999978
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 27309.3425,
+    "completedAtMs": 27370.0587,
+    "elapsedMs": 60.71620000000257
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 27475.9994,
+    "completedAtMs": 27513.0397,
+    "elapsedMs": 37.04030000000057
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 27514.5203,
+    "completedAtMs": 27533.6052,
+    "elapsedMs": 19.084900000001653
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 27514.4696,
+    "completedAtMs": 27643.9101,
+    "elapsedMs": 129.4405000000006
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 27839.685,
+    "completedAtMs": 27906.4459,
+    "elapsedMs": 66.76089999999749
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 27906.6071,
+    "completedAtMs": 27966.5642,
+    "elapsedMs": 59.95709999999963
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 28073.7541,
+    "completedAtMs": 28110.814,
+    "elapsedMs": 37.0599000000002
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 28111.5014,
+    "completedAtMs": 28128.1994,
+    "elapsedMs": 16.69800000000032
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 28111.4517,
+    "completedAtMs": 28234.8492,
+    "elapsedMs": 123.39749999999913
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 28485.5799,
+    "completedAtMs": 28559.84,
+    "elapsedMs": 74.26009999999951
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 28560.991,
+    "completedAtMs": 28627.4372,
+    "elapsedMs": 66.4461999999985
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 28739.8003,
+    "completedAtMs": 28764.3954,
+    "elapsedMs": 24.595100000002276
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 28766.0683,
+    "completedAtMs": 28777.4859,
+    "elapsedMs": 11.417600000000675
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 28766.0259,
+    "completedAtMs": 28857.357,
+    "elapsedMs": 91.33109999999942
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 29087.1077,
+    "completedAtMs": 29168.0533,
+    "elapsedMs": 80.9455999999991
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 29168.676,
+    "completedAtMs": 29237.3869,
+    "elapsedMs": 68.71090000000186
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 29340.3902,
+    "completedAtMs": 29361.2926,
+    "elapsedMs": 20.902399999999034
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 29361.4135,
+    "completedAtMs": 29369.0586,
+    "elapsedMs": 7.645100000001548
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 29361.3801,
+    "completedAtMs": 29419.6851,
+    "elapsedMs": 58.30500000000029
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 29626.9306,
+    "completedAtMs": 29699.3769,
+    "elapsedMs": 72.44629999999961
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 29702.0964,
+    "completedAtMs": 29761.0033,
+    "elapsedMs": 58.90690000000177
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 29863.8022,
+    "completedAtMs": 29881.6925,
+    "elapsedMs": 17.890300000002753
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 29882.847,
+    "completedAtMs": 29894.3517,
+    "elapsedMs": 11.504699999997683
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 29882.8123,
+    "completedAtMs": 29980.6315,
+    "elapsedMs": 97.81919999999809
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 30271.9342,
+    "completedAtMs": 30369.694,
+    "elapsedMs": 97.75979999999981
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 30370.801,
+    "completedAtMs": 30440.13,
+    "elapsedMs": 69.32900000000154
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 30540.5984,
+    "completedAtMs": 30564.8998,
+    "elapsedMs": 24.301400000000285
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 30566.0684,
+    "completedAtMs": 30578.1586,
+    "elapsedMs": 12.090199999998731
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 30565.9699,
+    "completedAtMs": 30646.0674,
+    "elapsedMs": 80.09749999999985
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 30943.1289,
+    "completedAtMs": 31030.8166,
+    "elapsedMs": 87.68769999999859
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 31032.3955,
+    "completedAtMs": 31118.3925,
+    "elapsedMs": 85.99700000000303
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 31223.7105,
+    "completedAtMs": 31245.9869,
+    "elapsedMs": 22.27639999999883
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 31356.7565,
+    "completedAtMs": 31377.0963,
+    "elapsedMs": 20.33980000000156
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 31482.7206,
+    "completedAtMs": 31512.7909,
+    "elapsedMs": 30.070299999999406
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 31622.8442,
+    "completedAtMs": 31649.6997,
+    "elapsedMs": 26.855500000001484
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 31756.0339,
+    "completedAtMs": 31775.5897,
+    "elapsedMs": 19.55580000000191
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 31889.0532,
+    "completedAtMs": 31907.4509,
+    "elapsedMs": 18.39770000000135
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 32016.8524,
+    "completedAtMs": 32045.9814,
+    "elapsedMs": 29.129000000000815
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 32159.4119,
+    "completedAtMs": 32196.2453,
+    "elapsedMs": 36.83339999999953
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 32303.3007,
+    "completedAtMs": 32335.9014,
+    "elapsedMs": 32.60069999999905
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 32441.411,
+    "completedAtMs": 32505.9487,
+    "elapsedMs": 64.53770000000077
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 32610.6927,
+    "completedAtMs": 32672.1457,
+    "elapsedMs": 61.45300000000134
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 32774.5676,
+    "completedAtMs": 32810.0807,
+    "elapsedMs": 35.513099999996484
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 32918.9115,
+    "completedAtMs": 32953.6369,
+    "elapsedMs": 34.725399999995716
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 33057.1539,
+    "completedAtMs": 33092.7412,
+    "elapsedMs": 35.58729999999923
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 33203.519,
+    "completedAtMs": 33227.2244,
+    "elapsedMs": 23.705399999998917
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 33488.3669,
+    "completedAtMs": 33519.8205,
+    "elapsedMs": 31.453600000000733
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 33772.4434,
+    "completedAtMs": 33802.1438,
+    "elapsedMs": 29.700400000001537
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 34057.7449,
+    "completedAtMs": 34092.2922,
+    "elapsedMs": 34.547300000005635
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 34345.0901,
+    "completedAtMs": 34388.4825,
+    "elapsedMs": 43.392399999997
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 34640.165,
+    "completedAtMs": 34671.3861,
+    "elapsedMs": 31.22110000000248
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 34923.598,
+    "completedAtMs": 34954.4763,
+    "elapsedMs": 30.878300000003946
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 35207.2761,
+    "completedAtMs": 35230.1954,
+    "elapsedMs": 22.91929999999411
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 35485.3706,
+    "completedAtMs": 35526.0631,
+    "elapsedMs": 40.69249999999738
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 35785.4268,
+    "completedAtMs": 35813.5887,
+    "elapsedMs": 28.16189999999915
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 36073.5548,
+    "completedAtMs": 36103.5854,
+    "elapsedMs": 30.030600000005506
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 36355.8249,
+    "completedAtMs": 36376.9044,
+    "elapsedMs": 21.079499999999825
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 36638.4888,
+    "completedAtMs": 36652.6009,
+    "elapsedMs": 14.112099999998463
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 36905.6572,
+    "completedAtMs": 36917.7855,
+    "elapsedMs": 12.12829999999667
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 37171.9432,
+    "completedAtMs": 37190.5483,
+    "elapsedMs": 18.605100000000675
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 37445.746,
+    "completedAtMs": 37463.487,
+    "elapsedMs": 17.741000000001804
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 37463.6952,
+    "completedAtMs": 37474.7676,
+    "elapsedMs": 11.072399999997288
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 37463.5586,
+    "completedAtMs": 37549.9105,
+    "elapsedMs": 86.35190000000148
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 37792.1544,
+    "completedAtMs": 37841.782,
+    "elapsedMs": 49.6275999999998
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 37842.5367,
+    "completedAtMs": 37897.8944,
+    "elapsedMs": 55.35770000000048
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 38001.0919,
+    "completedAtMs": 38031.8309,
+    "elapsedMs": 30.739000000001397
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 38032.2234,
+    "completedAtMs": 38042.736,
+    "elapsedMs": 10.512599999994563
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 38032.1938,
+    "completedAtMs": 38127.7985,
+    "elapsedMs": 95.60469999999623
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 38392.4584,
+    "completedAtMs": 38475.1173,
+    "elapsedMs": 82.6588999999949
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 38476.1416,
+    "completedAtMs": 38540.1885,
+    "elapsedMs": 64.04689999999391
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 38656.0418,
+    "completedAtMs": 38677.5595,
+    "elapsedMs": 21.51770000000397
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 38678.2757,
+    "completedAtMs": 38687.2652,
+    "elapsedMs": 8.989500000003318
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 38678.1197,
+    "completedAtMs": 38752.4043,
+    "elapsedMs": 74.28459999999905
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 39069.9148,
+    "completedAtMs": 39144.7677,
+    "elapsedMs": 74.85289999999804
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 39145.9716,
+    "completedAtMs": 39195.4549,
+    "elapsedMs": 49.48329999999987
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 39297.0592,
+    "completedAtMs": 39324.2558,
+    "elapsedMs": 27.19659999999567
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 39324.8836,
+    "completedAtMs": 39347.2063,
+    "elapsedMs": 22.322699999996985
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 39324.8273,
+    "completedAtMs": 39411.5614,
+    "elapsedMs": 86.73410000000149
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 39670.6697,
+    "completedAtMs": 39725.6451,
+    "elapsedMs": 54.97540000000299
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 39726.295,
+    "completedAtMs": 39766.5319,
+    "elapsedMs": 40.236900000003516
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 39871.952,
+    "completedAtMs": 39897.3326,
+    "elapsedMs": 25.38060000000405
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 39897.9953,
+    "completedAtMs": 39911.9353,
+    "elapsedMs": 13.939999999995052
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 39897.9262,
+    "completedAtMs": 40012.4797,
+    "elapsedMs": 114.5535000000018
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 40256.5219,
+    "completedAtMs": 40332.8346,
+    "elapsedMs": 76.31270000000222
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 40333.8407,
+    "completedAtMs": 40391.3961,
+    "elapsedMs": 57.55539999999746
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 40494.9157,
+    "completedAtMs": 40527.7316,
+    "elapsedMs": 32.81590000000142
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 40528.388,
+    "completedAtMs": 40545.4359,
+    "elapsedMs": 17.047899999997753
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 40528.3122,
+    "completedAtMs": 40616.5953,
+    "elapsedMs": 88.28310000000056
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 41022.8546,
+    "completedAtMs": 41105.2736,
+    "elapsedMs": 82.41900000000169
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 41106.9016,
+    "completedAtMs": 41172.8888,
+    "elapsedMs": 65.98720000000321
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 41275.3783,
+    "completedAtMs": 41300.9733,
+    "elapsedMs": 25.595000000001164
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 41301.4562,
+    "completedAtMs": 41319.3255,
+    "elapsedMs": 17.869299999998475
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 41301.2919,
+    "completedAtMs": 41381.5794,
+    "elapsedMs": 80.28750000000582
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 41621.052,
+    "completedAtMs": 41691.813,
+    "elapsedMs": 70.7609999999986
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 41692.456,
+    "completedAtMs": 41739.7385,
+    "elapsedMs": 47.282500000001164
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 41840.5916,
+    "completedAtMs": 41860.9001,
+    "elapsedMs": 20.308499999999185
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 41861.4818,
+    "completedAtMs": 41869.938,
+    "elapsedMs": 8.456200000000536
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 41861.4334,
+    "completedAtMs": 41930.8032,
+    "elapsedMs": 69.3698000000004
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 42162.8686,
+    "completedAtMs": 42232.4113,
+    "elapsedMs": 69.54269999999815
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 42233.2386,
+    "completedAtMs": 42289.0003,
+    "elapsedMs": 55.76170000000275
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 42388.7369,
+    "completedAtMs": 42420.3459,
+    "elapsedMs": 31.60899999999674
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 42421.6044,
+    "completedAtMs": 42433.137,
+    "elapsedMs": 11.532600000005914
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 42421.4845,
+    "completedAtMs": 42500.5645,
+    "elapsedMs": 79.08000000000175
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 42748.5244,
+    "completedAtMs": 42799.4362,
+    "elapsedMs": 50.9117999999944
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 42800.9663,
+    "completedAtMs": 42849.3725,
+    "elapsedMs": 48.406199999997625
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 42959.3028,
+    "completedAtMs": 43002.6874,
+    "elapsedMs": 43.384600000004866
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 43006.1556,
+    "completedAtMs": 43016.776,
+    "elapsedMs": 10.62039999999979
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 43005.7627,
+    "completedAtMs": 43164.1652,
+    "elapsedMs": 158.40250000000378
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 43382.7232,
+    "completedAtMs": 43436.7514,
+    "elapsedMs": 54.02820000000065
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 43437.3971,
+    "completedAtMs": 43488.9818,
+    "elapsedMs": 51.58469999999943
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 43588.5984,
+    "completedAtMs": 43609.6938,
+    "elapsedMs": 21.095399999998335
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 43609.8585,
+    "completedAtMs": 43617.7456,
+    "elapsedMs": 7.8870999999999185
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 43609.8077,
+    "completedAtMs": 43690.5748,
+    "elapsedMs": 80.76710000000458
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 43891.2346,
+    "completedAtMs": 43961.9224,
+    "elapsedMs": 70.6877999999997
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 43962.6185,
+    "completedAtMs": 44010.1797,
+    "elapsedMs": 47.56120000000374
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 44118.874,
+    "completedAtMs": 44136.2538,
+    "elapsedMs": 17.379799999995157
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 44238.1142,
+    "completedAtMs": 44255.4163,
+    "elapsedMs": 17.302099999993516
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 44255.8979,
+    "completedAtMs": 44265.0996,
+    "elapsedMs": 9.2016999999978
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 44255.6904,
+    "completedAtMs": 44338.8362,
+    "elapsedMs": 83.14579999999842
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 44703.9161,
+    "completedAtMs": 44770.3769,
+    "elapsedMs": 66.46080000000075
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 44770.9879,
+    "completedAtMs": 44827.2738,
+    "elapsedMs": 56.285900000002584
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 44930.5181,
+    "completedAtMs": 44950.0689,
+    "elapsedMs": 19.550799999997253
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 44950.6251,
+    "completedAtMs": 44961.9743,
+    "elapsedMs": 11.349200000004203
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 44950.57,
+    "completedAtMs": 45038.2458,
+    "elapsedMs": 87.67579999999725
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 45255.4585,
+    "completedAtMs": 45313.4807,
+    "elapsedMs": 58.02219999999943
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 45314.0932,
+    "completedAtMs": 45361.824,
+    "elapsedMs": 47.730799999997544
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 45466.0678,
+    "completedAtMs": 45485.8339,
+    "elapsedMs": 19.766100000000733
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 45590.1647,
+    "completedAtMs": 45606.0805,
+    "elapsedMs": 15.915799999995215
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 45606.5127,
+    "completedAtMs": 45614.9267,
+    "elapsedMs": 8.414000000004307
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 45606.4555,
+    "completedAtMs": 45691.4948,
+    "elapsedMs": 85.039300000004
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 46075.8472,
+    "completedAtMs": 46157.7057,
+    "elapsedMs": 81.8585000000021
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 46157.9527,
+    "completedAtMs": 46210.3639,
+    "elapsedMs": 52.411199999995006
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 46314.1816,
+    "completedAtMs": 46333.1226,
+    "elapsedMs": 18.940999999998894
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 46333.5766,
+    "completedAtMs": 46345.0803,
+    "elapsedMs": 11.503700000001118
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 46333.5272,
+    "completedAtMs": 46414.7669,
+    "elapsedMs": 81.23970000000554
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 46649.9832,
+    "completedAtMs": 46699.3641,
+    "elapsedMs": 49.38089999999647
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 46699.9511,
+    "completedAtMs": 46750.9617,
+    "elapsedMs": 51.01060000000143
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 46854.4998,
+    "completedAtMs": 46877.2638,
+    "elapsedMs": 22.764000000002852
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 46877.5773,
+    "completedAtMs": 46885.81,
+    "elapsedMs": 8.232700000000477
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 46877.5474,
+    "completedAtMs": 46952.7576,
+    "elapsedMs": 75.21019999999407
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 47134.194,
+    "completedAtMs": 47202.4814,
+    "elapsedMs": 68.2873999999938
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 47203.1523,
+    "completedAtMs": 47261.1473,
+    "elapsedMs": 57.99499999999534
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 47370.8,
+    "completedAtMs": 47389.0243,
+    "elapsedMs": 18.2242999999944
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 47389.6055,
+    "completedAtMs": 47400.7646,
+    "elapsedMs": 11.1591000000044
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 47389.4422,
+    "completedAtMs": 47485.4861,
+    "elapsedMs": 96.04390000000421
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 47740.222,
+    "completedAtMs": 47809.9432,
+    "elapsedMs": 69.72119999999995
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 47810.6085,
+    "completedAtMs": 47895.0749,
+    "elapsedMs": 84.46639999999752
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 48004.7508,
+    "completedAtMs": 48025.7611,
+    "elapsedMs": 21.010300000001735
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 48028.3009,
+    "completedAtMs": 48037.114,
+    "elapsedMs": 8.813099999999395
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 48028.2222,
+    "completedAtMs": 48113.7276,
+    "elapsedMs": 85.50540000000183
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 48538.029,
+    "completedAtMs": 48618.4882,
+    "elapsedMs": 80.45919999999751
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 48619.1769,
+    "completedAtMs": 48667.3137,
+    "elapsedMs": 48.13680000000022
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 48768.2552,
+    "completedAtMs": 48789.1936,
+    "elapsedMs": 20.938399999999092
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 48789.9266,
+    "completedAtMs": 48800.7454,
+    "elapsedMs": 10.81880000000092
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 48789.8295,
+    "completedAtMs": 48905.5442,
+    "elapsedMs": 115.71469999999681
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 49110.4384,
+    "completedAtMs": 49172.3851,
+    "elapsedMs": 61.94670000000042
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 49172.5772,
+    "completedAtMs": 49226.4537,
+    "elapsedMs": 53.87649999999849
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 49333.4928,
+    "completedAtMs": 49353.9146,
+    "elapsedMs": 20.421799999996438
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 49354.3348,
+    "completedAtMs": 49367.5918,
+    "elapsedMs": 13.257000000005064
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 49354.297,
+    "completedAtMs": 49430.5619,
+    "elapsedMs": 76.26490000000194
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 49673.8152,
+    "completedAtMs": 49741.6872,
+    "elapsedMs": 67.87200000000303
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 49747.7229,
+    "completedAtMs": 49789.4279,
+    "elapsedMs": 41.705000000001746
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 49898.1931,
+    "completedAtMs": 49925.6223,
+    "elapsedMs": 27.42920000000595
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 50037.867,
+    "completedAtMs": 50054.6841,
+    "elapsedMs": 16.81710000000021
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 50055.2176,
+    "completedAtMs": 50063.8055,
+    "elapsedMs": 8.587899999998626
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 50055.1731,
+    "completedAtMs": 50125.6444,
+    "elapsedMs": 70.47129999999743
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 50520.9043,
+    "completedAtMs": 50606.6326,
+    "elapsedMs": 85.72829999999522
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 50607.5007,
+    "completedAtMs": 50676.4094,
+    "elapsedMs": 68.90869999999995
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 50777.4663,
+    "completedAtMs": 50806.386,
+    "elapsedMs": 28.919699999998556
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 50806.718,
+    "completedAtMs": 50818.1783,
+    "elapsedMs": 11.460299999998824
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 50806.684,
+    "completedAtMs": 50889.0245,
+    "elapsedMs": 82.34049999999843
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 51121.2345,
+    "completedAtMs": 51173.7606,
+    "elapsedMs": 52.52610000000277
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 51174.5098,
+    "completedAtMs": 51218.1384,
+    "elapsedMs": 43.628600000003644
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 51322.0105,
+    "completedAtMs": 51353.7323,
+    "elapsedMs": 31.721800000006624
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 51354.3685,
+    "completedAtMs": 51369.3505,
+    "elapsedMs": 14.982000000003609
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 51354.2972,
+    "completedAtMs": 51445.1203,
+    "elapsedMs": 90.82310000000143
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 51705.4858,
+    "completedAtMs": 51769.3592,
+    "elapsedMs": 63.873399999996764
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 51770.0594,
+    "completedAtMs": 51816.8025,
+    "elapsedMs": 46.743099999999686
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 51923.1276,
+    "completedAtMs": 51942.3598,
+    "elapsedMs": 19.232199999998556
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 52053.4739,
+    "completedAtMs": 52069.0639,
+    "elapsedMs": 15.590000000003783
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 52069.9117,
+    "completedAtMs": 52078.4792,
+    "elapsedMs": 8.567500000004657
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 52069.8812,
+    "completedAtMs": 52132.1251,
+    "elapsedMs": 62.24389999999403
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 52525.7898,
+    "completedAtMs": 52605.3715,
+    "elapsedMs": 79.58170000000246
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 52606.2071,
+    "completedAtMs": 52659.1085,
+    "elapsedMs": 52.90140000000247
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 52766.587,
+    "completedAtMs": 52787.7582,
+    "elapsedMs": 21.171199999997043
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 52788.4977,
+    "completedAtMs": 52797.465,
+    "elapsedMs": 8.967299999996612
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 52788.3384,
+    "completedAtMs": 52854.4139,
+    "elapsedMs": 66.07549999999901
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 53069.4631,
+    "completedAtMs": 53128.0866,
+    "elapsedMs": 58.62350000000151
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 53128.8306,
+    "completedAtMs": 53186.6353,
+    "elapsedMs": 57.804700000000594
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 53288.4475,
+    "completedAtMs": 53318.4534,
+    "elapsedMs": 30.005899999996473
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 53422.9533,
+    "completedAtMs": 53441.8303,
+    "elapsedMs": 18.877000000000407
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 53442.3698,
+    "completedAtMs": 53450.8793,
+    "elapsedMs": 8.509500000000116
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 53442.3417,
+    "completedAtMs": 53499.3861,
+    "elapsedMs": 57.044400000006135
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 53873.3431,
+    "completedAtMs": 53940.2662,
+    "elapsedMs": 66.92309999999998
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 53940.9625,
+    "completedAtMs": 53992.7962,
+    "elapsedMs": 51.83369999999559
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 54092.7354,
+    "completedAtMs": 54121.6983,
+    "elapsedMs": 28.962899999998626
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 54122.0513,
+    "completedAtMs": 54134.121,
+    "elapsedMs": 12.069700000000012
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 54121.9383,
+    "completedAtMs": 54187.2027,
+    "elapsedMs": 65.26440000000002
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 54343.852,
+    "completedAtMs": 54406.5617,
+    "elapsedMs": 62.70969999999943
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 54407.2278,
+    "completedAtMs": 54459.9415,
+    "elapsedMs": 52.713700000000244
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 54566.4127,
+    "completedAtMs": 54581.8561,
+    "elapsedMs": 15.443399999996473
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 54690.1398,
+    "completedAtMs": 54707.4014,
+    "elapsedMs": 17.261600000005274
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 54708.6473,
+    "completedAtMs": 54714.2893,
+    "elapsedMs": 5.641999999999825
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 54708.4418,
+    "completedAtMs": 54770.724,
+    "elapsedMs": 62.28220000000147
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 55124.9556,
+    "completedAtMs": 55177.6734,
+    "elapsedMs": 52.71779999999853
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 55181.9522,
+    "completedAtMs": 55241.9904,
+    "elapsedMs": 60.03820000000269
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 55356.4339,
+    "completedAtMs": 55378.0826,
+    "elapsedMs": 21.648699999997916
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 55479.4251,
+    "completedAtMs": 55498.6248,
+    "elapsedMs": 19.199699999997392
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 55605.3677,
+    "completedAtMs": 55629.4986,
+    "elapsedMs": 24.130899999996473
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 55733.9191,
+    "completedAtMs": 55758.9683,
+    "elapsedMs": 25.049200000001292
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 55860.1524,
+    "completedAtMs": 55891.3451,
+    "elapsedMs": 31.192699999999604
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 56002.3592,
+    "completedAtMs": 56026.8982,
+    "elapsedMs": 24.539000000004307
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 56129.9887,
+    "completedAtMs": 56154.6246,
+    "elapsedMs": 24.63590000000113
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 56256.852,
+    "completedAtMs": 56289.6685,
+    "elapsedMs": 32.816500000000815
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 56399.7994,
+    "completedAtMs": 56423.0339,
+    "elapsedMs": 23.23449999999866
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 56526.0738,
+    "completedAtMs": 56551.5399,
+    "elapsedMs": 25.4661000000051
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 56654.8156,
+    "completedAtMs": 56685.5836,
+    "elapsedMs": 30.76799999999639
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 56788.2479,
+    "completedAtMs": 56811.2213,
+    "elapsedMs": 22.97339999999531
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 56921.5045,
+    "completedAtMs": 56955.465,
+    "elapsedMs": 33.96049999999377
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 57064.3669,
+    "completedAtMs": 57084.7601,
+    "elapsedMs": 20.393199999998615
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 57187.5063,
+    "completedAtMs": 57208.6447,
+    "elapsedMs": 21.13839999999618
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 57317.2942,
+    "completedAtMs": 57339.69,
+    "elapsedMs": 22.395800000005693
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 57603.4399,
+    "completedAtMs": 57627.5019,
+    "elapsedMs": 24.062000000005355
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 57888.0235,
+    "completedAtMs": 57923.9903,
+    "elapsedMs": 35.96679999999469
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 58188.1167,
+    "completedAtMs": 58203.1814,
+    "elapsedMs": 15.064700000002631
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 58454.1893,
+    "completedAtMs": 58469.7373,
+    "elapsedMs": 15.548000000002503
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 58722.5383,
+    "completedAtMs": 58748.5993,
+    "elapsedMs": 26.061000000001513
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 59005.5434,
+    "completedAtMs": 59027.3425,
+    "elapsedMs": 21.799099999996542
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 59287.906,
+    "completedAtMs": 59312.6519,
+    "elapsedMs": 24.745899999994435
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 59562.3099,
+    "completedAtMs": 59579.0993,
+    "elapsedMs": 16.78940000000148
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 59832.2419,
+    "completedAtMs": 59846.0345,
+    "elapsedMs": 13.792600000000675
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 60102.2299,
+    "completedAtMs": 60115.7322,
+    "elapsedMs": 13.502300000000105
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 60370.8269,
+    "completedAtMs": 60385.3469,
+    "elapsedMs": 14.519999999996799
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 60639.8423,
+    "completedAtMs": 60658.542,
+    "elapsedMs": 18.69970000000467
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 60658.6358,
+    "completedAtMs": 60665.9295,
+    "elapsedMs": 7.293700000001991
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 60658.6085,
+    "completedAtMs": 60721.1857,
+    "elapsedMs": 62.57719999999972
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 61030.5887,
+    "completedAtMs": 61112.1711,
+    "elapsedMs": 81.58239999999932
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 61116.1072,
+    "completedAtMs": 61192.4207,
+    "elapsedMs": 76.31350000000384
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/world-time",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 61298.8554,
+    "completedAtMs": 61320.5144,
+    "elapsedMs": 21.65899999999965
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca",
+    "query": "",
+    "status": 200,
+    "startedAtMs": 61321.2296,
+    "completedAtMs": 61331.982,
+    "elapsedMs": 10.752400000004855
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=month&view=summary&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 61321.1949,
+    "completedAtMs": 61396.7279,
+    "elapsedMs": 75.53299999999581
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=year&view=full&page=1&pageSize=25",
+    "status": 200,
+    "startedAtMs": 61910.2003,
+    "completedAtMs": 62259.9827,
+    "elapsedMs": 349.7824000000037
+  },
+  {
+    "path": "/saves/71c884bd-8d19-588a-a020-84a52c7198ca/finance/clubs/c_12c2a69d8e78b53b/overview",
+    "query": "?period=year&view=full&page=1&pageSize=50",
+    "status": 200,
+    "startedAtMs": 62828.9378,
+    "completedAtMs": 62962.4375,
+    "elapsedMs": 133.4997000000003
+  }
+]
