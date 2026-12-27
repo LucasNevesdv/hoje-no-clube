@@ -436,8 +436,10 @@ test('inherited compact debt appears in agenda and D02 pays it once with a real 
     sourceType:'qa.inherited-debt',sourceId:randomUUID()});
   expect((await new PostgresFinanceStore(admin).getCareer(context))?.revision).toBe(3n);
   const key=randomUUID();
+  expect(await new PostgresWorldTimeStore(admin).hasCurrentDayFinanceWork(context,'2026-02-02')).toBe(true);
   const paid=await composition.financeApplication.payCategory(context,key,3n,b,'salario_funcionarios');
   expect(paid.paid).toHaveLength(1);
+  await checkInheritedPayment(context,b,paid.paid[0]!.transactionId,BigInt(paid.revision),eventId);
   expect(paid.remainingOverdueCents).toBe('0');
   expect((await composition.financeApplication.payCategory(context,key,3n,b,'salario_funcionarios')).replayed).toBe(true);
   const ledger=await admin.query<{transactions:number;entries:number;late:number}>(`SELECT
@@ -454,6 +456,22 @@ test('inherited compact debt appears in agenda and D02 pays it once with a real 
   const reconciled=await composition.financeApplication.reconcile(context,b,1,20);
   expect(reconciled).toMatchObject({balanceCents:'0',entriesTotal:'3',reconciled:true});
   expect(reconciled?.entries.map(row=>row.sourceType)).toContain('finance.ai-summary-settlement');
+  const recovery = new PostgresSaveRecovery(admin);
+  const destination = `qa-control-${randomUUID()}`;
+  const report = await recovery.copy(saveId, destination);
+  expect(report.usable, report.diagnostics.join("; ")).toBe(true);
+  const loaded = await recovery.loadCopy(destination);
+  const payment = paid.paid[0]!;
+  expect(loaded.save).toMatchObject({id:saveId, account_id:accountId, revision:paid.revision});
+  expect(loaded.tables.save_finance_transactions.find(row => row.transaction_id === payment.transactionId))
+    .toMatchObject({event_id:payment.eventId, amount_cents:"10000", source_type:"finance.ai-summary-settlement",
+      source_id:JSON.stringify([b,"2026-01-01","2026-01-31","salario_funcionarios"])});
+  const entries = loaded.tables.save_finance_entries.filter(row => row.transaction_id === payment.transactionId)
+    .sort((a,c) => Number(a.entry_number) - Number(c.entry_number));
+  expect(entries).toMatchObject([
+    {club_id:b, account_code:"cash", amount_cents:"-10000"},
+    {club_id:b, account_code:"operational_expense", amount_cents:"10000"}
+  ]);
 },120000);
 
 for (const model of [1,2] as const) test(`daily cash balance lookup preserves openings, movements and clubs without entries in world model ${model}`, async () => {
@@ -1356,3 +1374,48 @@ test("chunked recovery rejects corruption, oversize manifests and partial writes
       WHERE c.destination=$1) chunks`,[failDestination]);
   expect(rolledBack.rows[0]).toEqual({headers:"0",chunks:"0"});
 },30000);
+
+async function checkInheritedPayment(context: { accountId: string; saveId: string }, clubId: string,
+  settlementId: string, revision: bigint, postingEventId: string) {
+  const store = new PostgresFinanceStore(admin);
+  const overview = await store.readOverviewData(context,clubId,'2026-02-01','2026-02-01',1,20,true);
+  expect(overview?.entries).toContainEqual(expect.objectContaining({
+    id: settlementId + ':1', classification: 'Despesa', category: 'salario_funcionarios', cents: '-10000'
+  }));
+  expect(overview?.composition.categories).toContainEqual({
+    category: 'salario_funcionarios', revenueCents: '0', expenseCents: '10000', resultCents: '-10000'
+  });
+  expect(await new PostgresWorldTimeStore(admin).hasCurrentDayFinanceWork(context,'2026-02-02')).toBe(false);
+
+  const { accountId, saveId } = context;
+  const client = await admin.connect();
+  try {
+    await client.query('BEGIN');
+    await expect(client.query(`INSERT INTO save_finance_transactions (
+      transaction_id,account_id,save_id,source_sha256,transaction_type,game_date,amount_cents,
+      source_type,source_id,source_fingerprint,original_transaction_id,command_id,event_id)
+      SELECT $4,t.account_id,t.save_id,t.source_sha256,'movement_reversal',t.game_date,t.amount_cents,
+        'system.reversal',t.transaction_id::text,t.source_fingerprint,t.transaction_id,e.command_id,e.event_id
+      FROM save_finance_transactions t JOIN events e
+        ON e.account_id=t.account_id AND e.save_id=t.save_id AND e.event_id=$5
+      WHERE t.account_id=$1 AND t.save_id=$2 AND t.transaction_id=$3`,
+    [accountId,saveId,settlementId,randomUUID(),postingEventId])).rejects.toMatchObject({
+      code: '23514', message: expect.stringContaining('settled obligation transactions cannot be reversed')
+    });
+  } finally {
+    await client.query('ROLLBACK');
+    client.release();
+  }
+  const reversalKey = randomUUID();
+  await expect(composition.financeApplication.reverse(context,reversalKey,revision,settlementId))
+    .rejects.toMatchObject({code:'FINANCE_OBLIGATION_SETTLEMENT_DEPENDENCY'});
+  const attempts = await admin.query(`SELECT
+    (SELECT count(*)::int FROM command_receipts WHERE account_id=$1 AND save_id=$2 AND idempotency_key=$3) receipts,
+    (SELECT count(*)::int FROM save_finance_transactions WHERE account_id=$1 AND save_id=$2
+      AND original_transaction_id=$4) reversals,
+    (SELECT count(*)::int FROM events WHERE account_id=$1 AND save_id=$2
+      AND event_type='finance.movement-reversed') events`,[accountId,saveId,reversalKey,settlementId]);
+  expect(attempts.rows[0]).toEqual({receipts:0,reversals:0,events:0});
+  expect((await store.getCareer(context))?.revision).toBe(revision);
+  expect(await store.readBalanceCents(context,clubId)).toBe('0');
+}

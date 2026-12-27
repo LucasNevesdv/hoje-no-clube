@@ -1,6 +1,15 @@
 # TASK-024 — retomada no PC 2
 
-## Checkpoint atual, 27/12/2026
+## Retomada após o fechamento do VS Code em 27/12/2026
+
+A TASK-024 está em andamento. A TASK-025 aguarda liberação técnica independente do Sol. O checkout de trabalho é `C:\FUTEBAS-SOL`. Os testes de aceitação usam o PostgreSQL efêmero e o Chromium do GitHub Actions. O PostgreSQL pessoal do PC 2 fica fora do ensaio.
+
+- `6964f80` corrigiu a proteção do diário legado, a identificação de pagamentos em atraso e a identificação do commit na prova. `7e61854` alinhou a porta interna do PostgreSQL do runner com a identificação verificada pelo teste.
+- No [ensaio oficial de 7e61854](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52046480447), o avanço de 27 para 28 de fevereiro levou 15.161,34 ms. O diário da IA levou 3.713,67 ms em janeiro e 10.552,18 ms em fevereiro para as mesmas 19.950 pernas. O commit de fevereiro levou 71,59 ms. O limite mensal foi excedido.
+- A varredura do revisor GPT-6.3 Astra identificou problemas na recuperação do pagamento manual de dívida herdada, no estorno desse pagamento, em sua categoria no extrato, na detecção de dívida após o pagamento e na medição dos avanços. As correções incluem regressões de cópia e carga, reconciliação em centavos, bloqueio de estorno e aferição conjunta do DOM e do PostgreSQL.
+- Para retomar, confira `git log -3 --oneline`, `git status --short` e o último job de `.github/workflows/task024-official-benchmark.yml` em homologação. Verifique as etapas mensais nos registros `MONTHLY_PROFILE`. A aprovação requer todas as séries do mesmo candidato dentro dos limites, CI completa, reinício dos serviços e parecer do Sol.
+
+## Histórico de 0e65c6d
 
 - Etapa: correção do E2E da TASK-024. TASK-025 não iniciada; transição depende da revisão independente GPT-6.2 Sol. Worktree C:\FUTEBAS-SOL, branch codex/task024-task025-sol, base c7c1f4077c20ea9c8f60d8284788e79963c9ccad; candidato `0e65c6d3ce8f53447d29af064e3f75436417310c` publicado, CI vermelha no E2E legado. Patch de consulta/teste validado localmente, novo commit e CI pendentes.
 - Proteção: somente cluster QA 127.0.0.1:5433, ID 7723584197814071980. Cluster pessoal 5432 e Novorizontino intocados. Cada E2E oficial valida owner, marcador, cluster e catálogo antes de gravar e limpeza 0 contas/0 saves/0 jobs depois.

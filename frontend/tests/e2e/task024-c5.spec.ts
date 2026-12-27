@@ -12,6 +12,7 @@ import { PostgresAuthStore } from '../../../backend/src/modules/auth/infrastruct
 import { createNodeAuthCrypto, nodePasswordHasher } from '../../../backend/src/modules/auth/infrastructure/node-auth-crypto.js';
 import { redirectLegacyApiRequestsForPage } from './test-urls.js';
 import { task024LimitMs } from '../helpers/task024-c5-limits.js';
+import { nextDay, observeDay } from '../helpers/task024-c5-day.js';
 import { formatDivisionDisplayName } from '../../../backend/src/modules/catalog/domain/display-names.js';
 
 const expectedQaPort = Number(process.env.WORLD_TIME_EXPECTED_PORT ?? '5433');
@@ -50,6 +51,7 @@ let accountId: string | null = null;
 let loginAttemptHash: string | null = null;
 let runLogin: string | null = null;
 let runEvidenceDirectory: string | null = null;
+let failureNetwork: (() => unknown) | undefined;
 
 test.describe('TASK-024 official catalog browser flow', () => {
 test.skip(process.env.E2E_USE_OFFICIAL_CATALOG !== '1', 'Requires E2E_USE_OFFICIAL_CATALOG=1; fixture mode is not official-catalog evidence.');
@@ -94,6 +96,16 @@ test.beforeAll(async () => {
     expect(active.rows).toEqual([{ source_sha256: officialCatalogSha }]);
   }
   await mkdir(evidence, { recursive: true });
+});
+
+test.afterEach(async () => {
+  const info = test.info();
+  if (info.status !== info.expectedStatus && runEvidenceDirectory) {
+    await writeFile(resolve(runEvidenceDirectory, 'run-failure.json'), JSON.stringify({
+      candidateSha, calendar: calendarType, status: info.status, at: new Date().toISOString(),
+      network: failureNetwork?.() ?? []
+    }, null, 2));
+  }
 });
 
 test.afterAll(async () => {
@@ -303,6 +315,9 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
   if (calendarReadinessError) throw new Error(`Initial career calendar did not become usable: ${calendarReadinessError}`);
   if (process.env.E2E_C5_READINESS_ONLY === '1') return;
   if (!saveId) throw new Error('Career route did not provide a save ID after readiness succeeded.');
+  if (!accountId) throw new Error('C5 requires an owned temporary account.');
+  const observedAccount = accountId;
+  const observedSave = saveId;
   const before = (await admin.query<{world_date:string,revision:string,club_id:string}>(
     'SELECT world_date::text,revision::text,club_id FROM saves WHERE account_id=$1 AND id=$2',
     [accountId, saveId])).rows[0]!;
@@ -327,10 +342,8 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
   const monthEndDate = new Date(`${before.world_date.slice(0, 7)}-01T00:00:00.000Z`);
   monthEndDate.setUTCMonth(monthEndDate.getUTCMonth() + 1, 0);
   const monthEnd = monthEndDate.toISOString().slice(0, 10);
-  type Timing = { from: string; to: string; phase: string; status: string;
-    clickToFirstDurableCompletedMs: number | null; clickToUsableUiMs: number;
-    clickAtMs?: number; usableAtMs?: number; closingEffects: number;
-    elapsedMs: number; limitMs: number };
+  type Timing = Awaited<ReturnType<typeof observeDay>> & { from: string; to: string; phase: string;
+    status: string; closingEffects: number; limitMs: number };
   const timings: Timing[] = [];
   const financeResponses: Array<Promise<{ path: string; query: string; status: number; bodyKeys: string[];
     financeKeys: string[]; entryCount: number | null }>> = [];
@@ -346,72 +359,94 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
     status: number;
     response: string;
   }>> = [];
-  const requestStartedAt = new WeakMap<object, number>();
-  const networkTimings: Array<{ path: string; query: string; status: number; startedAtMs: number; completedAtMs: number; elapsedMs: number }> = [];
-  page.on('pageerror', error => pageErrors.push(error.message.slice(0, 500)));
-  page.on('request', request => {
-    const url = new URL(request.url());
-    if (request.method() === 'GET' && /\/saves\/[^/]+/.test(url.pathname))
-      requestStartedAt.set(request, performance.now());
-    if (request.method() !== 'POST' || !/\/saves\/[^/]+\/world-time\/continue$/.test(url.pathname)) return;
-    let expectedRevision: string | null = null;
-    let expectedWorldDate: string | null = null;
-    try {
-      const body = JSON.parse(request.postData() ?? 'null') as { expectedRevision?: unknown; expectedWorldDate?: unknown } | null;
-      if (typeof body?.expectedRevision === 'string') expectedRevision = body.expectedRevision;
-      if (typeof body?.expectedWorldDate === 'string') expectedWorldDate = body.expectedWorldDate;
-    } catch { /* Keep null in diagnostics when the request body is malformed. */ }
-    continueRequests.push({ expectedRevision, expectedWorldDate, idempotencyKey: request.headers()['idempotency-key'] ?? null });
-  });
-  page.on('response', response => {
-    const url = new URL(response.url());
-    const startedAtMs = requestStartedAt.get(response.request());
-    if (startedAtMs !== undefined) void response.finished().then(() => {
-      const completedAtMs = performance.now();
-      networkTimings.push({ path: url.pathname, query: url.search, status: response.status(),
-        startedAtMs, completedAtMs, elapsedMs: completedAtMs - startedAtMs });
-    }).catch(() => undefined);
-    if (response.request().method() === 'POST' && /\/saves\/[^/]+\/world-time\/continue$/.test(url.pathname)) {
-      continueResponses.push((async () => {
-        try { return { status: response.status(), body: await response.text() }; }
-        catch (error) { return { status: response.status(), bodyReadError: String(error) }; }
+  type NetworkTiming = { device: string; method: string; path: string; query: string; startedAtMs: number;
+    status?: number; responseAtMs?: number; completedAtMs?: number; elapsedMs?: number; failure?: string };
+  const networkTimings: NetworkTiming[] = [];
+  failureNetwork = () => networkTimings;
+  const tracePage = (target: Page, device: 'desktop' | 'touch') => {
+    const requests = new WeakMap<object, NetworkTiming>();
+    target.on('pageerror', error => pageErrors.push(error.message.slice(0, 500)));
+    target.on('request', request => {
+      const url = new URL(request.url());
+      if (['GET', 'POST'].includes(request.method()) && /\/saves\/[^/]+/.test(url.pathname)) {
+        const timing: NetworkTiming = { device, method: request.method(), path: url.pathname, query: url.search,
+          startedAtMs: performance.timeOrigin + performance.now() };
+        requests.set(request, timing);
+        networkTimings.push(timing);
+      }
+      if (request.method() !== 'POST' || !/\/saves\/[^/]+\/world-time\/continue$/.test(url.pathname)) return;
+      let expectedRevision: string | null = null;
+      let expectedWorldDate: string | null = null;
+      try {
+        const body = JSON.parse(request.postData() ?? 'null') as { expectedRevision?: unknown; expectedWorldDate?: unknown } | null;
+        if (typeof body?.expectedRevision === 'string') expectedRevision = body.expectedRevision;
+        if (typeof body?.expectedWorldDate === 'string') expectedWorldDate = body.expectedWorldDate;
+      } catch { /* Keep null in diagnostics when the request body is malformed. */ }
+      continueRequests.push({ expectedRevision, expectedWorldDate, idempotencyKey: request.headers()['idempotency-key'] ?? null });
+    });
+    target.on('response', response => {
+      const url = new URL(response.url());
+      const timing = requests.get(response.request());
+      if (timing) {
+        timing.status = response.status();
+        timing.responseAtMs = performance.timeOrigin + performance.now();
+      }
+      if (response.request().method() === 'POST' && /\/saves\/[^/]+\/world-time\/continue$/.test(url.pathname)) {
+        continueResponses.push((async () => {
+          try { return { status: response.status(), body: await response.text() }; }
+          catch (error) { return { status: response.status(), bodyReadError: String(error) }; }
+        })());
+        continueHttpTraces.push((async () => {
+          const request = response.request();
+          let expectedRevision: string | null = null;
+          let expectedWorldDate: string | null = null;
+          try {
+            const body = JSON.parse(request.postData() ?? 'null') as { expectedRevision?: unknown; expectedWorldDate?: unknown } | null;
+            if (typeof body?.expectedRevision === 'string') expectedRevision = body.expectedRevision;
+            if (typeof body?.expectedWorldDate === 'string') expectedWorldDate = body.expectedWorldDate;
+          } catch { /* Preserve a null revision in diagnostics when the request is malformed. */ }
+          return {
+            expectedRevision,
+            expectedWorldDate,
+            idempotencyKey: request.headers()['idempotency-key'] ?? null,
+            status: response.status(),
+            response: await response.text().catch(error => `READ_ERROR: ${String(error)}`)
+          };
+        })());
+      }
+      if (/\/saves\/[^/]+\/finance\//.test(url.pathname)) financeResponses.push((async () => {
+        let body: unknown;
+        try { body = await response.json(); } catch { body = null; }
+        const record = typeof body === 'object' && body !== null ? body as Record<string, unknown> : {};
+        const finance = typeof record.finance === 'object' && record.finance !== null
+          ? record.finance as Record<string, unknown> : {};
+        return { path: url.pathname, query: url.search, status: response.status(), bodyKeys: Object.keys(record),
+          financeKeys: Object.keys(finance), entryCount: Array.isArray(finance.entries) ? finance.entries.length : null };
       })());
-      continueHttpTraces.push((async () => {
-        const request = response.request();
-        let expectedRevision: string | null = null;
-        let expectedWorldDate: string | null = null;
-        try {
-          const body = JSON.parse(request.postData() ?? 'null') as { expectedRevision?: unknown; expectedWorldDate?: unknown } | null;
-          if (typeof body?.expectedRevision === 'string') expectedRevision = body.expectedRevision;
-          if (typeof body?.expectedWorldDate === 'string') expectedWorldDate = body.expectedWorldDate;
-        } catch { /* Preserve a null revision in diagnostics when the request is malformed. */ }
-        return {
-          expectedRevision,
-          expectedWorldDate,
-          idempotencyKey: request.headers()['idempotency-key'] ?? null,
-          status: response.status(),
-          response: await response.text().catch(error => `READ_ERROR: ${String(error)}`)
-        };
-      })());
-    }
-    if (/\/saves\/[^/]+\/finance\//.test(url.pathname)) financeResponses.push((async () => {
-      let body: unknown;
-      try { body = await response.json(); } catch { body = null; }
-      const record = typeof body === 'object' && body !== null ? body as Record<string, unknown> : {};
-      const finance = typeof record.finance === 'object' && record.finance !== null
-        ? record.finance as Record<string, unknown> : {};
-      return { path: url.pathname, query: url.search, status: response.status(), bodyKeys: Object.keys(record),
-        financeKeys: Object.keys(finance), entryCount: Array.isArray(finance.entries) ? finance.entries.length : null };
-    })());
-  });
-  page.on('requestfailed', request => {
-    const pathname = new URL(request.url()).pathname;
-    if (request.method() === 'POST' && /\/saves\/[^/]+\/world-time\/continue$/.test(pathname))
-      continueRequestFailures.push({ error: request.failure()?.errorText ?? null });
-    if (/\/saves\/[^/]+\/finance\//.test(pathname))
-      financeRequestFailures.push({ path: pathname, error: request.failure()?.errorText ?? null });
-  });
-  const captureContinueFailure = async (from: string, to: string, assertion: unknown) => {
+    });
+    target.on('requestfinished', request => {
+      const timing = requests.get(request);
+      if (timing) {
+        timing.completedAtMs = performance.timeOrigin + performance.now();
+        timing.elapsedMs = timing.completedAtMs - timing.startedAtMs;
+      }
+    });
+    target.on('requestfailed', request => {
+      const pathname = new URL(request.url()).pathname;
+      const timing = requests.get(request);
+      if (timing) {
+        timing.completedAtMs = performance.timeOrigin + performance.now();
+        timing.elapsedMs = timing.completedAtMs - timing.startedAtMs;
+        timing.failure = request.failure()?.errorText ?? 'requestfailed';
+      }
+      if (request.method() === 'POST' && /\/saves\/[^/]+\/world-time\/continue$/.test(pathname))
+        continueRequestFailures.push({ error: request.failure()?.errorText ?? null });
+      if (/\/saves\/[^/]+\/finance\//.test(pathname))
+        financeRequestFailures.push({ path: pathname, error: request.failure()?.errorText ?? null });
+    });
+  };
+  tracePage(page, 'desktop');
+  const captureContinueFailure = async (target: Page, from: string, to: string, assertion: unknown) => {
     const persisted = await admin.query(`
       SELECT s.world_date::text,s.revision::text,s.lifecycle_state,
         s.club_id,s.current_club_id,
@@ -426,12 +461,19 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
       ) j ON true WHERE s.account_id=$1 AND s.id=$2`, [accountId,saveId])
       .then(result => result.rows[0] ?? null)
       .catch(error => ({ queryError: String(error) }));
-    const uiErrors = await page.getByRole('alert').allTextContents().catch(error => [`READ_ERROR: ${String(error)}`]);
-    const uiStatuses = await page.getByRole('status').allTextContents().catch(error => [`READ_ERROR: ${String(error)}`]);
+    const uiErrors = await target.getByRole('alert').allTextContents().catch(error => [`READ_ERROR: ${String(error)}`]);
+    const uiStatuses = await target.getByRole('status').allTextContents().catch(error => [`READ_ERROR: ${String(error)}`]);
+    const rendered = await target.evaluate(() => ({
+      date: document.querySelector<HTMLElement>('.career-essential-date dd')?.innerText,
+      headerCash: document.querySelector<HTMLElement>('.career-essential-cash dd')?.innerText,
+      preview: document.querySelector<HTMLElement>('.finance-preview')?.innerText,
+      previewState: { ...document.querySelector<HTMLElement>('.finance-preview')?.dataset },
+      primaryDisabled: document.querySelector<HTMLButtonElement>('.career-world-time button.primary-button')?.disabled
+    })).catch(() => null);
     await writeFile(resolve(runEvidence, 'continue-assertion-failure.json'), JSON.stringify({
-      runId, at: new Date().toISOString(), from, to, assertion: String(assertion),
+      runId, candidateSha, calendar: calendarType, at: new Date().toISOString(), from, to, assertion: String(assertion),
       continueRequests, continueResponses: await Promise.all(continueResponses), continueRequestFailures,
-      uiErrors, uiStatuses, persisted
+      uiErrors, uiStatuses, rendered, persisted, networkTimings, timings
     }, null, 2));
     await writeFile(resolve(runEvidence, 'save-get-network-timings.json'), JSON.stringify(networkTimings, null, 2));
   };
@@ -442,10 +484,8 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
       financeResponses: responses, financeRequestFailures, pageErrors, ...extra
     }, null, 2));
   };
-  const persistTiming = async (row: Omit<Timing, 'elapsedMs' | 'limitMs'>) => {
-    const elapsedMs = row.clickToUsableUiMs;
-    timings.push({ ...row, limitMs: limitForPhase(row.phase, row.closingEffects),
-      elapsedMs: Math.round(elapsedMs * 100) / 100 });
+  const persistTiming = async (row: Timing) => {
+    timings.push(row);
     await writeFile(resolve(runEvidence, 'per-day-click-to-ui.json'), JSON.stringify({
       runId, candidateSha, measuredAt: new Date().toISOString(), calendar: calendarType, saveId,
       source: 'official catalog via UI, Playwright browser + PostgreSQL QA',
@@ -462,67 +502,28 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
        +(SELECT count(*) FROM save_finance_ai_daily_postings p
          WHERE p.account_id=$1 AND p.save_id=$2 AND p.due_date=$3::date))::int count`,
     [accountId,saveId,date])).rows[0]?.count ?? 0;
-  let desktopProgressScreenshot: Promise<Buffer> | null = null;
+  const measureDay = async (target: Page, from: string, phase: string, screenshot?: string) => {
+    const to = nextDay(from);
+    const input = phase === 'mobile_touch' ? 'touch' : 'click';
+    try {
+      const result = await observeDay(target, admin, observedAccount, observedSave, before.club_id, from, input,
+        captureProgressScreenshots && screenshot ? resolve(runEvidence, screenshot) : undefined);
+      const effects = phase.startsWith('month_end_') || phase.startsWith('rollover_') ? await closingEffects(to) : 0;
+      const limitMs = limitForPhase(phase, effects);
+      const row = { ...result, from, to, phase, closingEffects: effects, limitMs, status: 'completed_and_ui_refreshed' };
+      await persistTiming(row);
+      expect(row.elapsedMs, `advance ${from}→${to}: UI ${row.clickToUsableUiMs} ms, durable ${row.clickToFirstDurableCompletedMs} ms`)
+        .toBeLessThanOrEqual(limitMs);
+      return row;
+    } catch (error) {
+      await captureContinueFailure(target, from, to, error);
+      throw error;
+    }
+  };
   while (currentDate < monthEnd) {
-    const expectedDate = new Date(`${currentDate}T00:00:00.000Z`);
-    expectedDate.setUTCDate(expectedDate.getUTCDate() + 1);
-    const nextDate = expectedDate.toISOString().slice(0, 10);
-    const advance = page.getByRole('button', { name: 'Avançar um dia', exact: true });
-    await expect(advance).toBeEnabled();
-    const startedAt = performance.now();
-    await advance.click();
-    if (currentDate === before.world_date && captureProgressScreenshots &&
-        await page.getByRole('progressbar', { name: /Processamento do dia/ }).isVisible())
-      desktopProgressScreenshot = page.screenshot({ path: resolve(runEvidence, 'progress-desktop.png'), fullPage: true });
-    const uiReady = (async () => {
-      const displayNext = new Date(`${nextDate}T00:00:00.000Z`);
-      displayNext.setUTCDate(displayNext.getUTCDate() + 1);
-      const nextDisplayedDate = `${String(displayNext.getUTCDate()).padStart(2, '0')}/${String(displayNext.getUTCMonth() + 1).padStart(2, '0')}/${displayNext.getUTCFullYear()}`;
-      // One browser observation captures the first usable frame. Three
-      // sequential locator polls add their own latency to a short day.
-      await page.waitForFunction(({ expectedNext, expectedGameDate }) => {
-        const visible = (element: Element) => element.getClientRects().length > 0;
-        const confirmed = [...document.querySelectorAll('[role="status"]')].some(element =>
-          visible(element) && element.textContent?.includes('Avanço confirmado. Calendário e financeiro atualizados.'));
-        const next = [...document.querySelectorAll('.career-world-time p')].some(element =>
-          visible(element) && element.textContent === `Próximo dia a processar: ${expectedNext}`);
-        const finance = document.querySelector<HTMLElement>('.finance-preview');
-        const advance = document.querySelector<HTMLButtonElement>('.career-world-time button.primary-button');
-        return confirmed && next && finance !== null && visible(finance) &&
-          finance.dataset.gameDate === expectedGameDate && Boolean(finance.dataset.revision) &&
-          Boolean(finance.dataset.cashCents) && Boolean(advance && !advance.disabled) &&
-          finance.textContent?.includes('Líquido do mês');
-      }, { expectedNext: nextDisplayedDate, expectedGameDate: nextDate }, { polling: 'raf', timeout: 120_000 });
-      return performance.now();
-    })();
-    let firstDurableCompletedAt: number | null = null;
-    const durableReady = expect.poll(async () => {
-      const observed = (await admin.query<{world_date:string,status:string}>(`
-      SELECT s.world_date::text,j.status FROM saves s JOIN LATERAL (
-        SELECT status FROM save_world_advance_jobs WHERE account_id=s.account_id AND save_id=s.id
-        ORDER BY created_at DESC LIMIT 1
-      ) j ON true WHERE s.account_id=$1 AND s.id=$2`, [accountId, saveId])).rows[0];
-      if (observed?.world_date === nextDate && observed.status === 'completed' && firstDurableCompletedAt === null)
-        firstDurableCompletedAt = performance.now();
-      return observed;
-    }, { timeout: 120_000, intervals: [25, 50, 100] }).toEqual({ world_date: nextDate, status: 'completed' });
-    let usableAt: number;
-    try { [, usableAt] = await Promise.all([durableReady, uiReady]); }
-    catch (error) { await captureContinueFailure(currentDate, nextDate, error); throw error; }
-    const completedAt = Math.max(usableAt, firstDurableCompletedAt ?? usableAt);
-    const elapsedMs = completedAt - startedAt;
-    if (desktopProgressScreenshot) { await desktopProgressScreenshot; desktopProgressScreenshot = null; }
+    const nextDate = nextDay(currentDate);
     const phase = nextDate === monthEnd ? 'month_end_1' : 'daily';
-    const effects = phase === 'daily' ? 0 : await closingEffects(nextDate);
-    const limitMs = limitForPhase(phase, effects);
-    await persistTiming({ from: currentDate, to: nextDate, phase, closingEffects: effects,
-      status: 'completed_and_ui_refreshed',
-      clickAtMs: startedAt, usableAtMs: completedAt,
-      clickToFirstDurableCompletedMs: firstDurableCompletedAt === null ? null : firstDurableCompletedAt - startedAt,
-      clickToUsableUiMs: elapsedMs });
-    if (elapsedMs > limitMs) await captureContinueFailure(currentDate,nextDate,
-      `click-to-usable ${elapsedMs}ms exceeds ${limitMs}ms; UI ${usableAt-startedAt}ms; DB ${firstDurableCompletedAt === null ? 'not observed' : firstDurableCompletedAt-startedAt+'ms'}`);
-    expect(elapsedMs, `advance ${currentDate}→${nextDate} exceeded ${limitMs} ms to usable UI`).toBeLessThanOrEqual(limitMs);
+    await measureDay(page, currentDate, phase, currentDate === before.world_date ? 'progress-desktop.png' : undefined);
     if (currentDate === before.world_date) {
       await expect(observer.locator('.career-essential-date dd')).toHaveText(displayedDate(nextDate),
         { timeout: 10_000 });
@@ -576,6 +577,7 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
       });
       try {
         const mobile = await mobileContext.newPage();
+        tracePage(mobile, 'touch');
         await redirectLegacyApiRequestsForPage(mobile);
         const appOrigin = new URL(page.url()).origin;
         await mobile.goto(`${appOrigin}/login`);
@@ -585,153 +587,30 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
         await expect(mobile.getByRole('heading', { name: 'Meus jogos' })).toBeVisible();
         await mobile.goto(`${appOrigin}/career/${saveId}`);
         await expect(mobile.getByRole('heading', { name: officialClub.club_name, exact: true })).toBeVisible({ timeout: 20_000 });
-        await expect(mobile.getByRole('button', { name: 'Avançar um dia', exact: true })).toBeEnabled();
-        const mobileStartedAt = performance.now();
-        const mobileExpectedDateValue = new Date(`${currentDate}T00:00:00.000Z`);
-        mobileExpectedDateValue.setUTCDate(mobileExpectedDateValue.getUTCDate() + 1);
-        const mobileExpectedDate = mobileExpectedDateValue.toISOString().slice(0, 10);
-        await mobile.getByRole('button', { name: 'Avançar um dia', exact: true }).tap();
-        const mobileProgressScreenshot = captureProgressScreenshots &&
-          await mobile.getByRole('progressbar', { name: /Processamento do dia/ }).isVisible()
-          ? mobile.screenshot({ path: resolve(runEvidence, 'progress-mobile-landscape-844x390.png'), fullPage: true }) : null;
-        const uiReady = (async () => {
-          await expect(mobile.getByRole('status').filter({ hasText: 'Avanço confirmado. Calendário e financeiro atualizados.' })).toBeVisible();
-          await expect(mobile.getByRole('button', { name: 'Avançar um dia', exact: true })).toBeEnabled();
-          await expect(mobile.locator('.finance-preview')).toContainText('Líquido do mês');
-          return performance.now();
-        })();
-        let mobileDurableAt: number | null = null;
-        const mobileDurableReady = expect.poll(async () => {
-          const observed = (await admin.query<{world_date:string,status:string}>(`
-          SELECT s.world_date::text,j.status FROM saves s JOIN LATERAL (
-            SELECT status FROM save_world_advance_jobs WHERE account_id=s.account_id AND save_id=s.id
-            ORDER BY created_at DESC LIMIT 1
-          ) j ON true WHERE s.account_id=$1 AND s.id=$2`, [accountId, saveId])).rows[0];
-          if (observed?.world_date === mobileExpectedDate && observed.status === 'completed' && mobileDurableAt === null)
-            mobileDurableAt = performance.now();
-          return observed;
-        }, { timeout: 60_000, intervals: [100, 250, 500] }).toEqual({ world_date: mobileExpectedDate, status: 'completed' });
-        const [, mobileUsableAt] = await Promise.all([mobileDurableReady, uiReady]);
-        const mobileUsableMs = mobileUsableAt - mobileStartedAt;
-        if (mobileProgressScreenshot) await mobileProgressScreenshot;
+        const touch = await measureDay(mobile, currentDate, 'mobile_touch', 'progress-mobile-landscape-844x390.png');
         await mobile.screenshot({ path: resolve(runEvidence, 'career-mobile-landscape-post-advance-844x390.png'), fullPage: true });
         await writeFile(resolve(runEvidence, 'mobile-landscape-interaction.json'), JSON.stringify({
-          from: currentDate, to: mobileExpectedDate, touch: true,
-          clickToFirstDurableCompletedMs: mobileDurableAt === null ? null : mobileDurableAt - mobileStartedAt,
-          clickToUsableUiMs: mobileUsableMs, expectedLimitMs: dailyLimitMs,
-          result: 'completed_and_ui_refreshed'
+          runId, candidateSha, ...touch, touch: true, expectedLimitMs: touch.limitMs
         }, null, 2));
-        expect(mobileUsableMs, `mobile advance ${currentDate}→${mobileExpectedDate} exceeded ${dailyLimitMs} ms`).toBeLessThanOrEqual(dailyLimitMs);
       } finally {
         await mobileContext.close();
       }
       return;
     }
   }
-  const rolloverStartedAt = performance.now();
-  const rolloverDate = new Date(`${monthEnd}T00:00:00.000Z`);
-  rolloverDate.setUTCDate(rolloverDate.getUTCDate() + 1);
-  const firstDayNextMonth = rolloverDate.toISOString().slice(0, 10);
-  await page.getByRole('button', { name: 'Avançar um dia', exact: true }).click();
-  let firstRolloverDurableAt: number | null = null;
-  await expect.poll(async () => {
-    const observed = (await admin.query<{world_date:string,status:string}>(`
-    SELECT s.world_date::text,j.status FROM saves s JOIN LATERAL (
-      SELECT status FROM save_world_advance_jobs WHERE account_id=s.account_id AND save_id=s.id
-      ORDER BY created_at DESC LIMIT 1
-    ) j ON true WHERE s.account_id=$1 AND s.id=$2`, [accountId, saveId])).rows[0];
-    if (observed?.world_date === firstDayNextMonth && observed.status === 'completed' && firstRolloverDurableAt === null)
-      firstRolloverDurableAt = performance.now();
-    return observed;
-  }, { timeout: 120_000, intervals: [250, 500, 1_000] }).toEqual({ world_date: firstDayNextMonth, status: 'completed' });
-  await expect(page.getByRole('status').filter({ hasText: 'Avanço confirmado. Calendário e financeiro atualizados.' })).toBeVisible();
-  const afterRolloverDisplay = new Date(`${firstDayNextMonth}T00:00:00.000Z`);
-  afterRolloverDisplay.setUTCDate(afterRolloverDisplay.getUTCDate() + 1);
-  const nextDateText = `${String(afterRolloverDisplay.getUTCDate()).padStart(2, '0')}/${String(afterRolloverDisplay.getUTCMonth() + 1).padStart(2, '0')}/${afterRolloverDisplay.getUTCFullYear()}`;
-  await expect(page.getByText(`Próximo dia a processar: ${nextDateText}`, { exact: true })).toBeVisible();
-  await expect(page.locator('.finance-preview')).toContainText('Líquido do mês');
-  await expect(page.locator('.finance-preview')).toHaveAttribute('data-game-date', firstDayNextMonth);
-  await expect(page.locator('.career-world-time button.primary-button')).toBeEnabled();
-  const rolloverMs = performance.now() - rolloverStartedAt;
-  const firstRolloverEffects = await closingEffects(firstDayNextMonth);
-  await persistTiming({ from: monthEnd, to: firstDayNextMonth, phase: 'rollover_1',
-    closingEffects: firstRolloverEffects, status: 'completed_and_ui_refreshed',
-    clickToFirstDurableCompletedMs: firstRolloverDurableAt === null ? null : firstRolloverDurableAt - rolloverStartedAt,
-    clickToUsableUiMs: rolloverMs });
-  expect(rolloverMs, `month rollover ${monthEnd}→${firstDayNextMonth} exceeded ${limitForPhase('rollover_1',firstRolloverEffects)} ms to usable UI`)
-    .toBeLessThanOrEqual(limitForPhase('rollover_1',firstRolloverEffects));
+  const firstDayNextMonth = nextDay(monthEnd);
+  await measureDay(page, monthEnd, 'rollover_1');
   currentDate = firstDayNextMonth;
   const secondMonthEndValue = new Date(`${firstDayNextMonth.slice(0, 7)}-01T00:00:00.000Z`);
   secondMonthEndValue.setUTCMonth(secondMonthEndValue.getUTCMonth() + 1, 0);
   const secondMonthEnd = secondMonthEndValue.toISOString().slice(0, 10);
   while (currentDate < secondMonthEnd) {
-    const expected = new Date(`${currentDate}T00:00:00.000Z`);
-    expected.setUTCDate(expected.getUTCDate() + 1);
-    const target = expected.toISOString().slice(0, 10);
-    const startedAt = performance.now();
-    await page.getByRole('button', { name: 'Avançar um dia', exact: true }).click();
-    let firstDurableCompletedAt: number | null = null;
-    await expect.poll(async () => {
-      const observed = (await admin.query<{world_date:string,status:string}>(`
-      SELECT s.world_date::text,j.status FROM saves s JOIN LATERAL (
-        SELECT status FROM save_world_advance_jobs WHERE account_id=s.account_id AND save_id=s.id
-        ORDER BY created_at DESC LIMIT 1
-      ) j ON true WHERE s.account_id=$1 AND s.id=$2`, [accountId, saveId])).rows[0];
-      if (observed?.world_date === target && observed.status === 'completed' && firstDurableCompletedAt === null)
-        firstDurableCompletedAt = performance.now();
-      return observed;
-    }, { timeout: 120_000, intervals: [250, 500, 1_000] }).toEqual({ world_date: target, status: 'completed' });
-    await expect(page.getByRole('status').filter({ hasText: 'Avanço confirmado. Calendário e financeiro atualizados.' })).toBeVisible();
-    const displayDate = new Date(`${target}T00:00:00.000Z`);
-    displayDate.setUTCDate(displayDate.getUTCDate() + 1);
-    const displayed = `${String(displayDate.getUTCDate()).padStart(2, '0')}/${String(displayDate.getUTCMonth() + 1).padStart(2, '0')}/${displayDate.getUTCFullYear()}`;
-    await expect(page.getByText(`Próximo dia a processar: ${displayed}`, { exact: true })).toBeVisible();
-    await expect(page.locator('.finance-preview')).toContainText('Líquido do mês');
-    await expect(page.locator('.finance-preview')).toHaveAttribute('data-game-date', target);
-    await expect(page.locator('.career-world-time button.primary-button')).toBeEnabled();
-    const elapsedMs = performance.now() - startedAt;
-    const phase = target === secondMonthEnd ? 'month_end_2' : 'daily';
-    const effects = phase === 'daily' ? 0 : await closingEffects(target);
-    const limitMs = limitForPhase(phase, effects);
-    await persistTiming({ from: currentDate, to: target, phase, closingEffects: effects,
-      status: 'completed_and_ui_refreshed',
-      clickToFirstDurableCompletedMs: firstDurableCompletedAt === null ? null : firstDurableCompletedAt - startedAt,
-      clickToUsableUiMs: elapsedMs });
-    expect(elapsedMs, `advance ${currentDate}→${target} exceeded ${limitMs} ms to usable UI`).toBeLessThanOrEqual(limitMs);
+    const target = nextDay(currentDate);
+    await measureDay(page, currentDate, target === secondMonthEnd ? 'month_end_2' : 'daily');
     currentDate = target;
   }
-  const secondRolloverStartedAt = performance.now();
-  const secondRolloverValue = new Date(`${secondMonthEnd}T00:00:00.000Z`);
-  secondRolloverValue.setUTCDate(secondRolloverValue.getUTCDate() + 1);
-  const secondRollover = secondRolloverValue.toISOString().slice(0, 10);
-  let secondRolloverDurableAt: number | null = null;
-  await page.getByRole('button', { name: 'Avançar um dia', exact: true }).click();
-  await expect.poll(async () => {
-    const observed = (await admin.query<{world_date:string,status:string}>(`
-    SELECT s.world_date::text,j.status FROM saves s JOIN LATERAL (
-      SELECT status FROM save_world_advance_jobs WHERE account_id=s.account_id AND save_id=s.id
-      ORDER BY created_at DESC LIMIT 1
-    ) j ON true WHERE s.account_id=$1 AND s.id=$2`, [accountId, saveId])).rows[0];
-    if (observed?.world_date === secondRollover && observed.status === 'completed' && secondRolloverDurableAt === null)
-      secondRolloverDurableAt = performance.now();
-    return observed;
-  }, { timeout: 120_000, intervals: [250, 500, 1_000] }).toEqual({ world_date: secondRollover, status: 'completed' });
-  await expect(page.getByRole('status').filter({ hasText: 'Avanço confirmado. Calendário e financeiro atualizados.' })).toBeVisible();
-  const nextAfterSecondRollover = new Date(`${secondRollover}T00:00:00.000Z`);
-  nextAfterSecondRollover.setUTCDate(nextAfterSecondRollover.getUTCDate() + 1);
-  const nextAfterSecondRolloverText = `${String(nextAfterSecondRollover.getUTCDate()).padStart(2, '0')}/${String(nextAfterSecondRollover.getUTCMonth() + 1).padStart(2, '0')}/${nextAfterSecondRollover.getUTCFullYear()}`;
-  await expect(page.getByText(`Próximo dia a processar: ${nextAfterSecondRolloverText}`, { exact: true })).toBeVisible();
-  await expect(page.locator('.finance-preview')).toContainText('Líquido do mês');
-  await expect(page.locator('.finance-preview')).toHaveAttribute('data-game-date', secondRollover);
-  await expect(page.locator('.career-world-time button.primary-button')).toBeEnabled();
-  const secondRolloverMs = performance.now() - secondRolloverStartedAt;
-  const secondRolloverEffects = await closingEffects(secondRollover);
-  await persistTiming({ from: secondMonthEnd, to: secondRollover, phase: 'rollover_2',
-    closingEffects: secondRolloverEffects, status: 'completed_and_ui_refreshed',
-    clickToFirstDurableCompletedMs: secondRolloverDurableAt === null ? null : secondRolloverDurableAt - secondRolloverStartedAt,
-    clickToUsableUiMs: secondRolloverMs });
-  expect(secondRolloverMs, `month rollover ${secondMonthEnd}→${secondRollover} exceeded ${limitForPhase('rollover_2',secondRolloverEffects)} ms to usable UI`)
-    .toBeLessThanOrEqual(limitForPhase('rollover_2',secondRolloverEffects));
+  const secondRollover = nextDay(secondMonthEnd);
+  await measureDay(page, secondMonthEnd, 'rollover_2');
   const after = (await admin.query<{world_date:string,revision:string}>(
     'SELECT world_date::text,revision::text FROM saves WHERE account_id=$1 AND id=$2',
     [accountId, saveId])).rows[0]!;
@@ -869,73 +748,16 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
   };
   try {
     const phone = await phoneContext.newPage();
+    tracePage(phone, 'touch');
     await redirectLegacyApiRequestsForPage(phone);
     await phone.goto(`${appOrigin}/career/${saveId}`);
     await mobileStage('navigated');
     await expect(phone.getByRole('heading', { name: officialClub.club_name, exact: true })).toBeVisible();
     await phone.screenshot({ path: resolve(runEvidence, 'career-mobile-landscape-844x390.png'), fullPage: true });
     await mobileStage('career-visible');
-    const mobileAdvance = phone.getByRole('button', { name: 'Avançar um dia', exact: true });
-    await expect(mobileAdvance).toBeEnabled();
-    const mobileStartedAt = performance.now();
-    const mobileExpectedDateValue = new Date(`${secondRollover}T00:00:00.000Z`);
-    mobileExpectedDateValue.setUTCDate(mobileExpectedDateValue.getUTCDate() + 1);
-    const mobileExpectedDate = mobileExpectedDateValue.toISOString().slice(0, 10);
-    await mobileStage('before-tap', { expectedDate: mobileExpectedDate });
-    await mobileAdvance.tap();
-    await mobileStage('after-tap');
-    const mobileProgress = phone.getByRole('progressbar', { name: /Processamento do dia/ });
-    const followingDateValue = new Date(`${mobileExpectedDate}T00:00:00.000Z`);
-    followingDateValue.setUTCDate(followingDateValue.getUTCDate() + 1);
-    const followingDate = `${String(followingDateValue.getUTCDate()).padStart(2, '0')}/${String(followingDateValue.getUTCMonth() + 1).padStart(2, '0')}/${followingDateValue.getUTCFullYear()}`;
-    let mobileDurableAt: number | null = null;
-    // Observe the committed date and usable screen concurrently. A fast day
-    // may finish before the progress bar can be observed.
-    try { await Promise.all([
-      expect.poll(async () => {
-        const observed = (await admin.query<{world_date:string,status:string}>(`
-        SELECT s.world_date::text,j.status FROM saves s JOIN LATERAL (
-          SELECT status FROM save_world_advance_jobs WHERE account_id=s.account_id AND save_id=s.id
-          ORDER BY created_at DESC LIMIT 1
-        ) j ON true WHERE s.account_id=$1 AND s.id=$2`, [accountId, saveId])).rows[0];
-        if (observed?.world_date === mobileExpectedDate && observed.status === 'completed' && mobileDurableAt === null)
-          mobileDurableAt = performance.now();
-        return observed;
-      }, { timeout: 120_000, intervals: [250, 500, 1_000] }).toEqual({ world_date: mobileExpectedDate, status: 'completed' }),
-      (async () => {
-        await expect(phone.getByRole('status').filter({ hasText: 'Avanço confirmado. Calendário e financeiro atualizados.' })).toBeVisible();
-        await expect(phone.getByText(`Próximo dia a processar: ${followingDate}`, { exact: true })).toBeVisible();
-        await expect(phone.locator('.finance-preview')).toContainText('Líquido do mês');
-        await expect(phone.locator('.finance-preview')).toHaveAttribute('data-game-date', mobileExpectedDate);
-        await expect(phone.locator('.career-world-time button.primary-button')).toBeEnabled();
-      })()
-    ]); }
-    catch (cause) {
-      const observed = (await admin.query<{ world_date: string; status: string | null }>(`
-        SELECT s.world_date::text world_date,
-          (SELECT status FROM save_world_advance_jobs j WHERE j.account_id=s.account_id AND j.save_id=s.id
-           ORDER BY created_at DESC LIMIT 1) status
-        FROM saves s WHERE s.account_id=$1 AND s.id=$2`, [accountId, saveId])).rows[0];
-      await writeFile(resolve(runEvidence, 'mobile-progress-diagnostic.json'), JSON.stringify({
-        expectedDate: mobileExpectedDate, observed,
-        alerts: await phone.getByRole('alert').allTextContents(),
-        statuses: await phone.getByRole('status').allTextContents(),
-        button: await phone.locator('.career-world-time button.primary-button').allTextContents(),
-        progress: await mobileProgress.getAttribute('aria-valuetext', { timeout: 250 }).catch(() => null)
-      }, null, 2));
-      await phone.screenshot({ path: resolve(runEvidence, 'mobile-progress-failed.png'), fullPage: true }).catch(() => undefined);
-      throw cause;
-    }
-    const mobileElapsedMs = performance.now() - mobileStartedAt;
-    await mobileStage('durable-and-ui-confirmed', { elapsedMs: mobileElapsedMs });
-    if (captureProgressScreenshots && await mobileProgress.isVisible())
-      await phone.screenshot({ path: resolve(runEvidence, 'progress-mobile-landscape-844x390.png'), fullPage: true });
-    await persistTiming({ from: secondRollover, to: mobileExpectedDate, phase: 'mobile_touch',
-      closingEffects: 0, status: 'completed_and_ui_refreshed',
-      clickToFirstDurableCompletedMs: mobileDurableAt === null ? null : mobileDurableAt - mobileStartedAt,
-      clickToUsableUiMs: mobileElapsedMs });
-    await mobileStage('timing-persisted', { elapsedMs: mobileElapsedMs });
-    expect(mobileElapsedMs, `mobile advance ${secondRollover}→${mobileExpectedDate} exceeded ${dailyLimitMs} ms to usable UI`).toBeLessThanOrEqual(dailyLimitMs);
+    await mobileStage('before-tap', { expectedDate: nextDay(secondRollover) });
+    const touch = await measureDay(phone, secondRollover, 'mobile_touch', 'progress-mobile-landscape-844x390.png');
+    await mobileStage('timing-persisted', { elapsedMs: touch.elapsedMs });
     await phone.locator('[data-panel-id="finances"]').tap();
     await mobileStage('finance-opened');
     await expect(phone.getByRole('heading', { name: 'Financeiro', exact: true })).toBeVisible();

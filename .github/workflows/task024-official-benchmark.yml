@@ -9,9 +9,11 @@ on:
       - backend/migrations/0075_ai_aggregate_journal_entries.sql
       - backend/migrations/0076_ai_journal_catchup_date.sql
       - backend/migrations/0077_ai_journal_legacy_insert_guard.sql
+      - backend/migrations/0078_ai_compact_payroll_settlements.sql
       - backend/src/modules/finance/**
       - frontend/src/features/finance/**
       - frontend/tests/e2e/task024-c5.spec.ts
+      - frontend/tests/helpers/task024-c5-day.ts
       - scripts/task024-ci-summary.mjs
 
 jobs:
@@ -63,17 +65,22 @@ jobs:
           node --input-type=module -e "import pg from 'pg'; import fs from 'node:fs'; const client = new pg.Client({connectionString:process.env.DATABASE_ADMIN_URL}); await client.connect(); const result = await client.query('SELECT system_identifier::text AS id FROM pg_control_system()'); fs.appendFileSync(process.env.GITHUB_ENV, 'WORLD_TIME_EXPECTED_CLUSTER='+result.rows[0].id+'\n'); await client.end();"
       - name: Start normal application and continuous worker
         run: |
-          nohup npm run dev > "$RUNNER_TEMP/task024-dev.log" 2>&1 < /dev/null &
-          echo "$!" > "$RUNNER_TEMP/task024-dev.pid"
+          cat > "$RUNNER_TEMP/task024-start" <<'SH'
+          set -eu
+          setsid npm run dev >> "$RUNNER_TEMP/task024-dev.log" 2>&1 < /dev/null &
+          pid=$!
+          echo "$pid" > "$RUNNER_TEMP/task024-dev.pid"
           for attempt in $(seq 1 90); do
+            kill -0 "$pid" || exit 1
             if curl --silent --fail http://127.0.0.1:3000/healthz > /dev/null &&
                curl --silent --fail http://127.0.0.1:5173/ > /dev/null; then
               exit 0
             fi
             sleep 1
           done
-          cat "$RUNNER_TEMP/task024-dev.log"
           exit 1
+          SH
+          bash "$RUNNER_TEMP/task024-start"
       - name: Six official Chromium series
         run: |
           for calendar in annual annual annual crossed crossed crossed; do
@@ -81,6 +88,25 @@ jobs:
             WORLD_TIME_CALENDAR_TYPE="$calendar" npm run test:e2e -- frontend/tests/e2e/task024-c5.spec.ts
           done
           node scripts/task024-ci-summary.mjs runner-results/task024
+      - name: Restart services and repeat both calendars
+        env:
+          TASK024_C5_EVIDENCE_DIR: runner-results/restart
+        run: |
+          pid=$(cat "$RUNNER_TEMP/task024-dev.pid")
+          test "$(ps -o pgid= -p "$pid" | tr -d ' ')" = "$pid"
+          kill -TERM -- "-$pid"
+          for attempt in $(seq 1 30); do
+            if ! curl -sf http://127.0.0.1:3000/healthz >/dev/null &&
+               ! curl -sf http://127.0.0.1:5173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          if curl -sf http://127.0.0.1:3000/healthz >/dev/null ||
+             curl -sf http://127.0.0.1:5173/ >/dev/null; then exit 1; fi
+          bash "$RUNNER_TEMP/task024-start"
+          for calendar in annual crossed; do
+            WORLD_TIME_CALENDAR_TYPE="$calendar" npm run test:e2e -- frontend/tests/e2e/task024-c5.spec.ts
+          done
+          node scripts/task024-ci-summary.mjs runner-results/restart restart
       - name: Report worker stages for committed monthly closings
         if: always()
         shell: python
@@ -101,6 +127,6 @@ jobs:
           name: task024-official-${{ github.sha }}
           if-no-files-found: warn
           path: |
-            runner-results/task024
+            runner-results
             ${{ runner.temp }}/task024-dev.log
             test-results

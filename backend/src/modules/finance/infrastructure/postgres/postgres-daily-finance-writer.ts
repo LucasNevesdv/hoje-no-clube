@@ -107,9 +107,9 @@ export class PostgresDailyFinanceWriter {
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_RECEIPT_WRITE_CONFLICT');
     }
     mark('receiptsMs');
-    // The fresh batch of receipts has no useful planner statistics until commit.
-    // Keep RI probes from scanning the growing receipt table for every event.
-    const priorSeqScan = plan.events.length
+    // The freshly inserted receipts, events and club postings may precede their
+    // first ANALYZE. Use the parent key indexes for FK checks throughout the batch.
+    const priorSeqScan = plan.events.length || aiDailyPostings.length || aiLateSettlements.length
       ? (await this.measuredQuery('SELECT current_setting(\'enable_seqscan\') AS setting')).rows[0]?.setting
       : null;
     if (priorSeqScan !== null) {
@@ -134,7 +134,6 @@ export class PostgresDailyFinanceWriter {
         'COPY event_outbox(event_id,account_id,save_id) FROM STDIN WITH (FORMAT csv)', rows);
       if (count !== batch.length) throw new Error('FINANCE_DAILY_OUTBOX_WRITE_CONFLICT');
     }
-    if (priorSeqScan !== null) await this.measuredQuery(`SET LOCAL enable_seqscan = ${priorSeqScan}`);
     mark('outboxMs');
     recordRows('aiDailyPostings', aiDailyPostings.length, 5000);
     for (const batch of chunks(aiDailyPostings)) {
@@ -217,6 +216,7 @@ export class PostgresDailyFinanceWriter {
       if (result.rowCount !== 2*aiLateSettlements.length)
         throw new Error('FINANCE_AI_LATE_JOURNAL_WRITE_CONFLICT');
     }
+    if (priorSeqScan !== null) await this.measuredQuery(`SET LOCAL enable_seqscan = ${priorSeqScan}`);
     mark('aiJournalMs');
     recordRows('transactions', plan.settlements.length, 5000);
     for (const batch of chunks(plan.settlements)) {

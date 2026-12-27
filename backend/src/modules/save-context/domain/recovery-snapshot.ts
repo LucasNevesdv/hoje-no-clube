@@ -40,7 +40,9 @@ const financeCommandEventTypes = new Map([
   ["finance.movement-reversal", "finance.movement-reversed"],
   ["finance.infrastructure-financing", "finance.infrastructure-financing-recorded"]
 ]);
-const financeEventTypes = new Set(financeCommandEventTypes.values());
+const compactSettlementSource = "finance.ai-summary-settlement";
+const compactSettlementEvent = "finance.ai-summary-settled";
+const financeEventTypes = new Set([...financeCommandEventTypes.values(), compactSettlementEvent]);
 const obligationEventTypes = new Set([
   "finance.obligation-recorded", "finance.obligation-settled",
   "finance.obligation-insufficient-funds", "finance.obligation-shortfall-updated",
@@ -65,6 +67,10 @@ function isCalendarDate(value: JsonValue | undefined): value is string {
   if (Number(value.slice(0, 4)) < 1) return false;
   const parsed = new Date(`${value}T00:00:00.000Z`);
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+function jsonObject(value: JsonValue | undefined): SnapshotRow | undefined {
+  return value && typeof value === "object" && !Array.isArray(value) ? value : undefined;
 }
 
 export function upgradeRecoveryCopy(source: RecoverySnapshot): RecoverySnapshot {
@@ -714,6 +720,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   const financeById = new Map<string, SnapshotRow>();
   const financeSources = new Set<string>();
   const financeEventIds = new Set<string>();
+  const compactSettlementClubs = new Map<string,string>();
   for (const item of financeTransactions) {
     const id = String(item.transaction_id);
     const sourceIdentity = `${String(item.source_type)}\u0000${String(item.source_id)}`;
@@ -721,20 +728,48 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     const event = eventsById.get(String(item.event_id));
     const command = commandsById.get(String(item.command_id));
     const isObligationSettlement = item.transaction_type === "obligation_payment" || item.transaction_type === "obligation_receipt";
-    const expectedEventType = isObligationSettlement ? "finance.obligation-settled" : financeCommandEventTypes.get(String(command?.command_type));
-    const eventPayload = event?.payload && typeof event.payload === "object" && !Array.isArray(event.payload)
-      ? event.payload as Record<string, JsonValue>
-      : null;
-    const sourceCoherent = isObligationSettlement
+    const isCompactSettlement = item.source_type === compactSettlementSource;
+    const expectedEventType = isCompactSettlement ? compactSettlementEvent :
+      isObligationSettlement ? "finance.obligation-settled" : financeCommandEventTypes.get(String(command?.command_type));
+    const eventPayload = jsonObject(event?.payload);
+    let sourceCoherent = isObligationSettlement
       ? item.source_type === "finance.obligation-settlement" && item.source_id === String(eventPayload?.obligationId) &&
         String(eventPayload?.amountCents) === String(item.amount_cents)
       : item.transaction_type === "movement_reversal"
       ? item.source_type === "system.reversal" && item.source_id === item.original_transaction_id &&
         eventPayload?.originalTransactionId === item.original_transaction_id
       : eventPayload?.sourceType === item.source_type && eventPayload?.sourceId === item.source_id;
-    const validCommandType = isObligationSettlement
+    const validCommandType = isCompactSettlement ? command?.command_type === "finance.obligations-pay-category" : isObligationSettlement
       ? ["finance.obligations-process-due", "finance.obligations-process-due-step", "finance.obligations-pay-category"].includes(String(command?.command_type))
       : Boolean(expectedEventType);
+    if (isCompactSettlement) {
+      const club = eventPayload?.clubId;
+      const due = eventPayload?.dueDate;
+      const category = eventPayload?.category;
+      sourceCoherent = false;
+      if (typeof club === "string" && isCalendarDate(due) &&
+          (category === "salario_jogadores" || category === "salario_funcionarios")) {
+        const competence = due.slice(0, 7) + "-01";
+        const postingKey = `${club}\u0000${competence}\u0000${due}`;
+        const posting = aiDailyPostingKeys.get(postingKey);
+        const players = category === "salario_jogadores";
+        const gross = parseStoredInteger(players ? posting?.player_salary_cents : posting?.staff_salary_cents, false, true);
+        const paidAtDue = parseStoredInteger(players ? posting?.paid_player_salary_cents : posting?.paid_staff_salary_cents, false, true);
+        const paidLate = aiLateSettlementTotals.get(`${postingKey}\u0000${category}`) ?? 0n;
+        const receipt = jsonObject(command?.result);
+        const receiptPayments = Array.isArray(receipt?.paid) ? receipt.paid.map(jsonObject)
+          .filter(payment => payment?.transactionId === id) : [];
+        sourceCoherent = item.transaction_type === "obligation_payment" && item.original_transaction_id === null &&
+          item.source_id === JSON.stringify([club, competence, due, category]) &&
+          isCalendarDate(item.game_date) && item.game_date > due && isCalendarDate(posting?.posted_game_date) &&
+          item.game_date >= posting.posted_game_date && gross !== null && paidAtDue !== null &&
+          amount === gross - paidAtDue - paidLate && eventPayload?.amountCents === item.amount_cents &&
+          outboxEventIds.has(String(item.event_id)) && receipt?.clubId === club && receipt.category === category &&
+          receipt.revision === event?.aggregate_revision && receiptPayments.length === 1 &&
+          receiptPayments[0]?.eventId === item.event_id && receiptPayments[0]?.amountCents === item.amount_cents;
+        if (sourceCoherent) compactSettlementClubs.set(id, club);
+      }
+    }
     if (amount === null) issues.push("FINANCE_MONEY_VALUE_INVALID");
     if (financeById.has(id) || financeSources.has(sourceIdentity) ||
         !["club_transfer", "movement_reversal", "infrastructure_financing", "obligation_payment", "obligation_receipt"].includes(String(item.transaction_type)) ||
@@ -829,6 +864,13 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
       if (txEntries.length !== 2 || cash.length !== 1 || debt.length !== 1 || cash[0]?.club_id !== debt[0]?.club_id) {
         issues.push("FINANCE_FINANCING_POSTINGS_INVALID");
       }
+    } else if (tx.source_type === compactSettlementSource) {
+      const club = compactSettlementClubs.get(id);
+      const validLeg = (number: number, code: string, cents: bigint) => txEntries.some(entry =>
+        entry.entry_number === number && entry.account_code === code && entry.club_id === club &&
+        entry.counterparty_club_id === null && validEntryAmounts.get(entry) === cents);
+      if (!club || txEntries.length !== 2 || !validLeg(1, "cash", -amount) || !validLeg(2, "operational_expense", amount))
+        issues.push("FINANCE_AI_SUMMARY_POSTINGS_INVALID");
     } else if (tx.transaction_type === "obligation_payment" || tx.transaction_type === "obligation_receipt") {
       const obligationId = String(tx.source_id);
       const obligation = obligationById.get(obligationId);

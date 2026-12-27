@@ -48,3 +48,87 @@ describe("recovery copy of AI aggregate journal",()=>{
     expect(issues.filter(issue=>issue.startsWith("FINANCE_AI_JOURNAL"))).toEqual([]);
   });
 });
+
+function manualPaymentCopy(version: 0 | 1) {
+  const owner = {account_id:"account",save_id:"save"};
+  const amount = "9007199254740993";
+  const fact = {...posting, source_sha256:"fixture", tv_count:1, sponsor_count:0,
+    player_salary_count:0, staff_salary_count:1, staff_salary_cents:"9007199254740994", journal_version:version};
+  const snapshotCopy = snapshot(version === 1 ? [leg(1,"cash","100"),leg(2,"operational_revenue","-100")] : [],fact);
+  const {tables,save} = snapshotCopy;
+  const date = "2027-02-04";
+  const category = "salario_funcionarios";
+  save.world_date = date;
+  save.revision = "3";
+  const payload = {clubId:"club",category,dueDate:fact.due_date,amountCents:amount,transactionId:"payment"};
+  const receipt = {clubId:"club",category,revision:"3",paid:[{eventId:"manual",transactionId:"payment",amountCents:amount}]};
+  tables.save_worlds = [{...owner, status:"ready",world_date:date,source_sha256:"fixture",selected_club_id:"club"}];
+  tables.catalog_import_versions = [{source_sha256:"fixture"}];
+  tables.catalog_countries = [{source_sha256:"fixture",id:"country"}];
+  tables.catalog_divisions = [{source_sha256:"fixture",id:"division"}];
+  tables.catalog_clubs = [{source_sha256:"fixture",id:"club",country_id:"country",division_id:"division"}];
+  tables.save_world_clubs = [{...owner,club_id:"club",balance_cents:amount}];
+  tables.save_finance_openings = [{...owner,club_id:"club",source_sha256:"fixture",
+    opening_source:"snapshot_v1",opening_balance_cents:amount}];
+  tables.command_receipts = [
+    {...owner,command_id:"batch"}, {...owner,command_id:"d02",command_type:"finance.obligations-pay-category",result:receipt}
+  ];
+  tables.events = [
+    {...owner,command_id:"batch",aggregate_revision:"1",event_type:"finance.ai-monthly-posted",event_id:"event",effective_game_date:fact.posted_game_date},
+    {...owner,command_id:"batch",aggregate_revision:"2",event_type:"finance.ai-late-settled",event_id:"late",effective_game_date:"2027-02-03"},
+    {...owner,command_id:"d02",aggregate_revision:"3",event_type:"finance.ai-summary-settled",event_id:"manual",effective_game_date:date,payload}
+  ];
+  tables.event_outbox = tables.events.map(event => ({...owner,event_id:event.event_id!}));
+  tables.save_finance_ai_late_settlements = [{...owner,club_id:"club",competence:fact.competence,due_date:fact.due_date,
+    payment_date:"2027-02-03",category,amount_cents:"1",event_id:"late",journal_version:version}];
+  if (version === 1) for (const [number,code,cents] of [[1,"cash","-1"],[2,"operational_expense","1"]] as const)
+    tables.save_finance_ai_journal_entries!.push({...leg(number,code,cents),source_kind:"late",payment_date:"2027-02-03",category,event_id:"late"});
+  tables.save_finance_transactions = [{...owner,source_sha256:"fixture",transaction_id:"payment",transaction_type:"obligation_payment",
+    source_type:"finance.ai-summary-settlement",source_id:JSON.stringify(["club",fact.competence,fact.due_date,category]),
+    source_fingerprint:"a".repeat(64),currency:"BRL",game_date:date,amount_cents:amount,original_transaction_id:null,
+    command_id:"d02",event_id:"manual"}];
+  tables.save_finance_entries = [
+    {entry_number:1,account_code:"cash",amount_cents:`-${amount}`},
+    {entry_number:2,account_code:"operational_expense",amount_cents:amount}
+  ].map(entry => ({...owner,...entry,source_sha256:"fixture",club_id:"club",transaction_id:"payment",counterparty_club_id:null}));
+  return {snapshotCopy,tables,payload,receipt};
+}
+
+describe("recovery of a manual D02 settlement on compact payroll", () => {
+  it.each([0,1] as const)("accepts the full remaining cents with journal version %i",version => {
+    expect(diagnoseSnapshot(manualPaymentCopy(version).snapshotCopy)).toEqual([]);
+  });
+
+  it("rejects a wrong origin, category, amount, receipt, event or account", () => {
+    const invalidChanges: Array<(copy:ReturnType<typeof manualPaymentCopy>) => void> = [
+      ({tables}) => { tables.save_finance_transactions![0]!.source_id = '["other","2027-01-01","2027-01-31","salario_funcionarios"]'; },
+      ({payload}) => { payload.category = "salario_jogadores"; },
+      ({tables}) => { tables.save_finance_ai_daily_postings![0]!.staff_salary_cents = "9007199254740995"; },
+      ({tables}) => { tables.save_finance_transactions![0]!.transaction_type = "obligation_receipt"; },
+      ({receipt}) => { receipt.paid[0]!.eventId = "late"; },
+      ({tables}) => { tables.command_receipts![1]!.command_type = "finance.obligations-process-due"; },
+      ({tables}) => { tables.events![2]!.event_type = "finance.obligation-settled"; },
+      ({tables}) => { tables.event_outbox!.pop(); }
+    ];
+    for (const change of invalidChanges) {
+      const copy = manualPaymentCopy(1);
+      change(copy);
+      expect(diagnoseSnapshot(copy.snapshotCopy)).toContain("FINANCE_TRANSACTION_INVALID");
+    }
+    const {tables,snapshotCopy} = manualPaymentCopy(1);
+    tables.save_finance_transactions![0]!.account_id = "other";
+    expect(diagnoseSnapshot(snapshotCopy)).toContain("CROSS_SAVE_REFERENCE:save_finance_transactions");
+    tables.save_finance_transactions = [];
+    expect(diagnoseSnapshot(snapshotCopy)).toContain("FINANCE_EVENT_ORPHANED");
+  });
+
+  it("rejects a missing, misdirected or incorrectly classified leg", () => {
+    const {tables,snapshotCopy} = manualPaymentCopy(0);
+    const expense = tables.save_finance_entries!.pop()!;
+    expect(diagnoseSnapshot(snapshotCopy)).toContain("FINANCE_AI_SUMMARY_POSTINGS_INVALID");
+    tables.save_finance_entries!.push({...expense,account_code:"operational_revenue"});
+    expect(diagnoseSnapshot(snapshotCopy)).toContain("FINANCE_AI_SUMMARY_POSTINGS_INVALID");
+    tables.save_finance_entries![1] = {...expense,club_id:"other"};
+    expect(diagnoseSnapshot(snapshotCopy)).toContain("FINANCE_AI_SUMMARY_POSTINGS_INVALID");
+  });
+});

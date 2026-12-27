@@ -235,7 +235,10 @@ export function createFinanceApplication(
           const career = await requireReadyCareer(tx, context, expectedRevision);
           const original = await tx.finance.findTransaction(context, originalId);
           if (!original || original.type === "movement_reversal") throw new FinanceMovementNotFoundError();
-          if (await tx.finance.isObligationSettlement(context, originalId)) throw new FinanceObligationHasSettlementError();
+          if ((original.type === "obligation_payment" && original.sourceType === "finance.ai-summary-settlement") ||
+              await tx.finance.isObligationSettlement(context, originalId)) {
+            throw new FinanceObligationHasSettlementError();
+          }
           const sourceType = "system.reversal";
           const sourceId = original.transactionId;
           const fingerprint = services.payloadHasher.hash({

@@ -241,7 +241,9 @@ export class PostgresFinanceStore implements FinanceStore {
           WHEN original.transaction_type='club_transfer' THEN 'Transferência'
           WHEN accounts.revenue<>0 THEN 'Receita'
           WHEN accounts.expense<>0 THEN 'Despesa' ELSE 'Outros' END AS original_classification,
-        COALESCE(o.category,original_obligation.category,'Outros') AS category,
+        COALESCE(o.category,original_obligation.category,
+          CASE WHEN t.transaction_type='obligation_payment' AND t.source_type='finance.ai-summary-settlement'
+            AND t.source_id IS JSON ARRAY THEN t.source_id::jsonb->>3 END,'Outros') AS category,
         CASE WHEN o.source_type='salary.ai-payroll-group' THEN o.obligation_id
           WHEN original_obligation.source_type='salary.ai-payroll-group' THEN original_obligation.obligation_id
           ELSE NULL END AS group_obligation_id,
@@ -1039,28 +1041,11 @@ export class PostgresFinanceStore implements FinanceStore {
     category?: string | null): Promise<FinanceObligation[]> {
     const result=await this.executor.query<{
       club_id:string;competence:string;due_date:string;category:string;amount_cents:string;event_id:string;
-    }>(`WITH remaining AS (
-      SELECT p.club_id,p.competence::text,p.due_date::text,p.event_id::text,
-        v.category,(v.total_cents-v.paid_cents-COALESCE((
-          SELECT sum(l.amount_cents) FROM save_finance_ai_late_settlements l
-           WHERE l.account_id=p.account_id AND l.save_id=p.save_id AND l.club_id=p.club_id
-             AND l.competence=p.competence AND l.due_date=p.due_date
-             AND l.category=v.category),0)-COALESCE((
-          SELECT sum(t.amount_cents) FROM save_finance_transactions t
-           WHERE t.account_id=p.account_id AND t.save_id=p.save_id
-             AND t.source_type='finance.ai-summary-settlement'
-             AND t.source_id::jsonb=jsonb_build_array(p.club_id,p.competence::text,p.due_date::text,v.category)
-        ),0))::bigint AS amount_cents
-      FROM save_finance_ai_daily_postings p
-      CROSS JOIN LATERAL (VALUES
-        ('salario_jogadores'::text,p.player_salary_cents,p.paid_player_salary_cents),
-        ('salario_funcionarios'::text,p.staff_salary_cents,p.paid_staff_salary_cents)
-      ) v(category,total_cents,paid_cents)
-      WHERE p.account_id=$1 AND p.save_id=$2 AND p.due_date<$3::date
-        AND ($4::text IS NULL OR p.club_id=$4)
-        AND ($5::text IS NULL OR v.category=$5)
-    ) SELECT club_id,competence,due_date,category,amount_cents::text,event_id
-        FROM remaining WHERE amount_cents>0 ORDER BY due_date,club_id,category`,
+    }>(`SELECT club_id,competence::text,due_date::text,category,amount_cents::text,event_id::text
+        FROM save_finance_ai_payroll_residuals
+        WHERE account_id=$1 AND save_id=$2 AND due_date<$3::date AND amount_cents>0
+          AND ($4::text IS NULL OR club_id=$4) AND ($5::text IS NULL OR category=$5)
+        ORDER BY due_date,club_id,category`,
       [context.accountId,context.saveId,gameDate,clubId??null,category??null]);
     return result.rows.map(row=>{
       const sourceId=JSON.stringify([row.club_id,row.competence,row.due_date,row.category]);
