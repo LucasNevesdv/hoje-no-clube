@@ -24,8 +24,9 @@ jobs:
         image: postgres:18.6
         env:
           POSTGRES_HOST_AUTH_METHOD: trust
+          PGPORT: '5433'
         ports:
-          - 5433:5432
+          - 5433:5433
         options: >-
           --health-cmd "pg_isready -U postgres"
           --health-interval 10s
@@ -80,6 +81,19 @@ jobs:
             WORLD_TIME_CALENDAR_TYPE="$calendar" npm run test:e2e -- frontend/tests/e2e/task024-c5.spec.ts
           done
           node scripts/task024-ci-summary.mjs runner-results/task024
+      - name: Report worker stages for committed monthly closings
+        if: always()
+        shell: python
+        run: |
+          import json, os, pathlib
+          log = pathlib.Path(os.environ['RUNNER_TEMP'], 'task024-dev.log')
+          if log.exists():
+              for line in log.read_text(errors='replace').splitlines():
+                  for marker in ('FUTEBAS_C5_DAY_COMMIT ', 'FUTEBAS_C5_CURRENT_FINANCE_COMMIT '):
+                      if marker in line:
+                          record = json.loads(line.split(marker, 1)[1])
+                          if record.get('writeMs', 0) > 100 or record.get('commitMs', 0) > 500 or record.get('readMs', 0) > 500:
+                              print('MONTHLY_PROFILE', json.dumps(record))
       - name: Upload browser, PostgreSQL and worker evidence
         if: always()
         uses: actions/upload-artifact@v4
