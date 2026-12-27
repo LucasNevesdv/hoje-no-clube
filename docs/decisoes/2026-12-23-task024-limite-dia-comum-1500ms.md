@@ -1,5 +1,7 @@
 # TASK-024 — critério de latência para dia comum
 
+O limite mensal vigente desde 27/12 é 5.000 ms. [Decisão posterior de Lucas](2026-12-27-task024-fechamento-5000ms.md)
+
 Em 23/12/2026, Lucas corrigiu explicitamente a interpretação do critério de tempo da TASK-024:
 
 - avanço de dia comum: no máximo **1.500 ms**, do clique até a data e os efeitos daquele dia estarem utilizáveis na interface;

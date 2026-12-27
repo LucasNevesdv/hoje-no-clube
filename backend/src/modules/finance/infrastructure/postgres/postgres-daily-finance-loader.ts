@@ -228,55 +228,48 @@ export class PostgresDailyFinanceLoader {
   }
 
   private async loadBalances(context: SaveContext, career: FinanceCareer, clubIds: string[]): Promise<Map<string, bigint>> {
-    // Once every club has a financial opening, the opening is the authoritative
-    // base for cash. Older and partially initialized saves use the original
-    // catalog/snapshot fallback below.
-    const openings = await this.db.query<{ club_id: string; cents: string }>(
-      `SELECT o.club_id,(o.opening_balance_cents::numeric+COALESCE((
-           SELECT sum(e.amount_cents)::numeric FROM save_finance_entries e
-            WHERE e.account_id=o.account_id AND e.save_id=o.save_id
-              AND e.club_id=o.club_id AND e.account_code='cash'
-         ),0)+COALESCE((SELECT sum(p.cash_delta_cents)::numeric
-           FROM save_finance_ai_daily_postings p WHERE p.account_id=o.account_id
-             AND p.save_id=o.save_id AND p.club_id=o.club_id),0)
-           -COALESCE((SELECT sum(l.amount_cents)::numeric FROM save_finance_ai_late_settlements l
-             WHERE l.account_id=o.account_id AND l.save_id=o.save_id AND l.club_id=o.club_id),0))::text AS cents
-         FROM save_finance_openings o
-        WHERE o.account_id=$1 AND o.save_id=$2`, [context.accountId,context.saveId]);
-    const expected = new Set(clubIds);
-    if (expected.size > 0 && openings.rows.length === expected.size &&
-        openings.rows.every(row => expected.delete(row.club_id))) {
-      const balances = new Map(openings.rows.map(row => [row.club_id,BigInt(row.cents)]));
-      if (career.selectedClubId && !balances.has(career.selectedClubId))
-        throw new Error('FINANCE_DAILY_SELECTED_CLUB_MISSING');
-      return balances;
-    }
     const result = await this.db.query<{ club_id: string; cents: string | null }>(
-      `SELECT c.id AS club_id,
-         (COALESCE(o.opening_balance_cents,
+      `WITH openings AS (
+         SELECT club_id,opening_balance_cents FROM save_finance_openings
+         WHERE account_id=$1 AND save_id=$2
+       ), coverage AS (
+         -- The caller can request a subset. Use just the openings only when
+         -- they cover exactly the same nonempty set of clubs.
+         SELECT cardinality($3::text[])>0 AND NOT EXISTS (
+           SELECT 1 FROM openings o FULL JOIN unnest($3::text[]) requested(club_id) USING (club_id)
+           WHERE o.club_id IS NULL OR requested.club_id IS NULL
+         ) AS complete
+       ), bases AS (
+         SELECT club_id,opening_balance_cents AS cents FROM openings WHERE (SELECT complete FROM coverage)
+         UNION ALL
+         SELECT c.id,COALESCE(o.opening_balance_cents,
            CASE WHEN s.world_model=1 THEN snapshot_club.balance_cents
                 WHEN club_override.field_overrides ? 'balanceCents'
                   THEN (club_override.field_overrides->>'balanceCents')::bigint
-                ELSE base_club.balance_cents END)::numeric + COALESCE((
-           SELECT sum(e.amount_cents)::numeric FROM save_finance_entries e
-            WHERE e.account_id=s.account_id AND e.save_id=s.id
-              AND e.club_id=c.id AND e.account_code='cash'
-         ),0)+COALESCE((SELECT sum(p.cash_delta_cents)::numeric
-           FROM save_finance_ai_daily_postings p WHERE p.account_id=s.account_id
-             AND p.save_id=s.id AND p.club_id=c.id),0)
-           -COALESCE((SELECT sum(l.amount_cents)::numeric FROM save_finance_ai_late_settlements l
-             WHERE l.account_id=s.account_id AND l.save_id=s.id AND l.club_id=c.id),0))::text AS cents
+                ELSE base_club.balance_cents END)
          FROM saves s JOIN catalog_clubs c ON c.source_sha256=s.catalog_version_sha256
-         LEFT JOIN save_finance_openings o ON o.account_id=s.account_id AND o.save_id=s.id
-           AND o.club_id=c.id
+         LEFT JOIN openings o ON o.club_id=c.id
          LEFT JOIN save_world_clubs snapshot_club ON snapshot_club.account_id=s.account_id
            AND snapshot_club.save_id=s.id AND snapshot_club.club_id=c.id AND s.world_model=1
          LEFT JOIN catalog_world_club_base base_club ON base_club.source_sha256=s.catalog_version_sha256
-           AND base_club.projection_version=s.world_base_version AND base_club.club_id=c.id
-           AND s.world_model=2
+           AND base_club.projection_version=s.world_base_version AND base_club.club_id=c.id AND s.world_model=2
          LEFT JOIN save_world_club_overrides club_override ON club_override.account_id=s.account_id
            AND club_override.save_id=s.id AND club_override.club_id=c.id AND s.world_model=2
-        WHERE s.account_id=$1 AND s.id=$2`, [context.accountId, context.saveId]);
+         WHERE s.account_id=$1 AND s.id=$2 AND NOT (SELECT complete FROM coverage)
+       ), movements AS (
+         SELECT club_id,sum(amount_cents) AS cents FROM save_finance_entries
+         WHERE account_id=$1 AND save_id=$2 AND account_code='cash' GROUP BY club_id
+         UNION ALL
+         SELECT club_id,sum(cash_delta_cents) FROM save_finance_ai_daily_postings
+         WHERE account_id=$1 AND save_id=$2 GROUP BY club_id
+         UNION ALL
+         SELECT club_id,-sum(amount_cents) FROM save_finance_ai_late_settlements
+         WHERE account_id=$1 AND save_id=$2 GROUP BY club_id
+       ), deltas AS (
+         SELECT club_id,sum(cents) AS cents FROM movements GROUP BY club_id
+       )
+       SELECT b.club_id,(b.cents+COALESCE(d.cents,0))::text AS cents
+       FROM bases b LEFT JOIN deltas d USING (club_id)`, [context.accountId,context.saveId,clubIds]);
     const balances = new Map<string, bigint>();
     for (const row of result.rows) {
       if (row.cents === null) throw new Error('FINANCE_DAILY_OPENING_MISSING');

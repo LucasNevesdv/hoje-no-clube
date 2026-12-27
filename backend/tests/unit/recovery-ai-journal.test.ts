@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diagnoseSnapshot, type RecoverySnapshot, type SnapshotRow } from "../../src/modules/save-context/domain/recovery-snapshot.js";
+import { diagnoseSnapshot, loadSaveSnapshot, upgradeRecoveryCopy, type RecoverySnapshot, type SnapshotRow } from "../../src/modules/save-context/domain/recovery-snapshot.js";
 
 const posting = {
   account_id:"account",save_id:"save",club_id:"club",competence:"2027-01-01",
@@ -130,5 +130,72 @@ describe("recovery of a manual D02 settlement on compact payroll", () => {
     expect(diagnoseSnapshot(snapshotCopy)).toContain("FINANCE_AI_SUMMARY_POSTINGS_INVALID");
     tables.save_finance_entries![1] = {...expense,club_id:"other"};
     expect(diagnoseSnapshot(snapshotCopy)).toContain("FINANCE_AI_SUMMARY_POSTINGS_INVALID");
+  });
+});
+
+function sourceJournalCopy() {
+  const {snapshotCopy, tables} = manualPaymentCopy(0);
+  const daily = tables.save_finance_ai_daily_postings![0]!;
+  const late = tables.save_finance_ai_late_settlements![0]!;
+  Object.assign(daily, {journal_version:2, tv_cents:"9007199254740995", sponsor_cents:"19", sponsor_count:1,
+    player_salary_cents:"3", player_salary_count:1, paid_player_salary_cents:"3", paid_staff_salary_cents:"5",
+    staff_salary_cents:"18014398509481995", cash_delta_cents:"9007199254741006"});
+  Object.assign(late, {journal_version:2, amount_cents:"9007199254740997"});
+  return {snapshotCopy, daily, late};
+}
+
+describe("recovery of the source-based v2 AI journal", () => {
+  it("copies and reloads only exact source cents for all four due categories and late payroll", () => {
+    const {snapshotCopy, daily, late} = sourceJournalCopy();
+    const saved = JSON.stringify(upgradeRecoveryCopy(snapshotCopy));
+    const loaded = loadSaveSnapshot(JSON.parse(saved));
+    expect(loaded.tables.save_finance_ai_daily_postings).toEqual([daily]);
+    expect(loaded.tables.save_finance_ai_late_settlements).toEqual([late]);
+    expect(loaded.tables.save_finance_ai_journal_entries).toEqual([]);
+    expect(loaded.tables).not.toHaveProperty("save_finance_ai_effective_journal");
+    expect(saved).not.toContain("journal_cents");
+  });
+
+  it("checks each source amount, exact cash delta and outstanding salary before loading", () => {
+    const corrupt: Array<(copy: ReturnType<typeof sourceJournalCopy>) => void> = [
+      ({daily}) => { daily.tv_cents = Number(daily.tv_cents); },
+      ({daily}) => { delete daily.sponsor_cents; },
+      ({daily}) => { daily.paid_player_salary_cents = "-3"; },
+      ({daily}) => { daily.paid_staff_salary_cents = "6"; },
+      ({daily}) => { daily.cash_delta_cents = "9007199254741007"; },
+      ({late}) => { late.amount_cents = Number(late.amount_cents); },
+      ({late}) => { late.amount_cents = "18014398509481995"; },
+      ({late}) => { late.category = "patrocinio"; }
+    ];
+    for (const change of corrupt) {
+      const copy = sourceJournalCopy();
+      change(copy);
+      expect(() => loadSaveSnapshot(copy.snapshotCopy)).toThrow(/FINANCE_AI/);
+    }
+  });
+
+  it("preserves v1 physical pairs alongside v2 source facts and refuses additional legs for v2", () => {
+    const {snapshotCopy, tables} = manualPaymentCopy(1);
+    const journal = tables.save_finance_ai_journal_entries!;
+    const lateLegs = journal.splice(2);
+    tables.save_finance_ai_late_settlements![0]!.journal_version = 2;
+    expect(loadSaveSnapshot(JSON.parse(JSON.stringify(upgradeRecoveryCopy(snapshotCopy)))).tables
+      .save_finance_ai_journal_entries).toEqual(journal);
+    journal.push(...lateLegs);
+    expect(() => loadSaveSnapshot(snapshotCopy)).toThrow("FINANCE_AI_JOURNAL_ENTRY_INVALID");
+    journal.splice(2);
+    tables.save_finance_ai_daily_postings![0]!.journal_version = 2;
+    expect(() => loadSaveSnapshot(snapshotCopy)).toThrow("FINANCE_AI_JOURNAL_ENTRY_INVALID");
+  });
+
+  it("rejects an additional positional journal or copied view rows for a v2 fact", () => {
+    const {snapshotCopy, daily, late} = sourceJournalCopy();
+    for (const fact of [daily, late]) {
+      fact.journal_cents = ["-9007199254740997","9007199254740997"];
+      expect(() => loadSaveSnapshot(snapshotCopy)).toThrow("FINANCE_AI_JOURNAL_ENTRY_INVALID");
+      delete fact.journal_cents;
+    }
+    snapshotCopy.tables.save_finance_ai_effective_journal = [leg(1,"cash","100")];
+    expect(() => loadSaveSnapshot(snapshotCopy)).toThrow("FINANCE_AI_JOURNAL_ENTRY_INVALID");
   });
 });

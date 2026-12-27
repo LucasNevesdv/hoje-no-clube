@@ -30,7 +30,8 @@ async function observeCommit(db: Pool, account: string, save: string, club: stri
       WHERE s.account_id=$1 AND s.id=$2 AND coalesce(s.current_club_id,s.club_id)=$3
         AND s.world_date=$5::date AND EXISTS (SELECT 1 FROM save_world_advance_jobs j
           WHERE j.account_id=s.account_id AND j.save_id=s.id AND j.status='completed'
-            AND j.origin_date=$4::date AND j.target_date=$5::date)`, [account, save, club, from, to]);
+            AND j.origin_date=$4::date AND j.target_date=$5::date AND j.cursor_date=s.world_date
+            AND s.revision>j.requested_revision)`, [account, save, club, from, to]);
     if (row?.cash != null)
       commit = { observedAtMs: performance.timeOrigin + performance.now(), revision: row.revision, cashCents: row.cash };
     return commit !== undefined;
@@ -117,7 +118,8 @@ export async function observeDay(page: Page, db: Pool, account: string, save: st
     // with its own timeOrigin before comparing their observations.
     const clickToFirstDurableCompletedMs = commit.observedAtMs - ui.clickAtMs;
     expect(clickToFirstDurableCompletedMs).toBeGreaterThanOrEqual(0);
-    return { ...ui, input, durableAtMs: commit.observedAtMs, clickToFirstDurableCompletedMs,
+    return { ...ui, input, durableAtMs: commit.observedAtMs, durableRevision: commit.revision,
+      durableCashCents: commit.cashCents, clickToFirstDurableCompletedMs,
       elapsedMs: Math.max(ui.clickToUsableUiMs, clickToFirstDurableCompletedMs) };
   } catch (cause) {
     const browser = await probe.evaluate(probe => probe.read()).catch(() => null);

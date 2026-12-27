@@ -10,6 +10,7 @@ on:
       - backend/migrations/0076_ai_journal_catchup_date.sql
       - backend/migrations/0077_ai_journal_legacy_insert_guard.sql
       - backend/migrations/0078_ai_compact_payroll_settlements.sql
+      - backend/migrations/0079_ai_inline_journal.sql
       - backend/src/modules/finance/**
       - frontend/src/features/finance/**
       - frontend/tests/e2e/task024-c5.spec.ts
@@ -91,6 +92,8 @@ jobs:
       - name: Restart services and repeat both calendars
         env:
           TASK024_C5_EVIDENCE_DIR: runner-results/restart
+          E2E_C5_FINANCE_REFRESH_FAILURE: '1'
+          E2E_C5_CAPTURE_PROGRESS: '1'
         run: |
           pid=$(cat "$RUNNER_TEMP/task024-dev.pid")
           test "$(ps -o pgid= -p "$pid" | tr -d ' ')" = "$pid"

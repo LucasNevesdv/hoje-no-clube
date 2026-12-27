@@ -1,0 +1,164 @@
+name: TASK-024 integridade e recuperação oficial
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: SHA completo da candidata (vazio usa a ref selecionada)
+        required: false
+        type: string
+  push:
+    branches: [homologação]
+    paths:
+      - .github/workflows/task024-official-integrity.yml
+      - backend/migrations/**
+      - backend/src/modules/finance/**
+      - backend/src/modules/save-context/**
+      - backend/src/modules/world-time/**
+      - backend/tests/integration/controlled-club.integration.test.ts
+      - backend/tests/integration/ai-revenue-first-day.integration.test.ts
+      - backend/tests/integration/task024-finance-http-worker.integration.test.ts
+      - backend/tests/integration/world-time-official.integration.test.ts
+      - backend/tests/qa/task024-official-integrity.ts
+      - frontend/src/features/home/**
+      - frontend/tests/e2e/task024-resilience-qa.spec.ts
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'TASK-024')
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    services:
+      postgres:
+        image: postgres:18.6
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          PGPORT: '5433'
+        ports:
+          - 127.0.0.1:5433:5433
+        options: >-
+          --health-cmd "pg_isready -U postgres -p 5433"
+          --health-interval 10s --health-timeout 5s --health-retries 6
+    defaults:
+      run:
+        shell: bash
+    env:
+      CANDIDATE_SHA: ${{ inputs.candidate_sha || github.sha }}
+      # Exclusively the loopback-bound service created by this hosted job.
+      DATABASE_ADMIN_URL: postgresql://postgres@127.0.0.1:5433/postgres
+      DATABASE_URL: postgresql://futebas_app@127.0.0.1:5433/gestor_futebol_dev
+      MIGRATOR_DATABASE_URL: postgresql://futebas_migrator@127.0.0.1:5433/gestor_futebol_dev
+      TEST_DATABASE_URL: postgresql://futebas_app@127.0.0.1:5433/gestor_futebol_test
+      TEST_MIGRATOR_DATABASE_URL: postgresql://futebas_migrator@127.0.0.1:5433/gestor_futebol_test
+      WORLD_TIME_EXPECTED_PORT: '5433'
+      WORLD_TIME_EVIDENCE_DIR: runner-results/integrity/official
+      TASK024_RESILIENCE_EVIDENCE_DIR: runner-results/integrity/browser
+      E2E_DIAGNOSTICS_FILE: runner-results/integrity/browser-lifecycle.ndjson
+      QA_SCRIPT: backend/tests/qa/task024-dispatched-harness.ts
+    steps:
+      - name: Verificar SHA e serviço efêmero antes de provisionar
+        env:
+          PG_SERVICE: ${{ job.services.postgres.id }}
+        run: |
+          [[ "$RUNNER_ENVIRONMENT" == github-hosted && "$CANDIDATE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          db=(docker exec "$PG_SERVICE" psql -X -v ON_ERROR_STOP=1 -At -U postgres -p 5433 -d postgres)
+          [[ "$("${db[@]}" -c "SELECT count(*) FROM pg_database WHERE NOT datistemplate AND datname <> 'postgres'")" == 0 ]]
+          cluster=$("${db[@]}" -c 'SELECT system_identifier::text FROM pg_control_system()')
+          [[ "$cluster" =~ ^[0-9]{19}$ ]]
+          echo "WORLD_TIME_EXPECTED_CLUSTER=$cluster" >> "$GITHUB_ENV"
+          "${db[@]}" -c 'SELECT version()'
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          persist-credentials: false
+      - name: Obter somente o script QA da definição deste workflow
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: qa-definition
+          sparse-checkout: backend/tests/qa/task024-official-integrity.ts
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Registrar candidata e versão independente do ensaio
+        run: |
+          [[ "$(git rev-parse HEAD)" == "$CANDIDATE_SHA" ]]
+          [[ "$(git -C qa-definition rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          [[ ! -e .env && ! -e "$QA_SCRIPT" ]]
+          cp qa-definition/backend/tests/qa/task024-official-integrity.ts "$QA_SCRIPT"
+          mkdir -p runner-results/integrity
+          { echo "Candidate $CANDIDATE_SHA"; echo "QA definition $GITHUB_SHA"; sha256sum "$QA_SCRIPT"; } |
+            tee runner-results/integrity/revisions.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.14.0
+          cache: npm
+      - run: npm ci
+      - name: Provisionar bancos vazios e conferir as migrations da candidata
+        run: |
+          npm run db:provision
+          npm run db:migrate:test
+          npm run db:migrate:test
+          node --version && npm --version
+      - name: Preparar o catálogo oficial no banco test recém-criado
+        id: prepare
+        run: node --import tsx "$QA_SCRIPT" prepare
+      - name: Vitest de HTTP, worker, troca de clube e livro financeiro
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: |
+          node --import tsx "$QA_SCRIPT" check
+          npm test -- backend/tests/integration/task024-finance-http-worker.integration.test.ts \
+            backend/tests/integration/controlled-club.integration.test.ts backend/tests/integration/ai-revenue-first-day.integration.test.ts \
+            --reporter=default --reporter=json --outputFile.json="$RUNNER_TEMP/focused.json"
+          jq -e '.success and .numFailedTests == 0 and .numPendingTests == 0 and .numTodoTests == 0
+            and (.testResults | length == 3) and all(.testResults[]; (.assertionResults | length > 0)
+            and all(.assertionResults[]; .status == "passed"))' "$RUNNER_TEMP/focused.json"
+          jq '{passed:.numPassedTests,failed:.numFailedTests,skipped:.numPendingTests,
+            files:[.testResults[]|{file:(.name|split("/")|last),tests:(.assertionResults|length)}]}' \
+            "$RUNNER_TEMP/focused.json" > runner-results/integrity/focused.json
+      - name: Vitest oficial anual e cruzado com reconciliação após a virada
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: |
+          node --import tsx "$QA_SCRIPT" check
+          npm run test:world-time:official
+          jq -e '([.probes[].model] | sort) == ["annual","crossed"] and
+            all(.probes[]; .jobStatus == "completed" and .salaryOracle.mismatched_clubs == 0
+              and .revenueOracle.mismatched_clubs == 0 and .ledgerIntegrity.total == "0")' \
+            "$WORLD_TIME_EVIDENCE_DIR/oficial-anual-cruzado.json"
+          jq -e '.baseline == .preserved' "$WORLD_TIME_EVIDENCE_DIR/oficial-anual-cruzado-post.json"
+      - name: Cópia e reabertura após troca de clube no snapshot_v1 oficial
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: node --max-old-space-size=5500 --import tsx "$QA_SCRIPT" recovery-v1
+      - name: Cópia e reabertura após troca de clube no catalog_base_v2 oficial
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: node --import tsx "$QA_SCRIPT" recovery-v2
+      - name: Recuperação no Chromium com catálogo oficial já preparado
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        env:
+          E2E_USE_OFFICIAL_CATALOG: '1'
+          TASK024_RESILIENCE_QA: '1'
+        run: |
+          node --import tsx "$QA_SCRIPT" check
+          npx playwright install --with-deps chromium
+          node --input-type=module -e "import {chromium} from '@playwright/test'; const b=await chromium.launch(); console.log(b.version()); await b.close();"
+          npm run test:e2e -- frontend/tests/e2e/task024-resilience-qa.spec.ts
+          jq -se '[.[]|select(.event=="test-end")|.status] == ["passed"] and
+            any(.[]; .event=="suite-end" and .status=="passed")' "$E2E_DIAGNOSTICS_FILE"
+          for proof in double-click two-tabs reload-during-job poll-reconnect controlled-failure-retry; do
+            files=("$TASK024_RESILIENCE_EVIDENCE_DIR"/*/"$proof.json")
+            [[ ${#files[@]} == 1 && -s "${files[0]}" ]]
+          done
+      - name: Conferir contas, saves, cópias, jobs e catálogo após o último teste
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: |
+          node --import tsx "$QA_SCRIPT" check
+          cp runner-results/integrity/inventory-check.json runner-results/integrity/postflight.json
+      - name: Publicar evidência sanitizada do serviço descartável
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: task024-integrity-${{ env.CANDIDATE_SHA }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: runner-results/integrity
+          if-no-files-found: warn

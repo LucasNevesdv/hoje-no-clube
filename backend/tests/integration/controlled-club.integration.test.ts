@@ -232,6 +232,12 @@ test('AI compact salary stays overdue without cash and settles once after fundin
       VALUES(0)`)).rejects.toMatchObject({code:'42501'});
     await expect(runtime.query(`INSERT INTO save_finance_ai_late_settlements(journal_version)
       VALUES(0)`)).rejects.toMatchObject({code:'42501'});
+    await expect(runtime.query(`INSERT INTO save_finance_ai_daily_postings(journal_version)
+      VALUES(1)`)).rejects.toMatchObject({code:'42501'});
+    await expect(runtime.query(`INSERT INTO save_finance_ai_late_settlements(journal_version)
+      VALUES(1)`)).rejects.toMatchObject({code:'42501'});
+    await expect(runtime.query('INSERT INTO save_finance_ai_journal_entries DEFAULT VALUES'))
+      .rejects.toMatchObject({code:'42501'});
     const uow=new PostgresUnitOfWork(runtime,client=>Object.assign(new PostgresTransaction(client),{
       finance:new PostgresFinanceStore(client)}),32);
     const processDay=(date:string)=>uow.execute(async tx=>{
@@ -264,9 +270,16 @@ test('AI compact salary stays overdue without cash and settles once after fundin
       FROM save_finance_ai_late_settlements WHERE account_id=$1 AND save_id=$2 AND club_id=$3`,
       [accountId,saveId,b]);
     expect(after.rows[0]).toEqual({amount:'10000',count:1});
+    const stored = await admin.query(`SELECT journal_version,amount_cents::text AS cents
+      FROM save_finance_ai_late_settlements WHERE account_id=$1 AND save_id=$2 AND club_id=$3`,
+    [accountId,saveId,b]);
+    expect(stored.rows).toEqual([{journal_version:2,cents:'10000'}]);
+    await expect(admin.query(`UPDATE save_finance_ai_late_settlements SET amount_cents=amount_cents+1
+      WHERE account_id=$1 AND save_id=$2 AND club_id=$3`,[accountId,saveId,b]))
+      .rejects.toMatchObject({code:'55000'});
     const lateJournal=await admin.query<{entry_number:number;account_code:string;amount_cents:string}>(`
       SELECT entry_number,account_code,amount_cents::text
-      FROM save_finance_ai_journal_entries
+      FROM save_finance_ai_effective_journal
       WHERE account_id=$1 AND save_id=$2 AND club_id=$3 AND source_kind='late'
       ORDER BY entry_number`,[accountId,saveId,b]);
     expect(lateJournal.rows).toEqual([
@@ -284,8 +297,10 @@ test('AI compact salary stays overdue without cash and settles once after fundin
       [accountId,saveId,b]);
     expect(repeated.rows[0]?.count).toBe(1);
     expect((await admin.query<{count:number}>(`SELECT count(*)::int count
-      FROM save_finance_ai_journal_entries WHERE account_id=$1 AND save_id=$2
+      FROM save_finance_ai_effective_journal WHERE account_id=$1 AND save_id=$2
         AND club_id=$3 AND source_kind='late'`,[accountId,saveId,b])).rows[0]?.count).toBe(2);
+    expect((await admin.query(`SELECT count(*)::int AS n FROM save_finance_ai_journal_entries
+      WHERE account_id=$1 AND save_id=$2`,[accountId,saveId])).rows[0]?.n).toBe(0);
     const invalid=await admin.connect();
     try {
       await invalid.query('BEGIN');
@@ -318,21 +333,29 @@ test('two overdue AI competences in one event keep distinct movement identities'
     await client.query(`INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,
       aggregate_revision,event_index,event_type,schema_version,effective_game_date,payload)
       VALUES($1,$2,$3,$4,$4,1,0,'finance.ai-monthly-posted',1,'2026-03-02',
-        '{"clubCount":1,"revenueCents":"300","salaryCents":"0","paidSalaryCents":"0"}'::jsonb)`,
+        '{"clubCount":1,"revenueCents":"325","salaryCents":"17","paidSalaryCents":"17"}'::jsonb)`,
     [eventId,accountId,saveId,commandId]);
     await client.query('INSERT INTO event_outbox(event_id,account_id,save_id) VALUES($1,$2,$3)',
       [eventId,accountId,saveId]);
     await client.query(`INSERT INTO save_finance_openings(account_id,save_id,source_sha256,club_id,
       opening_balance_cents,opening_source,source_reference)
       VALUES($1,$2,$3,$4,0,'catalog_base_v2','{}'::jsonb)`,[accountId,saveId,source,b]);
-    for (const [competence,dueDate,cents] of [
-      ['2026-01-01','2026-01-31',100],['2026-02-01','2026-02-28',200]
+    for (const [competence,dueDate,cents,version] of [
+      ['2026-01-01','2026-01-31',100,1],['2026-02-01','2026-02-28',200,2]
     ] as const) {
+      const sponsor = version===2 ? 25 : 0;
+      const playerSalary = version===2 ? 10 : 0;
+      const staffSalary = version===2 ? 7 : 0;
       await client.query(`INSERT INTO save_finance_ai_daily_postings(account_id,save_id,
         source_sha256,club_id,competence,due_date,posted_game_date,event_id,
-        tv_cents,tv_count,cash_delta_cents)
-        VALUES($1,$2,$3,$4,$5,$6,'2026-03-02',$7,$8,1,$8)`,
-      [accountId,saveId,source,b,competence,dueDate,eventId,cents]);
+        tv_cents,tv_count,sponsor_cents,sponsor_count,player_salary_cents,player_salary_count,
+        paid_player_salary_cents,staff_salary_cents,staff_salary_count,paid_staff_salary_cents,
+        cash_delta_cents,journal_version)
+        VALUES($1,$2,$3,$4,$5,$6,'2026-03-02',$7,$8,1,$9,($9::bigint>0)::int,
+          $10,($10::bigint>0)::int,$10,$11,($11::bigint>0)::int,$11,$12,$13)`,
+      [accountId,saveId,source,b,competence,dueDate,eventId,cents,sponsor,playerSalary,staffSalary,
+        cents+sponsor-playerSalary-staffSalary,version]);
+      if (version===2) continue;
       for (const [entryNumber,accountCode,amount] of [
         [1,'cash',cents],[2,'operational_revenue',-cents]
       ] as const) await client.query(`INSERT INTO save_finance_ai_journal_entries(account_id,
@@ -344,11 +367,53 @@ test('two overdue AI competences in one event keep distinct movement identities'
     await client.query('COMMIT');
   } catch (error) { await client.query('ROLLBACK'); throw error; }
   finally { client.release(); }
+  const duplicateColumns=await admin.query(`SELECT attrelid::regclass::text FROM pg_attribute
+    WHERE attrelid IN ('save_finance_ai_daily_postings'::regclass,'save_finance_ai_late_settlements'::regclass)
+      AND attname='journal_cents' AND NOT attisdropped`);
+  expect(duplicateColumns.rows).toEqual([]);
+  const stored=await admin.query(`SELECT journal_version,tv_cents::text,sponsor_cents::text,
+    paid_player_salary_cents::text,paid_staff_salary_cents::text,
+    (SELECT count(*)::int FROM save_finance_ai_journal_entries j WHERE j.account_id=p.account_id
+      AND j.save_id=p.save_id AND j.competence=p.competence) separate_entries
+    FROM save_finance_ai_daily_postings p WHERE p.account_id=$1 AND p.save_id=$2 ORDER BY p.competence`,
+  [accountId,saveId]);
+  expect(stored.rows).toEqual([
+    {journal_version:1,tv_cents:'100',sponsor_cents:'0',paid_player_salary_cents:'0',
+      paid_staff_salary_cents:'0',separate_entries:2},
+    {journal_version:2,tv_cents:'200',sponsor_cents:'25',paid_player_salary_cents:'10',
+      paid_staff_salary_cents:'7',separate_entries:0}
+  ]);
+  const categories=await admin.query(`SELECT category,payment_date::text,
+    array_agg(account_code ORDER BY entry_number) accounts,
+    array_agg(amount_cents::text ORDER BY entry_number) cents FROM save_finance_ai_effective_journal
+    WHERE account_id=$1 AND save_id=$2 AND competence='2026-02-01' GROUP BY category,payment_date
+    ORDER BY category COLLATE "C"`,[accountId,saveId]);
+  expect(categories.rows).toEqual([
+    {category:'direitos_tv',payment_date:'2026-03-02',accounts:['cash','operational_revenue'],cents:['200','-200']},
+    {category:'patrocinio',payment_date:'2026-03-02',accounts:['cash','operational_revenue'],cents:['25','-25']},
+    {category:'salario_funcionarios',payment_date:'2026-03-02',accounts:['cash','operational_expense'],cents:['-7','7']},
+    {category:'salario_jogadores',payment_date:'2026-03-02',accounts:['cash','operational_expense'],cents:['-10','10']}
+  ]);
+  await expect(admin.query(`INSERT INTO save_finance_ai_daily_postings(
+    account_id,save_id,source_sha256,club_id,competence,due_date,posted_game_date,event_id,
+    tv_cents,tv_count,cash_delta_cents)
+    SELECT account_id,save_id,source_sha256,club_id,competence,due_date,posted_game_date,event_id,
+      tv_cents,tv_count,tv_cents+1
+    FROM save_finance_ai_daily_postings WHERE account_id=$1 AND save_id=$2 AND journal_version=2`,
+  [accountId,saveId])).rejects.toMatchObject({code:'23514'});
+  await expect(admin.query(`INSERT INTO save_finance_ai_daily_postings(
+    account_id,save_id,source_sha256,club_id,competence,due_date,posted_game_date,event_id,
+    tv_cents,tv_count,cash_delta_cents,journal_version)
+    SELECT account_id,save_id,source_sha256,club_id,'2026-03-01','2026-03-01',posted_game_date,
+      event_id,1,1,1,1 FROM save_finance_ai_daily_postings
+    WHERE account_id=$1 AND save_id=$2 AND journal_version=2`,[accountId,saveId]))
+    .rejects.toMatchObject({code:'23514',message:expect.stringContaining('two matching balanced entries')});
   const ledger=await new PostgresFinanceStore(admin).readReconciliation(context,b,1,10);
   const payments=ledger?.entries.filter(entry=>entry.sourceType==='finance.ai-daily-summary') ?? [];
-  expect(payments).toHaveLength(2);
-  expect(new Set(payments.map(entry=>entry.transactionId)).size).toBe(2);
-  expect(payments.map(entry=>entry.amountCents).sort()).toEqual(['100','200']);
+  expect(payments).toHaveLength(5);
+  expect(new Set(payments.map(entry=>entry.transactionId)).size).toBe(5);
+  expect(payments.filter(entry=>JSON.parse(entry.sourceId)[3]==='direitos_tv')
+    .map(entry=>entry.amountCents).sort()).toEqual(['100','200']);
 },120000);
 
 for (const model of [1,2] as const) test(`resumed world model ${model} posts overdue competence on processing date`,async()=>{
@@ -417,6 +482,11 @@ test('inherited compact debt appears in agenda and D02 pays it once with a real 
     staff_salary_cents,staff_salary_count,cash_delta_cents)
     VALUES($1,$2,$3,$4,'2026-01-01','2026-01-31','2026-01-31',$5,1000,1,0,10000,1,1000)`,
     [accountId,saveId,source,b,eventId]);
+  const legacyJournal=await admin.query(`SELECT
+    (SELECT count(*)::int FROM save_finance_ai_journal_entries WHERE account_id=$1 AND save_id=$2) physical,
+    (SELECT count(*)::int FROM save_finance_ai_effective_journal WHERE account_id=$1 AND save_id=$2) effective`,
+  [accountId,saveId]);
+  expect(legacyJournal.rows[0]).toEqual({physical:0,effective:0});
   await admin.query(`UPDATE saves SET revision=1,world_date='2026-02-01'
     WHERE account_id=$1 AND id=$2`,[accountId,saveId]);
   await admin.query(`UPDATE save_worlds SET world_date='2026-02-01'
@@ -752,7 +822,7 @@ test("daily finance planner and writer use the new current club",async()=>{
         WHERE account_id=$1 AND save_id=$2 AND club_id=$3 AND competence='2026-02-01'
       ) SELECT (SELECT coalesce(sum(entries),0)::int FROM expected) expected,
         count(*)::int entries,coalesce(sum(amount_cents),0)::text balance
-      FROM save_finance_ai_journal_entries WHERE account_id=$1 AND save_id=$2
+      FROM save_finance_ai_effective_journal WHERE account_id=$1 AND save_id=$2
         AND club_id=$3 AND source_kind='due' AND competence='2026-02-01'`,[accountId,saveId,a]);
     expect(journal.rows[0]!.expected).toBeGreaterThan(0);
     expect(journal.rows[0]).toMatchObject({entries:journal.rows[0]!.expected,balance:'0'});
@@ -861,7 +931,7 @@ test('assumed AI club has aggregate history and individual salary only from the 
         WHERE account_id=$1 AND save_id=$2 AND competence='2026-01-01'
       ) SELECT (SELECT coalesce(sum(entries),0)::int FROM expected) expected,
         count(*)::int entries,coalesce(sum(amount_cents),0)::text balance
-      FROM save_finance_ai_journal_entries WHERE account_id=$1 AND save_id=$2
+      FROM save_finance_ai_effective_journal WHERE account_id=$1 AND save_id=$2
         AND source_kind='due' AND competence='2026-01-01'`,[accountId,saveId]);
     expect(dueJournal.rows[0]).toMatchObject({entries:dueJournal.rows[0]!.expected,balance:'0'});
     await admin.query(`UPDATE saves SET world_date='2026-02-01' WHERE account_id=$1 AND id=$2`,[accountId,saveId]);
@@ -1419,3 +1489,23 @@ async function checkInheritedPayment(context: { accountId: string; saveId: strin
   expect((await store.getCareer(context))?.revision).toBe(revision);
   expect(await store.readBalanceCents(context,clubId)).toBe('0');
 }
+
+test('daily balances compare opening club identities for empty, duplicate and mismatched requests',async()=>{
+  const {accountId,saveId,a,b,context}=await fixture(2);
+  await admin.query(`INSERT INTO save_finance_openings(account_id,save_id,source_sha256,club_id,
+    opening_balance_cents,opening_source,source_reference)
+    VALUES($1,$2,$3,$4,0,'catalog_base_v2','{}'::jsonb)`,[accountId,saveId,source,a]);
+  const store=new PostgresFinanceStore(admin);
+  const career=await store.getCareer(context);
+  if (!career) throw new Error('QA career missing');
+  const loader=new PostgresDailyFinanceLoader(admin,store,nodePayloadHasher);
+  const duplicate=await loader["loadBalances"](context,career,[a,a]);
+  expect([...duplicate]).toEqual([[a,0n]]);
+  const mismatched=await loader["loadBalances"](context,career,[b]);
+  const empty=await loader["loadBalances"](context,career,[]);
+  const expected=await admin.query<{id:string}>('SELECT id FROM catalog_clubs WHERE source_sha256=$1',[source]);
+  expect(new Set(mismatched.keys())).toEqual(new Set(expected.rows.map(row=>row.id)));
+  expect(empty).toEqual(mismatched);
+  expect(empty.get(a)).toBe(0n);
+  expect(empty.get(b)).toBe(BigInt(await store.readBalanceCents(context,b)));
+});

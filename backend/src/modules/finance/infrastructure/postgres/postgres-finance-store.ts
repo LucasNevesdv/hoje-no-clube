@@ -1439,7 +1439,7 @@ export class PostgresFinanceStore implements FinanceStore {
             'entryNumber',j.entry_number,'clubId',j.club_id,'accountCode',j.account_code,
             'amountCents',j.amount_cents::text,'counterpartyClubId',NULL)
             ORDER BY j.entry_number))
-      FROM save_finance_ai_journal_entries j
+      FROM save_finance_ai_effective_journal j
       WHERE j.account_id=$1 AND j.save_id=$2 AND j.club_id=$3
       GROUP BY j.event_id,j.club_id,j.competence,j.due_date,j.source_kind,
         j.payment_date,j.category

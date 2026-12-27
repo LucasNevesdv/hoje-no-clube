@@ -300,11 +300,18 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     JSON.stringify([sourceKind,clubId,competence,dueDate,paymentDate,category,eventId]);
   const journalTablePresent = Object.hasOwn(snapshot.tables,"save_finance_ai_journal_entries");
   const journalExpected = new Map<string,{cash:bigint;offsetCode:string}>();
-  for (const posting of rows("save_finance_ai_daily_postings")) {
-    if ((journalTablePresent || posting.journal_version !== undefined) &&
-        posting.journal_version !== 0 && posting.journal_version !== 1)
+  const usesPhysicalJournal = (fact: SnapshotRow) => {
+    const version = fact.journal_version;
+    if (Object.hasOwn(fact, "journal_cents")) issues.push("FINANCE_AI_JOURNAL_ENTRY_INVALID");
+    if (version === 1) return true;
+    // V2 derives its legs from the source amounts reconciled above. The
+    // physical entry map may contain pairs only for version-one facts.
+    if (version !== 0 && version !== 2 && (journalTablePresent || version !== undefined))
       issues.push("FINANCE_AI_JOURNAL_VERSION_INVALID");
-    if (posting.journal_version !== 1) continue;
+    return false;
+  };
+  for (const posting of rows("save_finance_ai_daily_postings")) {
+    if (!usesPhysicalJournal(posting)) continue;
     for (const [category,raw,sign] of [
       ["direitos_tv",posting.tv_cents,1n],["patrocinio",posting.sponsor_cents,1n],
       ["salario_jogadores",posting.paid_player_salary_cents,-1n],
@@ -319,10 +326,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     }
   }
   for (const settlement of rows("save_finance_ai_late_settlements")) {
-    if ((journalTablePresent || settlement.journal_version !== undefined) &&
-        settlement.journal_version !== 0 && settlement.journal_version !== 1)
-      issues.push("FINANCE_AI_JOURNAL_VERSION_INVALID");
-    if (settlement.journal_version !== 1) continue;
+    if (!usesPhysicalJournal(settlement)) continue;
     const amount = parseStoredInteger(settlement.amount_cents,false,false);
     if (amount === null) { issues.push("FINANCE_AI_JOURNAL_AMOUNT_INVALID"); continue; }
     journalExpected.set(journalKey("late",settlement.club_id,settlement.competence,settlement.due_date,
@@ -330,6 +334,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
       { cash:-amount,offsetCode:"operational_expense" });
   }
   const journalActual = new Map<string,Map<number,SnapshotRow>>();
+  if (rows("save_finance_ai_effective_journal").length) issues.push("FINANCE_AI_JOURNAL_ENTRY_INVALID");
   for (const entry of rows("save_finance_ai_journal_entries")) {
     const key = journalKey(String(entry.source_kind),entry.club_id,entry.competence,entry.due_date,
       entry.payment_date,entry.category,entry.event_id);

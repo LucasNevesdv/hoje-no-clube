@@ -2,7 +2,7 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import type { Pool } from 'pg';
 import { createPostgresPool } from '../../../backend/src/modules/save-context/infrastructure/postgres/database-pool.js';
 import { readMigratorDatabaseUrl, readRuntimeDatabaseUrl, readTestDatabaseSettings } from '../../../backend/src/shared/config/database-config.js';
@@ -40,7 +40,7 @@ function readPositiveLimit(name: string, fallback: number): number {
   return parsed;
 }
 const dailyLimitMs = readPositiveLimit('TASK024_C5_DAILY_LIMIT_MS', 1_500);
-const boundaryLimitMs = readPositiveLimit('TASK024_C5_BOUNDARY_LIMIT_MS', 10_000);
+const boundaryLimitMs = readPositiveLimit('TASK024_C5_BOUNDARY_LIMIT_MS', 5_000);
 const captureProgressScreenshots = process.env.E2E_C5_CAPTURE_PROGRESS === '1';
 function limitForPhase(phase: string, closingEffects: number): number {
   return task024LimitMs(phase, closingEffects, dailyLimitMs, boundaryLimitMs);
@@ -649,7 +649,8 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
     expect(BigInt(month.cashDelta)).toBe(BigInt(month.tv)+BigInt(month.sponsor)-BigInt(month.paidSalary));
   }
   await writeFile(resolve(runEvidence,'ai-summary-audit.json'),JSON.stringify(aiSummary.rows,null,2));
-  const aiJournal = await admin.query<{expected:number;entries:number;groups:number;invalid:number;balance:string}>(`
+  const aiJournal = await admin.query<{expected:number;entries:number;groups:number;invalid:number;balance:string;
+    physicalEntryRows:number;monthlyClubFacts:number;legacyFacts:number}>(`
     WITH expected AS (
       SELECT p.account_id,p.save_id,p.club_id,p.competence,p.due_date,
         'due'::text source_kind,p.posted_game_date payment_date,v.category,p.event_id,
@@ -673,7 +674,7 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
         max(j.account_code) FILTER(WHERE j.entry_number=1) cash_code,
         max(j.amount_cents) FILTER(WHERE j.entry_number=2) offset_cents,
         max(j.account_code) FILTER(WHERE j.entry_number=2) offset_code
-      FROM save_finance_ai_journal_entries j WHERE j.account_id=$1 AND j.save_id=$2
+      FROM save_finance_ai_effective_journal j WHERE j.account_id=$1 AND j.save_id=$2
       GROUP BY j.account_id,j.save_id,j.club_id,j.competence,j.due_date,
         j.source_kind,j.payment_date,j.category,j.event_id
     ) SELECT count(e.club_id)::int expected,coalesce(sum(a.legs),0)::int entries,
@@ -683,12 +684,17 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
         a.cash_cents IS DISTINCT FROM e.cash_cents OR
         a.offset_code IS DISTINCT FROM e.offset_code OR
         a.offset_cents::numeric IS DISTINCT FROM -e.cash_cents::numeric)::int invalid,
-      coalesce(sum(a.balance),0)::text balance
+      coalesce(sum(a.balance),0)::text balance,
+      (SELECT count(*)::int FROM save_finance_ai_journal_entries WHERE account_id=$1 AND save_id=$2) "physicalEntryRows",
+      (SELECT count(*)::int FROM save_finance_ai_daily_postings WHERE account_id=$1 AND save_id=$2) "monthlyClubFacts",
+      (SELECT count(*)::int FROM save_finance_ai_daily_postings p WHERE p.account_id=$1 AND p.save_id=$2
+        AND p.journal_version<>2) "legacyFacts"
     FROM expected e FULL JOIN actual a USING(account_id,save_id,club_id,competence,
       due_date,source_kind,payment_date,category,event_id)`,[accountId,saveId]);
   expect(aiJournal.rows[0]!.expected).toBeGreaterThan(0);
   expect(aiJournal.rows[0]).toMatchObject({groups:aiJournal.rows[0]!.expected,
-    entries:2*aiJournal.rows[0]!.expected,invalid:0,balance:'0'});
+    entries:2*aiJournal.rows[0]!.expected,invalid:0,balance:'0',physicalEntryRows:0,
+    monthlyClubFacts:2*3325,legacyFacts:0});
   await writeFile(resolve(runEvidence,'ai-journal-audit.json'),JSON.stringify(aiJournal.rows[0],null,2));
   const { rows: [origin] } = await admin.query<{beneficiary_name:string,amount_cents:string,entry_cents:string,due_date:string}>(`
     SELECT o.beneficiary_name,o.amount_cents::text,e.amount_cents::text entry_cents,o.due_date::text due_date

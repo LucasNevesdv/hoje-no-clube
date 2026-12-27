@@ -107,10 +107,10 @@ export class PostgresDailyFinanceWriter {
       if (result.rowCount !== batch.length) throw new Error('FINANCE_DAILY_RECEIPT_WRITE_CONFLICT');
     }
     mark('receiptsMs');
-    // The freshly inserted receipts, events and club postings may precede their
-    // first ANALYZE. Use the parent key indexes for FK checks throughout the batch.
-    const priorSeqScan = plan.events.length || aiDailyPostings.length || aiLateSettlements.length
-      ? (await this.measuredQuery('SELECT current_setting(\'enable_seqscan\') AS setting')).rows[0]?.setting
+    // These newly inserted receipt keys may be absent from planner statistics.
+    // Keep the established indexed FK probes for the event and outbox batches.
+    const priorSeqScan = plan.events.length
+      ? (await this.measuredQuery("SELECT current_setting('enable_seqscan') AS setting")).rows[0]?.setting
       : null;
     if (priorSeqScan !== null) {
       if (priorSeqScan !== 'on' && priorSeqScan !== 'off') throw new Error('FINANCE_DAILY_SEQSCAN_SETTING_INVALID');
@@ -134,6 +134,7 @@ export class PostgresDailyFinanceWriter {
         'COPY event_outbox(event_id,account_id,save_id) FROM STDIN WITH (FORMAT csv)', rows);
       if (count !== batch.length) throw new Error('FINANCE_DAILY_OUTBOX_WRITE_CONFLICT');
     }
+    if (priorSeqScan !== null) await this.measuredQuery(`SET LOCAL enable_seqscan = ${priorSeqScan}`);
     mark('outboxMs');
     recordRows('aiDailyPostings', aiDailyPostings.length, 5000);
     for (const batch of chunks(aiDailyPostings)) {
@@ -172,52 +173,6 @@ export class PostgresDailyFinanceWriter {
       if (result.rowCount !== batch.length) throw new Error('FINANCE_AI_LATE_SETTLEMENT_WRITE_CONFLICT');
     }
     mark('aiLateSettlementsMs');
-    const postingEventIds = [...new Set(aiDailyPostings.map(row => row.eventId))];
-    const dueJournalRows = aiDailyPostings.reduce((count,row) => count + 2 * [
-      row.tvCents,row.sponsorCents,row.paidPlayerSalaryCents,row.paidStaffSalaryCents
-    ].filter(value => BigInt(value) !== 0n).length,0);
-    recordRows('aiDueJournalEntries',dueJournalRows);
-    if (postingEventIds.length) {
-      const result = await this.measuredQuery(
-        `INSERT INTO save_finance_ai_journal_entries(account_id,save_id,club_id,competence,due_date,
-           source_kind,payment_date,category,event_id,entry_number,account_code,amount_cents)
-         SELECT p.account_id,p.save_id,p.club_id,p.competence,p.due_date,'due',p.posted_game_date,
-           v.category,p.event_id,leg.n,
-           CASE WHEN leg.n=1 THEN 'cash'
-             WHEN v.cash_cents>0 THEN 'operational_revenue' ELSE 'operational_expense' END,
-           CASE WHEN leg.n=1 THEN v.cash_cents ELSE -v.cash_cents END
-         FROM save_finance_ai_daily_postings p
-         CROSS JOIN LATERAL (VALUES
-           ('direitos_tv'::text,p.tv_cents),('patrocinio'::text,p.sponsor_cents),
-           ('salario_jogadores'::text,-p.paid_player_salary_cents),
-           ('salario_funcionarios'::text,-p.paid_staff_salary_cents)
-         ) v(category,cash_cents)
-         CROSS JOIN (VALUES (1::smallint),(2::smallint)) leg(n)
-         WHERE p.account_id=$1 AND p.save_id=$2 AND p.event_id=ANY($3::uuid[])
-           AND p.journal_version=1 AND v.cash_cents<>0`,
-        [context.accountId,context.saveId,postingEventIds]);
-      if (result.rowCount !== dueJournalRows) throw new Error('FINANCE_AI_DUE_JOURNAL_WRITE_CONFLICT');
-    }
-    const lateEventIds = [...new Set(aiLateSettlements.map(row => row.eventId))];
-    recordRows('aiLateJournalEntries',2*aiLateSettlements.length);
-    if (lateEventIds.length) {
-      const result = await this.measuredQuery(
-        `INSERT INTO save_finance_ai_journal_entries(account_id,save_id,club_id,competence,due_date,
-           source_kind,payment_date,category,event_id,entry_number,account_code,amount_cents)
-         SELECT l.account_id,l.save_id,l.club_id,l.competence,l.due_date,'late',l.payment_date,
-           l.category,l.event_id,leg.n,
-           CASE WHEN leg.n=1 THEN 'cash' ELSE 'operational_expense' END,
-           CASE WHEN leg.n=1 THEN -l.amount_cents ELSE l.amount_cents END
-         FROM save_finance_ai_late_settlements l
-         CROSS JOIN (VALUES (1::smallint),(2::smallint)) leg(n)
-         WHERE l.account_id=$1 AND l.save_id=$2 AND l.event_id=ANY($3::uuid[])
-           AND l.journal_version=1`,
-        [context.accountId,context.saveId,lateEventIds]);
-      if (result.rowCount !== 2*aiLateSettlements.length)
-        throw new Error('FINANCE_AI_LATE_JOURNAL_WRITE_CONFLICT');
-    }
-    if (priorSeqScan !== null) await this.measuredQuery(`SET LOCAL enable_seqscan = ${priorSeqScan}`);
-    mark('aiJournalMs');
     recordRows('transactions', plan.settlements.length, 5000);
     for (const batch of chunks(plan.settlements)) {
       const lines = batch.map(row => csvRow([row.transactionId,context.accountId,context.saveId,
