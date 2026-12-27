@@ -1,0 +1,19 @@
+{
+  "passed": 30,
+  "failed": 0,
+  "skipped": 0,
+  "files": [
+    {
+      "file": "ai-revenue-first-day.integration.test.ts",
+      "tests": 1
+    },
+    {
+      "file": "controlled-club.integration.test.ts",
+      "tests": 28
+    },
+    {
+      "file": "task024-finance-http-worker.integration.test.ts",
+      "tests": 1
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "activation": "Enter",
+  "staleDate": "2027-07-06",
+  "staleRevision": "12",
+  "jobsBeforeWinner": 5,
+  "bothSubmittedSameDateAndRevision": true,
+  "http": 409,
+  "error": "career_changed",
+  "after": {
+    "date": "2027-07-07",
+    "revision": "14",
+    "jobs": 6,
+    "job_id": "01a2b58c-45f2-7843-82aa-49c4e0e0a64e",
+    "job_status": "completed",
+    "advances": 1,
+    "outbox": 1
+  }
+}

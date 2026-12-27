@@ -1,0 +1,19 @@
+{
+  "candidate": "8ad75bdf24780aa437b71824ab0571a5cbb161a8",
+  "model": 2,
+  "catalog": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "clubs": [
+    "c_000b22ada279b05f",
+    "c_010b2fdb7f2089db"
+  ],
+  "worldDate": "2027-03-01",
+  "revision": "1395",
+  "controlEpoch": "1",
+  "januaryAggregate": {
+    "members": 37,
+    "cents": "5515000"
+  },
+  "februaryIndividual": 37,
+  "reconciledCents": "53690000",
+  "copyUsable": true
+}

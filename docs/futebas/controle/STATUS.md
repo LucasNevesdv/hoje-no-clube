@@ -1,6 +1,6 @@
 # Estado do projeto
 
-**TASK-024 em andamento, 27/12/2026.** Lucas definiu 5.000 ms para cada fechamento ou virada com efeito mensal e 1.500 ms para cada avanço comum, até a central utilizável e o banco confirmado. A candidata `23582ba` eliminou as partidas físicas duplicadas da IA. A revisão de integridade em andamento inclui também os totais derivados, a migração de pagamentos parciais e a conferência das seis séries no Chromium. A TASK-025 permanece fora desta execução. [Decisão vigente](../../decisoes/2026-12-27-task024-fechamento-5000ms.md) · [Relatório](../../entregas/TASK-024.md)
+**TASK-024 pronta para revisão, 27/12/2026.** Os dois runners mediram 984 avanços, com zero violações nos 952 dias comuns e 32 fechamentos. O pior dia comum foi 736,4 ms e o pior fechamento foi 3.647,0 ms. O Sol aprovou tecnicamente o SHA de produto `8ad75bdf24780aa437b71824ab0571a5cbb161a8` para a passagem à TASK-025. O aceite pessoal de Lucas permanece aberto. [Relatório e capturas](../../entregas/TASK-024.md) · [Parecer independente](../../entregas/evidencias/TASK-024/revisao-sol/rodada-3/parecer.md)
 
 ### Ensaios anteriores
 
@@ -54,7 +54,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-021 | APROVADA | [Relatório](../../entregas/TASK-021.md); [validação final](../../entregas/evidencias/TASK-021/final-pc1/qa-report.md); [aceite técnico](../../decisoes/2026-12-15-aceite-tecnico-task-021.md) | Lucas autorizou o aceite técnico; incidente histórico monitorado, causa indeterminada |
 | TASK-022 | APROVADA | [Relatório e evidências](../../entregas/TASK-022.md) | Aceite técnico explícito de Lucas no pedido da TASK-023; visual em aberto |
 | TASK-023 | APROVADA | [Relatório e evidências](../../entregas/TASK-023.md); [aceite técnico](../../decisoes/2026-12-16-aceite-tecnico-task-023.md) | Aceite técnico explícito de Lucas no pedido da TASK-024; visual em aberto |
-| TASK-024 | EM_ANDAMENTO | [Relatório e evidências](../../entregas/TASK-024.md) | PC 2: baseline estrito de 1,5 s e corrida HTTP com worker ainda em correção; séries completas e auditoria Sol pendentes. Sem aceite |
+| TASK-024 | PRONTA_PARA_REVISAO | [Relatório e evidências](../../entregas/TASK-024.md) | Aprovada tecnicamente pelo Sol em `8ad75bd`. Aceite de Lucas aberto. |
 | TASK-025 | NAO_INICIADA | — | — |
 | TASK-026 | NAO_INICIADA | — | — |
 | TASK-027 | NAO_INICIADA | — | — |

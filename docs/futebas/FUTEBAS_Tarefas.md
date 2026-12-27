@@ -1325,7 +1325,11 @@ Criar lançamentos só para a tela; prometer lucro garantido.
 
 ## TASK-024 — Relógio mundial e processamento de eventos
 
-**Estado atual PC T, 23/12/2026:** validação local concluída. Três séries anuais e quatro cruzadas mediram 432 avanços individuais; nenhum excedeu 10 s e o máximo foi 9,265 s. Quatro séries cruzadas passaram após a reprodução e correção do conflito `career_changed`; extrato, ledger, UI mobile e pós-flight do QA 5434 foram conferidos. Build, typecheck, lint integral e arquitetura passaram. Resultados, soma mensal de ações diárias + virada e limitações estão em `docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/c5-performance-final-2026-12-23.md`. Publicação/CI deste fechamento pendentes; sem aceite de Lucas. TASK-025 segue `NAO_INICIADA`.
+Cada avanço comum, inclusive o primeiro clique, tem teto de 1.500 ms. Cada fechamento ou virada com trabalho mensal demonstrado tem teto de 5.000 ms. Medir o clique ou toque até o estado durável e a central utilizável, com os 3.326 clubes do catálogo oficial. [Decisão de Lucas de 27/12](../decisoes/2026-12-27-task024-fechamento-5000ms.md)
+
+**Estado em 27/12/2026.** PRONTA_PARA_REVISAO. Os dois runners mediram 984 avanços, com zero violações nos 952 dias comuns e 32 fechamentos. O pior dia comum foi 736,4 ms e o pior fechamento foi 3.647,0 ms. Aceite pessoal em aberto. [Relatório e parecer](../entregas/TASK-024.md)
+
+**Histórico do PC T, 23/12/2026:** validação local concluída. Três séries anuais e quatro cruzadas mediram 432 avanços individuais; nenhum excedeu 10 s e o máximo foi 9,265 s. Quatro séries cruzadas passaram após a reprodução e correção do conflito `career_changed`; extrato, ledger, UI mobile e pós-flight do QA 5434 foram conferidos. Build, typecheck, lint integral e arquitetura passaram. Resultados, soma mensal de ações diárias + virada e limitações estão em `docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/c5-performance-final-2026-12-23.md`. Publicação/CI deste fechamento pendentes; sem aceite de Lucas. TASK-025 segue `NAO_INICIADA`.
 
 **Diretriz adicional de Lucas (12/12/2026), documentada na TASK-018:**
 

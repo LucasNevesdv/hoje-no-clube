@@ -1,0 +1,26 @@
+{
+  "from": "2027-07-07",
+  "to": "2027-07-08",
+  "serverStatus": 202,
+  "abortedAfterCommit": true,
+  "matchedReplayKey": true,
+  "replayStatus": 202,
+  "beforeAbort": {
+    "date": "2027-07-08",
+    "revision": "16",
+    "jobs": 7,
+    "job_id": "01a2b58c-47de-761f-aa0f-c79d937a61f7",
+    "job_status": "completed",
+    "advances": 1,
+    "outbox": 1
+  },
+  "afterReload": {
+    "date": "2027-07-08",
+    "revision": "16",
+    "jobs": 7,
+    "job_id": "01a2b58c-47de-761f-aa0f-c79d937a61f7",
+    "job_status": "completed",
+    "advances": 1,
+    "outbox": 1
+  }
+}

@@ -1,0 +1,13 @@
+﻿TASK-024 - catalog identity, PostgreSQL 18.6 disposable cluster 127.0.0.1:53908
+Baseline e46e8fd / migration 0080; focused Vitest 1 failed, 27 filtered. Two failing assertions:
+absent club: expected 'accepted' to be '23503'
+same club in another catalog: expected 'accepted' to be '23503'
+0081: identical focused case passed with 27 filtered. Two valid saves with same catalog/club kept distinct facts.
+Post-commit test-only counterproof: changing pinned catalog failed with SQLSTATE 23503 and ai_daily_posting_save_catalog_fk; deleting save 1 preserved save 2.
+0080 historical orphan: transaction applying 0081 refused ai_daily_posting_catalog_club_fk; error named the synthetic SHA and qa-missing-club.
+Rollback: 0 new constraints, 1 original save FK, 1 historical fact, 99 cents. In a disposable clone with a matching club, applying 0081 preserved the fact and 99 cents. Both FKs convalidated.
+Vitest: backend/tests/integration/controlled-club.integration.test.ts plus backend/tests/integration/ai-revenue-first-day.integration.test.ts
+Test Files  2 passed (2)
+Tests  29 passed (29)
+Postflight accounts|saves|recovery copies|migrations = 0|0|0|81
+Functional fixture only. Official catalog performance is measured separately in CI.

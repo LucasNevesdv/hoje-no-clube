@@ -1,0 +1,258 @@
+{
+  "candidate": "8ad75bdf24780aa437b71824ab0571a5cbb161a8",
+  "run": "https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52050346747",
+  "artifactId": 17951853954,
+  "focusedVitest": {
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "files": [
+      {
+        "file": "ai-revenue-first-day.integration.test.ts",
+        "tests": 1
+      },
+      {
+        "file": "controlled-club.integration.test.ts",
+        "tests": 28
+      },
+      {
+        "file": "task024-finance-http-worker.integration.test.ts",
+        "tests": 1
+      }
+    ]
+  },
+  "browser": {
+    "double-click": {
+      "artifactPresent": true,
+      "evidence": {
+        "runId": "2026-12-27T03-29-42-103Z-d7c5e94b",
+        "runtimeRole": "futebas_app",
+        "database": "gestor_futebol_test",
+        "port": 5433,
+        "scenario": "double-click",
+        "selectedClub": "AmaZulu FC",
+        "before": "2027-07-01",
+        "expected": "2027-07-02",
+        "after": "2027-07-02",
+        "jobsBefore": 0,
+        "jobsAfter": 1,
+        "continueHttpStatuses": [
+          202
+        ],
+        "result": "CONFIRMADO"
+      },
+      "sha256": "82e3f19aa3f3c208457428091e6e4194060e0c57248db191c8d6787948d665b9"
+    },
+    "two-tabs": {
+      "artifactPresent": true,
+      "evidence": {
+        "before": "2027-07-02",
+        "after": "2027-07-03",
+        "continueRequests": 2,
+        "jobsBefore": 1,
+        "jobsAfter": 2,
+        "outcome": "CONFIRMADO: duas abas enviaram e criaram apenas um job de um dia"
+      },
+      "sha256": "afab078154ed11105de02efbdb715dfed4cc4f2b7ef66ec2ff6de6743e77a319"
+    },
+    "reload-during-job": {
+      "artifactPresent": true,
+      "evidence": {
+        "from": "2027-07-03",
+        "to": "2027-07-04",
+        "jobsBefore": 2,
+        "jobsAfter": 3,
+        "outcome": "CONFIRMADO: reload retomou o job ativo e avançou uma data"
+      },
+      "sha256": "d83b8033786d18017c798d5d1d224fa85e79055dab0f8f720f8b5207a96f2987"
+    },
+    "poll-reconnect": {
+      "artifactPresent": true,
+      "evidence": {
+        "from": "2027-07-04",
+        "to": "2027-07-05",
+        "blockedPolls": 2,
+        "jobsBefore": 3,
+        "jobsAfter": 4,
+        "replayCount": 2,
+        "replayedKeysMatch": true,
+        "outcome": "CONFIRMADO: polling reconectou e a resposta perdida foi recuperada com a mesma chave/job"
+      },
+      "sha256": "25eeb1165f5496c03703658096f7e5681b9d235539a21ea4f06e43c1cffc9d2d"
+    },
+    "controlled-failure-retry": {
+      "artifactPresent": true,
+      "evidence": {
+        "from": "2027-07-05",
+        "to": "2027-07-06",
+        "injectedCode": "WORLD_ADVANCE_STEP_FAILED",
+        "statusBeforeRetry": "recoverable",
+        "jobsBefore": 4,
+        "jobsAfter": 5,
+        "outcome": "CONFIRMADO: falha isolada virou recoverable; retry retomou o mesmo job"
+      },
+      "sha256": "6c19f95110d28e934148e35307ccb3a1a3b7fcda712f206c9b2dbfc5666de0cd"
+    },
+    "stale-revision-409": {
+      "artifactPresent": true,
+      "evidence": {
+        "activation": "Enter",
+        "staleDate": "2027-07-06",
+        "staleRevision": "12",
+        "jobsBeforeWinner": 5,
+        "bothSubmittedSameDateAndRevision": true,
+        "http": 409,
+        "error": "career_changed",
+        "after": {
+          "date": "2027-07-07",
+          "revision": "14",
+          "jobs": 6,
+          "job_id": "01a2b58c-45f2-7843-82aa-49c4e0e0a64e",
+          "job_status": "completed",
+          "advances": 1,
+          "outbox": 1
+        }
+      },
+      "sha256": "b0f1bd226e7d478d2f548f13ea1763fb765fa37b88e2c196387f9eaf5302da88"
+    },
+    "lost-post-after-commit": {
+      "artifactPresent": true,
+      "evidence": {
+        "from": "2027-07-07",
+        "to": "2027-07-08",
+        "serverStatus": 202,
+        "abortedAfterCommit": true,
+        "matchedReplayKey": true,
+        "replayStatus": 202,
+        "beforeAbort": {
+          "date": "2027-07-08",
+          "revision": "16",
+          "jobs": 7,
+          "job_id": "01a2b58c-47de-761f-aa0f-c79d937a61f7",
+          "job_status": "completed",
+          "advances": 1,
+          "outbox": 1
+        },
+        "afterReload": {
+          "date": "2027-07-08",
+          "revision": "16",
+          "jobs": 7,
+          "job_id": "01a2b58c-47de-761f-aa0f-c79d937a61f7",
+          "job_status": "completed",
+          "advances": 1,
+          "outbox": 1
+        }
+      },
+      "sha256": "acecd0aa6169ed69f3d3b0127c486aaf5a3d7adefcf77c94970966d91942ffcb"
+    }
+  },
+  "cashByMonth": {
+    "2027-01-01": {
+      "calendar": "annual",
+      "manager": 1,
+      "ai": 3325,
+      "clubCount": 3326,
+      "arithmeticMismatches": 0
+    },
+    "2027-02-01": {
+      "calendar": "annual",
+      "manager": 1,
+      "ai": 3325,
+      "clubCount": 3326,
+      "arithmeticMismatches": 0
+    },
+    "2027-07-01": {
+      "calendar": "crossed",
+      "manager": 1,
+      "ai": 3325,
+      "clubCount": 3326,
+      "arithmeticMismatches": 0
+    },
+    "2027-08-01": {
+      "calendar": "crossed",
+      "manager": 1,
+      "ai": 3325,
+      "clubCount": 3326,
+      "arithmeticMismatches": 0
+    }
+  },
+  "officialRecovery": [
+    {
+      "model": 1,
+      "worldDate": "2027-03-01",
+      "revision": "1395",
+      "controlEpoch": "1",
+      "januaryAggregate": {
+        "members": 37,
+        "cents": "5515000"
+      },
+      "februaryIndividual": 37,
+      "reconciledCents": "53690000",
+      "copyUsable": true
+    },
+    {
+      "model": 2,
+      "worldDate": "2027-03-01",
+      "revision": "1395",
+      "controlEpoch": "1",
+      "januaryAggregate": {
+        "members": 37,
+        "cents": "5515000"
+      },
+      "februaryIndividual": 37,
+      "reconciledCents": "53690000",
+      "copyUsable": true
+    }
+  ],
+  "clubMonthComparisons": 13304,
+  "browserTestState": "passed",
+  "browserScenarioArtifacts": 7,
+  "postflight": {
+    "identity": {
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test",
+      "cluster": "7723819750841331756"
+    },
+    "inventory": {
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "jobs": 0,
+      "active_clients": 0,
+      "qa_triggers": 0,
+      "qa_functions": 0,
+      "imports": 1,
+      "source": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+      "countries": 96,
+      "divisions": 200,
+      "clubs": 3326,
+      "players": 78405,
+      "matches": 8232,
+      "current_bases": 1
+    },
+    "migrationCount": 81,
+    "latestMigration": "0081_ai_daily_posting_catalog_identity"
+  },
+  "standardCI": {
+    "run": "https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52050346877",
+    "conclusion": "success",
+    "vitest": {
+      "passed": 327,
+      "failed": 0,
+      "skipped": 1
+    },
+    "chromium": {
+      "passed": 18,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "officialVitest": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  }
+}

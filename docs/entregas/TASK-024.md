@@ -1,6 +1,52 @@
 # TASK-024 — Relógio mundial e processamento de eventos
 
-## Candidato atual no PC 2 — 27/12/2026
+## Resultado da otimização de 27/12/2026
+
+A TASK-024 está **PRONTA_PARA_REVISAO**, com aceite de Lucas em aberto. O candidato publicado em `homologação` é `8ad75bdf24780aa437b71824ab0571a5cbb161a8`. Nos dois ensaios independentes, os 984 avanços no Chromium ficaram dentro do respectivo limite, incluindo os primeiros cliques, o toque em paisagem e a retomada após reiniciar os serviços. O parecer sobre este SHA libera tecnicamente a passagem para a TASK-025, autorizada por Lucas. [Commit medido](https://github.com/LucasNevesdv/hoje-no-clube/commit/8ad75bdf24780aa437b71824ab0571a5cbb161a8) · [Auditoria independente do Sol](evidencias/TASK-024/revisao-sol/rodada-3/parecer.md)
+
+O maior fechamento foi o de 30 para 31 de janeiro. O maior dia comum foi a primeira passagem de 1º para 2 de julho após o reinício. Os tempos por fase interna do worker foram medidos apenas nas corridas de diagnóstico indicadas abaixo.
+
+Os dois runners mediram 984 avanços, com zero violações nos 952 dias comuns e 32 fechamentos. O pior dia comum foi 736,4 ms e o pior fechamento foi 3.647,0 ms.
+
+Os dois runners usaram o catálogo oficial com 3.326 clubes, o worker contínuo de `npm run dev` e PostgreSQL 18.6. Cada um mediu três carreiras anuais de 60 dias, três cruzadas de 63 dias e mais uma de cada após reinício. O tempo começa no clique ou toque real. Termina quando o PostgreSQL confirma o avanço e a central exibe a mesma data, revisão e caixa, com o próximo avanço disponível.
+
+| Runner e calendário | 01→02, pior | 15→16, pior | Dia comum, pior | 1º fechamento, pior | 2º fechamento, pior | Virada, pior |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| CI, anual | 501,7 | 351,2 | 517,6 | 2.411,6 | 2.727,9 | 428,1 |
+| CI, cruzado | 376,8 | 312,1 | 376,8 | 2.140,5 | 2.428,2 | 258,6 |
+| CI, anual, após reinício | 337,7 | 214,6 | 457,1 | 2.148,9 | 2.031,5 | 230,6 |
+| CI, cruzado, após reinício | 624,3 | 225,9 | 624,3 | 1.930,0 | 2.011,7 | 311,5 |
+| Sol, anual | 544,6 | 485,1 | 597,0 | 3.647,0 | 2.520,2 | 396,2 |
+| Sol, cruzado | 394,6 | 493,1 | 594,9 | 2.196,7 | 2.543,9 | 380,7 |
+| Sol, anual, após reinício | 332,3 | 214,8 | 531,7 | 2.113,2 | 2.276,8 | 227,9 |
+| Sol, cruzado, após reinício | 736,4 | 213,5 | 736,4 | 2.080,8 | 2.481,3 | 379,7 |
+
+Valores da tabela em **milissegundos**, com uma casa decimal para leitura. Os limites foram aplicados aos tempos brutos. “Virada” inclui 31/01→01/02, 28/02→01/03, 31/07→01/08 e 31/08→01/09. Nas carreiras medidas, o trabalho mensal ocorreu ao entrar no último dia do mês. A passagem ao dia 1 seguinte teve zero efeitos mensais e recebeu o teto comum de 1.500 ms. As estatísticas por classe, inclusive mediana, p95, data, execução e máximo, acompanham ambos os conjuntos de dados. [Medições do candidato](evidencias/TASK-024/pc2-latencia/8ad75bd-medicoes.json) · [Medições do revisor](evidencias/TASK-024/pc2-latencia/8ad75bd-sol.json) · [Cliques individuais](evidencias/TASK-024/pc2-latencia/8ad75bd-brutos/) · [Cliques individuais da repetição](evidencias/TASK-024/pc2-latencia/8ad75bd-brutos-sol/)
+
+### Onde o fechamento gastava tempo
+
+No ensaio de fevereiro, o fechamento durou **15.161 ms**, com **10.552 ms** na preparação e escrita de 19.950 linhas extras do diário da IA e **72 ms** no commit. Com os índices corrigidos, o mesmo avanço ainda levou **12.257 ms**. A versão entregue grava em lote um fato por clube IA e competência no vencimento mensal. Cada valor tem uma única origem. O extrato deriva dele o efeito no caixa e a categoria. As consultas de saldo agrupam as fontes uma vez para os clubes do lote. A data, os pagamentos, o livro individual do gestor e os eventos ficam confirmados na mesma transação. [Diagnóstico anterior](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52046480447) · [Ensaio com índices](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52047179900) · [Decisão financeira](../decisoes/2026-12-27-task024-fechamento-5000ms.md)
+
+No candidato `4b99e69`, oito séries completaram os 492 avanços com máximos de 3.801,5 ms no fechamento e 720,5 ms no dia comum. Em um teste separado de concorrência, remover cedo a interceptação no Chromium enviava a primeira requisição e invertia as abas da prova. A correção em `8ad75bd` mantém a requisição retida e verifica o banco antes de liberá-la. Os dois ensaios da tabela acima foram realizados depois dessa correção. [Benchmark anterior](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52049673820) · [Falha reproduzida](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52049673829)
+
+### Financeiro e recuperação
+
+- O clube gerido mantém salário, obrigação e pagamento individuais. Nas provas dos dois formatos de save, o clube assumido tinha 37 integrantes agregados em janeiro e passou a 37 registros individuais em fevereiro. As duas cópias reabriram com revisão 1.395 e caixa de R$ 536.900,00. Para a IA ficam os totais de TV, patrocínio, folha de atletas e de funcionários. Ao assumir outro clube, o gestor encontra o saldo e a dívida agregados e recebe detalhes individuais a partir da posse. Pagamentos parciais ficam exatos em centavos.
+- O QA calculou e conferiu o caixa e as origens de cada um dos 3.326 clubes em janeiro, fevereiro, julho e agosto. Foram **13.304 comparações**. Em cada carreira do benchmark, dois fechamentos produziram 6.650 fatos da IA. O extrato reconciliou os dois lados de cada valor, com soma zero e **zero linhas adicionais** para registrar esses lados. [Integridade do catálogo oficial](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52050346747) · [Planilha por clube e mês](evidencias/TASK-024/pc2-latencia/8ad75bd-integridade/clubes/)
+- Foram verificadas cópia e reabertura em `snapshot_v1` e `catalog_base_v2`, troca de clube, dívida herdada, atraso e pagamento. Em PostgreSQL descartável, a migração de origem recusou um clube órfão e reverteu sem alterar seus 99 centavos. A alteração do catálogo fixado foi rejeitada. A exclusão de um save preservou o outro. [Prova da migration 0081](evidencias/TASK-024/pc2-latencia/0081-integridade-catalogo.txt)
+- No Chromium, o QA exercitou clique duplo, duas abas, recarga durante o job, reconexão, falha e nova tentativa, conflito HTTP 409 via Enter e perda da resposta após o commit. O replay confirmou um avanço e um evento de publicação. O erro de atualização do financeiro foi recuperado e o próximo avanço ficou disponível com o caixa correto. [Conflito entre abas](evidencias/TASK-024/pc2-latencia/8ad75bd-integridade/stale-revision-409.json) · [Resposta perdida](evidencias/TASK-024/pc2-latencia/8ad75bd-integridade/lost-post-after-commit.json)
+- A CI executou lint, typecheck, arquitetura, testes, E2E e build. A suíte geral teve 327 testes aprovados. O teste HTTP/worker habilitado separadamente passou no grupo de 30 testes focados. O E2E comum passou em 18 casos. Os dois cenários opt-in também rodaram nos workflows oficiais. O teste do catálogo anual e cruzado passou em 83,75 s, e o E2E dedicado com os sete cenários de recuperação passou em 20,4 s. [CI geral](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52050346877) · [Chromium do candidato](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52050396089) · [Chromium do revisor](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52050375502)
+- A preparação, as provas e a limpeza usaram bases descartáveis. As capturas registram o navegador em desktop e com emulação de toque em paisagem, 844×390. O ensaio de tempo usou runners hospedados. [Barra no desktop](evidencias/TASK-024/pc2-latencia/8ad75bd-telas/progress-desktop.png) · [Barra em paisagem](evidencias/TASK-024/pc2-latencia/8ad75bd-telas/progress-mobile-landscape-844x390.png) · [Financeiro no desktop](evidencias/TASK-024/pc2-latencia/8ad75bd-telas/finance-desktop.png) · [Financeiro em paisagem](evidencias/TASK-024/pc2-latencia/8ad75bd-telas/finance-mobile-landscape-844x390.png)
+
+### Reprodução da medição
+
+O workflow de desempenho pode ser acionado em `homologação`, com diagnóstico do worker desativado. Para recalcular os resultados versionados, rode o comando abaixo na raiz do repositório. Troque a pasta de entrada por `8ad75bd-brutos-sol` para recalcular a série independente. O resumo verifica o SHA do código, a contagem de avanços, revisão, caixa, conciliação e limpeza. O workflow e o revisor conferem também a sequência de datas, o catálogo e os efeitos que justificam o limite mensal.
+
+```powershell
+node docs/entregas/evidencias/TASK-024/pc2-latencia/resumir-runner.mjs docs/entregas/evidencias/TASK-024/pc2-latencia/8ad75bd-brutos 8ad75bdf24780aa437b71824ab0571a5cbb161a8
+```
+
+## Histórico da candidata 0e65c6d
 
 Seis séries completas no caminho `npm run dev` → Chromium → PostgreSQL QA oficial: três anuais de 60 dias, três cruzadas de 63 dias. O catálogo fixado tem 3.326 clubes. Os **369 cliques/toques tiveram zero violações** dos tetos de 1.500 ms no dia comum e 10.000 ms no fechamento legítimo. O [resumo recalculável](evidencias/TASK-024/pc2-c5/final-parallel-summary.json) foi obtido dos JSON de cada execução pelo [script de auditoria](evidencias/TASK-024/pc2-c5/summarize-final.mjs), que exige contagem completa, SHA do catálogo, limites originais, conciliação da IA e limpeza da fixture.
 

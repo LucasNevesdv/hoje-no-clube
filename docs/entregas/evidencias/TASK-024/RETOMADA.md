@@ -1,6 +1,18 @@
 # TASK-024 — retomada no PC 2
 
-## Retomada após o fechamento do VS Code em 27/12/2026
+## Fechamento de 27/12/2026
+
+Os dois runners mediram 984 avanços, com zero violações nos 952 dias comuns e 32 fechamentos. O pior dia comum foi 736,4 ms e o pior fechamento foi 3.647,0 ms. A CI, a integridade oficial e a revisão independente passaram. O checkout medido foi `8ad75bdf24780aa437b71824ab0571a5cbb161a8`. A TASK-024 está PRONTA_PARA_REVISAO. O parecer técnico permite prosseguir para a TASK-025. O aceite humano continua aberto. [Relatório](../../TASK-024.md) · [Parecer](revisao-sol/rodada-3/parecer.md)
+
+## Execuções verificadas
+
+Candidata `8ad75bdf24780aa437b71824ab0571a5cbb161a8`, publicada em `origin/homologação`. O código de produto é idêntico ao de `4b99e69`. A mudança retém a requisição no Chromium até o instante escolhido pelo teste de duas abas. O candidato anterior mediu 3.801,5 ms no pior fechamento e 720,5 ms no pior dia comum, em 492 avanços.
+
+Para retomar, confira o SHA remoto e a conclusão dos quatro ensaios. Ambos os benchmarks usam 492 avanços no catálogo oficial. Os serviços do PC 2 e a carreira do Novorizontino estão fora do ensaio. [CI geral](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52050346877) · [Integridade e recuperação](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52050346747) · [Benchmark da implementação](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52050396089) · [Benchmark independente](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52050375502)
+
+Em 27/12, após a publicação de `8ad75bd`, Lucas autorizou novamente a passagem para a TASK-025 quando a TASK-024 cumprir os limites, passar na CI e receber parecer técnico favorável do Sol. O aceite pessoal continua em aberto.
+
+## Histórico da retomada após o fechamento do VS Code em 27/12/2026
 
 A TASK-024 está em andamento. A última instrução de Lucas encerra esta execução na otimização da TASK-024. O checkout de trabalho é `C:\FUTEBAS-SOL`. Os testes de aceitação usam o PostgreSQL efêmero e o Chromium do GitHub Actions. O PostgreSQL pessoal do PC 2 fica fora do ensaio.
 
