@@ -158,6 +158,7 @@ jobs:
             [[ ${#files[@]} == 1 && -s "${files[0]}" ]]
           done
           jq -e '.http == 409 and .error == "career_changed" and .activation == "Enter"
+            and .bothSubmittedSameDateAndRevision and .after.jobs == (.jobsBeforeWinner + 1)
             and .after.advances == 1 and .after.outbox == 1' "$TASK024_RESILIENCE_EVIDENCE_DIR"/*/stale-revision-409.json
           jq -e '.abortedAfterCommit and .matchedReplayKey and .beforeAbort == .afterReload
             and .afterReload.advances == 1 and .afterReload.outbox == 1' "$TASK024_RESILIENCE_EVIDENCE_DIR"/*/lost-post-after-commit.json

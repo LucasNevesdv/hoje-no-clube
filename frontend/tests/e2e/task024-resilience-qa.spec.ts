@@ -286,17 +286,21 @@ test("TASK-024 QA: two tabs, reload, reconnect and retry remain one civil day", 
     await expect(advance).toBeFocused();
     await advance.press("Enter");
   });
-  const stale = held.request();
+  const stale = held.route.request();
   expect(stale.postDataJSON()).toEqual({ expectedRevision:beforeConflict.revision,expectedWorldDate:base });
+  const beforeWinner = await persisted(conflictTarget);
+  expect(beforeWinner).toEqual(beforeConflict);
   const [winning] = await Promise.all([
     secondTab.waitForResponse(response => response.url() === stale.url() && response.request().method() === "POST"),
     secondTab.getByRole("button",{name:"Avançar um dia",exact:true}).click()
   ]);
-  expect(winning.status()).toBe(202);
+  expect(winning.request().postDataJSON()).toEqual(stale.postDataJSON());
+  expect(winning.request().headers()["idempotency-key"] === stale.headers()["idempotency-key"]).toBe(false);
+  expect(winning.status(),JSON.stringify({from:base,beforeWinner,response:await winning.json()})).toBe(202);
   const winnerId = (await winning.json()).job.id;
   await expect.poll(() => persisted(conflictTarget)).toMatchObject({date:conflictTarget,jobs:jobsAfterFailure+1,
     job_id:winnerId,job_status:"completed",advances:1,outbox:1});
-  await held.continue();
+  try { await held.route.continue(); } finally { await held.stop(); }
   const rejected = await stale.response();
   expect(rejected?.status()).toBe(409);
   expect(await rejected!.json()).toEqual({error:"career_changed"});
@@ -306,12 +310,13 @@ test("TASK-024 QA: two tabs, reload, reconnect and retry remain one civil day", 
   const afterConflict = await persisted(conflictTarget);
   expect(afterConflict).toMatchObject({date:conflictTarget,jobs:jobsAfterFailure+1,job_id:winnerId,advances:1,outbox:1});
   await writeFile(resolve(dir,"stale-revision-409.json"),JSON.stringify({ activation:"Enter",staleDate:base,
-    staleRevision:beforeConflict.revision,http:409,error:"career_changed",after:afterConflict },null,2));
+    staleRevision:beforeConflict.revision,jobsBeforeWinner:beforeWinner.jobs,
+    bothSubmittedSameDateAndRevision:true,http:409,error:"career_changed",after:afterConflict },null,2));
 
   const lostTarget = afterCivilDay(conflictTarget);
   const undelivered = await holdContinue(page,() => advance.click());
-  const original = undelivered.request();
-  const accepted = await undelivered.fetch(); // real authenticated POST, response withheld from the page
+  const original = undelivered.route.request();
+  const accepted = await undelivered.route.fetch(); // real authenticated POST, response withheld from the page
   expect(accepted.status()).toBe(202);
   const originalResult = await accepted.json();
   expect(originalResult.replayed).toBe(false);
@@ -319,7 +324,7 @@ test("TASK-024 QA: two tabs, reload, reconnect and retry remain one civil day", 
   await expect.poll(() => persisted(lostTarget)).toMatchObject({date:lostTarget,jobs:afterConflict.jobs+1,
     job_id:jobId,job_status:"completed",advances:1,outbox:1});
   const committed = await persisted(lostTarget);
-  await undelivered.abort("connectionreset");
+  try { await undelivered.route.abort("connectionreset"); } finally { await undelivered.stop(); }
   await accepted.dispose();
   const resume = page.getByRole("button",{name:"Retomar solicitação",exact:true});
   await expect(resume).toBeEnabled();
@@ -343,7 +348,7 @@ test("TASK-024 QA: two tabs, reload, reconnect and retry remain one civil day", 
   await secondTab.close();
 });
 
-async function holdContinue(page: Page, submit: () => Promise<void>): Promise<Route> {
+async function holdContinue(page: Page, submit: () => Promise<void>) {
   const pattern = "**/world-time/continue";
   let capture!: (route: Route) => void;
   const captured = new Promise<Route>(resolveRoute => { capture=resolveRoute; });
@@ -352,8 +357,11 @@ async function holdContinue(page: Page, submit: () => Promise<void>): Promise<Ro
     else return route.continue();
   };
   await page.route(pattern,handler);
-  try { await submit(); return await captured; }
-  finally { await page.unroute(pattern,handler); }
+  const stop = () => page.unroute(pattern,handler);
+  // Removing Chromium's last interceptor resumes paused network requests automatically.
+  // The caller must continue or abort the captured request before removing the interceptor.
+  try { await submit(); return { route:await captured,stop }; }
+  catch (error) { await stop(); throw error; }
 }
 
 function afterCivilDay(value: string): string {

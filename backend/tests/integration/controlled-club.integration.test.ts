@@ -1589,6 +1589,15 @@ test('monthly AI posting belongs to the save catalog and a club in that catalog'
     for (const own of [first,second]) expect(facts.rows).toContainEqual({
       save_id:own.saveId,source_sha256:source,club_id:own.b,cash:'1'
     });
+    await client.query('SAVEPOINT change_catalog');
+    await expect(client.query('UPDATE saves SET catalog_version_sha256=$1 WHERE account_id=$2 AND id=$3',
+      [otherCatalog,first.accountId,first.saveId]))
+      .rejects.toMatchObject({code:'23503',constraint:'ai_daily_posting_save_catalog_fk'});
+    await client.query('ROLLBACK TO SAVEPOINT change_catalog');
+    await client.query('DELETE FROM saves WHERE account_id=$1 AND id=$2',[first.accountId,first.saveId]);
+    const surviving=await client.query(`SELECT save_id FROM save_finance_ai_daily_postings
+      WHERE save_id=ANY($1::uuid[])`,[[first.saveId,second.saveId]]);
+    expect(surviving.rows).toEqual([{save_id:second.saveId}]);
   } finally {
     await client.query('ROLLBACK');
     client.release();
