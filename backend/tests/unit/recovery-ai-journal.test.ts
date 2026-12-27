@@ -145,6 +145,23 @@ function sourceJournalCopy() {
 }
 
 describe("recovery of the source-based v2 AI journal", () => {
+  it("reloads current physical amounts and verifies full, partial and missing payments in exact cents", () => {
+    const {snapshotCopy, daily} = sourceJournalCopy();
+    daily.player_paid_override_cents = null;
+    daily.staff_paid_override_cents = daily.paid_staff_salary_cents!;
+    for (const field of ["paid_player_salary_cents","paid_staff_salary_cents","cash_delta_cents"])
+      delete daily[field];
+    const load = () => loadSaveSnapshot(JSON.parse(JSON.stringify(upgradeRecoveryCopy(snapshotCopy))));
+    expect(load().tables.save_finance_ai_daily_postings).toEqual([daily]);
+    daily.cash_delta_cents = "0";
+    expect(load).toThrow("FINANCE_AI_DAILY_POSTING_INVALID");
+    delete daily.cash_delta_cents;
+    daily.player_paid_override_cents = daily.player_salary_cents!;
+    expect(load).toThrow("FINANCE_AI_DAILY_POSTING_INVALID");
+    delete daily.player_paid_override_cents;
+    expect(load).toThrow("FINANCE_AI_DAILY_POSTING_INVALID");
+  });
+
   it("copies and reloads only exact source cents for all four due categories and late payroll", () => {
     const {snapshotCopy, daily, late} = sourceJournalCopy();
     const saved = JSON.stringify(upgradeRecoveryCopy(snapshotCopy));

@@ -120,6 +120,8 @@ jobs:
             "$RUNNER_TEMP/focused.json" > runner-results/integrity/focused.json
       - name: Vitest oficial anual e cruzado com reconciliação após a virada
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        env:
+          WORLD_TIME_AUDIT_CASH: '1'
         run: |
           node --import tsx "$QA_SCRIPT" check
           npm run test:world-time:official
@@ -128,6 +130,11 @@ jobs:
               and .revenueOracle.mismatched_clubs == 0 and .ledgerIntegrity.total == "0")' \
             "$WORLD_TIME_EVIDENCE_DIR/oficial-anual-cruzado.json"
           jq -e '.baseline == .preserved' "$WORLD_TIME_EVIDENCE_DIR/oficial-anual-cruzado-post.json"
+          for proof in annual-cash-2027-{01,02}-01 crossed-cash-2027-{07,08}-01; do
+            jq -e --arg sha "$CANDIDATE_SHA" '.candidate == $sha and .manager == 1 and .ai == 3325 and
+              .mismatches == 0 and (.rows | length == 3326) and ([(.rows[] | .id)] | unique | length == 3326)' \
+              "$WORLD_TIME_EVIDENCE_DIR/$proof.json"
+          done
       - name: Cópia e reabertura após troca de clube no snapshot_v1 oficial
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: node --max-old-space-size=5500 --import tsx "$QA_SCRIPT" recovery-v1

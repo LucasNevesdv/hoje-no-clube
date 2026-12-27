@@ -87,6 +87,29 @@ export function upgradeRecoveryCopy(source: RecoverySnapshot): RecoverySnapshot 
   return copy;
 }
 
+// Older copies stored the three computed totals. New copies contain only the
+// physical salary inputs. Expand them in memory for the same integrity checks.
+function postingForValidation(source: SnapshotRow, issues: string[]): SnapshotRow {
+  if (!Object.hasOwn(source, "player_paid_override_cents") && !Object.hasOwn(source, "staff_paid_override_cents"))
+    return source;
+  const paid = (override: JsonValue | undefined, total: JsonValue | undefined) => {
+    const due = parseStoredInteger(total, false, true);
+    if (override === null) return due;
+    const partial = parseStoredInteger(override, false, true);
+    return due !== null && partial !== null && partial < due ? partial : null;
+  };
+  const players = paid(source.player_paid_override_cents, source.player_salary_cents);
+  const staff = paid(source.staff_paid_override_cents, source.staff_salary_cents);
+  const tv = parseStoredInteger(source.tv_cents, false, true);
+  const sponsor = parseStoredInteger(source.sponsor_cents, false, true);
+  if (["paid_player_salary_cents","paid_staff_salary_cents","cash_delta_cents"].some(key => Object.hasOwn(source, key)))
+    issues.push("FINANCE_AI_DAILY_POSTING_INVALID");
+  return { ...source, paid_player_salary_cents: players?.toString() ?? null,
+    paid_staff_salary_cents: staff?.toString() ?? null,
+    cash_delta_cents: players !== null && staff !== null && tv !== null && sponsor !== null
+      ? (tv + sponsor - players - staff).toString() : null };
+}
+
 export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   if (![1,2].includes(snapshot.formatVersion)) return [`UNSUPPORTED_SAVE_FORMAT: formato ${snapshot.formatVersion}; original preservado.`];
   const issues: string[] = [];
@@ -242,7 +265,8 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   const commandsById = new Map(commandRows.map(command => [String(command.command_id), command]));
   const outboxEventIds = new Set(rows("event_outbox").map(row => String(row.event_id)));
   const aiDailyPostingKeys = new Map<string, SnapshotRow>();
-  for (const posting of rows("save_finance_ai_daily_postings")) {
+  for (const source of rows("save_finance_ai_daily_postings")) {
+    const posting = postingForValidation(source, issues);
     const key = `${String(posting.club_id)}\u0000${String(posting.competence)}\u0000${String(posting.due_date)}`;
     const event = eventsById.get(String(posting.event_id));
     const tv = parseStoredInteger(posting.tv_cents, false, true);
@@ -310,7 +334,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
       issues.push("FINANCE_AI_JOURNAL_VERSION_INVALID");
     return false;
   };
-  for (const posting of rows("save_finance_ai_daily_postings")) {
+  for (const posting of aiDailyPostingKeys.values()) {
     if (!usesPhysicalJournal(posting)) continue;
     for (const [category,raw,sign] of [
       ["direitos_tv",posting.tv_cents,1n],["patrocinio",posting.sponsor_cents,1n],

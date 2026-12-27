@@ -27,6 +27,7 @@ export interface ExistingReceipt {
   result: JsonValue;
 }
 export interface PlannedEvent {
+  schemaVersion?: 1 | 2;
   eventId: string;
   commandId: string;
   revision: string;

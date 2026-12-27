@@ -119,7 +119,7 @@ export class PostgresDailyFinanceWriter {
     recordRows('events', plan.events.length, 5000);
     for (const batch of chunks(plan.events)) {
       const lines = batch.map(row => csvRow([row.eventId,context.accountId,context.saveId,
-        row.commandId,row.commandId,row.revision,row.eventIndex,row.eventType,1,row.gameDate,
+        row.commandId,row.commandId,row.revision,row.eventIndex,row.eventType,row.schemaVersion ?? 1,row.gameDate,
         JSON.stringify(row.payload)])).join('');
       const count = await this.measuredCopy(
         'COPY events(event_id,account_id,save_id,command_id,correlation_id,aggregate_revision,event_index,event_type,schema_version,effective_game_date,payload) FROM STDIN WITH (FORMAT csv)',
@@ -141,21 +141,19 @@ export class PostgresDailyFinanceWriter {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_ai_daily_postings(account_id,save_id,source_sha256,
            club_id,competence,due_date,posted_game_date,event_id,tv_cents,sponsor_cents,
-           player_salary_cents,staff_salary_cents,paid_player_salary_cents,
-           paid_staff_salary_cents,tv_count,sponsor_count,player_salary_count,
-           staff_salary_count,cash_delta_cents)
+           player_salary_cents,staff_salary_cents,player_paid_override_cents,
+           staff_paid_override_cents,tv_count,sponsor_count,player_salary_count,staff_salary_count)
          SELECT $1,$2,$3,r."clubId",r.competence::date,r."dueDate"::date,r."postedGameDate"::date,
            r."eventId"::uuid,r."tvCents"::bigint,r."sponsorCents"::bigint,
            r."playerSalaryCents"::bigint,r."staffSalaryCents"::bigint,
-           r."paidPlayerSalaryCents"::bigint,r."paidStaffSalaryCents"::bigint,
-           r."tvCount",r."sponsorCount",r."playerSalaryCount",r."staffSalaryCount",
-           r."cashDeltaCents"::bigint
+           r."playerPaidOverrideCents"::bigint,r."staffPaidOverrideCents"::bigint,
+           r."tvCount",r."sponsorCount",r."playerSalaryCount",r."staffSalaryCount"
          FROM jsonb_to_recordset($4::jsonb) AS r("clubId" text,competence text,
            "dueDate" text,"postedGameDate" text,"eventId" text,"tvCents" text,"sponsorCents" text,
            "playerSalaryCents" text,"staffSalaryCents" text,
-           "paidPlayerSalaryCents" text,"paidStaffSalaryCents" text,
+           "playerPaidOverrideCents" text,"staffPaidOverrideCents" text,
            "tvCount" integer,"sponsorCount" integer,"playerSalaryCount" integer,
-           "staffSalaryCount" integer,"cashDeltaCents" text)`,
+           "staffSalaryCount" integer)`,
         [context.accountId,context.saveId,career.catalogVersion,serialize(batch)]);
       if (result.rowCount !== batch.length) throw new Error('FINANCE_AI_DAILY_POSTING_WRITE_CONFLICT');
     }

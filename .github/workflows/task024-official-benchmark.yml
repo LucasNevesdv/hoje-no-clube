@@ -2,6 +2,11 @@ name: TASK-024 catalogo oficial no runner isolado
 
 on:
   workflow_dispatch:
+    inputs:
+      worker_diagnostics:
+        description: Medir separadamente as etapas internas do worker
+        type: boolean
+        default: false
   push:
     branches: [homologação]
     paths:
@@ -11,6 +16,7 @@ on:
       - backend/migrations/0077_ai_journal_legacy_insert_guard.sql
       - backend/migrations/0078_ai_compact_payroll_settlements.sql
       - backend/migrations/0079_ai_inline_journal.sql
+      - backend/migrations/0080_ai_daily_virtual_paid_and_cash.sql
       - backend/src/modules/finance/**
       - frontend/src/features/finance/**
       - frontend/tests/e2e/task024-c5.spec.ts
@@ -46,7 +52,7 @@ jobs:
       TASK024_C5_EVIDENCE_DIR: runner-results/task024
       E2E_USE_OFFICIAL_CATALOG: '1'
       E2E_C5_EXTERNAL_DEV: '1'
-      FUTEBAS_C5_DIAGNOSTICS: '1'
+      FUTEBAS_C5_DIAGNOSTICS: ${{ inputs.worker_diagnostics && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

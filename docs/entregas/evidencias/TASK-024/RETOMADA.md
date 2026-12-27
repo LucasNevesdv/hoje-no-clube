@@ -2,7 +2,7 @@
 
 ## Retomada após o fechamento do VS Code em 27/12/2026
 
-A TASK-024 está em andamento. A TASK-025 aguarda liberação técnica independente do Sol. O checkout de trabalho é `C:\FUTEBAS-SOL`. Os testes de aceitação usam o PostgreSQL efêmero e o Chromium do GitHub Actions. O PostgreSQL pessoal do PC 2 fica fora do ensaio.
+A TASK-024 está em andamento. A última instrução de Lucas encerra esta execução na otimização da TASK-024. O checkout de trabalho é `C:\FUTEBAS-SOL`. Os testes de aceitação usam o PostgreSQL efêmero e o Chromium do GitHub Actions. O PostgreSQL pessoal do PC 2 fica fora do ensaio.
 
 - `6964f80` corrigiu a proteção do diário legado, a identificação de pagamentos em atraso e a identificação do commit na prova. `7e61854` alinhou a porta interna do PostgreSQL do runner com a identificação verificada pelo teste.
 - No [ensaio oficial de 7e61854](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52046480447), o avanço de 27 para 28 de fevereiro levou 15.161,34 ms. O diário da IA levou 3.713,67 ms em janeiro e 10.552,18 ms em fevereiro para as mesmas 19.950 pernas. O commit de fevereiro levou 71,59 ms. O limite mensal foi excedido.
@@ -11,6 +11,8 @@ A TASK-024 está em andamento. A TASK-025 aguarda liberação técnica independe
 - Em `f9e5c66`, índices reduziram a gravação das pernas em fevereiro para 8.468 ms. O fechamento ainda levou 12.257 ms. Na migration 0079 cada valor vem do próprio fato mensal/tardio da IA. A view apresenta os dois efeitos na leitura e preserva as versões anteriores. O ensaio verifica zero linhas avulsas para os novos fatos e reconciliação do clube controlado. O novo teto de Lucas é **5.000 ms por fechamento ou virada com efeito mensal**. O dia comum mantém **1.500 ms**.
 
 ## Histórico de 0e65c6d
+
+Antes de retornar a estes ensaios históricos, consulte a [integridade de 23582ba](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52048375703). Passaram 29 testes focais, o oráculo oficial dos dois calendários, a cópia após troca de clube nos dois modelos e cinco cenários de recuperação no Chromium. O pós-teste ficou com zero contas, saves, cópias e jobs. A correção subsequente 0080 torna virtuais o saldo e as duas quantias pagas, preservando pagamentos parciais antigos. O runner confirma os limites individuais de cada clique com o diagnóstico adicional do worker desligado.
 
 - Etapa: correção do E2E da TASK-024. TASK-025 não iniciada; transição depende da revisão independente GPT-6.2 Sol. Worktree C:\FUTEBAS-SOL, branch codex/task024-task025-sol, base c7c1f4077c20ea9c8f60d8284788e79963c9ccad; candidato `0e65c6d3ce8f53447d29af064e3f75436417310c` publicado, CI vermelha no E2E legado. Patch de consulta/teste validado localmente, novo commit e CI pendentes.
 - Proteção: somente cluster QA 127.0.0.1:5433, ID 7723584197814071980. Cluster pessoal 5432 e Novorizontino intocados. Cada E2E oficial valida owner, marcador, cluster e catálogo antes de gravar e limpeza 0 contas/0 saves/0 jobs depois.

@@ -10,13 +10,12 @@ export interface AiDailyPosting {
   sponsorCents: string;
   playerSalaryCents: string;
   staffSalaryCents: string;
-  paidPlayerSalaryCents: string;
-  paidStaffSalaryCents: string;
+  playerPaidOverrideCents: string | null;
+  staffPaidOverrideCents: string | null;
   tvCount: number;
   sponsorCount: number;
   playerSalaryCount: number;
   staffSalaryCount: number;
-  cashDeltaCents: string;
 }
 export interface AiLateSettlement {
   clubId: string;
@@ -59,7 +58,7 @@ export function compactAiFinancePlan(plan: DailyFinancePlan): {
       return { clubId:row.clubId,competence:String(parsed[1]),dueDate:row.dueDate,
         category:parsed[3],paymentDate:row.gameDate,eventId:row.eventId,amountCents:row.amountCents };
     });
-  const lateEventIds = new Set(lateSettlements.map(row => row.eventId));
+  const lateByEvent = new Map(lateSettlements.map(row => [row.eventId,row]));
   const summaryOverdue = plan.overdue.some(row => row.sourceType === 'salary.ai-summary');
   // The provisional salary prototype still has its own atomic publication.
   const compactNewGroups = !plan.preparedAiPayrollCompetence;
@@ -127,27 +126,20 @@ export function compactAiFinancePlan(plan: DailyFinancePlan): {
     postedGameDate:first?.gameDate ?? '',
     eventId:first?.eventId ?? '',tvCents:row.tvCents.toString(),sponsorCents:row.sponsorCents.toString(),
     playerSalaryCents:row.playerSalaryCents.toString(),staffSalaryCents:row.staffSalaryCents.toString(),
-    paidPlayerSalaryCents:row.paidPlayerSalaryCents.toString(),
-    paidStaffSalaryCents:row.paidStaffSalaryCents.toString(),
+    playerPaidOverrideCents:row.paidPlayerSalaryCents === row.playerSalaryCents ? null : row.paidPlayerSalaryCents.toString(),
+    staffPaidOverrideCents:row.paidStaffSalaryCents === row.staffSalaryCents ? null : row.paidStaffSalaryCents.toString(),
     tvCount:row.tvCount,sponsorCount:row.sponsorCount,
-    playerSalaryCount:row.playerSalaryCount,staffSalaryCount:row.staffSalaryCount,
-    cashDeltaCents:(row.tvCents+row.sponsorCents-row.paidPlayerSalaryCents-row.paidStaffSalaryCents).toString()
+    playerSalaryCount:row.playerSalaryCount,staffSalaryCount:row.staffSalaryCount
   }));
-  const totals = postings.reduce((sum,row) => ({
-    revenue:sum.revenue+BigInt(row.tvCents)+BigInt(row.sponsorCents),
-    salary:sum.salary+BigInt(row.playerSalaryCents)+BigInt(row.staffSalaryCents),
-    paid:sum.paid+BigInt(row.paidPlayerSalaryCents)+BigInt(row.paidStaffSalaryCents)
-  }),{revenue:0n,salary:0n,paid:0n});
-  const summaryEvent: PlannedEvent | null = first ? { ...first,eventType:'finance.ai-monthly-posted',
-    payload:{ clubCount:postings.length,revenueCents:totals.revenue.toString(),
-      salaryCents:totals.salary.toString(),paidSalaryCents:totals.paid.toString() } } : null;
+  const summaryEvent: PlannedEvent | null = first ? { ...first,eventType:'finance.ai-monthly-posted',schemaVersion:2,
+    payload:{ postingCount:postings.length } } : null;
   return { postings,lateSettlements, plan:{ ...plan,
     events:[...plan.events.filter(row => !removedEventIds.has(row.eventId)).map(row => {
-      if (!lateEventIds.has(row.eventId)) return row;
-      const late = lateSettlements.find(item => item.eventId === row.eventId)!;
-      return { ...row,eventType:'finance.ai-late-settled',
+      const late = lateByEvent.get(row.eventId);
+      if (!late) return row;
+      return { ...row,eventType:'finance.ai-late-settled',schemaVersion:2 as const,
         payload:{ clubId:late.clubId,competence:late.competence,dueDate:late.dueDate,
-          category:late.category,paymentDate:late.paymentDate,amountCents:late.amountCents } };
+          category:late.category,paymentDate:late.paymentDate } };
     }),...(summaryEvent ? [summaryEvent] : [])],
     obligations:plan.obligations.filter(row => !groups.has(row.obligationId)),
     settlements:plan.settlements.filter(row => !groups.has(row.obligationId) &&

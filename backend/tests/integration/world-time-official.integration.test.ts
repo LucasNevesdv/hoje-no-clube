@@ -6,10 +6,12 @@ import { nodeInitializationSeedGenerator } from "../../src/modules/save-context/
 import { createPostgresPool } from "../../src/modules/save-context/infrastructure/postgres/database-pool.js";
 import { readTestDatabaseSettings } from "../../src/shared/config/database-config.js";
 import { createBackendComposition } from "../../src/shared/composition.js";
+import { PostgresFinanceStore } from "../../src/modules/finance/infrastructure/postgres/postgres-finance-store.js";
 
 const official = "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987";
 const settings = readTestDatabaseSettings();
 const admin = createPostgresPool(settings.migratorUrl, 2);
+const balanceReader = createPostgresPool(settings.runtimeUrl, 4);
 const statsAdmin = process.env.DATABASE_ADMIN_URL ? (() => {
   const url = new URL(process.env.DATABASE_ADMIN_URL!);
   const migrator = new URL(settings.migratorUrl);
@@ -82,6 +84,105 @@ function nextDate(date: string): string {
 function monthEnd(date: string): string {
   return new Date(Date.UTC(Number(date.slice(0, 4)), Number(date.slice(5, 7)), 0))
     .toISOString().slice(0, 10);
+}
+
+type CashContext = { accountId: string; saveId: string };
+async function actualCash(context: CashContext, clubIds: string[]) {
+  const store = new PostgresFinanceStore(balanceReader);
+  const cash = new Map<string,string>();
+  // Use the same per-club reconciliation read as the finance application, with bounded DB concurrency.
+  for (let from = 0; from < clubIds.length; from += 4) {
+    await Promise.all(clubIds.slice(from,from+4).map(async id => {
+      cash.set(id,await store.readBalanceCents(context,id));
+    }));
+  }
+  return cash;
+}
+
+async function openingCash(context: CashContext) {
+  const catalog = (await admin.query<{ id: string; cents: string }>(`SELECT id,
+    ((financial_data->>'caixa_inicial')::numeric*100)::bigint::text cents
+    FROM catalog_clubs WHERE source_sha256=$1 ORDER BY id`,[official])).rows;
+  const opening = await actualCash(context,catalog.map(c => c.id));
+  expect(opening.size).toBe(3326);
+  for (const c of catalog) expect(opening.get(c.id),c.id).toBe(c.cents);
+  return opening;
+}
+
+async function auditCashMonth(context: CashContext, calendar: string, managed: string,
+  month: string, opening: Map<string,string>) {
+  // The independent side reconstructs revenue from nominal catalog contracts and expenses
+  // from individually settled obligations, gross/paid AI payroll and dated subsequent payments.
+  // It never reads the cash movement column or accounting view consumed by the production reader.
+  const facts = (await admin.query<{
+    id: string; tv: string; sponsor: string; player_due: string; booked_tv: string; booked_sponsor: string;
+    booked_player_due: string; paid_players: string; paid_staff: string; late_players: string; late_staff: string;
+    compact_rows: number; unexpected_individual: number; expected_delta: string;
+  }>(`WITH source AS (
+    SELECT c.id,
+      CASE WHEN c.financial_data->'televisao'->>'pagamento'='mensal'
+           THEN (c.financial_data->'televisao'->>'valor_mensal')::numeric*100 ELSE 0 END tv,
+      coalesce((SELECT sum((item->>'valor_mensal')::numeric*100)
+        FROM jsonb_array_elements(c.financial_data->'patrocinios_iniciais') item
+        WHERE item->>'categoria' IN ('master','comum') AND item->>'pagamento'='mensal'),0) sponsor
+    FROM catalog_clubs c WHERE c.source_sha256=$3
+  ), salaries AS (
+    SELECT club_id,sum((financial_data->>'salario_mensal')::numeric*100) player_due
+    FROM catalog_players WHERE source_sha256=$3 AND club_id IS NOT NULL AND NOT is_free GROUP BY club_id
+  ), compact AS (
+    SELECT club_id,count(*) rows,sum(tv_cents) tv,sum(sponsor_cents) sponsor,sum(player_salary_cents) player_due,
+      sum(paid_player_salary_cents) paid_players,sum(paid_staff_salary_cents) paid_staff
+    FROM save_finance_ai_daily_postings WHERE account_id=$1 AND save_id=$2 AND competence=$4::date GROUP BY club_id
+  ), individual AS (
+    SELECT club_id,
+      sum(amount_cents) FILTER (WHERE source_type='salary.player' AND due_date BETWEEN $4 AND $5) player_due,
+      sum(amount_cents) FILTER (WHERE source_type='tv.initial-catalog' AND state='settled' AND settled_game_date BETWEEN $4 AND $5) tv,
+      sum(amount_cents) FILTER (WHERE source_type='sponsor.initial-catalog' AND state='settled' AND settled_game_date BETWEEN $4 AND $5) sponsor,
+      sum(amount_cents) FILTER (WHERE source_type='salary.player' AND state='settled' AND settled_game_date BETWEEN $4 AND $5) paid_players,
+      sum(amount_cents) FILTER (WHERE source_type='salary.staff' AND state='settled' AND settled_game_date BETWEEN $4 AND $5) paid_staff,
+      count(*) FILTER (WHERE source_type NOT IN ('salary.player','salary.staff','tv.initial-catalog','sponsor.initial-catalog')
+        AND state='settled' AND settled_game_date BETWEEN $4 AND $5) unexpected
+    FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 GROUP BY club_id
+  ), late AS (
+    SELECT club_id,sum(amount_cents) FILTER (WHERE category='salario_jogadores') players,
+      sum(amount_cents) FILTER (WHERE category='salario_funcionarios') staff
+    FROM save_finance_ai_late_settlements WHERE account_id=$1 AND save_id=$2 AND payment_date BETWEEN $4 AND $5
+    GROUP BY club_id
+  ), amounts AS (
+    SELECT s.*,coalesce(raw.player_due,0) player_due,coalesce(c.rows,0)::int compact_rows,
+      coalesce(i.unexpected,0)::int unexpected_individual,
+      coalesce(c.tv,0)+coalesce(i.tv,0) booked_tv,coalesce(c.sponsor,0)+coalesce(i.sponsor,0) booked_sponsor,
+      coalesce(c.player_due,0)+coalesce(i.player_due,0) booked_player_due,
+      coalesce(c.paid_players,0)+coalesce(i.paid_players,0) paid_players,
+      coalesce(c.paid_staff,0)+coalesce(i.paid_staff,0) paid_staff,
+      coalesce(l.players,0) late_players,coalesce(l.staff,0) late_staff
+    FROM source s LEFT JOIN salaries raw ON raw.club_id=s.id LEFT JOIN compact c ON c.club_id=s.id
+      LEFT JOIN individual i ON i.club_id=s.id LEFT JOIN late l ON l.club_id=s.id
+  )
+  SELECT id,tv::bigint::text,sponsor::bigint::text,player_due::bigint::text,booked_tv::bigint::text,
+    booked_sponsor::bigint::text,booked_player_due::bigint::text,paid_players::bigint::text,paid_staff::bigint::text,
+    late_players::bigint::text,late_staff::bigint::text,compact_rows,unexpected_individual,
+    (tv+sponsor-paid_players-paid_staff-late_players-late_staff)::bigint::text expected_delta
+    FROM amounts ORDER BY id`,[context.accountId,context.saveId,official,month,monthEnd(month)])).rows;
+  const closing = await actualCash(context,facts.map(row => row.id));
+  const rows = facts.map(row => {
+    const before = opening.get(row.id)!;
+    const after = closing.get(row.id)!;
+    const expected = (BigInt(before)+BigInt(row.expected_delta)).toString();
+    return { ...row,before,after,expected,ok: after === expected && row.booked_tv === row.tv &&
+      row.booked_sponsor === row.sponsor && row.booked_player_due === row.player_due &&
+      row.unexpected_individual === 0 && (row.id === managed ? row.compact_rows === 0 : row.compact_rows > 0) };
+  });
+  const ai = rows.filter(row => row.id !== managed).length;
+  const manager = rows.length-ai;
+  const mismatches = rows.filter(row => !row.ok);
+  await writeFile(resolve(output,`${calendar}-cash-${month}.json`),JSON.stringify({
+    candidate: process.env.CANDIDATE_SHA,calendar,month,catalogSha:official,managed,ai,manager,
+    mismatches:mismatches.length,rows
+  }));
+  expect([manager,ai,closing.size]).toEqual([1,3325,3326]);
+  expect(mismatches.slice(0,3)).toEqual([]);
+  return closing;
 }
 async function sqlCounters() {
   await verifyStatsConnection();
@@ -198,6 +299,7 @@ afterAll(async () => {
     expect(preserved).toEqual(baseline);
   } finally {
     await composition.close();
+    await balanceReader.end();
     await admin.end();
     if (statsAdmin !== admin) await statsAdmin.end();
   }
@@ -262,6 +364,7 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
     expect(state.nextMatch).toBeNull();
     expect(state.nextCommitment).not.toBeNull();
     expect(state.nextCommitment!.date > state.worldDate).toBe(true);
+    let portfolio = process.env.WORLD_TIME_AUDIT_CASH === "1" ? await openingCash(context) : null;
     const count = await admin.query<{ n: number }>(`SELECT count(*)::int AS n FROM save_world_matches WHERE account_id=$1 AND save_id=$2 AND state='scheduled'
       AND (home_club_id=$3 OR away_club_id=$3)`, [accountId,context.saveId,club.id]);
     expect(count.rows[0]?.n).toBe(0);
@@ -301,7 +404,10 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
         dayMeasurements.push({ date: targetDate, requestMs, workerMs: worker.workerMs,
           totalMs: requestMs + worker.workerMs, phase, stages: worker.stages, functionStats: measuredFunctionDelta });
         after = next;
-        if (after.worldDate === lastDay) phase = "rollover";
+        if (after.worldDate === lastDay) {
+          phase = "rollover";
+          if (portfolio) portfolio = await auditCashMonth(context,club.calendar_type,club.id,state.worldDate,portfolio);
+        }
       }
     } finally {
       activity = await activitySampler.stop();
@@ -512,6 +618,20 @@ it("TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso
       at: new Date().toISOString(), clusterId: identity.rows[0]?.id, catalogSha: official, catalogCounts: source.rows[0],
       before: prior.rows[0], probes
     }, null, 2));
+    if (portfolio) {
+      const secondMonth = after.worldDate;
+      const lastDay = monthEnd(secondMonth);
+      while (after.worldDate < lastDay) {
+        const target = nextDate(after.worldDate);
+        const request = await composition.worldAdvance.request(context,randomUUID(),BigInt(after.revision),after.worldDate);
+        expect(request.job?.targetDate).toBe(target);
+        await runNormalWorker(context.saveId,club.calendar_type);
+        after = await composition.worldAdvance.state(context);
+        expect(after.job?.status).toBe("completed");
+        expect(after.worldDate).toBe(target);
+      }
+      await auditCashMonth(context,club.calendar_type,club.id,secondMonth,portfolio);
+    }
   }
   await writeFile(resolve(output, "oficial-anual-cruzado.json"), JSON.stringify({
     at: new Date().toISOString(), clusterId: identity.rows[0]?.id, catalogSha: official, catalogCounts: source.rows[0],

@@ -218,7 +218,7 @@ test('AI compact salary stays overdue without cash and settles once after fundin
     opening_balance_cents,opening_source,source_reference)
     VALUES($1,$2,$3,$4,0,'catalog_base_v2','{}'::jsonb)`,[accountId,saveId,source,b]);
   await admin.query(`INSERT INTO save_finance_ai_daily_postings(account_id,save_id,source_sha256,
-    club_id,competence,due_date,posted_game_date,event_id,player_salary_cents,player_salary_count,cash_delta_cents)
+    club_id,competence,due_date,posted_game_date,event_id,player_salary_cents,player_salary_count,player_paid_override_cents)
     VALUES($1,$2,$3,$4,'2026-01-01','2026-01-31','2026-01-31',$5,10000,1,0)`,
   [accountId,saveId,source,b,eventId]);
   await admin.query(`INSERT INTO save_finance_recurring_schedule_progress(account_id,save_id,competence,completed)
@@ -333,7 +333,7 @@ test('two overdue AI competences in one event keep distinct movement identities'
     await client.query(`INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,
       aggregate_revision,event_index,event_type,schema_version,effective_game_date,payload)
       VALUES($1,$2,$3,$4,$4,1,0,'finance.ai-monthly-posted',1,'2026-03-02',
-        '{"clubCount":1,"revenueCents":"325","salaryCents":"17","paidSalaryCents":"17"}'::jsonb)`,
+        '{"clubCount":1,"revenueCents":"325","salaryCents":"25","paidSalaryCents":"17"}'::jsonb)`,
     [eventId,accountId,saveId,commandId]);
     await client.query('INSERT INTO event_outbox(event_id,account_id,save_id) VALUES($1,$2,$3)',
       [eventId,accountId,saveId]);
@@ -345,16 +345,15 @@ test('two overdue AI competences in one event keep distinct movement identities'
     ] as const) {
       const sponsor = version===2 ? 25 : 0;
       const playerSalary = version===2 ? 10 : 0;
-      const staffSalary = version===2 ? 7 : 0;
+      const staffSalary = version===2 ? 15 : 0;
       await client.query(`INSERT INTO save_finance_ai_daily_postings(account_id,save_id,
         source_sha256,club_id,competence,due_date,posted_game_date,event_id,
         tv_cents,tv_count,sponsor_cents,sponsor_count,player_salary_cents,player_salary_count,
-        paid_player_salary_cents,staff_salary_cents,staff_salary_count,paid_staff_salary_cents,
-        cash_delta_cents,journal_version)
+        staff_salary_cents,staff_salary_count,staff_paid_override_cents,journal_version)
         VALUES($1,$2,$3,$4,$5,$6,'2026-03-02',$7,$8,1,$9,($9::bigint>0)::int,
-          $10,($10::bigint>0)::int,$10,$11,($11::bigint>0)::int,$11,$12,$13)`,
+          $10,($10::bigint>0)::int,$11,($11::bigint>0)::int,$12,$13)`,
       [accountId,saveId,source,b,competence,dueDate,eventId,cents,sponsor,playerSalary,staffSalary,
-        cents+sponsor-playerSalary-staffSalary,version]);
+        version===2 ? 7 : null,version]);
       if (version===2) continue;
       for (const [entryNumber,accountCode,amount] of [
         [1,'cash',cents],[2,'operational_revenue',-cents]
@@ -371,17 +370,29 @@ test('two overdue AI competences in one event keep distinct movement identities'
     WHERE attrelid IN ('save_finance_ai_daily_postings'::regclass,'save_finance_ai_late_settlements'::regclass)
       AND attname='journal_cents' AND NOT attisdropped`);
   expect(duplicateColumns.rows).toEqual([]);
+  const generated=await admin.query(`SELECT attname,attgenerated FROM pg_attribute
+    WHERE attrelid='save_finance_ai_daily_postings'::regclass AND NOT attisdropped
+      AND attname IN ('paid_player_salary_cents','paid_staff_salary_cents','cash_delta_cents')
+    ORDER BY attname`);
+  expect(generated.rows).toEqual([
+    {attname:'cash_delta_cents',attgenerated:'v'},
+    {attname:'paid_player_salary_cents',attgenerated:'v'},
+    {attname:'paid_staff_salary_cents',attgenerated:'v'}
+  ]);
   const stored=await admin.query(`SELECT journal_version,tv_cents::text,sponsor_cents::text,
-    paid_player_salary_cents::text,paid_staff_salary_cents::text,
+    paid_player_salary_cents::text,paid_staff_salary_cents::text,cash_delta_cents::text,
+    player_paid_override_cents::text,staff_paid_override_cents::text,
     (SELECT count(*)::int FROM save_finance_ai_journal_entries j WHERE j.account_id=p.account_id
       AND j.save_id=p.save_id AND j.competence=p.competence) separate_entries
     FROM save_finance_ai_daily_postings p WHERE p.account_id=$1 AND p.save_id=$2 ORDER BY p.competence`,
   [accountId,saveId]);
   expect(stored.rows).toEqual([
     {journal_version:1,tv_cents:'100',sponsor_cents:'0',paid_player_salary_cents:'0',
-      paid_staff_salary_cents:'0',separate_entries:2},
+      paid_staff_salary_cents:'0',cash_delta_cents:'100',player_paid_override_cents:null,
+      staff_paid_override_cents:null,separate_entries:2},
     {journal_version:2,tv_cents:'200',sponsor_cents:'25',paid_player_salary_cents:'10',
-      paid_staff_salary_cents:'7',separate_entries:0}
+      paid_staff_salary_cents:'7',cash_delta_cents:'208',player_paid_override_cents:null,
+      staff_paid_override_cents:'7',separate_entries:0}
   ]);
   const categories=await admin.query(`SELECT category,payment_date::text,
     array_agg(account_code ORDER BY entry_number) accounts,
@@ -400,12 +411,27 @@ test('two overdue AI competences in one event keep distinct movement identities'
     SELECT account_id,save_id,source_sha256,club_id,competence,due_date,posted_game_date,event_id,
       tv_cents,tv_count,tv_cents+1
     FROM save_finance_ai_daily_postings WHERE account_id=$1 AND save_id=$2 AND journal_version=2`,
-  [accountId,saveId])).rejects.toMatchObject({code:'23514'});
+  [accountId,saveId])).rejects.toMatchObject({code:'428C9'});
+  for (const override of [-1,15,16]) {
+    await expect(admin.query(`INSERT INTO save_finance_ai_daily_postings(
+      account_id,save_id,source_sha256,club_id,competence,due_date,posted_game_date,event_id,
+      staff_salary_cents,staff_paid_override_cents)
+      SELECT account_id,save_id,source_sha256,club_id,'2026-03-01','2026-03-01',posted_game_date,
+        event_id,15,$3 FROM save_finance_ai_daily_postings
+      WHERE account_id=$1 AND save_id=$2 AND journal_version=2`,[accountId,saveId,override]))
+      .rejects.toMatchObject({code:'23514',constraint:'ai_staff_paid_override_range'});
+  }
+  await expect(admin.query(`INSERT INTO save_finance_ai_daily_postings(
+    account_id,save_id,source_sha256,club_id,competence,due_date,posted_game_date,event_id,tv_cents,sponsor_cents)
+    SELECT account_id,save_id,source_sha256,club_id,'2026-03-01','2026-03-01',posted_game_date,event_id,
+      '9223372036854775807'::bigint,1 FROM save_finance_ai_daily_postings
+    WHERE account_id=$1 AND save_id=$2 AND journal_version=2`,[accountId,saveId]))
+    .rejects.toMatchObject({code:'23514',constraint:'ai_daily_cash_bigint_range'});
   await expect(admin.query(`INSERT INTO save_finance_ai_daily_postings(
     account_id,save_id,source_sha256,club_id,competence,due_date,posted_game_date,event_id,
-    tv_cents,tv_count,cash_delta_cents,journal_version)
+    tv_cents,tv_count,journal_version)
     SELECT account_id,save_id,source_sha256,club_id,'2026-03-01','2026-03-01',posted_game_date,
-      event_id,1,1,1,1 FROM save_finance_ai_daily_postings
+      event_id,1,1,1 FROM save_finance_ai_daily_postings
     WHERE account_id=$1 AND save_id=$2 AND journal_version=2`,[accountId,saveId]))
     .rejects.toMatchObject({code:'23514',message:expect.stringContaining('two matching balanced entries')});
   const ledger=await new PostgresFinanceStore(admin).readReconciliation(context,b,1,10);
@@ -479,8 +505,8 @@ test('inherited compact debt appears in agenda and D02 pays it once with a real 
     VALUES($1,$2,$3,$4,0,'catalog_base_v2','{}'::jsonb)`,[accountId,saveId,source,b]);
   await admin.query(`INSERT INTO save_finance_ai_daily_postings(account_id,save_id,source_sha256,
     club_id,competence,due_date,posted_game_date,event_id,tv_cents,tv_count,journal_version,
-    staff_salary_cents,staff_salary_count,cash_delta_cents)
-    VALUES($1,$2,$3,$4,'2026-01-01','2026-01-31','2026-01-31',$5,1000,1,0,10000,1,1000)`,
+    staff_salary_cents,staff_salary_count,staff_paid_override_cents)
+    VALUES($1,$2,$3,$4,'2026-01-01','2026-01-31','2026-01-31',$5,1000,1,0,10000,1,0)`,
     [accountId,saveId,source,b,eventId]);
   const legacyJournal=await admin.query(`SELECT
     (SELECT count(*)::int FROM save_finance_ai_journal_entries WHERE account_id=$1 AND save_id=$2) physical,
