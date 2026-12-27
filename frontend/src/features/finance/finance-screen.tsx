@@ -32,12 +32,19 @@ export function ImpactComparison({overview,impact}:{overview:Overview;impact:Imp
 export function FinancePreview({save,confirmedOverview}:{save:SaveView;confirmedOverview?:Overview|null}) {
   const [result,setResult]=useState<Overview|null>(null),[error,setError]=useState(false);
   useEffect(()=>{const controller=new AbortController();setResult(null);setError(false);
-    if(confirmedOverview?.saveId===save.id&&confirmedOverview.clubId===save.club.id&&confirmedOverview.revision===save.revision){setResult(confirmedOverview);return()=>controller.abort();}
+    if(confirmedOverview?.saveId===save.id&&confirmedOverview.clubId===save.club.id&&
+      confirmedOverview.revision===save.revision&&confirmedOverview.gameDate===save.worldDate){setResult(confirmedOverview);return()=>controller.abort();}
     getFinance(save.id,save.club.id,'month','summary',1,controller.signal).then(value=>{if(!controller.signal.aborted)setResult(value);}).catch(()=>{if(!controller.signal.aborted)setError(true);});
     return()=>controller.abort();},[save.id,save.club.id,save.revision,confirmedOverview]);
-  return <div className="finance-preview"><p className="career-panel-cash"><span>Caixa atual</span><strong className="money-value">{result?money(result.summary.cashCents):save.clubCashCents!==null?money(save.clubCashCents):'Saldo indisponível'}</strong></p>
-    {result&&<><p>Líquido do mês <strong>{money(result.summary.netCents)}</strong></p><p>{result.summary.overdueCents!=='0'?`Em atraso: ${money(result.summary.overdueCents)}`:result.summary.pendingProcessingCents!=='0'?`Vencido · aguardando processamento: ${money(result.summary.pendingProcessingCents)}`:result.summary.next?`${result.summary.next.state==='projected'?'Próximo vencimento previsto':'Próximo vencimento'}: ${result.summary.next.date} · ${money(result.summary.next.cents)}`:'Sem próxima obrigação'}</p></>}
-    {!result&&<p>{error?'Não foi possível atualizar o movimento e os vencimentos.':'Consultando movimento e vencimentos…'}</p>}</div>;
+  const currentResult=result?.saveId===save.id&&result.clubId===save.club.id&&
+    result.revision===save.revision&&result.gameDate===save.worldDate&&
+    (save.clubCashCents===null||result.summary.cashCents===save.clubCashCents)?result:null;
+  const cashMismatch=Boolean(result&&result.revision===save.revision&&result.gameDate===save.worldDate&&
+    save.clubCashCents!==null&&result.summary.cashCents!==save.clubCashCents);
+  return <div className="finance-preview" data-game-date={currentResult?.gameDate}
+    data-revision={currentResult?.revision} data-cash-cents={currentResult?.summary.cashCents}><p className="career-panel-cash"><span>Caixa atual</span><strong className="money-value">{currentResult?money(currentResult.summary.cashCents):save.clubCashCents!==null?money(save.clubCashCents):'Saldo indisponível'}</strong></p>
+    {currentResult&&<><p>Líquido do mês <strong>{money(currentResult.summary.netCents)}</strong></p><p>{currentResult.summary.overdueCents!=='0'?`Em atraso: ${money(currentResult.summary.overdueCents)}`:currentResult.summary.pendingProcessingCents!=='0'?`Vencido · aguardando processamento: ${money(currentResult.summary.pendingProcessingCents)}`:currentResult.summary.next?`${currentResult.summary.next.state==='projected'?'Próximo vencimento previsto':'Próximo vencimento'}: ${currentResult.summary.next.date} · ${money(currentResult.summary.next.cents)}`:'Sem próxima obrigação'}</p></>}
+    {!currentResult&&<p>{cashMismatch?'O caixa do clube não confere. Atualize a carreira.':error?'Não foi possível atualizar o movimento e os vencimentos.':'Consultando movimento e vencimentos…'}</p>}</div>;
 }
 
 export function ImpactSimulator({overview}:{overview:Overview}) {

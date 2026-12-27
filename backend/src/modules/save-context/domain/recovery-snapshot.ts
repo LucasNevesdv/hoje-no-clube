@@ -289,6 +289,55 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     const paid = parseStoredInteger(category === "salario_jogadores" ? posting?.paid_player_salary_cents : posting?.paid_staff_salary_cents, false, true);
     if (gross === null || paid === null || totalLate > gross - paid) issues.push("FINANCE_AI_LATE_SETTLEMENT_OVERPAID");
   }
+  const journalKey = (sourceKind: string, clubId: unknown, competence: unknown,
+    dueDate: unknown, paymentDate: unknown, category: unknown, eventId: unknown) =>
+    JSON.stringify([sourceKind,clubId,competence,dueDate,paymentDate,category,eventId]);
+  const journalExpected = new Map<string,{cash:bigint;offsetCode:string}>();
+  for (const posting of rows("save_finance_ai_daily_postings")) {
+    if (posting.journal_version !== undefined && posting.journal_version !== 0 && posting.journal_version !== 1)
+      issues.push("FINANCE_AI_JOURNAL_VERSION_INVALID");
+    if (posting.journal_version !== 1) continue;
+    for (const [category,raw,sign] of [
+      ["direitos_tv",posting.tv_cents,1n],["patrocinio",posting.sponsor_cents,1n],
+      ["salario_jogadores",posting.paid_player_salary_cents,-1n],
+      ["salario_funcionarios",posting.paid_staff_salary_cents,-1n]
+    ] as const) {
+      const amount = parseStoredInteger(raw,false,true);
+      if (amount === null) { issues.push("FINANCE_AI_JOURNAL_AMOUNT_INVALID"); continue; }
+      if (amount === 0n) continue;
+      journalExpected.set(journalKey("due",posting.club_id,posting.competence,posting.due_date,
+        posting.posted_game_date,category,posting.event_id),
+        { cash:amount*sign,offsetCode:sign>0n?"operational_revenue":"operational_expense" });
+    }
+  }
+  for (const settlement of rows("save_finance_ai_late_settlements")) {
+    if (settlement.journal_version !== undefined && settlement.journal_version !== 0 && settlement.journal_version !== 1)
+      issues.push("FINANCE_AI_JOURNAL_VERSION_INVALID");
+    if (settlement.journal_version !== 1) continue;
+    const amount = parseStoredInteger(settlement.amount_cents,false,false);
+    if (amount === null) { issues.push("FINANCE_AI_JOURNAL_AMOUNT_INVALID"); continue; }
+    journalExpected.set(journalKey("late",settlement.club_id,settlement.competence,settlement.due_date,
+      settlement.payment_date,settlement.category,settlement.event_id),
+      { cash:-amount,offsetCode:"operational_expense" });
+  }
+  const journalActual = new Map<string,Map<number,SnapshotRow>>();
+  for (const entry of rows("save_finance_ai_journal_entries")) {
+    const key = journalKey(String(entry.source_kind),entry.club_id,entry.competence,entry.due_date,
+      entry.payment_date,entry.category,entry.event_id);
+    const number = Number(entry.entry_number);
+    const expected = journalExpected.get(key);
+    const amount = parseStoredInteger(entry.amount_cents,true,false);
+    const existing = journalActual.get(key) ?? new Map<number,SnapshotRow>();
+    if (!expected || ![1,2].includes(number) || existing.has(number) || amount === null ||
+        entry.account_code !== (number===1?"cash":expected.offsetCode) ||
+        amount !== (number===1?expected.cash:-expected.cash) ||
+        !outboxEventIds.has(String(entry.event_id)))
+      issues.push("FINANCE_AI_JOURNAL_ENTRY_INVALID");
+    existing.set(number,entry);
+    journalActual.set(key,existing);
+  }
+  for (const key of journalExpected.keys())
+    if (journalActual.get(key)?.size !== 2) issues.push("FINANCE_AI_JOURNAL_PAIR_MISSING");
   const worldDate = typeof save.world_date === "string" ? save.world_date : "";
   const contractAlertKeys = new Set<string>();
   for (const alert of rows("save_contract_expiry_alerts")) {

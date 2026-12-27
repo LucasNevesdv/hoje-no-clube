@@ -1,4 +1,5 @@
 import { randomBytes, randomUUID } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
@@ -25,6 +26,7 @@ function c5DatabaseSettings() {
   return readTestDatabaseSettings();
 }
 const officialCatalogSha = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987';
+const candidateSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const calendarType = process.env.WORLD_TIME_CALENDAR_TYPE ?? 'annual';
 if (calendarType !== 'annual' && calendarType !== 'crossed') throw new Error('WORLD_TIME_CALENDAR_TYPE must be annual or crossed');
 function readPositiveLimit(name: string, fallback: number): number {
@@ -42,7 +44,7 @@ const captureProgressScreenshots = process.env.E2E_C5_CAPTURE_PROGRESS === '1';
 function limitForPhase(phase: string, closingEffects: number): number {
   return task024LimitMs(phase, closingEffects, dailyLimitMs, boundaryLimitMs);
 }
-const evidence = resolve('docs/entregas/evidencias/TASK-024/pc2-c5');
+const evidence = resolve(process.env.TASK024_C5_EVIDENCE_DIR ?? 'docs/entregas/evidencias/TASK-024/pc2-c5');
 let admin: Pool;
 let accountId: string | null = null;
 let loginAttemptHash: string | null = null;
@@ -445,7 +447,7 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
     timings.push({ ...row, limitMs: limitForPhase(row.phase, row.closingEffects),
       elapsedMs: Math.round(elapsedMs * 100) / 100 });
     await writeFile(resolve(runEvidence, 'per-day-click-to-ui.json'), JSON.stringify({
-      runId, measuredAt: new Date().toISOString(), calendar: calendarType, saveId,
+      runId, candidateSha, measuredAt: new Date().toISOString(), calendar: calendarType, saveId,
       source: 'official catalog via UI, Playwright browser + PostgreSQL QA',
       limits: { dailyMs: dailyLimitMs, boundaryMs: boundaryLimitMs }, timings
     }, null, 2));
@@ -478,16 +480,19 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
       const nextDisplayedDate = `${String(displayNext.getUTCDate()).padStart(2, '0')}/${String(displayNext.getUTCMonth() + 1).padStart(2, '0')}/${displayNext.getUTCFullYear()}`;
       // One browser observation captures the first usable frame. Three
       // sequential locator polls add their own latency to a short day.
-      await page.waitForFunction(({ expectedNext }) => {
+      await page.waitForFunction(({ expectedNext, expectedGameDate }) => {
         const visible = (element: Element) => element.getClientRects().length > 0;
         const confirmed = [...document.querySelectorAll('[role="status"]')].some(element =>
           visible(element) && element.textContent?.includes('Avanço confirmado. Calendário e financeiro atualizados.'));
         const next = [...document.querySelectorAll('.career-world-time p')].some(element =>
           visible(element) && element.textContent === `Próximo dia a processar: ${expectedNext}`);
-        const finance = document.querySelector('.finance-preview');
+        const finance = document.querySelector<HTMLElement>('.finance-preview');
+        const advance = document.querySelector<HTMLButtonElement>('.career-world-time button.primary-button');
         return confirmed && next && finance !== null && visible(finance) &&
+          finance.dataset.gameDate === expectedGameDate && Boolean(finance.dataset.revision) &&
+          Boolean(finance.dataset.cashCents) && Boolean(advance && !advance.disabled) &&
           finance.textContent?.includes('Líquido do mês');
-      }, { expectedNext: nextDisplayedDate }, { polling: 'raf', timeout: 120_000 });
+      }, { expectedNext: nextDisplayedDate, expectedGameDate: nextDate }, { polling: 'raf', timeout: 120_000 });
       return performance.now();
     })();
     let firstDurableCompletedAt: number | null = null;
@@ -500,20 +505,23 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
       if (observed?.world_date === nextDate && observed.status === 'completed' && firstDurableCompletedAt === null)
         firstDurableCompletedAt = performance.now();
       return observed;
-    }, { timeout: 120_000, intervals: [100, 250, 500] }).toEqual({ world_date: nextDate, status: 'completed' });
+    }, { timeout: 120_000, intervals: [25, 50, 100] }).toEqual({ world_date: nextDate, status: 'completed' });
     let usableAt: number;
     try { [, usableAt] = await Promise.all([durableReady, uiReady]); }
     catch (error) { await captureContinueFailure(currentDate, nextDate, error); throw error; }
-    const elapsedMs = usableAt - startedAt;
+    const completedAt = Math.max(usableAt, firstDurableCompletedAt ?? usableAt);
+    const elapsedMs = completedAt - startedAt;
     if (desktopProgressScreenshot) { await desktopProgressScreenshot; desktopProgressScreenshot = null; }
     const phase = nextDate === monthEnd ? 'month_end_1' : 'daily';
     const effects = phase === 'daily' ? 0 : await closingEffects(nextDate);
     const limitMs = limitForPhase(phase, effects);
     await persistTiming({ from: currentDate, to: nextDate, phase, closingEffects: effects,
       status: 'completed_and_ui_refreshed',
-      clickAtMs: startedAt, usableAtMs: usableAt,
+      clickAtMs: startedAt, usableAtMs: completedAt,
       clickToFirstDurableCompletedMs: firstDurableCompletedAt === null ? null : firstDurableCompletedAt - startedAt,
       clickToUsableUiMs: elapsedMs });
+    if (elapsedMs > limitMs) await captureContinueFailure(currentDate,nextDate,
+      `click-to-usable ${elapsedMs}ms exceeds ${limitMs}ms; UI ${usableAt-startedAt}ms; DB ${firstDurableCompletedAt === null ? 'not observed' : firstDurableCompletedAt-startedAt+'ms'}`);
     expect(elapsedMs, `advance ${currentDate}→${nextDate} exceeded ${limitMs} ms to usable UI`).toBeLessThanOrEqual(limitMs);
     if (currentDate === before.world_date) {
       await expect(observer.locator('.career-essential-date dd')).toHaveText(displayedDate(nextDate),
@@ -642,6 +650,8 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
   const nextDateText = `${String(afterRolloverDisplay.getUTCDate()).padStart(2, '0')}/${String(afterRolloverDisplay.getUTCMonth() + 1).padStart(2, '0')}/${afterRolloverDisplay.getUTCFullYear()}`;
   await expect(page.getByText(`Próximo dia a processar: ${nextDateText}`, { exact: true })).toBeVisible();
   await expect(page.locator('.finance-preview')).toContainText('Líquido do mês');
+  await expect(page.locator('.finance-preview')).toHaveAttribute('data-game-date', firstDayNextMonth);
+  await expect(page.locator('.career-world-time button.primary-button')).toBeEnabled();
   const rolloverMs = performance.now() - rolloverStartedAt;
   const firstRolloverEffects = await closingEffects(firstDayNextMonth);
   await persistTiming({ from: monthEnd, to: firstDayNextMonth, phase: 'rollover_1',
@@ -677,6 +687,8 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
     const displayed = `${String(displayDate.getUTCDate()).padStart(2, '0')}/${String(displayDate.getUTCMonth() + 1).padStart(2, '0')}/${displayDate.getUTCFullYear()}`;
     await expect(page.getByText(`Próximo dia a processar: ${displayed}`, { exact: true })).toBeVisible();
     await expect(page.locator('.finance-preview')).toContainText('Líquido do mês');
+    await expect(page.locator('.finance-preview')).toHaveAttribute('data-game-date', target);
+    await expect(page.locator('.career-world-time button.primary-button')).toBeEnabled();
     const elapsedMs = performance.now() - startedAt;
     const phase = target === secondMonthEnd ? 'month_end_2' : 'daily';
     const effects = phase === 'daily' ? 0 : await closingEffects(target);
@@ -710,6 +722,8 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
   const nextAfterSecondRolloverText = `${String(nextAfterSecondRollover.getUTCDate()).padStart(2, '0')}/${String(nextAfterSecondRollover.getUTCMonth() + 1).padStart(2, '0')}/${nextAfterSecondRollover.getUTCFullYear()}`;
   await expect(page.getByText(`Próximo dia a processar: ${nextAfterSecondRolloverText}`, { exact: true })).toBeVisible();
   await expect(page.locator('.finance-preview')).toContainText('Líquido do mês');
+  await expect(page.locator('.finance-preview')).toHaveAttribute('data-game-date', secondRollover);
+  await expect(page.locator('.career-world-time button.primary-button')).toBeEnabled();
   const secondRolloverMs = performance.now() - secondRolloverStartedAt;
   const secondRolloverEffects = await closingEffects(secondRollover);
   await persistTiming({ from: secondMonthEnd, to: secondRollover, phase: 'rollover_2',
@@ -756,6 +770,30 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
     expect(BigInt(month.cashDelta)).toBe(BigInt(month.tv)+BigInt(month.sponsor)-BigInt(month.paidSalary));
   }
   await writeFile(resolve(runEvidence,'ai-summary-audit.json'),JSON.stringify(aiSummary.rows,null,2));
+  const aiJournal = await admin.query<{expected:number;entries:number;groups:number;invalid:number;balance:string}>(`
+    WITH due AS (
+      SELECT count(*) FILTER(WHERE tv_cents<>0)+count(*) FILTER(WHERE sponsor_cents<>0)
+        +count(*) FILTER(WHERE paid_player_salary_cents<>0)
+        +count(*) FILTER(WHERE paid_staff_salary_cents<>0) AS groups
+      FROM save_finance_ai_daily_postings WHERE account_id=$1 AND save_id=$2
+    ), late AS (
+      SELECT count(*) AS groups FROM save_finance_ai_late_settlements
+      WHERE account_id=$1 AND save_id=$2
+    ), actual AS (
+      SELECT count(*) legs,sum(amount_cents) balance,
+        count(*) FILTER(WHERE entry_number=1 AND account_code='cash') cash_legs,
+        count(*) FILTER(WHERE entry_number=2 AND account_code<>'cash') offset_legs
+      FROM save_finance_ai_journal_entries WHERE account_id=$1 AND save_id=$2
+      GROUP BY club_id,competence,due_date,source_kind,payment_date,category,event_id
+    ) SELECT (due.groups+late.groups)::int expected,
+      coalesce((SELECT sum(legs) FROM actual),0)::int entries,
+      (SELECT count(*)::int FROM actual) groups,
+      (SELECT count(*)::int FROM actual WHERE legs<>2 OR balance<>0 OR cash_legs<>1 OR offset_legs<>1) invalid,
+      coalesce((SELECT sum(balance) FROM actual),0)::text balance FROM due,late`,[accountId,saveId]);
+  expect(aiJournal.rows[0]!.expected).toBeGreaterThan(0);
+  expect(aiJournal.rows[0]).toMatchObject({groups:aiJournal.rows[0]!.expected,
+    entries:2*aiJournal.rows[0]!.expected,invalid:0,balance:'0'});
+  await writeFile(resolve(runEvidence,'ai-journal-audit.json'),JSON.stringify(aiJournal.rows[0],null,2));
   const { rows: [origin] } = await admin.query<{beneficiary_name:string,amount_cents:string,entry_cents:string,due_date:string}>(`
     SELECT o.beneficiary_name,o.amount_cents::text,e.amount_cents::text entry_cents,o.due_date::text due_date
     FROM save_finance_obligations o JOIN save_finance_entries e
@@ -851,6 +889,8 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
         await expect(phone.getByRole('status').filter({ hasText: 'Avanço confirmado. Calendário e financeiro atualizados.' })).toBeVisible();
         await expect(phone.getByText(`Próximo dia a processar: ${followingDate}`, { exact: true })).toBeVisible();
         await expect(phone.locator('.finance-preview')).toContainText('Líquido do mês');
+        await expect(phone.locator('.finance-preview')).toHaveAttribute('data-game-date', mobileExpectedDate);
+        await expect(phone.locator('.career-world-time button.primary-button')).toBeEnabled();
       })()
     ]); }
     catch (cause) {

@@ -1417,7 +1417,8 @@ export class PostgresFinanceStore implements FinanceStore {
         ('salario_jogadores'::text,-p.paid_player_salary_cents),
         ('salario_funcionarios'::text,-p.paid_staff_salary_cents)
       ) v(category,cash_cents)
-      WHERE p.account_id=$1 AND p.save_id=$2 AND p.club_id=$3 AND v.cash_cents<>0
+      WHERE p.account_id=$1 AND p.save_id=$2 AND p.club_id=$3
+        AND p.journal_version=0 AND v.cash_cents<>0
       UNION ALL
       SELECT md5(jsonb_build_array(l.event_id,l.club_id,l.category)::text)::uuid,
         l.payment_date,l.recorded_at,jsonb_build_object(
@@ -1433,7 +1434,28 @@ export class PostgresFinanceStore implements FinanceStore {
             jsonb_build_object('entryNumber',2,'clubId',l.club_id,'accountCode','operational_expense',
               'amountCents',l.amount_cents::text,'counterpartyClubId',NULL)))
       FROM save_finance_ai_late_settlements l
-      WHERE l.account_id=$1 AND l.save_id=$2 AND l.club_id=$3
+      WHERE l.account_id=$1 AND l.save_id=$2 AND l.club_id=$3 AND l.journal_version=0
+      UNION ALL
+      SELECT md5(jsonb_build_array(j.event_id,j.club_id,j.category)::text)::uuid,
+        j.payment_date,min(j.recorded_at),jsonb_build_object(
+          'transactionId',md5(jsonb_build_array(j.event_id,j.club_id,j.category)::text)::uuid,
+          'type',CASE WHEN max(j.amount_cents) FILTER(WHERE j.entry_number=1)>0
+            THEN 'obligation_receipt' ELSE 'obligation_payment' END,
+          'gameDate',j.payment_date::text,
+          'amountCents',abs(max(j.amount_cents) FILTER(WHERE j.entry_number=1))::text,
+          'currency','BRL',
+          'sourceType',CASE WHEN j.source_kind='due' THEN 'finance.ai-daily-summary'
+            ELSE 'finance.ai-late-summary' END,
+          'sourceId',jsonb_build_array(j.club_id,j.competence::text,j.due_date::text,j.category)::text,
+          'originalTransactionId',NULL,'eventId',j.event_id,
+          'entries',jsonb_agg(jsonb_build_object(
+            'entryNumber',j.entry_number,'clubId',j.club_id,'accountCode',j.account_code,
+            'amountCents',j.amount_cents::text,'counterpartyClubId',NULL)
+            ORDER BY j.entry_number))
+      FROM save_finance_ai_journal_entries j
+      WHERE j.account_id=$1 AND j.save_id=$2 AND j.club_id=$3
+      GROUP BY j.event_id,j.club_id,j.competence,j.due_date,j.source_kind,
+        j.payment_date,j.category
     )`;
     const count=await this.executor.query<{entries_total:string}>(movementsSql+
       ` SELECT count(*)::text AS entries_total FROM movements`,
