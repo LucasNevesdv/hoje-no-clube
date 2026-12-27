@@ -1,4 +1,4 @@
-import type { CompetitionGroup, CompetitionPhase } from "../model.js";
+import type { CompetitionGroup, CompetitionPhase, RoundRobinFormat } from "../model.js";
 import { isDateOnly } from "../validate.js";
 
 export interface LeagueFixture {
@@ -15,6 +15,7 @@ export interface LeagueFixture {
 }
 
 type Pairing = Pick<LeagueFixture, "round" | "leg" | "home" | "away">;
+export type PublishedLeagueFixture = Omit<LeagueFixture, "leg"> & { leg?: number };
 
 export function roundsPerLeg(clubCount: number): number {
   return clubCount % 2 === 0 ? clubCount - 1 : clubCount;
@@ -45,14 +46,14 @@ export function* roundRobinPairings(sortedClubs: readonly string[], legs: number
   }
 }
 
-function validatePublished(fixtures: readonly LeagueFixture[], editionId: string, phaseId: string,
-  groupId: string, participants: Set<string>, legs: number): void {
-  const rounds = roundsPerLeg(participants.size);
+function publishedFixtures(fixtures: readonly PublishedLeagueFixture[], editionId: string, phaseId: string,
+  groupId: string, participants: Set<string>, rules: RoundRobinFormat): LeagueFixture[] {
+  const legs = rules.legsPerPairing;
   const expected = legs * participants.size * (participants.size - 1) / 2;
   if (fixtures.length !== expected) throw new Error("LEAGUE_INCOMPLETE_FIXTURES");
   const matchIds = new Set<string>();
   const appearances = new Set<string>();
-  const pairings = new Map<string, Map<number, string>>();
+  const pairings = new Map<string, PublishedLeagueFixture[]>();
   for (const match of fixtures) {
     if (match.editionId !== editionId || match.phaseId !== phaseId || match.groupId !== groupId) {
       throw new Error("LEAGUE_FIXTURE_SCOPE");
@@ -62,8 +63,10 @@ function validatePublished(fixtures: readonly LeagueFixture[], editionId: string
     if (!participants.has(match.home) || !participants.has(match.away) || match.home === match.away) {
       throw new Error("LEAGUE_INVALID_OPPONENTS");
     }
-    if (!Number.isSafeInteger(match.round) || match.round < 1 || match.round > rounds * legs ||
-        match.leg !== Math.ceil(match.round / rounds)) throw new Error("LEAGUE_INVALID_ROUND");
+    if (!Number.isSafeInteger(match.round) || match.round < 1) throw new Error("LEAGUE_INVALID_ROUND");
+    if (match.leg !== undefined && (!Number.isSafeInteger(match.leg) || match.leg < 1 || match.leg > legs)) {
+      throw new Error("LEAGUE_INVALID_LEG");
+    }
     if (match.status !== undefined && !["scheduled", "postponed", "unconfirmed"].includes(match.status)) {
       throw new Error("LEAGUE_INVALID_FIXTURE_STATUS");
     }
@@ -74,18 +77,40 @@ function validatePublished(fixtures: readonly LeagueFixture[], editionId: string
       appearances.add(appearance);
     }
     const key = JSON.stringify([match.home, match.away].sort());
-    const hosts = pairings.get(key) ?? new Map<number, string>();
-    if (hosts.has(match.leg)) throw new Error("LEAGUE_DUPLICATE_PAIRING_IN_LEG");
-    if (legs === 2 && hosts.size === 1 && hosts.values().next().value === match.home) {
-      throw new Error("LEAGUE_RETURN_HOME_NOT_REVERSED");
-    }
-    hosts.set(match.leg, match.home);
-    pairings.set(key, hosts);
+    const matches = pairings.get(key) ?? [];
+    matches.push(match);
+    pairings.set(key, matches);
   }
+  const legById = new Map<string, number>();
+  for (const matches of pairings.values()) {
+    if (matches.length !== legs) throw new Error("LEAGUE_INVALID_PAIRING_COUNT");
+    const hosts = new Map<number, string>();
+    for (const match of matches) {
+      if (match.leg === undefined) continue;
+      if (hosts.has(match.leg)) throw new Error("LEAGUE_DUPLICATE_PAIRING_IN_LEG");
+      hosts.set(match.leg, match.home);
+      legById.set(match.id, match.leg);
+    }
+    // Federation round numbers survive a postponement. Assign only the missing legs
+    // in that order, preserving any leg explicitly identified in the published list.
+    let next = 1;
+    for (const match of matches.sort((left, right) => left.round - right.round)) {
+      if (match.leg !== undefined) continue;
+      while (hosts.has(next)) next++;
+      hosts.set(next, match.home);
+      legById.set(match.id, next);
+    }
+    if (rules.returnHomePolicy === "reverse") {
+      for (let leg = 2; leg <= legs; leg++) {
+        if (hosts.get(leg) === hosts.get(leg - 1)) throw new Error("LEAGUE_RETURN_HOME_NOT_REVERSED");
+      }
+    }
+  }
+  return fixtures.map(match => ({ ...match, leg: legById.get(match.id)! }));
 }
 
 export function leagueFixtures(editionId: string, phase: CompetitionPhase, group: CompetitionGroup,
-  knownClubs: ReadonlySet<string>, published?: readonly LeagueFixture[]): LeagueFixture[] {
+  knownClubs: ReadonlySet<string>, published?: readonly PublishedLeagueFixture[]): LeagueFixture[] {
   const legs = phase.roundRobin?.legsPerPairing;
   if (!editionId.trim() || !phase.id.trim() || phase.format !== "round_robin" ||
       legs === undefined || !Number.isSafeInteger(legs) || legs < 1) throw new Error("LEAGUE_INVALID_PHASE");
@@ -103,8 +128,7 @@ export function leagueFixtures(editionId: string, phase: CompetitionPhase, group
   const expected = legs * teams.length * (teams.length - 1) / 2;
   if (!Number.isSafeInteger(expected) || expected > 0xffffffff) throw new Error("LEAGUE_FIXTURE_COUNT_OVERFLOW");
   if (published !== undefined) {
-    validatePublished(published, editionId, phase.id, group.id, participants, legs);
-    return published.map(match => ({ ...match }));
+    return publishedFixtures(published, editionId, phase.id, group.id, participants, phase.roundRobin!);
   }
   return Array.from(roundRobinPairings([...teams].sort(), legs), pairing => ({
     id: JSON.stringify([editionId, phase.id, group.id, pairing.round, pairing.home, pairing.away]),

@@ -199,7 +199,7 @@ test("the same closure ID has the same payload when two distinct group IDs compa
   const groupIds = ["\u00e9", "e\u0301"];
   const groups: Array<[string, string[]]> = [[groupIds[0], ["A", "B"]], [groupIds[1], ["C", "D"]]];
   const config: Config = { ...scope, rulesVersion: "1", knownClubs: new Set(groups.flatMap(([, clubs]) => clubs)),
-    phases: [phase(groups)] };
+    phases: [phase(groups)], titleGroup: { phaseId, groupId:groupIds[0] } };
   function replay(order: number[]) {
     const engine = new LeagueEngine(config);
     for (const index of order) {
@@ -314,12 +314,13 @@ test("the three versioned pre-entry schedules retain their published identities 
     const { edition } = definition;
     const published = definition.datedMatches!;
     const clubs = edition.phases[0].groups[0].participantClubIds!;
-    const fixtures = published.map(match => ({ ...match, leg: Math.ceil(match.round / (clubs.length - 1)) }));
     const config: Config = { ...scope, editionId: edition.id, phases: edition.phases,
-      rulesVersion: "official-2027-v1", knownClubs: new Set(clubs), fixtures };
+      rulesVersion: "official-2027-v1", knownClubs: new Set(clubs), fixtures: published };
     const engine = new LeagueEngine(config);
+    const fixtures = engine.listFixtures(published[0].phaseId, published[0].groupId);
     expect(fixtures).toHaveLength(expectedCounts.get(edition.id)!);
-    expect(engine.listFixtures(fixtures[0].phaseId, fixtures[0].groupId)).toEqual(fixtures);
+    expect(fixtures).toEqual(
+      published.map(match => ({ ...match, leg: Math.ceil(match.round / (clubs.length - 1)) })));
     const preEntry = prepareSchedule(definition).slice(0, clubs.length / 2);
     // Scores are explicit QA input on actual catalogue fixtures, never historical claims about these matches.
     preEntry.forEach((match, i) => {

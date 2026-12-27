@@ -372,6 +372,8 @@ export function validatePhase(phase: CompetitionPhase, path: string): Validation
         problems.push(issue(`${path}.roundRobin.headToHeadPolicy`, "round-robin.head-to-head", "Política de confronto direto desconhecida."));
       if (rules.incompleteHeadToHead !== undefined && !["continue_other_tiebreakers","share_position_after_preceding"].includes(rules.incompleteHeadToHead))
         problems.push(issue(`${path}.roundRobin.incompleteHeadToHead`, "round-robin.incomplete-head-to-head", "Política de confronto incompleto desconhecida."));
+      if (rules.returnHomePolicy !== undefined && !["reverse", "as_published"].includes(rules.returnHomePolicy))
+        problems.push(issue(`${path}.roundRobin.returnHomePolicy`, "round-robin.return-home", "Política de mando no returno desconhecida."));
     }
   } else if (phase.format === "knockout") {
     if (!phase.knockout || phase.roundRobin) {
@@ -390,7 +392,9 @@ export function validatePhase(phase: CompetitionPhase, path: string): Validation
   return problems;
 }
 
-function validatePhaseGraphs(edition: CompetitionEdition, path: string): ValidationIssue[] {
+export function validatePhaseGraphs(edition: {
+  phases: readonly CompetitionPhase[]; transitions: Readonly<CompetitionEdition["transitions"]>
+}, path: string): ValidationIssue[] {
   const problems: ValidationIssue[] = [];
   const phases = new Map(edition.phases.map((phase) => [phase.id, phase]));
   const graph = new Map<string, string[]>();

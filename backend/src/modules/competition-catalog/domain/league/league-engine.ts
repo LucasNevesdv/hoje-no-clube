@@ -1,6 +1,6 @@
-import type { CompetitionGroup, CompetitionPhase, RoundRobinFormat } from "../model.js";
-import { isDateOnly, validatePhase } from "../validate.js";
-import { leagueFixtures, type LeagueFixture } from "./fixtures.js";
+import type { CompetitionGroup, CompetitionPhase, PhaseTransition, RoundRobinFormat } from "../model.js";
+import { isDateOnly, validatePhase, validatePhaseGraphs } from "../validate.js";
+import { leagueFixtures, type LeagueFixture, type PublishedLeagueFixture } from "./fixtures.js";
 import { applyScore, emptyStats, rankLeague, type LeagueScore, type LeagueStats } from "./standings.js";
 
 interface LeagueScope { accountId: string; saveId: string; editionId: string }
@@ -9,10 +9,11 @@ interface GroupReference { phaseId: string; groupId: string }
 export interface LeagueConfig extends LeagueScope {
   rulesVersion: string;
   phases: readonly CompetitionPhase[];
+  transitions?: readonly PhaseTransition[];
   knownClubs: ReadonlySet<string>;
-  fixtures?: readonly LeagueFixture[];
-  /** The terminal group whose own final table awards the league title. */
-  titleGroup?: GroupReference;
+  fixtures?: readonly PublishedLeagueFixture[];
+  /** null declares qualification only. A unique terminal table may determine the title. */
+  titleGroup?: GroupReference | null;
 }
 
 export interface LeagueResult extends LeagueScope, GroupReference, LeagueScore {
@@ -81,19 +82,20 @@ export class LeagueEngine {
   private readonly receipts = new Map<string, LeagueResult>();
   private readonly closures = new Map<string, LeagueClosure>();
   private readonly title: GroupReference | undefined;
-  private readonly phaseOrder: string[];
   private remainingPhases: number;
 
   constructor(config: LeagueConfig) {
     for (const id of [config.accountId, config.saveId, config.editionId, config.rulesVersion]) requireId(id);
     this.scope = { accountId: config.accountId, saveId: config.saveId, editionId: config.editionId };
     this.version = config.rulesVersion;
-    this.phaseOrder = config.phases.map(phase => phase.id);
-    this.remainingPhases = this.phaseOrder.length;
-    if (!this.remainingPhases || new Set(this.phaseOrder).size !== this.remainingPhases)
+    this.remainingPhases = config.phases.length;
+    if (!this.remainingPhases || new Set(config.phases.map(phase => phase.id)).size !== this.remainingPhases)
       throw new Error("LEAGUE_INVALID_PHASES");
+    const transitions = config.transitions ?? [];
+    const graphIssues = validatePhaseGraphs({ phases: config.phases, transitions }, config.editionId);
+    if (graphIssues.length) throw new Error("LEAGUE_INVALID_TRANSITIONS: " + graphIssues.map(issue => issue.code).join(", "));
 
-    const published = new Map<string, LeagueFixture[]>();
+    const published = new Map<string, PublishedLeagueFixture[]>();
     for (const fixture of config.fixtures ?? []) {
       const key = groupKey(fixture);
       const bucket = published.get(key) ?? [];
@@ -111,8 +113,7 @@ export class LeagueEngine {
       const idsAtLevel = new Map<string | undefined, Set<string>>();
       for (const group of members) {
         const key = groupKey({ phaseId: phase.id, groupId: group.id });
-        const fixtures = leagueFixtures(config.editionId, phase, group, config.knownClubs,
-          config.fixtures === undefined ? undefined : published.get(key) ?? []);
+        const fixtures = leagueFixtures(config.editionId, phase, group, config.knownClubs, published.get(key));
         published.delete(key);
         const clubs = uniqueClubs(fixtures);
         const siblings = idsAtLevel.get(group.parentGroupId) ?? new Set<string>();
@@ -131,12 +132,14 @@ export class LeagueEngine {
     }
     if (!this.groups.size) throw new Error("LEAGUE_ROUND_ROBIN_REQUIRED");
     if (published.size) throw new Error("LEAGUE_UNKNOWN_FIXTURE_GROUP");
-    const last = this.phaseOrder.at(-1)!;
-    const finalists = [...this.groups.values()].filter(group => group.phaseId === last);
-    const designated = config.titleGroup ?? (finalists.length === 1 ? finalists[0] : undefined);
-    if (designated && (designated.phaseId !== last || !this.groups.has(groupKey(designated))))
+    const advancing = new Set(transitions.map(transition => transition.fromPhaseId));
+    const terminals = config.phases.filter(phase => !advancing.has(phase.id));
+    const finalists = terminals.length === 1
+      ? [...this.groups.values()].filter(group => group.phaseId === terminals[0]!.id) : [];
+    const designated = config.titleGroup === undefined ? (finalists.length === 1 ? finalists[0] : undefined) : config.titleGroup;
+    if (designated && (advancing.has(designated.phaseId) || !this.groups.has(groupKey(designated))))
       throw new Error("LEAGUE_INVALID_TITLE_GROUP");
-    this.title = designated && { phaseId: designated.phaseId, groupId: designated.groupId };
+    this.title = designated ? { phaseId: designated.phaseId, groupId: designated.groupId } : undefined;
   }
 
   private group(phaseId: string, groupId: string): GroupState {
@@ -227,10 +230,10 @@ export class LeagueEngine {
     if (phase.completed.size === phase.groupCount) {
       publish("league.phase-completed", group.phaseId, null, [...phase.completed.values()]);
       this.remainingPhases--;
-      if (!this.remainingPhases) {
-        const champion = this.title && this.group(this.title.phaseId, this.title.groupId).completed!.table.rows[0]!.clubId;
-        publish("league.edition-completed", this.phaseOrder.at(-1)!, null,
-          [...this.phases.values()].flatMap(item => [...item.completed.values()]), champion ?? null);
+      if (!this.remainingPhases && this.title) {
+        const champion = this.group(this.title.phaseId, this.title.groupId).completed!.table.rows[0]!.clubId;
+        publish("league.edition-completed", this.title.phaseId, null,
+          [...this.phases.values()].flatMap(item => [...item.completed.values()]), champion);
       }
     }
     return structuredClone(out);

@@ -2,7 +2,8 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { CompetitionPhase } from "../../src/modules/competition-catalog/domain/model.js";
-import { leagueFixtures, type LeagueFixture } from "../../src/modules/competition-catalog/domain/league/fixtures.js";
+import { validatePhase } from "../../src/modules/competition-catalog/domain/validate.js";
+import { leagueFixtures, type LeagueFixture, type PublishedLeagueFixture } from "../../src/modules/competition-catalog/domain/league/fixtures.js";
 import { prepareSchedule, type AlignmentDefinition } from "../../src/modules/world-initialization/domain/pre-entry-sport.js";
 
 function league(size: number, legs: number) {
@@ -13,7 +14,7 @@ function league(size: number, legs: number) {
     roundRobin: { legsPerPairing: legs, pointsForWin: 3, pointsForDraw: 1, pointsForLoss: 0, tiebreakers: ["wins"] }
   };
   const clubs = new Set(teams);
-  return { teams, group, phase, clubs, schedule: (published?: LeagueFixture[]) =>
+  return { teams, group, phase, clubs, schedule: (published?: readonly PublishedLeagueFixture[]) =>
     leagueFixtures("edition", phase, group, clubs, published) };
 }
 
@@ -66,6 +67,43 @@ describe("confrontos da liga", () => {
     expect(published[0].status).toBe("postponed");
   });
 
+  it("infere turnos por confronto com rodadas intercaladas e preserva a ordem da lista", () => {
+    const { schedule } = league(4, 2);
+    const published: PublishedLeagueFixture[] = schedule().reverse().map(match => ({
+      ...match, round: [10, 30, 50, 20, 40, 60][match.round - 1],
+      date: match.leg === 1 ? "2027-10-12" : "2027-09-01", status: "postponed"
+    }));
+    const expected = published.map(match => ({ ...match }));
+    for (const match of published) delete match.leg;
+    expect(schedule(published)).toEqual(expected);
+    expect(published.every(match => !("leg" in match))).toBe(true);
+  });
+
+  it("respeita turno explícito mesmo quando apenas parte da lista contém o campo", () => {
+    const { schedule } = league(2, 3);
+    const matches = schedule();
+    const published = [{ ...matches[0], leg: 3 }, { ...matches[1], leg: undefined }, { ...matches[2], leg: 1 }];
+    expect(schedule(published).map(match => match.leg)).toEqual([3, 2, 1]);
+    expect(() => schedule([published[0], published[1], { ...published[2], leg: 3 }]))
+      .toThrow("LEAGUE_DUPLICATE_PAIRING_IN_LEG");
+  });
+
+  it("conserva mandos publicados e só exige a inversão quando declarada no regulamento", () => {
+    const { phase, schedule } = league(2, 2);
+    const matches = schedule();
+    const published = matches.map(match => ({ ...match, home: "club-1", away: "club-2", leg: undefined }));
+    const normalized = published.map((match, index) => ({ ...match, leg: index + 1 }));
+    expect(schedule(published)).toEqual(normalized);
+    phase.roundRobin!.returnHomePolicy = "as_published";
+    expect(schedule(published)).toEqual(normalized);
+    phase.roundRobin!.returnHomePolicy = "reverse";
+    expect(() => schedule(published)).toThrow("LEAGUE_RETURN_HOME_NOT_REVERSED");
+    expect(schedule(matches)).toEqual(matches);
+    expect(validatePhase(phase, phase.id)).toEqual([]);
+    Object.assign(phase.roundRobin!, { returnHomePolicy: "invented" });
+    expect(validatePhase(phase, phase.id)).toContainEqual(expect.objectContaining({ code: "round-robin.return-home" }));
+  });
+
   const invalidCases: [string, (games: LeagueFixture[]) => void, string][] = [
     ["lista incompleta", games => games.pop(), "LEAGUE_INCOMPLETE_FIXTURES"],
     ["ID repetido", games => { games[1].id = games[0].id; }, "LEAGUE_INVALID_FIXTURE_ID"],
@@ -74,19 +112,16 @@ describe("confrontos da liga", () => {
     ["grupo vizinho", games => { games[0].groupId = "parallel"; }, "LEAGUE_FIXTURE_SCOPE"],
     ["fase errada", games => { games[0].phaseId = "final"; }, "LEAGUE_FIXTURE_SCOPE"],
     ["edição errada", games => { games[0].editionId = "next"; }, "LEAGUE_FIXTURE_SCOPE"],
-    ["turno incompatível com a rodada", games => { games[0].leg = 2; }, "LEAGUE_INVALID_ROUND"],
+    ["turno inexistente", games => { games[0].leg = 3; }, "LEAGUE_INVALID_LEG"],
     ["rodada fracionária", games => { games[0].round = 1.5; }, "LEAGUE_INVALID_ROUND"],
     ["data inválida", games => { games[0].date = "2027-02-29"; }, "LEAGUE_INVALID_FIXTURE_DATE"],
     ["estado desconhecido", games => { Object.assign(games[0], { status: "finished" }); }, "LEAGUE_INVALID_FIXTURE_STATUS"],
     ["duas aparições na rodada", games => { games[1].home = games[0].home; }, "LEAGUE_DUPLICATE_ROUND_APPEARANCE"],
-    ["par repetido no turno", games => {
-      const { home, away } = games[0]; Object.assign(games[2], { home, away });
-    }, "LEAGUE_DUPLICATE_PAIRING_IN_LEG"],
-    ["mando repetido no returno", games => {
-      const first = games[0];
-      const back = games.find(match => match.home === first.away && match.away === first.home)!;
-      Object.assign(back, { home: first.home, away: first.away });
-    }, "LEAGUE_RETURN_HOME_NOT_REVERSED"]
+    ["par com quantidade incorreta de partidas", games => {
+      const firstRound = games.filter(match => match.round === 1);
+      const secondRound = games.filter(match => match.round === 2);
+      secondRound.forEach((match, index) => Object.assign(match, { home: firstRound[index].home, away: firstRound[index].away }));
+    }, "LEAGUE_INVALID_PAIRING_COUNT"]
   ];
   it.each(invalidCases)("recusa %s", (_name, corrupt, error) => {
     const { schedule } = league(4, 2);
@@ -139,6 +174,7 @@ it.each(golden)("mantém o calendário publicado e gerado de %s byte a byte", (i
   const phase = edition.phases[0];
   const group = phase.groups[0];
   const clubs = new Set(group.participantClubIds);
-  const published = definition.datedMatches!.map(match => ({ ...match, leg: Math.ceil(match.round / (clubs.size - 1)) }));
-  expect(leagueFixtures(edition.id, phase, group, clubs, published)).toEqual(published);
+  const published = definition.datedMatches!;
+  expect(leagueFixtures(edition.id, phase, group, clubs, published))
+    .toEqual(published.map(match => ({ ...match, leg: Math.ceil(match.round / (clubs.size - 1)) })));
 });

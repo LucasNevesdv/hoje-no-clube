@@ -37,6 +37,44 @@ test("a qualifying group cannot crown the winner of a subsequent knockout phase"
   ]);
 });
 
+test("a declared qualification-only group ends without issuing a league title or an award signal", () => {
+  const league = new LeagueEngine({ ...config, fixtures:[fixture], titleGroup:null });
+  expect(league.applyResult(result).map(event => [event.type,event.championClubId])).toEqual([
+    ["league.group-completed",null],["league.phase-completed",null]
+  ]);
+  expect(league.applyResult(result)).toEqual([]);
+});
+
+test("a published group's fixtures coexist with a generated schedule for a different group", () => {
+  const phase = config.phases[0]!;
+  const league = new LeagueEngine({ ...config, knownClubs:new Set(["A","B","C","D"]),fixtures:[fixture],
+    phases:[{ ...phase, groups:[...phase.groups,{id:"south",name:"Sul",parentGroupId:"division",participantClubIds:["C","D"]}] }] });
+  expect(league.listFixtures(phase.id,"north")).toEqual([fixture]);
+  expect(league.listFixtures(phase.id,"south")).toMatchObject([{home:"C",away:"D",groupId:"south",round:1}]);
+});
+
+test("the transition graph determines the title table regardless of phase array or delivery order", () => {
+  const qualifier = config.phases[0]!;
+  const final = { ...qualifier, id:"final", name:"Final" };
+  const phases = [final,qualifier];
+  const transitions = [{fromPhaseId:qualifier.id,toPhaseId:final.id,advancingEntrants:2,
+    selection:{kind:"table_positions" as const,positions:[1,2]}}];
+  const fixtures = [fixture, {...fixture,phaseId:final.id}];
+  const league = new LeagueEngine({...config,phases,transitions,fixtures});
+  const winnerB = {...result,id:"final-result",phaseId:final.id,date:"2027-12-24",homeGoals:0,awayGoals:1};
+  expect(league.applyResult(winnerB).some(event=>event.championClubId)).toBe(false);
+  const closed = league.applyResult(result).at(-1);
+  expect(closed).toMatchObject({type:"league.edition-completed",phaseId:final.id,championClubId:"B",effectiveDate:"2027-12-24"});
+  const reordered = new LeagueEngine({...config,phases:[qualifier,final],transitions,fixtures});
+  reordered.applyResult(result);
+  expect(reordered.applyResult(winnerB).at(-1)).toEqual(closed);
+  expect(() => new LeagueEngine({...config,phases,transitions,fixtures,titleGroup:{phaseId:qualifier.id,groupId:"north"}}))
+    .toThrow("LEAGUE_INVALID_TITLE_GROUP");
+  expect(() => new LeagueEngine({...config,phases,transitions:[...transitions,{
+    ...transitions[0],fromPhaseId:final.id,toPhaseId:qualifier.id
+  }]})).toThrow("transition.cycle");
+});
+
 test("invalid phase scoring and a cycle in the catalog fail before any result", () => {
   const phase = config.phases[0]!;
   expect(() => new LeagueEngine({...config,phases:[{...phase,roundRobin:{...phase.roundRobin!,pointsForDraw:10}}]}))

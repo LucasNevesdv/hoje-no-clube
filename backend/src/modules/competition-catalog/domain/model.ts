@@ -117,6 +117,7 @@ export interface RoundRobinFormat {
   tiebreakers: Tiebreaker[];
   headToHeadPolicy?: "all_tied_clubs" | "exactly_two_clubs";
   incompleteHeadToHead?: "continue_other_tiebreakers" | "share_position_after_preceding";
+  returnHomePolicy?: "reverse" | "as_published";
 }
 
 export interface KnockoutFormat {
