@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-27",
+  "target": "isolated QA PostgreSQL cluster 5433, gestor_futebol_test",
+  "catalogPlayers": 78405,
+  "catalogClubs": 3326,
+  "snapshotPlayers": 78405,
+  "queryPlanMs": {
+    "allClubsOriginal": 4690.02,
+    "allClubsDirectClubPredicate": 1451.353,
+    "oneClubOriginal": 468.21,
+    "oneClubDirectClubPredicate": 474.028
+  },
+  "ciFailure": {
+    "candidateCommit": "0e65c6d3ce8f53447d29af064e3f75436417310c",
+    "workflowRun": 52033446734,
+    "stage": "Playwright TASK-018 after TASK-017.1 official snapshot_v1",
+    "observed": "DROP TRIGGER waited on four finance projection reads from retained legacy save"
+  },
+  "localRetest": {
+    "focusedE2E": "2 passed",
+    "fullVitest": "57 files, 313 tests passed",
+    "fullE2EWithCiRetention": "18 passed, 2 opt-in skipped",
+    "lint": "passed",
+    "typecheck": "passed",
+    "architecture": "passed",
+    "build": "passed",
+    "postgresRegression": "original club cutoff, destination salary and released player cutoff passed"
+  },
+  "cleanup": {
+    "retainedQaAccountsDeleted": 14,
+    "retainedQaSavesDeleted": 29,
+    "activeQaJobsAfter": 0,
+    "personalClusterTouched": false
+  }
+}

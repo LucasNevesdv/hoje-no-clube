@@ -135,6 +135,42 @@ it('TASK-023: overview HTTP concilia caixa, parcelas, perspectiva e leitura sem 
       beneficiaryId:clubA,beneficiaryName:'Clube A',category:'Transferência',sourceType:'task023-interclub',sourceId:'interclub',
       installmentNumber:1,amountCents:'777',dueDate:'2027-01-20',currency:'BRL'},{type:'system',id:'test:task023'});
     expect((await finance.overview(context,clubA))?.agenda?.find(row=>row.category==='Transferência')).toMatchObject({direction:'receivable',cents:'777'});
+    if(model===1){
+      // The snapshot query must retain both the original club's dated payroll
+      // and the current club's new term after a transfer; a released player
+      // still contributes to the original club until the effective cut.
+      const transferred=(await adminPool.query<{id:string}>(
+        'SELECT id FROM catalog_players WHERE source_sha256=$1 AND club_id=$2 ORDER BY id LIMIT 1',
+        [sourceSha256,clubA])).rows[0]!.id;
+      const released=(await adminPool.query<{id:string}>(
+        'SELECT id FROM catalog_players WHERE source_sha256=$1 AND club_id=$2 ORDER BY id LIMIT 1',
+        [sourceSha256,clubB])).rows[0]!.id;
+      await adminPool.query(`UPDATE save_world_players SET club_id=$4 WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3`,
+        [owner,context.saveId,transferred,clubB]);
+      await adminPool.query(`UPDATE save_world_player_contracts SET club_id=$4 WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3`,
+        [owner,context.saveId,transferred,clubB]);
+      await adminPool.query(`UPDATE save_world_players SET club_id=NULL WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3`,
+        [owner,context.saveId,released]);
+      await adminPool.query(`DELETE FROM save_world_player_contracts WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3`,
+        [owner,context.saveId,released]);
+      await adminPool.query(`INSERT INTO save_finance_salary_cuts(account_id,save_id,kind,subject_id,effective_on,source_type,source_id)
+        VALUES($1,$2,'player',$3,'2027-01-02','task024.test','transfer'),
+              ($1,$2,'player',$4,'2027-01-02','task024.test','release')`,
+        [owner,context.saveId,transferred,released]);
+      await adminPool.query(`INSERT INTO save_finance_salary_terms(account_id,save_id,term_id,kind,subject_id,subject_name,
+        club_id,starts_on,ends_on,monthly_salary_cents,source_type,source_id)
+        VALUES($1,$2,'task024-transferred','player',$3,'Transferred player',$4,'2027-01-02','2028-01-01',12345,
+        'task024.test','transfer')`,[owner,context.saveId,transferred,clubB]);
+      const store=new PostgresFinanceStore(runtimePool),career=(await store.getCareer(context))!;
+      const original=await store.readProjectionContracts(context,career,clubA,'2027-01-31');
+      const destination=await store.readProjectionContracts(context,career,clubB,'2027-01-31');
+      expect(original.terms).toContainEqual(expect.objectContaining({termId:`initial:${transferred}`,clubId:clubA,endsOn:'2027-01-02'}));
+      expect(original.terms).not.toContainEqual(expect.objectContaining({termId:'task024-transferred'}));
+      expect(destination.terms).toContainEqual(expect.objectContaining({termId:'task024-transferred',clubId:clubB,
+        subjectId:transferred,monthlySalaryCents:'12345'}));
+      expect(destination.terms).toContainEqual(expect.objectContaining({termId:`initial:${released}`,clubId:clubB,
+        endsOn:'2027-01-02'}));
+    }
   }
   // Explicit zero with no persisted opening remains zero in both formats.
   for(const model of [1,2]){

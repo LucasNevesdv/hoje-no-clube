@@ -52,9 +52,8 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
            ON p.source_sha256=$3 AND p.id=sp.occurrence_id
          LEFT JOIN save_world_player_contracts c ON c.account_id=sp.account_id AND c.save_id=sp.save_id
            AND c.occurrence_id=sp.occurrence_id
-        WHERE sp.account_id=$1 AND sp.save_id=$2 AND sp.occurrence_id IN (
-          SELECT id FROM catalog_players WHERE source_sha256=$3 AND club_id=ANY($4::text[])
-          UNION SELECT occurrence_id FROM save_world_players WHERE account_id=$1 AND save_id=$2 AND club_id=ANY($4::text[]))
+        WHERE sp.account_id=$1 AND sp.save_id=$2
+          AND (p.club_id=ANY($4::text[]) OR sp.club_id=ANY($4::text[]))
         ORDER BY sp.occurrence_id`, [context.accountId, context.saveId, career.catalogVersion, clubIds])
     : await tx.query<PlayerRow>(
       `SELECT b.occurrence_id,b.original_club_id AS club_id,
