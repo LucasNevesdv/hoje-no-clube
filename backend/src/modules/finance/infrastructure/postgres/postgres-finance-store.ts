@@ -1436,9 +1436,11 @@ export class PostgresFinanceStore implements FinanceStore {
       FROM save_finance_ai_late_settlements l
       WHERE l.account_id=$1 AND l.save_id=$2 AND l.club_id=$3 AND l.journal_version=0
       UNION ALL
-      SELECT md5(jsonb_build_array(j.event_id,j.club_id,j.category)::text)::uuid,
+      SELECT md5(jsonb_build_array(j.event_id,j.club_id,j.source_kind,j.competence,
+        j.due_date,j.payment_date,j.category)::text)::uuid,
         j.payment_date,min(j.recorded_at),jsonb_build_object(
-          'transactionId',md5(jsonb_build_array(j.event_id,j.club_id,j.category)::text)::uuid,
+          'transactionId',md5(jsonb_build_array(j.event_id,j.club_id,j.source_kind,
+            j.competence,j.due_date,j.payment_date,j.category)::text)::uuid,
           'type',CASE WHEN max(j.amount_cents) FILTER(WHERE j.entry_number=1)>0
             THEN 'obligation_receipt' ELSE 'obligation_payment' END,
           'gameDate',j.payment_date::text,

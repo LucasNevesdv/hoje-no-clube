@@ -228,6 +228,10 @@ test('AI compact salary stays overdue without cash and settles once after fundin
   await admin.query('UPDATE saves SET revision=1 WHERE account_id=$1 AND id=$2',[accountId,saveId]);
   const runtime=createPostgresPool(readTestDatabaseSettings().runtimeUrl,2);
   try {
+    await expect(runtime.query(`INSERT INTO save_finance_ai_daily_postings(journal_version)
+      VALUES(0)`)).rejects.toMatchObject({code:'42501'});
+    await expect(runtime.query(`INSERT INTO save_finance_ai_late_settlements(journal_version)
+      VALUES(0)`)).rejects.toMatchObject({code:'42501'});
     const uow=new PostgresUnitOfWork(runtime,client=>Object.assign(new PostgresTransaction(client),{
       finance:new PostgresFinanceStore(client)}),32);
     const processDay=(date:string)=>uow.execute(async tx=>{
@@ -299,6 +303,52 @@ test('AI compact salary stays overdue without cash and settles once after fundin
       FROM save_finance_ai_journal_entries WHERE account_id=$1 AND save_id=$2
         AND club_id=$3 AND source_kind='due'`,[accountId,saveId,b])).rows[0]?.count).toBe(0);
   } finally { await runtime.end(); }
+},120000);
+
+test('two overdue AI competences in one event keep distinct movement identities',async()=>{
+  const {accountId,saveId,b,context}=await fixture(2);
+  const commandId=randomUUID(),eventId=randomUUID();
+  const client=await admin.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query(`INSERT INTO command_receipts(command_id,account_id,save_id,idempotency_key,
+      command_type,schema_version,expected_revision,payload_hash)
+      VALUES($1,$2,$3,$4,'qa.ai-catchup',1,0,$5)`,
+    [commandId,accountId,saveId,randomUUID(),'0'.repeat(64)]);
+    await client.query(`INSERT INTO events(event_id,account_id,save_id,command_id,correlation_id,
+      aggregate_revision,event_index,event_type,schema_version,effective_game_date,payload)
+      VALUES($1,$2,$3,$4,$4,1,0,'finance.ai-monthly-posted',1,'2026-03-02',
+        '{"clubCount":1,"revenueCents":"300","salaryCents":"0","paidSalaryCents":"0"}'::jsonb)`,
+    [eventId,accountId,saveId,commandId]);
+    await client.query('INSERT INTO event_outbox(event_id,account_id,save_id) VALUES($1,$2,$3)',
+      [eventId,accountId,saveId]);
+    await client.query(`INSERT INTO save_finance_openings(account_id,save_id,source_sha256,club_id,
+      opening_balance_cents,opening_source,source_reference)
+      VALUES($1,$2,$3,$4,0,'catalog_base_v2','{}'::jsonb)`,[accountId,saveId,source,b]);
+    for (const [competence,dueDate,cents] of [
+      ['2026-01-01','2026-01-31',100],['2026-02-01','2026-02-28',200]
+    ] as const) {
+      await client.query(`INSERT INTO save_finance_ai_daily_postings(account_id,save_id,
+        source_sha256,club_id,competence,due_date,posted_game_date,event_id,
+        tv_cents,tv_count,cash_delta_cents)
+        VALUES($1,$2,$3,$4,$5,$6,'2026-03-02',$7,$8,1,$8)`,
+      [accountId,saveId,source,b,competence,dueDate,eventId,cents]);
+      for (const [entryNumber,accountCode,amount] of [
+        [1,'cash',cents],[2,'operational_revenue',-cents]
+      ] as const) await client.query(`INSERT INTO save_finance_ai_journal_entries(account_id,
+        save_id,club_id,competence,due_date,source_kind,payment_date,category,event_id,
+        entry_number,account_code,amount_cents)
+        VALUES($1,$2,$3,$4,$5,'due','2026-03-02','direitos_tv',$6,$7,$8,$9)`,
+      [accountId,saveId,b,competence,dueDate,eventId,entryNumber,accountCode,amount]);
+    }
+    await client.query('COMMIT');
+  } catch (error) { await client.query('ROLLBACK'); throw error; }
+  finally { client.release(); }
+  const ledger=await new PostgresFinanceStore(admin).readReconciliation(context,b,1,10);
+  const payments=ledger?.entries.filter(entry=>entry.sourceType==='finance.ai-daily-summary') ?? [];
+  expect(payments).toHaveLength(2);
+  expect(new Set(payments.map(entry=>entry.transactionId)).size).toBe(2);
+  expect(payments.map(entry=>entry.amountCents).sort()).toEqual(['100','200']);
 },120000);
 
 for (const model of [1,2] as const) test(`resumed world model ${model} posts overdue competence on processing date`,async()=>{

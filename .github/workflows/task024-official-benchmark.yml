@@ -8,9 +8,11 @@ on:
       - .github/workflows/task024-official-benchmark.yml
       - backend/migrations/0075_ai_aggregate_journal_entries.sql
       - backend/migrations/0076_ai_journal_catchup_date.sql
+      - backend/migrations/0077_ai_journal_legacy_insert_guard.sql
       - backend/src/modules/finance/**
       - frontend/src/features/finance/**
       - frontend/tests/e2e/task024-c5.spec.ts
+      - scripts/task024-ci-summary.mjs
 
 jobs:
   official-browser-benchmark:
@@ -40,6 +42,7 @@ jobs:
       TASK024_C5_EVIDENCE_DIR: runner-results/task024
       E2E_USE_OFFICIAL_CATALOG: '1'
       E2E_C5_EXTERNAL_DEV: '1'
+      FUTEBAS_C5_DIAGNOSTICS: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

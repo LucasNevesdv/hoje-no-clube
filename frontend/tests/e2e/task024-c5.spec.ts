@@ -771,25 +771,42 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
   }
   await writeFile(resolve(runEvidence,'ai-summary-audit.json'),JSON.stringify(aiSummary.rows,null,2));
   const aiJournal = await admin.query<{expected:number;entries:number;groups:number;invalid:number;balance:string}>(`
-    WITH due AS (
-      SELECT count(*) FILTER(WHERE tv_cents<>0)+count(*) FILTER(WHERE sponsor_cents<>0)
-        +count(*) FILTER(WHERE paid_player_salary_cents<>0)
-        +count(*) FILTER(WHERE paid_staff_salary_cents<>0) AS groups
-      FROM save_finance_ai_daily_postings WHERE account_id=$1 AND save_id=$2
-    ), late AS (
-      SELECT count(*) AS groups FROM save_finance_ai_late_settlements
-      WHERE account_id=$1 AND save_id=$2
+    WITH expected AS (
+      SELECT p.account_id,p.save_id,p.club_id,p.competence,p.due_date,
+        'due'::text source_kind,p.posted_game_date payment_date,v.category,p.event_id,
+        v.cash_cents,
+        CASE WHEN v.cash_cents>0 THEN 'operational_revenue' ELSE 'operational_expense' END offset_code
+      FROM save_finance_ai_daily_postings p
+      CROSS JOIN LATERAL (VALUES
+        ('direitos_tv'::text,p.tv_cents),('patrocinio'::text,p.sponsor_cents),
+        ('salario_jogadores'::text,-p.paid_player_salary_cents),
+        ('salario_funcionarios'::text,-p.paid_staff_salary_cents)
+      ) v(category,cash_cents)
+      WHERE p.account_id=$1 AND p.save_id=$2 AND v.cash_cents<>0
+      UNION ALL
+      SELECT l.account_id,l.save_id,l.club_id,l.competence,l.due_date,
+        'late',l.payment_date,l.category,l.event_id,-l.amount_cents,'operational_expense'
+      FROM save_finance_ai_late_settlements l WHERE l.account_id=$1 AND l.save_id=$2
     ), actual AS (
-      SELECT count(*) legs,sum(amount_cents) balance,
-        count(*) FILTER(WHERE entry_number=1 AND account_code='cash') cash_legs,
-        count(*) FILTER(WHERE entry_number=2 AND account_code<>'cash') offset_legs
-      FROM save_finance_ai_journal_entries WHERE account_id=$1 AND save_id=$2
-      GROUP BY club_id,competence,due_date,source_kind,payment_date,category,event_id
-    ) SELECT (due.groups+late.groups)::int expected,
-      coalesce((SELECT sum(legs) FROM actual),0)::int entries,
-      (SELECT count(*)::int FROM actual) groups,
-      (SELECT count(*)::int FROM actual WHERE legs<>2 OR balance<>0 OR cash_legs<>1 OR offset_legs<>1) invalid,
-      coalesce((SELECT sum(balance) FROM actual),0)::text balance FROM due,late`,[accountId,saveId]);
+      SELECT j.account_id,j.save_id,j.club_id,j.competence,j.due_date,j.source_kind,
+        j.payment_date,j.category,j.event_id,count(*) legs,sum(j.amount_cents) balance,
+        max(j.amount_cents) FILTER(WHERE j.entry_number=1) cash_cents,
+        max(j.account_code) FILTER(WHERE j.entry_number=1) cash_code,
+        max(j.amount_cents) FILTER(WHERE j.entry_number=2) offset_cents,
+        max(j.account_code) FILTER(WHERE j.entry_number=2) offset_code
+      FROM save_finance_ai_journal_entries j WHERE j.account_id=$1 AND j.save_id=$2
+      GROUP BY j.account_id,j.save_id,j.club_id,j.competence,j.due_date,
+        j.source_kind,j.payment_date,j.category,j.event_id
+    ) SELECT count(e.club_id)::int expected,coalesce(sum(a.legs),0)::int entries,
+      count(a.club_id)::int groups,
+      count(*) FILTER(WHERE e.club_id IS NULL OR a.club_id IS NULL OR a.legs<>2 OR
+        a.balance<>0 OR a.cash_code IS DISTINCT FROM 'cash' OR
+        a.cash_cents IS DISTINCT FROM e.cash_cents OR
+        a.offset_code IS DISTINCT FROM e.offset_code OR
+        a.offset_cents::numeric IS DISTINCT FROM -e.cash_cents::numeric)::int invalid,
+      coalesce(sum(a.balance),0)::text balance
+    FROM expected e FULL JOIN actual a USING(account_id,save_id,club_id,competence,
+      due_date,source_kind,payment_date,category,event_id)`,[accountId,saveId]);
   expect(aiJournal.rows[0]!.expected).toBeGreaterThan(0);
   expect(aiJournal.rows[0]).toMatchObject({groups:aiJournal.rows[0]!.expected,
     entries:2*aiJournal.rows[0]!.expected,invalid:0,balance:'0'});
@@ -928,7 +945,7 @@ test('TASK-024 C5: official calendar click-to-usable-day timing', async ({ page,
     await mobileStage('finance-captured');
   } finally { await phoneContext.close(); }
   await writeFile(resolve(runEvidence, 'per-day-click-to-ui.json'), JSON.stringify({
-    runId, measuredAt: new Date().toISOString(), calendar: calendarType, catalogSha: officialCatalogSha,
+    runId, candidateSha, measuredAt: new Date().toISOString(), calendar: calendarType, catalogSha: officialCatalogSha,
     startDate: before.world_date, monthEnd, rolloverDate: firstDayNextMonth, secondMonthEnd, secondRollover,
     source: 'official catalog via UI, Playwright browser + PostgreSQL QA',
     limits: { dailyMs: dailyLimitMs, boundaryMs: boundaryLimitMs }, timings

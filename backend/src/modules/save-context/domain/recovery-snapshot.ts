@@ -292,9 +292,11 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   const journalKey = (sourceKind: string, clubId: unknown, competence: unknown,
     dueDate: unknown, paymentDate: unknown, category: unknown, eventId: unknown) =>
     JSON.stringify([sourceKind,clubId,competence,dueDate,paymentDate,category,eventId]);
+  const journalTablePresent = Object.hasOwn(snapshot.tables,"save_finance_ai_journal_entries");
   const journalExpected = new Map<string,{cash:bigint;offsetCode:string}>();
   for (const posting of rows("save_finance_ai_daily_postings")) {
-    if (posting.journal_version !== undefined && posting.journal_version !== 0 && posting.journal_version !== 1)
+    if ((journalTablePresent || posting.journal_version !== undefined) &&
+        posting.journal_version !== 0 && posting.journal_version !== 1)
       issues.push("FINANCE_AI_JOURNAL_VERSION_INVALID");
     if (posting.journal_version !== 1) continue;
     for (const [category,raw,sign] of [
@@ -311,7 +313,8 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     }
   }
   for (const settlement of rows("save_finance_ai_late_settlements")) {
-    if (settlement.journal_version !== undefined && settlement.journal_version !== 0 && settlement.journal_version !== 1)
+    if ((journalTablePresent || settlement.journal_version !== undefined) &&
+        settlement.journal_version !== 0 && settlement.journal_version !== 1)
       issues.push("FINANCE_AI_JOURNAL_VERSION_INVALID");
     if (settlement.journal_version !== 1) continue;
     const amount = parseStoredInteger(settlement.amount_cents,false,false);
@@ -324,7 +327,8 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   for (const entry of rows("save_finance_ai_journal_entries")) {
     const key = journalKey(String(entry.source_kind),entry.club_id,entry.competence,entry.due_date,
       entry.payment_date,entry.category,entry.event_id);
-    const number = Number(entry.entry_number);
+    const number = typeof entry.entry_number === "number" && Number.isInteger(entry.entry_number)
+      ? entry.entry_number : NaN;
     const expected = journalExpected.get(key);
     const amount = parseStoredInteger(entry.amount_cents,true,false);
     const existing = journalActual.get(key) ?? new Map<number,SnapshotRow>();
