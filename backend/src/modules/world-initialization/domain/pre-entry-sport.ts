@@ -1,4 +1,5 @@
 import type { CompetitionEdition, RoundRobinFormat } from "../../competition-catalog/domain/model.js";
+import { roundRobinPairings, roundsPerLeg } from "../../competition-catalog/domain/league/fixtures.js";
 import { seededIndex } from "./initial-contracts.js";
 
 export interface ScheduledMatch {
@@ -35,10 +36,7 @@ export function prepareSchedule(definition: AlignmentDefinition): ScheduledMatch
     for (const group of phase.groups) {
       const teams = [...(group.participantClubIds ?? [])].sort();
       if (teams.length < 2 || new Set(teams).size !== teams.length) throw new AlignmentDataMissing([`group:${group.id}:participants`]);
-      const rotation: Array<string | null> = [...teams];
-      if (rotation.length % 2) rotation.push(null);
-      const roundsPerLeg = rotation.length - 1;
-      const totalRounds = roundsPerLeg * regulation.legsPerPairing;
+      const totalRounds = roundsPerLeg(teams.length) * regulation.legsPerPairing;
       const periods = edition.calendar.phasePeriods;
       const period = "value" in periods ? periods.value.find((entry) => entry.phaseId === phase.id)?.period : undefined;
       const dated = definition.datedMatches?.filter((match) => match.phaseId === phase.id && match.groupId === group.id);
@@ -68,19 +66,11 @@ export function prepareSchedule(definition: AlignmentDefinition): ScheduledMatch
       if (period!.endDate < period!.startDate) throw new Error("INVALID_PHASE_PERIOD");
       const start = Date.parse(`${period!.startDate}T00:00:00Z`);
       const days = (Date.parse(`${period!.endDate}T00:00:00Z`) - start) / 86400000;
-      for (let leg = 0; leg < regulation.legsPerPairing; leg += 1) {
-        const order = [...rotation];
-        for (let round = 0; round < roundsPerLeg; round += 1) {
-          const ordinal = leg * roundsPerLeg + round + 1;
-          const date = new Date(start + Math.floor(days * (ordinal - 1) / Math.max(1, totalRounds - 1)) * 86400000).toISOString().slice(0, 10);
-          for (let pair = 0; pair < order.length / 2; pair += 1) {
-            let home = order[pair]; let away = order[order.length - 1 - pair];
-            if (!home || !away) continue;
-            if ((round + leg) % 2) [home, away] = [away, home];
-            schedule.push({ id: JSON.stringify([edition.id, phase.id, group.id, ordinal, home, away]), editionId: edition.id, phaseId: phase.id, groupId: group.id, round: ordinal, date, home, away });
-          }
-          order.splice(1, 0, order.pop()!);
-        }
+      const dates = Array.from({ length: totalRounds }, (_, index) =>
+        new Date(start + Math.floor(days * index / Math.max(1, totalRounds - 1)) * 86400000).toISOString().slice(0, 10));
+      for (const { round, home, away } of roundRobinPairings(teams, regulation.legsPerPairing)) {
+        const date = dates[round - 1]!;
+        schedule.push({ id: JSON.stringify([edition.id, phase.id, group.id, round, home, away]), editionId: edition.id, phaseId: phase.id, groupId: group.id, round, date, home, away });
       }
     }
   }

@@ -55,7 +55,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-022 | APROVADA | [Relatório e evidências](../../entregas/TASK-022.md) | Aceite técnico explícito de Lucas no pedido da TASK-023; visual em aberto |
 | TASK-023 | APROVADA | [Relatório e evidências](../../entregas/TASK-023.md); [aceite técnico](../../decisoes/2026-12-16-aceite-tecnico-task-023.md) | Aceite técnico explícito de Lucas no pedido da TASK-024; visual em aberto |
 | TASK-024 | PRONTA_PARA_REVISAO | [Relatório e evidências](../../entregas/TASK-024.md) | Aprovada tecnicamente pelo Sol em `8ad75bd`. Aceite de Lucas aberto. |
-| TASK-025 | NAO_INICIADA | — | — |
+| TASK-025 | EM_ANDAMENTO | [Relatório](../../entregas/TASK-025.md) | Motor de domínio de ligas. Dependências TASK-007 e TASK-024 conferidas. |
 | TASK-026 | NAO_INICIADA | — | — |
 | TASK-027 | NAO_INICIADA | — | — |
 | TASK-028 | NAO_INICIADA | — | — |

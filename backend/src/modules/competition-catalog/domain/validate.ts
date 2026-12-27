@@ -9,7 +9,7 @@ import type {
   SportsCatalogDocument,
   ValidationIssue
 } from "./model.js";
-import { SPORTS_CATALOG_SCHEMA_VERSION } from "./model.js";
+import { LEAGUE_TIEBREAKERS, SPORTS_CATALOG_SCHEMA_VERSION } from "./model.js";
 
 type ObjectValue = Record<string, unknown>;
 
@@ -25,7 +25,7 @@ function isPositiveInteger(value: unknown): value is number {
   return Number.isSafeInteger(value) && Number(value) > 0;
 }
 
-function isDateOnly(value: unknown): value is string {
+export function isDateOnly(value: unknown): value is string {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00.000Z`);
   return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;
@@ -317,7 +317,7 @@ function validateSourceEdition(
   return [];
 }
 
-function validatePhase(phase: CompetitionPhase, path: string): ValidationIssue[] {
+export function validatePhase(phase: CompetitionPhase, path: string): ValidationIssue[] {
   const problems: ValidationIssue[] = [];
   if (!nonEmpty(phase.id) || !nonEmpty(phase.name)) {
     problems.push(issue(path, "phase.identity", "Fase precisa de ID e nome."));
@@ -364,9 +364,14 @@ function validatePhase(phase: CompetitionPhase, path: string): ValidationIssue[]
       if (![rules.pointsForWin, rules.pointsForDraw, rules.pointsForLoss].every((value) => Number.isSafeInteger(value) && value >= 0) || !(rules.pointsForWin > rules.pointsForDraw && rules.pointsForDraw >= rules.pointsForLoss)) {
         problems.push(issue(`${path}.roundRobin.points`, "round-robin.points", "Pontos por vitória, empate e derrota devem estar ordenados e ser inteiros não negativos."));
       }
-      if (rules.tiebreakers.length === 0 || !unique(rules.tiebreakers)) {
+      if (!Array.isArray(rules.tiebreakers) || rules.tiebreakers.length === 0 || !unique(rules.tiebreakers) ||
+          rules.tiebreakers.some(criterion => !LEAGUE_TIEBREAKERS.includes(criterion))) {
         problems.push(issue(`${path}.roundRobin.tiebreakers`, "round-robin.tiebreakers", "Critérios de desempate precisam estar ordenados e sem duplicatas."));
       }
+      if (rules.headToHeadPolicy !== undefined && !["all_tied_clubs","exactly_two_clubs"].includes(rules.headToHeadPolicy))
+        problems.push(issue(`${path}.roundRobin.headToHeadPolicy`, "round-robin.head-to-head", "Política de confronto direto desconhecida."));
+      if (rules.incompleteHeadToHead !== undefined && !["continue_other_tiebreakers","share_position_after_preceding"].includes(rules.incompleteHeadToHead))
+        problems.push(issue(`${path}.roundRobin.incompleteHeadToHead`, "round-robin.incomplete-head-to-head", "Política de confronto incompleto desconhecida."));
     }
   } else if (phase.format === "knockout") {
     if (!phase.knockout || phase.roundRobin) {
