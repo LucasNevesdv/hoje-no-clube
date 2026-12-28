@@ -1,0 +1,4 @@
+# Falha de harness do primeiro microbenchmark
+
+Baseline de código: `7a0ac5d3a8aafc89950292823267cfa58a662096`.
+O ensaio de UPDATE no-op em 256/1024 obrigações não mediu custo: PostgreSQL rejeitou a primeira tentativa com SQLSTATE `55000`, função `protect_save_finance_obligation`, mensagem `finance obligation state transition is invalid`. O produto protege a imutabilidade de obrigações `scheduled`; o harness assumiu falsamente que UPDATE sem mudança seria permitido. Nenhuma medição de UPDATE foi contada como aprovada. O `finally` eliminou apenas a conta de QA criada por este ensaio, e o snapshot registrou 0 contas, 0 saves, 0 cópias e catálogo/migrations inalterados. O ensaio substituto mede INSERT legítimo pelo worker recorrente.

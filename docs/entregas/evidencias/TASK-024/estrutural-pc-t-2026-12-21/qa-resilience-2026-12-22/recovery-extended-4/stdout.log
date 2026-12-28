@@ -1,0 +1,275 @@
+[WebServer] Catálogo oficial E2E verificado sem escrita: d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987; 96 países, 200 divisões, 3326 clubes, 78405 atletas e 8232 jogos-base.
+[WebServer] [e2e-worker] Worker pronto para gestor_futebol_test.
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:16.267Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:16.267Z","endedAt":"2026-12-22T17:48:16.273Z","durationMs":4.9772000000000105}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:16.273Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:16.273Z","endedAt":"2026-12-22T17:48:16.276Z","durationMs":2.6510999999999854}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:16.276Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:16.276Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:16.276Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:16.276Z","endedAt":"2026-12-22T17:48:16.277Z","claimMs":0.7608999999999924,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:16.276Z","endedAt":"2026-12-22T17:48:16.277Z","durationMs":1.1367999999999938}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:17.286Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:17.286Z","endedAt":"2026-12-22T17:48:17.289Z","durationMs":2.1748000000000047}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:17.289Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:17.289Z","endedAt":"2026-12-22T17:48:17.290Z","durationMs":1.3360000000000127}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:17.290Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:17.290Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:17.290Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:17.290Z","endedAt":"2026-12-22T17:48:17.291Z","claimMs":0.669399999999996,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:17.290Z","endedAt":"2026-12-22T17:48:17.291Z","durationMs":0.7961999999999989}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:18.303Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:18.303Z","endedAt":"2026-12-22T17:48:18.305Z","durationMs":2.210900000000038}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:18.305Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:18.305Z","endedAt":"2026-12-22T17:48:18.306Z","durationMs":1.2335000000002765}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:18.306Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:18.306Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:18.306Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:18.306Z","endedAt":"2026-12-22T17:48:18.307Z","claimMs":0.6093999999998232,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:18.306Z","endedAt":"2026-12-22T17:48:18.307Z","durationMs":0.7355999999999767}
+
+Running 1 test using 1 worker
+
+[e2e] suíte iniciada: 1 cenários; 1 worker(s).
+[e2e] iniciando:  ›  › task024-double-click-qa.tmp.spec.ts › TASK-024 QA: two tabs, reload, reconnect and retry remain one civil day
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:19.328Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:19.328Z","endedAt":"2026-12-22T17:48:19.330Z","durationMs":2.6871000000001004}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:19.330Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:19.330Z","endedAt":"2026-12-22T17:48:19.332Z","durationMs":1.2610999999997148}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:19.332Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:19.332Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:19.332Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:19.332Z","endedAt":"2026-12-22T17:48:19.333Z","claimMs":0.7752000000000407,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:19.332Z","endedAt":"2026-12-22T17:48:19.333Z","durationMs":0.9007999999998901}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:20.349Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:20.349Z","endedAt":"2026-12-22T17:48:20.352Z","durationMs":2.3258999999998196}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:20.352Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:20.352Z","endedAt":"2026-12-22T17:48:20.353Z","durationMs":1.3476000000000568}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:20.353Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:20.353Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:20.353Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:20.353Z","endedAt":"2026-12-22T17:48:20.354Z","claimMs":0.9063000000005559,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:20.353Z","endedAt":"2026-12-22T17:48:20.354Z","durationMs":1.0448000000005777}
+[WebServer] [e2e-worker] Inicialização ecfa9a53-af01-5d2b-85d9-9b9c246ed69c: etapa world.
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.413Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.413Z","endedAt":"2026-12-22T17:48:21.415Z","durationMs":2.2884000000003653}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:21.415Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:21.415Z","endedAt":"2026-12-22T17:48:21.416Z","durationMs":1.215900000000147}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.416Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:21.416Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:21.416Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:21.416Z","endedAt":"2026-12-22T17:48:21.417Z","claimMs":0.6159999999999854,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.416Z","endedAt":"2026-12-22T17:48:21.417Z","durationMs":0.7317000000002736}
+[WebServer] [e2e-worker] Inicialização ecfa9a53-af01-5d2b-85d9-9b9c246ed69c: etapa simulate_past.
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.581Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.581Z","endedAt":"2026-12-22T17:48:21.584Z","durationMs":2.59020000000055}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:21.584Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:21.584Z","endedAt":"2026-12-22T17:48:21.585Z","durationMs":1.3666000000002896}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.585Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:21.585Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:21.586Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:21.586Z","endedAt":"2026-12-22T17:48:21.586Z","claimMs":0.8047999999998865,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.585Z","endedAt":"2026-12-22T17:48:21.586Z","durationMs":0.9540999999999258}
+[WebServer] [e2e-worker] Inicialização ecfa9a53-af01-5d2b-85d9-9b9c246ed69c: etapa simulate_past.
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.607Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.607Z","endedAt":"2026-12-22T17:48:21.609Z","durationMs":1.9812999999994645}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:21.609Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:21.609Z","endedAt":"2026-12-22T17:48:21.610Z","durationMs":0.962600000000748}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.610Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:21.610Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:21.610Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:21.610Z","endedAt":"2026-12-22T17:48:21.611Z","claimMs":0.5778000000000247,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.610Z","endedAt":"2026-12-22T17:48:21.611Z","durationMs":0.6871999999993932}
+[WebServer] [e2e-worker] Inicialização ecfa9a53-af01-5d2b-85d9-9b9c246ed69c: etapa verify.
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.663Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.663Z","endedAt":"2026-12-22T17:48:21.665Z","durationMs":2.2150000000001455}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:21.665Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:21.665Z","endedAt":"2026-12-22T17:48:21.666Z","durationMs":1.2290000000002692}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.666Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:21.666Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:21.666Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:21.666Z","endedAt":"2026-12-22T17:48:21.667Z","claimMs":0.5907999999999447,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.666Z","endedAt":"2026-12-22T17:48:21.667Z","durationMs":0.7062999999998283}
+[WebServer] [e2e-worker] Inicialização ecfa9a53-af01-5d2b-85d9-9b9c246ed69c: etapa publish (ready).
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.688Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.688Z","endedAt":"2026-12-22T17:48:21.766Z","durationMs":77.20150000000012}
+[WebServer] [e2e-worker] Receitas e folha da carreira ecfa9a53-af01-5d2b-85d9-9b9c246ed69c: 16 obrigações geradas.
+[WebServer] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.766Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:21.766Z","saveScoped":false}
+[WebServer] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:21.766Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:21.766Z","endedAt":"2026-12-22T17:48:21.766Z","claimMs":0.7579999999998108,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.766Z","endedAt":"2026-12-22T17:48:21.766Z","durationMs":0.8689999999996871}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.780Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.780Z","endedAt":"2026-12-22T17:48:21.833Z","durationMs":53.15489999999954}
+[WebServer] Receitas e folha da carreira ecfa9a53-af01-5d2b-85d9-9b9c246ed69c: 16 obrigações geradas.
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.833Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:21.833Z","saveScoped":false}
+[WebServer] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:21.833Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:21.833Z","endedAt":"2026-12-22T17:48:21.834Z","claimMs":0.8275999999996202,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.833Z","endedAt":"2026-12-22T17:48:21.834Z","durationMs":0.9272000000000844}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.845Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.845Z","endedAt":"2026-12-22T17:48:21.899Z","durationMs":53.908800000000156}
+[WebServer] [e2e-worker] Receitas e folha da carreira ecfa9a53-af01-5d2b-85d9-9b9c246ed69c: 18 obrigações geradas.
+[WebServer] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.899Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:21.899Z","saveScoped":false}
+[WebServer] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:21.899Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:21.899Z","endedAt":"2026-12-22T17:48:21.900Z","claimMs":0.819300000000112,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.899Z","endedAt":"2026-12-22T17:48:21.900Z","durationMs":0.9391000000005079}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.912Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.912Z","endedAt":"2026-12-22T17:48:21.964Z","durationMs":52.57140000000072}
+[WebServer] [e2e-worker] Receitas e folha da carreira ecfa9a53-af01-5d2b-85d9-9b9c246ed69c: 16 obrigações geradas.
+[WebServer] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.964Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:21.964Z","saveScoped":false}
+[WebServer] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:21.964Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:21.964Z","endedAt":"2026-12-22T17:48:21.965Z","claimMs":0.9448000000002139,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:21.964Z","endedAt":"2026-12-22T17:48:21.965Z","durationMs":1.087999999999738}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.968Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:21.968Z","endedAt":"2026-12-22T17:48:22.028Z","durationMs":59.21090000000004}
+[WebServer] Receitas e folha da carreira ecfa9a53-af01-5d2b-85d9-9b9c246ed69c: 16 obrigações geradas.
+[WebServer] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:22.028Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:22.028Z","saveScoped":false}
+[WebServer] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:22.028Z"}
+[WebServer] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:22.028Z","endedAt":"2026-12-22T17:48:22.029Z","claimMs":1.4085000000004584,"claimed":false}
+[WebServer] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:22.028Z","endedAt":"2026-12-22T17:48:22.029Z","durationMs":1.609200000000783}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:22.046Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:22.046Z","endedAt":"2026-12-22T17:48:22.053Z","durationMs":7.052700000000186}
+[WebServer] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:22.054Z"}
+[WebServer] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:22.054Z","endedAt":"2026-12-22T17:48:22.056Z","durationMs":2.1810000000004948}
+[WebServer] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:22.056Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:22.056Z","saveScoped":false}
+[WebServer] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:22.056Z"}
+[WebServer] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:22.056Z","endedAt":"2026-12-22T17:48:22.057Z","claimMs":0.9535999999998239,"claimed":false}
+[WebServer] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:22.056Z","endedAt":"2026-12-22T17:48:22.057Z","durationMs":1.1130999999995765}
+[WebServer] FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a29ede-5bd9-73b4-8b04-1916ba7ff8f5","requestStartedAt":"2026-12-22T17:48:22.344Z","acceptedAt":"2026-12-22T17:48:22.363Z","requestMs":19.342100000000755,"targetDate":"2027-07-02","replayed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:23.060Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:23.060Z","endedAt":"2026-12-22T17:48:23.062Z","durationMs":2.109799999999268}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:23.062Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:23.062Z","endedAt":"2026-12-22T17:48:23.063Z","durationMs":0.9823000000005777}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:23.063Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:23.063Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:23.063Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:23.063Z","endedAt":"2026-12-22T17:48:23.064Z","claimMs":0.9218000000000757,"claimed":true,"jobId":"01a29ede-5bd9-73b4-8b04-1916ba7ff8f5"}
+[WebServer] [e2e-worker] FUTEBAS_C5_ATOMIC_START {"jobId":"01a29ede-5bd9-73b4-8b04-1916ba7ff8f5","date":"2027-07-01","startedAt":"2026-12-22T17:48:23.064Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_ATOMIC_END {"jobId":"01a29ede-5bd9-73b4-8b04-1916ba7ff8f5","date":"2027-07-01","startedAt":"2026-12-22T17:48:23.064Z","committedAt":"2026-12-22T17:48:28.946Z","beforeCommitMs":4627.3069,"commitMs":1254.6548999999995,"totalMs":5881.986999999999,"dayCommitted":false,"status":"running"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CURRENT_FINANCE_COMMIT {"saveId":"ecfa9a53-af01-5d2b-85d9-9b9c246ed69c","jobId":"01a29ede-5bd9-73b4-8b04-1916ba7ff8f5","date":"2027-07-01","readMs":266.84869999999955,"calculationMs":125.73480000000018,"writeMs":4232.1032,"readStages":{"originEventsMs":0.3290999999999258,"originReceiptsMs":0.284099999999853,"progressMs":0.30719999999928405,"catalogClubsMs":68.09239999999954,"recurringContractsMs":0.3585000000002765,"recurringCandidateMs":140.86399999999958,"aiGroupKeysMs":0.06480000000010477,"aiRevenueGroupKeysMs":0.8375000000005457,"materializedOriginsMs":25.066200000000208,"existingReceiptsMs":1.4174999999995634,"balancesMs":26.40820000000076,"openAlertsMs":0.5270000000000437,"dueObligationsMs":0.8081999999994878,"overduePayablesMs":0.3914999999997235},"calculationStages":{"recurringPlanMs":7.176499999999578,"obligationReceiptsEventsMs":116.97519999999986,"newDueMapMs":0.46159999999963475,"dueSelectionMs":0.5105000000003201,"alertPlanMs":0.30390000000079453,"dueReceiptsEventsMs":0.0033999999996012775},"writeStages":{"openingsMs":80.34060000000045,"openingsMsSerializationMs":0,"openingsMsSqlMs":76.8131000000003,"openingsMsOtherMs":3.5275000000001455,"receiptsMs":5.8474999999998545,"receiptsMsSerializationMs":0.30649999999968713,"receiptsMsSqlMs":5.5009000000000015,"receiptsMsOtherMs":0.04010000000016589,"eventsMs":141.26339999999982,"eventsMsSerializationMs":9.510400000000118,"eventsMsSqlMs":131.71129999999994,"eventsMsOtherMs":0.04169999999976426,"outboxMs":506.14820000000054,"outboxMsSerializationMs":0,"outboxMsSqlMs":505.77309999999943,"outboxMsOtherMs":0.37510000000111177,"transactionsMs":0.006999999999607098,"transactionsMsSerializationMs":0,"transactionsMsSqlMs":0,"transactionsMsOtherMs":0.006999999999607098,"entriesMs":0.0037999999995008693,"entriesMsSerializationMs":0,"entriesMsSqlMs":0,"entriesMsOtherMs":0.0037999999995008693,"aiGroupHeadersMs":0.003200000000106229,"aiGroupHeadersMsSerializationMs":0,"aiGroupHeadersMsSqlMs":0,"aiGroupHeadersMsOtherMs":0.003200000000106229,"aiGroupDetailsMs":0.008700000000317232,"aiGroupDetailsMsSerializationMs":0,"aiGroupDetailsMsSqlMs":0,"aiGroupDetailsMsOtherMs":0.008700000000317232,"aiRevenueGroupHeadersMs":87.19660000000022,"aiRevenueGroupHeadersMsSerializationMs":1.5367999999998574,"aiRevenueGroupHeadersMsSqlMs":84.7502000000004,"aiRevenueGroupHeadersMsOtherMs":0.9095999999999549,"aiRevenueGroupDetailsMs":2180.7716999999993,"aiRevenueGroupDetailsMsSerializationMs":12.061400000000503,"aiRevenueGroupDetailsMsSqlMs":2166.9406,"aiRevenueGroupDetailsMsOtherMs":1.7696999999989202,"obligationInsertsMs":1227.1149999999998,"obligationInsertsMsSerializationMs":9.223700000000463,"obligationInsertsMsSqlMs":1216.4009000000005,"obligationInsertsMsOtherMs":1.4903999999987718,"existingSettlementUpdatesMs":0.007599999999001739,"existingSettlementUpdatesMsSerializationMs":0,"existingSettlementUpdatesMsSqlMs":0,"existingSettlementUpdatesMsOtherMs":0.007599999999001739,"existingOverdueUpdatesMs":0.0014000000010128133,"existingOverdueUpdatesMsSerializationMs":0,"existingOverdueUpdatesMsSqlMs":0,"existingOverdueUpdatesMsOtherMs":0.0014000000010128133,"alertsMs":0.17779999999947904,"alertsMsSerializationMs":0,"alertsMsSqlMs":0,"alertsMsOtherMs":0.17779999999947904,"progressAndRevisionMs":2.6485000000011496,"progressAndRevisionMsSerializationMs":0,"progressAndRevisionMsSqlMs":2.5552999999999884,"progressAndRevisionMsOtherMs":0.09320000000116124},"otherMs":2.6202000000002954,"commitMs":1254.6548999999995}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:23.063Z","endedAt":"2026-12-22T17:48:28.947Z","durationMs":5884.1614}
+[WebServer] Calendário da carreira: running.
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:28.960Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:28.960Z","endedAt":"2026-12-22T17:48:28.962Z","durationMs":1.9369000000006054}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:28.962Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:28.962Z","endedAt":"2026-12-22T17:48:28.964Z","durationMs":2.1212999999988824}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:28.964Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:28.964Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:28.965Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:28.965Z","endedAt":"2026-12-22T17:48:28.965Z","claimMs":0.7061999999987165,"claimed":true,"jobId":"01a29ede-5bd9-73b4-8b04-1916ba7ff8f5"}
+[WebServer] [e2e-worker] FUTEBAS_C5_ATOMIC_START {"jobId":"01a29ede-5bd9-73b4-8b04-1916ba7ff8f5","date":"2027-07-01","startedAt":"2026-12-22T17:48:28.965Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"ecfa9a53-af01-5d2b-85d9-9b9c246ed69c","jobId":"01a29ede-5bd9-73b4-8b04-1916ba7ff8f5","date":"2027-07-02","precommitAt":"2026-12-22T17:48:28.988Z","readMs":0,"calculationMs":0,"writeMs":0,"readStages":{},"calculationStages":{},"writeStages":{},"otherMs":22.756900000000314,"committed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_ATOMIC_END {"jobId":"01a29ede-5bd9-73b4-8b04-1916ba7ff8f5","date":"2027-07-02","startedAt":"2026-12-22T17:48:28.965Z","committedAt":"2026-12-22T17:48:28.989Z","beforeCommitMs":22.756900000000314,"commitMs":0.4662000000007538,"totalMs":23.228300000000672,"dayCommitted":true,"status":"completed"}
+[WebServer] [e2e-worker] FUTEBAS_C5_DAY_COMMIT {"saveId":"ecfa9a53-af01-5d2b-85d9-9b9c246ed69c","jobId":"01a29ede-5bd9-73b4-8b04-1916ba7ff8f5","date":"2027-07-02","readMs":0,"calculationMs":0,"writeMs":0,"readStages":{},"calculationStages":{},"writeStages":{},"otherMs":22.756900000000314,"commitMs":0.4662000000007538}
+[WebServer] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:28.964Z","endedAt":"2026-12-22T17:48:28.989Z","durationMs":24.100100000001476}
+[WebServer] Calendário da carreira: completed.
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:28.992Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:28.992Z","endedAt":"2026-12-22T17:48:28.994Z","durationMs":1.7744999999995343}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:28.994Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:28.994Z","endedAt":"2026-12-22T17:48:28.996Z","durationMs":2.071700000000419}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:28.996Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:28.996Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:28.996Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:28.996Z","endedAt":"2026-12-22T17:48:28.996Z","claimMs":0.592000000000553,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:28.996Z","endedAt":"2026-12-22T17:48:28.996Z","durationMs":0.6863999999986845}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:30.006Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:30.006Z","endedAt":"2026-12-22T17:48:30.009Z","durationMs":3.6252999999996973}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:30.009Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:30.009Z","endedAt":"2026-12-22T17:48:30.014Z","durationMs":4.77809999999954}
+[WebServer] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:30.014Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:30.014Z","saveScoped":false}
+[WebServer] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:30.014Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:30.014Z","endedAt":"2026-12-22T17:48:30.015Z","claimMs":0.884700000000521,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:30.014Z","endedAt":"2026-12-22T17:48:30.015Z","durationMs":0.9976000000006024}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:31.028Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:31.028Z","endedAt":"2026-12-22T17:48:31.030Z","durationMs":1.7925999999988562}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:31.030Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:31.030Z","endedAt":"2026-12-22T17:48:31.032Z","durationMs":2.1336000000010245}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:31.032Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:31.032Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:31.032Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:31.032Z","endedAt":"2026-12-22T17:48:31.033Z","claimMs":0.5371000000013737,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:31.032Z","endedAt":"2026-12-22T17:48:31.033Z","durationMs":0.624099999999089}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:32.050Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:32.050Z","endedAt":"2026-12-22T17:48:32.052Z","durationMs":1.8920999999991182}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:32.052Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:32.052Z","endedAt":"2026-12-22T17:48:32.054Z","durationMs":2.079599999999118}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:32.054Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:32.054Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:32.054Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:32.054Z","endedAt":"2026-12-22T17:48:32.054Z","claimMs":0.5372000000006665,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:32.054Z","endedAt":"2026-12-22T17:48:32.054Z","durationMs":0.6234000000004016}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:33.070Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:33.070Z","endedAt":"2026-12-22T17:48:33.072Z","durationMs":1.9465999999993073}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:33.072Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:33.072Z","endedAt":"2026-12-22T17:48:33.074Z","durationMs":1.988099999998667}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:33.074Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:33.074Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:33.074Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:33.074Z","endedAt":"2026-12-22T17:48:33.075Z","claimMs":0.682199999999284,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:33.074Z","endedAt":"2026-12-22T17:48:33.075Z","durationMs":0.7754999999997381}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:34.091Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:34.091Z","endedAt":"2026-12-22T17:48:34.093Z","durationMs":1.7506000000030326}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:34.093Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:34.093Z","endedAt":"2026-12-22T17:48:34.095Z","durationMs":2.0047000000013213}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:34.095Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:34.095Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:34.095Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:34.095Z","endedAt":"2026-12-22T17:48:34.095Z","claimMs":0.6252000000022235,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:34.095Z","endedAt":"2026-12-22T17:48:34.095Z","durationMs":0.7180999999982305}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:35.111Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:35.111Z","endedAt":"2026-12-22T17:48:35.113Z","durationMs":2.2704000000012456}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:35.113Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:35.113Z","endedAt":"2026-12-22T17:48:35.115Z","durationMs":2.2784000000028755}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:35.115Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:35.115Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:35.115Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:35.115Z","endedAt":"2026-12-22T17:48:35.116Z","claimMs":0.5731999999989057,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:35.115Z","endedAt":"2026-12-22T17:48:35.116Z","durationMs":0.6533000000017637}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:36.128Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.recurring","startedAt":"2026-12-22T17:48:36.128Z","endedAt":"2026-12-22T17:48:36.130Z","durationMs":2.47439999999915}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.due","startedAt":"2026-12-22T17:48:36.130Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.due","startedAt":"2026-12-22T17:48:36.130Z","endedAt":"2026-12-22T17:48:36.134Z","durationMs":3.9759999999987485}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_START {"phase":"worker.world","startedAt":"2026-12-22T17:48:36.134Z"}
+[WebServer] FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T17:48:36.135Z","saveScoped":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T17:48:36.135Z"}
+[WebServer] [e2e-worker] FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T17:48:36.135Z","endedAt":"2026-12-22T17:48:36.135Z","claimMs":0.7093999999997322,"claimed":false}
+[WebServer] [e2e-worker] FUTEBAS_C5_PHASE_END {"phase":"worker.world","startedAt":"2026-12-22T17:48:36.134Z","endedAt":"2026-12-22T17:48:36.135Z","durationMs":0.813799999999901}
+  x  1 frontend\tests\e2e\task024-double-click-qa.tmp.spec.ts:74:1 › TASK-024 QA: two tabs, reload, reconnect and retry remain one civil day (15.6s)
+[e2e] failed (15.6 s):  ›  › task024-double-click-qa.tmp.spec.ts › TASK-024 QA: two tabs, reload, reconnect and retry remain one civil day
+
+
+  1) frontend\tests\e2e\task024-double-click-qa.tmp.spec.ts:74:1 › TASK-024 QA: two tabs, reload, reconnect and retry remain one civil day
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator: getByRole('button', { name: 'AvanÃ§ar um dia', exact: true })
+    Expected: enabled
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeEnabled" getByRole('button', { name: 'AvanÃ§ar um dia', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'AvanÃ§ar um dia', exact: true })
+
+
+      123 |   await secondTab.goto(`/career/${saveId}`);
+      124 |   await expect(secondTab.getByRole("heading", { name: "Calendário da carreira", exact: true })).toBeVisible();
+    > 125 |   await expect(secondTab.getByRole("button", { name: "AvanÃ§ar um dia", exact: true })).toBeEnabled();
+          |                                                                                         ^
+      126 |   const secondTabBase = after;
+      127 |   const jobsBeforeTabs = jobsAfter;
+      128 |   await expect(page.getByRole("button", { name: "AvanÃ§ar um dia", exact: true })).toBeEnabled();
+        at C:\Pj\FUTEBAS\frontend\tests\e2e\task024-double-click-qa.tmp.spec.ts:125:89
+
+    Error Context: docs\entregas\evidencias\TASK-024\estrutural-pc-t-2026-12-21\qa-resilience-2026-12-22\recovery-extended-4\playwright-results\task024-double-click-qa.tm-78122--retry-remain-one-civil-day\error-context.md
+
+    Error Context: docs\entregas\evidencias\TASK-024\estrutural-pc-t-2026-12-21\qa-resilience-2026-12-22\recovery-extended-4\playwright-results\task024-double-click-qa.tm-78122--retry-remain-one-civil-day\error-context.md
+
+  1 failed
+    frontend\tests\e2e\task024-double-click-qa.tmp.spec.ts:74:1 › TASK-024 QA: two tabs, reload, reconnect and retry remain one civil day

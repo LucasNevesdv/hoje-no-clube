@@ -1,0 +1,38 @@
+﻿{
+    "name":  "annual-1",
+    "calendar":  "annual",
+    "exitCode":  1,
+    "elapsedMs":  82652,
+    "at":  "2026-12-22T20:33:24.7180747Z",
+    "scramHashRestored":  true,
+    "timingPath":  "C:\\Pj\\FUTEBAS\\docs\\entregas\\evidencias\\TASK-024\\estrutural-pc-t-2026-12-21\\e2-normal-flow\\2026-12-22T20-32-08-062Z-d3866b51\\per-day-click-to-ui.json",
+    "timingRows":  31,
+    "maxDay":  "2027-01-31 to 2027-02-01",
+    "maxMs":  13713.508899999993,
+    "over10s":  1,
+    "monthEnds":  [
+                      {
+                          "from":  "2027-01-30",
+                          "to":  "2027-01-31",
+                          "phase":  "month_end_1",
+                          "status":  "completed_and_ui_refreshed",
+                          "clickToFirstDurableCompletedMs":  5859.375100000005,
+                          "clickToUsableUiMs":  5865.033900000002,
+                          "elapsedMs":  5865.03
+                      }
+                  ],
+    "rollovers":  [
+                      {
+                          "from":  "2027-01-31",
+                          "to":  "2027-02-01",
+                          "phase":  "rollover_1",
+                          "status":  "completed_and_ui_refreshed",
+                          "clickToFirstDurableCompletedMs":  12878.9643,
+                          "clickToUsableUiMs":  13713.508899999993,
+                          "elapsedMs":  13713.51
+                      }
+                  ],
+    "mobile":  [
+
+               ]
+}

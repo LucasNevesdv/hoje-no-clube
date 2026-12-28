@@ -1,0 +1,26 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  backend/tests/integration/finance-ledger.integration.test.ts > preserves initial payroll through renewal and blocks undated club changes
+AssertionError: expected undefined to match object { count: 12, …(3) }
+
+- Expected:
+{
+  "amount_cents": "6000000",
+  "count": 12,
+  "first_due_date": "2030-01-31",
+  "last_due_date": "2030-12-31",
+}
+
++ Received:
+undefined
+
+ ❯ backend/tests/integration/finance-ledger.integration.test.ts:2117:68
+    2115|     count: 24, amount_cents: "9600000", first_due_date: "2027-01-31", …
+    2116|   });
+    2117|   expect(find(preparedSaveId, clubB, twoYearPlayer.occurrence_id)).toM…
+       |                                                                    ^
+    2118|     count: 12, amount_cents: "6000000", first_due_date: "2030-01-31", …
+    2119|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯

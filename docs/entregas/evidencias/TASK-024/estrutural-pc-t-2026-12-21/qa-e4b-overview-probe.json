@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-21T19:13:36.143Z",
+  "samples": [],
+  "identity": {
+    "db": "gestor_futebol_test",
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "marker": "futebas:task-004:test"
+  },
+  "elapsedMs": 60.86329999999998,
+  "result": {
+    "clubId": "c_00190b8166af917c",
+    "entryCount": 4,
+    "total": 4,
+    "groupIds": [
+      "01a29a04-e7b9-7e65-bfc2-ab377b1929bb"
+    ]
+  }
+}

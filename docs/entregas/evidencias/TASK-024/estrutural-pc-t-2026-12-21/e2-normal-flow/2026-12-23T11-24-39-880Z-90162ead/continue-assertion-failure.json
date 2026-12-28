@@ -1,0 +1,36 @@
+{
+  "runId": "2026-12-23T11-24-39-880Z-90162ead",
+  "at": "2026-12-23T11:24:48.341Z",
+  "from": "2027-07-01",
+  "to": "2027-07-02",
+  "assertion": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status').filter({ hasText: /Avançando para/ })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('status').filter({ hasText: /Avançando para/ }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status').filter({ hasText: /Avançando para/ })\u001b[22m\n",
+  "continueResponses": [
+    {
+      "status": 409,
+      "body": "{\"error\":\"career_changed\"}"
+    }
+  ],
+  "continueRequestFailures": [],
+  "uiErrors": [],
+  "uiStatuses": [
+    "30 profissionais · 4-5-1 · Sugestão do técnico"
+  ],
+  "persisted": {
+    "world_date": "2027-07-01",
+    "revision": "51",
+    "lifecycle_state": "ready",
+    "club_id": "c_041c0b88ae3aff81",
+    "current_club_id": "c_041c0b88ae3aff81",
+    "job_id": null,
+    "job_status": null,
+    "requested_revision": null,
+    "origin_date": null,
+    "target_date": null,
+    "cursor_date": null,
+    "processing_date": null,
+    "job_failure_code": null,
+    "steps": null,
+    "job_created_at": null,
+    "job_updated_at": null
+  }
+}

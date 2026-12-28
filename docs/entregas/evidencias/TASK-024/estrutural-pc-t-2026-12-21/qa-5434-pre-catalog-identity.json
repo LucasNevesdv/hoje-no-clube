@@ -1,0 +1,33 @@
+﻿{
+    "checkedAtUtc":  "2026-12-22T12:45:24.2076515Z",
+    "cluster":  "7722108184948354668",
+    "dataDirectory":  "C:/Users/user/AppData/Local/FUTEBAS/qa-task024-2026-12-22-5434",
+    "bindAddress":  "127.0.0.1",
+    "port":  5434,
+    "database":  "gestor_futebol_test",
+    "connectingRole":  "postgres",
+    "databaseOwner":  "futebas_migrator",
+    "databaseMarker":  "futebas:task-004:test",
+    "roleMarkers":  {
+                        "futebas_app":  "futebas:task-004:runtime",
+                        "futebas_migrator":  "futebas:task-004:migrator"
+                    },
+    "roleSuperuser":  {
+                          "futebas_app":  false,
+                          "futebas_migrator":  false
+                      },
+    "migrations":  49,
+    "accounts":  0,
+    "saves":  0,
+    "recoveryCopies":  0,
+    "catalogSha256":  null,
+    "catalogPlayers":  0,
+    "catalogClubs":  0,
+    "catalogMatchTemplates":  0,
+    "worldBaseVersions":  0,
+    "authAudit":  {
+                      "temporaryLoopbackTrustStartUtc":  "2026-12-22T12:45:24.0304895Z",
+                      "scramRestoredAtUtc":  "2026-12-22T12:45:24.2076514Z",
+                      "scramRuleRestored":  true
+                  }
+}

@@ -1,0 +1,568 @@
+{
+  "runId": "2026-12-22T17-07-50-574Z-2e37f4a5",
+  "measuredAt": "2026-12-22T17:09:49.089Z",
+  "calendar": "crossed",
+  "saveId": "e50ffd14-b995-5989-b095-21894ff5343e",
+  "source": "official catalog via UI, Playwright browser + PostgreSQL QA",
+  "limitMs": 10000,
+  "timings": [
+    {
+      "from": "2027-07-01",
+      "to": "2027-07-02",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 7381.318599999999,
+      "clickToUsableUiMs": 7607.650299999999,
+      "elapsedMs": 7607.65
+    },
+    {
+      "from": "2027-07-02",
+      "to": "2027-07-03",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 804.6555000000008,
+      "clickToUsableUiMs": 1639.958700000001,
+      "elapsedMs": 1639.96
+    },
+    {
+      "from": "2027-07-03",
+      "to": "2027-07-04",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 810.4796999999999,
+      "clickToUsableUiMs": 1646.7201999999997,
+      "elapsedMs": 1646.72
+    },
+    {
+      "from": "2027-07-04",
+      "to": "2027-07-05",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 286.1909999999989,
+      "clickToUsableUiMs": 1641.4729000000007,
+      "elapsedMs": 1641.47
+    },
+    {
+      "from": "2027-07-05",
+      "to": "2027-07-06",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 790.116,
+      "clickToUsableUiMs": 1619.5415999999987,
+      "elapsedMs": 1619.54
+    },
+    {
+      "from": "2027-07-06",
+      "to": "2027-07-07",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 1806.6168999999973,
+      "clickToUsableUiMs": 1814.2631999999976,
+      "elapsedMs": 1814.26
+    },
+    {
+      "from": "2027-07-07",
+      "to": "2027-07-08",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 279.0630999999994,
+      "clickToUsableUiMs": 1132.153699999999,
+      "elapsedMs": 1132.15
+    },
+    {
+      "from": "2027-07-08",
+      "to": "2027-07-09",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 289.1370999999999,
+      "clickToUsableUiMs": 1634.0100999999995,
+      "elapsedMs": 1634.01
+    },
+    {
+      "from": "2027-07-09",
+      "to": "2027-07-10",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 779.2462999999989,
+      "clickToUsableUiMs": 1096.2779999999984,
+      "elapsedMs": 1096.28
+    },
+    {
+      "from": "2027-07-10",
+      "to": "2027-07-11",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 803.5936999999976,
+      "clickToUsableUiMs": 1642.628099999998,
+      "elapsedMs": 1642.63
+    },
+    {
+      "from": "2027-07-11",
+      "to": "2027-07-12",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 1817.329600000001,
+      "clickToUsableUiMs": 1823.7790999999997,
+      "elapsedMs": 1823.78
+    },
+    {
+      "from": "2027-07-12",
+      "to": "2027-07-13",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 283.2043999999987,
+      "clickToUsableUiMs": 1117.8323999999993,
+      "elapsedMs": 1117.83
+    },
+    {
+      "from": "2027-07-13",
+      "to": "2027-07-14",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 1800.7216000000008,
+      "clickToUsableUiMs": 1807.0712999999996,
+      "elapsedMs": 1807.07
+    },
+    {
+      "from": "2027-07-14",
+      "to": "2027-07-15",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 788.182499999999,
+      "clickToUsableUiMs": 1624.8415000000023,
+      "elapsedMs": 1624.84
+    },
+    {
+      "from": "2027-07-15",
+      "to": "2027-07-16",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 790.9724999999999,
+      "clickToUsableUiMs": 1650.413700000001,
+      "elapsedMs": 1650.41
+    },
+    {
+      "from": "2027-07-16",
+      "to": "2027-07-17",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 271.56230000000505,
+      "clickToUsableUiMs": 1123.0194000000047,
+      "elapsedMs": 1123.02
+    },
+    {
+      "from": "2027-07-17",
+      "to": "2027-07-18",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 1815.327599999997,
+      "clickToUsableUiMs": 1822.2146999999968,
+      "elapsedMs": 1822.21
+    },
+    {
+      "from": "2027-07-18",
+      "to": "2027-07-19",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 274.25109999999404,
+      "clickToUsableUiMs": 1650.2832999999955,
+      "elapsedMs": 1650.28
+    },
+    {
+      "from": "2027-07-19",
+      "to": "2027-07-20",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 772.2629000000015,
+      "clickToUsableUiMs": 1097.7122999999992,
+      "elapsedMs": 1097.71
+    },
+    {
+      "from": "2027-07-20",
+      "to": "2027-07-21",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 810.5316999999995,
+      "clickToUsableUiMs": 1647.104100000004,
+      "elapsedMs": 1647.1
+    },
+    {
+      "from": "2027-07-21",
+      "to": "2027-07-22",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 281.94230000000243,
+      "clickToUsableUiMs": 1651.0348999999987,
+      "elapsedMs": 1651.03
+    },
+    {
+      "from": "2027-07-22",
+      "to": "2027-07-23",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 796.8996999999945,
+      "clickToUsableUiMs": 1631.5239000000001,
+      "elapsedMs": 1631.52
+    },
+    {
+      "from": "2027-07-23",
+      "to": "2027-07-24",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 1794.4334999999992,
+      "clickToUsableUiMs": 1802.4960999999967,
+      "elapsedMs": 1802.5
+    },
+    {
+      "from": "2027-07-24",
+      "to": "2027-07-25",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 268.7962999999945,
+      "clickToUsableUiMs": 1127.2047999999995,
+      "elapsedMs": 1127.2
+    },
+    {
+      "from": "2027-07-25",
+      "to": "2027-07-26",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 280.64450000000215,
+      "clickToUsableUiMs": 1623.107799999998,
+      "elapsedMs": 1623.11
+    },
+    {
+      "from": "2027-07-26",
+      "to": "2027-07-27",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 792.7618000000002,
+      "clickToUsableUiMs": 1613.9995000000054,
+      "elapsedMs": 1614
+    },
+    {
+      "from": "2027-07-27",
+      "to": "2027-07-28",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 1792.3125,
+      "clickToUsableUiMs": 1798.8565999999992,
+      "elapsedMs": 1798.86
+    },
+    {
+      "from": "2027-07-28",
+      "to": "2027-07-29",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 282.39070000000356,
+      "clickToUsableUiMs": 1109.9588000000003,
+      "elapsedMs": 1109.96
+    },
+    {
+      "from": "2027-07-29",
+      "to": "2027-07-30",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 289.09449999999924,
+      "clickToUsableUiMs": 1644.7779999999984,
+      "elapsedMs": 1644.78
+    },
+    {
+      "from": "2027-07-30",
+      "to": "2027-07-31",
+      "phase": "month_end_1",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 5838.3246,
+      "clickToUsableUiMs": 5844.491799999996,
+      "elapsedMs": 5844.49
+    },
+    {
+      "from": "2027-07-31",
+      "to": "2027-08-01",
+      "phase": "rollover_1",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 2816.7463999999964,
+      "clickToUsableUiMs": 2918.9979999999996,
+      "elapsedMs": 2919
+    },
+    {
+      "from": "2027-08-01",
+      "to": "2027-08-02",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 812.7463999999964,
+      "clickToUsableUiMs": 1658.890099999997,
+      "elapsedMs": 1658.89
+    },
+    {
+      "from": "2027-08-02",
+      "to": "2027-08-03",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 288.6623000000036,
+      "clickToUsableUiMs": 1654.9044000000067,
+      "elapsedMs": 1654.9
+    },
+    {
+      "from": "2027-08-03",
+      "to": "2027-08-04",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 804.8436000000074,
+      "clickToUsableUiMs": 1652.7468999999983,
+      "elapsedMs": 1652.75
+    },
+    {
+      "from": "2027-08-04",
+      "to": "2027-08-05",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 1796.5562999999966,
+      "clickToUsableUiMs": 1803.804799999998,
+      "elapsedMs": 1803.8
+    },
+    {
+      "from": "2027-08-05",
+      "to": "2027-08-06",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 779.4619000000093,
+      "clickToUsableUiMs": 1102.084600000002,
+      "elapsedMs": 1102.08
+    },
+    {
+      "from": "2027-08-06",
+      "to": "2027-08-07",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 793.4189999999944,
+      "clickToUsableUiMs": 1620.9857000000047,
+      "elapsedMs": 1620.99
+    },
+    {
+      "from": "2027-08-07",
+      "to": "2027-08-08",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 822.6560000000027,
+      "clickToUsableUiMs": 1660.4046999999991,
+      "elapsedMs": 1660.4
+    },
+    {
+      "from": "2027-08-08",
+      "to": "2027-08-09",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 276.33090000000084,
+      "clickToUsableUiMs": 1617.5013000000035,
+      "elapsedMs": 1617.5
+    },
+    {
+      "from": "2027-08-09",
+      "to": "2027-08-10",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 814.4021000000066,
+      "clickToUsableUiMs": 1648.7499000000098,
+      "elapsedMs": 1648.75
+    },
+    {
+      "from": "2027-08-10",
+      "to": "2027-08-11",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 1815.7986999999994,
+      "clickToUsableUiMs": 1821.7474999999977,
+      "elapsedMs": 1821.75
+    },
+    {
+      "from": "2027-08-11",
+      "to": "2027-08-12",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 789.4716999999946,
+      "clickToUsableUiMs": 904.3646000000008,
+      "elapsedMs": 904.36
+    },
+    {
+      "from": "2027-08-12",
+      "to": "2027-08-13",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 807.5375000000058,
+      "clickToUsableUiMs": 1639.6152000000002,
+      "elapsedMs": 1639.62
+    },
+    {
+      "from": "2027-08-13",
+      "to": "2027-08-14",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 1824.6751999999979,
+      "clickToUsableUiMs": 1831.9450999999972,
+      "elapsedMs": 1831.95
+    },
+    {
+      "from": "2027-08-14",
+      "to": "2027-08-15",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 285.27939999999944,
+      "clickToUsableUiMs": 1645.3381999999983,
+      "elapsedMs": 1645.34
+    },
+    {
+      "from": "2027-08-15",
+      "to": "2027-08-16",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 777.5877000000037,
+      "clickToUsableUiMs": 1110.0249999999942,
+      "elapsedMs": 1110.02
+    },
+    {
+      "from": "2027-08-16",
+      "to": "2027-08-17",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 814.104800000001,
+      "clickToUsableUiMs": 1666.160400000008,
+      "elapsedMs": 1666.16
+    },
+    {
+      "from": "2027-08-17",
+      "to": "2027-08-18",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 1816.071499999991,
+      "clickToUsableUiMs": 1822.085699999996,
+      "elapsedMs": 1822.09
+    },
+    {
+      "from": "2027-08-18",
+      "to": "2027-08-19",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 289.0841999999975,
+      "clickToUsableUiMs": 1631.8883999999962,
+      "elapsedMs": 1631.89
+    },
+    {
+      "from": "2027-08-19",
+      "to": "2027-08-20",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 793.7324999999983,
+      "clickToUsableUiMs": 1114.5310000000027,
+      "elapsedMs": 1114.53
+    },
+    {
+      "from": "2027-08-20",
+      "to": "2027-08-21",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 809.8215000000055,
+      "clickToUsableUiMs": 1669.7100000000064,
+      "elapsedMs": 1669.71
+    },
+    {
+      "from": "2027-08-21",
+      "to": "2027-08-22",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 1833.328800000003,
+      "clickToUsableUiMs": 1839.920299999998,
+      "elapsedMs": 1839.92
+    },
+    {
+      "from": "2027-08-22",
+      "to": "2027-08-23",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 269.3267000000051,
+      "clickToUsableUiMs": 1621.3003999999928,
+      "elapsedMs": 1621.3
+    },
+    {
+      "from": "2027-08-23",
+      "to": "2027-08-24",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 795.9956999999995,
+      "clickToUsableUiMs": 1113.5190999999904,
+      "elapsedMs": 1113.52
+    },
+    {
+      "from": "2027-08-24",
+      "to": "2027-08-25",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 804.2822999999917,
+      "clickToUsableUiMs": 1636.6880999999994,
+      "elapsedMs": 1636.69
+    },
+    {
+      "from": "2027-08-25",
+      "to": "2027-08-26",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 290.5477000000101,
+      "clickToUsableUiMs": 1640.3882000000012,
+      "elapsedMs": 1640.39
+    },
+    {
+      "from": "2027-08-26",
+      "to": "2027-08-27",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 784.9624999999942,
+      "clickToUsableUiMs": 1622.3884999999864,
+      "elapsedMs": 1622.39
+    },
+    {
+      "from": "2027-08-27",
+      "to": "2027-08-28",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 1815.574299999993,
+      "clickToUsableUiMs": 1822.0207999999984,
+      "elapsedMs": 1822.02
+    },
+    {
+      "from": "2027-08-28",
+      "to": "2027-08-29",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 285.60849999998754,
+      "clickToUsableUiMs": 1131.4377999999997,
+      "elapsedMs": 1131.44
+    },
+    {
+      "from": "2027-08-29",
+      "to": "2027-08-30",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 271.0521000000008,
+      "clickToUsableUiMs": 1610.4900000000052,
+      "elapsedMs": 1610.49
+    },
+    {
+      "from": "2027-08-30",
+      "to": "2027-08-31",
+      "phase": "month_end_2",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 5839.906199999998,
+      "clickToUsableUiMs": 5848.618900000001,
+      "elapsedMs": 5848.62
+    },
+    {
+      "from": "2027-08-31",
+      "to": "2027-09-01",
+      "phase": "rollover_2",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 3848.599099999992,
+      "clickToUsableUiMs": 4681.876000000004,
+      "elapsedMs": 4681.88
+    }
+  ]
+}

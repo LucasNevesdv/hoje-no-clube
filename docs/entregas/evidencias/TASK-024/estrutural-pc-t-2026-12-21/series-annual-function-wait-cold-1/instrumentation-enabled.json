@@ -1,0 +1,9 @@
+{
+    "verifiedAtUtc":  "2026-12-22T13:19:32.1066580Z",
+    "cluster":  "7722108184948354668",
+    "port":  5434,
+    "trackFunctions":  "all",
+    "source":  "configuration file",
+    "pgAppName":  "task024-e0-annual-wait-cold-1",
+    "restartedOnPreviousSetup":  "yes"
+}

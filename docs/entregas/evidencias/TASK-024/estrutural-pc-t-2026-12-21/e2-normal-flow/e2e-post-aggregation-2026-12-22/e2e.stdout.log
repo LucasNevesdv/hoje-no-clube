@@ -1,0 +1,3 @@
+
+> gestor-de-futebol@0.1.0 test:e2e
+> node --env-file-if-exists=.env node_modules/@playwright/test/cli.js test --workers=1 --reporter=verbose --reporter=json --outputFile=docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/e2-normal-flow/e2e-post-aggregation-2026-12-22/e2e.playwright.json frontend/tests/e2e/task024-c5.spec.ts

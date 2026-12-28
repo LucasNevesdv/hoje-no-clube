@@ -1,0 +1,235 @@
+{
+  "saveId": "4e4b8dfd-6d6a-55d2-9d35-3a2fec940d45",
+  "clubId": "c_000b22ada279b05f",
+  "originDate": "2027-01-01",
+  "monthEnd": "2027-01-31",
+  "days": [
+    {
+      "date": "2027-01-02",
+      "requestMs": 13.252700000000004,
+      "workerMs": 1549.5582,
+      "totalMs": 1562.8109,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-03",
+      "requestMs": 8.993599999999788,
+      "workerMs": 18.16740000000027,
+      "totalMs": 27.161000000000058,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-04",
+      "requestMs": 9.349900000000162,
+      "workerMs": 18.39449999999988,
+      "totalMs": 27.74440000000004,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-05",
+      "requestMs": 9.145400000000336,
+      "workerMs": 18.258899999999812,
+      "totalMs": 27.40430000000015,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-06",
+      "requestMs": 8.525700000000143,
+      "workerMs": 17.939500000000407,
+      "totalMs": 26.46520000000055,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-07",
+      "requestMs": 8.840299999999843,
+      "workerMs": 16.558799999999792,
+      "totalMs": 25.399099999999635,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-08",
+      "requestMs": 8.759300000000167,
+      "workerMs": 16.44230000000016,
+      "totalMs": 25.201600000000326,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-09",
+      "requestMs": 8.157199999999648,
+      "workerMs": 19.259000000000015,
+      "totalMs": 27.416199999999662,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-10",
+      "requestMs": 10.274000000000342,
+      "workerMs": 17.252399999999852,
+      "totalMs": 27.526400000000194,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-11",
+      "requestMs": 8.800600000000031,
+      "workerMs": 17.139000000000124,
+      "totalMs": 25.939600000000155,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-12",
+      "requestMs": 8.252700000000004,
+      "workerMs": 16.275900000000092,
+      "totalMs": 24.528600000000097,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-13",
+      "requestMs": 8.42280000000028,
+      "workerMs": 16.1866,
+      "totalMs": 24.609400000000278,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-14",
+      "requestMs": 8.361499999999978,
+      "workerMs": 16.79529999999977,
+      "totalMs": 25.15679999999975,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-15",
+      "requestMs": 8.39429999999993,
+      "workerMs": 16.29880000000003,
+      "totalMs": 24.69309999999996,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-16",
+      "requestMs": 8.277299999999741,
+      "workerMs": 16.16309999999976,
+      "totalMs": 24.4403999999995,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-17",
+      "requestMs": 8.179599999999937,
+      "workerMs": 18.754100000000108,
+      "totalMs": 26.933700000000044,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-18",
+      "requestMs": 9.246599999999944,
+      "workerMs": 16.66040000000021,
+      "totalMs": 25.907000000000153,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-19",
+      "requestMs": 8.090899999999692,
+      "workerMs": 16.697200000000066,
+      "totalMs": 24.78809999999976,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-20",
+      "requestMs": 8.32990000000018,
+      "workerMs": 16.848999999999705,
+      "totalMs": 25.178899999999885,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-21",
+      "requestMs": 7.990200000000186,
+      "workerMs": 15.557700000000295,
+      "totalMs": 23.54790000000048,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-22",
+      "requestMs": 7.932999999999993,
+      "workerMs": 15.64200000000028,
+      "totalMs": 23.575000000000273,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-23",
+      "requestMs": 8.019999999999982,
+      "workerMs": 15.547700000000077,
+      "totalMs": 23.56770000000006,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-24",
+      "requestMs": 8.594000000000051,
+      "workerMs": 15.754099999999653,
+      "totalMs": 24.348099999999704,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-25",
+      "requestMs": 10.4992000000002,
+      "workerMs": 15.626299999999901,
+      "totalMs": 26.125500000000102,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-26",
+      "requestMs": 8.355000000000018,
+      "workerMs": 15.721900000000005,
+      "totalMs": 24.076900000000023,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-27",
+      "requestMs": 7.95029999999997,
+      "workerMs": 16.27019999999993,
+      "totalMs": 24.2204999999999,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-28",
+      "requestMs": 8.550900000000183,
+      "workerMs": 15.710299999999734,
+      "totalMs": 24.261199999999917,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-29",
+      "requestMs": 7.837100000000191,
+      "workerMs": 15.526499999999942,
+      "totalMs": 23.363600000000133,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-30",
+      "requestMs": 7.808399999999892,
+      "workerMs": 15.354200000000219,
+      "totalMs": 23.16260000000011,
+      "phase": "month"
+    },
+    {
+      "date": "2027-01-31",
+      "requestMs": 7.977200000000266,
+      "workerMs": 6629.0848,
+      "totalMs": 6637.062,
+      "phase": "month"
+    },
+    {
+      "date": "2027-02-01",
+      "requestMs": 8.458000000000538,
+      "workerMs": 4336.6476999999995,
+      "totalMs": 4345.1057,
+      "phase": "rollover"
+    }
+  ],
+  "monthProcessingMs": 8906.6157,
+  "monthRolloverMs": 4345.1057,
+  "monthlyTotalMs": 13251.7214,
+  "node": "v26.14.0",
+  "metadata": {
+    "source_sha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "world_base_version": 1,
+    "rules_version": 2,
+    "seed": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987"
+  }
+}

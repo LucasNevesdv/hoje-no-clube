@@ -1,0 +1,18 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+AssertionError: Target commit measurement must meet every attribution gate: expected 'INCONCLUSIVE' to be 'CONFIRMED' // Object.is equality
+
+Expected: "CONFIRMED"
+Received: "INCONCLUSIVE"
+
+ ❯ backend/tests/integration/world-time-official.integration.test.ts:505:92
+    503|         reason:'No single target DAY_COMMIT was observed'};
+    504|       await writeFile(resolve(output,'crossed-commit-trace.json'),JSON…
+    505|       expect(report.decision,'Target commit measurement must meet ever…
+       |                                                                                            ^
+    506|       expect(after.worldDate).toBe(traceCommitDate);
+    507|       return;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯

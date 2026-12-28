@@ -1,0 +1,19 @@
+{
+  "runId": "2026-12-22T16-50-47-509Z-3f85098f",
+  "measuredAt": "2026-12-22T16:51:01.367Z",
+  "calendar": "crossed",
+  "saveId": "32a3185f-d461-5eeb-bcfa-67a9bef46a45",
+  "source": "official catalog via UI, Playwright browser + PostgreSQL QA",
+  "limitMs": 10000,
+  "timings": [
+    {
+      "from": "2027-07-01",
+      "to": "2027-07-02",
+      "phase": "daily",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 9407.5355,
+      "clickToUsableUiMs": 10774.6075,
+      "elapsedMs": 10774.61
+    }
+  ]
+}

@@ -20,7 +20,7 @@ Não presumir acesso ao chat anterior. Ler o contexto necessário antes da imple
 - A ordem numérica sugere sequência, mas não substitui dependências.
 - Implementar somente os módulos/caminhos autorizados pela ficha. Alteração transversal necessária deve ser pequena, explicada e testada.
 - Se a task estiver grande demais para uma execução, registrar checkpoint e continuar nela; não omitir critérios para marcá-la concluída.
-- Não fazer push, PR ou deploy sem solicitação correspondente; não apagar trabalho antigo.
+- Ao concluir uma tarefa, incluir todas as alterações pertinentes do projeto no commit, respeitar o `.gitignore`, fazer push normal para `origin/homologação` e conferir o SHA remoto. PR e deploy exigem solicitação correspondente. Preserve o trabalho anterior.
 - Ao entregar, parar. Não iniciar outra task até novo pedido.
 - Nunca marcar aprovação de Lucas por conta própria. Distinguir pronta para revisão de aprovada.
 

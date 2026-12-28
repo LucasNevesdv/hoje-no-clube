@@ -1,0 +1,16 @@
+﻿{
+    "cluster":  "7722108184948354668",
+    "port":  "5434",
+    "database":  "gestor_futebol_test",
+    "owner":  "futebas_migrator",
+    "marker":  "futebas:task-004:test",
+    "migrations":  49,
+    "accounts":  0,
+    "saves":  0,
+    "copies":  0,
+    "active_jobs":  0,
+    "catalog_sha":  "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+    "players":  78410,
+    "clubs":  3329,
+    "matches":  8232
+}

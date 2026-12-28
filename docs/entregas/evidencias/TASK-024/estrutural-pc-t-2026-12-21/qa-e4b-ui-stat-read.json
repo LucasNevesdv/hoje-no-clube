@@ -1,0 +1,221 @@
+{
+  "at": "2026-12-21T19:11:51.861Z",
+  "id": {
+    "db": "gestor_futebol_test",
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "marker": "futebas:task-004:test"
+  },
+  "top": [
+    {
+      "calls": "8",
+      "total_ms": "165046.463",
+      "mean_ms": "20630.808",
+      "rows": "8",
+      "query": "DELETE FROM accounts WHERE id=ANY($1::uuid[])"
+    },
+    {
+      "calls": "8",
+      "total_ms": "136133.922",
+      "mean_ms": "17016.740",
+      "rows": "146",
+      "query": "<insufficient privilege>"
+    },
+    {
+      "calls": "21",
+      "total_ms": "99469.942",
+      "mean_ms": "4736.664",
+      "rows": "9975",
+      "query": "INSERT INTO save_finance_ai_payroll_groups(account_id,save_id,\n      group_obligation_id,source_sha256,club_id,category,competence,due_date,\n      expected_count,expected_amount_cents,members,origin_keys)\n      SELECT $1,$2,r.\"groupObligationId\"::uuid,$3,r.\"clubId\",r.category,\n        r.competence::date,r.\"dueDate\"::date,r.\"memberCount\",r.\"amountCents\"::bigint,\n        r.members,r.\"originKeys\"::text[]\n      FROM jsonb_to_recordset($4::jsonb) AS r(\"groupObligationId\" text,\"clubId\" text,\n        category text,competence text,\"dueDate\" text,\"memberCount\" integer,\n        \"amountCents\" text,member"
+    },
+    {
+      "calls": "8",
+      "total_ms": "91106.956",
+      "mean_ms": "11388.369",
+      "rows": "24",
+      "query": "<insufficient privilege>"
+    },
+    {
+      "calls": "36617",
+      "total_ms": "74360.630",
+      "mean_ms": "2.031",
+      "rows": "0",
+      "query": "SELECT $4 FROM ONLY \"public\".\"save_finance_obligations\" x WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"counterparty_id\" FOR KEY SHARE OF x"
+    },
+    {
+      "calls": "234",
+      "total_ms": "59398.157",
+      "mean_ms": "253.838",
+      "rows": "1096630",
+      "query": "<insufficient privilege>"
+    },
+    {
+      "calls": "36617",
+      "total_ms": "51668.223",
+      "mean_ms": "1.411",
+      "rows": "0",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_obligations\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"club_id\""
+    },
+    {
+      "calls": "3325",
+      "total_ms": "34746.901",
+      "mean_ms": "10.450",
+      "rows": "3325",
+      "query": "EXISTS (\n      SELECT $23 FROM public.save_finance_ai_payroll_groups g\n       WHERE g.origin_keys && new_group.origin_keys AND g.account_id=new_group.account_id\n         AND g.save_id=new_group.save_id\n         AND g.group_obligation_id<>new_group.group_obligation_id\n    )"
+    },
+    {
+      "calls": "7",
+      "total_ms": "32563.799",
+      "mean_ms": "4651.971",
+      "rows": "7",
+      "query": "EXISTS (\n    SELECT $1 FROM changed_rows n JOIN public.save_finance_ai_payroll_groups g\n      ON g.account_id=n.account_id AND g.save_id=n.save_id\n     AND g.group_obligation_id<>n.group_obligation_id\n     AND g.origin_keys && n.origin_keys\n    WHERE n.members IS NOT NULL\n  )"
+    },
+    {
+      "calls": "1331636",
+      "total_ms": "28977.207",
+      "mean_ms": "0.022",
+      "rows": "1331636",
+      "query": "SELECT $4 FROM ONLY \"public\".\"save_finance_ai_payroll_groups\" x WHERE \"account_id\" OPERATOR(pg_catalog.=) $1 AND \"save_id\" OPERATOR(pg_catalog.=) $2 AND \"group_obligation_id\" OPERATOR(pg_catalog.=) $3 FOR KEY SHARE OF x"
+    },
+    {
+      "calls": "7",
+      "total_ms": "23756.938",
+      "mean_ms": "3393.848",
+      "rows": "7",
+      "query": "EXISTS (\n      SELECT $20 FROM public.save_finance_ai_payroll_groups g\n       WHERE g.origin_keys && new_keys AND g.account_id=save_key.account_id\n         AND g.save_id=save_key.save_id\n         AND NOT (g.group_obligation_id=ANY(new_group_ids))\n    )"
+    },
+    {
+      "calls": "58",
+      "total_ms": "22050.415",
+      "mean_ms": "380.180",
+      "rows": "222086",
+      "query": "<insufficient privilege>"
+    },
+    {
+      "calls": "247",
+      "total_ms": "16045.984",
+      "mean_ms": "64.963",
+      "rows": "247",
+      "query": "EXISTS (\n    SELECT $1 FROM changed_rows d\n    LEFT JOIN save_finance_ai_payroll_groups g ON g.account_id=d.account_id AND g.save_id=d.save_id\n      AND g.group_obligation_id=d.group_obligation_id\n    WHERE g.group_obligation_id IS NULL OR g.created_xid<>pg_current_xact_id()\n      OR g.club_id IS DISTINCT FROM d.club_id OR g.category IS DISTINCT FROM d.category\n      OR g.due_date IS DISTINCT FROM d.due_date\n  )"
+    },
+    {
+      "calls": "60",
+      "total_ms": "14784.570",
+      "mean_ms": "246.410",
+      "rows": "221568",
+      "query": "<insufficient privilege>"
+    },
+    {
+      "calls": "32",
+      "total_ms": "14188.762",
+      "mean_ms": "443.399",
+      "rows": "156656",
+      "query": "INSERT INTO qa_e4b_origin_registry(account_id,save_id,\n          group_obligation_id,source_type,source_id,installment_number)\n          SELECT $1,$2,r.\"groupObligationId\"::uuid,r.\"sourceType\",r.\"sourceId\",r.\"installmentNumber\"\n          FROM jsonb_to_recordset($3::jsonb) AS r(\"groupObligationId\" text,\"sourceType\" text,\n            \"sourceId\" text,\"installmentNumber\" integer)"
+    },
+    {
+      "calls": "26",
+      "total_ms": "13411.843",
+      "mean_ms": "515.840",
+      "rows": "26",
+      "query": "DELETE FROM accounts WHERE id=$1"
+    },
+    {
+      "calls": "108",
+      "total_ms": "13276.705",
+      "mean_ms": "122.932",
+      "rows": "443136",
+      "query": "<insufficient privilege>"
+    },
+    {
+      "calls": "119",
+      "total_ms": "8664.387",
+      "mean_ms": "72.810",
+      "rows": "448780",
+      "query": "<insufficient privilege>"
+    },
+    {
+      "calls": "24",
+      "total_ms": "8188.443",
+      "mean_ms": "341.185",
+      "rows": "109760",
+      "query": "<insufficient privilege>"
+    },
+    {
+      "calls": "33273",
+      "total_ms": "7043.265",
+      "mean_ms": "0.212",
+      "rows": "783310",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_ai_payroll_details\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"group_obligation_id\""
+    },
+    {
+      "calls": "43",
+      "total_ms": "5640.339",
+      "mean_ms": "131.171",
+      "rows": "1176416",
+      "query": "<insufficient privilege>"
+    },
+    {
+      "calls": "42",
+      "total_ms": "5429.965",
+      "mean_ms": "129.285",
+      "rows": "0",
+      "query": "WITH queued AS (\n    SELECT DISTINCT ON (q.account_id,q.save_id,q.key) q.account_id,q.save_id,q.key,q.kind,\n      q.key::uuid obligation_id\n      FROM finance_validation_queue q\n     WHERE q.xid=$1.xid AND q.kind IN ($2 /*, ... */)\n      ORDER BY q.account_id,q.save_id,q.key,CASE WHEN q.kind=$3 THEN $4 ELSE $5 END\n  ), facts AS (\n    SELECT q.key,q.kind,o.*,re.event_type recorded_type,re.payload recorded_payload,\n      ro.event_id recorded_outbox,t.transaction_type settled_type,t.amount_cents settled_amount,\n      t.game_date settled_date,t.source_type settled_source_type,t.source_id settled_s"
+    },
+    {
+      "calls": "1785634",
+      "total_ms": "5092.851",
+      "mean_ms": "0.003",
+      "rows": "1785634",
+      "query": "SELECT $4 FROM ONLY \"public\".\"command_receipts\" x WHERE \"account_id\" OPERATOR(pg_catalog.=) $1 AND \"save_id\" OPERATOR(pg_catalog.=) $2 AND \"command_id\" OPERATOR(pg_catalog.=) $3 FOR KEY SHARE OF x"
+    },
+    {
+      "calls": "36617",
+      "total_ms": "4993.385",
+      "mean_ms": "0.136",
+      "rows": "443134",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_entries\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"club_id\""
+    },
+    {
+      "calls": "1481288",
+      "total_ms": "4864.810",
+      "mean_ms": "0.003",
+      "rows": "1481288",
+      "query": "EXISTS (SELECT $16 FROM saves WHERE account_id = OLD.account_id AND id = OLD.save_id)"
+    },
+    {
+      "calls": "119",
+      "total_ms": "4640.927",
+      "mean_ms": "38.999",
+      "rows": "448780",
+      "query": "<insufficient privilege>"
+    },
+    {
+      "calls": "133608",
+      "total_ms": "4088.795",
+      "mean_ms": "0.031",
+      "rows": "33273",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_ai_payroll_groups\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"group_obligation_id\" AND $4 OPERATOR(pg_catalog.=) \"source_sha256\""
+    },
+    {
+      "calls": "44",
+      "total_ms": "2816.605",
+      "mean_ms": "64.014",
+      "rows": "73238",
+      "query": "<insufficient privilege>"
+    },
+    {
+      "calls": "1",
+      "total_ms": "2311.414",
+      "mean_ms": "2311.414",
+      "rows": "78328",
+      "query": "<insufficient privilege>"
+    },
+    {
+      "calls": "721459",
+      "total_ms": "2252.688",
+      "mean_ms": "0.003",
+      "rows": "721459",
+      "query": "SELECT $3 FROM ONLY \"public\".\"catalog_clubs\" x WHERE \"source_sha256\" OPERATOR(pg_catalog.=) $1 AND \"id\" OPERATOR(pg_catalog.=) $2 FOR KEY SHARE OF x"
+    }
+  ]
+}

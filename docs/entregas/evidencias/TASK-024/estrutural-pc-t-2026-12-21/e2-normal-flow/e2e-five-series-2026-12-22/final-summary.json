@@ -1,0 +1,201 @@
+[
+  {
+    "name": "annual-1",
+    "calendar": "annual",
+    "initialDate": "2027-01-01",
+    "timingRows": 60,
+    "max": {
+      "date": "2027-01-01 to 2027-01-02",
+      "ms": 7577.746
+    },
+    "over10Count": 0,
+    "monthEnds": [
+      {
+        "from": "2027-01-30",
+        "to": "2027-01-31",
+        "phase": "month_end_1",
+        "status": "completed_and_ui_refreshed",
+        "clickToFirstDurableCompletedMs": 4814.522899999996,
+        "clickToUsableUiMs": 5672.737499999996,
+        "elapsedMs": 5672.74
+      },
+      {
+        "from": "2027-02-27",
+        "to": "2027-02-28",
+        "phase": "month_end_2",
+        "status": "completed_and_ui_refreshed",
+        "clickToFirstDurableCompletedMs": 5837.457699999999,
+        "clickToUsableUiMs": 5843.82209999999,
+        "elapsedMs": 5843.82
+      }
+    ],
+    "rollovers": [
+      {
+        "from": "2027-01-31",
+        "to": "2027-02-01",
+        "phase": "rollover_1",
+        "status": "completed_and_ui_refreshed",
+        "clickToFirstDurableCompletedMs": 3820.1373999999996,
+        "clickToUsableUiMs": 4653.569499999998,
+        "elapsedMs": 4653.57
+      },
+      {
+        "from": "2027-02-28",
+        "to": "2027-03-01",
+        "phase": "rollover_2",
+        "status": "completed_and_ui_refreshed",
+        "clickToFirstDurableCompletedMs": 3813.9314000000013,
+        "clickToUsableUiMs": 3820.0285000000003,
+        "elapsedMs": 3820.03
+      }
+    ],
+    "mobile": {
+      "from": "2027-03-01",
+      "to": "2027-03-02",
+      "phase": "mobile_touch",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 1088.525800000003,
+      "clickToUsableUiMs": 1316.8332000000082,
+      "elapsedMs": 1316.83
+    },
+    "extractAndPayment": "passed",
+    "failure": null,
+    "exitCode": 0,
+    "postflight": "docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/e2-normal-flow/e2e-five-series-2026-12-22/annual-1/postflight.json",
+    "stageLog": "docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/e2-normal-flow/e2e-five-series-2026-12-22/annual-1/worker-stages.jsonl",
+    "stdout": "docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/e2-normal-flow/e2e-five-series-2026-12-22/annual-1/stdout.log",
+    "stderr": "docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/e2-normal-flow/e2e-five-series-2026-12-22/annual-1/stderr.log",
+    "timings": "C:\\Pj\\FUTEBAS\\docs\\entregas\\evidencias\\TASK-024\\estrutural-pc-t-2026-12-21\\e2-normal-flow\\2026-12-22T16-25-02-989Z-c86f7ef4\\per-day-click-to-ui.json",
+    "scramRestored": true
+  },
+  {
+    "name": "annual-2",
+    "calendar": "annual",
+    "initialDate": "2027-01-01",
+    "timingRows": 60,
+    "max": {
+      "date": "2027-02-27 to 2027-02-28",
+      "ms": 5855.529399999999
+    },
+    "over10Count": 0,
+    "monthEnds": [
+      {
+        "from": "2027-01-30",
+        "to": "2027-01-31",
+        "phase": "month_end_1",
+        "status": "completed_and_ui_refreshed",
+        "clickToFirstDurableCompletedMs": 5817.459800000004,
+        "clickToUsableUiMs": 5828.794000000002,
+        "elapsedMs": 5828.79
+      },
+      {
+        "from": "2027-02-27",
+        "to": "2027-02-28",
+        "phase": "month_end_2",
+        "status": "completed_and_ui_refreshed",
+        "clickToFirstDurableCompletedMs": 5848.742500000008,
+        "clickToUsableUiMs": 5855.529399999999,
+        "elapsedMs": 5855.53
+      }
+    ],
+    "rollovers": [
+      {
+        "from": "2027-01-31",
+        "to": "2027-02-01",
+        "phase": "rollover_1",
+        "status": "completed_and_ui_refreshed",
+        "clickToFirstDurableCompletedMs": 3823.7926000000007,
+        "clickToUsableUiMs": 4674.105299999996,
+        "elapsedMs": 4674.11
+      },
+      {
+        "from": "2027-02-28",
+        "to": "2027-03-01",
+        "phase": "rollover_2",
+        "status": "completed_and_ui_refreshed",
+        "clickToFirstDurableCompletedMs": 2798.094000000012,
+        "clickToUsableUiMs": 4668.0389,
+        "elapsedMs": 4668.04
+      }
+    ],
+    "mobile": {
+      "from": "2027-03-01",
+      "to": "2027-03-02",
+      "phase": "mobile_touch",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 1117.6282999999967,
+      "clickToUsableUiMs": 1346.4573999999993,
+      "elapsedMs": 1346.46
+    },
+    "extractAndPayment": "passed",
+    "failure": null,
+    "exitCode": 0,
+    "postflight": "docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/e2-normal-flow/e2e-five-series-2026-12-22/annual-2/postflight.json",
+    "stageLog": "docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/e2-normal-flow/e2e-five-series-2026-12-22/annual-2/worker-stages.jsonl",
+    "stdout": "docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/e2-normal-flow/e2e-five-series-2026-12-22/annual-2/stdout.log",
+    "stderr": "docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/e2-normal-flow/e2e-five-series-2026-12-22/annual-2/stderr.log",
+    "timings": "C:\\Pj\\FUTEBAS\\docs\\entregas\\evidencias\\TASK-024\\estrutural-pc-t-2026-12-21\\e2-normal-flow\\2026-12-22T16-27-11-372Z-cc508ca0\\per-day-click-to-ui.json",
+    "scramRestored": true
+  },
+  {
+    "name": "crossed-1",
+    "calendar": "crossed",
+    "initialDate": "2027-07-01",
+    "timingRows": 62,
+    "max": {
+      "date": "2027-08-30 to 2027-08-31",
+      "ms": 7200.126799999998
+    },
+    "over10Count": 0,
+    "monthEnds": [
+      {
+        "from": "2027-07-30",
+        "to": "2027-07-31",
+        "phase": "month_end_1",
+        "status": "completed_and_ui_refreshed",
+        "clickToFirstDurableCompletedMs": 5820.8364,
+        "clickToUsableUiMs": 5831.020199999999,
+        "elapsedMs": 5831.02
+      },
+      {
+        "from": "2027-08-30",
+        "to": "2027-08-31",
+        "phase": "month_end_2",
+        "status": "completed_and_ui_refreshed",
+        "clickToFirstDurableCompletedMs": 6855.109899999996,
+        "clickToUsableUiMs": 7200.126799999998,
+        "elapsedMs": 7200.13
+      }
+    ],
+    "rollovers": [
+      {
+        "from": "2027-07-31",
+        "to": "2027-08-01",
+        "phase": "rollover_1",
+        "status": "completed_and_ui_refreshed",
+        "clickToFirstDurableCompletedMs": 3831.8922999999995,
+        "clickToUsableUiMs": 3837.954699999995,
+        "elapsedMs": 3837.95
+      },
+      {
+        "from": "2027-08-31",
+        "to": "2027-09-01",
+        "phase": "rollover_2",
+        "status": "completed_and_ui_refreshed",
+        "clickToFirstDurableCompletedMs": 3826.995200000005,
+        "clickToUsableUiMs": 4655.420499999993,
+        "elapsedMs": 4655.42
+      }
+    ],
+    "mobile": null,
+    "extractAndPayment": "failed",
+    "failure": "Expected substring: \"−R$ 1.650,00\"\n    Received string:    \"2027-08-31DespesaSalários dos jogadores −R$ 4.750,002027-08-31DespesaSalários dos jogadores −R$ 3.650,002027-08-31DespesaSalários dos jogadores −R$ 4.300,002027-08-31DespesaSalários dos jogadores −R$ 15.500,002027-08-31DespesaSalários dos jogadores −R$ 2.450,002027-08-31DespesaSalários dos jogadores −R$ 5.400,002027-08-31DespesaSalários dos jogadores −R$ 5.400,002027-08-31DespesaSalários dos jogadores −R$ 2.800,002027-08-31DespesaSalários dos jogadores −R$ 6.200,002027-08-31DespesaSalários dos jogadores −R$ 1.600,002027-08-31DespesaSalários dos jogadores −R$ 20.950,002027-08-31DespesaSalários dos jogadores −R$ 9.150,002027-08-31DespesaSalários dos jogadores −R$ 2.800,002027-08-31DespesaSalários dos jogadores −R$ 2.450,002027-08-31DespesaSalários dos jogadores −R$ 1.600,002027-08-31DespesaSalários dos jogadores −R$ 11.950,002027-08-31DespesaSalários dos jogadores −R$ 8.050,002027-08-31DespesaSalários dos jogadores −R$ 6.200,002027-08-31DespesaSalários dos jogadores −R$ 2.800,002027-08-31DespesaSalários dos jogadores −R$ 2.450,002027-08-31DespesaSalários dos jogadores −R$ 5.400,002027-08-31DespesaSalários dos jogadores −R$ 2.450,002027-08-31DespesaSalários dos jogadores −R$ 5.400,002027-08-31DespesaSalários dos jogadores −R$ 3.200,002027-08-31DespesaSalários dos jogadores −R$ 39.000,00\"\n    Timeout: 5000ms",
+    "exitCode": 1,
+    "postflight": "docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/e2-normal-flow/e2e-five-series-2026-12-22/crossed-1/postflight.json",
+    "stageLog": "docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/e2-normal-flow/e2e-five-series-2026-12-22/crossed-1/worker-stages.jsonl",
+    "stdout": "docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/e2-normal-flow/e2e-five-series-2026-12-22/crossed-1/stdout.log",
+    "stderr": "docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/e2-normal-flow/e2e-five-series-2026-12-22/crossed-1/stderr.log",
+    "timings": "C:\\Pj\\FUTEBAS\\docs\\entregas\\evidencias\\TASK-024\\estrutural-pc-t-2026-12-21\\e2-normal-flow\\2026-12-22T16-29-16-962Z-4a8f6958\\per-day-click-to-ui.json",
+    "scramRestored": true
+  }
+]

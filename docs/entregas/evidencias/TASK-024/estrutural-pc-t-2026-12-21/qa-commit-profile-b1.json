@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-21T13:31:20.107Z",
+  "note": "Inclusive timings; nested labels must not be summed",
+  "samples": {
+    "uow.checkout:other": {
+      "calls": 1050,
+      "totalMs": 14.596000000033087,
+      "maxMs": 0.09730000000001837,
+      "rows": 0
+    },
+    "uow.begin:other": {
+      "calls": 1050,
+      "totalMs": 95.0455000000535,
+      "maxMs": 2.921299999999974,
+      "rows": 0
+    },
+    "uow.sql.SELECT:other": {
+      "calls": 6645,
+      "totalMs": 8288.27599999986,
+      "maxMs": 100.76050000000396,
+      "rows": 0
+    },
+    "uow.sql.INSERT:other": {
+      "calls": 3099,
+      "totalMs": 17004.29260000006,
+      "maxMs": 87.75569999999789,
+      "rows": 0
+    },
+    "uow.sql.UPDATE:other": {
+      "calls": 1103,
+      "totalMs": 378.1217999999975,
+      "maxMs": 1.9204000000008818,
+      "rows": 0
+    },
+    "uow.body:other": {
+      "calls": 1050,
+      "totalMs": 51678.70569999997,
+      "maxMs": 460.831600000005,
+      "rows": 0
+    },
+    "uow.commit:other": {
+      "calls": 1050,
+      "totalMs": 2639.9050999999563,
+      "maxMs": 21.32589999999618,
+      "rows": 0
+    },
+    "uow.sql.WITH:other": {
+      "calls": 31,
+      "totalMs": 56.18469999999866,
+      "maxMs": 3.5564999999999145,
+      "rows": 0
+    }
+  }
+}

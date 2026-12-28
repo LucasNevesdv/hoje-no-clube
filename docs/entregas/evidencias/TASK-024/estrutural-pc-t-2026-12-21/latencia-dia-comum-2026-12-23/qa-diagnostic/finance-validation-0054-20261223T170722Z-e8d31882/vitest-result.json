@@ -1,0 +1,7 @@
+﻿{
+    "startedUtc":  "2026-12-23T17:07:23.4289064Z",
+    "finishedUtc":  "2026-12-23T17:07:30.3928435Z",
+    "exitCode":  1,
+    "test":  "finance-ledger.integration.test.ts",
+    "filter":  "TASK-024 0054:"
+}

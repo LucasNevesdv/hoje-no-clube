@@ -1,0 +1,430 @@
+{
+  "samples": [
+    {
+      "at": "2026-12-22T13:29:12.852Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "SELECT match_id,match_date::text FROM  ave_world_matche \n      WHERE account_id=$1 AND  ave_id=$2 AND  tate=' cheduled' AND (home_club_id=$3 OR away_club_id=$3)\n      AND match_date >= $4::date ORDER BY match_date,match_id LIMIT 1"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:13.854Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "INSERT INTO event (event_id,account_id, ave_id,command_id,correlation_id,\n           aggregate_revi ion,event_index,event_type, chema_ver ion,effective_game_date,payload)\n         SELECT r.\"eventId\"::uuid,$1,$2,r.\"commandId\"::uuid,r.\"commandId\"::uuid,\n           r.revi ion::bigint,r.\"eventIndex\",r.\"eventType\",1,r.\"gameDate\"::date,r.payload\n         FROM j onb_to_record et($3::j onb) AS r(\"eventId\" text,\"commandId\" text,\n           revi ion text,\"eventIndex\" integer,\"eventType\" text,\"gameDate\" te"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:14.858Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "INSERT INTO  ave_finance_obligation (obligation_id,account_id, ave_id, ource_ ha256,\n           club_id,direction,counterparty_type,counterparty_id,counterparty_name,\n           beneficiary_id,beneficiary_name,beneficiary_ ort_key,category, ource_type, ource_id,\n           in tallment_number,amount_cent ,due_date,origin_fingerprint,created_game_date,\n           created_by_type,created_by_id,created_event_id, tate, ettled_game_date,\n            ettled_by_type, ettled_by_id, ettlement_tran action_"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:15.869Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "COMMIT"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:16.871Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "COMMIT"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:17.871Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle in transaction",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "UPDATE  ave  SET revi ion = revi ion + 1, la t_per i ted_at = clock_time tamp(), updated_at = clock_time tamp() WHERE account_id = $1 AND id = $2 AND revi ion = $3 RETURNING revi ion"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:19.728Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "SELECT club_id,category,competence::text FROM  ave_finance_ai_payroll_group \n       WHERE account_id=$1 AND  ave_id=$2 AND competence=ANY($3::date[])"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:20.729Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "INSERT INTO event (event_id,account_id, ave_id,command_id,correlation_id,\n           aggregate_revi ion,event_index,event_type, chema_ver ion,effective_game_date,payload)\n         SELECT r.\"eventId\"::uuid,$1,$2,r.\"commandId\"::uuid,r.\"commandId\"::uuid,\n           r.revi ion::bigint,r.\"eventIndex\",r.\"eventType\",1,r.\"gameDate\"::date,r.payload\n         FROM j onb_to_record et($3::j onb) AS r(\"eventId\" text,\"commandId\" text,\n           revi ion text,\"eventIndex\" integer,\"eventType\" text,\"gameDate\" te"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:21.744Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "INSERT INTO  ave_finance_entrie (account_id, ave_id,tran action_id, ource_ ha256,\n           entry_number,club_id,account_code,amount_cent ,counterparty_club_id)\n         SELECT $1,$2,r.\"tran actionId\"::uuid,$3,e.entry_number,e.club_id,e.account_code,\n           e.amount_cent ,e.counterparty_club_id\n         FROM j onb_to_record et($4::j onb) AS r(\"tran actionId\" text,direction text,\n           \"clubId\" text,\"payerClubId\" text,\"recipientClubId\" text,\n           \"counterpartyType\" text,\"amountCen"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:22.744Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "INSERT INTO  ave_finance_ai_payroll_detail (account_id, ave_id,group_obligation_id,\n            ource_type, ource_id,in tallment_number,club_id,category,due_date,\n           beneficiary_id,beneficiary_name,amount_cent ,origin_fingerprint)\n         SELECT $1,$2,r.\"groupObligationId\"::uuid,r.\" ourceType\",r.\" ourceId\",\n           r.\"in tallmentNumber\",r.\"clubId\",r.category,r.\"dueDate\"::date,\n           r.\"beneficiaryId\",r.\"beneficiaryName\",r.\"amountCent \"::bigint,r.\"originFingerprint\"\n         FROM"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:23.759Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "INSERT INTO  ave_finance_ai_payroll_detail (account_id, ave_id,group_obligation_id,\n            ource_type, ource_id,in tallment_number,club_id,category,due_date,\n           beneficiary_id,beneficiary_name,amount_cent ,origin_fingerprint)\n         SELECT $1,$2,r.\"groupObligationId\"::uuid,r.\" ourceType\",r.\" ourceId\",\n           r.\"in tallmentNumber\",r.\"clubId\",r.category,r.\"dueDate\"::date,\n           r.\"beneficiaryId\",r.\"beneficiaryName\",r.\"amountCent \"::bigint,r.\"originFingerprint\"\n         FROM"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:24.760Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "INSERT INTO  ave_finance_ai_payroll_detail (account_id, ave_id,group_obligation_id,\n            ource_type, ource_id,in tallment_number,club_id,category,due_date,\n           beneficiary_id,beneficiary_name,amount_cent ,origin_fingerprint)\n         SELECT $1,$2,r.\"groupObligationId\"::uuid,r.\" ourceType\",r.\" ourceId\",\n           r.\"in tallmentNumber\",r.\"clubId\",r.category,r.\"dueDate\"::date,\n           r.\"beneficiaryId\",r.\"beneficiaryName\",r.\"amountCent \"::bigint,r.\"originFingerprint\"\n         FROM"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:25.760Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "UPDATE  ave_finance_obligation  o SET  tate=' ettled', ettled_game_date=r.\"gameDate\"::date,\n            ettled_by_type=' y tem', ettled_by_id='worker:finance-obligation ',\n            ettlement_tran action_id=r.\"tran actionId\"::uuid, ettlement_event_id=r.\"eventId\"::uuid,\n            ettled_at=clock_time tamp()\n         FROM j onb_to_record et($3::j onb) AS r(\"obligationId\" text,\"tran actionId\" text,\n           \"eventId\" text,\"gameDate\" text)\n         WHERE o.account_id=$1 AND o. ave_id=$2 AND o."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:26.760Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "COMMIT"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:27.774Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "WITH ca h AS MATERIALIZED (\n         SELECT club_id, um(amount_cent )::numeric AS cent  FROM  ave_finance_entrie \n          WHERE account_id=$1 AND  ave_id=$2 AND account_code='ca h' GROUP BY club_id\n       )\n       SELECT o.club_id,(o.opening_balance_cent ::numeric+COALESCE(ca h.cent ,0))::text AS cent \n         FROM  ave_finance_opening  o LEFT JOIN ca h ON ca h.club_id=o.club_id\n        WHERE o.account_id=$1 AND o. ave_id=$2"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:28.776Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "INSERT INTO  ave_finance_ai_revenue_group (account_id, ave_id,group_obligation_id,\n            ource_ ha256,club_id,competence,due_date,expected_count,expected_amount_cent )\n         SELECT $1,$2,r.\"groupObligationId\"::uuid,$3,r.\"clubId\",\n           r.competence::date,r.\"dueDate\"::date,r.\"memberCount\",r.\"amountCent \"::bigint\n         FROM j onb_to_record et($4::j onb) AS r(\"groupObligationId\" text,\"clubId\" text,\n           competence text,\"dueDate\" text,\"memberCount\" integer,\"amountCent \" text)"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T13:29:29.779Z",
+      "clients": [
+        {
+          "pid": 2280,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "idle",
+          "wait_event_type": "Client",
+          "wait_event": "ClientRead",
+          "query": "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+        },
+        {
+          "pid": 19480,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e0-annual-wait-persist-3",
+          "backend_type": "client backend",
+          "state": "active",
+          "wait_event_type": null,
+          "wait_event": null,
+          "query": "COMMIT"
+        }
+      ]
+    }
+  ],
+  "invalid": []
+}

@@ -1,0 +1,24 @@
+{
+    "atUtc":  "2026-12-22T14:05:29.3604387Z",
+    "scramRestored":  true,
+    "verification":  {
+                         "jobs":  0,
+                         "port":  "5434",
+                         "bases":  1,
+                         "clubs":  3326,
+                         "owner":  "futebas_migrator",
+                         "saves":  0,
+                         "copies":  0,
+                         "marker":  "futebas:task-004:test",
+                         "matches":  8232,
+                         "players":  78405,
+                         "accounts":  0,
+                         "database":  "gestor_futebol_test",
+                         "countries":  96,
+                         "divisions":  200,
+                         "active_sha":  "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+                         "migrations":  49,
+                         "data_directory":  "C:/Users/user/AppData/Local/FUTEBAS/qa-task024-2026-12-22-5434",
+                         "system_identifier":  "7722108184948354668"
+                     }
+}

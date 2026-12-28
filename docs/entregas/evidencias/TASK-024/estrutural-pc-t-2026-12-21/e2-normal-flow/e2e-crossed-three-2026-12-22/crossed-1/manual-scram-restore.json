@@ -1,0 +1,21 @@
+﻿{
+    "at":  "2026-12-22T16:47:01.9715582Z",
+    "target":  {
+                   "port":  5434,
+                   "host":  "127.0.0.1",
+                   "database":  "gestor_futebol_test",
+                   "dataDirectory":  "C:/Users/user/AppData/Local/FUTEBAS/qa-task024-2026-12-22-5434"
+               },
+    "hba":  {
+                "ipv4ScramRulePresent":  true,
+                "hashesMatch":  true,
+                "reloadExitCode":  0,
+                "sha256":  "31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647",
+                "temporaryDbTrustRulePresent":  false,
+                "suffixHashAtRestore":  "31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647",
+                "reconstructedFromOriginalSuffixBeforeTemporaryTrustPrefix":  true
+            },
+    "playwrightCliStoppedAfterIdle":  true,
+    "webServersStopped":  true,
+    "postgresPreserved":  true
+}

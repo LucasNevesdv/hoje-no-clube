@@ -1,0 +1,10 @@
+﻿{
+    "failingCase":  "preserves initial payroll through renewal and blocks undated club changes",
+    "exitCode":  1,
+    "failingFile":  "backend/tests/integration/finance-ledger.integration.test.ts",
+    "elapsedMs":  null,
+    "detailedError":  "Vitest log ends after failing-case summary without message/stack",
+    "official":  "not run",
+    "command":  "npm test -- backend/tests/integration/finance-ledger.integration.test.ts",
+    "vitestFileSummary":  "7 tests, 1 failed, file duration 38297ms; failing case 10711ms"
+}

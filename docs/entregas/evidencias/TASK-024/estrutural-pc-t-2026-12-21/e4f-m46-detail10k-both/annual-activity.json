@@ -1,0 +1,229 @@
+{
+  "samples": [
+    {
+      "at": "2026-12-21T20:44:25.920Z",
+      "clients": [
+        {
+          "pid": 5624,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        },
+        {
+          "pid": 24384,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:44:26.917Z",
+      "clients": [
+        {
+          "pid": 5624,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        },
+        {
+          "pid": 19264,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "active"
+        },
+        {
+          "pid": 24384,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:44:27.925Z",
+      "clients": [
+        {
+          "pid": 5624,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        },
+        {
+          "pid": 19264,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "active"
+        },
+        {
+          "pid": 24384,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:44:28.931Z",
+      "clients": [
+        {
+          "pid": 5624,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        },
+        {
+          "pid": 19264,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "active"
+        },
+        {
+          "pid": 24384,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:44:29.940Z",
+      "clients": [
+        {
+          "pid": 5624,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        },
+        {
+          "pid": 19264,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle in transaction"
+        },
+        {
+          "pid": 24384,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:44:30.948Z",
+      "clients": [
+        {
+          "pid": 5624,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        },
+        {
+          "pid": 19264,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "active"
+        },
+        {
+          "pid": 24384,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:44:31.953Z",
+      "clients": [
+        {
+          "pid": 5624,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        },
+        {
+          "pid": 19264,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "active"
+        },
+        {
+          "pid": 24384,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:44:32.957Z",
+      "clients": [
+        {
+          "pid": 5624,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        },
+        {
+          "pid": 19264,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "active"
+        },
+        {
+          "pid": 24384,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:44:33.960Z",
+      "clients": [
+        {
+          "pid": 5624,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        },
+        {
+          "pid": 19264,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "active"
+        },
+        {
+          "pid": 24384,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:44:34.963Z",
+      "clients": [
+        {
+          "pid": 5624,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        },
+        {
+          "pid": 19264,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "active"
+        },
+        {
+          "pid": 24384,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-detail10k-both",
+          "state": "idle"
+        }
+      ]
+    }
+  ],
+  "invalid": []
+}

@@ -1,0 +1,114 @@
+{
+    "run":  {
+                "result":  "PASS 1/1",
+                "elapsedSeconds":  144.615,
+                "target":  "127.0.0.1:5434/gestor_futebol_test",
+                "pgAppName":  "task024-e0-annual-wait-persist-3",
+                "cleanProfile":  "enabled",
+                "statsResetScope":  "pg_stat_reset on isolated QA cluster 5434; pg_stat_statements reset skipped because extension/function is absent"
+            },
+    "annual":  {
+                   "dayCount":  31,
+                   "monthlyTotalMs":  17176.862900000007,
+                   "activitySamples":  17,
+                   "invalidSamples":  0
+               },
+    "jan31":  {
+                  "date":  "2027-01-31",
+                  "totalMs":  8940.7232,
+                  "workerMs":  8929.356099999999,
+                  "requestMs":  11.367100000000391,
+                  "commitMs":  1194.9385999999995,
+                  "readMs":  1409.1366000000007,
+                  "calculationMs":  712.4913999999999,
+                  "writeMs":  5586.805699999999,
+                  "functionStatsTrackFunctions":  "all",
+                  "validators":  [
+                                     {
+                                         "function":  "public.validate_ai_group_batch",
+                                         "calls":  1,
+                                         "totalTimeMs":  908.8159999999998,
+                                         "selfTimeMs":  908.8159999999998
+                                     },
+                                     {
+                                         "function":  "public.validate_finance_batch",
+                                         "calls":  1,
+                                         "totalTimeMs":  254.78799999999998,
+                                         "selfTimeMs":  254.78799999999998
+                                     }
+                                 ],
+                  "validatorCombinedSelfMs":  1163.604
+              },
+    "sampledWindow":  {
+                          "basis":  "Jan31 settlement write sequence in adjacent one-second samples; account/obligation writes at 13:29:25.760Z, COMMIT at 13:29:26.760Z, post-commit cash balance read at 13:29:27.774Z",
+                          "rows":  [
+                                       {
+                                           "at":  "2026-12-22T13:29:25.760Z",
+                                           "pid":  2280,
+                                           "application_name":  "task024-e0-annual-wait-persist-3",
+                                           "state":  "idle",
+                                           "wait_event_type":  "Client",
+                                           "wait_event":  "ClientRead",
+                                           "query":  "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+                                       },
+                                       {
+                                           "at":  "2026-12-22T13:29:25.760Z",
+                                           "pid":  19480,
+                                           "application_name":  "task024-e0-annual-wait-persist-3",
+                                           "state":  "active",
+                                           "wait_event_type":  null,
+                                           "wait_event":  null,
+                                           "query":  "UPDATE  ave_finance_obligation  o SET  tate=\u0027 ettled\u0027, ettled_game_date=r.\"gameDate\"::date,\n            ettled_by_type=\u0027 y tem\u0027, ettled_by_id=\u0027worker:finance-obligation \u0027,\n            ettlement_tran action_id=r.\"tran actionId\"::uuid, ettlement_event_id=r.\"eventId\"::uuid,\n            ettled_at=clock_time tamp()\n         FROM j onb_to_record et($3::j onb) AS r(\"obligationId\" text,\"tran actionId\" text,\n           \"eventId\" text,\"gameDate\" text)\n         WHERE o.account_id=$1 AND o. ave_id=$2 AND o."
+                                       },
+                                       {
+                                           "at":  "2026-12-22T13:29:26.760Z",
+                                           "pid":  2280,
+                                           "application_name":  "task024-e0-annual-wait-persist-3",
+                                           "state":  "idle",
+                                           "wait_event_type":  "Client",
+                                           "wait_event":  "ClientRead",
+                                           "query":  "SELECT\n      (SELECT  y tem_identifier::text FROM pg_control_ y tem()) clu ter, inet_ erver_port() port"
+                                       },
+                                       {
+                                           "at":  "2026-12-22T13:29:26.760Z",
+                                           "pid":  19480,
+                                           "application_name":  "task024-e0-annual-wait-persist-3",
+                                           "state":  "active",
+                                           "wait_event_type":  null,
+                                           "wait_event":  null,
+                                           "query":  "COMMIT"
+                                       }
+                                   ],
+                          "interpretation":  "At the sampled instant COMMIT was active with null wait_event_type and null wait_event. This means no wait was reported at that instant; one-second sampling cannot exclude shorter waits between samples."
+                      },
+    "postflight":  {
+                       "port":  "5434",
+                       "clubs":  3326,
+                       "owner":  "futebas_migrator",
+                       "saves":  0,
+                       "copies":  0,
+                       "marker":  "futebas:task-004:test",
+                       "matches":  8232,
+                       "players":  78405,
+                       "accounts":  0,
+                       "database":  "gestor_futebol_test",
+                       "migrations":  49,
+                       "active_jobs":  0,
+                       "data_directory":  "C:/Users/user/AppData/Local/FUTEBAS/qa-task024-2026-12-22-5434",
+                       "track_functions":  "none",
+                       "listen_addresses":  "127.0.0.1",
+                       "system_identifier":  "7722108184948354668",
+                       "active_catalog_sha":  "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987"
+                   },
+    "scramRestored":  true,
+    "evidence":  [
+                     "annual-activity.json",
+                     "annual-daily-timings.json",
+                     "run-summary.json",
+                     "preflight.json",
+                     "instrumentation-enabled.json",
+                     "restart.json",
+                     "settings-restored.json",
+                     "postflight.json"
+                 ]
+}

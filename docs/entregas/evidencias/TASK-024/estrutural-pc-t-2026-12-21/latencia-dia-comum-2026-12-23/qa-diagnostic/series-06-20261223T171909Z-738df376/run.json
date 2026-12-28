@@ -1,0 +1,9 @@
+﻿{
+    "startedUtc":  "2026-12-23T17:19:10.3434069Z",
+    "finishedUtc":  "2026-12-23T17:19:24.8360501Z",
+    "exitCode":  1,
+    "command":  "npm run test:e2e -- frontend/tests/e2e/task024-c5.spec.ts --workers=1 --output \u003crunDir\u003e/playwright-results",
+    "diagnostics":  "off",
+    "trace":  "off",
+    "functionStats":  "off"
+}

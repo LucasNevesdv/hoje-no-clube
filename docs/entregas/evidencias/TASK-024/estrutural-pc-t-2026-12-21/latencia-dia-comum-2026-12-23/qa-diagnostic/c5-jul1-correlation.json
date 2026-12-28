@@ -1,0 +1,20 @@
+{
+  "branch": "homologação",
+  "baseline_commit": "c3425abc95925fc83f40758b1887804a5f2243c1",
+  "environment": {"port": 5434, "cluster": "7722108184948354668", "db": "gestor_futebol_test", "migrations": 53, "catalog_players": 78405, "catalog_clubs": 3326},
+  "run": {"result": "failed", "passed_tests": 0, "failed_tests": 1, "run_ms": 133949, "timing_rows_before_failure": 30, "failure": "2027-07-30 to 2027-07-31 exceeded 10000 ms click-to-usable UI"},
+  "first_click": {
+    "from": "2027-07-01", "to": "2027-07-02", "phase": "daily",
+    "job_id": "01a2a32c-568d-794e-bbfb-b6399c4d175e",
+    "click_to_durable_ms": 7377.5469, "click_to_usable_ui_ms": 7498.6876,
+    "current_finance_first_pass": {"date": "2027-07-01", "calendar_month": "2027-07", "eligible": true, "processed": true, "changed": true, "process_ms": 4702.3387, "read_ms": 270.4006, "calculation_ms": 120.1552, "write_ms": 4311.6949, "ai_revenue_group_details_sql_ms": 2175.1214, "obligation_inserts_sql_ms": 1238.0651, "outbox_sql_ms": 500.7744},
+    "current_atomic_first_pass": {"day_committed": false, "before_commit_ms": 4705.4167, "commit_ms": 1240.2632, "total_ms": 5945.7066},
+    "current_finance_second_pass": {"eligible": false, "processed": false, "check_ms": 3.3942},
+    "next_finance": {"date": "2027-07-02", "eligible": false, "processed": false, "check_ms": 4.1828},
+    "next_atomic": {"day_committed": true, "before_commit_ms": 32.0118, "commit_ms": 0.5403, "total_ms": 32.5583},
+    "obligation_rows_and_competence": "not captured before synthetic save cleanup; log proves changed finance processing on origin date but not exact row count or due competence"
+  },
+  "failure_day": {"from": "2027-07-30", "to": "2027-07-31", "phase": "month_end_1", "click_to_durable_ms": 63347.1107, "click_to_usable_ui_ms": 63459.4505, "atomic_before_commit_ms": 10207.2417, "atomic_commit_ms": 51982.9425, "atomic_total_ms": 62190.1878},
+  "postflight": {"accounts": 0, "saves": 0, "copies": 0, "jobs": 0, "active_jobs": 0, "hba_scram_restored": true},
+  "classification": "gate failed on month end; daily first click over 1500 ms; exact obligation row competence unproven"
+}

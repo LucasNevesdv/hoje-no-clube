@@ -1,0 +1,9 @@
+# Tentativa de trace 2026-12-23: rejeitada
+
+O Vitest chegou à asserção final do trace e falhou: o artefato [`crossed-commit-trace.json`](crossed-commit-trace.json) registra `INCONCLUSIVE`, `dayCommitObserved=false` e nenhum delta válido de `validate_finance_batch`. Isso **não** prova nem descarta o custo da função no COMMIT de 31/07. O harness escreveu `targetReport` em cada `runStep`; após o step que levou o cursor à data alvo, `runNormalWorker` fez a chamada final de esgotamento (`claimed=false`) e substituiu a medição anterior. A medição anterior não está preservada nesta tentativa.
+
+O [`vitest.stderr.log`](vitest.stderr.log) confirma a falha da asserção. [`test-result.json`](test-result.json) e [`result.json`](result.json) registraram `exitCode=null` por um segundo defeito: `Start-Process` com redirecionamento, sem `-Wait`, não forneceu o código de saída nesse ambiente. Esse valor não deve ser interpretado como sucesso nem como código numérico do Vitest.
+
+O postflight foi seguro e auditável: [`preflight.json`](preflight.json) e [`postflight.json`](postflight.json) mostram 0 contas, saves, mundos, cópias, jobs e clientes; catálogo e 53 migrations iguais; `stats_reset=NULL` e `pg_postmaster_start_time()` idêntico. [`result.json`](result.json) confirma SHA-256 da função/triggers igual antes/depois (`d2f787fd3ad3f6a948dd27ed4a9716b8f8c058ae77f22668b8f05a926aba74d1`), RESET do ajuste de papel, ausência de erros de restauração e HBA no hash original `31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647`. O resultado do teste permanece **rejeitado**.
+
+A correção posterior preserva o primeiro relatório com `FUTEBAS_C5_DAY_COMMIT`, dispensa a sonda nas chamadas seguintes e captura o código de saída por `System.Diagnostics.Process`. Nenhuma nova execução PostgreSQL foi feita nesta correção.

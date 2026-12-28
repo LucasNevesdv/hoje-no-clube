@@ -1,0 +1,506 @@
+{
+  "decision": "INCONCLUSIVE",
+  "date": "2027-07-31",
+  "measurementScope": "one runStep; NULL/NULL stats_reset is valid only with stable postmaster start, monotonic function counters and exclusive QA window; a transient external single-function reset can evade 250ms polling; snapshot polling inflates workerMs",
+  "jobId": "01a2a39b-311b-7266-b794-e11c088f80e4",
+  "saveId": "b1a3f5d8-2e8f-5341-9edc-2b169fdfa2c1",
+  "applicationName": "task024-commit-24afba83417e47a2bc60678c990cab38",
+  "exclusiveQaWindow": "1",
+  "dayCommitObserved": false,
+  "statsReset": {
+    "before": null,
+    "after": null
+  },
+  "postmasterStart": {
+    "before": "2026-12-23 08:21:14.557409-03",
+    "after": "2026-12-23 08:21:14.557409-03"
+  },
+  "stableStatisticsEpoch": true,
+  "resetModeStable": true,
+  "functionStats": {
+    "before": {
+      "trackFunctions": "none",
+      "rows": [
+        {
+          "key": "public.check_ai_payroll_individual_insert",
+          "calls": 13,
+          "totalTime": 4.327,
+          "selfTime": 4.327
+        },
+        {
+          "key": "public.check_ai_revenue_detail_insert",
+          "calls": 13,
+          "totalTime": 848.897,
+          "selfTime": 848.897
+        },
+        {
+          "key": "public.check_ai_revenue_individual_insert",
+          "calls": 13,
+          "totalTime": 5.896,
+          "selfTime": 5.896
+        },
+        {
+          "key": "public.delete_ai_payroll_details_after_group_cascade",
+          "calls": 1,
+          "totalTime": 1.743,
+          "selfTime": 1.743
+        },
+        {
+          "key": "public.initialize_controlled_club_history",
+          "calls": 2,
+          "totalTime": 1.528,
+          "selfTime": 1.528
+        },
+        {
+          "key": "public.initialize_current_club",
+          "calls": 2,
+          "totalTime": 3.722,
+          "selfTime": 3.722
+        },
+        {
+          "key": "public.protect_ai_payroll_record",
+          "calls": 3325,
+          "totalTime": 27.405,
+          "selfTime": 27.405
+        },
+        {
+          "key": "public.protect_ai_revenue_record",
+          "calls": 13300,
+          "totalTime": 96.428,
+          "selfTime": 96.428
+        },
+        {
+          "key": "public.protect_controlled_club_history",
+          "calls": 1,
+          "totalTime": 0.15,
+          "selfTime": 0.15
+        },
+        {
+          "key": "public.protect_save_finance_ledger",
+          "calls": 20049,
+          "totalTime": 132.717,
+          "selfTime": 132.717
+        },
+        {
+          "key": "public.protect_save_finance_obligation",
+          "calls": 13339,
+          "totalTime": 57.933,
+          "selfTime": 57.933
+        },
+        {
+          "key": "public.protect_settled_obligation_reversal",
+          "calls": 13354,
+          "totalTime": 94.958,
+          "selfTime": 94.958
+        },
+        {
+          "key": "public.queue_ai_group_validation",
+          "calls": 26,
+          "totalTime": 155.812,
+          "selfTime": 155.812
+        },
+        {
+          "key": "public.queue_finance_obligation_validation",
+          "calls": 15,
+          "totalTime": 135.872,
+          "selfTime": 135.872
+        },
+        {
+          "key": "public.queue_finance_transaction_validation",
+          "calls": 4,
+          "totalTime": 72.027,
+          "selfTime": 72.027
+        },
+        {
+          "key": "public.stamp_ai_payroll_group",
+          "calls": 6650,
+          "totalTime": 68.609,
+          "selfTime": 68.609
+        },
+        {
+          "key": "public.stamp_ai_revenue_group",
+          "calls": 6650,
+          "totalTime": 71.915,
+          "selfTime": 71.915
+        },
+        {
+          "key": "public.touch_ai_payroll_individual_statement",
+          "calls": 13,
+          "totalTime": 11.484,
+          "selfTime": 7.233
+        },
+        {
+          "key": "public.touch_save_finance_ai_origin_guard",
+          "calls": 2,
+          "totalTime": 4.25,
+          "selfTime": 4.25
+        },
+        {
+          "key": "public.validate_ai_group_batch",
+          "calls": 13,
+          "totalTime": 1701.256,
+          "selfTime": 1701.256
+        },
+        {
+          "key": "public.validate_current_club_history",
+          "calls": 2,
+          "totalTime": 6.216,
+          "selfTime": 6.216
+        },
+        {
+          "key": "public.validate_finance_batch",
+          "calls": 13,
+          "totalTime": 31928.131,
+          "selfTime": 31928.131
+        }
+      ]
+    },
+    "after": {
+      "trackFunctions": "none",
+      "rows": [
+        {
+          "key": "public.check_ai_payroll_individual_insert",
+          "calls": 13,
+          "totalTime": 4.327,
+          "selfTime": 4.327
+        },
+        {
+          "key": "public.check_ai_revenue_detail_insert",
+          "calls": 13,
+          "totalTime": 848.897,
+          "selfTime": 848.897
+        },
+        {
+          "key": "public.check_ai_revenue_individual_insert",
+          "calls": 13,
+          "totalTime": 5.896,
+          "selfTime": 5.896
+        },
+        {
+          "key": "public.delete_ai_payroll_details_after_group_cascade",
+          "calls": 1,
+          "totalTime": 1.743,
+          "selfTime": 1.743
+        },
+        {
+          "key": "public.initialize_controlled_club_history",
+          "calls": 2,
+          "totalTime": 1.528,
+          "selfTime": 1.528
+        },
+        {
+          "key": "public.initialize_current_club",
+          "calls": 2,
+          "totalTime": 3.722,
+          "selfTime": 3.722
+        },
+        {
+          "key": "public.protect_ai_payroll_record",
+          "calls": 3325,
+          "totalTime": 27.405,
+          "selfTime": 27.405
+        },
+        {
+          "key": "public.protect_ai_revenue_record",
+          "calls": 13300,
+          "totalTime": 96.428,
+          "selfTime": 96.428
+        },
+        {
+          "key": "public.protect_controlled_club_history",
+          "calls": 1,
+          "totalTime": 0.15,
+          "selfTime": 0.15
+        },
+        {
+          "key": "public.protect_save_finance_ledger",
+          "calls": 20049,
+          "totalTime": 132.717,
+          "selfTime": 132.717
+        },
+        {
+          "key": "public.protect_save_finance_obligation",
+          "calls": 13339,
+          "totalTime": 57.933,
+          "selfTime": 57.933
+        },
+        {
+          "key": "public.protect_settled_obligation_reversal",
+          "calls": 13354,
+          "totalTime": 94.958,
+          "selfTime": 94.958
+        },
+        {
+          "key": "public.queue_ai_group_validation",
+          "calls": 26,
+          "totalTime": 155.812,
+          "selfTime": 155.812
+        },
+        {
+          "key": "public.queue_finance_obligation_validation",
+          "calls": 15,
+          "totalTime": 135.872,
+          "selfTime": 135.872
+        },
+        {
+          "key": "public.queue_finance_transaction_validation",
+          "calls": 4,
+          "totalTime": 72.027,
+          "selfTime": 72.027
+        },
+        {
+          "key": "public.stamp_ai_payroll_group",
+          "calls": 6650,
+          "totalTime": 68.609,
+          "selfTime": 68.609
+        },
+        {
+          "key": "public.stamp_ai_revenue_group",
+          "calls": 6650,
+          "totalTime": 71.915,
+          "selfTime": 71.915
+        },
+        {
+          "key": "public.touch_ai_payroll_individual_statement",
+          "calls": 13,
+          "totalTime": 11.484,
+          "selfTime": 7.233
+        },
+        {
+          "key": "public.touch_save_finance_ai_origin_guard",
+          "calls": 2,
+          "totalTime": 4.25,
+          "selfTime": 4.25
+        },
+        {
+          "key": "public.validate_ai_group_batch",
+          "calls": 13,
+          "totalTime": 1701.256,
+          "selfTime": 1701.256
+        },
+        {
+          "key": "public.validate_current_club_history",
+          "calls": 2,
+          "totalTime": 6.216,
+          "selfTime": 6.216
+        },
+        {
+          "key": "public.validate_finance_batch",
+          "calls": 13,
+          "totalTime": 31928.131,
+          "selfTime": 31928.131
+        }
+      ]
+    },
+    "delta": {
+      "trackFunctions": "none",
+      "functions": []
+    },
+    "countersMonotonic": true
+  },
+  "workerPids": [
+    10228
+  ],
+  "functionTracking": {
+    "statsReaderTrackFunctions": "none",
+    "workerRuntimeTrackFunctions": "all",
+    "workerRuntimeApplicationName": "task024-commit-24afba83417e47a2bc60678c990cab38"
+  },
+  "commitXids": [
+    null
+  ],
+  "commitQueryStarts": [
+    "2026-12-23 12:53:17.745528-03"
+  ],
+  "allowlist": [
+    {
+      "role": "futebas_migrator",
+      "application_name": "task024-commit-24afba83417e47a2bc60678c990cab38",
+      "pid": 11152,
+      "backend_start": "2026-12-23 12:53:06.628643-03"
+    },
+    {
+      "role": "futebas_migrator",
+      "application_name": "task024-commit-24afba83417e47a2bc60678c990cab38",
+      "pid": 17352,
+      "backend_start": "2026-12-23 12:53:01.475916-03"
+    },
+    {
+      "role": "postgres",
+      "application_name": "task024-commit-24afba83417e47a2bc60678c990cab38",
+      "pid": 11564,
+      "backend_start": "2026-12-23 12:53:06.604801-03"
+    }
+  ],
+  "unexpectedClients": [],
+  "activitySamples": [
+    {
+      "at": "2026-12-23T15:53:35.511Z",
+      "clients": [
+        {
+          "role": "futebas_app",
+          "application_name": "task024-commit-24afba83417e47a2bc60678c990cab38",
+          "pid": 10228,
+          "backend_start": "2026-12-23 12:53:01.749906-03",
+          "backend_xid": null,
+          "state": "idle",
+          "query_start": "2026-12-23 12:53:17.745528-03",
+          "wait_event": "ClientRead",
+          "query": "COMMIT"
+        },
+        {
+          "role": "futebas_migrator",
+          "application_name": "task024-commit-24afba83417e47a2bc60678c990cab38",
+          "pid": 11152,
+          "backend_start": "2026-12-23 12:53:06.628643-03",
+          "backend_xid": null,
+          "state": "idle",
+          "query_start": "2026-12-23 12:53:34.39489-03",
+          "wait_event": "ClientRead",
+          "query": "SELECT"
+        },
+        {
+          "role": "postgres",
+          "application_name": "task024-commit-24afba83417e47a2bc60678c990cab38",
+          "pid": 11564,
+          "backend_start": "2026-12-23 12:53:06.604801-03",
+          "backend_xid": null,
+          "state": "active",
+          "query_start": "2026-12-23 12:53:35.512574-03",
+          "wait_event": null,
+          "query": "SELECT"
+        },
+        {
+          "role": "futebas_migrator",
+          "application_name": "task024-commit-24afba83417e47a2bc60678c990cab38",
+          "pid": 17352,
+          "backend_start": "2026-12-23 12:53:01.475916-03",
+          "backend_xid": null,
+          "state": "idle",
+          "query_start": "2026-12-23 12:53:34.394917-03",
+          "wait_event": "ClientRead",
+          "query": "SELECT"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-23T15:53:35.513Z",
+      "clients": [
+        {
+          "role": "futebas_app",
+          "application_name": "task024-commit-24afba83417e47a2bc60678c990cab38",
+          "pid": 10228,
+          "backend_start": "2026-12-23 12:53:01.749906-03",
+          "backend_xid": null,
+          "state": "active",
+          "query_start": "2026-12-23 12:53:35.513677-03",
+          "wait_event": null,
+          "query": "OTHER"
+        },
+        {
+          "role": "futebas_migrator",
+          "application_name": "task024-commit-24afba83417e47a2bc60678c990cab38",
+          "pid": 11152,
+          "backend_start": "2026-12-23 12:53:06.628643-03",
+          "backend_xid": null,
+          "state": "idle",
+          "query_start": "2026-12-23 12:53:34.39489-03",
+          "wait_event": "ClientRead",
+          "query": "SELECT"
+        },
+        {
+          "role": "postgres",
+          "application_name": "task024-commit-24afba83417e47a2bc60678c990cab38",
+          "pid": 11564,
+          "backend_start": "2026-12-23 12:53:06.604801-03",
+          "backend_xid": null,
+          "state": "active",
+          "query_start": "2026-12-23 12:53:35.513364-03",
+          "wait_event": null,
+          "query": "SELECT"
+        },
+        {
+          "role": "futebas_migrator",
+          "application_name": "task024-commit-24afba83417e47a2bc60678c990cab38",
+          "pid": 17352,
+          "backend_start": "2026-12-23 12:53:01.475916-03",
+          "backend_xid": null,
+          "state": "idle",
+          "query_start": "2026-12-23 12:53:34.394917-03",
+          "wait_event": "ClientRead",
+          "query": "SELECT"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-23T15:53:35.513Z",
+      "clients": [
+        {
+          "role": "futebas_app",
+          "application_name": "task024-commit-24afba83417e47a2bc60678c990cab38",
+          "pid": 10228,
+          "backend_start": "2026-12-23 12:53:01.749906-03",
+          "backend_xid": null,
+          "state": "idle",
+          "query_start": "2026-12-23 12:53:35.513913-03",
+          "wait_event": "ClientRead",
+          "query": "OTHER"
+        },
+        {
+          "role": "futebas_migrator",
+          "application_name": "task024-commit-24afba83417e47a2bc60678c990cab38",
+          "pid": 11152,
+          "backend_start": "2026-12-23 12:53:06.628643-03",
+          "backend_xid": null,
+          "state": "idle",
+          "query_start": "2026-12-23 12:53:34.39489-03",
+          "wait_event": "ClientRead",
+          "query": "SELECT"
+        },
+        {
+          "role": "postgres",
+          "application_name": "task024-commit-24afba83417e47a2bc60678c990cab38",
+          "pid": 11564,
+          "backend_start": "2026-12-23 12:53:06.604801-03",
+          "backend_xid": null,
+          "state": "active",
+          "query_start": "2026-12-23 12:53:35.514198-03",
+          "wait_event": null,
+          "query": "SELECT"
+        },
+        {
+          "role": "futebas_migrator",
+          "application_name": "task024-commit-24afba83417e47a2bc60678c990cab38",
+          "pid": 17352,
+          "backend_start": "2026-12-23 12:53:01.475916-03",
+          "backend_xid": null,
+          "state": "idle",
+          "query_start": "2026-12-23 12:53:34.394917-03",
+          "wait_event": "ClientRead",
+          "query": "SELECT"
+        }
+      ]
+    }
+  ],
+  "backendIdentities": [
+    "10228:2026-12-23 12:53:01.749906-03"
+  ],
+  "workerStages": [
+    {
+      "event": "FUTEBAS_C5_WORKER_RUN_START",
+      "startedAt": "2026-12-23T15:53:35.512Z",
+      "saveScoped": true
+    },
+    {
+      "event": "FUTEBAS_C5_CLAIM_START",
+      "startedAt": "2026-12-23T15:53:35.512Z"
+    },
+    {
+      "event": "FUTEBAS_C5_CLAIM_END",
+      "startedAt": "2026-12-23T15:53:35.512Z",
+      "endedAt": "2026-12-23T15:53:35.513Z",
+      "claimMs": 0.6477999999988242,
+      "claimed": false
+    }
+  ]
+}

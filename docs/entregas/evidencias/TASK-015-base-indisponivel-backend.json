@@ -19,7 +19,7 @@
     "jobs": 0
   },
   "postCreationFailure": {
-    "saveId": "160b7923-bbff-58e3-a1d2-bfa9b653657a",
+    "saveId": "f5f250f1-26f9-5eb1-b09b-e6258a8d978c",
     "lifecycleState": "failed",
     "slotNumber": null,
     "failureCode": "WORLD_BASE_INCOMPLETE",
@@ -27,7 +27,7 @@
     "stage": "world",
     "catalogBaseCurrent": true,
     "preparedPlayers": 0,
-    "seedSha256": "c0a3ffe112df7bb2206be32b9417bc99600cd59777928704ab292ff35f7cc6bd"
+    "seedSha256": "7933171949e884b27c38ea0b649eaf3afb3ba89798cd5df8455daddcec9e0c74"
   },
   "recovery": {
     "sameSaveId": true,

@@ -1,0 +1,161 @@
+{
+  "at": "2026-12-21T17:29:39.356Z",
+  "batches": [
+    {
+      "size": 5000,
+      "writeMs": 498.53779999999995,
+      "queueBeforeCommit": 5000,
+      "commitMs": 92.28679999999986,
+      "totalMs": 612.8409,
+      "totalRows": 5000,
+      "settleWriteMs": 5352.2115,
+      "settleQueueBeforeCommit": 10000,
+      "relationStatsBeforeCommit": [
+        {
+          "relname": "finance_validation_arm",
+          "table_bytes": "8192",
+          "index_bytes": "24576",
+          "n_live_tup": "0",
+          "n_dead_tup": "37",
+          "last_autovacuum": null
+        },
+        {
+          "relname": "finance_validation_queue",
+          "table_bytes": "2990080",
+          "index_bytes": "36913152",
+          "n_live_tup": "0",
+          "n_dead_tup": "0",
+          "last_autovacuum": "2026-12-21T17:29:45.718Z"
+        },
+        {
+          "relname": "save_finance_entries",
+          "table_bytes": "4096000",
+          "index_bytes": "83492864",
+          "n_live_tup": "0",
+          "n_dead_tup": "10000",
+          "last_autovacuum": "2026-12-21T17:28:49.851Z"
+        },
+        {
+          "relname": "save_finance_obligations",
+          "table_bytes": "8921088",
+          "index_bytes": "214228992",
+          "n_live_tup": "5000",
+          "n_dead_tup": "10000",
+          "last_autovacuum": "2026-12-21T17:29:01.126Z"
+        },
+        {
+          "relname": "save_finance_transactions",
+          "table_bytes": "3727360",
+          "index_bytes": "95723520",
+          "n_live_tup": "0",
+          "n_dead_tup": "5000",
+          "last_autovacuum": "2026-12-21T17:28:48.049Z"
+        }
+      ],
+      "autovacuumActivity": [
+        {
+          "pid": 25384,
+          "relation": null,
+          "phase": null
+        }
+      ],
+      "settleCommitMs": 12019.7227,
+      "settleTotalMs": 17406.6804
+    }
+  ],
+  "checks": [
+    {
+      "name": "qa-identity",
+      "passed": true
+    },
+    {
+      "name": "preflight-empty-m39",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "batch-persisted-5000",
+      "passed": true,
+      "rows": 5000
+    },
+    {
+      "name": "due-count-5000",
+      "passed": true,
+      "rows": 5000
+    },
+    {
+      "name": "settled-persisted-5000",
+      "passed": true,
+      "rows": 5000
+    },
+    {
+      "name": "postflight-clean",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 39,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  },
+  "relationStatsBefore": [
+    {
+      "relname": "finance_validation_arm",
+      "table_bytes": "8192",
+      "index_bytes": "24576",
+      "n_live_tup": "0",
+      "n_dead_tup": "37",
+      "last_autovacuum": null
+    },
+    {
+      "relname": "finance_validation_queue",
+      "table_bytes": "1810432",
+      "index_bytes": "36913152",
+      "n_live_tup": "0",
+      "n_dead_tup": "15000",
+      "last_autovacuum": "2026-12-21T17:28:45.673Z"
+    },
+    {
+      "relname": "save_finance_entries",
+      "table_bytes": "2048000",
+      "index_bytes": "83492864",
+      "n_live_tup": "0",
+      "n_dead_tup": "10000",
+      "last_autovacuum": "2026-12-21T17:28:49.851Z"
+    },
+    {
+      "relname": "save_finance_obligations",
+      "table_bytes": "7471104",
+      "index_bytes": "214228992",
+      "n_live_tup": "5000",
+      "n_dead_tup": "10000",
+      "last_autovacuum": "2026-12-21T17:29:01.126Z"
+    },
+    {
+      "relname": "save_finance_transactions",
+      "table_bytes": "1867776",
+      "index_bytes": "95723520",
+      "n_live_tup": "0",
+      "n_dead_tup": "5000",
+      "last_autovacuum": "2026-12-21T17:28:48.049Z"
+    }
+  ],
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 39,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  },
+  "planNotices": 1,
+  "planBytes": 15957
+}

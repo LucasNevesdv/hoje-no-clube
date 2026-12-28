@@ -1,0 +1,47 @@
+﻿{
+    "at":  "2026-12-22T17:02:11.6714208Z",
+    "target":  {
+                   "port":  5434,
+                   "host":  "127.0.0.1",
+                   "db":  "gestor_futebol_test",
+                   "systemId":  "7722108184948354668"
+               },
+    "result":  "Playwright stopped by coordinator after finance-open remained stalled; only this run fixture was deleted by exact account ID/login after zero active jobs",
+    "deletedFixture":  {
+                           "jobs":  62,
+                           "accountId":  "1b5a51a5-19a5-413d-80fa-5c25b716115f",
+                           "saves":  1,
+                           "login":  "c5_e2e_f5c410c4540b44439ef8b111ea45758c",
+                           "activeJobs":  0
+                       },
+    "postflight":  {
+                       "catalogCountries":  96,
+                       "catalogDivisions":  200,
+                       "catalogClubs":  3326,
+                       "activeOfficialCatalog":  1,
+                       "saves":  0,
+                       "jobs":  0,
+                       "catalogMatches":  8232,
+                       "accounts":  0,
+                       "activeJobs":  0,
+                       "copies":  0,
+                       "catalogPlayers":  78405
+                   },
+    "hba":  {
+                "temporaryTrustRule":  false,
+                "scramRule":  true,
+                "hashMatchesBaseline":  true,
+                "reloadExitCode":  0,
+                "baselineHash":  "31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647",
+                "restoredHash":  "31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647",
+                "reconstructedSuffixHash":  "31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647"
+            },
+    "processes":  {
+                      "playwrightStopped":  true,
+                      "apiServerStopped":  true,
+                      "wrapperStopped":  true,
+                      "viteStopped":  true,
+                      "workerStopped":  true,
+                      "postgresPreserved":  true
+                  }
+}

@@ -1,0 +1,454 @@
+{
+  "samples": [
+    {
+      "at": "2026-12-21T20:08:52.646Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:08:53.648Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:08:54.653Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:08:55.653Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:08:56.656Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle in transaction"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:08:57.661Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:08:58.669Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:08:59.677Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle in transaction"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:09:00.684Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:09:01.689Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "active"
+        }
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "at": "2026-12-21T20:08:52.646Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:08:53.648Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:08:54.653Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:08:55.653Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:08:56.656Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle in transaction"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:08:57.661Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:08:58.669Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:08:59.677Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle in transaction"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:09:00.684Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "active"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:09:01.689Z",
+      "clients": [
+        {
+          "pid": 14928,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 21600,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "idle"
+        },
+        {
+          "pid": 26500,
+          "datname": "gestor_futebol_test",
+          "application_name": "gestor-de-futebol",
+          "state": "active"
+        }
+      ]
+    }
+  ]
+}

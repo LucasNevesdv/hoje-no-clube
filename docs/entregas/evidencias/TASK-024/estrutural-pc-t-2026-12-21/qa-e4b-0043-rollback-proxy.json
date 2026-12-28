@@ -1,0 +1,127 @@
+{
+  "at": "2026-12-21T19:00:10.318Z",
+  "cases": [
+    {
+      "batch": 0,
+      "rows": 500,
+      "insertMs": 1803.3249999999998
+    },
+    {
+      "batch": 1,
+      "rows": 500,
+      "insertMs": 3363.6783000000005
+    },
+    {
+      "batch": 2,
+      "rows": 500,
+      "insertMs": 4797.0554
+    },
+    {
+      "batch": 3,
+      "rows": 500,
+      "insertMs": 6112.820799999998
+    },
+    {
+      "batch": 4,
+      "rows": 500,
+      "insertMs": 6966.7341000000015
+    },
+    {
+      "batch": 5,
+      "rows": 500,
+      "insertMs": 8431.094000000001
+    },
+    {
+      "batch": 6,
+      "rows": 325,
+      "insertMs": 6321.861400000002
+    }
+  ],
+  "preflight": {
+    "id": {
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    },
+    "before": {
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "migrations": 42,
+      "players": 78405
+    }
+  },
+  "sessionsBefore": 0,
+  "m42Hash": "9b022783ed6037dae3495183031759846cafc85ac7c89a499e27dff2bd538507",
+  "m43DraftHash": "b580d5810ed307742bfa891b328ffa969cc50e5320a518ef0aef836ca17bd0b6",
+  "totalInsertMs": 37796.6067,
+  "persisted": {
+    "groups": 3325,
+    "members": 78328,
+    "bad_keys": 0
+  },
+  "overlapPlan": {
+    "Plan": {
+      "Node Type": "Index Scan",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Scan Direction": "Forward",
+      "Index Name": "save_finance_ai_payroll_group_account_id_save_id_club_id_ca_key",
+      "Relation Name": "save_finance_ai_payroll_groups",
+      "Alias": "g",
+      "Startup Cost": 0.29,
+      "Total Cost": 8.31,
+      "Plan Rows": 1,
+      "Plan Width": 4,
+      "Actual Startup Time": 13.85,
+      "Actual Total Time": 13.85,
+      "Actual Rows": 0,
+      "Actual Loops": 1,
+      "Disabled": false,
+      "Index Cond": "((account_id = '71fbbb8c-3f8f-4a0b-94a6-76e6bc513f62'::uuid) AND (save_id = '542947b4-45ee-56c4-9904-f49f4cc70201'::uuid))",
+      "Rows Removed by Index Recheck": 0,
+      "Filter": "((origin_keys && '{\"[\\\"salary.player\\\", \\\"salary-0-0\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-1\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-2\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-3\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-4\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-5\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-6\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-7\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-8\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-9\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-10\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-11\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-12\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-13\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-14\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-15\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-16\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-17\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-18\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-19\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-20\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-21\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-22\\\", 1]\",\"[\\\"salary.player\\\", \\\"salary-0-23\\\", 1]\"}'::text[]) AND (group_obligation_id <> 'cfcd2084-95d5-65ef-66e7-dff9f98764da'::uuid))",
+      "Rows Removed by Filter": 3325,
+      "Index Searches": 1,
+      "Shared Hit Blocks": 598,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning": {
+      "Shared Hit Blocks": 1,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.065,
+    "Triggers": [],
+    "Execution Time": 13.861
+  },
+  "postflight": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 42,
+    "players": 78405
+  },
+  "schemaRolledBack": {
+    "no_members": true,
+    "no_m43": true
+  }
+}

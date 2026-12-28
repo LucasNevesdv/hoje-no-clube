@@ -2,7 +2,7 @@
   "source": "synthetic 50-player fixture",
   "observations": [
     {
-      "saveId": "270e5099-4b92-5c0e-82f2-f186063c5a97",
+      "saveId": "ad3dfbc5-f084-5940-93e5-dfe5619b5c1b",
       "model": 1,
       "confirmed": {
         "lineup": {
@@ -12,67 +12,78 @@
               "occurrenceId": "tactics-player-00",
               "position": "GK",
               "x": 0.5,
-              "y": 0.05
+              "y": 0.07,
+              "roleId": "goalkeeper-1"
             },
             {
               "occurrenceId": "tactics-player-01",
-              "position": "CB",
-              "x": 0.28,
-              "y": 0.25
+              "position": "LB",
+              "x": 0.2,
+              "y": 0.275,
+              "roleId": "defence-1"
             },
             {
               "occurrenceId": "tactics-player-02",
               "position": "CB",
-              "x": 0.45999999999999996,
-              "y": 0.25
+              "x": 0.4,
+              "y": 0.275,
+              "roleId": "defence-2"
             },
             {
               "occurrenceId": "tactics-player-03",
-              "position": "LB",
-              "x": 0.64,
-              "y": 0.25
+              "position": "CB",
+              "x": 0.6,
+              "y": 0.275,
+              "roleId": "defence-3"
             },
             {
               "occurrenceId": "tactics-player-04",
               "position": "RB",
-              "x": 0.82,
-              "y": 0.25
+              "x": 0.8,
+              "y": 0.275,
+              "roleId": "defence-4"
             },
             {
               "occurrenceId": "tactics-player-05",
               "position": "CDM",
-              "x": 0.1,
-              "y": 0.55
+              "x": 0.25,
+              "y": 0.5549999999999999,
+              "roleId": "midfield-1"
             },
             {
               "occurrenceId": "tactics-player-06",
               "position": "CM",
-              "x": 0.28,
-              "y": 0.55
+              "x": 0.5,
+              "y": 0.5549999999999999,
+              "roleId": "midfield-2"
             },
             {
               "occurrenceId": "tactics-player-07",
-              "position": "CAM",
-              "x": 0.45999999999999996,
-              "y": 0.55
+              "position": "CM",
+              "x": 0.75,
+              "y": 0.5549999999999999,
+              "roleId": "midfield-3"
             },
             {
               "occurrenceId": "tactics-player-08",
               "position": "LW",
-              "x": 0.64,
-              "y": 0.85
+              "x": 0.25,
+              "y": 0.9099999999999999,
+              "roleId": "attack-1"
             },
             {
               "occurrenceId": "tactics-player-09",
-              "position": "RW",
-              "x": 0.82,
-              "y": 0.85
+              "position": "ST",
+              "x": 0.5,
+              "y": 0.9099999999999999,
+              "roleId": "attack-2"
             },
             {
               "occurrenceId": "tactics-player-49",
-              "position": "ST",
-              "x": 0.1,
-              "y": 0.85
+              "position": "RW",
+              "x": 0.75,
+              "y": 0.9099999999999999,
+              "roleId": "attack-3"
             }
           ],
           "reserves": [
@@ -96,7 +107,59 @@
             "style": "possession",
             "posture": "attacking",
             "tempo": "controlled"
-          }
+          },
+          "rosterOrder": [
+            "tactics-player-00",
+            "tactics-player-01",
+            "tactics-player-02",
+            "tactics-player-03",
+            "tactics-player-04",
+            "tactics-player-05",
+            "tactics-player-06",
+            "tactics-player-07",
+            "tactics-player-08",
+            "tactics-player-09",
+            "tactics-player-10",
+            "tactics-player-11",
+            "tactics-player-12",
+            "tactics-player-13",
+            "tactics-player-14",
+            "tactics-player-15",
+            "tactics-player-16",
+            "tactics-player-17",
+            "tactics-player-18",
+            "tactics-player-19",
+            "tactics-player-20",
+            "tactics-player-21",
+            "tactics-player-22",
+            "tactics-player-23",
+            "tactics-player-24",
+            "tactics-player-25",
+            "tactics-player-26",
+            "tactics-player-27",
+            "tactics-player-28",
+            "tactics-player-29",
+            "tactics-player-30",
+            "tactics-player-31",
+            "tactics-player-32",
+            "tactics-player-33",
+            "tactics-player-34",
+            "tactics-player-35",
+            "tactics-player-36",
+            "tactics-player-37",
+            "tactics-player-38",
+            "tactics-player-39",
+            "tactics-player-40",
+            "tactics-player-41",
+            "tactics-player-42",
+            "tactics-player-43",
+            "tactics-player-44",
+            "tactics-player-45",
+            "tactics-player-46",
+            "tactics-player-47",
+            "tactics-player-48",
+            "tactics-player-49"
+          ]
         },
         "revision": "3",
         "confirmedWorldDate": "2027-01-01",
@@ -106,7 +169,7 @@
       "invalidStatus": 422
     },
     {
-      "saveId": "0dc681f4-8baa-54a0-be8b-c66b98989a59",
+      "saveId": "ace9ed91-2ad5-5ea3-91d5-52179e03b789",
       "model": 2,
       "confirmed": {
         "lineup": {
@@ -116,67 +179,78 @@
               "occurrenceId": "tactics-player-00",
               "position": "GK",
               "x": 0.5,
-              "y": 0.05
+              "y": 0.07,
+              "roleId": "goalkeeper-1"
             },
             {
               "occurrenceId": "tactics-player-01",
-              "position": "CB",
-              "x": 0.28,
-              "y": 0.25
+              "position": "LB",
+              "x": 0.2,
+              "y": 0.275,
+              "roleId": "defence-1"
             },
             {
               "occurrenceId": "tactics-player-02",
               "position": "CB",
-              "x": 0.45999999999999996,
-              "y": 0.25
+              "x": 0.4,
+              "y": 0.275,
+              "roleId": "defence-2"
             },
             {
               "occurrenceId": "tactics-player-03",
-              "position": "LB",
-              "x": 0.64,
-              "y": 0.25
+              "position": "CB",
+              "x": 0.6,
+              "y": 0.275,
+              "roleId": "defence-3"
             },
             {
               "occurrenceId": "tactics-player-04",
               "position": "RB",
-              "x": 0.82,
-              "y": 0.25
+              "x": 0.8,
+              "y": 0.275,
+              "roleId": "defence-4"
             },
             {
               "occurrenceId": "tactics-player-05",
               "position": "CDM",
-              "x": 0.1,
-              "y": 0.55
+              "x": 0.25,
+              "y": 0.5549999999999999,
+              "roleId": "midfield-1"
             },
             {
               "occurrenceId": "tactics-player-06",
               "position": "CM",
-              "x": 0.28,
-              "y": 0.55
+              "x": 0.5,
+              "y": 0.5549999999999999,
+              "roleId": "midfield-2"
             },
             {
               "occurrenceId": "tactics-player-07",
-              "position": "CAM",
-              "x": 0.45999999999999996,
-              "y": 0.55
+              "position": "CM",
+              "x": 0.75,
+              "y": 0.5549999999999999,
+              "roleId": "midfield-3"
             },
             {
               "occurrenceId": "tactics-player-08",
               "position": "LW",
-              "x": 0.64,
-              "y": 0.85
+              "x": 0.25,
+              "y": 0.9099999999999999,
+              "roleId": "attack-1"
             },
             {
               "occurrenceId": "tactics-player-09",
-              "position": "RW",
-              "x": 0.82,
-              "y": 0.85
+              "position": "ST",
+              "x": 0.5,
+              "y": 0.9099999999999999,
+              "roleId": "attack-2"
             },
             {
               "occurrenceId": "tactics-player-49",
-              "position": "ST",
-              "x": 0.1,
-              "y": 0.85
+              "position": "RW",
+              "x": 0.75,
+              "y": 0.9099999999999999,
+              "roleId": "attack-3"
             }
           ],
           "reserves": [
@@ -200,7 +274,59 @@
             "style": "possession",
             "posture": "attacking",
             "tempo": "controlled"
-          }
+          },
+          "rosterOrder": [
+            "tactics-player-00",
+            "tactics-player-01",
+            "tactics-player-02",
+            "tactics-player-03",
+            "tactics-player-04",
+            "tactics-player-05",
+            "tactics-player-06",
+            "tactics-player-07",
+            "tactics-player-08",
+            "tactics-player-09",
+            "tactics-player-10",
+            "tactics-player-11",
+            "tactics-player-12",
+            "tactics-player-13",
+            "tactics-player-14",
+            "tactics-player-15",
+            "tactics-player-16",
+            "tactics-player-17",
+            "tactics-player-18",
+            "tactics-player-19",
+            "tactics-player-20",
+            "tactics-player-21",
+            "tactics-player-22",
+            "tactics-player-23",
+            "tactics-player-24",
+            "tactics-player-25",
+            "tactics-player-26",
+            "tactics-player-27",
+            "tactics-player-28",
+            "tactics-player-29",
+            "tactics-player-30",
+            "tactics-player-31",
+            "tactics-player-32",
+            "tactics-player-33",
+            "tactics-player-34",
+            "tactics-player-35",
+            "tactics-player-36",
+            "tactics-player-37",
+            "tactics-player-38",
+            "tactics-player-39",
+            "tactics-player-40",
+            "tactics-player-41",
+            "tactics-player-42",
+            "tactics-player-43",
+            "tactics-player-44",
+            "tactics-player-45",
+            "tactics-player-46",
+            "tactics-player-47",
+            "tactics-player-48",
+            "tactics-player-49"
+          ]
         },
         "revision": "3",
         "confirmedWorldDate": "2027-01-01",

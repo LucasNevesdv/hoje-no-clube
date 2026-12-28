@@ -1,0 +1,61 @@
+{
+  "at": "2026-12-21T18:44:40.779Z",
+  "rows": 78328,
+  "headers": 3325,
+  "arms": [
+    {
+      "kind": "physical-detail-jsonb-5000",
+      "detailWallMs": 2288.3319,
+      "walBytes": 47762240,
+      "rows": 78328
+    },
+    {
+      "kind": "compact-jsonb-no-gin",
+      "detailWallMs": 953.8232000000003,
+      "walBytes": 13160952,
+      "rows": 3325,
+      "members": 78328
+    },
+    {
+      "kind": "compact-jsonb-gin",
+      "detailWallMs": 875.2587999999996,
+      "walBytes": 14909120,
+      "rows": 3325,
+      "members": 78328
+    }
+  ],
+  "preflight": {
+    "id": {
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    },
+    "counts": {
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "migrations": 42,
+      "players": 78405
+    }
+  },
+  "postflight": {
+    "id": {
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    },
+    "counts": {
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "migrations": 42,
+      "players": 78405
+    }
+  }
+}

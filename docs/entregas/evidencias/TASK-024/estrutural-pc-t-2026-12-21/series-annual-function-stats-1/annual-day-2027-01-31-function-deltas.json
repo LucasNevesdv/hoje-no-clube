@@ -1,0 +1,331 @@
+﻿{
+    "run":  1,
+    "calendar":  "annual",
+    "date":  "2027-01-31",
+    "day":  {
+                "date":  "2027-01-31",
+                "requestMs":  7.912499999999454,
+                "workerMs":  9270.450399999998,
+                "totalMs":  9278.362899999996,
+                "phase":  "month",
+                "stages":  [
+                               {
+                                   "event":  "FUTEBAS_C5_DAY_PRECOMMIT",
+                                   "saveId":  "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+                                   "jobId":  "01a29dde-8fc6-7295-914c-de64a6325887",
+                                   "date":  "2027-01-31",
+                                   "readMs":  1055.9627999999993,
+                                   "calculationMs":  680.0542000000005,
+                                   "writeMs":  5550.715499999999,
+                                   "readStages":  {
+                                                      "originEventsMs":  0.24650000000019645,
+                                                      "originReceiptsMs":  0.2478000000000975,
+                                                      "progressMs":  0.2327000000004773,
+                                                      "catalogClubsMs":  66.90840000000026,
+                                                      "recurringContractsMs":  497.64710000000014,
+                                                      "recurringCandidateMs":  440.64649999999983,
+                                                      "aiGroupKeysMs":  1.9157999999997628,
+                                                      "aiRevenueGroupKeysMs":  0.018299999999726424,
+                                                      "salaryOriginPresenceMs":  1.5484999999998763,
+                                                      "materializedOriginsMs":  0.009600000000318687,
+                                                      "existingReceiptsMs":  0.7740999999996347,
+                                                      "balancesMs":  5.249000000000706,
+                                                      "openAlertsMs":  4.705800000000636,
+                                                      "dueObligationsMs":  28.397100000000137,
+                                                      "overduePayablesMs":  1.8662999999996828
+                                                  },
+                                   "calculationStages":  {
+                                                             "recurringPlanMs":  58.693599999999606,
+                                                             "obligationReceiptsEventsMs":  471.5438000000004,
+                                                             "newDueMapMs":  6.852799999999661,
+                                                             "dueSelectionMs":  85.20830000000024,
+                                                             "alertPlanMs":  2.8070999999999913,
+                                                             "dueReceiptsEventsMs":  54.855899999999565
+                                                         },
+                                   "writeStages":  {
+                                                       "openingsMs":  28.295199999999568,
+                                                       "openingsMsSerializationMs":  0,
+                                                       "openingsMsSqlMs":  23.061899999999696,
+                                                       "openingsMsOtherMs":  5.233299999999872,
+                                                       "receiptsMs":  51.003099999999904,
+                                                       "receiptsMsSerializationMs":  7.453499999999622,
+                                                       "receiptsMsSqlMs":  43.52179999999953,
+                                                       "receiptsMsOtherMs":  0.027800000000752334,
+                                                       "eventsMs":  343.5542000000005,
+                                                       "eventsMsSerializationMs":  17.554900000001,
+                                                       "eventsMsSqlMs":  325.9186000000009,
+                                                       "eventsMsOtherMs":  0.08069999999861466,
+                                                       "outboxMs":  130.19580000000042,
+                                                       "outboxMsSerializationMs":  0,
+                                                       "outboxMsSqlMs":  129.45950000000084,
+                                                       "outboxMsOtherMs":  0.7362999999995736,
+                                                       "transactionsMs":  482.7038999999995,
+                                                       "transactionsMsSerializationMs":  11.366399999999885,
+                                                       "transactionsMsSqlMs":  471.28949999999986,
+                                                       "transactionsMsOtherMs":  0.047999999999774445,
+                                                       "entriesMs":  468.7656999999999,
+                                                       "entriesMsSerializationMs":  11.728300000000672,
+                                                       "entriesMsSqlMs":  456.95580000000064,
+                                                       "entriesMsOtherMs":  0.08159999999861611,
+                                                       "aiGroupHeadersMs":  107.72580000000016,
+                                                       "aiGroupHeadersMsSerializationMs":  1.0203000000001339,
+                                                       "aiGroupHeadersMsSqlMs":  105.93099999999959,
+                                                       "aiGroupHeadersMsOtherMs":  0.7745000000004438,
+                                                       "aiGroupDetailsMs":  2779.7237000000005,
+                                                       "aiGroupDetailsMsSerializationMs":  141.5054999999984,
+                                                       "aiGroupDetailsMsSqlMs":  2621.1313999999975,
+                                                       "aiGroupDetailsMsOtherMs":  17.086800000004587,
+                                                       "aiRevenueGroupHeadersMs":  0.006900000000314321,
+                                                       "aiRevenueGroupHeadersMsSerializationMs":  0,
+                                                       "aiRevenueGroupHeadersMsSqlMs":  0,
+                                                       "aiRevenueGroupHeadersMsOtherMs":  0.006900000000314321,
+                                                       "aiRevenueGroupDetailsMs":  0.01149999999870488,
+                                                       "aiRevenueGroupDetailsMsSerializationMs":  0,
+                                                       "aiRevenueGroupDetailsMsSqlMs":  0,
+                                                       "aiRevenueGroupDetailsMsOtherMs":  0.01149999999870488,
+                                                       "obligationInsertsMs":  672.9799999999996,
+                                                       "obligationInsertsMsSerializationMs":  7.985500000000684,
+                                                       "obligationInsertsMsSqlMs":  662.7034000000003,
+                                                       "obligationInsertsMsOtherMs":  2.2910999999985506,
+                                                       "existingSettlementUpdatesMs":  482.77109999999993,
+                                                       "existingSettlementUpdatesMsSerializationMs":  6.765900000000329,
+                                                       "existingSettlementUpdatesMsSqlMs":  475.9458000000013,
+                                                       "existingSettlementUpdatesMsOtherMs":  0.05939999999827705,
+                                                       "existingOverdueUpdatesMs":  0.004800000000614091,
+                                                       "existingOverdueUpdatesMsSerializationMs":  0,
+                                                       "existingOverdueUpdatesMsSqlMs":  0,
+                                                       "existingOverdueUpdatesMsOtherMs":  0.004800000000614091,
+                                                       "alertsMs":  0.01929999999993015,
+                                                       "alertsMsSerializationMs":  0,
+                                                       "alertsMsSqlMs":  0,
+                                                       "alertsMsOtherMs":  0.01929999999993015,
+                                                       "progressAndRevisionMs":  2.7846000000008644,
+                                                       "progressAndRevisionMsSerializationMs":  0,
+                                                       "progressAndRevisionMsSqlMs":  2.742999999998574,
+                                                       "progressAndRevisionMsOtherMs":  0.04160000000229047
+                                                   },
+                                   "otherMs":  23.75,
+                                   "committed":  false
+                               },
+                               {
+                                   "event":  "FUTEBAS_C5_DAY_COMMIT",
+                                   "saveId":  "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+                                   "jobId":  "01a29dde-8fc6-7295-914c-de64a6325887",
+                                   "date":  "2027-01-31",
+                                   "readMs":  1055.9627999999993,
+                                   "calculationMs":  680.0542000000005,
+                                   "writeMs":  5550.715499999999,
+                                   "readStages":  {
+                                                      "originEventsMs":  0.24650000000019645,
+                                                      "originReceiptsMs":  0.2478000000000975,
+                                                      "progressMs":  0.2327000000004773,
+                                                      "catalogClubsMs":  66.90840000000026,
+                                                      "recurringContractsMs":  497.64710000000014,
+                                                      "recurringCandidateMs":  440.64649999999983,
+                                                      "aiGroupKeysMs":  1.9157999999997628,
+                                                      "aiRevenueGroupKeysMs":  0.018299999999726424,
+                                                      "salaryOriginPresenceMs":  1.5484999999998763,
+                                                      "materializedOriginsMs":  0.009600000000318687,
+                                                      "existingReceiptsMs":  0.7740999999996347,
+                                                      "balancesMs":  5.249000000000706,
+                                                      "openAlertsMs":  4.705800000000636,
+                                                      "dueObligationsMs":  28.397100000000137,
+                                                      "overduePayablesMs":  1.8662999999996828
+                                                  },
+                                   "calculationStages":  {
+                                                             "recurringPlanMs":  58.693599999999606,
+                                                             "obligationReceiptsEventsMs":  471.5438000000004,
+                                                             "newDueMapMs":  6.852799999999661,
+                                                             "dueSelectionMs":  85.20830000000024,
+                                                             "alertPlanMs":  2.8070999999999913,
+                                                             "dueReceiptsEventsMs":  54.855899999999565
+                                                         },
+                                   "writeStages":  {
+                                                       "openingsMs":  28.295199999999568,
+                                                       "openingsMsSerializationMs":  0,
+                                                       "openingsMsSqlMs":  23.061899999999696,
+                                                       "openingsMsOtherMs":  5.233299999999872,
+                                                       "receiptsMs":  51.003099999999904,
+                                                       "receiptsMsSerializationMs":  7.453499999999622,
+                                                       "receiptsMsSqlMs":  43.52179999999953,
+                                                       "receiptsMsOtherMs":  0.027800000000752334,
+                                                       "eventsMs":  343.5542000000005,
+                                                       "eventsMsSerializationMs":  17.554900000001,
+                                                       "eventsMsSqlMs":  325.9186000000009,
+                                                       "eventsMsOtherMs":  0.08069999999861466,
+                                                       "outboxMs":  130.19580000000042,
+                                                       "outboxMsSerializationMs":  0,
+                                                       "outboxMsSqlMs":  129.45950000000084,
+                                                       "outboxMsOtherMs":  0.7362999999995736,
+                                                       "transactionsMs":  482.7038999999995,
+                                                       "transactionsMsSerializationMs":  11.366399999999885,
+                                                       "transactionsMsSqlMs":  471.28949999999986,
+                                                       "transactionsMsOtherMs":  0.047999999999774445,
+                                                       "entriesMs":  468.7656999999999,
+                                                       "entriesMsSerializationMs":  11.728300000000672,
+                                                       "entriesMsSqlMs":  456.95580000000064,
+                                                       "entriesMsOtherMs":  0.08159999999861611,
+                                                       "aiGroupHeadersMs":  107.72580000000016,
+                                                       "aiGroupHeadersMsSerializationMs":  1.0203000000001339,
+                                                       "aiGroupHeadersMsSqlMs":  105.93099999999959,
+                                                       "aiGroupHeadersMsOtherMs":  0.7745000000004438,
+                                                       "aiGroupDetailsMs":  2779.7237000000005,
+                                                       "aiGroupDetailsMsSerializationMs":  141.5054999999984,
+                                                       "aiGroupDetailsMsSqlMs":  2621.1313999999975,
+                                                       "aiGroupDetailsMsOtherMs":  17.086800000004587,
+                                                       "aiRevenueGroupHeadersMs":  0.006900000000314321,
+                                                       "aiRevenueGroupHeadersMsSerializationMs":  0,
+                                                       "aiRevenueGroupHeadersMsSqlMs":  0,
+                                                       "aiRevenueGroupHeadersMsOtherMs":  0.006900000000314321,
+                                                       "aiRevenueGroupDetailsMs":  0.01149999999870488,
+                                                       "aiRevenueGroupDetailsMsSerializationMs":  0,
+                                                       "aiRevenueGroupDetailsMsSqlMs":  0,
+                                                       "aiRevenueGroupDetailsMsOtherMs":  0.01149999999870488,
+                                                       "obligationInsertsMs":  672.9799999999996,
+                                                       "obligationInsertsMsSerializationMs":  7.985500000000684,
+                                                       "obligationInsertsMsSqlMs":  662.7034000000003,
+                                                       "obligationInsertsMsOtherMs":  2.2910999999985506,
+                                                       "existingSettlementUpdatesMs":  482.77109999999993,
+                                                       "existingSettlementUpdatesMsSerializationMs":  6.765900000000329,
+                                                       "existingSettlementUpdatesMsSqlMs":  475.9458000000013,
+                                                       "existingSettlementUpdatesMsOtherMs":  0.05939999999827705,
+                                                       "existingOverdueUpdatesMs":  0.004800000000614091,
+                                                       "existingOverdueUpdatesMsSerializationMs":  0,
+                                                       "existingOverdueUpdatesMsSqlMs":  0,
+                                                       "existingOverdueUpdatesMsOtherMs":  0.004800000000614091,
+                                                       "alertsMs":  0.01929999999993015,
+                                                       "alertsMsSerializationMs":  0,
+                                                       "alertsMsSqlMs":  0,
+                                                       "alertsMsOtherMs":  0.01929999999993015,
+                                                       "progressAndRevisionMs":  2.7846000000008644,
+                                                       "progressAndRevisionMsSerializationMs":  0,
+                                                       "progressAndRevisionMsSqlMs":  2.742999999998574,
+                                                       "progressAndRevisionMsOtherMs":  0.04160000000229047
+                                                   },
+                                   "otherMs":  23.75,
+                                   "commitMs":  1958.4328000000014
+                               }
+                           ],
+                "functionStats":  {
+                                      "trackFunctions":  "all",
+                                      "functions":  [
+                                                        {
+                                                            "function":  "pg_catalog.shobj_description",
+                                                            "calls":  1,
+                                                            "totalTimeMs":  0.9900000000000001,
+                                                            "selfTimeMs":  0.9900000000000001
+                                                        },
+                                                        {
+                                                            "function":  "public.check_ai_payroll_detail_insert",
+                                                            "calls":  8,
+                                                            "totalTimeMs":  352.218,
+                                                            "selfTimeMs":  352.218
+                                                        },
+                                                        {
+                                                            "function":  "public.check_ai_payroll_individual_insert",
+                                                            "calls":  1,
+                                                            "totalTimeMs":  248.218,
+                                                            "selfTimeMs":  248.218
+                                                        },
+                                                        {
+                                                            "function":  "public.check_ai_revenue_individual_insert",
+                                                            "calls":  1,
+                                                            "totalTimeMs":  1.3020000000000003,
+                                                            "selfTimeMs":  1.3020000000000003
+                                                        },
+                                                        {
+                                                            "function":  "public.protect_save_finance_obligation",
+                                                            "calls":  3328,
+                                                            "totalTimeMs":  18.46,
+                                                            "selfTimeMs":  18.46
+                                                        },
+                                                        {
+                                                            "function":  "public.protect_settled_obligation_reversal",
+                                                            "calls":  6673,
+                                                            "totalTimeMs":  61.513,
+                                                            "selfTimeMs":  61.513
+                                                        },
+                                                        {
+                                                            "function":  "public.queue_ai_group_validation",
+                                                            "calls":  2,
+                                                            "totalTimeMs":  34.094,
+                                                            "selfTimeMs":  34.094
+                                                        },
+                                                        {
+                                                            "function":  "public.queue_finance_obligation_validation",
+                                                            "calls":  2,
+                                                            "totalTimeMs":  80.41,
+                                                            "selfTimeMs":  80.41
+                                                        },
+                                                        {
+                                                            "function":  "public.queue_finance_transaction_validation",
+                                                            "calls":  2,
+                                                            "totalTimeMs":  34.739,
+                                                            "selfTimeMs":  34.739
+                                                        },
+                                                        {
+                                                            "function":  "public.stamp_ai_payroll_group",
+                                                            "calls":  3325,
+                                                            "totalTimeMs":  30.713,
+                                                            "selfTimeMs":  30.713
+                                                        },
+                                                        {
+                                                            "function":  "public.touch_ai_payroll_detail_statement",
+                                                            "calls":  8,
+                                                            "totalTimeMs":  17.403,
+                                                            "selfTimeMs":  15.181
+                                                        },
+                                                        {
+                                                            "function":  "public.touch_ai_payroll_individual_statement",
+                                                            "calls":  1,
+                                                            "totalTimeMs":  0.44800000000000006,
+                                                            "selfTimeMs":  0.382
+                                                        },
+                                                        {
+                                                            "function":  "public.touch_save_finance_ai_origin_guard",
+                                                            "calls":  9,
+                                                            "totalTimeMs":  2.288,
+                                                            "selfTimeMs":  2.288
+                                                        },
+                                                        {
+                                                            "function":  "public.validate_ai_group_batch",
+                                                            "calls":  1,
+                                                            "totalTimeMs":  1546.7380000000003,
+                                                            "selfTimeMs":  1546.7380000000003
+                                                        },
+                                                        {
+                                                            "function":  "public.validate_finance_batch",
+                                                            "calls":  1,
+                                                            "totalTimeMs":  354.90000000000003,
+                                                            "selfTimeMs":  354.90000000000003
+                                                        }
+                                                    ]
+                                  }
+            },
+    "monthProcessingMs":  12436.588799999996,
+    "rolloverMs":  5753.519699999999,
+    "monthlyTotalMs":  18190.108499999995,
+    "pgStatStatements":  {
+                             "before":  {
+                                            "available":  false,
+                                            "reason":  "pg_stat_statements is not installed in this QA cluster",
+                                            "rows":  [
+
+                                                     ]
+                                        },
+                             "after":  {
+                                           "available":  false,
+                                           "reason":  "pg_stat_statements is not installed in this QA cluster",
+                                           "rows":  [
+
+                                                    ]
+                                       }
+                         },
+    "officialPostflight":  {
+                               "accounts":  0,
+                               "saves":  0,
+                               "copies":  0,
+                               "players":  78405,
+                               "matches":  8232
+                           }
+}

@@ -1,0 +1,161 @@
+{
+  "at": "2026-12-21T20:57:00.763Z",
+  "checks": [
+    {
+      "name": "qa-identity",
+      "passed": true
+    },
+    {
+      "name": "qa-clean-official",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "official-worker-paid-day",
+      "passed": true,
+      "worldDate": "2027-01-31"
+    },
+    {
+      "name": "paid-ai-group-reconciled",
+      "passed": true,
+      "group": {
+        "group_obligation_id": "01a29a64-c17a-745c-9866-93de9365f3c0",
+        "expected_count": 18,
+        "expected_amount_cents": "11815000",
+        "state": "settled",
+        "settlement_transaction_id": "01a29a64-c3bc-7dd6-be03-aebe7350d6af",
+        "detail_count": 18,
+        "detail_sum": "11815000"
+      }
+    },
+    {
+      "name": "paid-ai-ledger-exact",
+      "passed": true,
+      "entries": 2,
+      "total": "0",
+      "debit": "-11815000",
+      "credit": "11815000"
+    },
+    {
+      "name": "paid-ai-revenue-three-origins",
+      "passed": true,
+      "revenue": {
+        "group_obligation_id": "01a29a64-b74b-750f-9712-429fdf2c747e",
+        "expected_count": 3,
+        "expected_amount_cents": "19010000",
+        "state": "settled",
+        "settlement_transaction_id": "01a29a64-c39d-79be-a63b-c91ef0ff106e",
+        "detail_count": 3,
+        "detail_sum": "19010000",
+        "tv_count": 1,
+        "sponsor_count": 2
+      }
+    },
+    {
+      "name": "revenue-ledger-balanced",
+      "passed": true,
+      "entries": 2,
+      "total": "0",
+      "debit": "-19010000",
+      "credit": "19010000"
+    },
+    {
+      "name": "controlled-revenue-individual",
+      "passed": true,
+      "rows": 3,
+      "tv": 1,
+      "sponsor": 2
+    },
+    {
+      "name": "ai-overview-http-200",
+      "passed": true
+    },
+    {
+      "name": "revenue-details-anonymous-denied",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "ai-group-single-entry",
+      "passed": true
+    },
+    {
+      "name": "ai-revenue-single-entry",
+      "passed": true
+    },
+    {
+      "name": "desktop-revenue-three-details",
+      "passed": true
+    },
+    {
+      "name": "desktop-ai-payroll-disclosure",
+      "passed": true
+    },
+    {
+      "name": "controlled-payment-panel-return",
+      "passed": true
+    },
+    {
+      "name": "phone-844-touch-detail",
+      "passed": true
+    },
+    {
+      "name": "phone-667-touch-detail",
+      "passed": true
+    },
+    {
+      "name": "qa-clean-after",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    "diagnostic-after-ai.png",
+    "desktop.png",
+    "phone-844.png",
+    "phone-667.png"
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 46,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  },
+  "clubs": {
+    "controlled": "Sandefjord Fotball",
+    "ai": "APEA Akrotiriou"
+  },
+  "targetDate": "2027-01-31",
+  "browserDiagnostic": {
+    "url": "http://127.0.0.1:5189/career/71b283d0-8f83-5681-be45-c566cb8a138f/finance",
+    "overviewStatus": 200,
+    "overviewClubId": "c_00190b8166af917c",
+    "entryCount": 2,
+    "total": 2,
+    "groupIds": [
+      "01a29a64-c17a-745c-9866-93de9365f3c0"
+    ],
+    "revenueIds": [
+      "01a29a64-b74b-750f-9712-429fdf2c747e"
+    ],
+    "disclosureCount": 1,
+    "header": "APEA AKROTIRIOU · 2027-01-31\n\nFinanceiro",
+    "alerts": [],
+    "status": []
+  },
+  "stage": "phone-667-revenue",
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 46,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  }
+}

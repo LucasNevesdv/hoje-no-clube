@@ -1,0 +1,415 @@
+{
+  "baseline": "QA5434 read-only PostgreSQL catalog introspection; 2026-12-23",
+  "databaseIdentity": {
+    "port": 5434,
+    "cluster": "7722108184948354668",
+    "database": "gestor_futebol_test",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test",
+    "emptyAccounts": true,
+    "emptySaves": true,
+    "emptyCopies": true,
+    "emptyJobs": true
+  },
+  "migrationChecksum": {
+    "applied": "8aaabb61fdbbc9afa9060e3497dc6583ac80f260e85846064239c34227e888c1",
+    "currentFile": "8aaabb61fdbbc9afa9060e3497dc6583ac80f260e85846064239c34227e888c1",
+    "mismatch": false
+  },
+  "functionBodies": {
+    "allMatch": true,
+    "count": 7
+  },
+  "triggers": {
+    "countExpected": 4,
+    "countFound": 5,
+    "items": [
+      {
+        "name": "current_club_initial",
+        "present": true,
+        "fnMatches": true,
+        "tableMatches": true,
+        "timingMatches": true,
+        "deferrabilityMatches": true,
+        "eventMatches": true,
+        "passed": true
+      },
+      {
+        "name": "controlled_club_origin",
+        "present": true,
+        "fnMatches": true,
+        "tableMatches": true,
+        "timingMatches": true,
+        "deferrabilityMatches": true,
+        "eventMatches": true,
+        "passed": true
+      },
+      {
+        "name": "controlled_club_history_immutable",
+        "present": true,
+        "fnMatches": true,
+        "tableMatches": true,
+        "timingMatches": true,
+        "deferrabilityMatches": true,
+        "eventMatches": true,
+        "passed": true
+      },
+      {
+        "name": "saves_current_club_history_valid",
+        "present": true,
+        "fnMatches": true,
+        "tableMatches": true,
+        "timingMatches": true,
+        "deferrabilityMatches": true,
+        "eventMatches": true,
+        "passed": true
+      }
+    ],
+    "exactExpectedNamesPresent": true
+  },
+  "expectedConstraints": {
+    "items": [
+      {
+        "name": "saves_control_epoch_check",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "saves_control_epoch_not_null",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "saves_current_club_catalog_fkey",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "save_controlled_club_history_pkey",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "save_controlled_club_history_account_id_save_id_fkey",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "save_controlled_club_history_account_id_save_id_command_id_fkey",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "save_controlled_club_history_check",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "save_controlled_club_history_epoch_check",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "save_controlled_club_history_account_id_not_null",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "save_controlled_club_history_save_id_not_null",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "save_controlled_club_history_epoch_not_null",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "save_controlled_club_history_club_id_not_null",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "save_controlled_club_history_effective_game_date_not_null",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "ai_payroll_group_control_epoch_fkey",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "ai_revenue_group_control_epoch_fkey",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "save_finance_ai_payroll_groups_control_epoch_not_null",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      },
+      {
+        "name": "save_finance_ai_revenue_groups_control_epoch_not_null",
+        "present": true,
+        "tableMatches": true,
+        "definitionMatches": true,
+        "passed": true
+      }
+    ],
+    "allExpectedPresent": true
+  },
+  "columns": {
+    "items": [
+      {
+        "table": "saves",
+        "column": "current_club_id",
+        "present": true,
+        "typeMatches": true,
+        "notNullMatches": true,
+        "defaultMatches": true,
+        "passed": true
+      },
+      {
+        "table": "saves",
+        "column": "control_epoch",
+        "present": true,
+        "typeMatches": true,
+        "notNullMatches": true,
+        "defaultMatches": true,
+        "passed": true
+      },
+      {
+        "table": "save_finance_ai_payroll_groups",
+        "column": "control_epoch",
+        "present": true,
+        "typeMatches": true,
+        "notNullMatches": true,
+        "defaultMatches": true,
+        "passed": true
+      },
+      {
+        "table": "save_finance_ai_revenue_groups",
+        "column": "control_epoch",
+        "present": true,
+        "typeMatches": true,
+        "notNullMatches": true,
+        "defaultMatches": true,
+        "passed": true
+      },
+      {
+        "table": "save_controlled_club_history",
+        "column": "account_id",
+        "present": true,
+        "typeMatches": true,
+        "notNullMatches": true,
+        "defaultMatches": true,
+        "passed": true
+      },
+      {
+        "table": "save_controlled_club_history",
+        "column": "save_id",
+        "present": true,
+        "typeMatches": true,
+        "notNullMatches": true,
+        "defaultMatches": true,
+        "passed": true
+      },
+      {
+        "table": "save_controlled_club_history",
+        "column": "epoch",
+        "present": true,
+        "typeMatches": true,
+        "notNullMatches": true,
+        "defaultMatches": true,
+        "passed": true
+      },
+      {
+        "table": "save_controlled_club_history",
+        "column": "club_id",
+        "present": true,
+        "typeMatches": true,
+        "notNullMatches": true,
+        "defaultMatches": true,
+        "passed": true
+      },
+      {
+        "table": "save_controlled_club_history",
+        "column": "command_id",
+        "present": true,
+        "typeMatches": true,
+        "notNullMatches": true,
+        "defaultMatches": true,
+        "passed": true
+      },
+      {
+        "table": "save_controlled_club_history",
+        "column": "effective_game_date",
+        "present": true,
+        "typeMatches": true,
+        "notNullMatches": true,
+        "defaultMatches": true,
+        "passed": true
+      }
+    ],
+    "allExpectedMatch": true
+  },
+  "functionSettings": {
+    "items": [
+      {
+        "name": "initialize_controlled_club_history",
+        "present": true,
+        "securityDefiner": true,
+        "expectedSettingsMatch": true,
+        "signatureMatches": true,
+        "owner": "futebas_migrator",
+        "acl": "{futebas_migrator=X/futebas_migrator}",
+        "passed": true
+      },
+      {
+        "name": "initialize_current_club",
+        "present": true,
+        "securityDefiner": true,
+        "expectedSettingsMatch": true,
+        "signatureMatches": true,
+        "owner": "futebas_migrator",
+        "acl": "{futebas_migrator=X/futebas_migrator}",
+        "passed": true
+      },
+      {
+        "name": "protect_controlled_club_history",
+        "present": true,
+        "securityDefiner": true,
+        "expectedSettingsMatch": true,
+        "signatureMatches": true,
+        "owner": "futebas_migrator",
+        "acl": "{futebas_migrator=X/futebas_migrator}",
+        "passed": true
+      },
+      {
+        "name": "stamp_ai_payroll_group",
+        "present": true,
+        "securityDefiner": true,
+        "expectedSettingsMatch": true,
+        "signatureMatches": true,
+        "owner": "futebas_migrator",
+        "acl": "{futebas_migrator=X/futebas_migrator}",
+        "passed": true
+      },
+      {
+        "name": "stamp_ai_revenue_group",
+        "present": true,
+        "securityDefiner": true,
+        "expectedSettingsMatch": true,
+        "signatureMatches": true,
+        "owner": "futebas_migrator",
+        "acl": "{futebas_migrator=X/futebas_migrator}",
+        "passed": true
+      },
+      {
+        "name": "validate_ai_group_batch",
+        "present": true,
+        "securityDefiner": true,
+        "expectedSettingsMatch": true,
+        "signatureMatches": true,
+        "owner": "futebas_migrator",
+        "acl": "{futebas_migrator=X/futebas_migrator}",
+        "passed": true
+      },
+      {
+        "name": "validate_current_club_history",
+        "present": true,
+        "securityDefiner": true,
+        "expectedSettingsMatch": true,
+        "signatureMatches": true,
+        "owner": "futebas_migrator",
+        "acl": "{futebas_migrator=X/futebas_migrator}",
+        "passed": true
+      }
+    ],
+    "allExpectedMatch": true
+  },
+  "tableSettings": [
+    {
+      "table": "save_controlled_club_history",
+      "owner": "futebas_migrator",
+      "rowSecurity": false,
+      "forceRowSecurity": false,
+      "acl": "{futebas_migrator=arwdDxtm/futebas_migrator,futebas_app=ar/futebas_migrator}"
+    },
+    {
+      "table": "save_finance_ai_payroll_groups",
+      "owner": "futebas_migrator",
+      "rowSecurity": false,
+      "forceRowSecurity": false,
+      "acl": "{futebas_migrator=arwdDxtm/futebas_migrator,futebas_app=ar/futebas_migrator}"
+    },
+    {
+      "table": "save_finance_ai_revenue_groups",
+      "owner": "futebas_migrator",
+      "rowSecurity": false,
+      "forceRowSecurity": false,
+      "acl": "{futebas_migrator=arwdDxtm/futebas_migrator,futebas_app=ar/futebas_migrator}"
+    },
+    {
+      "table": "save_worlds",
+      "owner": "futebas_migrator",
+      "rowSecurity": false,
+      "forceRowSecurity": false,
+      "acl": "{futebas_migrator=arwdDxtm/futebas_migrator,futebas_app=arwd/futebas_migrator}"
+    },
+    {
+      "table": "saves",
+      "owner": "futebas_migrator",
+      "rowSecurity": false,
+      "forceRowSecurity": false,
+      "acl": "{futebas_migrator=arwdDxtm/futebas_migrator,futebas_app=arw/futebas_migrator}"
+    }
+  ],
+  "privileges": {
+    "tableSelect": true,
+    "tableInsert": true,
+    "tableUpdate": false,
+    "tableDelete": false,
+    "functionExecute": false,
+    "historyAcl": "{futebas_migrator=arwdDxtm/futebas_migrator,futebas_app=ar/futebas_migrator}"
+  },
+  "dataMigrationStatements": {
+    "savesRowsUpdated": 0,
+    "saveWorldRowsUpdated": 0,
+    "noPreexistingAccountOrSaveData": true
+  },
+  "caveat": "Presence/body/signature checks do not recover the exact historical SQL bytes. This report is an equivalence checklist, not authorization to modify schema_migrations."
+}

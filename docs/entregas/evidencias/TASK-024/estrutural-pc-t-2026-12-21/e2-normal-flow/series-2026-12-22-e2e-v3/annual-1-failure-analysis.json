@@ -1,0 +1,53 @@
+{
+    "test":  "TASK-024 official catalog browser flow",
+    "runId":  "2026-12-22T14-05-50-838Z-271407da",
+    "calendar":  "annual",
+    "date":  {
+                 "from":  "2027-01-01",
+                 "to":  "2027-01-02",
+                 "phase":  "daily"
+             },
+    "timing":  {
+                   "clickToFirstDurableCompletedMs":  9426.2683,
+                   "clickToUsableUiMs":  10812.0481,
+                   "limitMs":  10000,
+                   "overLimitMs":  812.048,
+                   "firstDurableToUsableUiMs":  1385.780
+               },
+    "workerStages":  {
+                         "jobId":  "01a29e12-ad3d-7041-b7be-5719841ef0b0",
+                         "saveId":  "21f76c21-51cb-59d8-8858-7fa104ffd38c",
+                         "precommitReadMs":  0,
+                         "precommitCalculationMs":  0,
+                         "precommitWriteMs":  0,
+                         "precommitOtherMs":  35.041300000000774,
+                         "commitMs":  1.4005999999990308,
+                         "recordedPrecommitPlusCommitMs":  36.4419,
+                         "interpretation":  "~9.39s of click-to-durable latency is not represented by the recorded C5 read/calculation/write/other/commit stages; do not label it queue time without more evidence."
+                     },
+    "network":  {
+                    "continuePostAtUtc":  "2026-12-22T14:05:53.809Z",
+                    "continueHttpStatus":  202,
+                    "continueResponseMs":  49.318,
+                    "pollingObservedFrom":  "2026-12-22T14:05:55.230Z",
+                    "pollingSamplesApproximatelyEveryMs":  1500,
+                    "firstDurableWallClockApproxUtc":  "2026-12-22T14:06:03.236Z",
+                    "uiUsableWallClockApproxUtc":  "2026-12-22T14:06:04.621Z"
+                },
+    "failure":  {
+                    "assertion":  "advance 2027-01-01 to 2027-01-02 exceeded 10 s to usable UI",
+                    "status":  "confirmed E2E failure",
+                    "runElapsedSeconds":  21.385
+                },
+    "postflight":  "annual-1-stage-postflight.json",
+    "evidence":  {
+                     "incrementalTimings":  "2026-12-22T14-05-50-838Z-271407da/per-day-click-to-ui.json",
+                     "stageLog":  "annual-1-worker-stages.jsonl",
+                     "runSummary":  "annual-1-run.json",
+                     "postflight":  "annual-1-stage-postflight.json",
+                     "playwrightFailureScreenshot":  "test-results/task024-c5-TASK-024-offici-b5f34--click-to-usable-day-timing/test-failed-1.png",
+                     "playwrightErrorContext":  "test-results/task024-c5-TASK-024-offici-b5f34--click-to-usable-day-timing/error-context.md",
+                     "playwrightTrace":  "test-results/task024-c5-TASK-024-offici-b5f34--click-to-usable-day-timing/trace.zip",
+                     "traceNote":  "local trace includes ephemeral auth cookie; do not publish or commit"
+                 }
+}

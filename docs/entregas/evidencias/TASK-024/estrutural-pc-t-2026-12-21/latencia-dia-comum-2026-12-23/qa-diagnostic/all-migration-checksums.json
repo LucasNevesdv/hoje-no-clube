@@ -1,0 +1,334 @@
+{
+  "generatedAtUtc": "2026-12-23T13:50:23.639Z",
+  "database": {
+    "port": 5434,
+    "cluster": "7722108184948354668",
+    "name": "gestor_futebol_test",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "localMigrationFiles": 53,
+  "appliedMigrations": 53,
+  "mismatches": [],
+  "missing": [],
+  "records": [
+    {
+      "version": "0001_persistence_core",
+      "applied": "bc4068d5c053357375423ba7ef6378a78a239c39330067d62952ea40247d84f7",
+      "local": "bc4068d5c053357375423ba7ef6378a78a239c39330067d62952ea40247d84f7",
+      "status": "match"
+    },
+    {
+      "version": "0002_versioned_catalog",
+      "applied": "8a7cd87fb7f494b8ddeb75346413748295f8678b69c7b45d4e5dcb096aa6e5b4",
+      "local": "8a7cd87fb7f494b8ddeb75346413748295f8678b69c7b45d4e5dcb096aa6e5b4",
+      "status": "match"
+    },
+    {
+      "version": "0003_preserve_season_types",
+      "applied": "2c54be719dcb06bb1b3c2418bdf5bc2527b7f29d5a79d8847c12ce35fdd45f84",
+      "local": "2c54be719dcb06bb1b3c2418bdf5bc2527b7f29d5a79d8847c12ce35fdd45f84",
+      "status": "match"
+    },
+    {
+      "version": "0004_identity_reconciliation",
+      "applied": "4e8214dc17574c1af353f94146a9d609ece411a76e559d230f24ff773d456700",
+      "local": "4e8214dc17574c1af353f94146a9d609ece411a76e559d230f24ff773d456700",
+      "status": "match"
+    },
+    {
+      "version": "0005_identity_reference_cascade",
+      "applied": "efa2ac9db6cff197082de7dd645385b985373be5117b99d438a5494fbed546fd",
+      "local": "efa2ac9db6cff197082de7dd645385b985373be5117b99d438a5494fbed546fd",
+      "status": "match"
+    },
+    {
+      "version": "0006_identity_candidate_sources",
+      "applied": "6fa127070e565553df0a9b45195aa36726848103521dc92fb546fb4dda3c8955",
+      "local": "6fa127070e565553df0a9b45195aa36726848103521dc92fb546fb4dda3c8955",
+      "status": "match"
+    },
+    {
+      "version": "0007_server_authentication",
+      "applied": "644331acfc0c270f1e033448c7cc9f3a7b5b6b8a4a8832e74123fb6c1b5b148e",
+      "local": "644331acfc0c270f1e033448c7cc9f3a7b5b6b8a4a8832e74123fb6c1b5b148e",
+      "status": "match"
+    },
+    {
+      "version": "0008_save_lifecycle",
+      "applied": "d9cbf77057f93b1acd63b8063531604bcf9d79df927ac7a2f84e8dc109709d97",
+      "local": "d9cbf77057f93b1acd63b8063531604bcf9d79df927ac7a2f84e8dc109709d97",
+      "status": "match"
+    },
+    {
+      "version": "0009_world_initialization",
+      "applied": "fc5d9f24679c5d552935de2c38e4a7c8482c2ef7a606e24c230dc2392d48e6e6",
+      "local": "fc5d9f24679c5d552935de2c38e4a7c8482c2ef7a606e24c230dc2392d48e6e6",
+      "status": "match"
+    },
+    {
+      "version": "0010_world_initialization_cascade",
+      "applied": "3d93f4c7a5f7c6060cd5e109eaa67d35c32331dc199ca5eaf16330c1c7542133",
+      "local": "3d93f4c7a5f7c6060cd5e109eaa67d35c32331dc199ca5eaf16330c1c7542133",
+      "status": "match"
+    },
+    {
+      "version": "0011_world_player_contracts_club_idx",
+      "applied": "917bc562526550f6834898c96cf020bbf59ec739fd7110aea7223877e44c0a49",
+      "local": "917bc562526550f6834898c96cf020bbf59ec739fd7110aea7223877e44c0a49",
+      "status": "match"
+    },
+    {
+      "version": "0012_pre_entry_alignment",
+      "applied": "97a346cbffab5f8878cbc1fa83ea4b38735ae73cf8587f670438c4faf46d3f98",
+      "local": "97a346cbffab5f8878cbc1fa83ea4b38735ae73cf8587f670438c4faf46d3f98",
+      "status": "match"
+    },
+    {
+      "version": "0013_save_format_recovery",
+      "applied": "d48575892b0d54e04048804ad246f220c895f37de8364ce5146d14965181cfb8",
+      "local": "d48575892b0d54e04048804ad246f220c895f37de8364ce5146d14965181cfb8",
+      "status": "match"
+    },
+    {
+      "version": "0014_manager_name",
+      "applied": "7ce01116ce36dd085487145178866de7b0c9ece7607a0505353da511ba9703ad",
+      "local": "7ce01116ce36dd085487145178866de7b0c9ece7607a0505353da511ba9703ad",
+      "status": "match"
+    },
+    {
+      "version": "0015_prepared_world_base",
+      "applied": "f61d061cd264f844123ca175574dc391a357a7219fed6fdeb1c87d72b35bf875",
+      "local": "f61d061cd264f844123ca175574dc391a357a7219fed6fdeb1c87d72b35bf875",
+      "status": "match"
+    },
+    {
+      "version": "0016_prepared_world_current_version",
+      "applied": "9f652bf354ce4badc65a1b560b794458596a9db04977c657109fccf0bd7b1243",
+      "local": "9f652bf354ce4badc65a1b560b794458596a9db04977c657109fccf0bd7b1243",
+      "status": "match"
+    },
+    {
+      "version": "0017_pre_entry_match_discipline",
+      "applied": "1a7e85bd558a5e0e765d7e15c7c25d81b3df7d582e35c2eb2da00f274558a9d8",
+      "local": "1a7e85bd558a5e0e765d7e15c7c25d81b3df7d582e35c2eb2da00f274558a9d8",
+      "status": "match"
+    },
+    {
+      "version": "0018_world_player_directory_indexes",
+      "applied": "29954158276083c4af915fdb955079e3b48a25ae3d4a9a870b0bdefaadd6c550",
+      "local": "29954158276083c4af915fdb955079e3b48a25ae3d4a9a870b0bdefaadd6c550",
+      "status": "match"
+    },
+    {
+      "version": "0019_confirmed_tactics",
+      "applied": "29a109b5c96a581969a2a3cc75a59faab68e26c5f150829249c4d1bae62835e0",
+      "local": "29a109b5c96a581969a2a3cc75a59faab68e26c5f150829249c4d1bae62835e0",
+      "status": "match"
+    },
+    {
+      "version": "0020_finance_ledger",
+      "applied": "02cc561862f4d4698f783c55116457c532951d473e264ccfebcabd06ee09d4ec",
+      "local": "02cc561862f4d4698f783c55116457c532951d473e264ccfebcabd06ee09d4ec",
+      "status": "match"
+    },
+    {
+      "version": "0021_tactics_choices_and_order",
+      "applied": "af2f18ef4a4dc77ccfbfa5c862e1e8d1768b8e429a0aca66f984453122fcce57",
+      "local": "af2f18ef4a4dc77ccfbfa5c862e1e8d1768b8e429a0aca66f984453122fcce57",
+      "status": "match"
+    },
+    {
+      "version": "0022_world_base_statement_invalidation",
+      "applied": "0ea4f6d25dd567f46a0fd768787e9f96936c6bc439fbac199be6cf38d03bc899",
+      "local": "0ea4f6d25dd567f46a0fd768787e9f96936c6bc439fbac199be6cf38d03bc899",
+      "status": "match"
+    },
+    {
+      "version": "0023_finance_obligations",
+      "applied": "957b17cdb92cbbd86f3120696e000803bfa1261bd5786f4d05eb2872030ec377",
+      "local": "957b17cdb92cbbd86f3120696e000803bfa1261bd5786f4d05eb2872030ec377",
+      "status": "match"
+    },
+    {
+      "version": "0024_validate_interclub_obligations",
+      "applied": "737232372284bb43cfac8f0c99b5e1ed33989db971d53bf14411766ddb6d8019",
+      "local": "737232372284bb43cfac8f0c99b5e1ed33989db971d53bf14411766ddb6d8019",
+      "status": "match"
+    },
+    {
+      "version": "0025_recurring_contract_terms",
+      "applied": "ace12d8254f65213d6213828630e8229a6843496fa010db530955bafa9b98f11",
+      "local": "ace12d8254f65213d6213828630e8229a6843496fa010db530955bafa9b98f11",
+      "status": "match"
+    },
+    {
+      "version": "0026_salary_term_overlap_guard",
+      "applied": "93420f264376868d321c7b1bd982495f661e1111bee68ba7058d7c11c217fd31",
+      "local": "93420f264376868d321c7b1bd982495f661e1111bee68ba7058d7c11c217fd31",
+      "status": "match"
+    },
+    {
+      "version": "0027_recurring_schedule_progress",
+      "applied": "aa37b411b30327b72e97836ebfef6f2b9747805c8bd1d70cf6a7b6b606484ea5",
+      "local": "aa37b411b30327b72e97836ebfef6f2b9747805c8bd1d70cf6a7b6b606484ea5",
+      "status": "match"
+    },
+    {
+      "version": "0028_world_advance",
+      "applied": "5b577b9f77ff41a98201a3715b45f7d9c9f9de6915ad9ae3fea238664272001a",
+      "local": "5b577b9f77ff41a98201a3715b45f7d9c9f9de6915ad9ae3fea238664272001a",
+      "status": "match"
+    },
+    {
+      "version": "0029_finance_cascade_indexes",
+      "applied": "09b8c4c345e229297f406c62560c60fb9a6dc0a76c522f4c56177f39c1977f05",
+      "local": "09b8c4c345e229297f406c62560c60fb9a6dc0a76c522f4c56177f39c1977f05",
+      "status": "match"
+    },
+    {
+      "version": "0030_world_time_lookup_indexes",
+      "applied": "e245088b7d4303ba8f79a64d1e3267142c0a08ad23786f0953080c1e02a425e5",
+      "local": "e245088b7d4303ba8f79a64d1e3267142c0a08ad23786f0953080c1e02a425e5",
+      "status": "match"
+    },
+    {
+      "version": "0031_validate_finance_event_payload",
+      "applied": "ab628f5c5f794ba8e217f38a3066f2dad39d92265693ce549a2ec49d2f580c4e",
+      "local": "ab628f5c5f794ba8e217f38a3066f2dad39d92265693ce549a2ec49d2f580c4e",
+      "status": "match"
+    },
+    {
+      "version": "0032_finance_ledger_append_only",
+      "applied": "2de7ad6a5fffa865c6a8c252bbeec7dbdeee61f7b326cf3eda3d71b1f44bf54c",
+      "local": "2de7ad6a5fffa865c6a8c252bbeec7dbdeee61f7b326cf3eda3d71b1f44bf54c",
+      "status": "match"
+    },
+    {
+      "version": "0033_finance_read_indexes_and_fk_cleanup",
+      "applied": "2d86212447e64181bf612ce7ef9b31c005e3dc00e783880a043f9450c81ec8fd",
+      "local": "2d86212447e64181bf612ce7ef9b31c005e3dc00e783880a043f9450c81ec8fd",
+      "status": "match"
+    },
+    {
+      "version": "0034_finance_validation_batch",
+      "applied": "b2a88c3d1bcdcbabdb4e5703f93d90df11dcaa319974a597dde3ffe2de43e118",
+      "local": "b2a88c3d1bcdcbabdb4e5703f93d90df11dcaa319974a597dde3ffe2de43e118",
+      "status": "match"
+    },
+    {
+      "version": "0035_restore_obligation_save_cascade",
+      "applied": "849dd9ba133903763ae19e938e126b45094982e0684470e4abe7dddff467c069",
+      "local": "849dd9ba133903763ae19e938e126b45094982e0684470e4abe7dddff467c069",
+      "status": "match"
+    },
+    {
+      "version": "0036_finance_validation_efficiency",
+      "applied": "94d768bc4e0a7fc02643c862325d86cd1bbb8d4ab58c30720186b8daacfdf590",
+      "local": "94d768bc4e0a7fc02643c862325d86cd1bbb8d4ab58c30720186b8daacfdf590",
+      "status": "match"
+    },
+    {
+      "version": "0037_restore_obligation_creation_revalidation",
+      "applied": "ac1dce60d844252f8f4f166699fa338a86769f6b564144b2fc32e2b986ac51cc",
+      "local": "ac1dce60d844252f8f4f166699fa338a86769f6b564144b2fc32e2b986ac51cc",
+      "status": "match"
+    },
+    {
+      "version": "0038_finance_validation_direct_queue",
+      "applied": "076b37fa4df8acdef97c05661b75d95d78e4293806a7de602a4d7550109a7ae9",
+      "local": "076b37fa4df8acdef97c05661b75d95d78e4293806a7de602a4d7550109a7ae9",
+      "status": "match"
+    },
+    {
+      "version": "0039_finance_validation_set_based_tx_coverage",
+      "applied": "2295b3f9a473ef012e84c24485a0e8c9ba7e8084a2fc87041288844477034147",
+      "local": "2295b3f9a473ef012e84c24485a0e8c9ba7e8084a2fc87041288844477034147",
+      "status": "match"
+    },
+    {
+      "version": "0040_finance_validation_set_difference",
+      "applied": "b65c1ef71eece5eb38f121a2d7bf59781853a4a1762c3445933ba90ee1a5a516",
+      "local": "b65c1ef71eece5eb38f121a2d7bf59781853a4a1762c3445933ba90ee1a5a516",
+      "status": "match"
+    },
+    {
+      "version": "0041_ai_payroll_groups",
+      "applied": "35d2222bc846451a7f27e19087654a8fbddf6e8b9770c8658bef59a9d2255291",
+      "local": "35d2222bc846451a7f27e19087654a8fbddf6e8b9770c8658bef59a9d2255291",
+      "status": "match"
+    },
+    {
+      "version": "0042_ai_payroll_header_lookup",
+      "applied": "9b022783ed6037dae3495183031759846cafc85ac7c89a499e27dff2bd538507",
+      "local": "9b022783ed6037dae3495183031759846cafc85ac7c89a499e27dff2bd538507",
+      "status": "match"
+    },
+    {
+      "version": "0043_ai_catalog_revenue_groups",
+      "applied": "39fc4bbb681d7fc888e69d5ea2706877e500a2981feaa3e4a03690941f1793bf",
+      "local": "39fc4bbb681d7fc888e69d5ea2706877e500a2981feaa3e4a03690941f1793bf",
+      "status": "match"
+    },
+    {
+      "version": "0044_guard_ai_payroll_detail_cardinality",
+      "applied": "9ab26224df8c3040ef1363679d3909950f4c9c1fc552ad9db91b840f909f8689",
+      "local": "9ab26224df8c3040ef1363679d3909950f4c9c1fc552ad9db91b840f909f8689",
+      "status": "match"
+    },
+    {
+      "version": "0045_ai_revenue_header_lookup",
+      "applied": "9f9613d63a051ba7648c9fd3d63e8c16c5dbcdba299bfa49e25571ec55f87614",
+      "local": "9f9613d63a051ba7648c9fd3d63e8c16c5dbcdba299bfa49e25571ec55f87614",
+      "status": "match"
+    },
+    {
+      "version": "0046_ai_payroll_detail_integrity_without_fk",
+      "applied": "af39050a2ee9ab3070affd35177f53d9c9683215c4de60a447e3f4f20cd882a8",
+      "local": "af39050a2ee9ab3070affd35177f53d9c9683215c4de60a447e3f4f20cd882a8",
+      "status": "match"
+    },
+    {
+      "version": "0047_batch_ai_group_integrity",
+      "applied": "134b88273b72b563a1e79f467c37e76bc5794bacc880a597bff7fba1d9f1ae36",
+      "local": "134b88273b72b563a1e79f467c37e76bc5794bacc880a597bff7fba1d9f1ae36",
+      "status": "match"
+    },
+    {
+      "version": "0048_finance_cash_balance_lookup",
+      "applied": "2226b62e179e656f9b855d241ef7c1a6c8bdd6526c22a530b27abbcf12485c9f",
+      "local": "2226b62e179e656f9b855d241ef7c1a6c8bdd6526c22a530b27abbcf12485c9f",
+      "status": "match"
+    },
+    {
+      "version": "0049_ai_group_validation_set_aggregate",
+      "applied": "839b1a67de768cfcb206bc4de96cff533ec5f99180b7929f108d5e186b018f53",
+      "local": "839b1a67de768cfcb206bc4de96cff533ec5f99180b7929f108d5e186b018f53",
+      "status": "match"
+    },
+    {
+      "version": "0050_ai_payroll_aggregate_details",
+      "applied": "8d8ba6cd5a798cd83372cff63e797d79a1a68dc0a010e6aeb874f4b327feb107",
+      "local": "8d8ba6cd5a798cd83372cff63e797d79a1a68dc0a010e6aeb874f4b327feb107",
+      "status": "match"
+    },
+    {
+      "version": "0051_controlled_club_history",
+      "applied": "8aaabb61fdbbc9afa9060e3497dc6583ac80f260e85846064239c34227e888c1",
+      "local": "8aaabb61fdbbc9afa9060e3497dc6583ac80f260e85846064239c34227e888c1",
+      "status": "match"
+    },
+    {
+      "version": "0052_recovery_chunked_snapshot",
+      "applied": "b57818c9333fb5cb493241f7be34bfc67918e6df27c463702caefd9008423066",
+      "local": "b57818c9333fb5cb493241f7be34bfc67918e6df27c463702caefd9008423066",
+      "status": "match"
+    },
+    {
+      "version": "0053_recovery_chunk_limit",
+      "applied": "6e5a2056cc323f8d341075dcfdd81cd866ba96a71f4254e94ed14bc8abdace04",
+      "local": "6e5a2056cc323f8d341075dcfdd81cd866ba96a71f4254e94ed14bc8abdace04",
+      "status": "match"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+﻿{
+  "test": "snapshot_v1 recovery preserves controlled club and payroll after transition",
+  "result": "PASS",
+  "command": "TASK024_OFFICIAL_S2=1; WORLD_TIME_EXPECTED_PORT=5434; WORLD_TIME_EXPECTED_CLUSTER=7722108184948354668; controlled-club-qa-preflight.ps1 -RunFocusedTest53 -ExpectedMigrations 53 -ExpectedLatest 0053_recovery_chunk_limit -TestNamePattern 'snapshot_v1 recovery preserves controlled club and payroll after transition' -TestTimeoutMs 600000",
+  "vitest": {"filesPassed": 1, "testsPassed": 1, "testsSkippedByNameFilter": 11, "durationMs": 29490},
+  "qa": {"port": 5434, "cluster": "7722108184948354668", "database": "gestor_futebol_test", "owner": "futebas_migrator", "marker": "futebas:task-004:test", "migrations": 53, "latest": "0053_recovery_chunk_limit", "catalog": {"countries": 96, "divisions": 200, "clubs": 3326, "players": 78405, "matches": 8232}},
+  "postflight": {"accounts": 0, "saves": 0, "copies": 0, "jobs": 0, "clients": 0},
+  "assertions": ["actual snapshot_v1 storage_model", "club transition and control history", "old aggregate payroll remains without retroactive detail", "new individual salary obligation and contract", "reconciled balance and ledger", "copy/load preserves same-save rows and state", "QA cleanup and empty postflight"]
+}

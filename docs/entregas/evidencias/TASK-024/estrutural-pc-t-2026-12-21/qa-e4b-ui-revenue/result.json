@@ -1,0 +1,104 @@
+{
+  "at": "2026-12-21T19:42:58.292Z",
+  "checks": [
+    {
+      "name": "qa-identity",
+      "passed": true
+    },
+    {
+      "name": "qa-clean-official",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "official-worker-paid-day",
+      "passed": true,
+      "worldDate": "2027-01-31"
+    },
+    {
+      "name": "paid-ai-group-reconciled",
+      "passed": true,
+      "group": {
+        "group_obligation_id": "01a29a20-fc99-77ee-b10c-0eb2c2407617",
+        "expected_count": 18,
+        "expected_amount_cents": "11815000",
+        "state": "settled",
+        "settlement_transaction_id": "01a29a20-ff93-766c-be85-f50fa9502675",
+        "detail_count": 18,
+        "detail_sum": "11815000"
+      }
+    },
+    {
+      "name": "paid-ai-ledger-exact",
+      "passed": true,
+      "entries": 2,
+      "total": "0",
+      "debit": "-11815000",
+      "credit": "11815000"
+    },
+    {
+      "name": "paid-ai-revenue-three-origins",
+      "passed": true,
+      "revenue": {
+        "group_obligation_id": "01a29a20-ee1e-77d0-9b5d-ee216f42bc45",
+        "expected_count": 3,
+        "expected_amount_cents": "19010000",
+        "state": "settled",
+        "settlement_transaction_id": "01a29a20-ff7c-72fd-a29c-e76c4020d7e3",
+        "detail_count": 3,
+        "detail_sum": "19010000",
+        "tv_count": 1,
+        "sponsor_count": 2
+      }
+    },
+    {
+      "name": "revenue-ledger-balanced",
+      "passed": true,
+      "entries": 2,
+      "total": "0",
+      "debit": "-19010000",
+      "credit": "19010000"
+    },
+    {
+      "name": "controlled-revenue-individual",
+      "passed": true,
+      "rows": 3,
+      "tv": 1,
+      "sponsor": 2
+    },
+    {
+      "name": "qa-clean-after",
+      "passed": true
+    }
+  ],
+  "screenshots": [],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 45,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  },
+  "clubs": {
+    "controlled": "Sandefjord Fotball",
+    "ai": "APEA Akrotiriou"
+  },
+  "targetDate": "2027-01-31",
+  "failure": {
+    "message": "locator.waitFor: Timeout 10000ms exceeded."
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 45,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  }
+}

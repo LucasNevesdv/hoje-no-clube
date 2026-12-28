@@ -1,0 +1,297 @@
+{
+  "at": "2026-12-21T18:25:09.131Z",
+  "identity": {
+    "db": "gestor_futebol_test",
+    "role": "futebas_migrator",
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "preflight": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 41,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  },
+  "active": [],
+  "riQueries": [
+    {
+      "query": "EXISTS (\n    SELECT $1 FROM changed_rows d\n    LEFT JOIN save_finance_ai_payroll_groups g ON g.account_id=d.account_id AND g.save_id=d.save_id\n      AND g.group_obligation_id=d.group_obligation_id\n    WHERE g.group_obligation_id IS NULL OR g.created_xid<>pg_current_xact_id()\n      OR g.club_id IS DISTINCT FROM d.club_id OR g.category IS DISTINCT FROM d.category\n      OR g.due_date IS DISTINCT FROM d.due_date\n  )",
+      "calls": "32",
+      "total_exec_time": 14679.108499999998,
+      "mean_exec_time": 458.72214062500007,
+      "rows": "32"
+    },
+    {
+      "query": "SELECT $4 FROM ONLY \"public\".\"save_finance_ai_payroll_groups\" x WHERE \"account_id\" OPERATOR(pg_catalog.=) $1 AND \"save_id\" OPERATOR(pg_catalog.=) $2 AND \"group_obligation_id\" OPERATOR(pg_catalog.=) $3 FOR KEY SHARE OF x",
+      "calls": "78354",
+      "total_exec_time": 14531.751099999989,
+      "mean_exec_time": 0.18546278556295714,
+      "rows": "78354"
+    },
+    {
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_ai_payroll_groups\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"group_obligation_id\" AND $4 OPERATOR(pg_catalog.=) \"source_sha256\"",
+      "calls": "13540",
+      "total_exec_time": 3496.790800000062,
+      "mean_exec_time": 0.2582563367799116,
+      "rows": "3339"
+    },
+    {
+      "query": "NOT EXISTS (SELECT $17 FROM save_finance_ai_payroll_groups g\n      WHERE g.account_id=NEW.account_id AND g.save_id=NEW.save_id\n        AND g.group_obligation_id=NEW.obligation_id)",
+      "calls": "3341",
+      "total_exec_time": 615.7317999999996,
+      "mean_exec_time": 0.1842956599820415,
+      "rows": "3341"
+    },
+    {
+      "query": "SELECT *                FROM save_finance_ai_payroll_groups\n   WHERE account_id=NEW.account_id AND save_id=NEW.save_id\n     AND group_obligation_id=NEW.group_obligation_id",
+      "calls": "3341",
+      "total_exec_time": 607.9447999999996,
+      "mean_exec_time": 0.18196492068243028,
+      "rows": "3341"
+    },
+    {
+      "query": "WITH expected AS (\n        SELECT club_id,count(*)::int members,sum(((financial_data->>$5)::numeric*$6)::bigint) cents\n          FROM catalog_players WHERE source_sha256=$3 AND club_id IS NOT NULL AND club_id<>$4\n          GROUP BY club_id\n      ), actual AS (\n        SELECT g.club_id,count(d.*)::int members,coalesce(sum(d.amount_cents),$7) cents\n          FROM save_finance_ai_payroll_groups g LEFT JOIN save_finance_ai_payroll_details d\n            ON d.account_id=g.account_id AND d.save_id=g.save_id AND d.group_obligation_id=g.group_obligation_id\n          WHERE g.account_id=$1 AND g.save_id=$2 AND g.category=$8\n          GROUP BY g.club_id\n      ) SELECT\n        (SELECT coalesce(sum(members),$9)::int FROM expected) expected_members,\n        (SELECT count(*)::int FROM save_finance_ai_payroll_details WHERE account_id=$1 AND save_id=$2) actual_members,\n        (SELECT count(*)::int FROM expected e FULL JOIN actual a USING(club_id)\n          WHERE e.members IS DISTINCT FROM a.members OR e.cents IS DISTINCT FROM a.cents) mismatched_clubs,\n        (SELECT count(*)::int FROM (SELECT source_type,source_id,installment_number\n          FROM save_finance_ai_payroll_details WHERE account_id=$1 AND save_id=$2\n          GROUP BY 1,2,3 HAVING count(*)>$10) x) duplicate_origins",
+      "calls": "1",
+      "total_exec_time": 287.96110000000004,
+      "mean_exec_time": 287.96110000000004,
+      "rows": "1"
+    },
+    {
+      "query": "CREATE TABLE save_finance_ai_payroll_groups (\n  account_id uuid NOT NULL,\n  save_id uuid NOT NULL,\n  group_obligation_id uuid NOT NULL,\n  source_sha256 text NOT NULL,\n  club_id text NOT NULL,\n  category text NOT NULL CHECK (category IN ('salario_jogadores','salario_funcionarios')),\n  competence date NOT NULL CHECK (extract(day FROM competence)=1),\n  due_date date NOT NULL CHECK (due_date=(competence + interval '1 month - 1 day')::date),\n  expected_count integer NOT NULL CHECK (expected_count>0),\n  expected_amount_cents bigint NOT NULL CHECK (expected_amount_cents>0),\n  created_xid xid8 NOT NULL,\n  PRIMARY KEY (account_id,save_id,group_obligation_id),\n  UNIQUE (account_id,save_id,club_id,category,competence),\n  FOREIGN KEY (account_id,save_id,group_obligation_id,source_sha256)\n    REFERENCES save_finance_obligations (account_id,save_id,obligation_id,source_sha256)\n    ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED\n)",
+      "calls": "1",
+      "total_exec_time": 13.9565,
+      "mean_exec_time": 13.9565,
+      "rows": "0"
+    },
+    {
+      "query": "CREATE TABLE save_finance_ai_payroll_details (\n  account_id uuid NOT NULL,\n  save_id uuid NOT NULL,\n  group_obligation_id uuid NOT NULL,\n  source_type text NOT NULL CHECK (source_type IN ('salary.player','salary.staff')),\n  source_id text NOT NULL,\n  installment_number integer NOT NULL CHECK (installment_number>0),\n  club_id text NOT NULL,\n  category text NOT NULL CHECK (category IN ('salario_jogadores','salario_funcionarios')),\n  due_date date NOT NULL,\n  beneficiary_id text NOT NULL,\n  beneficiary_name text NOT NULL,\n  amount_cents bigint NOT NULL CHECK (amount_cents>0),\n  origin_fingerprint text NOT NULL CHECK (origin_fingerprint ~ '^[0-9a-f]{64}$'),\n  PRIMARY KEY (account_id,save_id,source_type,source_id,installment_number),\n  FOREIGN KEY (account_id,save_id,group_obligation_id)\n    REFERENCES save_finance_ai_payroll_groups (account_id,save_id,group_obligation_id)\n    ON DELETE CASCADE,\n  CHECK ((source_type='salary.player' AND category='salario_jogadores')\n      OR (source_type='salary.staff' AND category='salario_funcionarios'))\n)",
+      "calls": "1",
+      "total_exec_time": 4.6587,
+      "mean_exec_time": 4.6587,
+      "rows": "0"
+    },
+    {
+      "query": "INSERT INTO save_finance_ai_payroll_groups(account_id,save_id,group_obligation_id,source_sha256,club_id,category,competence,due_date,expected_count,expected_amount_cents,created_xid)\n VALUES($1,$2,$3,$4,$5,$6,$9,$10,$7,$8,pg_current_xact_id())",
+      "calls": "6",
+      "total_exec_time": 2.8440999999999996,
+      "mean_exec_time": 0.47401666666666664,
+      "rows": "6"
+    },
+    {
+      "query": "SELECT g.group_obligation_id,g.club_id,g.category,g.expected_count,g.expected_amount_cents,\n o.state,o.settlement_transaction_id,count(d.*)::int details,coalesce(sum(d.amount_cents),$3)::text sum_cents\n FROM save_finance_ai_payroll_groups g JOIN save_finance_obligations o ON o.obligation_id=g.group_obligation_id\n LEFT JOIN save_finance_ai_payroll_details d ON d.account_id=g.account_id AND d.save_id=g.save_id AND d.group_obligation_id=g.group_obligation_id\n WHERE g.account_id=$1 AND g.save_id=$2 GROUP BY g.group_obligation_id,g.club_id,g.category,g.expected_count,g.expected_amount_cents,o.state,o.settlement_transaction_id",
+      "calls": "3",
+      "total_exec_time": 0.5343,
+      "mean_exec_time": 0.1781,
+      "rows": "9"
+    },
+    {
+      "query": "CREATE CONSTRAINT TRIGGER ai_payroll_group_consistent\n  AFTER INSERT ON save_finance_ai_payroll_groups DEFERRABLE INITIALLY DEFERRED\n  FOR EACH ROW EXECUTE FUNCTION validate_ai_payroll_group()",
+      "calls": "1",
+      "total_exec_time": 0.4622,
+      "mean_exec_time": 0.4622,
+      "rows": "0"
+    },
+    {
+      "query": "CREATE FUNCTION validate_ai_payroll_group() RETURNS trigger\nLANGUAGE plpgsql SECURITY DEFINER SET search_path=$1,pg_temp AS $$\nDECLARE group_row save_finance_ai_payroll_groups%ROWTYPE;\nDECLARE obligation_row save_finance_obligations%ROWTYPE;\nDECLARE actual_count integer;\nDECLARE actual_sum numeric;\nBEGIN\n  SELECT * INTO group_row FROM save_finance_ai_payroll_groups\n   WHERE account_id=NEW.account_id AND save_id=NEW.save_id\n     AND group_obligation_id=NEW.group_obligation_id;\n  IF NOT FOUND THEN RETURN NULL; END IF;\n  SELECT * INTO obligation_row FROM save_finance_obligations\n   WHERE account_id=NEW.account_id AND save_id=NEW.save_id\n     AND obligation_id=NEW.group_obligation_id;\n  IF NOT FOUND OR obligation_row.source_type IS DISTINCT FROM 'salary.ai-payroll-group'\n    OR obligation_row.direction IS DISTINCT FROM 'payable'\n    OR obligation_row.counterparty_type IS DISTINCT FROM 'organization'\n    OR obligation_row.club_id IS DISTINCT FROM group_row.club_id\n    OR obligation_row.category IS DISTINCT FROM group_row.category\n    OR obligation_row.due_date IS DISTINCT FROM group_row.due_date\n    OR obligation_row.source_sha256 IS DISTINCT FROM group_row.source_sha256\n    OR obligation_row.amount_cents IS DISTINCT FROM group_row.expected_amount_cents THEN\n    RAISE EXCEPTION 'AI payroll group does not match its financial obligation' USING ERRCODE='23514';\n  END IF;\n  SELECT count(*)::int,sum(amount_cents)::numeric INTO actual_count,actual_sum\n    FROM save_finance_ai_payroll_details WHERE account_id=NEW.account_id AND save_id=NEW.save_id\n      AND group_obligation_id=NEW.group_obligation_id;\n  IF actual_count IS DISTINCT FROM group_row.expected_count\n    OR actual_sum IS DISTINCT FROM group_row.expected_amount_cents::numeric THEN\n    RAISE EXCEPTION 'AI payroll detail count or amount does not reconcile' USING ERRCODE='23514';\n  END IF;\n  RETURN NULL;\nEND;\n$$",
+      "calls": "1",
+      "total_exec_time": 0.2886,
+      "mean_exec_time": 0.2886,
+      "rows": "0"
+    },
+    {
+      "query": "CREATE FUNCTION check_ai_payroll_detail_insert() RETURNS trigger\nLANGUAGE plpgsql SECURITY DEFINER SET search_path=$1,pg_temp AS $$\nDECLARE save_key record;\nBEGIN\n  FOR save_key IN SELECT DISTINCT account_id,save_id FROM changed_rows ORDER BY account_id,save_id LOOP\n    PERFORM 1 FROM saves WHERE account_id=save_key.account_id AND id=save_key.save_id FOR UPDATE;\n    IF NOT FOUND THEN RAISE EXCEPTION 'AI payroll save is missing' USING ERRCODE='23503'; END IF;\n  END LOOP;\n  IF EXISTS (\n    SELECT 1 FROM changed_rows d\n    LEFT JOIN save_finance_ai_payroll_groups g ON g.account_id=d.account_id AND g.save_id=d.save_id\n      AND g.group_obligation_id=d.group_obligation_id\n    WHERE g.group_obligation_id IS NULL OR g.created_xid<>pg_current_xact_id()\n      OR g.club_id IS DISTINCT FROM d.club_id OR g.category IS DISTINCT FROM d.category\n      OR g.due_date IS DISTINCT FROM d.due_date\n  ) THEN\n    RAISE EXCEPTION 'AI payroll detail does not belong to a group created in this transaction'\n      USING ERRCODE='23514';\n  END IF;\n  IF EXISTS (\n    SELECT 1 FROM changed_rows d JOIN save_finance_obligations o\n      ON o.account_id=d.account_id AND o.save_id=d.save_id\n     AND o.source_type=d.source_type AND o.source_id=d.source_id\n     AND o.installment_number=d.installment_number\n  ) THEN\n    RAISE EXCEPTION 'AI payroll origin already exists as an individual obligation'\n      USING ERRCODE='23505';\n  END IF;\n  RETURN NULL;\nEND;\n$$",
+      "calls": "1",
+      "total_exec_time": 0.1868,
+      "mean_exec_time": 0.1868,
+      "rows": "0"
+    },
+    {
+      "query": "CREATE FUNCTION require_ai_payroll_group() RETURNS trigger\nLANGUAGE plpgsql SECURITY DEFINER SET search_path=$1,pg_temp AS $$\nBEGIN\n  IF NOT EXISTS (SELECT 1 FROM save_finance_ai_payroll_groups g\n      WHERE g.account_id=NEW.account_id AND g.save_id=NEW.save_id\n        AND g.group_obligation_id=NEW.obligation_id) THEN\n    RAISE EXCEPTION 'AI payroll obligation requires reconciled detail group' USING ERRCODE='23514';\n  END IF;\n  RETURN NULL;\nEND;\n$$",
+      "calls": "1",
+      "total_exec_time": 0.155,
+      "mean_exec_time": 0.155,
+      "rows": "0"
+    },
+    {
+      "query": "GRANT SELECT,INSERT ON save_finance_ai_payroll_groups,save_finance_ai_payroll_details TO futebas_app",
+      "calls": "1",
+      "total_exec_time": 0.1437,
+      "mean_exec_time": 0.1437,
+      "rows": "0"
+    },
+    {
+      "query": "SELECT g.expected_count,g.expected_amount_cents,count(d.*)::int details,sum(d.amount_cents)::text detail_sum,\n o.state,(SELECT count(*)::int FROM save_finance_entries e WHERE e.transaction_id=o.settlement_transaction_id) entries,\n (SELECT coalesce(sum(e.amount_cents),$2)::text FROM save_finance_entries e WHERE e.transaction_id=o.settlement_transaction_id) ledger_sum\n FROM save_finance_ai_payroll_groups g JOIN save_finance_ai_payroll_details d USING(account_id,save_id,group_obligation_id)\n JOIN save_finance_obligations o ON o.obligation_id=g.group_obligation_id WHERE g.group_obligation_id=$1\n GROUP BY g.expected_count,g.expected_amount_cents,o.state,o.settlement_transaction_id",
+      "calls": "2",
+      "total_exec_time": 0.1407,
+      "mean_exec_time": 0.07035,
+      "rows": "2"
+    },
+    {
+      "query": "CREATE TRIGGER ai_payroll_group_stamp BEFORE INSERT ON save_finance_ai_payroll_groups\n  FOR EACH ROW EXECUTE FUNCTION stamp_ai_payroll_group()",
+      "calls": "1",
+      "total_exec_time": 0.0738,
+      "mean_exec_time": 0.0738,
+      "rows": "0"
+    },
+    {
+      "query": "CREATE TRIGGER ai_payroll_group_immutable BEFORE UPDATE OR DELETE ON save_finance_ai_payroll_groups\n  FOR EACH ROW EXECUTE FUNCTION protect_ai_payroll_record()",
+      "calls": "1",
+      "total_exec_time": 0.051,
+      "mean_exec_time": 0.051,
+      "rows": "0"
+    }
+  ],
+  "relation": [
+    {
+      "relname": "save_finance_ai_payroll_details",
+      "table_bytes": "0",
+      "index_bytes": "16523264",
+      "n_live_tup": "0",
+      "n_dead_tup": "0",
+      "last_analyze": null,
+      "last_autoanalyze": "2026-12-21T18:23:59.684Z"
+    },
+    {
+      "relname": "save_finance_ai_payroll_groups",
+      "table_bytes": "0",
+      "index_bytes": "778240",
+      "n_live_tup": "0",
+      "n_dead_tup": "0",
+      "last_analyze": null,
+      "last_autoanalyze": "2026-12-21T18:23:57.556Z"
+    }
+  ],
+  "defaultPlan": {
+    "Plan": {
+      "Node Type": "LockRows",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0,
+      "Total Cost": 0.01,
+      "Plan Rows": 1,
+      "Plan Width": 10,
+      "Disabled": false,
+      "Shared Hit Blocks": 0,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Seq Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Relation Name": "save_finance_ai_payroll_groups",
+          "Alias": "x",
+          "Startup Cost": 0,
+          "Total Cost": 0,
+          "Plan Rows": 1,
+          "Plan Width": 10,
+          "Disabled": false,
+          "Filter": "((account_id = '00000000-0000-0000-0000-000000000001'::uuid) AND (save_id = '00000000-0000-0000-0000-000000000002'::uuid) AND (group_obligation_id = '00000000-0000-0000-0000-000000000003'::uuid))",
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 18,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    }
+  },
+  "indexPlan": {
+    "Plan": {
+      "Node Type": "LockRows",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 0.12,
+      "Total Cost": 8.16,
+      "Plan Rows": 1,
+      "Plan Width": 10,
+      "Disabled": false,
+      "Shared Hit Blocks": 0,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Index Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "save_finance_ai_payroll_group_account_id_save_id_club_id_ca_key",
+          "Relation Name": "save_finance_ai_payroll_groups",
+          "Alias": "x",
+          "Startup Cost": 0.12,
+          "Total Cost": 8.15,
+          "Plan Rows": 1,
+          "Plan Width": 10,
+          "Disabled": false,
+          "Index Cond": "((account_id = '00000000-0000-0000-0000-000000000001'::uuid) AND (save_id = '00000000-0000-0000-0000-000000000002'::uuid))",
+          "Filter": "(group_obligation_id = '00000000-0000-0000-0000-000000000003'::uuid)",
+          "Shared Hit Blocks": 0,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 0,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    }
+  },
+  "postflight": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0
+  }
+}

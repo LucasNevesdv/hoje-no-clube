@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-22T16:45:56.364Z",
+  "target": {
+    "host": "127.0.0.1",
+    "port": 5434,
+    "db": "gestor_futebol_test",
+    "role": "futebas_migrator"
+  },
+  "identity": {
+    "db": "gestor_futebol_test",
+    "role": "futebas_migrator",
+    "port": 5434,
+    "cluster": "7722108184948354668",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "counts": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "jobs": 0,
+    "active_jobs": 0,
+    "players": 78405,
+    "clubs": 3326,
+    "matches": 8232,
+    "countries": 96,
+    "divisions": 200,
+    "active_catalog": 1
+  },
+  "activity": {
+    "clients": 0
+  },
+  "ownedFixture": {
+    "login": "c5_e2e_3c71e8e2c40047acb5a20230aee9c3d6",
+    "accountId": "3d8774d9-fe9a-4471-bcfd-a3990df39ed4",
+    "deleted": true
+  },
+  "result": "manual_postflight_under_temporary_loopback_trust"
+}

@@ -1,0 +1,96 @@
+
+> gestor-de-futebol@0.1.0 test
+> node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run --reporter=verbose --reporter=json --outputFile=docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/qa-vitest-phase-2026-12-22/finance-ledger-capture.vitest.json backend/tests/integration/finance-ledger.integration.test.ts
+
+
+ RUN  v5.1.0 C:/Pj/FUTEBAS
+
+ ✓ backend/tests/integration/finance-ledger.integration.test.ts > TASK-023: overview HTTP concilia caixa, parcelas, perspectiva e leitura sem efeitos nos dois modelos 3107ms
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: drena obrigação já vencida na data confirmada antes da próxima data
+FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T14:45:22.574Z","saveScoped":true}
+FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T14:45:22.574Z"}
+FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T14:45:22.574Z","saveScoped":true}
+FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T14:45:22.574Z"}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: drena obrigação já vencida na data confirmada antes da próxima data
+FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T14:45:22.574Z","endedAt":"2026-12-22T14:45:22.576Z","claimMs":1.761199999999917,"claimed":true,"jobId":"01a29e36-d20c-7c5c-97e3-f386d0ddb1e1"}
+FUTEBAS_C5_ATOMIC_START {"jobId":"01a29e36-d20c-7c5c-97e3-f386d0ddb1e1","date":"2027-01-01","startedAt":"2026-12-22T14:45:22.576Z"}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: drena obrigação já vencida na data confirmada antes da próxima data
+FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T14:45:22.574Z","endedAt":"2026-12-22T14:45:22.606Z","claimMs":31.55200000000059,"claimed":false}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: drena obrigação já vencida na data confirmada antes da próxima data
+FUTEBAS_C5_ATOMIC_END {"jobId":"01a29e36-d20c-7c5c-97e3-f386d0ddb1e1","date":"2027-01-01","startedAt":"2026-12-22T14:45:22.576Z","committedAt":"2026-12-22T14:45:22.651Z","beforeCommitMs":26.954399999999623,"commitMs":47.668800000000374,"totalMs":74.66409999999996,"dayCommitted":false,"status":"running"}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: drena obrigação já vencida na data confirmada antes da próxima data
+FUTEBAS_C5_CURRENT_FINANCE_COMMIT {"saveId":"4d39a0e1-0b80-54a1-a080-fbb92ba29c57","jobId":"01a29e36-d20c-7c5c-97e3-f386d0ddb1e1","date":"2027-01-01","readMs":10.351700000000164,"calculationMs":1.8182000000006155,"writeMs":9.552999999999884,"readStages":{"originEventsMs":0.5213000000003376,"originReceiptsMs":0.48319999999966967,"progressMs":0.41600000000016735,"catalogClubsMs":0.42180000000007567,"recurringContractsMs":0.0455999999994674,"recurringCandidateMs":0.49989999999979773,"aiGroupKeysMs":0.0702000000001135,"aiRevenueGroupKeysMs":0.053100000000085856,"materializedOriginsMs":0.05850000000009459,"existingReceiptsMs":0.5329000000001543,"balancesMs":3.9013000000004467,"openAlertsMs":0.6363000000001193,"dueObligationsMs":0.9626999999991313,"overduePayablesMs":0.6057999999993626},"calculationStages":{"recurringPlanMs":0.07089999999971042,"obligationReceiptsEventsMs":0.003899999999703141,"newDueMapMs":0.002199999999902502,"dueSelectionMs":0.3894000000000233,"alertPlanMs":0.3194000000003143,"dueReceiptsEventsMs":0.525300000000243},"writeStages":{"openingsMs":1.606300000000374,"openingsMsSerializationMs":0,"openingsMsSqlMs":1.4467999999997119,"openingsMsOtherMs":0.1595000000006621,"receiptsMs":0.5789000000004307,"receiptsMsSerializationMs":0.014400000000023283,"receiptsMsSqlMs":0.5372999999999593,"receiptsMsOtherMs":0.0272000000004482,"eventsMs":0.7426000000004933,"eventsMsSerializationMs":0.009500000000116415,"eventsMsSqlMs":0.7172999999993408,"eventsMsOtherMs":0.015800000001036096,"outboxMs":0.47370000000046275,"outboxMsSerializationMs":0,"outboxMsSqlMs":0.4452999999994063,"outboxMsOtherMs":0.02840000000105647,"transactionsMs":1.4994999999998981,"transactionsMsSerializationMs":0.008100000000013097,"transactionsMsSqlMs":1.4792000000006738,"transactionsMsOtherMs":0.012199999999211286,"entriesMs":1.5727999999999156,"entriesMsSerializationMs":0.008299999999508145,"entriesMsSqlMs":1.5465999999996711,"entriesMsOtherMs":0.017900000000736327,"aiGroupHeadersMs":0.004800000000614091,"aiGroupHeadersMsSerializationMs":0,"aiGroupHeadersMsSqlMs":0,"aiGroupHeadersMsOtherMs":0.004800000000614091,"aiGroupDetailsMs":0.007499999999708962,"aiGroupDetailsMsSerializationMs":0,"aiGroupDetailsMsSqlMs":0,"aiGroupDetailsMsOtherMs":0.007499999999708962,"aiRevenueGroupHeadersMs":0.0020999999997002305,"aiRevenueGroupHeadersMsSerializationMs":0,"aiRevenueGroupHeadersMsSqlMs":0,"aiRevenueGroupHeadersMsOtherMs":0.0020999999997002305,"aiRevenueGroupDetailsMs":0.0059999999994033715,"aiRevenueGroupDetailsMsSerializationMs":0,"aiRevenueGroupDetailsMsSqlMs":0,"aiRevenueGroupDetailsMsOtherMs":0.0059999999994033715,"obligationInsertsMs":0.0011999999996987754,"obligationInsertsMsSerializationMs":0,"obligationInsertsMsSqlMs":0,"obligationInsertsMsOtherMs":0.0011999999996987754,"existingSettlementUpdatesMs":1.840700000000652,"existingSettlementUpdatesMsSerializationMs":0.007700000000113505,"existingSettlementUpdatesMsSqlMs":1.820600000000013,"existingSettlementUpdatesMsOtherMs":0.012400000000525324,"existingOverdueUpdatesMs":0.0030000000006111804,"existingOverdueUpdatesMsSerializationMs":0,"existingOverdueUpdatesMsSqlMs":0,"existingOverdueUpdatesMsOtherMs":0.0030000000006111804,"alertsMs":0.16740000000027067,"alertsMsSerializationMs":0,"alertsMsSqlMs":0,"alertsMsOtherMs":0.16740000000027067,"progressAndRevisionMs":0.4241999999994732,"progressAndRevisionMsSerializationMs":0,"progressAndRevisionMsSqlMs":0.41190000000005966,"progressAndRevisionMsOtherMs":0.012299999999413558},"otherMs":5.2314999999989595,"commitMs":47.668800000000374}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: drena obrigação já vencida na data confirmada antes da próxima data
+FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T14:45:22.652Z","saveScoped":true}
+FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T14:45:22.652Z"}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: drena obrigação já vencida na data confirmada antes da próxima data
+FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T14:45:22.652Z","endedAt":"2026-12-22T14:45:22.653Z","claimMs":0.8086999999995896,"claimed":true,"jobId":"01a29e36-d20c-7c5c-97e3-f386d0ddb1e1"}
+FUTEBAS_C5_ATOMIC_START {"jobId":"01a29e36-d20c-7c5c-97e3-f386d0ddb1e1","date":"2027-01-01","startedAt":"2026-12-22T14:45:22.653Z"}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: drena obrigação já vencida na data confirmada antes da próxima data
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"4d39a0e1-0b80-54a1-a080-fbb92ba29c57","jobId":"01a29e36-d20c-7c5c-97e3-f386d0ddb1e1","date":"2027-01-02","precommitAt":"2026-12-22T14:45:22.668Z","readMs":0,"calculationMs":0,"writeMs":0,"readStages":{},"calculationStages":{},"writeStages":{},"otherMs":15.666699999999764,"committed":false}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: drena obrigação já vencida na data confirmada antes da próxima data
+FUTEBAS_C5_ATOMIC_END {"jobId":"01a29e36-d20c-7c5c-97e3-f386d0ddb1e1","date":"2027-01-02","startedAt":"2026-12-22T14:45:22.653Z","committedAt":"2026-12-22T14:45:22.669Z","beforeCommitMs":15.666699999999764,"commitMs":0.4248999999999796,"totalMs":16.09859999999935,"dayCommitted":true,"status":"completed"}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: drena obrigação já vencida na data confirmada antes da próxima data
+FUTEBAS_C5_DAY_COMMIT {"saveId":"4d39a0e1-0b80-54a1-a080-fbb92ba29c57","jobId":"01a29e36-d20c-7c5c-97e3-f386d0ddb1e1","date":"2027-01-02","readMs":0,"calculationMs":0,"writeMs":0,"readStages":{},"calculationStages":{},"writeStages":{},"otherMs":15.666699999999764,"commitMs":0.4248999999999796}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: drena obrigação já vencida na data confirmada antes da próxima data
+FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T14:45:22.676Z","saveScoped":true}
+FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T14:45:22.676Z"}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: drena obrigação já vencida na data confirmada antes da próxima data
+FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T14:45:22.676Z","endedAt":"2026-12-22T14:45:22.676Z","claimMs":0.5731000000005224,"claimed":false}
+
+ ✓ backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: drena obrigação já vencida na data confirmada antes da próxima data 702ms
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesmo job
+FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T14:45:23.731Z","saveScoped":true}
+FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T14:45:23.731Z"}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesmo job
+FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T14:45:23.731Z","endedAt":"2026-12-22T14:45:23.732Z","claimMs":0.9411000000000058,"claimed":true,"jobId":"01a29e36-d68f-77a2-bbe8-ae867fa38e71"}
+FUTEBAS_C5_ATOMIC_START {"jobId":"01a29e36-d68f-77a2-bbe8-ae867fa38e71","date":"2027-01-02","startedAt":"2026-12-22T14:45:23.732Z"}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesmo job
+FUTEBAS_C5_ATOMIC_END {"jobId":"01a29e36-d68f-77a2-bbe8-ae867fa38e71","date":"2027-01-02","startedAt":"2026-12-22T14:45:23.732Z","committedAt":"2026-12-22T14:45:23.773Z","beforeCommitMs":13.115599999999176,"commitMs":28.355600000000777,"totalMs":41.47909999999956,"dayCommitted":false,"status":"running"}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesmo job
+FUTEBAS_C5_CURRENT_FINANCE_COMMIT {"saveId":"34b078a3-921e-56cf-9c73-9426ea146764","jobId":"01a29e36-d68f-77a2-bbe8-ae867fa38e71","date":"2027-01-02","readMs":4.748600000000806,"calculationMs":0.19239999999990687,"writeMs":5.289099999999962,"readStages":{"originEventsMs":0.2548000000006141,"originReceiptsMs":0.2206000000005588,"progressMs":0.2353000000002794,"catalogClubsMs":0.22580000000016298,"recurringContractsMs":0.005199999999604188,"recurringCandidateMs":0.039099999999962165,"aiGroupKeysMs":0.0030999999999039574,"aiRevenueGroupKeysMs":0.0014999999993960955,"materializedOriginsMs":0.0014999999993960955,"existingReceiptsMs":0.25640000000021246,"balancesMs":2.0726000000004206,"openAlertsMs":0.2440999999998894,"dueObligationsMs":0.5304000000005544,"overduePayablesMs":0.3143000000000029},"calculationStages":{"recurringPlanMs":0.005400000000008731,"obligationReceiptsEventsMs":0.0018000000000029104,"newDueMapMs":0.0014999999993960955,"dueSelectionMs":0.05510000000049331,"alertPlanMs":0.021899999999732245,"dueReceiptsEventsMs":0.09090000000014697},"writeStages":{"openingsMs":0.7529999999997017,"openingsMsSerializationMs":0,"openingsMsSqlMs":0.740099999999984,"openingsMsOtherMs":0.012899999999717693,"receiptsMs":0.3558000000002721,"receiptsMsSerializationMs":0.009799999999813735,"receiptsMsSqlMs":0.33909999999923457,"receiptsMsOtherMs":0.006900000001223816,"eventsMs":0.5057999999999083,"eventsMsSerializationMs":0.005300000000715954,"eventsMsSqlMs":0.4894000000003871,"eventsMsOtherMs":0.011099999998805288,"outboxMs":0.3192000000008193,"outboxMsSerializationMs":0,"outboxMsSqlMs":0.3113000000012107,"outboxMsOtherMs":0.007899999999608553,"transactionsMs":0.9903999999996813,"transactionsMsSerializationMs":0.005500000000211003,"transactionsMsSqlMs":0.9776000000001659,"transactionsMsOtherMs":0.0072999999993044185,"entriesMs":0.8717999999998938,"entriesMsSerializationMs":0.005199999999604188,"entriesMsSqlMs":0.8580999999994674,"entriesMsOtherMs":0.008500000000822183,"aiGroupHeadersMs":0.0016999999998006388,"aiGroupHeadersMsSerializationMs":0,"aiGroupHeadersMsSqlMs":0,"aiGroupHeadersMsOtherMs":0.0016999999998006388,"aiGroupDetailsMs":0.001999999999497959,"aiGroupDetailsMsSerializationMs":0,"aiGroupDetailsMsSqlMs":0,"aiGroupDetailsMsOtherMs":0.001999999999497959,"aiRevenueGroupHeadersMs":0.0005000000001018634,"aiRevenueGroupHeadersMsSerializationMs":0,"aiRevenueGroupHeadersMsSqlMs":0,"aiRevenueGroupHeadersMsOtherMs":0.0005000000001018634,"aiRevenueGroupDetailsMs":0.0007999999997991836,"aiRevenueGroupDetailsMsSerializationMs":0,"aiRevenueGroupDetailsMsSqlMs":0,"aiRevenueGroupDetailsMsOtherMs":0.0007999999997991836,"obligationInsertsMs":0.000600000000304135,"obligationInsertsMsSerializationMs":0,"obligationInsertsMsSqlMs":0,"obligationInsertsMsOtherMs":0.000600000000304135,"existingSettlementUpdatesMs":1.168100000000777,"existingSettlementUpdatesMsSerializationMs":0.005200000000513683,"existingSettlementUpdatesMsSqlMs":1.1545999999998457,"existingSettlementUpdatesMsOtherMs":0.00830000000041764,"existingOverdueUpdatesMs":0.0015999999995983671,"existingOverdueUpdatesMsSerializationMs":0,"existingOverdueUpdatesMsSqlMs":0,"existingOverdueUpdatesMsOtherMs":0.0015999999995983671,"alertsMs":0.005199999999604188,"alertsMsSerializationMs":0,"alertsMsSqlMs":0,"alertsMsOtherMs":0.005199999999604188,"progressAndRevisionMs":0.2731000000003405,"progressAndRevisionMsSerializationMs":0,"progressAndRevisionMsSqlMs":0.26780000000053406,"progressAndRevisionMsOtherMs":0.0052999999998064595},"otherMs":2.885499999998501,"commitMs":28.355600000000777}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesmo job
+FUTEBAS_C5_WORKER_RUN_START {"startedAt":"2026-12-22T14:45:23.795Z","saveScoped":true}
+FUTEBAS_C5_CLAIM_START {"startedAt":"2026-12-22T14:45:23.795Z"}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesmo job
+FUTEBAS_C5_CLAIM_END {"startedAt":"2026-12-22T14:45:23.795Z","endedAt":"2026-12-22T14:45:23.796Z","claimMs":0.7377999999998792,"claimed":true,"jobId":"01a29e36-d68f-77a2-bbe8-ae867fa38e71"}
+FUTEBAS_C5_ATOMIC_START {"jobId":"01a29e36-d68f-77a2-bbe8-ae867fa38e71","date":"2027-01-02","startedAt":"2026-12-22T14:45:23.796Z"}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesmo job
+FUTEBAS_C5_DAY_PRECOMMIT {"saveId":"34b078a3-921e-56cf-9c73-9426ea146764","jobId":"01a29e36-d68f-77a2-bbe8-ae867fa38e71","date":"2027-01-03","precommitAt":"2026-12-22T14:45:23.810Z","readMs":0,"calculationMs":0,"writeMs":0,"readStages":{},"calculationStages":{},"writeStages":{},"otherMs":13.541900000000169,"committed":false}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesmo job
+FUTEBAS_C5_ATOMIC_END {"jobId":"01a29e36-d68f-77a2-bbe8-ae867fa38e71","date":"2027-01-03","startedAt":"2026-12-22T14:45:23.796Z","committedAt":"2026-12-22T14:45:23.810Z","beforeCommitMs":13.541900000000169,"commitMs":0.30609999999978754,"totalMs":13.853900000000067,"dayCommitted":true,"status":"completed"}
+
+stdout | backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesmo job
+FUTEBAS_C5_DAY_COMMIT {"saveId":"34b078a3-921e-56cf-9c73-9426ea146764","jobId":"01a29e36-d68f-77a2-bbe8-ae867fa38e71","date":"2027-01-03","readMs":0,"calculationMs":0,"writeMs":0,"readStages":{},"calculationStages":{},"writeStages":{},"otherMs":13.541900000000169,"commitMs":0.30609999999978754}
+
+ ✓ backend/tests/integration/finance-ledger.integration.test.ts > TASK-024: dia parcial não publica data antes dos efeitos e retoma pelo mesmo job 1146ms
+ ✓ backend/tests/integration/finance-ledger.integration.test.ts > reconcilia modelo preparado e snapshot, conserva centavos, origem e isolamento por carreira 3533ms
+ ✓ backend/tests/integration/finance-ledger.integration.test.ts > implementa vencimentos, escolha D02, idempotência, worker, API e recovery sem misturar caixa futuro 13521ms
+ ✓ backend/tests/integration/finance-ledger.integration.test.ts > TASK-023 reuses scheduled and settled future installments by economic identity and rejects real conflicts 4851ms
+ × backend/tests/integration/finance-ledger.integration.test.ts > preserves initial payroll through renewal and blocks undated club changes 13311ms
+   → expected undefined to match object { count: 12, …(3) }
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  11:45:16
+   Duration  43.24s (tests 99%)
+
+JSON report written to C:/Pj/FUTEBAS/docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/qa-vitest-phase-2026-12-22/finance-ledger-capture.vitest.json

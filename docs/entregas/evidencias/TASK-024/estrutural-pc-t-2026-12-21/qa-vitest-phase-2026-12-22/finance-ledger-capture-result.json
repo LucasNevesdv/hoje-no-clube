@@ -1,0 +1,10 @@
+﻿{
+    "exitCode":  1,
+    "reporters":  [
+                      "verbose",
+                      "json"
+                  ],
+    "file":  "backend/tests/integration/finance-ledger.integration.test.ts",
+    "elapsedMs":  44419,
+    "at":  "2026-12-22T14:45:59.9043474Z"
+}

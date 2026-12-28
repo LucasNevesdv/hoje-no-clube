@@ -1,0 +1,26 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  backend/tests/integration/ai-revenue-first-day.integration.test.ts [ backend/tests/integration/ai-revenue-first-day.integration.test.ts ]
+Error: AI revenue probe requires isolated QA port 5433
+ ❯ backend/tests/integration/ai-revenue-first-day.integration.test.ts:18:9
+     16| if (url.hostname !== '127.0.0.1' || Number(url.port) !== expectedQaPor…
+     17|     url.pathname !== '/gestor_futebol_test' || url.username !== 'futeb…
+     18|   throw new Error(`AI revenue probe requires isolated QA port ${expect…
+       |         ^
+     19| const admin = createPostgresPool(settings.migratorUrl, 2);
+     20| const composition = createBackendComposition('test');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  backend/tests/integration/c5-small-day.integration.test.ts [ backend/tests/integration/c5-small-day.integration.test.ts ]
+Error: C5 small-day probe requires isolated QA port 5433
+ ❯ backend/tests/integration/c5-small-day.integration.test.ts:16:9
+     14| if (url.hostname !== '127.0.0.1' || Number(url.port) !== expectedQaPor…
+     15|     url.pathname !== '/gestor_futebol_test' || url.username !== 'futeb…
+     16|   throw new Error(`C5 small-day probe requires isolated QA port ${expe…
+       |         ^
+     17| const admin = createPostgresPool(settings.migratorUrl, 2);
+     18| const composition = createBackendComposition('test');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯

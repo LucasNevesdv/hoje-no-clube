@@ -1,0 +1,217 @@
+{
+  "at": "2026-12-21T20:12:10.810Z",
+  "identity": {
+    "db": "gestor_futebol_test",
+    "role": "futebas_migrator",
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "counts": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 45
+  },
+  "statements": [
+    {
+      "calls": "1",
+      "total_exec_time": 848.557,
+      "mean_exec_time": 848.557,
+      "rows": "78328",
+      "shared_blks_hit": "404183",
+      "shared_blks_read": "0",
+      "query": "DELETE FROM save_finance_ai_payroll_details d USING deleted_rows g\n   WHERE d.account_id=g.account_id AND d.save_id=g.save_id\n     AND d.group_obligation_id=g.group_obligation_id\n     AND NOT EXISTS (SELECT $1 FROM saves s\n       WHERE s.account_id=g.account_id AND s.id=g.save_id)"
+    },
+    {
+      "calls": "1",
+      "total_exec_time": 27.572,
+      "mean_exec_time": 27.572,
+      "rows": "0",
+      "shared_blks_hit": "4016",
+      "shared_blks_read": "0",
+      "query": "ALTER TABLE save_finance_ai_payroll_details\n    ADD CONSTRAINT save_finance_ai_payroll_detai_account_id_save_id_group_obl_fkey\n    FOREIGN KEY (account_id,save_id,group_obligation_id)\n    REFERENCES save_finance_ai_payroll_groups(account_id,save_id,group_obligation_id)\n    ON DELETE CASCADE"
+    }
+  ],
+  "functions": [
+    {
+      "funcname": "protect_ai_payroll_record",
+      "calls": "81653",
+      "total_time": 603.206,
+      "self_time": 603.206
+    },
+    {
+      "funcname": "check_ai_payroll_detail_insert",
+      "calls": "16",
+      "total_time": 447.665,
+      "self_time": 447.665
+    },
+    {
+      "funcname": "validate_ai_payroll_group",
+      "calls": "3325",
+      "total_time": 262.225,
+      "self_time": 262.225
+    },
+    {
+      "funcname": "stamp_ai_payroll_group",
+      "calls": "3325",
+      "total_time": 28.791,
+      "self_time": 28.791
+    },
+    {
+      "funcname": "require_ai_payroll_group",
+      "calls": "3325",
+      "total_time": 22.528,
+      "self_time": 22.528
+    },
+    {
+      "funcname": "check_ai_payroll_individual_insert",
+      "calls": "2",
+      "total_time": 1.975,
+      "self_time": 1.975
+    }
+  ],
+  "deletes": [
+    {
+      "calls": "1",
+      "total_exec_time": 3275.1896,
+      "mean_exec_time": 3275.1896,
+      "rows": "1",
+      "query": "DELETE FROM accounts WHERE id=ANY($1::uuid[])"
+    },
+    {
+      "calls": "1",
+      "total_exec_time": 848.557,
+      "mean_exec_time": 848.557,
+      "rows": "78328",
+      "query": "DELETE FROM save_finance_ai_payroll_details d USING deleted_rows g\n   WHERE d.account_id=g.account_id AND d.save_id=g.save_id\n     AND d.group_obligation_id=g.group_obligation_id\n     AND NOT EXISTS (SELECT $1 FROM saves s\n       WHERE s.account_id=g.account_id AND s.id=g.save_id)"
+    },
+    {
+      "calls": "3326",
+      "total_exec_time": 154.98610000000048,
+      "mean_exec_time": 0.04659834636199635,
+      "rows": "13346",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_entries\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"club_id\""
+    },
+    {
+      "calls": "3325",
+      "total_exec_time": 127.63119999999992,
+      "mean_exec_time": 0.03838532330827061,
+      "rows": "9975",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_ai_revenue_details\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"group_obligation_id\""
+    },
+    {
+      "calls": "700",
+      "total_exec_time": 65.22849999999997,
+      "mean_exec_time": 0.09318357142857146,
+      "rows": "6673",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_transactions\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"command_id\""
+    },
+    {
+      "calls": "6673",
+      "total_exec_time": 60.85510000000213,
+      "mean_exec_time": 0.009119601378690249,
+      "rows": "3325",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_ai_payroll_groups\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"group_obligation_id\" AND $4 OPERATOR(pg_catalog.=) \"source_sha256\""
+    },
+    {
+      "calls": "1",
+      "total_exec_time": 58.4159,
+      "mean_exec_time": 58.4159,
+      "rows": "6673",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_obligations\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\""
+    },
+    {
+      "calls": "6673",
+      "total_exec_time": 57.42909999999988,
+      "mean_exec_time": 0.008606189120335676,
+      "rows": "3325",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_ai_revenue_groups\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"group_obligation_id\" AND $4 OPERATOR(pg_catalog.=) \"source_sha256\""
+    },
+    {
+      "calls": "13824",
+      "total_exec_time": 45.62140000000314,
+      "mean_exec_time": 0.0033001591435185052,
+      "rows": "0",
+      "query": "DELETE FROM ONLY \"public\".\"save_world_initializations\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"requested_event_id\""
+    },
+    {
+      "calls": "13824",
+      "total_exec_time": 40.05020000000234,
+      "mean_exec_time": 0.0028971498842592534,
+      "rows": "13824",
+      "query": "DELETE FROM ONLY \"public\".\"event_outbox\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"event_id\""
+    },
+    {
+      "calls": "13824",
+      "total_exec_time": 33.099500000006124,
+      "mean_exec_time": 0.002394350405092585,
+      "rows": "0",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_transactions\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"event_id\""
+    },
+    {
+      "calls": "13824",
+      "total_exec_time": 28.23900000000013,
+      "mean_exec_time": 0.002042751736111113,
+      "rows": "0",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_obligations\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"created_event_id\""
+    },
+    {
+      "calls": "700",
+      "total_exec_time": 18.124599999999983,
+      "mean_exec_time": 0.025892285714285694,
+      "rows": "13824",
+      "query": "DELETE FROM ONLY \"public\".\"events\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"command_id\""
+    },
+    {
+      "calls": "6673",
+      "total_exec_time": 17.265200000000387,
+      "mean_exec_time": 0.002587322044058136,
+      "rows": "0",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_entries\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"transaction_id\" AND $4 OPERATOR(pg_catalog.=) \"source_sha256\""
+    },
+    {
+      "calls": "3326",
+      "total_exec_time": 14.46129999999994,
+      "mean_exec_time": 0.004347955502104624,
+      "rows": "0",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_obligations\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"club_id\""
+    },
+    {
+      "calls": "3326",
+      "total_exec_time": 14.01709999999964,
+      "mean_exec_time": 0.004214401683704133,
+      "rows": "0",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_obligation_alerts\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"club_id\""
+    },
+    {
+      "calls": "6673",
+      "total_exec_time": 6.33709999999955,
+      "mean_exec_time": 0.0009496628203206951,
+      "rows": "0",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_transactions\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\" AND $3 OPERATOR(pg_catalog.=) \"original_transaction_id\" AND $4 OPERATOR(pg_catalog.=) \"source_sha256\""
+    },
+    {
+      "calls": "2",
+      "total_exec_time": 4.5396,
+      "mean_exec_time": 2.2698,
+      "rows": "16674",
+      "query": "DELETE FROM finance_validation_queue WHERE xid=NEW.xid"
+    },
+    {
+      "calls": "1",
+      "total_exec_time": 3.8289,
+      "mean_exec_time": 3.8289,
+      "rows": "3326",
+      "query": "DELETE FROM ONLY \"public\".\"save_finance_openings\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\""
+    },
+    {
+      "calls": "1",
+      "total_exec_time": 1.3029000000000002,
+      "mean_exec_time": 1.3029000000000002,
+      "rows": "700",
+      "query": "DELETE FROM ONLY \"public\".\"command_receipts\" WHERE $1 OPERATOR(pg_catalog.=) \"account_id\" AND $2 OPERATOR(pg_catalog.=) \"save_id\""
+    }
+  ]
+}

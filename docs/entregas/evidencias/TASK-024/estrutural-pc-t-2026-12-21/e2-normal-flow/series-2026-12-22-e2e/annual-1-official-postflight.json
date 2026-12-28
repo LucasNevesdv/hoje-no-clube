@@ -1,0 +1,23 @@
+{
+    "atUtc":  "2026-12-22T13:50:23.4667941Z",
+    "scramRestored":  true,
+    "accountCleanup":  "one verified c5_e2e_* account removed after zero saves/worlds/jobs",
+    "officialCatalogPreserved":  true,
+    "verification":  {
+                         "port":  "5434",
+                         "clubs":  3326,
+                         "owner":  "futebas_migrator",
+                         "saves":  0,
+                         "copies":  0,
+                         "marker":  "futebas:task-004:test",
+                         "worlds":  0,
+                         "cluster":  "7722108184948354668",
+                         "matches":  8232,
+                         "players":  78405,
+                         "accounts":  0,
+                         "database":  "gestor_futebol_test",
+                         "active_jobs":  0,
+                         "active_catalog_sha":  "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+                         "tagged_test_accounts":  0
+                     }
+}

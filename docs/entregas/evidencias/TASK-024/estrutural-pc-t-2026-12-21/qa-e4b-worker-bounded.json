@@ -1,0 +1,231 @@
+{
+  "at": "2026-12-21T18:20:32.138Z",
+  "checks": [
+    {
+      "name": "identity",
+      "passed": true
+    },
+    {
+      "name": "empty-m41",
+      "passed": true
+    },
+    {
+      "name": "fixture-catalog",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "normal-worker-reached-month-end",
+      "passed": true,
+      "worldDate": "2027-01-31"
+    },
+    {
+      "name": "ai-staff-low-cash-whole-group",
+      "passed": true,
+      "group": {
+        "group_obligation_id": "01a299d5-7378-780a-a0eb-51f87f69b7d3",
+        "club_id": "fixture-club-eastfield",
+        "category": "salario_funcionarios",
+        "expected_count": 2,
+        "expected_amount_cents": "100000000001",
+        "state": "overdue",
+        "settlement_transaction_id": null,
+        "details": 2,
+        "sum_cents": "100000000001"
+      }
+    },
+    {
+      "name": "ai-player-group-reconciled",
+      "passed": true,
+      "group": {
+        "group_obligation_id": "01a299d5-7377-7fee-a55c-4f156b231998",
+        "club_id": "fixture-club-eastfield",
+        "category": "salario_jogadores",
+        "expected_count": 1,
+        "expected_amount_cents": "400000",
+        "state": "overdue",
+        "settlement_transaction_id": null,
+        "details": 1,
+        "sum_cents": "400000"
+      }
+    },
+    {
+      "name": "controlled-individual",
+      "passed": true,
+      "count": 50
+    },
+    {
+      "name": "detail-origins-unique",
+      "passed": true,
+      "n": 4,
+      "unique_n": 4
+    },
+    {
+      "name": "ledger-balanced",
+      "passed": true,
+      "entries": 2,
+      "total": "0"
+    },
+    {
+      "name": "group-overdue-event-outbox",
+      "passed": true,
+      "events": 2,
+      "outbox": 2
+    },
+    {
+      "name": "group-overdue-payload-exact",
+      "passed": true,
+      "member_count": "2",
+      "amount_cents": "100000000001",
+      "outbox": 1
+    },
+    {
+      "name": "http-login",
+      "passed": true
+    },
+    {
+      "name": "http-cookie",
+      "passed": true
+    },
+    {
+      "name": "http-pagination-two-distinct-details",
+      "passed": true
+    },
+    {
+      "name": "cascade-clean",
+      "passed": true
+    }
+  ],
+  "steps": [
+    {
+      "claimed": true,
+      "status": "running"
+    },
+    {
+      "claimed": true,
+      "status": "completed"
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 41,
+    "official_players": 78405,
+    "queue": 0,
+    "arm": 0
+  },
+  "initialState": {
+    "worldDate": "2027-01-30",
+    "nextCommitment": {
+      "date": "2027-01-31",
+      "kind": "finance"
+    },
+    "nextMatch": null
+  },
+  "request": {
+    "targetDate": "2027-01-31"
+  },
+  "worldDate": "2027-01-31",
+  "groups": [
+    {
+      "group_obligation_id": "01a299d5-7377-7fee-a55c-4f156b231996",
+      "club_id": "fixture-club-lakeside",
+      "category": "salario_jogadores",
+      "expected_count": 1,
+      "expected_amount_cents": "400000",
+      "state": "settled",
+      "settlement_transaction_id": "01a299d5-737a-7588-890e-e0d9eb252640",
+      "details": 1,
+      "sum_cents": "400000"
+    },
+    {
+      "group_obligation_id": "01a299d5-7377-7fee-a55c-4f156b231998",
+      "club_id": "fixture-club-eastfield",
+      "category": "salario_jogadores",
+      "expected_count": 1,
+      "expected_amount_cents": "400000",
+      "state": "overdue",
+      "settlement_transaction_id": null,
+      "details": 1,
+      "sum_cents": "400000"
+    },
+    {
+      "group_obligation_id": "01a299d5-7378-780a-a0eb-51f87f69b7d3",
+      "club_id": "fixture-club-eastfield",
+      "category": "salario_funcionarios",
+      "expected_count": 2,
+      "expected_amount_cents": "100000000001",
+      "state": "overdue",
+      "settlement_transaction_id": null,
+      "details": 2,
+      "sum_cents": "100000000001"
+    }
+  ],
+  "pagination": {
+    "first": 200,
+    "second": 200,
+    "firstBody": {
+      "payrollDetails": {
+        "groupObligationId": "01a299d5-7378-780a-a0eb-51f87f69b7d3",
+        "clubId": "fixture-club-eastfield",
+        "category": "salario_funcionarios",
+        "competence": "2027-01-01",
+        "dueDate": "2027-01-31",
+        "state": "overdue",
+        "total": 2,
+        "amountCents": "100000000001",
+        "page": 1,
+        "pageSize": 1,
+        "details": [
+          {
+            "sourceType": "salary.staff",
+            "sourceId": "b41e53fe2949fbed5868037fba6f2c50b661f2445fdd11a2c43f420fb63f1434",
+            "installmentNumber": 1,
+            "beneficiaryId": "qa-e4b-staff",
+            "beneficiaryName": "QA Staff",
+            "amountCents": "100000000000",
+            "dueDate": "2027-01-31"
+          }
+        ]
+      }
+    },
+    "secondBody": {
+      "payrollDetails": {
+        "groupObligationId": "01a299d5-7378-780a-a0eb-51f87f69b7d3",
+        "clubId": "fixture-club-eastfield",
+        "category": "salario_funcionarios",
+        "competence": "2027-01-01",
+        "dueDate": "2027-01-31",
+        "state": "overdue",
+        "total": 2,
+        "amountCents": "100000000001",
+        "page": 2,
+        "pageSize": 1,
+        "details": [
+          {
+            "sourceType": "salary.staff",
+            "sourceId": "c1237db913dec916c65fdc1807357c56595ec9816aee9e73dfb85f9244437dd7",
+            "installmentNumber": 1,
+            "beneficiaryId": "qa-e4b-staff-2",
+            "beneficiaryName": "QA Staff 2",
+            "amountCents": "1",
+            "dueDate": "2027-01-31"
+          }
+        ]
+      }
+    }
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 41,
+    "official_players": 78405,
+    "queue": 0,
+    "arm": 0
+  }
+}

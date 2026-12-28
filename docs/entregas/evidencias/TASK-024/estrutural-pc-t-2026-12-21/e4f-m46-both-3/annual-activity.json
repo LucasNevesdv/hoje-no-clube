@@ -1,0 +1,229 @@
+{
+  "samples": [
+    {
+      "at": "2026-12-21T20:38:05.037Z",
+      "clients": [
+        {
+          "pid": 16284,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        },
+        {
+          "pid": 26228,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:38:06.031Z",
+      "clients": [
+        {
+          "pid": 16284,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        },
+        {
+          "pid": 20696,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "active"
+        },
+        {
+          "pid": 26228,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:38:07.040Z",
+      "clients": [
+        {
+          "pid": 16284,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        },
+        {
+          "pid": 20696,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle in transaction"
+        },
+        {
+          "pid": 26228,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:38:08.046Z",
+      "clients": [
+        {
+          "pid": 16284,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        },
+        {
+          "pid": 20696,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "active"
+        },
+        {
+          "pid": 26228,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:38:09.051Z",
+      "clients": [
+        {
+          "pid": 16284,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        },
+        {
+          "pid": 20696,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle in transaction"
+        },
+        {
+          "pid": 26228,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:38:10.053Z",
+      "clients": [
+        {
+          "pid": 16284,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        },
+        {
+          "pid": 20696,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "active"
+        },
+        {
+          "pid": 26228,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:38:11.060Z",
+      "clients": [
+        {
+          "pid": 16284,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        },
+        {
+          "pid": 20696,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "active"
+        },
+        {
+          "pid": 26228,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:38:12.067Z",
+      "clients": [
+        {
+          "pid": 16284,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        },
+        {
+          "pid": 20696,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "active"
+        },
+        {
+          "pid": 26228,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:38:13.070Z",
+      "clients": [
+        {
+          "pid": 16284,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        },
+        {
+          "pid": 20696,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "active"
+        },
+        {
+          "pid": 26228,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T20:38:14.077Z",
+      "clients": [
+        {
+          "pid": 16284,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        },
+        {
+          "pid": 20696,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "active"
+        },
+        {
+          "pid": 26228,
+          "datname": "gestor_futebol_test",
+          "application_name": "task024-e4-m46-both-3",
+          "state": "idle"
+        }
+      ]
+    }
+  ],
+  "invalid": []
+}

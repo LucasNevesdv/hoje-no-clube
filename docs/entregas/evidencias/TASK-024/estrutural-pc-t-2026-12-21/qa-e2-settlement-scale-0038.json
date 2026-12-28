@@ -1,0 +1,122 @@
+{
+  "at": "2026-12-21T17:24:52.918Z",
+  "batches": [
+    {
+      "size": 100,
+      "writeMs": 18.027599999999893,
+      "queueBeforeCommit": 100,
+      "commitMs": 25.822000000000003,
+      "totalMs": 52.58770000000004,
+      "totalRows": 100,
+      "settleWriteMs": 32.07050000000004,
+      "settleQueueBeforeCommit": 200,
+      "settleCommitMs": 41.864599999999996,
+      "settleTotalMs": 79.00890000000004
+    },
+    {
+      "size": 1000,
+      "writeMs": 225.17230000000006,
+      "queueBeforeCommit": 1000,
+      "commitMs": 94.17060000000015,
+      "totalMs": 325.8188000000001,
+      "totalRows": 1100,
+      "settleWriteMs": 689.8367000000001,
+      "settleQueueBeforeCommit": 2000,
+      "settleCommitMs": 167.59860000000003,
+      "settleTotalMs": 867.1045999999999
+    },
+    {
+      "size": 5000,
+      "writeMs": 4071.7862999999998,
+      "queueBeforeCommit": 5000,
+      "commitMs": 86.07950000000073,
+      "totalMs": 4175.7033,
+      "totalRows": 6100,
+      "settleWriteMs": 15480.397900000002,
+      "settleQueueBeforeCommit": 10000,
+      "settleCommitMs": 2832.4202000000005,
+      "settleTotalMs": 18332.9801
+    }
+  ],
+  "checks": [
+    {
+      "name": "qa-identity",
+      "passed": true
+    },
+    {
+      "name": "preflight-empty-m38",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "batch-persisted-100",
+      "passed": true,
+      "rows": 100
+    },
+    {
+      "name": "due-count-100",
+      "passed": true,
+      "rows": 100
+    },
+    {
+      "name": "settled-persisted-100",
+      "passed": true,
+      "rows": 100
+    },
+    {
+      "name": "batch-persisted-1000",
+      "passed": true,
+      "rows": 1100
+    },
+    {
+      "name": "due-count-1000",
+      "passed": true,
+      "rows": 1000
+    },
+    {
+      "name": "settled-persisted-1000",
+      "passed": true,
+      "rows": 1000
+    },
+    {
+      "name": "batch-persisted-5000",
+      "passed": true,
+      "rows": 6100
+    },
+    {
+      "name": "due-count-5000",
+      "passed": true,
+      "rows": 5000
+    },
+    {
+      "name": "settled-persisted-5000",
+      "passed": true,
+      "rows": 5000
+    },
+    {
+      "name": "postflight-clean",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 38,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 38,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  }
+}

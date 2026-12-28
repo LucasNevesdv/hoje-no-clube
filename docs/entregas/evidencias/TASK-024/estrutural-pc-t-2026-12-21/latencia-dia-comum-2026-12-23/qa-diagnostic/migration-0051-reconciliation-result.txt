@@ -1,0 +1,4 @@
+﻿BEGIN
+DO
+COMMIT
+{"database" : "gestor_futebol_test", "port" : 5434, "cluster" : "7722108184948354668", "version" : "0051_controlled_club_history", "checksum" : "8aaabb61fdbbc9afa9060e3497dc6583ac80f260e85846064239c34227e888c1", "accounts" : 0, "saves" : 0, "copies" : 0, "jobs" : 0, "migrations" : 53, "latest" : "0053_recovery_chunk_limit"}

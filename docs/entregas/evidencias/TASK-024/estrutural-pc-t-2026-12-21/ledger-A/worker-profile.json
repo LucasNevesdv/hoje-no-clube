@@ -1,0 +1,144 @@
+{
+  "at": "2026-12-21T13:37:36.123Z",
+  "note": "Inclusive timings; nested labels must not be summed",
+  "samples": {
+    "worker.initialization": {
+      "calls": 375,
+      "totalMs": 564.6631999998929,
+      "maxMs": 7.277500000000032,
+      "rows": 0
+    },
+    "uow.checkout:worker.recurring": {
+      "calls": 479,
+      "totalMs": 6.294099999929472,
+      "maxMs": 0.15899999999999181,
+      "rows": 0
+    },
+    "uow.begin:worker.recurring": {
+      "calls": 479,
+      "totalMs": 38.51339999994934,
+      "maxMs": 1.987699999997858,
+      "rows": 0
+    },
+    "uow.sql.SELECT:worker.recurring": {
+      "calls": 1623,
+      "totalMs": 1022.653199999887,
+      "maxMs": 8.295199999999966,
+      "rows": 0
+    },
+    "uow.body:worker.recurring": {
+      "calls": 479,
+      "totalMs": 8995.321499999893,
+      "maxMs": 231.47760000000198,
+      "rows": 0
+    },
+    "uow.commit:worker.recurring": {
+      "calls": 479,
+      "totalMs": 6355.275499999991,
+      "maxMs": 255.45539999999892,
+      "rows": 0
+    },
+    "uow.sql.INSERT:worker.recurring": {
+      "calls": 728,
+      "totalMs": 5977.054400000018,
+      "maxMs": 134.3230999999978,
+      "rows": 0
+    },
+    "uow.sql.UPDATE:worker.recurring": {
+      "calls": 208,
+      "totalMs": 67.64759999998722,
+      "maxMs": 1.703799999999319,
+      "rows": 0
+    },
+    "worker.recurring": {
+      "calls": 375,
+      "totalMs": 15416.125200000075,
+      "maxMs": 462.52040000000125,
+      "rows": 0
+    },
+    "uow.checkout:worker.world": {
+      "calls": 850,
+      "totalMs": 10.185400000058848,
+      "maxMs": 0.11189999999999145,
+      "rows": 0
+    },
+    "uow.begin:worker.world": {
+      "calls": 850,
+      "totalMs": 66.0044000000994,
+      "maxMs": 0.45060000000000855,
+      "rows": 0
+    },
+    "uow.sql.SELECT:worker.world": {
+      "calls": 5280,
+      "totalMs": 2073.4722000000957,
+      "maxMs": 18.30370000000039,
+      "rows": 0
+    },
+    "uow.body:worker.world": {
+      "calls": 850,
+      "totalMs": 37737.050899999944,
+      "maxMs": 951.0683999999965,
+      "rows": 0
+    },
+    "uow.commit:worker.world": {
+      "calls": 850,
+      "totalMs": 21772.870100000157,
+      "maxMs": 1282.874499999998,
+      "rows": 0
+    },
+    "uow.sql.INSERT:worker.world": {
+      "calls": 2365,
+      "totalMs": 24005.565999999846,
+      "maxMs": 458.4475999999995,
+      "rows": 0
+    },
+    "uow.sql.UPDATE:worker.world": {
+      "calls": 896,
+      "totalMs": 344.70660000012975,
+      "maxMs": 3.1768000000010943,
+      "rows": 0
+    },
+    "worker.world": {
+      "calls": 375,
+      "totalMs": 60054.98449999993,
+      "maxMs": 2235.362200000003,
+      "rows": 0
+    },
+    "uow.checkout:worker.due": {
+      "calls": 271,
+      "totalMs": 2.7340999999069027,
+      "maxMs": 0.046600000001490116,
+      "rows": 0
+    },
+    "uow.begin:worker.due": {
+      "calls": 271,
+      "totalMs": 20.125899999980902,
+      "maxMs": 0.4356999999981781,
+      "rows": 0
+    },
+    "uow.body:worker.due": {
+      "calls": 271,
+      "totalMs": 303.0263999999406,
+      "maxMs": 14.891299999999319,
+      "rows": 0
+    },
+    "uow.commit:worker.due": {
+      "calls": 271,
+      "totalMs": 24.51050000009127,
+      "maxMs": 0.5996999999988475,
+      "rows": 0
+    },
+    "worker.due": {
+      "calls": 271,
+      "totalMs": 358.9088000001284,
+      "maxMs": 15.796199999997043,
+      "rows": 0
+    },
+    "uow.sql.WITH:worker.world": {
+      "calls": 29,
+      "totalMs": 62.09389999999621,
+      "maxMs": 3.8114999999997963,
+      "rows": 0
+    }
+  }
+}

@@ -1,0 +1,30 @@
+﻿{
+    "calendar":  "crossed",
+    "diagnostics":  true,
+    "cliExitCode":  1,
+    "elapsedMs":  133949,
+    "scramRestored":  true,
+    "scramHash":  "31D448B0A1AC990CEFCEDAF037BACE7EF9ADD9A3A57B5442A0F0FE3241621647",
+    "postflightCounts":  {
+                             "accounts":  0,
+                             "saves":  0,
+                             "copies":  0,
+                             "jobs":  0,
+                             "active_jobs":  0,
+                             "migrations":  53,
+                             "latest_migration":  "0053_recovery_chunk_limit",
+                             "players":  78405,
+                             "clubs":  3326,
+                             "matches":  8232,
+                             "countries":  96,
+                             "divisions":  200,
+                             "active_catalog":  1
+                         },
+    "ownedFixtureBeforeCleanup":  {
+                                      "value":  [
+
+                                                ],
+                                      "Count":  0
+                                  },
+    "testCommand":  "node node_modules/@playwright/test/cli.js test frontend/tests/e2e/task024-c5.spec.ts --workers=1 --output \u003crunDir\u003e/playwright-results"
+}

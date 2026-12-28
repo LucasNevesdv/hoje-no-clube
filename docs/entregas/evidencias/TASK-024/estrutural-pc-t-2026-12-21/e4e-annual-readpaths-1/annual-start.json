@@ -1,0 +1,15 @@
+{
+  "saveId": "d6261df9-e7c0-567e-a56a-741c6f6e0239",
+  "clubId": "c_000b22ada279b05f",
+  "creationMs": 259.49300000000005,
+  "requestMs": 13.482799999999997,
+  "worldDate": "2027-01-01",
+  "targetDate": "2027-01-31",
+  "node": "v26.14.0",
+  "metadata": {
+    "source_sha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "world_base_version": 1,
+    "rules_version": 2,
+    "seed": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

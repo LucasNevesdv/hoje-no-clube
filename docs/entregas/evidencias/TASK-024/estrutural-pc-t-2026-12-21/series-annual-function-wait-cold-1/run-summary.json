@@ -1,0 +1,12 @@
+{
+    "startedUtc":  "2026-12-22T13:19:32.1604246Z",
+    "completedUtc":  "2026-12-22T13:21:55.6113783Z",
+    "elapsedSeconds":  143.451,
+    "exitCode":  0,
+    "command":  "npm run test:world-time:official -- backend/tests/integration/world-time-official.integration.test.ts",
+    "target":  "127.0.0.1:5434/gestor_futebol_test",
+    "pgAppName":  "task024-e0-annual-wait-cold-1",
+    "calendar":  "annual",
+    "functionStats":  "enabled",
+    "waitSampler":  "enabled"
+}

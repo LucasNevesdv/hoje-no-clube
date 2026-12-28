@@ -1,0 +1,23 @@
+{
+  "id": {
+    "db": "gestor_futebol_test",
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "marker": "futebas:task-004:test"
+  },
+  "index": {
+    "indexname": "save_finance_ai_payroll_groups_group_lookup_idx",
+    "indexdef": "CREATE INDEX save_finance_ai_payroll_groups_group_lookup_idx ON public.save_finance_ai_payroll_groups USING btree (group_obligation_id, account_id, save_id)"
+  },
+  "migration": {
+    "version": "0042_ai_payroll_header_lookup",
+    "checksum": "9b022783ed6037dae3495183031759846cafc85ac7c89a499e27dff2bd538507"
+  },
+  "counts": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "queue": 0,
+    "arm": 0
+  }
+}

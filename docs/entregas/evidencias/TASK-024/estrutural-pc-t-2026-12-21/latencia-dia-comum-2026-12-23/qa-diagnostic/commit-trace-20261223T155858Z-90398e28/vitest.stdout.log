@@ -1,0 +1,100 @@
+
+ RUN  v5.1.0 C:/Pj/FUTEBAS
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-99db-7827-8b88-34afa778af1f","requestStartedAt":"2026-12-23T15:59:01.074Z","acceptedAt":"2026-12-23T15:59:01.085Z","requestMs":11.155100000000061,"targetDate":"2027-07-02","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a452-7c4f-9a4c-d4e0999fcf4d","requestStartedAt":"2026-12-23T15:59:03.753Z","acceptedAt":"2026-12-23T15:59:03.763Z","requestMs":10.36140000000023,"targetDate":"2027-07-03","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a475-7a40-bcf7-166d3ea85595","requestStartedAt":"2026-12-23T15:59:03.789Z","acceptedAt":"2026-12-23T15:59:03.798Z","requestMs":9.012399999999616,"targetDate":"2027-07-04","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a497-7aa5-b5d5-2c82ae8f2f67","requestStartedAt":"2026-12-23T15:59:03.824Z","acceptedAt":"2026-12-23T15:59:03.832Z","requestMs":8.284400000000005,"targetDate":"2027-07-05","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a4ba-7c19-86af-e07c50d40dba","requestStartedAt":"2026-12-23T15:59:03.858Z","acceptedAt":"2026-12-23T15:59:03.867Z","requestMs":8.737900000000081,"targetDate":"2027-07-06","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a4dc-7b32-af70-d9aa00d2882d","requestStartedAt":"2026-12-23T15:59:03.893Z","acceptedAt":"2026-12-23T15:59:03.901Z","requestMs":7.955599999999777,"targetDate":"2027-07-07","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a4fc-7e24-9ef9-6c5aa1c094f2","requestStartedAt":"2026-12-23T15:59:03.926Z","acceptedAt":"2026-12-23T15:59:03.934Z","requestMs":7.949900000000071,"targetDate":"2027-07-08","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a523-74c7-96c1-43ad2a361eb2","requestStartedAt":"2026-12-23T15:59:03.964Z","acceptedAt":"2026-12-23T15:59:03.972Z","requestMs":7.76279999999997,"targetDate":"2027-07-09","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a543-7ae7-a74e-c1bbb20747cc","requestStartedAt":"2026-12-23T15:59:03.996Z","acceptedAt":"2026-12-23T15:59:04.004Z","requestMs":8.277500000000146,"targetDate":"2027-07-10","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a563-7109-bdd1-49bba45a449a","requestStartedAt":"2026-12-23T15:59:04.028Z","acceptedAt":"2026-12-23T15:59:04.036Z","requestMs":8.114700000000084,"targetDate":"2027-07-11","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a583-78bb-9b65-7722e4c54e79","requestStartedAt":"2026-12-23T15:59:04.060Z","acceptedAt":"2026-12-23T15:59:04.068Z","requestMs":7.763799999999719,"targetDate":"2027-07-12","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a5a3-74ee-bac1-38b6a4ff51b1","requestStartedAt":"2026-12-23T15:59:04.092Z","acceptedAt":"2026-12-23T15:59:04.100Z","requestMs":7.605599999999868,"targetDate":"2027-07-13","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a5c1-7915-a141-baeab80ba134","requestStartedAt":"2026-12-23T15:59:04.123Z","acceptedAt":"2026-12-23T15:59:04.130Z","requestMs":7.5945999999999,"targetDate":"2027-07-14","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a5e0-711c-a612-60d2248f8110","requestStartedAt":"2026-12-23T15:59:04.153Z","acceptedAt":"2026-12-23T15:59:04.161Z","requestMs":7.540999999999713,"targetDate":"2027-07-15","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a600-7c0d-b1af-6f64da11c8f5","requestStartedAt":"2026-12-23T15:59:04.185Z","acceptedAt":"2026-12-23T15:59:04.193Z","requestMs":7.674399999999878,"targetDate":"2027-07-16","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a620-7150-b5df-99bab32315b6","requestStartedAt":"2026-12-23T15:59:04.218Z","acceptedAt":"2026-12-23T15:59:04.225Z","requestMs":7.548200000000179,"targetDate":"2027-07-17","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a63f-7792-997b-ed1a89a11ab5","requestStartedAt":"2026-12-23T15:59:04.248Z","acceptedAt":"2026-12-23T15:59:04.255Z","requestMs":7.446600000000217,"targetDate":"2027-07-18","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a65e-76a6-ab64-2d5b9c8092bc","requestStartedAt":"2026-12-23T15:59:04.279Z","acceptedAt":"2026-12-23T15:59:04.286Z","requestMs":7.303600000000188,"targetDate":"2027-07-19","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a67c-7296-8fd1-01beb70cac6e","requestStartedAt":"2026-12-23T15:59:04.309Z","acceptedAt":"2026-12-23T15:59:04.317Z","requestMs":7.469299999999748,"targetDate":"2027-07-20","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a69b-7412-a4b4-8ac2a32ce200","requestStartedAt":"2026-12-23T15:59:04.341Z","acceptedAt":"2026-12-23T15:59:04.348Z","requestMs":7.440899999999601,"targetDate":"2027-07-21","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a6ba-7c82-9344-379d6281b7d7","requestStartedAt":"2026-12-23T15:59:04.372Z","acceptedAt":"2026-12-23T15:59:04.379Z","requestMs":7.487100000000282,"targetDate":"2027-07-22","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a6d8-7de5-8bf3-07da3db1b9de","requestStartedAt":"2026-12-23T15:59:04.402Z","acceptedAt":"2026-12-23T15:59:04.409Z","requestMs":7.397600000000239,"targetDate":"2027-07-23","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a6f6-7fbb-8305-f5f86496b371","requestStartedAt":"2026-12-23T15:59:04.432Z","acceptedAt":"2026-12-23T15:59:04.439Z","requestMs":7.336900000000242,"targetDate":"2027-07-24","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a717-72ab-be24-1041e068f107","requestStartedAt":"2026-12-23T15:59:04.464Z","acceptedAt":"2026-12-23T15:59:04.471Z","requestMs":7.485599999999977,"targetDate":"2027-07-25","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a734-7476-96e7-2953976f3530","requestStartedAt":"2026-12-23T15:59:04.493Z","acceptedAt":"2026-12-23T15:59:04.501Z","requestMs":7.5341000000007625,"targetDate":"2027-07-26","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a752-7efc-be42-7c789316b5de","requestStartedAt":"2026-12-23T15:59:04.523Z","acceptedAt":"2026-12-23T15:59:04.530Z","requestMs":7.727200000000266,"targetDate":"2027-07-27","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a776-7395-a14f-79ae170de94f","requestStartedAt":"2026-12-23T15:59:04.553Z","acceptedAt":"2026-12-23T15:59:04.567Z","requestMs":13.965700000000652,"targetDate":"2027-07-28","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a795-70e4-a122-190e02aa4671","requestStartedAt":"2026-12-23T15:59:04.590Z","acceptedAt":"2026-12-23T15:59:04.598Z","requestMs":7.505199999999604,"targetDate":"2027-07-29","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a7b4-71d1-94df-c176bb7d1ce3","requestStartedAt":"2026-12-23T15:59:04.620Z","acceptedAt":"2026-12-23T15:59:04.629Z","requestMs":8.653700000000754,"targetDate":"2027-07-30","replayed":false}
+
+stdout | backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+FUTEBAS_C5_JOB_ACCEPTED {"jobId":"01a2a3a0-a7d3-7dfd-8a3b-bcfd54bc0605","requestStartedAt":"2026-12-23T15:59:04.652Z","acceptedAt":"2026-12-23T15:59:04.660Z","requestMs":7.32589999999982,"targetDate":"2027-07-31","replayed":false}
+
+ ❯ backend/tests/integration/world-time-official.integration.test.ts (1 test | 1 failed) 42005ms
+   × TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida 32111ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  12:59:00
+   Duration  42.34s (tests 99%)

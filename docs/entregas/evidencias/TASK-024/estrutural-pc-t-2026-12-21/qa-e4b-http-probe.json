@@ -1,0 +1,129 @@
+{
+  "at": "2026-12-21T19:15:25.051Z",
+  "samples": [],
+  "identity": {
+    "db": "gestor_futebol_test",
+    "port": 5433,
+    "cluster": "7719575185206327136",
+    "marker": "futebas:task-004:test"
+  },
+  "health": {
+    "elapsedMs": 17.757900000000063,
+    "status": 404
+  },
+  "overview": {
+    "elapsedMs": 75.18780000000004,
+    "status": 200,
+    "clubId": "c_00190b8166af917c",
+    "entryCount": 4,
+    "groupIds": [
+      "01a29a04-e7b9-7e65-bfc2-ab377b1929bb"
+    ]
+  },
+  "detailPages": [
+    {
+      "status": 200,
+      "total": 18,
+      "amountCents": "11815000",
+      "rows": [
+        {
+          "sourceId": "0921027345227b17c0ef218ee1ebe9a12b939070365bc6b94f985057db44fc65",
+          "amountCents": "3275000"
+        },
+        {
+          "sourceId": "dc214422d1448d99dba038fa83866c76a98e408030a5c86804371db0a63966dc",
+          "amountCents": "350000"
+        },
+        {
+          "sourceId": "cefd1b0d232302a33c8507d70ddf49031a2dba20a5f6e6a34208c89e67f44655",
+          "amountCents": "350000"
+        },
+        {
+          "sourceId": "4f810d8862291860673dcd71b88326b2ecc35ca64dbbfdad2aac428246167765",
+          "amountCents": "520000"
+        },
+        {
+          "sourceId": "2d8352f4fbad3cefbfbc1b3e664748f6455093b08c1da2bcaca094ad7a143ccd",
+          "amountCents": "400000"
+        },
+        {
+          "sourceId": "4ee336bd5fb02b6ea05da7c50aead139df2f4a50befe143aae60e543daf34c3c",
+          "amountCents": "455000"
+        },
+        {
+          "sourceId": "625e48979d77c79c2327f4b004557f78f5fc985decdc5e11bc7ac3fd29da98b9",
+          "amountCents": "180000"
+        },
+        {
+          "sourceId": "47fcdbe3fc3a7d7bc07abd6daf9b04ff7a2bbeacc8169fb9cbe37e115ca16267",
+          "amountCents": "880000"
+        },
+        {
+          "sourceId": "505456e5982df888164062cad608d10650b41feb75752dfdce82a787628d5390",
+          "amountCents": "400000"
+        },
+        {
+          "sourceId": "fa6d5890a1e00011cc326a6d32113dbf35a507f436adf21b0b6c1ea60e658307",
+          "amountCents": "110000"
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "total": 18,
+      "amountCents": "11815000",
+      "rows": [
+        {
+          "sourceId": "0bd4fdf47f856364af564ba5b2ccc3d1ae47ad50f270a06b3a1127cfe99861aa",
+          "amountCents": "1000000"
+        },
+        {
+          "sourceId": "57c0f9b1001c44804b661d9b9876eb05d620b92590350f9a41cc9255668d25dd",
+          "amountCents": "400000"
+        },
+        {
+          "sourceId": "a623edb66a63004e7458f3a85f16b726999b9c3bf74394c25c0a735eab86e15e",
+          "amountCents": "1145000"
+        },
+        {
+          "sourceId": "f46d556097b57095696b6db7c355cb8247abed3502e275dfe1074a467e435a88",
+          "amountCents": "320000"
+        },
+        {
+          "sourceId": "222f3fa41615e53dc4823ae585984d9a8e77f247a460fc56ac3b8fd681890d87",
+          "amountCents": "590000"
+        },
+        {
+          "sourceId": "008b44cbda7babbe1cec751aceabe60bec9c224592abf6df3ce843498c57a2ce",
+          "amountCents": "520000"
+        },
+        {
+          "sourceId": "212b326df42bf67b591a4b931fbafeec6f6ba6411029f1912ddb5cba2ea147fd",
+          "amountCents": "520000"
+        },
+        {
+          "sourceId": "149ef57694797e512cf6437be8f30743947bc74204ef5be62880de236d846812",
+          "amountCents": "400000"
+        }
+      ]
+    }
+  ],
+  "browser": {
+    "navigationMs": 2680.9599000000003,
+    "url": "http://127.0.0.1:5187/career/5eb67bd7-59d3-5b89-b16d-de3454602ea8/finance",
+    "disclosure": true,
+    "detail": true,
+    "detailItems": 18,
+    "controlledReturn": true
+  },
+  "phone844": {
+    "disclosure": true,
+    "items": 18,
+    "horizontalOverflow": false
+  },
+  "phone667": {
+    "disclosure": true,
+    "items": 18,
+    "horizontalOverflow": false
+  }
+}

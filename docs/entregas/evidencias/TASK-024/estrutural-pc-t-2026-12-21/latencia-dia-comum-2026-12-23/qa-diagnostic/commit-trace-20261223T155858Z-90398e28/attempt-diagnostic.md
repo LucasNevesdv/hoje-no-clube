@@ -1,0 +1,9 @@
+# Trace de 31/07: gate rejeitado por linha idle de `pg_stat_activity`
+
+O artefato original [`crossed-commit-trace.json`](crossed-commit-trace.json) permanece **INCONCLUSIVE** e não foi reescrito. O teste saiu com código 1. A captura contém `FUTEBAS_C5_DAY_COMMIT` da data alvo, um único PID de worker e delta de **uma** chamada de `public.validate_finance_batch`, com `totalTimeMs=15.507,949`. O `FUTEBAS_C5_ATOMIC_END` desse step registra `beforeCommitMs=9.938,183` e `commitMs=15.598,640` (total 25.536,826 ms).
+
+A análise das amostras já gravadas encontrou **62** linhas `query=COMMIT, state=active` no mesmo PID, com um único `backend_xid=32220` e um único `query_start`. Também há **duas** linhas `query=COMMIT` em estado idle, sem XID; `pg_stat_activity` conservou a última query após o término da transação. O harness incluiu essas linhas idle em `commitClients`, gerando conjunto de XIDs/query_start inválido. O ajuste filtra apenas `query=COMMIT AND state=active` para atribuição da transação; as linhas idle continuam em `appClients` e no controle de clientes/identidade.
+
+Essa releitura sustenta a atribuição temporal da chamada à janela exclusiva de `runStep`, **não** um vínculo XID intrínseco de `pg_stat_user_functions` nem uma correção de produto. A decisão automática desta tentativa continua rejeitada; a próxima execução deve comprovar o gate corrigido antes de declarar prova aceita.
+
+O [`result.json`](result.json), [`preflight.json`](preflight.json) e [`postflight.json`](postflight.json) confirmam restauração segura: 0 contas/saves/mundos/cópias/jobs/clientes, catálogo e migrations iguais, `stats_reset=NULL` antes/depois, mesmo início do postmaster, HBA no hash baseline, override de papel removido, SHA-256 da função/triggers idêntico e nenhum erro de restauração. Nenhuma nova execução PostgreSQL acompanhou este ajuste.

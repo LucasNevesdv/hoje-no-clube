@@ -1,0 +1,126 @@
+﻿{
+    "runId":  "2026-12-23T14-15-16-297Z-94cb7b6d",
+    "calendar":  "crossed",
+    "records":  30,
+    "daily":  29,
+    "dailyOver1500":  21,
+    "dailyMaxMs":  7534.1842,
+    "firstDay":  {
+                     "from":  "2027-07-01",
+                     "to":  "2027-07-02",
+                     "phase":  "daily",
+                     "status":  "completed_and_ui_refreshed",
+                     "clickToFirstDurableCompletedMs":  7411.0097000000005,
+                     "clickToUsableUiMs":  7534.1842,
+                     "elapsedMs":  7534.18
+                 },
+    "monthEnd":  {
+                     "from":  "2027-07-30",
+                     "to":  "2027-07-31",
+                     "phase":  "month_end_1",
+                     "status":  "completed_and_ui_refreshed",
+                     "clickToFirstDurableCompletedMs":  27075.114499999996,
+                     "clickToUsableUiMs":  27406.5585,
+                     "elapsedMs":  27406.56
+                 },
+    "functionStatsBefore":  {
+                                "value":  [
+
+                                          ],
+                                "Count":  0
+                            },
+    "functionStatsAfter":  {
+                               "value":  [
+                                             {
+                                                 "schema":  "public",
+                                                 "function":  "validate_finance_batch",
+                                                 "calls":  11,
+                                                 "totalMs":  16419.732,
+                                                 "selfMs":  16419.732
+                                             },
+                                             {
+                                                 "schema":  "public",
+                                                 "function":  "validate_ai_group_batch",
+                                                 "calls":  11,
+                                                 "totalMs":  842.393,
+                                                 "selfMs":  842.393
+                                             },
+                                             {
+                                                 "schema":  "public",
+                                                 "function":  "queue_ai_group_validation",
+                                                 "calls":  22,
+                                                 "totalMs":  84.086,
+                                                 "selfMs":  84.086
+                                             },
+                                             {
+                                                 "schema":  "public",
+                                                 "function":  "queue_finance_obligation_validation",
+                                                 "calls":  12,
+                                                 "totalMs":  72.103,
+                                                 "selfMs":  72.103
+                                             },
+                                             {
+                                                 "schema":  "public",
+                                                 "function":  "queue_finance_transaction_validation",
+                                                 "calls":  2,
+                                                 "totalMs":  35.563,
+                                                 "selfMs":  35.563
+                                             }
+                                         ],
+                               "Count":  5
+                           },
+    "monthEndFinance":  {
+                            "payrollMembers":  78318,
+                            "obligations":  3355,
+                            "settlements":  6683,
+                            "payrollGroups":  3325,
+                            "receipts":  429,
+                            "entrySqlMs":  4263.2195,
+                            "events":  10246,
+                            "processorMs":  9727.4758,
+                            "persistedPayrollDetails":  0,
+                            "individualPlayerObligations":  30,
+                            "writeMs":  7963.4367
+                        },
+    "monthEndAtomic":  {
+                           "beforeCommitMs":  9752.5623,
+                           "commitMs":  16252.951,
+                           "totalMs":  26005.5166
+                       },
+    "sampler":  {
+                    "samples":  18,
+                    "maximumActiveMs":  16367,
+                    "allWaitEventNull":  true
+                },
+    "postflight":  {
+                       "accounts":  0,
+                       "saves":  0,
+                       "copies":  0,
+                       "jobs":  0,
+                       "active_jobs":  0,
+                       "migrations":  53,
+                       "latest_migration":  "0053_recovery_chunk_limit",
+                       "players":  78405,
+                       "clubs":  3326,
+                       "matches":  8232,
+                       "countries":  96,
+                       "divisions":  200,
+                       "active_catalog":  1
+                   },
+    "trackFunctionsReset":  {
+                                "port":  5434,
+                                "cluster":  "7722108184948354668",
+                                "db":  "gestor_futebol_test",
+                                "track_functions":  "none",
+                                "dbOverrides":  [
+
+                                                ],
+                                "appRoleOverrides":  [
+
+                                                     ],
+                                "accounts":  0,
+                                "saves":  0,
+                                "copies":  0,
+                                "jobs":  0
+                            }
+}

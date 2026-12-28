@@ -1,0 +1,32 @@
+﻿{
+    "capturedAt":  "2026-12-22T16:59:40.5897146Z",
+    "target":  {
+                   "port":  5434,
+                   "host":  "127.0.0.1",
+                   "database":  "gestor_futebol_test",
+                   "systemId":  "7722108184948354668"
+               },
+    "method":  "single read-only pg_stat_activity query; no cancel/update",
+    "backends":  [
+                     {
+                         "pid":  4172,
+                         "queryClass":  "OTHER",
+                         "state":  "idle",
+                         "queryAgeMs":  7916,
+                         "queryExcerpt":  "SELECT s.account_id,c.login FROM auth_sessions s JOIN account_credentials c ON c.account_id=s.account_id WHERE s.token...",
+                         "applicationName":  "gestor-de-futebol",
+                         "waitEventType":  "Client",
+                         "waitEvent":  "ClientRead"
+                     },
+                     {
+                         "pid":  9696,
+                         "queryClass":  "OTHER",
+                         "state":  "idle",
+                         "queryAgeMs":  600,
+                         "queryExcerpt":  "WITH candidate AS (SELECT id FROM save_world_advance_jobs WHERE status IN (\u003cliteral\u003e,\u003cliteral\u003e,\u003cliteral\u003e) AND (lease_until IS...)",
+                         "applicationName":  "gestor-de-futebol",
+                         "waitEventType":  "Client",
+                         "waitEvent":  "ClientRead"
+                     }
+                 ]
+}

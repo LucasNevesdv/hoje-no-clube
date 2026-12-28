@@ -1,0 +1,38 @@
+{
+    "run":  "annual-1",
+    "testStatus":  "FAIL",
+    "failure":  {
+                    "from":  "2027-01-30",
+                    "to":  "2027-01-31",
+                    "phase":  "month_end_1",
+                    "clickToUsableUiMs":  11931.603,
+                    "limitMs":  10000,
+                    "excessMs":  1931.603,
+                    "result":  "DB/job reached completed and UI assertions passed, but elapsed assertion failed"
+                },
+    "networkTrace":  {
+                         "continueRequestAtUtc":  "2026-12-22T13:54:36.710Z",
+                         "continueResponseStatus":  202,
+                         "continueResponseMs":  12.765,
+                         "worldTimePollsAfter":  {
+                                                     "firstAtUtc":  "2026-12-22T13:54:36.725Z",
+                                                     "lastAtUtc":  "2026-12-22T13:54:48.523Z",
+                                                     "intervalApproximatelyMs":  1500,
+                                                     "individualResponseMs":  "~11-15"
+                                                 },
+                         "limitation":  "Network trace does not expose worker transaction duration or deferred COMMIT timing."
+                     },
+    "backendTiming":  "Not recoverable from retained artifacts: E2E afterAll deleted the career after the assertion, and C5 worker stdout was not persisted in test-results; do not infer worker duration from the UI duration.",
+    "runElapsedSeconds":  89.113,
+    "saveId":  "e04d32c5-b017-5fd4-98be-5f0b94819b4c",
+    "accountCleanup":  "E2E afterAll cleanup completed; postflight verifies zero accounts/saves/worlds/copies/jobs",
+    "evidence":  {
+                     "runSummary":  "annual-1-run.json",
+                     "postflight":  "annual-1-postflight.json",
+                     "progressScreenshot":  "C:/Pj/FUTEBAS/docs/entregas/evidencias/TASK-024/estrutural-pc-t-2026-12-21/e2-normal-flow/2026-12-22T13-53-36-698Z-5941e1d3/progress-desktop.png",
+                     "failureScreenshot":  "test-results/task024-c5-TASK-024-offici-b5f34--click-to-usable-day-timing/test-failed-1.png",
+                     "errorContext":  "test-results/task024-c5-TASK-024-offici-b5f34--click-to-usable-day-timing/error-context.md",
+                     "trace":  "test-results/task024-c5-TASK-024-offici-b5f34--click-to-usable-day-timing/trace.zip",
+                     "traceContainsAuth":  "local Playwright trace includes ephemeral session cookie; do not publish or commit"
+                 }
+}

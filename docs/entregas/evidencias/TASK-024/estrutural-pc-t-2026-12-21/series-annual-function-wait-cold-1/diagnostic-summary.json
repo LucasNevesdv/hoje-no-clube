@@ -1,0 +1,52 @@
+{
+    "run":  {
+                "command":  "npm run test:world-time:official -- backend/tests/integration/world-time-official.integration.test.ts",
+                "result":  "PASS 1/1",
+                "elapsedSeconds":  143.451,
+                "target":  "127.0.0.1:5434/gestor_futebol_test",
+                "pgAppName":  "task024-e0-annual-wait-cold-1",
+                "calendar":  "annual"
+            },
+    "annual":  {
+                   "days":  31,
+                   "monthlyTotalMs":  14424.280799999999,
+                   "activityWaitEvidence":  "Not persisted: harness writes activity JSON only under WORLD_TIME_CLEAN_PROFILE=1; that flag was intentionally not set because it resets PostgreSQL statistics."
+               },
+    "jan31":  {
+                  "totalMs":  8085.205599999999,
+                  "workerMs":  8076.9337,
+                  "requestMs":  8.271899999999732,
+                  "commitMs":  1141.6301000000003,
+                  "readMs":  1089.134,
+                  "calculationMs":  655.9228000000003,
+                  "writeMs":  5169.107800000001,
+                  "validatorFunctions":  [
+                                             {
+                                                 "function":  "public.validate_ai_group_batch",
+                                                 "calls":  1,
+                                                 "totalTimeMs":  898.2219999999998,
+                                                 "selfTimeMs":  898.2219999999998
+                                             },
+                                             {
+                                                 "function":  "public.validate_finance_batch",
+                                                 "calls":  1,
+                                                 "totalTimeMs":  212.30500000000006,
+                                                 "selfTimeMs":  212.30500000000006
+                                             }
+                                         ],
+                  "validatorsCombinedSelfMs":  1110.527,
+                  "trackFunctions":  "all"
+              },
+    "settingsRestored":  {
+                             "trackFunctions":  "none",
+                             "source":  "default",
+                             "scramRestored":  true,
+                             "postflight":  "postflight.json"
+                         },
+    "evidence":  {
+                     "timings":  "annual-daily-timings.json",
+                     "enable":  "instrumentation-enabled.json",
+                     "run":  "run-summary.json",
+                     "postflight":  "postflight.json"
+                 }
+}

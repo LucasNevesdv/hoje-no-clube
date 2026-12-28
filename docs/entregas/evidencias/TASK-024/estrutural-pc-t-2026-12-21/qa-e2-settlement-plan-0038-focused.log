@@ -1,0 +1,141 @@
+              Buffers: shared hit=212
+
+duration: 2938.713 ms  plan:
+Query Text: WITH queued AS (
+    SELECT q.account_id,q.save_id,q.key,q.key::uuid transaction_id
+      FROM finance_validation_queue q
+     WHERE q.xid=NEW.xid AND q.kind='tx'
+       AND NOT EXISTS (
+         SELECT 1 FROM save_finance_obligations o
+         JOIN finance_validation_queue oq ON oq.xid=q.xid AND oq.kind='obligation_update'
+           AND oq.account_id=o.account_id AND oq.save_id=o.save_id AND oq.key=o.obligation_id::text
+         WHERE o.account_id=q.account_id AND o.save_id=q.save_id
+           AND o.settlement_transaction_id=q.key::uuid AND o.state='settled'
+       )
+  ), rows_to_check AS (
+    SELECT q.key,t.transaction_type,t.amount_cents,t.original_transaction_id,
+      e1.entry_number n1,e1.club_id c1,e1.account_code a1,e1.amount_cents v1,e1.counterparty_club_id p1,
+      e2.entry_number n2,e2.club_id c2,e2.account_code a2,e2.amount_cents v2,e2.counterparty_club_id p2,
+      original.amount_cents original_amount,
+      o1.entry_number on1,o1.club_id oc1,o1.account_code oa1,o1.amount_cents ov1,o1.counterparty_club_id op1,
+      o2.entry_number on2,o2.club_id oc2,o2.account_code oa2,o2.amount_cents ov2,o2.counterparty_club_id op2
+    FROM queued q
+    LEFT JOIN save_finance_transactions t ON t.account_id=q.account_id AND t.save_id=q.save_id
+      AND t.transaction_id=q.transaction_id
+    LEFT JOIN save_finance_entries e1 ON e1.account_id=q.account_id AND e1.save_id=q.save_id
+      AND e1.transaction_id=q.transaction_id AND e1.entry_number=1
+    LEFT JOIN save_finance_entries e2 ON e2.account_id=q.account_id AND e2.save_id=q.save_id
+      AND e2.transaction_id=q.transaction_id AND e2.entry_number=2
+    LEFT JOIN save_finance_transactions original ON original.account_id=q.account_id AND original.save_id=q.save_id
+      AND original.transaction_id=t.original_transaction_id
+    LEFT JOIN save_finance_entries o1 ON o1.account_id=q.account_id AND o1.save_id=q.save_id
+      AND o1.transaction_id=t.original_transaction_id AND o1.entry_number=1
+    LEFT JOIN save_finance_entries o2 ON o2.account_id=q.account_id AND o2.save_id=q.save_id
+      AND o2.transaction_id=t.original_transaction_id AND o2.entry_number=2
+  ), errors AS (
+    SELECT key,CASE
+      WHEN transaction_type IS NULL THEN 'finance transaction header is missing'
+      WHEN n1 IS NULL OR n2 IS NULL OR v1::numeric+v2::numeric<>0
+        THEN 'finance transaction postings must balance to zero'
+      WHEN transaction_type='club_transfer' AND (
+        a1='cash' AND a2='cash' AND c1<>c2 AND p1=c2 AND p2=c1
+        AND ((v1=amount_cents AND v2=-amount_cents) OR (v2=amount_cents AND v1=-amount_cents))
+      ) IS NOT TRUE THEN 'club transfer postings do not match both clubs and the transfer amount'
+      WHEN transaction_type='infrastructure_financing' AND (
+        c1=c2 AND p1 IS NULL AND p2 IS NULL AND
+        ((a1='cash' AND v1=amount_cents AND a2='infrastructure_debt' AND v2=-amount_cents)
+         OR (a2='cash' AND v2=amount_cents AND a1='infrastructure_debt' AND v1=-amount_cents))
+      ) IS NOT TRUE THEN 'infrastructure financing must pair cash with debt for one club'
+      WHEN transaction_type='obligation_payment' AND p1 IS NOT NULL AND p2 IS NOT NULL AND (
+        a1='cash' AND a2='cash' AND c1<>c2 AND p1=c2 AND p2=c1
+        AND ((v1=-amount_cents AND v2=amount_cents) OR (v2=-amount_cents AND v1=amount_cents))
+      ) IS NOT TRUE THEN 'club obligation payment postings must transfer cash between both clubs'
+      WHEN transaction_type='obligation_payment' AND (p1 IS NULL OR p2 IS NULL) AND (
+        p1 IS NULL AND p2 IS NULL AND c1=c2 AND
+        ((a1='cash' AND v1=-amount_cents AND a2='operational_expense' AND v2=amount_cents)
+         OR (a2='cash' AND v2=-amount_cents AND a1='operational_expense' AND v1=amount_cents))
+      ) IS NOT TRUE THEN 'external obligation payment must pair cash with an operating expense'
+      WHEN transaction_type='obligation_receipt' AND p1 IS NOT NULL AND p2 IS NOT NULL AND (
+        a1='cash' AND a2='cash' AND c1<>c2 AND p1=c2 AND p2=c1
+        AND ((v1=amount_cents AND v2=-amount_cents) OR (v2=amount_cents AND v1=-amount_cents))
+      ) IS NOT TRUE THEN 'club obligation receipt postings must transfer cash between both clubs'
+      WHEN transaction_type='obligation_receipt' AND (p1 IS NULL OR p2 IS NULL) AND (
+        p1 IS NULL AND p2 IS NULL AND c1=c2 AND
+        ((a1='cash' AND v1=amount_cents AND a2='operational_revenue' AND v2=-amount_cents)
+         OR (a2='cash' AND v2=amount_cents AND a1='operational_revenue' AND v1=-amount_cents))
+      ) IS NOT TRUE THEN 'external obligation receipt must pair cash with earned operating revenue'
+      WHEN transaction_type='movement_reversal' AND (
+        original_transaction_id IS NOT NULL AND amount_cents=original_amount
+        AND on1 IS NOT NULL AND on2 IS NOT NULL
+        AND c1=oc1 AND c2=oc2 AND a1=oa1 AND a2=oa2
+        AND p1 IS NOT DISTINCT FROM op1 AND p2 IS NOT DISTINCT FROM op2
+        AND v1=-ov1 AND v2=-ov2
+      ) IS NOT TRUE THEN 'reversal postings must exactly negate the original transaction'
+      ELSE NULL END message
+    FROM rows_to_check
+  )
+  SELECT message,key                          FROM errors WHERE message IS NOT NULL LIMIT 1
+Limit  (cost=2.13..59.86 rows=1 width=64) (actual time=2938.710..2938.712 rows=0.00 loops=1)
+  Buffers: shared hit=560612
+  ->  Nested Loop Left Join  (cost=2.13..59.86 rows=1 width=64) (actual time=2938.709..2938.711 rows=0.00 loops=1)
+        Join Filter: ((o2.account_id = q.account_id) AND (o2.save_id = q.save_id))
+        Filter: (CASE WHEN (t.transaction_type IS NULL) THEN 'finance transaction header is missing'::text WHEN ((e1.entry_number IS NULL) OR (e2.entry_number IS NULL) OR (((e1.amount_cents)::numeric + (e2.amount_cents)::numeric) <> '0'::numeric)) THEN 'finance transaction postings must balance to zero'::text WHEN ((t.transaction_type = 'club_transfer'::text) AND (((e1.account_code = 'cash'::text) AND (e2.account_code = 'cash'::text) AND (e1.club_id <> e2.club_id) AND (e1.counterparty_club_id = e2.club_id) AND (e2.counterparty_club_id = e1.club_id) AND (((e1.amount_cents = t.amount_cents) AND (e2.amount_cents = (- t.amount_cents))) OR ((e2.amount_cents = t.amount_cents) AND (e1.amount_cents = (- t.amount_cents))))) IS NOT TRUE)) THEN 'club transfer postings do not match both clubs and the transfer amount'::text WHEN ((t.transaction_type = 'infrastructure_financing'::text) AND (((e1.club_id = e2.club_id) AND (e1.counterparty_club_id IS NULL) AND (e2.counterparty_club_id IS NULL) AND (((e1.account_code = 'cash'::text) AND (e1.amount_cents = t.amount_cents) AND (e2.account_code = 'infrastructure_debt'::text) AND (e2.amount_cents = (- t.amount_cents))) OR ((e2.account_code = 'cash'::text) AND (e2.amount_cents = t.amount_cents) AND (e1.account_code = 'infrastructure_debt'::text) AND (e1.amount_cents = (- t.amount_cents))))) IS NOT TRUE)) THEN 'infrastructure financing must pair cash with debt for one club'::text WHEN ((t.transaction_type = 'obligation_payment'::text) AND (e1.counterparty_club_id IS NOT NULL) AND (e2.counterparty_club_id IS NOT NULL) AND (((e1.account_code = 'cash'::text) AND (e2.account_code = 'cash'::text) AND (e1.club_id <> e2.club_id) AND (e1.counterparty_club_id = e2.club_id) AND (e2.counterparty_club_id = e1.club_id) AND (((e1.amount_cents = (- t.amount_cents)) AND (e2.amount_cents = t.amount_cents)) OR ((e2.amount_cents = (- t.amount_cents)) AND (e1.amount_cents = t.amount_cents)))) IS NOT TRUE)) THEN 'club obligation payment postings must transfer cash between both clubs'::text WHEN ((t.transaction_type = 'obligation_payment'::text) AND ((e1.counterparty_club_id IS NULL) OR (e2.counterparty_club_id IS NULL)) AND (((e1.counterparty_club_id IS NULL) AND (e2.counterparty_club_id IS NULL) AND (e1.club_id = e2.club_id) AND (((e1.account_code = 'cash'::text) AND (e1.amount_cents = (- t.amount_cents)) AND (e2.account_code = 'operational_expense'::text) AND (e2.amount_cents = t.amount_cents)) OR ((e2.account_code = 'cash'::text) AND (e2.amount_cents = (- t.amount_cents)) AND (e1.account_code = 'operational_expense'::text) AND (e1.amount_cents = t.amount_cents)))) IS NOT TRUE)) THEN 'external obligation payment must pair cash with an operating expense'::text WHEN ((t.transaction_type = 'obligation_receipt'::text) AND (e1.counterparty_club_id IS NOT NULL) AND (e2.counterparty_club_id IS NOT NULL) AND (((e1.account_code = 'cash'::text) AND (e2.account_code = 'cash'::text) AND (e1.club_id <> e2.club_id) AND (e1.counterparty_club_id = e2.club_id) AND (e2.counterparty_club_id = e1.club_id) AND (((e1.amount_cents = t.amount_cents) AND (e2.amount_cents = (- t.amount_cents))) OR ((e2.amount_cents = t.amount_cents) AND (e1.amount_cents = (- t.amount_cents))))) IS NOT TRUE)) THEN 'club obligation receipt postings must transfer cash between both clubs'::text WHEN ((t.transaction_type = 'obligation_receipt'::text) AND ((e1.counterparty_club_id IS NULL) OR (e2.counterparty_club_id IS NULL)) AND (((e1.counterparty_club_id IS NULL) AND (e2.counterparty_club_id IS NULL) AND (e1.club_id = e2.club_id) AND (((e1.account_code = 'cash'::text) AND (e1.amount_cents = t.amount_cents) AND (e2.account_code = 'operational_revenue'::text) AND (e2.amount_cents = (- t.amount_cents))) OR ((e2.account_code = 'cash'::text) AND (e2.amount_cents = t.amount_cents) AND (e1.account_code = 'operational_revenue'::text) AND (e1.amount_cents = (- t.amount_cents))))) IS NOT TRUE)) THEN 'external obligation receipt must pair cash with earned operating revenue'::text WHEN ((t.transaction_type = 'movement_reversal'::text) AND (((t.original_transaction_id IS NOT NULL) AND (t.amount_cents = original.amount_cents) AND (o1.entry_number IS NOT NULL) AND (o2.entry_number IS NOT NULL) AND (e1.club_id = o1.club_id) AND (e2.club_id = o2.club_id) AND (e1.account_code = o1.account_code) AND (e2.account_code = o2.account_code) AND (NOT (e1.counterparty_club_id IS DISTINCT FROM o1.counterparty_club_id)) AND (NOT (e2.counterparty_club_id IS DISTINCT FROM o2.counterparty_club_id)) AND (e1.amount_cents = (- o1.amount_cents)) AND (e2.amount_cents = (- o2.amount_cents))) IS NOT TRUE)) THEN 'reversal postings must exactly negate the original transaction'::text ELSE NULL::text END IS NOT NULL)
+        Buffers: shared hit=560612
+        ->  Nested Loop Left Join  (cost=1.85..54.29 rows=1 width=334) (actual time=2938.709..2938.710 rows=0.00 loops=1)
+              Join Filter: ((o1.account_id = q.account_id) AND (o1.save_id = q.save_id))
+              Buffers: shared hit=560612
+              ->  Nested Loop Left Join  (cost=1.56..49.17 rows=1 width=261) (actual time=2938.708..2938.710 rows=0.00 loops=1)
+                    Join Filter: ((original.account_id = q.account_id) AND (original.save_id = q.save_id))
+                    Buffers: shared hit=560612
+                    ->  Nested Loop Left Join  (cost=1.28..47.90 rows=1 width=253) (actual time=2938.708..2938.709 rows=0.00 loops=1)
+                          Buffers: shared hit=560612
+                          ->  Nested Loop Left Join  (cost=0.99..39.58 rows=1 width=180) (actual time=2938.707..2938.708 rows=0.00 loops=1)
+                                Buffers: shared hit=560612
+                                ->  Nested Loop Left Join  (cost=0.70..31.26 rows=1 width=107) (actual time=2938.707..2938.708 rows=0.00 loops=1)
+                                      Buffers: shared hit=560612
+                                      ->  Index Only Scan using finance_validation_queue_pkey on finance_validation_queue q  (cost=0.41..22.95 rows=1 width=64) (actual time=2938.707..2938.707 rows=0.00 loops=1)
+                                            Index Cond: ((xid = '147534'::xid8) AND (kind = 'tx'::text))
+                                            Filter: (NOT EXISTS(SubPlan 1))
+                                            Rows Removed by Filter: 5000
+                                            Heap Fetches: 5000
+                                            Index Searches: 1
+                                            Buffers: shared hit=560612
+                                            SubPlan 1
+                                              ->  Nested Loop  (cost=0.70..14.52 rows=1 width=0) (actual time=0.587..0.587 rows=1.00 loops=5000)
+                                                    Join Filter: (oq.key = (o.obligation_id)::text)
+                                                    Rows Removed by Join Filter: 2500
+                                                    Buffers: shared hit=555591
+                                                    ->  Index Scan using save_finance_obligations_account_id_save_id_settlement_tran_key on save_finance_obligations o  (cost=0.29..6.06 rows=1 width=48) (actual time=0.002..0.002 rows=1.00 loops=5000)
+                                                          Index Cond: ((account_id = q.account_id) AND (save_id = q.save_id) AND (settlement_transaction_id = (q.key)::uuid))
+                                                          Filter: (state = 'settled'::text)
+                                                          Index Searches: 5000
+                                                          Buffers: shared hit=15000
+                                                    ->  Index Only Scan using finance_validation_queue_pkey on finance_validation_queue oq  (cost=0.41..8.44 rows=1 width=64) (actual time=0.004..0.361 rows=2500.50 loops=5000)
+                                                          Index Cond: ((xid = q.xid) AND (kind = 'obligation_update'::text) AND (account_id = q.account_id) AND (save_id = q.save_id))
+                                                          Heap Fetches: 12502500
+                                                          Index Searches: 5000
+                                                          Buffers: shared hit=540591
+                                      ->  Index Scan using save_finance_transactions_account_id_save_id_transaction_id_key on save_finance_transactions t  (cost=0.29..8.31 rows=1 width=91) (never executed)
+                                            Index Cond: ((account_id = q.account_id) AND (save_id = q.save_id) AND (transaction_id = (q.key)::uuid))
+                                            Index Searches: 0
+                                ->  Index Scan using save_finance_entries_pkey on save_finance_entries e1  (cost=0.29..8.31 rows=1 width=121) (never executed)
+                                      Index Cond: ((account_id = q.account_id) AND (save_id = q.save_id) AND (transaction_id = (q.key)::uuid) AND (entry_number = 1))
+                                      Index Searches: 0
+                          ->  Index Scan using save_finance_entries_pkey on save_finance_entries e2  (cost=0.29..8.31 rows=1 width=121) (never executed)
+                                Index Cond: ((account_id = q.account_id) AND (save_id = q.save_id) AND (transaction_id = (q.key)::uuid) AND (entry_number = 2))
+                                Index Searches: 0
+                    ->  Index Scan using save_finance_transactions_pkey on save_finance_transactions original  (cost=0.28..1.26 rows=1 width=56) (never executed)
+                          Index Cond: (transaction_id = t.original_transaction_id)
+                          Index Searches: 0
+              ->  Index Scan using save_finance_entries_pkey on save_finance_entries o1  (cost=0.29..5.11 rows=1 width=121) (never executed)
+                    Index Cond: ((transaction_id = t.original_transaction_id) AND (entry_number = 1))
+                    Index Searches: 0
+        ->  Index Scan using save_finance_entries_pkey on save_finance_entries o2  (cost=0.29..5.11 rows=1 width=121) (never executed)
+              Index Cond: ((transaction_id = t.original_transaction_id) AND (entry_number = 2))
+              Index Searches: 0
+
+duration: 92.538 ms  plan:
+Query Text: WITH queued AS (
+    SELECT DISTINCT ON (q.account_id,q.save_id,q.key) q.account_id,q.save_id,q.key,q.kind,
+      q.key::uuid obligation_id
+      FROM finance_validation_queue q

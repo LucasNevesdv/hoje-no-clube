@@ -1,0 +1,21 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  backend/tests/integration/world-time-official.integration.test.ts > TASK-024 oficial: calendário anual/cruzado usa base preparada e compromisso real sem fixture de partida
+error: permission denied for table finance_validation_queue
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ backend/tests/integration/world-time-official.integration.test.ts:263:24
+    261|         // deferred validation at COMMIT receive auto_explain instrume…
+    262|         await diagnosticTx.query("SET LOCAL auto_explain.log_min_durat…
+    263|         const observed=await diagnosticTx.query<{pid:number;xid:string…
+       |                        ^
+    264|           pg_backend_pid() pid,pg_current_xact_id()::text xid,
+    265|           coalesce(jsonb_object_agg(q.kind,q.n),'{}'::jsonb) kinds
+ ❯ PostgresUnitOfWork.execute backend/src/modules/save-context/infrastructure/postgres/postgres-unit-of-work.ts:34:22
+ ❯ WorldAdvance.runAtomicDay backend/src/modules/world-time/application/world-advance.ts:300:20
+ ❯ WorldAdvance.runStep backend/src/modules/world-time/application/world-advance.ts:251:22
+ ❯ probe backend/tests/integration/world-time-official.integration.test.ts:476:28
+ ❯ runNormalWorker backend/tests/integration/world-time-official.integration.test.ts:79:30
+ ❯ backend/tests/integration/world-time-official.integration.test.ts:569:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯

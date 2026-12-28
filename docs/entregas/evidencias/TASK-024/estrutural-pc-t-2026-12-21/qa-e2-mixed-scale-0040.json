@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-21T17:31:42.621Z",
+  "batches": [
+    {
+      "size": 100,
+      "writeMs": 19.41809999999998,
+      "queueBeforeCommit": 100,
+      "settleWriteMs": 47.381200000000035,
+      "settleQueueBeforeCommit": 300,
+      "settleCommitMs": 72.12789999999995,
+      "settleTotalMs": 125.13900000000001,
+      "totalMs": 152.33230000000003
+    },
+    {
+      "size": 1000,
+      "writeMs": 358.92539999999997,
+      "queueBeforeCommit": 1000,
+      "settleWriteMs": 490.02120000000014,
+      "settleQueueBeforeCommit": 3000,
+      "settleCommitMs": 70.41530000000012,
+      "settleTotalMs": 572.6997000000001,
+      "totalMs": 940.7110000000001
+    },
+    {
+      "size": 5000,
+      "writeMs": 3662.983,
+      "queueBeforeCommit": 5000,
+      "settleWriteMs": 6132.6341999999995,
+      "settleQueueBeforeCommit": 15000,
+      "settleCommitMs": 167.7380000000012,
+      "settleTotalMs": 6321.8396999999995,
+      "totalMs": 10003.2248
+    }
+  ],
+  "checks": [
+    {
+      "name": "qa-identity",
+      "passed": true
+    },
+    {
+      "name": "preflight-empty-m40",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "due-count-100",
+      "passed": true,
+      "rows": 100
+    },
+    {
+      "name": "settled-persisted-100",
+      "passed": true,
+      "rows": 100
+    },
+    {
+      "name": "due-count-1000",
+      "passed": true,
+      "rows": 1000
+    },
+    {
+      "name": "settled-persisted-1000",
+      "passed": true,
+      "rows": 1000
+    },
+    {
+      "name": "due-count-5000",
+      "passed": true,
+      "rows": 5000
+    },
+    {
+      "name": "settled-persisted-5000",
+      "passed": true,
+      "rows": 5000
+    },
+    {
+      "name": "postflight-clean",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 40,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 40,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  }
+}

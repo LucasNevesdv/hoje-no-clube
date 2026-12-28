@@ -1,0 +1,8 @@
+{
+    "startedUtc":  "2026-12-22T13:25:10.2230248Z",
+    "completedUtc":  "2026-12-22T13:25:11.1209586Z",
+    "cluster":  "7722108184948354668",
+    "port":  5434,
+    "settingAfterRestart":  "all|7722108184948354668",
+    "scope":  "only isolated QA cluster data directory"
+}

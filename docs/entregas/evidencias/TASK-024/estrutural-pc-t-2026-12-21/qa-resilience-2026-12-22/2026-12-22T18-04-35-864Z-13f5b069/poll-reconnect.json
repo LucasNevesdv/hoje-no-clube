@@ -1,0 +1,10 @@
+{
+  "from": "2027-07-04",
+  "to": "2027-07-05",
+  "blockedPolls": 2,
+  "jobsBefore": 3,
+  "jobsAfter": 4,
+  "replayCount": 2,
+  "replayedKeysMatch": true,
+  "outcome": "CONFIRMADO: polling reconectou e a resposta perdida foi recuperada com a mesma chave/job"
+}

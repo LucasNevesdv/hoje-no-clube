@@ -1,0 +1,912 @@
+﻿{
+    "queriedAtUtc":  "2026-12-23T13:50:23.5629681Z",
+    "identity":  {
+                     "port":  5434,
+                     "cluster":  "7722108184948354668",
+                     "database":  "gestor_futebol_test",
+                     "owner":  "futebas_migrator",
+                     "marker":  "futebas:task-004:test",
+                     "accounts":  0,
+                     "saves":  0,
+                     "save_worlds":  0,
+                     "copies":  0,
+                     "jobs":  0,
+                     "applied_checksum":  "8aaabb61fdbbc9afa9060e3497dc6583ac80f260e85846064239c34227e888c1",
+                     "migrationChecksums":  [
+                                                {
+                                                    "version":  "0001_persistence_core",
+                                                    "checksum":  "bc4068d5c053357375423ba7ef6378a78a239c39330067d62952ea40247d84f7"
+                                                },
+                                                {
+                                                    "version":  "0002_versioned_catalog",
+                                                    "checksum":  "8a7cd87fb7f494b8ddeb75346413748295f8678b69c7b45d4e5dcb096aa6e5b4"
+                                                },
+                                                {
+                                                    "version":  "0003_preserve_season_types",
+                                                    "checksum":  "2c54be719dcb06bb1b3c2418bdf5bc2527b7f29d5a79d8847c12ce35fdd45f84"
+                                                },
+                                                {
+                                                    "version":  "0004_identity_reconciliation",
+                                                    "checksum":  "4e8214dc17574c1af353f94146a9d609ece411a76e559d230f24ff773d456700"
+                                                },
+                                                {
+                                                    "version":  "0005_identity_reference_cascade",
+                                                    "checksum":  "efa2ac9db6cff197082de7dd645385b985373be5117b99d438a5494fbed546fd"
+                                                },
+                                                {
+                                                    "version":  "0006_identity_candidate_sources",
+                                                    "checksum":  "6fa127070e565553df0a9b45195aa36726848103521dc92fb546fb4dda3c8955"
+                                                },
+                                                {
+                                                    "version":  "0007_server_authentication",
+                                                    "checksum":  "644331acfc0c270f1e033448c7cc9f3a7b5b6b8a4a8832e74123fb6c1b5b148e"
+                                                },
+                                                {
+                                                    "version":  "0008_save_lifecycle",
+                                                    "checksum":  "d9cbf77057f93b1acd63b8063531604bcf9d79df927ac7a2f84e8dc109709d97"
+                                                },
+                                                {
+                                                    "version":  "0009_world_initialization",
+                                                    "checksum":  "fc5d9f24679c5d552935de2c38e4a7c8482c2ef7a606e24c230dc2392d48e6e6"
+                                                },
+                                                {
+                                                    "version":  "0010_world_initialization_cascade",
+                                                    "checksum":  "3d93f4c7a5f7c6060cd5e109eaa67d35c32331dc199ca5eaf16330c1c7542133"
+                                                },
+                                                {
+                                                    "version":  "0011_world_player_contracts_club_idx",
+                                                    "checksum":  "917bc562526550f6834898c96cf020bbf59ec739fd7110aea7223877e44c0a49"
+                                                },
+                                                {
+                                                    "version":  "0012_pre_entry_alignment",
+                                                    "checksum":  "97a346cbffab5f8878cbc1fa83ea4b38735ae73cf8587f670438c4faf46d3f98"
+                                                },
+                                                {
+                                                    "version":  "0013_save_format_recovery",
+                                                    "checksum":  "d48575892b0d54e04048804ad246f220c895f37de8364ce5146d14965181cfb8"
+                                                },
+                                                {
+                                                    "version":  "0014_manager_name",
+                                                    "checksum":  "7ce01116ce36dd085487145178866de7b0c9ece7607a0505353da511ba9703ad"
+                                                },
+                                                {
+                                                    "version":  "0015_prepared_world_base",
+                                                    "checksum":  "f61d061cd264f844123ca175574dc391a357a7219fed6fdeb1c87d72b35bf875"
+                                                },
+                                                {
+                                                    "version":  "0016_prepared_world_current_version",
+                                                    "checksum":  "9f652bf354ce4badc65a1b560b794458596a9db04977c657109fccf0bd7b1243"
+                                                },
+                                                {
+                                                    "version":  "0017_pre_entry_match_discipline",
+                                                    "checksum":  "1a7e85bd558a5e0e765d7e15c7c25d81b3df7d582e35c2eb2da00f274558a9d8"
+                                                },
+                                                {
+                                                    "version":  "0018_world_player_directory_indexes",
+                                                    "checksum":  "29954158276083c4af915fdb955079e3b48a25ae3d4a9a870b0bdefaadd6c550"
+                                                },
+                                                {
+                                                    "version":  "0019_confirmed_tactics",
+                                                    "checksum":  "29a109b5c96a581969a2a3cc75a59faab68e26c5f150829249c4d1bae62835e0"
+                                                },
+                                                {
+                                                    "version":  "0020_finance_ledger",
+                                                    "checksum":  "02cc561862f4d4698f783c55116457c532951d473e264ccfebcabd06ee09d4ec"
+                                                },
+                                                {
+                                                    "version":  "0021_tactics_choices_and_order",
+                                                    "checksum":  "af2f18ef4a4dc77ccfbfa5c862e1e8d1768b8e429a0aca66f984453122fcce57"
+                                                },
+                                                {
+                                                    "version":  "0022_world_base_statement_invalidation",
+                                                    "checksum":  "0ea4f6d25dd567f46a0fd768787e9f96936c6bc439fbac199be6cf38d03bc899"
+                                                },
+                                                {
+                                                    "version":  "0023_finance_obligations",
+                                                    "checksum":  "957b17cdb92cbbd86f3120696e000803bfa1261bd5786f4d05eb2872030ec377"
+                                                },
+                                                {
+                                                    "version":  "0024_validate_interclub_obligations",
+                                                    "checksum":  "737232372284bb43cfac8f0c99b5e1ed33989db971d53bf14411766ddb6d8019"
+                                                },
+                                                {
+                                                    "version":  "0025_recurring_contract_terms",
+                                                    "checksum":  "ace12d8254f65213d6213828630e8229a6843496fa010db530955bafa9b98f11"
+                                                },
+                                                {
+                                                    "version":  "0026_salary_term_overlap_guard",
+                                                    "checksum":  "93420f264376868d321c7b1bd982495f661e1111bee68ba7058d7c11c217fd31"
+                                                },
+                                                {
+                                                    "version":  "0027_recurring_schedule_progress",
+                                                    "checksum":  "aa37b411b30327b72e97836ebfef6f2b9747805c8bd1d70cf6a7b6b606484ea5"
+                                                },
+                                                {
+                                                    "version":  "0028_world_advance",
+                                                    "checksum":  "5b577b9f77ff41a98201a3715b45f7d9c9f9de6915ad9ae3fea238664272001a"
+                                                },
+                                                {
+                                                    "version":  "0029_finance_cascade_indexes",
+                                                    "checksum":  "09b8c4c345e229297f406c62560c60fb9a6dc0a76c522f4c56177f39c1977f05"
+                                                },
+                                                {
+                                                    "version":  "0030_world_time_lookup_indexes",
+                                                    "checksum":  "e245088b7d4303ba8f79a64d1e3267142c0a08ad23786f0953080c1e02a425e5"
+                                                },
+                                                {
+                                                    "version":  "0031_validate_finance_event_payload",
+                                                    "checksum":  "ab628f5c5f794ba8e217f38a3066f2dad39d92265693ce549a2ec49d2f580c4e"
+                                                },
+                                                {
+                                                    "version":  "0032_finance_ledger_append_only",
+                                                    "checksum":  "2de7ad6a5fffa865c6a8c252bbeec7dbdeee61f7b326cf3eda3d71b1f44bf54c"
+                                                },
+                                                {
+                                                    "version":  "0033_finance_read_indexes_and_fk_cleanup",
+                                                    "checksum":  "2d86212447e64181bf612ce7ef9b31c005e3dc00e783880a043f9450c81ec8fd"
+                                                },
+                                                {
+                                                    "version":  "0034_finance_validation_batch",
+                                                    "checksum":  "b2a88c3d1bcdcbabdb4e5703f93d90df11dcaa319974a597dde3ffe2de43e118"
+                                                },
+                                                {
+                                                    "version":  "0035_restore_obligation_save_cascade",
+                                                    "checksum":  "849dd9ba133903763ae19e938e126b45094982e0684470e4abe7dddff467c069"
+                                                },
+                                                {
+                                                    "version":  "0036_finance_validation_efficiency",
+                                                    "checksum":  "94d768bc4e0a7fc02643c862325d86cd1bbb8d4ab58c30720186b8daacfdf590"
+                                                },
+                                                {
+                                                    "version":  "0037_restore_obligation_creation_revalidation",
+                                                    "checksum":  "ac1dce60d844252f8f4f166699fa338a86769f6b564144b2fc32e2b986ac51cc"
+                                                },
+                                                {
+                                                    "version":  "0038_finance_validation_direct_queue",
+                                                    "checksum":  "076b37fa4df8acdef97c05661b75d95d78e4293806a7de602a4d7550109a7ae9"
+                                                },
+                                                {
+                                                    "version":  "0039_finance_validation_set_based_tx_coverage",
+                                                    "checksum":  "2295b3f9a473ef012e84c24485a0e8c9ba7e8084a2fc87041288844477034147"
+                                                },
+                                                {
+                                                    "version":  "0040_finance_validation_set_difference",
+                                                    "checksum":  "b65c1ef71eece5eb38f121a2d7bf59781853a4a1762c3445933ba90ee1a5a516"
+                                                },
+                                                {
+                                                    "version":  "0041_ai_payroll_groups",
+                                                    "checksum":  "35d2222bc846451a7f27e19087654a8fbddf6e8b9770c8658bef59a9d2255291"
+                                                },
+                                                {
+                                                    "version":  "0042_ai_payroll_header_lookup",
+                                                    "checksum":  "9b022783ed6037dae3495183031759846cafc85ac7c89a499e27dff2bd538507"
+                                                },
+                                                {
+                                                    "version":  "0043_ai_catalog_revenue_groups",
+                                                    "checksum":  "39fc4bbb681d7fc888e69d5ea2706877e500a2981feaa3e4a03690941f1793bf"
+                                                },
+                                                {
+                                                    "version":  "0044_guard_ai_payroll_detail_cardinality",
+                                                    "checksum":  "9ab26224df8c3040ef1363679d3909950f4c9c1fc552ad9db91b840f909f8689"
+                                                },
+                                                {
+                                                    "version":  "0045_ai_revenue_header_lookup",
+                                                    "checksum":  "9f9613d63a051ba7648c9fd3d63e8c16c5dbcdba299bfa49e25571ec55f87614"
+                                                },
+                                                {
+                                                    "version":  "0046_ai_payroll_detail_integrity_without_fk",
+                                                    "checksum":  "af39050a2ee9ab3070affd35177f53d9c9683215c4de60a447e3f4f20cd882a8"
+                                                },
+                                                {
+                                                    "version":  "0047_batch_ai_group_integrity",
+                                                    "checksum":  "134b88273b72b563a1e79f467c37e76bc5794bacc880a597bff7fba1d9f1ae36"
+                                                },
+                                                {
+                                                    "version":  "0048_finance_cash_balance_lookup",
+                                                    "checksum":  "2226b62e179e656f9b855d241ef7c1a6c8bdd6526c22a530b27abbcf12485c9f"
+                                                },
+                                                {
+                                                    "version":  "0049_ai_group_validation_set_aggregate",
+                                                    "checksum":  "839b1a67de768cfcb206bc4de96cff533ec5f99180b7929f108d5e186b018f53"
+                                                },
+                                                {
+                                                    "version":  "0050_ai_payroll_aggregate_details",
+                                                    "checksum":  "8d8ba6cd5a798cd83372cff63e797d79a1a68dc0a010e6aeb874f4b327feb107"
+                                                },
+                                                {
+                                                    "version":  "0051_controlled_club_history",
+                                                    "checksum":  "8aaabb61fdbbc9afa9060e3497dc6583ac80f260e85846064239c34227e888c1"
+                                                },
+                                                {
+                                                    "version":  "0052_recovery_chunked_snapshot",
+                                                    "checksum":  "b57818c9333fb5cb493241f7be34bfc67918e6df27c463702caefd9008423066"
+                                                },
+                                                {
+                                                    "version":  "0053_recovery_chunk_limit",
+                                                    "checksum":  "6e5a2056cc323f8d341075dcfdd81cd866ba96a71f4254e94ed14bc8abdace04"
+                                                }
+                                            ],
+                     "functions":  [
+                                       {
+                                           "name":  "initialize_controlled_club_history",
+                                           "arguments":  "",
+                                           "definition":  "CREATE OR REPLACE FUNCTION public.initialize_controlled_club_history()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO \u0027public\u0027, \u0027pg_temp\u0027\nAS $function$\nBEGIN\n  INSERT INTO save_controlled_club_history (account_id,save_id,epoch,club_id,effective_game_date)\n  VALUES (NEW.account_id,NEW.save_id,0,NEW.selected_club_id,NEW.world_date);\n  RETURN NEW;\nEND;\n$function$\n"
+                                       },
+                                       {
+                                           "name":  "initialize_current_club",
+                                           "arguments":  "",
+                                           "definition":  "CREATE OR REPLACE FUNCTION public.initialize_current_club()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO \u0027public\u0027, \u0027pg_temp\u0027\nAS $function$\nBEGIN\n  IF TG_OP=\u0027UPDATE\u0027 AND OLD.club_id IS NOT NULL AND NEW.club_id IS DISTINCT FROM OLD.club_id THEN\n    RAISE EXCEPTION \u0027Initial club identity is immutable\u0027 USING ERRCODE=\u002755000\u0027;\n  END IF;\n  IF NEW.club_id IS NOT NULL AND NEW.current_club_id IS NULL THEN\n    NEW.current_club_id := NEW.club_id;\n  END IF;\n  RETURN NEW;\nEND;\n$function$\n"
+                                       },
+                                       {
+                                           "name":  "protect_controlled_club_history",
+                                           "arguments":  "",
+                                           "definition":  "CREATE OR REPLACE FUNCTION public.protect_controlled_club_history()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO \u0027public\u0027, \u0027pg_temp\u0027\nAS $function$\nBEGIN\n  IF TG_OP=\u0027UPDATE\u0027 OR EXISTS (SELECT 1 FROM saves WHERE account_id=OLD.account_id AND id=OLD.save_id) THEN\n    RAISE EXCEPTION \u0027Controlled club history is immutable\u0027 USING ERRCODE=\u002755000\u0027;\n  END IF;\n  RETURN OLD;\nEND;\n$function$\n"
+                                       },
+                                       {
+                                           "name":  "stamp_ai_payroll_group",
+                                           "arguments":  "",
+                                           "definition":  "CREATE OR REPLACE FUNCTION public.stamp_ai_payroll_group()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO \u0027public\u0027, \u0027pg_temp\u0027\nAS $function$\nDECLARE controlled_club text; DECLARE epoch_value bigint;\nBEGIN\n  SELECT s.current_club_id,s.control_epoch INTO controlled_club,epoch_value FROM saves s\n   WHERE s.account_id=NEW.account_id AND s.id=NEW.save_id FOR UPDATE;\n  IF controlled_club IS NULL OR controlled_club=NEW.club_id THEN\n    RAISE EXCEPTION \u0027AI payroll group must belong to a non-controlled club\u0027 USING ERRCODE=\u002723514\u0027;\n  END IF;\n  NEW.control_epoch := epoch_value;\n  NEW.created_xid := pg_current_xact_id();\n  RETURN NEW;\nEND;\n$function$\n"
+                                       },
+                                       {
+                                           "name":  "stamp_ai_revenue_group",
+                                           "arguments":  "",
+                                           "definition":  "CREATE OR REPLACE FUNCTION public.stamp_ai_revenue_group()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO \u0027public\u0027, \u0027pg_temp\u0027\nAS $function$\nDECLARE controlled_club text; DECLARE epoch_value bigint;\nBEGIN\n  SELECT s.current_club_id,s.control_epoch INTO controlled_club,epoch_value FROM saves s\n   WHERE s.account_id=NEW.account_id AND s.id=NEW.save_id FOR UPDATE;\n  IF controlled_club IS NULL OR controlled_club=NEW.club_id THEN\n    RAISE EXCEPTION \u0027AI revenue group must belong to a non-controlled club\u0027 USING ERRCODE=\u002723514\u0027;\n  END IF;\n  NEW.control_epoch := epoch_value;\n  NEW.created_xid := pg_current_xact_id();\n  RETURN NEW;\nEND;\n$function$\n"
+                                       },
+                                       {
+                                           "name":  "validate_ai_group_batch",
+                                           "arguments":  "",
+                                           "definition":  "CREATE OR REPLACE FUNCTION public.validate_ai_group_batch()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO \u0027public\u0027, \u0027pg_temp\u0027\n SET plan_cache_mode TO \u0027force_custom_plan\u0027\nAS $function$\nDECLARE bad_kind text;\nDECLARE bad_key uuid;\nBEGIN\n  WITH queued AS MATERIALIZED (\n    SELECT kind,account_id,save_id,group_obligation_id\n      FROM ai_group_validation_queue WHERE xid=NEW.xid\n  ), payroll_details AS MATERIALIZED (\n    SELECT d.account_id,d.save_id,d.group_obligation_id,count(*)::int actual_count,\n      sum(d.amount_cents)::numeric actual_amount\n      FROM save_finance_ai_payroll_details d JOIN queued q\n        ON q.kind=\u0027payroll_group\u0027 AND q.account_id=d.account_id AND q.save_id=d.save_id\n        AND q.group_obligation_id=d.group_obligation_id\n     GROUP BY d.account_id,d.save_id,d.group_obligation_id\n  ), revenue_details AS MATERIALIZED (\n    SELECT d.account_id,d.save_id,d.group_obligation_id,count(*)::int actual_count,\n      sum(d.amount_cents)::numeric actual_amount\n      FROM save_finance_ai_revenue_details d JOIN queued q\n        ON q.kind=\u0027revenue_group\u0027 AND q.account_id=d.account_id AND q.save_id=d.save_id\n        AND q.group_obligation_id=d.group_obligation_id\n     GROUP BY d.account_id,d.save_id,d.group_obligation_id\n  ), payroll AS (\n    SELECT q.kind,q.group_obligation_id,g.club_id,g.category,g.due_date,g.source_sha256,\n      g.expected_amount_cents,g.expected_count,g.details_mode,o.obligation_id,o.source_type,o.direction,o.counterparty_type,\n      h.club_id AS controlled_club_id_at_creation,\n      o.club_id obligation_club,o.category obligation_category,o.due_date obligation_due_date,\n      o.source_sha256 obligation_sha,o.amount_cents obligation_amount,\n      coalesce(d.actual_count,0) actual_count,coalesce(d.actual_amount,0) actual_amount\n      FROM queued q LEFT JOIN save_finance_ai_payroll_groups g\n        ON g.account_id=q.account_id AND g.save_id=q.save_id AND g.group_obligation_id=q.group_obligation_id\n      LEFT JOIN save_finance_obligations o ON o.account_id=q.account_id AND o.save_id=q.save_id\n        AND o.obligation_id=q.group_obligation_id\n      LEFT JOIN save_controlled_club_history h ON h.account_id=q.account_id AND h.save_id=q.save_id AND h.epoch=g.control_epoch\n      LEFT JOIN payroll_details d ON d.account_id=q.account_id AND d.save_id=q.save_id\n        AND d.group_obligation_id=q.group_obligation_id\n     WHERE q.kind=\u0027payroll_group\u0027\n  ), payroll_errors AS (\n    SELECT \u0027payroll\u0027::text kind,group_obligation_id key FROM payroll\n     WHERE source_type IS DISTINCT FROM \u0027salary.ai-payroll-group\u0027 OR\n       obligation_id IS NULL OR direction IS DISTINCT FROM \u0027payable\u0027\n       OR counterparty_type IS DISTINCT FROM \u0027organization\u0027 OR obligation_club IS DISTINCT FROM club_id\n       OR obligation_category IS DISTINCT FROM category OR obligation_due_date IS DISTINCT FROM due_date\n       OR obligation_sha IS DISTINCT FROM source_sha256 OR obligation_amount IS DISTINCT FROM expected_amount_cents\n       OR club_id IS NOT DISTINCT FROM controlled_club_id_at_creation\n       OR (details_mode=\u0027individual\u0027 AND (actual_count IS DISTINCT FROM expected_count OR actual_amount IS DISTINCT FROM expected_amount_cents::numeric))\n       OR (details_mode=\u0027aggregate\u0027 AND actual_count\u003c\u003e0)\n  ), revenue AS (\n    SELECT q.kind,q.group_obligation_id,g.club_id,g.due_date,g.source_sha256,\n      g.expected_amount_cents,g.expected_count,h.club_id AS controlled_club_id_at_creation,o.obligation_id,o.source_type,o.direction,o.counterparty_type,\n      o.club_id obligation_club,o.category obligation_category,o.due_date obligation_due_date,\n      o.source_sha256 obligation_sha,o.amount_cents obligation_amount,\n      coalesce(d.actual_count,0) actual_count,coalesce(d.actual_amount,0) actual_amount\n      FROM queued q LEFT JOIN save_finance_ai_revenue_groups g\n        ON g.account_id=q.account_id AND g.save_id=q.save_id AND g.group_obligation_id=q.group_obligation_id\n      LEFT JOIN save_finance_obligations o ON o.account_id=q.account_id AND o.save_id=q.save_id\n        AND o.obligation_id=q.group_obligation_id\n      LEFT JOIN save_controlled_club_history h ON h.account_id=q.account_id AND h.save_id=q.save_id AND h.epoch=g.control_epoch\n      LEFT JOIN revenue_details d ON d.account_id=q.account_id AND d.save_id=q.save_id\n        AND d.group_obligation_id=q.group_obligation_id\n     WHERE q.kind=\u0027revenue_group\u0027\n  ), revenue_errors AS (\n    SELECT \u0027revenue\u0027::text kind,group_obligation_id key FROM revenue\n     WHERE source_type IS DISTINCT FROM \u0027revenue.ai-catalog-group\u0027 OR\n       obligation_id IS NULL OR direction IS DISTINCT FROM \u0027receivable\u0027\n       OR counterparty_type IS DISTINCT FROM \u0027organization\u0027 OR obligation_club IS DISTINCT FROM club_id\n       OR obligation_category IS DISTINCT FROM \u0027receitas_ia\u0027 OR obligation_due_date IS DISTINCT FROM due_date\n       OR obligation_sha IS DISTINCT FROM source_sha256 OR obligation_amount IS DISTINCT FROM expected_amount_cents\n       OR club_id IS NOT DISTINCT FROM controlled_club_id_at_creation\n       OR actual_count IS DISTINCT FROM expected_count OR actual_amount IS DISTINCT FROM expected_amount_cents::numeric\n  ), missing_group_errors AS (\n    SELECT \u0027obligation\u0027::text kind,q.group_obligation_id key\n      FROM queued q JOIN save_finance_obligations o ON o.account_id=q.account_id AND o.save_id=q.save_id\n        AND o.obligation_id=q.group_obligation_id\n      LEFT JOIN save_finance_ai_payroll_groups p ON p.account_id=q.account_id AND p.save_id=q.save_id\n        AND p.group_obligation_id=q.group_obligation_id\n      LEFT JOIN save_finance_ai_revenue_groups r ON r.account_id=q.account_id AND r.save_id=q.save_id\n        AND r.group_obligation_id=q.group_obligation_id\n     WHERE q.kind=\u0027group_obligation\u0027 AND (\n       (o.source_type=\u0027salary.ai-payroll-group\u0027 AND p.group_obligation_id IS NULL)\n       OR (o.source_type=\u0027revenue.ai-catalog-group\u0027 AND r.group_obligation_id IS NULL)\n     )\n  ), errors AS (\n    SELECT * FROM payroll_errors UNION ALL SELECT * FROM revenue_errors\n    UNION ALL SELECT * FROM missing_group_errors\n  ) SELECT kind,key INTO bad_kind,bad_key FROM errors LIMIT 1;\n\n  IF bad_kind IS NOT NULL THEN\n    RAISE EXCEPTION \u0027AI % group, obligation or detail rows do not reconcile\u0027,bad_kind\n      USING ERRCODE=\u002723514\u0027,DETAIL=\u0027group_obligation_id=\u0027 || bad_key::text;\n  END IF;\n  DELETE FROM ai_group_validation_queue WHERE xid=NEW.xid;\n  DELETE FROM ai_group_validation_arm WHERE xid=NEW.xid;\n  RETURN NULL;\nEND;\n$function$\n"
+                                       },
+                                       {
+                                           "name":  "validate_current_club_history",
+                                           "arguments":  "",
+                                           "definition":  "CREATE OR REPLACE FUNCTION public.validate_current_club_history()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO \u0027public\u0027, \u0027pg_temp\u0027\nAS $function$\nBEGIN\n  IF EXISTS (SELECT 1 FROM saves s JOIN save_worlds w ON w.account_id=s.account_id AND w.save_id=s.id\n      WHERE s.account_id=NEW.account_id AND s.id=NEW.id AND w.status=\u0027ready\u0027\n        AND NOT EXISTS (SELECT 1 FROM save_controlled_club_history h\n          WHERE h.account_id=s.account_id AND h.save_id=s.id AND h.epoch=s.control_epoch\n            AND h.club_id=s.current_club_id)) THEN\n    RAISE EXCEPTION \u0027Current club does not match control history\u0027 USING ERRCODE=\u002723514\u0027;\n  END IF;\n  RETURN NULL;\nEND;\n$function$\n"
+                                       }
+                                   ],
+                     "functionSettings":  [
+                                              {
+                                                  "name":  "initialize_controlled_club_history",
+                                                  "arguments":  "",
+                                                  "owner":  "futebas_migrator",
+                                                  "returns":  "trigger",
+                                                  "language":  "plpgsql",
+                                                  "volatility":  "v",
+                                                  "strict":  false,
+                                                  "securityDefiner":  true,
+                                                  "settings":  [
+                                                                   "search_path=public, pg_temp"
+                                                               ],
+                                                  "acl":  "{futebas_migrator=X/futebas_migrator}"
+                                              },
+                                              {
+                                                  "name":  "initialize_current_club",
+                                                  "arguments":  "",
+                                                  "owner":  "futebas_migrator",
+                                                  "returns":  "trigger",
+                                                  "language":  "plpgsql",
+                                                  "volatility":  "v",
+                                                  "strict":  false,
+                                                  "securityDefiner":  true,
+                                                  "settings":  [
+                                                                   "search_path=public, pg_temp"
+                                                               ],
+                                                  "acl":  "{futebas_migrator=X/futebas_migrator}"
+                                              },
+                                              {
+                                                  "name":  "protect_controlled_club_history",
+                                                  "arguments":  "",
+                                                  "owner":  "futebas_migrator",
+                                                  "returns":  "trigger",
+                                                  "language":  "plpgsql",
+                                                  "volatility":  "v",
+                                                  "strict":  false,
+                                                  "securityDefiner":  true,
+                                                  "settings":  [
+                                                                   "search_path=public, pg_temp"
+                                                               ],
+                                                  "acl":  "{futebas_migrator=X/futebas_migrator}"
+                                              },
+                                              {
+                                                  "name":  "stamp_ai_payroll_group",
+                                                  "arguments":  "",
+                                                  "owner":  "futebas_migrator",
+                                                  "returns":  "trigger",
+                                                  "language":  "plpgsql",
+                                                  "volatility":  "v",
+                                                  "strict":  false,
+                                                  "securityDefiner":  true,
+                                                  "settings":  [
+                                                                   "search_path=public, pg_temp"
+                                                               ],
+                                                  "acl":  "{futebas_migrator=X/futebas_migrator}"
+                                              },
+                                              {
+                                                  "name":  "stamp_ai_revenue_group",
+                                                  "arguments":  "",
+                                                  "owner":  "futebas_migrator",
+                                                  "returns":  "trigger",
+                                                  "language":  "plpgsql",
+                                                  "volatility":  "v",
+                                                  "strict":  false,
+                                                  "securityDefiner":  true,
+                                                  "settings":  [
+                                                                   "search_path=public, pg_temp"
+                                                               ],
+                                                  "acl":  "{futebas_migrator=X/futebas_migrator}"
+                                              },
+                                              {
+                                                  "name":  "validate_ai_group_batch",
+                                                  "arguments":  "",
+                                                  "owner":  "futebas_migrator",
+                                                  "returns":  "trigger",
+                                                  "language":  "plpgsql",
+                                                  "volatility":  "v",
+                                                  "strict":  false,
+                                                  "securityDefiner":  true,
+                                                  "settings":  [
+                                                                   "search_path=public, pg_temp",
+                                                                   "plan_cache_mode=force_custom_plan"
+                                                               ],
+                                                  "acl":  "{futebas_migrator=X/futebas_migrator}"
+                                              },
+                                              {
+                                                  "name":  "validate_current_club_history",
+                                                  "arguments":  "",
+                                                  "owner":  "futebas_migrator",
+                                                  "returns":  "trigger",
+                                                  "language":  "plpgsql",
+                                                  "volatility":  "v",
+                                                  "strict":  false,
+                                                  "securityDefiner":  true,
+                                                  "settings":  [
+                                                                   "search_path=public, pg_temp"
+                                                               ],
+                                                  "acl":  "{futebas_migrator=X/futebas_migrator}"
+                                              }
+                                          ],
+                     "tableSettings":  [
+                                           {
+                                               "table":  "save_controlled_club_history",
+                                               "owner":  "futebas_migrator",
+                                               "rowSecurity":  false,
+                                               "forceRowSecurity":  false,
+                                               "acl":  "{futebas_migrator=arwdDxtm/futebas_migrator,futebas_app=ar/futebas_migrator}"
+                                           },
+                                           {
+                                               "table":  "save_finance_ai_payroll_groups",
+                                               "owner":  "futebas_migrator",
+                                               "rowSecurity":  false,
+                                               "forceRowSecurity":  false,
+                                               "acl":  "{futebas_migrator=arwdDxtm/futebas_migrator,futebas_app=ar/futebas_migrator}"
+                                           },
+                                           {
+                                               "table":  "save_finance_ai_revenue_groups",
+                                               "owner":  "futebas_migrator",
+                                               "rowSecurity":  false,
+                                               "forceRowSecurity":  false,
+                                               "acl":  "{futebas_migrator=arwdDxtm/futebas_migrator,futebas_app=ar/futebas_migrator}"
+                                           },
+                                           {
+                                               "table":  "save_worlds",
+                                               "owner":  "futebas_migrator",
+                                               "rowSecurity":  false,
+                                               "forceRowSecurity":  false,
+                                               "acl":  "{futebas_migrator=arwdDxtm/futebas_migrator,futebas_app=arwd/futebas_migrator}"
+                                           },
+                                           {
+                                               "table":  "saves",
+                                               "owner":  "futebas_migrator",
+                                               "rowSecurity":  false,
+                                               "forceRowSecurity":  false,
+                                               "acl":  "{futebas_migrator=arwdDxtm/futebas_migrator,futebas_app=arw/futebas_migrator}"
+                                           }
+                                       ],
+                     "triggers":  [
+                                      {
+                                          "table":  "ai_group_validation_arm",
+                                          "name":  "ai_group_validation_at_commit",
+                                          "definition":  "CREATE CONSTRAINT TRIGGER ai_group_validation_at_commit AFTER INSERT ON public.ai_group_validation_arm DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION validate_ai_group_batch()"
+                                      },
+                                      {
+                                          "table":  "save_controlled_club_history",
+                                          "name":  "controlled_club_history_immutable",
+                                          "definition":  "CREATE TRIGGER controlled_club_history_immutable BEFORE DELETE OR UPDATE ON public.save_controlled_club_history FOR EACH ROW EXECUTE FUNCTION protect_controlled_club_history()"
+                                      },
+                                      {
+                                          "table":  "save_worlds",
+                                          "name":  "controlled_club_origin",
+                                          "definition":  "CREATE TRIGGER controlled_club_origin AFTER INSERT ON public.save_worlds FOR EACH ROW EXECUTE FUNCTION initialize_controlled_club_history()"
+                                      },
+                                      {
+                                          "table":  "saves",
+                                          "name":  "current_club_initial",
+                                          "definition":  "CREATE TRIGGER current_club_initial BEFORE INSERT OR UPDATE OF club_id ON public.saves FOR EACH ROW EXECUTE FUNCTION initialize_current_club()"
+                                      },
+                                      {
+                                          "table":  "saves",
+                                          "name":  "saves_current_club_history_valid",
+                                          "definition":  "CREATE CONSTRAINT TRIGGER saves_current_club_history_valid AFTER INSERT OR UPDATE OF current_club_id, control_epoch ON public.saves DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION validate_current_club_history()"
+                                      }
+                                  ],
+                     "constraints":  [
+                                         {
+                                             "table":  "save_controlled_club_history",
+                                             "name":  "save_controlled_club_history_account_id_not_null",
+                                             "definition":  "NOT NULL account_id"
+                                         },
+                                         {
+                                             "table":  "save_controlled_club_history",
+                                             "name":  "save_controlled_club_history_account_id_save_id_command_id_fkey",
+                                             "definition":  "FOREIGN KEY (account_id, save_id, command_id) REFERENCES command_receipts(account_id, save_id, command_id) DEFERRABLE INITIALLY DEFERRED"
+                                         },
+                                         {
+                                             "table":  "save_controlled_club_history",
+                                             "name":  "save_controlled_club_history_account_id_save_id_fkey",
+                                             "definition":  "FOREIGN KEY (account_id, save_id) REFERENCES saves(account_id, id) ON DELETE CASCADE"
+                                         },
+                                         {
+                                             "table":  "save_controlled_club_history",
+                                             "name":  "save_controlled_club_history_check",
+                                             "definition":  "CHECK (((epoch = 0) = (command_id IS NULL)))"
+                                         },
+                                         {
+                                             "table":  "save_controlled_club_history",
+                                             "name":  "save_controlled_club_history_club_id_not_null",
+                                             "definition":  "NOT NULL club_id"
+                                         },
+                                         {
+                                             "table":  "save_controlled_club_history",
+                                             "name":  "save_controlled_club_history_effective_game_date_not_null",
+                                             "definition":  "NOT NULL effective_game_date"
+                                         },
+                                         {
+                                             "table":  "save_controlled_club_history",
+                                             "name":  "save_controlled_club_history_epoch_check",
+                                             "definition":  "CHECK ((epoch \u003e= 0))"
+                                         },
+                                         {
+                                             "table":  "save_controlled_club_history",
+                                             "name":  "save_controlled_club_history_epoch_not_null",
+                                             "definition":  "NOT NULL epoch"
+                                         },
+                                         {
+                                             "table":  "save_controlled_club_history",
+                                             "name":  "save_controlled_club_history_pkey",
+                                             "definition":  "PRIMARY KEY (account_id, save_id, epoch)"
+                                         },
+                                         {
+                                             "table":  "save_controlled_club_history",
+                                             "name":  "save_controlled_club_history_save_id_not_null",
+                                             "definition":  "NOT NULL save_id"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "ai_payroll_group_control_epoch_fkey",
+                                             "definition":  "FOREIGN KEY (account_id, save_id, control_epoch) REFERENCES save_controlled_club_history(account_id, save_id, epoch) DEFERRABLE INITIALLY DEFERRED"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_group_account_id_save_id_club_id_ca_key",
+                                             "definition":  "UNIQUE (account_id, save_id, club_id, category, competence)"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_group_account_id_save_id_group_obl_fkey",
+                                             "definition":  "FOREIGN KEY (account_id, save_id, group_obligation_id, source_sha256) REFERENCES save_finance_obligations(account_id, save_id, obligation_id, source_sha256) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_account_id_not_null",
+                                             "definition":  "NOT NULL account_id"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_category_check",
+                                             "definition":  "CHECK ((category = ANY (ARRAY[\u0027salario_jogadores\u0027::text, \u0027salario_funcionarios\u0027::text])))"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_category_not_null",
+                                             "definition":  "NOT NULL category"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_check",
+                                             "definition":  "CHECK ((due_date = ((competence + \u00271 mon -1 days\u0027::interval))::date))"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_club_id_not_null",
+                                             "definition":  "NOT NULL club_id"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_competence_check",
+                                             "definition":  "CHECK ((EXTRACT(day FROM competence) = (1)::numeric))"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_competence_not_null",
+                                             "definition":  "NOT NULL competence"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_control_epoch_not_null",
+                                             "definition":  "NOT NULL control_epoch"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_created_xid_not_null",
+                                             "definition":  "NOT NULL created_xid"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_details_mode_check",
+                                             "definition":  "CHECK ((details_mode = ANY (ARRAY[\u0027individual\u0027::text, \u0027aggregate\u0027::text])))"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_details_mode_not_null",
+                                             "definition":  "NOT NULL details_mode"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_due_date_not_null",
+                                             "definition":  "NOT NULL due_date"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_expected_amount_cents_check",
+                                             "definition":  "CHECK ((expected_amount_cents \u003e 0))"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_expected_amount_cents_not_null",
+                                             "definition":  "NOT NULL expected_amount_cents"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_expected_count_check",
+                                             "definition":  "CHECK ((expected_count \u003e 0))"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_expected_count_not_null",
+                                             "definition":  "NOT NULL expected_count"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_group_obligation_id_not_null",
+                                             "definition":  "NOT NULL group_obligation_id"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_pkey",
+                                             "definition":  "PRIMARY KEY (account_id, save_id, group_obligation_id)"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_save_id_not_null",
+                                             "definition":  "NOT NULL save_id"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_payroll_groups",
+                                             "name":  "save_finance_ai_payroll_groups_source_sha256_not_null",
+                                             "definition":  "NOT NULL source_sha256"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "ai_revenue_group_control_epoch_fkey",
+                                             "definition":  "FOREIGN KEY (account_id, save_id, control_epoch) REFERENCES save_controlled_club_history(account_id, save_id, epoch) DEFERRABLE INITIALLY DEFERRED"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_group_account_id_save_id_club_id_co_key",
+                                             "definition":  "UNIQUE (account_id, save_id, club_id, competence, due_date)"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_group_account_id_save_id_group_obl_fkey",
+                                             "definition":  "FOREIGN KEY (account_id, save_id, group_obligation_id, source_sha256) REFERENCES save_finance_obligations(account_id, save_id, obligation_id, source_sha256) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_account_id_not_null",
+                                             "definition":  "NOT NULL account_id"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_check",
+                                             "definition":  "CHECK (((due_date \u003e= competence) AND (due_date \u003c ((competence + \u00271 mon\u0027::interval))::date)))"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_club_id_not_null",
+                                             "definition":  "NOT NULL club_id"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_competence_check",
+                                             "definition":  "CHECK ((EXTRACT(day FROM competence) = (1)::numeric))"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_competence_not_null",
+                                             "definition":  "NOT NULL competence"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_control_epoch_not_null",
+                                             "definition":  "NOT NULL control_epoch"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_created_xid_not_null",
+                                             "definition":  "NOT NULL created_xid"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_due_date_not_null",
+                                             "definition":  "NOT NULL due_date"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_expected_amount_cents_check",
+                                             "definition":  "CHECK ((expected_amount_cents \u003e 0))"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_expected_amount_cents_not_null",
+                                             "definition":  "NOT NULL expected_amount_cents"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_expected_count_check",
+                                             "definition":  "CHECK ((expected_count \u003e 0))"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_expected_count_not_null",
+                                             "definition":  "NOT NULL expected_count"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_group_obligation_id_not_null",
+                                             "definition":  "NOT NULL group_obligation_id"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_pkey",
+                                             "definition":  "PRIMARY KEY (account_id, save_id, group_obligation_id)"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_save_id_not_null",
+                                             "definition":  "NOT NULL save_id"
+                                         },
+                                         {
+                                             "table":  "save_finance_ai_revenue_groups",
+                                             "name":  "save_finance_ai_revenue_groups_source_sha256_not_null",
+                                             "definition":  "NOT NULL source_sha256"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_account_id_fkey",
+                                             "definition":  "FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_account_id_id_key",
+                                             "definition":  "UNIQUE (account_id, id)"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_account_id_not_null",
+                                             "definition":  "NOT NULL account_id"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_catalog_club_fk",
+                                             "definition":  "FOREIGN KEY (catalog_version_sha256, club_id) REFERENCES catalog_clubs(source_sha256, id) ON DELETE RESTRICT"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_control_epoch_check",
+                                             "definition":  "CHECK ((control_epoch \u003e= 0))"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_control_epoch_not_null",
+                                             "definition":  "NOT NULL control_epoch"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_created_at_not_null",
+                                             "definition":  "NOT NULL created_at"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_current_club_catalog_fkey",
+                                             "definition":  "FOREIGN KEY (catalog_version_sha256, current_club_id) REFERENCES catalog_clubs(source_sha256, id) ON DELETE RESTRICT"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_current_club_history_valid",
+                                             "definition":  "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_id_not_null",
+                                             "definition":  "NOT NULL id"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_lifecycle_metadata_check",
+                                             "definition":  "CHECK (((lifecycle_state IS NULL) OR ((name IS NOT NULL) AND ((length(btrim(name)) \u003e= 1) AND (length(btrim(name)) \u003c= 80)) AND (catalog_version_sha256 IS NOT NULL) AND (club_id IS NOT NULL) AND (last_persisted_at IS NOT NULL) AND ((random_seed IS NULL) OR (octet_length(random_seed) = 32)) AND\nCASE lifecycle_state\n    WHEN \u0027initializing\u0027::text THEN ((initialization_completed_at IS NULL) AND (failure_code IS NULL) AND (deleted_at IS NULL))\n    WHEN \u0027ready\u0027::text THEN ((world_date IS NOT NULL) AND (initialization_completed_at IS NOT NULL) AND (failure_code IS NULL) AND (deleted_at IS NULL))\n    WHEN \u0027failed\u0027::text THEN ((initialization_completed_at IS NULL) AND (failure_code IS NOT NULL) AND (deleted_at IS NULL))\n    WHEN \u0027deleted\u0027::text THEN (deleted_at IS NOT NULL)\n    ELSE false\nEND)))"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_lifecycle_state_check",
+                                             "definition":  "CHECK (((lifecycle_state IS NULL) OR (lifecycle_state = ANY (ARRAY[\u0027initializing\u0027::text, \u0027ready\u0027::text, \u0027failed\u0027::text, \u0027deleted\u0027::text]))))"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_manager_name_check",
+                                             "definition":  "CHECK (((lifecycle_state IS NULL) OR ((manager_name IS NOT NULL) AND ((length(btrim(manager_name)) \u003e= 1) AND (length(btrim(manager_name)) \u003c= 80)))))"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_pkey",
+                                             "definition":  "PRIMARY KEY (id)"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_random_seed_check",
+                                             "definition":  "CHECK (((random_seed IS NULL) OR (octet_length(random_seed) = 32)))"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_revision_check",
+                                             "definition":  "CHECK ((revision \u003e= 0))"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_revision_not_null",
+                                             "definition":  "NOT NULL revision"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_rules_version_check",
+                                             "definition":  "CHECK ((rules_version \u003e 0))"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_rules_version_not_null",
+                                             "definition":  "NOT NULL rules_version"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_save_format_origin_not_null",
+                                             "definition":  "NOT NULL save_format_origin"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_save_schema_version_check",
+                                             "definition":  "CHECK ((save_schema_version \u003e 0))"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_save_schema_version_not_null",
+                                             "definition":  "NOT NULL save_schema_version"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_updated_at_not_null",
+                                             "definition":  "NOT NULL updated_at"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_world_base_version_check",
+                                             "definition":  "CHECK ((world_base_version \u003e= 0))"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_world_base_version_not_null",
+                                             "definition":  "NOT NULL world_base_version"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_world_model_check",
+                                             "definition":  "CHECK ((world_model = ANY (ARRAY[1, 2])))"
+                                         },
+                                         {
+                                             "table":  "saves",
+                                             "name":  "saves_world_model_not_null",
+                                             "definition":  "NOT NULL world_model"
+                                         }
+                                     ],
+                     "columns":  [
+                                     {
+                                         "table":  "save_controlled_club_history",
+                                         "column":  "account_id",
+                                         "type":  "uuid",
+                                         "not_null":  true,
+                                         "default":  null
+                                     },
+                                     {
+                                         "table":  "save_controlled_club_history",
+                                         "column":  "save_id",
+                                         "type":  "uuid",
+                                         "not_null":  true,
+                                         "default":  null
+                                     },
+                                     {
+                                         "table":  "save_controlled_club_history",
+                                         "column":  "epoch",
+                                         "type":  "bigint",
+                                         "not_null":  true,
+                                         "default":  null
+                                     },
+                                     {
+                                         "table":  "save_controlled_club_history",
+                                         "column":  "club_id",
+                                         "type":  "text",
+                                         "not_null":  true,
+                                         "default":  null
+                                     },
+                                     {
+                                         "table":  "save_controlled_club_history",
+                                         "column":  "command_id",
+                                         "type":  "uuid",
+                                         "not_null":  false,
+                                         "default":  null
+                                     },
+                                     {
+                                         "table":  "save_controlled_club_history",
+                                         "column":  "effective_game_date",
+                                         "type":  "date",
+                                         "not_null":  true,
+                                         "default":  null
+                                     },
+                                     {
+                                         "table":  "save_finance_ai_payroll_groups",
+                                         "column":  "control_epoch",
+                                         "type":  "bigint",
+                                         "not_null":  true,
+                                         "default":  "0"
+                                     },
+                                     {
+                                         "table":  "save_finance_ai_revenue_groups",
+                                         "column":  "control_epoch",
+                                         "type":  "bigint",
+                                         "not_null":  true,
+                                         "default":  "0"
+                                     },
+                                     {
+                                         "table":  "saves",
+                                         "column":  "current_club_id",
+                                         "type":  "text",
+                                         "not_null":  false,
+                                         "default":  null
+                                     },
+                                     {
+                                         "table":  "saves",
+                                         "column":  "control_epoch",
+                                         "type":  "bigint",
+                                         "not_null":  true,
+                                         "default":  "0"
+                                     }
+                                 ],
+                     "privileges":  {
+                                        "tableSelect":  true,
+                                        "tableInsert":  true,
+                                        "tableUpdate":  false,
+                                        "tableDelete":  false,
+                                        "functionExecute":  false,
+                                        "historyAcl":  "{futebas_migrator=arwdDxtm/futebas_migrator,futebas_app=ar/futebas_migrator}"
+                                    }
+                 },
+    "fileChecksum":  "8aaabb61fdbbc9afa9060e3497dc6583ac80f260e85846064239c34227e888c1",
+    "checksumsMatch":  true,
+    "queryMode":  "read-only SELECT; no migration execution"
+}

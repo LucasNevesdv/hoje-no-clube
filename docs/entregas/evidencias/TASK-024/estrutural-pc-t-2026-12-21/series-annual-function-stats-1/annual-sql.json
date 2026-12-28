@@ -1,0 +1,12 @@
+{
+  "before": {
+    "available": false,
+    "reason": "pg_stat_statements is not installed in this QA cluster",
+    "rows": []
+  },
+  "after": {
+    "available": false,
+    "reason": "pg_stat_statements is not installed in this QA cluster",
+    "rows": []
+  }
+}

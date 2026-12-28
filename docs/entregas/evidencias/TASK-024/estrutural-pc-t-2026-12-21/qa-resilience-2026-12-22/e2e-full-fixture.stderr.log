@@ -1,0 +1,17 @@
+[WebServer] (node:1852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] [e2e-worker] (node:23300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:3080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:9964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] 15:17:57 [vite] (client) [Unhandled rejection] Error: career-refresh-failed
+[WebServer]  > refreshCurrentDetail src/features/saves/saves-screen.tsx:253:18
+[WebServer]     251 |      let updated: SaveView;
+[WebServer]     252 |      try { updated = await getSave(route.saveId); }
+[WebServer]     253 |      catch { throw new Error("career-refresh-failed"); }
+[WebServer]         |                    ^
+[WebServer]     254 |      if (sequence !== currentDetailRefreshSequence.current) throw new Error("career-refresh-aborted");
+[WebServer]     255 |      let overview: Overview;
+[WebServer]

@@ -1,0 +1,61 @@
+{
+  "at": "2026-12-21T20:13:52.472Z",
+  "mode": "drop-index",
+  "preflight": {
+    "identity": {
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    },
+    "counts": {
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "migrations": 45,
+      "players": 78405,
+      "queue": 0,
+      "arm": 0
+    },
+    "fk": null,
+    "objects": {
+      "guard_table": 1,
+      "guard_triggers": 4,
+      "guard_functions": 5
+    },
+    "detailIndex": "CREATE INDEX save_finance_ai_payroll_details_group_idx ON public.save_finance_ai_payroll_details USING btree (account_id, save_id, group_obligation_id)",
+    "sessions": 0,
+    "migrationDigest": "86ff7c60b1b2aac2597fc1508a8dccb7"
+  },
+  "draftSha256": "ee636f49fdf88e491c8ecd1d45eb3be43da3c3732452cc754c8a6f2a8a87a2d0",
+  "postflight": {
+    "identity": {
+      "db": "gestor_futebol_test",
+      "role": "futebas_migrator",
+      "port": 5433,
+      "cluster": "7719575185206327136",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    },
+    "counts": {
+      "accounts": 0,
+      "saves": 0,
+      "copies": 0,
+      "migrations": 45,
+      "players": 78405,
+      "queue": 0,
+      "arm": 0
+    },
+    "fk": null,
+    "objects": {
+      "guard_table": 1,
+      "guard_triggers": 4,
+      "guard_functions": 5
+    },
+    "detailIndex": null,
+    "sessions": 0,
+    "migrationDigest": "86ff7c60b1b2aac2597fc1508a8dccb7"
+  }
+}

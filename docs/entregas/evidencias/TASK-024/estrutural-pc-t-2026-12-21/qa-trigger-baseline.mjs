@@ -1,0 +1,217 @@
+import process from 'node:process';
+import { randomBytes, randomUUID } from 'node:crypto';
+import { writeFile } from 'node:fs/promises';
+import { performance } from 'node:perf_hooks';
+import { URL } from 'node:url';
+import pg from 'pg';
+import { createBackendComposition } from '../../../../../backend/src/shared/composition.ts';
+import { buildServer } from '../../../../../backend/src/presentation/http/server.ts';
+import { parseApiConfig } from '../../../../../backend/src/presentation/http/api-config.ts';
+
+const official = 'd57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987';
+const expectedCluster = '7719575185206327136';
+const clubId = 'c_000b22ada279b05f';
+const evidenceUrl = new URL('./qa-trigger-baseline.json', import.meta.url);
+const report = { at: new Date().toISOString(), codeSha: '7a0ac5d3a8aafc89950292823267cfa58a662096', runtime: process.version, cluster: expectedCluster, port: 5433, checks: [] };
+let accountId; let composition; let pool; let server; let sessionCookie;
+const origin = process.env.AUTH_ALLOWED_ORIGIN || 'http://127.0.0.1:5173';
+const fetchHttp = globalThis.fetch.bind(globalThis);
+function check(ok, id, detail = {}) { report.checks.push({ id, passed: Boolean(ok), ...detail }); if (!ok) throw new Error(id); }
+async function request(path, options = {}) {
+  const response = await fetchHttp(`${report.apiBase}${path}`, { ...options,
+    headers: { ...(options.headers ?? {}), ...(sessionCookie ? { cookie: sessionCookie } : {}), origin }
+  });
+  const raw = await response.text(); let body; try { body = JSON.parse(raw); } catch { body = raw; }
+  return { status: response.status, body, headers: Object.fromEntries(response.headers) };
+}
+async function inventory() {
+  return (await pool.query(`SELECT (SELECT count(*)::int FROM accounts) accounts,(SELECT count(*)::int FROM saves) saves,
+    (SELECT count(*)::int FROM save_recovery_copies) copies,(SELECT count(*)::int FROM catalog_import_versions) catalog_versions,
+    (SELECT count(*)::int FROM catalog_players WHERE source_sha256=$1) official_players,
+    (SELECT count(*)::int FROM catalog_world_match_templates WHERE source_sha256=$1) official_matches,
+    (SELECT count(*)::int FROM schema_migrations) migrations`, [official])).rows[0];
+}
+try {
+  const runtimeUrl = new URL(process.env.TEST_DATABASE_URL ?? '');
+  const runtimeSource = {
+    protocol: runtimeUrl.protocol,
+    host: runtimeUrl.hostname,
+    user: decodeURIComponent(runtimeUrl.username),
+    database: decodeURIComponent(runtimeUrl.pathname.slice(1))
+  };
+  check(['postgres:', 'postgresql:'].includes(runtimeSource.protocol) &&
+    ['127.0.0.1', 'localhost'].includes(runtimeSource.host) &&
+    runtimeSource.user === 'futebas_app' && runtimeSource.database === 'gestor_futebol_test',
+  'runtime-source-is-local-test-role-and-database', runtimeSource);
+  runtimeUrl.hostname = '127.0.0.1'; runtimeUrl.port = '5433'; runtimeUrl.pathname = '/gestor_futebol_test';
+  const runtimeTarget = {
+    host: runtimeUrl.hostname,
+    port: Number(runtimeUrl.port),
+    database: decodeURIComponent(runtimeUrl.pathname.slice(1)),
+    user: decodeURIComponent(runtimeUrl.username)
+  };
+  check(runtimeTarget.host === '127.0.0.1' && runtimeTarget.port === 5433 &&
+    runtimeTarget.database === 'gestor_futebol_test' && runtimeTarget.user === 'futebas_app',
+  'runtime-target-is-qa5433', runtimeTarget);
+  process.env.TEST_DATABASE_URL = runtimeUrl.toString();
+  const baseUrl = new URL(process.env.TEST_MIGRATOR_DATABASE_URL ?? '');
+  const migratorSource = {
+    protocol: baseUrl.protocol,
+    host: baseUrl.hostname,
+    user: decodeURIComponent(baseUrl.username),
+    database: decodeURIComponent(baseUrl.pathname.slice(1))
+  };
+  check(['postgres:', 'postgresql:'].includes(migratorSource.protocol) &&
+    ['127.0.0.1', 'localhost'].includes(migratorSource.host) &&
+    migratorSource.user === 'futebas_migrator' && migratorSource.database === 'gestor_futebol_test',
+  'migrator-source-is-local-test-role-and-database', migratorSource);
+  baseUrl.hostname = '127.0.0.1'; baseUrl.port = '5433'; baseUrl.pathname = '/gestor_futebol_test';
+  const migratorTarget = {
+    host: baseUrl.hostname,
+    port: Number(baseUrl.port),
+    database: decodeURIComponent(baseUrl.pathname.slice(1)),
+    user: decodeURIComponent(baseUrl.username)
+  };
+  check(migratorTarget.host === '127.0.0.1' && migratorTarget.port === 5433 &&
+    migratorTarget.database === 'gestor_futebol_test' && migratorTarget.user === 'futebas_migrator',
+  'migrator-target-is-qa5433', migratorTarget);
+  pool = new pg.Pool({ connectionString: baseUrl.toString(), max: 3 });
+  composition = createBackendComposition('test');
+  const identity = (await pool.query(`SELECT current_database() db,current_user role,inet_server_port() port,
+    (SELECT system_identifier::text FROM pg_control_system()) cluster,pg_get_userbyid(datdba) owner,
+    shobj_description(oid,'pg_database') marker FROM pg_database WHERE datname=current_database()`)).rows[0];
+  check(identity.db === 'gestor_futebol_test' && identity.role === 'futebas_migrator' && identity.owner === 'futebas_migrator' &&
+    identity.port === 5433 && identity.cluster === expectedCluster && identity.marker === 'futebas:task-004:test', 'database-identity', identity);
+  report.before = await inventory();
+  check(report.before.accounts === 0 && report.before.saves === 0 && report.before.copies === 0 && report.before.official_players === 78405 &&
+    report.before.official_matches === 8232 && report.before.migrations === 30, 'fresh-qa-official-catalog', report.before);
+  const club = (await pool.query(`SELECT id FROM catalog_clubs WHERE source_sha256=$1 AND id=$2`, [official, clubId])).rows[0];
+  check(Boolean(club), 'known-official-club-exists');
+  const config = parseApiConfig({ ...process.env, API_HOST: '127.0.0.1', API_PORT: '3000', API_LOG_LEVEL: 'silent' });
+  server = buildServer(config, composition.application, composition.authApplication, composition.savesApplication,
+    composition.catalogApplication, composition.worldStateReader, composition.tacticsApplication,
+    composition.financeApplication, composition.worldAdvance);
+  report.apiBase = await server.listen({ host: '127.0.0.1', port: 0 });
+  const login = `qa_trigger_${randomUUID().replaceAll('-', '')}`;
+  const password = `${randomBytes(24).toString('base64url')}H9!`;
+  await composition.authApplication.createInitialAccount(login, password);
+  accountId = (await pool.query('SELECT account_id FROM account_credentials WHERE login_normalized=$1', [login])).rows[0].account_id;
+  const auth = await request('/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ login, password }) });
+  check(auth.status === 200, 'http-login');
+  sessionCookie = auth.headers['set-cookie']?.split(';')[0];
+  check(Boolean(sessionCookie), 'http-session-issued');
+  const created = await request('/saves', { method: 'POST', headers: { 'content-type': 'application/json', 'idempotency-key': randomUUID() },
+    body: JSON.stringify({ managerName: 'QA Trigger Baseline', catalogVersion: official, clubId, slotNumber: 1 }) });
+  check(created.status === 201, 'save-created-via-http');
+  const context = { accountId, saveId: created.body.save.id };
+  report.scenario = { model: 'catalog_base_v2', seed: 'generated by product; not fixed', startDate: '2027-01-01' };
+  let ready = false;
+  for (let i = 0; i < 80; i++) {
+    if ((await composition.savesApplication.get(context))?.status === 'ready') { ready = true; break; }
+    await composition.worldInitializationWorker.runStep({ saveId: context.saveId });
+  }
+  check(ready, 'official-save-ready');
+  const metadata = (await pool.query(`SELECT sw.storage_model,sw.world_date::text world_date,sw.world_base_version,sw.rules_version,
+    count(wp.occurrence_id)::int occurrences FROM save_worlds sw LEFT JOIN save_world_player_contract_overrides wp
+    ON wp.account_id=sw.account_id AND wp.save_id=sw.save_id WHERE sw.account_id=$1 AND sw.save_id=$2
+    GROUP BY sw.storage_model,sw.world_date,sw.world_base_version,sw.rules_version`, [accountId, context.saveId])).rows[0];
+  report.scenario = { ...report.scenario, storageModel: metadata.storage_model, startDate: metadata.world_date,
+    projectionVersion: metadata.world_base_version, rulesVersion: metadata.rules_version, occurrenceOverrides: metadata.occurrences };
+  check(metadata.storage_model === 'catalog_base_v2' && metadata.world_date === '2027-01-01', 'prepared-model-and-annual-start', metadata);
+  const initial = await request(`/saves/${context.saveId}/world-time`);
+  check(initial.status === 200 && initial.body.worldDate === '2027-01-01', 'http-world-date-before-advance');
+  const advance = await request(`/saves/${context.saveId}/world-time/continue`, { method: 'POST',
+    headers: { 'content-type': 'application/json', 'idempotency-key': randomUUID() },
+    body: JSON.stringify({ expectedRevision: initial.body.revision }) });
+  check(advance.status === 202 && advance.body.job?.targetDate === '2027-01-31', 'http-request-to-jan31');
+  let observedPending31 = false; let advanceSteps = 0;
+  for (; advanceSteps < 1200; advanceSteps++) {
+    const step = await composition.worldAdvance.runStep(context.saveId);
+    const gate = (await pool.query(`SELECT processing_date::text,status,cursor_date::text
+      FROM save_world_advance_jobs WHERE account_id=$1 AND save_id=$2`, [accountId, context.saveId])).rows[0];
+    if (gate?.processing_date === '2027-01-31') {
+      observedPending31 = true;
+      report.pendingState = { processingDate: gate.processing_date, cursorDate: gate.cursor_date, status: gate.status };
+      break;
+    }
+    if (!step.claimed || step.status === 'completed' || step.status === 'manual_stop') break;
+  }
+  report.advanceWorkerSteps = advanceSteps + 1;
+  check(observedPending31, 'world-worker-stopped-before-jan31-due-step', report.pendingState ?? {});
+  let scheduleSteps = 0;
+  for (; scheduleSteps < 1000; scheduleSteps++) {
+    const work = await composition.financeRecurringWorker.runStep({ saveId: context.saveId, effectiveDate: '2027-01-31' });
+    if (work.blocked?.length) throw new Error(`recurring-blocked:${work.blocked[0].reason}`);
+    if (!work.claimed) break;
+  }
+  report.schedule = { runStepCalls: scheduleSteps, effectiveDate: '2027-01-31', expectedSalaries: 78348 };
+  const scheduled = (await pool.query(`SELECT state,source_type,count(*)::int rows,sum(amount_cents)::text cents,
+    min(due_date)::text first_due,max(due_date)::text last_due FROM save_finance_obligations
+    WHERE account_id=$1 AND save_id=$2 GROUP BY state,source_type ORDER BY 1,2`, [accountId, context.saveId])).rows;
+  report.schedule.materialized = scheduled;
+  const scheduledCount = (await pool.query(`SELECT count(*)::int obligations,
+    count(*) FILTER(WHERE source_type='salary.player' AND due_date='2027-01-31' AND state='scheduled')::int AS "januarySalaries",
+    count(*) FILTER(WHERE state='settled')::int settled FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2`, [accountId, context.saveId])).rows[0];
+  report.schedule.counts = scheduledCount;
+  check(scheduledCount.januarySalaries === 78348 && scheduledCount.settled === 0, 'all-january-salaries-scheduled-and-unsettled', scheduledCount);
+  const settled = (await pool.query(`SELECT count(*)::int n FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2 AND state='settled'`, [accountId, context.saveId])).rows[0].n;
+  check(settled === 0, 'no-due-settlement');
+  report.ledger = (await pool.query(`SELECT count(*)::int rows,COALESCE(sum(amount_cents),0)::text cents,
+    count(*) FILTER(WHERE account_code='cash')::int cash_rows
+    FROM save_finance_entries WHERE account_id=$1 AND save_id=$2`, [accountId, context.saveId])).rows[0];
+  report.ledger.representativeness = Number(report.ledger.rows) === 0
+    ? 'empty: cash_delta plan measures an empty save ledger'
+    : 'nonempty: cash_delta plan includes save ledger rows';
+  check(Number(report.ledger.rows) === 0, 'ledger-empty-before-due-settlement', report.ledger);
+  const updateSql = `UPDATE save_finance_obligations SET due_date=due_date WHERE obligation_id IN (
+    SELECT obligation_id FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2
+    ORDER BY obligation_id LIMIT $3)`;
+  report.triggerBench = [];
+  for (const size of [256, 1024, 1024, 256]) {
+    const client = await pool.connect();
+    try {
+      const walBefore = (await client.query('SELECT pg_current_wal_lsn()::text lsn')).rows[0].lsn;
+      const begin = performance.now();
+      await client.query('BEGIN');
+      const beforeUpdate = performance.now();
+      const result = await client.query(updateSql, [accountId, context.saveId, size]);
+      const beforeCommit = performance.now();
+      await client.query('COMMIT');
+      const end = performance.now();
+      const walAfter = (await client.query('SELECT pg_current_wal_lsn()::text lsn')).rows[0].lsn;
+      const walBytes = (await client.query('SELECT pg_wal_lsn_diff($1::pg_lsn,$2::pg_lsn)::text bytes', [walAfter, walBefore])).rows[0].bytes;
+      report.triggerBench.push({ size, rows: result.rowCount, beginMs: +(beforeUpdate-begin).toFixed(3),
+        bodyMs: +(beforeCommit-beforeUpdate).toFixed(3), commitMs: +(end-beforeCommit).toFixed(3),
+        totalMs: +(end-begin).toFixed(3), walBytes });
+      check(result.rowCount === size, `updated-${size}-rows`);
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally { client.release(); }
+  }
+  const functionStats = await pool.query(`SELECT calls,self_time,total_time FROM pg_stat_user_functions
+    WHERE funcname='validate_settled_finance_obligation'`);
+  report.triggerFunctionStats = functionStats.rows;
+  const afterBench = (await pool.query(`SELECT count(*)::int obligations,
+    count(*) FILTER(WHERE state='scheduled')::int scheduled,
+    count(*) FILTER(WHERE state='settled')::int settled
+    FROM save_finance_obligations WHERE account_id=$1 AND save_id=$2`, [accountId,context.saveId])).rows[0];
+  check(afterBench.obligations===88326 && afterBench.scheduled===88326 && afterBench.settled===0,
+    'obligations-unchanged-after-noop-updates', afterBench);
+  process.exitCode = 0;
+} finally {
+  try {
+    if (server) await server.close();
+    if (composition) await composition.close();
+    if (accountId && pool) await pool.query('DELETE FROM accounts WHERE id=$1', [accountId]);
+    if (pool) { report.after = await inventory(); report.cleanupPassed = report.after.accounts === report.before?.accounts && report.after.saves === report.before?.saves && report.after.copies === report.before?.copies && report.after.catalog_versions === report.before?.catalog_versions && report.after.official_players === report.before?.official_players && report.after.official_matches === report.before?.official_matches; check(report.cleanupPassed, 'aggregate-inventory-restored', report.after); await pool.end(); }
+  } catch (error) { report.cleanupError = { name: error?.name, message: error?.message }; process.exitCode = 1; }
+  report.completedAt = new Date().toISOString();
+  report.durationMs = Date.parse(report.completedAt) - Date.parse(report.at);
+  const sanitize = value => {
+    if (Array.isArray(value)) return value.map(sanitize);
+    if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, sanitize(item)]));
+    return typeof value === 'string' ? value.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '[qa-id]') : value;
+  };
+  await writeFile(evidenceUrl, `${JSON.stringify(sanitize(report), null, 2)}\n`);
+}

@@ -1,0 +1,43 @@
+﻿{
+    "identity":  {
+                     "db":  "gestor_futebol_test",
+                     "role":  "futebas_migrator",
+                     "port":  5434,
+                     "owner":  "futebas_migrator",
+                     "marker":  "futebas:task-004:test"
+                 },
+    "counts":  {
+                   "accounts":  0,
+                   "saves":  0,
+                   "copies":  0,
+                   "jobs":  0,
+                   "activeJobs":  0,
+                   "migrations":  50,
+                   "latestMigration":  "0050_ai_payroll_aggregate_details",
+                   "players":  78405,
+                   "clubs":  3326,
+                   "matches":  8232,
+                   "countries":  96,
+                   "divisions":  200,
+                   "activeCatalog":  1
+               },
+    "activity":  {
+                     "clients":  0
+                 },
+    "roles":  [
+                  {
+                      "name":  "futebas_app",
+                      "canLogin":  true,
+                      "superuser":  false,
+                      "createRole":  false,
+                      "createDb":  false
+                  },
+                  {
+                      "name":  "futebas_migrator",
+                      "canLogin":  true,
+                      "superuser":  false,
+                      "createRole":  false,
+                      "createDb":  false
+                  }
+              ]
+}

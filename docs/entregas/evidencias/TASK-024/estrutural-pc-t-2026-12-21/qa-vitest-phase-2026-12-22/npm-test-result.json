@@ -1,0 +1,10 @@
+﻿{
+    "caseDurationMs":  11013,
+    "reason":  "stopped on first failure before full reporter detail",
+    "case":  "preserves initial payroll through renewal and blocks undated club changes",
+    "failingFile":  "backend/tests/integration/finance-ledger.integration.test.ts",
+    "status":  "interrupted_after_failure",
+    "officialSuite":  "not run",
+    "vitestFileSummary":  "7 tests, 1 failed, file duration 38662ms",
+    "stackCaptured":  false
+}

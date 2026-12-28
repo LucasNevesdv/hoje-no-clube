@@ -1,0 +1,63 @@
+{
+    "diagnostic":  "single annual official run with track_functions=all",
+    "evidence":  {
+                     "dailyTimings":  "series-annual-function-stats-1/annual-daily-timings.json",
+                     "jan31FunctionDeltas":  "series-annual-function-stats-1/annual-day-2027-01-31-function-deltas.json",
+                     "trackFunctionsEnable":  "qa-5434-track-functions-enable.json",
+                     "postflight":  "qa-5434-function-diagnostic-postflight.json"
+                 },
+    "jan31":  {
+                  "date":  "2027-01-31",
+                  "totalMs":  9278.362899999996,
+                  "workerMs":  9270.450399999998,
+                  "commitMs":  1958.4328000000014,
+                  "functionStatsTrackFunctions":  "all",
+                  "functionDeltaMs":  [
+                                          {
+                                              "function":  "public.check_ai_payroll_detail_insert",
+                                              "calls":  8,
+                                              "totalTimeMs":  352.218,
+                                              "selfTimeMs":  352.218
+                                          },
+                                          {
+                                              "function":  "public.check_ai_payroll_individual_insert",
+                                              "calls":  1,
+                                              "totalTimeMs":  248.218,
+                                              "selfTimeMs":  248.218
+                                          },
+                                          {
+                                              "function":  "public.validate_ai_group_batch",
+                                              "calls":  1,
+                                              "totalTimeMs":  1546.7380000000003,
+                                              "selfTimeMs":  1546.7380000000003
+                                          },
+                                          {
+                                              "function":  "public.validate_finance_batch",
+                                              "calls":  1,
+                                              "totalTimeMs":  354.90000000000003,
+                                              "selfTimeMs":  354.90000000000003
+                                          }
+                                      ],
+                  "validatorCombinedSelfMs":  1901.638
+              },
+    "postflight":  {
+                       "port":  "5434",
+                       "clubs":  3326,
+                       "owner":  "futebas_migrator",
+                       "saves":  0,
+                       "copies":  0,
+                       "marker":  "futebas:task-004:test",
+                       "matches":  8232,
+                       "players":  78405,
+                       "accounts":  0,
+                       "database":  "gestor_futebol_test",
+                       "migrations":  49,
+                       "active_jobs":  0,
+                       "data_directory":  "C:/Users/user/AppData/Local/FUTEBAS/qa-task024-2026-12-22-5434",
+                       "track_functions":  "none",
+                       "listen_addresses":  "127.0.0.1",
+                       "system_identifier":  "7722108184948354668",
+                       "active_catalog_sha":  "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987"
+                   },
+    "scramRestored":  true
+}

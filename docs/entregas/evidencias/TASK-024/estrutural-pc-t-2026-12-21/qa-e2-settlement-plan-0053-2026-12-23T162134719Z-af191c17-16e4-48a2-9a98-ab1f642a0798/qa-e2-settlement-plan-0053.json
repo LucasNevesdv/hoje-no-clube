@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-23T16:21:34.721Z",
+  "target": {
+    "port": 5434,
+    "cluster": "7722108184948354668",
+    "catalog": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987"
+  },
+  "expectedSettlementCount": 6671,
+  "oldScheduledCount": 3328,
+  "newDueCount": 3343,
+  "historicalSeriesSettlementCount": 6683,
+  "batches": [],
+  "checks": [],
+  "preflightVerified": false,
+  "timingMode": "INSTRUMENTED: auto_explain analyze/timing/buffers and queue inspection add overhead; do not compare directly with normal worker latency",
+  "error": {
+    "message": "password authentication failed for user \"postgres\"",
+    "sqlstate": "28P01"
+  },
+  "planNotices": 0,
+  "planBytes": 0,
+  "planFile": "auto-explain-notices.json"
+}

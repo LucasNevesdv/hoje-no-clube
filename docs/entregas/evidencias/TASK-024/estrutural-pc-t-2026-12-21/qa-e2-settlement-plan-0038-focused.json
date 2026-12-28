@@ -1,0 +1,16 @@
+{
+  "migration": 38,
+  "scenario": "5000 settled obligations committed after a separate valid creation transaction in disposable QA save",
+  "commitMs": 3082.5954,
+  "plan": {
+    "source": "qa-e2-settlement-plan-0038-focused.log",
+    "queueKind": "tx",
+    "queueRowsRemovedByFilter": 5000,
+    "correlatedSubPlanLoops": 5000,
+    "rowsRemovedByJoinFilterPerLoop": 2500,
+    "approximateJoinFilterComparisons": 12500000,
+    "sharedBufferHitsInSubPlan": 555591,
+    "queueScanActualMs": 2938.708
+  },
+  "postflight": {"accounts":0,"saves":0,"copies":0,"queue":0,"arm":0}
+}

@@ -2,15 +2,18 @@
   "database": "gestor_futebol_test",
   "observations": [
     {
-      "id": "bf15e54a-d6b6-5fc8-9d24-d9f5d3815608",
+      "id": "38a89f22-b1e5-59bd-b2aa-fd20e522ca2a",
       "model": 1,
-      "occurrenceId": "tactics-player-25",
+      "occurrenceId": "tactics-player-00",
       "initial": {
         "status": "competition_pending",
         "reasons": [],
         "date": "2027-01-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": "2027-01-01",
           "endsOn": "2028-01-01",
@@ -20,7 +23,7 @@
           "origin": {
             "date": "2027-01-01",
             "source": "initialization_event",
-            "referenceId": "7a864f76-14bc-4a00-aa0a-ff3d3250e46f"
+            "referenceId": "f7ae07ba-74f5-459d-b9fe-aa32067f682e"
           }
         }
       },
@@ -29,7 +32,10 @@
         "reasons": [],
         "date": "2027-01-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": "2027-01-01",
           "endsOn": "2028-01-01",
@@ -39,7 +45,7 @@
           "origin": {
             "date": "2027-01-01",
             "source": "creation_receipt",
-            "referenceId": "d5388e1b-a13a-407b-891f-35a7d9887f66"
+            "referenceId": "01a29ef3-e9f4-75b9-a7fd-94954dcd5e96"
           }
         }
       },
@@ -48,7 +54,10 @@
         "reasons": [],
         "date": "2027-02-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": "2027-01-01",
           "endsOn": "2028-01-01",
@@ -58,7 +67,7 @@
           "origin": {
             "date": "2027-01-01",
             "source": "creation_receipt",
-            "referenceId": "d5388e1b-a13a-407b-891f-35a7d9887f66"
+            "referenceId": "01a29ef3-e9f4-75b9-a7fd-94954dcd5e96"
           }
         }
       },
@@ -67,7 +76,10 @@
         "reasons": [],
         "date": "2027-02-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": "2027-01-01",
           "endsOn": "2028-01-01",
@@ -77,7 +89,7 @@
           "origin": {
             "date": "2027-01-01",
             "source": "initialization_receipt",
-            "referenceId": "1ccf1bd1-f508-4b17-ba87-6165efaa4be3"
+            "referenceId": "01a29ef3-eb60-76ba-8205-1a974ead84c5"
           }
         }
       },
@@ -88,7 +100,10 @@
         ],
         "date": "2028-01-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": "2027-01-01",
           "endsOn": "2028-01-01",
@@ -98,7 +113,7 @@
           "origin": {
             "date": "2027-01-01",
             "source": "initialization_receipt",
-            "referenceId": "1ccf1bd1-f508-4b17-ba87-6165efaa4be3"
+            "referenceId": "01a29ef3-eb60-76ba-8205-1a974ead84c5"
           }
         }
       },
@@ -109,7 +124,10 @@
         ],
         "date": "2027-01-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": null,
           "endsOn": null,
@@ -126,7 +144,10 @@
         ],
         "date": "2027-02-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": null,
           "endsOn": null,
@@ -141,7 +162,10 @@
         "reasons": [],
         "date": "2027-01-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": "2027-01-01",
           "endsOn": "2028-07-01",
@@ -156,7 +180,10 @@
         "reasons": [],
         "date": "2027-02-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": "2027-01-01",
           "endsOn": "2028-07-01",
@@ -170,15 +197,18 @@
       "recoveryPreservesOrigin": true
     },
     {
-      "id": "aa2aff63-b6e9-5e0c-9277-f8e058369250",
+      "id": "0ddcc15d-3177-53bb-abf8-577f19e25fb2",
       "model": 2,
-      "occurrenceId": "tactics-player-00",
+      "occurrenceId": "tactics-player-14",
       "initial": {
         "status": "competition_pending",
         "reasons": [],
         "date": "2027-01-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": "2027-01-01",
           "endsOn": "2028-01-01",
@@ -188,7 +218,7 @@
           "origin": {
             "date": "2027-01-01",
             "source": "initialization_event",
-            "referenceId": "bee8aa2f-13ad-4840-b95f-9f2a9f338e29"
+            "referenceId": "d0310e0a-f3be-4888-bca0-4267cf3e0817"
           }
         }
       },
@@ -197,7 +227,10 @@
         "reasons": [],
         "date": "2027-01-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": "2027-01-01",
           "endsOn": "2028-01-01",
@@ -207,7 +240,7 @@
           "origin": {
             "date": "2027-01-01",
             "source": "creation_receipt",
-            "referenceId": "f5e8ff48-310a-419e-a5cd-8cf16f258cd4"
+            "referenceId": "01a29ef3-eb85-7cae-9913-9c45ab918f89"
           }
         }
       },
@@ -216,7 +249,10 @@
         "reasons": [],
         "date": "2027-02-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": "2027-01-01",
           "endsOn": "2028-01-01",
@@ -226,7 +262,7 @@
           "origin": {
             "date": "2027-01-01",
             "source": "creation_receipt",
-            "referenceId": "f5e8ff48-310a-419e-a5cd-8cf16f258cd4"
+            "referenceId": "01a29ef3-eb85-7cae-9913-9c45ab918f89"
           }
         }
       },
@@ -235,7 +271,10 @@
         "reasons": [],
         "date": "2027-02-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": "2027-01-01",
           "endsOn": "2028-01-01",
@@ -245,7 +284,7 @@
           "origin": {
             "date": "2027-01-01",
             "source": "initialization_receipt",
-            "referenceId": "fd250d42-c8ea-4371-aa6f-bb3326ed85b9"
+            "referenceId": "01a29ef3-ecb9-7f82-9bcf-74b78ba76dcd"
           }
         }
       },
@@ -256,7 +295,10 @@
         ],
         "date": "2028-01-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": "2027-01-01",
           "endsOn": "2028-01-01",
@@ -266,7 +308,7 @@
           "origin": {
             "date": "2027-01-01",
             "source": "initialization_receipt",
-            "referenceId": "fd250d42-c8ea-4371-aa6f-bb3326ed85b9"
+            "referenceId": "01a29ef3-ecb9-7f82-9bcf-74b78ba76dcd"
           }
         }
       },
@@ -277,7 +319,10 @@
         ],
         "date": "2027-01-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": null,
           "endsOn": null,
@@ -294,7 +339,10 @@
         ],
         "date": "2027-02-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": null,
           "endsOn": null,
@@ -309,7 +357,10 @@
         "reasons": [],
         "date": "2027-01-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": "2027-01-01",
           "endsOn": "2028-07-01",
@@ -324,7 +375,10 @@
         "reasons": [],
         "date": "2027-02-01",
         "competitionId": null,
+        "competitionName": null,
         "editionId": null,
+        "returnDate": null,
+        "suspendedCompetitions": [],
         "contract": {
           "startsOn": "2027-01-01",
           "endsOn": "2028-07-01",

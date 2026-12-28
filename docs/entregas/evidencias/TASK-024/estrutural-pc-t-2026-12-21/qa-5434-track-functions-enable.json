@@ -1,0 +1,8 @@
+﻿{
+    "trackFunctionsBefore":  "none (source default)",
+    "trackFunctionsTarget":  "all",
+    "changeMethod":  "ALTER SYSTEM on new 5434 cluster only",
+    "startedUtc":  "2026-12-22T13:05:49.2877067Z",
+    "completedUtc":  "2026-12-22T13:05:49.3871101Z",
+    "scramRestored":  true
+}

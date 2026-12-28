@@ -1,0 +1,281 @@
+﻿{
+    "identity":  {
+                     "database":  "gestor_futebol_test",
+                     "role":  "postgres",
+                     "port":  5434,
+                     "cluster":  "7722108184948354668",
+                     "data_directory":  "C:/Users/user/AppData/Local/FUTEBAS/qa-task024-2026-12-22-5434",
+                     "address":  "127.0.0.1",
+                     "owner":  "futebas_migrator",
+                     "marker":  "futebas:task-004:test"
+                 },
+    "counts":  {
+                   "accounts":  0,
+                   "saves":  0,
+                   "worlds":  0,
+                   "copies":  0,
+                   "jobs":  0,
+                   "active_jobs":  0
+               },
+    "catalog":  {
+                    "players":  78405,
+                    "clubs":  3326,
+                    "matches":  8232,
+                    "countries":  96,
+                    "divisions":  200,
+                    "active":  1
+                },
+    "migrations":  [
+                       {
+                           "version":  "0001_persistence_core",
+                           "checksum":  "bc4068d5c053357375423ba7ef6378a78a239c39330067d62952ea40247d84f7"
+                       },
+                       {
+                           "version":  "0002_versioned_catalog",
+                           "checksum":  "8a7cd87fb7f494b8ddeb75346413748295f8678b69c7b45d4e5dcb096aa6e5b4"
+                       },
+                       {
+                           "version":  "0003_preserve_season_types",
+                           "checksum":  "2c54be719dcb06bb1b3c2418bdf5bc2527b7f29d5a79d8847c12ce35fdd45f84"
+                       },
+                       {
+                           "version":  "0004_identity_reconciliation",
+                           "checksum":  "4e8214dc17574c1af353f94146a9d609ece411a76e559d230f24ff773d456700"
+                       },
+                       {
+                           "version":  "0005_identity_reference_cascade",
+                           "checksum":  "efa2ac9db6cff197082de7dd645385b985373be5117b99d438a5494fbed546fd"
+                       },
+                       {
+                           "version":  "0006_identity_candidate_sources",
+                           "checksum":  "6fa127070e565553df0a9b45195aa36726848103521dc92fb546fb4dda3c8955"
+                       },
+                       {
+                           "version":  "0007_server_authentication",
+                           "checksum":  "644331acfc0c270f1e033448c7cc9f3a7b5b6b8a4a8832e74123fb6c1b5b148e"
+                       },
+                       {
+                           "version":  "0008_save_lifecycle",
+                           "checksum":  "d9cbf77057f93b1acd63b8063531604bcf9d79df927ac7a2f84e8dc109709d97"
+                       },
+                       {
+                           "version":  "0009_world_initialization",
+                           "checksum":  "fc5d9f24679c5d552935de2c38e4a7c8482c2ef7a606e24c230dc2392d48e6e6"
+                       },
+                       {
+                           "version":  "0010_world_initialization_cascade",
+                           "checksum":  "3d93f4c7a5f7c6060cd5e109eaa67d35c32331dc199ca5eaf16330c1c7542133"
+                       },
+                       {
+                           "version":  "0011_world_player_contracts_club_idx",
+                           "checksum":  "917bc562526550f6834898c96cf020bbf59ec739fd7110aea7223877e44c0a49"
+                       },
+                       {
+                           "version":  "0012_pre_entry_alignment",
+                           "checksum":  "97a346cbffab5f8878cbc1fa83ea4b38735ae73cf8587f670438c4faf46d3f98"
+                       },
+                       {
+                           "version":  "0013_save_format_recovery",
+                           "checksum":  "d48575892b0d54e04048804ad246f220c895f37de8364ce5146d14965181cfb8"
+                       },
+                       {
+                           "version":  "0014_manager_name",
+                           "checksum":  "7ce01116ce36dd085487145178866de7b0c9ece7607a0505353da511ba9703ad"
+                       },
+                       {
+                           "version":  "0015_prepared_world_base",
+                           "checksum":  "f61d061cd264f844123ca175574dc391a357a7219fed6fdeb1c87d72b35bf875"
+                       },
+                       {
+                           "version":  "0016_prepared_world_current_version",
+                           "checksum":  "9f652bf354ce4badc65a1b560b794458596a9db04977c657109fccf0bd7b1243"
+                       },
+                       {
+                           "version":  "0017_pre_entry_match_discipline",
+                           "checksum":  "1a7e85bd558a5e0e765d7e15c7c25d81b3df7d582e35c2eb2da00f274558a9d8"
+                       },
+                       {
+                           "version":  "0018_world_player_directory_indexes",
+                           "checksum":  "29954158276083c4af915fdb955079e3b48a25ae3d4a9a870b0bdefaadd6c550"
+                       },
+                       {
+                           "version":  "0019_confirmed_tactics",
+                           "checksum":  "29a109b5c96a581969a2a3cc75a59faab68e26c5f150829249c4d1bae62835e0"
+                       },
+                       {
+                           "version":  "0020_finance_ledger",
+                           "checksum":  "02cc561862f4d4698f783c55116457c532951d473e264ccfebcabd06ee09d4ec"
+                       },
+                       {
+                           "version":  "0021_tactics_choices_and_order",
+                           "checksum":  "af2f18ef4a4dc77ccfbfa5c862e1e8d1768b8e429a0aca66f984453122fcce57"
+                       },
+                       {
+                           "version":  "0022_world_base_statement_invalidation",
+                           "checksum":  "0ea4f6d25dd567f46a0fd768787e9f96936c6bc439fbac199be6cf38d03bc899"
+                       },
+                       {
+                           "version":  "0023_finance_obligations",
+                           "checksum":  "957b17cdb92cbbd86f3120696e000803bfa1261bd5786f4d05eb2872030ec377"
+                       },
+                       {
+                           "version":  "0024_validate_interclub_obligations",
+                           "checksum":  "737232372284bb43cfac8f0c99b5e1ed33989db971d53bf14411766ddb6d8019"
+                       },
+                       {
+                           "version":  "0025_recurring_contract_terms",
+                           "checksum":  "ace12d8254f65213d6213828630e8229a6843496fa010db530955bafa9b98f11"
+                       },
+                       {
+                           "version":  "0026_salary_term_overlap_guard",
+                           "checksum":  "93420f264376868d321c7b1bd982495f661e1111bee68ba7058d7c11c217fd31"
+                       },
+                       {
+                           "version":  "0027_recurring_schedule_progress",
+                           "checksum":  "aa37b411b30327b72e97836ebfef6f2b9747805c8bd1d70cf6a7b6b606484ea5"
+                       },
+                       {
+                           "version":  "0028_world_advance",
+                           "checksum":  "5b577b9f77ff41a98201a3715b45f7d9c9f9de6915ad9ae3fea238664272001a"
+                       },
+                       {
+                           "version":  "0029_finance_cascade_indexes",
+                           "checksum":  "09b8c4c345e229297f406c62560c60fb9a6dc0a76c522f4c56177f39c1977f05"
+                       },
+                       {
+                           "version":  "0030_world_time_lookup_indexes",
+                           "checksum":  "e245088b7d4303ba8f79a64d1e3267142c0a08ad23786f0953080c1e02a425e5"
+                       },
+                       {
+                           "version":  "0031_validate_finance_event_payload",
+                           "checksum":  "ab628f5c5f794ba8e217f38a3066f2dad39d92265693ce549a2ec49d2f580c4e"
+                       },
+                       {
+                           "version":  "0032_finance_ledger_append_only",
+                           "checksum":  "2de7ad6a5fffa865c6a8c252bbeec7dbdeee61f7b326cf3eda3d71b1f44bf54c"
+                       },
+                       {
+                           "version":  "0033_finance_read_indexes_and_fk_cleanup",
+                           "checksum":  "2d86212447e64181bf612ce7ef9b31c005e3dc00e783880a043f9450c81ec8fd"
+                       },
+                       {
+                           "version":  "0034_finance_validation_batch",
+                           "checksum":  "b2a88c3d1bcdcbabdb4e5703f93d90df11dcaa319974a597dde3ffe2de43e118"
+                       },
+                       {
+                           "version":  "0035_restore_obligation_save_cascade",
+                           "checksum":  "849dd9ba133903763ae19e938e126b45094982e0684470e4abe7dddff467c069"
+                       },
+                       {
+                           "version":  "0036_finance_validation_efficiency",
+                           "checksum":  "94d768bc4e0a7fc02643c862325d86cd1bbb8d4ab58c30720186b8daacfdf590"
+                       },
+                       {
+                           "version":  "0037_restore_obligation_creation_revalidation",
+                           "checksum":  "ac1dce60d844252f8f4f166699fa338a86769f6b564144b2fc32e2b986ac51cc"
+                       },
+                       {
+                           "version":  "0038_finance_validation_direct_queue",
+                           "checksum":  "076b37fa4df8acdef97c05661b75d95d78e4293806a7de602a4d7550109a7ae9"
+                       },
+                       {
+                           "version":  "0039_finance_validation_set_based_tx_coverage",
+                           "checksum":  "2295b3f9a473ef012e84c24485a0e8c9ba7e8084a2fc87041288844477034147"
+                       },
+                       {
+                           "version":  "0040_finance_validation_set_difference",
+                           "checksum":  "b65c1ef71eece5eb38f121a2d7bf59781853a4a1762c3445933ba90ee1a5a516"
+                       },
+                       {
+                           "version":  "0041_ai_payroll_groups",
+                           "checksum":  "35d2222bc846451a7f27e19087654a8fbddf6e8b9770c8658bef59a9d2255291"
+                       },
+                       {
+                           "version":  "0042_ai_payroll_header_lookup",
+                           "checksum":  "9b022783ed6037dae3495183031759846cafc85ac7c89a499e27dff2bd538507"
+                       },
+                       {
+                           "version":  "0043_ai_catalog_revenue_groups",
+                           "checksum":  "39fc4bbb681d7fc888e69d5ea2706877e500a2981feaa3e4a03690941f1793bf"
+                       },
+                       {
+                           "version":  "0044_guard_ai_payroll_detail_cardinality",
+                           "checksum":  "9ab26224df8c3040ef1363679d3909950f4c9c1fc552ad9db91b840f909f8689"
+                       },
+                       {
+                           "version":  "0045_ai_revenue_header_lookup",
+                           "checksum":  "9f9613d63a051ba7648c9fd3d63e8c16c5dbcdba299bfa49e25571ec55f87614"
+                       },
+                       {
+                           "version":  "0046_ai_payroll_detail_integrity_without_fk",
+                           "checksum":  "af39050a2ee9ab3070affd35177f53d9c9683215c4de60a447e3f4f20cd882a8"
+                       },
+                       {
+                           "version":  "0047_batch_ai_group_integrity",
+                           "checksum":  "134b88273b72b563a1e79f467c37e76bc5794bacc880a597bff7fba1d9f1ae36"
+                       },
+                       {
+                           "version":  "0048_finance_cash_balance_lookup",
+                           "checksum":  "2226b62e179e656f9b855d241ef7c1a6c8bdd6526c22a530b27abbcf12485c9f"
+                       },
+                       {
+                           "version":  "0049_ai_group_validation_set_aggregate",
+                           "checksum":  "839b1a67de768cfcb206bc4de96cff533ec5f99180b7929f108d5e186b018f53"
+                       },
+                       {
+                           "version":  "0050_ai_payroll_aggregate_details",
+                           "checksum":  "8d8ba6cd5a798cd83372cff63e797d79a1a68dc0a010e6aeb874f4b327feb107"
+                       },
+                       {
+                           "version":  "0051_controlled_club_history",
+                           "checksum":  "8aaabb61fdbbc9afa9060e3497dc6583ac80f260e85846064239c34227e888c1"
+                       },
+                       {
+                           "version":  "0052_recovery_chunked_snapshot",
+                           "checksum":  "b57818c9333fb5cb493241f7be34bfc67918e6df27c463702caefd9008423066"
+                       },
+                       {
+                           "version":  "0053_recovery_chunk_limit",
+                           "checksum":  "6e5a2056cc323f8d341075dcfdd81cd866ba96a71f4254e94ed14bc8abdace04"
+                       }
+                   ],
+    "clients":  0,
+    "stats_reset":  null,
+    "postmaster_start":  "2026-12-23 08:21:14.557409-03",
+    "track_current":  "none",
+    "track_settings":  [
+
+                       ],
+    "validation":  {
+                       "functions":  [
+                                         {
+                                             "identity":  "validate_finance_batch()",
+                                             "definition":  "CREATE OR REPLACE FUNCTION public.validate_finance_batch()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO \u0027public\u0027, \u0027pg_temp\u0027\n SET plan_cache_mode TO \u0027force_custom_plan\u0027\nAS $function$\nDECLARE\n  bad_message text;\n  bad_key text;\n\nBEGIN\n  -- A two-slot pivot is exact because 0032 validated the CHECK and prevents\n  -- UPDATE/DELETE of existing headers and entries while the save exists.\n  WITH queued_keys AS (\n    SELECT q.account_id,q.save_id,q.key\n      FROM finance_validation_queue q\n     WHERE q.xid=NEW.xid AND q.kind=\u0027tx\u0027\n    EXCEPT\n    SELECT o.account_id,o.save_id,o.settlement_transaction_id::text\n      FROM finance_validation_queue oq\n      JOIN save_finance_obligations o ON o.account_id=oq.account_id\n        AND o.save_id=oq.save_id AND o.obligation_id=oq.key::uuid\n     WHERE oq.xid=NEW.xid AND oq.kind=\u0027obligation_update\u0027 AND o.state=\u0027settled\u0027\n  ), queued AS (\n    SELECT q.account_id,q.save_id,q.key,q.key::uuid transaction_id FROM queued_keys q\n  ), rows_to_check AS (\n    SELECT q.key,t.transaction_type,t.amount_cents,t.original_transaction_id,\n      e1.entry_number n1,e1.club_id c1,e1.account_code a1,e1.amount_cents v1,e1.counterparty_club_id p1,\n      e2.entry_number n2,e2.club_id c2,e2.account_code a2,e2.amount_cents v2,e2.counterparty_club_id p2,\n      original.amount_cents original_amount,\n      o1.entry_number on1,o1.club_id oc1,o1.account_code oa1,o1.amount_cents ov1,o1.counterparty_club_id op1,\n      o2.entry_number on2,o2.club_id oc2,o2.account_code oa2,o2.amount_cents ov2,o2.counterparty_club_id op2\n    FROM queued q\n    LEFT JOIN save_finance_transactions t ON t.account_id=q.account_id AND t.save_id=q.save_id\n      AND t.transaction_id=q.transaction_id\n    LEFT JOIN save_finance_entries e1 ON e1.account_id=q.account_id AND e1.save_id=q.save_id\n      AND e1.transaction_id=q.transaction_id AND e1.entry_number=1\n    LEFT JOIN save_finance_entries e2 ON e2.account_id=q.account_id AND e2.save_id=q.save_id\n      AND e2.transaction_id=q.transaction_id AND e2.entry_number=2\n    LEFT JOIN save_finance_transactions original ON original.account_id=q.account_id AND original.save_id=q.save_id\n      AND original.transaction_id=t.original_transaction_id\n    LEFT JOIN save_finance_entries o1 ON o1.account_id=q.account_id AND o1.save_id=q.save_id\n      AND o1.transaction_id=t.original_transaction_id AND o1.entry_number=1\n    LEFT JOIN save_finance_entries o2 ON o2.account_id=q.account_id AND o2.save_id=q.save_id\n      AND o2.transaction_id=t.original_transaction_id AND o2.entry_number=2\n  ), errors AS (\n    SELECT key,CASE\n      WHEN transaction_type IS NULL THEN \u0027finance transaction header is missing\u0027\n      WHEN n1 IS NULL OR n2 IS NULL OR v1::numeric+v2::numeric\u003c\u003e0\n        THEN \u0027finance transaction postings must balance to zero\u0027\n      WHEN transaction_type=\u0027club_transfer\u0027 AND (\n        a1=\u0027cash\u0027 AND a2=\u0027cash\u0027 AND c1\u003c\u003ec2 AND p1=c2 AND p2=c1\n        AND ((v1=amount_cents AND v2=-amount_cents) OR (v2=amount_cents AND v1=-amount_cents))\n      ) IS NOT TRUE THEN \u0027club transfer postings do not match both clubs and the transfer amount\u0027\n      WHEN transaction_type=\u0027infrastructure_financing\u0027 AND (\n        c1=c2 AND p1 IS NULL AND p2 IS NULL AND\n        ((a1=\u0027cash\u0027 AND v1=amount_cents AND a2=\u0027infrastructure_debt\u0027 AND v2=-amount_cents)\n         OR (a2=\u0027cash\u0027 AND v2=amount_cents AND a1=\u0027infrastructure_debt\u0027 AND v1=-amount_cents))\n      ) IS NOT TRUE THEN \u0027infrastructure financing must pair cash with debt for one club\u0027\n      WHEN transaction_type=\u0027obligation_payment\u0027 AND p1 IS NOT NULL AND p2 IS NOT NULL AND (\n        a1=\u0027cash\u0027 AND a2=\u0027cash\u0027 AND c1\u003c\u003ec2 AND p1=c2 AND p2=c1\n        AND ((v1=-amount_cents AND v2=amount_cents) OR (v2=-amount_cents AND v1=amount_cents))\n      ) IS NOT TRUE THEN \u0027club obligation payment postings must transfer cash between both clubs\u0027\n      WHEN transaction_type=\u0027obligation_payment\u0027 AND (p1 IS NULL OR p2 IS NULL) AND (\n        p1 IS NULL AND p2 IS NULL AND c1=c2 AND\n        ((a1=\u0027cash\u0027 AND v1=-amount_cents AND a2=\u0027operational_expense\u0027 AND v2=amount_cents)\n         OR (a2=\u0027cash\u0027 AND v2=-amount_cents AND a1=\u0027operational_expense\u0027 AND v1=amount_cents))\n      ) IS NOT TRUE THEN \u0027external obligation payment must pair cash with an operating expense\u0027\n      WHEN transaction_type=\u0027obligation_receipt\u0027 AND p1 IS NOT NULL AND p2 IS NOT NULL AND (\n        a1=\u0027cash\u0027 AND a2=\u0027cash\u0027 AND c1\u003c\u003ec2 AND p1=c2 AND p2=c1\n        AND ((v1=amount_cents AND v2=-amount_cents) OR (v2=amount_cents AND v1=-amount_cents))\n      ) IS NOT TRUE THEN \u0027club obligation receipt postings must transfer cash between both clubs\u0027\n      WHEN transaction_type=\u0027obligation_receipt\u0027 AND (p1 IS NULL OR p2 IS NULL) AND (\n        p1 IS NULL AND p2 IS NULL AND c1=c2 AND\n        ((a1=\u0027cash\u0027 AND v1=amount_cents AND a2=\u0027operational_revenue\u0027 AND v2=-amount_cents)\n         OR (a2=\u0027cash\u0027 AND v2=amount_cents AND a1=\u0027operational_revenue\u0027 AND v1=-amount_cents))\n      ) IS NOT TRUE THEN \u0027external obligation receipt must pair cash with earned operating revenue\u0027\n      WHEN transaction_type=\u0027movement_reversal\u0027 AND (\n        original_transaction_id IS NOT NULL AND amount_cents=original_amount\n        AND on1 IS NOT NULL AND on2 IS NOT NULL\n        AND c1=oc1 AND c2=oc2 AND a1=oa1 AND a2=oa2\n        AND p1 IS NOT DISTINCT FROM op1 AND p2 IS NOT DISTINCT FROM op2\n        AND v1=-ov1 AND v2=-ov2\n      ) IS NOT TRUE THEN \u0027reversal postings must exactly negate the original transaction\u0027\n      ELSE NULL END message\n    FROM rows_to_check\n  )\n  SELECT message,key INTO bad_message,bad_key FROM errors WHERE message IS NOT NULL LIMIT 1;\n  IF bad_message IS NOT NULL THEN\n    RAISE EXCEPTION \u0027%\u0027,bad_message USING ERRCODE=\u002723514\u0027,DETAIL=\u0027finance key=\u0027 || bad_key;\n  END IF;\n\n  -- Creation is rechecked on UPDATE for owner/restore paths; settlement is checked on either operation.\n  WITH queued AS (\n    SELECT DISTINCT ON (q.account_id,q.save_id,q.key) q.account_id,q.save_id,q.key,q.kind,\n      q.key::uuid obligation_id\n      FROM finance_validation_queue q\n     WHERE q.xid=NEW.xid AND q.kind IN (\u0027obligation_insert\u0027,\u0027obligation_update\u0027)\n      ORDER BY q.account_id,q.save_id,q.key,CASE WHEN q.kind=\u0027obligation_insert\u0027 THEN 0 ELSE 1 END\n  ), facts AS (\n    SELECT q.key,q.kind,o.*,re.event_type recorded_type,re.payload recorded_payload,\n      ro.event_id recorded_outbox,t.transaction_type settled_type,t.amount_cents settled_amount,\n      t.game_date settled_date,t.source_type settled_source_type,t.source_id settled_source_id,\n      t.event_id settled_tx_event,\n      e1.entry_number n1,e1.club_id c1,e1.account_code a1,e1.amount_cents v1,e1.counterparty_club_id p1,\n      e2.entry_number n2,e2.club_id c2,e2.account_code a2,e2.amount_cents v2,e2.counterparty_club_id p2,\n      se.event_type settlement_type,se.payload settlement_payload,so.event_id settlement_outbox\n    FROM queued q LEFT JOIN save_finance_obligations o ON o.account_id=q.account_id AND o.save_id=q.save_id\n      AND o.obligation_id=q.obligation_id\n    LEFT JOIN events re ON re.account_id=o.account_id AND re.save_id=o.save_id AND re.event_id=o.created_event_id\n    LEFT JOIN event_outbox ro ON ro.account_id=o.account_id AND ro.save_id=o.save_id AND ro.event_id=o.created_event_id\n    LEFT JOIN save_finance_transactions t ON t.account_id=o.account_id AND t.save_id=o.save_id\n      AND t.transaction_id=o.settlement_transaction_id\n    LEFT JOIN save_finance_entries e1 ON e1.account_id=o.account_id AND e1.save_id=o.save_id\n      AND e1.transaction_id=o.settlement_transaction_id AND e1.entry_number=1\n    LEFT JOIN save_finance_entries e2 ON e2.account_id=o.account_id AND e2.save_id=o.save_id\n      AND e2.transaction_id=o.settlement_transaction_id AND e2.entry_number=2\n    LEFT JOIN events se ON se.account_id=o.account_id AND se.save_id=o.save_id AND se.event_id=o.settlement_event_id\n    LEFT JOIN event_outbox so ON so.account_id=o.account_id AND so.save_id=o.save_id AND so.event_id=o.settlement_event_id\n  ), errors AS (\n    SELECT key,CASE\n      WHEN obligation_id IS NULL THEN \u0027finance obligation identity mismatch\u0027\n      WHEN (recorded_type IS DISTINCT FROM \u0027finance.obligation-recorded\u0027\n        OR recorded_payload-\u003e\u003e\u0027obligationId\u0027 IS DISTINCT FROM obligation_id::text\n        OR recorded_payload-\u003e\u003e\u0027sourceType\u0027 IS DISTINCT FROM source_type\n        OR recorded_payload-\u003e\u003e\u0027sourceId\u0027 IS DISTINCT FROM source_id\n        OR recorded_payload-\u003e\u003e\u0027installmentNumber\u0027 IS DISTINCT FROM installment_number::text\n        OR recorded_payload-\u003e\u003e\u0027amountCents\u0027 IS DISTINCT FROM amount_cents::text\n        OR recorded_payload-\u003e\u003e\u0027clubId\u0027 IS DISTINCT FROM club_id\n        OR recorded_outbox IS NULL)\n        THEN \u0027finance obligation does not match its recorded event and outbox\u0027\n      WHEN state=\u0027settled\u0027 AND (\n        settled_type IS DISTINCT FROM CASE WHEN direction=\u0027payable\u0027 THEN \u0027obligation_payment\u0027 ELSE \u0027obligation_receipt\u0027 END\n        OR settled_amount IS DISTINCT FROM amount_cents OR settled_date IS DISTINCT FROM settled_game_date\n        OR settled_source_type IS DISTINCT FROM \u0027finance.obligation-settlement\u0027\n        OR settled_source_id IS DISTINCT FROM obligation_id::text\n        OR settled_tx_event IS DISTINCT FROM settlement_event_id\n      ) THEN \u0027settled finance obligation does not match its ledger transaction\u0027\n      WHEN state=\u0027settled\u0027 AND counterparty_type=\u0027club\u0027 AND (\n        n1 IS NOT NULL AND n2 IS NOT NULL AND a1=\u0027cash\u0027 AND a2=\u0027cash\u0027\n        AND club_id IS DISTINCT FROM counterparty_id\n        AND ((c1=CASE WHEN direction=\u0027payable\u0027 THEN club_id ELSE counterparty_id END\n              AND v1=-amount_cents AND p1=CASE WHEN direction=\u0027payable\u0027 THEN counterparty_id ELSE club_id END\n              AND c2=CASE WHEN direction=\u0027payable\u0027 THEN counterparty_id ELSE club_id END\n              AND v2=amount_cents AND p2=CASE WHEN direction=\u0027payable\u0027 THEN club_id ELSE counterparty_id END)\n          OR (c2=CASE WHEN direction=\u0027payable\u0027 THEN club_id ELSE counterparty_id END\n              AND v2=-amount_cents AND p2=CASE WHEN direction=\u0027payable\u0027 THEN counterparty_id ELSE club_id END\n              AND c1=CASE WHEN direction=\u0027payable\u0027 THEN counterparty_id ELSE club_id END\n              AND v1=amount_cents AND p1=CASE WHEN direction=\u0027payable\u0027 THEN club_id ELSE counterparty_id END))\n      ) IS NOT TRUE THEN \u0027club obligation settlement does not match its payer and recipient\u0027\n      WHEN state=\u0027settled\u0027 AND counterparty_type\u003c\u003e\u0027club\u0027 AND direction=\u0027payable\u0027 AND (\n        n1 IS NOT NULL AND n2 IS NOT NULL AND c1=club_id AND c2=club_id AND p1 IS NULL AND p2 IS NULL\n        AND ((a1=\u0027cash\u0027 AND v1=-amount_cents AND a2=\u0027operational_expense\u0027 AND v2=amount_cents)\n          OR (a2=\u0027cash\u0027 AND v2=-amount_cents AND a1=\u0027operational_expense\u0027 AND v1=amount_cents))\n      ) IS NOT TRUE THEN \u0027external obligation payment does not match its cash and expense legs\u0027\n      WHEN state=\u0027settled\u0027 AND counterparty_type\u003c\u003e\u0027club\u0027 AND direction=\u0027receivable\u0027 AND (\n        n1 IS NOT NULL AND n2 IS NOT NULL AND c1=club_id AND c2=club_id AND p1 IS NULL AND p2 IS NULL\n        AND ((a1=\u0027cash\u0027 AND v1=amount_cents AND a2=\u0027operational_revenue\u0027 AND v2=-amount_cents)\n          OR (a2=\u0027cash\u0027 AND v2=amount_cents AND a1=\u0027operational_revenue\u0027 AND v1=-amount_cents))\n      ) IS NOT TRUE THEN \u0027external obligation receipt does not match its cash and revenue legs\u0027\n      WHEN state=\u0027settled\u0027 AND (\n        settlement_type IS DISTINCT FROM \u0027finance.obligation-settled\u0027\n        OR settlement_payload-\u003e\u003e\u0027obligationId\u0027 IS DISTINCT FROM obligation_id::text\n        OR settlement_payload-\u003e\u003e\u0027transactionId\u0027 IS DISTINCT FROM settlement_transaction_id::text\n        OR settlement_payload-\u003e\u003e\u0027amountCents\u0027 IS DISTINCT FROM amount_cents::text\n        OR settlement_payload-\u003e\u003e\u0027direction\u0027 IS DISTINCT FROM direction\n        OR settlement_payload-\u003e\u003e\u0027settledGameDate\u0027 IS DISTINCT FROM settled_game_date::text\n        OR NOT (settlement_payload ? \u0027payerClubId\u0027) OR NOT (settlement_payload ? \u0027recipientClubId\u0027)\n        OR settlement_payload-\u003e\u003e\u0027payerClubId\u0027 IS DISTINCT FROM\n          CASE WHEN direction=\u0027payable\u0027 THEN club_id ELSE counterparty_id END\n        OR settlement_payload-\u003e\u003e\u0027recipientClubId\u0027 IS DISTINCT FROM\n          CASE WHEN direction=\u0027payable\u0027 THEN counterparty_id ELSE club_id END\n        OR settlement_outbox IS NULL\n      ) THEN \u0027settled finance obligation does not match its event\u0027\n      ELSE NULL END message FROM facts\n  )\n  SELECT message,key INTO bad_message,bad_key FROM errors WHERE message IS NOT NULL LIMIT 1;\n  IF bad_message IS NOT NULL THEN\n    RAISE EXCEPTION \u0027%\u0027,bad_message USING ERRCODE=\u002723514\u0027,DETAIL=\u0027finance key=\u0027 || bad_key;\n  END IF;\n\n  WITH queued AS (\n    SELECT q.account_id,q.save_id,q.key,q.alert_club_id,q.alert_game_date\n      FROM finance_validation_queue q\n     WHERE q.xid=NEW.xid AND q.kind=\u0027alert\u0027\n  ), facts AS (\n    SELECT q.key,a.*,e.event_type,e.payload,ob.event_id outbox_event\n    FROM queued q LEFT JOIN save_finance_obligation_alerts a ON a.account_id=q.account_id\n      AND a.save_id=q.save_id AND a.club_id=q.alert_club_id AND a.game_date=q.alert_game_date\n    LEFT JOIN events e ON e.account_id=a.account_id AND e.save_id=a.save_id AND e.event_id=a.event_id\n    LEFT JOIN event_outbox ob ON ob.account_id=a.account_id AND ob.save_id=a.save_id AND ob.event_id=a.event_id\n  ), errors AS (\n    SELECT key,CASE\n      WHEN club_id IS NULL OR event_type IS NULL OR outbox_event IS NULL\n        THEN \u0027finance obligation alert event is missing or not queued\u0027\n      WHEN state=\u0027open\u0027 AND (\n        event_type NOT IN (\u0027finance.obligation-insufficient-funds\u0027,\u0027finance.obligation-shortfall-updated\u0027)\n        OR payload-\u003e\u003e\u0027clubId\u0027 \u003c\u003e club_id OR payload-\u003e\u003e\u0027gameDate\u0027 \u003c\u003e game_date::text\n        OR payload-\u003e\u003e\u0027dueCents\u0027 \u003c\u003e due_cents::text OR payload-\u003e\u003e\u0027cashCents\u0027 \u003c\u003e cash_cents::text\n        OR payload-\u003e\u003e\u0027shortfallCents\u0027 \u003c\u003e shortfall_cents::text\n      ) IS TRUE THEN \u0027open finance obligation alert does not match its event\u0027\n      WHEN state=\u0027cleared\u0027 AND (\n        event_type \u003c\u003e \u0027finance.obligation-alert-cleared\u0027 OR payload-\u003e\u003e\u0027clubId\u0027 \u003c\u003e club_id\n      ) IS TRUE THEN \u0027cleared finance obligation alert does not match its event\u0027\n      ELSE NULL END message FROM facts\n  )\n  SELECT message,key INTO bad_message,bad_key FROM errors WHERE message IS NOT NULL LIMIT 1;\n  IF bad_message IS NOT NULL THEN\n    RAISE EXCEPTION \u0027%\u0027,bad_message USING ERRCODE=\u002723514\u0027,DETAIL=\u0027finance key=\u0027 || bad_key;\n  END IF;\n\n  DELETE FROM finance_validation_queue WHERE xid=NEW.xid;\n  DELETE FROM finance_validation_arm WHERE xid=NEW.xid;\n  RETURN NULL;\nEND;\n$function$\n",
+                                             "owner":  "futebas_migrator",
+                                             "security_definer":  true,
+                                             "language":  "plpgsql",
+                                             "volatility":  "v",
+                                             "parallel":  "u",
+                                             "settings":  [
+                                                              "search_path=public, pg_temp",
+                                                              "plan_cache_mode=force_custom_plan"
+                                                          ],
+                                             "acl":  "{futebas_migrator=X/futebas_migrator}"
+                                         }
+                                     ],
+                       "triggers":  [
+                                        {
+                                            "table":  "public.finance_validation_arm",
+                                            "table_owner":  "futebas_migrator",
+                                            "name":  "finance_validation_at_commit",
+                                            "definition":  "CREATE CONSTRAINT TRIGGER finance_validation_at_commit AFTER INSERT ON public.finance_validation_arm DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION validate_finance_batch()",
+                                            "enabled":  "O",
+                                            "internal":  false,
+                                            "constraint":  "18184",
+                                            "deferrable":  true,
+                                            "initially_deferred":  true
+                                        }
+                                    ]
+                   },
+    "validationSha256":  "d2f787fd3ad3f6a948dd27ed4a9716b8f8c058ae77f22668b8f05a926aba74d1"
+}

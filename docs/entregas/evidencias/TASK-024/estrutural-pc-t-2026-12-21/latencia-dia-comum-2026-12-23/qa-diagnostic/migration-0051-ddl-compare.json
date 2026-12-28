@@ -1,0 +1,50 @@
+{
+  "appliedChecksumMatchesFile": false,
+  "expectedFunctionCount": 7,
+  "installedFunctionCount": 7,
+  "functionComparisons": [
+    {
+      "name": "initialize_current_club",
+      "sourceChars": 330,
+      "installedChars": 330,
+      "bodyMatches": true
+    },
+    {
+      "name": "initialize_controlled_club_history",
+      "sourceChars": 201,
+      "installedChars": 201,
+      "bodyMatches": true
+    },
+    {
+      "name": "protect_controlled_club_history",
+      "sourceChars": 226,
+      "installedChars": 226,
+      "bodyMatches": true
+    },
+    {
+      "name": "validate_current_club_history",
+      "sourceChars": 514,
+      "installedChars": 514,
+      "bodyMatches": true
+    },
+    {
+      "name": "stamp_ai_payroll_group",
+      "sourceChars": 496,
+      "installedChars": 496,
+      "bodyMatches": true
+    },
+    {
+      "name": "stamp_ai_revenue_group",
+      "sourceChars": 496,
+      "installedChars": 496,
+      "bodyMatches": true
+    },
+    {
+      "name": "validate_ai_group_batch",
+      "sourceChars": 6267,
+      "installedChars": 6267,
+      "bodyMatches": true
+    }
+  ],
+  "allBodiesMatch": true
+}

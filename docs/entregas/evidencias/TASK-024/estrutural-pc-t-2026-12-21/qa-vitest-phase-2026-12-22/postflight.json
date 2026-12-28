@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-22T14:41:26.306Z",
+  "identity": {
+    "db": "gestor_futebol_test",
+    "role": "futebas_migrator",
+    "port": 5434,
+    "cluster": "7722108184948354668",
+    "owner": "futebas_migrator",
+    "marker": "futebas:task-004:test"
+  },
+  "server": {
+    "data_directory": "C:/Users/user/AppData/Local/FUTEBAS/qa-task024-2026-12-22-5434",
+    "cluster": "7722108184948354668",
+    "address": "127.0.0.1",
+    "port": 5434
+  },
+  "counts": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 50,
+    "latest_migration": "0050_ai_payroll_aggregate_details",
+    "players": 78405,
+    "clubs": 3326,
+    "matches": 8232,
+    "countries": 96,
+    "divisions": 200,
+    "active": 1
+  },
+  "activity": {
+    "clients": 0
+  },
+  "qaFixturesCleaned": {
+    "accounts": 2,
+    "saves": 1,
+    "copies": 0,
+    "source": "suite started from clean preflight; cleanup guarded by exact current counts and zero client sessions"
+  },
+  "suite": {
+    "npmTest": "interrupted after Vitest reported 1 failing case; no official suite started",
+    "failedCase": "finance-ledger.integration.test.ts: preserves initial payroll through renewal and blocks undated club changes",
+    "detailedError": "not emitted before interruption; full captured log retained"
+  },
+  "postflightGatePassed": true
+}

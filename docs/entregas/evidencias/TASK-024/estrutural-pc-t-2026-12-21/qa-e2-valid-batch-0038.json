@@ -1,0 +1,80 @@
+{
+  "at": "2026-12-21T17:11:47.750Z",
+  "batches": [
+    {
+      "size": 1000,
+      "writeMs": 263.7428,
+      "queueBeforeCommit": 1000,
+      "commitMs": 55.228599999999915,
+      "totalMs": 327.9302,
+      "totalRows": 1000
+    },
+    {
+      "size": 5000,
+      "writeMs": 478.476,
+      "queueBeforeCommit": 5000,
+      "commitMs": 159.67470000000003,
+      "totalMs": 655.6322,
+      "totalRows": 6000
+    },
+    {
+      "size": 10000,
+      "writeMs": 999.3258000000001,
+      "queueBeforeCommit": 10000,
+      "commitMs": 152.82799999999997,
+      "totalMs": 1182.7425,
+      "totalRows": 16000
+    }
+  ],
+  "checks": [
+    {
+      "name": "qa-identity",
+      "passed": true
+    },
+    {
+      "name": "preflight-empty-m38",
+      "passed": true
+    },
+    {
+      "name": "save-ready",
+      "passed": true
+    },
+    {
+      "name": "batch-persisted-1000",
+      "passed": true,
+      "rows": 1000
+    },
+    {
+      "name": "batch-persisted-5000",
+      "passed": true,
+      "rows": 6000
+    },
+    {
+      "name": "batch-persisted-10000",
+      "passed": true,
+      "rows": 16000
+    },
+    {
+      "name": "postflight-clean",
+      "passed": true
+    }
+  ],
+  "before": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 38,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "copies": 0,
+    "migrations": 38,
+    "players": 78405,
+    "queue": 0,
+    "arm": 0
+  }
+}

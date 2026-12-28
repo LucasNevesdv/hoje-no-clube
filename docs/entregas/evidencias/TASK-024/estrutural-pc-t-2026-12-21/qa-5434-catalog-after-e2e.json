@@ -1,0 +1,82 @@
+﻿{
+    "catalogVersions":  {
+                            "value":  [
+                                          {
+                                              "source_sha":  "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+                                              "source_file":  "data/source/futebas_base_completa.json.gz",
+                                              "status":  "complete",
+                                              "active":  false,
+                                              "expected_counts":  {
+                                                                      "clubs":  3326,
+                                                                      "coaches":  3326,
+                                                                      "stadiums":  3326,
+                                                                      "countries":  96,
+                                                                      "divisions":  200,
+                                                                      "freePlayers":  57,
+                                                                      "linkedPlayers":  78348,
+                                                                      "playerPositions":  140136,
+                                                                      "playerOccurrences":  78405
+                                                                  },
+                                              "imported_counts":  {
+                                                                      "clubs":  3326,
+                                                                      "coaches":  3326,
+                                                                      "stadiums":  3326,
+                                                                      "countries":  96,
+                                                                      "divisions":  200,
+                                                                      "freePlayers":  57,
+                                                                      "linkedPlayers":  78348,
+                                                                      "playerPositions":  140136,
+                                                                      "playerOccurrences":  78405
+                                                                  },
+                                              "started_at":  "2026-12-22T09:46:30.454351-03:00",
+                                              "completed_at":  "2026-12-22T09:46:51.775785-03:00",
+                                              "countries":  96,
+                                              "divisions":  200,
+                                              "clubs":  3326,
+                                              "players":  78405,
+                                              "match_templates":  8232,
+                                              "base_versions":  1,
+                                              "alignments":  3
+                                          },
+                                          {
+                                              "source_sha":  "54027f3487d332f25db6923aa5611d18053f18b7adc6dd266ed7dd156825d26c",
+                                              "source_file":  "backend/tests/fixtures/catalog/catalog-small-v1.json",
+                                              "status":  "complete",
+                                              "active":  true,
+                                              "expected_counts":  {
+                                                                      "clubs":  3,
+                                                                      "coaches":  3,
+                                                                      "stadiums":  3,
+                                                                      "countries":  1,
+                                                                      "divisions":  2,
+                                                                      "freePlayers":  1,
+                                                                      "linkedPlayers":  4,
+                                                                      "playerPositions":  6,
+                                                                      "playerOccurrences":  5
+                                                                  },
+                                              "imported_counts":  {
+                                                                      "clubs":  3,
+                                                                      "coaches":  3,
+                                                                      "stadiums":  3,
+                                                                      "countries":  1,
+                                                                      "divisions":  2,
+                                                                      "freePlayers":  1,
+                                                                      "linkedPlayers":  4,
+                                                                      "playerPositions":  6,
+                                                                      "playerOccurrences":  5
+                                                                  },
+                                              "started_at":  "2026-12-22T09:54:18.587926-03:00",
+                                              "completed_at":  "2026-12-22T09:54:18.604579-03:00",
+                                              "countries":  1,
+                                              "divisions":  2,
+                                              "clubs":  3,
+                                              "players":  5,
+                                              "match_templates":  0,
+                                              "base_versions":  1,
+                                              "alignments":  0
+                                          }
+                                      ],
+                            "Count":  2
+                        },
+    "checkedAtUtc":  "2026-12-22T12:56:22.1674166Z"
+}

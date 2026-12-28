@@ -1,0 +1,1927 @@
+{
+  "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+  "clubId": "c_000b22ada279b05f",
+  "originDate": "2027-01-01",
+  "monthEnd": "2027-01-31",
+  "days": [
+    {
+      "date": "2027-01-02",
+      "requestMs": 11.398799999999937,
+      "workerMs": 2424.2589,
+      "totalMs": 2435.6576999999997,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_CURRENT_FINANCE_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-825d-7a96-b0ad-291cd9738e88",
+          "date": "2027-01-01",
+          "readMs": 264.50829999999996,
+          "calculationMs": 132.8055999999999,
+          "writeMs": 1104.4617000000003,
+          "readStages": {
+            "originEventsMs": 0.2927999999999429,
+            "originReceiptsMs": 0.25090000000000146,
+            "progressMs": 0.28890000000001237,
+            "catalogClubsMs": 70.99590000000012,
+            "recurringContractsMs": 0.3448000000000775,
+            "recurringCandidateMs": 155.47080000000005,
+            "aiGroupKeysMs": 0.07619999999997162,
+            "aiRevenueGroupKeysMs": 1.883299999999963,
+            "materializedOriginsMs": 20.467200000000048,
+            "existingReceiptsMs": 2.054200000000037,
+            "balancesMs": 9.520299999999907,
+            "openAlertsMs": 0.39789999999993597,
+            "dueObligationsMs": 0.7019999999999982,
+            "overduePayablesMs": 0.3727999999998701
+          },
+          "calculationStages": {
+            "recurringPlanMs": 7.26909999999998,
+            "obligationReceiptsEventsMs": 123.08200000000011,
+            "newDueMapMs": 0.4556999999999789,
+            "dueSelectionMs": 0.5001999999999498,
+            "alertPlanMs": 1.1752000000001317,
+            "dueReceiptsEventsMs": 0.0037999999999556167
+          },
+          "writeStages": {
+            "openingsMs": 106.10950000000003,
+            "openingsMsSerializationMs": 0,
+            "openingsMsSqlMs": 103.88010000000008,
+            "openingsMsOtherMs": 2.2293999999999414,
+            "receiptsMs": 8.459499999999935,
+            "receiptsMsSerializationMs": 0.3652999999999338,
+            "receiptsMsSqlMs": 8.050500000000056,
+            "receiptsMsOtherMs": 0.04369999999994434,
+            "eventsMs": 144.2165,
+            "eventsMsSerializationMs": 14.093899999999849,
+            "eventsMsSqlMs": 130.0734,
+            "eventsMsOtherMs": 0.04920000000015534,
+            "outboxMs": 37.96600000000012,
+            "outboxMsSerializationMs": 0,
+            "outboxMsSqlMs": 37.545900000000074,
+            "outboxMsOtherMs": 0.42010000000004766,
+            "transactionsMs": 0.004699999999957072,
+            "transactionsMsSerializationMs": 0,
+            "transactionsMsSqlMs": 0,
+            "transactionsMsOtherMs": 0.004699999999957072,
+            "entriesMs": 0.0027000000000043656,
+            "entriesMsSerializationMs": 0,
+            "entriesMsSqlMs": 0,
+            "entriesMsOtherMs": 0.0027000000000043656,
+            "aiGroupHeadersMs": 0.0022999999998774,
+            "aiGroupHeadersMsSerializationMs": 0,
+            "aiGroupHeadersMsSqlMs": 0,
+            "aiGroupHeadersMsOtherMs": 0.0022999999998774,
+            "aiGroupDetailsMs": 0.005099999999856664,
+            "aiGroupDetailsMsSerializationMs": 0,
+            "aiGroupDetailsMsSqlMs": 0,
+            "aiGroupDetailsMsOtherMs": 0.005099999999856664,
+            "aiRevenueGroupHeadersMs": 100.2328,
+            "aiRevenueGroupHeadersMsSerializationMs": 1.0612999999998465,
+            "aiRevenueGroupHeadersMsSqlMs": 98.44659999999999,
+            "aiRevenueGroupHeadersMsOtherMs": 0.7249000000001615,
+            "aiRevenueGroupDetailsMs": 358.5873999999999,
+            "aiRevenueGroupDetailsMsSerializationMs": 12.544500000000198,
+            "aiRevenueGroupDetailsMsSqlMs": 344.32060000000024,
+            "aiRevenueGroupDetailsMsOtherMs": 1.72229999999945,
+            "obligationInsertsMs": 344.61839999999984,
+            "obligationInsertsMsSerializationMs": 10.059699999999793,
+            "obligationInsertsMsSqlMs": 332.8912,
+            "obligationInsertsMsOtherMs": 1.6675000000000182,
+            "existingSettlementUpdatesMs": 0.007799999999861029,
+            "existingSettlementUpdatesMsSerializationMs": 0,
+            "existingSettlementUpdatesMsSqlMs": 0,
+            "existingSettlementUpdatesMsOtherMs": 0.007799999999861029,
+            "existingOverdueUpdatesMs": 0.0014999999998508429,
+            "existingOverdueUpdatesMsSerializationMs": 0,
+            "existingOverdueUpdatesMsSqlMs": 0,
+            "existingOverdueUpdatesMsOtherMs": 0.0014999999998508429,
+            "alertsMs": 0.18229999999994106,
+            "alertsMsSerializationMs": 0,
+            "alertsMsSqlMs": 0,
+            "alertsMsOtherMs": 0.18229999999994106,
+            "progressAndRevisionMs": 3.5911000000000968,
+            "progressAndRevisionMsSerializationMs": 0,
+            "progressAndRevisionMsSqlMs": 3.512699999999768,
+            "progressAndRevisionMsOtherMs": 0.07840000000032887
+          },
+          "otherMs": 3.602799999999661,
+          "commitMs": 897.2886000000005
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-825d-7a96-b0ad-291cd9738e88",
+          "date": "2027-01-02",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 17.934899999999743,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-825d-7a96-b0ad-291cd9738e88",
+          "date": "2027-01-02",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 17.934899999999743,
+          "commitMs": 0.34560000000010405
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": [
+          {
+            "function": "pg_catalog.shobj_description",
+            "calls": 1,
+            "totalTimeMs": 0.618,
+            "selfTimeMs": 0.618
+          },
+          {
+            "function": "public.check_ai_payroll_individual_insert",
+            "calls": 1,
+            "totalTimeMs": 0.948,
+            "selfTimeMs": 0.948
+          },
+          {
+            "function": "public.check_ai_revenue_detail_insert",
+            "calls": 2,
+            "totalTimeMs": 35.826,
+            "selfTimeMs": 35.826
+          },
+          {
+            "function": "public.check_ai_revenue_individual_insert",
+            "calls": 1,
+            "totalTimeMs": 1.027,
+            "selfTimeMs": 1.027
+          },
+          {
+            "function": "public.queue_ai_group_validation",
+            "calls": 2,
+            "totalTimeMs": 39.531,
+            "selfTimeMs": 39.531
+          },
+          {
+            "function": "public.queue_finance_obligation_validation",
+            "calls": 1,
+            "totalTimeMs": 22.059,
+            "selfTimeMs": 22.059
+          },
+          {
+            "function": "public.stamp_ai_revenue_group",
+            "calls": 3325,
+            "totalTimeMs": 30.185,
+            "selfTimeMs": 30.185
+          },
+          {
+            "function": "public.touch_ai_payroll_individual_statement",
+            "calls": 1,
+            "totalTimeMs": 0.487,
+            "selfTimeMs": 0.487
+          },
+          {
+            "function": "public.validate_ai_group_batch",
+            "calls": 1,
+            "totalTimeMs": 798.928,
+            "selfTimeMs": 798.928
+          },
+          {
+            "function": "public.validate_finance_batch",
+            "calls": 1,
+            "totalTimeMs": 72.306,
+            "selfTimeMs": 72.306
+          }
+        ]
+      }
+    },
+    {
+      "date": "2027-01-03",
+      "requestMs": 17.142299999999977,
+      "workerMs": 21.797399999999925,
+      "totalMs": 38.9396999999999,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8bf6-7c11-bd9b-3348072ec7a8",
+          "date": "2027-01-03",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 19.97980000000007,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8bf6-7c11-bd9b-3348072ec7a8",
+          "date": "2027-01-03",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 19.97980000000007,
+          "commitMs": 0.4106000000001586
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-04",
+      "requestMs": 11.204899999999725,
+      "workerMs": 18.60590000000002,
+      "totalMs": 29.810799999999745,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8c22-7879-a58e-2578eefe707f",
+          "date": "2027-01-04",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 17.009999999999764,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8c22-7879-a58e-2578eefe707f",
+          "date": "2027-01-04",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 17.009999999999764,
+          "commitMs": 0.378400000000056
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-05",
+      "requestMs": 9.712500000000091,
+      "workerMs": 20.92260000000033,
+      "totalMs": 30.63510000000042,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8c4a-7eab-a18e-050ad490013b",
+          "date": "2027-01-05",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 19.418099999999868,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8c4a-7eab-a18e-050ad490013b",
+          "date": "2027-01-05",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 19.418099999999868,
+          "commitMs": 0.34120000000029904
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-06",
+      "requestMs": 10.202999999999975,
+      "workerMs": 18.799799999999777,
+      "totalMs": 29.002799999999752,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8c74-7741-8f45-759be9956f89",
+          "date": "2027-01-06",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 17.28919999999971,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8c74-7741-8f45-759be9956f89",
+          "date": "2027-01-06",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 17.28919999999971,
+          "commitMs": 0.3510000000001128
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-07",
+      "requestMs": 8.570000000000164,
+      "workerMs": 16.60010000000011,
+      "totalMs": 25.170100000000275,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8c9a-76e9-8bdd-d034f26ff128",
+          "date": "2027-01-07",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.293100000000322,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8c9a-76e9-8bdd-d034f26ff128",
+          "date": "2027-01-07",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.293100000000322,
+          "commitMs": 0.2743999999997868
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-08",
+      "requestMs": 8.300900000000183,
+      "workerMs": 16.70179999999982,
+      "totalMs": 25.002700000000004,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8cbc-76be-be7b-9a1762ac59fa",
+          "date": "2027-01-08",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.367200000000139,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8cbc-76be-be7b-9a1762ac59fa",
+          "date": "2027-01-08",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.367200000000139,
+          "commitMs": 0.2826000000000022
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-09",
+      "requestMs": 8.265400000000227,
+      "workerMs": 17.739500000000135,
+      "totalMs": 26.00490000000036,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8cde-74bd-a8fa-6904692047dc",
+          "date": "2027-01-09",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 16.48929999999973,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8cde-74bd-a8fa-6904692047dc",
+          "date": "2027-01-09",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 16.48929999999973,
+          "commitMs": 0.22550000000001091
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-10",
+      "requestMs": 8.664800000000014,
+      "workerMs": 16.758500000000367,
+      "totalMs": 25.42330000000038,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8d02-7159-b22b-8e235881e729",
+          "date": "2027-01-10",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.444600000000264,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8d02-7159-b22b-8e235881e729",
+          "date": "2027-01-10",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.444600000000264,
+          "commitMs": 0.286200000000008
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-11",
+      "requestMs": 8.540899999999965,
+      "workerMs": 17.486499999999978,
+      "totalMs": 26.027399999999943,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8d26-7284-a301-ce5a1a90a5bd",
+          "date": "2027-01-11",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 16.17520000000013,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8d26-7284-a301-ce5a1a90a5bd",
+          "date": "2027-01-11",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 16.17520000000013,
+          "commitMs": 0.27140000000008513
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-12",
+      "requestMs": 8.120800000000145,
+      "workerMs": 15.973299999999654,
+      "totalMs": 24.0940999999998,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8d48-7e86-9c10-ed0a6c685b6b",
+          "date": "2027-01-12",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.715299999999843,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8d48-7e86-9c10-ed0a6c685b6b",
+          "date": "2027-01-12",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.715299999999843,
+          "commitMs": 0.24569999999994252
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-13",
+      "requestMs": 8.1567,
+      "workerMs": 16.950800000000072,
+      "totalMs": 25.107500000000073,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8d69-7479-bc3b-831f83001ec2",
+          "date": "2027-01-13",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.668699999999717,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8d69-7479-bc3b-831f83001ec2",
+          "date": "2027-01-13",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.668699999999717,
+          "commitMs": 0.2573000000002139
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-14",
+      "requestMs": 8.354199999999764,
+      "workerMs": 17.040399999999863,
+      "totalMs": 25.394599999999627,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8d8b-7ff9-9ca9-dc5cd1fcc37f",
+          "date": "2027-01-14",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.73720000000003,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8d8b-7ff9-9ca9-dc5cd1fcc37f",
+          "date": "2027-01-14",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.73720000000003,
+          "commitMs": 0.2672000000002299
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-15",
+      "requestMs": 8.40099999999984,
+      "workerMs": 15.893199999999979,
+      "totalMs": 24.29419999999982,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8dae-7d0b-b243-954987986434",
+          "date": "2027-01-15",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.701700000000073,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8dae-7d0b-b243-954987986434",
+          "date": "2027-01-15",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.701700000000073,
+          "commitMs": 0.1843999999996413
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-16",
+      "requestMs": 8.123900000000049,
+      "workerMs": 16.10709999999972,
+      "totalMs": 24.230999999999767,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8dcf-701a-afd4-28c8bcbd8f63",
+          "date": "2027-01-16",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.844099999999798,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8dcf-701a-afd4-28c8bcbd8f63",
+          "date": "2027-01-16",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.844099999999798,
+          "commitMs": 0.23960000000033688
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-17",
+      "requestMs": 8.028800000000047,
+      "workerMs": 16.529999999999745,
+      "totalMs": 24.558799999999792,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8df0-79f1-a089-8ad64f8060d3",
+          "date": "2027-01-17",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.298299999999927,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8df0-79f1-a089-8ad64f8060d3",
+          "date": "2027-01-17",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.298299999999927,
+          "commitMs": 0.23520000000007713
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-18",
+      "requestMs": 10.325799999999617,
+      "workerMs": 16.33770000000004,
+      "totalMs": 26.663499999999658,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8e14-7595-b087-0f46a5eda307",
+          "date": "2027-01-18",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.074500000000171,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8e14-7595-b087-0f46a5eda307",
+          "date": "2027-01-18",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.074500000000171,
+          "commitMs": 0.22899999999981446
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-19",
+      "requestMs": 8.035999999999603,
+      "workerMs": 16.096000000000004,
+      "totalMs": 24.131999999999607,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8e35-7155-9c8d-2989570ba7bd",
+          "date": "2027-01-19",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.813000000000102,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8e35-7155-9c8d-2989570ba7bd",
+          "date": "2027-01-19",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.813000000000102,
+          "commitMs": 0.2420999999999367
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-20",
+      "requestMs": 8.205799999999726,
+      "workerMs": 16.58849999999984,
+      "totalMs": 24.794299999999566,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8e57-72df-ada6-ddc26f1b6d81",
+          "date": "2027-01-20",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.306999999999789,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8e57-72df-ada6-ddc26f1b6d81",
+          "date": "2027-01-20",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.306999999999789,
+          "commitMs": 0.23739999999997963
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-21",
+      "requestMs": 8.036299999999756,
+      "workerMs": 15.535100000000057,
+      "totalMs": 23.571399999999812,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8e78-7756-9aea-005967afd36f",
+          "date": "2027-01-21",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.347700000000259,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8e78-7756-9aea-005967afd36f",
+          "date": "2027-01-21",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.347700000000259,
+          "commitMs": 0.18260000000009313
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-22",
+      "requestMs": 8.01680000000033,
+      "workerMs": 16.411700000000565,
+      "totalMs": 24.428500000000895,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8e99-7758-9955-4f40c53db54b",
+          "date": "2027-01-22",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.05619999999999,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8e99-7758-9955-4f40c53db54b",
+          "date": "2027-01-22",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.05619999999999,
+          "commitMs": 0.28150000000005093
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-23",
+      "requestMs": 8.344199999999546,
+      "workerMs": 17.32430000000022,
+      "totalMs": 25.668499999999767,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8ebb-73d3-b8bb-7c0e87062a19",
+          "date": "2027-01-23",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 16.029999999999745,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8ebb-73d3-b8bb-7c0e87062a19",
+          "date": "2027-01-23",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 16.029999999999745,
+          "commitMs": 0.25680000000011205
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-24",
+      "requestMs": 8.11409999999978,
+      "workerMs": 15.571999999999207,
+      "totalMs": 23.686099999998987,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8ede-7915-9c92-9801540deccf",
+          "date": "2027-01-24",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.32929999999942,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8ede-7915-9c92-9801540deccf",
+          "date": "2027-01-24",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.32929999999942,
+          "commitMs": 0.2345000000004802
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-25",
+      "requestMs": 8.092500000000655,
+      "workerMs": 17.015300000000025,
+      "totalMs": 25.10780000000068,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8efe-7cb9-960f-7cd81063a3cb",
+          "date": "2027-01-25",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.763899999999921,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8efe-7cb9-960f-7cd81063a3cb",
+          "date": "2027-01-25",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.763899999999921,
+          "commitMs": 0.2496000000001004
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-26",
+      "requestMs": 8.439699999999903,
+      "workerMs": 16.985599999999977,
+      "totalMs": 25.42529999999988,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8f21-7d3e-bb01-b6998545b7b0",
+          "date": "2027-01-26",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.56840000000011,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8f21-7d3e-bb01-b6998545b7b0",
+          "date": "2027-01-26",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.56840000000011,
+          "commitMs": 0.24699999999938882
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-27",
+      "requestMs": 7.828000000000429,
+      "workerMs": 16.358900000000176,
+      "totalMs": 24.186900000000605,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8f43-7654-b1a1-47911d2fd2ba",
+          "date": "2027-01-27",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.152399999999943,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8f43-7654-b1a1-47911d2fd2ba",
+          "date": "2027-01-27",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 15.152399999999943,
+          "commitMs": 0.20309999999972206
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-28",
+      "requestMs": 8.316399999999703,
+      "workerMs": 15.605600000000777,
+      "totalMs": 23.92200000000048,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8f65-761a-aed5-9e9a258e0051",
+          "date": "2027-01-28",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.303100000000086,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8f65-761a-aed5-9e9a258e0051",
+          "date": "2027-01-28",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.303100000000086,
+          "commitMs": 0.22360000000026048
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-29",
+      "requestMs": 8.011899999999514,
+      "workerMs": 15.262399999999616,
+      "totalMs": 23.27429999999913,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8f85-7dae-8f12-894c36b01e8b",
+          "date": "2027-01-29",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.071799999999712,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8f85-7dae-8f12-894c36b01e8b",
+          "date": "2027-01-29",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.071799999999712,
+          "commitMs": 0.21560000000044965
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-30",
+      "requestMs": 8.06750000000011,
+      "workerMs": 15.943100000000413,
+      "totalMs": 24.010600000000522,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8fa5-797c-86b7-185947cd1547",
+          "date": "2027-01-30",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.716700000000856,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8fa5-797c-86b7-185947cd1547",
+          "date": "2027-01-30",
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "readStages": {},
+          "calculationStages": {},
+          "writeStages": {},
+          "otherMs": 14.716700000000856,
+          "commitMs": 0.24459999999999127
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": []
+      }
+    },
+    {
+      "date": "2027-01-31",
+      "requestMs": 7.912499999999454,
+      "workerMs": 9270.450399999998,
+      "totalMs": 9278.362899999996,
+      "phase": "month",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8fc6-7295-914c-de64a6325887",
+          "date": "2027-01-31",
+          "readMs": 1055.9627999999993,
+          "calculationMs": 680.0542000000005,
+          "writeMs": 5550.715499999999,
+          "readStages": {
+            "originEventsMs": 0.24650000000019645,
+            "originReceiptsMs": 0.2478000000000975,
+            "progressMs": 0.2327000000004773,
+            "catalogClubsMs": 66.90840000000026,
+            "recurringContractsMs": 497.64710000000014,
+            "recurringCandidateMs": 440.64649999999983,
+            "aiGroupKeysMs": 1.9157999999997628,
+            "aiRevenueGroupKeysMs": 0.018299999999726424,
+            "salaryOriginPresenceMs": 1.5484999999998763,
+            "materializedOriginsMs": 0.009600000000318687,
+            "existingReceiptsMs": 0.7740999999996347,
+            "balancesMs": 5.249000000000706,
+            "openAlertsMs": 4.705800000000636,
+            "dueObligationsMs": 28.397100000000137,
+            "overduePayablesMs": 1.8662999999996828
+          },
+          "calculationStages": {
+            "recurringPlanMs": 58.693599999999606,
+            "obligationReceiptsEventsMs": 471.5438000000004,
+            "newDueMapMs": 6.852799999999661,
+            "dueSelectionMs": 85.20830000000024,
+            "alertPlanMs": 2.8070999999999913,
+            "dueReceiptsEventsMs": 54.855899999999565
+          },
+          "writeStages": {
+            "openingsMs": 28.295199999999568,
+            "openingsMsSerializationMs": 0,
+            "openingsMsSqlMs": 23.061899999999696,
+            "openingsMsOtherMs": 5.233299999999872,
+            "receiptsMs": 51.003099999999904,
+            "receiptsMsSerializationMs": 7.453499999999622,
+            "receiptsMsSqlMs": 43.52179999999953,
+            "receiptsMsOtherMs": 0.027800000000752334,
+            "eventsMs": 343.5542000000005,
+            "eventsMsSerializationMs": 17.554900000001,
+            "eventsMsSqlMs": 325.9186000000009,
+            "eventsMsOtherMs": 0.08069999999861466,
+            "outboxMs": 130.19580000000042,
+            "outboxMsSerializationMs": 0,
+            "outboxMsSqlMs": 129.45950000000084,
+            "outboxMsOtherMs": 0.7362999999995736,
+            "transactionsMs": 482.7038999999995,
+            "transactionsMsSerializationMs": 11.366399999999885,
+            "transactionsMsSqlMs": 471.28949999999986,
+            "transactionsMsOtherMs": 0.047999999999774445,
+            "entriesMs": 468.7656999999999,
+            "entriesMsSerializationMs": 11.728300000000672,
+            "entriesMsSqlMs": 456.95580000000064,
+            "entriesMsOtherMs": 0.08159999999861611,
+            "aiGroupHeadersMs": 107.72580000000016,
+            "aiGroupHeadersMsSerializationMs": 1.0203000000001339,
+            "aiGroupHeadersMsSqlMs": 105.93099999999959,
+            "aiGroupHeadersMsOtherMs": 0.7745000000004438,
+            "aiGroupDetailsMs": 2779.7237000000005,
+            "aiGroupDetailsMsSerializationMs": 141.5054999999984,
+            "aiGroupDetailsMsSqlMs": 2621.1313999999975,
+            "aiGroupDetailsMsOtherMs": 17.086800000004587,
+            "aiRevenueGroupHeadersMs": 0.006900000000314321,
+            "aiRevenueGroupHeadersMsSerializationMs": 0,
+            "aiRevenueGroupHeadersMsSqlMs": 0,
+            "aiRevenueGroupHeadersMsOtherMs": 0.006900000000314321,
+            "aiRevenueGroupDetailsMs": 0.01149999999870488,
+            "aiRevenueGroupDetailsMsSerializationMs": 0,
+            "aiRevenueGroupDetailsMsSqlMs": 0,
+            "aiRevenueGroupDetailsMsOtherMs": 0.01149999999870488,
+            "obligationInsertsMs": 672.9799999999996,
+            "obligationInsertsMsSerializationMs": 7.985500000000684,
+            "obligationInsertsMsSqlMs": 662.7034000000003,
+            "obligationInsertsMsOtherMs": 2.2910999999985506,
+            "existingSettlementUpdatesMs": 482.77109999999993,
+            "existingSettlementUpdatesMsSerializationMs": 6.765900000000329,
+            "existingSettlementUpdatesMsSqlMs": 475.9458000000013,
+            "existingSettlementUpdatesMsOtherMs": 0.05939999999827705,
+            "existingOverdueUpdatesMs": 0.004800000000614091,
+            "existingOverdueUpdatesMsSerializationMs": 0,
+            "existingOverdueUpdatesMsSqlMs": 0,
+            "existingOverdueUpdatesMsOtherMs": 0.004800000000614091,
+            "alertsMs": 0.01929999999993015,
+            "alertsMsSerializationMs": 0,
+            "alertsMsSqlMs": 0,
+            "alertsMsOtherMs": 0.01929999999993015,
+            "progressAndRevisionMs": 2.7846000000008644,
+            "progressAndRevisionMsSerializationMs": 0,
+            "progressAndRevisionMsSqlMs": 2.742999999998574,
+            "progressAndRevisionMsOtherMs": 0.04160000000229047
+          },
+          "otherMs": 23.75,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-8fc6-7295-914c-de64a6325887",
+          "date": "2027-01-31",
+          "readMs": 1055.9627999999993,
+          "calculationMs": 680.0542000000005,
+          "writeMs": 5550.715499999999,
+          "readStages": {
+            "originEventsMs": 0.24650000000019645,
+            "originReceiptsMs": 0.2478000000000975,
+            "progressMs": 0.2327000000004773,
+            "catalogClubsMs": 66.90840000000026,
+            "recurringContractsMs": 497.64710000000014,
+            "recurringCandidateMs": 440.64649999999983,
+            "aiGroupKeysMs": 1.9157999999997628,
+            "aiRevenueGroupKeysMs": 0.018299999999726424,
+            "salaryOriginPresenceMs": 1.5484999999998763,
+            "materializedOriginsMs": 0.009600000000318687,
+            "existingReceiptsMs": 0.7740999999996347,
+            "balancesMs": 5.249000000000706,
+            "openAlertsMs": 4.705800000000636,
+            "dueObligationsMs": 28.397100000000137,
+            "overduePayablesMs": 1.8662999999996828
+          },
+          "calculationStages": {
+            "recurringPlanMs": 58.693599999999606,
+            "obligationReceiptsEventsMs": 471.5438000000004,
+            "newDueMapMs": 6.852799999999661,
+            "dueSelectionMs": 85.20830000000024,
+            "alertPlanMs": 2.8070999999999913,
+            "dueReceiptsEventsMs": 54.855899999999565
+          },
+          "writeStages": {
+            "openingsMs": 28.295199999999568,
+            "openingsMsSerializationMs": 0,
+            "openingsMsSqlMs": 23.061899999999696,
+            "openingsMsOtherMs": 5.233299999999872,
+            "receiptsMs": 51.003099999999904,
+            "receiptsMsSerializationMs": 7.453499999999622,
+            "receiptsMsSqlMs": 43.52179999999953,
+            "receiptsMsOtherMs": 0.027800000000752334,
+            "eventsMs": 343.5542000000005,
+            "eventsMsSerializationMs": 17.554900000001,
+            "eventsMsSqlMs": 325.9186000000009,
+            "eventsMsOtherMs": 0.08069999999861466,
+            "outboxMs": 130.19580000000042,
+            "outboxMsSerializationMs": 0,
+            "outboxMsSqlMs": 129.45950000000084,
+            "outboxMsOtherMs": 0.7362999999995736,
+            "transactionsMs": 482.7038999999995,
+            "transactionsMsSerializationMs": 11.366399999999885,
+            "transactionsMsSqlMs": 471.28949999999986,
+            "transactionsMsOtherMs": 0.047999999999774445,
+            "entriesMs": 468.7656999999999,
+            "entriesMsSerializationMs": 11.728300000000672,
+            "entriesMsSqlMs": 456.95580000000064,
+            "entriesMsOtherMs": 0.08159999999861611,
+            "aiGroupHeadersMs": 107.72580000000016,
+            "aiGroupHeadersMsSerializationMs": 1.0203000000001339,
+            "aiGroupHeadersMsSqlMs": 105.93099999999959,
+            "aiGroupHeadersMsOtherMs": 0.7745000000004438,
+            "aiGroupDetailsMs": 2779.7237000000005,
+            "aiGroupDetailsMsSerializationMs": 141.5054999999984,
+            "aiGroupDetailsMsSqlMs": 2621.1313999999975,
+            "aiGroupDetailsMsOtherMs": 17.086800000004587,
+            "aiRevenueGroupHeadersMs": 0.006900000000314321,
+            "aiRevenueGroupHeadersMsSerializationMs": 0,
+            "aiRevenueGroupHeadersMsSqlMs": 0,
+            "aiRevenueGroupHeadersMsOtherMs": 0.006900000000314321,
+            "aiRevenueGroupDetailsMs": 0.01149999999870488,
+            "aiRevenueGroupDetailsMsSerializationMs": 0,
+            "aiRevenueGroupDetailsMsSqlMs": 0,
+            "aiRevenueGroupDetailsMsOtherMs": 0.01149999999870488,
+            "obligationInsertsMs": 672.9799999999996,
+            "obligationInsertsMsSerializationMs": 7.985500000000684,
+            "obligationInsertsMsSqlMs": 662.7034000000003,
+            "obligationInsertsMsOtherMs": 2.2910999999985506,
+            "existingSettlementUpdatesMs": 482.77109999999993,
+            "existingSettlementUpdatesMsSerializationMs": 6.765900000000329,
+            "existingSettlementUpdatesMsSqlMs": 475.9458000000013,
+            "existingSettlementUpdatesMsOtherMs": 0.05939999999827705,
+            "existingOverdueUpdatesMs": 0.004800000000614091,
+            "existingOverdueUpdatesMsSerializationMs": 0,
+            "existingOverdueUpdatesMsSqlMs": 0,
+            "existingOverdueUpdatesMsOtherMs": 0.004800000000614091,
+            "alertsMs": 0.01929999999993015,
+            "alertsMsSerializationMs": 0,
+            "alertsMsSqlMs": 0,
+            "alertsMsOtherMs": 0.01929999999993015,
+            "progressAndRevisionMs": 2.7846000000008644,
+            "progressAndRevisionMsSerializationMs": 0,
+            "progressAndRevisionMsSqlMs": 2.742999999998574,
+            "progressAndRevisionMsOtherMs": 0.04160000000229047
+          },
+          "otherMs": 23.75,
+          "commitMs": 1958.4328000000014
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": [
+          {
+            "function": "pg_catalog.shobj_description",
+            "calls": 1,
+            "totalTimeMs": 0.9900000000000001,
+            "selfTimeMs": 0.9900000000000001
+          },
+          {
+            "function": "public.check_ai_payroll_detail_insert",
+            "calls": 8,
+            "totalTimeMs": 352.218,
+            "selfTimeMs": 352.218
+          },
+          {
+            "function": "public.check_ai_payroll_individual_insert",
+            "calls": 1,
+            "totalTimeMs": 248.218,
+            "selfTimeMs": 248.218
+          },
+          {
+            "function": "public.check_ai_revenue_individual_insert",
+            "calls": 1,
+            "totalTimeMs": 1.3020000000000003,
+            "selfTimeMs": 1.3020000000000003
+          },
+          {
+            "function": "public.protect_save_finance_obligation",
+            "calls": 3328,
+            "totalTimeMs": 18.46,
+            "selfTimeMs": 18.46
+          },
+          {
+            "function": "public.protect_settled_obligation_reversal",
+            "calls": 6673,
+            "totalTimeMs": 61.513,
+            "selfTimeMs": 61.513
+          },
+          {
+            "function": "public.queue_ai_group_validation",
+            "calls": 2,
+            "totalTimeMs": 34.094,
+            "selfTimeMs": 34.094
+          },
+          {
+            "function": "public.queue_finance_obligation_validation",
+            "calls": 2,
+            "totalTimeMs": 80.41,
+            "selfTimeMs": 80.41
+          },
+          {
+            "function": "public.queue_finance_transaction_validation",
+            "calls": 2,
+            "totalTimeMs": 34.739,
+            "selfTimeMs": 34.739
+          },
+          {
+            "function": "public.stamp_ai_payroll_group",
+            "calls": 3325,
+            "totalTimeMs": 30.713,
+            "selfTimeMs": 30.713
+          },
+          {
+            "function": "public.touch_ai_payroll_detail_statement",
+            "calls": 8,
+            "totalTimeMs": 17.403,
+            "selfTimeMs": 15.181
+          },
+          {
+            "function": "public.touch_ai_payroll_individual_statement",
+            "calls": 1,
+            "totalTimeMs": 0.44800000000000006,
+            "selfTimeMs": 0.382
+          },
+          {
+            "function": "public.touch_save_finance_ai_origin_guard",
+            "calls": 9,
+            "totalTimeMs": 2.288,
+            "selfTimeMs": 2.288
+          },
+          {
+            "function": "public.validate_ai_group_batch",
+            "calls": 1,
+            "totalTimeMs": 1546.7380000000003,
+            "selfTimeMs": 1546.7380000000003
+          },
+          {
+            "function": "public.validate_finance_batch",
+            "calls": 1,
+            "totalTimeMs": 354.90000000000003,
+            "selfTimeMs": 354.90000000000003
+          }
+        ]
+      }
+    },
+    {
+      "date": "2027-02-01",
+      "requestMs": 11.976800000000367,
+      "workerMs": 5741.542899999999,
+      "totalMs": 5753.519699999999,
+      "phase": "rollover",
+      "stages": [
+        {
+          "event": "FUTEBAS_C5_DAY_PRECOMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-b416-734c-aa44-ceb2ad999887",
+          "date": "2027-02-01",
+          "readMs": 2057.2214000000004,
+          "calculationMs": 200.007599999999,
+          "writeMs": 1830.552099999999,
+          "readStages": {
+            "originEventsMs": 0.3083999999998923,
+            "originReceiptsMs": 0.4920000000001892,
+            "progressMs": 0.2618000000002212,
+            "catalogClubsMs": 86.39229999999952,
+            "recurringContractsMs": 0.014900000000125146,
+            "recurringCandidateMs": 402.8204999999998,
+            "aiGroupKeysMs": 0.04839999999967404,
+            "aiRevenueGroupKeysMs": 1.9688000000005559,
+            "materializedOriginsMs": 270.8181999999997,
+            "existingReceiptsMs": 4.811700000000201,
+            "balancesMs": 1285.7590999999993,
+            "openAlertsMs": 0.5835000000006403,
+            "dueObligationsMs": 0.9017000000003463,
+            "overduePayablesMs": 0.827900000000227
+          },
+          "calculationStages": {
+            "recurringPlanMs": 12.758900000000722,
+            "obligationReceiptsEventsMs": 185.39919999999984,
+            "newDueMapMs": 1.0663000000004104,
+            "dueSelectionMs": 0.4521000000004278,
+            "alertPlanMs": 0.2743000000009488,
+            "dueReceiptsEventsMs": 0.004299999998693238
+          },
+          "writeStages": {
+            "openingsMs": 42.79230000000098,
+            "openingsMsSerializationMs": 0,
+            "openingsMsSqlMs": 37.79320000000007,
+            "openingsMsOtherMs": 4.999100000000908,
+            "receiptsMs": 6.09400000000096,
+            "receiptsMsSerializationMs": 0.4327999999986787,
+            "receiptsMsSqlMs": 5.646599999998216,
+            "receiptsMsOtherMs": 0.014600000004065805,
+            "eventsMs": 199.45410000000084,
+            "eventsMsSerializationMs": 17.39429999999993,
+            "eventsMsSqlMs": 182.01800000000185,
+            "eventsMsOtherMs": 0.041799999999057036,
+            "outboxMs": 80.01779999999962,
+            "outboxMsSerializationMs": 0,
+            "outboxMsSqlMs": 79.62660000000142,
+            "outboxMsOtherMs": 0.3911999999982072,
+            "transactionsMs": 0.0027000000009138603,
+            "transactionsMsSerializationMs": 0,
+            "transactionsMsSqlMs": 0,
+            "transactionsMsOtherMs": 0.0027000000009138603,
+            "entriesMs": 0.0007999999997991836,
+            "entriesMsSerializationMs": 0,
+            "entriesMsSqlMs": 0,
+            "entriesMsOtherMs": 0.0007999999997991836,
+            "aiGroupHeadersMs": 0.0008999999990919605,
+            "aiGroupHeadersMsSerializationMs": 0,
+            "aiGroupHeadersMsSqlMs": 0,
+            "aiGroupHeadersMsOtherMs": 0.0008999999990919605,
+            "aiGroupDetailsMs": 0.006500000001324224,
+            "aiGroupDetailsMsSerializationMs": 0,
+            "aiGroupDetailsMsSqlMs": 0,
+            "aiGroupDetailsMsOtherMs": 0.006500000001324224,
+            "aiRevenueGroupHeadersMs": 190.69610000000102,
+            "aiRevenueGroupHeadersMsSerializationMs": 2.1358000000000175,
+            "aiRevenueGroupHeadersMsSqlMs": 187.6918999999998,
+            "aiRevenueGroupHeadersMsOtherMs": 0.868400000001202,
+            "aiRevenueGroupDetailsMs": 696.7393999999986,
+            "aiRevenueGroupDetailsMsSerializationMs": 24.265299999999115,
+            "aiRevenueGroupDetailsMsSqlMs": 669.0255000000034,
+            "aiRevenueGroupDetailsMsOtherMs": 3.448599999996077,
+            "obligationInsertsMs": 611.8531000000003,
+            "obligationInsertsMsSerializationMs": 17.702500000003056,
+            "obligationInsertsMsSqlMs": 591.3829000000005,
+            "obligationInsertsMsOtherMs": 2.767699999996694,
+            "existingSettlementUpdatesMs": 0.003099999998084968,
+            "existingSettlementUpdatesMsSerializationMs": 0,
+            "existingSettlementUpdatesMsSqlMs": 0,
+            "existingSettlementUpdatesMsOtherMs": 0.003099999998084968,
+            "existingOverdueUpdatesMs": 0.0010000000002037268,
+            "existingOverdueUpdatesMsSerializationMs": 0,
+            "existingOverdueUpdatesMsSqlMs": 0,
+            "existingOverdueUpdatesMsOtherMs": 0.0010000000002037268,
+            "alertsMs": 0.024399999998422572,
+            "alertsMsSerializationMs": 0,
+            "alertsMsSqlMs": 0,
+            "alertsMsOtherMs": 0.024399999998422572,
+            "progressAndRevisionMs": 2.724900000001071,
+            "progressAndRevisionMsSerializationMs": 0,
+            "progressAndRevisionMsSqlMs": 2.669499999999971,
+            "progressAndRevisionMsOtherMs": 0.055400000001100125
+          },
+          "otherMs": 33.21530000000348,
+          "committed": false
+        },
+        {
+          "event": "FUTEBAS_C5_DAY_COMMIT",
+          "saveId": "8dd6b72e-0365-5ea5-90cd-5183d372b177",
+          "jobId": "01a29dde-b416-734c-aa44-ceb2ad999887",
+          "date": "2027-02-01",
+          "readMs": 2057.2214000000004,
+          "calculationMs": 200.007599999999,
+          "writeMs": 1830.552099999999,
+          "readStages": {
+            "originEventsMs": 0.3083999999998923,
+            "originReceiptsMs": 0.4920000000001892,
+            "progressMs": 0.2618000000002212,
+            "catalogClubsMs": 86.39229999999952,
+            "recurringContractsMs": 0.014900000000125146,
+            "recurringCandidateMs": 402.8204999999998,
+            "aiGroupKeysMs": 0.04839999999967404,
+            "aiRevenueGroupKeysMs": 1.9688000000005559,
+            "materializedOriginsMs": 270.8181999999997,
+            "existingReceiptsMs": 4.811700000000201,
+            "balancesMs": 1285.7590999999993,
+            "openAlertsMs": 0.5835000000006403,
+            "dueObligationsMs": 0.9017000000003463,
+            "overduePayablesMs": 0.827900000000227
+          },
+          "calculationStages": {
+            "recurringPlanMs": 12.758900000000722,
+            "obligationReceiptsEventsMs": 185.39919999999984,
+            "newDueMapMs": 1.0663000000004104,
+            "dueSelectionMs": 0.4521000000004278,
+            "alertPlanMs": 0.2743000000009488,
+            "dueReceiptsEventsMs": 0.004299999998693238
+          },
+          "writeStages": {
+            "openingsMs": 42.79230000000098,
+            "openingsMsSerializationMs": 0,
+            "openingsMsSqlMs": 37.79320000000007,
+            "openingsMsOtherMs": 4.999100000000908,
+            "receiptsMs": 6.09400000000096,
+            "receiptsMsSerializationMs": 0.4327999999986787,
+            "receiptsMsSqlMs": 5.646599999998216,
+            "receiptsMsOtherMs": 0.014600000004065805,
+            "eventsMs": 199.45410000000084,
+            "eventsMsSerializationMs": 17.39429999999993,
+            "eventsMsSqlMs": 182.01800000000185,
+            "eventsMsOtherMs": 0.041799999999057036,
+            "outboxMs": 80.01779999999962,
+            "outboxMsSerializationMs": 0,
+            "outboxMsSqlMs": 79.62660000000142,
+            "outboxMsOtherMs": 0.3911999999982072,
+            "transactionsMs": 0.0027000000009138603,
+            "transactionsMsSerializationMs": 0,
+            "transactionsMsSqlMs": 0,
+            "transactionsMsOtherMs": 0.0027000000009138603,
+            "entriesMs": 0.0007999999997991836,
+            "entriesMsSerializationMs": 0,
+            "entriesMsSqlMs": 0,
+            "entriesMsOtherMs": 0.0007999999997991836,
+            "aiGroupHeadersMs": 0.0008999999990919605,
+            "aiGroupHeadersMsSerializationMs": 0,
+            "aiGroupHeadersMsSqlMs": 0,
+            "aiGroupHeadersMsOtherMs": 0.0008999999990919605,
+            "aiGroupDetailsMs": 0.006500000001324224,
+            "aiGroupDetailsMsSerializationMs": 0,
+            "aiGroupDetailsMsSqlMs": 0,
+            "aiGroupDetailsMsOtherMs": 0.006500000001324224,
+            "aiRevenueGroupHeadersMs": 190.69610000000102,
+            "aiRevenueGroupHeadersMsSerializationMs": 2.1358000000000175,
+            "aiRevenueGroupHeadersMsSqlMs": 187.6918999999998,
+            "aiRevenueGroupHeadersMsOtherMs": 0.868400000001202,
+            "aiRevenueGroupDetailsMs": 696.7393999999986,
+            "aiRevenueGroupDetailsMsSerializationMs": 24.265299999999115,
+            "aiRevenueGroupDetailsMsSqlMs": 669.0255000000034,
+            "aiRevenueGroupDetailsMsOtherMs": 3.448599999996077,
+            "obligationInsertsMs": 611.8531000000003,
+            "obligationInsertsMsSerializationMs": 17.702500000003056,
+            "obligationInsertsMsSqlMs": 591.3829000000005,
+            "obligationInsertsMsOtherMs": 2.767699999996694,
+            "existingSettlementUpdatesMs": 0.003099999998084968,
+            "existingSettlementUpdatesMsSerializationMs": 0,
+            "existingSettlementUpdatesMsSqlMs": 0,
+            "existingSettlementUpdatesMsOtherMs": 0.003099999998084968,
+            "existingOverdueUpdatesMs": 0.0010000000002037268,
+            "existingOverdueUpdatesMsSerializationMs": 0,
+            "existingOverdueUpdatesMsSqlMs": 0,
+            "existingOverdueUpdatesMsOtherMs": 0.0010000000002037268,
+            "alertsMs": 0.024399999998422572,
+            "alertsMsSerializationMs": 0,
+            "alertsMsSqlMs": 0,
+            "alertsMsOtherMs": 0.024399999998422572,
+            "progressAndRevisionMs": 2.724900000001071,
+            "progressAndRevisionMsSerializationMs": 0,
+            "progressAndRevisionMsSqlMs": 2.669499999999971,
+            "progressAndRevisionMsOtherMs": 0.055400000001100125
+          },
+          "otherMs": 33.21530000000348,
+          "commitMs": 1618.6690999999992
+        }
+      ],
+      "functionStats": {
+        "trackFunctions": "all",
+        "functions": [
+          {
+            "function": "public.check_ai_payroll_individual_insert",
+            "calls": 1,
+            "totalTimeMs": 1.186000000000007,
+            "selfTimeMs": 1.186000000000007
+          },
+          {
+            "function": "public.check_ai_revenue_detail_insert",
+            "calls": 2,
+            "totalTimeMs": 101.47300000000001,
+            "selfTimeMs": 101.47300000000001
+          },
+          {
+            "function": "public.check_ai_revenue_individual_insert",
+            "calls": 1,
+            "totalTimeMs": 1.3729999999999998,
+            "selfTimeMs": 1.3729999999999998
+          },
+          {
+            "function": "public.queue_ai_group_validation",
+            "calls": 2,
+            "totalTimeMs": 69.936,
+            "selfTimeMs": 69.936
+          },
+          {
+            "function": "public.queue_finance_obligation_validation",
+            "calls": 1,
+            "totalTimeMs": 34.241000000000014,
+            "selfTimeMs": 34.241000000000014
+          },
+          {
+            "function": "public.stamp_ai_revenue_group",
+            "calls": 3325,
+            "totalTimeMs": 62.968,
+            "selfTimeMs": 62.968
+          },
+          {
+            "function": "public.touch_ai_payroll_individual_statement",
+            "calls": 1,
+            "totalTimeMs": 0.609,
+            "selfTimeMs": 0.609
+          },
+          {
+            "function": "public.validate_ai_group_batch",
+            "calls": 1,
+            "totalTimeMs": 1441.5569999999998,
+            "selfTimeMs": 1441.5569999999998
+          },
+          {
+            "function": "public.validate_finance_batch",
+            "calls": 1,
+            "totalTimeMs": 133.58799999999997,
+            "selfTimeMs": 133.58799999999997
+          }
+        ]
+      }
+    }
+  ],
+  "monthProcessingMs": 12436.588799999996,
+  "monthRolloverMs": 5753.519699999999,
+  "monthlyTotalMs": 18190.108499999995,
+  "node": "v26.14.0",
+  "metadata": {
+    "source_sha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "world_base_version": 1,
+    "rules_version": 2,
+    "seed": "2dade02440c587d2b568552ebe51a73f45c71f94d6f8318f86ccdacdc60db19b"
+  }
+}

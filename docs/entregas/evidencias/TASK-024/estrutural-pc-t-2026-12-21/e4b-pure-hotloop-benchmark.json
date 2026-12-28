@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-21T18:46:37.091Z",
+  "rounds": [
+    {
+      "oldHashMs": 169.46620000000001,
+      "newHashMs": 43.34719999999999,
+      "oldTextSortMs": 162.5813,
+      "newTextSortMs": 13.871899999999982,
+      "oldUtf8SortMs": 1.4395999999999276,
+      "newUtf8SortMs": 0.8840000000000146
+    },
+    {
+      "oldHashMs": 153.54279999999994,
+      "newHashMs": 37.636699999999905,
+      "oldTextSortMs": 158.4153,
+      "newTextSortMs": 11.106300000000033,
+      "oldUtf8SortMs": 0.4293999999999869,
+      "newUtf8SortMs": 0.32799999999997453
+    },
+    {
+      "oldHashMs": 155.00349999999992,
+      "newHashMs": 37.5804999999998,
+      "oldTextSortMs": 157.9128999999998,
+      "newTextSortMs": 11.02780000000007,
+      "oldUtf8SortMs": 0.8089999999999691,
+      "newUtf8SortMs": 0.2055000000000291
+    }
+  ]
+}

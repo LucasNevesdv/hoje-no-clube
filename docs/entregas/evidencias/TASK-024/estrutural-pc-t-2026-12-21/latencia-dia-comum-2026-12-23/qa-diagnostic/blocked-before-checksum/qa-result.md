@@ -1,0 +1,19 @@
+# QA — diagnóstico JUL1→JUL2, 23/12/2026
+
+**Estado: BLOQUEADO ANTES DO CLIQUE.** A execução única do fluxo crossed oficial no Chromium não iniciou o servidor da API. O verificador de migrations rejeitou `0051_controlled_club_history`: o checksum aplicado no cluster QA diverge do arquivo atual. Não foi observado novo tempo JUL1→JUL2 nem produzido novo evento `FUTEBAS_C5_FINANCE_GATE`; não cabe inferência causal sobre os 9,26 s históricos a partir desta tentativa.
+
+O runner [run-crossed-qa-diagnostic.ps1](run-crossed-qa-diagnostic.ps1) deriva do wrapper controlado `run-crossed-3.ps1`. Ele direciona exclusivamente `127.0.0.1:5434`, system ID `7722108184948354668`, exige HBA com hash `31D448B0…1647`, owner `futebas_migrator`, marker `futebas:task-004:test`, catálogo oficial completo e banco sem contas/saves/cópias/jobs. Ajustei somente o gate para as 53 migrations atuais, até `0053_recovery_chunk_limit`. O processo do Playwright saiu com código 1 em 2,033 s. [preflight.json](preflight.json) e [postflight.json](postflight.json) registram 0 contas, 0 saves, 0 cópias e 0 jobs, 53 migrations, 78.405 atletas e 3.326 clubes. A configuração HBA SCRAM foi restaurada ao hash inicial. Não houve escrita de fixture nem operação em `5432` ou `5433`.
+
+**Lacuna de recuperação V1.** `finance-ledger.integration.test.ts:1360–1367` realiza cópia/carga real de um save V1 com uma obrigação; esse teste ocorre antes do arranjo de folha/transferências V1 em `:1928+`. `controlled-club.integration.test.ts:528–560` faz cópia/carga real apenas quando `model===2` e depois transforma a cópia V2 em V1 na memória. Continua sem prova integrada de cópia/carga V1 após a troca de clube controlado com o estado financeiro posterior. Nenhum teste ou código de produto foi alterado nesta missão.
+
+Para retomar a medição, é preciso reconciliar a identidade da migration aplicada em um alvo QA descartável e reverificar o banco antes de executar uma única série crossed. Não alterar checksum publicado nem migration sem investigação.
+
+## Análise somente leitura do checksum
+
+O coordenador repetiu a consulta no mesmo 5434 com guardas de porta/cluster/database/owner/marcador e 0 contas, saves, cópias ou jobs; o HBA foi restaurado ao hash `31D448B0…1647`. O checksum de `schema_migrations` é `a29ca8a9fe981d200a8333fcd5714589c0cc599226f24476d3b225a082855442`; o SHA-256 do arquivo atual é `8aaabb61fdbbc9afa9060e3497dc6583ac80f260e85846064239c34227e888c1`. Variantes comuns UTF-8 com BOM, LF, CRLF e UTF-16LE não reproduzem o valor aplicado.
+
+Inspeção read-only encontrou sete funções definidas pela migration 0051, cinco triggers relevantes (incluindo a trigger `validate_ai_group_batch` criada em migration posterior), as colunas esperadas e as constraints `saves_current_club_catalog_fkey`, `ai_payroll_group_control_epoch_fkey`, `ai_revenue_group_control_epoch_fkey` e a PK do histórico. A tabela de histórico dá SELECT/INSERT ao papel `futebas_app`, não dá UPDATE/DELETE, e o papel não executa `validate_ai_group_batch`. Os sete corpos das funções comparados com o arquivo atual são iguais após normalizar comentários/espaços. Esses achados reduzem o conjunto de diferenças possíveis, mas não identificam o SQL histórico integral nem provam equivalência de todas as opções de constraints/triggers/grants e condições da migration; por isso nenhum checksum foi atualizado.
+
+Artefatos: [inventário aplicado/local](migration-0051-checksum.json), [comparação dos corpos](migration-0051-ddl-compare.json), [script de inspeção read-only com guardas](inspect-migration-checksum.ps1).
+
+O desenvolvedor acrescentou um teste integrado de copy/load após A→B em `backend/tests/integration/controlled-club.integration.test.ts`. Typecheck/lint passaram; teste real PostgreSQL permanece **NÃO EXECUTADO** porque o checksum bloqueia inicialização. Portanto S2 não está fechado.

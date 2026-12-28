@@ -1,0 +1,9 @@
+
+ RUN  v5.1.0 C:/Pj/FUTEBAS
+
+ ❯ backend/tests/integration/finance-ledger.integration.test.ts (8 tests | 7 skipped) 5100ms
+
+ Test Files  1 failed (1)
+      Tests  1 passed | 7 skipped (8)
+   Start at  14:07:23
+   Duration  6.52s (tests 80%, transform 15%, import 5%)

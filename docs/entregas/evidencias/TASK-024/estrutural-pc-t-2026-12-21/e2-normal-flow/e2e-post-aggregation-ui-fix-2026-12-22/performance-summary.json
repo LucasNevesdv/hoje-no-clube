@@ -1,0 +1,73 @@
+{
+  "runId": "2026-12-22T16-19-28-641Z-a62df58c",
+  "calendar": "annual",
+  "timingRows": 60,
+  "over10s": 0,
+  "max": {
+    "from": "2027-01-01",
+    "to": "2027-01-02",
+    "phase": "daily",
+    "clickToUsableUiMs": 7631.9437
+  },
+  "monthEnds": [
+    {
+      "from": "2027-01-30",
+      "to": "2027-01-31",
+      "phase": "month_end_1",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 4805.597100000006,
+      "clickToUsableUiMs": 6174.958300000006,
+      "elapsedMs": 6174.96
+    },
+    {
+      "from": "2027-02-27",
+      "to": "2027-02-28",
+      "phase": "month_end_2",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 5829.9228,
+      "clickToUsableUiMs": 6155.6484000000055,
+      "elapsedMs": 6155.65
+    }
+  ],
+  "rollovers": [
+    {
+      "from": "2027-01-31",
+      "to": "2027-02-01",
+      "phase": "rollover_1",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 3808.238900000004,
+      "clickToUsableUiMs": 4142.822899999992,
+      "elapsedMs": 4142.82
+    },
+    {
+      "from": "2027-02-28",
+      "to": "2027-03-01",
+      "phase": "rollover_2",
+      "status": "completed_and_ui_refreshed",
+      "clickToFirstDurableCompletedMs": 3823.6668999999965,
+      "clickToUsableUiMs": 4661.741099999999,
+      "elapsedMs": 4661.74
+    }
+  ],
+  "mobileTouch": {
+    "from": "2027-03-01",
+    "to": "2027-03-02",
+    "phase": "mobile_touch",
+    "status": "completed_and_ui_refreshed",
+    "clickToFirstDurableCompletedMs": 407.6055000000051,
+    "clickToUsableUiMs": 1774.9189999999944,
+    "elapsedMs": 1774.92
+  },
+  "e2eExitCode": 0,
+  "extractAndPaymentVisibility": "passed by completed E2E assertions",
+  "screenshots": [
+    "../2026-12-22T16-19-28-641Z-a62df58c/finance-desktop.png",
+    "../2026-12-22T16-19-28-641Z-a62df58c/finance-mobile-landscape-844x390.png",
+    "../2026-12-22T16-19-28-641Z-a62df58c/career-mobile-landscape-844x390.png",
+    "../2026-12-22T16-19-28-641Z-a62df58c/progress-desktop.png",
+    "../2026-12-22T16-19-28-641Z-a62df58c/progress-mobile-landscape-844x390.png"
+  ],
+  "preflight": "preflight.json",
+  "postflight": "postflight.json",
+  "stages": "annual-worker-stages.jsonl"
+}

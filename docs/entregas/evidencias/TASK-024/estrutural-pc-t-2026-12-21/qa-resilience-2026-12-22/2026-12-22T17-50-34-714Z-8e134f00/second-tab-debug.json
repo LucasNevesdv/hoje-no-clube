@@ -1,0 +1,108 @@
+{
+  "url": "http://127.0.0.1:5173/career/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570",
+  "responses": [
+    {
+      "path": "/src/features/saves/saves-screen.tsx",
+      "status": 200
+    },
+    {
+      "path": "/src/features/saves/catalog-picker.tsx",
+      "status": 200
+    },
+    {
+      "path": "/src/features/home/world-time-controls.tsx",
+      "status": 200
+    },
+    {
+      "path": "/src/features/saves/country-flags.ts",
+      "status": 200
+    },
+    {
+      "path": "/auth/session",
+      "status": 200
+    },
+    {
+      "path": "/auth/session",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/finance/clubs/c_041c0b88ae3aff81/overview",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/world-time",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/world-time",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/tactics/summary",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/world-time",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/world-time",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/world-time",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/world-time",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/world-time",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/world-time",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/world-time",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/world-time",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/world-time",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/world-time",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/world-time",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/world-time",
+      "status": 200
+    },
+    {
+      "path": "/saves/5aae8ea5-7b2c-51a5-89ae-013bb6ae6570/world-time",
+      "status": 200
+    }
+  ],
+  "controlsText": "Calendário da carreira\n\nPróximo dia a processar: 03/07/2027\n\nPróximo vencimento: 31/07/2027\n\nAvançar um dia",
+  "buttons": [
+    "Meus jogos",
+    "Sair",
+    "Avançar um dia"
+  ],
+  "pageText": "GF\nGestor de Futebol\nqa_double_click_6b14d13358414ffdbdfdd5b5df191a01\nMeus jogos\nSair\n\nJOGO PRONTO · VAGA 1\n\nGestor: QA double click\n\ndinamo city\nDATA MUNDIAL\n2 de julho de 2027\nCAIXA DO CLUBE\nR$ 1.772.000,00\nÁreas do clube\n\nOs demais módulos serão liberados nas próximas etapas.\n\nJORNADA\nPróxima partida\n\nO próximo confronto aparecerá aqui quando houver calendário confirmado.\n\nIndisponível nesta versão.\nJORNADA\nCalendário\n\nTemporada anual da carreira.\n\nIndisponível nesta versão.\nCalendário da carreira\n\nPróximo dia a processar: 03/07/2027\n\nPróximo vencimento: 31/07/2027\n\nAvançar um dia\nELENCO\nElenco e táticas\n\n30 profissionais · 4-5-1 · Sugestão do técnico\n\nGK · Edmir Sali\nLB · Eridon Qardaku\nCB · Bright James\nCB · Lorran\nRB · Skënder Meta\nLM · Ardit Manjani\nCM · Klevi Qefalija\nCM · Bakary Goudiaby\nCM · Isi Manellari\nRM · Bruno Dita\nST · Florenc Farruku\nConsultar elenco\nELENCO\nTransferências\n\nMercado, negociações e contratos.\n\nIndisponível nesta versão.\nGESTÃO\nFuncionários\n\nComissão técnica e direção de futebol.\n\nIndisponível nesta versão.\nELENCO\nTreinamento e evolução\n\nProfissionais e categorias de base.\n\nIndisponível nesta versão.\nCLUBE\nRedes sociais e notícias\n\nImprensa, repercussão e torcida no save.\n\nIndisponível nesta versão.\nCLUBE\nEstádio\n\nIngressos, capacidade e instalações.\n\nIndisponível nesta versão.\nELENCO\nCategorias de base\n\nDesenvolvimento dos atletas juniores.\n\nIndisponível nesta versão.\nGESTÃO\nFinanceiro\n\nSaldo atual desta carreira.\n\nCAIXA ATUAL\nR$ 1.772.000,00\n\nLíquido do mês R$ 0,00\n\nPróximo vencimento: 2027-07-31 · R$ 128.800,00\n\nAbrir financeiro\nGESTÃO\nPatrocínios\n\nContratos e condições comerciais.\n\nIndisponível nesta versão.\nCOMPETIÇÕES\nCompetições\n\nLigas, copas e torneios.\n\nIndisponível nesta versão.\nCOMPETIÇÕES\nEstatísticas do clube\n\nHistórico e estatísticas da carreira.\n\nIndisponível nesta versão."
+}

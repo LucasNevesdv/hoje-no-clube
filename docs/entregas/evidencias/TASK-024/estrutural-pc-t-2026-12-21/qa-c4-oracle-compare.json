@@ -1,0 +1,142 @@
+{
+  "at": "2026-12-21T14:39:22.604Z",
+  "reports": [
+    {
+      "family": "recorded",
+      "oldCount": 5,
+      "newCount": 5,
+      "cases": [
+        {
+          "id": "negative-missing-amount",
+          "old": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "current": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "identical": true
+        },
+        {
+          "id": "negative-null-amount",
+          "old": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "current": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "identical": true
+        },
+        {
+          "id": "negative-wrong-source",
+          "old": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "current": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "identical": true
+        },
+        {
+          "id": "negative-wrong-club",
+          "old": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "current": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "identical": true
+        },
+        {
+          "id": "negative-missing-outbox",
+          "old": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "current": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "identical": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "family": "settled",
+      "oldCount": 5,
+      "newCount": 5,
+      "cases": [
+        {
+          "id": "negative-missing-amount",
+          "old": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "current": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "identical": true
+        },
+        {
+          "id": "negative-null-amount",
+          "old": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "current": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "identical": true
+        },
+        {
+          "id": "negative-wrong-source",
+          "old": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "current": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "identical": true
+        },
+        {
+          "id": "negative-wrong-club",
+          "old": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "current": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "identical": true
+        },
+        {
+          "id": "negative-missing-outbox",
+          "old": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "current": {
+            "passed": true,
+            "sqlstate": "23514"
+          },
+          "identical": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true
+}
