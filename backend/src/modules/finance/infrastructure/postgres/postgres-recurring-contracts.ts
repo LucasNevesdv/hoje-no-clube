@@ -144,18 +144,19 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
   }
   mark('salaryTermStatesAndValidation');
   const affectedIds = players.rows.map(player => player.occurrence_id);
-  const cuts = await tx.query<{ subject_id: string; effective_on: string; has_effective_cut: boolean; current_term_club_ids: string[] }>(
+  const cuts = await tx.query<{ subject_id: string; effective_on: string; has_effective_cut: boolean; started_term_club_ids: string[] }>(
     // A future boundary can limit a projection. It cannot justify an override already effective today.
     `SELECT subject_id,min(effective_on)::text AS effective_on,
        bool_or(is_cut AND effective_on <= $4::date) AS has_effective_cut,
-       COALESCE(array_agg(DISTINCT club_id) FILTER (WHERE current_term),ARRAY[]::text[]) AS current_term_club_ids
+       COALESCE(array_agg(DISTINCT club_id) FILTER (WHERE started_term),ARRAY[]::text[]) AS started_term_club_ids
        FROM (
          SELECT t.subject_id,t.starts_on AS effective_on,t.club_id,false AS is_cut,
-           (t.starts_on <= $4::date AND t.ends_on > $4::date AND NOT EXISTS (
+           (t.starts_on <= $4::date AND NOT EXISTS (
              SELECT 1 FROM save_finance_salary_cuts c
              WHERE c.account_id=t.account_id AND c.save_id=t.save_id AND c.kind=t.kind
-               AND c.subject_id=t.subject_id AND c.effective_on > t.starts_on AND c.effective_on <= $4::date
-           )) AS current_term
+               AND c.subject_id=t.subject_id AND c.effective_on > t.starts_on AND c.effective_on < t.ends_on
+               AND c.effective_on <= $4::date
+           )) AS started_term
          FROM save_finance_salary_terms t
          WHERE t.account_id=$1 AND t.save_id=$2 AND t.kind='player' AND t.subject_id=ANY($3::text[])
          UNION ALL
@@ -172,7 +173,7 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
       throw new FinancePlayerContractStateError("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
     }
     if ((player.override_state === "active" &&
-          (!transition?.current_term_club_ids.includes(player.current_club_id ?? "") ||
+          (!transition?.started_term_club_ids.includes(player.current_club_id ?? "") ||
             player.contract_override_club_id !== player.current_club_id || player.current_club_id === null)) ||
         (player.override_state === "released" &&
           (!transition?.has_effective_cut || player.current_club_id !== null || player.contract_override_club_id !== null))) {
@@ -180,7 +181,7 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
     }
     if (career.worldModel === 1 && ((player.current_club_id !== null && player.contract_override_club_id !== player.current_club_id) ||
       (clubChanged && (player.current_club_id === null ? !transition?.has_effective_cut :
-        !transition?.current_term_club_ids.includes(player.current_club_id))))) {
+        !transition?.started_term_club_ids.includes(player.current_club_id))))) {
       throw new FinancePlayerContractStateError("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
     }
     // A prepared-base contract override is a save-specific effective term. Its salary

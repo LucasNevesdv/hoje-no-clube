@@ -32,7 +32,7 @@ function fixture(model:1|2,scenario:"future"|"transferred"|"zero",options:{salar
   else if(sql.includes("array_agg(DISTINCT club_id)")){
    const date=String(values?.[3]);
    rows=zero?[]:[{subject_id:"athlete",effective_on:start,has_effective_cut:!!options.futureCut&&start<=date,
-    current_term_club_ids:!options.futureCut&&start<=date&&date<term.ends_on?["B"]:[]}];
+    started_term_club_ids:!options.futureCut&&start<=date?["B"]:[]}];
   }
   else if(sql.includes("FROM save_finance_salary_terms t WHERE"))rows=!zero&&!options.futureCut&&(values?.[2] as string[]).includes("B")?[term]:[];
   else if(sql.includes("current_club_id")){

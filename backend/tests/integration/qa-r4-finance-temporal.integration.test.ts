@@ -101,10 +101,10 @@ function save(model: number): SaveContext {
   return context;
 }
 
-async function januarySalary(context: SaveContext) {
+async function januarySalary(context: SaveContext, selectedClub = clubId) {
   const career = await reader.getCareer(context);
   if (!career) throw new Error("QA career unavailable");
-  const contracts = await reader.readProjectionContracts(context, career, clubId, "2027-02-28");
+  const contracts = await reader.readProjectionContracts(context, career, selectedClub, "2027-02-28");
   return generateRecurringInputs(contracts, "2027-01", "due", nodePayloadHasher)
     .find(item => item.beneficiaryId === playerId);
 }
@@ -259,3 +259,69 @@ it("F05: rollback após vínculo e contrato escritos, seguido de retry idempoten
   expect(await releaseFixturePlayers(qa!, plan)).toBe(0);
   expect(await counts()).toEqual(after);
 });
+
+async function setTransfer(model: number, context: SaveContext, startsOn: string, endsOn: string) {
+  if (!qa) throw new Error("QA pool unavailable");
+  const client = await qa.connect();
+  const identity = [context.accountId, context.saveId, playerId];
+  const destination = "fixture-club-eastfield";
+  try {
+    await client.query("BEGIN");
+    await client.query("UPDATE saves SET world_date='2027-01-20' WHERE account_id=$1 AND id=$2", identity.slice(0, 2));
+    await client.query(
+      "UPDATE save_worlds SET world_date='2027-01-20' WHERE account_id=$1 AND save_id=$2", identity.slice(0, 2)
+    );
+    await client.query("DELETE FROM save_finance_salary_cuts WHERE account_id=$1 AND save_id=$2 AND subject_id=$3", identity);
+    if (model === 1) {
+      await client.query(
+        "UPDATE save_world_players SET club_id=$4 WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3",
+        [...identity, destination]
+      );
+      await client.query(`
+        INSERT INTO save_world_player_contracts(
+          account_id,save_id,occurrence_id,club_id,years_remaining,monthly_salary_cents,assignment_kind
+        ) VALUES($1,$2,$3,$4,1,200000,'other-club-draw')
+        ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET club_id=EXCLUDED.club_id,
+          years_remaining=1,monthly_salary_cents=200000,assignment_kind='other-club-draw'`,
+      [...identity, destination]);
+    } else {
+      await client.query(`
+        INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,club_override_present,club_id)
+        VALUES($1,$2,$3,true,$4)
+        ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET club_override_present=true,club_id=EXCLUDED.club_id`,
+      [...identity, destination]);
+      await client.query(`
+        INSERT INTO save_world_player_contract_overrides(
+          account_id,save_id,occurrence_id,state,club_id,years_remaining,monthly_salary_cents
+        ) VALUES($1,$2,$3,'active',$4,1,200000)
+        ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET state='active',club_id=EXCLUDED.club_id,
+          years_remaining=1,monthly_salary_cents=200000`, [...identity, destination]);
+    }
+    await client.query(`
+      INSERT INTO save_finance_salary_terms(account_id,save_id,term_id,kind,subject_id,subject_name,club_id,
+        starts_on,ends_on,monthly_salary_cents,source_type,source_id)
+      VALUES($1,$2,'qa-r4-transfer','player',$3,'Morgan Keeper',$4,$5,$6,200000,'qa.r4.temporal','transfer')
+      ON CONFLICT(account_id,save_id,term_id) DO UPDATE SET starts_on=EXCLUDED.starts_on,ends_on=EXCLUDED.ends_on`,
+    [...identity, destination, startsOn, endsOn]);
+    await client.query("COMMIT");
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+it.each([1, 2])("F03: competência histórica segue devida após expiração, mas transferência apenas futura falha no formato %i",
+  async model => {
+    const context = save(model);
+    await setTransfer(model, context, "2027-02-01", "2027-04-01");
+    try {
+      await expect(januarySalary(context)).rejects.toThrow("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
+    } finally {
+      // Em 20/01, o vínculo em B já acabou. Isso não apaga salário adquirido em A ou B.
+      await setTransfer(model, context, "2027-01-10", "2027-01-20");
+      expect(await januarySalary(context)).toMatchObject({ amountCents: "116129" });
+      expect(await januarySalary(context, "fixture-club-eastfield")).toMatchObject({ amountCents: "64516" });
+    }
+  });
