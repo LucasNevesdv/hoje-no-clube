@@ -7,8 +7,12 @@ import {getTacticsSummary,type TacticsSummary} from "../../api/tactics-api.js";
 import {positionGroup,positionName,positionNames as positions} from "./position-presentation.js";
 import "./squad.css";
 
+function plainNavigation(event: MouseEvent<HTMLAnchorElement>): boolean {
+  return event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+}
+
 export function navigateCareer(event: MouseEvent<HTMLAnchorElement>) {
-  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (!plainNavigation(event)) return;
   event.preventDefault();
   window.history.pushState({}, "", event.currentTarget.href);
   window.dispatchEvent(new Event("futebas:navigate"));
@@ -89,28 +93,55 @@ export function SquadScreen({ save, occurrenceId, search }: { save: SaveView; oc
     return () => controller.abort();
   }, [save.id, occurrenceId, attempt]);
   useEffect(() => {
-    if (!occurrenceId && players && lastPlayer.current && !rosterLoading.current) {
-      document.getElementById(`player-${lastPlayer.current}`)?.focus();
-      lastPlayer.current = null;
-    }
+    if (occurrenceId || !players || rosterLoading.current) return;
+    const state = window.history.state;
+    const fromCurrentList = state?.squadPath === window.location.pathname + window.location.search;
+    const returningTo = lastPlayer.current ?? (fromCurrentList ? state?.squadReturnPlayer : null);
+    if (!returningTo) return;
+    const playerLink = document.getElementById("player-" + returningTo);
+    if (!playerLink) return;
+    playerLink.focus({ preventScroll: true });
+    lastPlayer.current = null;
+    if (fromCurrentList && Number.isFinite(state.squadScrollY)) window.scrollTo(0, state.squadScrollY);
   }, [occurrenceId, players]);
   const update = (key: string, value: string) => {
     const next = new URLSearchParams(window.location.search); if (value) next.set(key, value); else next.delete(key);
-    window.history.pushState({}, "", `${base}?${next}`); window.dispatchEvent(new Event("futebas:navigate"));
+    const filters = next.toString();
+    window.history.replaceState(window.history.state, "", base + (filters ? "?" + filters : ""));
+    window.dispatchEvent(new Event("futebas:navigate"));
   };
-  const filtered = (players ?? []).filter(p => p.name.toLocaleLowerCase("pt-BR").includes(name.trim().toLocaleLowerCase("pt-BR")) && (!position || p.primaryPosition === position || p.secondaryPositions.includes(position)))
+  const folded = (value: string) => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("pt-BR");
+  const needle = folded(name.trim());
+  const filtered = (players ?? []).filter(p => folded(p.name).includes(needle) && (!position || p.primaryPosition === position || p.secondaryPositions.includes(position)))
     .sort((a,b) => (sort === "overall" ? b.overall - a.overall : sort === "age" ? (a.ageYears ?? Infinity) - (b.ageYears ?? Infinity) : a.name.localeCompare(b.name,"pt-BR")) || a.occurrenceId.localeCompare(b.occurrenceId));
+  const openProfile = (event: MouseEvent<HTMLAnchorElement>, playerId: string) => {
+    if (!plainNavigation(event)) return;
+    event.preventDefault();
+    window.history.replaceState({ ...window.history.state, squadPath: base + search, squadScrollY: window.scrollY, squadReturnPlayer: playerId }, "");
+    window.history.pushState({ fromSquad: base + search }, "", event.currentTarget.href);
+    window.dispatchEvent(new Event("futebas:navigate"));
+    window.scrollTo(0, 0);
+  };
+  const returnToSquad = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!plainNavigation(event)) return;
+    if (window.history.state?.fromSquad !== base + search) {
+      navigateCareer(event);
+      return;
+    }
+    event.preventDefault();
+    window.history.back();
+  };
   const selected = players?.find(p => p.occurrenceId === occurrenceId);
   const retry = <button className="primary-button" onClick={() => setAttempt(v => v + 1)}>Tentar novamente</button>;
   return <section className="squad-screen" aria-label="Elenco profissional">
-    <nav className="squad-nav"><a href={occurrenceId ? `${base}${search}` : `/career/${save.id}`} onClick={navigateCareer}>{occurrenceId ? "← Voltar ao elenco" : "← Central da carreira"}</a><span>{save.club.name} · {save.worldDate}</span></nav>
+    <nav className="squad-nav"><a href={occurrenceId ? `${base}${search}` : `/career/${save.id}`} onClick={occurrenceId ? returnToSquad : navigateCareer}>{occurrenceId ? "← Voltar ao elenco" : "← Central da carreira"}</a><span>{save.club.name} · {save.worldDate}</span></nav>
     {!occurrenceId ? <>
       <nav className="squad-tabs" aria-label="Elenco e táticas"><span aria-current="page">Elenco</span><a href={`${base}/lineup${search}`} onClick={navigateCareer}>Escalação</a></nav>
       <header className="squad-heading"><div className="club-identity"><ClubCrest catalogVersion={save.catalogVersion} clubId={save.club.id} name={save.club.name} size={56} /><div><p className="career-eyebrow">{save.club.name}</p><h1>Elenco profissional</h1></div></div><strong>{players ? `${players.length} profissionais` : "Consultando elenco"}</strong></header>
       <div className="squad-filters" onFocusCapture={() => { lastPlayer.current = null; }}><label>Buscar jogador<input value={name} onChange={e => update("name",e.target.value)} type="search" /></label><label>Posição<select aria-label="Posição" value={position} onChange={e => update("position",e.target.value)}><option value="">Todas as posições</option>{Object.entries(positions).map(([code,label]) => <option key={code} value={code}>{label}</option>)}</select></label><label>Ordenar por<select aria-label="Ordenar por" value={sort} onChange={e => update("sort",e.target.value)}><option value="name">Nome</option><option value="age">Idade</option><option value="overall">Overall</option></select></label></div>
       {error ? <div role="alert" className="panel-state"><p>Não foi possível consultar o elenco.</p>{retry}</div> : !players ? <p role="status" className="panel-state">Carregando elenco…</p> : <>
         <p className="squad-count" role="status">{filtered.length} de {players.length} atletas</p>
-        {!players.length ? <p className="panel-state">Este clube ainda não tem profissionais registrados.</p> : !filtered.length ? <div className="panel-state"><p>Nenhum jogador corresponde aos filtros.</p><a href={base} onClick={navigateCareer}>Limpar filtros</a></div> : <div className="squad-table" role="list" aria-label="Jogadores do clube">{filtered.map(p => <div role="listitem" key={p.occurrenceId}><a id={`player-${p.occurrenceId}`} className="squad-row" href={`${base}/players/${encodeURIComponent(p.occurrenceId)}${search}`} onClick={navigateCareer}>
+        {!players.length ? <p className="panel-state">Este clube ainda não tem profissionais registrados.</p> : !filtered.length ? <div className="panel-state"><p>Nenhum jogador corresponde aos filtros.</p><a href={base} onClick={navigateCareer}>Limpar filtros</a></div> : <div className="squad-table" role="list" aria-label="Jogadores do clube">{filtered.map(p => <div role="listitem" key={p.occurrenceId}><a id={`player-${p.occurrenceId}`} className="squad-row" href={`${base}/players/${encodeURIComponent(p.occurrenceId)}${search}`} onClick={event => openProfile(event, p.occurrenceId)}>
           <span className={`position-origin position-origin--${positionGroup(p.primaryPosition)}`}><PlayerPortrait occurrenceId={p.occurrenceId} /></span><span className="squad-name"><strong>{p.name}</strong><small>{positionName(p.primaryPosition)} · {p.ageYears === null ? "Idade desconhecida" : `${p.ageYears} anos${p.ageBasis === "base_age_2026_estimate" ? " (estimada)" : ""}`}</small></span><span className="squad-overall" aria-label={`Overall técnico ${p.overall}`}><span>OVR</span> <strong>{p.overall}</strong></span><span className={p.initialState?.lesionado === true ? "squad-injured" : ""}>{physical(p)}</span><span>{p.contract ? money(p.contract.monthlySalaryCents) : "Sem contrato"}<small>{p.contract?.remaining.text ?? ""}</small></span><span aria-hidden="true">↗</span>
         </a></div>)}</div>}
       </>}
@@ -119,7 +150,7 @@ export function SquadScreen({ save, occurrenceId, search }: { save: SaveView; oc
       <div className="player-grid"><PlayerAttributes profile={profile} />
       <section className="player-block"><h2>Momento do atleta</h2><dl><dt>Condição física</dt><dd>{physical(selected)}</dd><dt>Moral</dt><dd>{typeof selected?.initialState?.moral === "number" ? `${selected.initialState.moral}/100` : "Não informada"}</dd><dt>Forma recente</dt><dd>Sem avaliação recente disponível</dd><dt>Posições alternativas</dt><dd>{profile.secondaryPositions.map(positionName).join(" · ") || "Nenhuma informada"}</dd></dl></section>
       <section className="player-block"><h2>Potencial estimado</h2><p className="player-potential">{profile.potential.status === "known" ? `${profile.potential.minimum}–${profile.potential.maximum}` : "Ainda sem estimativa"}</p>{profile.potential.confidence !== null && <p>Confiança: {Math.round(profile.potential.confidence * 100)}%</p>}</section>
-      <section className="player-block"><h2>Contrato</h2>{profile.contract ? <><p className="player-salary">{money(profile.contract.monthlySalaryCents)}<small> por mês</small></p><p>{profile.contract.remaining.text}</p>{profile.contract.remaining.endsOn && <p>Vigência até {profile.contract.remaining.endsOn}</p>}</> : <p>Sem contrato ativo</p>}</section>
+      <section className="player-block"><h2>Contrato</h2>{profile.contract ? <><p className="player-salary">{money(profile.contract.monthlySalaryCents)}<small> por mês</small></p><p>{profile.contract.remaining.text}</p>{profile.contract.remaining.state !== "unknown" && profile.contract.remaining.endsOn && <p>Vigência até {profile.contract.remaining.endsOn}</p>}</> : <p>Sem contrato ativo</p>}</section>
       <section className="player-block"><h2>Histórico anterior à carreira</h2><p>Não há registros individuais disponíveis deste período.</p></section><section className="player-block"><h2>Histórico nesta carreira</h2><p>Ainda não há participações individuais registradas nesta carreira.</p></section></div>
     </>}
   </section>;

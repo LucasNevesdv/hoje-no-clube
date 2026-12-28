@@ -146,6 +146,7 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
   const currentRoute = useRef(route);
   currentRoute.current = route;
   const [confirmedFinance, setConfirmedFinance] = useState<{ saveId: string; overview: Overview } | null>(null);
+  const deletedSlotFocus = useRef<number | null | undefined>(undefined);
   const routeDetail = detail?.id === (route.kind === "preparing" || route.kind === "career" ? route.saveId : null)
     ? detail
     : null;
@@ -164,6 +165,14 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
   useEffect(() => {
     setCareerRefreshError(null);
   }, [routeIdentity]);
+
+  useEffect(() => {
+    const slot = deletedSlotFocus.current;
+    if (slot === undefined) return;
+    deletedSlotFocus.current = undefined;
+    const next = slot === null ? document.getElementById("saves-heading") : document.getElementById(`new-save-slot-${slot}`);
+    next?.focus();
+  }, [saves]);
 
   const refreshList = async () => {
     const sequence = ++refreshSequence.current;
@@ -272,12 +281,13 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
       try {
         const candidate = await overlappingFinance;
         overview = candidate && candidate.saveId === updated.id && candidate.clubId === updated.club.id &&
-          candidate.revision === updated.revision
+          candidate.revision === updated.revision && candidate.gameDate === updated.worldDate
           ? candidate : await getFinance(updated.id, updated.club.id, "month", "summary", 1, controller.signal);
       } catch {
         throw new Error("finance-refresh-failed");
       }
-      if (overview.saveId !== updated.id || overview.clubId !== updated.club.id || overview.revision !== updated.revision) {
+      if (overview.saveId !== updated.id || overview.clubId !== updated.club.id || overview.revision !== updated.revision ||
+          overview.gameDate !== updated.worldDate) {
         throw new Error("finance-refresh-failed");
       }
       const latestRoute = currentRoute.current;
@@ -297,6 +307,12 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
     } finally {
       window.clearTimeout(timeout);
     }
+  };
+
+  const acceptDeletedSave = (save: SaveView) => {
+    deletedSlotFocus.current = save.slotNumber;
+    setSaves(items => items.filter(item => item.id !== save.id));
+    void refreshList();
   };
 
   const acceptCreatedSave = (save: SaveView) => {
@@ -332,7 +348,7 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
           <>
             <div className="page-heading">
               <div>
-                <h1 id="saves-heading">Meus jogos</h1>
+                <h1 id="saves-heading" tabIndex={-1}>Meus jogos</h1>
                 <p className="muted-copy">{listState === "loaded" ? `${occupiedSlots.size} de 5 vagas em uso` : "Seus jogos aparecem aqui."}</p>
               </div>
             </div>
@@ -355,11 +371,11 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
                   {[1, 2, 3, 4, 5].map((slotNumber) => {
                     const save = saves.find((item) => item.slotNumber === slotNumber);
                     return save
-                      ? <SaveCard key={save.id} save={save} onChange={refreshOne} onReplace={(next) => setSaves((items) => items.map((item) => item.id === next.id ? next : item))} onRefreshList={() => void refreshList()} onLoad={(id) => goTo(`/career/${id}`)} onPreparing={(id) => goTo(`/saves/${id}/preparing`)} />
+                      ? <SaveCard key={save.id} save={save} onChange={refreshOne} onReplace={(next) => setSaves((items) => items.map((item) => item.id === next.id ? next : item))} onRefreshList={() => void refreshList()} onDeleted={acceptDeletedSave} onLoad={(id) => goTo(`/career/${id}`)} onPreparing={(id) => goTo(`/saves/${id}/preparing`)} />
                       : <article key={slotNumber} className="slot-card slot-empty">
                           <span className="slot-number">Vaga {slotNumber}</span>
                           <h2>Vaga livre</h2>
-                          <button className="primary-button" type="button" onClick={() => goTo(`/saves/new?slot=${slotNumber}`)}>Novo jogo</button>
+                          <button id={`new-save-slot-${slotNumber}`} className="primary-button" type="button" onClick={() => goTo(`/saves/new?slot=${slotNumber}`)}>Novo jogo</button>
                         </article>;
                   })}
                 </section>
@@ -369,7 +385,7 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
                     <h2 id="attention-heading">Carreiras que precisam de atenção</h2>
                     <div className="attention-list">
                       {saves.filter((save) => save.status === "failed" && save.slotNumber === null).map((save) => (
-                        <SaveCard key={save.id} save={save} onChange={refreshOne} onReplace={(next) => setSaves((items) => items.map((item) => item.id === next.id ? next : item))} onRefreshList={() => void refreshList()} onLoad={(id) => goTo(`/career/${id}`)} onPreparing={(id) => goTo(`/saves/${id}/preparing`)} />
+                        <SaveCard key={save.id} save={save} onChange={refreshOne} onReplace={(next) => setSaves((items) => items.map((item) => item.id === next.id ? next : item))} onRefreshList={() => void refreshList()} onDeleted={acceptDeletedSave} onLoad={(id) => goTo(`/career/${id}`)} onPreparing={(id) => goTo(`/saves/${id}/preparing`)} />
                       ))}
                     </div>
                   </section>
@@ -490,6 +506,8 @@ interface CreateIntent {
 
 function NewSaveForm({ canCreate, requestedSlot, occupiedSlots, saves, savesListState, slotMessage, availabilityMessage, onBack, onCreated, onRefreshSaves }: NewSaveFormProps) {
   const [managerName, setManagerName] = useState("");
+  const managerInput = useRef<HTMLInputElement>(null);
+  const [managerNameError, setManagerNameError] = useState(false);
   const [slotNumber, setSlotNumber] = useState(() => requestedSlot ?? ([1, 2, 3, 4, 5].find((slot) => !occupiedSlots.includes(slot)) ?? 1));
   const [countries, setCountries] = useState<CatalogCountry[]>([]);
   const [catalogVersion, setCatalogVersion] = useState<string | null>(null);
@@ -601,7 +619,7 @@ function NewSaveForm({ canCreate, requestedSlot, occupiedSlots, saves, savesList
   const selectedDivision = selectedCountry?.divisions.find((division) => division.id === divisionId);
   const maxPage = Math.max(1, Math.ceil(clubsTotal / 20));
   const slotOccupied = occupiedSlots.includes(slotNumber);
-  const canSubmit = canCreate && !slotOccupied && countriesState === "loaded" && Boolean(managerName.trim()) && Boolean(selectedClub) &&
+  const canSubmit = canCreate && !slotOccupied && countriesState === "loaded" && Boolean(selectedClub) &&
     Boolean(preview) && !previewError && !sending && catalogVersion === preview?.catalogVersion;
 
   const updateIntentFields = () => {
@@ -611,9 +629,16 @@ function NewSaveForm({ canCreate, requestedSlot, occupiedSlots, saves, savesList
   };
 
   const submit = async () => {
-    if (sendingRef.current || !canSubmit || !preview || !selectedClub) return;
+    if (sendingRef.current) return;
+    const trimmedName = managerName.trim();
+    if (!trimmedName) {
+      setManagerNameError(true);
+      managerInput.current?.focus();
+      return;
+    }
+    if (!canSubmit || !preview || !selectedClub) return;
     const body = {
-      managerName: managerName.trim(),
+      managerName: trimmedName,
       catalogVersion: preview.catalogVersion,
       clubId: selectedClub.id,
       slotNumber
@@ -673,7 +698,10 @@ function NewSaveForm({ canCreate, requestedSlot, occupiedSlots, saves, savesList
         <form className="new-save-form" onSubmit={(event) => { event.preventDefault(); void submit(); }}>
           <div className="form-field">
             <label htmlFor="manager-name">Nome do gestor</label>
-            <input id="manager-name" maxLength={80} value={managerName} onChange={(event) => { setManagerName(event.target.value); updateIntentFields(); }} autoComplete="off" />
+            <input id="manager-name" ref={managerInput} maxLength={80} value={managerName} autoComplete="off"
+              aria-invalid={managerNameError || undefined} aria-describedby={managerNameError ? "manager-name-error" : undefined}
+              onChange={(event) => { setManagerName(event.target.value); setManagerNameError(false); updateIntentFields(); }} />
+            {managerNameError && <p id="manager-name-error" className="form-message" role="alert">Informe o nome do gestor.</p>}
           </div>
 
           <div className="selection-grid">
@@ -686,6 +714,7 @@ function NewSaveForm({ canCreate, requestedSlot, occupiedSlots, saves, savesList
               disabled={false}
               showFlags
               onChange={(value) => {
+                if (value === countryId) return;
                 setCountryId(value);
                 setDivisionId("");
                 setPage(1);
@@ -702,6 +731,7 @@ function NewSaveForm({ canCreate, requestedSlot, occupiedSlots, saves, savesList
               selectedId={divisionId}
               disabled={!selectedCountry}
               onChange={(value) => {
+                if (value === divisionId) return;
                 setDivisionId(value);
                 setPage(1);
                 setSearch("");
@@ -808,11 +838,12 @@ interface SaveCardProps {
   onChange(saveId: string): Promise<SaveView | null>;
   onReplace(save: SaveView): void;
   onRefreshList(): void;
+  onDeleted(save: SaveView): void;
   onLoad(saveId: string): void;
   onPreparing(saveId: string): void;
 }
 
-function SaveCard({ save, onChange, onReplace, onRefreshList, onLoad, onPreparing }: SaveCardProps) {
+function SaveCard({ save, onChange, onReplace, onRefreshList, onDeleted, onLoad, onPreparing }: SaveCardProps) {
   const [editing, setEditing] = useState(false);
   const [renameValue, setRenameValue] = useState(save.managerName);
   const [renameBusy, setRenameBusy] = useState(false);
@@ -823,6 +854,11 @@ function SaveCard({ save, onChange, onReplace, onRefreshList, onLoad, onPreparin
   const [cardError, setCardError] = useState<string | null>(null);
   const [deletePrompt, setDeletePrompt] = useState(false);
   const [deleteBusy, setDeleteBusy] = useState(false);
+  const deleteInFlight = useRef(false);
+  const deleteTrigger = useRef<HTMLButtonElement>(null);
+  const deleteDialog = useRef<HTMLDialogElement>(null);
+  const cancelDeleteButton = useRef<HTMLButtonElement>(null);
+  const confirmDeleteButton = useRef<HTMLButtonElement>(null);
   const [deleteIntent, setDeleteIntent] = useState<{ revision: string; key: string } | null>(null);
 
   useEffect(() => {
@@ -891,19 +927,37 @@ function SaveCard({ save, onChange, onReplace, onRefreshList, onLoad, onPreparin
     }
   };
 
+  useEffect(() => {
+    const dialog = deleteDialog.current;
+    if (deletePrompt && dialog && !dialog.open) {
+      dialog.showModal();
+      cancelDeleteButton.current?.focus();
+    }
+  }, [deletePrompt]);
+
+  const cancelDelete = () => {
+    if (deleteInFlight.current) return;
+    deleteDialog.current?.close();
+    setDeletePrompt(false);
+    setCardError(null);
+    deleteTrigger.current?.focus();
+  };
+
   const confirmDelete = async () => {
-    if (deleteBusy) return;
+    if (deleteInFlight.current) return;
     const intent = deleteIntent?.revision === save.revision
       ? deleteIntent
       : { revision: save.revision, key: crypto.randomUUID() };
+    deleteInFlight.current = true;
     setDeleteBusy(true);
     setCardError(null);
     setDeleteIntent(intent);
     try {
       await deleteSave(save.id, intent.revision, intent.key);
+      deleteDialog.current?.close();
       setDeletePrompt(false);
       setDeleteIntent(null);
-      onRefreshList();
+      onDeleted(save);
     } catch (error) {
       setCardError(apiMessage(error));
       if (error instanceof SavesApiError && error.code === "revision_conflict") {
@@ -913,6 +967,7 @@ function SaveCard({ save, onChange, onReplace, onRefreshList, onLoad, onPreparin
         setDeleteIntent(null);
       }
     } finally {
+      deleteInFlight.current = false;
       setDeleteBusy(false);
     }
   };
@@ -944,7 +999,7 @@ function SaveCard({ save, onChange, onReplace, onRefreshList, onLoad, onPreparin
         {save.status === "failed" && [1, 2].includes(save.saveSchemaVersion) && <button className="primary-button card-primary-action" type="button" onClick={() => void retry()} disabled={retryBusy}>{retryBusy ? "Solicitando…" : "Tentar novamente"}</button>}
         {save.status === "failed" && save.slotNumber === null && <p className="inline-help">Uma vaga está livre no painel. Você também pode tentar novamente este jogo.</p>}
         {[1, 2].includes(save.saveSchemaVersion) && <button className="text-button" type="button" onClick={() => { setEditing((value) => !value); setRenameError(null); }} aria-expanded={editing}>Editar gestor</button>}
-        {[1, 2].includes(save.saveSchemaVersion) && <button className="text-button danger-text" type="button" onClick={() => setDeletePrompt(true)}>Excluir</button>}
+        {[1, 2].includes(save.saveSchemaVersion) && <button className="text-button danger-text" type="button" ref={deleteTrigger} onClick={() => { setCardError(null); setDeletePrompt(true); }}>Excluir</button>}
       </div>
 
       {editing && (
@@ -965,17 +1020,26 @@ function SaveCard({ save, onChange, onReplace, onRefreshList, onLoad, onPreparin
 
       {cardError && <p className="form-message" role="alert">{cardError}</p>}
       {deletePrompt && (
-        <div className="confirm-overlay">
-          <section className="confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby={`delete-title-${save.id}`} aria-describedby={`delete-copy-${save.id}`}>
-            <h3 id={`delete-title-${save.id}`}>Excluir jogo?</h3>
-            <p id={`delete-copy-${save.id}`}>O jogo de {save.club.name} será removido do painel e sua vaga ficará disponível.</p>
-            {cardError && <p className="form-message" role="alert">{cardError}</p>}
-            <div className="inline-actions">
-              <button className="secondary-button" type="button" autoFocus onClick={() => { setDeletePrompt(false); setCardError(null); }}>Cancelar</button>
-              <button className="danger-button" type="button" disabled={deleteBusy} onClick={() => void confirmDelete()}>{deleteBusy ? "Excluindo…" : "Confirmar exclusão"}</button>
-            </div>
-          </section>
-        </div>
+        <dialog ref={deleteDialog} className="confirm-dialog" aria-labelledby={`delete-title-${save.id}`} aria-describedby={`delete-copy-${save.id}`}
+          onCancel={event => { event.preventDefault(); cancelDelete(); }}
+          onKeyDown={event => {
+            if (event.key !== "Tab") return;
+            const cancel = cancelDeleteButton.current;
+            const confirm = confirmDeleteButton.current;
+            if (event.shiftKey && event.target === cancel && !deleteBusy) {
+              event.preventDefault(); confirm?.focus();
+            } else if ((!event.shiftKey && event.target === confirm) || deleteBusy) {
+              event.preventDefault(); cancel?.focus();
+            }
+          }}>
+          <h3 id={`delete-title-${save.id}`}>Excluir jogo?</h3>
+          <p id={`delete-copy-${save.id}`}>O jogo de {save.club.name} será removido do painel e sua vaga ficará disponível.</p>
+          {cardError && <p className="form-message" role="alert">{cardError}</p>}
+          <div className="inline-actions">
+            <button className="secondary-button" type="button" ref={cancelDeleteButton} aria-disabled={deleteBusy} onClick={cancelDelete}>Cancelar</button>
+            <button className="danger-button" type="button" ref={confirmDeleteButton} disabled={deleteBusy} onClick={() => void confirmDelete()}>{deleteBusy ? "Excluindo…" : "Confirmar exclusão"}</button>
+          </div>
+        </dialog>
       )}
     </article>
   );

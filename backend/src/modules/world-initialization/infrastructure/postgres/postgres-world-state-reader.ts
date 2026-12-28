@@ -199,7 +199,8 @@ export class PostgresWorldStateReader implements WorldStateReader {
     if (filters.occurrenceIds) add((p) => `players.occurrence_id = ANY(${p}::text[])`, filters.occurrenceIds);
     if (filters.name?.trim()) {
       const escaped = filters.name.trim().replace(/[!%_]/g, "!$&");
-      add((p) => `lower(players.name) LIKE lower(${p}) || '%' ESCAPE '!'`, escaped);
+      const foldedName = (sql: string) => String.raw`lower(regexp_replace(normalize(${sql}, NFD), U&'[\0300-\036F]', '', 'g'))`;
+      add((p) => `${foldedName("players.name")} LIKE ${foldedName(p)} || '%' ESCAPE '!'`, escaped);
     }
     if (filters.position) {
       add((p) => `(players.primary_position = ${p} OR players.secondary_positions @> ARRAY[${p}]::text[])`, filters.position);

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { countryFlagPath } from "./country-flags.js";
 
 export interface CatalogPickerOption {
@@ -33,6 +33,8 @@ export function CatalogPicker({
 }: CatalogPickerProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const activeRef = useRef<HTMLLIElement>(null);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -46,6 +48,17 @@ export function CatalogPicker({
   }, [options, query]);
   const activeOption = filteredOptions[activeIndex] ?? null;
   const listboxId = `${id}-options`;
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const item = activeRef.current;
+    if (!open || !list || !item) return;
+    const position = item.getBoundingClientRect();
+    const top = list.getBoundingClientRect().top + list.clientTop;
+    const bottom = top + list.clientHeight;
+    if (position.top < top) list.scrollTop += position.top - top;
+    else if (position.bottom > bottom) list.scrollTop += position.bottom - bottom;
+  }, [open, activeOption?.id]);
 
   const showOptions = () => {
     if (disabled) return;
@@ -64,7 +77,7 @@ export function CatalogPicker({
     if (event.key === "ArrowDown") {
       event.preventDefault();
       if (!open) showOptions();
-      else setActiveIndex((index) => Math.min(index + 1, filteredOptions.length - 1));
+      else setActiveIndex((index) => Math.max(0, Math.min(index + 1, filteredOptions.length - 1)));
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
       if (!open) showOptions();
@@ -80,6 +93,7 @@ export function CatalogPicker({
       choose(activeOption);
     } else if (event.key === "Escape" && open) {
       event.preventDefault();
+      event.stopPropagation();
       setOpen(false);
       setQuery("");
     }
@@ -149,13 +163,14 @@ export function CatalogPicker({
           </button>
         </div>
         {open && (
-          <ul className="catalog-picker-options" id={listboxId} role="listbox" aria-label={label}>
+          <ul ref={listRef} className="catalog-picker-options" id={listboxId} role="listbox" aria-label={label}>
             {filteredOptions.map((option, index) => {
               const flag = showFlags ? countryFlagPath(option.id) : null;
               return (
                 <li
                   className={`catalog-picker-option${index === activeIndex ? " is-active" : ""}`}
                   key={option.id}
+                  ref={index === activeIndex ? activeRef : undefined}
                   id={`${listboxId}-${option.id}`}
                   role="option"
                   aria-selected={option.id === selectedId}
