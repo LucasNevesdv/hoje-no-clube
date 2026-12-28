@@ -23,3 +23,16 @@ Em 844×390, a central anterior mostrava somente a identificação e o relógio 
 A suíte ordinária do QA novo em 55433 falhou com a borda inferior de Próxima partida em 388,734 px, acima do limite de 375 px definido no cenário legado de criação por toque. O resultado inicial foi 38 aprovados, uma falha, dois opt-ins pulados e cinco casos dependentes não executados. O desenvolvedor reproduziu os 388,734 px no SHA `79d9a61` em outro QA e ajustou somente o CSS de paisagem com toque até 720 px de largura.
 
 Com a correção, a borda inferior atingiu 365,234 px em 667×375 e 374,141 px em 844×390. O botão manteve 148×44 px, recebeu foco pelo teclado e a página registrou zero overflow horizontal. O cenário legado e o recorte C07/C08/C11 passaram 2/2 em 18,5 s no QA 55430. [Medição da geometria](c11-geometria-paisagem.json)
+
+## Revisão independente, primeira candidata
+
+O GPT-6.2 Sol bloqueou `be91fcd` após reproduzir SOL-028-01 e SOL-028-02 em Chromium. O recorte independente do QA também falhou nos dois estados antes da correção.
+
+- **SOL-028-01** O endereço e a lista recuperavam a busca anterior, mas o campo preservava o texto mais recente. O campo acompanha o endereço vigente e mantém os espaços digitados e o foco na atualização feita pelo próprio debounce. Voltar antes do debounce abandona a consulta pendente. O recorte dirigido conferiu Voltar, Avançar, campo, lista, aba e quantidade de entradas no histórico.
+- **SOL-028-02** O resultado de uma página sem itens ocultava o bloco de pendências e sua recuperação. A UI agora indica página fora do intervalo e oferece retorno à última disponível. O recorte dirigido conferiu fase, grupo, aba e o mesmo compromisso ao retornar. Jogos datados, agenda e diretório usam a mesma recuperação.
+
+O desenvolvedor passou cinco cenários de navegador em 29,9 s, com os dois reparos e os casos adjacentes. O QA passou os dois recortes independentes corrigidos em 13,0 s e observou zero 5xx. A [CI #125](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52376022886) passou 538 testes Vitest e falhou no seletor legado de escudos. A primeira candidata permanece identificada no [parecer independente](sol-rodada1.md).
+
+## SOL-028-CI · regressão da prova de escudos
+
+Na CI #125, a busca global por um clubId encontrou tanto o escudo da identidade da carreira quanto o da prévia. A prova foi reescrita para observar as duas ocorrências separadamente. Em Chromium com o catálogo oficial, houve um aborto da mesma URL local para cada ocorrência, ambos exibiram fallback e nenhuma repetiu a solicitação no segundo controlado após a falha. Ao recarregar, as duas imagens voltaram a carregar. A verificação de recursos continuou dentro do limite, com 15 URLs WebP únicas em 61 observações. O recorte TASK-017.1 passou em 58,9 s, com zero 5xx. As capturas geradas pelos testes antigos passaram para a saída do Playwright, preservando os arquivos históricos versionados.
