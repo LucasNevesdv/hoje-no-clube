@@ -953,7 +953,7 @@
 }
 .career-world-time {
   grid-column: 1 / -1;
-  margin: 0;
+  margin: 14px 0 0;
   padding: 20px;
   border: 1px solid var(--border-color, #56637a);
   border-radius: 16px;

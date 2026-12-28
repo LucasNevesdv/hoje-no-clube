@@ -140,7 +140,8 @@ async function main(): Promise<void> {
       composition.worldStateReader,
       composition.tacticsApplication,
       composition.financeApplication,
-      composition.worldAdvance
+      composition.worldAdvance,
+      composition.sportsReader
     );
     const httpLogPath = process.env.FUTEBAS_E2E_HTTP_LOG;
     if (httpLogPath) {

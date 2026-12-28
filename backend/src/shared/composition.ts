@@ -30,6 +30,7 @@ import {createFinanceRecurringWorker} from "../modules/finance/application/finan
 import { WorldAdvance } from "../modules/world-time/application/world-advance.js";
 import { PostgresWorldAdvanceJobQueue } from "../modules/world-time/infrastructure/postgres/postgres-world-time-store.js";
 import { createCompetitionCalendarScheduler } from "../workers/scheduler/competition-calendar.js";
+import { PostgresSportsReader } from "../modules/competition-catalog/infrastructure/postgres/postgres-sports-reader.js";
 import { PostgresCalendarStore } from "../modules/competition-catalog/infrastructure/postgres/postgres-calendar-store.js";
 import type { CalendarPublicationPort } from "../modules/competition-catalog/application/competition-calendar.js";
 
@@ -117,6 +118,7 @@ export function createBackendComposition(target: DatabaseTarget = "development")
     worldInitializationWorker,
     catalogApplication,
     worldStateReader,
+    sportsReader: new PostgresSportsReader(pool),
     tacticsApplication,
     financeApplication,
     financeRecurringWorker,

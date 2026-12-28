@@ -16,6 +16,9 @@ import { registerFinanceRoutes } from "./finance-routes.js";
 import type { WorldAdvance } from "../../modules/world-time/application/world-advance.js";
 import { registerWorldAdvanceRoutes } from "./world-advance-routes.js";
 
+import type { SportsReader } from "../../modules/competition-catalog/application/sports-reader.js";
+import { registerSportsRoutes } from "./sports-routes.js";
+
 export function buildServer(
   config: ApiConfig,
   application?: SaveContextApplication,
@@ -25,7 +28,8 @@ export function buildServer(
   worldStateReader?: WorldStateReader,
   tacticsApplication?: TacticsApplication,
   financeApplication?: FinanceApplication,
-  worldAdvance?: WorldAdvance
+  worldAdvance?: WorldAdvance,
+  sportsReader?: SportsReader
 ) {
   const server = Fastify({
     logger: {
@@ -57,6 +61,8 @@ export function buildServer(
   if(authApplication && tacticsApplication)registerTacticsRoutes(server,tacticsApplication,authApplication,config);
   if(authApplication && financeApplication)registerFinanceRoutes(server,financeApplication,authApplication,config);
   if(authApplication && worldAdvance)registerWorldAdvanceRoutes(server,worldAdvance,authApplication,config);
+
+  if (authApplication && sportsReader) registerSportsRoutes(server, sportsReader, authApplication, config);
 
   return server;
 }

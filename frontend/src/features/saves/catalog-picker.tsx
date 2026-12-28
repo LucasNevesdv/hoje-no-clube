@@ -39,6 +39,7 @@ export function CatalogPicker({
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const selected = options.find((option) => option.id === selectedId) ?? null;
+  const selectedFlag = showFlags && selected ? countryFlagPath(selected.id) : null;
   const selectedIndex = options.findIndex((option) => option.id === selectedId);
   const filteredOptions = useMemo(() => {
     const needle = searchKey(query.trim());
@@ -115,8 +116,8 @@ export function CatalogPicker({
         }}
       >
         <div className="catalog-picker-control">
-          {showFlags && selected && (
-            <img className="catalog-picker-flag" src={countryFlagPath(selected.id) ?? undefined} alt="" aria-hidden="true" />
+          {selectedFlag && (
+            <img className="catalog-picker-flag" src={selectedFlag} alt="" aria-hidden="true" />
           )}
           <input
             id={id}

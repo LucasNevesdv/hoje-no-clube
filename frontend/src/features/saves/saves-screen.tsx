@@ -22,6 +22,9 @@ import { SquadScreen } from "../squad/squad-screen.js";
 import { TacticsScreen } from "../tactics/tactics-screen.js";
 import { CareerHome } from "../home/career-home.js";
 import { FinanceScreen } from "../finance/finance-screen.js";
+import { CalendarScreen } from "../calendar/calendar-screen.js";
+import { MatchScreen } from "../calendar/match-screen.js";
+import { CompetitionsScreen } from "../competitions/competitions-screen.js";
 import { CatalogPicker } from "./catalog-picker.js";
 
 interface SavesScreenProps {
@@ -32,10 +35,14 @@ interface SavesScreenProps {
 }
 
 type ListState = "loading" | "loaded" | "error";
-type SaveRoute = { kind: "list" } | { kind: "new"; requestedSlot: number | null } | { kind: "preparing" | "career"; saveId: string; finance?:boolean; squad?: boolean; tactics?:boolean; occurrenceId?: string };
+type SaveRoute = { kind: "list" } | { kind: "new"; requestedSlot: number | null } | { kind: "preparing" | "career"; saveId: string; finance?:boolean; squad?: boolean; tactics?:boolean; occurrenceId?: string; sports?: "calendar" | "competitions"; match?: { editionId: string; matchId: string } };
 const careerRefreshTimeoutMs = 5_000;
 
 function parseRoute(pathname: string, search = window.location.search): SaveRoute {
+  const sportsMatch = pathname.match(/^\/career\/([0-9a-f-]+)\/competitions\/([a-f0-9]{64})\/matches\/([a-f0-9]{64})$/i);
+  if (sportsMatch) return { kind: "career", saveId: sportsMatch[1]!, sports: "competitions", match: { editionId: sportsMatch[2]!, matchId: sportsMatch[3]! } };
+  const sports = pathname.match(/^\/career\/([0-9a-f-]+)\/(calendar|competitions)$/);
+  if (sports) return { kind: "career", saveId: sports[1]!, sports: sports[2] === "calendar" ? "calendar" : "competitions" };
   const finance=pathname.match(/^\/career\/([0-9a-f-]+)\/finance$/i);
   if(finance)return {kind:"career",saveId:finance[1]!,finance:true};
   if (pathname === "/saves/new") {
@@ -281,7 +288,7 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
       const active = currentRoute.current;
       return !signal.aborted && currentDetailRefreshSequence.current === sequence && detailRefreshInFlight.current !== sequence &&
         `${window.location.pathname}?${window.location.search}` === identity && currentDetail.current === shown &&
-        active.kind === "career" && active.saveId === shown.id && !active.finance && !active.squad && !active.tactics;
+        active.kind === "career" && active.saveId === shown.id && !active.finance && !active.squad && !active.tactics && !active.sports;
     };
     if (!eligible()) return false;
     const readSignal = AbortSignal.any([signal, AbortSignal.timeout(careerRefreshTimeoutMs)]);
@@ -444,7 +451,10 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
         )}
 
         {route.kind === "career" && routeDetail && detailState === "loaded" && routeDetail.canLoadAsReady && (
-          route.finance ? <FinanceScreen key={routeDetail.id} save={routeDetail}/> : route.tactics ? <TacticsScreen key={routeDetail.id} save={routeDetail} search={location.search}/> : route.squad ? <SquadScreen key={routeDetail.id} save={routeDetail} occurrenceId={route.occurrenceId} search={location.search} /> : <CareerHome
+          route.sports === "calendar" ? <CalendarScreen key={routeDetail.id} save={routeDetail} search={location.search}/> :
+            route.match ? <MatchScreen key={routeDetail.id} save={routeDetail} search={location.search} {...route.match}/> :
+            route.sports === "competitions" ? <CompetitionsScreen key={routeDetail.id} save={routeDetail} search={location.search}/> :
+            route.finance ? <FinanceScreen key={routeDetail.id} save={routeDetail}/> : route.tactics ? <TacticsScreen key={routeDetail.id} save={routeDetail} search={location.search}/> : route.squad ? <SquadScreen key={routeDetail.id} save={routeDetail} occurrenceId={route.occurrenceId} search={location.search} /> : <CareerHome
             save={routeDetail}
             login={session.login}
             notice={notice}

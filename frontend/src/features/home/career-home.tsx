@@ -5,7 +5,10 @@ import { FinancePreview } from "../finance/finance-screen.js";
 import type { Overview } from "../finance/finance-api.js";
 import { WorldTimeControls } from "./world-time-controls.js";
 import type { SaveView } from "../../api/saves-api.js";
-import { Fragment, type PointerEvent as ReactPointerEvent } from "react";
+import { type PointerEvent as ReactPointerEvent } from "react";
+import { SportsHomePreview } from "../calendar/sports-home-preview.js";
+import { rememberSportsLink, sportsHref, useSportsFocus } from "../calendar/sports-navigation.js";
+import { useSports, type SportsSummary } from "../calendar/sports-query.js";
 import "./career-home.css";
 
 type CareerPanelGroup = "Jornada" | "Elenco" | "Gestão" | "Clube" | "Competições";
@@ -161,6 +164,22 @@ function PanelIllustration({ id }: { id: CareerPanelId }) {
 
 export function CareerHome({ save, login, notice, refreshError, logoutPending, onLogout, onMySaves, onRetry, onNewerFinanceOverview, confirmedFinance }: CareerHomeProps) {
   const clubCash = formatClubCash(save.clubCashCents);
+  const sports = useSports<SportsSummary>(save, "sports-summary");
+  useSportsFocus(Boolean(sports.data), save.id);
+  const preview = sports.data?.preview;
+  const competitions = new URLSearchParams();
+  if (preview?.kind === "table" || preview?.kind === "tie") {
+    const { competition } = preview;
+    if (competition.editionId) competitions.set("edition", competition.editionId);
+    if (competition.scope) competitions.set("scope", competition.scope);
+    if (competition.countryId) competitions.set("countryId", competition.countryId);
+    if (competition.region) competitions.set("region", competition.region);
+    competitions.set("tab", preview.kind === "table" ? "table" : "results");
+    const phaseId = preview.kind === "table" ? preview.phaseId : preview.match.phaseId;
+    const groupId = preview.kind === "table" ? preview.groupId : preview.match.groupId;
+    if (phaseId) competitions.set("phaseId", phaseId);
+    if (groupId) competitions.set("groupId", groupId);
+  }
 
   return (
     <section className="career-home" aria-labelledby="career-club-heading">
@@ -205,21 +224,32 @@ export function CareerHome({ save, login, notice, refreshError, logoutPending, o
         </dl>
       </section>
 
+      <WorldTimeControls key={save.id} saveId={save.id} initialWorldDate={save.worldDate} onUpdated={() => onRetry(true)}/>
       <section className="career-catalog" aria-labelledby="career-catalog-heading">
         <div className="career-catalog-heading">
           <h2 id="career-catalog-heading">Áreas do clube</h2>
-          <p className="career-catalog-note">Os demais módulos serão liberados nas próximas etapas.</p>
+          <div className="career-sports-actions">
+            <button type="button" className="career-inline-retry" onClick={sports.retry}>Atualizar agenda</button>
+            <p className="career-catalog-note">Os demais módulos serão liberados nas próximas etapas.</p>
+          </div>
         </div>
 
+        {sports.error && <div className="sports-home-error" role="alert">
+          <p>{sports.error}</p><button type="button" onClick={sports.retry}>Atualizar dados esportivos</button>
+        </div>}
         <div className="career-panel-grid" aria-label="Painéis e calendário da carreira">
           {careerPanels.map((definition) => {
-            const panel = definition.id === "squad-tactics" ? { ...definition, destination: { href: `/career/${save.id}/squad`, label: "Consultar elenco" } } : definition.id === "finances" ? {...definition,destination:{href:`/career/${save.id}/finance`,label:"Abrir financeiro"}} : definition;
+            const panel = definition.id === "squad-tactics" ? { ...definition, destination: { href: `/career/${save.id}/squad`, label: "Consultar elenco" } } : definition.id === "finances" ? {...definition,destination:{href:`/career/${save.id}/finance`,label:"Abrir financeiro"}} : definition.id === "calendar" || definition.id === "competitions"
+              ? { ...definition, destination: { href: sportsHref(save.id, definition.id, definition.id === "competitions" ? competitions : undefined), label: definition.id === "calendar" ? "Abrir calendário" : "Abrir competições" } }
+              : definition;
             const content = (
               <>
                 <div className="career-panel-copy">
                   <div className="career-panel-meta"><span className="career-panel-group">{panel.group}</span></div>
                   <h3>{panel.title}</h3>
-                  {panel.id === "squad-tactics" ? <SquadPreview save={save} /> : <p className="career-panel-description">{panel.description}</p>}
+                  {panel.id === "squad-tactics" ? <SquadPreview save={save} /> : panel.id === "calendar" || panel.id === "competitions" || panel.id === "next-match"
+                    ? <SportsHomePreview section={panel.id} save={save} summary={sports.data} error={sports.error}/>
+                    : <p className="career-panel-description">{panel.description}</p>}
                   {panel.summary === "club-cash" && (
                     <FinancePreview save={save} confirmedOverview={confirmedFinance} onNewerOverview={onNewerFinanceOverview}/>
                   )}
@@ -234,13 +264,9 @@ export function CareerHome({ save, login, notice, refreshError, logoutPending, o
             );
 
             const element = panel.destination
-              ? <a className={`career-panel career-panel--${panel.featured ?? "standard"}`} data-panel-id={panel.id} href={panel.destination.href} onClick={navigateCareer} aria-label={`${panel.title}: ${panel.destination.label}`} onPointerMove={updatePanelPointer}>{content}</a>
-              : <article className={`career-panel career-panel--${panel.featured ?? "standard"}`} data-panel-id={panel.id} onPointerMove={updatePanelPointer}>{content}</article>;
-            return <Fragment key={panel.id}>
-              {element}
-              {panel.id === "calendar" && <WorldTimeControls key={save.id} saveId={save.id}
-                initialWorldDate={save.worldDate} onUpdated={() => onRetry(true)} />}
-            </Fragment>;
+              ? <a key={panel.id} className={`career-panel career-panel--${panel.featured ?? "standard"}`} id={"career-panel-" + panel.id} data-panel-id={panel.id} data-calendar-revision={panel.id === "calendar" || panel.id === "competitions" ? sports.data?.context.calendarRevision : undefined} href={panel.destination.href} onClick={panel.id === "calendar" || panel.id === "competitions" ? rememberSportsLink : navigateCareer} aria-label={`${panel.title}: ${panel.destination.label}`} onPointerMove={updatePanelPointer}>{content}</a>
+              : <article key={panel.id} className={`career-panel career-panel--${panel.featured ?? "standard"}`} data-panel-id={panel.id} onPointerMove={updatePanelPointer}>{content}</article>;
+            return element;
           })}
         </div>
       </section>
