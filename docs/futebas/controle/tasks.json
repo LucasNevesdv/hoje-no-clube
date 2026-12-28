@@ -837,7 +837,7 @@
     "id": "TASK-028",
     "title": "Calendário e navegação de competições",
     "refs": "4, 6, 19",
-    "paths": "apps/web/src/features/calendar/, apps/web/src/features/competitions/",
+    "paths": "frontend/src/features/calendar/, frontend/src/features/competitions/ e integração mínima de leitura e navegação",
     "goal": "Consultar agenda, tabelas e torneios existentes.",
     "work": [
       "Calendário anual com jogos passados/futuros e ligação para relatório",
@@ -858,7 +858,7 @@
       "TASK-015",
       "TASK-027"
     ],
-    "status": "NAO_INICIADA",
+    "status": "EM_ANDAMENTO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-028"
   },

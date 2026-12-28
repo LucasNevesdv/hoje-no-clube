@@ -62,7 +62,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-025 | APROVADA | [Relatório e parecer](../../entregas/TASK-025.md); [aceite de Lucas](../../decisoes/2026-12-28-aceite-task-025.md) | Aceite pessoal de Lucas em 28/12/2026 para `df0de65f805661829eb17d819887d630369c0e19`; revisão técnica favorável do Sol. |
 | TASK-026 | APROVADA | [Relatório](../../entregas/TASK-026.md) · [Parecer R4](../../entregas/evidencias/TASK-026/revisao-sol/sol-r4.md) · [Aceite de Lucas](../../decisoes/2026-12-28-aceite-task-026.md) | Aceite pessoal em 28/12/2026 para o código `4500e72` e o fechamento `35d7d78`, Actions #110 e #111 verdes. |
 | TASK-027 | APROVADA | [Relatório](../../entregas/TASK-027.md) · [Matriz R4](../../entregas/evidencias/TASK-027/r4/qa16.json) · [Parecer R4](../../entregas/evidencias/TASK-027/r4/sol-r4.md) | [Aceite pessoal de Lucas em 28/12/2026](../../decisoes/2026-12-28-aceite-task-027-r4.md) |
-| TASK-028 | NAO_INICIADA | — | — |
+| TASK-028 | EM_ANDAMENTO | [Escopo e proteção do relógio](../../decisoes/2026-12-28-task028-escopo-consulta.md) · [Retomada](../../entregas/evidencias/TASK-028/RETOMADA.md) | Aceite pessoal em aberto. |
 | TASK-029 | NAO_INICIADA | — | — |
 | TASK-030 | NAO_INICIADA | — | — |
 | TASK-031 | NAO_INICIADA | — | — |

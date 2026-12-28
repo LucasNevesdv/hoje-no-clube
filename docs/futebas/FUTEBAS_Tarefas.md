@@ -1481,7 +1481,7 @@ Resolver todos os conflitos com maratona artificial; partidas de seleções ou d
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-015, TASK-027.  
 **Referência funcional:** seções 4, 6, 19 do Escopo Oficial.  
-**Área autorizada:** apps/web/src/features/calendar/, apps/web/src/features/competitions/ e testes diretamente relacionados.  
+**Área autorizada:** `frontend/src/features/calendar/`, `frontend/src/features/competitions/`, testes diretamente relacionados e integração transversal mínima de consulta autenticada, central e navegação. [Equivalência e decisão de escopo](../decisoes/2026-12-28-task028-escopo-consulta.md)
 
 **Resultado esperado:** Consultar agenda, tabelas e torneios existentes.
 
