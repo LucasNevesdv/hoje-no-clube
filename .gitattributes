@@ -3,3 +3,6 @@
 /frontend/public/club-crests/** -text
 /frontend/src/features/club-crest/registry.json text eol=lf
 /docs/dados/escudos-pendentes.md text eol=lf
+/backend/migrations/0082_durable_competition_calendar.sql text eol=lf
+/backend/migrations/0083_indexed_world_calendar_dates.sql text eol=lf
+/backend/migrations/0084_indexed_calendar_club_agenda.sql text eol=lf
