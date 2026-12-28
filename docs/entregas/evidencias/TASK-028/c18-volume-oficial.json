@@ -1,0 +1,417 @@
+{
+  "sqlSourceSha": "08fe55042d0eed8aeff66d33188067fca956ad6d",
+  "postgresql": "18.7",
+  "fixture": "catálogo oficial",
+  "annual": {
+    "catalog": {
+      "clubs": 3326,
+      "countries": 96,
+      "divisions": 200,
+      "actual_editions": 2,
+      "native_matches": 686
+    },
+    "before": {
+      "revision": "2",
+      "world_date": "2027-01-01",
+      "events": 2,
+      "outbox": 2,
+      "jobs": 0,
+      "entries": 0,
+      "calendar_revision": null
+    },
+    "unchanged": true,
+    "samples": {
+      "summary": {
+        "managedClubs": 1,
+        "previewRows": 5,
+        "hasNext": true,
+        "wallMs": 60.62,
+        "jsonBytes": 2273,
+        "sqlCalls": 10,
+        "selects": 8,
+        "sqlResultRows": 11,
+        "sqlDecodedJsonBytes": 6073,
+        "clubLookups": [
+          6
+        ]
+      },
+      "calendar-page-1": {
+        "pageSize": 1,
+        "matches": 1,
+        "total": 38,
+        "pending": 0,
+        "representedClubs": 2,
+        "wallMs": 16.41,
+        "jsonBytes": 1112,
+        "sqlCalls": 7,
+        "selects": 5,
+        "sqlResultRows": 204,
+        "sqlDecodedJsonBytes": 50564,
+        "clubLookups": [
+          2
+        ]
+      },
+      "calendar-page-20": {
+        "pageSize": 20,
+        "matches": 20,
+        "total": 38,
+        "pending": 0,
+        "representedClubs": 20,
+        "wallMs": 12.46,
+        "jsonBytes": 12018,
+        "sqlCalls": 7,
+        "selects": 5,
+        "sqlResultRows": 222,
+        "sqlDecodedJsonBytes": 59439,
+        "clubLookups": [
+          20
+        ]
+      },
+      "calendar-page-50": {
+        "pageSize": 50,
+        "matches": 38,
+        "total": 38,
+        "pending": 0,
+        "representedClubs": 20,
+        "wallMs": 11.39,
+        "jsonBytes": 22359,
+        "sqlCalls": 7,
+        "selects": 5,
+        "sqlResultRows": 222,
+        "sqlDecodedJsonBytes": 67035,
+        "clubLookups": [
+          20
+        ]
+      },
+      "league-reference-1": {
+        "league": "Série A",
+        "pageSize": 1,
+        "matches": 1,
+        "total": 380,
+        "tableClubs": 20,
+        "wallMs": 23.78,
+        "jsonBytes": 5491,
+        "sqlCalls": 10,
+        "selects": 8,
+        "sqlResultRows": 25,
+        "sqlDecodedJsonBytes": 6987,
+        "clubLookups": [
+          20
+        ]
+      },
+      "league-reference-20": {
+        "league": "Série A",
+        "pageSize": 20,
+        "matches": 20,
+        "total": 380,
+        "tableClubs": 20,
+        "wallMs": 29.61,
+        "jsonBytes": 16359,
+        "sqlCalls": 10,
+        "selects": 8,
+        "sqlResultRows": 25,
+        "sqlDecodedJsonBytes": 14967,
+        "clubLookups": [
+          20
+        ]
+      },
+      "league-reference-50": {
+        "league": "Série A",
+        "pageSize": 50,
+        "matches": 50,
+        "total": 380,
+        "tableClubs": 20,
+        "wallMs": 27.16,
+        "jsonBytes": 33516,
+        "sqlCalls": 10,
+        "selects": 8,
+        "sqlResultRows": 25,
+        "sqlDecodedJsonBytes": 27567,
+        "clubLookups": [
+          20
+        ]
+      },
+      "competition-index-1": {
+        "countries": 96,
+        "editions": 200,
+        "page": 1,
+        "wallMs": 8.12,
+        "jsonBytes": 5210,
+        "sqlCalls": 6,
+        "selects": 4,
+        "sqlResultRows": 297,
+        "sqlDecodedJsonBytes": 54468,
+        "clubLookups": []
+      },
+      "competition-index-20": {
+        "countries": 96,
+        "editions": 200,
+        "page": 20,
+        "wallMs": 7.12,
+        "jsonBytes": 10473,
+        "sqlCalls": 6,
+        "selects": 4,
+        "sqlResultRows": 297,
+        "sqlDecodedJsonBytes": 54468,
+        "clubLookups": []
+      },
+      "competition-index-50": {
+        "countries": 96,
+        "editions": 200,
+        "page": 50,
+        "wallMs": 5.91,
+        "jsonBytes": 18786,
+        "sqlCalls": 6,
+        "selects": 4,
+        "sqlResultRows": 297,
+        "sqlDecodedJsonBytes": 54468,
+        "clubLookups": []
+      },
+      "match-detail": {
+        "clubs": 2,
+        "wallMs": 9.52,
+        "jsonBytes": 1259,
+        "sqlCalls": 7,
+        "selects": 5,
+        "sqlResultRows": 5,
+        "sqlDecodedJsonBytes": 2118,
+        "clubLookups": [
+          2
+        ]
+      }
+    }
+  },
+  "cross": {
+    "catalog": {
+      "clubs": 3326,
+      "countries": 96,
+      "divisions": 200,
+      "actual_editions": 2,
+      "native_matches": 686
+    },
+    "before": {
+      "revision": "701",
+      "world_date": "2027-08-01",
+      "events": 561,
+      "outbox": 561,
+      "jobs": 31,
+      "entries": 80,
+      "calendar_revision": null
+    },
+    "unchanged": true,
+    "samples": {
+      "summary": {
+        "managedClubs": 1,
+        "previewRows": 5,
+        "hasNext": true,
+        "wallMs": 61.82,
+        "jsonBytes": 2348,
+        "sqlCalls": 10,
+        "selects": 8,
+        "sqlResultRows": 11,
+        "sqlDecodedJsonBytes": 5756,
+        "clubLookups": [
+          6
+        ]
+      },
+      "calendar-page-1": {
+        "pageSize": 1,
+        "matches": 1,
+        "total": 15,
+        "pending": 0,
+        "representedClubs": 2,
+        "wallMs": 12.85,
+        "jsonBytes": 1147,
+        "sqlCalls": 7,
+        "selects": 5,
+        "sqlResultRows": 204,
+        "sqlDecodedJsonBytes": 50621,
+        "clubLookups": [
+          2
+        ]
+      },
+      "calendar-page-20": {
+        "pageSize": 20,
+        "matches": 15,
+        "total": 15,
+        "pending": 0,
+        "representedClubs": 16,
+        "wallMs": 13.86,
+        "jsonBytes": 9396,
+        "sqlCalls": 7,
+        "selects": 5,
+        "sqlResultRows": 218,
+        "sqlDecodedJsonBytes": 57587,
+        "clubLookups": [
+          16
+        ]
+      },
+      "calendar-page-50": {
+        "pageSize": 50,
+        "matches": 15,
+        "total": 15,
+        "pending": 0,
+        "representedClubs": 16,
+        "wallMs": 10.9,
+        "jsonBytes": 9396,
+        "sqlCalls": 7,
+        "selects": 5,
+        "sqlResultRows": 218,
+        "sqlDecodedJsonBytes": 57587,
+        "clubLookups": [
+          16
+        ]
+      },
+      "league-reference-1": {
+        "league": "Bundesliga",
+        "pageSize": 1,
+        "matches": 1,
+        "total": 306,
+        "tableClubs": 18,
+        "wallMs": 22.72,
+        "jsonBytes": 5257,
+        "sqlCalls": 10,
+        "selects": 8,
+        "sqlResultRows": 23,
+        "sqlDecodedJsonBytes": 6587,
+        "clubLookups": [
+          18
+        ]
+      },
+      "league-reference-20": {
+        "league": "Bundesliga",
+        "pageSize": 20,
+        "matches": 20,
+        "total": 306,
+        "tableClubs": 18,
+        "wallMs": 26.45,
+        "jsonBytes": 16346,
+        "sqlCalls": 10,
+        "selects": 8,
+        "sqlResultRows": 23,
+        "sqlDecodedJsonBytes": 15023,
+        "clubLookups": [
+          18
+        ]
+      },
+      "league-reference-50": {
+        "league": "Bundesliga",
+        "pageSize": 50,
+        "matches": 50,
+        "total": 306,
+        "tableClubs": 18,
+        "wallMs": 21.23,
+        "jsonBytes": 33852,
+        "sqlCalls": 10,
+        "selects": 8,
+        "sqlResultRows": 23,
+        "sqlDecodedJsonBytes": 28343,
+        "clubLookups": [
+          18
+        ]
+      },
+      "competition-index-1": {
+        "countries": 96,
+        "editions": 200,
+        "page": 1,
+        "wallMs": 8.02,
+        "jsonBytes": 5221,
+        "sqlCalls": 6,
+        "selects": 4,
+        "sqlResultRows": 297,
+        "sqlDecodedJsonBytes": 54489,
+        "clubLookups": []
+      },
+      "competition-index-20": {
+        "countries": 96,
+        "editions": 200,
+        "page": 20,
+        "wallMs": 7.62,
+        "jsonBytes": 10484,
+        "sqlCalls": 6,
+        "selects": 4,
+        "sqlResultRows": 297,
+        "sqlDecodedJsonBytes": 54489,
+        "clubLookups": []
+      },
+      "competition-index-50": {
+        "countries": 96,
+        "editions": 200,
+        "page": 50,
+        "wallMs": 5.47,
+        "jsonBytes": 18797,
+        "sqlCalls": 6,
+        "selects": 4,
+        "sqlResultRows": 297,
+        "sqlDecodedJsonBytes": 54489,
+        "clubLookups": []
+      },
+      "match-detail": {
+        "clubs": 2,
+        "wallMs": 9.09,
+        "jsonBytes": 1297,
+        "sqlCalls": 7,
+        "selects": 5,
+        "sqlResultRows": 5,
+        "sqlDecodedJsonBytes": 2147,
+        "clubLookups": [
+          2
+        ]
+      }
+    }
+  },
+  "firstHttpSmoke": {
+    "measurements": [
+      {
+        "name": "central",
+        "status": 200,
+        "timeMs": 54.10000002384186,
+        "bytes": 2283
+      },
+      {
+        "name": "agenda",
+        "status": 200,
+        "timeMs": 24.199999928474426,
+        "bytes": 9331
+      },
+      {
+        "name": "navigator",
+        "status": 200,
+        "timeMs": 17.100000023841858,
+        "bytes": 18732
+      },
+      {
+        "name": "continental",
+        "status": 200,
+        "timeMs": 17.799999952316284,
+        "bytes": 4878
+      },
+      {
+        "name": "intercontinental",
+        "status": 200,
+        "timeMs": 11,
+        "bytes": 4878
+      },
+      {
+        "name": "edition",
+        "status": 200,
+        "timeMs": 31.399999976158142,
+        "bytes": 15928
+      },
+      {
+        "name": "match",
+        "status": 200,
+        "timeMs": 19.100000023841858,
+        "bytes": 1232
+      }
+    ],
+    "official": {
+      "countries": 96,
+      "divisions": 200,
+      "leagueRows": 18,
+      "leagueFixtures": 306,
+      "continental": 0,
+      "intercontinental": 0
+    }
+  }
+}

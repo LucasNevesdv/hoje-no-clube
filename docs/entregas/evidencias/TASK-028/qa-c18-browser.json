@@ -1,0 +1,43 @@
+{
+  "slots": "Testland sintético",
+  "firstUsableMs": 189.95190000000002,
+  "firstAllPreviewsMs": 252.6774000000005,
+  "reopenedUsableMs": 176.79189999999653,
+  "reopenedAllPreviewsMs": 202.3848999999973,
+  "commitObservedMs": 483.938900000001,
+  "usableMs": 616.9224000000031,
+  "allPreviewsMs": 729.3291000000027,
+  "dates": [
+    "2027-01-04",
+    "2027-01-05"
+  ],
+  "http": [
+    "GET /saves/:saveId",
+    "GET /saves/:saveId/world-time",
+    "GET /saves/:saveId/tactics/summary",
+    "GET /saves/:saveId/finance/clubs/alignment-0-0/overview",
+    "GET /saves/:saveId/world/sports-summary",
+    "GET /saves/:saveId/world-time",
+    "GET /saves/:saveId/tactics/summary",
+    "GET /saves/:saveId/finance/clubs/alignment-0-0/overview",
+    "GET /saves/:saveId/world/sports-summary",
+    "GET /saves/:saveId",
+    "GET /saves/:saveId/world-time",
+    "GET /saves/:saveId/tactics/summary",
+    "GET /saves/:saveId/finance/clubs/alignment-0-0/overview",
+    "GET /saves/:saveId/world/sports-summary",
+    "GET /saves/:saveId/world-time",
+    "GET /saves/:saveId/tactics/summary",
+    "GET /saves/:saveId/finance/clubs/alignment-0-0/overview",
+    "GET /saves/:saveId/world/sports-summary",
+    "POST /saves/:saveId/world-time/continue",
+    "GET /saves/:saveId/world-time",
+    "GET /saves/:saveId/world-time",
+    "GET /saves/:saveId/world-time",
+    "GET /saves/:saveId/world-time",
+    "GET /saves/:saveId/world-time",
+    "GET /saves/:saveId/finance/clubs/alignment-0-0/overview",
+    "GET /saves/:saveId",
+    "GET /saves/:saveId/world/sports-summary"
+  ]
+}
