@@ -1,4 +1,4 @@
-import type { Pool } from "pg";
+import type { Pool, QueryResultRow } from "pg";
 import type { SaveContext } from "../../../save-context/domain/model.js";
 import type { PostgresQueryExecutor } from "../../../save-context/infrastructure/postgres/postgres-transaction.js";
 import { PostgresWorldStateReader } from "../../../world-initialization/infrastructure/postgres/postgres-world-state-reader.js";
@@ -52,10 +52,16 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
   }
 
   async readNextMatch(context: SaveContext, clubId: string, from: string) {
-    const result = await this.executor.query<{ match_id: string; match_date: string }>(`SELECT match_id,match_date::text FROM save_world_calendar_matches
+    const result = await this.readCalendarMatch<{ match_id: string; match_date: string }>("world-calendar-next-v1", `SELECT match_id,match_date::text FROM save_world_calendar_matches
       WHERE account_id=$1 AND save_id=$2 AND state='scheduled' AND (home_club_id=$3 OR away_club_id=$3)
       AND match_date >= $4::date ORDER BY match_date,match_id LIMIT 1`, [context.accountId,context.saveId,clubId,from]);
     return result.rows[0] ?? null;
+  }
+
+  private readCalendarMatch<Row extends QueryResultRow>(name: string, text: string, values: readonly unknown[]) {
+    // The statement plan is reusable per PostgreSQL connection. Each execution
+    // still reads the latest dates and overrides visible to its transaction.
+    return this.executor.queryPrepared ? this.executor.queryPrepared<Row>(name, text, values) : this.executor.query<Row>(text, values);
   }
 
   async readNextDueDate(context: SaveContext, after: string) {
@@ -200,7 +206,7 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
   }
 
   async findMatchBarrier(context: SaveContext, clubId: string, onOrBefore: string) {
-    const result = await this.executor.query<{ match_id: string }>(`SELECT match_id FROM save_world_calendar_matches WHERE account_id=$1 AND save_id=$2
+    const result = await this.readCalendarMatch<{ match_id: string }>("world-calendar-barrier-v1", `SELECT match_id FROM save_world_calendar_matches WHERE account_id=$1 AND save_id=$2
       AND state='scheduled' AND (home_club_id=$3 OR away_club_id=$3) AND match_date<=$4::date
       ORDER BY match_date,match_id LIMIT 1`,[context.accountId,context.saveId,clubId,onOrBefore]);
     return result.rows[0] ?? null;
@@ -334,7 +340,7 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
   }
 
   async findMatchOnDate(context: SaveContext, clubId: string, date: string) {
-    const result = await this.executor.query<{ match_id: string }>(`SELECT match_id FROM save_world_calendar_matches WHERE account_id=$1 AND save_id=$2
+    const result = await this.readCalendarMatch<{ match_id: string }>("world-calendar-day-v1", `SELECT match_id FROM save_world_calendar_matches WHERE account_id=$1 AND save_id=$2
       AND state='scheduled' AND match_date=$3::date AND (home_club_id=$4 OR away_club_id=$4) ORDER BY match_id LIMIT 1`,
     [context.accountId,context.saveId,date,clubId]);
     return result.rows[0] ?? null;

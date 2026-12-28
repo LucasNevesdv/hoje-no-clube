@@ -24,6 +24,9 @@ export interface PostgresQueryExecutor {
     text: string,
     values?: readonly unknown[]
   ): Promise<QueryResult<Row>>;
+  queryPrepared?<Row extends QueryResultRow = QueryResultRow>(
+    name: string, text: string, values: readonly unknown[]
+  ): Promise<QueryResult<Row>>;
   copyFromLines?(sql: string, lines: string): Promise<number>;
 }
 
@@ -78,9 +81,19 @@ export class PostgresTransaction implements SaveTransaction, PostgresQueryExecut
     text: string,
     values?: readonly unknown[]
   ): Promise<QueryResult<Row>> {
+    return this.runQuery(text, () => this.client.query<Row>(text, values ? [...values] : undefined));
+  }
+
+  async queryPrepared<Row extends QueryResultRow = QueryResultRow>(
+    name: string, text: string, values: readonly unknown[]
+  ): Promise<QueryResult<Row>> {
+    return this.runQuery(text, () => this.client.query<Row>({ name, text, values: [...values] }));
+  }
+
+  private runQuery<Row extends QueryResultRow>(text: string, execute: () => Promise<QueryResult<Row>>): Promise<QueryResult<Row>> {
     this.assertActive();
     const operation = /^\s*(\w+)/.exec(text)?.[1]?.toUpperCase() ?? "OTHER";
-    return profile(`uow.sql.${operation}`, () => this.client.query<Row>(text, values ? [...values] : undefined));
+    return profile(`uow.sql.${operation}`, execute);
   }
 
   async copyFromLines(sql: string, lines: string): Promise<number> {

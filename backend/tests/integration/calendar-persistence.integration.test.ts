@@ -10,6 +10,7 @@ import { readTestDatabaseSettings } from "../../src/shared/config/database-confi
 import { createPostgresPool } from "../../src/modules/save-context/infrastructure/postgres/database-pool.js";
 import { runMigrations, verifyDatabaseIdentity } from "../../src/modules/save-context/infrastructure/postgres/migration-runner.js";
 import { PostgresSaveRecovery } from "../../src/modules/save-context/infrastructure/postgres/postgres-save-recovery.js";
+import { PostgresTransaction } from "../../src/modules/save-context/infrastructure/postgres/postgres-transaction.js";
 import { ImportCatalog } from "../../src/modules/catalog/application/use-cases/import-catalog.js";
 import { validateCatalog } from "../../src/modules/catalog/domain/validate-catalog.js";
 import { PostgresCatalogStore } from "../../src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
@@ -359,6 +360,54 @@ it("P01 P02 P05 P07 P08 P09 P14: lê calendário legado e remarcação após sa�
     recovered: recovered.pid, match: fixture.match.matchId, from: fixture.selected.date, to: fixture.moved, replayRevision: published.revision,
     currentRevision: afterLost?.revision }));
 }, 35_000);
+
+it("P09: o relógio reutiliza statements na mesma conexão e lê remarcação e adiamento confirmados", async () => {
+  const scope = await createCareer(2, false, cupOwner);
+  const fixture = await sources(scope);
+  const scheduler = composition.competitionCalendarScheduler;
+  const client = await runtime.connect();
+  async function readClock(check: (clock: PostgresWorldTimeStore) => Promise<void>) {
+    await client.query("BEGIN READ ONLY");
+    const tx = new PostgresTransaction(client);
+    try { await check(new PostgresWorldTimeStore(tx)); }
+    finally { tx.markInactive(); await client.query("ROLLBACK"); }
+  }
+  try {
+    for (let execution = 0; execution < 8; execution++) {
+      await readClock(async clock => {
+        expect(await clock.readNextMatch(scope, club, fixture.selected.date))
+          .toEqual({ match_id: fixture.match.matchId, match_date: fixture.selected.date });
+        expect(await clock.findMatchBarrier(scope, club, fixture.selected.date)).toEqual({ match_id: fixture.match.matchId });
+        expect(await clock.findMatchOnDate(scope, club, fixture.selected.date)).toEqual({ match_id: fixture.match.matchId });
+      });
+    }
+    const prepared = await client.query<{ name: string; executions: number }>(
+      `SELECT name,(generic_plans+custom_plans)::int AS executions FROM pg_prepared_statements
+       WHERE name=ANY($1::text[]) ORDER BY name`,
+      [["world-calendar-next-v1", "world-calendar-barrier-v1", "world-calendar-day-v1"]]);
+    expect(prepared.rows.map(row => row.name)).toEqual(["world-calendar-barrier-v1", "world-calendar-day-v1", "world-calendar-next-v1"]);
+    expect(prepared.rows.every(row => row.executions >= 8)).toBe(true);
+    expect(await scheduler.publish(scope, { key: "prepared-publish", expectedRevision: 0, input: fixture.input }))
+      .toMatchObject({ status: "published", revision: 1 });
+    expect(await scheduler.reschedule(scope, { key: "prepared-move", expectedRevision: 1, match: fixture.match,
+      date: fixture.moved, reason: "chuva QA" })).toMatchObject({ status: "published", revision: 2 });
+    await readClock(async clock => {
+      expect(await clock.readNextMatch(scope, club, fixture.selected.date))
+        .toEqual({ match_id: fixture.match.matchId, match_date: fixture.moved });
+      expect(await clock.findMatchBarrier(scope, club, fixture.selected.date)).toBeNull();
+      expect(await clock.findMatchOnDate(scope, club, fixture.selected.date)).toBeNull();
+      expect(await clock.findMatchOnDate(scope, club, fixture.moved)).toEqual({ match_id: fixture.match.matchId });
+      expect(await clock.readNextMatch({ ...scope, accountId: foreign }, club, fixture.selected.date)).toBeNull();
+    });
+    expect(await scheduler.reschedule(scope, { key: "prepared-postpone", expectedRevision: 2, match: fixture.match,
+      date: null, reason: "campo indisponível" })).toMatchObject({ status: "published", revision: 3 });
+    await readClock(async clock => {
+      expect((await clock.readNextMatch(scope, club, fixture.selected.date))?.match_id).not.toBe(fixture.match.matchId);
+      expect(await clock.findMatchOnDate(scope, club, fixture.moved)).toBeNull();
+      expect(await clock.findMatchBarrier(scope, club, fixture.moved)).toBeNull();
+    });
+  } finally { client.release(); }
+});
 
 it("P06: mantém um efeito para a primeira publicação e só uma remarcação concorrente na revisão", async () => {
   const scope = await createCareer(3);
