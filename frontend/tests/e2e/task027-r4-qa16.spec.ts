@@ -11,8 +11,10 @@ import { createPostgresPool } from "../../../backend/src/modules/save-context/in
 import { verifyDatabaseIdentity } from "../../../backend/src/modules/save-context/infrastructure/postgres/migration-runner.js";
 import { readTestDatabaseSettings } from "../../../backend/src/shared/config/database-config.js";
 import type { CalendarInput } from "../../../backend/src/modules/competition-catalog/domain/calendar/model.js";
+import type { FinanceOverview } from "../../../backend/src/modules/finance/domain/overview.js";
 import { createBackendComposition } from "../../../backend/src/shared/composition.js";
 import { seedFinanceOverview } from "../../../backend/tests/fixtures/finance-overview.js";
+import type { SaveView } from "../../src/api/saves-api.js";
 import { test } from "./api-http-monitor.js";
 import { API_BASE_URL, WEB_BASE_URL } from "./test-urls.js";
 
@@ -486,55 +488,94 @@ test("F06 mantém a prévia do save B quando a resposta real do save A chega atr
   const first = await makeCareer(page, account, "QA caixa A");
   await page.getByRole("button", { name: "Meus jogos", exact: true }).click();
   const second = await makeCareer(page, account, "QA caixa B", 2);
+  const scope = { accountId: account.id, saveId: second };
+  const start = "2027-01-01", target = "2027-02-01";
   const composition = createBackendComposition("test");
+  let committedRevision: string;
   try {
     await composition.verifyRuntimeDatabase();
     await seedFinanceOverview(pool, composition.financeApplication, { accountId: account.id, saveId: first }, clubId);
-  } finally { await composition.close(); }
-  const client = await pool.connect();
-  try {
-    await client.query("BEGIN");
-    await client.query("UPDATE saves SET world_date='2027-02-01' WHERE account_id=$1 AND id=$2", [account.id, second]);
-    await client.query("UPDATE save_worlds SET world_date='2027-02-01' WHERE account_id=$1 AND save_id=$2", [account.id, second]);
-    await client.query(
+    const override = await pool.query(
       `INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides)
-       VALUES($1,$2,$3,'{"balanceCents":"0"}'::jsonb)`, [account.id, second, clubId]);
-    await client.query("COMMIT");
-  } catch (error) {
-    await client.query("ROLLBACK");
-    throw error;
-  } finally { client.release(); }
+       VALUES($1,$2,$3,'{"balanceCents":"0"}'::jsonb)`, [scope.accountId, scope.saveId, clubId]);
+    expect(override.rowCount).toBe(1);
+    const initial = await composition.worldAdvance.state(scope);
+    expect(initial.worldDate).toBe(start);
+    const requested = await composition.worldAdvance.requestUntilForTest(scope, randomUUID(), BigInt(initial.revision), target, start);
+    expect(requested.job).toMatchObject({ saveId: second, originDate: start, targetDate: target });
+    for (let attempt = 0; attempt < 62; attempt++) {
+      // Run the normal worker step for this fixture without the E2E service's pacing between days.
+      const step = await composition.worldAdvance.runStep(second);
+      const status = step.claimed ? step.status : (await composition.worldAdvance.state(scope)).job?.status;
+      if (status === "completed") break;
+      expect(["accepted", "running"]).toContain(status);
+    }
+    await expect.poll(() => composition.worldAdvance.state(scope)).toMatchObject({ worldDate: target,
+      job: { id: requested.job!.id, status: "completed", steps: 31, failureCode: null } });
+    const committed = await composition.worldAdvance.state(scope);
+    committedRevision = committed.revision;
+    expect(await composition.financeApplication.overview(scope, clubId, "month", "summary"))
+      .toMatchObject({ saveId: second, clubId, gameDate: target, revision: committedRevision, summary: { cashCents: "0" } });
+  } finally { await composition.close(); }
   await page.getByRole("button", { name: "Meus jogos", exact: true }).click();
+  const apiOrigin = new URL(API_BASE_URL).origin;
+  const monthlySummary = (url: URL, saveId: string) => url.origin === apiOrigin &&
+    url.pathname === `/saves/${saveId}/finance/clubs/${clubId}/overview` &&
+    url.searchParams.get("period") === "month" && url.searchParams.get("view") === "summary";
+  const readSave = (saveId: string) => page.waitForResponse(response => {
+    const url = new URL(response.url());
+    return response.request().method() === "GET" && url.origin === apiOrigin && url.pathname === `/saves/${saveId}`;
+  });
   let release!: () => void;
   const hold = new Promise<void>(resolve => { release = resolve; });
-  let fetched = false, completed = false;
-  const delayed = `**/saves/${first}/finance/clubs/${clubId}/overview?period=month&view=summary&*`;
+  let firstOverview: FinanceOverview | undefined;
+  let completed = false;
+  const delayed = (url: URL) => monthlySummary(url, first);
   await page.route(delayed, async route => {
     try {
+      const request = route.request();
       const actual = await route.fetch();
-      const summary = await actual.json() as { finance: { saveId: string; gameDate: string; summary: { cashCents: string } } };
       expect(actual.status()).toBe(200);
-      expect(summary.finance).toMatchObject({ saveId: first, gameDate: "2027-01-01", summary: { cashCents: "125000" } });
-      fetched = true;
+      firstOverview = (await actual.json() as { finance: FinanceOverview }).finance;
       await hold;
-      await route.fulfill({ response: actual }).catch(error => {
-        if (!(error instanceof Error) || !/closed|aborted|cancel|intercept/i.test(error.message)) throw error;
-      });
+      try { await route.fulfill({ response: actual }); }
+      catch (error) {
+        // A cancellation must belong to this intercepted request. A route error alone is not proof.
+        const cancelled = request.failure()?.errorText === "net::ERR_ABORTED";
+        if (!cancelled || !(error instanceof Error) || !/route is already handled|invalid interception/i.test(error.message)) throw error;
+      }
     } finally { completed = true; }
-  });
+  }, { times: 1 });
   try {
+    const firstResponse = readSave(first);
     await page.locator(".save-card").filter({ hasText: "QA caixa A" }).getByRole("button", { name: "Continuar jogo" }).click();
-    await expect.poll(() => fetched).toBe(true);
+    const firstHttp = await firstResponse;
+    expect(firstHttp.status()).toBe(200);
+    const firstSave = (await firstHttp.json() as { save: SaveView }).save;
+    expect(firstSave).toMatchObject({ id: first, worldDate: start, clubCashCents: "125000" });
+    await expect.poll(() => firstOverview).toMatchObject({ saveId: first, clubId, gameDate: start,
+      revision: firstSave.revision, summary: { cashCents: "125000" } });
     await page.getByRole("button", { name: "Meus jogos", exact: true }).click();
+    const secondResponse = readSave(second);
+    const secondFinance = page.waitForResponse(response => response.request().method() === "GET" && monthlySummary(new URL(response.url()), second));
     await page.locator(".save-card").filter({ hasText: "QA caixa B" }).getByRole("button", { name: "Continuar jogo" }).click();
     await expect(page).toHaveURL("/career/" + second);
+    const [secondHttp, financeHttp] = await Promise.all([secondResponse, secondFinance]);
+    expect(secondHttp.status()).toBe(200);
+    expect(financeHttp.status()).toBe(200);
+    expect((await secondHttp.json() as { save: SaveView }).save).toMatchObject({ id: second, worldDate: target,
+      revision: committedRevision, clubCashCents: "0" });
+    expect((await financeHttp.json() as { finance: FinanceOverview }).finance).toMatchObject({ saveId: second, clubId, gameDate: target,
+      revision: committedRevision, summary: { cashCents: "0" } });
     const preview = page.locator(".finance-preview");
-    await expect(preview).toHaveAttribute("data-game-date", "2027-02-01");
+    await expect(preview).toHaveAttribute("data-game-date", target);
+    await expect(preview).toHaveAttribute("data-revision", committedRevision);
     await expect(preview).toHaveAttribute("data-cash-cents", "0");
     release();
     await expect.poll(() => completed).toBe(true);
     await expect(preview).toHaveAttribute("data-cash-cents", "0");
-    await expect(preview).toHaveAttribute("data-game-date", "2027-02-01");
+    await expect(preview).toHaveAttribute("data-game-date", target);
+    await expect(preview).toHaveAttribute("data-revision", committedRevision);
     await page.locator('[data-panel-id="finances"]').click();
     await expect(page.getByRole("region", { name: "Resumo financeiro" })).toContainText(/R\$\s*0,00/);
     const period = page.getByLabel("Período", { exact: true });
@@ -544,4 +585,79 @@ test("F06 mantém a prévia do save B quando a resposta real do save A chega atr
     release();
     await page.unroute(delayed);
   }
+});
+
+for (const anotherRevision of [false, true]) test(anotherRevision
+  ? "F06 rejeita outra revisão nova na releitura e mantém o limite de uma tentativa"
+  : "F06 reconcilia uma revisão financeira nova com uma única releitura da carreira", async ({ page }) => {
+  const account = await signIn(page);
+  const saveId = await makeCareer(page, account, "QA revisão financeira concorrente");
+  await expect(page.locator(".finance-preview")).toHaveAttribute("data-game-date", "2027-01-01");
+  await page.getByRole("button", { name: "Meus jogos", exact: true }).click();
+  const composition = createBackendComposition("test");
+  const scope = { accountId: account.id, saveId };
+  const saveUrl = API_BASE_URL + "/saves/" + saveId;
+  const summary = (url: URL) => url.origin === new URL(API_BASE_URL).origin &&
+    url.pathname === `/saves/${saveId}/finance/clubs/${clubId}/overview` &&
+    url.searchParams.get("period") === "month" && url.searchParams.get("view") === "summary";
+  const requests: Array<"career" | "summary"> = [];
+  try {
+    await composition.verifyRuntimeDatabase();
+    page.on("request", request => {
+      if (request.method() !== "GET") return;
+      if (request.url() === saveUrl) requests.push("career");
+      if (summary(new URL(request.url()))) requests.push("summary");
+    });
+    let reads = 0;
+    let reconciledDetail: SaveView | undefined;
+    await page.route(saveUrl, async route => {
+      const read = ++reads;
+      let response = await route.fetch();
+      expect(response.status()).toBe(200);
+      const { save } = await response.json() as { save: SaveView };
+      if (read === 1 || anotherRevision) {
+        await composition.financeApplication.createObligation(scope, randomUUID(), BigInt(save.revision), {
+          direction: "payable", clubId, counterpartyType: "organization", counterpartyId: null,
+          counterpartyName: "QA revisão concorrente", beneficiaryId: "qa-r4-f06-revision", beneficiaryName: "QA revisão concorrente",
+          category: "Obra", sourceType: "qa-r4-f06-revision", sourceId: `real-obligation-${read}`, installmentNumber: 1,
+          amountCents: "100", dueDate: "2027-01-25", currency: "BRL"
+        });
+      }
+      if (read === 2) {
+        if (anotherRevision) response = await route.fetch();
+        expect(response.status()).toBe(200);
+        reconciledDetail = (await response.json() as { save: SaveView }).save;
+      }
+      // The browser receives the real detail that was read before the obligation committed.
+      await route.fulfill({ response });
+    }, { times: 2 });
+    const initialResponse = page.waitForResponse(response => response.request().method() === "GET" && response.url() === saveUrl);
+    const financeResponse = page.waitForResponse(response => response.request().method() === "GET" && summary(new URL(response.url())));
+    await page.locator(".save-card").filter({ hasText: "QA revisão financeira concorrente" })
+      .getByRole("button", { name: "Continuar jogo" }).click();
+    const [initial, newer] = await Promise.all([initialResponse, financeResponse]);
+    expect(newer.status()).toBe(200);
+    const { save } = await initial.json() as { save: SaveView };
+    const { finance } = await newer.json() as { finance: FinanceOverview };
+    expect(save).toMatchObject({ id: saveId, worldDate: "2027-01-01", club: { id: clubId } });
+    expect(finance).toMatchObject({ saveId, clubId, gameDate: save.worldDate,
+      revision: (BigInt(save.revision) + 1n).toString(), summary: { cashCents: save.clubCashCents } });
+    const preview = page.locator(".finance-preview");
+    if (anotherRevision) {
+      await expect(preview).toContainText("Movimento e vencimentos indisponíveis");
+      await expect(preview).not.toHaveAttribute("data-revision");
+    } else {
+      await expect(preview).toHaveAttribute("data-revision", finance.revision);
+      await expect(preview).toHaveAttribute("data-game-date", save.worldDate!);
+      await expect(preview).toHaveAttribute("data-cash-cents", finance.summary.cashCents);
+    }
+    expect(reconciledDetail).toMatchObject({ id: saveId, worldDate: save.worldDate, clubCashCents: save.clubCashCents,
+      revision: (BigInt(finance.revision) + (anotherRevision ? 1n : 0n)).toString() });
+    const commitments = await pool.query(`SELECT amount_cents::text,state FROM save_finance_obligations
+      WHERE account_id=$1 AND save_id=$2 AND source_type='qa-r4-f06-revision' ORDER BY source_id`, [scope.accountId, scope.saveId]);
+    expect(commitments.rows).toEqual(Array(anotherRevision ? 2 : 1).fill({ amount_cents: "100", state: "scheduled" }));
+    expect(requests.filter(request => request === "career")).toHaveLength(2);
+    // StrictMode may abort an initial summary. No summary is requested after the reconciliation read.
+    expect(requests.at(-1)).toBe("career");
+  } finally { await composition.close(); }
 });

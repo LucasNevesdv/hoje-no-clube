@@ -1,5 +1,5 @@
 import { ClubCrest } from "../club-crest/club-crest.js";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   createSave,
   deleteSave,
@@ -33,6 +33,7 @@ interface SavesScreenProps {
 
 type ListState = "loading" | "loaded" | "error";
 type SaveRoute = { kind: "list" } | { kind: "new"; requestedSlot: number | null } | { kind: "preparing" | "career"; saveId: string; finance?:boolean; squad?: boolean; tactics?:boolean; occurrenceId?: string };
+const careerRefreshTimeoutMs = 5_000;
 
 function parseRoute(pathname: string, search = window.location.search): SaveRoute {
   const finance=pathname.match(/^\/career\/([0-9a-f-]+)\/finance$/i);
@@ -136,6 +137,9 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
   const [detailAttempt, setDetailAttempt] = useState(0);
   const refreshSequence = useRef(0);
   const currentDetailRefreshSequence = useRef(0);
+  const detailRefreshInFlight = useRef<number | null>(null);
+  const currentDetail = useRef(detail);
+  currentDetail.current = detail;
   const route = parseRoute(pathname, location.search);
   const routeIdentity = `${pathname}?${location.search}`;
   const routeIdentityRef = useRef(routeIdentity);
@@ -258,6 +262,37 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
     }
   };
 
+  const acceptCareerDetail = useCallback((updated: SaveView, overview: Overview) => {
+    setDetail(updated);
+    setDetailState("loaded");
+    setDetailError(null);
+    setSaves((items) => items.map((item) => item.id === updated.id ? updated : item));
+    setConfirmedFinance({ saveId: updated.id, overview });
+    setCareerRefreshError(null);
+  }, []);
+
+  const reconcilePreviewRevision = useCallback(async (previousRevision: string, overview: Overview, signal: AbortSignal) => {
+    const shown = currentDetail.current;
+    if (!shown || shown.id !== overview.saveId || shown.club.id !== overview.clubId || shown.revision !== previousRevision ||
+        shown.worldDate !== overview.gameDate || shown.clubCashCents !== overview.summary.cashCents) return false;
+    const sequence = currentDetailRefreshSequence.current;
+    const identity = routeIdentityRef.current;
+    const eligible = () => {
+      const active = currentRoute.current;
+      return !signal.aborted && currentDetailRefreshSequence.current === sequence && detailRefreshInFlight.current !== sequence &&
+        `${window.location.pathname}?${window.location.search}` === identity && currentDetail.current === shown &&
+        active.kind === "career" && active.saveId === shown.id && !active.finance && !active.squad && !active.tactics;
+    };
+    if (!eligible()) return false;
+    const readSignal = AbortSignal.any([signal, AbortSignal.timeout(careerRefreshTimeoutMs)]);
+    const updated = await getSave(shown.id, readSignal);
+    if (readSignal.aborted || !eligible() || !updated.canLoadAsReady || updated.id !== shown.id || updated.club.id !== shown.club.id ||
+        updated.revision !== overview.revision || updated.worldDate !== overview.gameDate ||
+        updated.clubCashCents !== overview.summary.cashCents) return false;
+    acceptCareerDetail(updated, overview);
+    return true;
+  }, [acceptCareerDetail]);
+
   const refreshCurrentDetail = async (strict = false): Promise<void> => {
     if (route.kind !== "career") {
       if (strict) throw new Error("career-refresh-route-changed");
@@ -265,8 +300,9 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
     }
     const requestedSaveId = route.saveId;
     const sequence = ++currentDetailRefreshSequence.current;
+    detailRefreshInFlight.current = sequence;
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 5_000);
+    const timeout = window.setTimeout(() => controller.abort(), careerRefreshTimeoutMs);
     try {
       const knownClubId = detail?.id === requestedSaveId ? detail.club.id : null;
       const overlappingFinance = knownClubId
@@ -295,16 +331,12 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
         if (strict) throw new Error("career-refresh-superseded");
         return;
       }
-      setDetail(updated);
-      setDetailState("loaded");
-      setDetailError(null);
-      setSaves((items) => items.map((item) => item.id === updated.id ? updated : item));
-      setConfirmedFinance({ saveId: updated.id, overview });
-      setCareerRefreshError(null);
+      acceptCareerDetail(updated, overview);
     } catch (error) {
       if (sequence === currentDetailRefreshSequence.current) setCareerRefreshError(apiMessage(error));
       if (strict) throw error;
     } finally {
+      if (detailRefreshInFlight.current === sequence) detailRefreshInFlight.current = null;
       window.clearTimeout(timeout);
     }
   };
@@ -421,6 +453,7 @@ export function SavesScreen({ session, notice, logoutPending, onLogout }: SavesS
             onLogout={onLogout}
             onMySaves={() => goTo("/saves")}
             onRetry={refreshCurrentDetail}
+            onNewerFinanceOverview={reconcilePreviewRevision}
             confirmedFinance={confirmedFinance?.saveId === routeDetail.id ? confirmedFinance.overview : null}
           />
         )}

@@ -1,5 +1,5 @@
 import { CategoryPaymentPanel, categoryLabel } from "./category-payment.js";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SaveView } from "../../api/saves-api.js";
 import { navigateCareer } from "../squad/squad-screen.js";
 import { getAiPayrollDetails, getAiRevenueDetails, getFinance, money, searchFinanceClubs, simulateImpact,
@@ -29,18 +29,32 @@ export function ImpactComparison({overview,impact}:{overview:Overview;impact:Imp
   </div>;
 }
 
-export function FinancePreview({save,confirmedOverview}:{save:SaveView;confirmedOverview?:Overview|null}) {
+export function FinancePreview({save,confirmedOverview,onNewerOverview}: {
+  save:SaveView;confirmedOverview?:Overview|null;
+  onNewerOverview(previousRevision: string, overview: Overview, signal: AbortSignal): Promise<boolean>;
+}) {
   const [result,setResult]=useState<Overview|null>(null),[error,setError]=useState(false);
+  const reconciliation = useRef({ saveId: save.id, attempted: false });
   useEffect(()=>{const controller=new AbortController();setResult(null);setError(false);
+    if (reconciliation.current.saveId !== save.id) reconciliation.current = { saveId: save.id, attempted: false };
     if(confirmedOverview?.saveId===save.id&&confirmedOverview.clubId===save.club.id&&
       confirmedOverview.revision===save.revision&&confirmedOverview.gameDate===save.worldDate){setResult(confirmedOverview);return()=>controller.abort();}
-    getFinance(save.id,save.club.id,'month','summary',1,controller.signal).then(value => {
+    getFinance(save.id,save.club.id,'month','summary',1,controller.signal).then(async value => {
       if (controller.signal.aborted) return;
-      if (value.saveId === save.id && value.clubId === save.club.id && value.revision === save.revision &&
-          value.gameDate === save.worldDate && value.period.kind === "month") setResult(value);
-      else setError(true);
+      const matchesCareer = value.saveId === save.id && value.clubId === save.club.id &&
+        value.gameDate === save.worldDate && value.period.kind === "month";
+      if (matchesCareer && value.revision === save.revision) {
+        setResult(value);
+        return;
+      }
+      if (!reconciliation.current.attempted && matchesCareer && value.summary.cashCents === save.clubCashCents &&
+          /^\d+$/.test(value.revision) && /^\d+$/.test(save.revision) && BigInt(value.revision) > BigInt(save.revision)) {
+        reconciliation.current.attempted = true;
+        if (await onNewerOverview(save.revision, value, controller.signal)) return;
+      }
+      if (!controller.signal.aborted) setError(true);
     }).catch(()=>{if(!controller.signal.aborted)setError(true);});
-    return()=>controller.abort();},[save.id,save.club.id,save.revision,save.worldDate,confirmedOverview]);
+    return()=>controller.abort();},[save.id,save.club.id,save.revision,save.worldDate,save.clubCashCents,confirmedOverview,onNewerOverview]);
   const currentResult=result?.saveId===save.id&&result.clubId===save.club.id&&
     result.revision===save.revision&&result.gameDate===save.worldDate&&
     (save.clubCashCents===null||result.summary.cashCents===save.clubCashCents)?result:null;

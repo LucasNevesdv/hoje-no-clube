@@ -46,6 +46,7 @@ interface CareerHomeProps {
   onLogout(): void;
   onMySaves(): void;
   onRetry(strict?: boolean): Promise<void>;
+  onNewerFinanceOverview(previousRevision: string, overview: Overview, signal: AbortSignal): Promise<boolean>;
   confirmedFinance: Overview | null;
 }
 
@@ -158,7 +159,7 @@ function PanelIllustration({ id }: { id: CareerPanelId }) {
   }
 }
 
-export function CareerHome({ save, login, notice, refreshError, logoutPending, onLogout, onMySaves, onRetry, confirmedFinance }: CareerHomeProps) {
+export function CareerHome({ save, login, notice, refreshError, logoutPending, onLogout, onMySaves, onRetry, onNewerFinanceOverview, confirmedFinance }: CareerHomeProps) {
   const clubCash = formatClubCash(save.clubCashCents);
 
   return (
@@ -220,7 +221,7 @@ export function CareerHome({ save, login, notice, refreshError, logoutPending, o
                   <h3>{panel.title}</h3>
                   {panel.id === "squad-tactics" ? <SquadPreview save={save} /> : <p className="career-panel-description">{panel.description}</p>}
                   {panel.summary === "club-cash" && (
-                    <FinancePreview save={save} confirmedOverview={confirmedFinance}/>
+                    <FinancePreview save={save} confirmedOverview={confirmedFinance} onNewerOverview={onNewerFinanceOverview}/>
                   )}
                   {panel.destination ? (
                     <span className="career-panel-destination">{panel.destination.label}</span>
