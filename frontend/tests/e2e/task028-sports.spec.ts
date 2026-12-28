@@ -414,6 +414,97 @@ test("TASK-028 C09 C10 abre copa externa confirmada e permite explorar alcances 
   await expect(unavailable).toContainText("Esta edição ainda não tem calendário");
 });
 
+test("TASK-028 SOL-028-01 restaura a busca da edição ao voltar e avançar no histórico", async ({ page }) => {
+  await signIn(page);
+  const catalog = await read<CompetitionPage>(page, a, "competitions?scope=national");
+  const edition = findCompetition(catalog.items, "annual")?.editionId;
+  expect(edition).toBeTruthy();
+  await page.goto(careerUrl(a, "competitions?edition=" + edition + "&tab=table"));
+  await expect(page.getByRole("table")).toBeVisible();
+
+  const search = page.getByRole("searchbox", { name: "Buscar competição" });
+  const directory = page.getByRole("region", { name: "Torneios e edições" });
+  const league = directory.getByRole("link", { name: /Liga Anual QA/ });
+  const empty = directory.getByText("Nenhuma competição corresponde aos filtros.");
+  const requests: string[] = [];
+  const competitions = new URL(worldUrl(a, "competitions"));
+  page.on("request", request => {
+    const url = new URL(request.url());
+    const query = url.searchParams.get("q");
+    if (request.method() === "GET" && url.origin === competitions.origin && url.pathname === competitions.pathname && query) {
+      requests.push(query);
+    }
+  });
+
+  const first = "Liga Anual";
+  const second = "sol-segunda";
+  const originalLength = await page.evaluate(() => history.length);
+  await search.pressSequentially(first);
+  await expect(page).toHaveURL(url => url.searchParams.get("q") === first && url.searchParams.get("tab") === "table");
+  await expect(directory.getByRole("listitem")).toHaveCount(1);
+  await expect(league).toBeVisible();
+  await expect(search).toBeFocused();
+  expect(await page.evaluate(() => history.length)).toBe(originalLength);
+
+  await page.getByRole("button", { name: "Fases e resultados", exact: true }).click();
+  await expect(page).toHaveURL(url => url.searchParams.get("q") === first && url.searchParams.get("tab") === "results");
+  await expect(page.locator("a[href*='/matches/']").first()).toBeVisible();
+  await search.fill("");
+  await search.pressSequentially(second);
+  await expect(page).toHaveURL(url => url.searchParams.get("q") === second && url.searchParams.get("tab") === "results");
+  await expect(empty).toBeVisible();
+  await expect(search).toBeFocused();
+  expect(await page.evaluate(() => history.length)).toBe(originalLength + 1);
+  expect(requests).toEqual([first, second]);
+
+  await page.goBack();
+  await expect(page).toHaveURL(url => url.searchParams.get("q") === first && url.searchParams.get("tab") === "table");
+  await expect(search).toHaveValue(first);
+  await expect(league).toBeVisible();
+  await expect(page.getByRole("table")).toBeVisible();
+
+  await page.goForward();
+  await expect(page).toHaveURL(url => url.searchParams.get("q") === second && url.searchParams.get("tab") === "results");
+  await expect(search).toHaveValue(second);
+  await expect(empty).toBeVisible();
+  await expect(page.locator("a[href*='/matches/']").first()).toBeVisible();
+  expect(await page.evaluate(() => history.length)).toBe(originalLength + 1);
+
+  await page.clock.install();
+  await search.fill("sol-transitoria");
+  await page.goBack();
+  await page.clock.runFor(500);
+  await expect(page).toHaveURL(url => url.searchParams.get("q") === first && url.searchParams.get("tab") === "table");
+  await expect(search).toHaveValue(first);
+  await expect(league).toBeVisible();
+  expect(requests).not.toContain("sol-transitoria");
+});
+
+test("TASK-028 SOL-028-02 recupera página antiga de pendências mantendo os filtros da edição", async ({ page }) => {
+  await signIn(page);
+  const catalog = await read<CompetitionPage>(page, a, "competitions?scope=national");
+  const edition = findCompetition(catalog.items, "annual")?.editionId;
+  expect(edition).toBeTruthy();
+  const filters = { phaseId: "league", groupId: "all", round: "4" };
+  const valid = await read<EditionResponse>(page, a, `competitions/${edition}?` + new URLSearchParams(filters));
+  expect(valid.pendingTotal).toBe(1);
+  expect(valid.pending).toMatchObject([{ reason: "campo indisponível", status: "postponed", round: 4 }]);
+  const previousLink = new URLSearchParams({ edition: edition!, tab: "results", ...filters, pendingPage: "2" });
+  await page.goto(careerUrl(a, "competitions?" + previousLink));
+  await expect(page.getByRole("heading", { name: "Pendências sem data", exact: true })).toBeVisible();
+  await expect(page.getByText("Esta página não está disponível na seleção atual.")).toBeVisible();
+  await expect(page.locator("#sports-match-" + valid.pending[0]!.id)).toHaveCount(0);
+  await page.getByRole("button", { name: "Voltar à última página disponível", exact: true }).click();
+  await expect(page).toHaveURL(url => {
+    const params = url.searchParams;
+    return params.get("edition") === edition && params.get("tab") === "results" && (params.get("pendingPage") ?? "1") === "1"
+      && Object.entries(filters).every(([key,value]) => params.get(key) === value);
+  });
+  const match = page.locator("#sports-match-" + valid.pending[0]!.id);
+  await expect(match).toBeVisible();
+  await expect(match).toContainText("Adiado sem data");
+});
+
 test("TASK-028 C07 C08 C11 conserva a identidade da tabela, navegação, teclado e orientação", async ({ page, browser }) => {
   await signIn(page);
   await openCareer(page, b);

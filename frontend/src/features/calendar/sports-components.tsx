@@ -53,9 +53,14 @@ export function RemainingPages({ total, page, size, label, change }: {
   if (total <= size && page === 1) return null;
   const last = Math.max(1,Math.ceil(total / size));
   return <nav className="sports-pagination" aria-label={label}>
-    <button type="button" disabled={page <= 1} onClick={() => change(page - 1)}>Anterior</button>
-    <span aria-live="polite">Página {page} de {last}</span>
-    <button type="button" disabled={page >= last} onClick={() => change(page + 1)}>Próxima</button>
+    {page > last ? <>
+      <span role="status">Esta página não está disponível na seleção atual.</span>
+      <button type="button" onClick={() => change(last)}>Voltar à última página disponível</button>
+    </> : <>
+      <button type="button" disabled={page <= 1} onClick={() => change(page - 1)}>Anterior</button>
+      <span aria-live="polite">Página {page} de {last}</span>
+      <button type="button" disabled={page >= last} onClick={() => change(page + 1)}>Próxima</button>
+    </>}
   </nav>;
 }
 

@@ -70,7 +70,7 @@ export function CalendarScreen({ save, search }: { save: SaveView; search: strin
       </select></label>
     </div>
     {!data ? <SportsState error={error} retry={retry} loading="Consultando calendário…"/> : <>
-      {!data.items.length && <p className="sports-state">Não há jogos neste período com os filtros selecionados.</p>}
+      {!data.items.length && data.page === 1 && <p className="sports-state">Não há jogos neste período com os filtros selecionados.</p>}
       {[...grouped].map(([key,items]) => <section key={key} className="sports-month-section">
         <h2>{months[key - 1]}</h2><ul className="sports-fixtures">
           {items.map(match => <MatchRow key={match.id} match={match} save={displayed} source={source}/>)}</ul>
@@ -79,7 +79,7 @@ export function CalendarScreen({ save, search }: { save: SaveView; search: strin
       <section className="sports-undated"><h2>Pendências sem data</h2>
         {data.pending.length ? <ul className="sports-fixtures">
           {data.pending.map(match => <MatchRow key={match.id} match={match} save={displayed} source={source}/>)}</ul>
-          : <p>Nenhuma pendência sem data.</p>}
+          : data.pendingPage === 1 && <p>Nenhuma pendência sem data.</p>}
         <RemainingPages total={data.pendingTotal} page={data.pendingPage} size={data.pageSize}
           label="Páginas de pendências" change={page => filter("pendingPage",String(page))}/>
       </section>

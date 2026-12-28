@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { SaveView } from "../../api/saves-api.js";
 import { sportsGroupName } from "../calendar/sports-labels.js";
 import { CatalogPicker } from "../saves/catalog-picker.js";
@@ -47,10 +47,13 @@ export function CompetitionsScreen({ save, search }: { save: SaveView; search: s
   const details = useSports<EditionResponse>(save,selectedEdition
     ? "competitions/" + selectedEdition + "?" + searchOf(params,editionFilters) : null);
   useSportsFocus(Boolean(catalog.data && (!selectedEdition || details.data)),source);
+  const appliedSearch = params.get("q") ?? "";
+  const [draft, setDraft] = useState({ source, value: appliedSearch });
+  if (draft.source !== source) setDraft({ source, value: appliedSearch });
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(timer.current),[source]);
+  useLayoutEffect(() => () => clearTimeout(timer.current),[source]);
 
-  function filter(key: string, value: string, replace = false) {
+  function filter(key: string, value: string, typedSearch?: string) {
     const next = new URLSearchParams(params);
     const before = next.get(key) ?? "";
     if (before === value) return;
@@ -69,7 +72,9 @@ export function CompetitionsScreen({ save, search }: { save: SaveView; search: s
     else if (key === "q") clear("catalogPage");
     else if (key === "phaseId") clear("groupId","round","page","pendingPage");
     else if (key === "groupId" || key === "round") clear("page","pendingPage");
-    changeSportsUrl(sportsHref(save.id,"competitions",next),replace);
+    const href = sportsHref(save.id,"competitions",next);
+    if (typedSearch !== undefined) setDraft({ source: href, value: typedSearch });
+    changeSportsUrl(href,typedSearch !== undefined);
   }
 
   const edition = details.data;
@@ -87,16 +92,20 @@ export function CompetitionsScreen({ save, search }: { save: SaveView; search: s
         disabled={!catalog.data} showFlags onChange={id => filter("countryId",id)}/>}
       {scope === "continental" && <label>Confederação<select value={params.get("region") ?? ""} onChange={event => filter("region",event.target.value)}>
         <option value="">Todas as confederações</option>{catalog.data?.regions.map(name => <option key={name}>{name}</option>)}</select></label>}
-      <label>Buscar competição<input type="search" maxLength={80} key={scope + (params.get("countryId") ?? "")}
-        defaultValue={params.get("q") ?? ""} placeholder="Nome do torneio" onChange={event => {
-          const value = event.target.value;
+      <label>Buscar competição<input type="search" maxLength={80} value={draft.source === source ? draft.value : appliedSearch}
+        placeholder="Nome do torneio" onChange={event => {
+          const value = event.currentTarget.value;
+          const inputUrl = location.href;
+          setDraft({ source, value });
           clearTimeout(timer.current);
-          timer.current = setTimeout(() => filter("q",value.trim(),true),275);
+          timer.current = setTimeout(() => {
+            if (location.href === inputUrl) filter("q",value.trim(),value);
+          },275);
         }}/></label>
     </div>
     {!catalog.data ? <SportsState error={catalog.error} retry={catalog.retry} loading="Consultando competições…"/> :
       <section className="sports-directory" aria-label="Torneios e edições">
-        {!catalog.data.items.length && <p className="sports-state">{scope === "national" ? "Nenhuma competição corresponde aos filtros."
+        {!catalog.data.items.length && catalog.data.page === 1 && <p className="sports-state">{scope === "national" ? "Nenhuma competição corresponde aos filtros."
           : "Não há torneios cadastrados para este alcance e filtros nesta carreira."}</p>}
         {catalog.data.items.length > 0 && <ul>{catalog.data.items.map(item => {
           const flag = item.countryId ? countryFlagPath(item.countryId) : null;
@@ -149,13 +158,15 @@ export function CompetitionsScreen({ save, search }: { save: SaveView; search: s
         </> : <>
           {edition.ties.length > 0 && <section className="sports-round"><h3>Chaveamento</h3>{edition.ties.map(tie =>
             <TieFacts key={tie.matches[0]!.id} tie={tie} save={displayed}/>)}</section>}
-          {!edition.items.length ? <p className="sports-state">{edition.competition.availability === "calendar_unconfigured"
-            ? "Esta edição ainda não tem calendário." : "Não há jogos nesta seleção."}</p> :
-            <ul className="sports-fixtures">{edition.items.map(match => <MatchRow key={match.id} match={match} save={displayed} source={source}/>)}</ul>}
+          {edition.items.length ? <ul className="sports-fixtures">
+            {edition.items.map(match => <MatchRow key={match.id} match={match} save={displayed} source={source}/>)}</ul> :
+            edition.page === 1 && <p className="sports-state">{edition.competition.availability === "calendar_unconfigured"
+              ? "Esta edição ainda não tem calendário." : "Não há jogos nesta seleção."}</p>}
           <RemainingPages total={edition.total} page={edition.page} size={edition.pageSize} label="Páginas de jogos"
             change={page => filter("page",String(page))}/>
-          {edition.pending.length > 0 && <section className="sports-undated"><h3>Pendências sem data</h3>
-            <ul className="sports-fixtures">{edition.pending.map(match => <MatchRow key={match.id} match={match} save={displayed} source={source}/>)}</ul>
+          {(edition.pendingTotal > 0 || edition.pendingPage > 1) && <section className="sports-undated"><h3>Pendências sem data</h3>
+            {edition.pending.length > 0 && <ul className="sports-fixtures">
+              {edition.pending.map(match => <MatchRow key={match.id} match={match} save={displayed} source={source}/>)}</ul>}
             <RemainingPages total={edition.pendingTotal} page={edition.pendingPage} size={edition.pageSize} label="Páginas de pendências"
               change={page => filter("pendingPage",String(page))}/>
           </section>}
