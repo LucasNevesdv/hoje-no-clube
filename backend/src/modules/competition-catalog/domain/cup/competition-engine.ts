@@ -2,7 +2,7 @@ import type {
   CompetitionEdition, CompetitionPhase, PhaseAdvancement, PhaseTransition
 } from "../model.js";
 import { validatePhaseGraphs } from "../validate.js";
-import { LeagueEngine, type LeagueClosure, type LeagueConfig, type LeagueResult } from "../league/league-engine.js";
+import { LeagueEngine, sameLeagueResult, type LeagueClosure, type LeagueConfig, type LeagueResult } from "../league/league-engine.js";
 import {
   CupEngine, sameCupMatchResult, type CupEngineConfig, type CupEvent, type CupMatch, type CupMatchResult,
   type CupFixtureSchedule, type CupPublishedFixtureSchedule
@@ -248,7 +248,7 @@ export class CupCompetitionEngine {
     if (!run || run.kind !== "round_robin") throw new Error("CUP_PHASE_NOT_ACTIVE_ROUND_ROBIN");
     const prior = run.results.find(item => item.id === result.id);
     if (prior) {
-      if (equal(prior, result)) return [];
+      if (sameLeagueResult(prior, result)) return [];
       throw new Error("LEAGUE_EVENT_CONFLICT");
     }
     if (run.status === "completed") {

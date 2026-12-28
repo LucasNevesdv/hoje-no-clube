@@ -3,6 +3,7 @@ import type { CompetitionEdition, CompetitionPhase, EvidenceClaim } from "../../
 import { CupCompetitionEngine } from "../../src/modules/competition-catalog/domain/cup/competition-engine.js";
 import type { CupMatchResult, CupFixtureScheduleRequest } from "../../src/modules/competition-catalog/domain/cup/cup-engine.js";
 import type { CupDrawRequest } from "../../src/modules/competition-catalog/domain/cup/bracket.js";
+import type { LeagueResult } from "../../src/modules/competition-catalog/domain/league/league-engine.js";
 
 const claim = <T>(value: T): EvidenceClaim<T> => ({ status: "approved", value,
   decisionRef: "fixture-test-policy", rationale: "explicit test input" });
@@ -81,7 +82,53 @@ function cupResult(match: ReturnType<CupCompetitionEngine["cupMatches"]>[number]
     awayClubId: match.awayClubId, id, date, regulation: { homeGoals: 1, awayGoals: 0 } };
 }
 
+function fourClubLeagueEngine(): CupCompetitionEngine {
+  const clubs = ["A", "B", "C", "D"];
+  const phase: CompetitionPhase = { ...groupPhase, id: "league-only", groups: [
+    { id: "group-abcd", name: "Grupo único", participantClubIds: clubs }
+  ] };
+  const leagueEdition = edition([phase]);
+  leagueEdition.transitions = [];
+  return new CupCompetitionEngine({ ...config(), edition: leagueEdition,
+    knownClubIds: new Set(clubs), participants: { status: "resolved", entrantClubIds: clubs,
+      routeClubIds: [{ routeId: "test", clubIds: clubs }] }, fixtureSchedule: undefined });
+}
+
+function leagueResultFor(match: ReturnType<CupCompetitionEngine["leagueMatches"]>[number], id: string): LeagueResult {
+  const rank = new Map([["A", 1], ["B", 2], ["C", 3], ["D", 4]]);
+  const homeBetter = rank.get(match.home)! < rank.get(match.away)!;
+  return { accountId: scope.accountId, saveId: scope.saveId, editionId: scope.editionId,
+    id, phaseId: match.phaseId, groupId: match.groupId, fixtureId: match.id, status: "confirmed",
+    date: `2027-05-${String(match.round).padStart(2, "0")}`, home: match.home, away: match.away,
+    homeGoals: homeBetter ? 3 : 0, awayGoals: homeBetter ? 0 : 3,
+    homeYellowCards: 1, awayYellowCards: 0, homeFairPlay: 2, awayFairPlay: 0 };
+}
+
 describe("CupCompetitionEngine composed phase graph", () => {
+  it("treats reordered league receipt properties as the same replay, including after phase completion", () => {
+    const engine = fourClubLeagueEngine();
+    const receipts = engine.leagueMatches("league-only", "group-abcd")
+      .map(match => leagueResultFor(match, `league-${match.id}`));
+    const first = receipts[0]!;
+    for (const receipt of receipts) engine.applyLeagueResult(receipt);
+    expect(engine.status("league-only")).toBe("completed");
+
+    // LeagueResult has flat typed score fields. Nested JSON metadata is outside the
+    // contract, so its key order must not affect replay identity.
+    const withNestedScoreMetadata = { ...first,
+      score: { values: { home: first.homeGoals, away: first.awayGoals } } } as LeagueResult & {
+        score: { values: Record<string, number> }
+      };
+    const reorderedNestedValues = Object.fromEntries(
+      Object.entries(withNestedScoreMetadata.score.values).reverse());
+    const reordered = { ...Object.fromEntries(Object.entries(withNestedScoreMetadata).reverse()),
+      score: { values: reorderedNestedValues } } as unknown as LeagueResult;
+
+    expect(engine.applyLeagueResult(reordered)).toEqual([]);
+    expect(() => engine.applyLeagueResult({ ...reordered, homeGoals: first.homeGoals + 1 }))
+      .toThrow("LEAGUE_EVENT_CONFLICT");
+  });
+
   it("runs groups before the knockout even when phases are declared in reverse order", () => {
     const engine = new CupCompetitionEngine(config());
     expect(engine.activePhaseIds()).toEqual(["group-stage"]);

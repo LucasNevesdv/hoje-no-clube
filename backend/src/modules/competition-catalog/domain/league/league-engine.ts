@@ -55,6 +55,11 @@ const receiptFields = [
   "awayYellowCards", "homeFairPlay", "awayFairPlay"
 ] as const satisfies readonly (keyof LeagueResult)[];
 
+/** Compares the typed, meaningful receipt fields while ignoring JSON property order and unknown metadata. */
+export function sameLeagueResult(left: LeagueResult, right: LeagueResult): boolean {
+  return receiptFields.every(key => left[key] === right[key]);
+}
+
 function requireId(id: unknown) {
   if (typeof id !== "string" || !id.trim()) throw new Error("LEAGUE_ID_REQUIRED");
 }
@@ -177,7 +182,7 @@ export class LeagueEngine {
         event.editionId !== this.scope.editionId) throw new Error("LEAGUE_RESULT_SCOPE_MISMATCH");
     const prior = this.receipts.get(event.id);
     if (prior) {
-      if (receiptFields.every(key => prior[key] === event[key])) return [];
+      if (sameLeagueResult(prior, event)) return [];
       throw new Error("LEAGUE_EVENT_CONFLICT");
     }
     const group = this.group(event.phaseId, event.groupId);
