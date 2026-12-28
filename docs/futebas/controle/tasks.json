@@ -741,13 +741,13 @@
       "Com os 3.326 clubes, cada dia comum deve levar até 1.500 ms e cada fechamento ou virada com trabalho mensal até 5.000 ms, do clique ao banco confirmado e à central utilizável."
     ],
     "excluded": "Autogerenciar o clube do usuário; manter mundo correndo em tempo real fora do save.",
-    "extra": "Os dois runners mediram 984 avanços, com zero violações nos 952 dias comuns e 32 fechamentos. O pior dia comum foi 736,4 ms e o pior fechamento foi 3.647,0 ms. O Sol aprovou tecnicamente 8ad75bdf24780aa437b71824ab0571a5cbb161a8 para a passagem à TASK-025. Aceite pessoal de Lucas aberto. Comparações financeiras, histórico e execuções em docs/entregas/TASK-024.md.",
+    "extra": "Os dois runners mediram 984 avanços, com zero violações nos 952 dias comuns e 32 fechamentos. O pior dia comum foi 736,4 ms e o pior fechamento foi 3.647,0 ms. O Sol aprovou tecnicamente 8ad75bdf24780aa437b71824ab0571a5cbb161a8 para a passagem à TASK-025. Aceite pessoal de Lucas registrado em 28/12/2026. Comparações financeiras, histórico e execuções em docs/entregas/TASK-024.md. Aceite pessoal de Lucas registrado em 28/12/2026 para 8ad75bdf24780aa437b71824ab0571a5cbb161a8; decisao em docs/decisoes/2026-12-28-aceite-task-024.md.",
     "deps": [
       "TASK-013",
       "TASK-021",
       "TASK-022"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-024"
   },
@@ -769,12 +769,12 @@
       "Último resultado encerra liga uma vez; junho é tão válido quanto dezembro"
     ],
     "excluded": "Copas, catálogo de todos os países, sorteio de campeão sem partidas.",
-    "extra": "Produto df0de65 aprovado tecnicamente pelo Sol para revisão de Lucas. Relatório e evidências em docs/entregas/TASK-025.md.",
+    "extra": "Produto df0de65 aprovado tecnicamente pelo Sol para revisão de Lucas. Relatório e evidências em docs/entregas/TASK-025.md. Aceite pessoal de Lucas registrado em 28/12/2026 para df0de65f805661829eb17d819887d630369c0e19; decisao em docs/decisoes/2026-12-28-aceite-task-025.md.",
     "deps": [
       "TASK-007",
       "TASK-024"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-025"
   },
