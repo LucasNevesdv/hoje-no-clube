@@ -75,13 +75,20 @@ function jsonObject(value: JsonValue | undefined): SnapshotRow | undefined {
   return value && typeof value === "object" && !Array.isArray(value) ? value : undefined;
 }
 
+function supportsSaveSchemaVersion(version: JsonValue | undefined): version is 1 | 2 {
+  return version === 1 || version === 2;
+}
+
 export function upgradeRecoveryCopy(source: RecoverySnapshot): RecoverySnapshot {
   const copy = structuredClone(source);
   if ((typeof copy.save.manager_name !== "string" || !copy.save.manager_name.trim()) && typeof copy.save.name === "string") {
     copy.save.manager_name = copy.save.name;
     copy.transformations.push("legacy-save-name-to-manager-name: preserve the player's original text; do not derive it from login");
   }
-  if (copy.formatVersion === 1 || (copy.formatVersion === 3 && copy.save.save_schema_version === 1)) {
+  const saveSchemaVersion = copy.save.save_schema_version;
+  const knownLegacyEnvelope = copy.formatVersion === 1 &&
+    (saveSchemaVersion === undefined || supportsSaveSchemaVersion(saveSchemaVersion));
+  if (knownLegacyEnvelope || (copy.formatVersion === 3 && saveSchemaVersion === 1)) {
     if (copy.formatVersion === 1) copy.formatVersion = 2;
     copy.save.save_schema_version = 2;
     copy.transformations.push("known-v1-to-v2: preserve world date, contracts and history; empty sporting collections stay empty");
@@ -114,9 +121,16 @@ function postingForValidation(source: SnapshotRow, issues: string[]): SnapshotRo
 
 export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   if (![1,2,3].includes(snapshot.formatVersion)) return [`UNSUPPORTED_SAVE_FORMAT: formato ${snapshot.formatVersion}; original preservado.`];
+  if (!supportsSaveSchemaVersion(snapshot.sourceFormatVersion)) {
+    return [`UNSUPPORTED_SAVE_FORMAT: versão de origem ${snapshot.sourceFormatVersion}; original preservado.`];
+  }
+  const save = snapshot.save;
+  const saveSchemaVersion = save.save_schema_version;
+  if ((snapshot.formatVersion === 3 || saveSchemaVersion !== undefined) && !supportsSaveSchemaVersion(saveSchemaVersion)) {
+    return [`UNSUPPORTED_SAVE_FORMAT: versão da carreira ${String(saveSchemaVersion)}; original preservado.`];
+  }
   const issues: string[] = [];
   const rows = (table: string) => snapshot.tables[table] ?? [];
-  const save = snapshot.save;
   if (save.lifecycle_state !== "ready") issues.push("WORLD_IN_PROGRESS: uma construção ou falha não é uma carreira pronta.");
   if (save.lifecycle_state !== null && (typeof save.manager_name !== "string" || !save.manager_name.trim())) issues.push("MANAGER_NAME_MISSING");
   const world = rows("save_worlds")[0];
