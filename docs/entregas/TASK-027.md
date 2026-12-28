@@ -1,6 +1,6 @@
 # TASK-027 — Calendário integrado nacional e internacional
 
-**Estado** `PRONTA_PARA_REVISAO` · **Base de produto** `3231b26171b05900ff42c7af4616a8df38103d5b`.
+**Estado** `EM_ANDAMENTO` · **Base de produto** `3231b26171b05900ff42c7af4616a8df38103d5b`.
 
 **Produto auditado na R2** `98197edf58b3b5fef6c62e0c127e772d4f095dc0`.
 
@@ -102,3 +102,7 @@ O GPT-6.2 Sol revisou o SHA publicado em checkout limpo e concluiu sem bloqueio.
 A [CI geral #116](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52338710118) concluiu com sucesso no SHA revisado. Passaram provisionamento e migrations em PostgreSQL 18.6 efêmero, lint, tipos, arquitetura, **491 Vitest em 73 arquivos**, **18 E2E no Chromium**, limpeza do banco da CI e build. Ficaram pulados o Vitest `task024-finance-http-worker.integration.test.ts` e os dois cenários Chromium em `task024-c5.spec.ts` e `task024-resilience-qa.spec.ts`. As campanhas especializadas da TASK-024 ficaram dispensadas por escopo.
 
 A TASK-027 aguarda o aceite pessoal de Lucas. A TASK-028 segue `NAO_INICIADA`.
+
+## Reabertura R4 no PC T
+
+O HEAD de entrada é `5e03be463740fa3586412786afe5b77814fb1823`. A decisão da R4 inclui agenda durável e recuperação, os HTTP 500, os 16 IDs históricos e defeitos reproduzidos em funcionalidades existentes. Os resultados da R3 permanecem registrados acima. [Decisão](../decisoes/2026-12-28-task027-r4-escopo.md) · [Retomada](evidencias/TASK-027/r4/RETOMADA.md) · [Matriz](evidencias/TASK-027/r4/qa16.json)

@@ -823,13 +823,13 @@
       "Fase adiada não inventa resultado para liberar agenda"
     ],
     "excluded": "Resolver todos os conflitos com maratona artificial; partidas de seleções ou de juniores.",
-    "extra": "Correção R3 em 3542f90dcd8ea9c9d0bf367630e811f293a65383 com GPT-6.2 Sol sem bloqueio. CI geral #116 passou 491 Vitest e 18 E2E. Recorte local 170 testes esportivos e duas rodadas de 18 E2E em PostgreSQL isolado. Relatório e evidências em docs/entregas/TASK-027.md. Aceite pessoal de Lucas em aberto.",
+    "extra": "Reaberta na R4 sobre 5e03be463740fa3586412786afe5b77814fb1823 para persistência e recuperação da agenda, HTTP 500 e resolução individual das 16 pendências. Evidências em docs/entregas/evidencias/TASK-027/r4/. Aceite pessoal de Lucas em aberto.",
     "deps": [
       "TASK-024",
       "TASK-025",
       "TASK-026"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "EM_ANDAMENTO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-027"
   },

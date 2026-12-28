@@ -1,0 +1,97 @@
+[
+  {
+    "id": "QA-15",
+    "estado": "ABERTO",
+    "esperado": "A opção ativa do seletor de países fica visível, navegável pelo teclado e selecionável em desktop e toque.",
+    "observadoAntes": "End marca a última opção, mas ela fica fora da área visível do seletor."
+  },
+  {
+    "id": "QA-16",
+    "estado": "ABERTO",
+    "esperado": "Busca sem acento e caixa variável encontra o mesmo atleta, conserva grafia e distingue IDs homônimos.",
+    "observadoAntes": "Buscas jose e joao não retornaram os nomes acentuados. A API retornou total zero."
+  },
+  {
+    "id": "QA-17",
+    "estado": "ABERTO",
+    "esperado": "Digitação atualiza o registro do filtro sem empilhar navegação. Voltar restaura filtros, ordenação e rolagem.",
+    "observadoAntes": "Digitar Morgan acrescentou seis entradas de histórico."
+  },
+  {
+    "id": "QA-18",
+    "estado": "ABERTO",
+    "esperado": "Ficha e elenco exibem salário acessível por mês, em reais e centavos, distinto de valor de mercado.",
+    "observadoAntes": "Salário de R$ 4.321,09 por mês foi exibido em desktop e paisagem na prova inicial."
+  },
+  {
+    "id": "QA-19",
+    "estado": "ABERTO",
+    "esperado": "Prazo residual usa o calendário civil do save e distingue meses, vencimento e vínculo desconhecido.",
+    "observadoAntes": "Os prazos de 12, 11, 9, 6 e 1 mês, prazo em dias e vencido corresponderam ao relógio no teste inicial."
+  },
+  {
+    "id": "QA-21",
+    "estado": "ABERTO",
+    "esperado": "A mesma chave de país preserva o formulário. Uma chave diferente invalida só os campos dependentes."
+  },
+  {
+    "id": "QA-22",
+    "estado": "ABERTO",
+    "esperado": "Nome em branco apresenta erro junto ao campo, preserva o formulário e não faz POST.",
+    "observadoAntes": "Enter com espaço ou vazio não fez POST, mas faltou mensagem associada ao campo."
+  },
+  {
+    "id": "QA-23",
+    "estado": "ABERTO",
+    "esperado": "Diálogo mantém o foco, bloqueia o fundo, cancela por Escape com retorno de foco e não exclui no cancelamento.",
+    "observadoAntes": "Tab e Shift+Tab escaparam do diálogo. Escape não cancelou."
+  },
+  {
+    "id": "QA-35",
+    "estado": "ABERTO",
+    "esperado": "Vigência que termina no início ou antes dele é inválida para consumidores e recuperação.",
+    "observadoAntes": "Intervalos invertidos ou de comprimento zero foram rotulados como vigência efetiva."
+  },
+  {
+    "id": "QA-36",
+    "estado": "ABERTO",
+    "esperado": "Ida e volta convencionais têm mandos invertidos e política excepcional explícita é preservada.",
+    "observadoAntes": "A pré-entrada aceitou ida e volta com o mesmo mandante."
+  },
+  {
+    "id": "QA-37",
+    "estado": "ABERTO",
+    "esperado": "Clube tem no máximo um jogo por data civil e descanso aprovado vale nas bordas.",
+    "observadoAntes": "Doze jogos no mesmo dia e geração em janela insuficiente foram aceitos."
+  },
+  {
+    "id": "QA-38",
+    "estado": "ABERTO",
+    "esperado": "A data de partida respeita a janela de edição e fase, com exceção só por regra documentada.",
+    "observadoAntes": "Uma partida de 2040 foi aceita na edição anual de 2027."
+  },
+  {
+    "id": "QA-39",
+    "estado": "ABERTO",
+    "esperado": "Edição, fase ou grupo inexistente e partida não consumida produzem diagnóstico.",
+    "observadoAntes": "Partidas com grupo ou fase inexistente foram descartadas sem diagnóstico."
+  },
+  {
+    "id": "QA-40",
+    "estado": "ABERTO",
+    "esperado": "Geração de turno sem mandos impostos equilibra casa e fora, preservando pares, folgas e inversão no returno.",
+    "observadoAntes": "Turnos de 4, 5, 18 e 20 clubes geraram diferenças de mando excessivas. Controles de 2 e 3 passaram."
+  },
+  {
+    "id": "QA-41",
+    "estado": "ABERTO",
+    "esperado": "Confronto direto incompleto respeita a política de seguir critérios ou compartilhar posição.",
+    "observadoAntes": "A apareceu acima de B antes da volta. A política de posição compartilhada não foi preservada na prova."
+  },
+  {
+    "id": "QA-42",
+    "estado": "ABERTO",
+    "esperado": "Critérios de desempate seguem a ordem regulamentar nos subgrupos ainda empatados.",
+    "observadoAntes": "O saldo do confronto direto foi antecipado em relação ao saldo geral e deixou A acima de B."
+  }
+]
