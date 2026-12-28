@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { CompetitionPhase } from "../../src/modules/competition-catalog/domain/model.js";
 import { validatePhase } from "../../src/modules/competition-catalog/domain/validate.js";
 import { leagueFixtures, type LeagueFixture, type PublishedLeagueFixture } from "../../src/modules/competition-catalog/domain/league/fixtures.js";
-import { prepareSchedule, type AlignmentDefinition } from "../../src/modules/world-initialization/domain/pre-entry-sport.js";
+import { LEGACY_PRE_ENTRY_SPORT_VERSION, prepareSchedule, type AlignmentDefinition } from "../../src/modules/world-initialization/domain/pre-entry-sport.js";
 
 function league(size: number, legs: number) {
   const teams = Array.from({ length: size }, (_, index) => `club-${index + 1}`);
@@ -166,11 +166,11 @@ const catalog: { editions: { definition: AlignmentDefinition }[] } =
   JSON.parse(readFileSync("data/catalog/alignments/official-2027-v1.json", "utf8"));
 const digest = (rows: unknown) => createHash("sha256").update(JSON.stringify(rows)).digest("hex");
 
-it.each(golden)("mantém o calendário publicado e gerado de %s byte a byte", (id, publishedHash, generatedHash) => {
+it.each(golden)("mantém os jogos publicados e a geração da versão legada de %s byte a byte", (id, publishedHash, generatedHash) => {
   const definition = catalog.editions.find(row => row.definition.edition.id === id)!.definition;
   const { edition } = definition;
   expect(digest(prepareSchedule(definition))).toBe(publishedHash);
-  expect(digest(prepareSchedule({ edition }))).toBe(generatedHash);
+  expect(digest(prepareSchedule({ edition }, LEGACY_PRE_ENTRY_SPORT_VERSION))).toBe(generatedHash);
   const phase = edition.phases[0];
   const group = phase.groups[0];
   const clubs = new Set(group.participantClubIds);

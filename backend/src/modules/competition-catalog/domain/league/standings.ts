@@ -142,7 +142,8 @@ function orderedGroups(rows: LeagueStats[], value: (row: LeagueStats) => number)
 
 function ids(rows: LeagueStats[]): string[] { return rows.map(row => row.clubId); }
 
-export function rankLeague(rows: readonly LeagueStats[], results: readonly LeagueScore[], rules: RoundRobinFormat): LeagueRanking {
+export function rankLeague(rows: readonly LeagueStats[], results: readonly LeagueScore[], rules: RoundRobinFormat,
+  drawLot?: (clubId: string) => number): LeagueRanking {
   const trace: Trace = { explanations: [], pending: [] };
   // IDs only stabilise presentation within a shared position and the explanations.
   const display = [...rows].sort((a,b) => a.clubId < b.clubId ? -1 : a.clubId > b.clubId ? 1 : 0);
@@ -173,6 +174,8 @@ export function rankLeague(rows: readonly LeagueStats[], results: readonly Leagu
       }
       const mini = direct.rows;
       groups = orderedGroups(block,row => mini.get(row.clubId)![directFields[criterion]]);
+    } else if (criterion === "draw_lots" && drawLot) {
+      groups = orderedGroups(block, row => -drawLot(row.clubId));
     } else if (criterion === "draw_lots" || criterion === "playoff_match" || criterion === "other_configured") {
       return unresolved("external_resolution_required");
     } else {

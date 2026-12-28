@@ -33,14 +33,27 @@ function addYears(origin:string,years:number):string {
   const d=new Date(`${origin}T00:00:00Z`);const month=d.getUTCMonth();d.setUTCFullYear(d.getUTCFullYear()+years);
   if(d.getUTCMonth()!==month)d.setUTCDate(0);return d.toISOString().slice(0,10);
 }
+function contractIntervalIsValid(startsOn: string | null, endsOn: string | null): boolean {
+  return startsOn !== null && endsOn !== null && startsOn < endsOn;
+}
+
+export function hasInvalidExplicitContractDates(data: unknown): boolean {
+  const { startsOn, endsOn } = object(data);
+  const start = calendarDate(startsOn);
+  const end = calendarDate(endsOn);
+  return (startsOn != null && start === null) || (endsOn != null && end === null) ||
+    (start !== null && end !== null && !contractIntervalIsValid(start, end));
+}
+
 export function resolveContractDates(data:unknown,contract:{yearsRemaining:number;assignmentKind:string}|null,careerOrigin:CareerOrigin|null,
   initialYearEndCache?:Map<number,string>) {
   const fields=object(data);const explicitStart=calendarDate(fields.startsOn),explicitEnd=calendarDate(fields.endsOn);
+  const invalid = hasInvalidExplicitContractDates(data);
   const initial=contract&&["chosen-club-even-split","chosen-club-odd-split","other-club-draw"].includes(contract.assignmentKind);
-  const origin=!explicitStart&&initial?careerOrigin:null;
+  const origin=!invalid&& !explicitStart&&initial?careerOrigin:null;
   const startsOn=explicitStart??origin?.date??null;
   let endsOn=explicitEnd;
-  if(!endsOn&&startsOn&&contract) {
+  if(!invalid&& !endsOn&&startsOn&&contract) {
     // Initial catalog contracts share the same immutable career origin. Cache
     // only that case; explicit player dates still use their own start date.
     if(!explicitStart&&origin&&initialYearEndCache) {
@@ -51,7 +64,7 @@ export function resolveContractDates(data:unknown,contract:{yearsRemaining:numbe
       }
     } else endsOn=addYears(startsOn,contract.yearsRemaining);
   }
-  return {startsOn,endsOn,dateSource:!startsOn||!endsOn?"unknown":explicitEnd?"effective_contract_dates":explicitStart?"effective_start_duration":"initial_duration_anchored",
+  return {startsOn,endsOn,dateSource:invalid || !contractIntervalIsValid(startsOn, endsOn)?"unknown":explicitEnd?"effective_contract_dates":explicitStart?"effective_start_duration":"initial_duration_anchored",
     startsOnSource:explicitStart?"effective_contract_date":origin?.source??"unknown",
     endsOnSource:explicitEnd?"effective_contract_date":endsOn?"initial_duration":"unknown",origin};
 }
@@ -72,7 +85,7 @@ export interface ContractRemaining {
 }
 export function contractRemaining(worldDate: string, startsOn: string | null, endsOn: string | null): ContractRemaining {
   if (!calendarDate(worldDate) || !startsOn || !calendarDate(startsOn) ||
-      !endsOn || !calendarDate(endsOn) || startsOn >= endsOn) return {
+      !endsOn || !calendarDate(endsOn) || !contractIntervalIsValid(startsOn, endsOn)) return {
     startsOn, endsOn, state: "unknown", years: null, months: null, totalMonths: null, days: null,
     text: "Prazo não informado", withinSixMonths: false
   };

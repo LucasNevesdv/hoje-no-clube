@@ -1,6 +1,6 @@
 ﻿import { describe,it,expect } from "vitest";
 import { alignmentDefinition } from "../fixtures/catalog/alignment-definition.js";
-import { prepareSchedule,simulateScore,matchRandom,calculateStandings } from "../../src/modules/world-initialization/domain/pre-entry-sport.js";
+import { prepareSchedule,simulateScore,matchRandom,calculateStandings,LEGACY_PRE_ENTRY_SPORT_VERSION } from "../../src/modules/world-initialization/domain/pre-entry-sport.js";
 import type { RoundRobinFormat } from "../../src/modules/competition-catalog/domain/model.js";
 import { resolveSelectedWorldDate,divisionTemporalState } from "../../src/modules/world-initialization/domain/world-calendar.js";
 describe("alinhamento anterior à entrada",()=>{
@@ -39,14 +39,14 @@ describe("alinhamento anterior à entrada",()=>{
    {points:3,goalDifference:0,goalsFor:1,position:1}
   ]);
  });
- it("usa confronto direto brasileiro já disputado entre exatamente dois empatados",()=>{
+ it("preserva na versão legada o confronto direto brasileiro já disputado entre dois empatados",()=>{
   const regulation:RoundRobinFormat={legsPerPairing:2,pointsForWin:3,pointsForDraw:1,pointsForLoss:0,
    tiebreakers:["wins","goal_difference","goals_for","head_to_head_points","head_to_head_goal_difference","red_cards","yellow_cards","draw_lots"],
    headToHeadPolicy:"exactly_two_clubs",incompleteHeadToHead:"continue_other_tiebreakers"};
   const match=(id:string,home:string,away:string,homeGoals:number,awayGoals:number)=>({id,editionId:"cbf-2027",phaseId:"league",groupId:"all",round:1,date:"2027-01-27",home,away,homeGoals,awayGoals});
   const standings=calculateStandings(["A","B","C","D"],[
    match("ab","A","B",1,0),match("ca","C","A",1,0),match("bd","B","D",1,0)
-  ],regulation,"career-seed");
+  ],regulation,"career-seed",LEGACY_PRE_ENTRY_SPORT_VERSION);
   expect(standings.find(({clubId})=>clubId==="A")!.position).toBeLessThan(standings.find(({clubId})=>clubId==="B")!.position!);
   expect(standings.find(({clubId})=>clubId==="A")?.points).toBe(3);
   expect(standings.find(({clubId})=>clubId==="B")?.points).toBe(3);

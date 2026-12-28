@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
-import { calculateStandings, prepareSchedule, type AlignmentDefinition } from "../../domain/pre-entry-sport.js";
+import { calculateStandings, prepareSchedule, PRE_ENTRY_SPORT_VERSION, type AlignmentDefinition } from "../../domain/pre-entry-sport.js";
 import { divisionTemporalState, resolveSelectedWorldDate } from "../../domain/world-calendar.js";
 
 export const WORLD_BASE_PROJECTION_VERSION = 1;
-export const WORLD_RULES_VERSION = 2;
+export const WORLD_RULES_VERSION = 3;
 
 interface DivisionRow {
   id: string;
@@ -147,7 +147,8 @@ export class PostgresWorldBasePreparation {
         for (const worldDate of startDates) {
           const state = divisionTemporalState(reference, worldDate);
           const label = state.calendar.seasonLabel;
-          const definition = label ? editionByKey.get(`${division.id}:${label}`) : undefined;
+          const source = label ? editionByKey.get(`${division.id}:${label}`) : undefined;
+          const definition: AlignmentDefinition | undefined = source ? { ...source, sportRulesVersion: PRE_ENTRY_SPORT_VERSION } : undefined;
           const missing = label && !definition ? [`edition:${label}:regulation_and_calendar`] : [];
           calendarRows.push({
             world_date: worldDate, division_id: division.id,

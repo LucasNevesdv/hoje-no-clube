@@ -22,7 +22,8 @@ export function roundsPerLeg(clubCount: number): number {
 }
 
 /** Input order is deliberate. The pre-entry calendar sorts club IDs before rotation. */
-export function* roundRobinPairings(sortedClubs: readonly string[], legs: number): Generator<Pairing> {
+export function* roundRobinPairings(sortedClubs: readonly string[], legs: number, homeOrder: "balanced" | "legacy" = "balanced"): Generator<Pairing> {
+  const orderByClub = new Map(sortedClubs.map((club, index) => [club, index]));
   const rotation: (string | null)[] = [...sortedClubs];
   if (rotation.length % 2 !== 0) rotation.push(null);
   const rounds = rotation.length - 1;
@@ -33,7 +34,13 @@ export function* roundRobinPairings(sortedClubs: readonly string[], legs: number
         const first = order[pair];
         const second = order[order.length - 1 - pair];
         if (!first || !second) continue;
-        const reversed = (round + leg) % 2 === 1;
+        const firstIndex = orderByClub.get(first)!;
+        const secondIndex = orderByClub.get(second)!;
+        const distance = (secondIndex - firstIndex + sortedClubs.length) % sortedClubs.length;
+        // Orient the cyclic pairs evenly. For an even field, give the opposite pair to its lower index.
+        const firstHosts = distance * 2 < sortedClubs.length ||
+          (distance * 2 === sortedClubs.length && firstIndex < secondIndex);
+        const reversed = homeOrder === "legacy" ? (round + leg) % 2 === 1 : firstHosts === (leg % 2 === 1);
         yield {
           round: leg * rounds + round + 1,
           leg: leg + 1,

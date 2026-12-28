@@ -1,6 +1,7 @@
 import type { JsonValue } from "./model.js";
-import {normalizeLineupRoles,validateLineup,type Lineup} from "../../tactics/domain/lineup.js";
-import { calculateStandings, type AlignmentDefinition, type MatchResult } from "../../world-initialization/domain/pre-entry-sport.js";
+import {normalizeLineupRoles,object,validateLineup,type Lineup} from "../../tactics/domain/lineup.js";
+import {hasInvalidExplicitContractDates} from "../../tactics/domain/contract-dates.js";
+import { calculateStandings, storedSportVersion, type AlignmentDefinition, type MatchResult } from "../../world-initialization/domain/pre-entry-sport.js";
 
 export type SnapshotRow = Record<string, JsonValue>;
 export interface RecoverySnapshot {
@@ -178,7 +179,8 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
         typeof row.choice_name!=="string"||!row.choice_name.trim()||row.choice_name.length>80||!/^[1-9][0-9]*$/.test(String(row.revision))||BigInt(String(row.revision))>BigInt(String(save.revision)))issues.push("TACTICS_CHOICE_REFERENCE_INVALID");
     } catch {issues.push("TACTICS_CHOICE_INVALID");}
   }
-  const catalogPlayers=new Set(rows("catalog_players").map(row=>row.id));
+  const catalogPlayerById=new Map(rows("catalog_players").map(row=>[row.id,row]));
+  const catalogPlayers=new Set(catalogPlayerById.keys());
   const catalogDivisions=new Set(rows("catalog_divisions").map(row=>row.id));
   const catalogCountries=new Set(rows("catalog_countries").map(row=>row.id));
   if (!/^\d+$/.test(String(save.revision))) issues.push("REVISION_INVALID");
@@ -198,6 +200,9 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   for (const contract of contracts) {
     if (!preparedBase && (!players.has(contract.occurrence_id) || !clubs.has(contract.club_id) || players.get(contract.occurrence_id)?.club_id !== contract.club_id)) issues.push("CONTRACT_REFERENCE_INVALID");
     if (!/^\d+$/.test(String(contract.monthly_salary_cents))) issues.push("CONTRACT_MONEY_INVALID");
+    const baseState = object(players.get(contract.occurrence_id)?.base_state);
+    const dates = Object.hasOwn(baseState, "contractData") ? baseState.contractData : catalogPlayerById.get(contract.occurrence_id)?.contract_data;
+    if (hasInvalidExplicitContractDates(dates)) issues.push("CONTRACT_DATES_INVALID");
   }
   if (preparedBase) {
     const base=snapshot.sharedWorldBase;
@@ -213,6 +218,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
     if (rows("save_world_players").length || rows("save_world_player_contracts").length || rows("save_world_clubs").length) issues.push("PREPARED_WORLD_HAS_DUPLICATED_SNAPSHOT");
     if (rows("save_world_division_states").length!==base?.divisionCount) issues.push("WORLD_CALENDAR_COUNT_INVALID");
     for(const override of rows("save_world_player_overrides")) {
+      if (hasInvalidExplicitContractDates(object(override.state_overrides).contractData)) issues.push("CONTRACT_DATES_INVALID");
       if(typeof override.occurrence_id!=="string" || typeof override.club_override_present!=="boolean" ||
         (!override.club_override_present && override.club_id!==null) ||
         (override.club_override_present && override.club_id!==null && (typeof override.club_id!=="string" || !hasCatalogClub(override.club_id))) ||
@@ -964,7 +970,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
         id:String(m.match_id),editionId:String(m.edition_id),phaseId:String(m.phase_id),groupId:String(m.group_id),round:Number(m.round_number),date:String(m.match_date),home:String(m.home_club_id),away:String(m.away_club_id),homeGoals:Number(m.home_goals),awayGoals:Number(m.away_goals),
         homeRedCards:Number(m.home_red_cards??0),awayRedCards:Number(m.away_red_cards??0),homeYellowCards:Number(m.home_yellow_cards??0),awayYellowCards:Number(m.away_yellow_cards??0)
       }));
-      const expected = calculateStandings(group.participantClubIds ?? [],results,phase.roundRobin!,tieSeed);
+      const expected = calculateStandings(group.participantClubIds ?? [],results,phase.roundRobin!,tieSeed,storedSportVersion(definition));
       const stored = rows("save_world_standings").find(row=>row.edition_id===entry.edition_id && row.phase_id===phase.id && row.group_id===group.id);
       const actual = stored?.table_rows as unknown as Array<Record<string,unknown>> | undefined;
       if (!actual || actual.length!==expected.length || expected.some((row,i)=>Object.entries(row).some(([key,value])=>actual[i]?.[key]!==value))) issues.push("STANDINGS_DIVERGED");

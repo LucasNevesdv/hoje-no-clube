@@ -1,11 +1,14 @@
 import type { PoolClient } from "pg";
 import type { SaveContext } from "../../../save-context/domain/model.js";
-import { AlignmentDataMissing, prepareSchedule, calculateStandings, simulateScore, simulateDiscipline, matchRandom, type AlignmentDefinition, type MatchResult } from "../../domain/pre-entry-sport.js";
+import { AlignmentDataMissing, prepareSchedule, calculateStandings, simulateScore, simulateDiscipline, matchRandom,
+  LEGACY_PRE_ENTRY_SPORT_VERSION, PRE_ENTRY_SPORT_VERSION, storedSportVersion, type AlignmentDefinition, type MatchResult
+} from "../../domain/pre-entry-sport.js";
 import { DefinitiveWorldInitializationError } from "../../domain/errors.js";
 
 const params = (context: SaveContext) => [context.accountId, context.saveId];
 
-export async function prepareNextDivision(client: PoolClient, context: SaveContext, sourceSha: string, cursor: string | null): Promise<string | null> {
+export async function prepareNextDivision(client: PoolClient, context: SaveContext, sourceSha: string, cursor: string | null,
+  rulesVersion: number): Promise<string | null> {
   const next = await client.query<{ division_id: string; active_season_label: string; definition: AlignmentDefinition | null }>(
     `SELECT d.division_id,d.active_season_label,c.definition FROM save_world_division_states d
      LEFT JOIN catalog_alignment_editions c ON c.source_sha256=$3 AND c.division_id=d.division_id AND c.season_label=d.active_season_label
@@ -13,15 +16,20 @@ export async function prepareNextDivision(client: PoolClient, context: SaveConte
   const row = next.rows[0]; if (!row) return null;
   try {
     if (!row.definition) throw new AlignmentDataMissing([`edition:${row.active_season_label}:regulation_and_calendar`]);
-    const matches = prepareSchedule(row.definition);
+    const definition: AlignmentDefinition = {
+      ...row.definition, sportRulesVersion: rulesVersion >= 3 ? PRE_ENTRY_SPORT_VERSION : LEGACY_PRE_ENTRY_SPORT_VERSION
+    };
+    const matches = prepareSchedule(definition);
     // Validate every configured sorting criterion before persisting an edition.
-    for (const phase of row.definition.edition.phases) for (const group of phase.groups) calculateStandings(group.participantClubIds ?? [], [], phase.roundRobin!);
-    await client.query(`INSERT INTO save_world_editions(account_id,save_id,edition_id,division_id,definition) VALUES($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING`, [...params(context),row.definition.edition.id,row.division_id,JSON.stringify(row.definition)]);
+    for (const phase of definition.edition.phases) for (const group of phase.groups) {
+      calculateStandings(group.participantClubIds ?? [], [], phase.roundRobin!, undefined, storedSportVersion(definition));
+    }
+    await client.query(`INSERT INTO save_world_editions(account_id,save_id,edition_id,division_id,definition) VALUES($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING`, [...params(context),definition.edition.id,row.division_id,JSON.stringify(definition)]);
     for (const match of matches) await client.query(
       `INSERT INTO save_world_matches(account_id,save_id,match_id,edition_id,phase_id,group_id,round_number,match_date,home_club_id,away_club_id)
        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT DO NOTHING`,
       [...params(context),match.id,match.editionId,match.phaseId,match.groupId,match.round,match.date,match.home,match.away]);
-    await rebuildStandings(client,context,row.definition);
+    await rebuildStandings(client,context,definition);
   } catch (error) {
     if (!(error instanceof AlignmentDataMissing)) throw error;
     await client.query(`UPDATE save_world_division_states SET alignment_missing=$4::jsonb WHERE account_id=$1 AND save_id=$2 AND division_id=$3`, [...params(context),row.division_id,JSON.stringify(error.missing)]);
@@ -98,7 +106,7 @@ async function standings(client: PoolClient, context: SaveContext, definition: A
   const results = await client.query<MatchRow>(`SELECT m.*,m.match_date::text FROM save_world_matches m WHERE account_id=$1 AND save_id=$2 AND edition_id=$3 AND state='confirmed' ORDER BY m.match_date,m.match_id`, [...params(context),definition.edition.id]);
   return definition.edition.phases.flatMap((phase) => phase.groups.map((group) => ({
     phaseId: phase.id, groupId: group.id,
-    rows: calculateStandings(group.participantClubIds ?? [],results.rows.filter((row) => row.phase_id === phase.id && row.group_id === group.id).map(asResult),phase.roundRobin!,tieSeed)
+    rows: calculateStandings(group.participantClubIds ?? [],results.rows.filter((row) => row.phase_id === phase.id && row.group_id === group.id).map(asResult),phase.roundRobin!,tieSeed,storedSportVersion(definition))
   })));
 }
 export async function rebuildStandings(client: PoolClient, context: SaveContext, definition: AlignmentDefinition): Promise<void> {
@@ -114,7 +122,7 @@ export async function verifyAlignment(client: PoolClient, context: SaveContext):
   if (invalid.rowCount) throw new DefinitiveWorldInitializationError("MATCH_CUTOFF_INVALID", "Há uma partida com estado incompatível com a data de entrada.");
   const editions = await client.query<{ definition: AlignmentDefinition }>(`SELECT definition FROM save_world_editions WHERE account_id=$1 AND save_id=$2`,params(context));
   for (const { definition } of editions.rows) {
-    const expected = prepareSchedule(definition);
+    const expected = prepareSchedule(definition, storedSportVersion(definition));
     const stored = await client.query<MatchRow>(`SELECT m.*,m.match_date::text FROM save_world_matches m WHERE account_id=$1 AND save_id=$2 AND edition_id=$3`, [...params(context),definition.edition.id]);
     if (stored.rows.length !== expected.length || expected.some(match=>!stored.rows.some(row=>row.match_id===match.id && row.match_date===match.date && row.home_club_id===match.home && row.away_club_id===match.away))) throw new DefinitiveWorldInitializationError("SCHEDULE_DIVERGED", "O calendário persistido diverge da edição configurada.");
     for (const table of await standings(client,context,definition)) {

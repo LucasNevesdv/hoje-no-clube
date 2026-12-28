@@ -1,5 +1,5 @@
 import {object,positionSector,type Position,type TacticalChoice} from "./lineup.js";
-import {calendarDate as date,resolveContractDates,type CareerOrigin} from "./contract-dates.js";
+import {calendarDate as date,hasInvalidExplicitContractDates,resolveContractDates,type CareerOrigin} from "./contract-dates.js";
 
 export interface AssessmentPlayer {
   occurrenceId:string;clubId:string|null;overall:number;primaryPosition:string;secondaryPositions:string[];
@@ -37,6 +37,7 @@ export function eligibility(player:AssessmentPlayer,clubId:string,worldDate:stri
   const contract=resolveContractDates(player.contractData,player.contract,origin);
   const {startsOn,endsOn}=contract;
   if(player.clubId!==clubId||!player.contract)reasons.push("not_contracted_to_club");
+  else if(hasInvalidExplicitContractDates(player.contractData))reasons.push("contract_dates_unknown");
   else if(startsOn!==null&&on<startsOn || endsOn!==null&&on>=endsOn)reasons.push("contract_not_active_on_date");
   else if(!startsOn||!endsOn)reasons.push("contract_dates_unknown");
   const returnDate=[state.injuryUntil,state.previsaoRetorno,state.returnDate].find(value=>typeof value==="string"&&date(value)!==null);

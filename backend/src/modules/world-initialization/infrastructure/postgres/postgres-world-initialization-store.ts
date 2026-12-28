@@ -136,7 +136,7 @@ export class PostgresWorldInitializationStore implements WorldInitializationWork
     if (job.stage === "prepare_schedule" || job.stage === "simulate_past") {
       await this.inTransaction(async (client) => {
         if (job.stage === "prepare_schedule") {
-          const cursor = await prepareNextDivision(client, jobContext(job), job.source_sha256, job.cursor_id);
+          const cursor = await prepareNextDivision(client, jobContext(job), job.source_sha256, job.cursor_id, job.rules_version);
           await this.advance(client, job, cursor === null ? "simulate_past" : "prepare_schedule", cursor);
         } else {
           const cursor = await simulatePastBatch(client, jobContext(job), job.random_seed.toString("hex"), batchSize);

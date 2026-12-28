@@ -17,7 +17,7 @@ import { runMigrations, verifyDatabaseIdentity } from "../../src/modules/save-co
 import { PostgresIdentityReconciliationStore } from "../../src/modules/identity-reconciliation/infrastructure/postgres/postgres-identity-reconciliation-store.js";
 import { readTestDatabaseSettings } from "../../src/shared/config/database-config.js";
 import { assignChosenClubContracts } from "../../src/modules/world-initialization/domain/initial-contracts.js";
-import { PostgresWorldBasePreparation } from "../../src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js";
+import { PostgresWorldBasePreparation, WORLD_RULES_VERSION } from "../../src/modules/world-initialization/infrastructure/postgres/postgres-world-base-preparation.js";
 import { PostgresWorldStateReader } from "../../src/modules/world-initialization/infrastructure/postgres/postgres-world-state-reader.js";
 import { createBackendComposition } from "../../src/shared/composition.js";
 import { alignmentDefinition } from "../fixtures/catalog/alignment-definition.js";
@@ -156,7 +156,7 @@ it("cria e retoma carreiras por referência, resolve diferenças e prepara calen
   );
   expect(counts.rows[0]).toMatchObject({players:"0",contracts:"0",clubs:"0"});
   const recovery=new PostgresSaveRecovery(admin);const copy=await recovery.copy(first.save.id,`prepared-${accountId}`);expect(copy.usable, JSON.stringify(copy.diagnostics)).toBe(true);
-  const recoverySnapshot=await recovery.loadCopy(`prepared-${accountId}`);expect(recoverySnapshot.sharedWorldBase).toMatchObject({projectionVersion:2,rulesVersion:2,playerCount:16});
+  const recoverySnapshot=await recovery.loadCopy(`prepared-${accountId}`);expect(recoverySnapshot.sharedWorldBase).toMatchObject({projectionVersion:2,rulesVersion:WORLD_RULES_VERSION,playerCount:16});
   expect(recoverySnapshot.tables.catalog_players).toBeUndefined();expect(recoverySnapshot.tables.save_world_players).toHaveLength(0);
   expect(recoverySnapshot.tables.save_world_player_overrides).toHaveLength(2);expect(recoverySnapshot.tables.save_world_player_contract_overrides).toHaveLength(2);
   console.info("PREPARED_WORLD_INTEGRATION "+JSON.stringify({
