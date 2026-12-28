@@ -758,17 +758,17 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     }, { timeout: 50_000 }).toBe("ready");
     await expect(page).toHaveURL(new RegExp(`/career/${firstSaveId}$`), { timeout: 15_000 });
 
-    const secondCreation = await page.evaluate(async () => {
-      const catalogResponse = await fetch("http://127.0.0.1:3000/catalog/selection/countries", { credentials: "include", cache: "no-store" });
+    const secondCreation = await page.evaluate(async api => {
+      const catalogResponse = await fetch(`${api}/catalog/selection/countries`, { credentials: "include", cache: "no-store" });
       const catalog = await catalogResponse.json() as { catalogVersion: string };
-      const response = await fetch("http://127.0.0.1:3000/saves", {
+      const response = await fetch(`${api}/saves`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json", "Idempotency-Key": `career-home-${crypto.randomUUID()}` },
         body: JSON.stringify({ name: "Northvale segunda carreira", catalogVersion: catalog.catalogVersion, clubId: "fixture-club-northvale" })
       });
       return { status: response.status, body: await response.json() as { save?: { id?: string } } };
-    });
+    }, API_BASE_URL);
     expect(secondCreation.status).toBe(201);
     const secondSaveId = secondCreation.body.save?.id;
     expect(secondSaveId).toBeTruthy();
@@ -852,10 +852,13 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     }
     await expect(page.locator('[data-panel-id="next-match"]')).toBeVisible();
     await expect(page.locator('[data-panel-id="club-statistics"]')).toBeVisible();
-    await expect(page.locator(".career-panel[href]")).toHaveCount(2);
+    await expect(page.locator(".career-panel[href]")).toHaveCount(4);
     await expect(page.locator('[data-panel-id="squad-tactics"]')).toHaveAttribute("href", `/career/${firstSaveId}/squad`);
+    await expect(page.locator('[data-panel-id="calendar"]')).toHaveAttribute("href", `/career/${firstSaveId}/calendar`);
+    await expect(page.locator('[data-panel-id="competitions"]')).toHaveAttribute("href",
+      new RegExp(`^/career/${firstSaveId}/competitions(?:\\?.*)?$`));
 
-    const evidenceDirectory = resolve(process.cwd(), "docs/entregas/evidencias");
+    const evidenceDirectory = test.info().outputPath("central-evidencias");
     await mkdir(evidenceDirectory, { recursive: true });
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: width === 1440 ? 900 : 844 });
@@ -1285,10 +1288,10 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await identityStore.initializeAssignments(hash);
     await new PostgresWorldBasePreparation(migratorPool).prepare(hash);
     const account = await createAccount(); await signIn(page,account);
-    const create = async (slot: number) => page.evaluate(async ({hash,slot}) => {
-      const response = await fetch("http://127.0.0.1:3000/saves", { method:"POST", credentials:"include", headers:{"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()}, body:JSON.stringify({managerName:"Prova elenco",catalogVersion:hash,clubId:"fixture-club-northvale",slotNumber:slot}) });
+    const create = async (slot: number) => page.evaluate(async ({api,hash,slot}) => {
+      const response = await fetch(`${api}/saves`, { method:"POST", credentials:"include", headers:{"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()}, body:JSON.stringify({managerName:"Prova elenco",catalogVersion:hash,clubId:"fixture-club-northvale",slotNumber:slot}) });
       const result = await response.json(); if (!response.ok) throw new Error(JSON.stringify(result)); return result.save.id as string;
-    },{hash,slot});
+    },{api:API_BASE_URL,hash,slot});
     const a = await create(1); const b = await create(2);
     await expect.poll(async () => (await migratorPool.query("SELECT count(*)::int AS n FROM saves WHERE id=ANY($1::uuid[]) AND lifecycle_state='ready'",[[a,b]])).rows[0].n).toBe(2);
     const rosterB = {
@@ -1297,13 +1300,13 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     const releaseOne = { ...rosterB, remaining: 49, selection: { releaseIds: ["squad-player-49"] } };
     expect(await releaseFixturePlayers(migratorPool, releaseOne)).toBe(1);
     expect(await releaseFixturePlayers(migratorPool, releaseOne)).toBe(0);
-    const evidence = resolve("docs/entregas/evidencias"); await mkdir(evidence,{recursive:true});
+    const evidence = test.info().outputPath("elenco-evidencias"); await mkdir(evidence,{recursive:true});
     await page.setViewportSize({width:1440,height:900});
     await verifyFixtureRosterFinance(page, migratorPool, { ...rosterB, saveId: a, rosterSize: 50 });
     await verifyFixtureRosterFinance(page, migratorPool, { ...rosterB, rosterSize: 49 });
     await page.goto(`/career/${a}`);
     await expect(page.locator(".squad-preview")).toContainText("50 profissionais");
-    const total = await page.evaluate(async id => (await (await fetch(`http://127.0.0.1:3000/saves/${id}/world/players?clubId=fixture-club-northvale&pageSize=1`,{credentials:"include"})).json()).total,a);
+    const total = await page.evaluate(async ({ api, id }) => (await (await fetch(`${api}/saves/${id}/world/players?clubId=fixture-club-northvale&pageSize=1`,{credentials:"include"})).json()).total,{ api: API_BASE_URL, id: a });
     expect(total).toBe(50);
     await portraitScenario(page, browser, a);
     await page.screenshot({path:resolve(evidence,"TASK-017-central-desktop.png"),fullPage:true});
@@ -1316,10 +1319,23 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await page.getByLabel("Posição",{exact:true}).selectOption("");
     await page.locator(".squad-row").first().click(); await expect(page.locator(".player-quality strong")).toHaveText("60");
     await page.getByText("Voltar ao elenco",{exact:false}).click(); await page.locator(".squad-row").nth(1).click(); await expect(page.locator(".player-quality strong")).toHaveText("52");
-    await page.getByText("Voltar ao elenco",{exact:false}).click(); await page.getByLabel("Buscar jogador").fill("");
-    await page.getByLabel("Posição",{exact:true}).selectOption("GK"); await page.getByLabel("Ordenar por").selectOption("overall");
-    await page.reload(); await expect(page.getByLabel("Posição",{exact:true})).toHaveValue("GK");
+    await page.getByText("Voltar ao elenco",{exact:false}).click();
+    const search = page.getByLabel("Buscar jogador");
+    const position = page.getByLabel("Posição",{exact:true});
+    const order = page.getByLabel("Ordenar por");
+    await expect(search).toHaveValue("Alex");
+    await search.fill("");
+    await expect(search).toHaveValue("");
+    await position.selectOption("GK");
+    await order.selectOption("overall");
+    await expect(page).toHaveURL(new RegExp(`/career/${a}/squad\\?position=GK&sort=overall$`));
+    await expect(page.locator(".squad-row")).toHaveText(/Morgan Keeper/);
+    await page.reload();
+    await expect(search).toHaveValue("");
+    await expect(position).toHaveValue("GK");
+    await expect(order).toHaveValue("overall");
     await expect(page.locator(".squad-row")).toHaveCount(1);
+    await expect(page.locator(".squad-row")).toHaveText(/Morgan Keeper/);
     const tab = await page.context().newPage(); await tab.goto("about:blank"); await page.bringToFront(); await tab.close();
     expect(pageErrors).toEqual([]);
     await expect(page.getByLabel("Posição",{exact:true})).toHaveValue("GK");
