@@ -1,6 +1,8 @@
 # TASK-027 — Calendário integrado nacional e internacional
 
-**Estado** `EM_ANDAMENTO` · **Base de produto** `3231b26171b05900ff42c7af4616a8df38103d5b`.
+**Estado** `PRONTA_PARA_REVISAO` · **Base de produto** `3231b26171b05900ff42c7af4616a8df38103d5b`.
+
+**Candidata de produto publicada** `98197edf58b3b5fef6c62e0c127e772d4f095dc0`.
 
 A execução no PC T usa `C:\Pj\FUTEBAS-TASK027`. A TASK-026 recebeu aceite pessoal de Lucas em commit documental separado. As TASK-024 e TASK-025 permanecem aprovadas. [Aceite da TASK-026](../decisoes/2026-12-28-aceite-task-026.md) · [Retomada](evidencias/TASK-027/RETOMADA.md)
 
@@ -14,7 +16,7 @@ As partidas do pacote versionado de referência somam 992 IDs distintos. As cont
 
 O trabalho preserva as tabelas de pré-entrada, os bancos locais, os arquivos de saves e as configurações dos agentes. A publicação do plano no escopo da tarefa dura pelo processo do agendador. Os testes de calendário rodam em memória e a CI geral tem seu próprio PostgreSQL efêmero. O avanço de um dia, as finanças, a recuperação e a interface ficam fora desta mudança.
 
-Os workflows especializados da TASK-024 estão **dispensados por escopo e não executados**. Os três opt-ins podem permanecer pulados na CI geral. [Decisão de seleção por impacto](../decisoes/2026-12-28-task026-testes-por-impacto.md)
+Os workflows especializados da TASK-024 estão **dispensados por escopo e não executados**. Os três casos opcionais ficaram pulados nas execuções da CI geral. [Decisão de seleção por impacto](../decisoes/2026-12-28-task026-testes-por-impacto.md)
 
 ## Provas de entrada
 
@@ -27,7 +29,7 @@ No worktree novo, `npm ci` instalou as dependências fixadas e preservou o lockf
 - `fromLeague`, `fromCup` e `fromCupCompetition` recebem os fatos dos motores reais. O teste do worker publicou as ligas anual e cruzada junto de uma copa continental sintética. Depois de adiar a ida, a volta ficou pendente até o motor de copas registrar o resultado efetivo. A consulta preservou datas, placares, mandos e IDs.
 - A projeção anual usa o intervalo civil de janeiro a janeiro. A projeção por edição preserva a temporada completa. O próximo compromisso desconsidera jogos confirmados ou sem data válida.
 
-### Conferência local
+### Conferência local da primeira candidata
 
 `node node_modules/vitest/vitest.mjs run competition-calendar --no-color` passou com **25 testes em dois arquivos**, sem pulos. A regressão integrada `node node_modules/vitest/vitest.mjs run competition-calendar cup league pre-entry-sport --no-color` passou com **147 testes em 14 arquivos**, sem pulos. Passaram `npm run lint`, `npm run typecheck`, `npm run verify:architecture`, `npm run build` e `git diff --check`. [Matriz CAL-01 a CAL-18](evidencias/TASK-027/matriz-qa.md)
 
@@ -39,10 +41,27 @@ Para conferir o caminho de produto, rode o recorte acima e procure a prova que c
 
 O SHA `a2dc49cc498230ea7eab0249496ea9db0b87feee` passou na CI geral #113 com 468 testes Vitest e 18 E2E. Os três cenários opcionais da TASK-024 ficaram pulados. O GPT-6.2 Sol bloqueou o fechamento por um jogo vencido que podia ser retido em nova publicação, a falta do limite entre rodadas de copa quando o relógio recebido estava defasado e a falta de prova do caminho composto do worker. [CI #113](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52318757357) · [Parecer R1](evidencias/TASK-027/sol-r1.md)
 
-### Correções após a R1
+### Correções após a R1 e conferência final
 
 - A publicação parcial agora revalida a data mundial e o início permitido da rodada até para os jogos retidos. A atualização incompatível mantém o plano e a revisão anteriores.
 - Para ligações da copa simples e composta, o agendador recebe o limite por rodada do próprio motor. Se uma semifinal de 20/12 foi registrada antes de outra de 18/12, o piso da final continua 20/12. O planner recusa a fonte quando chega um resultado efetivo posterior à data mundial.
 - O teste agora percorre o handler de mudança esportiva da própria composição do worker, os motores reais e a consulta da agenda. Uma liga de outro save falha antes da publicação. A mesma chave funciona com a fonte autorizada, porque a tentativa rejeitada não avançou a revisão.
 
 O QA reproduziu os três defeitos temporais no SHA publicado e repetiu os mesmos casos após a correção. O recorte integrado da candidata corrigida passou com **152 testes em 15 arquivos**, sem pulos. A comparação das 992 partidas e o reagendamento de apenas uma também passaram. [Provas de QA](evidencias/TASK-027/matriz-qa.md)
+
+O `engenheiro_software` mapeou as fontes e o ponto de integração. O `qa_tester` escreveu os oráculos, reproduziu as falhas e revalidou as correções. O `desenvolvedor` implementou e corrigiu o agendador. O `revisor` com GPT-6.2 Sol conferiu as duas candidatas publicadas e não identificou bloqueio de código no SHA `98197ed`. A R2 reconfirmou os 152 testes e as 992 tuplas em checkout independente. [Parecer R2](evidencias/TASK-027/sol-r2.md)
+
+Na rodada corrigida, o QA mediu **118,70 ms** para publicar 992 partidas em uma instância nova com motores e fonte já carregados, e **102,72 ms** para reagendar uma partida. A prova inclui CAS em memória. Recintos e descanso são os do fixture, e os valores excluem startup, navegador e persistência.
+
+### CI geral e conferência prática
+
+A [CI geral #114](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52332142828) passou no SHA de produto `98197edf58b3b5fef6c62e0c127e772d4f095dc0`. O job provisionou PostgreSQL 18.6 descartável, aplicou migrations nos bancos de desenvolvimento e de teste da CI e passou lint, tipos, arquitetura, suíte ordinária, Chromium, limpeza do banco E2E e build.
+
+- Vitest: **473 passaram em 71 arquivos**. Ficou pulado o teste opcional em `task024-finance-http-worker.integration.test.ts`.
+- Chromium: **18 passaram**. Ficaram pulados o ensaio oficial de tempo da C5 em `task024-c5.spec.ts` e o cenário dedicado de retomada em `task024-resilience-qa.spec.ts`.
+
+No teste de recinto compartilhado, A podia jogar em 10 ou 11 de agosto e B e C podiam jogar em 10 ou 12. A primeira escolha, A no dia 10, deixava B e C disputando o dia 12. A busca recuou, alocou A no dia 11 e B e C nos dias 10 e 12. A agenda resultante foi a mesma com a entrada invertida. [Oráculo CAL-05](evidencias/TASK-027/matriz-qa.md) · [Parecer R2](evidencias/TASK-027/sol-r2.md)
+
+A composição do backend expõe o agendador para mudanças esportivas explícitas e consultas internas. A publicação, o histórico, os recibos e o controle de revisão existem no processo. A prova de concorrência cobre essa fronteira. O uso por um produtor automático de eventos esportivos e a recuperação da agenda entre processos não foram demonstrados. A central do jogador permanece no escopo da TASK-028.
+
+A TASK-027 aguarda o aceite pessoal de Lucas. A TASK-028 segue `NAO_INICIADA`.
