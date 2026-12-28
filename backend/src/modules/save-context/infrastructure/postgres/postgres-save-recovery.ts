@@ -3,6 +3,8 @@ import type { Pool, PoolClient } from "pg";
 import { diagnoseSnapshot, loadSaveSnapshot, upgradeRecoveryCopy, type RecoverySnapshot, type SnapshotRow } from "../../domain/recovery-snapshot.js";
 import { calendarRecoveryTables } from "../../domain/recovery-calendar.js";
 import { calendarCanonical } from "../../../competition-catalog/domain/calendar/revision-delta.js";
+import { hasInvalidExplicitContractDates } from "../../../tactics/domain/contract-dates.js";
+import { object } from "../../../tactics/domain/lineup.js";
 
 const worldTables = ["save_world_initializations","save_worlds","save_controlled_club_history","save_world_division_states","save_world_clubs","save_world_players","save_world_player_contracts","save_world_player_overrides","save_world_player_contract_overrides","save_world_club_overrides","save_world_editions","save_world_matches","save_world_standings","save_tactics","save_tactics_choices","save_finance_openings","save_finance_transactions","save_finance_entries","save_finance_obligations","save_finance_ai_payroll_groups","save_finance_ai_payroll_details","save_finance_ai_revenue_groups","save_finance_ai_revenue_details","save_finance_ai_daily_postings","save_finance_ai_late_settlements","save_finance_ai_journal_entries","save_finance_obligation_alerts","save_finance_salary_terms","save_finance_salary_cuts","save_finance_recurring_progress","save_finance_recurring_schedule_progress","save_contract_expiry_alerts","command_receipts","events","event_outbox",...calendarRecoveryTables] as const;
 const catalogTables = ["catalog_import_versions","catalog_root_data","catalog_countries","catalog_divisions","catalog_clubs","catalog_stadiums","catalog_coaches","catalog_players","catalog_player_positions","identity_occurrence_assignments","catalog_alignment_editions"] as const;
@@ -136,6 +138,31 @@ export class PostgresSaveRecovery {
     ) AS present`,[base.sourceSha256,base.projectionVersion,base.rulesVersion,
       base.playerCount,base.clubCount,base.calendarRowCount]);
     if (!result.rows[0]?.present) throw new Error("RECOVERY_PREPARED_BASE_UNAVAILABLE");
+    // Prepared saves link to the immutable catalog. Use the overrides in the
+    // copy, even when the source save has since changed or been deleted.
+    if (await this.countInvalidCatalogContractDates(client, base, snapshot.tables) > 0) {
+      throw new Error("CONTRACT_DATES_INVALID");
+    }
+  }
+
+  private async countInvalidCatalogContractDates(client: PoolClient,
+    base: NonNullable<RecoverySnapshot["sharedWorldBase"]>, tables: RecoverySnapshot["tables"]): Promise<number> {
+    const { rows } = await client.query<{ occurrence_id: string; original_club_id: string | null; startsOn: unknown; endsOn: unknown }>(
+      `SELECT p.occurrence_id,p.original_club_id,c.contract_data->'startsOn' AS "startsOn",c.contract_data->'endsOn' AS "endsOn"
+       FROM catalog_world_player_base p JOIN catalog_players c ON c.source_sha256=p.source_sha256 AND c.id=p.occurrence_id
+       WHERE p.source_sha256=$1 AND p.projection_version=$2
+         AND (c.contract_data->>'startsOn' IS NOT NULL OR c.contract_data->>'endsOn' IS NOT NULL)`,
+      [base.sourceSha256, base.projectionVersion]);
+    const overrides = new Map((tables.save_world_player_overrides ?? []).map(row => [row.occurrence_id, row]));
+    let invalid = 0;
+    for (const row of rows) {
+      const override = overrides.get(row.occurrence_id);
+      const currentClub = override?.club_override_present === true ? override.club_id : row.original_club_id;
+      if (currentClub !== null && !Object.hasOwn(object(override?.state_overrides), "contractData") && hasInvalidExplicitContractDates(row)) {
+        invalid++;
+      }
+    }
+    return invalid;
   }
 
   private report(snapshot: RecoverySnapshot) {
@@ -204,6 +231,7 @@ export class PostgresSaveRecovery {
         invalidClubOverrides:Number(row.invalid_club_overrides)
       };
       if (sharedWorldBase) {
+        sharedWorldBase.invalidCatalogContractDates = await this.countInvalidCatalogContractDates(client, sharedWorldBase, tables);
         const referenced = await client.query<{ club_id: string }>(
           `SELECT DISTINCT catalog.id AS club_id
              FROM catalog_clubs catalog

@@ -32,6 +32,7 @@ export interface RecoverySnapshot {
     invalidPlayerOverrides: number;
     invalidContractOverrides: number;
     invalidClubOverrides: number;
+    invalidCatalogContractDates?: number;
   };
 }
 
@@ -230,6 +231,11 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
       base.clubCount!==base.actualClubCount || base.calendarRowCount!==base.actualCalendarRowCount ||
       base.calendarRowCount!==base.divisionCount*12 || !base.selectedClubExists ||
       base.invalidPlayerOverrides!==0 || base.invalidContractOverrides!==0 || base.invalidClubOverrides!==0) issues.push("SHARED_WORLD_BASE_INVALID");
+    const invalidCatalogDates = base?.invalidCatalogContractDates;
+    if (invalidCatalogDates !== undefined) {
+      if (!Number.isSafeInteger(invalidCatalogDates) || invalidCatalogDates < 0) issues.push("SHARED_WORLD_BASE_INVALID");
+      else if (invalidCatalogDates > 0) issues.push("CONTRACT_DATES_INVALID");
+    }
     if (rows("save_world_players").length || rows("save_world_player_contracts").length || rows("save_world_clubs").length) issues.push("PREPARED_WORLD_HAS_DUPLICATED_SNAPSHOT");
     if (rows("save_world_division_states").length!==base?.divisionCount) issues.push("WORLD_CALENDAR_COUNT_INVALID");
     for(const override of rows("save_world_player_overrides")) {
