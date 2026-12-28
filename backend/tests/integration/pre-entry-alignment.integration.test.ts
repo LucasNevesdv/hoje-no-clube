@@ -96,7 +96,7 @@ it("alinha os dois calendários, conserva corte estrito e retoma após perda rea
  try{const failed=await recovery.copy(annual,`${destination}-incompatible`);expect(failed.usable).toBe(false);expect(failed.diagnostics[0]).toContain("UNSUPPORTED_SAVE_FORMAT");await expect(recovery.loadCopy(`${destination}-incompatible`)).rejects.toThrow("diagnóstico");expect((await admin.query("SELECT save_schema_version FROM saves WHERE id=$1",[annual])).rows[0]?.save_schema_version).toBe(999);}
  finally{await admin.query("UPDATE saves SET save_schema_version=2 WHERE id=$1",[annual]);}
  await admin.query("UPDATE saves SET save_schema_version=1 WHERE id=$1",[annual]);
- try{expect((await recovery.copy(annual,`${destination}-legacy`)).transformations).toHaveLength(1);expect((await recovery.loadCopy(`${destination}-legacy`)).formatVersion).toBe(2);expect((await admin.query("SELECT save_schema_version FROM saves WHERE id=$1",[annual])).rows[0]?.save_schema_version).toBe(1);}
+ try{expect((await recovery.copy(annual,`${destination}-legacy`)).transformations).toHaveLength(1);expect((await recovery.loadCopy(`${destination}-legacy`)).formatVersion).toBe(3);expect((await admin.query("SELECT save_schema_version FROM saves WHERE id=$1",[annual])).rows[0]?.save_schema_version).toBe(1);}
  finally{await admin.query("UPDATE saves SET save_schema_version=2 WHERE id=$1",[annual]);}
  const corruption=await admin.connect();
  try{

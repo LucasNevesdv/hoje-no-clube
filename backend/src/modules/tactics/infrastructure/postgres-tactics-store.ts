@@ -48,10 +48,9 @@ export class PostgresTacticsStore implements TacticsStore {
   async match(c:SaveContext,clubId:string,worldDate:string,id?:string|null):Promise<MatchContext|null> {
     if(id===null)return null;
     const r=await this.db.query<{match_id:string;edition_id:string;competition_id:string;competition_name:string;match_date:string;opponent:string;opponent_name:string|null}>(
-      `SELECT m.match_id,m.edition_id,e.definition->'edition'->>'competitionId' AS competition_id,
-       COALESCE(e.definition->'edition'->>'name',e.definition->'edition'->>'competitionName',e.definition->'edition'->>'competitionId') AS competition_name,m.match_date::text,
+      `SELECT m.match_id,m.edition_id,m.competition_id,m.competition_name,m.match_date::text,
        CASE WHEN m.home_club_id=$3 THEN m.away_club_id ELSE m.home_club_id END AS opponent,opponent_club.name AS opponent_name
-       FROM save_world_matches m JOIN save_world_editions e USING(account_id,save_id,edition_id)
+       FROM save_world_calendar_matches m
        JOIN saves s ON s.account_id=m.account_id AND s.id=m.save_id
        LEFT JOIN catalog_clubs opponent_club ON opponent_club.source_sha256=s.catalog_version_sha256 AND opponent_club.id=CASE WHEN m.home_club_id=$3 THEN m.away_club_id ELSE m.home_club_id END
        WHERE m.account_id=$1 AND m.save_id=$2 AND (m.home_club_id=$3 OR m.away_club_id=$3)
@@ -64,10 +63,9 @@ export class PostgresTacticsStore implements TacticsStore {
   }
   async upcomingMatches(c:SaveContext,clubId:string,worldDate:string):Promise<MatchContext[]> {
     const r=await this.db.query<{match_id:string;edition_id:string;competition_id:string;competition_name:string;match_date:string;opponent:string;opponent_name:string|null}>(
-      `SELECT m.match_id,m.edition_id,e.definition->'edition'->>'competitionId' AS competition_id,
-       COALESCE(e.definition->'edition'->>'name',e.definition->'edition'->>'competitionName',e.definition->'edition'->>'competitionId') AS competition_name,m.match_date::text,
+      `SELECT m.match_id,m.edition_id,m.competition_id,m.competition_name,m.match_date::text,
        CASE WHEN m.home_club_id=$3 THEN m.away_club_id ELSE m.home_club_id END AS opponent,opponent_club.name AS opponent_name
-       FROM save_world_matches m JOIN save_world_editions e USING(account_id,save_id,edition_id)
+       FROM save_world_calendar_matches m
        JOIN saves s ON s.account_id=m.account_id AND s.id=m.save_id
        LEFT JOIN catalog_clubs opponent_club ON opponent_club.source_sha256=s.catalog_version_sha256 AND opponent_club.id=CASE WHEN m.home_club_id=$3 THEN m.away_club_id ELSE m.home_club_id END
        WHERE m.account_id=$1 AND m.save_id=$2 AND (m.home_club_id=$3 OR m.away_club_id=$3)

@@ -1,4 +1,5 @@
 import type { JsonValue } from "./model.js";
+import { diagnoseCalendarRecovery } from "./recovery-calendar.js";
 import {normalizeLineupRoles,object,validateLineup,type Lineup} from "../../tactics/domain/lineup.js";
 import {hasInvalidExplicitContractDates} from "../../tactics/domain/contract-dates.js";
 import { calculateStandings, storedSportVersion, type AlignmentDefinition, type MatchResult } from "../../world-initialization/domain/pre-entry-sport.js";
@@ -80,8 +81,8 @@ export function upgradeRecoveryCopy(source: RecoverySnapshot): RecoverySnapshot 
     copy.save.manager_name = copy.save.name;
     copy.transformations.push("legacy-save-name-to-manager-name: preserve the player's original text; do not derive it from login");
   }
-  if (copy.formatVersion === 1) {
-    copy.formatVersion = 2;
+  if (copy.formatVersion === 1 || (copy.formatVersion === 3 && copy.save.save_schema_version === 1)) {
+    if (copy.formatVersion === 1) copy.formatVersion = 2;
     copy.save.save_schema_version = 2;
     copy.transformations.push("known-v1-to-v2: preserve world date, contracts and history; empty sporting collections stay empty");
   }
@@ -112,7 +113,7 @@ function postingForValidation(source: SnapshotRow, issues: string[]): SnapshotRo
 }
 
 export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
-  if (![1,2].includes(snapshot.formatVersion)) return [`UNSUPPORTED_SAVE_FORMAT: formato ${snapshot.formatVersion}; original preservado.`];
+  if (![1,2,3].includes(snapshot.formatVersion)) return [`UNSUPPORTED_SAVE_FORMAT: formato ${snapshot.formatVersion}; original preservado.`];
   const issues: string[] = [];
   const rows = (table: string) => snapshot.tables[table] ?? [];
   const save = snapshot.save;
@@ -976,6 +977,7 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
       if (!actual || actual.length!==expected.length || expected.some((row,i)=>Object.entries(row).some(([key,value])=>actual[i]?.[key]!==value))) issues.push("STANDINGS_DIVERGED");
     }
   }
+  issues.push(...diagnoseCalendarRecovery(snapshot.formatVersion, save, snapshot.tables, hasCatalogClub));
   return [...new Set(issues)];
 }
 

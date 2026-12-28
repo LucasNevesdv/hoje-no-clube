@@ -28,7 +28,7 @@ export interface CalendarFixture extends CalendarMatchRef {
   rulesVersion?: string;
   groupId?: string;
   round: number;
-  leg: number;
+  leg: number | null;
   homeClubId: string;
   awayClubId: string;
   venueId: string | null;
@@ -113,7 +113,7 @@ export interface CalendarDiagnostic {
 export interface CalendarAppointment {
   fixture: CalendarFixture;
   date: string;
-  physicalVenueId: string;
+  physicalVenueId: string | null;
   /** Kept from the prior publication when a new version of its component could not be validated. */
   retained?: boolean;
   retainedFrom?: { catalogVersion: string; policyVersion: string; policySource: string };

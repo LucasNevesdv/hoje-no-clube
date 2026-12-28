@@ -123,7 +123,7 @@ export function prepareCalendar(input: CalendarInput, previous?: CalendarPlan,
     if (!id(fixture.editionId) || !id(fixture.matchId) || !id(fixture.phaseId) || !id(fixture.competitionId) ||
         !id(fixture.homeClubId) || !id(fixture.awayClubId) || fixture.homeClubId === fixture.awayClubId ||
         (fixture.groupId !== undefined && !id(fixture.groupId)) || (fixture.rulesVersion !== undefined && !id(fixture.rulesVersion)) ||
-        !Number.isSafeInteger(fixture.round) || fixture.round < 1 || !Number.isSafeInteger(fixture.leg) || fixture.leg < 1 ||
+        !Number.isSafeInteger(fixture.round) || fixture.round < 1 || fixture.leg === null || !Number.isSafeInteger(fixture.leg) || fixture.leg < 1 ||
         !["scheduled", "confirmed", "postponed", "unconfirmed"].includes(fixture.status) ||
         (fixture.plannedDate !== null && !isDateOnly(fixture.plannedDate)) ||
         (fixture.window !== null && !window) || (fixture.notBefore !== undefined && !isDateOnly(fixture.notBefore)) ||
@@ -191,7 +191,7 @@ export function calendarComponents(data: PreparedCalendar, previous?: CalendarPl
     if (old) days.push(dayNumber(old.date));
     const finite = days.filter(Number.isFinite);
     const resources = new Set(row.resources);
-    if (old) resources.add(venueResource(old.physicalVenueId));
+    if (old?.physicalVenueId) resources.add(venueResource(old.physicalVenueId));
     for (const resource of resources) {
       const list = byResource.get(resource) ?? [];
       if (finite.length) list.push({ row, first: Math.min(...finite), last: Math.max(...finite) });

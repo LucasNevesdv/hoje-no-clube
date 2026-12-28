@@ -30,9 +30,11 @@ import {createFinanceRecurringWorker} from "../modules/finance/application/finan
 import { WorldAdvance } from "../modules/world-time/application/world-advance.js";
 import { PostgresWorldAdvanceJobQueue } from "../modules/world-time/infrastructure/postgres/postgres-world-time-store.js";
 import { createCompetitionCalendarScheduler } from "../workers/scheduler/competition-calendar.js";
+import { PostgresCalendarStore } from "../modules/competition-catalog/infrastructure/postgres/postgres-calendar-store.js";
+import type { CalendarPublicationPort } from "../modules/competition-catalog/application/competition-calendar.js";
 
-export function createWorkerSchedulingServices() {
-  return { competitionCalendarScheduler: createCompetitionCalendarScheduler() };
+export function createWorkerSchedulingServices(store?: CalendarPublicationPort) {
+  return { competitionCalendarScheduler: createCompetitionCalendarScheduler(store) };
 }
 
 export function createBackendComposition(target: DatabaseTarget = "development") {
@@ -110,7 +112,7 @@ export function createBackendComposition(target: DatabaseTarget = "development")
       dailyDiagnostics), dailyDiagnostics);
   return {
     application,
-    ...createWorkerSchedulingServices(),
+    ...createWorkerSchedulingServices(new PostgresCalendarStore(pool)),
     savesApplication,
     worldInitializationWorker,
     catalogApplication,

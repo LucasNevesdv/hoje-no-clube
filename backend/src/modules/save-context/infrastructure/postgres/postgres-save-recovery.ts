@@ -1,8 +1,10 @@
 import { createHash, randomUUID } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
 import { diagnoseSnapshot, loadSaveSnapshot, upgradeRecoveryCopy, type RecoverySnapshot, type SnapshotRow } from "../../domain/recovery-snapshot.js";
+import { calendarRecoveryTables } from "../../domain/recovery-calendar.js";
+import { calendarCanonical } from "../../../competition-catalog/domain/calendar/revision-delta.js";
 
-const worldTables = ["save_world_initializations","save_worlds","save_controlled_club_history","save_world_division_states","save_world_clubs","save_world_players","save_world_player_contracts","save_world_player_overrides","save_world_player_contract_overrides","save_world_club_overrides","save_world_editions","save_world_matches","save_world_standings","save_tactics","save_tactics_choices","save_finance_openings","save_finance_transactions","save_finance_entries","save_finance_obligations","save_finance_ai_payroll_groups","save_finance_ai_payroll_details","save_finance_ai_revenue_groups","save_finance_ai_revenue_details","save_finance_ai_daily_postings","save_finance_ai_late_settlements","save_finance_ai_journal_entries","save_finance_obligation_alerts","save_finance_salary_terms","save_finance_salary_cuts","save_finance_recurring_progress","save_finance_recurring_schedule_progress","save_contract_expiry_alerts","command_receipts","events","event_outbox"] as const;
+const worldTables = ["save_world_initializations","save_worlds","save_controlled_club_history","save_world_division_states","save_world_clubs","save_world_players","save_world_player_contracts","save_world_player_overrides","save_world_player_contract_overrides","save_world_club_overrides","save_world_editions","save_world_matches","save_world_standings","save_tactics","save_tactics_choices","save_finance_openings","save_finance_transactions","save_finance_entries","save_finance_obligations","save_finance_ai_payroll_groups","save_finance_ai_payroll_details","save_finance_ai_revenue_groups","save_finance_ai_revenue_details","save_finance_ai_daily_postings","save_finance_ai_late_settlements","save_finance_ai_journal_entries","save_finance_obligation_alerts","save_finance_salary_terms","save_finance_salary_cuts","save_finance_recurring_progress","save_finance_recurring_schedule_progress","save_contract_expiry_alerts","command_receipts","events","event_outbox",...calendarRecoveryTables] as const;
 const catalogTables = ["catalog_import_versions","catalog_root_data","catalog_countries","catalog_divisions","catalog_clubs","catalog_stadiums","catalog_coaches","catalog_players","catalog_player_positions","identity_occurrence_assignments","catalog_alignment_editions"] as const;
 const chunkBytes = 4 * 1024 * 1024;
 // A full official QA snapshot_v1 measured 360,226,111 UTF-8 bytes. The 512 MiB
@@ -31,12 +33,12 @@ export class PostgresSaveRecovery {
         throw new Error(`RECOVERY_SNAPSHOT_SIZE_LIMIT_EXCEEDED:${serializedBytes}`);
       const encoded = Buffer.from(serialized, "utf8");
       if (encoded.length <= chunkBytes) {
-        await client.query(`INSERT INTO save_recovery_copies(id,destination,source_save_id,source_account_id,source_revision,source_format_version,catalog_version,status,diagnostics,snapshot)
-          VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`, [id,destination,saveId,original.save.account_id,String(original.save.revision),original.sourceFormatVersion,original.save.catalog_version_sha256,report.usable?"usable":"diagnostic",JSON.stringify(report.diagnostics),encoded.toString("utf8")]);
+        await client.query(`INSERT INTO save_recovery_copies(id,destination,source_save_id,source_account_id,source_revision,source_format_version,catalog_version,status,diagnostics,snapshot,snapshot_format_version,inline_snapshot_sha256)
+          VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,3,$11)`, [id,destination,saveId,original.save.account_id,String(original.save.revision),original.sourceFormatVersion,original.save.catalog_version_sha256,report.usable?"usable":"diagnostic",JSON.stringify(report.diagnostics),encoded.toString("utf8"),sha256(Buffer.from(calendarCanonical(snapshot)))]);
       } else {
         const count = Math.ceil(encoded.length / chunkBytes);
-        await client.query(`INSERT INTO save_recovery_copies(id,destination,source_save_id,source_account_id,source_revision,source_format_version,catalog_version,status,diagnostics,snapshot,storage_mode,chunk_count,total_bytes,payload_sha256)
-          VALUES($1,$2,$3,$4,$5,$6,$7,'diagnostic',$8,NULL,'chunked',$9,$10,$11)`,
+        await client.query(`INSERT INTO save_recovery_copies(id,destination,source_save_id,source_account_id,source_revision,source_format_version,catalog_version,status,diagnostics,snapshot,storage_mode,chunk_count,total_bytes,payload_sha256,snapshot_format_version)
+          VALUES($1,$2,$3,$4,$5,$6,$7,'diagnostic',$8,NULL,'chunked',$9,$10,$11,3)`,
           [id,destination,saveId,original.save.account_id,String(original.save.revision),original.sourceFormatVersion,
             original.save.catalog_version_sha256,JSON.stringify(report.diagnostics),count,encoded.length,sha256(encoded)]);
         for (let ordinal=0;ordinal<count;ordinal++) {
@@ -57,12 +59,22 @@ export class PostgresSaveRecovery {
   async loadCopy(destination: string): Promise<RecoverySnapshot> {
     return this.transaction(async client=>{
       const result = await client.query<{id:string;status:string;snapshot:RecoverySnapshot|null;
-        storage_mode:string;chunk_count:number|null;total_bytes:string|null;payload_sha256:string|null}>(
-        "SELECT id,status,snapshot,storage_mode,chunk_count,total_bytes::text,payload_sha256 FROM save_recovery_copies WHERE destination=$1",[destination]);
+        storage_mode:string;chunk_count:number|null;total_bytes:string|null;payload_sha256:string|null;
+        snapshot_format_version:number|null;inline_snapshot_sha256:string|null}>(
+        "SELECT id,status,snapshot,storage_mode,chunk_count,total_bytes::text,payload_sha256,snapshot_format_version,inline_snapshot_sha256 FROM save_recovery_copies WHERE destination=$1",[destination]);
       const row = result.rows[0];
       if (!row) throw new Error("Cópia de recuperação não encontrada.");
       if (row.status!=="usable") throw new Error("A cópia é somente diagnóstico e não pode ser carregada.");
+      const verifyFormat = (snapshot: RecoverySnapshot) => {
+        if (row.snapshot_format_version === null ? snapshot.formatVersion >= 3 : snapshot.formatVersion !== row.snapshot_format_version) {
+          throw new Error("RECOVERY_SNAPSHOT_FORMAT_MISMATCH");
+        }
+      };
       if (row.storage_mode==="inline" && row.snapshot) {
+        verifyFormat(row.snapshot);
+        if (row.snapshot_format_version === 3 && sha256(Buffer.from(calendarCanonical(row.snapshot))) !== row.inline_snapshot_sha256) {
+          throw new Error("RECOVERY_INLINE_SNAPSHOT_HASH_MISMATCH");
+        }
         const snapshot=loadSaveSnapshot(row.snapshot);
         await this.ensurePreparedBaseAvailable(client,snapshot);
         return snapshot;
@@ -100,6 +112,7 @@ export class PostgresSaveRecovery {
       let snapshot:RecoverySnapshot;
       try { snapshot=JSON.parse(Buffer.concat(parts).toString("utf8")) as RecoverySnapshot; }
       catch { throw new Error("RECOVERY_SNAPSHOT_JSON_INVALID"); }
+      verifyFormat(snapshot);
       const loaded=loadSaveSnapshot(snapshot);
       await this.ensurePreparedBaseAvailable(client,loaded);
       return loaded;
@@ -213,6 +226,10 @@ export class PostgresSaveRecovery {
                UNION SELECT club_id FROM save_finance_entries WHERE account_id=$1 AND save_id=$2
                UNION SELECT counterparty_club_id FROM save_finance_entries
                       WHERE account_id=$1 AND save_id=$2 AND counterparty_club_id IS NOT NULL
+               UNION SELECT home_club_id FROM save_world_matches WHERE account_id=$1 AND save_id=$2
+               UNION SELECT away_club_id FROM save_world_matches WHERE account_id=$1 AND save_id=$2
+               UNION SELECT home_club_id FROM save_calendar_match_dates WHERE account_id=$1 AND save_id=$2
+               UNION SELECT away_club_id FROM save_calendar_match_dates WHERE account_id=$1 AND save_id=$2
                UNION SELECT $4::text
                UNION SELECT $5::text
              ) referenced ON referenced.club_id=catalog.id
@@ -233,7 +250,7 @@ export class PostgresSaveRecovery {
       const versions=await client.query<{row:SnapshotRow}>(`SELECT to_jsonb(t) AS row FROM catalog_world_base_versions t WHERE source_sha256=$1 AND projection_version=$2`,[source.row.catalog_version_sha256,world.world_base_version]);
       tables.catalog_world_base_versions=versions.rows.map(row=>row.row);
     }
-    return {database:source.database,formatVersion:Number(source.row.save_schema_version),sourceFormatVersion:Number(source.row.save_schema_version),transformations:[],save:source.row,tables,...(sharedWorldBase?{sharedWorldBase}:{})};
+    return {database:source.database,formatVersion:3,sourceFormatVersion:Number(source.row.save_schema_version),transformations:[],save:source.row,tables,...(sharedWorldBase?{sharedWorldBase}:{})};
   }
 
   private async transaction<T>(operation:(client:PoolClient)=>Promise<T>):Promise<T>{

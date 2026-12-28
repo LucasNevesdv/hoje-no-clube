@@ -2,9 +2,10 @@ import type { SaveContext } from "../../save-context/domain/model.js";
 import { isDateOnly } from "../domain/validate.js";
 import type { CalendarOverride } from "../domain/calendar/constraints.js";
 import {
-  calendarMatchKey, compareCalendarId, type CalendarInput, type CalendarMatchRef, type CalendarPlan
+  calendarMatchKey, compareCalendarId, type CalendarAppointment, type CalendarInput, type CalendarMatchRef, type CalendarPlan
 } from "../domain/calendar/model.js";
 import { planCompetitionCalendar } from "../domain/calendar/planner.js";
+import { calendarCanonical as canonical } from "../domain/calendar/revision-delta.js";
 import { nextCompetitionAppointment, queryCompetitionCalendar, type CalendarQuery } from "../domain/calendar/views.js";
 
 interface CalendarCommand {
@@ -56,15 +57,14 @@ export interface CalendarPublicationPort {
   read(scope: SaveContext): Promise<CalendarPublication | null>;
   /** Read the query projection without loading history or receipts, when supported. */
   readPlan?(scope: SaveContext): Promise<Pick<CalendarPublication, "revision" | "plan"> | null>;
+  readNext?(scope: SaveContext, clubId: string, onOrAfter?: string): Promise<CalendarAppointment | null>;
+  /** Command state can omit prior revisions when receipts are stored separately. */
+  readForCommand?(scope: SaveContext): Promise<CalendarPublication | null>;
+  readReceipt?(scope: SaveContext, key: string, signature: string): Promise<CalendarCommandResult | null>;
   compareAndSwap(scope: SaveContext, expectedRevision: number, next: CalendarPublication): Promise<boolean>;
 }
 
 const sameScope = (one: SaveContext, other: SaveContext) => one.accountId === other.accountId && one.saveId === other.saveId;
-
-function canonical(value: unknown): string {
-  return JSON.stringify(value, (_key, item: unknown) => item && typeof item === "object" && !Array.isArray(item)
-    ? Object.fromEntries(Object.entries(item).sort(([a], [b]) => compareCalendarId(a, b))) : item);
-}
 
 function ordered<T>(items: readonly T[], getKey: (item: T) => string): T[] {
   return [...items].sort((a, b) => compareCalendarId(getKey(a), getKey(b)) || compareCalendarId(canonical(a), canonical(b)));
@@ -188,13 +188,16 @@ export class CompetitionCalendarApplication {
   }
 
   async next(scope: SaveContext, clubId: string, onOrAfter?: string) {
+    if (!scope.accountId.trim() || !scope.saveId.trim()) throw new Error("CALENDAR_SCOPE_REQUIRED");
+    if (onOrAfter !== undefined && !isDateOnly(onOrAfter)) throw new Error("CALENDAR_INVALID_DATE");
+    if (this.store.readNext) return this.store.readNext(scope, clubId, onOrAfter);
     const publication = await this.readPlan(scope);
     return publication ? nextCompetitionAppointment(publication.plan, clubId, onOrAfter) : null;
   }
 
-  private async read(scope: SaveContext) {
+  private async read(scope: SaveContext, forCommand = false) {
     if (!scope.accountId.trim() || !scope.saveId.trim()) throw new Error("CALENDAR_SCOPE_REQUIRED");
-    const publication = await this.store.read(scope);
+    const publication = forCommand && this.store.readForCommand ? await this.store.readForCommand(scope) : await this.store.read(scope);
     if (publication && (!sameScope(scope, publication.source.scope) || !sameScope(scope, publication.plan.scope))) {
       throw new Error("CALENDAR_SCOPE_MISMATCH");
     }
@@ -223,11 +226,23 @@ export class CompetitionCalendarApplication {
       if (prior && prior.signature !== signature) throw new Error("CALENDAR_RECEIPT_CONFLICT");
       return prior && structuredClone(prior.response);
     };
-    const current = await this.read(scope);
+    if (!scope.accountId.trim() || !scope.saveId.trim()) throw new Error("CALENDAR_SCOPE_REQUIRED");
+    const fromReceipt = () => this.store.readReceipt
+      ? this.store.readReceipt(scope, request.key, signature)
+      : this.read(scope, true).then(receipt);
+    if (this.store.readReceipt) {
+      const recorded = await fromReceipt();
+      if (recorded) return recorded;
+    }
+    const current = await this.read(scope, true);
     const repeated = receipt(current);
     if (repeated) return repeated;
     const revision = current?.revision ?? 0;
-    if (revision !== request.expectedRevision) throw new Error("CALENDAR_STALE_REVISION");
+    if (revision !== request.expectedRevision) {
+      const committed = await fromReceipt();
+      if (committed) return committed;
+      throw new Error("CALENDAR_STALE_REVISION");
+    }
     const proposal = propose(current);
     if (!proposal.authorized) return { status: "rejected", revision, plan: proposal.plan, changes: [] };
     const changes = changesFor(current, proposal.plan, revision + 1, proposal.reason, proposal.input, proposal.target);
@@ -236,7 +251,7 @@ export class CompetitionCalendarApplication {
       history: [...current?.history ?? [], ...changes],
       receipts: [...current?.receipts ?? [], { key: request.key, signature, response }] };
     if (await this.store.compareAndSwap(scope, revision, next)) return structuredClone(response);
-    const raced = receipt(await this.read(scope));
+    const raced = await fromReceipt();
     if (raced) return raced;
     throw new Error("CALENDAR_STALE_REVISION");
   }

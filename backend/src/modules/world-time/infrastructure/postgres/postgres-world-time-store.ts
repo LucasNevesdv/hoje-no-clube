@@ -52,7 +52,7 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
   }
 
   async readNextMatch(context: SaveContext, clubId: string, from: string) {
-    const result = await this.executor.query<{ match_id: string; match_date: string }>(`SELECT match_id,match_date::text FROM save_world_matches
+    const result = await this.executor.query<{ match_id: string; match_date: string }>(`SELECT match_id,match_date::text FROM save_world_calendar_matches
       WHERE account_id=$1 AND save_id=$2 AND state='scheduled' AND (home_club_id=$3 OR away_club_id=$3)
       AND match_date >= $4::date ORDER BY match_date,match_id LIMIT 1`, [context.accountId,context.saveId,clubId,from]);
     return result.rows[0] ?? null;
@@ -81,10 +81,12 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
 
   async readRosterContracts(context: SaveContext, clubId: string): Promise<WorldAdvanceRosterContract[]> {
     const roster = await new PostgresWorldStateReader(this.executor).getRoster(context, clubId);
-    return roster.players.map(player => ({ occurrenceId: player.occurrenceId,
-      monthlySalaryCents: player.contract?.monthlySalaryCents ?? "0",
-      startsOn: player.contract?.remaining.startsOn ?? null,
-      endsOn: player.contract?.remaining.endsOn ?? null }));
+    return roster.players.map(player => {
+      const duration = player.contract?.remaining;
+      return { occurrenceId: player.occurrenceId, monthlySalaryCents: player.contract?.monthlySalaryCents ?? "0",
+        startsOn: duration?.state !== "unknown" ? duration?.startsOn ?? null : null,
+        endsOn: duration?.state !== "unknown" ? duration?.endsOn ?? null : null };
+    });
   }
 
   async readSalaryTerms(context: SaveContext, clubId: string, worldDate: string): Promise<EffectiveSalaryTerm[]> {
@@ -198,7 +200,7 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
   }
 
   async findMatchBarrier(context: SaveContext, clubId: string, onOrBefore: string) {
-    const result = await this.executor.query<{ match_id: string }>(`SELECT match_id FROM save_world_matches WHERE account_id=$1 AND save_id=$2
+    const result = await this.executor.query<{ match_id: string }>(`SELECT match_id FROM save_world_calendar_matches WHERE account_id=$1 AND save_id=$2
       AND state='scheduled' AND (home_club_id=$3 OR away_club_id=$3) AND match_date<=$4::date
       ORDER BY match_date,match_id LIMIT 1`,[context.accountId,context.saveId,clubId,onOrBefore]);
     return result.rows[0] ?? null;
@@ -332,7 +334,7 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
   }
 
   async findMatchOnDate(context: SaveContext, clubId: string, date: string) {
-    const result = await this.executor.query<{ match_id: string }>(`SELECT match_id FROM save_world_matches WHERE account_id=$1 AND save_id=$2
+    const result = await this.executor.query<{ match_id: string }>(`SELECT match_id FROM save_world_calendar_matches WHERE account_id=$1 AND save_id=$2
       AND state='scheduled' AND match_date=$3::date AND (home_club_id=$4 OR away_club_id=$4) ORDER BY match_id LIMIT 1`,
     [context.accountId,context.saveId,date,clubId]);
     return result.rows[0] ?? null;

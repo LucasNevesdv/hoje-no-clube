@@ -123,6 +123,8 @@ export class PostgresSaveLifecycleStore implements SaveLifecycleStore {
       [context.accountId, context.saveId, revision.toString()]
     );
     this.requireUpdated(result.rowCount);
+    await this.executor.query("DELETE FROM save_calendar_publications WHERE account_id=$1 AND save_id=$2",
+      [context.accountId, context.saveId]);
   }
 
   private selectColumns(includeClubCash = false): string {
