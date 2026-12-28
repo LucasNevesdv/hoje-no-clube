@@ -1,10 +1,10 @@
 # TASK-026 — Motor de copas e fases combinadas
 
-**Estado: `PRONTA_PARA_REVISAO` — revisão corretiva R4 sobre a base `81e31c30512f58e7decc53bf889424b2c3f951e8`.**
+**Estado: `APROVADA` — revisão corretiva R4 sobre a base `81e31c30512f58e7decc53bf889424b2c3f951e8`.**
 **Ramo:** `homologação`
 **SHA de produto R4 publicado:** `4500e726691374be3a983007cd0a01c9b64acad3`.
 **Candidata auditada na R3:** `d46e94a8fdafeef8a3b7c3a81240c96345b337a2` (histórico).
-**Não representa aceite pessoal de Lucas. TASK-027 não iniciada.**
+**Aceite pessoal de Lucas registrado em 28/12/2026.** [Decisão](../decisoes/2026-12-28-aceite-task-026.md)
 
 ## Revisão corretiva R4
 
@@ -77,4 +77,4 @@ Não houve conexão ou escrita em PostgreSQL local, nem alteração em saves, `.
 
 ### Estado da entrega
 
-Os dois defeitos foram reproduzidos e as correções foram verificadas com os mesmos testes. A CI geral e a revisão independente passaram no SHA de produto. A TASK-026 fica disponível para revisão de Lucas, com seu aceite pessoal em aberto.
+Os dois defeitos foram reproduzidos e as correções foram verificadas com os mesmos testes. A CI geral e a revisão independente passaram no SHA de produto. Lucas aprovou pessoalmente a entrega na retomada da TASK-027.

@@ -796,12 +796,12 @@
       "Participante não joga duas vagas na mesma fase; fase seguinte só abre após predecessoras"
     ],
     "excluded": "Inventar regra do gol fora universal; simular partidas ou cadastrar torneios sem fonte.",
-    "extra": "Revisão corretiva R4 em 4500e726691374be3a983007cd0a01c9b64acad3. QA confirmou gol fora com etapa indefinida e duplicação na rota de semifinalistas; 122 testes aprovados sem pulos após a correção. Parecer GPT-6.2 Sol sem bloqueio de código, CI geral #110 verde. Workflows especializados da TASK-024 dispensados por escopo e não executados. Relatório em docs/entregas/TASK-026.md. Aceite pessoal de Lucas em aberto.",
+    "extra": "Revisão R4 em 4500e726691374be3a983007cd0a01c9b64acad3, fechamento em 35d7d78f2bb66a6180245dd260376ca0ddc2265b. Parecer GPT-6.2 Sol sem bloqueio, CIs gerais #110 e #111 verdes e 122 testes esportivos aprovados na retomada. Workflows especializados da TASK-024 dispensados por escopo. Aceite pessoal de Lucas em 28/12/2026, registrado em docs/decisoes/2026-12-28-aceite-task-026.md.",
     "deps": [
       "TASK-007",
       "TASK-025"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-026"
   },

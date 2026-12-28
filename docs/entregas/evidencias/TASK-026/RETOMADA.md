@@ -1,7 +1,7 @@
 # TASK-026 — retomada no PC T
 
 **Atualizado:** 28/12/2026
-**Estado:** `PRONTA_PARA_REVISAO`, sem aceite de Lucas.
+**Estado:** `APROVADA`, com [aceite pessoal de Lucas](../../../decisoes/2026-12-28-aceite-task-026.md) registrado após o fechamento R4.
 
 ## Revisão corretiva R4
 
