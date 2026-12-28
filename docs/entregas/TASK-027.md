@@ -106,3 +106,21 @@ A TASK-027 aguarda o aceite pessoal de Lucas. A TASK-028 segue `NAO_INICIADA`.
 ## Reabertura R4 no PC T
 
 O HEAD de entrada é `5e03be463740fa3586412786afe5b77814fb1823`. A decisão da R4 inclui agenda durável e recuperação, os HTTP 500, os 16 IDs históricos e defeitos reproduzidos em funcionalidades existentes. Os resultados da R3 permanecem registrados acima. [Decisão](../decisoes/2026-12-28-task027-r4-escopo.md) · [Retomada](evidencias/TASK-027/r4/RETOMADA.md) · [Matriz](evidencias/TASK-027/r4/qa16.json)
+
+### Agenda persistente e recuperação
+
+A publicação da agenda da R3 vivia no processo que a calculou. O teste no PC T reproduziu a perda ao consultar o save a partir de outro PID. A R4 grava a publicação, as alterações por partida, as revisões e os recibos por conta e carreira em uma transação PostgreSQL. O relógio e as táticas consultam a data efetiva. As migrations 0082 a 0084 separam a publicação corrente do histórico e indexam as consultas por clube e por data. O checkout Windows mantém os bytes das três migrations iguais aos do checkout Linux. [Durabilidade e migração](evidencias/TASK-027/r4/qa-durabilidade.md)
+
+A prova independente de leitura de processo ocorreu com 24 jogos. Outro processo leu a remarcação de 01 para 02/01 depois do restart físico do PostgreSQL, conservou revisão, motivo e histórico, e repetiu a operação sem nova escrita. O save vizinho e o jogo de origem ficaram intactos. Os dois formatos anteriores à migration e suas cópias abriram com a versão esportiva original. A criação nova usa a base preparada v3. [Inventário e fluxos verificados](evidencias/TASK-027/r4/inventario.md)
+
+### Respostas financeiras e regressões históricas
+
+Os 12 HTTP 500 reproduzidos vieram de gravações incompletas nas fixtures em três cenários. Quatro ocorreram ao reduzir um elenco de 50 para 49, duas na fixture de elenco vazio e seis no fluxo que reduz 50 para 22 para táticas. As fixtures agora fecham vínculo, contrato e corte na mesma transação. O resumo e o extrato conferem os centavos e o caso de saldo inicial sem lançamento de abertura. Estados inconsistentes confirmados em dois formatos de save retornam diagnóstico 409. Uma guarda inicial excessiva foi corrigida após a suíte ordinária demonstrar falha nos vencimentos naturais. O reteste financeiro específico devolveu zero 5xx reais. [Reprodução inicial](evidencias/TASK-027/r4/financeiro-antes.md) · [Reteste e guardas](evidencias/TASK-027/r4/financeiro-reteste.md)
+
+Seis IDs de interface tiveram defeitos reproduzidos, QA-15 a QA-17 e QA-21 a QA-23. QA-18 e QA-19 já passavam no caminho do jogador e foram preservados com controles adicionais. As 17 provas referentes a QA-35 a QA-42 produziram 15 falhas na base e passaram após o reparo. A sequência inclui os 187 testes esportivos e a comparação das 992 tuplas de edição, partida, mandante, visitante e data. [Matriz das 16 pendências](evidencias/TASK-027/r4/qa16.json) · [Regressões e capturas do navegador](evidencias/TASK-027/r4/qa-baseline.md)
+
+A primeira suíte Chromium integrada da R4 descobriu uma regressão de acessibilidade no papel do diálogo de exclusão, que bloqueou os cenários seriais seguintes. A correção restaurou o papel `alertdialog` e conservou o diálogo nativo. O cenário específico retestou rolagem de foco, Escape, foco restaurado, cancelamento sem efeito e confirmação com teclado em PostgreSQL real, com zero 5xx. [Cenário Chromium](../../frontend/tests/e2e/task027-r4-qa16.spec.ts)
+
+### Desempenho do relógio
+
+Na primeira rodada alternada com agenda persistente e índices, o dia comum mostrou acréscimo mediano pareado de 5,17 ms. O perfil isolou planejamento SQL repetido. Os statements preparados reduziram esse custo e continuaram a consultar a data vigente sob concorrência. Na comparação final de quatro meses pareados, a mediana em 116 dias comuns passou de 42,38 para 42,06 ms, a do fechamento financeiro de 2,304 para 2,260 s e a da virada civil de 45,15 para 43,21 ms. A soma mediana dos 31 avanços passou de 3,645 para 3,625 s. O máximo R4 no fechamento foi 2,409 s. O delta pareado dos dias comuns foi +0,36 ms. O ensaio é de backend no PC T e mede até a leitura depois do commit. [Método, limites e amostras](evidencias/TASK-027/r4/desempenho.md)

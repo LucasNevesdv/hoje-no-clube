@@ -39,6 +39,8 @@ Regras financeiras exigem centavos exatos, conciliação e idempotência. Toda a
 
 Toda cobertura de país/competição precisa funcionar, não apenas aparecer numa tela. Não simplificar o mundo removendo países, secundárias, calendário cruzado ou gestão dos clubes IA. Juniors não disputam campeonatos neste escopo.
 
+Alterações no calendário ou em dependências do avanço precisam preservar o desempenho de referência já aceito. Compare o avanço comum, o fechamento financeiro e a virada civil antes e depois, com a mesma carga e no mesmo ambiente. Separe o custo de cálculo, gravação e commit quando investigar uma regressão. Corrija toda regressão confirmada antes de concluir ou publicar a entrega.
+
 ## Testes e relatório
 
 Rodar testes apropriados e dizer quais rodaram. Mudança persistente exige integração com PostgreSQL real. UI exige uso real no navegador, estados de erro e tamanhos pertinentes. Aleatoriedade exige testes de distribuição e invariantes, não placares escolhidos a dedo.

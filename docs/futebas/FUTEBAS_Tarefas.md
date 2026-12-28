@@ -1449,6 +1449,8 @@ Inventar regra do gol fora universal; simular partidas ou cadastrar torneios sem
 
 **Resultado esperado:** Construir datas coerentes para clubes em várias competições.
 
+A revisão R4 autorizada inclui a agenda persistente por save, concorrência e recuperação, os HTTP 500 financeiros e os 16 IDs históricos delimitados na decisão. O avanço do relógio deve preservar o desempenho do PC T no caminho padrão, com comparação direta ao código anterior e proteção do fechamento financeiro. O jogador continua a usar as telas já entregues. [Escopo e evidências da revisão](../decisoes/2026-12-28-task027-r4-escopo.md)
+
 ### Fazer nesta task
 
 - Calendário anual da UI e temporada cruzada do domínio

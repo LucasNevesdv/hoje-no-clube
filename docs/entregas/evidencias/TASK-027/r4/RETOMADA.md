@@ -1,7 +1,9 @@
 # TASK-027 · retomada da R4 no PC T
 
-- Estado `EM_ANDAMENTO`. Base local e remota `5e03be463740fa3586412786afe5b77814fb1823`. Worktree `C:\w\t027r4`.
-- O histórico da R3 está preservado. A TASK-026 conserva o aceite de Lucas e a TASK-028 permanece `NAO_INICIADA`.
-- As CIs #115, #116 e #117 registraram 12 respostas 500 cada para o resumo mensal com `FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE`. Em cada log, oito apontam para a linha 163 e quatro para a linha 170 do carregador de contratos.
-- O coordenador abriu 16 registros individuais. Engenheiro e QA atuam no desenho e nas provas iniciais. [Matriz](qa16.json)
-- Próxima verificação: confirmar os 170 testes esportivos na base, reproduzir a perda entre processos e executar o E2E financeiro em PostgreSQL exclusivo de QA.
+- Estado `EM_ANDAMENTO`, base remota `5e03be463740fa3586412786afe5b77814fb1823`, worktree de integração `C:\w\t027r4`.
+- A agenda perdeu estado em outro processo na base. O recorte durável passou 8/8 após o reaproveitamento dos planos SQL. No restart físico, o leitor offline falhou por indisponibilidade e outro leitor recuperou a revisão 2 e a remarcação depois da volta. Os dois formatos de carreira legada e suas cópias foram conferidos. [Durabilidade](qa-durabilidade.md)
+- O financeiro reproduziu 12 HTTP 500 em três cenários. O recorte nativo passou 26/26 e o Chromium financeiro passou cinco provas com zero 5xx. Duas injeções controladas foram detectadas pelo observador e devolveram código 1 no ensaio temporário. [Antes](financeiro-antes.md) · [Reteste](financeiro-reteste.md)
+- Os 16 IDs históricos têm casos individuais. As 17 provas esportivas geraram 15 falhas na R3 e passaram na R4. No navegador, seis defeitos foram reproduzidos e dois IDs já atendiam ao comportamento esperado. A primeira suíte integrada encontrou o papel acessível do modal de exclusão ausente e a correção passou no caso QA-23 dedicado. [Matriz](qa16.json) · [Provas do QA](qa-baseline.md)
+- No PC T, quatro meses oficiais cruzados preservaram os limites do relógio. Medianas da R4 de 42,06 ms no dia comum, 2,260 s no fechamento e 43,21 ms na virada. [Medições](desempenho.md)
+- Próximos gates desta revisão em andamento: conclusão das suítes ordinárias em QA, publicação da candidata e verificação do mesmo SHA pela CI e pelo GPT-6.2 Sol.
+- Aceite da TASK-026 preservado. Aceite pessoal da TASK-027 em aberto. TASK-028 `NAO_INICIADA`.
