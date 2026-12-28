@@ -29,7 +29,11 @@ function fixture(model:1|2,scenario:"future"|"transferred"|"zero",options:{salar
   if(sql.includes("encode(random_seed"))rows=[{seed:"1234567890abcdef"}];
   else if(sql.includes("AS catalog_occurrence_id"))rows=zero?[]:[{...term,catalog_occurrence_id:"athlete",base_occurrence_id:"athlete",snapshot_occurrence_id:"athlete",original_club_id:"A",current_club_id:current,
    override_state:model===2&&!future?"active":null,override_club_id:model===2&&!future?"B":null,snapshot_contract_club_id:model===1?current:null}];
-  else if(sql.includes("array_agg(DISTINCT club_id)"))rows=zero?[]:[{subject_id:"athlete",effective_on:start,has_term:!options.futureCut,has_cut:!!options.futureCut,term_club_ids:options.futureCut?[]:["B"]}];
+  else if(sql.includes("array_agg(DISTINCT club_id)")){
+   const date=String(values?.[3]);
+   rows=zero?[]:[{subject_id:"athlete",effective_on:start,has_effective_cut:!!options.futureCut&&start<=date,
+    current_term_club_ids:!options.futureCut&&start<=date&&date<term.ends_on?["B"]:[]}];
+  }
   else if(sql.includes("FROM save_finance_salary_terms t WHERE"))rows=!zero&&!options.futureCut&&(values?.[2] as string[]).includes("B")?[term]:[];
   else if(sql.includes("current_club_id")){
    const clubs=values?.[model===1?3:4] as string[];

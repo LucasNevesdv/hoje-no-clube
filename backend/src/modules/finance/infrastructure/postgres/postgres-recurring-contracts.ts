@@ -3,7 +3,7 @@ import type { FinanceCareer } from "../../application/ports.js";
 import type { RecurringContracts } from "../../application/recurring-inputs.js";
 import { assignChosenClubContracts, drawOtherClubContractYears } from "../../../world-initialization/domain/initial-contracts.js";
 import { resolveContractDates, type resolveCareerOrigin } from "../../../tactics/domain/contract-dates.js";
-import { catalogMoneyCents, monthBounds, type EffectiveSalaryTerm } from "../../domain/recurring-contracts.js";
+import { catalogMoneyCents, FinancePlayerContractStateError, monthBounds, type EffectiveSalaryTerm } from "../../domain/recurring-contracts.js";
 interface QueryRows {
   query<Row extends Record<string, unknown>>(text: string, values?: readonly unknown[]): Promise<{ rows: Row[] }>;
 }
@@ -144,15 +144,24 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
   }
   mark('salaryTermStatesAndValidation');
   const affectedIds = players.rows.map(player => player.occurrence_id);
-  const cuts = await tx.query<{ subject_id: string; effective_on: string; has_term: boolean; has_cut: boolean; term_club_ids: string[] }>(
+  const cuts = await tx.query<{ subject_id: string; effective_on: string; has_effective_cut: boolean; current_term_club_ids: string[] }>(
+    // A future boundary can limit a projection. It cannot justify an override already effective today.
     `SELECT subject_id,min(effective_on)::text AS effective_on,
-       bool_or(source_kind='term') AS has_term,bool_or(source_kind='cut') AS has_cut,
-       COALESCE(array_agg(DISTINCT club_id) FILTER (WHERE source_kind='term'),ARRAY[]::text[]) AS term_club_ids FROM (
-       SELECT subject_id,starts_on AS effective_on,club_id,'term'::text AS source_kind FROM save_finance_salary_terms
-        WHERE account_id=$1 AND save_id=$2 AND kind='player' AND subject_id=ANY($3::text[])
-       UNION ALL SELECT subject_id,effective_on,NULL::text AS club_id,'cut'::text AS source_kind FROM save_finance_salary_cuts
-        WHERE account_id=$1 AND save_id=$2 AND kind='player' AND subject_id=ANY($3::text[])
-      ) x GROUP BY subject_id`, [context.accountId, context.saveId, affectedIds]);
+       bool_or(is_cut AND effective_on <= $4::date) AS has_effective_cut,
+       COALESCE(array_agg(DISTINCT club_id) FILTER (WHERE current_term),ARRAY[]::text[]) AS current_term_club_ids
+       FROM (
+         SELECT t.subject_id,t.starts_on AS effective_on,t.club_id,false AS is_cut,
+           (t.starts_on <= $4::date AND t.ends_on > $4::date AND NOT EXISTS (
+             SELECT 1 FROM save_finance_salary_cuts c
+             WHERE c.account_id=t.account_id AND c.save_id=t.save_id AND c.kind=t.kind
+               AND c.subject_id=t.subject_id AND c.effective_on > t.starts_on AND c.effective_on <= $4::date
+           )) AS current_term
+         FROM save_finance_salary_terms t
+         WHERE t.account_id=$1 AND t.save_id=$2 AND t.kind='player' AND t.subject_id=ANY($3::text[])
+         UNION ALL
+         SELECT subject_id,effective_on,NULL::text,true,false FROM save_finance_salary_cuts
+         WHERE account_id=$1 AND save_id=$2 AND kind='player' AND subject_id=ANY($3::text[])
+       ) x GROUP BY subject_id`, [context.accountId, context.saveId, affectedIds, career.worldDate]);
   mark('contractCuts');
   const firstCut = new Map(cuts.rows.map(row => [row.subject_id, row]));
   const initialYearEndCache = new Map<number,string>();
@@ -160,19 +169,19 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
     const transition = firstCut.get(player.occurrence_id);
     const clubChanged = player.current_club_id !== player.club_id;
     if (career.worldModel === 2 && clubChanged && (!player.club_override_present || player.override_state === null)) {
-      throw new Error("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
+      throw new FinancePlayerContractStateError("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
     }
     if ((player.override_state === "active" &&
-          (!transition?.has_term || !transition.term_club_ids.includes(player.current_club_id ?? "") ||
+          (!transition?.current_term_club_ids.includes(player.current_club_id ?? "") ||
             player.contract_override_club_id !== player.current_club_id || player.current_club_id === null)) ||
         (player.override_state === "released" &&
-          (!transition?.has_cut || player.current_club_id !== null || player.contract_override_club_id !== null))) {
-      throw new Error("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
+          (!transition?.has_effective_cut || player.current_club_id !== null || player.contract_override_club_id !== null))) {
+      throw new FinancePlayerContractStateError("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
     }
     if (career.worldModel === 1 && ((player.current_club_id !== null && player.contract_override_club_id !== player.current_club_id) ||
-      (clubChanged && (player.current_club_id === null ? !transition?.has_cut :
-        !transition?.has_term || !transition.term_club_ids.includes(player.current_club_id))))) {
-      throw new Error("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
+      (clubChanged && (player.current_club_id === null ? !transition?.has_effective_cut :
+        !transition?.current_term_club_ids.includes(player.current_club_id))))) {
+      throw new FinancePlayerContractStateError("FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE");
     }
     // A prepared-base contract override is a save-specific effective term. Its salary
     // is emitted only by save_finance_salary_terms; never reuse its salary as a base term.
@@ -186,11 +195,13 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
     const years = (storedInitial ? player.years_remaining : null) ?? (player.club_id === (career.initialClubId ?? career.selectedClubId)
       ? chosen.get(player.occurrence_id)?.yearsRemaining
       : drawOtherClubContractYears(seed, player.club_id, player.occurrence_id));
-    if (!years) throw new Error("FINANCE_RECURRING_INITIAL_CONTRACT_MISSING");
+    if (!years) throw new FinancePlayerContractStateError("FINANCE_RECURRING_INITIAL_CONTRACT_MISSING");
     const dates = resolveContractDates(player.contract_data, { yearsRemaining: years,
       assignmentKind: storedInitial ? player.assignment_kind ?? "other-club-draw" : "other-club-draw" }, origin,
       initialYearEndCache);
-    if (!dates.startsOn || !dates.endsOn) throw new Error("FINANCE_RECURRING_CONTRACT_DATES_MISSING");
+    if (dates.dateSource === "unknown" || !dates.startsOn || !dates.endsOn) {
+      throw new FinancePlayerContractStateError("FINANCE_RECURRING_CONTRACT_DATES_MISSING");
+    }
     const cut = transition?.effective_on;
     const end = cut && cut < dates.endsOn ? cut : dates.endsOn;
     const start = dates.startsOn < origin.date ? origin.date : dates.startsOn;
@@ -222,12 +233,12 @@ function validatePlayerSalaryTermTrajectory(worldModel: 1 | 2, worldDate: string
     const state = terms[0]!;
     if (!state.catalog_occurrence_id ||
         (worldModel === 1 ? !state.snapshot_occurrence_id : !state.base_occurrence_id)) {
-      throw new Error("FINANCE_RECURRING_PLAYER_TERM_OCCURRENCE_INVALID");
+      throw new FinancePlayerContractStateError("FINANCE_RECURRING_PLAYER_TERM_OCCURRENCE_INVALID");
     }
     if (terms.some(term => term.original_club_id !== state.original_club_id || term.current_club_id !== state.current_club_id ||
       term.override_state !== state.override_state || term.override_club_id !== state.override_club_id ||
       term.snapshot_contract_club_id !== state.snapshot_contract_club_id)) {
-      throw new Error("FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID");
+      throw new FinancePlayerContractStateError("FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID");
     }
     const originalClubId = state.original_club_id;
     const currentClubId = state.current_club_id;
@@ -241,7 +252,7 @@ function validatePlayerSalaryTermTrajectory(worldModel: 1 | 2, worldDate: string
     if ((worldModel === 2 && state.override_state === "active" && !hasCurrentContract) ||
         (worldModel === 2 && state.override_state === "released" && currentClubId !== null) ||
         (worldModel === 2 && state.override_state === null && currentClubId !== originalClubId)) {
-      throw new Error("FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID");
+      throw new FinancePlayerContractStateError("FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID");
     }
     // Future signed terms are projected by their dates, not by today's club pointer.
     // Only historical/current responsibility must reconcile to the effective state today.
@@ -261,7 +272,7 @@ function validatePlayerSalaryTermTrajectory(worldModel: 1 | 2, worldDate: string
       if (currentClubId === null && finalCutDate !== null &&
           (worldModel === 1 || state.override_state === "released") &&
           hasDatedPathToRelease(term, ordered, finalCutDate)) continue;
-      throw new Error(`FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID:${subjectId}`);
+      throw new FinancePlayerContractStateError("FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID", subjectId);
     }
   }
 }

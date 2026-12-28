@@ -1,6 +1,19 @@
 import { assertCalendarDate } from "./obligations.js";
 import { FinanceInputError, POSTGRES_BIGINT_MAX } from "./ledger.js";
 
+type PlayerContractStateCode =
+  | "FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE"
+  | "FINANCE_RECURRING_INITIAL_CONTRACT_MISSING"
+  | "FINANCE_RECURRING_CONTRACT_DATES_MISSING"
+  | "FINANCE_RECURRING_PLAYER_TERM_OCCURRENCE_INVALID"
+  | "FINANCE_RECURRING_PLAYER_TERM_STATE_INVALID";
+
+export class FinancePlayerContractStateError extends Error {
+  constructor(readonly code: PlayerContractStateCode, subjectId?: string) {
+    super(subjectId ? code + ":" + subjectId : code);
+  }
+}
+
 export interface EffectiveSalaryTerm {
   termId: string;
   kind: "player" | "staff";

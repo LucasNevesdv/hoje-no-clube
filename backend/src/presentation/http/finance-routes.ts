@@ -2,6 +2,7 @@ import type { FastifyInstance } from "fastify";
 import type { AuthApplication } from "../../modules/auth/application/index.js";
 import type { FinanceApplication } from "../../modules/finance/application/index.js";
 import { FinanceInputError, FinanceInsufficientFundsError } from "../../modules/finance/domain/ledger.js";
+import { FinancePlayerContractStateError } from "../../modules/finance/domain/recurring-contracts.js";
 import {
   FinanceObligationHasSettlementError,
   FinanceObligationNotFoundError,
@@ -251,6 +252,13 @@ export function registerFinanceRoutes(
 }
 
 function sendFinanceError(reply: import("fastify").FastifyReply, error: unknown) {
+  if (error instanceof FinancePlayerContractStateError) {
+    reply.request.log.warn({ code: error.code }, "Inconsistent salary contract state");
+    return reply.code(409).send({
+      error: "finance_contract_state_invalid",
+      message: "Não foi possível calcular a projeção. Há um vínculo salarial a conferir nesta carreira."
+    });
+  }
   if (error instanceof FinanceInputError) return reply.code(400).send({ error: error.code.toLowerCase(), message: error.message });
   if (error instanceof FinanceObligationNotFoundError) return reply.code(404).send({ error: error.code.toLowerCase(), message: error.message });
   if (error instanceof FinanceInsufficientFundsError) return reply.code(409).send({ error: error.code.toLowerCase(), message: error.message });
