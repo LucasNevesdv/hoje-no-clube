@@ -488,6 +488,9 @@ test("F06 mantém a prévia do save B quando a resposta real do save A chega atr
   const first = await makeCareer(page, account, "QA caixa A");
   await page.getByRole("button", { name: "Meus jogos", exact: true }).click();
   const second = await makeCareer(page, account, "QA caixa B", 2);
+  // Leave before advancing so this opening cannot prefetch the confirmed February summary.
+  await page.getByRole("button", { name: "Meus jogos", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Meus jogos" })).toBeVisible();
   const scope = { accountId: account.id, saveId: second };
   const start = "2027-01-01", target = "2027-02-01";
   const composition = createBackendComposition("test");
@@ -517,7 +520,6 @@ test("F06 mantém a prévia do save B quando a resposta real do save A chega atr
     expect(await composition.financeApplication.overview(scope, clubId, "month", "summary"))
       .toMatchObject({ saveId: second, clubId, gameDate: target, revision: committedRevision, summary: { cashCents: "0" } });
   } finally { await composition.close(); }
-  await page.getByRole("button", { name: "Meus jogos", exact: true }).click();
   const apiOrigin = new URL(API_BASE_URL).origin;
   const monthlySummary = (url: URL, saveId: string) => url.origin === apiOrigin &&
     url.pathname === `/saves/${saveId}/finance/clubs/${clubId}/overview` &&
@@ -525,7 +527,7 @@ test("F06 mantém a prévia do save B quando a resposta real do save A chega atr
   const readSave = (saveId: string) => page.waitForResponse(response => {
     const url = new URL(response.url());
     return response.request().method() === "GET" && url.origin === apiOrigin && url.pathname === `/saves/${saveId}`;
-  });
+  }, { timeout: 5_000 });
   let release!: () => void;
   const hold = new Promise<void>(resolve => { release = resolve; });
   let firstOverview: FinanceOverview | undefined;
@@ -557,7 +559,8 @@ test("F06 mantém a prévia do save B quando a resposta real do save A chega atr
       revision: firstSave.revision, summary: { cashCents: "125000" } });
     await page.getByRole("button", { name: "Meus jogos", exact: true }).click();
     const secondResponse = readSave(second);
-    const secondFinance = page.waitForResponse(response => response.request().method() === "GET" && monthlySummary(new URL(response.url()), second));
+    const secondFinance = page.waitForResponse(response => response.request().method() === "GET" && monthlySummary(new URL(response.url()), second),
+      { timeout: 5_000 });
     await page.locator(".save-card").filter({ hasText: "QA caixa B" }).getByRole("button", { name: "Continuar jogo" }).click();
     await expect(page).toHaveURL("/career/" + second);
     const [secondHttp, financeHttp] = await Promise.all([secondResponse, secondFinance]);
@@ -583,7 +586,6 @@ test("F06 mantém a prévia do save B quando a resposta real do save A chega atr
     await expect(page.getByRole("region", { name: "Resumo financeiro" })).not.toContainText("1.250,00");
   } finally {
     release();
-    await page.unroute(delayed);
   }
 });
 
