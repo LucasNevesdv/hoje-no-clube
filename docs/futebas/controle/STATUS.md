@@ -4,7 +4,7 @@
 
 **TASK-026 — PC T, 28/12/2026.** Lucas aprovou pessoalmente o código R4 `4500e726691374be3a983007cd0a01c9b64acad3` e o fechamento `35d7d78`. GPT-6.2 Sol sem bloqueio, Actions #110 e #111 verdes e 122 testes esportivos passaram na retomada. Os três opcionais da TASK-024 ficaram pulados conforme a dispensa por escopo. [Aceite pessoal](../../decisoes/2026-12-28-aceite-task-026.md) · [Relatório](../../entregas/TASK-026.md)
 
-**TASK-027 — correção R4, PC T.** Agenda durável e recuperação verificadas em processos distintos e após restart do PostgreSQL. Os 12 HTTP 500 foram eliminados e os 16 IDs históricos têm prova individual. O GPT-6.2 Sol aprovou tecnicamente o SHA `e0ffac281fefb29b1e30c9170336c8685edf6a37`. Aceite pessoal em aberto. [Relatório](../../entregas/TASK-027.md) · [CI da candidata](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52361524674)
+**TASK-027 — correção R4, PC T.** Agenda durável e recuperação verificadas em processos distintos e após restart do PostgreSQL. Os 12 HTTP 500 foram eliminados e os 16 IDs históricos têm prova individual. O GPT-6.2 Sol aprovou tecnicamente o SHA `e0ffac281fefb29b1e30c9170336c8685edf6a37`. Lucas aprovou pessoalmente o fechamento `ee22c4d` em 28/12/2026. [Aceite pessoal](../../decisoes/2026-12-28-aceite-task-027-r4.md) [Relatório](../../entregas/TASK-027.md) · [CI da candidata](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52361524674)
 
 ### Ensaios anteriores
 
@@ -61,7 +61,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-024 | APROVADA | [Relatório e evidências](../../entregas/TASK-024.md); [aceite de Lucas](../../decisoes/2026-12-28-aceite-task-024.md) | Aceite pessoal de Lucas em 28/12/2026 para `8ad75bdf24780aa437b71824ab0571a5cbb161a8`; revisão técnica favorável do Sol. |
 | TASK-025 | APROVADA | [Relatório e parecer](../../entregas/TASK-025.md); [aceite de Lucas](../../decisoes/2026-12-28-aceite-task-025.md) | Aceite pessoal de Lucas em 28/12/2026 para `df0de65f805661829eb17d819887d630369c0e19`; revisão técnica favorável do Sol. |
 | TASK-026 | APROVADA | [Relatório](../../entregas/TASK-026.md) · [Parecer R4](../../entregas/evidencias/TASK-026/revisao-sol/sol-r4.md) · [Aceite de Lucas](../../decisoes/2026-12-28-aceite-task-026.md) | Aceite pessoal em 28/12/2026 para o código `4500e72` e o fechamento `35d7d78`, Actions #110 e #111 verdes. |
-| TASK-027 | PRONTA_PARA_REVISAO | [Relatório](../../entregas/TASK-027.md) · [Matriz R4](../../entregas/evidencias/TASK-027/r4/qa16.json) · [Parecer R4](../../entregas/evidencias/TASK-027/r4/sol-r4.md) | Aceite pessoal de Lucas em aberto. |
+| TASK-027 | APROVADA | [Relatório](../../entregas/TASK-027.md) · [Matriz R4](../../entregas/evidencias/TASK-027/r4/qa16.json) · [Parecer R4](../../entregas/evidencias/TASK-027/r4/sol-r4.md) | [Aceite pessoal de Lucas em 28/12/2026](../../decisoes/2026-12-28-aceite-task-027-r4.md) |
 | TASK-028 | NAO_INICIADA | — | — |
 | TASK-029 | NAO_INICIADA | — | — |
 | TASK-030 | NAO_INICIADA | — | — |
