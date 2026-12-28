@@ -1,4 +1,5 @@
-import { test, expect } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./api-http-monitor.js";
 import { readFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { portraitIdentity, portraitIds } from "../../src/features/player-portrait/portrait-identity.js";

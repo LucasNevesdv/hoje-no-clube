@@ -1,5 +1,7 @@
 import { crestScenario } from "../manual/crest-scenario.js";
 import { seedFinanceOverview } from "../../../backend/tests/fixtures/finance-overview.js";
+import { releaseFixturePlayers } from "../../../backend/tests/fixtures/roster-release.js";
+import { verifyFixtureRosterFinance } from "../manual/roster-finance-proof.js";
 import { portraitScenario } from "../manual/portrait-scenario.js";
 import {lineupEditorScenario} from "../manual/lineup-editor-scenario.js";
 import {tacticsScenario} from "../manual/tactics-scenario.js";
@@ -10,7 +12,8 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import type { Pool } from "pg";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
+import { test } from "./api-http-monitor.js";
 import { createAuthApplication } from "../../../backend/src/modules/auth/application/index.js";
 import { createFinanceApplication } from "../../../backend/src/modules/finance/application/index.js";
 import { PostgresFinanceStore } from "../../../backend/src/modules/finance/infrastructure/postgres/postgres-finance-store.js";
@@ -512,7 +515,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     expect(sixthStatus.body).toMatchObject({ error: "save_limit_reached" });
   });
 
-  test("mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta", async ({ page, browser }) => {
+  test("mostra falha recuperável, repete a inicialização e bloqueia formato incompatível e outra conta", async ({ page, browser, apiMonitor }) => {
     test.setTimeout(180_000);
     const account = await createAccount();
     await signIn(page, account);
@@ -539,9 +542,11 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await chooseCatalogOption(page, "Divisão", "Crossed Test League");
     await page.getByRole("button", { name: /Lakeside Rovers/ }).click();
     await expect(page.getByText(/julho de 2027/)).toBeVisible();
-    const unavailableResponsePromise = page.waitForResponse((response) => response.request().method() === "POST" && new URL(response.url()).pathname === "/saves");
-    await page.getByRole("button", { name: "Iniciar jogo" }).click();
-    const unavailableResponse = await unavailableResponsePromise;
+    const unavailableResponse = await apiMonitor.expectFailure({ page, method: "POST", pathname: "/saves", status: 503, count: 1 }, async () => {
+      const response = page.waitForResponse(reply => reply.request().method() === "POST" && new URL(reply.url()).pathname === "/saves");
+      await page.getByRole("button", { name: "Iniciar jogo" }).click();
+      return response;
+    });
     expect(unavailableResponse.status()).toBe(503);
     const unavailableBody = await unavailableResponse.json() as { error: string; message: string };
     expect(unavailableBody.error).toBe("catalog_world_base_not_ready");
@@ -739,7 +744,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     }
   });
 
-  test("abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas", async ({ page }) => {
+  test("abre a central com saldos por save, percorre os 13 painéis e registra as capturas responsivas", async ({ page, apiMonitor }) => {
     test.setTimeout(150_000);
     const account = await createAccount();
     await signIn(page, account);
@@ -956,8 +961,10 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       }
       await route.continue();
     });
-    await page.getByRole("button", { name: "Atualizar dados da carreira" }).click();
-    await expect(page.getByRole("alert")).toContainText("O serviço não conseguiu concluir esta solicitação.");
+    await apiMonitor.expectFailure({ page, method: "GET", pathname: "/saves/" + secondSaveId, status: 503, count: 1 }, async () => {
+      await page.getByRole("button", { name: "Atualizar dados da carreira" }).click();
+      await expect(page.getByRole("alert")).toContainText("O serviço não conseguiu concluir esta solicitação.");
+    });
     await page.getByRole("button", { name: "Tentar novamente" }).click();
     await expect(page.locator(".career-essential-cash dd")).toHaveText("R$\u00a00,00");
     await page.unroute(secondDetailUrl);
@@ -1284,10 +1291,17 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     },{hash,slot});
     const a = await create(1); const b = await create(2);
     await expect.poll(async () => (await migratorPool.query("SELECT count(*)::int AS n FROM saves WHERE id=ANY($1::uuid[]) AND lifecycle_state='ready'",[[a,b]])).rows[0].n).toBe(2);
-    await migratorPool.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,club_override_present,club_id) VALUES($1,$2,'squad-player-49',true,NULL)`,[account.accountId,b]);
-    await migratorPool.query(`INSERT INTO save_world_player_contract_overrides(account_id,save_id,occurrence_id,state) VALUES($1,$2,'squad-player-49','released')`,[account.accountId,b]);
+    const rosterB = {
+      accountId: account.accountId, saveId: b, catalogVersion: hash, clubId: "fixture-club-northvale", effectiveOn: "2027-01-01"
+    };
+    const releaseOne = { ...rosterB, remaining: 49, selection: { releaseIds: ["squad-player-49"] } };
+    expect(await releaseFixturePlayers(migratorPool, releaseOne)).toBe(1);
+    expect(await releaseFixturePlayers(migratorPool, releaseOne)).toBe(0);
     const evidence = resolve("docs/entregas/evidencias"); await mkdir(evidence,{recursive:true});
-    await page.setViewportSize({width:1440,height:900}); await page.goto(`/career/${a}`);
+    await page.setViewportSize({width:1440,height:900});
+    await verifyFixtureRosterFinance(page, migratorPool, { ...rosterB, saveId: a, rosterSize: 50 });
+    await verifyFixtureRosterFinance(page, migratorPool, { ...rosterB, rosterSize: 49 });
+    await page.goto(`/career/${a}`);
     await expect(page.locator(".squad-preview")).toContainText("50 profissionais");
     const total = await page.evaluate(async id => (await (await fetch(`http://127.0.0.1:3000/saves/${id}/world/players?clubId=fixture-club-northvale&pageSize=1`,{credentials:"include"})).json()).total,a);
     expect(total).toBe(50);
@@ -1374,10 +1388,9 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await phone.setViewportSize({width:390,height:844});
     await expect(phone.getByRole("heading",{name:"Gire o celular para jogar"})).toBeVisible();
     await touch.close();
-    // A real empty roster is distinct from a failed request or a filter with no matches.
-    await migratorPool.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,club_override_present,club_id)
-      SELECT $1,$2,id,true,NULL FROM catalog_players WHERE source_sha256=$3 AND club_id='fixture-club-northvale'
-      ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET club_override_present=true,club_id=NULL`,[account.accountId,b,hash]);
+    // This fixture intentionally goes below the product's minimum roster to exercise the empty state.
+    expect(await releaseFixturePlayers(migratorPool, { ...rosterB, remaining: 0, selection: { keepIds: [] } })).toBe(49);
+    await verifyFixtureRosterFinance(page, migratorPool, { ...rosterB, rosterSize: 0 });
     await page.goto(`/career/${b}/squad`);
     await expect(page.getByText("Este clube ainda não tem profissionais registrados.")).toBeVisible();
     await page.getByText("Central da carreira",{exact:false}).click();
@@ -1404,7 +1417,7 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
     await page.setViewportSize({width:1440,height:900});await lineupEditorScenario(page,browser,migratorPool,account.accountId);
   });
 
-  test('TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado',async({page,browser})=>{
+  test('TASK-023: financeiro pelo menu, parcelas, cenarios, tres simulacoes e retorno reconciliado',async({page,browser,apiMonitor})=>{
     test.setTimeout(120000);page.setDefaultTimeout(12000);page.setDefaultNavigationTimeout(30000);const account=await createAccount();await signIn(page,account);
     await page.setViewportSize({width:1440,height:900});
     await startAnnualCareer(page,'Financeiro A');
@@ -1461,7 +1474,11 @@ test.describe("painel de saves com API, worker e PostgreSQL reais", () => {
       await page.getByRole('button',{name:'Cancelar e limpar'}).click();
     }
     await page.route('**/finance/clubs/*/overview?*',route=>route.fulfill({status:503,json:{error:'fixture_unavailable'}}));
-    await page.getByRole('button',{name:'Atualizar financeiro'}).click();await expect(page.getByRole('alert')).toContainText('Não foi possível');
+    await apiMonitor.expectFailure({ page, method: "GET",
+      pathname: "/saves/" + id + "/finance/clubs/fixture-club-northvale/overview", status: 503, count: 1 }, async () => {
+      await page.getByRole('button',{name:'Atualizar financeiro'}).click();
+      await expect(page.getByRole('alert')).toContainText('Não foi possível');
+    });
     await page.unroute('**/finance/clubs/*/overview?*');await page.getByRole('button',{name:'Tentar novamente',exact:true}).click();
     await expect(page.locator('.finance-summary')).toContainText('1.250,00');expect(await counts()).toEqual(before);
     await page.getByRole('link',{name:'Voltar à central'}).click();await expect(card).toContainText('1.250,00');

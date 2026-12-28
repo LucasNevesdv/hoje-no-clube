@@ -142,6 +142,20 @@ async function main(): Promise<void> {
       composition.financeApplication,
       composition.worldAdvance
     );
+    const httpLogPath = process.env.FUTEBAS_E2E_HTTP_LOG;
+    if (httpLogPath) {
+      await writeFile(httpLogPath, "", { flag: "wx" });
+      server.addHook("onSend", async (request, reply, payload) => {
+        reply.header("x-futebas-e2e-request-id", request.id);
+        if (reply.statusCode >= 500) {
+          // A browser may cancel after the backend decided the status. Keep the server-side proof.
+          const entry = { at: new Date().toISOString(), id: request.id, method: request.method,
+            route: request.routeOptions.url ?? "<unresolved>", status: reply.statusCode };
+          await appendFile(httpLogPath, JSON.stringify(entry) + "\n", "utf8");
+        }
+        return payload;
+      });
+    }
     await server.listen({ host: runtimeConfig.host, port: runtimeConfig.port });
     const configuredStageLogPath = process.env.E2E_C5_STAGE_LOG_PATH;
     const stageLogPath = configuredStageLogPath ? resolve(process.cwd(), configuredStageLogPath) : null;

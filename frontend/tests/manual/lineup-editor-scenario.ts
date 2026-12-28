@@ -2,6 +2,8 @@ import {expect,type Page,type Browser,type Locator} from "@playwright/test";
 import type {Pool} from "pg";
 import {mkdir,writeFile} from "node:fs/promises";
 import {alignmentDefinition} from "../../../backend/tests/fixtures/catalog/alignment-definition.js";
+import {releaseFixturePlayers} from "../../../backend/tests/fixtures/roster-release.js";
+import {verifyFixtureRosterFinance} from "./roster-finance-proof.js";
 import {prepareOfficialTwentyTwoTacticsFixture,prepareTacticsFixture,tacticsClub,tacticPlayer} from "../../../backend/tests/fixtures/catalog/tactics-fixture.js";
 import { WEB_BASE_URL, redirectLegacyApiRequests } from "../e2e/test-urls.js";
 
@@ -67,10 +69,11 @@ async function prepareMatches(pool:Pool,accountId:string,saveId:string){
   }
 }
 async function prepareTwentyTwo(pool:Pool,accountId:string,saveId:string,hash:string){
-  const keep=Array.from({length:22},(_,index)=>tacticPlayer(index));
-  await pool.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,club_override_present,club_id)
-    SELECT $1,$2,id,true,NULL FROM catalog_players WHERE source_sha256=$3 AND NOT(id=ANY($4::text[]))
-    ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET club_override_present=true,club_id=NULL`,[accountId,saveId,hash,keep]);
+  const keepIds=Array.from({length:22},(_,index)=>tacticPlayer(index));
+  expect(await releaseFixturePlayers(pool, {
+    accountId, saveId, catalogVersion: hash, clubId: tacticsClub, effectiveOn: "2027-01-01",
+    remaining: 22, selection: { keepIds }
+  })).toBe(28);
   await prepareMatches(pool,accountId,saveId);
 }
 
@@ -87,6 +90,7 @@ export async function lineupEditorScenario(page:Page,browser:Browser,pool:Pool,a
     expect((await pool.query("SELECT world_model FROM saves WHERE id=$1 AND account_id=$2",[full,accountId])).rows[0].world_model).toBe(1);
     expect((await pool.query("SELECT world_model FROM saves WHERE id=$1 AND account_id=$2",[restricted,accountId])).rows[0].world_model).toBe(2);
     await prepareTwentyTwo(pool,accountId,restricted,hash);
+    await verifyFixtureRosterFinance(page, pool, { accountId, saveId: restricted, clubId: tacticsClub, rosterSize: 22 });
 
     await page.setViewportSize({width:1440,height:900});await openEditor(page,full);
     const initial=await readTactics(page,full) as {supported:{formations:Array<{id:string}>};players:Array<{occurrenceId:string;adaptation:Array<{position:string;projectedOverall:number;generalOverall:number}>}>;effectiveLineup:{starters:Array<{occurrenceId:string|null}>};recommendation:{reserves:string[]};choices:unknown[]};

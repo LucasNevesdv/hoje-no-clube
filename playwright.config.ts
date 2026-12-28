@@ -1,10 +1,16 @@
 import { defineConfig } from "@playwright/test";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const apiPort = process.env.E2E_API_PORT ?? "3000";
 const webPort = process.env.E2E_WEB_PORT ?? "5173";
 const apiBaseUrl = process.env.E2E_API_BASE_URL ?? `http://127.0.0.1:${apiPort}`;
 const webBaseUrl = process.env.E2E_WEB_BASE_URL ?? `http://127.0.0.1:${webPort}`;
 const diagnosticMode = process.env.E2E_DIAGNOSTICS === "1";
+if (process.env.E2E_C5_EXTERNAL_DEV !== "1" && !process.argv.includes("--list")) {
+  process.env.FUTEBAS_E2E_HTTP_LOG ??= join(mkdtempSync(join(tmpdir(), "futebas-e2e-http-")), "backend.ndjson");
+}
 
 export default defineConfig({
   testDir: "./frontend/tests/e2e",
