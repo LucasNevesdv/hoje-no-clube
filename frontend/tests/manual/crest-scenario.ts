@@ -1,4 +1,4 @@
-import { expect, type Browser, type Page } from "@playwright/test";
+import { expect, test, type Browser, type Page } from "@playwright/test";
 import type { Pool } from "pg";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { prepareCrestTestCatalog, officialVersion } from "./crest-test-catalog.js";
@@ -9,8 +9,6 @@ import { WEB_BASE_URL, redirectLegacyApiRequests } from "../e2e/test-urls.js";
 const novori = "c_958561530db5b3b2";
 const bayern = "c_0fd83f65af3938e6";
 const pending = "c_0d3e36219f68c165";
-const evidence = "docs/entregas/evidencias/TASK-017.1";
-
 async function measured<T>(step:string,operation:()=>Promise<T>):Promise<T>{
   const started=performance.now();
   console.info(`FUTEBAS_E2E_PROGRESS ${JSON.stringify({at:new Date().toISOString(),step:`crest-scenario:${step}`,phase:"start"})}`);
@@ -40,6 +38,7 @@ async function openSavesAndWait(page:Page,count:number) {
   return Math.round(performance.now()-started);
 }
 export async function crestScenario(page: Page, browser: Browser, pool: Pool, accountId: string) {
+  const evidence = test.info().outputPath("crest-evidence");
   await measured("prepare-official-catalog",()=>prepareCrestTestCatalog(pool));
   const previous = (await pool.query("SELECT source_sha256 FROM catalog_import_versions WHERE is_active")).rows[0]?.source_sha256;
   const requests: string[] = [];
@@ -157,17 +156,58 @@ export async function crestScenario(page: Page, browser: Browser, pool: Pool, ac
     const neutral = page.locator(`.club-crest[data-club-id="${pending}"]`);
     await expect(neutral).toHaveAttribute("data-crest-status","pending"); await expect(neutral.locator("img")).toHaveCount(0);
     await page.screenshot({path:`${evidence}/pendente.png`});
-    let failures=0; await page.route(`**/${novori}.webp`,async route=>{failures++;await route.abort();});
-    await page.goto(`/career/${modern}`);
-    await expect(page.locator(`.club-crest[data-club-id="${novori}"]`)).toHaveAttribute("data-crest-status","error");
-    await expect(page.locator(`.club-crest img`)).toHaveCount(0);
-    await page.screenshot({path:`${evidence}/falha-rede.png`});
-    expect(failures).toBe(1); await page.unroute(`**/${novori}.webp`);
+    const reference = resolveCrest(index, officialVersion, novori);
+    if (reference.status !== "available" || !reference.url) throw new Error("O escudo oficial do Novorizontino está indisponível no índice local.");
+    const localCrestPath = reference.url;
+    const failures: { path: string; atMs: number }[] = [];
+    const hero = page.locator(`.career-identity .club-crest[data-club-id="${novori}"]`);
+    const sportsPanel = '[data-panel-id="competitions"]';
+    const sportsCrest = page.locator(`${sportsPanel} .club-crest[data-club-id="${novori}"]`);
+    const imageRoute = (url: URL) => url.origin === new URL(WEB_BASE_URL).origin && url.pathname === localCrestPath;
+    const summaryRoute = (url: URL) => url.pathname === `/saves/${modern}/world/sports-summary`;
+    let allowSports!: () => void;
+    const sportsGate = new Promise<void>(resolve => { allowSports = resolve; });
+    const startedFailure = performance.now();
+    await page.route(summaryRoute, async route => {
+      await sportsGate;
+      await route.continue();
+    });
+    await page.route(imageRoute, async route => {
+      failures.push({ path: new URL(route.request().url()).pathname, atMs: Math.round(performance.now() - startedFailure) });
+      await route.abort();
+    });
+    try {
+      await page.goto(`/career/${modern}`);
+      await expect(hero).toHaveAttribute("data-crest-status", "error");
+      await expect(hero.locator("img")).toHaveCount(0);
+      await expect(hero.locator(".club-crest-neutral")).toBeVisible();
+      await expect(sportsCrest).toHaveCount(0);
+      expect(failures.map(item => item.path)).toEqual([localCrestPath]);
+
+      allowSports();
+      await expect(sportsCrest).toHaveAttribute("data-crest-status", "error");
+      await expect(sportsCrest.locator("img")).toHaveCount(0);
+      await expect(sportsCrest.locator(".club-crest-neutral")).toBeVisible();
+      expect(failures.map(item => item.path)).toEqual([localCrestPath, localCrestPath]);
+      await page.clock.install();
+      await page.clock.runFor(1000);
+      await expect(hero).toHaveAttribute("data-crest-status", "error");
+      await expect(sportsCrest).toHaveAttribute("data-crest-status", "error");
+      expect(failures).toHaveLength(2);
+      await page.screenshot({path:`${evidence}/falha-rede.png`});
+    } finally {
+      allowSports();
+      await page.unroute(summaryRoute);
+      await page.unroute(imageRoute);
+    }
+    await page.reload();
+    expect(await assertLoaded(page, novori, ".career-identity .club-crest")).toBe(localCrestPath);
+    expect(await assertLoaded(page, novori, `${sportsPanel} .club-crest`)).toBe(localCrestPath);
     const images = [...new Set(requests.filter(url=>url.endsWith(".webp")))];
     expect(images.length).toBeLessThan(80);
     expect(images.every(url=>url.startsWith(`${WEB_BASE_URL}/`))).toBe(true);
     expect(images.some(url=>url.includes(pending))).toBe(false);
-    await writeFile(`${evidence}/browser.json`,JSON.stringify({models,creationMs,centralTimes,saveListTimes,images,requests:requests.length,table:associate(rows),twins,divisionChange,pending:{clubId:pending,url:null,status:"pending"},knownFailureRequests:failures},null,2)+"\n");
+    await writeFile(`${evidence}/browser.json`,JSON.stringify({models,creationMs,centralTimes,saveListTimes,images,requests:requests.length,table:associate(rows),twins,divisionChange,pending:{clubId:pending,url:null,status:"pending"},knownFailureRequests:failures.length,crestFailureRequests:failures},null,2)+"\n");
     if (process.env.TASK0171_RESTART_PROOF === "keep") {
       await mkdir("test-results",{recursive:true});
       await writeFile("test-results/crest-restart-private.json",JSON.stringify({accountId,models,storageState:await page.context().storageState()}));
