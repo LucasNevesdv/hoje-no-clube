@@ -1020,7 +1020,7 @@ function SaveCard({ save, onChange, onReplace, onRefreshList, onDeleted, onLoad,
 
       {cardError && <p className="form-message" role="alert">{cardError}</p>}
       {deletePrompt && (
-        <dialog ref={deleteDialog} className="confirm-dialog" aria-labelledby={`delete-title-${save.id}`} aria-describedby={`delete-copy-${save.id}`}
+        <dialog ref={deleteDialog} role="alertdialog" className="confirm-dialog" aria-labelledby={`delete-title-${save.id}`} aria-describedby={`delete-copy-${save.id}`}
           onCancel={event => { event.preventDefault(); cancelDelete(); }}
           onKeyDown={event => {
             if (event.key !== "Tab") return;

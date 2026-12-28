@@ -261,7 +261,7 @@ test("QA-23 impede foco no fundo, cancela com Escape e confirma só a exclusão 
   const card = page.locator(".save-card").filter({ hasText: "QA diálogo" });
   const trigger = card.getByRole("button", { name: "Excluir", exact: true });
   await trigger.click();
-  const dialog = page.getByRole("alertdialog").or(page.getByRole("dialog"));
+  const dialog = page.getByRole("alertdialog");
   const cancel = dialog.getByRole("button", { name: "Cancelar", exact: true });
   const confirm = dialog.getByRole("button", { name: "Confirmar exclusão", exact: true });
   await expect(cancel).toBeFocused();
