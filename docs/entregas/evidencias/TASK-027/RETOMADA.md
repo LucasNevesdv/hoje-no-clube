@@ -1,6 +1,6 @@
 # TASK-027 — retomada no PC T
 
-**Estado** `EM_ANDAMENTO`.
+**Estado** `PRONTA_PARA_REVISAO`.
 
 - Árvore isolada `C:\Pj\FUTEBAS-TASK027`, iniciada em `35d7d78f2bb66a6180245dd260376ca0ddc2265b`. O checkout original `C:\Pj\FUTEBAS` estava limpo em `81e31c3` e a árvore da TASK-026 estava em `35d7d78`. As duas foram preservadas.
 - O aceite pessoal de Lucas para a TASK-026 foi publicado separadamente em `3231b26171b05900ff42c7af4616a8df38103d5b`. Esse é o ponto de partida da implementação da TASK-027. [Aceite](../../../decisoes/2026-12-28-aceite-task-026.md)
@@ -21,4 +21,6 @@ Base documental `1785f680f6333ee5322eb7296c70ba5ef43b6613` com o código R2 `981
 
 Os 152 testes esportivos originais passaram em 15 arquivos. Na mesma base, o QA aplicou o Anexo A e rodou `node node_modules/vitest/vitest.mjs run competition-calendar-qa-r3 --no-color --reporter=verbose`. O resultado foi 4 falhas de asserção e 3 aprovações. As falhas reproduziram a pendência órfã em duas variantes, o aviso de prioridade obsoleto e a combinação vazia de datas. Retenção intencional, virada civil e isolamento entre instâncias já passaram.
 
-O reparo entra em validação nos dois arquivos de calendário, com recorte esportivo, CI geral e nova revisão independente.
+A candidata `3542f90dcd8ea9c9d0bf367630e811f293a65383` passou 170 testes esportivos e duas rodadas locais de Chromium, 18 provas em cada uma. A [CI geral #116](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52338710118) confirmou 491 testes Vitest e 18 E2E. O Sol revisou o SHA publicado e concluiu sem bloqueio. [Evidência de QA](qa-r3.md) · [Parecer R3](sol-r3.md)
+
+O aceite pessoal da TASK-027 segue em aberto. A TASK-028 permanece `NAO_INICIADA`.

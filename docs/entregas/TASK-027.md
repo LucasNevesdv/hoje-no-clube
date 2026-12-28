@@ -1,6 +1,6 @@
 # TASK-027 — Calendário integrado nacional e internacional
 
-**Estado** `EM_ANDAMENTO` · **Base de produto** `3231b26171b05900ff42c7af4616a8df38103d5b`.
+**Estado** `PRONTA_PARA_REVISAO` · **Base de produto** `3231b26171b05900ff42c7af4616a8df38103d5b`.
 
 **Produto auditado na R2** `98197edf58b3b5fef6c62e0c127e772d4f095dc0`.
 
@@ -77,3 +77,28 @@ O planejador reaproveita um componente quando todas as suas partidas tinham data
 O recorte R3 passou com 18 testes em dois arquivos. Nas 1.152 combinações de ordem, recinto e política, a publicação incremental passou a coincidir com o oráculo e o cálculo do zero. Ao resolver um de 96 conflitos independentes, foram preservados os outros 95 avisos e 190 pendências. O QA verificou a revisão, as consultas e o histórico no reaparecimento de um conflito, além de replay antigo e recusa de revisão obsoleta. [Evidência R3](evidencias/TASK-027/qa-r3.md)
 
 A segunda instância do agendador sem porta compartilhada continua sem ler a publicação da primeira. A futura central precisará obter ou reconstruir uma visão autorizada do save que seja verificável entre processos e após reinício.
+
+### Candidata R3 e regressão no PC T
+
+Candidata publicada `3542f90dcd8ea9c9d0bf367630e811f293a65383`. Passaram os **170 testes esportivos em 17 arquivos**, incluindo 18 provas da R3, e lint, typecheck, arquitetura, build e a verificação do diff selecionado.
+
+O QA comparou todas as 992 tuplas e o delta único de reagendamento. Em cinco amostras no PC T com a fonte e o processo carregados, a mediana de publicação foi de 73,21 para 64,24 ms e a de reagendamento de 69,91 para 56,97 ms. A atualização sintética de um dos 96 conflitos passou de 19,28 para 18,52 ms. A amostra inclui publicação em memória e exclui o clique do jogador, o navegador e armazenamento externo. [Medições R3](evidencias/TASK-027/qa-r3.md)
+
+A suíte Chromium ordinária do PC T usou Playwright 1.65.0, Chromium 158.0.8127.18 e PostgreSQL 18.7. O cluster exclusivo em `127.0.0.1:55427` começou vazio, com diretório `C:\w\t027r3-pg\data` e identificador `7724394270861876144` conferidos. O banco `gestor_futebol_test` tinha o proprietário `futebas_migrator`, o marcador `futebas:task-004:test` e 81 migrations após o provisionamento. Nenhum banco pessoal participou das provas.
+
+| Execução local | Estado antes da execução | Resultado |
+| --- | --- | --- |
+| Base nova | 0 contas, 0 saves, 0 bases. Serviço preparou a fixture de 5 atletas. | 18 passaram em 4,8 min, 2 opcionais da TASK-024 pulados. |
+| Base reutilizada | 14 contas, 29 saves descartáveis e 6 bases do primeiro ensaio. Serviço confirmou `reutilizada=true` para a fixture. | 18 passaram em 3,3 min, 2 opcionais da TASK-024 pulados. |
+
+As duas execuções registraram 12 respostas HTTP 500 com `FINANCE_RECURRING_UNDATED_CONTRACT_OVERRIDE` em chamadas financeiras de saves de teste. A CI #115 da base anterior à R3 registra as mesmas 12 ocorrências e 18 cenários aprovados. O diff da R3 se limita ao planejador e à consulta interna. [CI da base](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52333729361)
+
+O cluster local foi desligado ao término. Logs e capturas gerados pela suíte ficaram fora do repositório em `C:\w\t027r3-pg`. As evidências versionadas de outras tasks foram preservadas.
+
+### Revisão independente R3
+
+O GPT-6.2 Sol revisou o SHA publicado em checkout limpo e concluiu sem bloqueio. Refez o recorte de 170 casos, a conferência das 992 tuplas e as provas próprias de conflito, retenção, consulta civil, replay e revisão. Na amostra independente de 360 conflitos, liberou apenas o par afetado. [Parecer R3](evidencias/TASK-027/sol-r3.md)
+
+A [CI geral #116](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52338710118) concluiu com sucesso no SHA revisado. Passaram provisionamento e migrations em PostgreSQL 18.6 efêmero, lint, tipos, arquitetura, **491 Vitest em 73 arquivos**, **18 E2E no Chromium**, limpeza do banco da CI e build. Ficaram pulados o Vitest `task024-finance-http-worker.integration.test.ts` e os dois cenários Chromium em `task024-c5.spec.ts` e `task024-resilience-qa.spec.ts`. As campanhas especializadas da TASK-024 ficaram dispensadas por escopo.
+
+A TASK-027 aguarda o aceite pessoal de Lucas. A TASK-028 segue `NAO_INICIADA`.
