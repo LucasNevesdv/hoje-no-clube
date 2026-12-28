@@ -22,3 +22,9 @@ A candidata `be91fcd9600bc452e5b34bb45eb347f681d23570` foi publicada em `homolog
 O revisor confirmou SOL-028-01 no Chromium. Ao voltar entre duas entradas da mesma edição, o seletor mostrava a busca mais recente, enquanto a URL e a consulta recuperavam a busca anterior. A correção do campo e a prova de histórico vão passar por novo ciclo de publicação.
 
 A suíte ordinária local encontrou duas formas da falha em TASK-017.1 após a nova prévia mostrar o mesmo escudo em mais de uma seção. O seletor legado pressupunha um único escudo por clube na central, e o teste esperava só uma tentativa quando o mesmo arquivo aparece em duas seções. Com o override de retenção desligado, a remoção em cascata das carreiras oficiais consumiu 109 e 67 segundos em dois QAs, até o cancelamento das duas consultas de teste identificadas. Ambos retornaram 40 cenários aprovados, duas opt-ins puladas e três dependentes não executados. O reteste usa a retenção provisória normal da CI nas bases isoladas. O QA novo 55436 já está provisionado, com 84 migrations e zero contas, saves e importações.
+
+## Fechamento técnico
+
+O GitHub confirmou `5ced10b809d818a9ef12ad72e183f67512a98b24` em homologação. Os dois reparos de navegação e o ajuste da verificação de escudos passaram na CI #126 e na revisão independente GPT-6.2 Sol. A classificação, a copa e a associação de escudos também passaram nas verificações próprias do revisor. Os ensaios ordinários locais repetidos passaram 46 Chromium no QA 55436 novo e 46 no QA 55433 reaproveitado. Os clusters QA utilizados foram encerrados por identidade, preservando seus dados. O catálogo ativo anterior do QA 55428 foi restaurado.
+
+O fechamento documental registra a TASK-028 como pronta para revisão. Próximo passo de produto depende do aceite de Lucas. [Entrega](../../TASK-028.md) · [Parecer 2](sol-rodada2.md) · [CI da candidata](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52377899981)

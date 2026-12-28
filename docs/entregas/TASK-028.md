@@ -28,3 +28,30 @@ O contrato do calendário permanece de leitura. Nenhuma migration nova integra e
 - **Desenvolvedor.** Integração PostgreSQL, navegação e componentes. Corrigiu a leitura do desempate, as rotas diretas e os dois problemas de layout reproduzidos em paisagem.
 - **QA tester.** Oráculos independentes, contas e saves isolados, reabertura com processos novos, provas de navegador, screenshots e conferência de regressões. Matriz por caso e reprodução versionadas.
 - **Coordenação.** Acerto documental da TASK-027, integração e publicação. Provas oficiais, volumes SQL e HTTP, comparação pareada do avanço, QA novo e reaproveitado e proteção dos bancos pessoais.
+
+## Revalidação local da segunda candidata
+
+As duas execuções completas usaram o código e os testes de `50e074d4b7746b59bb9b4c9ca01cab791a94ddd0`. O commit publicado `5ced10b809d818a9ef12ad72e183f67512a98b24` acrescentou somente documentação e tem o mesmo diff de produto, testes e dependências.
+
+| Ambiente Chromium | Base inicial | Resultado | Duração |
+| --- | --- | --- | ---: |
+| QA novo, porta 55436, cluster 7724450952920557828 | 84 migrations, zero contas, saves e versões de catálogo | 46 aprovados, dois opt-ins pulados | 6,1 min |
+| QA reaproveitado, porta 55433, cluster 7724443657898307568 | 84 migrations, uma conta sintética, três saves e quatro versões de catálogo | 46 aprovados, dois opt-ins pulados | 5,9 min |
+
+Cada execução teve um 5xx previsto pelo teste de recuperação e zero inesperado. O cenário de escudos, F06, P03, criação da carreira em 667×375 e as duas provas de histórico e paginação passaram em ambos os ambientes. As suítes seguiram `npm run test:e2e` com `E2E_RETAIN_TEST_ACCOUNTS=1`, seguindo o perfil de CI. Os últimos ensaios deixaram somente suas contas sintéticas nas bases descartáveis. Bancos de teste foram encerrados por identidade após liberação das sessões, com dados preservados. O serviço pessoal na porta 5432 continuou ativo.
+
+[Primeira revisão independente e reprodução da falha de CI](evidencias/TASK-028/sol-rodada1.md) · [Reparo dos casos e prova de escudos](evidencias/TASK-028/qa-sol028.md)
+
+## Publicação e revisão técnica
+
+O código e as evidências da candidata `5ced10b809d818a9ef12ad72e183f67512a98b24` foram publicados por push normal em `origin/homologação`. A [CI #126](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52377899981) conferiu esse SHA e passou 538 Vitest e 46 Chromium, provisionamento, migrations, lint, typecheck, arquitetura, limpeza do banco efêmero e build. Um Vitest e dois cenários Chromium opt-in da TASK-024 ficaram pulados. O navegador registrou um 5xx esperado e zero inesperado.
+
+O **revisor independente GPT-6.2 Sol**, modelo `gpt-6.2-sol`, emitiu [parecer favorável vinculado ao mesmo SHA](evidencias/TASK-028/sol-rodada2.md). Além das provas da equipe, reconciliou classificação e copa com consultas próprias, conferiu escudos oficiais após reordenar 20 clubes, validou avanço com GET esportivo retido e passou 16 cenários Chromium no reteste. A primeira rodada bloqueou a entrega por dois defeitos de navegação e pela premissa do teste de escudos. Os reparos passaram na repetição independente e na CI #126.
+
+## Como experimentar no PC T
+
+Abra `C:\w\t028` no VS Code. Com a configuração de desenvolvimento local do [guia de ambiente](../ambiente-local.md), rode `npm run dev` e acesse `http://127.0.0.1:5173`. Use `npm run dev:worker` em outro terminal se for criar uma carreira ou executar o avanço. A TASK-028 utiliza a migration 0084 da R4. Os QAs de prova foram isolados e o checkout original em `C:\Pj\FUTEBAS`, a árvore da R4 e os saves pessoais foram preservados.
+
+- TASK-027 `APROVADA`, com aceite pessoal no commit documental separado `077668c27e7fb54ff7157e6c3798adb0a79e4ffd`.
+- TASK-028 `PRONTA_PARA_REVISAO`, com aceite pessoal em aberto.
+- TASK-029 `NAO_INICIADA`.
