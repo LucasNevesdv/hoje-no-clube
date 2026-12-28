@@ -227,6 +227,21 @@ export class CupCompetitionEngine {
     if (!run || run.kind !== "knockout") throw new Error("CUP_PHASE_NOT_KNOCKOUT");
     return run.engine.currentMatches();
   }
+  /** Sporting facts for the calendar. Waiting phases have no fixtures of their own. */
+  calendarSnapshot() {
+    const league: ReturnType<LeagueEngine["matches"]> = [];
+    const cup: CupMatch[] = [];
+    const minimumDates: Array<{ phaseId: string; date: string }> = [];
+    const waiting = this.graphOrder.flatMap(phaseId => {
+      const run = this.phases.get(phaseId);
+      if (!run) return [{ phaseId, predecessorPhaseIds: [...this.predecessorIds.get(phaseId) ?? []].sort(compare) }];
+      if (run.minimumDate) minimumDates.push({ phaseId, date: run.minimumDate });
+      if (run.kind === "knockout") cup.push(...run.engine.matches());
+      else for (const group of playingGroups(run.phase)) league.push(...run.engine.matches(phaseId, group.id));
+      return [];
+    });
+    return { scope: { ...this.scope }, league, cup, minimumDates, waiting };
+  }
   cupChampion(phaseId: string): string | null {
     const run = this.phases.get(phaseId);
     return run?.kind === "knockout" ? run.engine.champion() : null;

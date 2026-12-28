@@ -823,13 +823,13 @@
       "Fase adiada não inventa resultado para liberar agenda"
     ],
     "excluded": "Resolver todos os conflitos com maratona artificial; partidas de seleções ou de juniores.",
-    "extra": "",
+    "extra": "Iniciada no PC T após o aceite da TASK-026 em 3231b26171b05900ff42c7af4616a8df38103d5b. Baseline de 122 testes esportivos aprovado, conforme docs/entregas/evidencias/TASK-027/RETOMADA.md.",
     "deps": [
       "TASK-024",
       "TASK-025",
       "TASK-026"
     ],
-    "status": "NAO_INICIADA",
+    "status": "EM_ANDAMENTO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-027"
   },

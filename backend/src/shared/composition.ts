@@ -29,6 +29,7 @@ import {createFinanceObligationWorker} from "../modules/finance/application/fina
 import {createFinanceRecurringWorker} from "../modules/finance/application/finance-recurring-worker.js";
 import { WorldAdvance } from "../modules/world-time/application/world-advance.js";
 import { PostgresWorldAdvanceJobQueue } from "../modules/world-time/infrastructure/postgres/postgres-world-time-store.js";
+import { createCompetitionCalendarScheduler } from "../workers/scheduler/competition-calendar.js";
 
 export function createBackendComposition(target: DatabaseTarget = "development") {
   const runtimeDatabaseUrl = readRuntimeDatabaseUrl(target);
@@ -105,6 +106,7 @@ export function createBackendComposition(target: DatabaseTarget = "development")
       dailyDiagnostics), dailyDiagnostics);
   return {
     application,
+    competitionCalendarScheduler: createCompetitionCalendarScheduler(),
     savesApplication,
     worldInitializationWorker,
     catalogApplication,

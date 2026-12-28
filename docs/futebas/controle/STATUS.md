@@ -59,7 +59,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-024 | APROVADA | [Relatório e evidências](../../entregas/TASK-024.md); [aceite de Lucas](../../decisoes/2026-12-28-aceite-task-024.md) | Aceite pessoal de Lucas em 28/12/2026 para `8ad75bdf24780aa437b71824ab0571a5cbb161a8`; revisão técnica favorável do Sol. |
 | TASK-025 | APROVADA | [Relatório e parecer](../../entregas/TASK-025.md); [aceite de Lucas](../../decisoes/2026-12-28-aceite-task-025.md) | Aceite pessoal de Lucas em 28/12/2026 para `df0de65f805661829eb17d819887d630369c0e19`; revisão técnica favorável do Sol. |
 | TASK-026 | APROVADA | [Relatório](../../entregas/TASK-026.md) · [Parecer R4](../../entregas/evidencias/TASK-026/revisao-sol/sol-r4.md) · [Aceite de Lucas](../../decisoes/2026-12-28-aceite-task-026.md) | Aceite pessoal em 28/12/2026 para o código `4500e72` e o fechamento `35d7d78`, Actions #110 e #111 verdes. |
-| TASK-027 | NAO_INICIADA | — | — |
+| TASK-027 | EM_ANDAMENTO | [Retomada no PC T](../../entregas/evidencias/TASK-027/RETOMADA.md) | Aceite da TASK-026 publicado. Análise do agendador e oráculos CAL-01 a CAL-18 em preparação. |
 | TASK-028 | NAO_INICIADA | — | — |
 | TASK-029 | NAO_INICIADA | — | — |
 | TASK-030 | NAO_INICIADA | — | — |

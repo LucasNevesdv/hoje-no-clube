@@ -157,6 +157,11 @@ export class LeagueEngine {
     return Array.from(this.group(phaseId, groupId).fixtures.values(), fixture => ({ ...fixture }));
   }
 
+  /** Bind unplayed fixtures to the same career and rules as their producer. */
+  calendarProvenance(): LeagueScope & { rulesVersion: string } {
+    return { ...this.scope, rulesVersion: this.version };
+  }
+
   matches(phaseId: string, groupId: string) {
     const group = this.group(phaseId, groupId);
     return Array.from(group.fixtures.values(), fixture => {

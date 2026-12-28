@@ -265,3 +265,13 @@ O QA reproduziu um evento de encerramento cujo conteúdo variava sob replay de I
 - **Prova antes do patch.** Na suíte esportiva local ampliada, os 109 casos publicados passaram. Entre os 13 adicionais, 7 passaram e 6 falharam nos dois defeitos. [Matriz e logs](../../entregas/evidencias/TASK-026/r4/matriz-qa.md)
 - **Prova após o patch.** Os mesmos 122 testes passaram sem pulos. QA adicional confirmou a data efetiva do título em fases paralelas, o replay do calendário e a rejeição de cartão divergente em recibo de grupo. [Revalidação](../../entregas/evidencias/TASK-026/r4/revalidacao-depois.txt)
 - **Revisão e CI de `4500e72`.** GPT-6.2 Sol sem bloqueio de código, com 122 testes focados aprovados. CI geral com 443 Vitest e 18 E2E aprovados. Um Vitest e dois E2E opcionais da TASK-024 ficaram pulados. [Parecer R4](../../entregas/evidencias/TASK-026/revisao-sol/sol-r4.md) · [Actions #110](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52309581421)
+
+## TASK-027 · agenda integrada
+
+O QA escreveu os 18 oráculos antes da implementação. Os achados abaixo foram reproduzidos no worktree isolado pelo planejador e pelo agendador, sem acesso a banco. [Matriz e reproduções](../../entregas/evidencias/TASK-027/matriz-qa.md)
+
+- **QA-027-01 / S1 / corrigido e revalidado.** Uma mudança no vínculo de recinto fez a publicação parcial retirar jogos que estavam na última agenda válida. O reteste manteve A/V1 e B/V2, deixou C/V2 pendente e publicou D/V3. A consulta reteve data, recinto e proveniência do plano anterior.
+- **QA-027-02 / S1 / corrigido e revalidado.** Um refresh do catálogo com a mesma partida efetiva e a mesma revisão de entrada podia trocar o recinto do histórico sem registrar alteração. O agendador agora rejeita a contradição e mantém a publicação anterior.
+- **QA-027-03 / S1 / corrigido e revalidado.** Um refresh da mesma carreira podia retroceder a data mundial e oferecer jogo anterior como próximo. A data antiga agora é recusada e a agenda publicada permanece intacta.
+- **QA-027-04 / S1 / corrigido e revalidado.** O adaptador de liga aceitava um motor de outra carreira quando as partidas ainda não tinham resultados, permitindo publicá-las no save errado. O escopo agora vem do motor antes de converter qualquer fixture. O achado se limita à fronteira interna do agendador.
+- **QA-027-05 / S2 / corrigido e revalidado em integração.** O desenvolvedor reproduziu preferência de data invertida quando dois jogos de prioridades explícitas pediam o mesmo dia e ambos cabiam na agenda. A busca completa agora considera a prioridade declarada e pode rever a escolha para encontrar uma solução válida para todos.
