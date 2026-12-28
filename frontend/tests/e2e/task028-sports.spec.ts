@@ -5,7 +5,7 @@ import type { EditionResponse, MatchResponse } from "../../../backend/src/module
 import { PostgresSaveRecovery } from "../../../backend/src/modules/save-context/infrastructure/postgres/postgres-save-recovery.js";
 import {
   annualDivision, annualEdition, annualFixtureMatches, finalLegId, foreignCountry,
-  globalCupId, mainCupId, mainCupName, managerClub, missingCupId, opponents, pendingMatch,
+  globalCupId, globalCupName, mainCupId, mainCupName, managerClub, missingCupId, missingCupName, opponents, pendingMatch,
   rainMatch, secondaryCupId, secondaryCupName, SportsQaFixture, standingsFromScores, teamNames,
   type SportsQaAccount, type SportsQaCareer
 } from "../manual/task028-sports-fixture.js";
@@ -330,11 +330,15 @@ test("TASK-028 C09 C10 abre copa externa confirmada e permite explorar alcances 
   expect(continental.context.saveId).toBe(a.saveId);
   expect(findCompetition(continental.items, mainCupId)).toBeTruthy();
   expect(findCompetition(continental.items, secondaryCupId)).toBeTruthy();
-  const global = await read<CompetitionPage>(page, a, "competitions?scope=intercontinental&page=1&pageSize=10");
-  expect(findCompetition(global.items, globalCupId)).toBeTruthy();
+  const globalCups = await read<CompetitionPage>(page, a, "competitions?scope=intercontinental&page=1&pageSize=10");
+  expect(findCompetition(globalCups.items, globalCupId)).toBeTruthy();
   const foreign = await read<CompetitionPage>(page, a, "competitions?scope=national&countryId=" + foreignCountry + "&page=1&pageSize=10");
   expect(findCompetition(foreign.items, "crossed")).toBeTruthy();
   expect(findCompetition(foreign.items, missingCupId)).toBeTruthy();
+  const filtered = await read<CompetitionPage>(page, a, "competitions?" + new URLSearchParams({
+    scope: "continental", region: "Confederação QA", q: "Secundária", pageSize: "1"
+  }));
+  expect(filtered).toMatchObject({ total: 1, items: [{ competitionId: opaque(secondaryCupId) }] });
   const first = await read<CompetitionPage>(page, a, "competitions?scope=continental&page=1&pageSize=1");
   const second = await read<CompetitionPage>(page, a, "competitions?scope=continental&page=2&pageSize=1");
   expect(first.total).toBeGreaterThanOrEqual(2);
@@ -374,6 +378,23 @@ test("TASK-028 C09 C10 abre copa externa confirmada e permite explorar alcances 
   await expect(page.getByRole("heading", { name: mainCupName, exact: true })).toBeVisible();
   await expect(page.getByText(/Vencedor/).first()).toBeVisible();
   await page.screenshot({ path: test.info().outputPath("c09-copa-desktop.png") });
+  const partial = await read<EditionResponse>(page, a, cupPath + "?phaseId=partial&groupId=incomplete");
+  const phaseFilter = page.getByRole("combobox", { name: /^Fase/ });
+  const groupFilter = page.getByRole("combobox", { name: /^Grupo/ });
+  await expect(phaseFilter).toBeVisible();
+  await phaseFilter.selectOption("partial");
+  await expect(groupFilter).toBeVisible();
+  await groupFilter.selectOption("incomplete");
+  const groupMatch = page.locator("#sports-match-" + partial.items[0]!.id);
+  await expect(groupMatch).toContainText("1 × 0");
+  await phaseFilter.selectOption("rules");
+  await expect(groupMatch).toHaveCount(0);
+  await phaseFilter.selectOption("partial");
+  await groupFilter.selectOption("incomplete");
+  await expect(groupMatch).toContainText("1 × 0");
+  await page.getByRole("button", { name: "Classificação", exact: true }).click();
+  await expect(page.getByRole("table").locator("tbody tr").first().locator(".club-crest"))
+    .toHaveAttribute("data-club-id", opponents[0]);
   await page.getByRole("link", { name: new RegExp(secondaryCupName) }).click();
   await expect(page.getByRole("heading", { name: secondaryCupName, exact: true })).toBeVisible();
   await expect(page.locator("a[href*='/matches/']").first()).toBeVisible();
@@ -381,6 +402,16 @@ test("TASK-028 C09 C10 abre copa externa confirmada e permite explorar alcances 
   await page.getByRole("searchbox", { name: "Buscar competição" }).fill("Nenhum Resultado QA 028");
   await expect(page.getByText(/Não há torneios cadastrados/)).toBeVisible();
   await page.screenshot({ path: test.info().outputPath("c17-vazio-desktop.png") });
+  await page.getByRole("button", { name: "Intercontinentais", exact: true }).click();
+  await page.getByRole("searchbox", { name: "Buscar competição" }).fill("");
+  await page.getByRole("link", { name: new RegExp(globalCupName) }).click();
+  await expect(page.getByRole("heading", { name: globalCupName, exact: true })).toBeVisible();
+  await expect(page.getByText("Neutro", { exact: true })).toBeVisible();
+  await capture(page, "c10-intercontinental-desktop.png");
+  await page.goto(careerUrl(a, "competitions?scope=national&countryId=" + foreignCountry));
+  await expect(page.getByText("Liga Cruzada QA", { exact: true }).first()).toBeVisible();
+  const unavailable = page.getByRole("region", { name: "Torneios e edições" }).getByRole("listitem").filter({ hasText: missingCupName });
+  await expect(unavailable).toContainText("Esta edição ainda não tem calendário");
 });
 
 test("TASK-028 C07 C08 C11 conserva a identidade da tabela, navegação, teclado e orientação", async ({ page, browser }) => {
