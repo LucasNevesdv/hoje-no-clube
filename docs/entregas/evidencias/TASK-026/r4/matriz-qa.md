@@ -22,7 +22,7 @@ Base `81e31c30512f58e7decc53bf889424b2c3f951e8`, PC T em worktree isolado, Node 
 
 ## Escopo das verificações
 
-As regressões publicadas incluem fase de título explícita, finais de ouro e bronze, datas materializadas, jogos novos, reordenação de campos, conflitos de recibo, isolamento de save, folgas e fases com predecessoras paralelas. A CI geral complementa o domínio com a regressão padrão em runner efêmero. Os workflows especializados da TASK-024 ficam dispensados por escopo e não executados. [Decisão](../../../decisoes/2026-12-28-task026-testes-por-impacto.md)
+As regressões publicadas incluem fase de título explícita, finais de ouro e bronze, datas materializadas, jogos novos, reordenação de campos, conflitos de recibo, isolamento de save, folgas e fases com predecessoras paralelas. A CI geral complementa o domínio com a regressão padrão em runner efêmero. Os workflows especializados da TASK-024 ficam dispensados por escopo e não executados. [Decisão](../../../../decisoes/2026-12-28-task026-testes-por-impacto.md)
 
 ## Depois da correção
 
@@ -33,3 +33,5 @@ O `desenvolvedor` executou os 13 testes da R4 em três arquivos, todos verdes. O
 - Duas semifinais preservaram 01/06 apesar da mudança do calendário durante replay. A final ainda não criada recebeu 25/06. O calendário foi consultado três vezes ao todo.
 
 [Prova complementar da R3](regressao-r3-complementar.txt). Sem bloqueio de QA. `npm run typecheck`, `npm run lint`, `npm run verify:architecture` e `npm run build` passaram no worktree isolado.
+
+O GPT-6.2 Sol repetiu os 122 testes no SHA publicado `4500e72` e conferiu duas variantes independentes. A CI geral confirmou 443 Vitest e 18 E2E. Os três cenários opcionais da TASK-024 permaneceram pulados. [Parecer R4](../revisao-sol/sol-r4.md) · [Actions #110](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52309581421)

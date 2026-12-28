@@ -1,7 +1,7 @@
 # TASK-026 — retomada no PC T
 
 **Atualizado:** 28/12/2026
-**Estado:** `EM_ANDAMENTO`, sem aceite de Lucas.
+**Estado:** `PRONTA_PARA_REVISAO`, sem aceite de Lucas.
 
 ## Revisão corretiva R4
 
@@ -10,6 +10,9 @@
 - Node `v26.14.0`, npm `11.21.3`, Vitest `5.1.0`. A instalação existente foi conferida com `npm ls --depth=0`; o lockfile permaneceu igual. O ZIP foi extraído em pasta temporária.
 - A [CI geral #109](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52306069053) passou na base. Em testes locais focados, a rodada usa o motor de domínio em memória.
 - A [decisão de Lucas](../../../decisoes/2026-12-28-task026-testes-por-impacto.md) dispensa os workflows especializados da TASK-024. Os critérios atuais são correção de gol fora e vagas de semifinalistas, regressão esportiva, CI geral e revisão independente do SHA de produto.
+- QA confirmou 116 aprovados e seis falhas na base e 122/122 após a correção, sem pular casos. O desenvolvedor alterou `participants.ts` e `tie-resolution.ts`. O coordenador conferiu lint, tipagem, arquitetura e build e publicou `4500e726691374be3a983007cd0a01c9b64acad3` em `origin/homologação`. [Matriz e logs](r4/matriz-qa.md)
+- O [GPT-6.2 Sol na R4](revisao-sol/sol-r4.md) revisou o SHA publicado e retomou duas provas próprias contra a base. Os 122 testes passaram na revisão. Parecer sem bloqueio de código.
+- A [CI #110](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52309581421) passou no SHA de produto com 443 testes Vitest e 18 E2E. Os três cenários opcionais da TASK-024 ficaram pulados. A CI executou limpeza do banco efêmero e build. Foi registrado `PRONTA_PARA_REVISAO` para a TASK-026, com aceite pessoal em aberto e TASK-027 `NAO_INICIADA`.
 
 ## Baseline e preservação no checkpoint anterior
 

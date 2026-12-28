@@ -2,7 +2,7 @@
 
 **TASK-024 pronta para revisão, 27/12/2026.** Os dois runners mediram 984 avanços, com zero violações nos 952 dias comuns e 32 fechamentos. O pior dia comum foi 736,4 ms e o pior fechamento foi 3.647,0 ms. O Sol aprovou tecnicamente o SHA de produto `8ad75bdf24780aa437b71824ab0571a5cbb161a8` para a passagem à TASK-025. O aceite pessoal de Lucas permanece aberto. [Relatório e capturas](../../entregas/TASK-024.md) · [Parecer independente](../../entregas/evidencias/TASK-024/revisao-sol/rodada-3/parecer.md)
 
-**TASK-026 — PC T, 28/12/2026:** revisão corretiva R4 sobre `81e31c3`, em `EM_ANDAMENTO`. O QA reproduziu dois defeitos esportivos: título definido com a ordem do gol fora indefinida e recusa de uma rota válida para duas vagas de semifinalistas. O parecer R3 permanece como histórico do SHA `d46e94a`. Os workflows especializados da TASK-024 estão dispensados por escopo, conforme [decisão de Lucas](../../decisoes/2026-12-28-task026-testes-por-impacto.md). TASK-024 e TASK-025 têm aceites pessoais registrados. TASK-027 continua `NAO_INICIADA`. [Relatório](../../entregas/TASK-026.md) · [Parecer R3](../../entregas/evidencias/TASK-026/revisao-sol/sol-r3.md)
+**TASK-026 — PC T, 28/12/2026.** Revisão corretiva R4 em `4500e726691374be3a983007cd0a01c9b64acad3`, `PRONTA_PARA_REVISAO`, sem aceite de Lucas. Corrigidos gol fora de etapa indefinida e rota de semifinalistas duplicada. Os mesmos testes registraram 116 aprovados e seis falhas antes, e 122 aprovados depois. GPT-6.2 Sol sem bloqueio de código e CI geral #110 verde, com 443 Vitest e 18 E2E aprovados. Os três opcionais da TASK-024 ficaram pulados conforme a dispensa por escopo. TASK-024 e TASK-025 têm aceites pessoais registrados. TASK-027 continua `NAO_INICIADA`. [Relatório](../../entregas/TASK-026.md) · [Parecer R4](../../entregas/evidencias/TASK-026/revisao-sol/sol-r4.md) · [Decisão de escopo](../../decisoes/2026-12-28-task026-testes-por-impacto.md) · [Actions #110](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52309581421)
 
 ### Ensaios anteriores
 
@@ -58,7 +58,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-023 | APROVADA | [Relatório e evidências](../../entregas/TASK-023.md); [aceite técnico](../../decisoes/2026-12-16-aceite-tecnico-task-023.md) | Aceite técnico explícito de Lucas no pedido da TASK-024; visual em aberto |
 | TASK-024 | APROVADA | [Relatório e evidências](../../entregas/TASK-024.md); [aceite de Lucas](../../decisoes/2026-12-28-aceite-task-024.md) | Aceite pessoal de Lucas em 28/12/2026 para `8ad75bdf24780aa437b71824ab0571a5cbb161a8`; revisão técnica favorável do Sol. |
 | TASK-025 | APROVADA | [Relatório e parecer](../../entregas/TASK-025.md); [aceite de Lucas](../../decisoes/2026-12-28-aceite-task-025.md) | Aceite pessoal de Lucas em 28/12/2026 para `df0de65f805661829eb17d819887d630369c0e19`; revisão técnica favorável do Sol. |
-| TASK-026 | EM_ANDAMENTO | [Relatório](../../entregas/TASK-026.md) · [Retomada R4](../../entregas/evidencias/TASK-026/RETOMADA.md) | QA reproduziu R4-01 e R4-02. Aguardando candidata, CI geral e revisão independente. |
+| TASK-026 | PRONTA_PARA_REVISAO | [Relatório](../../entregas/TASK-026.md) · [Retomada R4](../../entregas/evidencias/TASK-026/RETOMADA.md) · [Parecer R4](../../entregas/evidencias/TASK-026/revisao-sol/sol-r4.md) | Código `4500e72` sem bloqueio técnico, CI geral #110 verde. Aceite de Lucas em aberto. |
 | TASK-027 | NAO_INICIADA | — | — |
 | TASK-028 | NAO_INICIADA | — | — |
 | TASK-029 | NAO_INICIADA | — | — |

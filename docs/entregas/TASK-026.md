@@ -1,7 +1,8 @@
 # TASK-026 — Motor de copas e fases combinadas
 
-**Estado: `EM_ANDAMENTO` — revisão corretiva R4 sobre a base `81e31c30512f58e7decc53bf889424b2c3f951e8`.**
+**Estado: `PRONTA_PARA_REVISAO` — revisão corretiva R4 sobre a base `81e31c30512f58e7decc53bf889424b2c3f951e8`.**
 **Ramo:** `homologação`
+**SHA de produto R4 publicado:** `4500e726691374be3a983007cd0a01c9b64acad3`.
 **Candidata auditada na R3:** `d46e94a8fdafeef8a3b7c3a81240c96345b337a2` (histórico).
 **Não representa aceite pessoal de Lucas. TASK-027 não iniciada.**
 
@@ -13,6 +14,22 @@
 No PC T, os 109 testes esportivos publicados passaram. Com os 13 testes adicionais, a base apresentou 116 aprovações e seis falhas nos dois defeitos. Com os mesmos testes, o QA obteve 122/122 após o patch, sem pulos. O desenvolvedor também confirmou os 13 casos novos. A matriz registra as 56 combinações de gol fora, as 24 ordens dos fatos, o consumo da rota em uma final em dois jogos e os casos de rejeição, retry e idempotência. Typecheck, lint, arquitetura e build completo passaram. [Matriz e logs](evidencias/TASK-026/r4/matriz-qa.md)
 
 O comparativo validou os objetos Git de 25 arquivos usados pela regressão em `3c4a238` e `81e31c3`. A [CI geral #109](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52306069053) da base passou com 430 testes Vitest e 18 E2E. Um Vitest e dois E2E opcionais da TASK-024 ficaram pulados.
+
+O GPT-6.2 Sol repetiu os 122 casos em checkout limpo do SHA publicado e verificou duas variantes próprias contra a base. O parecer da R4 não identificou bloqueio de código. [Revisão independente](evidencias/TASK-026/revisao-sol/sol-r4.md)
+
+A CI geral do candidato passou em lint, tipagem, arquitetura, testes, E2E Chromium, limpeza do banco efêmero e build. O Vitest registrou **443 testes em 68 arquivos aprovados** e um cenário opcional da TASK-024 pulado. O Chromium registrou **18 aprovados** e dois opcionais da TASK-024 pulados. [GitHub Actions #110](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52309581421)
+
+Delegações efetivas desta rodada: `qa_tester` para a reprodução e a revalidação dos testes, `desenvolvedor` para os dois arquivos de produto e `revisor` com `gpt-6.2-sol` para a auditoria independente. O coordenador conferiu o ambiente, executou os checks locais e administrou publicação e CI.
+
+### Roteiro de conferência
+
+Em um checkout da candidata com o lockfile instalado, execute a regressão esportiva de domínio.
+
+~~~powershell
+node node_modules/vitest/vitest.mjs run cup league pre-entry-sport
+~~~
+
+No caso do gol fora, a ida A 2×1 B e a volta B 1×0 A empatam o agregado. A prorrogação B 0×1 A deve ficar pendente sem regra de etapa. Com a regra anterior à prorrogação, B classifica sem período extra. Com a regra posterior, A vence no agregado. No caso das vagas, confira que dois fatos de semifinalistas da mesma origem produzem dois IDs distintos e que ambos chegam à final, com um único título após a decisão.
 
 ## Entrega implementada
 
@@ -58,6 +75,6 @@ Não houve conexão ou escrita em PostgreSQL local, nem alteração em saves, `.
 - `d46e94a8fdafeef8a3b7c3a81240c96345b337a2` — correção SOL-026-04 e testes; revisão R3 aprovada e SHA publicado/verificado.
 - Aceites pessoais de TASK-024/025 em commit documental separado `96a8a65dd2152aac4378572447100f6d8a01e50d`; Actions #103 passou.
 
-### Próxima ação necessária
+### Estado da entrega
 
-Validar as duas correções esportivas da R4, conferir a CI geral da candidata publicada e obter parecer independente no mesmo SHA. Registrar `PRONTA_PARA_REVISAO` quando esses critérios forem cumpridos.
+Os dois defeitos foram reproduzidos e as correções foram verificadas com os mesmos testes. A CI geral e a revisão independente passaram no SHA de produto. A TASK-026 fica disponível para revisão de Lucas, com seu aceite pessoal em aberto.
