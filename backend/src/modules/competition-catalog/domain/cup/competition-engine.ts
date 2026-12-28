@@ -4,7 +4,8 @@ import type {
 import { validatePhaseGraphs } from "../validate.js";
 import { LeagueEngine, type LeagueClosure, type LeagueConfig, type LeagueResult } from "../league/league-engine.js";
 import {
-  CupEngine, type CupEngineConfig, type CupEvent, type CupMatch, type CupMatchResult, type CupFixtureSchedule
+  CupEngine, sameCupMatchResult, type CupEngineConfig, type CupEvent, type CupMatch, type CupMatchResult,
+  type CupFixtureSchedule, type CupPublishedFixtureSchedule
 } from "./cup-engine.js";
 import type { CupScope, CupDrawSource, CupBracketDraw } from "./bracket.js";
 import type { CupParticipantResolution } from "./participants.js";
@@ -27,6 +28,7 @@ interface CupPhaseRun extends PhaseRunBase {
   engine: CupEngine;
   results: CupMatchResult[];
   draw: CupBracketDraw;
+  fixtureSchedule: CupPublishedFixtureSchedule[];
 }
 type PhaseRun = LeaguePhaseRun | CupPhaseRun;
 
@@ -41,6 +43,8 @@ export interface CupCompetitionEngineConfig {
   returnLegHomePolicies?: Readonly<Record<string, "reverse">>;
   fixtureSchedule?: CupFixtureSchedule;
   awayGoalsAfterExtraTime?: Readonly<Record<string, boolean>>;
+  /** Required when multiple terminal knockout phases exist; never inferred from their names/order. */
+  titlePhaseId?: string;
 }
 
 export type CupCompetitionEvent =
@@ -84,6 +88,7 @@ export class CupCompetitionEngine {
   private readonly predecessorIds = new Map<string, string[]>();
   private readonly orchestrationEvents: CupCompetitionEvent[] = [];
   private readonly graphOrder: string[];
+  private readonly titlePhaseId?: string;
   private titleEmitted = false;
 
   constructor(config: CupCompetitionEngineConfig) {
@@ -125,6 +130,16 @@ export class CupCompetitionEngine {
       predecessors.push(transition.fromPhaseId);
       this.predecessorIds.set(transition.toPhaseId, predecessors);
     }
+    const terminalCupPhaseIds = this.edition.phases.filter(phase =>
+      phase.format === "knockout" && !(this.phaseTransitions.get(phase.id)?.length)).map(phase => phase.id);
+    if (this.config.titlePhaseId) {
+      if (!terminalCupPhaseIds.includes(this.config.titlePhaseId)) throw new Error("CUP_TITLE_PHASE_INVALID");
+      this.titlePhaseId = this.config.titlePhaseId;
+    } else if (terminalCupPhaseIds.length > 1) {
+      throw new Error("CUP_TITLE_PHASE_AMBIGUOUS");
+    } else {
+      this.titlePhaseId = terminalCupPhaseIds[0];
+    }
     this.graphOrder = this.topologicalOrder();
     const roots = this.graphOrder.filter(id => !this.predecessorIds.has(id));
     if (roots.length !== 1) throw new Error("CUP_ROOT_PHASE_AMBIGUOUS");
@@ -153,7 +168,7 @@ export class CupCompetitionEngine {
   }
 
   private createRun(phase: CompetitionPhase, entrants: string[], savedDraw?: CupBracketDraw,
-    minimumDate: string | null = null): PhaseRun {
+    minimumDate: string | null = null, savedFixtureSchedule?: readonly CupPublishedFixtureSchedule[]): PhaseRun {
     if (phase.format === "round_robin") {
       const groups = structuredClone(phase.groups);
       const playing = playingGroups(phase);
@@ -185,11 +200,12 @@ export class CupCompetitionEngine {
       drawSource: this.config.drawSources?.[phase.id], publishedDraw: savedDraw ?? this.config.publishedDraws?.[phase.id],
       returnLegHomePolicy: this.config.returnLegHomePolicies?.[phase.id], fixtureSchedule: this.config.fixtureSchedule,
       awayGoalsAfterExtraTime: this.config.awayGoalsAfterExtraTime?.[phase.id], emitEditionCompletion: false,
-      minimumResultDate: minimumDate };
+      minimumResultDate: minimumDate,
+      ...(savedFixtureSchedule ? { publishedFixtureSchedule: savedFixtureSchedule } : {}) };
     const engine = new CupEngine(engineConfig);
     const draw = engine.bracketDraws()[0]!;
     return { kind: "knockout", phase: structuredClone(phase), entrants, status: "running", minimumDate,
-      effectiveDate: null, engine, results: [], draw };
+      effectiveDate: null, engine, results: [], draw, fixtureSchedule: this.fixtureSchedules(engine.matches()) };
   }
 
   status(phaseId: string): "waiting" | "running" | "completed" {
@@ -274,17 +290,18 @@ export class CupCompetitionEngine {
     if (!run || run.kind !== "knockout") throw new Error("CUP_PHASE_NOT_ACTIVE_KNOCKOUT");
     const prior = run.results.find(item => item.id === result.id);
     if (prior) {
-      if (equal(prior, result)) return [];
+      if (sameCupMatchResult(prior, result)) return [];
       throw new Error("CUP_EVENT_CONFLICT");
     }
     if (run.status === "completed") throw new Error("CUP_PHASE_ALREADY_COMPLETED");
     if (run.minimumDate && result.date < run.minimumDate) throw new Error("CUP_RESULT_BEFORE_PHASE_MINIMUM_DATE");
-    const replay = this.createRun(run.phase, run.entrants, run.draw, run.minimumDate);
+    const replay = this.createRun(run.phase, run.entrants, run.draw, run.minimumDate, run.fixtureSchedule);
     if (replay.kind !== "knockout") throw new Error("CUP_RUN_KIND_INVALID");
     for (const receipt of run.results) replay.engine.applyResult(receipt);
     const newEvents = replay.engine.applyResult(result);
     const allResults = [...run.results, structuredClone(result)];
     replay.results = allResults;
+    replay.fixtureSchedule = this.fixtureSchedules(replay.engine.matches());
     const phaseCompleted = replay.engine.champion() !== null;
     let prepared: ReturnType<CupCompetitionEngine["prepareTransitions"]> | undefined;
     let phaseEffectiveDate: string | null = null;
@@ -412,29 +429,24 @@ export class CupCompetitionEngine {
 
   private maybeCompleteEdition(): CupCompetitionEvent | undefined {
     if (this.titleEmitted || [...this.phases.values()].some(run => run.status !== "completed") ||
-        this.phases.size !== this.edition.phases.length) return undefined;
-    const terminalIds = this.edition.phases.map(phase => phase.id)
-      .filter(phaseId => !(this.phaseTransitions.get(phaseId)?.length));
-    const finals = terminalIds.flatMap(phaseId => {
-      const run = this.phases.get(phaseId);
-      if (!run || run.kind !== "knockout" || !run.engine.champion()) return [];
-      const event = run.engine.events().filter(item => item.type === "cup.tie-resolved").at(-1);
-      if (!event || event.type !== "cup.tie-resolved") return [];
-      return [{ phaseId, championClubId: run.engine.champion()!, finalTieId: event.tieId }];
-    });
-    if (finals.length !== 1) return undefined;
-    const final = finals[0]!;
-    const finalRun = this.phases.get(final.phaseId);
-    if (!finalRun || finalRun.kind !== "knockout") return undefined;
-    const finalTie = finalRun.engine.events().filter(event => event.type === "cup.tie-resolved")
-      .find(event => event.type === "cup.tie-resolved" && event.tieId === final.finalTieId);
-    const lastDate = finalTie?.type === "cup.tie-resolved" ? finalTie.effectiveDate : null;
+        this.phases.size !== this.edition.phases.length || !this.titlePhaseId) return undefined;
+    const finalRun = this.phases.get(this.titlePhaseId);
+    if (!finalRun || finalRun.kind !== "knockout" || !finalRun.engine.champion()) return undefined;
+    const finalTie = finalRun.engine.events().filter(event => event.type === "cup.tie-resolved").at(-1);
+    if (!finalTie || finalTie.type !== "cup.tie-resolved") return undefined;
+    const final = { phaseId: this.titlePhaseId, championClubId: finalRun.engine.champion()!, finalTieId: finalTie.tieId };
+    const lastDate = finalTie.effectiveDate;
     this.titleEmitted = true;
     return { id: this.compositionEventId("edition-completed", final.phaseId, final.finalTieId),
       type: "cup.edition-completed", accountId: this.scope.accountId, saveId: this.scope.saveId,
       competitionId: this.scope.competitionId, editionId: this.scope.editionId,
       rulesVersion: this.scope.rulesVersion, phaseId: final.phaseId, effectiveDate: lastDate,
       championClubId: final.championClubId, finalTieId: final.finalTieId };
+  }
+
+  private fixtureSchedules(matches: readonly CupMatch[]): CupPublishedFixtureSchedule[] {
+    return matches.map(match => ({ round: match.round, position: match.position, leg: match.leg,
+      homeClubId: match.homeClubId, awayClubId: match.awayClubId, plannedDate: match.plannedDate }));
   }
 
   private compositionEventId(type: string, ...parts: unknown[]): string {

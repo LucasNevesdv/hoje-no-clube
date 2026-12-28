@@ -48,6 +48,15 @@ export interface CupFixtureScheduleRequest extends CupScope {
 
 export type CupFixtureSchedule = (request: CupFixtureScheduleRequest) => string | null;
 
+export interface CupPublishedFixtureSchedule {
+  round: number;
+  position: number;
+  leg: number;
+  homeClubId: string;
+  awayClubId: string;
+  plannedDate: string | null;
+}
+
 interface CupBaseEvent extends CupScope {
   id: string;
   phaseId: string;
@@ -79,6 +88,8 @@ export interface CupEngineConfig {
   /** Two-leg fixtures require a catalogued policy; this engine does not guess the return host. */
   returnLegHomePolicy?: "reverse";
   fixtureSchedule?: CupFixtureSchedule;
+  /** Previously materialized planned dates win over a provider that may have changed on replay. */
+  publishedFixtureSchedule?: readonly CupPublishedFixtureSchedule[];
   /** When enabled, away-goal treatment after extra time must be supplied explicitly. */
   awayGoalsAfterExtraTime?: boolean;
   /** Composite orchestration emits one edition title after all terminal phases finish. */
@@ -112,6 +123,27 @@ const requireId: (value: unknown) => asserts value is string = value => {
 };
 const sameValue = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
 const compareId = (left: string, right: string) => left < right ? -1 : left > right ? 1 : 0;
+const fixtureScheduleKey = (fixture: Pick<CupPublishedFixtureSchedule,
+  "round" | "position" | "leg" | "homeClubId" | "awayClubId">) => JSON.stringify([
+  fixture.round, fixture.position, fixture.leg, fixture.homeClubId, fixture.awayClubId
+]);
+
+function sameScore(left: unknown, right: unknown): boolean {
+  if (left === undefined || right === undefined) return left === right;
+  if (!left || !right || typeof left !== "object" || typeof right !== "object") return false;
+  const a = left as CupScore;
+  const b = right as CupScore;
+  return a.homeGoals === b.homeGoals && a.awayGoals === b.awayGoals;
+}
+
+/** Compare only receipt fields that affect scope, fixture identity, played date, or decision. */
+export function sameCupMatchResult(left: CupMatchResult, right: CupMatchResult): boolean {
+  const scalarFields: Array<keyof CupMatchResult> = ["id", "accountId", "saveId", "competitionId", "editionId",
+    "rulesVersion", "phaseId", "tieId", "matchId", "leg", "homeClubId", "awayClubId", "date"];
+  return scalarFields.every(field => left[field] === right[field]) &&
+    sameScore(left.regulation, right.regulation) && sameScore(left.extraTime, right.extraTime) &&
+    sameScore(left.penalties, right.penalties);
+}
 
 function eventId(type: CupEvent["type"], scope: CupScope, phaseId: string, drawIdentity: string,
   ...parts: unknown[]): string {
@@ -149,6 +181,7 @@ export class CupEngine {
   private readonly emittedEvents = new Map<string, CupEvent>();
   private readonly rounds: RoundState[] = [];
   private readonly draws: CupBracketDraw[] = [];
+  private readonly publishedSchedules = new Map<string, CupPublishedFixtureSchedule>();
   private drawIdentity = "";
   private readonly schedule?: CupFixtureSchedule;
   private readonly awayGoalsAfterExtraTime?: boolean;
@@ -169,6 +202,20 @@ export class CupEngine {
     }
     if (this.phase.knockout.legsPerTie === 2 && config.returnLegHomePolicy !== "reverse") {
       throw new Error("CUP_RETURN_LEG_POLICY_PENDING");
+    }
+    for (const schedule of config.publishedFixtureSchedule ?? []) {
+      if (!Number.isSafeInteger(schedule.round) || schedule.round < 1 ||
+          !Number.isSafeInteger(schedule.position) || schedule.position < 0 ||
+          !Number.isSafeInteger(schedule.leg) || schedule.leg < 1 ||
+          typeof schedule.homeClubId !== "string" || !schedule.homeClubId.trim() ||
+          typeof schedule.awayClubId !== "string" || !schedule.awayClubId.trim() ||
+          schedule.homeClubId === schedule.awayClubId ||
+          (schedule.plannedDate !== null && !isDateOnly(schedule.plannedDate))) {
+        throw new Error("CUP_INVALID_PUBLISHED_SCHEDULE");
+      }
+      const key = fixtureScheduleKey(schedule);
+      if (this.publishedSchedules.has(key)) throw new Error("CUP_DUPLICATE_PUBLISHED_SCHEDULE");
+      this.publishedSchedules.set(key, structuredClone(schedule));
     }
     if (config.participants?.status === "pending") {
       throw new Error(`CUP_PARTICIPANTS_PENDING:${config.participants.reasonCodes.join(",")}`);
@@ -222,7 +269,9 @@ export class CupEngine {
       const awayClubId = leg === 2 ? entrants[0] : entrants[1];
       const request: CupFixtureScheduleRequest = { ...this.scope, phaseId: this.phase.id,
         round, position, leg, homeClubId, awayClubId };
-      const plannedDate = dateOrNull(this.schedule?.(request) ?? null);
+      const publishedKey = fixtureScheduleKey({ round, position, leg, homeClubId, awayClubId });
+      const published = this.publishedSchedules.get(publishedKey);
+      const plannedDate = published ? published.plannedDate : dateOrNull(this.schedule?.(request) ?? null);
       if (plannedDate && minimumDate && plannedDate < minimumDate) {
         throw new Error("CUP_SCHEDULE_BEFORE_PHASE_MINIMUM_DATE");
       }
@@ -272,7 +321,7 @@ export class CupEngine {
     }
     const priorReceipt = this.receipts.get(result.id);
     if (priorReceipt) {
-      if (sameValue(priorReceipt, result)) return [];
+      if (sameCupMatchResult(priorReceipt, result)) return [];
       throw new Error("CUP_EVENT_CONFLICT");
     }
     if (this.resultsByMatch.has(result.matchId)) throw new Error("CUP_MATCH_ALREADY_CONFIRMED");

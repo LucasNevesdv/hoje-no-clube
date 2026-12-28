@@ -210,6 +210,9 @@ describe("CupEngine single elimination", () => {
     };
     const first = engine.applyResult(result);
     expect(engine.applyResult(result)).toEqual([]);
+    const reordered = { ...result, regulation: { awayGoals: 0, homeGoals: 1 } } as CupMatchResult;
+    const reorderedTopLevel = Object.fromEntries(Object.entries(reordered).reverse()) as unknown as CupMatchResult;
+    expect(engine.applyResult(reorderedTopLevel)).toEqual([]);
     expect(engine.events()).toHaveLength(first.length + 1); // bracket draw is the one earlier effect
   });
 

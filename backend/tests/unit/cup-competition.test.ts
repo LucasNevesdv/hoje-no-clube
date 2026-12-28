@@ -261,4 +261,81 @@ describe("CupCompetitionEngine composed phase graph", () => {
     expect(opened?.type === "competition.phase-opened" ? opened.entrants : []).toHaveLength(2);
     expect(new Set(opened?.type === "competition.phase-opened" ? opened.entrants : []).size).toBe(2);
   });
+
+  it("fails early when two terminal placement phases could both claim the edition title", () => {
+    const medals: CompetitionPhase = { ...groupPhase, id: "placement-table", groups: [
+      { id: "overall", name: "Tabela", participantClubIds: ["A", "B", "C", "D"] }
+    ] };
+    const gold: CompetitionPhase = { ...cupPhase, id: "gold-final" };
+    const bronze: CompetitionPhase = { ...cupPhase, id: "bronze-final" };
+    const medalEdition = edition([gold, bronze, medals]);
+    medalEdition.transitions = [
+      { fromPhaseId: "placement-table", toPhaseId: "gold-final", advancingEntrants: 2,
+        selection: { kind: "table_positions", positions: [1, 2] } },
+      { fromPhaseId: "placement-table", toPhaseId: "bronze-final", advancingEntrants: 2,
+        selection: { kind: "table_positions", positions: [3, 4] } }
+    ];
+    expect(() => new CupCompetitionEngine({ ...config(), edition: medalEdition,
+      knownClubIds: new Set(["A", "B", "C", "D"]), participants: { status: "resolved",
+        entrantClubIds: ["A", "B", "C", "D"], routeClubIds: [{ routeId: "test", clubIds: ["A", "B", "C", "D"] }] },
+      drawSources: { "gold-final": (request: CupDrawRequest) => request.entrantClubIds,
+        "bronze-final": (request: CupDrawRequest) => request.entrantClubIds } }))
+      .toThrow("CUP_TITLE_PHASE_AMBIGUOUS");
+  });
+
+  it("emits the edition title only from the explicitly declared gold final after bronze finishes", () => {
+    const medals: CompetitionPhase = { ...groupPhase, id: "placement-table", groups: [
+      { id: "overall", name: "Tabela", participantClubIds: ["A", "B", "C", "D"] }
+    ] };
+    const gold: CompetitionPhase = { ...cupPhase, id: "gold-final" };
+    const bronze: CompetitionPhase = { ...cupPhase, id: "bronze-final" };
+    const medalEdition = edition([bronze, medals, gold]);
+    medalEdition.transitions = [
+      { fromPhaseId: "placement-table", toPhaseId: "gold-final", advancingEntrants: 2,
+        selection: { kind: "table_positions", positions: [1, 2] } },
+      { fromPhaseId: "placement-table", toPhaseId: "bronze-final", advancingEntrants: 2,
+        selection: { kind: "table_positions", positions: [3, 4] } }
+    ];
+    const clubs = ["A", "B", "C", "D"];
+    const engine = new CupCompetitionEngine({ ...config(), edition: medalEdition, titlePhaseId: "gold-final",
+      knownClubIds: new Set(clubs), participants: { status: "resolved", entrantClubIds: clubs,
+        routeClubIds: [{ routeId: "test", clubIds: clubs }] }, fixtureSchedule: undefined,
+      drawSources: { "gold-final": (request: CupDrawRequest) => request.entrantClubIds,
+        "bronze-final": (request: CupDrawRequest) => request.entrantClubIds } });
+    const rank = new Map([["A", 1], ["B", 2], ["C", 3], ["D", 4]]);
+    for (const match of engine.leagueMatches("placement-table", "overall")) {
+      const homeBetter = rank.get(match.home)! < rank.get(match.away)!;
+      engine.applyLeagueResult({ accountId: scope.accountId, saveId: scope.saveId, editionId: scope.editionId,
+        id: `medal-result-${match.id}`, phaseId: match.phaseId, groupId: match.groupId,
+        fixtureId: match.id, status: "confirmed", date: `2027-05-${String(match.round).padStart(2, "0")}`,
+        home: match.home, away: match.away, homeGoals: homeBetter ? 2 : 0, awayGoals: homeBetter ? 0 : 2 });
+    }
+    const bronzeMatch = engine.cupMatches("bronze-final")[0]!;
+    engine.applyCupResult(cupResult(bronzeMatch, "bronze-receipt", "2027-06-10"));
+    expect(engine.events().filter(event => event.type === "cup.edition-completed")).toHaveLength(0);
+    const goldMatch = engine.cupMatches("gold-final")[0]!;
+    const events = engine.applyCupResult(cupResult(goldMatch, "gold-receipt", "2027-06-11"));
+    const title = events.filter(event => event.type === "cup.edition-completed")[0];
+    expect(title?.type === "cup.edition-completed" ? title.phaseId : undefined).toBe("gold-final");
+    expect(title?.type === "cup.edition-completed" ? title.championClubId : undefined).toBe("A");
+  });
+
+  it("reuses already materialized match dates when reopening the phase for receipt replay", () => {
+    let calendarShifted = false;
+    const clubs = ["A", "B", "C", "D"];
+    const oneKnockout = edition([cupPhase]);
+    oneKnockout.transitions = [];
+    const engine = new CupCompetitionEngine({ ...config(), edition: oneKnockout,
+      knownClubIds: new Set(clubs), participants: { status: "resolved", entrantClubIds: clubs,
+        routeClubIds: [{ routeId: "test", clubIds: clubs }] },
+      drawSources: { "knockout-stage": (request: CupDrawRequest) => request.entrantClubIds },
+      fixtureSchedule: () => calendarShifted ? "2027-06-03" : "2027-06-01" });
+    const first = engine.cupMatches("knockout-stage")[0]!;
+    expect(first.plannedDate).toBe("2027-06-01");
+    engine.applyCupResult(cupResult(first, "first-semi", "2027-06-01"));
+    calendarShifted = true;
+    const second = engine.cupMatches("knockout-stage")[0]!;
+    expect(second.plannedDate).toBe("2027-06-01");
+    expect(() => engine.applyCupResult(cupResult(second, "second-semi", "2027-06-02"))).not.toThrow();
+  });
 });
