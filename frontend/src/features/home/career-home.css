@@ -1003,3 +1003,61 @@
     font-size: 12px;
   }
 }
+
+/* Keep the next fixture, calendar and standings alongside the advance action. */
+.career-home .career-catalog { margin-top: clamp(14px, 2vw, 22px); }
+.career-home .career-catalog-heading { margin-bottom: 9px; }
+.career-home .career-panel--match { grid-column: auto; }
+.career-home .career-panel--match .career-panel-meta,
+.career-home .career-panel--calendar .career-panel-meta,
+.career-home [data-panel-id="competitions"] .career-panel-meta { margin-bottom: 6px; }
+.career-home .career-panel--match h3 { font-size: clamp(25px, 3vw, 35px); max-width: none; }
+.career-home .career-panel--calendar .career-illustration,
+.career-home [data-panel-id="competitions"] .career-illustration,
+.career-home .career-illustration--next-match { opacity: .15; z-index: -1; }
+.career-home .career-world-time {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px 16px;
+  padding: 12px 17px;
+  background: #202e34;
+  border-color: #4a625c;
+}
+.career-world-time-summary { grid-area: 1 / 1; }
+.career-world-time-summary h2 { font: 700 clamp(22px, 3vw, 27px)/1.05 "Barlow Condensed", sans-serif; margin: 0 0 4px; }
+.career-world-time .career-world-time-summary p { margin: 0; padding: 1px 0; color: var(--color-text-secondary); }
+.career-home .career-world-time > .primary-button { grid-area: 1 / 2; width: auto; min-width: 148px; }
+.career-world-time > :not(.career-world-time-summary, .primary-button) { grid-column: 1 / -1; margin-block: 0; }
+.career-world-time > .secondary-button { justify-self: start; }
+
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 960px) and (pointer: coarse) {
+  .career-home .career-hero { padding: 8px 11px; }
+  .career-home .career-topbar { margin-bottom: 6px; }
+  .career-home .career-world-time {
+    margin-top: 8px;
+    padding: 7px 10px;
+  }
+  .career-world-time-summary h2 { font-size: 18px; margin-bottom: 2px; }
+  .career-world-time .career-world-time-summary p { font-size: 11px; line-height: 1.2; }
+  .career-home .career-catalog { margin-top: 6px; }
+  .career-home .career-catalog-heading { margin-bottom: 4px; }
+  .career-catalog-heading .career-catalog-note { display: none; }
+  .career-catalog-heading .career-inline-retry { min-height: 44px; }
+  .career-home .career-panel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .career-home .career-panel--match { align-self: start; min-height: 76px; }
+  .career-home .career-panel--match,
+  .career-home .career-panel--calendar,
+  .career-home [data-panel-id="competitions"] { padding: 8px; }
+  .career-home .career-panel--match .career-panel-meta,
+  .career-home .career-panel--calendar .career-panel-meta,
+  .career-home [data-panel-id="competitions"] .career-panel-meta { display: none; }
+  .career-home .career-panel--match h3 { font-size: 20px; }
+  .career-home .sports-home-preview { font-size: 11px; }
+  .career-home .sports-preview-match { font-size: 12px; }
+}
+
+@media (max-width: 500px) {
+  .career-home .career-world-time { grid-template-columns: minmax(0, 1fr); }
+  .career-home .career-world-time > .primary-button { grid-area: auto; width: 100%; }
+}

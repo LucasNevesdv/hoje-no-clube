@@ -27,6 +27,7 @@ interface CareerPanel {
 const careerPanels: readonly CareerPanel[] = [
   { id: "next-match", title: "Próxima partida", group: "Jornada", description: "O próximo confronto aparecerá aqui quando houver calendário confirmado.", destination: null, featured: "match" },
   { id: "calendar", title: "Calendário", group: "Jornada", description: "Temporada anual da carreira.", destination: null, featured: "calendar" },
+  { id: "competitions", title: "Competições", group: "Competições", description: "Ligas, copas e torneios.", destination: null },
   { id: "squad-tactics", title: "Elenco e táticas", group: "Elenco", description: "Jogadores, formação e posicionamento.", destination: null },
   { id: "transfers", title: "Transferências", group: "Elenco", description: "Mercado, negociações e contratos.", destination: null },
   { id: "staff", title: "Funcionários", group: "Gestão", description: "Comissão técnica e direção de futebol.", destination: null },
@@ -36,7 +37,6 @@ const careerPanels: readonly CareerPanel[] = [
   { id: "academy", title: "Categorias de base", group: "Elenco", description: "Desenvolvimento dos atletas juniores.", destination: null },
   { id: "finances", title: "Financeiro", group: "Gestão", description: "Saldo atual desta carreira.", destination: null, featured: "finance", summary: "club-cash" },
   { id: "sponsorships", title: "Patrocínios", group: "Gestão", description: "Contratos e condições comerciais.", destination: null },
-  { id: "competitions", title: "Competições", group: "Competições", description: "Ligas, copas e torneios.", destination: null },
   { id: "club-statistics", title: "Estatísticas do clube", group: "Competições", description: "Histórico e estatísticas da carreira.", destination: null }
 ];
 

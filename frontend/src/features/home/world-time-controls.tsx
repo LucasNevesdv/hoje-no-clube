@@ -297,10 +297,12 @@ export function WorldTimeControls({ saveId, initialWorldDate, onUpdated }: {
     (state?.job?.status === "completed" && refreshedJobId === state.job.id && !viewRefreshPending && !viewRefreshError
       ? "Avanço confirmado. Calendário e financeiro atualizados." : null);
   return <section className="career-world-time" aria-label="Calendário da carreira" aria-busy={!state && !error || advancing}>
-    <h2>Calendário da carreira</h2>
-    {!state && !error && <p role="status">Consultando calendário e próximos compromissos...</p>}
-    {state && <p>Próximo dia a processar: {civilDate(nextCivilDate(state.worldDate))}</p>}
-    {state && <p>{state.nextCommitment ? `${state.nextCommitment.kind === "match" ? "Próximo jogo" : state.nextCommitment.kind === "finance" ? "Próximo vencimento" : currentAlert ? "Alerta contratual para registrar" : "Próximo alerta contratual"}: ${civilDate(state.nextCommitment.date)}` : "Ainda não há próximo compromisso confirmado."}</p>}
+    <div className="career-world-time-summary">
+      <h2>Calendário da carreira</h2>
+      {!state && !error && <p role="status">Consultando calendário e próximos compromissos...</p>}
+      {state && <p>Próximo dia a processar: {civilDate(nextCivilDate(state.worldDate))}</p>}
+      {state && <p>{state.nextCommitment ? `${state.nextCommitment.kind === "match" ? "Próximo jogo" : state.nextCommitment.kind === "finance" ? "Próximo vencimento" : currentAlert ? "Alerta contratual para registrar" : "Próximo alerta contratual"}: ${civilDate(state.nextCommitment.date)}` : "Ainda não há próximo compromisso confirmado."}</p>}
+    </div>
     {advancing && targetDate && <div className="career-world-time-progress">
       <p role="status" aria-live="polite">{statusText}</p>
       <div className="career-world-time-progress-track" role="progressbar" aria-label={`Processamento do dia ${civilDate(targetDate)}`} aria-valuetext={statusText ?? "Processamento do dia em andamento."} />
