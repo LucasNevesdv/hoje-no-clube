@@ -87,7 +87,7 @@ export function fromLeague(engine: LeagueEngine, config: CalendarSourceConfigura
 
 type CupReceipt = Extract<CupEvent, { type: "cup.match-result-confirmed" }>;
 function cupFixtures(matches: readonly CupMatch[], events: readonly CupReceipt[],
-  config: CalendarSourceConfiguration, minimumDates = new Map<string, string>()): CalendarFixture[] {
+  config: CalendarSourceConfiguration, notBefore: (match: CupMatch) => string | undefined): CalendarFixture[] {
   const firstLeg = new Map(matches.filter(match => match.leg === 1).map(match => [match.tieId, match.id]));
   const byMatch = new Map(events.map(event => [event.matchId, event]));
   return matches.map(match => {
@@ -106,7 +106,7 @@ function cupFixtures(matches: readonly CupMatch[], events: readonly CupReceipt[]
     return {
       ...ref, competitionId: match.competitionId, rulesVersion: match.rulesVersion, round: match.round, leg: match.leg,
       venueId: placement?.venueId ?? null, fixed: placement?.fixed, candidateDates: placement?.candidateDates,
-      dependencies, window: approvedWindow(config.edition, match.phaseId), notBefore: minimumDates.get(match.phaseId),
+      dependencies, window: approvedWindow(config.edition, match.phaseId), notBefore: notBefore(match),
       plannedDate: match.plannedDate, status: match.status, effectiveDate: match.effectiveDate,
       result: receipt ? { ...receipt.regulation,
         ...(receipt.extraTime ? { extraTime: receipt.extraTime } : {}),
@@ -116,8 +116,10 @@ function cupFixtures(matches: readonly CupMatch[], events: readonly CupReceipt[]
 }
 
 export function fromCup(engine: CupEngine, config: CalendarSourceConfiguration): CompetitionCalendarSource {
+  const floors = new Map(engine.calendarMinimumDates().map(({ round, date }) => [round, date]));
   return {
-    fixtures: cupFixtures(engine.matches(), engine.events().filter(event => event.type === "cup.match-result-confirmed"), config),
+    fixtures: cupFixtures(engine.matches(), engine.events().filter(event => event.type === "cup.match-result-confirmed"),
+      config, match => floors.get(match.round)),
     waitingPhases: []
   };
 }
@@ -126,12 +128,19 @@ export function fromCupCompetition(engine: CupCompetitionEngine, config: Calenda
   const snapshot = engine.calendarSnapshot();
   requireScope(config, snapshot.scope);
   const minimumDates = new Map(snapshot.minimumDates.map(entry => [entry.phaseId, entry.date]));
+  const roundKey = (phaseId: string, round: number) => JSON.stringify([phaseId, round]);
+  const roundFloors = new Map(snapshot.roundMinimumDates.map(entry => [roundKey(entry.phaseId, entry.round), entry.date]));
+  const cupFloor = (match: CupMatch) => {
+    const phase = minimumDates.get(match.phaseId);
+    const round = roundFloors.get(roundKey(match.phaseId, match.round));
+    return phase && round ? (phase > round ? phase : round) : phase ?? round;
+  };
   const leagueSource = { ...config, rulesVersion: snapshot.scope.rulesVersion };
   return {
     fixtures: [
       ...snapshot.league.map(match => leagueFixture(match, leagueSource, minimumDates.get(match.phaseId))),
       ...cupFixtures(snapshot.cup,
-        engine.events().filter(event => event.type === "cup.match-result-confirmed"), config, minimumDates)
+        engine.events().filter(event => event.type === "cup.match-result-confirmed"), config, cupFloor)
     ],
     waitingPhases: snapshot.waiting.map(phase => ({ editionId: config.edition.id, ...phase }))
   };

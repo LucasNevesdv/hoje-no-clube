@@ -33,4 +33,16 @@ No worktree novo, `npm ci` instalou as dependências fixadas e preservou o lockf
 
 No PC T, Ryzen 5 5600GT com 15,4 GiB de RAM e Node 26.14.0, o teste de integração publicou **992 partidas em 77,98 ms** em uma instância nova já carregada. O reagendamento de 27/01 para 28/01 levou **81,92 ms** e manteve as outras 991 datas, IDs e mandos. O intervalo medido inclui a publicação em memória e exclui o startup do processo. Os recintos físicos e o descanso usados na prova são dados sintéticos. Os números medem o agendador, sem representar latência da central.
 
-Para conferir o caminho de produto, rode o recorte acima e procure a prova que chama `createCompetitionCalendarScheduler` com fixtures dos motores reais. O worker recebe essa fábrica pelo mesmo módulo de composição e usa o contrato de publicação e consulta. O processo atual de avanço diário segue sem chamada ao planejador.
+Para conferir o caminho de produto, rode o recorte acima e procure a prova que chama `createWorkerSchedulingServices`, a composição usada pelo backend. O `handleSportingChange` do agendador recebe os motores reais da carreira, adapta seus dados e publica. A consulta e o reagendamento usam a mesma instância. O avanço diário segue sem chamada ao planejador.
+
+### Primeira candidata publicada
+
+O SHA `a2dc49cc498230ea7eab0249496ea9db0b87feee` passou na CI geral #113 com 468 testes Vitest e 18 E2E. Os três cenários opcionais da TASK-024 ficaram pulados. O GPT-6.2 Sol bloqueou o fechamento por um jogo vencido que podia ser retido em nova publicação, a falta do limite entre rodadas de copa quando o relógio recebido estava defasado e a falta de prova do caminho composto do worker. [CI #113](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52318757357) · [Parecer R1](evidencias/TASK-027/sol-r1.md)
+
+### Correções após a R1
+
+- A publicação parcial agora revalida a data mundial e o início permitido da rodada até para os jogos retidos. A atualização incompatível mantém o plano e a revisão anteriores.
+- Para ligações da copa simples e composta, o agendador recebe o limite por rodada do próprio motor. Se uma semifinal de 20/12 foi registrada antes de outra de 18/12, o piso da final continua 20/12. O planner recusa a fonte quando chega um resultado efetivo posterior à data mundial.
+- O teste agora percorre o handler de mudança esportiva da própria composição do worker, os motores reais e a consulta da agenda. Uma liga de outro save falha antes da publicação. A mesma chave funciona com a fonte autorizada, porque a tentativa rejeitada não avançou a revisão.
+
+O QA reproduziu os três defeitos temporais no SHA publicado e repetiu os mesmos casos após a correção. O recorte integrado da candidata corrigida passou com **152 testes em 15 arquivos**, sem pulos. A comparação das 992 partidas e o reagendamento de apenas uma também passaram. [Provas de QA](evidencias/TASK-027/matriz-qa.md)

@@ -232,15 +232,18 @@ export class CupCompetitionEngine {
     const league: ReturnType<LeagueEngine["matches"]> = [];
     const cup: CupMatch[] = [];
     const minimumDates: Array<{ phaseId: string; date: string }> = [];
+    const roundMinimumDates: Array<{ phaseId: string; round: number; date: string }> = [];
     const waiting = this.graphOrder.flatMap(phaseId => {
       const run = this.phases.get(phaseId);
       if (!run) return [{ phaseId, predecessorPhaseIds: [...this.predecessorIds.get(phaseId) ?? []].sort(compare) }];
       if (run.minimumDate) minimumDates.push({ phaseId, date: run.minimumDate });
-      if (run.kind === "knockout") cup.push(...run.engine.matches());
-      else for (const group of playingGroups(run.phase)) league.push(...run.engine.matches(phaseId, group.id));
+      if (run.kind === "knockout") {
+        cup.push(...run.engine.matches());
+        roundMinimumDates.push(...run.engine.calendarMinimumDates().map(floor => ({ phaseId, ...floor })));
+      } else for (const group of playingGroups(run.phase)) league.push(...run.engine.matches(phaseId, group.id));
       return [];
     });
-    return { scope: { ...this.scope }, league, cup, minimumDates, waiting };
+    return { scope: { ...this.scope }, league, cup, minimumDates, roundMinimumDates, waiting };
   }
   cupChampion(phaseId: string): string | null {
     const run = this.phases.get(phaseId);

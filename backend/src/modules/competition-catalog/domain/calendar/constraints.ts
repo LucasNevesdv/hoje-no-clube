@@ -147,6 +147,10 @@ export function prepareCalendar(input: CalendarInput, previous?: CalendarPlan,
   for (const row of fixtures) {
     if (byKey.has(row.key)) globalProblems.push(calendarDiagnostic(input, "INVALID_INPUT", [row], "duplicate-match-identity"));
     else byKey.set(row.key, row);
+    if (row.fixture.status === "confirmed" && isDateOnly(row.fixture.effectiveDate) &&
+        isDateOnly(input.worldDate) && row.fixture.effectiveDate > input.worldDate) {
+      globalProblems.push(calendarDiagnostic(input, "INVALID_INPUT", [row], "effective-date-after-world-date"));
+    }
   }
   return { input, fixtures, byKey, blocks, restDays, globalProblems };
 }

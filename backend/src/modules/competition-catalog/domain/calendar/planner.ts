@@ -169,6 +169,10 @@ function validatePreparedPlan(data: PreparedCalendar, plan: CalendarPlan, previo
           old.fixture.status !== fixture.status || old.fixture.effectiveDate !== fixture.effectiveDate) {
         report([row], "retained-appointment-must-match-previous-publication");
       }
+      if (proposed.status !== "confirmed" && (entry.date < data.input.worldDate ||
+          (proposed.notBefore && entry.date < proposed.notBefore))) {
+        report([row], "retained-appointment-precedes-world-date-or-sporting-floor");
+      }
     } else {
       if (row.diagnostics.some(issue => issue.code !== "POSTPONED")) report([row], "publication-ignored-invalid-fixture");
       if (row.fixed !== null && date !== row.fixed) report([row], "immutable-date-was-moved");

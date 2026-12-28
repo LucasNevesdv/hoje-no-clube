@@ -11,4 +11,4 @@
 
 ## Próxima verificação
 
-O mapa de engenharia e os oráculos CAL-01 a CAL-18 foram registrados antes da primeira execução do planejador. O QA reproduziu `QA-027-01`, em que a mudança de versão e de vínculo de recinto fazia uma publicação parcial remover jogos da última agenda válida. O desenvolvimento vai corrigir a retenção e revalidar o caso no caminho pelo agendador. [Mapa](engenharia.md) · [Matriz](matriz-qa.md)
+O mapa de engenharia e os oráculos CAL-01 a CAL-18 foram registrados antes de rodar o planejador. A primeira candidata `a2dc49c` passou na CI geral #113 com 468 Vitest e 18 E2E. O Sol bloqueou a R1 nos achados QA-027-06 e QA-027-07 e no caminho de composição de CAL-18. O QA confirmou os três vermelhos temporais naquele SHA. Após a correção, passaram as provas do limite do relógio e da rodada, da composição e do isolamento do handler, e o recorte ampliado chegou a 152 aprovações sem pulos. Publicar a candidata corrigida e verificar a CI e a revisão do novo SHA. [Mapa](engenharia.md) · [Matriz](matriz-qa.md) · [Parecer R1](sol-r1.md)

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { fromCup, fromCupCompetition, fromLeague } from "../../src/modules/competition-catalog/application/calendar-sources.js";
+import { fromCupCompetition, fromLeague } from "../../src/modules/competition-catalog/application/calendar-sources.js";
 import { CupCompetitionEngine } from "../../src/modules/competition-catalog/domain/cup/competition-engine.js";
 import { CupEngine, type CupMatch } from "../../src/modules/competition-catalog/domain/cup/cup-engine.js";
 import { calendarMatchKey, type CalendarInput } from "../../src/modules/competition-catalog/domain/calendar/model.js";
@@ -9,7 +9,8 @@ import { LeagueEngine, type LeagueConfig } from "../../src/modules/competition-c
 import type { CompetitionEdition, CompetitionPhase, EvidenceClaim } from "../../src/modules/competition-catalog/domain/model.js";
 import { type AlignmentDefinition } from "../../src/modules/world-initialization/domain/pre-entry-sport.js";
 import { resolveSelectedWorldDate } from "../../src/modules/world-initialization/domain/world-calendar.js";
-import { createCompetitionCalendarScheduler } from "../../src/workers/scheduler/competition-calendar.js";
+import { createWorkerSchedulingServices } from "../../src/shared/composition.js";
+import type { CalendarSportingSource } from "../../src/workers/scheduler/competition-calendar.js";
 
 const scope = { accountId: "fixture-owner", saveId: "fixture-save" };
 const approved = <T>(value: T): EvidenceClaim<T> => ({
@@ -105,15 +106,15 @@ describe("competition calendar: real sporting sources through the worker", () =>
       phase, entrantClubIds: ["E", "A"], knownClubIds: new Set(["E", "A"]), seed: "fixture",
       drawSource: () => ["E", "A"], returnLegHomePolicy: "reverse",
       fixtureSchedule: request => request.leg === 1 ? "2027-08-10" : "2027-08-13" });
-    const buildInput = (): CalendarInput => {
-      const leagues = [yearly, crossed].flatMap(source => fromLeague(source.engine,
-        { scope, edition: source.edition, placement: fixedPlacement }).fixtures);
-      const source = fromCup(cup, { scope, edition, placement });
-      const fixtures = [...leagues, ...source.fixtures];
-      return { scope, catalogVersion: "fixture", worldDate: "2027-08-08", policy, fixtures, venues: venuesOf(fixtures) };
-    };
-    const schedule = createCompetitionCalendarScheduler();
-    const first = await schedule.publish(scope, { key: "source-1", expectedRevision: 0, input: buildInput() });
+    const sources: CalendarSportingSource[] = [
+      { kind: "league", engine: yearly.engine, configuration: { edition: yearly.edition, placement: fixedPlacement } },
+      { kind: "league", engine: crossed.engine, configuration: { edition: crossed.edition, placement: fixedPlacement } },
+      { kind: "cup", engine: cup, configuration: { edition, placement } }
+    ];
+    const venues = ["A", "C", "E"].map(id => ({ id: stadiumFor(id), physicalId: "physical-" + stadiumFor(id) }));
+    const input = { catalogVersion: "fixture", worldDate: "2027-08-08", policy, venues };
+    const { competitionCalendarScheduler: schedule } = createWorkerSchedulingServices();
+    const first = await schedule.handleSportingChange(scope, { key: "source-1", expectedRevision: 0, input, sources });
     const [legOne, legTwo] = cup.matches();
     expect(first.status).toBe("published");
     expect(first.plan.scheduled.find(row => row.fixture.matchId === legOne.id)).toMatchObject({
@@ -137,7 +138,13 @@ describe("competition calendar: real sporting sources through the worker", () =>
     const receipt = cupReceipt(legOne, "2027-08-16");
     cup.applyResult(receipt);
     expect(cup.applyResult(receipt)).toEqual([]);
-    const refreshed = await schedule.publish(scope, { key: "source-2", expectedRevision: 2, input: buildInput() });
+    yearly.engine.applyResult({ ...scope, editionId: yearly.edition.id, fixtureId: "published-fixture", id: "annual-played",
+      phaseId: "season", groupId: "table", status: "confirmed", date: "2027-08-10", home: "A", away: "B",
+      homeGoals: 1, awayGoals: 0 });
+    const refreshed = await schedule.handleSportingChange(scope, {
+      key: "source-2", expectedRevision: 2, input: { ...input, worldDate: "2027-08-16" }, sources
+    });
+    expect(refreshed.status).toBe("published");
     expect(refreshed.plan.scheduled.filter(row => row.fixture.editionId === edition.id).map(row =>
       [row.fixture.matchId, row.fixture.plannedDate, row.date, row.fixture.result]))
       .toEqual([[legOne.id, "2027-08-10", "2027-08-16", { homeGoals: 2, awayGoals: 1 }],
@@ -165,27 +172,55 @@ describe("competition calendar: real sporting sources through the worker", () =>
       rulesVersion: "sport-v1" }, edition, knownClubIds: new Set(entrantClubIds), seed: "fixture",
       participants: { status: "resolved", entrantClubIds, routeClubIds: [] },
       drawSources: { [final.id]: request => request.entrantClubIds } });
-    const schedule = createCompetitionCalendarScheduler();
-    const input = (): CalendarInput => {
-      const source = fromCupCompetition(cup, { scope, edition, placement });
-      return { ...source, scope, policy, catalogVersion: "fixture", worldDate: "2027-08-08", venues: venuesOf(source.fixtures) };
-    };
-    const first = await schedule.publish(scope, { key: "initial", expectedRevision: 0, input: input() });
+    const { competitionCalendarScheduler: schedule } = createWorkerSchedulingServices();
+    const venues = entrantClubIds.map(id => ({ id: stadiumFor(id), physicalId: "physical-" + stadiumFor(id) }));
+    const input = { policy, catalogVersion: "fixture", worldDate: "2027-08-08", venues };
+    const sources: CalendarSportingSource[] = [{ kind: "cup_competition", engine: cup, configuration: { edition, placement } }];
+    const first = await schedule.handleSportingChange(scope, { key: "initial", expectedRevision: 0, input, sources });
+    expect(first.status).toBe("published");
     expect(first.plan.waitingPhases).toEqual([{ editionId: edition.id, phaseId: final.id, predecessorPhaseIds: [groups.id] }]);
     expect(first.plan.scheduled.every(entry => entry.fixture.phaseId === groups.id)).toBe(true);
     for (const [groupId, date] of [["G2", "2027-08-12"], ["G1", "2027-08-10"]] as const) {
       const [match] = cup.leagueMatches(groups.id, groupId);
       cup.applyLeagueResult({ ...scope, id: groupId, editionId: edition.id, fixtureId: match.id, status: "confirmed",
         date, groupId, phaseId: groups.id, home: match.home, away: match.away, homeGoals: 1, awayGoals: 0 });
-      if (groupId === "G2") expect(input().waitingPhases).toHaveLength(1);
+      if (groupId === "G2") expect(fromCupCompetition(cup, { scope, edition, placement }).waitingPhases).toHaveLength(1);
     }
-    const finished = await schedule.publish(scope, { key: "open-final", expectedRevision: 1, input: input() });
+    const finished = await schedule.handleSportingChange(scope, {
+      key: "open-final", expectedRevision: 1, input: { ...input, worldDate: "2027-08-12" }, sources
+    });
+    expect(finished.status).toBe("published");
     expect(finished.plan.waitingPhases).toEqual([]);
     expect(finished.plan.scheduled.filter(row => row.fixture.phaseId === final.id)).toEqual([
       expect.objectContaining({ date: "2027-08-13", fixture: expect.objectContaining({ status: "scheduled", notBefore: "2027-08-12" }) })
     ]);
     expect(finished.plan.scheduled.filter(row => row.fixture.status === "confirmed").map(row => row.date))
       .toEqual(["2027-08-10", "2027-08-12"]);
+  });
+
+  it("keeps the latest semifinal effective date as the next round floor in a composed cup", async () => {
+    const phase = knockout(1);
+    const edition = makeEdition("compound-knockout", [phase], "2027-08-10", "2027-08-19");
+    const entrantClubIds = ["A", "B", "C", "D"];
+    const cup = new CupCompetitionEngine({ scope: { ...scope, editionId: edition.id, competitionId: edition.competitionId,
+      rulesVersion: "sport-v1" }, edition, knownClubIds: new Set(entrantClubIds), seed: "fixture",
+      participants: { status: "resolved", entrantClubIds, routeClubIds: [] },
+      drawSources: { [phase.id]: request => request.entrantClubIds } });
+    const [first, second] = cup.cupMatches(phase.id);
+    cup.applyCupResult(cupReceipt(first, "2027-08-16"));
+    cup.applyCupResult(cupReceipt(second, "2027-08-15"));
+    const [final] = cup.cupMatches(phase.id).filter(match => match.round === 2);
+    expect(final.plannedDate).toBeNull();
+
+    const { competitionCalendarScheduler: schedule } = createWorkerSchedulingServices();
+    const result = await schedule.handleSportingChange(scope, { key: "knockout-final", expectedRevision: 0, input: {
+      policy, catalogVersion: "fixture", worldDate: "2027-08-16",
+      venues: entrantClubIds.map(id => ({ id: stadiumFor(id), physicalId: "physical-" + stadiumFor(id) }))
+    }, sources: [{ kind: "cup_competition", engine: cup, configuration: { edition, placement } }] });
+    expect(result.status).toBe("published");
+    expect(await schedule.next(scope, final.homeClubId)).toMatchObject({
+      date: "2027-08-17", fixture: { matchId: final.id, notBefore: "2027-08-16" }
+    });
   });
 
   it("projects sporting results by effective day and preserves the entry dates selected by production code", async () => {
@@ -197,7 +232,7 @@ describe("competition calendar: real sporting sources through the worker", () =>
       phaseId: "season", groupId: "table", status: "confirmed", date: "2027-03-11", home: "A", away: "B",
       homeGoals: 2, awayGoals: 1 });
     const { fixtures } = fromLeague(engine, { scope, edition, placement });
-    const calendar = createCompetitionCalendarScheduler();
+    const { competitionCalendarScheduler: calendar } = createWorkerSchedulingServices();
     await calendar.publish(scope, { key: "import", expectedRevision: 0, input: {
       scope, policy, catalogVersion: "fixture", worldDate: "2027-07-01", fixtures, venues: venuesOf(fixtures)
     } });
@@ -226,7 +261,7 @@ it("reconciles the 992 published tuples and profiles a one-fixture change on the
       })
     }).fixtures;
   });
-  const calendar = createCompetitionCalendarScheduler();
+  const { competitionCalendarScheduler: calendar } = createWorkerSchedulingServices();
   const journeyStart = performance.now();
   const placed = await calendar.publish(scope, { key: "initial-992", expectedRevision: 0, input: {
     scope, catalogVersion: "official-2027-v1", worldDate: "2026-08-01", fixtures,

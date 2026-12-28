@@ -31,6 +31,10 @@ import { WorldAdvance } from "../modules/world-time/application/world-advance.js
 import { PostgresWorldAdvanceJobQueue } from "../modules/world-time/infrastructure/postgres/postgres-world-time-store.js";
 import { createCompetitionCalendarScheduler } from "../workers/scheduler/competition-calendar.js";
 
+export function createWorkerSchedulingServices() {
+  return { competitionCalendarScheduler: createCompetitionCalendarScheduler() };
+}
+
 export function createBackendComposition(target: DatabaseTarget = "development") {
   const runtimeDatabaseUrl = readRuntimeDatabaseUrl(target);
   const c5DiagnosticsRequested = process.env.FUTEBAS_C5_DIAGNOSTICS === '1';
@@ -106,7 +110,7 @@ export function createBackendComposition(target: DatabaseTarget = "development")
       dailyDiagnostics), dailyDiagnostics);
   return {
     application,
-    competitionCalendarScheduler: createCompetitionCalendarScheduler(),
+    ...createWorkerSchedulingServices(),
     savesApplication,
     worldInitializationWorker,
     catalogApplication,

@@ -298,6 +298,10 @@ export class CupEngine {
     return structuredClone(this.rounds.flatMap(round => [...round.ties.values()]
       .flatMap(tie => tie.matches.map(state => state.match))));
   }
+  /** Date floors used by result validation, including rounds with no planned dates yet. */
+  calendarMinimumDates(): Array<{ round: number; date: string }> {
+    return this.rounds.flatMap(round => round.minimumDate ? [{ round: round.number, date: round.minimumDate }] : []);
+  }
   events(): CupEvent[] { return structuredClone([...this.emittedEvents.values()]); }
   champion(): string | null { return this.championClubId; }
   finishers(): { winnerClubIds: string[]; finalistClubIds: string[]; semifinalistClubIds: string[] } {
