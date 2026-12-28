@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import type { Pool, PoolClient } from "pg";
-import { diagnoseSnapshot, loadSaveSnapshot, upgradeRecoveryCopy, type RecoverySnapshot, type SnapshotRow } from "../../domain/recovery-snapshot.js";
+import { diagnoseSnapshot, hasInvalidInitialRecoveryContractDates, loadSaveSnapshot, recoveryCareerOriginDate,
+  upgradeRecoveryCopy, type RecoverySnapshot, type SnapshotRow } from "../../domain/recovery-snapshot.js";
 import { calendarRecoveryTables } from "../../domain/recovery-calendar.js";
 import { calendarCanonical } from "../../../competition-catalog/domain/calendar/revision-delta.js";
 import { hasInvalidExplicitContractDates } from "../../../tactics/domain/contract-dates.js";
@@ -140,27 +141,31 @@ export class PostgresSaveRecovery {
     if (!result.rows[0]?.present) throw new Error("RECOVERY_PREPARED_BASE_UNAVAILABLE");
     // Prepared saves link to the immutable catalog. Use the overrides in the
     // copy, even when the source save has since changed or been deleted.
-    if (await this.countInvalidCatalogContractDates(client, base, snapshot.tables) > 0) {
+    if (await this.countInvalidCatalogContractDates(client, base, snapshot.save, snapshot.tables) > 0) {
       throw new Error("CONTRACT_DATES_INVALID");
     }
   }
 
   private async countInvalidCatalogContractDates(client: PoolClient,
-    base: NonNullable<RecoverySnapshot["sharedWorldBase"]>, tables: RecoverySnapshot["tables"]): Promise<number> {
+    base: NonNullable<RecoverySnapshot["sharedWorldBase"]>, save: SnapshotRow, tables: RecoverySnapshot["tables"]): Promise<number> {
     const { rows } = await client.query<{ occurrence_id: string; original_club_id: string | null; startsOn: unknown; endsOn: unknown }>(
       `SELECT p.occurrence_id,p.original_club_id,c.contract_data->'startsOn' AS "startsOn",c.contract_data->'endsOn' AS "endsOn"
        FROM catalog_world_player_base p JOIN catalog_players c ON c.source_sha256=p.source_sha256 AND c.id=p.occurrence_id
        WHERE p.source_sha256=$1 AND p.projection_version=$2
          AND (c.contract_data->>'startsOn' IS NOT NULL OR c.contract_data->>'endsOn' IS NOT NULL)`,
       [base.sourceSha256, base.projectionVersion]);
+    if (!rows.length) return 0;
+    const originDate = recoveryCareerOriginDate(save, tables);
     const overrides = new Map((tables.save_world_player_overrides ?? []).map(row => [row.occurrence_id, row]));
     let invalid = 0;
     for (const row of rows) {
       const override = overrides.get(row.occurrence_id);
       const currentClub = override?.club_override_present === true ? override.club_id : row.original_club_id;
-      if (currentClub !== null && !Object.hasOwn(object(override?.state_overrides), "contractData") && hasInvalidExplicitContractDates(row)) {
-        invalid++;
-      }
+      const contractedFromCatalog = currentClub !== null && !Object.hasOwn(object(override?.state_overrides), "contractData");
+      // Payroll resolves the original linked term before applying any dated cut.
+      const invalidDates = row.original_club_id !== null ? hasInvalidInitialRecoveryContractDates(row, originDate) :
+        contractedFromCatalog && hasInvalidExplicitContractDates(row);
+      if (invalidDates) invalid++;
     }
     return invalid;
   }
@@ -231,7 +236,7 @@ export class PostgresSaveRecovery {
         invalidClubOverrides:Number(row.invalid_club_overrides)
       };
       if (sharedWorldBase) {
-        sharedWorldBase.invalidCatalogContractDates = await this.countInvalidCatalogContractDates(client, sharedWorldBase, tables);
+        sharedWorldBase.invalidCatalogContractDates = await this.countInvalidCatalogContractDates(client, sharedWorldBase, source.row, tables);
         const referenced = await client.query<{ club_id: string }>(
           `SELECT DISTINCT catalog.id AS club_id
              FROM catalog_clubs catalog

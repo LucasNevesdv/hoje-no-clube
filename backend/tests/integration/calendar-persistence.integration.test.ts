@@ -12,6 +12,7 @@ import { runMigrations, verifyDatabaseIdentity } from "../../src/modules/save-co
 import { PostgresSaveRecovery } from "../../src/modules/save-context/infrastructure/postgres/postgres-save-recovery.js";
 import { PostgresTransaction } from "../../src/modules/save-context/infrastructure/postgres/postgres-transaction.js";
 import { calendarRecoveryTables } from "../../src/modules/save-context/domain/recovery-calendar.js";
+import type { RecoverySnapshot } from "../../src/modules/save-context/domain/recovery-snapshot.js";
 import { ImportCatalog } from "../../src/modules/catalog/application/use-cases/import-catalog.js";
 import { validateCatalog } from "../../src/modules/catalog/domain/validate-catalog.js";
 import { PostgresCatalogStore } from "../../src/modules/catalog/infrastructure/postgres/postgres-catalog-store.js";
@@ -29,6 +30,7 @@ import type { AlignmentDefinition } from "../../src/modules/world-initialization
 import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
 import { alignmentDefinition } from "../fixtures/catalog/alignment-definition.js";
 import type { CalendarProcessCommand } from "../fixtures/calendar/qa-r4-process.js";
+import { releaseFixturePlayers } from "../fixtures/roster-release.js";
 
 interface MatchRow {
   match_id: string;
@@ -743,14 +745,19 @@ it.each([false, true])("QA-35: vigência invertida no leitor e na cópia sem edi
   expect(fixtureValue.rows[0]?.dates).toEqual(JSON.parse(data));
 }, 35_000);
 
-it("QA-35: a cópia preparada verifica a vigência do catálogo e usa o override guardado nela", async () => {
+const recoveryClub = "fixture-club-northvale";
+const recoveryPlayer = "fixture-player-keeper";
+const invalidDates = { startsOn: "2027-02-01", endsOn: "2027-01-01" };
+const originalValidDates = { startsOn: "2027-01-01", endsOn: "2027-06-01" };
+const overrideDates = { startsOn: "2027-02-01", endsOn: "2028-01-01" };
+
+async function prepareCatalogContractFixture(purpose: string, dates: Record<string, string>): Promise<string> {
   const document = JSON.parse(await readFile("backend/tests/fixtures/catalog/catalog-small-v1.json", "utf8"));
   const selectedClub = document.paises[0].divisoes[0].clubes[0];
-  const playerId = "fixture-player-keeper";
-  const player = (selectedClub.jogadores as Array<{ id: string; contrato: Record<string, unknown> }>).find(row => row.id === playerId)!;
-  const invalidDates = { startsOn: "2027-02-01", endsOn: "2027-01-01" };
-  Object.assign(player.contrato, invalidDates);
-  document._fixture = { purpose: "qa-r4-vigencia-catálogo-recovery", synthetic: true };
+  const player = (selectedClub.jogadores as Array<{ id: string; contrato: Record<string, unknown> }>)
+    .find(row => row.id === recoveryPlayer)!;
+  Object.assign(player.contrato, dates);
+  document._fixture = { purpose, synthetic: true };
   const bytes = Buffer.from(JSON.stringify(document), "utf8");
   const catalogVersion = createHash("sha256").update(bytes).digest("hex");
   const catalog = validateCatalog(document);
@@ -760,13 +767,37 @@ it("QA-35: a cópia preparada verifica a vigência do catálogo e usa o override
   }, catalog.document, false);
   await new PostgresIdentityReconciliationStore(admin).initializeAssignments(catalogVersion);
   await new PostgresWorldBasePreparation(admin).prepare(catalogVersion);
-  const scope = await createCareer(3, false, cupOwner, selectedClub.id, catalogVersion);
+  return catalogVersion;
+}
+
+async function storeLegacyContractCopy(scope: SaveContext, original: string, destination: string): Promise<RecoverySnapshot> {
+  copies.add(destination);
+  const { rows } = await admin.query<{ snapshot: RecoverySnapshot }>(
+    "SELECT snapshot FROM save_recovery_copies WHERE source_account_id=$1 AND source_save_id=$2 AND destination=$3 AND storage_mode='inline'",
+    [scope.accountId, scope.saveId, original]);
+  const oldFormat = rows[0]!.snapshot;
+  oldFormat.formatVersion = 2;
+  for (const table of calendarRecoveryTables) delete oldFormat.tables[table];
+  if (oldFormat.sharedWorldBase) delete oldFormat.sharedWorldBase.invalidCatalogContractDates;
+  const inserted = await admin.query(`INSERT INTO save_recovery_copies
+    (id,destination,source_save_id,source_account_id,source_revision,source_format_version,catalog_version,status,diagnostics,snapshot)
+    SELECT $4,$5,source_save_id,source_account_id,source_revision,source_format_version,catalog_version,'usable','[]',$6
+      FROM save_recovery_copies WHERE source_account_id=$1 AND source_save_id=$2 AND destination=$3 AND storage_mode='inline'`,
+  [scope.accountId, scope.saveId, original, randomUUID(), destination, JSON.stringify(oldFormat)]);
+  expect(inserted.rowCount).toBe(1);
+  return oldFormat;
+}
+
+it("QA-35: a vigência inicial inválida impede folha e recuperação com override ou corte posterior", async () => {
+  const catalogVersion = await prepareCatalogContractFixture("qa-r4-vigencia-catálogo-recovery", invalidDates);
+  const scope = await createCareer(3, false, cupOwner, recoveryClub, catalogVersion);
   const recovery = new PostgresSaveRecovery(admin);
   const invalid = "qa-r4-base-dates-" + scope.saveId;
-  const corrected = invalid + "-override", legacy = corrected + "-legacy";
-  for (const destination of [invalid, corrected, legacy]) copies.add(destination);
-  const readsProfile = () => composition.worldStateReader.getPlayerProfile(scope, playerId);
-  const storedFacts = [scope.accountId, scope.saveId, playerId];
+  const overridden = invalid + "-override", released = invalid + "-released";
+  for (const destination of [invalid, overridden, released]) copies.add(destination);
+  const readsProfile = () => composition.worldStateReader.getPlayerProfile(scope, recoveryPlayer);
+  const overview = () => composition.financeApplication.overview(scope, recoveryClub, "month", "summary");
+  const storedFacts = [scope.accountId, scope.saveId, recoveryPlayer];
   const storedOverrides = () => admin.query(
     "SELECT state_overrides FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", storedFacts);
   expect((await storedOverrides()).rows).toEqual([]);
@@ -778,38 +809,95 @@ it("QA-35: a cópia preparada verifica a vigência do catálogo e usa o override
     FROM save_recovery_copies WHERE source_account_id=$1 AND destination=$2`, [scope.accountId, invalid]);
   expect(evidence.rows).toEqual([{ invalid_count: "1" }]);
 
-  const validDates = { startsOn: "2027-01-01", endsOn: "2028-01-01" };
   await admin.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,state_overrides)
-    VALUES($1,$2,$3,jsonb_build_object('contractData',$4::jsonb))`, [...storedFacts, JSON.stringify(validDates)]);
-  expect((await readsProfile()).contract?.remaining).toMatchObject(validDates);
-  expect(await recovery.copy(scope.saveId, corrected)).toMatchObject({ usable: true, diagnostics: [] });
-  const copy = await recovery.loadCopy(corrected);
+    VALUES($1,$2,$3,jsonb_build_object('contractData',$4::jsonb))`, [...storedFacts, JSON.stringify(overrideDates)]);
+  expect((await readsProfile()).contract?.remaining).toMatchObject(overrideDates);
+  await expect(overview()).rejects.toThrow("FINANCE_RECURRING_CONTRACT_DATES_MISSING");
+  expect(await recovery.diagnose(scope.saveId)).toMatchObject({ usable: false, diagnostics: ["CONTRACT_DATES_INVALID"] });
+  expect(await recovery.copy(scope.saveId, overridden)).toMatchObject({ usable: false, diagnostics: ["CONTRACT_DATES_INVALID"] });
+  await expect(recovery.loadCopy(overridden)).rejects.toThrow(/diagnóstico/);
+  await storeLegacyContractCopy(scope, overridden, overridden + "-legacy");
+  await expect(recovery.loadCopy(overridden + "-legacy")).rejects.toThrow("CONTRACT_DATES_INVALID");
+
+  const roster = await composition.worldStateReader.getRoster(scope, recoveryClub);
+  expect(await releaseFixturePlayers(admin, { ...scope, catalogVersion, clubId: recoveryClub, effectiveOn: roster.worldDate,
+    remaining: roster.players.length - 1, selection: { releaseIds: [recoveryPlayer] } })).toBe(1);
+  expect((await readsProfile()).contract).toBeNull();
+  await expect(overview()).rejects.toThrow("FINANCE_RECURRING_CONTRACT_DATES_MISSING");
+  expect(await recovery.copy(scope.saveId, released)).toMatchObject({ usable: false, diagnostics: ["CONTRACT_DATES_INVALID"] });
+  await expect(recovery.loadCopy(released)).rejects.toThrow(/diagnóstico/);
+  const baseDates = await admin.query("SELECT contract_data FROM catalog_players WHERE source_sha256=$1 AND id=$2", [catalogVersion, recoveryPlayer]);
+  expect(baseDates.rows[0]?.contract_data).toMatchObject(invalidDates);
+}, 35_000);
+
+it("QA-35: a folha preserva a origem válida e a cópia preparada usa o override congelado", async () => {
+  const catalogVersion = await prepareCatalogContractFixture("qa-r4-vigencia-catalogo-valida", originalValidDates);
+  const scope = await createCareer(4, false, cupOwner, recoveryClub, catalogVersion);
+  const recovery = new PostgresSaveRecovery(admin);
+  const destination = "qa-r4-valid-dates-" + scope.saveId;
+  const legacy = destination + "-legacy";
+  copies.add(destination);
+  const overview = () => composition.financeApplication.overview(scope, recoveryClub, "month", "full");
+  const before = await overview();
+  expect(before?.agenda).toContainEqual(expect.objectContaining({ date: "2027-01-31", category: "salario_jogadores",
+    beneficiary: "Morgan Keeper", cents: "400000" }));
+  const storedFacts = [scope.accountId, scope.saveId, recoveryPlayer];
+  await admin.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,state_overrides)
+    VALUES($1,$2,$3,jsonb_build_object('contractData',$4::jsonb))`, [...storedFacts, JSON.stringify(overrideDates)]);
+  const profile = await composition.worldStateReader.getPlayerProfile(scope, recoveryPlayer);
+  expect(profile.contract?.remaining).toMatchObject(overrideDates);
+  expect(await overview()).toEqual(before);
+  expect(await recovery.copy(scope.saveId, destination)).toMatchObject({ usable: true, diagnostics: [] });
+  const copy = await recovery.loadCopy(destination);
   expect(copy.sharedWorldBase?.invalidCatalogContractDates).toBe(0);
   expect(copy.tables.catalog_players).toBeUndefined();
-  expect(copy.tables.save_world_player_overrides).toMatchObject([{ occurrence_id: playerId,
-    state_overrides: { contractData: validDates } }]);
-  await admin.query("DELETE FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", storedFacts);
-  expect((await readsProfile()).contract?.remaining.state).toBe("unknown");
+  expect(copy.tables.save_world_player_overrides).toMatchObject([{ occurrence_id: recoveryPlayer,
+    state_overrides: { contractData: overrideDates } }]);
+  const frozen = await storeLegacyContractCopy(scope, destination, legacy);
+  await admin.query(`UPDATE save_world_player_overrides SET state_overrides=jsonb_build_object('contractData',$4::jsonb)
+    WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3`, [...storedFacts, JSON.stringify(invalidDates)]);
   expect(await recovery.diagnose(scope.saveId)).toMatchObject({ usable: false, diagnostics: ["CONTRACT_DATES_INVALID"] });
-  expect(await recovery.loadCopy(corrected)).toEqual(copy);
+  expect(await recovery.loadCopy(destination)).toEqual(copy);
+  expect(await recovery.loadCopy(legacy)).toEqual(frozen);
+}, 35_000);
 
-  const oldFormat = structuredClone(copy);
-  oldFormat.formatVersion = 2;
-  for (const table of calendarRecoveryTables) delete oldFormat.tables[table];
-  if (oldFormat.sharedWorldBase) delete oldFormat.sharedWorldBase.invalidCatalogContractDates;
-  const inserted = await admin.query(`INSERT INTO save_recovery_copies
-    (id,destination,source_save_id,source_account_id,source_revision,source_format_version,catalog_version,status,diagnostics,snapshot)
-    SELECT $3,$4,source_save_id,source_account_id,source_revision,source_format_version,catalog_version,status,diagnostics,$5
-      FROM save_recovery_copies WHERE source_account_id=$1 AND destination=$2 AND storage_mode='inline'`,
-  [scope.accountId, corrected, randomUUID(), legacy, JSON.stringify(oldFormat)]);
-  expect(inserted.rowCount).toBe(1);
-  expect(await recovery.loadCopy(legacy)).toEqual(oldFormat);
-  await admin.query(`UPDATE save_recovery_copies SET snapshot=jsonb_set(snapshot,'{tables,save_world_player_overrides}','[]'::jsonb)
-    WHERE source_account_id=$1 AND destination=$2`, [scope.accountId, legacy]);
-  await expect(recovery.loadCopy(legacy)).rejects.toThrow("CONTRACT_DATES_INVALID");
-  const baseDates = await admin.query("SELECT contract_data FROM catalog_players WHERE source_sha256=$1 AND id=$2", [catalogVersion, playerId]);
-  expect(baseDates.rows[0]?.contract_data).toMatchObject(invalidDates);
-  expect((await storedOverrides()).rows).toEqual([]);
+it("QA-35: snapshot_v1 preserva a fonte da folha após liberar o atleta", async () => {
+  const catalogVersion = await prepareCatalogContractFixture("qa-r4-vigencia-catálogo-recovery", invalidDates);
+  const scope = await createCareer(5, true, cupOwner, recoveryClub, catalogVersion);
+  const recovery = new PostgresSaveRecovery(admin);
+  const destination = "qa-r4-snapshot-v1-dates-" + scope.saveId;
+  const released = destination + "-released";
+  for (const name of [destination, released]) copies.add(name);
+  const overview = () => composition.financeApplication.overview(scope, recoveryClub, "month", "summary");
+  await expect(overview()).rejects.toThrow("FINANCE_RECURRING_CONTRACT_DATES_MISSING");
+  const player = [scope.accountId, scope.saveId, recoveryPlayer];
+  await admin.query(`UPDATE save_world_players SET base_state=jsonb_set(base_state,'{contractData}',$4::jsonb)
+    WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3`, [...player, JSON.stringify(originalValidDates)]);
+  await overview();
+  expect(await recovery.copy(scope.saveId, destination)).toMatchObject({ usable: true, diagnostics: [] });
+  const old = await recovery.loadCopy(destination);
+  expect(old.tables.save_worlds[0]?.storage_model).toBe("snapshot_v1");
+  const client = await admin.connect();
+  try {
+    await client.query("BEGIN");
+    expect((await client.query(`UPDATE save_world_players
+      SET club_id=NULL,base_state=jsonb_set(base_state,'{contractData}',$4::jsonb)
+      WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3`, [...player, JSON.stringify(invalidDates)])).rowCount).toBe(1);
+    expect((await client.query(`DELETE FROM save_world_player_contracts
+      WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3`, player)).rowCount).toBe(1);
+    await client.query(`INSERT INTO save_finance_salary_cuts(account_id,save_id,kind,subject_id,effective_on,source_type,source_id)
+      VALUES($1,$2,'player',$3,$4,'qa.release',$3)`, [...player, String(old.save.world_date)]);
+    await client.query("COMMIT");
+  } catch (error) { await client.query("ROLLBACK"); throw error; }
+  finally { client.release(); }
+  await expect(overview()).rejects.toThrow("FINANCE_RECURRING_CONTRACT_DATES_MISSING");
+  expect(await recovery.copy(scope.saveId, released)).toMatchObject({ usable: false, diagnostics: ["CONTRACT_DATES_INVALID"] });
+  await expect(recovery.loadCopy(released)).rejects.toThrow(/diagnóstico/);
+  expect(await recovery.loadCopy(destination)).toEqual(old);
+  await admin.query(`UPDATE save_world_players SET base_state=jsonb_set(base_state,'{contractData}',$4::jsonb)
+    WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3`, [...player, JSON.stringify({ endsOn: old.save.world_date })]);
+  await expect(overview()).rejects.toThrow("FINANCE_RECURRING_CONTRACT_DATES_MISSING");
+  expect(await recovery.diagnose(scope.saveId)).toMatchObject({ usable: false, diagnostics: ["CONTRACT_DATES_INVALID"] });
 }, 35_000);
 
 it("P04: ida de copa segue pendente entre processos e a volta exige o placar efetivo", async () => {

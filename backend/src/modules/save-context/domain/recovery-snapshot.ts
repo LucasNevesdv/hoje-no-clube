@@ -1,7 +1,7 @@
 import type { JsonValue } from "./model.js";
 import { diagnoseCalendarRecovery } from "./recovery-calendar.js";
 import {normalizeLineupRoles,object,validateLineup,type Lineup} from "../../tactics/domain/lineup.js";
-import {hasInvalidExplicitContractDates} from "../../tactics/domain/contract-dates.js";
+import {hasInvalidExplicitContractDates,resolveCareerOrigin} from "../../tactics/domain/contract-dates.js";
 import { calculateStandings, storedSportVersion, type AlignmentDefinition, type MatchResult } from "../../world-initialization/domain/pre-entry-sport.js";
 
 export type SnapshotRow = Record<string, JsonValue>;
@@ -78,6 +78,20 @@ function jsonObject(value: JsonValue | undefined): SnapshotRow | undefined {
 
 function supportsSaveSchemaVersion(version: JsonValue | undefined): version is 1 | 2 {
   return version === 1 || version === 2;
+}
+
+export function recoveryCareerOriginDate(save: SnapshotRow, tables: RecoverySnapshot["tables"]): string | null {
+  const events = (tables.events ?? []).filter(row =>
+    row.event_type === "save.initialization-requested" || row.event_type === "save.initialization-completed");
+  const receipts = (tables.command_receipts ?? []).filter(row =>
+    row.command_type === "save.create" || row.command_type === "save.initialization-completed");
+  return resolveCareerOrigin(String(save.id), events, receipts)?.date ?? null;
+}
+
+export function hasInvalidInitialRecoveryContractDates(data: unknown, originDate: string | null): boolean {
+  const { startsOn, endsOn } = object(data);
+  return hasInvalidExplicitContractDates(data) ||
+    (startsOn == null && typeof endsOn === "string" && originDate !== null && endsOn <= originDate);
 }
 
 export function upgradeRecoveryCopy(source: RecoverySnapshot): RecoverySnapshot {
@@ -211,14 +225,23 @@ export function diagnoseSnapshot(snapshot: RecoverySnapshot): string[] {
   if (rows("catalog_import_versions")[0]?.source_sha256 !== save.catalog_version_sha256) issues.push("CATALOG_VERSION_MISSING");
   for (const player of players.values()) if (player.club_id !== null && !clubs.has(player.club_id)) issues.push("PLAYER_CLUB_MISSING");
   const contracts = rows("save_world_player_contracts");
-  if(new Set(contracts.map(row=>row.occurrence_id)).size!==contracts.length)issues.push("DUPLICATE_CONTRACT");
+  const contractedPlayers = new Set(contracts.map(row=>row.occurrence_id));
+  if(contractedPlayers.size!==contracts.length)issues.push("DUPLICATE_CONTRACT");
   if (!preparedBase && contracts.length !== [...players.values()].filter(row=>row.club_id!==null).length) issues.push("CONTRACT_COUNT_INVALID");
   for (const contract of contracts) {
     if (!preparedBase && (!players.has(contract.occurrence_id) || !clubs.has(contract.club_id) || players.get(contract.occurrence_id)?.club_id !== contract.club_id)) issues.push("CONTRACT_REFERENCE_INVALID");
     if (!/^\d+$/.test(String(contract.monthly_salary_cents))) issues.push("CONTRACT_MONEY_INVALID");
-    const baseState = object(players.get(contract.occurrence_id)?.base_state);
-    const dates = Object.hasOwn(baseState, "contractData") ? baseState.contractData : catalogPlayerById.get(contract.occurrence_id)?.contract_data;
-    if (hasInvalidExplicitContractDates(dates)) issues.push("CONTRACT_DATES_INVALID");
+  }
+  if (!preparedBase) {
+    const originDate = recoveryCareerOriginDate(save, snapshot.tables);
+    for (const [id, player] of players) {
+      const catalogPlayer = catalogPlayerById.get(id);
+      const baseState = object(player.base_state);
+      const dates = Object.hasOwn(baseState, "contractData") ? baseState.contractData : catalogPlayer?.contract_data;
+      // The legacy payroll reads this initial term even after the current contract has been removed.
+      if (catalogPlayer?.club_id != null ? hasInvalidInitialRecoveryContractDates(dates, originDate) :
+        contractedPlayers.has(id) && hasInvalidExplicitContractDates(dates)) issues.push("CONTRACT_DATES_INVALID");
+    }
   }
   if (preparedBase) {
     const base=snapshot.sharedWorldBase;
