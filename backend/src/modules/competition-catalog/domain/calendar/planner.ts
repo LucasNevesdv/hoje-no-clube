@@ -27,7 +27,6 @@ export function planCompetitionCalendar(input: CalendarInput, previous?: Calenda
   const pending: CalendarPending[] = [];
   const diagnostics = [...data.globalProblems];
   const priorScheduled = new Map(scopedPrevious?.scheduled.map(entry => [calendarMatchKey(entry.fixture), entry]));
-  const priorPending = new Map(scopedPrevious?.pending.map(entry => [calendarMatchKey(entry.fixture), entry]));
   const addPending = (row: PreparedFixture, diagnostic: CalendarDiagnostic) => {
     pending.push({ fixture: row.fixture, diagnostic });
     diagnostics.push(diagnostic);
@@ -44,17 +43,15 @@ export function planCompetitionCalendar(input: CalendarInput, previous?: Calenda
       addPending(row, data.globalProblems.find(problem => problem.matchKeys.includes(row.key)) ?? data.globalProblems[0]!);
     }
   } else {
+    const { affectedKeys } = options;
     for (const component of calendarComponents(data, scopedPrevious)) {
-      if (scopedPrevious && options.affectedKeys && component.every(row =>
-        !options.affectedKeys!.has(row.key) && (priorScheduled.has(row.key) || priorPending.has(row.key)))) {
-        for (const row of component) {
-          const appointment = priorScheduled.get(row.key);
-          if (appointment) scheduled.push(appointment);
-          else addPending(row, priorPending.get(row.key)!.diagnostic);
-        }
-        for (const diagnostic of scopedPrevious.diagnostics) {
-          if (component.some(row => diagnostic.matchKeys.includes(row.key))) diagnostics.push(diagnostic);
-        }
+      // A former blocker may have moved into another component. Recheck any
+      // pending or retained decision instead of carrying its old conflict forward.
+      if (affectedKeys && component.every(row => {
+        const prior = priorScheduled.get(row.key);
+        return !affectedKeys.has(row.key) && prior && !prior.retained;
+      })) {
+        for (const row of component) scheduled.push(priorScheduled.get(row.key)!);
         eligibleComponents++;
         continue;
       }

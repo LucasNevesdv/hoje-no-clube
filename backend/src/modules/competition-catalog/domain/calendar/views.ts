@@ -17,27 +17,31 @@ export interface CalendarView {
 }
 
 export function queryCompetitionCalendar(plan: CalendarPlan, query: CalendarQuery = {}): CalendarView {
-  const windows: DateRange[] = [];
+  let annual: DateRange | undefined;
   if (query.year !== undefined) {
     if (!Number.isInteger(query.year) || query.year < 1 || query.year > 9998) throw new Error("CALENDAR_INVALID_YEAR");
     const year = (number: number) => String(number).padStart(4, "0");
-    windows.push({ startDate: year(query.year) + "-01-01", endDate: year(query.year + 1) + "-01-01" });
+    annual = { startDate: year(query.year) + "-01-01", endDate: year(query.year + 1) + "-01-01" };
   }
-  if (query.period) {
-    if (!isDateOnly(query.period.startDate) || !isDateOnly(query.period.endDate) ||
-      query.period.startDate >= query.period.endDate) throw new Error("CALENDAR_INVALID_PERIOD");
-    windows.push(query.period);
-  }
+  const { period } = query;
+  if (period && (!isDateOnly(period.startDate) || !isDateOnly(period.endDate) ||
+    period.startDate >= period.endDate)) throw new Error("CALENDAR_INVALID_PERIOD");
+  // Pending windows may span years. Compare with the intersection of the filters.
+  const interval = annual && period ? {
+    startDate: annual.startDate > period.startDate ? annual.startDate : period.startDate,
+    endDate: annual.endDate < period.endDate ? annual.endDate : period.endDate
+  } : annual ?? period;
+  if (interval && interval.startDate >= interval.endDate) return { scheduled: [], pending: [], waitingPhases: [] };
   const matches = ({ fixture }: CalendarAppointment | CalendarPending) =>
     (query.editionId === undefined || fixture.editionId === query.editionId) &&
     (query.clubId === undefined || fixture.homeClubId === query.clubId || fixture.awayClubId === query.clubId);
   return structuredClone({
     scheduled: plan.scheduled.filter(entry => matches(entry) &&
-      windows.every(window => entry.date >= window.startDate && entry.date < window.endDate)),
+      (!interval || (entry.date >= interval.startDate && entry.date < interval.endDate))),
     pending: plan.pending.filter(entry => {
       const range = entry.fixture.window;
-      return matches(entry) && (!range || windows.every(window =>
-        range.endDate >= window.startDate && range.startDate < window.endDate));
+      return matches(entry) && (!range || !interval ||
+        (range.endDate >= interval.startDate && range.startDate < interval.endDate));
     }),
     // Waiting phases have no clubs; a club filter cannot attribute an unfilled position.
     waitingPhases: query.clubId === undefined ? plan.waitingPhases.filter(phase =>

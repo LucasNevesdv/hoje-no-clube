@@ -4,7 +4,7 @@
 
 **TASK-026 — PC T, 28/12/2026.** Lucas aprovou pessoalmente o código R4 `4500e726691374be3a983007cd0a01c9b64acad3` e o fechamento `35d7d78`. GPT-6.2 Sol sem bloqueio, Actions #110 e #111 verdes e 122 testes esportivos passaram na retomada. Os três opcionais da TASK-024 ficaram pulados conforme a dispensa por escopo. [Aceite pessoal](../../decisoes/2026-12-28-aceite-task-026.md) · [Relatório](../../entregas/TASK-026.md)
 
-**TASK-027 — PC T, 28/12/2026.** Calendário integrado pronto para revisão pessoal. O GPT-6.2 Sol encerrou a R2 sem bloqueio no código `98197ed`, a CI geral passou e o QA reconciliou 992 partidas das três edições de referência. [Relatório](../../entregas/TASK-027.md) · [CI geral #114](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52332142828)
+**TASK-027 — correção R3, PC T.** Reaberta após reproduzir três defeitos da versão publicada `1785f68`. A R2 e o aceite da TASK-026 permanecem registrados. [Relatório](../../entregas/TASK-027.md)
 
 ### Ensaios anteriores
 
@@ -61,7 +61,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-024 | APROVADA | [Relatório e evidências](../../entregas/TASK-024.md); [aceite de Lucas](../../decisoes/2026-12-28-aceite-task-024.md) | Aceite pessoal de Lucas em 28/12/2026 para `8ad75bdf24780aa437b71824ab0571a5cbb161a8`; revisão técnica favorável do Sol. |
 | TASK-025 | APROVADA | [Relatório e parecer](../../entregas/TASK-025.md); [aceite de Lucas](../../decisoes/2026-12-28-aceite-task-025.md) | Aceite pessoal de Lucas em 28/12/2026 para `df0de65f805661829eb17d819887d630369c0e19`; revisão técnica favorável do Sol. |
 | TASK-026 | APROVADA | [Relatório](../../entregas/TASK-026.md) · [Parecer R4](../../entregas/evidencias/TASK-026/revisao-sol/sol-r4.md) · [Aceite de Lucas](../../decisoes/2026-12-28-aceite-task-026.md) | Aceite pessoal em 28/12/2026 para o código `4500e72` e o fechamento `35d7d78`, Actions #110 e #111 verdes. |
-| TASK-027 | PRONTA_PARA_REVISAO | [Relatório](../../entregas/TASK-027.md) · [Matriz CAL-01 a CAL-18](../../entregas/evidencias/TASK-027/matriz-qa.md) · [Parecer R2](../../entregas/evidencias/TASK-027/sol-r2.md) | Aceite pessoal de Lucas em aberto. |
+| TASK-027 | EM_ANDAMENTO | [Relatório](../../entregas/TASK-027.md) · [Matriz de QA](../../entregas/evidencias/TASK-027/matriz-qa.md) · [Parecer R2](../../entregas/evidencias/TASK-027/sol-r2.md) | Aceite pessoal de Lucas em aberto. |
 | TASK-028 | NAO_INICIADA | — | — |
 | TASK-029 | NAO_INICIADA | — | — |
 | TASK-030 | NAO_INICIADA | — | — |

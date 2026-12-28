@@ -279,3 +279,11 @@ O QA escreveu os 18 oráculos antes da implementação. Os achados abaixo foram 
 - **QA-027-07 / corrigido e revalidado.** A copa simples e a composta deixavam o agendador perder a data mínima da rodada ao receber uma fonte com data mundial defasada. O motor agora fornece o piso em leitura e o planejador recusa resultados após a data mundial. O handler da composição também foi exercitado com motores reais e fonte estrangeira recusada. [R1](../../entregas/evidencias/TASK-027/sol-r1.md) · [Reteste](../../entregas/evidencias/TASK-027/matriz-qa.md)
 
 - **Verificação final da TASK-027.** No SHA `98197ed`, o recorte integrado passou com 152 testes, o Sol concluiu a R2 sem bloqueio de código e a CI geral passou com 473 Vitest e 18 E2E aprovados. Os três cenários opcionais da TASK-024 ficaram pulados. [Parecer R2](../../entregas/evidencias/TASK-027/sol-r2.md) · [CI geral #114](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52332142828)
+
+## TASK-027 · correção R3
+
+O Anexo A reproduziu os três defeitos abaixo no PC T sobre `1785f68`, com 4 falhas e 3 testes aprovados. A prova corrigida incluiu os casos originais e mais 11 controles independentes. [Evidência R3](../../entregas/evidencias/TASK-027/qa-r3.md)
+
+- **QA-027-08 / alta / corrigido e revalidado.** A ficou pendente após B sair do recinto X, com data fixa ou móvel. A reavaliação de componentes com pendências restabeleceu o jogo e o próximo compromisso com a mesma identidade.
+- **QA-027-09 / média / corrigido e revalidado.** O diagnóstico de prioridade permanecia mesmo com A e B agendados. O teste agora verifica que desaparece só o conflito resolvido e que replay, histórico e uma disputa independente seguem íntegros.
+- **QA-027-10 / média / corrigido e revalidado.** Uma janela esportiva longa passou em dois filtros de data disjuntos. A consulta corrigida intersecta os limites civis já validados, retorna uma vista vazia quando necessário e conserva a revisão.

@@ -109,3 +109,15 @@ Após os ajustes do produto, o mesmo comando focado passou **4 de 4 testes em 32
 Na rodada final de 30 testes, a publicação dos 992 jogos levou **118,70 ms** e o reagendamento de um deles **102,72 ms** no mesmo recorte sintético em memória. Parecer de QA após R1 para os casos reproduzidos acima, sem bloqueio. [Medição](../../../../backend/tests/unit/competition-calendar-integration.test.ts#L248)
 
 No SHA publicado `98197edf58b3b5fef6c62e0c127e772d4f095dc0`, a revisão R2 reconferiu os casos da R1, as 992 tuplas e a validade do plano em checkout independente. A [CI geral #114](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52332142828) passou com 473 Vitest e 18 E2E. [Parecer independente](sol-r2.md)
+
+## Reabertura R3 no PC T
+
+O controle cobriu a publicação existente, a atualização com os mesmos motores, o cálculo do zero e a consulta após a troca de recinto. O Anexo A reproduziu quatro falhas de asserção em sete testes sobre a base `1785f68`. A proposta passou os sete casos e os onze controles independentes. [Evidência R3](qa-r3.md)
+
+| ID | Observado na base | Oráculo confirmado na correção |
+| --- | --- | --- |
+| QA-027-08 · alta | Após B sair de X, apenas B e C tinham data. A continuava pendente tanto com data fixa como em janela móvel de um dia. | A, B e C voltaram à agenda sem pendências da disputa. O próximo jogo de A1 ficou em 10/08 e o replay preservou a revisão. |
+| QA-027-09 · média | A e B estavam agendados, mas o aviso `PRIORITY_CONFLICT` de X permanecia. | Desapareceu apenas o aviso da disputa resolvida. O controle inverteu A e B e preservou o conflito independente, o histórico e a resposta de replay anterior. |
+| QA-027-10 · média | O ano de 2027 combinado com fevereiro de 2028 devolveu uma pendência cujo intervalo abrangia ambos os recortes. | A interseção vazia traz zero jogos, pendências ou fases, na mesma revisão. Os testes cobrem limites exclusivos, janela esportiva inclusiva e erro de data inválida. |
+
+A revisão preservou a retenção intencional do CAL-03/07, as guardas da data mundial e o isolamento de save no recorte esportivo. Os aliases do mesmo local físico continuam colidindo. O ensaio das 992 tuplas conferiu datas, mandos e IDs antes e após mover apenas o jogo de 27 para 28/01. [Testes e amostras](qa-r3.md)

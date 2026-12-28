@@ -823,13 +823,13 @@
       "Fase adiada não inventa resultado para liberar agenda"
     ],
     "excluded": "Resolver todos os conflitos com maratona artificial; partidas de seleções ou de juniores.",
-    "extra": "Código 98197edf58b3b5fef6c62e0c127e772d4f095dc0 revisado pelo GPT-6.2 Sol na R2 e validado na CI geral #114 (473 Vitest e 18 E2E). QA reconciliou as 992 partidas. Relatório em docs/entregas/TASK-027.md. Aceite pessoal de Lucas em aberto.",
+    "extra": "Reaberta na R3 após reproduzir quatro falhas em três defeitos na base 1785f680f6333ee5322eb7296c70ba5ef43b6613. R1 e R2 preservadas em docs/entregas/evidencias/TASK-027/. Aceite pessoal de Lucas em aberto.",
     "deps": [
       "TASK-024",
       "TASK-025",
       "TASK-026"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "EM_ANDAMENTO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-027"
   },

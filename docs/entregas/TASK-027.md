@@ -1,8 +1,8 @@
 # TASK-027 — Calendário integrado nacional e internacional
 
-**Estado** `PRONTA_PARA_REVISAO` · **Base de produto** `3231b26171b05900ff42c7af4616a8df38103d5b`.
+**Estado** `EM_ANDAMENTO` · **Base de produto** `3231b26171b05900ff42c7af4616a8df38103d5b`.
 
-**Candidata de produto publicada** `98197edf58b3b5fef6c62e0c127e772d4f095dc0`.
+**Produto auditado na R2** `98197edf58b3b5fef6c62e0c127e772d4f095dc0`.
 
 A execução no PC T usa `C:\Pj\FUTEBAS-TASK027`. A TASK-026 recebeu aceite pessoal de Lucas em commit documental separado. As TASK-024 e TASK-025 permanecem aprovadas. [Aceite da TASK-026](../decisoes/2026-12-28-aceite-task-026.md) · [Retomada](evidencias/TASK-027/RETOMADA.md)
 
@@ -64,4 +64,16 @@ No teste de recinto compartilhado, A podia jogar em 10 ou 11 de agosto e B e C p
 
 A composição do backend expõe o agendador para mudanças esportivas explícitas e consultas internas. A publicação, o histórico, os recibos e o controle de revisão existem no processo. A prova de concorrência cobre essa fronteira. O uso por um produtor automático de eventos esportivos e a recuperação da agenda entre processos não foram demonstrados. A central do jogador permanece no escopo da TASK-028.
 
-A TASK-027 aguarda o aceite pessoal de Lucas. A TASK-028 segue `NAO_INICIADA`.
+Ao fechar a R2, a TASK-027 aguardava o aceite pessoal de Lucas. A TASK-028 segue `NAO_INICIADA`.
+
+## Reabertura R3 no PC T
+
+Base documental `1785f680f6333ee5322eb7296c70ba5ef43b6613` com o código R2 `98197edf58b3b5fef6c62e0c127e772d4f095dc0`. Apenas sete arquivos de documentação e controle separam os SHAs. Revisão isolada em `C:\w\task027-r3`, com Node 26.14.0, npm 11.21.3 e Vitest 5.1.0.
+
+Os 152 testes esportivos originais passaram em 15 arquivos. Na mesma base, o QA aplicou o Anexo A e rodou `node node_modules/vitest/vitest.mjs run competition-calendar-qa-r3 --no-color --reporter=verbose`. O resultado foi 4 falhas de asserção e 3 aprovações. As falhas reproduziram a pendência órfã em duas variantes, o aviso de prioridade obsoleto e a combinação vazia de datas. Retenção intencional, virada civil e isolamento entre instâncias já passaram.
+
+O planejador reaproveita um componente quando todas as suas partidas tinham data válida, nenhuma estava retida e nenhuma chave foi alterada. Componentes com pendências ou retenções voltam ao resolvedor, que recalcula os diagnósticos vigentes. A retenção continua disponível quando o conflito é real e a data anterior ainda é admissível. O ramo que combina ano e período valida os dois filtros e consulta somente a interseção, com fim exclusivo.
+
+O recorte R3 passou com 18 testes em dois arquivos. Nas 1.152 combinações de ordem, recinto e política, a publicação incremental passou a coincidir com o oráculo e o cálculo do zero. Ao resolver um de 96 conflitos independentes, foram preservados os outros 95 avisos e 190 pendências. O QA verificou a revisão, as consultas e o histórico no reaparecimento de um conflito, além de replay antigo e recusa de revisão obsoleta. [Evidência R3](evidencias/TASK-027/qa-r3.md)
+
+A segunda instância do agendador sem porta compartilhada continua sem ler a publicação da primeira. A futura central precisará obter ou reconstruir uma visão autorizada do save que seja verificável entre processos e após reinício.
