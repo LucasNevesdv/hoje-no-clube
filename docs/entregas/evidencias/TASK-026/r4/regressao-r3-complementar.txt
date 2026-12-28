@@ -1,0 +1,8 @@
+Base: 81e31c30512f58e7decc53bf889424b2c3f951e8 com patch R4
+Node v26.14.0; dominio em memoria
+Comando: node --import tsx --input-type=module -
+Codigo de saida: 0
+
+PASS R3: ouro em 10/06, bronze em 11/06; um titulo de A apos o bronze, com data efetiva do ouro.
+PASS R3: recibo de grupo reordenado e cartao divergente antes e apos conclusao; tabela, eventos e fases preservados.
+PASS R3: datas publicadas de 01/06 preservadas no replay; nova final recebe 25/06; tres chamadas totais ao provedor.

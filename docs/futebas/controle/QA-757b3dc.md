@@ -257,3 +257,10 @@ A duplicação de valores e partidas da IA, a dívida herdada na cópia, o vínc
 ## TASK-025 · QA e revisão independente
 
 O QA reproduziu um evento de encerramento cujo conteúdo variava sob replay de IDs Unicode. O Sol reproduziu a atribuição indevida de título a grupo classificatório, a dependência da ordem das fases e a recusa do calendário publicado sem turno explícito. As correções em `df0de65` passaram na segunda revisão, no oráculo de resultados e na regressão oficial de avanço. [Relatório, CI e evidências](../../entregas/TASK-025.md)
+
+## TASK-026 · revisão corretiva R4
+
+- **QA-026-01 / S1 / CORRIGIDO E REVALIDADO.** Na base `81e31c3`, A 2×1 B e B 1×0 A deixaram agregado 2×2 e vantagem visitante de B. Com a ordem do gol fora indefinida, o motor aceitou a prorrogação, consumiu a volta e emitiu título para A. A composição também aceitou o resultado. Após a correção, a rejeição ocorre antes de gravar recibo, partida, evento ou transição.
+- **QA-026-02 / S1 / CORRIGIDO E REVALIDADO.** A rota com duas vagas de semifinalistas e dois fatos válidos contou cada fato duas vezes. A edição seguinte não conseguiu abrir a chave. Após a correção, os dois clubes abrem a chave uma vez cada. Fatos repetidos e escolhas sem regra continuam pendentes.
+- **Prova antes do patch.** Na suíte esportiva local ampliada, os 109 casos publicados passaram. Entre os 13 adicionais, 7 passaram e 6 falharam nos dois defeitos. [Matriz e logs](../../entregas/evidencias/TASK-026/r4/matriz-qa.md)
+- **Prova após o patch.** Os mesmos 122 testes passaram sem pulos. QA adicional confirmou a data efetiva do título em fases paralelas, o replay do calendário e a rejeição de cartão divergente em recibo de grupo. [Revalidação](../../entregas/evidencias/TASK-026/r4/revalidacao-depois.txt)

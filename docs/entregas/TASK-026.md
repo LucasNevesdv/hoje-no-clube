@@ -1,10 +1,18 @@
 # TASK-026 — Motor de copas e fases combinadas
 
-**Estado: `EM_ANDAMENTO` — código aprovado tecnicamente; workflows oficiais TASK-024 ainda pendentes.**
+**Estado: `EM_ANDAMENTO` — revisão corretiva R4 sobre a base `81e31c30512f58e7decc53bf889424b2c3f951e8`.**
 **Ramo:** `homologação`
-**SHA candidato de código:** `d46e94a8fdafeef8a3b7c3a81240c96345b337a2`
-**SHA de código publicado e conferido em `origin/homologação`:** `d46e94a8fdafeef8a3b7c3a81240c96345b337a2`
+**Candidata auditada na R3:** `d46e94a8fdafeef8a3b7c3a81240c96345b337a2` (histórico).
 **Não representa aceite pessoal de Lucas. TASK-027 não iniciada.**
+
+## Revisão corretiva R4
+
+- **Gol fora.** Quando o agregado regulamentar empata e o gol visitante já é suficiente para decidir o confronto em uma das etapas possíveis, o motor exige a regra explícita antes de usar o placar da prorrogação. A rejeição preserva o resultado da ida, mantém a volta em aberto e permite reapresentar o mesmo ID com uma decisão válida.
+- **Vagas de semifinalistas.** O motor conta as vagas pedidas por colocação, confere os fatos da origem e usa cada semifinalista uma vez. Uma vaga para escolher entre dois clubes continua pendente. O resolver preserva a distinção entre IDs canônicos e segue rejeitando duplicidade de fatos, de clube e de vaga.
+
+No PC T, os 109 testes esportivos publicados passaram. Com os 13 testes adicionais, a base apresentou 116 aprovações e seis falhas nos dois defeitos. Com os mesmos testes, o QA obteve 122/122 após o patch, sem pulos. O desenvolvedor também confirmou os 13 casos novos. A matriz registra as 56 combinações de gol fora, as 24 ordens dos fatos, o consumo da rota em uma final em dois jogos e os casos de rejeição, retry e idempotência. Typecheck, lint, arquitetura e build completo passaram. [Matriz e logs](evidencias/TASK-026/r4/matriz-qa.md)
+
+O comparativo validou os objetos Git de 25 arquivos usados pela regressão em `3c4a238` e `81e31c3`. A [CI geral #109](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52306069053) da base passou com 430 testes Vitest e 18 E2E. Um Vitest e dois E2E opcionais da TASK-024 ficaram pulados.
 
 ## Entrega implementada
 
@@ -31,13 +39,13 @@ O domínio em `backend/src/modules/competition-catalog/domain/cup/` representa e
 - GitHub Actions #105, run `52294666975`, SHA `11564e7`: lint, typecheck, arquitetura, suíte integral, E2E, limpeza de banco descartável e build completos. Vitest: **65 arquivos/426 testes passaram, 1 opt-in pulado**. Chromium: **18 passaram, 2 opt-in TASK-024 pulados**. Actions #106, run `52296831566`, também passou integralmente no checkpoint documental SHA `9cb0eb3`. Actions #107, run `52300598072`, passou no SHA publicado `d46e94a`: **65 arquivos/430 testes passaram, 1 opt-in pulado; Chromium 18 passaram e 2 opt-in TASK-024 foram pulados; limpeza do banco efêmero e build passaram**. Não existe E2E de tela de copas nesta task de domínio.
 - Actions #104, run `52294254301`, falhou no lint no primeiro SHA (`0d43419`) por duas chaves de interface ausentes durante uma limpeza de EOF. As chaves foram restauradas no commit `11564e7`; a repetição #105 passou.
 
-## Gates pendentes e risco
+## Decisão sobre as verificações
 
-O anexo exige rodar no SHA candidato os workflows oficiais de benchmark `469810767` (`worker_diagnostics=true`) e integridade/recuperação `469842887` (`candidate_sha=d46e94a8fdafeef8a3b7c3a81240c96345b337a2`) em runners PostgreSQL efêmeros. Eles **ainda não foram executados**.
+Os workflows especializados de benchmark e integridade/recuperação da TASK-024 estão **dispensados por escopo e não executados**, por [decisão de Lucas em 28/12/2026](../decisoes/2026-12-28-task026-testes-por-impacto.md). A revisão R4 exige regressões esportivas, CI geral e parecer independente no SHA de produto publicado.
 
-O conector GitHub disponível oferece leitura e rerun de jobs, mas não oferece `workflow_dispatch`. Uma chamada direta autenticada usando a credencial local do Git foi bloqueada pelo review automático; nenhum token foi extraído ou publicado. Essa é uma dependência externa de execução. Até esses workflows terem resultados reais, a task permanece `EM_ANDAMENTO`; não declarar limites de performance, integridade financeira ou recuperação como verificados nesta candidata.
+Na R3, o conector GitHub não oferecia `workflow_dispatch` e a tentativa de chamada autenticada com credencial Git local foi bloqueada pelo review automático. Esse registro permanece no [parecer histórico](evidencias/TASK-026/revisao-sol/sol-r3.md). A decisão vigente encerra essa pendência para a TASK-026.
 
-O GPT-6.2 Sol aprovou tecnicamente o código na R3, sem achados pendentes de código. A task continua `EM_ANDAMENTO` porque faltam os dois workflows oficiais; não declarar desempenho, integridade financeira ou recuperação aprovados enquanto não houver runs reais. O significado de `effectiveDate` em uma edição com final de ouro anterior ao bronze não é definido pela ficha: o evento usa a data esportiva em que o campeão foi decidido e só é emitido após todas as fases.
+O parecer do GPT-6.2 Sol na R3 cobre o código daquele SHA. Na edição com final de ouro anterior ao bronze, a data efetiva do título é a data esportiva em que o campeão decidiu a final. O evento sai após todas as fases, e a ficha não distingue a data do título da data de encerramento da edição.
 
 Não houve conexão ou escrita em PostgreSQL local, nem alteração em saves, `.env`, checkout original ou configuração de agentes. A idempotência distribuída/outbox, API, prêmios e integrações de consumidor continuam fora do escopo da TASK-026.
 
@@ -52,4 +60,4 @@ Não houve conexão ou escrita em PostgreSQL local, nem alteração em saves, `.
 
 ### Próxima ação necessária
 
-Disparar no GitHub os dois workflows oficiais com o SHA e inputs acima e anexar os resultados reais. O CI geral #107 do SHA publicado passou. O conector atual não tem `workflow_dispatch`; uma tentativa autenticada com a credencial Git local foi bloqueada pelo review automático, sem extração ou exposição de token. Não trocar para `PRONTA_PARA_REVISAO` nem registrar aceite de Lucas enquanto os gates oficiais estiverem ausentes. Parar antes da TASK-027.
+Validar as duas correções esportivas da R4, conferir a CI geral da candidata publicada e obter parecer independente no mesmo SHA. Registrar `PRONTA_PARA_REVISAO` quando esses critérios forem cumpridos.

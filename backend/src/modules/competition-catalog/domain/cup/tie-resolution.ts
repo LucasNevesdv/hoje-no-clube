@@ -159,6 +159,11 @@ export function resolveTwoLegTie(input: {
   }
 
   const extraTimeAllowed = requireResolvedBoolean(format.extraTime);
+  // The missing rule can change which club wins before extra time even begins.
+  if (awayGoalsAllowed && extraTimeAllowed && awayGoalsAfterExtraTime === undefined &&
+      winnerFromTotals(awayGoalsByClub(legs)) !== undefined) {
+    throw new Error("CUP_AWAY_GOALS_STAGE_PENDING");
+  }
   if (extraTimeAllowed) {
     if (!extraTime) throw new Error("CUP_DECISION_REQUIRED");
     const finalTotals = totalByClub(legs, extraTime);

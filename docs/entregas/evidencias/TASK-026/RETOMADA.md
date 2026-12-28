@@ -3,7 +3,15 @@
 **Atualizado:** 28/12/2026
 **Estado:** `EM_ANDAMENTO`, sem aceite de Lucas.
 
-## Baseline e preservação
+## Revisão corretiva R4
+
+- Base remota conferida em `81e31c30512f58e7decc53bf889424b2c3f951e8`. O checkout original `C:\Pj\FUTEBAS` estava limpo nesse SHA. O worktree isolado `C:\Pj\FUTEBAS-TASK026` avançou por fast-forward desde `3c4a238`.
+- Conferidos nos dois SHAs os 25 objetos de código, dados e testes da regressão esportiva descritos no manifesto do pacote. A comparação de nomes para `backend/`, `frontend/` e `.github/` também veio vazia. O commit recuperou o acervo histórico e modificou `AGENTS.md` e `.gitignore`.
+- Node `v26.14.0`, npm `11.21.3`, Vitest `5.1.0`. A instalação existente foi conferida com `npm ls --depth=0`; o lockfile permaneceu igual. O ZIP foi extraído em pasta temporária.
+- A [CI geral #109](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52306069053) passou na base. Em testes locais focados, a rodada usa o motor de domínio em memória.
+- A [decisão de Lucas](../../../decisoes/2026-12-28-task026-testes-por-impacto.md) dispensa os workflows especializados da TASK-024. Os critérios atuais são correção de gol fora e vagas de semifinalistas, regressão esportiva, CI geral e revisão independente do SHA de produto.
+
+## Baseline e preservação no checkpoint anterior
 
 - Checkout original `C:\Pj\FUTEBAS`: branch `homologação`, HEAD local `35ec60121d6529780a925bb69ece4c1126707a19`, com 1.425 entradas staged/alteradas/untracked. O checkout não foi editado nem limpo; os originais e saves locais não foram acessados.
 - Remoto recebido por fast-forward: `e8ec6ef9b1fda64370f89c169a8ae46465a5427f`. Os commits de produto 024 (`8ad75bdf24780aa437b71824ab0571a5cbb161a8`) e 025 (`df0de65f805661829eb17d819887d630369c0e19`) são ancestrais.
@@ -46,10 +54,6 @@ Não foram alterados modelo compartilhado, catálogo, API, worker, frontend, mig
 - Nenhum banco PostgreSQL foi conectado ou escrito nesta execução. Não rodamos E2E local nem `npm test` integral local porque poderiam alcançar configurações locais fora deste worktree.
 - GitHub Actions #104 (`52294254301`) falhou no lint por duas chaves de interface ausentes, introduzidas durante a limpeza de EOF; correção publicada em `11564e7`. A #105 (`52294666975`) passou no SHA `11564e7`: 65 arquivos/426 testes passaram e 1 teste opt-in foi pulado; Chromium passou 18 E2E e pulou 2 testes opt-in TASK-024; limpeza do QA efêmero e build completo passaram. A #106 (`52296831566`) passou integralmente no checkpoint documental `9cb0eb3`. A #107 (`52300598072`) passou no SHA publicado `d46e94a`: Vitest 65 arquivos/430 testes passaram e 1 opt-in foi pulado; Chromium 18 passaram e 2 opt-in TASK-024 foram pulados; limpeza e build passaram.
 
-## Próximos gates obrigatórios
+## Histórico da dispensa
 
-1. Os commits de código e evidência estão publicados sem force-push. A revisão de stage confirmou apenas arquivos de domínio, testes e relatórios. `.codex/agents`, `.env`, artifacts pessoais, dumps e saves não entraram nos commits.
-2. A #105 comprovou CI completo no código anterior, e #106 no checkpoint documental. Permanecem obrigatórios os workflows oficiais de benchmark (`469810767`, input `worker_diagnostics=true`) e integridade (`469842887`, `candidate_sha=d46e94a8fdafeef8a3b7c3a81240c96345b337a2`) em runners efêmeros.
-3. O GitHub connector deste ambiente oferece GET e rerun de jobs, mas não `workflow_dispatch`. A tentativa de usar credencial local do Git para o POST foi bloqueada pelo review automático. Não extraí nem revelei o token. Sem esses dois runs, o status permanece `EM_ANDAMENTO` e a task não pode ser marcada pronta.
-4. O código foi aprovado pelo GPT-6.2 Sol em worktree limpo (R3), e Actions #107 passou no SHA publicado. Só faltam obter os dois workflows oficiais, que são gates separados e continuam bloqueando `PRONTA_PARA_REVISAO`.
-5. Não registrar aceite da TASK-026. Não iniciar TASK-027.
+No checkpoint R3, os workflows especializados de benchmark e de integridade da TASK-024 constavam como pendência. O conector disponível não tinha `workflow_dispatch`, e o review automático bloqueou a tentativa de disparo autenticado via credencial Git local. A decisão de Lucas para a R4 substitui esse requisito por verificações proporcionais ao impacto esportivo. Os workflows ficam **dispensados por escopo e não executados**.

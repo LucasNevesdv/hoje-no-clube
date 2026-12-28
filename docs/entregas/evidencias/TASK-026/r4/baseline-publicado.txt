@@ -1,0 +1,127 @@
+Base: 81e31c30512f58e7decc53bf889424b2c3f951e8
+Node v26.14.0; Vitest v5.1.0; dominio em memoria
+Comando: node node_modules/vitest/vitest.mjs run cup league pre-entry-sport --reporter=verbose
+Codigo de saida: 0
+
+RUN  v5.1.0 C:/Pj/FUTEBAS-TASK026
+
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > creates three byes and four real matches for five entrants 4ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > creates two byes and five real matches for six entrants 1ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > preserves a supplied draw on reconstruction and rejects duplicate or foreign entrants 2ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > includes draw identity in tie, match, and emitted event IDs 1ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > does not consume an invalid or incomplete tied result and lets a decisive retry through 1ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > keeps penalty goals outside the match score and does not report a match win 0ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > adds extra-time goals to the score only for deciding the tie 0ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > isolates identical local IDs by save and rejects a second key for one match 1ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > replays an identical command without emitting duplicate effects 1ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > keeps match and event state isolated from mutations to input and returned objects 1ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > rejects conflicting receipt IDs and duplicate match receipts without applying extra effects 1ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > rejects negative, fractional, null scores and invalid dates atomically with same-key retry 1ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > does not consume the decisive semifinal receipt when scheduling the next round throws 1ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > resolves the aggregate by club identity even when the return-leg match winner differs 1ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > keeps the decision pending when away-goal timing after extra time is not specified 0ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > applies away goals on aggregate level when the policy explicitly skips extra time 0ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > uses penalties only after a tied two-leg aggregate and never adds them to goals 0ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > preserves planned and effective dates and leaves a pre-schedule result unapplied 1ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > rejects a final dated before the latest completed semifinal and accepts a valid retry 1ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > requires an explicit return-leg hosting policy before opening two-leg fixtures 0ms
+ ✓ backend/tests/unit/cup-engine.test.ts > CupEngine single elimination > sweeps brackets from 2 through 65 and 127–129 entrants with exactly N−1 real matches 345ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > 5 clubes em 1 turno(s) geram 10 jogos, com uma aparição por clube por rodada 4ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > 5 clubes em 2 turno(s) geram 20 jogos, com uma aparição por clube por rodada 3ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > 18 clubes em 2 turno(s) geram 306 jogos, com uma aparição por clube por rodada 31ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > 20 clubes em 2 turno(s) geram 380 jogos, com uma aparição por clube por rodada 25ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > preserva a ordem publicada, IDs, adiamentos e mandos mesmo quando a rodada é disputada depois 2ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > infere turnos por confronto com rodadas intercaladas e preserva a ordem da lista 1ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > respeita turno explícito mesmo quando apenas parte da lista contém o campo 1ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > conserva mandos publicados e só exige a inversão quando declarada no regulamento 1ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > recusa lista incompleta 0ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > recusa ID repetido 1ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > recusa clube desconhecido 0ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > recusa jogo contra si 0ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > recusa grupo vizinho 0ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > recusa fase errada 0ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > recusa edição errada 0ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > recusa turno inexistente 0ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > recusa rodada fracionária 0ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > recusa data inválida 0ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > recusa estado desconhecido 0ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > recusa duas aparições na rodada 0ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > recusa par com quantidade incorreta de partidas 0ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > confere os inscritos do grupo com a fase e os IDs do catálogo da carreira 0ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > confrontos da liga > mantém a identidade gerada da carreira com adversários ímpares e folgas intercaladas 0ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > mantém o calendário publicado e gerado de de-bundesliga-2026-27-dfl-v1 byte a byte 19ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > mantém o calendário publicado e gerado de de-bundesliga-2027-28-dfl-framework-v1 byte a byte 6ms
+ ✓ backend/tests/unit/league-fixtures.test.ts > mantém o calendário publicado e gerado de br-serie-a-2027-cbf-v1 byte a byte 7ms
+ ✓ backend/tests/unit/league-engine.test.ts > league engine, manual scorecards > six scorecards reconcile each round and close the edition once in June 6ms
+ ✓ backend/tests/unit/league-engine.test.ts > league engine, manual scorecards > alternate scoring changes the table with the same six results 1ms
+ ✓ backend/tests/unit/league-engine.test.ts > league engine, manual scorecards > configured order resolves a three-way tie and can reverse the champion for two tied leaders 2ms
+ ✓ backend/tests/unit/league-engine.test.ts > receipts are scoped and reject new keys, stale payloads and invalid scores atomically 3ms
+ ✓ backend/tests/unit/league-engine.test.ts > a postponed final waits for its actual date and replay reconstructs the same immutable closure 1ms
+ ✓ backend/tests/unit/league-engine.test.ts > shared sporting rank stays unresolved after a genuine scoreless draw 0ms
+ ✓ backend/tests/unit/league-engine.test.ts > parallel groups with identical local match IDs finish independently without electing a champion by group order 1ms
+ ✓ backend/tests/unit/league-engine.test.ts > a second save or edition can diverge without sharing receipts, rows or closure identifiers 1ms
+ ✓ backend/tests/unit/league-engine.test.ts > the same closure ID has the same payload when two distinct group IDs compare equally in a locale 1ms
+ ✓ backend/tests/unit/league-engine.test.ts > mutating caller-owned input, returned rows or event payloads cannot rewrite an already recorded game 1ms
+ ✓ backend/tests/unit/league-engine.test.ts > seed 28, 3 clubs and 1 legs agree with an independent scorecard after every event 2ms
+ ✓ backend/tests/unit/league-engine.test.ts > seed 71, 4 clubs and 2 legs agree with an independent scorecard after every event 5ms
+ ✓ backend/tests/unit/league-engine.test.ts > seed 803, 5 clubs and 2 legs agree with an independent scorecard after every event 6ms
+ ✓ backend/tests/unit/league-engine.test.ts > seed 1647, 8 clubs and 1 legs agree with an independent scorecard after every event 10ms
+ ✓ backend/tests/unit/league-engine.test.ts > the three versioned pre-entry schedules retain their published identities and historical results replay once 23ms
+ ✓ backend/tests/unit/pre-entry-sport.test.ts > alinhamento anterior à entrada > resolve julho por convenção, agosto informado e intervalo após encerramento 3ms
+ ✓ backend/tests/unit/pre-entry-sport.test.ts > alinhamento anterior à entrada > gera turno ímpar com folgas e returno apenas conforme regulamento 8ms
+ ✓ backend/tests/unit/pre-entry-sport.test.ts > alinhamento anterior à entrada > contabiliza 0x0 e reconstrói tabela sem duplicar pontos 1ms
+ ✓ backend/tests/unit/pre-entry-sport.test.ts > alinhamento anterior à entrada > mantém empate alemão quando a rodada ainda não completou ida e volta 0ms
+ ✓ backend/tests/unit/pre-entry-sport.test.ts > alinhamento anterior à entrada > usa confronto direto brasileiro já disputado entre exatamente dois empatados 0ms
+ ✓ backend/tests/unit/pre-entry-sport.test.ts > alinhamento anterior à entrada > reproduz sorteios por identidade e responde a força e mando na distribuição 18ms
+ ✓ backend/tests/unit/cup-competition.test.ts > CupCompetitionEngine composed phase graph > treats reordered league receipt properties as the same replay, including after phase completion 6ms
+ ✓ backend/tests/unit/cup-competition.test.ts > CupCompetitionEngine composed phase graph > runs groups before the knockout even when phases are declared in reverse order 3ms
+ ✓ backend/tests/unit/cup-competition.test.ts > CupCompetitionEngine composed phase graph > enforces the league completion date on knockout results and retries atomically 3ms
+ ✓ backend/tests/unit/cup-competition.test.ts > CupCompetitionEngine composed phase graph > waits for both semifinals, emits one cup title, and never emits a league title 5ms
+ ✓ backend/tests/unit/cup-competition.test.ts > CupCompetitionEngine composed phase graph > keeps final standings and canonical events stable when independent results arrive reversed 4ms
+ ✓ backend/tests/unit/cup-competition.test.ts > CupCompetitionEngine composed phase graph > does not open a dependent phase if the predecessor returns duplicate entrants 1ms
+ ✓ backend/tests/unit/cup-competition.test.ts > CupCompetitionEngine composed phase graph > resolves table positions and waits for every parallel predecessor before opening a later phase 2ms
+ ✓ backend/tests/unit/cup-competition.test.ts > CupCompetitionEngine composed phase graph > routes both semifinalists from explicit phase_finishers without selecting a replacement 2ms
+ ✓ backend/tests/unit/cup-competition.test.ts > CupCompetitionEngine composed phase graph > fails early when two terminal placement phases could both claim the edition title 0ms
+ ✓ backend/tests/unit/cup-competition.test.ts > CupCompetitionEngine composed phase graph > emits the edition title only from the explicitly declared gold final after bronze finishes 1ms
+ ✓ backend/tests/unit/cup-competition.test.ts > CupCompetitionEngine composed phase graph > reuses already materialized match dates when reopening the phase for receipt replay 1ms
+stdout | backend/tests/unit/league-cost.test.ts > processes a 380-match league beside 31 independent groups
+League cost: 380 results, 32 groups, 640 clubs, 3.55 ms (v26.14.0)
+
+ ✓ backend/tests/unit/league-cost.test.ts > processes a 380-match league beside 31 independent groups 17ms
+ ✓ backend/tests/unit/league-match-state.test.ts > preserves scheduled before explicit confirmation 5ms
+ ✓ backend/tests/unit/league-match-state.test.ts > preserves postponed before explicit confirmation 1ms
+ ✓ backend/tests/unit/league-match-state.test.ts > preserves unconfirmed before explicit confirmation 1ms
+ ✓ backend/tests/unit/league-match-state.test.ts > a qualifying group cannot crown the winner of a subsequent knockout phase 0ms
+ ✓ backend/tests/unit/league-match-state.test.ts > a declared qualification-only group ends without issuing a league title or an award signal 0ms
+ ✓ backend/tests/unit/league-match-state.test.ts > a published group's fixtures coexist with a generated schedule for a different group 0ms
+ ✓ backend/tests/unit/league-match-state.test.ts > the transition graph determines the title table regardless of phase array or delivery order 1ms
+ ✓ backend/tests/unit/league-match-state.test.ts > invalid phase scoring and a cycle in the catalog fail before any result 1ms
+ ✓ backend/tests/unit/league-tiebreakers.test.ts > league standings > three-way mini-table uses all three games, including the 4–0 2ms
+ ✓ backend/tests/unit/league-tiebreakers.test.ts > league standings > changing precedence changes the top club in the two-way test 0ms
+ ✓ backend/tests/unit/league-tiebreakers.test.ts > league standings > QA-42 preserves an overall criterion placed between two head-to-head criteria 0ms
+ ✓ backend/tests/unit/league-tiebreakers.test.ts > league standings > an incomplete two-leg mini-table obeys each edition's policy 0ms
+ ✓ backend/tests/unit/league-tiebreakers.test.ts > league standings > a criterion limited to two teams cannot resolve a three-way tie 0ms
+ ✓ backend/tests/unit/league-tiebreakers.test.ts > league standings > regulation needed when recalculating a smaller mini-table would change its standings 0ms
+ ✓ backend/tests/unit/league-tiebreakers.test.ts > league standings > only declared red_cards data separates clubs 0ms
+ ✓ backend/tests/unit/league-tiebreakers.test.ts > league standings > only declared yellow_cards data separates clubs 0ms
+ ✓ backend/tests/unit/league-tiebreakers.test.ts > league standings > only declared fair_play data separates clubs 0ms
+ ✓ backend/tests/unit/league-tiebreakers.test.ts > league standings > missing discipline stays unknown after a subsequent match with known cards 1ms
+ ✓ backend/tests/unit/league-tiebreakers.test.ts > league standings > unresolved draw_lots preserves shared rank 0ms
+ ✓ backend/tests/unit/league-tiebreakers.test.ts > league standings > unresolved playoff_match preserves shared rank 0ms
+ ✓ backend/tests/unit/league-tiebreakers.test.ts > league standings > unresolved other_configured preserves shared rank 0ms
+ ✓ backend/tests/unit/league-tiebreakers.test.ts > league standings > away goals isolate the visiting club, both generally and within the mini-table 0ms
+ ✓ backend/tests/unit/league-tiebreakers.test.ts > league standings > malformed or overflowing results cannot mutate either row 1ms
+ ✓ backend/tests/unit/cup-participants.test.ts > Cup participant routes > deduplicates overlapping national divisions by canonical club ID and excludes another country 2ms
+ ✓ backend/tests/unit/cup-participants.test.ts > Cup participant routes > keeps a repeated supercup winner pending when no replacement policy exists 1ms
+ ✓ backend/tests/unit/cup-participants.test.ts > Cup participant routes > does not resolve a league position from a fact belonging to another phase 0ms
+ ✓ backend/tests/unit/cup-participants.test.ts > Cup participant routes > rejects a national route whose declared country differs from the edition country 1ms
+ ✓ backend/tests/unit/cup-participants.test.ts > Cup participant routes > does not choose an arbitrary subset when a catalog route declares numeric slots 0ms
+ ✓ backend/tests/unit/cup-participants.test.ts > Cup participant routes > keeps Unicode and homonymous clubs distinct by stable catalog ID 1ms
+
+ Test Files  9 passed (9)
+      Tests  109 passed (109)
+   Start at  10:51:13
+   Duration  1.66s (tests 77%, import 14%, transform 5%, worker 3%)
+
+    Isolate  9 workers spawned · ~88ms startup each (spawn + environment, per file)
+             at least ~701ms faster with isolate: false — reuses workers across files instead of one per file

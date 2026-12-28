@@ -125,14 +125,17 @@ export function resolveCupParticipants(input: ResolveCupParticipantsInput): CupP
         });
         if (route.slots !== positions.length) reasons.add("CUP_ROUTE_SLOT_COUNT_MISMATCH");
       } else {
-        const selected = source.finishes.flatMap(finish => {
+        // One requested slot per occurrence, one lookup per distinct placement.
+        const selected = [...new Set(source.finishes)].flatMap(finish => {
+          const requested = source.finishes.filter(item => item === finish).length;
           const rows = facts.filter(fact => fact.finish === finish);
           const expected = finish === "semifinalist" ? 2 : 1;
-          if (rows.length !== expected) reasons.add("CUP_PHASE_FINISHER_PENDING");
+          if (requested !== expected || rows.length !== expected) reasons.add("CUP_PHASE_FINISHER_PENDING");
           return rows.map(row => row.clubId);
         });
         clubIds = selected;
-        if (route.slots !== selected.length || new Set(clubIds).size !== clubIds.length) {
+        if (route.slots !== source.finishes.length || route.slots !== selected.length ||
+            new Set(clubIds).size !== clubIds.length) {
           reasons.add("CUP_ROUTE_SLOT_COUNT_MISMATCH");
         }
       }
