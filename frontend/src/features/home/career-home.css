@@ -1057,6 +1057,13 @@
   .career-home .sports-preview-match { font-size: 12px; }
 }
 
+@media (orientation: landscape) and (max-height: 410px) and (max-width: 720px) and (pointer: coarse) {
+  .career-home .career-hero { padding-block: 6px; }
+  .career-home .career-save-name { margin-block: 3px 2px; line-height: 1.2; }
+  .career-home .career-world-time { margin-top: 6px; padding-block: 5px; }
+  .career-home .career-catalog { margin-top: 4px; }
+}
+
 @media (max-width: 500px) {
   .career-home .career-world-time { grid-template-columns: minmax(0, 1fr); }
   .career-home .career-world-time > .primary-button { grid-area: auto; width: 100%; }
