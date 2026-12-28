@@ -6,6 +6,8 @@ export interface CupScope {
   competitionId: string;
   editionId: string;
   rulesVersion: string;
+}
+
 export interface CupBracketDraw extends CupScope {
   phaseId: string;
   seed: string;

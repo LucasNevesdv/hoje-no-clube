@@ -3,6 +3,8 @@ import type { EvidenceClaim, KnockoutFormat } from "../model.js";
 export interface CupScore {
   homeGoals: number;
   awayGoals: number;
+}
+
 export interface CupMatchDecisionInput {
   regulation: CupScore;
   extraTime?: CupScore;
