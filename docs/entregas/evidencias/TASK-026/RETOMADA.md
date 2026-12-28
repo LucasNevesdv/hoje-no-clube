@@ -1,0 +1,50 @@
+# TASK-026 — retomada no PC T
+
+**Atualizado:** 28/12/2026
+**Estado:** `EM_ANDAMENTO`, sem aceite de Lucas.
+
+## Baseline e preservação
+
+- Checkout original `C:\Pj\FUTEBAS`: branch `homologação`, HEAD local `35ec60121d6529780a925bb69ece4c1126707a19`, com 1.425 entradas staged/alteradas/untracked. O checkout não foi editado nem limpo; os originais e saves locais não foram acessados.
+- Remoto recebido por fast-forward: `e8ec6ef9b1fda64370f89c169a8ae46465a5427f`. Os commits de produto 024 (`8ad75bdf24780aa437b71824ab0571a5cbb161a8`) e 025 (`df0de65f805661829eb17d819887d630369c0e19`) são ancestrais.
+- Os aceites pessoais expressos para TASK-024 e TASK-025 foram registrados antes do produto 026 no commit documental `96a8a65dd2152aac4378572447100f6d8a01e50d`, publicado em `origin/homologação`. A GitHub Actions #103 (`52286284399`) concluiu verde, incluindo lint, typecheck, arquitetura, testes, E2E e build.
+- A candidata 026 está no worktree isolado `C:\Pj\FUTEBAS-TASK026`, branch `codex/task026-pc-t`, baseada em `96a8a65dd2152aac4378572447100f6d8a01e50d`. Ainda não recebeu commit nem push.
+- Node.js `v26.14.0`, npm `11.21.3`. `npm ci` instalou 214 pacotes e reportou zero vulnerabilidades. Não há `.env` no worktree.
+- Quatro TOMLs locais `.codex/agents/*.toml` foram disponibilizados no worktree para a equipe. Serão restaurados nesse worktree antes do stage; não entram em commit. Os arquivos do checkout original permanecem preservados.
+
+## Desenho e implementação local
+
+O engenheiro confirmou que `LeagueEngine` deve ser reutilizado para grupos e que o domínio não tem regra para certos desempates/rotas. O patch atual limita-se a `backend/src/modules/competition-catalog/domain/cup/` e três testes unitários diretos:
+
+- `bracket.ts`: chave publicada ou sorteio injetado e determinístico, byes sem fixture e identidade do draw nos IDs.
+- `participants.ts`: IDs canônicos, elegibilidade nacional filtrada pelo país da edição, referências de divisão deduplicadas e vagas de qualificação pendentes quando falta política de substituição.
+- `tie-resolution.ts` e `cup-engine.ts`: jogo único/ida e volta, aggregate por clube, etapas autorizadas, penalidades fora dos gols, eventos separados e datas planejadas/efetivas.
+- `competition-engine.ts`: grupos via `LeagueEngine`, grafo topológico, transições e múltiplas predecessoras. A próxima fase herda a maior data efetiva de todas as origens; rodada seguinte herda a data efetiva mais recente da anterior.
+
+Não foram alterados modelo compartilhado, catálogo, API, worker, frontend, migrations, financeiro, sorteio de resultados ou integrações de save. A idempotência comprovada até aqui é do agregado em memória, não persistência distribuída.
+
+## QA independente e correção
+
+- QA pré-implementação definiu os oráculos de 5 e 6 clubes, copa nacional, supercopa pendente, agregado, pênaltis, ET, fases combinadas, 9 jogos no caso de grupos e sweep estrutural.
+- Primeira QA local reproduziu `FND-026-01`: a candidata aceitava uma final efetiva antes das semifinais e retrodatava o título. A implementação foi reaberta.
+- A correção deriva data mínima do maior dia efetivo de cada predecessor e da rodada anterior. Tentativa anterior a esse limite falha antes de mudar partida/evento; retry com mesma chave e data válida passa. O caso de duas predecessoras e o caso liga→mata-mata são cobertos.
+- A segunda QA independente aprovou a candidata local. Ela inverteu chegada de resultados independentes e comparou tabelas, fases, campeão e conjunto canônico de eventos; a ordem bruta de emissão continua representando a chegada dos comandos.
+
+## Verificações locais realmente executadas
+
+- `npm test -- cup`: 3 arquivos, 34 testes aprovados; inclui 67 tamanhos de chave (N=2–65 e 127–129), byes e N−1 partidas reais na chave simples.
+- `npm test -- league pre-entry-sport`: 6 arquivos, 71 testes aprovados.
+- `npm run typecheck`: passou.
+- ESLint focado nos 8 arquivos alterados de domínio/teste: passou.
+- `npm run build:backend`: passou.
+- `npm run verify:architecture`: passou.
+- A QA repetiu a reprodução temporal, retry, múltiplas origens, eventos canônicos e os testes focados. Os comandos e achados estão em `qa-local.md`.
+- Nenhum banco PostgreSQL foi conectado ou escrito nesta execução. Não rodamos E2E local nem `npm test` integral local porque poderiam alcançar configurações locais fora deste worktree.
+
+## Próximos gates obrigatórios
+
+1. Fazer revisão explícita do stage e commit da candidata/documentação de andamento, sem `.codex/agents`, `.env`, artefatos pessoais, dumps ou saves.
+2. Confirmar a ancestralidade atual e publicar por fast-forward em `origin/homologação`; conferir SHA remoto.
+3. Validar a Actions de CI no SHA publicado e executar, sequencialmente, os workflows oficiais de benchmark (`469810767`) e integridade (`469842887`) contra runners PostgreSQL efêmeros, com as entradas revisadas no anexo.
+4. Registrar relatório completo e evidências sanitizadas. Só então marcar `PRONTA_PARA_REVISAO` e solicitar o revisor independente GPT-6.2 Sol em worktree limpo.
+5. Se o Sol pedir mudanças, corrigir, testar, publicar novo SHA e repetir a revisão. Após aprovação, registrar o parecer. Não iniciar TASK-027.

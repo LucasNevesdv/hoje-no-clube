@@ -56,7 +56,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-023 | APROVADA | [Relatório e evidências](../../entregas/TASK-023.md); [aceite técnico](../../decisoes/2026-12-16-aceite-tecnico-task-023.md) | Aceite técnico explícito de Lucas no pedido da TASK-024; visual em aberto |
 | TASK-024 | APROVADA | [Relatório e evidências](../../entregas/TASK-024.md); [aceite de Lucas](../../decisoes/2026-12-28-aceite-task-024.md) | Aceite pessoal de Lucas em 28/12/2026 para `8ad75bdf24780aa437b71824ab0571a5cbb161a8`; revisão técnica favorável do Sol. |
 | TASK-025 | APROVADA | [Relatório e parecer](../../entregas/TASK-025.md); [aceite de Lucas](../../decisoes/2026-12-28-aceite-task-025.md) | Aceite pessoal de Lucas em 28/12/2026 para `df0de65f805661829eb17d819887d630369c0e19`; revisão técnica favorável do Sol. |
-| TASK-026 | NAO_INICIADA | — | — |
+| TASK-026 | EM_ANDAMENTO | [Retomada e evidências](../../entregas/evidencias/TASK-026/RETOMADA.md) | Implementação de domínio em worktree isolado após aceite das dependências. Nenhum banco local usado. |
 | TASK-027 | NAO_INICIADA | — | — |
 | TASK-028 | NAO_INICIADA | — | — |
 | TASK-029 | NAO_INICIADA | — | — |
