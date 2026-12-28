@@ -1,40 +1,49 @@
 [
   {
     "id": "QA-15",
-    "estado": "ABERTO",
+    "estado": "CORRIGIDO_NESTA_R4",
     "esperado": "A opção ativa do seletor de países fica visível, navegável pelo teclado e selecionável em desktop e toque.",
     "observadoAntes": "End marca a última opção, mas ela fica fora da área visível do seletor.",
     "teste": "frontend/tests/e2e/task027-r4-qa16.spec.ts · QA-15",
     "comando": "npm run test:e2e -- frontend/tests/e2e/task027-r4-qa16.spec.ts",
     "evidenciaAntes": "qa-baseline.md",
     "observadoDepois": "End, Home e setas mantiveram a opção visível na lista de 33 países. Enter e toque selecionaram o país, e Escape fechou a lista.",
-    "evidenciaDepois": "qa-baseline.md"
+    "evidenciaDepois": "qa-baseline.md",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "commitCorrecao": "40e8c6afb77af87fd6b50de0fe99bb0d79683ee2"
   },
   {
     "id": "QA-16",
-    "estado": "ABERTO",
+    "estado": "CORRIGIDO_NESTA_R4",
     "esperado": "Busca sem acento e caixa variável encontra o mesmo atleta, conserva grafia e distingue IDs homônimos.",
     "observadoAntes": "Para dois homônimos NFC/NFD, a UI devolveu zero ou um resultado. A API devolveu um em vez de dois para a consulta jose.",
     "teste": "frontend/tests/e2e/task027-r4-qa16.spec.ts · QA-16",
     "comando": "npm run test:e2e -- frontend/tests/e2e/task027-r4-qa16.spec.ts",
     "evidenciaAntes": "qa-baseline.md",
     "observadoDepois": "Busca sem acento ou com acento decomposto retornou dois homônimos com IDs distintos. A página de tamanho 1 manteve total 2 e identidade.",
-    "evidenciaDepois": "qa-baseline.md"
+    "evidenciaDepois": "qa-baseline.md",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "commitCorrecao": "40e8c6afb77af87fd6b50de0fe99bb0d79683ee2"
   },
   {
     "id": "QA-17",
-    "estado": "ABERTO",
+    "estado": "CORRIGIDO_NESTA_R4",
     "esperado": "Digitação atualiza o registro do filtro sem empilhar navegação. Voltar restaura filtros, ordenação e rolagem.",
     "observadoAntes": "Digitar Morgan acrescentou seis entradas de histórico.",
     "teste": "frontend/tests/e2e/task027-r4-qa16.spec.ts · QA-17",
     "comando": "npm run test:e2e -- frontend/tests/e2e/task027-r4-qa16.spec.ts",
     "evidenciaAntes": "qa-baseline.md",
     "observadoDepois": "Seis letras geraram no máximo uma entrada. Voltar preservou consulta, ordenação, rolagem e foco. Avançar e recarregar preservaram a ficha.",
-    "evidenciaDepois": "qa-baseline.md"
+    "evidenciaDepois": "qa-baseline.md",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "commitCorrecao": "40e8c6afb77af87fd6b50de0fe99bb0d79683ee2"
   },
   {
     "id": "QA-18",
-    "estado": "ABERTO",
+    "estado": "JA_CORRIGIDO_COM_PROVA",
     "esperado": "Ficha e elenco exibem salário acessível por mês, em reais e centavos, distinto de valor de mercado.",
     "observadoAntes": "Salário de R$ 4.321,09 por mês foi exibido em desktop e paisagem na prova inicial.",
     "teste": "frontend/tests/e2e/task027-r4-qa16.spec.ts · QA-18",
@@ -42,11 +51,13 @@
     "evidenciaAntes": "qa-baseline.md",
     "observadoDepois": "Desktop e telefone em paisagem exibiram R$ 4.321,09 por mês. O reteste com salário zero mostrou R$ 0,00 por mês.",
     "evidenciaDepois": "qa-baseline.md",
-    "provaImplementacao": "frontend/src/features/squad/squad-screen.tsx · ficha e salário mensal em centavos presentes na base 5e03be4"
+    "provaImplementacao": "frontend/src/features/squad/squad-screen.tsx · ficha e salário mensal em centavos presentes na base 5e03be4",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37"
   },
   {
     "id": "QA-19",
-    "estado": "ABERTO",
+    "estado": "JA_CORRIGIDO_COM_PROVA",
     "esperado": "Prazo residual usa o calendário civil do save e distingue meses, vencimento e vínculo desconhecido.",
     "observadoAntes": "Os prazos de 12, 11, 9, 6 e 1 mês, prazo em dias e vencido corresponderam ao relógio no teste inicial.",
     "teste": "frontend/tests/e2e/task027-r4-qa16.spec.ts · QA-19",
@@ -54,56 +65,71 @@
     "evidenciaAntes": "qa-baseline.md",
     "observadoDepois": "Com o relógio em 01/01/2027, os prazos civis de 12, 11, 9, 6 e 1 mês, 14 dias e vencimento foram preservados.",
     "evidenciaDepois": "qa-baseline.md",
-    "provaImplementacao": "backend/src/modules/tactics/domain/contract-dates.ts · contractRemaining já usava a data civil mundial na base 5e03be4"
+    "provaImplementacao": "backend/src/modules/tactics/domain/contract-dates.ts · contractRemaining já usava a data civil mundial na base 5e03be4",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37"
   },
   {
     "id": "QA-21",
-    "estado": "ABERTO",
+    "estado": "CORRIGIDO_NESTA_R4",
     "esperado": "A mesma chave de país preserva o formulário. Uma chave diferente invalida só os campos dependentes.",
     "observadoAntes": "O seletor manteve Testland, mas limpou Annual Test League após escolher o mesmo país pelo teclado.",
     "teste": "frontend/tests/e2e/task027-r4-qa16.spec.ts · QA-21",
     "comando": "npm run test:e2e -- frontend/tests/e2e/task027-r4-qa16.spec.ts",
     "evidenciaAntes": "qa-baseline.md",
     "observadoDepois": "Reselecionar o país preservou divisão, clube, busca, gestor e vaga. Outro país limpou apenas seleção e busca dependentes.",
-    "evidenciaDepois": "qa-baseline.md"
+    "evidenciaDepois": "qa-baseline.md",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "commitCorrecao": "40e8c6afb77af87fd6b50de0fe99bb0d79683ee2"
   },
   {
     "id": "QA-22",
-    "estado": "ABERTO",
+    "estado": "CORRIGIDO_NESTA_R4",
     "esperado": "Nome em branco apresenta erro junto ao campo, preserva o formulário e não faz POST.",
     "observadoAntes": "Enter com espaço ou vazio não fez POST, mas faltou mensagem associada ao campo.",
     "teste": "frontend/tests/e2e/task027-r4-qa16.spec.ts · QA-22",
     "comando": "npm run test:e2e -- frontend/tests/e2e/task027-r4-qa16.spec.ts",
     "evidenciaAntes": "qa-baseline.md",
     "observadoDepois": "Nome vazio ou em branco exibiu mensagem ligada ao campo, preservou foco e formulário, sem POST nem save gravado.",
-    "evidenciaDepois": "qa-baseline.md"
+    "evidenciaDepois": "qa-baseline.md",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "commitCorrecao": "40e8c6afb77af87fd6b50de0fe99bb0d79683ee2"
   },
   {
     "id": "QA-23",
-    "estado": "ABERTO",
+    "estado": "CORRIGIDO_NESTA_R4",
     "esperado": "Diálogo mantém o foco, bloqueia o fundo, cancela por Escape com retorno de foco e não exclui no cancelamento.",
     "observadoAntes": "Tab e Shift+Tab escaparam do diálogo. Escape não cancelou.",
     "teste": "frontend/tests/e2e/task027-r4-qa16.spec.ts · QA-23",
     "comando": "npm run test:e2e -- frontend/tests/e2e/task027-r4-qa16.spec.ts",
     "evidenciaAntes": "qa-baseline.md",
     "observadoDepois": "Tab e Shift+Tab permaneceram no modal. Escape devolveu o foco, com o save ativo. A confirmação posterior obteve HTTP 200 e marcou o save sintético como excluído.",
-    "evidenciaDepois": "qa-baseline.md"
+    "evidenciaDepois": "qa-baseline.md",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "commitCorrecao": "ade359638e0002d83e5cf590f3203f68ab861874"
   },
   {
     "id": "QA-35",
-    "estado": "ABERTO",
+    "estado": "CORRIGIDO_NESTA_R4",
     "esperado": "Vigência que termina no início ou antes dele é inválida para consumidores e recuperação.",
     "observadoAntes": "Intervalos invertidos ou de comprimento zero foram rotulados como vigência efetiva.",
-    "observadoDepois": "Vigência invertida e fim igual rejeitados sem fabricar um período efetivo.",
-    "teste": "backend/tests/unit/qa-r4-sport-regressions.test.ts · QA-35",
-    "comando": "node node_modules/vitest/vitest.mjs run qa-r4-sport-regressions --no-color",
+    "observadoDepois": "Consumidores rejeitam o par invertido ou de duração zero. A recuperação rejeita a vigência inicial inválida usada pela folha nos dois formatos, inclusive com override válido de elenco ou liberação com corte. O controle de origem válida manteve 400.000 centavos em janeiro e a leitura dos envelopes legados.",
+    "teste": "backend/tests/unit/qa-r4-sport-regressions.test.ts e backend/tests/integration/calendar-persistence.integration.test.ts · QA-35",
+    "comando": "npm test -- qa-r4-sport-regressions calendar-persistence --no-color",
     "evidenciaAntes": "qa-baseline.md",
-    "evidenciaDepois": "qa-baseline.md · recorte esportivo da correção",
-    "commitCorrecao": "6662f1c5a97506c73398b3874710fc3afc009179"
+    "evidenciaDepois": "qa-baseline.md · oráculos esportivos; qa-durabilidade.md · vigência inicial compartilhada entre recuperação e folha",
+    "commitCorrecao": "7df9cec667ff13023022dcbd6ba8c75a5ecb8c2a",
+    "commitCorrecaoInicial": "6662f1c5a97506c73398b3874710fc3afc009179",
+    "commitCorrecaoCatalogo": "dbbf942da9e9872ccc0f30637f32d842c99e7abe",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37"
   },
   {
     "id": "QA-36",
-    "estado": "ABERTO",
+    "estado": "CORRIGIDO_NESTA_R4",
     "esperado": "Ida e volta convencionais têm mandos invertidos e política excepcional explícita é preservada.",
     "observadoAntes": "A pré-entrada aceitou ida e volta com o mesmo mandante.",
     "observadoDepois": "Ida e volta válida passou e o retorno com a mesma equipe mandante foi recusado.",
@@ -111,11 +137,13 @@
     "comando": "node node_modules/vitest/vitest.mjs run qa-r4-sport-regressions --no-color",
     "evidenciaAntes": "qa-baseline.md",
     "evidenciaDepois": "qa-baseline.md · recorte esportivo da correção",
-    "commitCorrecao": "6662f1c5a97506c73398b3874710fc3afc009179"
+    "commitCorrecao": "6662f1c5a97506c73398b3874710fc3afc009179",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37"
   },
   {
     "id": "QA-37",
-    "estado": "ABERTO",
+    "estado": "CORRIGIDO_NESTA_R4",
     "esperado": "Clube tem no máximo um jogo por data civil e descanso aprovado vale nas bordas.",
     "observadoAntes": "Doze jogos no mesmo dia e geração em janela insuficiente foram aceitos.",
     "observadoDepois": "Dois jogos simultâneos sem clube repetido passaram. Colisão civil e janela curta demais foram recusadas.",
@@ -123,11 +151,13 @@
     "comando": "node node_modules/vitest/vitest.mjs run qa-r4-sport-regressions --no-color",
     "evidenciaAntes": "qa-baseline.md",
     "evidenciaDepois": "qa-baseline.md · recorte esportivo da correção",
-    "commitCorrecao": "6662f1c5a97506c73398b3874710fc3afc009179"
+    "commitCorrecao": "6662f1c5a97506c73398b3874710fc3afc009179",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37"
   },
   {
     "id": "QA-38",
-    "estado": "ABERTO",
+    "estado": "CORRIGIDO_NESTA_R4",
     "esperado": "A data de partida respeita a janela de edição e fase, com exceção só por regra documentada.",
     "observadoAntes": "Uma partida de 2040 foi aceita na edição anual de 2027.",
     "observadoDepois": "Temporada cruzada preservou os dois anos. A data de 2040 foi recusada.",
@@ -135,11 +165,13 @@
     "comando": "node node_modules/vitest/vitest.mjs run qa-r4-sport-regressions --no-color",
     "evidenciaAntes": "qa-baseline.md",
     "evidenciaDepois": "qa-baseline.md · recorte esportivo da correção",
-    "commitCorrecao": "6662f1c5a97506c73398b3874710fc3afc009179"
+    "commitCorrecao": "6662f1c5a97506c73398b3874710fc3afc009179",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37"
   },
   {
     "id": "QA-39",
-    "estado": "ABERTO",
+    "estado": "CORRIGIDO_NESTA_R4",
     "esperado": "Edição, fase ou grupo inexistente e partida não consumida produzem diagnóstico.",
     "observadoAntes": "Partidas com grupo ou fase inexistente foram descartadas sem diagnóstico.",
     "observadoDepois": "Os casos de grupo e fase inexistentes passaram a produzir diagnóstico.",
@@ -147,11 +179,13 @@
     "comando": "node node_modules/vitest/vitest.mjs run qa-r4-sport-regressions --no-color",
     "evidenciaAntes": "qa-baseline.md",
     "evidenciaDepois": "qa-baseline.md · recorte esportivo da correção",
-    "commitCorrecao": "6662f1c5a97506c73398b3874710fc3afc009179"
+    "commitCorrecao": "6662f1c5a97506c73398b3874710fc3afc009179",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37"
   },
   {
     "id": "QA-40",
-    "estado": "ABERTO",
+    "estado": "CORRIGIDO_NESTA_R4",
     "esperado": "Geração de turno sem mandos impostos equilibra casa e fora, preservando pares, folgas e inversão no returno.",
     "observadoAntes": "Turnos de 4, 5, 18 e 20 clubes geraram diferenças de mando excessivas. Controles de 2 e 3 passaram.",
     "observadoDepois": "Tamanhos 2, 3, 4, 5, 18 e 20 passaram com diferença casa/fora máxima de um e retorno invertido.",
@@ -159,11 +193,13 @@
     "comando": "node node_modules/vitest/vitest.mjs run qa-r4-sport-regressions --no-color",
     "evidenciaAntes": "qa-baseline.md",
     "evidenciaDepois": "qa-baseline.md · recorte esportivo da correção",
-    "commitCorrecao": "6662f1c5a97506c73398b3874710fc3afc009179"
+    "commitCorrecao": "6662f1c5a97506c73398b3874710fc3afc009179",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37"
   },
   {
     "id": "QA-41",
-    "estado": "ABERTO",
+    "estado": "CORRIGIDO_NESTA_R4",
     "esperado": "Confronto direto incompleto respeita a política de seguir critérios ou compartilhar posição.",
     "observadoAntes": "A apareceu acima de B antes da volta. A política de posição compartilhada não foi preservada na prova.",
     "observadoDepois": "B ficou acima de A pelo saldo geral antes da volta. A política de empate compartilhou posição e o resultado foi recalculado após a volta.",
@@ -171,11 +207,13 @@
     "comando": "node node_modules/vitest/vitest.mjs run qa-r4-sport-regressions --no-color",
     "evidenciaAntes": "qa-baseline.md",
     "evidenciaDepois": "qa-baseline.md · recorte esportivo da correção",
-    "commitCorrecao": "6662f1c5a97506c73398b3874710fc3afc009179"
+    "commitCorrecao": "6662f1c5a97506c73398b3874710fc3afc009179",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37"
   },
   {
     "id": "QA-42",
-    "estado": "ABERTO",
+    "estado": "CORRIGIDO_NESTA_R4",
     "esperado": "Critérios de desempate seguem a ordem regulamentar nos subgrupos ainda empatados.",
     "observadoAntes": "O saldo do confronto direto foi antecipado em relação ao saldo geral e deixou A acima de B.",
     "observadoDepois": "O saldo geral decidiu o desempate antes do saldo de confronto direto, ainda com entrada invertida.",
@@ -183,6 +221,8 @@
     "comando": "node node_modules/vitest/vitest.mjs run qa-r4-sport-regressions --no-color",
     "evidenciaAntes": "qa-baseline.md",
     "evidenciaDepois": "qa-baseline.md · recorte esportivo da correção",
-    "commitCorrecao": "6662f1c5a97506c73398b3874710fc3afc009179"
+    "commitCorrecao": "6662f1c5a97506c73398b3874710fc3afc009179",
+    "shaVerificado": "e0ffac281fefb29b1e30c9170336c8685edf6a37",
+    "parecerSol": "sol-r4.md · e0ffac281fefb29b1e30c9170336c8685edf6a37"
   }
 ]

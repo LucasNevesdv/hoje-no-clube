@@ -124,3 +124,36 @@ A primeira suíte Chromium integrada da R4 descobriu uma regressão de acessibil
 ### Desempenho do relógio
 
 Na primeira rodada alternada com agenda persistente e índices, o dia comum mostrou acréscimo mediano pareado de 5,17 ms. O perfil isolou planejamento SQL repetido. Os statements preparados reduziram esse custo e continuaram a consultar a data vigente sob concorrência. Na comparação final de quatro meses pareados, a mediana em 116 dias comuns passou de 42,38 para 42,06 ms, a do fechamento financeiro de 2,304 para 2,260 s e a da virada civil de 45,15 para 43,21 ms. A soma mediana dos 31 avanços passou de 3,645 para 3,625 s. O máximo R4 no fechamento foi 2,409 s. O delta pareado dos dias comuns foi +0,36 ms. O ensaio é de backend no PC T e mede até a leitura depois do commit. [Método, limites e amostras](evidencias/TASK-027/r4/desempenho.md)
+
+### Ciclo de revisão independente
+
+| Candidata publicada | Resultado da revisão | Evidência |
+| --- | --- | --- |
+| `69b62fc` | A revisão bloqueou a cópia de copa externa confirmada e o uso de uma vigência invertida do catálogo preparado. | [Primeiro parecer](evidencias/TASK-027/r4/sol-r4-rodada1.md) |
+| `dbbf942` | Os dois reparos iniciais foram confirmados. A revisão bloqueou a divergência restante entre a vigência reconhecida pela recuperação e a vigência inicial usada pela folha. | [Segundo parecer](evidencias/TASK-027/r4/sol-r4-rodada2.md) |
+| `7df9cec` | A revisão confirmou a integridade da recuperação. Uma intermitência de F06 motivou uma investigação adicional do QA, que encontrou a falha da prévia sob revisão concorrente. | [Terceiro parecer](evidencias/TASK-027/r4/sol-r4-rodada3.md) · [Diagnóstico da prévia](evidencias/TASK-027/r4/f06-diagnostico.md) |
+| `4602b71` | A revisão confirmou o reparo da prévia e o avanço estrito enquanto a releitura passiva anterior permanecia retida. A repetição local indicou que o preparo de B ainda podia esconder o GET exigido pela spec. | [Quarto parecer](evidencias/TASK-027/r4/sol-r4-rodada4.md) |
+| `e0ffac281fefb29b1e30c9170336c8685edf6a37` | O GPT-6.2 Sol aprovou tecnicamente o SHA publicado, com 14/14 no Chromium e avaliação individual das 16 pendências. A mudança final foi restrita à spec F06. | [Parecer definitivo](evidencias/TASK-027/r4/sol-r4.md) |
+
+A prévia financeira agora faz uma releitura limitada do save ativo quando o resumo retorna uma revisão mais nova para a mesma carreira, clube, data e caixa. O teste determinístico comprovou uma consulta adicional de detalhe e reaproveitamento do próprio resumo. O controle com outra revisão mais nova preservou o erro seguro e o limite de uma tentativa. O SQL e o worker do relógio, migrações e agendador permaneceram idênticos ao código cuja latência foi medida. [Provas de navegador e concorrência](evidencias/TASK-027/r4/qa-baseline.md)
+
+### Relatórios dos agentes
+
+- O `engenheiro_software` mapeou as fontes, o escopo transacional por carreira, os invariantes de calendário e as preparações financeiras incompletas. [Registro do desenho](evidencias/TASK-027/r4/desenho.md)
+- O `desenvolvedor` implementou as correções e verificou a durabilidade, vigência de origem, recuperação e revisão financeira. O último recorte de persistência passou 30/30. Os retestes de F06 passaram 18/18 com as asserções de rede e os controles de concorrência, e a interface passou 12/12. [Integração e recuperação](evidencias/TASK-027/r4/qa-durabilidade.md) · [Navegador](evidencias/TASK-027/r4/qa-baseline.md)
+- O `qa_tester` reproduziu os problemas de interface e esporte, verificou os dois comportamentos já atendidos, executou os testes de processo e isolamento e isolou causalmente a falha da prévia em uma carreira criada pelo fluxo normal. [Provas do QA](evidencias/TASK-027/r4/qa-baseline.md) · [Investigação de F06](evidencias/TASK-027/r4/f06-diagnostico.md)
+- O `revisor` GPT-6.2 Sol auditou as candidatas publicadas em checkout separado e PostgreSQL isolado. Usou provas independentes de recuperação e Chromium e conferiu a comparação oficial R3/R4. No código final, o teste do avanço estrito terminou antes de a leitura passiva antiga ser liberada e a resposta antiga não mudou a data nova. [Controle estrito](evidencias/TASK-027/r4/sol-r4-rodada4.md) · [Aprovação técnica no SHA final](evidencias/TASK-027/r4/sol-r4.md)
+
+### Conferência operacional
+
+O cenário P03 cria uma carreira pelo formulário, fecha o processo escritor e abre Continuar jogo com outro contexto autenticado. A revisão e a remarcação ficam consultáveis sem reenviar a publicação. O cenário P10 abre a cópia do mesmo estado, incluindo resultados de copa externa. O teste F06 abre dois saves pelo painel, segura uma resposta financeira real do primeiro e confirma o caixa e a data do segundo. Os artefatos de desktop e telefone em paisagem são de contas sintéticas. [Durabilidade](evidencias/TASK-027/r4/qa-durabilidade.md) · [Fluxos e capturas](evidencias/TASK-027/r4/qa-baseline.md)
+
+Instalações existentes precisam das migrations incrementais 0082 a 0084. O preparo da projeção v3 é para novas carreiras. As provas preservaram as duas versões anteriores de save, seus dados e suas cópias. O PC T foi a referência provisória do benchmark. Os tempos registrados se referem ao backend e a esse hardware. [Ambiente e suites locais](evidencias/TASK-027/r4/validacao-local.md) · [Método e amostras](evidencias/TASK-027/r4/desempenho.md)
+
+### Fechamento técnico no SHA publicado
+
+O código e a spec auditados foram publicados por fast-forward em `origin/homologação` no SHA `e0ffac281fefb29b1e30c9170336c8685edf6a37`. A CI geral #122 concluiu com sucesso após provisionar PostgreSQL 18.6 efêmero e aplicar as 84 migrations. Passaram lint, typecheck, arquitetura, **531 testes Vitest em 77 arquivos**, **32 cenários Chromium**, limpeza do banco efêmero e build. O reporter registrou um 503 intencional da prova de retry, nenhum 5xx inesperado e nenhuma linha de resposta 500. O Vitest especializado `task024-finance-http-worker.integration.test.ts` e os cenários opcionais em `task024-c5.spec.ts` e `task024-resilience-qa.spec.ts` permaneceram pulados. [CI do SHA auditado #122](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52361524674)
+
+No PC T, o Vitest do SHA exato passou 531/531 com 84 migrations. O Chromium ordinário passou em base nova e reutilizada durante as candidatas anteriores. Na candidata final, o recorte de interface do PC T passou 12/12 e seis repetições dos três cenários F06 passaram 18/18. O GPT-6.2 Sol executou Chromium 14/14 no SHA exato e registrou os 16 IDs individualmente. As provas usam PostgreSQL real e contas sintéticas. [Execução local e ressalvas](evidencias/TASK-027/r4/validacao-local.md) · [Parecer no SHA auditado](evidencias/TASK-027/r4/sol-r4.md)
+
+As 16 pendências estão encerradas tecnicamente. Foram corrigidas QA-15–17, QA-21–23 e QA-35–42. QA-18 e QA-19 já atendiam ao comportamento e foram comprovadas novamente. A TASK-027 fica `PRONTA_PARA_REVISAO`, com aceite pessoal de Lucas em aberto. A TASK-028 segue `NAO_INICIADA`. [Matriz das 16 pendências](evidencias/TASK-027/r4/qa16.json)

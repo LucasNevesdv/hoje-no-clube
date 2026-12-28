@@ -823,13 +823,13 @@
       "Fase adiada não inventa resultado para liberar agenda"
     ],
     "excluded": "Resolver todos os conflitos com maratona artificial; partidas de seleções ou de juniores.",
-    "extra": "Reaberta na R4 sobre 5e03be463740fa3586412786afe5b77814fb1823 para persistência e recuperação da agenda, HTTP 500 e resolução individual das 16 pendências. Evidências em docs/entregas/evidencias/TASK-027/r4/. Aceite pessoal de Lucas em aberto.",
+    "extra": "R4 validada no SHA e0ffac281fefb29b1e30c9170336c8685edf6a37 com CI geral e revisão independente. As 16 pendências têm provas em docs/entregas/evidencias/TASK-027/r4/. Aceite pessoal de Lucas em aberto.",
     "deps": [
       "TASK-024",
       "TASK-025",
       "TASK-026"
     ],
-    "status": "EM_ANDAMENTO",
+    "status": "PRONTA_PARA_REVISAO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-027"
   },

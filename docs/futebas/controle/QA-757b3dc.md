@@ -53,15 +53,15 @@ No PC 2, com npm run dev, o fluxo autenticado foi Meus jogos → Vaga 1 → Cont
 | QA-12 | Baixa | Salvamento do time-base é anunciado como específico da partida | TASK-019.1 · mensagem de confirmação | 1º lote · CORRIGIDO E VALIDADO |
 | QA-13 | Baixa | Central anuncia titulares automáticos como confirmados | TASK-019.1 · prévia da escalação | 1º lote · CORRIGIDO E VALIDADO |
 | QA-14 | Média | Vagas de zagueiro não se distinguem no 6-3-1 | TASK-019.1 · rótulos do esquema | 1º lote · CORRIGIDO E VALIDADO |
-| QA-15 | Média | Teclado nos países deixa opção ativa fora da lista visível | TASK-015 · seletor de nova carreira | Próximo lote · PENDENTE |
-| QA-16 | Baixa | Busca de atletas exige acento exato | TASK-017 · busca de elenco | Próximo lote · PENDENTE |
-| QA-17 | Média | Histórico cria parada por letra digitada | TASK-017 · navegação e filtro | Próximo lote · PENDENTE |
-| QA-18 | Baixa | Salário aparece sem identificar valor e periodicidade | TASK-017 · ficha do atleta | Próximo lote · PENDENTE |
-| QA-19 | Média | Vínculo mostra um ano quando restam nove meses | TASK-017 e regras de contrato | Próximo lote · PENDENTE |
+| QA-15 | Média | Teclado nos países deixa opção ativa fora da lista visível | TASK-015 · seletor de nova carreira | PC T · TASK-027 R4 · CORRIGIDO E VALIDADO |
+| QA-16 | Baixa | Busca de atletas exige acento exato | TASK-017 · busca de elenco | PC T · TASK-027 R4 · CORRIGIDO E VALIDADO |
+| QA-17 | Média | Histórico cria parada por letra digitada | TASK-017 · navegação e filtro | PC T · TASK-027 R4 · CORRIGIDO E VALIDADO |
+| QA-18 | Baixa | Salário aparece sem identificar valor e periodicidade | TASK-017 · ficha do atleta | PC T · TASK-027 R4 · JÁ CORRIGIDO COM PROVA |
+| QA-19 | Média | Vínculo mostra um ano quando restam nove meses | TASK-017 e regras de contrato | PC T · TASK-027 R4 · JÁ CORRIGIDO COM PROVA |
 | QA-20 | Média | Comparação entre abas esconde diferença que causou conflito | TASK-019.1 · comparação de revisão | 1º lote · CORRIGIDO E VALIDADO |
-| QA-21 | Média | Escolher país atual limpa divisão e invalida criação | TASK-015 · seletor de nova carreira | Próximo lote · PENDENTE |
-| QA-22 | Baixa | Nome em branco permite ação aparentemente válida e silenciosa | TASK-015 · formulário de save | Próximo lote · PENDENTE |
-| QA-23 | Média | Diálogo de exclusão permite foco de teclado em ações de fundo | TASK-015 · confirmação e foco | Próximo lote · PENDENTE |
+| QA-21 | Média | Escolher país atual limpa divisão e invalida criação | TASK-015 · seletor de nova carreira | PC T · TASK-027 R4 · CORRIGIDO E VALIDADO |
+| QA-22 | Baixa | Nome em branco permite ação aparentemente válida e silenciosa | TASK-015 · formulário de save | PC T · TASK-027 R4 · CORRIGIDO E VALIDADO |
+| QA-23 | Média | Diálogo de exclusão permite foco de teclado em ações de fundo | TASK-015 · confirmação e foco | PC T · TASK-027 R4 · CORRIGIDO E VALIDADO |
 | QA-24 | Alta | Estorno retira dinheiro de clube com caixa zerado | TASK-020 · livro financeiro | PC 1 · CORRIGIDO E VALIDADO em PostgreSQL real |
 | QA-25 | Alta | Saldo e extrato podem mostrar instantes diferentes | TASK-020 · leitura transacional | PC 1 · CORRIGIDO E VALIDADO em PostgreSQL real |
 | QA-26 | Alta | Recuperação aceita abertura financeira de clube inexistente | TASK-020 · integridade de cópia | PC 1 · CORRIGIDO E VALIDADO em snapshot_v1 e catalog_base_v2 |
@@ -73,14 +73,14 @@ No PC 2, com npm run dev, o fluxo autenticado foi Meus jogos → Vaga 1 → Cont
 | QA-32 | Média | Cliente e domínio aceitam limites laterais diferentes | TASK-019.1 · coordenadas do campo | 1º lote · CORRIGIDO E VALIDADO |
 | QA-33 | Alta | Escalação parcialmente legada ignora composição das sublinhas | TASK-019.1 · normalização de vagas | 1º lote · CORRIGIDO E VALIDADO |
 | QA-34 | Média | Técnico prefere seis defensores sem especialistas apesar de encaixe melhor | TASK-019.1 · seleção automática | 1º lote · CORRIGIDO E VALIDADO |
-| QA-35 | Média | Término anterior ao início é apresentado como período efetivo | Regras de contrato e vigência | Próximo lote · PENDENTE |
-| QA-36 | Alta | Ida e volta aceitam mesmo mandante nos dois jogos | DAT/CON · validação do calendário | Lote calendário · PENDENTE |
-| QA-37 | Alta | Preparação aceita seis rodadas do grupo no mesmo dia | DAT/CON · validação de rodadas | Lote calendário · PENDENTE |
-| QA-38 | Alta | Partida de 2040 é aceita em edição anual de 2027 | DAT/CON · validação temporal | Lote calendário · PENDENTE |
-| QA-39 | Média | Jogo de grupo inexistente some sem diagnóstico | DAT/CON · consistência do calendário | Lote calendário · PENDENTE |
-| QA-40 | Alta | Turno único gerado põe clube jogando tudo fora | DAT/CON · gerador de calendário | Lote calendário · PENDENTE |
-| QA-41 | Alta | Confronto direto incompleto separa clubes indevidamente | DAT/CON · classificação | Lote calendário · PENDENTE |
-| QA-42 | Alta | Desempate muda ordem expressa dos critérios | DAT/CON · classificação | Lote calendário · PENDENTE |
+| QA-35 | Média | Término anterior ao início é apresentado como período efetivo | Regras de contrato e vigência | PC T · TASK-027 R4 · CORRIGIDO E VALIDADO |
+| QA-36 | Alta | Ida e volta aceitam mesmo mandante nos dois jogos | DAT/CON · validação do calendário | PC T · TASK-027 R4 · CORRIGIDO E VALIDADO |
+| QA-37 | Alta | Preparação aceita seis rodadas do grupo no mesmo dia | DAT/CON · validação de rodadas | PC T · TASK-027 R4 · CORRIGIDO E VALIDADO |
+| QA-38 | Alta | Partida de 2040 é aceita em edição anual de 2027 | DAT/CON · validação temporal | PC T · TASK-027 R4 · CORRIGIDO E VALIDADO |
+| QA-39 | Média | Jogo de grupo inexistente some sem diagnóstico | DAT/CON · consistência do calendário | PC T · TASK-027 R4 · CORRIGIDO E VALIDADO |
+| QA-40 | Alta | Turno único gerado põe clube jogando tudo fora | DAT/CON · gerador de calendário | PC T · TASK-027 R4 · CORRIGIDO E VALIDADO |
+| QA-41 | Alta | Confronto direto incompleto separa clubes indevidamente | DAT/CON · classificação | PC T · TASK-027 R4 · CORRIGIDO E VALIDADO |
+| QA-42 | Alta | Desempate muda ordem expressa dos critérios | DAT/CON · classificação | PC T · TASK-027 R4 · CORRIGIDO E VALIDADO |
 | QA-43 | Alta | Suíte E2E perde dez cenários em banco recém-provisionado | Harness Playwright/fixture E2E | 1º lote · CORRIGIDO E VALIDADO |
 | QA-44 | Alta | Rascunho antigo sobrescreve revisão de outra aba ao reabrir o editor | TASK-019.1 · cache e revisão de origem | PC 1 · CORRIGIDO E VALIDADO |
 | QA-45 | Alta | Escolha do técnico aplica recomendação desatualizada após mudança de elegibilidade | TASK-019.1 · atualização da recomendação e elegibilidade | PC 1 · CORRIGIDO E VALIDADO |
@@ -289,3 +289,7 @@ O Anexo A reproduziu os três defeitos abaixo no PC T sobre `1785f68`, com 4 fal
 - **QA-027-10 / média / corrigido e revalidado.** Uma janela esportiva longa passou em dois filtros de data disjuntos. A consulta corrigida intersecta os limites civis já validados, retorna uma vista vazia quando necessário e conserva a revisão.
 
 - **Verificação da R3 em `3542f90`.** Passaram 170 testes esportivos, duas rodadas locais de 18 E2E, o parecer independente sem bloqueio e a CI geral com 491 testes Vitest e 18 E2E. Os três opcionais da TASK-024 ficaram pulados. [Parecer R3](../../entregas/evidencias/TASK-027/sol-r3.md) · [CI geral #116](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52338710118)
+
+## TASK-027 · correção R4 no PC T
+
+Todos os 16 IDs autorizados têm um caso antes e depois, com código, evidência e SHA revisado. Foram corrigidos QA-15–17, QA-21–23 e QA-35–42. QA-18 e QA-19 já atendiam ao comportamento esperado e passaram controles adicionais em Chromium. A agenda passou pela leitura entre processos, restart físico do PostgreSQL, verificação de cópias e replay. Os 12 HTTP 500 reproduzidos nas fixtures financeiras ficaram em zero. [Matriz R4](../../entregas/evidencias/TASK-027/r4/qa16.json) · [Parecer do GPT-6.2 Sol](../../entregas/evidencias/TASK-027/r4/sol-r4.md)
