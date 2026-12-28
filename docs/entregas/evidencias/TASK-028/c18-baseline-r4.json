@@ -1,0 +1,78 @@
+{
+  "sha": "ee22c4df53875dff987e08fb8ba3a6cb7cd704d5",
+  "pc": "PC T",
+  "postgres": "18.7",
+  "rulesVersion": 2,
+  "players": 78405,
+  "clubs": 3326,
+  "seasonFixtures": 8232,
+  "warmupDaysPerSave": 28,
+  "firstLoadUsefulMs": 549.6555000000008,
+  "rows": [
+    {
+      "kind": "dia comum",
+      "date": "2027-07-30",
+      "clickToUsableMs": 444,
+      "maximumMs": 1500,
+      "apiToCommitMs": 269,
+      "atomicMs": 68.75700000000143,
+      "commitMs": 0.5066999999980908,
+      "readMs": 0,
+      "calculationMs": 0,
+      "writeMs": 0,
+      "httpResponses": 7,
+      "resultingCashCents": "18442900000",
+      "revision": "60",
+      "routes": {
+        "POST /saves/:saveId/world-time/continue": 1,
+        "GET /saves/:saveId/world-time": 4,
+        "GET /saves/:saveId": 1,
+        "GET /saves/:saveId/finance/clubs/:clubId/overview": 1
+      }
+    },
+    {
+      "kind": "fechamento financeiro",
+      "date": "2027-07-31",
+      "clickToUsableMs": 3048.9000000953674,
+      "maximumMs": 5000,
+      "apiToCommitMs": 2888,
+      "atomicMs": 2696.184699999998,
+      "commitMs": 52.33780000000115,
+      "readMs": 1603.5823999999993,
+      "calculationMs": 451.1875,
+      "writeMs": 563.3333999999959,
+      "httpResponses": 25,
+      "resultingCashCents": "19522865000",
+      "revision": "699",
+      "routes": {
+        "POST /saves/:saveId/world-time/continue": 1,
+        "GET /saves/:saveId/world-time": 22,
+        "GET /saves/:saveId": 1,
+        "GET /saves/:saveId/finance/clubs/:clubId/overview": 1
+      }
+    },
+    {
+      "kind": "virada civil",
+      "date": "2027-08-01",
+      "clickToUsableMs": 379.39999997615814,
+      "maximumMs": 1500,
+      "apiToCommitMs": 232,
+      "atomicMs": 26.004899999999907,
+      "commitMs": 0.45460000000093714,
+      "readMs": 0,
+      "calculationMs": 0,
+      "writeMs": 0,
+      "httpResponses": 7,
+      "resultingCashCents": "19522865000",
+      "revision": "701",
+      "routes": {
+        "POST /saves/:saveId/world-time/continue": 1,
+        "GET /saves/:saveId/world-time": 4,
+        "GET /saves/:saveId": 1,
+        "GET /saves/:saveId/finance/clubs/:clubId/overview": 1
+      }
+    }
+  ],
+  "reopenUsefulMs": 170.31539999999995,
+  "reopenHttpResponses": 4
+}
