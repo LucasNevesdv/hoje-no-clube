@@ -505,6 +505,72 @@ it("P10: cópia real e leitura preservam remarcação e adiamento sem reescrever
   ] });
 }, 35_000);
 
+it("P10: recupera um resultado de copa cujos clubes constam apenas na publicação", async () => {
+  const document = JSON.parse(await readFile("backend/tests/fixtures/catalog/catalog-small-v1.json", "utf8"));
+  document._fixture = { purpose: "qa-r4-copa-confirmada-recovery", synthetic: true };
+  const bytes = Buffer.from(JSON.stringify(document), "utf8");
+  const catalogVersion = createHash("sha256").update(bytes).digest("hex");
+  const catalog = validateCatalog(document);
+  await new ImportCatalog(new PostgresCatalogStore(admin, runtime, false)).execute({
+    sourceSha256: catalogVersion, sourceFile: "integration-test/qa-r4-copa-confirmada", sourceBytes: bytes.length,
+    format: catalog.document.formato
+  }, catalog.document, false);
+  await new PostgresIdentityReconciliationStore(admin).initializeAssignments(catalogVersion);
+  await new PostgresWorldBasePreparation(admin).prepare(catalogVersion);
+  const scope = await createCareer(5, false, foreign, "fixture-club-northvale", catalogVersion);
+  const recovery = new PostgresSaveRecovery(admin);
+  const baseline = "qa-r4-cup-base-" + scope.saveId;
+  const destination = "qa-r4-cup-result-" + scope.saveId;
+  copies.add(baseline);
+  copies.add(destination);
+  expect(await recovery.copy(scope.saveId, baseline)).toMatchObject({ usable: true });
+  const original = await recovery.loadCopy(baseline);
+  const homeClubId = "fixture-club-eastfield", awayClubId = "fixture-club-lakeside";
+  expect(original.sharedWorldBase?.referencedCatalogClubIds).toEqual(["fixture-club-northvale"]);
+  expect(original.tables.save_world_matches).toEqual([]);
+  const worldDate = String(original.save.world_date);
+  const fixture: CalendarFixture = { competitionId: "cup-recovery", editionId: "cup-recovery-2027", matchId: "final",
+    phaseId: "final", round: 1, leg: 1, homeClubId, awayClubId, status: "confirmed", fixed: true,
+    plannedDate: worldDate, effectiveDate: worldDate, result: { homeGoals: 2, awayGoals: 1 }, venueId: "cup-venue",
+    window: { startDate: worldDate, endDate: worldDate } };
+  const input: CalendarInput = { scope, catalogVersion, worldDate, fixtures: [fixture],
+    venues: [{ id: "cup-venue", physicalId: "cup-physical-venue" }],
+    policy: { version: "cup-recovery-v1", source: "qa", restDays: 0, allowPartial: false, searchBudget: 1000 } };
+  const scheduler = composition.competitionCalendarScheduler;
+  const command = { key: "cup-result", expectedRevision: 0, input };
+  const unknownClubId = "qa-away-club-outside-catalog";
+  await expect(scheduler.publish(scope, { ...command,
+    input: { ...input, fixtures: [{ ...fixture, awayClubId: unknownClubId }] } }))
+    .rejects.toThrow("CALENDAR_UNKNOWN_DURABLE_PARTICIPANT");
+  expect(await scheduler.publish(scope, command)).toMatchObject({ status: "published", revision: 1 });
+  expect(await calendarStats(scope)).toMatchObject({ plan_rows: 1, date_rows: 0, revisions: 1 });
+  expect(await recovery.diagnose(scope.saveId)).toMatchObject({ usable: true, diagnostics: [] });
+  expect(await recovery.copy(scope.saveId, destination)).toMatchObject({ usable: true, diagnostics: [] });
+  const copy = await recovery.loadCopy(destination);
+  expect(new Set(copy.sharedWorldBase?.referencedCatalogClubIds))
+    .toEqual(new Set(["fixture-club-northvale", homeClubId, awayClubId]));
+  expect(copy.tables.save_calendar_match_dates).toEqual([]);
+  expect(copy.tables.save_calendar_publications).toMatchObject([{ revision: 1,
+    plan: { scheduled: [{ date: worldDate, fixture }] } }]);
+
+  // An ID asserted by the publication alone is insufficient without catalog membership.
+  const changeClub = (id: string) => admin.query(`UPDATE save_calendar_publications
+    SET source=jsonb_set(source,'{fixtures,0,awayClubId}',to_jsonb($3::text))
+    WHERE account_id=$1 AND save_id=$2`, [scope.accountId, scope.saveId, id]);
+  expect((await changeClub(unknownClubId)).rowCount).toBe(1);
+  try {
+    expect(await recovery.diagnose(scope.saveId))
+      .toMatchObject({ usable: false, diagnostics: ["CALENDAR_RECOVERY_MATCH_INVALID"] });
+  } finally { await changeClub(awayClubId); }
+
+  expect(await composition.savesApplication.delete(scope, "delete-cup-source", BigInt(String(original.save.revision)), true))
+    .toMatchObject({ result: { status: "deleted" } });
+  expect(await scheduler.snapshot(scope)).toBeNull();
+  await expect(scheduler.publish(scope, command)).rejects.toThrow("CALENDAR_SAVE_NOT_AVAILABLE");
+  expect((await recovery.diagnose(scope.saveId)).usable).toBe(false);
+  expect(await recovery.loadCopy(destination)).toEqual(copy);
+}, 35_000);
+
 it("P11 e P13: conserva 992 tuplas das edições aplicáveis no PostgreSQL e move só a data autorizada", async () => {
   const bundle = JSON.parse(await readFile("data/catalog/alignments/official-2027-v1.json", "utf8")) as {
     sourceCatalogSha256: string;

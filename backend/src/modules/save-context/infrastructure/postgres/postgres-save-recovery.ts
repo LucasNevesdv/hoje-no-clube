@@ -230,6 +230,14 @@ export class PostgresSaveRecovery {
                UNION SELECT away_club_id FROM save_world_matches WHERE account_id=$1 AND save_id=$2
                UNION SELECT home_club_id FROM save_calendar_match_dates WHERE account_id=$1 AND save_id=$2
                UNION SELECT away_club_id FROM save_calendar_match_dates WHERE account_id=$1 AND save_id=$2
+               -- Confirmed matches from an external sporting source have no row in the sparse date index.
+               UNION SELECT participant.club_id FROM save_calendar_publications publication
+                 CROSS JOIN LATERAL jsonb_array_elements(
+                   CASE WHEN jsonb_typeof(publication.source->'fixtures')='array'
+                        THEN publication.source->'fixtures' ELSE '[]'::jsonb END
+                 ) AS fixtures(fixture)
+                 CROSS JOIN LATERAL (VALUES (fixture->>'homeClubId'),(fixture->>'awayClubId')) AS participant(club_id)
+                 WHERE publication.account_id=$1 AND publication.save_id=$2
                UNION SELECT $4::text
                UNION SELECT $5::text
              ) referenced ON referenced.club_id=catalog.id
