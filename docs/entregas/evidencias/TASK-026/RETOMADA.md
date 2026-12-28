@@ -8,18 +8,18 @@
 - Checkout original `C:\Pj\FUTEBAS`: branch `homologação`, HEAD local `35ec60121d6529780a925bb69ece4c1126707a19`, com 1.425 entradas staged/alteradas/untracked. O checkout não foi editado nem limpo; os originais e saves locais não foram acessados.
 - Remoto recebido por fast-forward: `e8ec6ef9b1fda64370f89c169a8ae46465a5427f`. Os commits de produto 024 (`8ad75bdf24780aa437b71824ab0571a5cbb161a8`) e 025 (`df0de65f805661829eb17d819887d630369c0e19`) são ancestrais.
 - Os aceites pessoais expressos para TASK-024 e TASK-025 foram registrados antes do produto 026 no commit documental `96a8a65dd2152aac4378572447100f6d8a01e50d`, publicado em `origin/homologação`. A GitHub Actions #103 (`52286284399`) concluiu verde, incluindo lint, typecheck, arquitetura, testes, E2E e build.
-- A candidata 026 está no worktree isolado `C:\Pj\FUTEBAS-TASK026`, branch `codex/task026-pc-t`, e está publicada em `origin/homologação` no SHA `11564e7c0f4ec736a2f8992869d12036a62b34dd` (produto `0d43419673069bfaaa1e5b20f61c427e07b36175` + correção de parsing `11564e7`). `git ls-remote` confirmou igualdade entre HEAD e remoto.
+- A candidata de código atual está no worktree isolado `C:\Pj\FUTEBAS-TASK026`, branch `codex/task026-pc-t`, no SHA `d46e94a8fdafeef8a3b7c3a81240c96345b337a2`. Esse SHA recebeu aprovação técnica GPT-6.2 Sol R3, foi publicado por fast-forward e `git ls-remote` confirmou igualdade com `origin/homologação`. O remoto tinha sido confirmado em `9cb0eb34534a13274710518e94bcaf02d85d6af5` antes das correções R1/R2.
 - Node.js `v26.14.0`, npm `11.21.3`. `npm ci` instalou 214 pacotes e reportou zero vulnerabilidades. Não há `.env` no worktree.
-- Quatro TOMLs locais `.codex/agents/*.toml` foram disponibilizados no worktree para a equipe. Serão restaurados nesse worktree antes do stage; não entram em commit. Os arquivos do checkout original permanecem preservados.
+- Quatro TOMLs locais `.codex/agents/*.toml` foram disponibilizados no worktree para a equipe e restaurados ao conteúdo versionado antes do stage; não entram nos commits. Os arquivos e as 1.425 entradas do checkout original permanecem preservados.
 
 ## Desenho e implementação local
 
-O engenheiro confirmou que `LeagueEngine` deve ser reutilizado para grupos e que o domínio não tem regra para certos desempates/rotas. O patch atual limita-se a `backend/src/modules/competition-catalog/domain/cup/` e três testes unitários diretos:
+O engenheiro confirmou que `LeagueEngine` deve ser reutilizado para grupos e que o domínio não tem regra para certos desempates/rotas. O patch atual cobre `backend/src/modules/competition-catalog/domain/cup/`, uma função de comparação tipada compartilhada em `domain/league/league-engine.ts` e quatro arquivos de teste:
 
 - `bracket.ts`: chave publicada ou sorteio injetado e determinístico, byes sem fixture e identidade do draw nos IDs.
 - `participants.ts`: IDs canônicos, elegibilidade nacional filtrada pelo país da edição, referências de divisão deduplicadas e vagas de qualificação pendentes quando falta política de substituição.
 - `tie-resolution.ts` e `cup-engine.ts`: jogo único/ida e volta, aggregate por clube, etapas autorizadas, penalidades fora dos gols, eventos separados e datas planejadas/efetivas.
-- `competition-engine.ts`: grupos via `LeagueEngine`, grafo topológico, transições e múltiplas predecessoras. A próxima fase herda a maior data efetiva de todas as origens; rodada seguinte herda a data efetiva mais recente da anterior.
+- `competition-engine.ts`: grupos via `LeagueEngine`, grafo topológico, transições e múltiplas predecessoras. A próxima fase herda a maior data efetiva de todas as origens; rodada seguinte herda a data efetiva mais recente da anterior. `titlePhaseId` explicita qual mata-mata terminal disputa o título quando há fases paralelas de colocação.
 
 Não foram alterados modelo compartilhado, catálogo, API, worker, frontend, migrations, financeiro, sorteio de resultados ou integrações de save. A idempotência comprovada até aqui é do agregado em memória, não persistência distribuída.
 
@@ -28,24 +28,28 @@ Não foram alterados modelo compartilhado, catálogo, API, worker, frontend, mig
 - QA pré-implementação definiu os oráculos de 5 e 6 clubes, copa nacional, supercopa pendente, agregado, pênaltis, ET, fases combinadas, 9 jogos no caso de grupos e sweep estrutural.
 - Primeira QA local reproduziu `FND-026-01`: a candidata aceitava uma final efetiva antes das semifinais e retrodatava o título. A implementação foi reaberta.
 - A correção deriva data mínima do maior dia efetivo de cada predecessor e da rodada anterior. Tentativa anterior a esse limite falha antes de mudar partida/evento; retry com mesma chave e data válida passa. O caso de duas predecessoras e o caso liga→mata-mata são cobertos.
-- A segunda QA independente aprovou a candidata local. Ela inverteu chegada de resultados independentes e comparou tabelas, fases, campeão e conjunto canônico de eventos; a ordem bruta de emissão continua representando a chegada dos comandos.
+- A segunda QA independente aprovou a candidata temporal anterior. Ela inverteu chegada de resultados independentes e comparou tabelas, fases, campeão e conjunto canônico de eventos; a ordem bruta de emissão continua representando a chegada dos comandos.
+- R1 do Sol reproduziu três defeitos: título suprimido por duas chaves terminais; replay reconstruía datas já materializadas; comparação de receipt de mata-mata dependia da ordem das propriedades. A correção exige `titlePhaseId` explícito nas chaves terminais paralelas, preserva calendário materializado e compara campos tipados/significativos.
+- R2 do Sol confirmou os três reparos e encontrou SOL-026-04: replay de receipt de grupo reordenada era bloqueado pelo wrapper antes da comparação do `LeagueEngine`. A correção compartilha `sameLeagueResult`; QA verificou retries antes/depois da conclusão e conflito para placar divergente.
+- R3 do Sol aprovou tecnicamente o SHA `d46e94a`; relatórios [R1](revisao-sol/sol-r1.md), [R2](revisao-sol/sol-r2.md), [R3](revisao-sol/sol-r3.md) e [QA de SOL-026-04](qa-sol-026-04.md).
 
 ## Verificações locais realmente executadas
 
-- `npm test -- cup`: 3 arquivos, 34 testes aprovados; inclui 67 tamanhos de chave (N=2–65 e 127–129), byes e N−1 partidas reais na chave simples.
+- `npm test -- cup`: 3 arquivos, **38 testes aprovados**; inclui 67 tamanhos de chave (N=2–65 e 127–129), byes e N−1 partidas reais na chave simples.
 - `npm test -- league pre-entry-sport`: 6 arquivos, 71 testes aprovados.
 - `npm run typecheck`: passou.
 - ESLint focado nos 8 arquivos alterados de domínio/teste: passou.
 - `npm run build:backend`: passou.
 - `npm run verify:architecture`: passou.
+- Após SOL-026-04, typecheck, arquitetura, ESLint focado e `npm run build:backend` foram repetidos; todos passaram. GPT-6.2 Sol reportou `cup` 38/38 e `cup league pre-entry-sport` 109/109.
 - A QA repetiu a reprodução temporal, retry, múltiplas origens, eventos canônicos e os testes focados. Os comandos e achados estão em `qa-local.md`.
 - Nenhum banco PostgreSQL foi conectado ou escrito nesta execução. Não rodamos E2E local nem `npm test` integral local porque poderiam alcançar configurações locais fora deste worktree.
-- GitHub Actions #104 (`52294254301`) falhou no lint por duas chaves de interface ausentes, introduzidas durante a limpeza de EOF; correção publicada em `11564e7`. A #105 (`52294666975`) passou no SHA `11564e7`: 65 arquivos/426 testes passaram e 1 teste opt-in foi pulado; Chromium passou 18 E2E e pulou 2 testes opt-in TASK-024; limpeza do QA efêmero e build completo passaram.
+- GitHub Actions #104 (`52294254301`) falhou no lint por duas chaves de interface ausentes, introduzidas durante a limpeza de EOF; correção publicada em `11564e7`. A #105 (`52294666975`) passou no SHA `11564e7`: 65 arquivos/426 testes passaram e 1 teste opt-in foi pulado; Chromium passou 18 E2E e pulou 2 testes opt-in TASK-024; limpeza do QA efêmero e build completo passaram. A #106 (`52296831566`) passou integralmente no checkpoint documental `9cb0eb3`. A #107 (`52300598072`) passou no SHA publicado `d46e94a`: Vitest 65 arquivos/430 testes passaram e 1 opt-in foi pulado; Chromium 18 passaram e 2 opt-in TASK-024 foram pulados; limpeza e build passaram.
 
 ## Próximos gates obrigatórios
 
-1. Os commits de produto e correção estão publicados sem force-push; o stage foi revisado e não contém `.codex/agents`, `.env`, artifacts pessoais, dumps ou saves.
-2. A #105 comprovou CI completo. Permanecem obrigatórios os workflows oficiais de benchmark (`469810767`, input `worker_diagnostics=true`) e integridade (`469842887`, `candidate_sha=11564e7c0f4ec736a2f8992869d12036a62b34dd`) em runners efêmeros.
+1. Os commits de código e evidência estão publicados sem force-push. A revisão de stage confirmou apenas arquivos de domínio, testes e relatórios. `.codex/agents`, `.env`, artifacts pessoais, dumps e saves não entraram nos commits.
+2. A #105 comprovou CI completo no código anterior, e #106 no checkpoint documental. Permanecem obrigatórios os workflows oficiais de benchmark (`469810767`, input `worker_diagnostics=true`) e integridade (`469842887`, `candidate_sha=d46e94a8fdafeef8a3b7c3a81240c96345b337a2`) em runners efêmeros.
 3. O GitHub connector deste ambiente oferece GET e rerun de jobs, mas não `workflow_dispatch`. A tentativa de usar credencial local do Git para o POST foi bloqueada pelo review automático. Não extraí nem revelei o token. Sem esses dois runs, o status permanece `EM_ANDAMENTO` e a task não pode ser marcada pronta.
-4. Depois dos workflows, completar `docs/entregas/TASK-026.md` e evidências; então marcar `PRONTA_PARA_REVISAO` e solicitar GPT-6.2 Sol em worktree limpo.
-5. Se o Sol pedir mudanças, corrigir, testar, publicar novo SHA e repetir a revisão. Após aprovação, registrar o parecer. Não iniciar TASK-027.
+4. O código foi aprovado pelo GPT-6.2 Sol em worktree limpo (R3), e Actions #107 passou no SHA publicado. Só faltam obter os dois workflows oficiais, que são gates separados e continuam bloqueando `PRONTA_PARA_REVISAO`.
+5. Não registrar aceite da TASK-026. Não iniciar TASK-027.
