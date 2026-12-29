@@ -83,7 +83,7 @@ function validatePlayer(player: MatchPlayer, team: MatchTeam): void {
       !Object.values(player.attributes).every(value => value === null || isRating(value)) ||
       (player.overallByPosition !== undefined && (!isRecord(player.overallByPosition) ||
         !Object.entries(player.overallByPosition).every(([position, value]) =>
-          validPosition(position) && (value === null || isRating(value))))) ||
+          validPosition(position) && (value == null || isRating(value))))) ||
       typeof player.eligible !== "boolean") {
     reject("match_player_profile_invalid", "Posições, atributos, avaliações e elegibilidade do atleta precisam ser válidos.", player.occurrenceId);
   }

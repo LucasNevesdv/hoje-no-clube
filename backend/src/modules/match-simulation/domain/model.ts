@@ -135,14 +135,17 @@ export interface PossessionDiagnostic {
   readonly coachAlignment: "aligned" | "different_choice" | "unknown";
 }
 
-export interface MatchResult {
+export interface MatchTimeline {
   readonly events: readonly MatchEvent[];
   readonly regulation: Readonly<CupScore>;
   readonly extraTime?: Readonly<CupScore>;
   readonly penalties?: Readonly<CupScore>;
   readonly decision?: Readonly<CupMatchDecision>;
-  readonly statistics: Readonly<Record<Side, TeamStatistics>>;
   readonly diagnostics?: readonly PossessionDiagnostic[];
+}
+
+export interface MatchResult extends MatchTimeline {
+  readonly statistics: Readonly<Record<Side, TeamStatistics>>;
 }
 
 export function toCalendarResult(result: MatchResult): CalendarResult {

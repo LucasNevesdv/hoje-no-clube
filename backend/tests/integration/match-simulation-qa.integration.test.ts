@@ -15,7 +15,7 @@ import { PostgresUnitOfWork } from "../../src/modules/save-context/infrastructur
 import { tacticsClub, validLineup } from "../fixtures/catalog/tactics-fixture.js";
 import { createPostgresMatchAttempts } from "../../src/modules/match-simulation/infrastructure/postgres-match-attempts.js";
 import { prepareMatchQaCatalog, qaAwayClub } from "../fixtures/match-simulation-qa-catalog.js";
-import { qaMatch, qaSeed, qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
+import { knockout, qaMatch, qaSeed, qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
 
 const child = promisify(execFile);
 const accounts: string[] = [];
@@ -309,3 +309,44 @@ it.each([1, 2] as const)("QA-029-01 formato %i mantém rejeição se o titular f
   expect(await readReceipt(scope, key)).toEqual([]);
   expect(await state(scope)).toEqual(current);
 }, 20_000);
+it.each(["field-change", "cup-rules", "team-profile"] as const)(
+  "QA-029-02 aceita opcional ausente ou undefined explícito em %s no mesmo recibo",
+  async scenario => {
+    const scope = catalog;
+    const before = await state(scope);
+    const key = randomUUID();
+    const valid = qaMatch(qaTeam(fixture.homeClubId), qaTeam(fixture.awayClubId));
+    const neutralRules = {
+      kind: "cup-second-leg", format: knockout(2, false, true),
+      firstLeg: { leg: 1, homeClubId: fixture.awayClubId, awayClubId: fixture.homeClubId, homeGoals: 0, awayGoals: 0 }
+    } as const;
+    const removed = {
+      minute: 46, side: "home", outOccurrenceId: valid.home.starters[9]!.occurrenceId!, reason: "injected_removal"
+    } as const;
+    const defaultFixture = scenario === "cup-rules" ? { ...fixture, rules: neutralRules } : fixture;
+    const explicitFixture = scenario === "cup-rules"
+      ? { ...fixture, rules: { ...neutralRules, awayGoalsAfterExtraTime: undefined } }
+      : fixture;
+    const omissions = scenario === "field-change" ? [removed] : [];
+    const explicit = scenario === "field-change" ? [{ ...removed, inOccurrenceId: undefined }] : [];
+    const explicitHome = scenario === "team-profile" ? {
+      ...valid.home, coachStyle: undefined,
+      players: valid.home.players.map(player => ({ ...player, overallByPosition: undefined }))
+    } : valid.home;
+    const app = attempts(runtime, { next: () => qaSeed(422) }, async () => ({ home: explicitHome, away: valid.away }));
+    const request = { idempotencyKey: key, expectedRevision: BigInt(before.revision) };
+    const first = await app.prepare(scope, { ...request, fixture: explicitFixture, changes: explicit });
+    const clean = attempts(secondRuntime, { next: () => { throw new Error("Replay pediu nova semente"); } },
+      async () => { throw new Error("Replay recarregou o perfil"); });
+    expect(await clean.prepare(scope, { ...request, fixture: defaultFixture, changes: omissions })).toEqual({
+      attemptId: first.attemptId, replayed: true
+    });
+    const rows = await readReceipt(scope, key);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]?.result.input.fixture).toEqual(defaultFixture);
+    expect(rows[0]?.result.input.changes).toEqual(omissions);
+    expect(rows[0]?.result.input.home).toEqual(valid.home);
+    expect((await clean.resume(scope, { idempotencyKey: key, attemptId: first.attemptId })).events.length).toBeGreaterThan(0);
+    expect(await state(scope)).toEqual(before);
+  }
+);

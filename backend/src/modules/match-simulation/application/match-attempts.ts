@@ -45,6 +45,19 @@ function receiptKey(key: string): string {
   return receiptPrefix + key;
 }
 
+function snapshotJson(value: unknown): JsonValue {
+  if (value === null || typeof value === "string" || typeof value === "boolean") return value;
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (Array.isArray(value)) return Array.from(value, item => snapshotJson(item));
+  if (typeof value === "object" && value !== null &&
+      (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null)) {
+    return Object.fromEntries(Object.entries(value)
+      .filter(([, entry]) => entry !== undefined)
+      .map(([key, entry]) => [key, snapshotJson(entry)]));
+  }
+  throw new MatchSimulationError("match_snapshot_invalid", "A tentativa exige dados JSON válidos e números finitos.");
+}
+
 function attemptNotFound(): MatchSimulationError {
   return new MatchSimulationError("match_attempt_not_found", "Tentativa técnica de partida não encontrada para a carreira.");
 }
@@ -81,12 +94,16 @@ export function createMatchAttempts<Transaction extends SaveTransaction>(
       const scope = { ...context };
       const idempotencyKey = receiptKey(request.idempotencyKey);
       const { expectedRevision } = request;
-      const fixture = structuredClone(request.fixture);
+      const requestedFixture = structuredClone(request.fixture);
       const requestedChanges = structuredClone(request.changes === undefined ? [] : request.changes);
-      validateMatchFixture(fixture);
-      validateMatchChanges(fixture, requestedChanges);
-      const changes = chronologicalChanges(requestedChanges);
-      const payload = { fixture, changes } as unknown as JsonValue;
+      validateMatchFixture(requestedFixture);
+      validateMatchChanges(requestedFixture, requestedChanges);
+      const payload = {
+        fixture: snapshotJson(requestedFixture),
+        changes: snapshotJson(chronologicalChanges(requestedChanges))
+      };
+      const fixture = payload.fixture as unknown as MatchFixture;
+      const changes = payload.changes as unknown as readonly FieldChange[];
 
       return unit.execute(async transaction => {
         const execution = await executeIdempotentCommand(transaction, scope, {
@@ -106,9 +123,10 @@ export function createMatchAttempts<Transaction extends SaveTransaction>(
             engineVersion: MATCH_ENGINE_VERSION, parametersVersion: MATCH_PARAMETERS_VERSION
           };
           validateMatchInput(input);
+          const frozen = snapshotJson(input);
           const seedHex = seeds.next();
           assertMatchSeed(seedHex);
-          return { input, seedHex } as unknown as JsonValue;
+          return { input: frozen, seedHex };
         }, ids, hasher);
 
         if (execution.replayed) {

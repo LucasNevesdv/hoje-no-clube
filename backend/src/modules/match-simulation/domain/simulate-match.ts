@@ -1,12 +1,12 @@
 import type { CupScore } from "../../competition-catalog/domain/cup/tie-resolution.js";
-import { opposite, type EventDetail, type MatchEvent, type MatchInput, type MatchResult, type MatchTeam,
+import { opposite, type EventDetail, type MatchEvent, type MatchInput, type MatchResult, type MatchTeam, type MatchTimeline,
   type Period, type PossessionDiagnostic, type Side } from "./model.js";
 import { tempos } from "./parameters.js";
 import { activePlayer, teamProfile } from "./profiles.js";
 import { draw, type MatchRandom } from "./random.js";
 import { resolveSport, shootout } from "./resolve-sport.js";
 import { playPossession, type PossessionFlow } from "./possessions.js";
-import { summarizeMatch } from "./statistics.js";
+import { consolidateMatch } from "./statistics.js";
 import { chronologicalChanges, validateMatchInput } from "./validate-input.js";
 
 function field(team: MatchTeam) {
@@ -15,7 +15,7 @@ function field(team: MatchTeam) {
   return { players, active };
 }
 
-export function simulateMatch(input: MatchInput, random: MatchRandom, options: { diagnostics?: boolean } = {}): MatchResult {
+export function generateMatchEvents(input: MatchInput, random: MatchRandom, options: { diagnostics?: boolean } = {}): MatchTimeline {
   validateMatchInput(input);
   const events: MatchEvent[] = [];
   const diagnostics: PossessionDiagnostic[] | undefined = options.diagnostics ? [] : undefined;
@@ -82,7 +82,11 @@ export function simulateMatch(input: MatchInput, random: MatchRandom, options: {
     return shootout(profiles, random, event => append(event, 59));
   });
   return {
-    events, regulation, ...deciders, statistics: summarizeMatch(events),
+    events, regulation, ...deciders,
     ...(diagnostics && { diagnostics })
   };
+}
+
+export function simulateMatch(input: MatchInput, random: MatchRandom, options: { diagnostics?: boolean } = {}): MatchResult {
+  return consolidateMatch(generateMatchEvents(input, random, options));
 }

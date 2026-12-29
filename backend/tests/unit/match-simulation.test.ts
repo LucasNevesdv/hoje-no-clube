@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { simulateMatchBatch, simulateSeededMatch } from "../../src/modules/match-simulation/application/index.js";
-import { createMatchRandom, simulateMatch, toCalendarResult, type MatchInput, type MatchTeam }
+import { generateSeededMatchEvents, simulateMatchBatch, simulateSeededMatch } from "../../src/modules/match-simulation/application/index.js";
+import { consolidateMatch, createMatchRandom, decodeMatchTimeline, encodeMatchTimeline, generateMatchEvents,
+  simulateMatch, toCalendarResult, type CompactMatchTimeline, type EventDetail, type MatchEvent, type MatchInput, type MatchTeam }
   from "../../src/modules/match-simulation/domain/index.js";
 import type { EvidenceClaim, KnockoutFormat } from "../../src/modules/competition-catalog/domain/model.js";
 import { formations } from "../../src/modules/tactics/domain/lineup.js";
@@ -53,6 +54,22 @@ describe("match simulation v1", () => {
     expect(original.events[0]).toMatchObject({ type: "period_start", minute: 0 });
     expect(original.events.at(-1)).toMatchObject({ type: "period_end", minute: 90, second: 59 });
     expect(original.statistics.home.possessionSeconds + original.statistics.away.possessionSeconds).toBe(90 * 60);
+  });
+
+  it("consolidates an existing chronology deterministically without consuming another draw", () => {
+    const input = fixture();
+    const random = { next: vi.fn(createMatchRandom(1, seed).next) };
+    const generated = generateMatchEvents(input, random, { diagnostics: true });
+    const draws = random.next.mock.calls.length;
+    expect(draws).toBeGreaterThan(0);
+    expect(generated).not.toHaveProperty("statistics");
+
+    const consolidated = consolidateMatch(generated);
+    expect(consolidated.events).toBe(generated.events);
+    expect(consolidateMatch(generated)).toEqual(consolidated);
+    expect(random.next).toHaveBeenCalledTimes(draws);
+    expect(JSON.stringify(consolidated)).toBe(JSON.stringify(run(input, true)));
+    expect(generateSeededMatchEvents({ input, seedHex: seed }, { diagnostics: true })).toEqual(generated);
   });
 
   it("links each shot to an earlier chance and derives saves, goals and assists", () => {
@@ -133,6 +150,77 @@ describe("match simulation v1", () => {
   });
 });
 
+
+describe("compact sporting history v1", () => {
+  it("reconstructs every event type, authors, changes, score and decision after JSON transport", () => {
+    const events: MatchEvent[] = [];
+    function append(event: EventDetail, minute: number, second: number, period: MatchEvent["period"] = "first_half") {
+      events.push({ ...event, sequence: events.length + 1, minute, second, period });
+    }
+    append({ type: "period_start" }, 0, 0);
+    append({ type: "possession", side: "home", seconds: 31, source: "restart" }, 1, 0);
+    append({ type: "progression", side: "home", passerId: "pass", receiverId: "shot", zone: "left" }, 1, 3);
+    append({ type: "chance", side: "home", playerId: "shot", quality: 0.71972213212 }, 1, 21);
+    append({ type: "shot", side: "home", playerId: "shot", keeperId: "keeper-away", outcome: "goal",
+      assistId: "pass", chanceSequence: 4 }, 1, 30);
+    append({ type: "turnover", side: "away", playerId: "pass-away", recoveredById: "pass" }, 1, 36);
+    append({ type: "field_change", side: "home", reason: "injected_removal", outOccurrenceId: "keeper-home" }, 6, 0);
+    append({ type: "field_change", side: "away", reason: "injected_substitution",
+      outOccurrenceId: "pass-away", inOccurrenceId: "replacement" }, 6, 0);
+    append({ type: "period_end" }, 45, 59);
+    append({ type: "period_start" }, 46, 0, "second_half");
+    append({ type: "chance", side: "home", playerId: "shot", quality: 0.5 }, 90, 42, "second_half");
+    append({ type: "shot", side: "home", playerId: "shot", keeperId: "keeper-away", outcome: "saved",
+      assistId: null, chanceSequence: 11 }, 90, 55, "second_half");
+    append({ type: "period_end" }, 90, 59, "second_half");
+    append({ type: "period_start" }, 91, 0, "extra_first_half");
+    append({ type: "period_end" }, 105, 59, "extra_first_half");
+    append({ type: "period_start" }, 106, 0, "extra_second_half");
+    append({ type: "period_end" }, 120, 59, "extra_second_half");
+    append({ type: "period_start" }, 120, 59, "shootout");
+    for (let round = 1; round <= 5; round++) {
+      append({ type: "penalty", side: "home", playerId: "home-" + round, keeperId: "keeper-away",
+        outcome: round === 5 ? "goal" : "saved" }, 120, 59, "shootout");
+      append({ type: "penalty", side: "away", playerId: "away-" + round, keeperId: null, outcome: "off_target" }, 120, 59, "shootout");
+    }
+    append({ type: "period_end" }, 120, 59, "shootout");
+    const regulation = { homeGoals: 1, awayGoals: 0 };
+    const extraTime = { homeGoals: 0, awayGoals: 0 };
+    const penalties = { homeGoals: 1, awayGoals: 0 };
+    const decision = { reason: "penalties" as const, winnerClubId: "home",
+      regulation: { homeGoals: 1, awayGoals: 1 }, extraTime, penalties };
+    const timeline = { events, regulation, extraTime, penalties, decision };
+    const compact = encodeMatchTimeline(fixture(), { ...timeline, diagnostics: [] });
+    const wire = JSON.stringify(compact);
+    const decoded = decodeMatchTimeline(JSON.parse(wire) as CompactMatchTimeline);
+
+    expect(compact).toMatchObject({ schemaVersion: 1, engineVersion: 1, parametersVersion: 1 });
+    expect(compact.athletes.filter(id => id === "shot")).toHaveLength(1);
+    expect(decoded).toStrictEqual(timeline);
+    expect(consolidateMatch(decoded)).toEqual(consolidateMatch(timeline));
+    expect(wire.length).toBeLessThan(JSON.stringify(timeline).length);
+    expect(() => decodeMatchTimeline({ ...compact, schemaVersion: 2 } as unknown as CompactMatchTimeline))
+      .toThrow(expect.objectContaining({ code: "match_timeline_version_unsupported" }));
+    expect(() => encodeMatchTimeline(fixture(), { ...timeline, events: events.slice(1) }))
+      .toThrow(expect.objectContaining({ code: "match_timeline_invalid" }));
+  });
+
+  it("keeps the complete sporting facts in compact batch results", () => {
+    const input = fixture();
+    const changed: MatchInput = { ...input, attemptId: "compact-paired", changes: [{
+      minute: 23, side: "away", reason: "injected_removal", outOccurrenceId: input.away.starters[0]!.occurrenceId!
+    }] };
+    const jobs = [{ input, seedHex: seed }, { input: changed, seedHex: seed }];
+    const original = [...simulateMatchBatch(jobs)];
+    const compact = [...simulateMatchBatch(jobs, { includeTimeline: "compact" })];
+    for (const [index, item] of compact.entries()) {
+      const { compactTimeline, ...summary } = item;
+      const rest = original[index]!;
+      expect({ ...summary, events: decodeMatchTimeline(compactTimeline).events }).toStrictEqual(rest);
+      expect(consolidateMatch(decodeMatchTimeline(compactTimeline)).statistics).toEqual(rest.statistics);
+    }
+  });
+});
 
 describe("match simulation batch", () => {
   it("reads only when the caller asks for the next sporting result", () => {

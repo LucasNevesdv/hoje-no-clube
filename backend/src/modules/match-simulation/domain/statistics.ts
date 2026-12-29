@@ -1,11 +1,11 @@
-import type { MatchEvent, Side, TeamStatistics } from "./model.js";
+import type { MatchEvent, MatchResult, MatchTimeline, Side, TeamStatistics } from "./model.js";
 import { opposite } from "./model.js";
 
 function emptyStatistics(): TeamStatistics {
   return { possessionSeconds: 0, chances: 0, shots: 0, shotsOnTarget: 0, saves: 0, goals: 0, playerGoals: {}, playerAssists: {} };
 }
 
-export function summarizeMatch(events: readonly MatchEvent[]): Record<Side, TeamStatistics> {
+function summarizeMatch(events: readonly MatchEvent[]): Record<Side, TeamStatistics> {
   const statistics = { home: emptyStatistics(), away: emptyStatistics() };
   const goals = { home: new Map<string, number>(), away: new Map<string, number>() };
   const assists = { home: new Map<string, number>(), away: new Map<string, number>() };
@@ -40,4 +40,13 @@ export function summarizeMatch(events: readonly MatchEvent[]): Record<Side, Team
     statistics[side].playerAssists = Object.fromEntries(assists[side]);
   }
   return statistics;
+}
+
+/** Consolidates an existing timeline without drawing random values or changing the chronology. */
+export function consolidateMatch({ diagnostics, ...timeline }: MatchTimeline): MatchResult {
+  return {
+    ...timeline,
+    statistics: summarizeMatch(timeline.events),
+    ...(diagnostics && { diagnostics })
+  };
 }
