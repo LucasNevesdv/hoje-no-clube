@@ -37,18 +37,19 @@ function contractIntervalIsValid(startsOn: string | null, endsOn: string | null)
   return startsOn !== null && endsOn !== null && startsOn < endsOn;
 }
 
-export function hasInvalidExplicitContractDates(data: unknown): boolean {
+export function hasInvalidExplicitContractDates(data: unknown, readDate = calendarDate): boolean {
   const { startsOn, endsOn } = object(data);
-  const start = calendarDate(startsOn);
-  const end = calendarDate(endsOn);
+  const start = readDate(startsOn);
+  const end = readDate(endsOn);
   return (startsOn != null && start === null) || (endsOn != null && end === null) ||
     (start !== null && end !== null && !contractIntervalIsValid(start, end));
 }
 
 export function resolveContractDates(data:unknown,contract:{yearsRemaining:number;assignmentKind:string}|null,careerOrigin:CareerOrigin|null,
-  initialYearEndCache?:Map<number,string>) {
-  const fields=object(data);const explicitStart=calendarDate(fields.startsOn),explicitEnd=calendarDate(fields.endsOn);
-  const invalid = hasInvalidExplicitContractDates(data);
+  initialYearEndCache?:Map<number,string>, readDate = calendarDate) {
+  const fields=object(data);const explicitStart=readDate(fields.startsOn),explicitEnd=readDate(fields.endsOn);
+  const invalid = (fields.startsOn != null && explicitStart === null) || (fields.endsOn != null && explicitEnd === null) ||
+    (explicitStart !== null && explicitEnd !== null && !contractIntervalIsValid(explicitStart, explicitEnd));
   const initial=contract&&["chosen-club-even-split","chosen-club-odd-split","other-club-draw"].includes(contract.assignmentKind);
   const origin=!invalid&& !explicitStart&&initial?careerOrigin:null;
   const startsOn=explicitStart??origin?.date??null;

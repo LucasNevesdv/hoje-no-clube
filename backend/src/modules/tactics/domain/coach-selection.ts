@@ -1,16 +1,23 @@
-import { adaptation, type AssessmentPlayer } from "./player-assessment.js";
+import { adaptationScore, type AssessmentPlayer } from "./player-assessment.js";
 import { formations, object, type FormationDefinition, type Lineup, type Position, type TacticalChoice } from "./lineup.js";
 
 const styleMap:Record<string,TacticalChoice["style"]>={contra_ataque:"counter_attack",posse_controle:"possession",reativo_defensivo:"reactive",vertical:"vertical",proposicao_ofensiva:"offensive_proposition",equilibrado:"balanced"};
 
-function assignment(scores:number[][]):number[] {
+function assignmentWorkspace(slots: number, players: number) {
+  return {
+    u: new Float64Array(slots + 1), v: new Float64Array(players + 1), p: new Int32Array(players + 1),
+    way: new Int32Array(players + 1), minv: new Float64Array(players + 1), used: new Uint8Array(players + 1)
+  };
+}
+
+function assignment(scores: number[][], {u,v,p,way,minv,used}: ReturnType<typeof assignmentWorkspace>):number[] {
   const n=scores.length,m=scores[0]?.length??0;
   if(!n||m<n)throw new Error("A seleção precisa de pelo menos uma opção por vaga.");
-  const u=Array(n+1).fill(0) as number[],v=Array(m+1).fill(0) as number[],p=Array(m+1).fill(0) as number[],way=Array(m+1).fill(0) as number[];
+  u.fill(0);v.fill(0);p.fill(0);way.fill(0);
   for(let i=1;i<=n;i++){
-    p[0]=i;let j0=0;const minv=Array(m+1).fill(Number.POSITIVE_INFINITY) as number[],used=Array(m+1).fill(false) as boolean[];
+    p[0]=i;let j0=0;minv.fill(Number.POSITIVE_INFINITY);used.fill(0);
     do{
-      used[j0]=true;const i0=p[j0];let delta=Number.POSITIVE_INFINITY,j1=0;
+      used[j0]=1;const i0=p[j0];let delta=Number.POSITIVE_INFINITY,j1=0;
       for(let j=1;j<=m;j++)if(!used[j]){const cost=-scores[i0-1][j-1],cur=cost-u[i0]-v[j];if(cur<minv[j]){minv[j]=cur;way[j]=j0;}if(minv[j]<delta){delta=minv[j];j1=j;}}
       for(let j=0;j<=m;j++)if(used[j]){u[p[j]]+=delta;v[j]-=delta;}else minv[j]-=delta;
       j0=j1;
@@ -20,7 +27,7 @@ function assignment(scores:number[][]):number[] {
   const result=Array(n).fill(-1) as number[];for(let j=1;j<=m;j++)if(p[j])result[p[j]-1]=j-1;return result;
 }
 
-export type AssessPosition = (player: AssessmentPlayer, position: Position) => Pick<ReturnType<typeof adaptation>, "projectedOverall" | "role">;
+export type AssessPosition = (player: AssessmentPlayer, position: Position) => ReturnType<typeof adaptationScore>;
 
 function cachedAssessment(assess: AssessPosition): AssessPosition {
   const byPlayer = new Map<AssessmentPlayer, Partial<Record<Position, ReturnType<AssessPosition>>>>();
@@ -34,25 +41,18 @@ function cachedAssessment(assess: AssessPosition): AssessPosition {
   };
 }
 
-function score(player:AssessmentPlayer,assessed:ReturnType<AssessPosition>,index:number):number {
-  const role=assessed.role==="primary"?9000:assessed.role==="secondary"?3500:0;
+function fitness(player: AssessmentPlayer): number {
   const condition=object(player.initialState).condicao_fisica;
-  const fitness=typeof condition==="number"&&Number.isFinite(condition)?Math.max(0,Math.min(100,condition)):60;
-  return assessed.projectedOverall*100+role+fitness+(100-index)/1000;
+  return typeof condition==="number"&&Number.isFinite(condition)?Math.max(0,Math.min(100,condition)):60;
 }
 
-function solve(formation:FormationDefinition, players:readonly AssessmentPlayer[], hasKeeper:boolean,
-  scoresFor:(position:Position,slots:number)=>number[]):{starters:Lineup["starters"];score:number;chosen:string[]} {
-  const slots=hasKeeper?formation.slots:formation.slots.filter(slot=>slot.position!=="GK");
-  const scores=slots.map(slot=>scoresFor(slot.position,slots.length));
-  const chosen=assignment(scores);let total=0;
-  const starters=slots.flatMap((slot,index)=>{
-    const player=players[chosen[index]];if(!player||player.occurrenceId.startsWith("\u0000empty-"))return [];
-    total+=scores[index][chosen[index]];
-    return [{occurrenceId:player.occurrenceId,position:slot.position,x:slot.x,y:slot.y,roleId:slot.id}];
-  });
-  return {starters,score:total,chosen:starters.map(player=>player.occurrenceId)};
+function score(assessed: ReturnType<AssessPosition>, condition: number, index: number): number {
+  const role=assessed.role==="primary"?9000:assessed.role==="secondary"?3500:0;
+  return assessed.projectedOverall*100+role+condition+(100-index)/1000;
 }
+
+type FormationSlot = FormationDefinition["slots"][number];
+type ScoredFormation = { formation: FormationDefinition; slots: readonly FormationSlot[]; indexes: number[]; score: number };
 
 function bench(players:AssessmentPlayer[],chosen:Set<string>,assess:AssessPosition):string[] {
   const candidates=players.filter(player=>!chosen.has(player.occurrenceId));
@@ -72,24 +72,56 @@ function bench(players:AssessmentPlayer[],chosen:Set<string>,assess:AssessPositi
 }
 
 export function recommendLineup(input:{players:AssessmentPlayer[];rosterOrder:string[];preferredFormation:string|null;preferredStyle:string|null},
-  assessPosition: AssessPosition = adaptation):Lineup {
+  assessPosition: AssessPosition = adaptationScore):Lineup {
   const available=input.players.filter(player=>player.clubId!==null&&player.contract!==null)
     .sort((a,b)=>a.occurrenceId.localeCompare(b.occurrenceId));
   const hasKeeper=available.some(player=>player.primaryPosition==="GK"||player.secondaryPositions.includes("GK"));
   const assess = cachedAssessment(assessPosition);
-  const scores: Partial<Record<Position, number[]>> = {};
-  const scoresFor = (position: Position, slots: number) => {
-    const row = scores[position] ??= available.map((player, index) => player.occurrenceId.startsWith("\u0000empty-") ?
-      -1_000_000 : score(player, assess(player, position), index));
-    return row.length < slots ? [...row, ...Array<number>(slots - row.length).fill(-1_000_000)] : row;
+  const scores: Partial<Record<Position, { row: number[]; highest: number }>> = {};
+  const slotCount = hasKeeper ? 11 : 10;
+  const scoreWidth = Math.max(slotCount, available.length);
+  const chosenWorkspace = assignmentWorkspace(slotCount, scoreWidth);
+  const realPlayer = available.map(player => !player.occurrenceId.startsWith("\u0000empty-"));
+  const conditions = available.map((player, index) => realPlayer[index] ? fitness(player) : 0);
+  const scoresFor = (position: Position) => {
+    const cached = scores[position];
+    if (cached) return cached;
+    const row = Array<number>(scoreWidth).fill(-1_000_000);
+    let highest = 0;
+    for (let index = 0; index < available.length; index++) {
+      if (realPlayer[index]) {
+        row[index] = score(assess(available[index]!, position), conditions[index]!, index);
+        highest = Math.max(highest, row[index]);
+      }
+    }
+    return scores[position] = { row, highest };
   };
-  const candidates=formations.map(formation=>({formation,result:solve(formation,available,hasKeeper,scoresFor)}));
-  const best=candidates.reduce((winner,candidate)=>candidate.result.score>winner.result.score?candidate:winner,candidates[0]!);
-  const preferred=candidates.find(candidate=>candidate.formation.id===input.preferredFormation);
-  const selected=preferred&&available.length>=11&&hasKeeper&&preferred.result.score>=best.result.score*0.99?preferred:best;
-  const result=selected.result,style=styleMap[input.preferredStyle??""]??"balanced",reserves=bench(available,new Set(result.chosen),assess);
-  const availableIds=new Set(available.map(player=>player.occurrenceId)),reserveIds=new Set(reserves),starterIds=new Set(result.chosen);
-  const rosterOrder=[...reserves,...input.rosterOrder.filter(id=>availableIds.has(id)&&!reserveIds.has(id)&&!starterIds.has(id)),...result.chosen,...input.rosterOrder.filter(id=>!availableIds.has(id))];
-  return {formation:selected.formation.id,starters:result.starters,reserves,rosterOrder,
+  let best: ScoredFormation | undefined;
+  let preferred: ScoredFormation | undefined;
+  for (const formation of formations) {
+    const slots = hasKeeper ? formation.slots : formation.slots.filter(slot => slot.position !== "GK");
+    const rows = slots.map(slot => scoresFor(slot.position));
+    const canPrefer = available.length >= 11 && hasKeeper && formation.id === input.preferredFormation;
+    // An assignment can earn at most the highest score per slot. An unfilled slot contributes zero.
+    // Add in slot order, as below, to preserve the floating-point bound and the first-formation tie break.
+    if (!canPrefer && best && rows.reduce((upper, row) => upper + row.highest, 0) <= best.score) continue;
+    const matrix = rows.map(row => row.row);
+    const indexes = assignment(matrix, chosenWorkspace);
+    const score = indexes.reduce((sum, chosen, slot) => realPlayer[chosen] ? sum + matrix[slot]![chosen]! : sum, 0);
+    const candidate = { formation, slots, indexes, score };
+    if (!best || score > best.score) best = candidate;
+    if (canPrefer) preferred = candidate;
+  }
+  const selected = preferred && preferred.score >= best!.score * 0.99 ? preferred : best!;
+  const starters = selected.slots.flatMap((slot, index) => {
+    const chosen = selected.indexes[index]!;
+    return realPlayer[chosen] ? [{ occurrenceId: available[chosen]!.occurrenceId, position: slot.position,
+      x: slot.x, y: slot.y, roleId: slot.id }] : [];
+  });
+  const chosen = starters.map(player => player.occurrenceId);
+  const style=styleMap[input.preferredStyle??""]??"balanced",reserves=bench(available,new Set(chosen),assess);
+  const availableIds=new Set(available.map(player=>player.occurrenceId)),reserveIds=new Set(reserves),starterIds=new Set(chosen);
+  const rosterOrder=[...reserves,...input.rosterOrder.filter(id=>availableIds.has(id)&&!reserveIds.has(id)&&!starterIds.has(id)),...chosen,...input.rosterOrder.filter(id=>!availableIds.has(id))];
+  return {formation:selected.formation.id,starters,reserves,rosterOrder,
     tactic:{style,posture:"balanced",tempo:"balanced"}};
 }

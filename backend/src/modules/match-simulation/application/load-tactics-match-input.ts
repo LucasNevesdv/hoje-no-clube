@@ -2,7 +2,7 @@ import type { SaveContext } from "../../save-context/domain/model.js";
 import { resolveLineup } from "../../tactics/application/manage-tactics.js";
 import type { ConfirmedLineup, TacticsTransaction } from "../../tactics/application/ports.js";
 import { recommendLineup } from "../../tactics/domain/coach-selection.js";
-import type { CareerOrigin } from "../../tactics/domain/contract-dates.js";
+import { calendarDate, type CareerOrigin } from "../../tactics/domain/contract-dates.js";
 import { normalizeLineupRoles, object, positions, validateLineup } from "../../tactics/domain/lineup.js";
 import { eligibility, type MatchContext } from "../../tactics/domain/player-assessment.js";
 import type { WorldMatchClubData, WorldMatchPreparationData, WorldMatchRosterPlayer } from "../../world-initialization/application/world-state-reader.js";
@@ -12,12 +12,16 @@ import { validateMatchFixture } from "../domain/validate-input.js";
 
 function ratings(value: unknown, keys: readonly string[], occurrenceId: string): Record<string, number | null> {
   const raw = object(value);
-  return Object.fromEntries(keys.flatMap(key => {
-    if (!Object.hasOwn(raw, key)) return [];
+  const result: Record<string, number | null> = {};
+  for (const key of keys) {
+    if (!Object.hasOwn(raw, key)) continue;
     const rating = raw[key];
-    if (rating === null || typeof rating === "number") return [[key, rating]];
-    throw new MatchSimulationError("match_player_profile_invalid", "O catálogo forneceu uma avaliação sem escala numérica.", { occurrenceId, key });
-  }));
+    if (rating !== null && typeof rating !== "number") {
+      throw new MatchSimulationError("match_player_profile_invalid", "O catálogo forneceu uma avaliação sem escala numérica.", { occurrenceId, key });
+    }
+    result[key] = rating;
+  }
+  return result;
 }
 
 function playerProfile(player: WorldMatchRosterPlayer, eligible: boolean): MatchPlayer {
@@ -39,14 +43,32 @@ function playerProfile(player: WorldMatchRosterPlayer, eligible: boolean): Match
 
 export type MatchLineupSelector = (input: Parameters<typeof recommendLineup>[0], clubId: string) => ReturnType<typeof recommendLineup>;
 
+type MatchEligibility = (player: WorldMatchRosterPlayer, clubId: string, worldDate: string, match: MatchContext) => ReturnType<typeof eligibility>;
+
+/** Date parsing is reusable within one roster snapshot; the expiration anchor belongs to that career only. */
+export function createMatchEligibility(origin: CareerOrigin | null): MatchEligibility {
+  const parsed = new Map<string, string | null>();
+  const initialYears = new Map<number, string>();
+  const readDate = (value: unknown) => {
+    if (typeof value !== "string") return null;
+    const prior = parsed.get(value);
+    if (prior !== undefined) return prior;
+    const effective = calendarDate(value);
+    if (parsed.size < 512) parsed.set(value, effective);
+    return effective;
+  };
+  return (player, clubId, worldDate, match) => eligibility(player, clubId, worldDate, origin, match, readDate, initialYears);
+}
+
 function buildSide(fixture: MatchFixture, origin: CareerOrigin | null, worldDate: string, club: WorldMatchClubData,
-  opponentClubId: string, confirmed: ConfirmedLineup | null, select: MatchLineupSelector = input => recommendLineup(input)): MatchTeam {
+  opponentClubId: string, confirmed: ConfirmedLineup | null, select: MatchLineupSelector = input => recommendLineup(input),
+  evaluate: MatchEligibility = (player, id, on, match) => eligibility(player, id, on, origin, match)): MatchTeam {
   const match: MatchContext = {
     matchId: fixture.matchId, editionId: fixture.editionId, competitionId: fixture.competitionId,
     date: fixture.date, opponentClubId
   };
   const checked = club.players.map(player => ({
-    ...player, availability: eligibility(player, club.id, worldDate, origin, match)
+    ...player, availability: evaluate(player, club.id, worldDate, match)
   }));
   const available = checked.filter(player => player.availability.status === "eligible");
   // Legacy lineups can omit role IDs. Normalize the attempt copy and validate the stored selections before filtering eligibility.
@@ -117,12 +139,13 @@ export async function readMatchRosterSnapshot(reader: MatchPreparationReader, co
   return { ...world, confirmed };
 }
 
-export function buildMatchTeams(snapshot: MatchRosterSnapshot, fixture: MatchFixture, select?: MatchLineupSelector) {
+export function buildMatchTeams(snapshot: MatchRosterSnapshot, fixture: MatchFixture, select?: MatchLineupSelector,
+  evaluate = createMatchEligibility(snapshot.origin)) {
   const { worldDate, origin, clubs, confirmed } = snapshot;
   const sideFor = (fixture: MatchFixture, clubId: string, otherClubId: string) => {
     const club = clubs.get(clubId);
     if (!club || club.id !== clubId) throw new MatchSimulationError("match_team_invalid", "Clube ausente na preparação do lote.", clubId);
-    return buildSide(fixture, origin, worldDate, club, otherClubId, confirmed.get(clubId) ?? null, select);
+    return buildSide(fixture, origin, worldDate, club, otherClubId, confirmed.get(clubId) ?? null, select, evaluate);
   };
   return {
     home: sideFor(fixture, fixture.homeClubId, fixture.awayClubId),
@@ -133,5 +156,7 @@ export function buildMatchTeams(snapshot: MatchRosterSnapshot, fixture: MatchFix
 /** Fixtures share the caller's save snapshot. The original order is kept in the output. */
 export async function loadTacticsMatchInputs(reader: MatchPreparationReader, context: SaveContext, fixtures: readonly MatchFixture[]) {
   const snapshot = await readMatchRosterSnapshot(reader, context, fixtures);
-  return snapshot ? fixtures.map(fixture => buildMatchTeams(snapshot, fixture)) : [];
+  if (!snapshot) return [];
+  const evaluate = createMatchEligibility(snapshot.origin);
+  return fixtures.map(fixture => buildMatchTeams(snapshot, fixture, undefined, evaluate));
 }

@@ -22,37 +22,61 @@ export function adaptationMaterial(player: AssessmentPlayer) {
     positions.map(position => byPosition[position]), assessmentKeys.map(key => attributes[key])];
 }
 const rating=(v:unknown):v is number=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=100;
-export function adaptation(player:AssessmentPlayer,position:Position) {
+function projectPosition(player: AssessmentPlayer, position: Position, used?: string[]) {
   const role=position===player.primaryPosition?"primary":player.secondaryPositions.includes(position)?"secondary":"improvised";
   const supplied=object(player.overallByPosition)[position];
-  const attrs=object(player.attributes);
-  const used=relevant[positionSector(position)].filter(key=>rating(attrs[key]));
   let projected:number;let source:string;
   if(rating(supplied)){projected=supplied;source="effective_overall_by_position";}
   else if(role==="primary"){projected=player.overall;source="effective_general_overall";}
   else {
     const factor=role==="secondary"?0.95:position==="GK"||player.primaryPosition==="GK"?0.2:0.7;
-    const mean=used.length?used.reduce((sum,key)=>sum+Number(attrs[key]),0)/used.length:null;
+    const attrs = object(player.attributes);
+    let sum = 0, count = 0;
+    for (const key of relevant[positionSector(position)]) {
+      const value = attrs[key];
+      if (rating(value)) {
+        sum += value;
+        count++;
+        used?.push(key);
+      }
+    }
+    const mean = count ? sum / count : null;
     projected=mean===null?player.overall*factor:Math.min(player.overall*factor,(player.overall*factor+mean)/2);
     source=mean===null?"role_fallback_estimate":"effective_attributes_estimate";
   }
-  projected=Math.max(0,Math.min(100,Math.round(projected)));
-  return {position,role,projectedOverall:projected,generalOverall:player.overall,loss:Math.max(0,player.overall-projected),source,
-    attributesUsed:source==="effective_attributes_estimate"?used:[],missingAttributes:relevant[positionSector(position)].filter(key=>!rating(attrs[key])),modelVersion:1};
+  return { role, projectedOverall: Math.max(0, Math.min(100, Math.round(projected))), source } as const;
 }
-export function eligibility(player:AssessmentPlayer,clubId:string,worldDate:string,origin:CareerOrigin|null,match:MatchContext|null) {
+
+export function adaptationScore(player: AssessmentPlayer, position: Position) {
+  const { role, projectedOverall } = projectPosition(player, position);
+  return { role, projectedOverall };
+}
+
+export function adaptation(player:AssessmentPlayer,position:Position) {
+  const attributesUsed: string[] = [];
+  const { role, projectedOverall, source } = projectPosition(player, position, attributesUsed);
+  const attrs = object(player.attributes);
+  return {position,role,projectedOverall,generalOverall:player.overall,loss:Math.max(0,player.overall-projectedOverall),source,
+    attributesUsed,missingAttributes:relevant[positionSector(position)].filter(key=>!rating(attrs[key])),modelVersion:1};
+}
+export function eligibility(player:AssessmentPlayer,clubId:string,worldDate:string,origin:CareerOrigin|null,match:MatchContext|null,
+  readDate = date, initialYearEndCache?: Map<number, string>) {
   const on=match?.date??worldDate;const reasons:string[]=[];const state=object(player.initialState);
-  const contract=resolveContractDates(player.contractData,player.contract,origin);
+  const contract=resolveContractDates(player.contractData,player.contract,origin,initialYearEndCache,readDate);
   const {startsOn,endsOn}=contract;
   if(player.clubId!==clubId||!player.contract)reasons.push("not_contracted_to_club");
-  else if(hasInvalidExplicitContractDates(player.contractData))reasons.push("contract_dates_unknown");
+  else if(hasInvalidExplicitContractDates(player.contractData,readDate))reasons.push("contract_dates_unknown");
   else if(startsOn!==null&&on<startsOn || endsOn!==null&&on>=endsOn)reasons.push("contract_not_active_on_date");
   else if(!startsOn||!endsOn)reasons.push("contract_dates_unknown");
-  const returnDate=[state.injuryUntil,state.previsaoRetorno,state.returnDate].find(value=>typeof value==="string"&&date(value)!==null);
+  const returnDate=[state.injuryUntil,state.previsaoRetorno,state.returnDate].find(value=>typeof value==="string"&&readDate(value)!==null);
   // A forecast is informational; only an explicit recovered state makes the athlete available.
   if(state.lesionado===true)reasons.push("injured");
   const suspensions=Array.isArray(state.suspensions)?state.suspensions.map(object):[];
-  const active=suspensions.filter(s=>typeof s.competitionId==="string"&&typeof s.editionId==="string"&&typeof s.remainingMatches==="number"&&s.remainingMatches>0&&(!date(s.effectiveFrom)||on>=date(s.effectiveFrom)!));
+  const active=suspensions.filter(s=>{
+    if(typeof s.competitionId!=="string" || typeof s.editionId!=="string" || typeof s.remainingMatches!=="number" || !(s.remainingMatches>0))return false;
+    const effective=readDate(s.effectiveFrom);
+    return !effective||on>=effective;
+  });
   const relevant=match?active.filter(s=>s.competitionId===match.competitionId&&s.editionId===match.editionId):active;
   if(relevant.length)reasons.push(match?"suspended_in_competition":"suspended_pending_competition");
   const suspendedCompetitions=relevant.map(s=>({competitionId:String(s.competitionId),editionId:String(s.editionId),remainingMatches:Number(s.remainingMatches)}));

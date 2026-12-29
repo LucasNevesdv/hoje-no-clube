@@ -1,5 +1,5 @@
 import { positionSector, type Sector, type TacticalChoice } from "../../tactics/domain/lineup.js";
-import { adaptation, compatibility } from "../../tactics/domain/player-assessment.js";
+import { adaptationScore, compatibility } from "../../tactics/domain/player-assessment.js";
 import type { MatchPlayer, MatchSlot, MatchTeam, PossessionDiagnostic, Zone } from "./model.js";
 
 const attributes = {
@@ -34,7 +34,7 @@ function observedSkill(player: MatchPlayer, aliases: readonly string[]): number 
 }
 
 export function activePlayer(player: MatchPlayer, slot: MatchSlot): ActivePlayer {
-  const assessed = adaptation({
+  const assessed = adaptationScore({
     ...player,
     secondaryPositions: [...player.secondaryPositions],
     overallByPosition: player.overallByPosition,
