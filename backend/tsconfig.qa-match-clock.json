@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "../dist/qa-match-clock"
+  },
+  "include": ["tests/qa/match-simulation-r3-qa-publication.ts"]
+}

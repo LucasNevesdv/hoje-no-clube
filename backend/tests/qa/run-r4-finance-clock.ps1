@@ -6,7 +6,8 @@ param(
   [Parameter(Mandatory)][string]$Manifest,
   [Parameter(Mandatory)][string]$OutputDirectory,
   [Parameter(Mandatory)][ValidatePattern('^r4-[a-z0-9-]+$')][string]$Label,
-  [switch]$FinancialOverlap
+  [switch]$FinancialOverlap,
+  [switch]$CompiledProjection
 )
 
 $ErrorActionPreference = 'Stop'
@@ -37,6 +38,11 @@ try {
   $env:E2E_RETAIN_TEST_ACCOUNTS = '1'
   $env:FUTEBAS_AI_PREPARE_BACKGROUND = '0'
   $env:FUTEBAS_TASK029_FINANCIAL_LOAD = if ($FinancialOverlap) { '1' } else { '0' }
+  $env:FUTEBAS_QA_COMPILED_PROJECTION = if ($CompiledProjection) { '1' } else { '0' }
+  if ($CompiledProjection) {
+    node node_modules/typescript/bin/tsc -p backend/tsconfig.qa-match-clock.json
+    if ($LASTEXITCODE) { throw 'Falha na compilação do executor de QA' }
+  }
   $env:FUTEBAS_TASK029_CLOCK_MANIFEST = $manifestPath
   $env:FUTEBAS_TASK029_CLOCK_OUTPUT = Join-Path $outputPath "clock-$Label-browser.json"
   $env:E2E_C5_STAGE_LOG_PATH = Join-Path $outputPath "clock-$Label-worker.ndjson"

@@ -36,9 +36,12 @@ function startProjection(probe: Probe, trial: number) {
   const selection = probe.source === "synthetic_stress"
     ? ["synthetic-session", "", "", "", "32"]
     : ["official-clock", probe.manifest, String(trial)];
-  const child = fork(resolve("backend/tests/qa/match-simulation-r3-qa-publication.ts"),
+  const compiled = process.env.FUTEBAS_QA_COMPILED_PROJECTION === "1";
+  const entry = compiled ? "dist/qa-match-clock/tests/qa/match-simulation-r3-qa-publication.js"
+    : "backend/tests/qa/match-simulation-r3-qa-publication.ts";
+  const child = fork(resolve(entry),
     ["55450", "futebas_t029r3qa55450", ...selection],
-    { execArgv: ["--import", "tsx"], stdio: ["ignore", "ignore", "inherit", "ipc"] });
+    { execArgv: compiled ? [] : ["--import", "tsx"], stdio: ["ignore", "ignore", "inherit", "ipc"] });
   const exited = once(child, "exit");
   function receive<T>(type: string): Promise<T> {
     return new Promise((accept, reject) => {
@@ -221,6 +224,7 @@ test("TASK-029 · referência real do avanço normal", async ({ page, context })
             status: acceptance.status(), jobId: response.job?.id ?? response.result?.job?.id ?? null,
             acceptedMs: marks.accepted === null ? null : marks.accepted - marks.click, usefulMs, fullMs, combinedMs, worldReadyMs,
             projection, initializationMs, startedProbeOnClick: Boolean(plan) && (isSynthetic ? !reusedProbe : trial === 1),
+            ...(plan && { projectionRuntime: process.env.FUTEBAS_QA_COMPILED_PROJECTION === "1" ? "compiled-node" : "tsx" }),
             ...(isSynthetic && { reusedProbe, syntheticRun: syntheticRuns }),
             marginTo1500Ms: 1500 - (combinedMs ?? advanceMs), exceeded: (combinedMs ?? advanceMs) > (plan ? 1500 : scenario.maxMs),
             exceededFinancialReference: scenario.kind === "finance" && advanceMs > scenario.maxMs, display });
