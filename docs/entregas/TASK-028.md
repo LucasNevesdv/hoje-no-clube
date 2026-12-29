@@ -65,5 +65,5 @@ Abra `C:\w\t028r3` no VS Code. Com a configuração de desenvolvimento local do 
 Na R2, os QAs de prova foram isolados e o checkout original em `C:\Pj\FUTEBAS`, a árvore da R4 e os saves pessoais foram preservados.
 
 - TASK-027 `APROVADA`, com aceite pessoal no commit documental separado `077668c27e7fb54ff7157e6c3798adb0a79e4ffd`.
-- TASK-028 R3 `PRONTA_PARA_REVISAO`, com aceite pessoal em aberto.
+- TASK-028 R3 `APROVADA`, com [aceite pessoal de Lucas em 29/12/2026](../decisoes/2026-12-29-aceite-task-028-r3.md).
 - TASK-029 `NAO_INICIADA`.
