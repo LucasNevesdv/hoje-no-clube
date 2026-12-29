@@ -138,24 +138,21 @@ export class PostgresDailyFinanceWriter {
     mark('outboxMs');
     recordRows('aiDailyPostings', aiDailyPostings.length, 5000);
     for (const batch of chunks(aiDailyPostings)) {
-      const result = await this.measuredQuery(
-        `INSERT INTO save_finance_ai_daily_postings(account_id,save_id,source_sha256,
-           club_id,competence,due_date,posted_game_date,event_id,tv_cents,sponsor_cents,
-           player_salary_cents,staff_salary_cents,player_paid_override_cents,
-           staff_paid_override_cents,tv_count,sponsor_count,player_salary_count,staff_salary_count)
-         SELECT $1,$2,$3,r."clubId",r.competence::date,r."dueDate"::date,r."postedGameDate"::date,
-           r."eventId"::uuid,r."tvCents"::bigint,r."sponsorCents"::bigint,
-           r."playerSalaryCents"::bigint,r."staffSalaryCents"::bigint,
-           r."playerPaidOverrideCents"::bigint,r."staffPaidOverrideCents"::bigint,
-           r."tvCount",r."sponsorCount",r."playerSalaryCount",r."staffSalaryCount"
-         FROM jsonb_to_recordset($4::jsonb) AS r("clubId" text,competence text,
-           "dueDate" text,"postedGameDate" text,"eventId" text,"tvCents" text,"sponsorCents" text,
-           "playerSalaryCents" text,"staffSalaryCents" text,
-           "playerPaidOverrideCents" text,"staffPaidOverrideCents" text,
-           "tvCount" integer,"sponsorCount" integer,"playerSalaryCount" integer,
-           "staffSalaryCount" integer)`,
-        [context.accountId,context.saveId,career.catalogVersion,serialize(batch)]);
-      if (result.rowCount !== batch.length) throw new Error('FINANCE_AI_DAILY_POSTING_WRITE_CONFLICT');
+      const lines = batch.map(posting => csvRow([
+        context.accountId, context.saveId, career.catalogVersion, posting.clubId, posting.competence,
+        posting.dueDate, posting.postedGameDate, posting.eventId, posting.tvCents, posting.sponsorCents,
+        posting.playerSalaryCents, posting.staffSalaryCents, posting.playerPaidOverrideCents,
+        posting.staffPaidOverrideCents, posting.tvCount, posting.sponsorCount, posting.playerSalaryCount,
+        posting.staffSalaryCount
+      ])).join('');
+      if (diagnosticCounts) diagnosticCounts['diagnostics.aiDailyPostings.copyUtf8Bytes'] =
+        (diagnosticCounts['diagnostics.aiDailyPostings.copyUtf8Bytes'] ?? 0) + Buffer.byteLength(lines);
+      const count = await this.measuredCopy(
+        'COPY save_finance_ai_daily_postings(account_id,save_id,source_sha256,club_id,competence,due_date,' +
+        'posted_game_date,event_id,tv_cents,sponsor_cents,player_salary_cents,staff_salary_cents,' +
+        'player_paid_override_cents,staff_paid_override_cents,tv_count,sponsor_count,player_salary_count,' +
+        'staff_salary_count) FROM STDIN WITH (FORMAT csv)', lines);
+      if (count !== batch.length) throw new Error('FINANCE_AI_DAILY_POSTING_WRITE_CONFLICT');
     }
     mark('aiDailyPostingsMs');
     recordRows('aiLateSettlements',aiLateSettlements.length,5000);
