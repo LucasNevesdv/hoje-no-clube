@@ -125,7 +125,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | DAT-008 | APROVADA | [Bolívia](../../entregas/DAT-008.md) | 16 em 2027, San Juan com 26 atletas, 141 títulos documentados, 68 decisões novas, uma reutilizada e 43 pares separados. |
 | DAT-009 | APROVADA | [Bósnia e Herzegovina](../../entregas/DAT-009.md) | 10 + 16 + 14, 329 placares conferidos, 180 títulos documentados e 192 pares revisados. |
 | DAT-010 | APROVADA | [Brasil](../../entregas/DAT-010.md) | 160 clubes, 27 elites estaduais, Copa com 175, 4.243 pares e 3.011 títulos documentados. |
-| DAT-011 | EM_ANDAMENTO | — | — |
+| DAT-011 | PRONTA_PARA_REVISAO | [Bulgária](../../entregas/DAT-011.md) | 32 clubes, 280 placares, 10 adiamentos, 108 pares e 384 títulos documentados. |
 | DAT-012 | NAO_INICIADA | — | — |
 | DAT-013 | NAO_INICIADA | — | — |
 | DAT-014 | NAO_INICIADA | — | — |

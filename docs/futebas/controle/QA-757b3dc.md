@@ -373,3 +373,7 @@ As três tabelas oficiais conferem com os 329 resultados, considerando a deduç�
 A TASK-006 em PostgreSQL isolado conferiu 348 pares decididos e a reaplicação das 337 decisões novas. Os 4.243 pares têm tratamento registrado. Preservados 33 livres e previstas 15 promoções da base. A TASK-007 aceitou os três recortes, inclusive o consolidado com 3.613 títulos por ID. O controle negativo rejeitou referência a clube inexistente.
 
 Conferidos 27 estaduais, 380 jogos da Série A, 64 da tabela paulista e a composição da Copa com 175 clubes. Sem partidas ou sorteios executados. O [relatório](../../entregas/DAT-010.md) identifica as adaptações e as condições de integração dos complementos.
+
+## DAT-011 · Bulgária · 29/12/2026
+
+Conferidos 596 registros de atletas, 108 pares de identidade, 32 clubes, 280 resultados e dez adiamentos. A TASK-006 em PostgreSQL isolado aceitou 86 decisões novas e reconheceu as 86 reaplicações. A TASK-007 aceitou os dez catálogos revisados pelas decisões mundiais de reservas e Supercopa, a Bulgária, a junção com seus títulos e o consolidado de 11 países com 3.904 títulos por ID. O controle negativo rejeitou o clube inexistente. Sem sorteio ou simulação. [Relatório](../../entregas/DAT-011.md).
