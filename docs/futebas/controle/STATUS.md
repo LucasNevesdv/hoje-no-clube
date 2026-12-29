@@ -126,8 +126,8 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | DAT-009 | APROVADA | [Bósnia e Herzegovina](../../entregas/DAT-009.md) | 10 + 16 + 14, 329 placares conferidos, 180 títulos documentados e 192 pares revisados. |
 | DAT-010 | APROVADA | [Brasil](../../entregas/DAT-010.md) | 160 clubes, 27 elites estaduais, Copa com 175, 4.243 pares e 3.011 títulos documentados. |
 | DAT-011 | APROVADA | [Bulgária](../../entregas/DAT-011.md) | 32 clubes, 280 placares, 10 adiamentos, 108 pares e 384 títulos documentados. |
-| DAT-012 | PRONTA_PARA_REVISAO | [Angola](../../entregas/DAT-012.md) | 41 clubes, 825 atletas, 191 placares, 127 pares e 177 títulos documentados. |
-| DAT-013 | NAO_INICIADA | — | — |
+| DAT-012 | APROVADA | [Angola](../../entregas/DAT-012.md) | 41 clubes, 825 atletas, 191 placares, 127 pares e 177 títulos documentados. |
+| DAT-013 | EM_ANDAMENTO | — | — |
 | DAT-014 | NAO_INICIADA | — | — |
 | DAT-015 | NAO_INICIADA | — | — |
 | DAT-016 | NAO_INICIADA | — | — |
