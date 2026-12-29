@@ -60,7 +60,7 @@ for (const {name,input} of selected) {
   const signed=scores.map(s=>{const [a,b]=s.split("x").map(Number);return Math.sign(a-b)});
   if(["70-70","85-35"].includes(name)) comparisons.set(name,signed);
   const base=name.startsWith("85-")?"85-35":"70-70";
-  const paired=comparisons.has(base) && base!==name ? {against:base,...pairedWins(comparisons.get(base),signed)} : null;
+  const paired=comparisons.has(base) && base!==name ? {against:base,perspective:name==="70-70-away"?"original A away":"home",...pairedWins(comparisons.get(base),name==="70-70-away"?signed.map(margin=>-margin):signed,selected.length)} : null;
   const report={manifest,name,blocks,regulationScores:scores.join(","),...outcomes,paired,extremeSeeds,critical,observations:training||ref?null:finishObservation(o)};
   writeFileSync(join(opts.out,name+".json"),JSON.stringify(report)+"\n");
   const row={name,n,outcomes:outcomes.outcomes.map(s=>s.count),maxMargin:greatest,distinct:outcomes.distinct};

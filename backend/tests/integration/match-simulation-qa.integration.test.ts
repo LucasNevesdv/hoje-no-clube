@@ -234,6 +234,13 @@ it("M18 adaptador real congela ocorrências e tática do PostgreSQL nos dois for
     const [stored] = await readReceipt(scope, idempotencyKey);
     expect(stored?.command_id).toBe(pending.attemptId);
     expect(stored?.result.seedHex).toMatch(/^[a-f0-9]{32}$/);
+    const nextKey = randomUUID();
+    const next = await app.prepare(scope, { idempotencyKey: nextKey, expectedRevision: BigInt(before.revision),
+      fixture: { ...fixture, date: before.game_date, matchId: fixture.matchId + "-return" } });
+    const [second] = await readReceipt(scope, nextKey);
+    expect(next.attemptId).not.toBe(pending.attemptId);
+    expect(second?.result.seedHex).toMatch(/^[a-f0-9]{32}$/);
+    expect(second?.result.seedHex).not.toBe(stored!.result.seedHex);
     const source = stored!.result.input;
     for (const side of ["home", "away"] as const) {
       const real = await composition.worldStateReader.getRoster(scope, source[side].clubId);
