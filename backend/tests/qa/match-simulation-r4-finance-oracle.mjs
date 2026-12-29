@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
 import { URL } from "node:url";
 import pg from "pg";
+import { readFinanceReceipts } from "./match-simulation-r4-finance-receipts.mjs";
 
 const official = "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987";
 const knownClusters = new Map([
@@ -25,7 +26,7 @@ function digest(value) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 
-async function snapshot(client, item, gameDate) {
+async function snapshot(client, item, gameDate, component) {
   assert.match(item.login, /^qa_t029_clock_[a-f0-9]{32}$/);
   assert.match(item.saveId, /^[a-f0-9-]{36}$/);
   const { rows: [owner] } = await client.query(`SELECT s.account_id, s.world_model AS model, s.revision::text,
@@ -40,7 +41,13 @@ async function snapshot(client, item, gameDate) {
   assert.equal(state.date, gameDate);
   assert.equal(state.seed, "2a".repeat(32));
   const scope = [account, item.saveId];
+  if (component === "receipts") return { trial: item.trial, state, receipts: await readFinanceReceipts(client, ...scope) };
   const query = async sql => (await client.query(sql, scope)).rows;
+  if (component === "openings") {
+    const openings = await query(`SELECT club_id, source_sha256, opening_balance_cents, opening_source, source_reference
+      FROM save_finance_openings WHERE account_id=$1 AND save_id=$2 ORDER BY club_id COLLATE "C"`);
+    return { trial: item.trial, state, openings };
+  }
   const clubs = await query(`SELECT c.id AS club,
       COALESCE(o.opening_balance_cents, s1.balance_cents,
         (v.field_overrides->>'balanceCents')::bigint, b.balance_cents)::text AS opening,
@@ -108,7 +115,7 @@ async function snapshot(client, item, gameDate) {
   return { trial: item.trial, state, clubs, postings, late, obligations, movements, alerts, history };
 }
 
-async function capture(port, manifestPath, gameDate, output) {
+async function capture(port, manifestPath, gameDate, output, component) {
   assert(knownClusters.has(port));
   assert(manifestPath.endsWith(".private.json"));
   assert.match(gameDate, /^\d{4}-\d{2}-\d{2}$/);
@@ -130,14 +137,17 @@ async function capture(port, manifestPath, gameDate, output) {
     assert.deepEqual(identity, { cluster: knownClusters.get(port), port, role: "futebas_migrator",
       owner: "futebas_migrator", marker: "futebas:task-004:test", read_only: "on" });
     const scopes = [];
-    for (const item of manifest.cases) scopes.push(await snapshot(client, item, gameDate));
+    for (const item of manifest.cases) scopes.push(await snapshot(client, item, gameDate, component));
     assert(scopes.length > 0);
     await client.query("COMMIT");
     const result = { catalog: official, gameDate, cases: scopes };
     writeJson(output, result);
-    console.info(JSON.stringify({ date: gameDate, port, trials: scopes.length,
-      clubs: scopes.map(scope => scope.clubs.length), obligations: scopes.map(scope => scope.obligations.length),
-      postings: scopes.map(scope => scope.postings.length), digest: digest(result) }));
+    const counts = component === "receipts" ? { receipts: scopes.map(scope => scope.receipts.commands.length),
+      events: scopes.map(scope => scope.receipts.events), settledCents: scopes.map(scope => scope.receipts.settledCents) }
+      : component === "openings" ? { openings: scopes.map(scope => scope.openings.length) }
+      : { clubs: scopes.map(scope => scope.clubs.length), obligations: scopes.map(scope => scope.obligations.length),
+        postings: scopes.map(scope => scope.postings.length) };
+    console.info(JSON.stringify({ date: gameDate, port, trials: scopes.length, ...counts, digest: digest(result) }));
   } finally {
     client.release();
     await pool.end();
@@ -256,6 +266,10 @@ function statements(before, after, competence) {
 const [action, ...args] = process.argv.slice(2);
 if (action === "capture") {
   await capture(...args);
+} else if (action === "receipt-capture") {
+  await capture(...args, "receipts");
+} else if (action === "opening-capture") {
+  await capture(...args, "openings");
 } else if (action === "compare") {
   const before = readJson(args[0]);
   const after = readJson(args[1]);
@@ -268,8 +282,11 @@ if (action === "capture") {
       assert.equal(digest(reference[field]), digest(candidate[field]), `Passagem ${index + 1}, campo ${field}`);
     }
   }
+  const counts = before.cases[0]?.receipts ? { receipts: after.cases.map(scope => scope.receipts.commands.length) }
+    : before.cases[0]?.openings ? { openings: after.cases.map(scope => scope.openings.length) }
+    : { clubs: after.cases.length * 3326 };
   console.info(JSON.stringify({ date: before.gameDate, trials: after.cases.length,
-    clubs: after.cases.length * 3326, identical: true, digest: digest(after) }));
+    ...counts, identical: true, digest: digest(after) }));
 } else if (action === "statement") {
   const [beforePath, afterPath, competence, output] = args;
   const before = readJson(beforePath);
@@ -281,5 +298,5 @@ if (action === "capture") {
   console.info(JSON.stringify({ competence, trials: result.length, clubs: result.length * 3326,
     digest: createHash("sha256").update(encoded).digest("hex") }));
 } else {
-  throw new Error("Use capture PORT MANIFEST DATE OUTPUT, compare REFERENCE CANDIDATE ou statement BEFORE AFTER COMPETENCE OUTPUT");
+  throw new Error("Use capture, receipt-capture ou opening-capture PORT MANIFEST DATE OUTPUT, compare REFERENCE CANDIDATE ou statement BEFORE AFTER COMPETENCE OUTPUT");
 }

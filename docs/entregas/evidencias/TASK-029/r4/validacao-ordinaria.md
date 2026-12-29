@@ -4,6 +4,8 @@ No SHA `95d665d15fa71b296aa720ab4bc7f213bed81dcd`, o Vitest executou 679 testes 
 
 No navegador com a base reutilizada, o Playwright concluiu 53 testes em 9,6 min. Dois testes condicionais ficaram pulados. O monitor reconheceu um HTTP 5xx previsto na injeção de falha e zero inesperados. O resultado registrado aqui corresponde ao SHA indicado. [CI do mesmo SHA concluída com sucesso](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52580289400)
 
+Na primeira passagem do navegador sobre uma base nova, a configuração de QA iniciou a exclusão das contas sintéticas depois de cada teste. A coordenação cancelou a exclusão em cascata na porta descartável 55464 depois de mais de sete minutos na limpeza do cenário dos escudos. Essa passagem terminou com 49 testes aprovados, uma falha na limpeza, dois pulados e três sem execução no grupo serial. O monitor registrou zero 5xx inesperados. Para a repetição completa, o runner local usa a opção de retenção das contas sintéticas prevista no E2E e um novo cluster dedicado.
+
 Uma execução anterior em `a5303f6` falhou em um E2E de elenco ao limpar o filtro “Alex” depois de voltar da ficha do jogador. A CI registrou o campo ainda preenchido após 5 s. A suíte local com a base reutilizada e a CI de `95d665d` passaram nesse cenário. A falha anterior continua registrada, sem atribuição causal a uma alteração da R4. [Execução anterior](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52579824373)
 
 ## Contraprovas da escalação e dos lançamentos
