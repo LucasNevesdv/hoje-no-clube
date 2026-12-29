@@ -1,3 +1,4 @@
+import { worldAdvanceChannel } from "./world-advance-notifications.js";
 import type { Pool, QueryResultRow } from "pg";
 import type { SaveContext } from "../../../save-context/domain/model.js";
 import type { PostgresQueryExecutor } from "../../../save-context/infrastructure/postgres/postgres-transaction.js";
@@ -201,7 +202,7 @@ export class PostgresWorldTimeStore implements WorldTimeStore {
   async insertJob(context: SaveContext, jobId: string, key: string, revision: string, from: string, target: string) {
     await this.executor.query(`INSERT INTO save_world_advance_jobs
       (id,account_id,save_id,request_key,requested_revision,origin_date,target_date,cursor_date,status)
-      VALUES($1,$2,$3,$4,$5,$6,$7,$6,'accepted')`,
+      VALUES($1,$2,$3,$4,$5,$6,$7,$6,'accepted') RETURNING pg_notify('${worldAdvanceChannel}', '')`,
     [jobId,context.accountId,context.saveId,key,revision,from,target]);
   }
 

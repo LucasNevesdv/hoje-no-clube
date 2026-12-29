@@ -49,6 +49,7 @@ const composition = createBackendComposition(options.target);
 let stopping = false;
 let runningStep: Promise<boolean> | null = null;
 let closing: Promise<void> | null = null;
+let listener: ReturnType<typeof composition.worldAdvanceNotifications> | undefined;
 let pollTimer: NodeJS.Timeout | undefined;
 
 async function close(signal: string): Promise<void> {
@@ -57,6 +58,7 @@ async function close(signal: string): Promise<void> {
   if (pollTimer) clearTimeout(pollTimer);
   closing = (async () => {
     if (runningStep) await runningStep.catch(() => false);
+    await listener?.close().catch(() => undefined);
     await composition.close();
     flushProfile();
     console.info(`Worker encerrado (${signal}).`);
@@ -130,12 +132,15 @@ try {
     while (worked && !stopping) worked = await run();
     await close("execução única");
   } else {
+    let wakePending = false;
     const schedule = (delayMs: number) => {
       if (stopping) return;
+      clearTimeout(pollTimer);
       pollTimer = setTimeout(() => { void poll(); }, delayMs);
     };
     const poll = async () => {
       if (runningStep || stopping) return;
+      wakePending = false;
       runningStep = run();
       let worked = false;
       try {
@@ -145,8 +150,18 @@ try {
       } finally {
         runningStep = null;
       }
-      schedule(worked ? 0 : IDLE_POLL_INTERVAL_MS);
+      schedule(worked || wakePending ? 0 : IDLE_POLL_INTERVAL_MS);
     };
+    listener = composition.worldAdvanceNotifications(() => {
+      wakePending = true;
+      if (!runningStep) schedule(0);
+    });
+    try {
+      await listener.start();
+    } catch {
+      console.warn("Sinal de avanço indisponível. A fila continua ativa por polling.");
+      await listener.close().catch(() => undefined);
+    }
     await poll();
   }
 } catch (error) {

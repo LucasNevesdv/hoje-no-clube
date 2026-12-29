@@ -1,3 +1,4 @@
+import { worldAdvanceNotifications } from "../modules/world-time/infrastructure/postgres/world-advance-notifications.js";
 import { createSaveContextApplication } from "../modules/save-context/application/index.js";
 import { createSaveLifecycleApplication } from "../modules/save-context/application/use-cases/manage-saves.js";
 import { createAuthApplication } from "../modules/auth/application/index.js";
@@ -125,6 +126,7 @@ export function createBackendComposition(target: DatabaseTarget = "development")
     financeObligationWorker,
     aiPayrollPreparer,
     worldAdvance,
+    worldAdvanceNotifications: (wake: () => void) => worldAdvanceNotifications(runtimeDatabaseUrl, wake),
     authApplication,
     verifyRuntimeDatabase: () => verifyDatabaseIdentity(pool, target, "futebas_app"),
     close: () => pool.end()
