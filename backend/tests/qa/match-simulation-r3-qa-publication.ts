@@ -467,7 +467,7 @@ async function versionEnvelopeFaults() {
   const match = calendarMatchKey(fixture);
   const roster = day.roster!;
   const expected = qaBatchAttempt(79600);
-  const versions = { engineVersion: MATCH_ENGINE_VERSION, parametersVersion: MATCH_PARAMETERS_VERSION };
+  const versions = { engineVersion: MATCH_ENGINE_VERSION, parametersVersion: MATCH_PARAMETERS_VERSION } as const;
   const cleanAttempts = new Map([[match, { ...expected, versions }]]);
   const clean = capturePublicationBinding(day, cleanAttempts);
   const teams = buildMatchTeams(roster, fixture);
