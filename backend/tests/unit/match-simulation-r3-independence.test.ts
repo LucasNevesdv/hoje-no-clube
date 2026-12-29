@@ -1,17 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { simulateMatchBatch, simulateSeededMatch, type MatchSimulationJob } from "../../src/modules/match-simulation/application/index.js";
-import { decodeMatchTimeline, MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION } from "../../src/modules/match-simulation/domain/index.js";
+import { decodeMatchTimeline } from "../../src/modules/match-simulation/domain/index.js";
 import { deepFreeze, qaMatch, qaSeed, qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
 
 describe("independência entre partidas da TASK-029 R3", () => {
-  it("permite dez vitórias legítimas seguidas do azarão e preserva todos os fatos em outras ordens", () => {
+  it.each([
+    [2, [78027, 78050, 78096, 78099, 78136, 78138, 78144, 78158, 78179, 78231]],
+    [3, [78040, 78049, 78050, 78081, 78096, 78098, 78099, 78100, 78101, 78123]]
+  ] as const)("V%i permite dez vitórias legítimas seguidas do azarão e preserva todos os fatos em outras ordens", (version, directed) => {
     const fixture = qaMatch(qaTeam("favorito", 78), qaTeam("azarao", 61));
     // Prova dirigida de possibilidade. Sementes selecionadas individualmente entre 78000 e 78231.
     // A frequência imparcial de zebras é medida em outro ensaio com sementes pré-fixadas.
-    const directed = [78027, 78050, 78096, 78099, 78136, 78138, 78144, 78158, 78179, 78231];
+
     const job = (index: number): MatchSimulationJob => deepFreeze({
       seedHex: qaSeed(index),
-      input: { ...fixture, engineVersion: MATCH_ENGINE_VERSION, parametersVersion: MATCH_PARAMETERS_VERSION,
+      input: { ...fixture, engineVersion: version, parametersVersion: version,
         attemptId: "qa-independence-attempt-" + index,
         fixture: { ...fixture.fixture, matchId: "qa-independence-match-" + index } }
     });
