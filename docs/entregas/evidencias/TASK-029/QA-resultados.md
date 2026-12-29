@@ -1,6 +1,6 @@
 # TASK-029 | QA independente no PC T
 
-**31 testes aprovados, zero falhas e zero pulos na execução final.** O defeito QA-029-01 foi reproduzido e corrigido nos dois formatos de carreira. O lote preservou a cronologia esportiva de 1.663 jogos. O contraste sintético extremo de força mostrou saturação e os tempos em memória deixam margem variável para futura integração com o relógio mundial.
+**36 testes aprovados, zero falhas e zero pulos na execução focal final.** Os defeitos QA-029-01 e QA-029-02 foram reproduzidos e corrigidos no PostgreSQL. O lote preservou a cronologia esportiva de 1.663 jogos. O contraste sintético extremo de força mostrou saturação e os tempos em memória deixam margem variável para futura integração com o relógio mundial.
 
 ## Ambiente e integridade
 
@@ -71,9 +71,11 @@ Na mediana do lote máximo, sobram 971,7 ms do orçamento de 1.500 ms e 4.471,7 
 - `npm test -- match-simulation-qa --disableConsoleIntercept` passou 31 testes em 4 arquivos, 11,97 s e zero pulos. `npm run typecheck` e lint focal dos arquivos QA passaram. CI, ensaio do catálogo oficial e regressão ordinária ficam na entrega da coordenação.
 - `node --expose-gc --import tsx backend/tests/qa/match-simulation-qa-benchmark.ts` repete o lote sem PostgreSQL. [Protocolo do lote](QA-lote-protocolo.md) · [Medições brutas do lote](QA-lote-medicoes.json) · [Medições do domínio e persistência](QA-medicoes.json)
 - `node --import tsx backend/tests/qa/match-simulation-qa-strength-probe.ts` repete a sondagem causal das três diferenças de força.
+- O recorte após os dois adendos rodou novamente em `bc9ed11` pelo mesmo filtro e passou 36 testes em 5 arquivos, 18,63 s e zero pulos. Incluiu as três regressões de campos opcionais e as duas provas de cronologia compacta.
+- A grade oficial de oito tamanhos e três modos fez 480 medições. No lote extremo, a execução completa em série levou 1.464,05 ms na mediana, 1.564,60 ms no p95 e 1.568,42 ms na pior. O p95 excedeu o limite isolado de dia comum. A janela de oito segundos segue viável para esse cálculo, sem comprovação de jornada mundial ou transição de 200 ms. [Prova serial oficial](QA-lote-oficial-serial.md) · [Transporte paralelo](lote-transporte.md)
 - As falhas iniciais M09 e M17 foram corrigidas no oráculo. A primeira confundia ausência de criação de chance com ausência de contabilidade de posse. A segunda emparelhava a volta com um jogo de liga apesar do efeito causal do agregado sobre a postura. Uma expectativa do teste do lote foi corrigida para respeitar que a operação individual devolve apenas o resultado e os IDs externos pertencem ao item do lote.
 
-O recorte funcional e de integridade da TASK-029 ficou sem defeito reproduzível pendente após a correção QA-029-01. O perfil 85/35 e a margem hipotética do fechamento são riscos observados que a calibração e a integração precisarão medir em fluxos próprios. O parecer independente sobre o SHA remoto e o aceite pessoal são entregas distintas.
+O recorte funcional e de integridade da TASK-029 ficou sem defeito reproduzível pendente após as correções QA-029-01 e QA-029-02. O perfil 85/35 e a margem hipotética do fechamento são riscos observados que a calibração e a integração precisarão medir em fluxos próprios. O parecer independente sobre o SHA remoto e o aceite pessoal são entregas distintas.
 ## QA-029-02 | S2 | Corrigido e validado
 
 O mesmo campo opcional era aceito no domínio tanto ausente quanto como `undefined` explícito. No PostgreSQL, uma remoção com `inOccurrenceId: undefined`, uma regra de copa com `awayGoalsAfterExtraTime: undefined` e um perfil com `coachStyle` ou `overallByPosition` explícitos interrompiam a preparação em `canonicalJson`, com `Cannot convert undefined or null to object`. O filtro executou os três casos e reproduziu os três erros. Oito casos fora do filtro ficaram pendentes dessa passagem.

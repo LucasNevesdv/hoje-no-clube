@@ -307,3 +307,7 @@ Todos os 16 IDs autorizados têm um caso antes e depois, com código, evidência
 ## TASK-028 R3 · 29/12/2026
 
 O QA reproduziu o adiamento fora da janela civil, o rótulo de ida em final única e a abertura do diretório nacional a partir de copa continental. A revisão comprovou também a inicialização de API, frontend e worker em um único supervisor. O reteste no PC T cobriu limites civis, paginação, mando, fase, alcance, histórico, duas carreiras e formatos de confronto. Os cenários internacionais usam publicações sintéticas no PostgreSQL. [Reprodução](../../entregas/evidencias/TASK-028/r3/reproducao.md) · [Matriz R3](../../entregas/evidencias/TASK-028/r3/qa-matriz.md) · [Resultado ordinário e Sol](../../entregas/evidencias/TASK-028/r3/validacao.md)
+
+## TASK-029 · 29/12/2026
+
+O QA reproduziu e validou QA-029-01, reserva impedido derrubando uma escalação efetiva válida nos dois formatos de save, e QA-029-02, campo opcional válido causando erro no registro da tentativa. A validação cobriu recuperação em processo separado, isolamento de contas e saves, regras de copa, igualdade de lote e transporte, perfil sintético e catálogo oficial. O processamento mundial durante a apresentação permanece previsto para a integração. [QA](../../entregas/evidencias/TASK-029/QA-resultados.md) · [Validação](../../entregas/evidencias/TASK-029/validacao.md)

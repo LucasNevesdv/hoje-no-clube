@@ -1,0 +1,36 @@
+# TASK-029 · Parecer independente 2
+
+**Candidata auditada:** `bc9ed1165a81fe101c32dee516784e538f254607`, confirmada em `origin/homologação` e no checkout dedicado limpo. **Modelo:** GPT-6.2 Sol, selecionado explicitamente na convocação. Base de produto `5471729`; parecer anterior sobre `edf3a77`.
+
+## Decisão
+
+**Sem bloqueio funcional identificado no núcleo auditado.** O defeito de preparação do parecer anterior foi corrigido. A prova do formato compacto conserva a cronologia esportiva necessária. A CI da candidata concluiu com sucesso.
+
+## Reteste e cobertura
+
+- `git diff --check edf3a77 HEAD` e revisão do delta executável. O núcleo de posse e resolução esportiva conserva as mesmas regras e o mesmo consumo aleatório. `generateMatchEvents` entrega o registro produzido pelo fluxo existente. `consolidateMatch` lê a cronologia e deriva as mesmas estatísticas sem sorteio.
+- O adaptador normaliza propriedades opcionais `undefined` antes do hash e do armazenamento, após validar fixture, mudanças e entrada. Mantém a rejeição de números não finitos e de valores fora da representação JSON. No PostgreSQL 18.7 dedicado, o arquivo de integração passou 11/11. Os três casos novos cobrem mudança em campo, configuração opcional de copa e perfil opcional, com `undefined` explícito na primeira chamada e propriedade omitida no retry por outra conexão. Cada par preservou ID, uma linha de recibo, entrada normalizada e retomada. A integração também cobriu os dois modelos de save, concorrência, escopo e congelamento.
+- `includeTimeline:"compact"` conserva cada fato e reconstrói sua sequência, período, tempo virtual, lado, autores, assistências, chance referenciada e desfecho. O modo de consulta `includeTimeline:false` entrega os totais consolidados. O ensaio independente confirmou igualdade profunda do registro esportivo após JSON, inclusive substituições no mesmo minuto, remoção, prorrogação e sete cobranças. Cada um de três identificadores desconhecidos de versão do esquema, motor e parâmetros foi rejeitado.
+- A partir do onze congelado e da cronologia restaurada, um contador próprio calculou 1.935 jogador-minutos em 90 minutos e 2.535 em 120 minutos. Cobriu saídas e entradas nos minutos 1, 46, 90 e 91 e confirmou 90 minutos para um titular sem menção em qualquer evento. As cobranças ficaram fora do tempo em campo e do placar regulamentar.
+- O fixture oficial do benchmark lê escalações efetivas do catálogo `d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987`. O lote usa 26 perfis de clubes de 15 países e IDs próprios por confronto sintético. A prova de transporte verifica o digest canônico por tentativa, depois do parse e da reconstrução compacta, contra execução serial. Um resumo consultivo sem eventos tem referência própria. Medições de duração e de integridade ocorrem em passagens independentes.
+
+## Desempenho e integração
+
+A evidência de transporte da candidata mediu, em 1.663 partidas e 528.046 acontecimentos, mediana de 808 ms, pior amostra de 848 ms e RSS amostrado de 823 MiB para quatro workers com JSON completo, transporte e parse. O formato compacto diminuiu os bytes retornados de 86,66 para 16,16 MiB e subiu para 1.154 ms de mediana quando o receptor reconstruiu imediatamente todos os fatos. O pico de RSS é do processo agregado, incluindo modos anteriores. Cada worker tem um bloco de até 24 partidas em andamento.
+
+O adendo está refletido no desenho futuro. O worker processa apenas compromissos elegíveis da data, por dependências. O manifesto durável permite retomar as mesmas sementes. A confirmação em blocos tem uma barreira de publicação para os resultados e projeções da mesma versão. O servidor controla a revelação dos lances e das consultas sensíveis à partida. A apresentação pode seguir depois da confirmação durável e a continuidade não depende da aba.
+
+O cálculo isolado sustenta investigar o alvo de oito segundos, sem comprovar os tempos integrados de 1.500, 5.000 ou 200 ms. O maior risco de CPU visto fora do motor foi o seletor de 24 formações, de 2,24–2,38 ms por clube nos dois exemplos oficiais. Milhares de recomendações novas no caminho síncrono podem consumir a janela visual. Os recibos congelados de exemplo representam cerca de 37 KB de entrada bruta por confronto. A persistência futura deve medir preparação, transporte, memória, estoque, WAL, commit e consulta; a medida real precisa incluir leitura agrupada e atualização de resultados e classificações. O decoder do codec trabalha com o envelope do núcleo interno. Uma futura fronteira de dados persistidos tem de verificar integridade antes de confirmar efeitos e rejeitar lotes incompletos.
+
+A concentração observada nos contrastes artificiais de força do primeiro parecer permanece. O refinamento de calibração deve acompanhar o acúmulo multiplicativo entre as etapas esportivas e preservar comparações pareadas. O recorte oficial do catálogo apresenta vitórias, empates e derrotas com vantagem do favorito, sem ajuste por clube, por resultados precedentes ou por cotas de placar.
+
+A coleta serial oficial seguinte fez 20 passagens por tamanho em 1, 10, 50, 100, 250, 500, 1.000 e 1.663 partidas. No extremo de cronologia integral, a mediana foi 1.464 ms, o p95 foi 1.565 ms e o pior foi 1.568 ms. Nesse cenário sintético o serial isolado supera o limite de dia comum no p95. O ensaio inclui uma execução focada de 3,82 s desta revisão entre aproximadamente 09:41:27 e 09:41:31.
+
+### Contraprova independente de transporte
+
+Executei os mesmos 26 perfis e os 1.663 compromissos em ordem invertida, em Node v26.14.0 no PC T, com quatro workers aquecidos e blocos de 24. O E2E local concorria com esta sonda. Em duas passagens de cada modo, o serial ficou em 1.775–2.001 ms, o JSON completo com parse em 1.161–1.201 ms e o compacto com parse e reconstrução em 1.409–1.464 ms. Foram transferidos 90.870.060 e 16.944.523 bytes por passagem dos dois modos, respectivamente. O RSS agregado máximo amostrado foi 729 MiB, incluindo alocações de passagens anteriores. Em rodadas independentes do cronômetro principal, o SHA-256 canônico dos fatos, placares e totais coincidiu com o serial em todas as 1.663 identidades dos dois modos. Cada modo recontou 528.046 eventos. A sonda curta confirma equivalência e a troca entre bytes e CPU, sob concorrência local e sem inferência de p95.
+## CI e integridade
+
+O log integral da CI #141 da candidata anterior mostrou Vitest 84 arquivos e 581 testes aprovados, um opt-in da TASK-024 pulado, E2E com 53 aprovados e dois pulados e build aprovado. A CI desta candidata é a #144, run 52522633672, job 162495656556. Conferi o log integral da #144: provisionamento, migrations, lint, typecheck e arquitetura aprovados, Vitest 85 arquivos e 589 testes aprovados com um opt-in pulado, Chromium 53 aprovados com dois opt-ins pulados e build aprovado. A coordenação confirmou um HTTP 5xx intencional e zero inesperado. Este parecer não valida integração futura nem representa aceite pessoal.
+
+PG isolado na porta 55444, cluster 7724698533023930088, com caminho, owner, papéis e marcadores checados. A prova focada criou e limpou seus próprios dados. Arquivos versionados, saves e demais bancos preservados. Sem commit, push ou alteração de controle pela revisão.

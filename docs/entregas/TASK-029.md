@@ -47,3 +47,29 @@ Para repetir o diagnóstico com a base preparada no seu QA isolado, passe a port
 A partida do gestor pode ser calculada rapidamente e apresentada pelo cliente durante cerca de dez segundos. A arquitetura reserva essa janela para que o orquestrador futuro calcule os demais compromissos elegíveis e confirme os efeitos em paralelo. O processamento mundial deve terminar preferencialmente até o oitavo segundo. A rodada e a classificação devem usar a mesma visão durável, com objetivo de até 200 ms para abrir os resultados após o fim visual. O servidor é responsável pelo limite de revelação, inclusive nas consultas que poderiam antecipar o desfecho. [Arquitetura de produto e casos excepcionais](../decisoes/2026-12-29-task029-mundo-durante-a-partida.md)
 
 A medição desta tarefa abrange somente o núcleo e as experiências locais de transporte. A confirmação mundial e a jornada real do navegador serão implementadas e medidas nas tarefas de integração. As fichas 032, 033, 065, 069, 071 e 075 foram atualizadas com os novos critérios.
+
+
+## Desempenho do núcleo no PC T
+
+O QA mediu 20 passagens por tamanho e modo, com preparação e aquecimento separados. Usou 26 escalações efetivas do catálogo oficial, ligadas a 15 países, e criou 1.663 tentativas independentes para carga extrema. A identidade de cada clube na carga é própria. A carga de 3.326 participantes é um cenário de estresse, sem afirmar que todos esses clubes jogam num mesmo dia.
+
+| Partidas | Mediana serial completa | P95 | Pior |
+|---:|---:|---:|---:|
+| 1 | 1,24 ms | 1,37 ms | 2,15 ms |
+| 10 | 10,98 ms | 11,83 ms | 12,16 ms |
+| 50 | 53,90 ms | 57,42 ms | 61,33 ms |
+| 100 | 74,15 ms | 110,68 ms | 137,72 ms |
+| 250 | 157,25 ms | 170,26 ms | 170,61 ms |
+| 500 | 323,25 ms | 399,91 ms | 402,29 ms |
+| 1.000 | 661,78 ms | 772,09 ms | 809,32 ms |
+| 1.663 | 1.464,05 ms | 1.564,60 ms | 1.568,42 ms |
+
+No lote máximo, a vazão mediana foi de 1.136 partidas por segundo e o pico de RSS amostrado foi de 206,1 MiB. A decomposição em outra amostra registrou medianas de 1.028,55 ms para gerar eventos, 33,19 ms para consolidar estatísticas, 339,03 ms para codificar os fatos compactos e 327,57 ms para decodificar. Cada fase foi cronometrada separadamente. A soma dessas medianas corresponde a um ensaio distinto da tabela.
+
+O p95 serial de 1.564,60 ms excede em 64,60 ms o orçamento isolado de 1.500 ms. Sobram aproximadamente 6.435 ms dentro do objetivo de oito segundos e 3.435 ms dentro do teto de fechamento se o restante do orçamento estiver livre. Em outra prova, quatro workers aquecidos com transporte completo ficaram em 808 ms de mediana e 848 ms na pior de cinco amostras. O transporte completo e o compacto reconstituíram os mesmos fatos. O modo compacto reduziu o tráfego de 86,66 para 16,16 MiB e tomou mais tempo quando todas as cronologias foram imediatamente reconstruídas. O modo integral mais rápido observou RSS de até 823 MiB.
+
+Essas provas separam a alternativa de paralelizar CPU do custo futuro de preparação, gravação e publicação. A tentativa técnica e o relógio atual continuam em caminhos separados. O conjunto computável na janela está demonstrado em memória. A capacidade real deve ser aferida com a preparação dos 96 países, o PostgreSQL e o fluxo de rodada completo. [Matriz do QA](evidencias/TASK-029/QA-resultados.md) · [Transporte e pressão sobre o orçamento](evidencias/TASK-029/lote-transporte.md)
+
+## Estado da entrega
+
+A TASK-029 está `PRONTA_PARA_REVISAO`, com aceite pessoal em aberto. A candidata `bc9ed1165a81fe101c32dee516784e538f254607` passou na CI #144 e recebeu parecer técnico sem bloqueio. A matriz registra o que foi reproduzido, corrigido e medido. A TASK-030 permanece `NAO_INICIADA`. [Validação e publicação](evidencias/TASK-029/validacao.md)
