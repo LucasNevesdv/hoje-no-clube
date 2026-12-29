@@ -9,7 +9,11 @@ import { API_BASE_URL } from "../e2e/test-urls.js";
 const dateSelector = ".career-essentials .career-essential-date dd";
 const dayText = (date: string) => new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", dateStyle: "long" })
   .format(new Date(date + "T00:00:00Z"));
-const scenarios = [
+type Probe = { source: "official_read_only"; manifest: string; games: number; clubs: number } |
+  { source: "synthetic_stress"; games: 500 | 1663; clubs: 1000 | 3326 };
+type Scenario = { kind: "ordinary" | "finance" | "rollover"; date: string; maxMs: number;
+  stress?: 500 | 1663; nativeGames?: number; reloadAfter?: boolean };
+const scenarios: readonly Scenario[] = [
   { kind: "ordinary", date: "2027-07-30", maxMs: 1500 },
   { kind: "finance", date: "2027-07-31", maxMs: 5000 },
   { kind: "rollover", date: "2027-08-01", maxMs: 1500 }
@@ -23,14 +27,17 @@ interface Marks {
   worldReady: number | null;
 }
 
-type ProjectionResult = { type: "done"; games: number; clubs: number; pending: number; events: number; bytes: number;
+type ProjectionResult = { type: "done"; source: Probe["source"]; date?: string; games: number; clubs: number; pending: number; events: number; bytes: number;
   digest: string; preparationMs: number; durableMs: number; readyMs: number; rereadMs: number; revalidationMs: number;
   validationMs?: number };
 
-function startProjection(manifest: string, trial: number) {
+function startProjection(probe: Probe, trial: number) {
   const start = performance.now();
+  const selection = probe.source === "synthetic_stress"
+    ? ["synthetic-session", "", "", "", "32"]
+    : ["official-clock", probe.manifest, String(trial)];
   const child = fork(resolve("backend/tests/qa/match-simulation-r3-qa-publication.ts"),
-    ["55450", "futebas_t029r3qa55450", "official-clock", manifest, String(trial)],
+    ["55450", "futebas_t029r3qa55450", ...selection],
     { execArgv: ["--import", "tsx"], stdio: ["ignore", "ignore", "inherit", "ipc"] });
   const exited = once(child, "exit");
   function receive<T>(type: string): Promise<T> {
@@ -50,11 +57,16 @@ function startProjection(manifest: string, trial: number) {
   void ready.catch(() => undefined);
   return {
     ready,
-    async run() {
+    async run(run: Probe, sample: number, targetDate: string) {
       await ready;
       const result = receive<ProjectionResult>("done");
-      child.send({ type: "execute" });
+      child.send(run.source === "synthetic_stress" ? { type: "execute", matches: run.games, sample, targetDate } : { type: "execute" });
       return result;
+    },
+    async release() {
+      const released = receive<unknown>("released");
+      child.send({ type: "release" });
+      await released;
     },
     async close() {
       if (child.connected) child.send({ type: "finish" });
@@ -65,8 +77,8 @@ function startProjection(manifest: string, trial: number) {
   };
 }
 
-async function arm(page: Page, date: string, technicalLoad: boolean) {
-  await page.evaluate(({ date, dateSelector, label, technicalLoad }) => {
+async function arm(page: Page, date: string, technicalLoad: boolean, configuredScenario: boolean) {
+  await page.evaluate(({ date, dateSelector, label, technicalLoad, configuredScenario }) => {
     const state = window as typeof window & { task029Clock?: Promise<Marks>; task029WorldProbe?: () => Promise<void> };
     const control = Array.from(document.querySelectorAll<HTMLButtonElement>("button")).find(button => button.innerText === "Avançar um dia");
     if (!control) throw new Error("Controle do avanço ausente");
@@ -90,7 +102,11 @@ async function arm(page: Page, date: string, technicalLoad: boolean) {
               finance?.getAttribute("data-game-date") === date && /^-?\d+$/.test(finance.getAttribute("data-cash-cents") ?? "") &&
               button && !button.disabled) ready = now;
           const sports = document.querySelector('[data-panel-id="calendar"] .sports-home-preview time[datetime="' + date + '"]');
-          if (ready !== null && full === null && sports && document.querySelector('[data-panel-id="competitions"] [data-own="true"]')) full = now;
+          const competitions = document.querySelector('[data-panel-id="competitions"]');
+          const renderedCompetition = competitions?.querySelector('[data-own="true"]') || configuredScenario &&
+            (competitions?.querySelector('.sports-home-preview .sports-preview-match') ||
+             competitions?.querySelector('.career-panel-description')?.textContent === 'Classificação indisponível nesta carreira.');
+          if (ready !== null && full === null && sports && renderedCompetition) full = now;
           if (ready !== null && (full !== null || now - ready >= 5000) && (!technicalLoad || worldReady !== null)) {
             const response = performance.getEntriesByType("resource").find(entry =>
               entry.startTime >= click && new URL(entry.name).pathname.endsWith("/world-time/continue"));
@@ -101,98 +117,131 @@ async function arm(page: Page, date: string, technicalLoad: boolean) {
         requestAnimationFrame(capture);
       }, { capture: true, once: true });
     });
-  }, { date, dateSelector, label: dayText(date), technicalLoad });
+  }, { date, dateSelector, label: dayText(date), technicalLoad, configuredScenario });
 }
 
 test("TASK-029 · referência real do avanço normal", async ({ page, context }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(480_000);
   const manifestPath = process.env.FUTEBAS_TASK029_CLOCK_MANIFEST;
   const outputPath = process.env.FUTEBAS_TASK029_CLOCK_OUTPUT;
   if (!manifestPath?.endsWith(".private.json") || !outputPath) throw new Error("Configure a fixture descartável do relógio");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as {
     start: string; catalogVersion: string; cases: { trial: number; login: string; password: string; saveId: string }[];
+    scenarios?: Scenario[];
   };
   const projectionManifest = process.env.FUTEBAS_TASK029_PROBE_MANIFEST;
   const financialLoad = process.env.FUTEBAS_TASK029_FINANCIAL_LOAD === "1";
   if (financialLoad && !projectionManifest) throw new Error("A carga financeira de QA exige a fonte esportiva");
   let runProjection: (() => Promise<void>) | undefined;
-  if (projectionManifest) {
+  if (projectionManifest || manifest.scenarios?.some(item => item.stress)) {
     await page.exposeBinding("task029WorldProbe", () => {
       if (!runProjection) throw new Error("Projeção QA não armada");
       return runProjection();
     });
   }
   const report = [];
-  for (const { trial, login, password, saveId } of manifest.cases) {
-    await context.clearCookies();
-    await page.goto("/");
-    await page.getByLabel("Login").fill(login);
-    await page.getByLabel("Senha").fill(password);
-    await page.getByRole("button", { name: "Entrar" }).click();
-    await expect(page.getByRole("heading", { name: "Meus jogos" })).toBeVisible();
-    await page.getByRole("button", { name: "Continuar jogo", exact: true }).click();
-    await expect(page).toHaveURL("/career/" + saveId);
-    await expect(page.locator(dateSelector)).toHaveText(dayText(manifest.start));
-    await expect(page.locator(".finance-preview")).toHaveAttribute("data-game-date", manifest.start);
-    const advance = page.getByRole("button", { name: "Avançar um dia", exact: true });
-    await expect(advance).toBeEnabled();
-    for (const scenario of scenarios.filter(item => item.date > manifest.start)) {
-      const load = scenario.kind === "rollover" ? "native-rollover" :
-        scenario.kind === "finance" && financialLoad ? "qa-finance-overlap" : null;
-      const useProjection = Boolean(projectionManifest && load);
-      const projectionTrial = load === "qa-finance-overlap" ? trial + manifest.cases.length : trial;
-      let probe: ReturnType<typeof startProjection> | undefined;
-      let initializationMs: number | null = null;
-      let projection: ProjectionResult | undefined;
-      if (useProjection) {
-        if (trial > 1) {
-          probe = startProjection(projectionManifest!, projectionTrial);
-          initializationMs = await probe.ready;
+  let syntheticProbe: ReturnType<typeof startProjection> | undefined;
+  let syntheticRuns = 0;
+  let seriesComplete = false;
+  try {
+    for (const { trial, login, password, saveId } of manifest.cases) {
+      await context.clearCookies();
+      await page.goto("/");
+      await page.getByLabel("Login").fill(login);
+      await page.getByLabel("Senha").fill(password);
+      await page.getByRole("button", { name: "Entrar" }).click();
+      await expect(page.getByRole("heading", { name: "Meus jogos" })).toBeVisible();
+      await page.getByRole("button", { name: "Continuar jogo", exact: true }).click();
+      await expect(page).toHaveURL("/career/" + saveId);
+      await expect(page.locator(dateSelector)).toHaveText(dayText(manifest.start));
+      await expect(page.locator(".finance-preview")).toHaveAttribute("data-game-date", manifest.start);
+      const advance = page.getByRole("button", { name: "Avançar um dia", exact: true });
+      await expect(advance).toBeEnabled();
+      const selected = (manifest.scenarios ?? scenarios).filter(item => item.date > manifest.start);
+      expect(selected.length).toBeGreaterThan(0);
+      for (const [scenarioIndex, scenario] of selected.entries()) {
+        const load = scenario.stress ? `qa-synthetic-${scenario.stress}` : scenario.kind === "rollover" ? "native-rollover" :
+          scenario.kind === "finance" && financialLoad ? "qa-finance-overlap" : scenario.nativeGames ? "native-ordinary" : null;
+        if (scenario.nativeGames && !projectionManifest) throw new Error("O cenário nativo exige fonte esportiva verificada");
+        const plan: Probe | undefined = scenario.stress
+          ? { source: "synthetic_stress", games: scenario.stress, clubs: scenario.stress === 500 ? 1000 : 3326 }
+          : projectionManifest && load ? { source: "official_read_only", manifest: projectionManifest,
+            games: scenario.nativeGames ?? 10, clubs: (scenario.nativeGames ?? 10) * 2 } : undefined;
+        const isSynthetic = plan?.source === "synthetic_stress";
+        const reusedProbe = Boolean(isSynthetic && syntheticProbe);
+        const projectionTrial = isSynthetic ? trial + scenarioIndex * manifest.cases.length
+          : scenario.kind === "finance" ? trial + manifest.cases.length : trial;
+        let probe: ReturnType<typeof startProjection> | undefined;
+        let initializationMs: number | null = null;
+        let projection: ProjectionResult | undefined;
+        if (plan) {
+          if (isSynthetic) probe = syntheticProbe;
+          if (!isSynthetic && trial > 1) {
+            probe = startProjection(plan, projectionTrial);
+            initializationMs = await probe.ready;
+          }
+          runProjection = async () => {
+            probe ??= startProjection(plan, projectionTrial);
+            if (isSynthetic) syntheticProbe = probe;
+            if (!reusedProbe) initializationMs ??= await probe.ready;
+            projection = await probe.run(plan, projectionTrial, scenario.date);
+            if (isSynthetic) syntheticRuns++;
+          };
         }
-        runProjection = async () => {
-          probe ??= startProjection(projectionManifest!, projectionTrial);
-          initializationMs ??= await probe.ready;
-          projection = await probe.run();
-        };
-      }
-      try {
-        const accepted = page.waitForResponse(response => response.url() === `${API_BASE_URL}/saves/${saveId}/world-time/continue` &&
-          response.request().method() === "POST");
-        await arm(page, scenario.date, useProjection);
-        await advance.click();
-        const acceptance = await accepted;
-        expect(acceptance.ok()).toBeTruthy();
-        const response = await acceptance.json();
-        const marks = await page.evaluate(() => (window as typeof window & { task029Clock: Promise<Marks> }).task029Clock);
-        const display = await page.locator(".finance-preview").evaluate(finance => ({
-          date: finance.getAttribute("data-game-date"), revision: finance.getAttribute("data-revision"),
-          cashCents: finance.getAttribute("data-cash-cents")
-        }));
-        expect(display.date).toBe(scenario.date);
-        expect(display.cashCents).toMatch(/^-?\d+$/);
-        expect(display.revision).toMatch(/^\d+$/);
-        const usefulMs = marks.ready - marks.click;
-        const fullMs = marks.full === null ? null : marks.full - marks.click;
-        const worldReadyMs = marks.worldReady === null ? null : marks.worldReady - marks.click;
-        const combinedMs = fullMs === null || worldReadyMs === null ? null : Math.max(fullMs, worldReadyMs);
-        const advanceMs = fullMs ?? usefulMs;
-        if (useProjection) {
-          expect(projection?.games).toBe(10);
-          expect(projection?.clubs).toBe(20);
-          expect(combinedMs).not.toBeNull();
+        try {
+          const accepted = page.waitForResponse(response => response.url() === `${API_BASE_URL}/saves/${saveId}/world-time/continue` &&
+            response.request().method() === "POST");
+          await arm(page, scenario.date, Boolean(plan), Boolean(manifest.scenarios));
+          await advance.click();
+          const acceptance = await accepted;
+          expect(acceptance.ok()).toBeTruthy();
+          const response = await acceptance.json();
+          const marks = await page.evaluate(() => (window as typeof window & { task029Clock: Promise<Marks> }).task029Clock);
+          const display = await page.locator(".finance-preview").evaluate(finance => ({
+            date: finance.getAttribute("data-game-date"), revision: finance.getAttribute("data-revision"),
+            cashCents: finance.getAttribute("data-cash-cents")
+          }));
+          expect(display.date).toBe(scenario.date);
+          expect(display.cashCents).toMatch(/^-?\d+$/);
+          expect(display.revision).toMatch(/^\d+$/);
+          const usefulMs = marks.ready - marks.click;
+          const fullMs = marks.full === null ? null : marks.full - marks.click;
+          const worldReadyMs = marks.worldReady === null ? null : marks.worldReady - marks.click;
+          const combinedMs = fullMs === null || worldReadyMs === null ? null : Math.max(fullMs, worldReadyMs);
+          const advanceMs = fullMs ?? usefulMs;
+          if (plan) {
+            expect(projection?.source).toBe(plan.source);
+            expect(projection?.games).toBe(plan.games);
+            expect(projection?.clubs).toBe(plan.clubs);
+            if (isSynthetic) expect(projection?.date).toBe(scenario.date);
+            expect(combinedMs).not.toBeNull();
+          }
+          if (manifest.scenarios) expect(fullMs).not.toBeNull();
+          report.push({ trial, ...scenario, load: plan ? load : null,
+            status: acceptance.status(), jobId: response.job?.id ?? response.result?.job?.id ?? null,
+            acceptedMs: marks.accepted === null ? null : marks.accepted - marks.click, usefulMs, fullMs, combinedMs, worldReadyMs,
+            projection, initializationMs, startedProbeOnClick: Boolean(plan) && (isSynthetic ? !reusedProbe : trial === 1),
+            ...(isSynthetic && { reusedProbe, syntheticRun: syntheticRuns }),
+            marginTo1500Ms: 1500 - (combinedMs ?? advanceMs), exceeded: (combinedMs ?? advanceMs) > (plan ? 1500 : scenario.maxMs),
+            exceededFinancialReference: scenario.kind === "finance" && advanceMs > scenario.maxMs, display });
+          if (isSynthetic) await probe?.release();
+          else await probe?.close();
+          if (scenario.reloadAfter) {
+            await page.reload();
+            await expect(page.locator(dateSelector)).toHaveText(dayText(scenario.date));
+            await expect(page.locator(".finance-preview")).toHaveAttribute("data-cash-cents", display.cashCents!);
+            await expect(advance).toBeEnabled();
+          }
+        } finally {
+          runProjection = undefined;
+          if (!isSynthetic) probe?.stop();
         }
-        report.push({ trial, ...scenario, load: useProjection ? load : null,
-          status: acceptance.status(), jobId: response.job?.id ?? response.result?.job?.id ?? null,
-          acceptedMs: marks.accepted === null ? null : marks.accepted - marks.click, usefulMs, fullMs, combinedMs, worldReadyMs,
-          projection, initializationMs, startedProbeOnClick: useProjection && trial === 1,
-          marginTo1500Ms: 1500 - (combinedMs ?? advanceMs), exceeded: (combinedMs ?? advanceMs) > (useProjection ? 1500 : scenario.maxMs),
-          exceededFinancialReference: scenario.kind === "finance" && advanceMs > scenario.maxMs, display });
-        await probe?.close();
-      } finally {
-        runProjection = undefined;
-        probe?.stop();
       }
     }
+    seriesComplete = true;
+  } finally {
+    if (seriesComplete) await syntheticProbe?.close();
+    else syntheticProbe?.stop();
   }
   writeFileSync(outputPath, JSON.stringify({ catalogVersion: manifest.catalogVersion, samples: report }, null, 2), { flag: "wx" });
 });

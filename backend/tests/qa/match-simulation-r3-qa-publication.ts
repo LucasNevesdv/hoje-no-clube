@@ -211,14 +211,16 @@ interface OfficialSource {
 
 async function pipeline(size: number, start: number, method: WriterMethod, executor: MatchBlockExecutor,
   hasManager: boolean | "away" = false, blockSize = 64, official?: OfficialSource, keepProjection = false,
-  worldOutput?: "timeline") {
+  worldOutput?: "timeline", syntheticTarget?: string) {
   const beforeWal = await readWal();
   const begin = performance.now();
   const memoryBefore = process.memoryUsage();
-  const attempt = await open(official?.date, official?.originDate);
+  const originDate = syntheticTarget === undefined ? undefined : new Date(Date.parse(syntheticTarget + "T12:00:00Z") - 86_400_000)
+    .toISOString().slice(0, 10);
+  const attempt = await open(official?.date ?? syntheticTarget, official?.originDate ?? originDate);
   const beforeAgenda = performance.now();
   const queriesBefore = official?.queryCount() ?? 0;
-  const prepared = official ? await official.prepare() : syntheticDay(size, start, attempt, hasManager);
+  const prepared = official ? await official.prepare() : syntheticDay(size, start, attempt, hasManager, originDate);
   const sourcePreparationMs = performance.now() - beforeAgenda;
   const sourcePreparationQueries = (official?.queryCount() ?? 0) - queriesBefore;
   const actualSize = prepared.fixtures.length;
@@ -311,7 +313,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   const reread = await compareRound(attempt, fixtures, facts);
   const totalMs = performance.now() - begin;
   if (!keepProjection) await store.clear(attempt);
-  return { size: actualSize, worldOutput: worldOutput ?? "aggregate", pending: prepared.pending.length, clubs: prepared.roster?.clubs.size ?? 0, method, blockSize,
+  return { size: actualSize, date: prepared.date, worldOutput: worldOutput ?? "aggregate", pending: prepared.pending.length, clubs: prepared.roster?.clubs.size ?? 0, method, blockSize,
     blockCount, preparedMs, sourcePreparationMs, sourcePreparationQueries, sourceRevalidationMs, sourceRevalidationQueries,
     managerReadyMs, firstBlockReadyMs, lastBlockReadyMs, firstWriteMs, firstBlockDurableMs,
     writerConcurrency, stageMs, stageCommitMs, validationMs, verificationMs, witnessedBlocks, fallbackBlocks,
@@ -898,6 +900,80 @@ async function faults() {
     lostResponseReplayed: true, doubleClickPublicationEffects: 1, unresolvedDependencyRejected: true, stored };
 }
 
+async function waitForClockClick() {
+  assert(process.send);
+  const command = once(process, "message", { signal: AbortSignal.timeout(90_000) });
+  process.send({ type: "ready" });
+  const [received] = await command;
+  assert.deepEqual(received, { type: "execute" });
+}
+
+function clockEvidence(result: Awaited<ReturnType<typeof pipeline>>, source: "official_read_only" | "synthetic_stress") {
+  return { type: "done", method: result.method, source, date: result.date,
+    preparationMs: result.sourcePreparationMs, durableMs: result.durableMs, readyMs: result.totalMs,
+    rereadMs: result.readMs, validationMs: result.validationMs, workerValidationMs: result.workerValidationMs,
+    verificationMs: result.verificationMs, witnessedBlocks: result.witnessedBlocks, fallbackBlocks: result.fallbackBlocks,
+    preparationQueries: result.sourcePreparationQueries, revalidationMs: result.sourceRevalidationMs,
+    revalidationQueries: result.sourceRevalidationQueries, games: result.size, clubs: result.clubs,
+    pending: result.pending, events: result.events, bytes: result.bytes, timeline: result.timeline, aggregate: result.aggregate,
+    digest: result.digest, transportBytes: result.transportBytes, walBytes: result.walBytes, peakRss: result.peakRss,
+    blockSize: result.blockSize, writerConcurrency: result.writerConcurrency, firstWriteMs: result.firstWriteMs,
+    workerPreparationMs: result.workerPrepMs, workerSimulationMs: result.workerSimMs, workerPackingMs: result.workerPackMs,
+    queueMs: result.largestWorkerQueueMs, publishMs: result.publishMs, publishCommitMs: result.publishCommitMs };
+}
+
+async function publishClockResult(result: Awaited<ReturnType<typeof pipeline>>, source: "official_read_only" | "synthetic_stress", clock: boolean) {
+  const evidence = clockEvidence(result, source);
+  if (clock) {
+    const cleanup = once(process, "message", { signal: AbortSignal.timeout(90_000) });
+    process.send!(evidence);
+    const [received] = await cleanup;
+    assert.deepEqual(received, { type: "finish" });
+    process.disconnect?.();
+  } else console.info(JSON.stringify(evidence));
+}
+
+function validStress(matches: unknown, sample: unknown): asserts sample is number {
+  assert(matches === 500 || matches === 1663);
+  assert(typeof sample === "number" && Number.isSafeInteger(sample) && sample >= 0 && sample <= 100);
+}
+
+async function runSyntheticSession() {
+  assert(process.send);
+  const start = once(process, "message", { signal: AbortSignal.timeout(90_000) });
+  const engine = createMatchWorkerPool({ workers: 4, reserveManagerWorker: false });
+  const usedSamples = new Set<number>();
+  try {
+    process.send({ type: "ready" });
+    let [received] = await start;
+    while (received?.type === "execute") {
+      const { matches, sample, targetDate } = received as { matches: number; sample: number; targetDate: string };
+      validStress(matches, sample);
+      assert.match(targetDate, /^\d{4}-\d{2}-\d{2}$/);
+      assert.equal(new Date(targetDate).toISOString().slice(0, 10), targetDate);
+      assert(!usedSamples.has(sample));
+      usedSamples.add(sample);
+      const result = await pipeline(matches, 61000 + sample * 1700, "values", engine, false, benchmarkBlockSize,
+        undefined, true, undefined, targetDate);
+      const release = once(process, "message", { signal: AbortSignal.timeout(90_000) });
+      process.send(clockEvidence(result, "synthetic_stress"));
+      const [message] = await release;
+      assert.deepEqual(message, { type: "release" });
+      const scope = owned.at(-1);
+      assert(scope);
+      await store.clear(scope);
+      owned.pop();
+      const next = once(process, "message", { signal: AbortSignal.timeout(90_000) });
+      process.send({ type: "released" });
+      [received] = await next;
+    }
+    assert.deepEqual(received, { type: "finish" });
+    process.disconnect?.();
+  } finally {
+    await engine.close();
+  }
+}
+
 try {
   await verifyDatabaseIdentity(migrator, "test", "futebas_migrator");
   const { rows: [identity] } = await migrator.query("SELECT current_setting('cluster_name') AS cluster, " +
@@ -922,7 +998,9 @@ try {
     }
     const rows = [];
     const clock = mode === "official-clock";
-    const single = clock || mode === "official-once";
+    const syntheticClock = mode === "synthetic-clock";
+    const syntheticSession = mode === "synthetic-session";
+    const single = clock || syntheticClock || syntheticSession || mode === "official-once";
     const checks = single ? null : await faults();
     const integrated = mode === "pipeline" || mode === "pipeline-world";
     const workerChecks = integrated || mode === "worker-faults" || mode === "witness-faults" ? await workerFaults() : null;
@@ -972,8 +1050,22 @@ try {
         await threads.close();
       }
     }
+    if (syntheticClock) {
+      const matches = Number(target);
+      const sample = Number(samples);
+      validStress(matches, sample);
+      const engine = createMatchWorkerPool({ workers: 4, reserveManagerWorker: false });
+      try {
+        await waitForClockClick();
+        const result = await pipeline(matches, 61000 + sample * 1700, "values", engine, false, benchmarkBlockSize, undefined, true);
+        await publishClockResult(result, "synthetic_stress", true);
+      } finally {
+        await engine.close();
+      }
+    }
+    if (syntheticSession) await runSyntheticSession();
     let sourceIdentity: unknown;
-    if (mode === "official-read" || single) {
+    if (mode === "official-read" || mode === "official-once" || clock) {
       const manifest = JSON.parse(readFileSync(target!, "utf8")) as {
         accountId: string; saveId: string; worldDate: string; targetDate: string; cluster: string
       };
@@ -1015,28 +1107,9 @@ try {
         if (single) {
           const sampleIndex = Number(samples ?? 0);
           assert(Number.isSafeInteger(sampleIndex) && sampleIndex >= 0);
-          if (clock) {
-            assert(process.send);
-            const command = once(process, "message", { signal: AbortSignal.timeout(90000) });
-            process.send({ type: "ready" });
-            const [received] = await command;
-            assert.deepEqual(received, { type: "execute" });
-          }
+          if (clock) await waitForClockClick();
           const result = await pipeline(0, 91000 + sampleIndex * 50, "values", engine, false, 8, sourceMaterial, clock);
-          const evidence = { type: "done", method: result.method, source: "official_read_only",
-            preparationMs: result.sourcePreparationMs, durableMs: result.durableMs, readyMs: result.totalMs,
-            rereadMs: result.readMs, validationMs: result.validationMs, workerValidationMs: result.workerValidationMs,
-            verificationMs: result.verificationMs, witnessedBlocks: result.witnessedBlocks, fallbackBlocks: result.fallbackBlocks,
-            preparationQueries: result.sourcePreparationQueries, revalidationMs: result.sourceRevalidationMs,
-            revalidationQueries: result.sourceRevalidationQueries, games: result.size, clubs: result.clubs,
-            pending: result.pending, events: result.events, bytes: result.bytes, timeline: result.timeline, aggregate: result.aggregate, digest: result.digest };
-          if (clock) {
-            const cleanup = once(process, "message", { signal: AbortSignal.timeout(90000) });
-            process.send!(evidence);
-            const [received] = await cleanup;
-            assert.deepEqual(received, { type: "finish" });
-            process.disconnect?.();
-          } else console.info(JSON.stringify(evidence));
+          await publishClockResult(result, "official_read_only", clock);
         }
         const repetitions = single ? 0 : Number(samples ?? 5);
         assert(Number.isInteger(repetitions) && repetitions >= 0);

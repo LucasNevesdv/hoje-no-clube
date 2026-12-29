@@ -11,7 +11,8 @@ import { qaBatchJob } from "../fixtures/match-simulation-qa-batch.js";
 import { qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
 import type { ProjectionAttempt, WireFact } from "./match-simulation-r3-qa-publication-store.js";
 
-export function syntheticDay(size: number, start: number, publication: ProjectionAttempt, hasManager: boolean | "away"): PreparedMatchDay {
+export function syntheticDay(size: number, start: number, publication: ProjectionAttempt, hasManager: boolean | "away",
+  worldDate = "2027-07-28"): PreparedMatchDay {
   const startDate = "2027-01-01", endDate = "2029-01-01";
   const rosterContract = { startsOn: startDate, endsOn: endDate };
   function club(id: string, team: MatchTeam, index: number): WorldMatchClubData {
@@ -37,10 +38,10 @@ export function syntheticDay(size: number, start: number, publication: Projectio
     return { ...input.fixture, date: publication.target };
   });
   return { scope: { accountId: publication.account, saveId: publication.save },
-    date: publication.target, worldDate: "2027-07-28", saveRevision: BigInt(publication.revision), calendarRevision: 1,
+    date: publication.target, worldDate, saveRevision: BigInt(publication.revision), calendarRevision: 1,
     catalogVersion: "qa-catalog-projection-" + randomUUID(), managerClubId: hasManager && fixtures.length > 0
       ? (hasManager === "away" ? fixtures.at(-1)!.awayClubId : fixtures.at(-1)!.homeClubId) : "qa-manager-absent", fixtures, pending: [],
-    roster: !size ? null : { worldDate: "2027-07-28", origin: null, clubs, confirmed: new Map() } };
+    roster: !size ? null : { worldDate, origin: null, clubs, confirmed: new Map() } };
 }
 
 const dividers: Record<MatchDayOutputFormat, Buffer> = {
