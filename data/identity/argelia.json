@@ -1,0 +1,2556 @@
+{
+  "countryId": "p_f8c4439fdac494db",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "consultedAt": "2026-12-29",
+  "clubs": [
+    {
+      "clubId": "c_c2706cfbc6560d45",
+      "name": "ASO Chlef",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 27,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 27,
+      "stadium": {
+        "sourceId": "e_b79b8b00e7dbd477",
+        "sourceName": "Mohamed Boumezrag Stadium",
+        "estimatedCapacity": 18000,
+        "verification": {
+          "clubId": "c_c2706cfbc6560d45",
+          "venue": "Stade Mohamed Boumezrag (Chlef)",
+          "capacity": 18000,
+          "urls": [
+            "https://hellodzvacances.com/lieu/stade-mohamed-boumezrag-chlef/",
+            "https://www.ostadium.com/stadium/6782/stade-olympique-de-mohamed-boumezrag",
+            "https://stadiumdb.com/stadiums/alg/stade_mohamed_boumezrag"
+          ],
+          "evidence": "Domicílio 2026/27 confirmado; 18 mil por OStadium e cadastro da temporada; StadiumDB registra 17 mil. Mantida estimativa original documentada.",
+          "capacityStatus": "conflicting_estimates"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_7bcc79667a2853c3",
+      "name": "CR Belouizdad",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 27,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 27,
+      "stadium": {
+        "sourceId": "e_bb451ba2c9980717",
+        "sourceName": "Nelson Mandela Stadium",
+        "estimatedCapacity": 40000,
+        "verification": {
+          "clubId": "c_7bcc79667a2853c3",
+          "venue": "Stade Nelson Mandela (Baraki)",
+          "capacity": 40000,
+          "urls": [
+            "https://dzballon.com/2026/12/21/ligue-1-mobilis-la-lfp-programme-cinq-matchs-en-retard-le-derby-usma-mca-en-tete-daffiche/",
+            "https://msport.gov.dz/fr/stade-nelson-mandela-de-baraki/"
+          ],
+          "evidence": "Ministério confirma 40 mil lugares; estádio de mando regular, com eventuais derbies no 5 Juillet.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_105c61032bb06792",
+      "name": "CR Témouchent",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 28,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 28,
+      "stadium": {
+        "sourceId": "e_164ad03b006b3d5f",
+        "sourceName": "Omar Oucief Stadium",
+        "estimatedCapacity": 11500,
+        "verification": {
+          "clubId": "c_105c61032bb06792",
+          "venue": "Stade Omar Oucief (Aïn Témouchent)",
+          "capacity": 11500,
+          "urls": [
+            "https://dzballon.com/2026/12/21/ligue-1-mobilis-la-lfp-programme-cinq-matchs-en-retard-le-derby-usma-mca-en-tete-daffiche/",
+            "https://www.ostadium.com/stadium/8168/stade-omar-oucief",
+            "https://capdz.dz/archives/13309"
+          ],
+          "evidence": "Mando confirmado em 29/12; OStadium registra 11.500 e imprensa em 2026 descreve cerca de 15 mil. Mantida capacidade estimada do cadastro, sem converter aproximação em número oficial.",
+          "capacityStatus": "conflicting_estimates"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_1189967c180f8c43",
+      "name": "CS Constantine",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 27,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 27,
+      "stadium": {
+        "sourceId": "e_d7b73933d41f5d00",
+        "sourceName": "Chahid Hamlaoui Stadium",
+        "estimatedCapacity": 22968,
+        "verification": {
+          "clubId": "c_1189967c180f8c43",
+          "venue": "Stade Chahid Hamlaoui (Constantine)",
+          "capacity": 22968,
+          "urls": [
+            "https://ticketster.net/blog/football-tickets-algeria/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_Ligue_Professionnelle_1",
+            "https://stadiumdb.com/stadiums/alg/stade_mohamed_hamlaoui",
+            "https://digiticket.dz/fr/teams/cs-constantine-4e3be1ac"
+          ],
+          "evidence": "Mando confirmado; estimativa cadastrada preservada (22.968 na lista 2026/27, 22 mil arredondados StadiumDB e 20.652 bilhetagem).",
+          "capacityStatus": "conflicting_estimates"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_84b967ac461ca227",
+      "name": "ES Ben Aknoun",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 28,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 28,
+      "stadium": {
+        "sourceId": "e_959b7486d2b085a5",
+        "sourceName": "20 August 1955 Stadium",
+        "estimatedCapacity": 10000,
+        "verification": {
+          "clubId": "c_84b967ac461ca227",
+          "venue": "Stade du 20 Août 1955 (Alger)",
+          "capacity": 15000,
+          "urls": [
+            "https://lexpression.dz/index.php/info-en-continu/ligue-1-mobilis-la-13e-journee-fixee-du-14-au-22-decembre-352868",
+            "https://www.ostadium.com/stadium/6785/stade-du-20-aout-1955-alger",
+            "https://crb.yassir.com/fr/about/stadium"
+          ],
+          "evidence": "Mando confirmado em 14/12. Capacidade 15 mil segundo cadastro da arena; fonte do CRB informa mais de 10 mil. Compartilha com Paradou.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_787e73926f2f75f1",
+      "name": "ES Sétif",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 27,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 27,
+      "stadium": {
+        "sourceId": "e_b7e88c0f79d282ca",
+        "sourceName": "8 May 1945 Stadium",
+        "estimatedCapacity": 25000,
+        "verification": {
+          "clubId": "c_787e73926f2f75f1",
+          "venue": "Stade du 8 Mai 1945 (Sétif)",
+          "capacity": 25000,
+          "urls": [
+            "https://competition.dz/actualites/ligue-1/ess-place-a-rouissat.html",
+            "https://www.ostadium.com/stadium/1496/stade-du-8-mai-1945"
+          ],
+          "evidence": "Domicílio 2026/27 confirmado e capacidade coincidente; também usado pelo USM Sétif (D3).",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_b9c6466432efb218",
+      "name": "JS El Biar",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 30,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 30,
+      "stadium": {
+        "sourceId": "e_6b1c7d5ae4cb36f8",
+        "sourceName": "Omar Benrabah Stadium",
+        "estimatedCapacity": 8000,
+        "verification": {
+          "clubId": "c_b9c6466432efb218",
+          "venue": "Stade Omar Benrabah (Dar El Beïda)",
+          "capacity": 14150,
+          "urls": [
+            "https://ticketster.net/blog/football-tickets-algeria/",
+            "https://www.ostadium.com/stadium/6786/stade-omar-benrabah",
+            "https://en.wikipedia.org/wiki/Omar_Benrabah_Stadium"
+          ],
+          "evidence": "Mando em 19/12; cadastro da arena informa 14.150 lugares. Compartilha com NA Hussein Dey.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_8170c7f045c09fbb",
+      "name": "JS Kabylie",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 27,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 27,
+      "stadium": {
+        "sourceId": "e_1a22719b2eae7b8f",
+        "sourceName": "Hocine Aït Ahmed Stadium",
+        "estimatedCapacity": 50766,
+        "verification": {
+          "clubId": "c_8170c7f045c09fbb",
+          "venue": "Stade Hocine Aït Ahmed (Tizi Ouzou)",
+          "capacity": 50766,
+          "urls": [
+            "https://www.aps.dz/fr/sports/sport-collectif/mw3oilso-le-classico-js-kabylie-usm-alger-a-l-affiche-de-la-10e-journee",
+            "https://www.terraco.com/dz-fr/project/hocine-ait-ahmed-stadium/",
+            "https://msport.gov.dz/fr/complexe-sportif-hocine-ait-ahmed-de-tizi-ouzou/"
+          ],
+          "evidence": "50.766 segundo empresa participante do projeto, 50 mil arredondados pelo Ministério; mando confirmado.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_a636f87887361cf4",
+      "name": "JS Saoura",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 29,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 29,
+      "stadium": {
+        "sourceId": "e_959b7486d2b085a5",
+        "sourceName": "20 August 1955 Stadium",
+        "estimatedCapacity": 20000,
+        "verification": {
+          "clubId": "c_a636f87887361cf4",
+          "venue": "Stade du 20 Août 1955 (Béchar)",
+          "capacity": 20000,
+          "urls": [
+            "https://ticketster.net/blog/football-tickets-algeria/",
+            "https://www.lexpressiondz.com/sports/le-stade-20-aout-de-bechar-fin-pret-160285",
+            "https://www.csconstantine.net/effectif-csc/playground/36/29.html"
+          ],
+          "evidence": "Ampliação documentada; mando confirmado em dezembro; compartilha com JRB Taghit.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_b019e2b4b81e839c",
+      "name": "MB Rouissat",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 29,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 29,
+      "stadium": {
+        "sourceId": "e_fd128a1eb04a22e2",
+        "sourceName": "18 February Stadium",
+        "estimatedCapacity": 18000,
+        "verification": {
+          "clubId": "c_b019e2b4b81e839c",
+          "venue": "Stade du 18 Février (Ouargla)",
+          "capacity": 18000,
+          "urls": [
+            "https://www.competition.dz/actualites/ligue-1/mbr-csc-mission-compliquee-pour-les-clubistes.html",
+            "https://www.lwf-ouargla.com/presentation/stades/stade.php?id_stade=35",
+            "https://www.lwf-ouargla.com/clubs/index.php?id_club=124"
+          ],
+          "evidence": "Mando atual confirmado; a mesma liga local fornece 15.000 em ficha do estádio e 18.000 em ficha de clube. Preservada estimativa cadastrada 18 mil, apoiada por ficha local. Compartilha com CR Beni Thour.",
+          "capacityStatus": "conflicting_estimates"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_b4b4e115e1e03777",
+      "name": "MC Alger",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 28,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 28,
+      "stadium": {
+        "sourceId": "e_4c8962eb6b671847",
+        "sourceName": "Ali La Pointe Stadium",
+        "estimatedCapacity": 40000,
+        "verification": {
+          "clubId": "c_b4b4e115e1e03777",
+          "venue": "Stade Ali La Pointe (Douéra)",
+          "capacity": 40000,
+          "urls": [
+            "https://dzballon.com/2026/12/21/ligue-1-mobilis-la-lfp-programme-cinq-matchs-en-retard-le-derby-usma-mca-en-tete-daffiche/",
+            "https://lnfa.dz/ar/article/15674",
+            "https://stadiumdb.com/stadiums/alg/stade_de_douera"
+          ],
+          "evidence": "FAF publicada na LNFA: inauguração e atribuição ao MCA, 40 mil. Distinto do homônimo de Touggourt.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_2f298c2326e4bc77",
+      "name": "MC Oran",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 30,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 30,
+      "stadium": {
+        "sourceId": "e_a149c8330059fedf",
+        "sourceName": "Miloud Hadefi Stadium",
+        "estimatedCapacity": 40143,
+        "verification": {
+          "clubId": "c_2f298c2326e4bc77",
+          "venue": "Stade Miloud Hadefi (Oran)",
+          "capacity": 40143,
+          "urls": [
+            "https://competition.dz/actualites/ligue-1/mco-les-hamraoua-loin-de-miloud-hadefi-jusquen-janvier.html",
+            "https://stadiumdb.com/stadiums/alg/stade_olympique_d_oran",
+            "https://www.grupopuma.com/fr-DZ/chantiers_reference/voir/225",
+            "https://msport.gov.dz/fr/complexe-olympique-doran-miloud-hadefi/"
+          ],
+          "evidence": "Mando mantido; retorno previsto em janeiro. 40.143 no projeto do construtor, Ministério arredonda 40 mil.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_4e853e1879ca2454",
+      "name": "Olympique Akbou",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 28,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 28,
+      "stadium": {
+        "sourceId": "e_54b9f153eb3551c2",
+        "sourceName": "Martyrs Stadium",
+        "estimatedCapacity": 11500,
+        "verification": {
+          "clubId": "c_4e853e1879ca2454",
+          "venue": "Stade des Martyrs (Akbou)",
+          "capacity": 11500,
+          "urls": [
+            "https://www.lexpression.dz/sports/le-stade-des-martyrs-inaugure-aujourd-hui-409368",
+            "https://ticketster.net/blog/football-tickets-algeria/",
+            "https://maghrebemergent.news/fr/bejaia-coup-denvoi-imminent-du-nouveau-stade-dakbou/",
+            "https://shoot-africa.com/stade-des-martyrs-dakbou-inauguration-historique-20-aout-2026/"
+          ],
+          "evidence": "Arena nova inaugurada em 2026, 11.500 assentos nas fontes; também recebe MO Béjaïa durante obras no seu estádio.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_d88d8e51da5b010c",
+      "name": "US Biskra",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 27,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 27,
+      "stadium": {
+        "sourceId": "e_697bb87d704b3245",
+        "sourceName": "Bouhafs Chabi Stadium",
+        "estimatedCapacity": 5400,
+        "verification": {
+          "clubId": "c_d88d8e51da5b010c",
+          "venue": "Stade Bouhafs Chabi (Zeribet El Oued)",
+          "capacity": 5400,
+          "urls": [
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_Ligue_Professionnelle_1",
+            "https://www.myfootygrounds.co.uk/StadiumDetails.asp?Country=ALGERIA&StadiumId=16693&Team=US+Biskra&TeamID=14853",
+            "https://hellodzvacances.com/lieu/stade-du-18-fevrier-biskra/",
+            "https://lexpression.dz/index.php/sports/le-programme-des-1-32es-de-finale-devoile-412458"
+          ],
+          "evidence": "Domicílio provisório cadastrado em 2026/27; 5.400 na ficha da arena. Estádio principal 18 Février de Biskra distinto do homônimo de Ouargla. Localização exata confirmada no programa FAF da Copa (US Biskra – WB Meftah, 14/01/2027).",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_5b581df5fcdee9c5",
+      "name": "USM Alger",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 27,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 27,
+      "stadium": {
+        "sourceId": "e_7b6b419824795193",
+        "sourceName": "Stade du 5 Juillet",
+        "estimatedCapacity": 64000,
+        "verification": {
+          "clubId": "c_5b581df5fcdee9c5",
+          "venue": "Stade du 5 Juillet 1962 (Alger)",
+          "capacity": 64000,
+          "urls": [
+            "https://dzballon.com/2026/12/21/ligue-1-mobilis-la-lfp-programme-cinq-matchs-en-retard-le-derby-usma-mca-en-tete-daffiche/",
+            "https://ticketster.net/fr/blog/stade-5-juillet-alger-capacite-matchs-acces-billets/",
+            "https://fr.wikipedia.org/wiki/Stade_du_5-Juillet-1962"
+          ],
+          "evidence": "Mandos de dezembro confirmados. Capacidade atual estimada de 64 mil, sem antecipar futura reforma.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_59d3e03a5eae8f1c",
+      "name": "USM Khenchela",
+      "divisionId": "d_1848882e5515710a",
+      "occurrences": 25,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 25,
+      "stadium": {
+        "sourceId": "e_e82540f2965fa12e",
+        "sourceName": "Amar Hamam Stadium",
+        "estimatedCapacity": 8000,
+        "verification": {
+          "clubId": "c_59d3e03a5eae8f1c",
+          "venue": "Stade Hammam Amar (Khenchela)",
+          "capacity": 8000,
+          "urls": [
+            "https://ticketster.net/blog/football-tickets-algeria/",
+            "https://www.ostadium.com/stadium/6788/stade-hamam-ammar",
+            "https://infosport.dz/une-table-de-ramadhan-aux-abords-du-stade-hammam-ammar/"
+          ],
+          "evidence": "Mando em 19/12; ficha da arena 8.000 e imprensa 10.000. Preservada estimativa original comprovada pelo cadastro de estádio.",
+          "capacityStatus": "conflicting_estimates"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_b31f3ca52fc65c9d",
+      "name": "AS Khroub",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 30,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 30,
+      "stadium": {
+        "sourceId": "e_d70607df77ed33f0",
+        "sourceName": "Abed Hamdani Stadium",
+        "estimatedCapacity": 8000,
+        "verification": {
+          "clubId": "c_b31f3ca52fc65c9d",
+          "venue": "Stade Abed Hamdani (El Khroub)",
+          "capacity": 8000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225542",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_League_2",
+            "https://en.wikipedia.org/wiki/Abed_Hamdani_Stadium"
+          ],
+          "evidence": "Mando LNFA; fontes divergem entre 8 mil na lista 2026/27 e 10 mil na ficha antiga. Mantida estimativa original.",
+          "capacityStatus": "conflicting_estimates"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_f4ba78d0ee55cda6",
+      "name": "ASM Oran",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 29,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 29,
+      "stadium": {
+        "sourceId": "e_fd09461e823581cf",
+        "sourceName": "Ahmed Zabana Stadium",
+        "estimatedCapacity": 40000,
+        "verification": {
+          "clubId": "c_f4ba78d0ee55cda6",
+          "venue": "Stade Ahmed Zabana (Oran)",
+          "capacity": 32000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225778",
+            "https://stadiumdb.com/stadiums/alg/stade_ahmed_zabana"
+          ],
+          "evidence": "Mando LNFA; colocação de assentos em 2013 reduziu capacidade de 40 mil para 32 mil segundo StadiumDB.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_cb3e318c455d245d",
+      "name": "CA Batna",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_38de52bc78425c75",
+        "sourceName": "1 November 1954 Stadium",
+        "estimatedCapacity": 20000,
+        "verification": {
+          "clubId": "c_cb3e318c455d245d",
+          "venue": "Stade Mustapha Seffouhi (Batna)",
+          "capacity": 5000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225546",
+            "https://www.lnfa.dz/fr/match/225524",
+            "https://www.transfermarkt.com/ca-batna/stadion/verein/24868",
+            "https://www.flashscore.ca/team/ca-batna/SKsVr3nc/"
+          ],
+          "evidence": "Corrigido o domicílio: LNFA confirma partidas CA Batna em Seffouhi (5 mil), não no 1 Novembre. Transfermarkt e Flashscore coincidem.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_1d6dcee5ff628d4b",
+      "name": "CR Beni Thour",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 30,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 30,
+      "stadium": {
+        "sourceId": "e_fd128a1eb04a22e2",
+        "sourceName": "18 February Stadium",
+        "estimatedCapacity": 18000,
+        "verification": {
+          "clubId": "c_1d6dcee5ff628d4b",
+          "venue": "Stade du 18 Février (Ouargla)",
+          "capacity": 18000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225536",
+            "https://www.lwf-ouargla.com/presentation/stades/stade.php?id_stade=35",
+            "https://www.lwf-ouargla.com/clubs/index.php?id_club=124"
+          ],
+          "evidence": "Mando LNFA; compartilha com MB Rouissat. Liga local registra 15 e 18 mil em fichas distintas; mantida estimativa cadastrada 18 mil.",
+          "capacityStatus": "conflicting_estimates"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_ba1e605c185ef131",
+      "name": "ES Mostaganem",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 29,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 29,
+      "stadium": {
+        "sourceId": "e_ac614d544bb4c038",
+        "sourceName": "Benslimane Stadium",
+        "estimatedCapacity": 5000,
+        "verification": {
+          "clubId": "c_ba1e605c185ef131",
+          "venue": "Stade Belhamiti Larbi (Sidi Ali)",
+          "capacity": 8000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225787",
+            "https://www.lnfa.dz/fr/match/225771",
+            "https://footalgerien.com/suite-aux-incidents-du-match-face-au-nahd-lourdes-sanctions-contre-les-mostaganem/",
+            "https://ouest-tribune.dz/les-mostaganem-domiciliee-au-nouveau-stade-de-la-commune-de-sidi-ali/"
+          ],
+          "evidence": "Correção de domicílio: após sanção, joga em Sidi Ali, conforme LNFA e imprensa; 8 mil na fonte sobre homologação. Não compartilha Benslimane com WA Mostaganem.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_a17ec819f4f6b4b2",
+      "name": "ESM Koléa",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 29,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 29,
+      "stadium": {
+        "sourceId": "e_0eae389796723ce1",
+        "sourceName": "Mohamed Mouaz Stadium",
+        "estimatedCapacity": 8000,
+        "verification": {
+          "clubId": "c_a17ec819f4f6b4b2",
+          "venue": "Stade M’Hamed Mouaz (Koléa)",
+          "capacity": 8000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225784",
+            "https://en.wikipedia.org/wiki/ESM_Kol%C3%A9a",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_League_2"
+          ],
+          "evidence": "Mando LNFA; 8 mil nas fichas de clube e temporada.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_b6186f640819a1da",
+      "name": "GC Mascara",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 28,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 28,
+      "stadium": {
+        "sourceId": "e_1762a2366abea4ba",
+        "sourceName": "Aoued Meflah Stadium",
+        "estimatedCapacity": 8000,
+        "verification": {
+          "clubId": "c_b6186f640819a1da",
+          "venue": "Stade Meflah Aoued (Mascara)",
+          "capacity": 5000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225785",
+            "https://dknews.dz/index.php/2025/07/28/mascara-les-travaux-de-rehabilitation-du-stade-meflah-aoued-tirent-a-leur-fin/"
+          ],
+          "evidence": "Mando LNFA; capacidade de cerca de 5 mil informada em reportagem sobre reforma de 2025.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_7ef6f9c1b1400c4f",
+      "name": "IRB Nezla",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_4c8962eb6b671847",
+        "sourceName": "Ali La Pointe Stadium",
+        "estimatedCapacity": 10000,
+        "verification": {
+          "clubId": "c_7ef6f9c1b1400c4f",
+          "venue": "Stade Ali La Pointe (Touggourt)",
+          "capacity": 10000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225537",
+            "https://www.lnfa.dz/fr/match/225523",
+            "https://www.csconstantine.net/la-saison-du-csc/resultats-classement-csc/playground/32/67.html"
+          ],
+          "evidence": "Mando LNFA nomeado Touggourt (10.000 places); também conhecido Ali Ammar / Ali La Pointe / El-Moustakbel, distinto do estádio MC Alger.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_7aec4eae5ba8cd33",
+      "name": "IRB Sidi M'Hamed Benali",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 28,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 28,
+      "stadium": {
+        "sourceId": "e_a8774a20577b9dab",
+        "sourceName": "Benabdallah Bensella Stadium",
+        "estimatedCapacity": 3000,
+        "verification": {
+          "clubId": "c_7aec4eae5ba8cd33",
+          "venue": "Stade Benabdellah Bensella (Sidi M’Hamed Benali)",
+          "capacity": 3000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225786",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_League_2",
+            "https://www.lrf-oran.com/presentation/stades/stade.php?id_stade=8"
+          ],
+          "evidence": "Mando confirmado. Capacidade 3 mil na lista de temporada; a ficha da liga regional tem campo zero (sem informação), não significa estádio sem capacidade.",
+          "capacityStatus": "secondary_estimate"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_56528f040c5dfec8",
+      "name": "JRB Taghit",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_959b7486d2b085a5",
+        "sourceName": "20 August 1955 Stadium",
+        "estimatedCapacity": 20000,
+        "verification": {
+          "clubId": "c_56528f040c5dfec8",
+          "venue": "Stade du 20 Août 1955 (Béchar)",
+          "capacity": 20000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225776",
+            "https://www.lexpressiondz.com/sports/le-stade-20-aout-de-bechar-fin-pret-160285"
+          ],
+          "evidence": "Mando LNFA em Béchar, compartilha com JS Saoura; capacidade confirmada na reforma.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_7a42274955449012",
+      "name": "JS Azazga",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 28,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 28,
+      "stadium": {
+        "sourceId": "e_f3f4654cc195b363",
+        "sourceName": "Tirsatine Stadium",
+        "estimatedCapacity": 5400,
+        "verification": {
+          "clubId": "c_7a42274955449012",
+          "venue": "Stade de Tirsatine (Azazga)",
+          "capacity": 5400,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225538",
+            "https://www.thesportsdb.com/team/157685",
+            "https://www.depechedekabylie.com/51383-le-projet-du-nouveau-stade-relance/"
+          ],
+          "evidence": "Mando LNFA; cadastro atual informa 5.400, projeto original 5.654. Mantida capacidade estimada original.",
+          "capacityStatus": "secondary_estimate"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_b4313f1f08e07df4",
+      "name": "JS Djidjel",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 29,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 29,
+      "stadium": {
+        "sourceId": "e_3ef132a8754fd9f6",
+        "sourceName": "Hocine Rouibah Stadium",
+        "estimatedCapacity": 30000,
+        "verification": {
+          "clubId": "c_b4313f1f08e07df4",
+          "venue": "Stade Hocine Rouibah (Jijel)",
+          "capacity": 30000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225535",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_League_2",
+            "https://en.wikipedia.org/wiki/Hocine_Rouibah_Stadium"
+          ],
+          "evidence": "Mando LNFA. 30 mil na lista da temporada; outras fontes indicam 35 mil. Mantida a estimativa documentada da temporada.",
+          "capacityStatus": "conflicting_estimates"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_eaf32930c20141f3",
+      "name": "JSM Skikda",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 29,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 29,
+      "stadium": {
+        "sourceId": "e_959b7486d2b085a5",
+        "sourceName": "20 August 1955 Stadium",
+        "estimatedCapacity": 30000,
+        "verification": {
+          "clubId": "c_eaf32930c20141f3",
+          "venue": "Stade du 20 Août 1955 (Skikda)",
+          "capacity": 30000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225547",
+            "https://en.wikipedia.org/wiki/20_August_1955_Stadium_%28Skikda%29",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_League_2"
+          ],
+          "evidence": "Mando atual LNFA; 30 mil e localização própria em Skikda.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_18ea05ef11c689d1",
+      "name": "JSM Tiaret",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 24,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 24,
+      "stadium": {
+        "sourceId": "e_9db0d334d565a99b",
+        "sourceName": "Ahmed Kaïd Stadium",
+        "estimatedCapacity": 30000,
+        "verification": {
+          "clubId": "c_18ea05ef11c689d1",
+          "venue": "Stade Ahmed Kaïd (Tiaret)",
+          "capacity": 30000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225777",
+            "https://lnfa.dz/en/article/14348"
+          ],
+          "evidence": "LNFA confirmação mando e capacidade 30 mil em artigo de reforma.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_cc0ee2d22f79a927",
+      "name": "MC El Bayadh",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 30,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 30,
+      "stadium": {
+        "sourceId": "e_f91a78bbd43b512e",
+        "sourceName": "Zakaria Medjdoub Stadium",
+        "estimatedCapacity": 15000,
+        "verification": {
+          "clubId": "c_cc0ee2d22f79a927",
+          "venue": "Stade Zakaria Medjdoub (El Bayadh)",
+          "capacity": 15000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225789",
+            "https://www.lexpressquotidien.dz/wp-content/uploads/2026/11/1457.pdf#page=8"
+          ],
+          "evidence": "Mando LNFA e reportagem de novembro de 2026 sobre estádio, com mais de 15 mil espectadores.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_7cef53803529b15c",
+      "name": "MC Saïda",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 27,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 27,
+      "stadium": {
+        "sourceId": "e_417796727b4f5347",
+        "sourceName": "Saïd Amara Stadium",
+        "estimatedCapacity": 20000,
+        "verification": {
+          "clubId": "c_7cef53803529b15c",
+          "venue": "Stade Saïd Amara (Saïda)",
+          "capacity": 20000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225788",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_League_2",
+            "https://en.wikipedia.org/wiki/Sa%C3%AFd_Amara_Stadium"
+          ],
+          "evidence": "Mando LNFA; capacidade 20 mil na lista 2026/27, outras fontes 25 mil; mantida a estimativa documentada da temporada.",
+          "capacityStatus": "conflicting_estimates"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_51884754186ee2d5",
+      "name": "MO Béjaïa",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 28,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 28,
+      "stadium": {
+        "sourceId": "e_54b9f153eb3551c2",
+        "sourceName": "Martyrs Stadium",
+        "estimatedCapacity": 11500,
+        "verification": {
+          "clubId": "c_51884754186ee2d5",
+          "venue": "Stade des Martyrs (Akbou)",
+          "capacity": 11500,
+          "urls": [
+            "https://competition.dz/actualites/ligue-2/le-mob-officiellement-domicilie-au-stade-des-martyrs.html",
+            "https://maghrebemergent.news/fr/bejaia-coup-denvoi-imminent-du-nouveau-stade-dakbou/",
+            "https://shoot-africa.com/stade-des-martyrs-dakbou-inauguration-historique-20-aout-2026/",
+            "https://lexpression.dz/index.php/sports/le-mob-et-la-jsmb-recevront-a-akbou-410252",
+            "https://footalgeriedz.com/%D9%83%D8%A3%D8%B3-%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1-%D9%87%D8%B0%D9%87-%D9%87%D9%8A-%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF-%D9%88%D9%85%D9%84%D8%A7%D8%B9%D8%A8-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A/"
+          ],
+          "evidence": "Mando transferido para Akbou desde outubro durante reforma no Stade de l’Unité Maghrébine; capacidade 11.500 e compartilhamento com Olympique Akbou. Confirmado também na programação da Copa em 05/02/2027; JSM Béjaïa da D3 também usa esta arena.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_002fd6b9c1a27d98",
+      "name": "MO Constantine",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 30,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 30,
+      "stadium": {
+        "sourceId": "e_4bd2b30fc1fcc903",
+        "sourceName": "Ramadane Ben Abdelmalek Stadium",
+        "estimatedCapacity": 8000,
+        "verification": {
+          "clubId": "c_002fd6b9c1a27d98",
+          "venue": "Stade Ramdane Ben Abdelmalek (Constantine)",
+          "capacity": 8000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225549",
+            "https://www.ostadium.com/stadium/7625/stade-ramdane-ben-abdelmalek",
+            "https://radioalgerie.dz/news/fr/node/23517"
+          ],
+          "evidence": "Mando LNFA, ficha da arena informa 8 mil, reportagem da reforma em 2015 cerca de 10 mil. Mantida estimativa original.",
+          "capacityStatus": "conflicting_estimates"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_f5368422177371aa",
+      "name": "MSP Batna",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 27,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 27,
+      "stadium": {
+        "sourceId": "e_38de52bc78425c75",
+        "sourceName": "1 November 1954 Stadium",
+        "estimatedCapacity": 20000,
+        "verification": {
+          "clubId": "c_f5368422177371aa",
+          "venue": "Stade du 1er Novembre 1954 (Batna)",
+          "capacity": 20000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225539",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_League_2",
+            "https://www.csconstantine.net/coupe-algerie-clubs-participants/playground/13-championnat-de-ligue-1-pro-2017-2018/2-stade-du-1er-novembre-1954.html"
+          ],
+          "evidence": "Mando LNFA para MSP Batna; 20 mil nas fichas de temporada e clube.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_99dc21ad31ddef4b",
+      "name": "NA Hussein Dey",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 30,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 30,
+      "stadium": {
+        "sourceId": "e_6b1c7d5ae4cb36f8",
+        "sourceName": "Omar Benrabah Stadium",
+        "estimatedCapacity": 8000,
+        "verification": {
+          "clubId": "c_99dc21ad31ddef4b",
+          "venue": "Stade Omar Benrabah (Dar El Beïda)",
+          "capacity": 14150,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225783",
+            "https://www.ostadium.com/stadium/6786/stade-omar-benrabah",
+            "https://en.wikipedia.org/wiki/Omar_Benrabah_Stadium"
+          ],
+          "evidence": "Mando LNFA no Omar Benrabah, 14.150 no cadastro da arena, compartilha com JS El Biar.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_4eeddaa2ba044925",
+      "name": "NC Magra",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_697b13e962a146d9",
+        "sourceName": "Boucheligue Brothers Stadium",
+        "estimatedCapacity": 8000,
+        "verification": {
+          "clubId": "c_4eeddaa2ba044925",
+          "venue": "Stade des Frères Boucheligue (Magra)",
+          "capacity": 8000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225526",
+            "https://fr.wikipedia.org/wiki/Stade_des_fr%C3%A8res_Boucheligue",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_League_2"
+          ],
+          "evidence": "Mando LNFA em Magra; capacidade confirmada na ficha da arena.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_d66582baee067f02",
+      "name": "NRB Beni Oulbane",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 27,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 27,
+      "stadium": {
+        "sourceId": "e_af86e88d17845f9c",
+        "sourceName": "Hammou Boukouffa Stadium",
+        "estimatedCapacity": 1500,
+        "verification": {
+          "clubId": "c_d66582baee067f02",
+          "venue": "Stade Hammou Boukouffa (Beni Oulbane)",
+          "capacity": 1500,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225532",
+            "https://en.wikipedia.org/wiki/NRB_Beni_Oulbane",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_League_2"
+          ],
+          "evidence": "Mando LNFA nomeado Bouguefa Atman Hamou, variante de Hammou Boukouffa; 1.500 em ficha do clube/temporada.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_9275a571cd7024fa",
+      "name": "NRB Teleghma",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_bc81f90b1b38c461",
+        "sourceName": "Bachir Khabaza Stadium",
+        "estimatedCapacity": 5000,
+        "verification": {
+          "clubId": "c_9275a571cd7024fa",
+          "venue": "Stade Bachir Khabaza (Teleghma)",
+          "capacity": 5000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225545",
+            "https://en.wikipedia.org/wiki/NRB_Teleghma",
+            "https://www.namra10.com/stadiums/1219352222-stade-khabaza-bachir"
+          ],
+          "evidence": "Mando LNFA, ficha de clube informa 5 mil; base especializada indica 3 mil assentos. Mantida estimativa total 5 mil.",
+          "capacityStatus": "conflicting_estimates"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_b444ca3074bfcb38",
+      "name": "Paradou AC",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 28,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 28,
+      "stadium": {
+        "sourceId": "e_959b7486d2b085a5",
+        "sourceName": "20 August 1955 Stadium",
+        "estimatedCapacity": 10000,
+        "verification": {
+          "clubId": "c_b444ca3074bfcb38",
+          "venue": "Stade du 20 Août 1955 (Alger)",
+          "capacity": 15000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225541",
+            "https://www.ostadium.com/stadium/6785/stade-du-20-aout-1955-alger",
+            "https://crb.yassir.com/fr/about/stadium"
+          ],
+          "evidence": "Mando LNFA, compartilha com ES Ben Aknoun; 15 mil na ficha do estádio.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_8dfa953b8dd96596",
+      "name": "RC Arbaâ",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 27,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 27,
+      "stadium": {
+        "sourceId": "e_988c39ce0f1c8c2e",
+        "sourceName": "Ismaïl Makhlouf Stadium",
+        "estimatedCapacity": 5000,
+        "verification": {
+          "clubId": "c_8dfa953b8dd96596",
+          "venue": "Stade Ismaïl Makhlouf (Larbaâ)",
+          "capacity": 5000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225790",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_League_2",
+            "https://www.weekendgoals.com/venues/stade-smail-makhlouf/68826756806b2d1b5b0360ab"
+          ],
+          "evidence": "Mando LNFA; 5 mil no cadastro 2026/27 e outras fontes 8 mil. Preservada estimativa original documentada.",
+          "capacityStatus": "conflicting_estimates"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_82c3c1f9c1ceb209",
+      "name": "RC Kouba",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_d87864f4db5fab85",
+        "sourceName": "Mohamed Benhaddad Stadium",
+        "estimatedCapacity": 10000,
+        "verification": {
+          "clubId": "c_82c3c1f9c1ceb209",
+          "venue": "Stade Mohamed Benhaddad (Kouba)",
+          "capacity": 10000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225775",
+            "https://stadiumdb.com/stadiums/alg/stade_mohamed_benhaddad"
+          ],
+          "evidence": "Mando LNFA, capacidade segura de 10.000 segundo StadiumDB.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_c8dc093010d08067",
+      "name": "US Chaouia",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 27,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 27,
+      "stadium": {
+        "sourceId": "e_c3f8c3778069a8db",
+        "sourceName": "Hassouna Zerdani Stadium",
+        "estimatedCapacity": 5000,
+        "verification": {
+          "clubId": "c_c8dc093010d08067",
+          "venue": "Stade Hassouna Zerdani (Oum El Bouaghi)",
+          "capacity": 5000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225544",
+            "https://www.academiadasapostasbrasil.com/stats/venue/argelia/stade-zerdani-hassouna/17054",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_League_2"
+          ],
+          "evidence": "Mando LNFA; 5 mil lugares sentados na ficha e lista de temporada.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_1c3e42e0e4ec0339",
+      "name": "USM Annaba",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 25,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 25,
+      "stadium": {
+        "sourceId": "e_25f98d79642b9e3e",
+        "sourceName": "19 May 1956 Stadium",
+        "estimatedCapacity": 56000,
+        "verification": {
+          "clubId": "c_1c3e42e0e4ec0339",
+          "venue": "Stade du 19 Mai 1956 (Annaba)",
+          "capacity": 52000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225543",
+            "https://www.holding-sns.dz/produit/21",
+            "https://stadiumdb.com/stadiums/alg/stade_du_19_mai_1956"
+          ],
+          "evidence": "Mando LNFA; 52 mil após reforma e colocação de assentos, segundo executor BATIMETAL; StadiumDB ainda 56 mil.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_3c05e59913009a84",
+      "name": "USM Blida",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 26,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 26,
+      "stadium": {
+        "sourceId": "e_3290faef64e2a07f",
+        "sourceName": "Brakni Brothers Stadium",
+        "estimatedCapacity": 8000,
+        "verification": {
+          "clubId": "c_3c05e59913009a84",
+          "venue": "Stade des Frères Brakni (Blida)",
+          "capacity": 8000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225780",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_League_2",
+            "https://www.csconstantine.net/component/joomleague/playground/35-coupe-algerie-2023-2024/32-stade-freres-brakni.html"
+          ],
+          "evidence": "Mando confirmado no Brakni, 8 mil na lista da temporada, 10 mil em fonte antiga. Preservada estimativa original.",
+          "capacityStatus": "conflicting_estimates"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_eb672041b1a11a7d",
+      "name": "USM El Harrach",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 30,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 30,
+      "stadium": {
+        "sourceId": "e_e3a2dbdd35413746",
+        "sourceName": "Mouloud Zerrouki Stadium",
+        "estimatedCapacity": 5500,
+        "verification": {
+          "clubId": "c_eb672041b1a11a7d",
+          "venue": "Stade Mouloud Zerrouki (El Harrach)",
+          "capacity": 5500,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225781",
+            "https://fr.wikipedia.org/wiki/Stade_Mouloud-Zerrouki",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_League_2"
+          ],
+          "evidence": "Mando LNFA; 5.500 nas fichas da arena e temporada.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_b9040774a8d96e6a",
+      "name": "WA Mostaganem",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 30,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 30,
+      "stadium": {
+        "sourceId": "e_ac614d544bb4c038",
+        "sourceName": "Benslimane Stadium",
+        "estimatedCapacity": 5000,
+        "verification": {
+          "clubId": "c_b9040774a8d96e6a",
+          "venue": "Stade Benslimane (Mostaganem)",
+          "capacity": 5000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225779",
+            "https://www.lfwmosta.com/stades",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Algerian_League_2"
+          ],
+          "evidence": "Mando LNFA; capacidade estimada 5 mil no cadastro 2026/27; inventário local confirma estádio, sem fornecer número.",
+          "capacityStatus": "secondary_estimate"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_e0ae7e07a640e4d6",
+      "name": "WA Tlemcen",
+      "divisionId": "d_f46fb57bd14d0c56",
+      "occurrences": 30,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 30,
+      "stadium": {
+        "sourceId": "e_082ec7f4a8892fba",
+        "sourceName": "Colonel Lotfi Stadium",
+        "estimatedCapacity": 20000,
+        "verification": {
+          "clubId": "c_e0ae7e07a640e4d6",
+          "venue": "Stade Colonel Lotfi (Tlemcen)",
+          "capacity": 20000,
+          "urls": [
+            "https://www.lnfa.dz/fr/match/225782",
+            "https://capdz.dz/archives/19604"
+          ],
+          "evidence": "Mando LNFA, reportagem sobre reforma atual indica 20 mil lugares.",
+          "capacityStatus": "corroborated"
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "goalkeepersAfterCorrections": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    }
+  ],
+  "rosterPolicy": {
+    "decisionBy": "Lucas",
+    "decisionDate": "2026-12-29",
+    "scope": "8.1 · diretriz de reposição pela base",
+    "trigger": "career_start_after_reconciliation",
+    "action": "promote_from_own_youth_academy",
+    "minimum": 16,
+    "maximum": 50,
+    "deficitRule": "Recalcular no início da carreira com os vínculos ativos. Promover da própria base somente a quantidade que faltar para atingir 16. Aplicar a regra de insuficiência da seção 8.1. Não importar atletas adicionais.",
+    "originalFreeAgentsPreserved": 57,
+    "goalkeeperPriority": {
+      "decisionRef": "DAT-003-Lucas-2026-12-29",
+      "condition": "zero_goalkeepers_and_positive_roster_deficit",
+      "firstPromotion": "GK",
+      "remainingPromotions": "random_from_own_academy",
+      "extraPromotions": 0,
+      "recalculateAtCareerStart": true
+    }
+  },
+  "screening": {
+    "candidateCount": 27,
+    "sharedReferenceGroups": 4,
+    "policy": "TASK-006. Respeitar as decisões anteriores de identidade e as diretrizes mundiais. Não tratar nomes ou referências externas como prova isolada; manter separação dos registros em casos sem evidência conclusiva.",
+    "screened": [
+      {
+        "candidateId": "eaeaf6f20072c08e5d031f5b0f3f9a9f5ce4bde30c396c085c6ce0e97fff95bb",
+        "occurrences": [
+          "j_8afc9669060cd5a2",
+          "j_cb7f45e36424d33b"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Amine Zenadji (ES Sétif) / Amine Zenadji (FC Koeppchen Wormeldange). A saída documentada de Amine Zenadji para o Sétif foi do UNA Strassen. A referência ao Koeppchen Wormeldange é relativa a um adversário do UNA, e não comprova que o atleta tenha jogado pelo Koeppchen. Manter os registros separados sem biografia cruzada.",
+        "researchLinks": [
+          "https://www.fcuna-strassen.lu/post-292685v4/posts/67602",
+          "https://www.sofascore.com/football/player/amine-zenadji/1127766",
+          "https://footba11.co/player/265533/amine-zenadji"
+        ]
+      },
+      {
+        "candidateId": "38f9be1490b2e83ae6b5f35f2af78fa45d55eb4985957e4d2525ac893430e567",
+        "occurrences": [
+          "j_c4cccb15ebf450a2",
+          "j_e242da53be8f1bcd"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Bilal Benkhedim (FC Mondercange) / Bilal Benkhedim (MC Oran). A FFF confirma a sequência Le Puy–Stade Lausanne Ouchy–F91 Dudelange–MC Oran. Uma menção ao boletim da federação luxemburguesa sediada em Mondercange não comprova atuação pelo FC Mondercange. Não atribuir essa ocorrência à mesma pessoa.",
+        "researchLinks": [
+          "https://www.fff.fr/equipe-nationale/joueur/9485-benkhedim-bilal/fiche.html",
+          "https://app.flf.lu/bio/getPDF/200#page=104"
+        ]
+      },
+      {
+        "candidateId": "296749aabc32b8bc15351d423e9b07741c597a0d05998e5a00a70d0ff1b42c4b",
+        "occurrences": [
+          "j_07eb813d0eb27a37",
+          "j_819a6f39a310062b"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Bilal Hend (US Mondorf-les-Bains) / Bilal Hend (MB Rouissat). Progrès e Versailles publicaram a trajetória do Bilal Hend que chegou ao Rouissat. A documentação disponível não comprova passagem individual pelo US Mondorf-les-Bains. O boletim disciplinar federativo reúne diversos clubes em uma mesma página; a menção a Hend não prova o vínculo ao Mondorf.",
+        "researchLinks": [
+          "https://fcversailles.com/bilal-hend/",
+          "https://www.sofascore.com/football/player/bilal-hend/1502283",
+          "https://app.flf.lu/bio/getPDF/252#page=117"
+        ]
+      },
+      {
+        "candidateId": "5c0d32d9ba144a0293ba580ec16784c4bc289c6aa4273d0791524b464378a013",
+        "occurrences": [
+          "j_323bf1c765f1cd71",
+          "j_819a6f39a310062b"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Bilal Hend (FC Rodange 91) / Bilal Hend (MB Rouissat). A ficha de trajetória do Bilal Hend documenta Niederkorn, Versailles e Rouissat. Não há vínculo histórico conclusivo ao FC Rodange 91; a menção ao boletim federativo que contém o Rodange não comprova atuação pelo referido clube.",
+        "researchLinks": [
+          "https://www.sofascore.com/football/player/bilal-hend/1502283",
+          "https://www.fcprogresniederkorn.lu/joueurs-fanion/26-bilal-hend/",
+          "https://app.flf.lu/bio/getPDF/252#page=117"
+        ]
+      },
+      {
+        "candidateId": "d3df3c35cbbe602fc2427c303f58b8a983fb67d0e6a1260df4ebd520c03fa9b3",
+        "occurrences": [
+          "j_7b67700ee220fc74",
+          "j_e9c17c2cdd3a5455"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Hadi Al-Hourani (Taftanaz) / Hadi Al-Hourani (ES Sétif). A contratação pelo Sétif identifica Hadi Omar Ahmed Al-Hourani, internacional jordano vindo do Al Faisaly. O registro de seleção da FIFA e a trajetória disponível não comprovam passagem por Taftanaz; preservar separação.",
+        "researchLinks": [
+          "https://african.football/mouloudia-and-cr-belouizdad-target-es-setif-star-hadi-al-hourani/",
+          "https://www.sofascore.com/football/player/hadi-al-hourani/1164850",
+          "https://fdp.fifa.org/assetspublic/ce14/pdf/SquadLists-French.pdf#page=5"
+        ]
+      },
+      {
+        "candidateId": "9534f9eac6c8eb51ad906ce8a03993b43c21ba159daabc37b443ae361ddc3bfc",
+        "occurrences": [
+          "j_04fd6a9e14d9ee22",
+          "j_a9972609e9a8c7a5"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Mohamed Idir Hadid (USM Alger) / Mohamed Idir Hadid (Al-Taliya SC). A Ligue Régionale de Football d’Alger identifica Mohamed Idir Hadid como guarda-redes do USM Alger, nascido em Tizi Ouzou. Uma escalação prevista publicada para Al-Taliya lista o nome em posição de campo, e não comprova a mesma pessoa nem uma transferência. Preservar as duas ocorrências sem incorporar o perfil argelino no clube sírio.",
+        "researchLinks": [
+          "https://www.lrfalger.dz/fr/player/40804",
+          "https://www.allfootballapp.com/match/54675932"
+        ]
+      },
+      {
+        "candidateId": "6b8866ab30efeb531cf6d009a7fdbb9d38b514e1095e1c06c5a3837390979460",
+        "occurrences": [
+          "j_5bb022855d141ca2",
+          "j_860e174307864d2f"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Mohamed Sylla (ES Ben Aknoun) / Mohamed Sylla (SOL FC). A Ligue Régionale de Football d’Alger identifica Mohamed Sidiki Sylla, atacante marfinense de 2001, no ES Ben Aknoun. Sua carreira publicada inclui MC Oran, Racing Abidjan e Gagnoa, sem prova de passagem pelo SOL FC. Preservar homônimo sem biografia compartilhada.",
+        "researchLinks": [
+          "https://www.lrfalger.dz/fr/player/377490",
+          "https://www.sofascore.com/football/player/mohamed-sylla/1459298"
+        ]
+      },
+      {
+        "candidateId": "d76db622e1afe1dc9febeb9338a3940372878eef7242d2e12d70fcf492aa1acd",
+        "occurrences": [
+          "j_0e4d3131a2343e24",
+          "j_f51d6c961d58667d"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Zakaria Benchaâ (ES Sétif) / Zakaria Benchaâ (KSC Lokeren-Temse). As fichas de Zakaria Benchaâ do ES Sétif documentam a carreira argelina e a passagem pelo Al Fahaheel. A busca na Bélgica não comprovou atuação pelo Lokeren-Temse. Manter as duas ocorrências sem atribuir a trajetória de um à outra.",
+        "researchLinks": [
+          "https://www.transfermarkt.com/zakaria-benchaa/profil/spieler/359091",
+          "https://www.sofascore.com/football/player/zakaria-benchaa/945822",
+          "https://www.national-football-teams.com/player/75963/Zakaria_Benchaa.html"
+        ]
+      }
+    ]
+  },
+  "existingDecisions": [
+    {
+      "candidateId": "513b08c4c9b6e8ff3d1e8f1a3d076ae3415e9c48062e57f427f91665fb98e600",
+      "source": "data/identity/belgica.json",
+      "decision": "same_person",
+      "validLinkOccurrenceId": "j_6f56ac623c13912a"
+    },
+    {
+      "candidateId": "b84d31f96d4d87d4987b8bca1ec44cbd7648f2e2a13aeac00ebd8c353d5f75dc",
+      "source": "data/identity/bulgaria.json",
+      "decision": "incorrect_reference",
+      "incorrectOccurrenceId": "j_4a0ee5090c1f651c"
+    },
+    {
+      "candidateId": "fe5fc0325054d6296f471a3a1fb4ca6c44c5cb2bfa323b61c5159c3fd97035ae",
+      "source": "data/identity/belgica.json",
+      "decision": "incorrect_reference",
+      "incorrectOccurrenceId": "j_cef07fd1831c5910"
+    }
+  ],
+  "decisions": [
+    {
+      "candidateId": "46fb76c81293c01b401465a242428ea5c249d00c73583d0e21a4f13b752cfbd5",
+      "decision": "same_person",
+      "justification": "Alexandre Oukidja (FC Metz) / Alexandre Oukidja (ES Sétif). O FC Metz identifica o guarda-redes Alexandre Oukidja, de 1988. Sua passagem pelo IMT de Belgrado e a transferência ao ES Sétif em julho de 2026 foram documentadas. Vínculo de origem mais recente comprovado entre estes registros: ES Sétif. Datas estimadas divergentes na origem não superam essa trajetória.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.fcmetz.com",
+          "reference": "https://www.fcmetz.com/fr/Squad/Player?id=858",
+          "description": "Alexandre Oukidja (FC Metz) / Alexandre Oukidja (ES Sétif). O FC Metz identifica o guarda-redes Alexandre Oukidja, de 1988. Sua passagem pelo IMT de Belgrado e a transferência ao ES Sétif em julho de 2026 foram documentadas. Vínculo de origem mais recente comprovado entre estes registros: ES Sétif. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "panafricafootball.com",
+          "reference": "https://panafricafootball.com/article/alexandre-oukidja-es-setif",
+          "description": "Alexandre Oukidja (FC Metz) / Alexandre Oukidja (ES Sétif). O FC Metz identifica o guarda-redes Alexandre Oukidja, de 1988. Sua passagem pelo IMT de Belgrado e a transferência ao ES Sétif em julho de 2026 foram documentadas. Vínculo de origem mais recente comprovado entre estes registros: ES Sétif. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/alexandre-oukidja/32668",
+          "description": "Alexandre Oukidja (FC Metz) / Alexandre Oukidja (ES Sétif). O FC Metz identifica o guarda-redes Alexandre Oukidja, de 1988. Sua passagem pelo IMT de Belgrado e a transferência ao ES Sétif em julho de 2026 foram documentadas. Vínculo de origem mais recente comprovado entre estes registros: ES Sétif. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_dbeff9524a7b1c1e"
+    },
+    {
+      "candidateId": "78676422963521cba21006e4755b38251d6950bd212bf06973784b57873dc259",
+      "decision": "same_person",
+      "justification": "Aly Abeid (JS Kabylie) / Aly Abeid (CFR 1907 Cluj). A contratação do internacional mauritano Aly Abeid pela JS Kabylie, proveniente do CFR Cluj, foi oficializada em agosto de 2026. A federação confirma a identidade e nascimento. Vínculo de origem mais recente comprovado entre estes registros: JS Kabylie. Datas estimadas divergentes na origem não superam essa trajetória.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "competition.dz",
+          "reference": "https://competition.dz/actualites/ligue-1/jsk-yannis-lagha-et-aly-abeid-signent.html",
+          "description": "Aly Abeid (JS Kabylie) / Aly Abeid (CFR 1907 Cluj). A contratação do internacional mauritano Aly Abeid pela JS Kabylie, proveniente do CFR Cluj, foi oficializada em agosto de 2026. A federação confirma a identidade e nascimento. Vínculo de origem mais recente comprovado entre estes registros: JS Kabylie. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "ffrim.org",
+          "reference": "https://ffrim.org/joueurs/46?n=1",
+          "description": "Aly Abeid (JS Kabylie) / Aly Abeid (CFR 1907 Cluj). A contratação do internacional mauritano Aly Abeid pela JS Kabylie, proveniente do CFR Cluj, foi oficializada em agosto de 2026. A federação confirma a identidade e nascimento. Vínculo de origem mais recente comprovado entre estes registros: JS Kabylie. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_50f397df5565ba69"
+    },
+    {
+      "candidateId": "100f31b8f697b09512ace40fd7b6b35148911925cdcf555587d23e314e59b3f4",
+      "decision": "same_person",
+      "justification": "Amine Zenadji (FC UNA Strassen) / Amine Zenadji (ES Sétif). O FC UNA Strassen confirmou em 21/08/2026 a saída do jogador para o ES Sétif depois de três temporadas no clube. Vínculo de origem mais recente comprovado entre estes registros: ES Sétif. Datas estimadas divergentes na origem não superam essa trajetória.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.fcuna-strassen.lu",
+          "reference": "https://www.fcuna-strassen.lu/post-292685v4/posts/67602",
+          "description": "Amine Zenadji (FC UNA Strassen) / Amine Zenadji (ES Sétif). O FC UNA Strassen confirmou em 21/08/2026 a saída do jogador para o ES Sétif depois de três temporadas no clube. Vínculo de origem mais recente comprovado entre estes registros: ES Sétif. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/amine-zenadji/1127766",
+          "description": "Amine Zenadji (FC UNA Strassen) / Amine Zenadji (ES Sétif). O FC UNA Strassen confirmou em 21/08/2026 a saída do jogador para o ES Sétif depois de três temporadas no clube. Vínculo de origem mais recente comprovado entre estes registros: ES Sétif. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_8afc9669060cd5a2"
+    },
+    {
+      "candidateId": "d717ebb2126e67881e0aade481db3a7eff1ab2701eec777cc9a717fada42be1c",
+      "decision": "same_person",
+      "justification": "Ayobami Junior (USM Khenchela) / Ayobami Junior (Shooting Stars). A trajetória do médio nigeriano documenta Shooting Stars antes da transferência ao USM Khenchela, citada pela imprensa nigeriana e pelo perfil de carreira. Vínculo de origem mais recente comprovado entre estes registros: USM Khenchela. Datas estimadas divergentes na origem não superam essa trajetória.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/pt/football/player/ayobami-junior/1610350",
+          "description": "Ayobami Junior (USM Khenchela) / Ayobami Junior (Shooting Stars). A trajetória do médio nigeriano documenta Shooting Stars antes da transferência ao USM Khenchela, citada pela imprensa nigeriana e pelo perfil de carreira. Vínculo de origem mais recente comprovado entre estes registros: USM Khenchela. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "owosports.com",
+          "reference": "https://owosports.com/ayobami-junior-joins-algerian-club-usm-khenchela-from-shooting-stars/",
+          "description": "Ayobami Junior (USM Khenchela) / Ayobami Junior (Shooting Stars). A trajetória do médio nigeriano documenta Shooting Stars antes da transferência ao USM Khenchela, citada pela imprensa nigeriana e pelo perfil de carreira. Vínculo de origem mais recente comprovado entre estes registros: USM Khenchela. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/ayobami-junior/profil/spieler/893093",
+          "description": "Ayobami Junior (USM Khenchela) / Ayobami Junior (Shooting Stars). A trajetória do médio nigeriano documenta Shooting Stars antes da transferência ao USM Khenchela, citada pela imprensa nigeriana e pelo perfil de carreira. Vínculo de origem mais recente comprovado entre estes registros: USM Khenchela. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_08b43332451b4153"
+    },
+    {
+      "candidateId": "6f664b00fab77a8e5a0328bd026cac0aafccdb193b4c965103b1e1fbddedf243",
+      "decision": "same_person",
+      "justification": "Bilal Benkhedim (F91 Dudelange) / Bilal Benkhedim (MC Oran). A Federação Francesa de Futebol registra o período entre julho de 2024 e janeiro de 2026 no F91 Dudelange, seguido do MC Oran. O F91 confirma sua chegada anterior. Vínculo de origem mais recente comprovado entre estes registros: MC Oran. Datas estimadas divergentes na origem não superam essa trajetória.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.fff.fr",
+          "reference": "https://www.fff.fr/equipe-nationale/joueur/9485-benkhedim-bilal/fiche.html",
+          "description": "Bilal Benkhedim (F91 Dudelange) / Bilal Benkhedim (MC Oran). A Federação Francesa de Futebol registra o período entre julho de 2024 e janeiro de 2026 no F91 Dudelange, seguido do MC Oran. O F91 confirma sua chegada anterior. Vínculo de origem mais recente comprovado entre estes registros: MC Oran. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.f91.lu",
+          "reference": "https://www.f91.lu/post-295054v4/posts/54071",
+          "description": "Bilal Benkhedim (F91 Dudelange) / Bilal Benkhedim (MC Oran). A Federação Francesa de Futebol registra o período entre julho de 2024 e janeiro de 2026 no F91 Dudelange, seguido do MC Oran. O F91 confirma sua chegada anterior. Vínculo de origem mais recente comprovado entre estes registros: MC Oran. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "sport24dz.com",
+          "reference": "https://sport24dz.com/mco-billel-benkhedim-engage/",
+          "description": "Bilal Benkhedim (F91 Dudelange) / Bilal Benkhedim (MC Oran). A Federação Francesa de Futebol registra o período entre julho de 2024 e janeiro de 2026 no F91 Dudelange, seguido do MC Oran. O F91 confirma sua chegada anterior. Vínculo de origem mais recente comprovado entre estes registros: MC Oran. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_e242da53be8f1bcd"
+    },
+    {
+      "candidateId": "4ade0f6fda3ea0cb6f785cf51a53a09a9a9635fd2c14534ab229c3f20c900c47",
+      "decision": "same_person",
+      "justification": "Bilal Hend (FC Progrès Niederkorn) / Bilal Hend (MB Rouissat). A ficha do Progrès confirma a identidade de Bilal Hend e sua data de nascimento. A trajetória e a imprensa luxemburguesa documentam a transferência ao MB Rouissat em agosto de 2026. Vínculo de origem mais recente comprovado entre estes registros: MB Rouissat. Datas estimadas divergentes na origem não superam essa trajetória.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.fcprogresniederkorn.lu",
+          "reference": "https://www.fcprogresniederkorn.lu/joueurs-fanion/26-bilal-hend/",
+          "description": "Bilal Hend (FC Progrès Niederkorn) / Bilal Hend (MB Rouissat). A ficha do Progrès confirma a identidade de Bilal Hend e sua data de nascimento. A trajetória e a imprensa luxemburguesa documentam a transferência ao MB Rouissat em agosto de 2026. Vínculo de origem mais recente comprovado entre estes registros: MB Rouissat. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/bilal-hend/1502283",
+          "description": "Bilal Hend (FC Progrès Niederkorn) / Bilal Hend (MB Rouissat). A ficha do Progrès confirma a identidade de Bilal Hend e sua data de nascimento. A trajetória e a imprensa luxemburguesa documentam a transferência ao MB Rouissat em agosto de 2026. Vínculo de origem mais recente comprovado entre estes registros: MB Rouissat. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.lequotidien.lu",
+          "reference": "https://www.lequotidien.lu/sports/hend-cest-plus-versailles-ici/1642902?login=1",
+          "description": "Bilal Hend (FC Progrès Niederkorn) / Bilal Hend (MB Rouissat). A ficha do Progrès confirma a identidade de Bilal Hend e sua data de nascimento. A trajetória e a imprensa luxemburguesa documentam a transferência ao MB Rouissat em agosto de 2026. Vínculo de origem mais recente comprovado entre estes registros: MB Rouissat. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_819a6f39a310062b"
+    },
+    {
+      "candidateId": "8ac7e1ec5d031870d7f98bc7ab0906a2d27545e02e033d9a332fed147342130f",
+      "decision": "same_person",
+      "justification": "Bilal Hend (MB Rouissat) / bilal Hend (FC Versailles 78). O Versailles anunciou sua contratação proveniente do Progrès Niederkorn; a ficha de transferências registra depois seu retorno a Niederkorn e saída ao MB Rouissat em agosto de 2026. Vínculo de origem mais recente comprovado entre estes registros: MB Rouissat. Datas estimadas divergentes na origem não superam essa trajetória.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "fcversailles.com",
+          "reference": "https://fcversailles.com/bilal-hend/",
+          "description": "Bilal Hend (MB Rouissat) / bilal Hend (FC Versailles 78). O Versailles anunciou sua contratação proveniente do Progrès Niederkorn; a ficha de transferências registra depois seu retorno a Niederkorn e saída ao MB Rouissat em agosto de 2026. Vínculo de origem mais recente comprovado entre estes registros: MB Rouissat. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/bilal-hend/1502283",
+          "description": "Bilal Hend (MB Rouissat) / bilal Hend (FC Versailles 78). O Versailles anunciou sua contratação proveniente do Progrès Niederkorn; a ficha de transferências registra depois seu retorno a Niederkorn e saída ao MB Rouissat em agosto de 2026. Vínculo de origem mais recente comprovado entre estes registros: MB Rouissat. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.fcprogresniederkorn.lu",
+          "reference": "https://www.fcprogresniederkorn.lu/joueurs-fanion/26-bilal-hend/",
+          "description": "Bilal Hend (MB Rouissat) / bilal Hend (FC Versailles 78). O Versailles anunciou sua contratação proveniente do Progrès Niederkorn; a ficha de transferências registra depois seu retorno a Niederkorn e saída ao MB Rouissat em agosto de 2026. Vínculo de origem mais recente comprovado entre estes registros: MB Rouissat. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_819a6f39a310062b"
+    },
+    {
+      "candidateId": "058afdf222c327e8172224d59894b8d4fd0340a4367c2421b86a914d86bc3ec5",
+      "decision": "incorrect_reference",
+      "justification": "Boubacar Traoré (MC Oran) / Boubacar Traoré (Wolverhampton Wanderers). O ID 252975 pertence ao médio maliano Boubacar Traoré de 20/08/2001. O MC Oran contratou Boubacar Traoré Mbinke, centroavante de 14/12/1999, outro profissional. Desvincular a referência FC do Oran mantendo sua ocorrência.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/boubacar-traore/profil/spieler/639422",
+          "description": "Boubacar Traoré (MC Oran) / Boubacar Traoré (Wolverhampton Wanderers). O ID 252975 pertence ao médio maliano Boubacar Traoré de 20/08/2001. O MC Oran contratou Boubacar Traoré Mbinke, centroavante de 14/12/1999, outro profissional. Desvincular a referência FC do Oran mantendo sua ocorrência.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "fcradar.gg",
+          "reference": "https://fcradar.gg/fc26/players/latest/boubacar-traore/252975",
+          "description": "Boubacar Traoré (MC Oran) / Boubacar Traoré (Wolverhampton Wanderers). O ID 252975 pertence ao médio maliano Boubacar Traoré de 20/08/2001. O MC Oran contratou Boubacar Traoré Mbinke, centroavante de 14/12/1999, outro profissional. Desvincular a referência FC do Oran mantendo sua ocorrência.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_88fe7bc14d4970da"
+    },
+    {
+      "candidateId": "8a46ea45f133c59cf6fd49ea0e7dca9827cc59548f1e7b63e736c255f642311f",
+      "decision": "incorrect_reference",
+      "justification": "Boubacar Traoré (MC Oran) / Boubacar Traore (Stade d'Abidjan). O ID 252975 pertence ao médio maliano de carreira no Wolves/Metz. O Boubacar Traoré do MC Oran é Mbinke, centroavante nascido em 14/12/1999, e o do Stade d’Abidjan é outro centroavante nascido em 24/05/1998. Não fundir os homônimos nem reutilizar a biografia do médio inglês.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/boubacar-traore/profil/spieler/639422",
+          "description": "Boubacar Traoré (MC Oran) / Boubacar Traore (Stade d'Abidjan). O ID 252975 pertence ao médio maliano de carreira no Wolves/Metz. O Boubacar Traoré do MC Oran é Mbinke, centroavante nascido em 14/12/1999, e o do Stade d’Abidjan é outro centroavante nascido em 24/05/1998. Não fundir os homônimos nem reutilizar a biografia do médio inglês.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/boubacar-traore/profil/spieler/401996",
+          "description": "Boubacar Traoré (MC Oran) / Boubacar Traore (Stade d'Abidjan). O ID 252975 pertence ao médio maliano de carreira no Wolves/Metz. O Boubacar Traoré do MC Oran é Mbinke, centroavante nascido em 14/12/1999, e o do Stade d’Abidjan é outro centroavante nascido em 24/05/1998. Não fundir os homônimos nem reutilizar a biografia do médio inglês.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "fcradar.gg",
+          "reference": "https://fcradar.gg/fc26/players/latest/boubacar-traore/252975",
+          "description": "Boubacar Traoré (MC Oran) / Boubacar Traore (Stade d'Abidjan). O ID 252975 pertence ao médio maliano de carreira no Wolves/Metz. O Boubacar Traoré do MC Oran é Mbinke, centroavante nascido em 14/12/1999, e o do Stade d’Abidjan é outro centroavante nascido em 24/05/1998. Não fundir os homônimos nem reutilizar a biografia do médio inglês.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_88fe7bc14d4970da"
+    },
+    {
+      "candidateId": "58c4e9d940c90900464f35c10d0ede86a473144ddef1463df63993efe3eea9db",
+      "decision": "same_person",
+      "justification": "Farid El Melali (CR Belouizdad) / Farid El Melali (Angers SCO). O CR Belouizdad anunciou em 2025 a contratação de Farid El Melali proveniente do Angers, conforme a notícia publicada com o comunicado do clube. Vínculo de origem mais recente comprovado entre estes registros: CR Belouizdad. Datas estimadas divergentes na origem não superam essa trajetória.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "dknews.dz",
+          "reference": "https://dknews.dz/index.php/2025/09/01/foot-ligue-1-transfert-lattaquant-farid-el-mellali-sco-angers-signe-cinq-ans-au-cr-belouizdad-club/",
+          "description": "Farid El Melali (CR Belouizdad) / Farid El Melali (Angers SCO). O CR Belouizdad anunciou em 2025 a contratação de Farid El Melali proveniente do Angers, conforme a notícia publicada com o comunicado do clube. Vínculo de origem mais recente comprovado entre estes registros: CR Belouizdad. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "angers-sco.fr",
+          "reference": "https://angers-sco.fr/farid-el-melali-sera-angevin-jusquen-2025/",
+          "description": "Farid El Melali (CR Belouizdad) / Farid El Melali (Angers SCO). O CR Belouizdad anunciou em 2025 a contratação de Farid El Melali proveniente do Angers, conforme a notícia publicada com o comunicado do clube. Vínculo de origem mais recente comprovado entre estes registros: CR Belouizdad. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_88378003995ab330"
+    },
+    {
+      "candidateId": "02f585f299f2f633d740c02045e295fb9f86d2e8379c6bc3c14682b5cdccca2d",
+      "decision": "same_person",
+      "justification": "Mehdi Beneddine (CS Constantine) / Mehdi Beneddine (Le Puy Foot 43 Auvergne). A trajetória documenta USM Alger, Le Puy, Nîmes, Toulon e Châteauroux, antes da efetivação da contratação pelo CS Constantine em julho de 2026. Vínculo de origem mais recente comprovado entre estes registros: CS Constantine. Datas estimadas divergentes na origem não superam essa trajetória.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.competition.dz",
+          "reference": "https://www.competition.dz/actualites/ligue-1/csc-beneddine-sengage-pour-2-ans.html",
+          "description": "Mehdi Beneddine (CS Constantine) / Mehdi Beneddine (Le Puy Foot 43 Auvergne). A trajetória documenta USM Alger, Le Puy, Nîmes, Toulon e Châteauroux, antes da efetivação da contratação pelo CS Constantine em julho de 2026. Vínculo de origem mais recente comprovado entre estes registros: CS Constantine. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/mehdi-beneddine/817810",
+          "description": "Mehdi Beneddine (CS Constantine) / Mehdi Beneddine (Le Puy Foot 43 Auvergne). A trajetória documenta USM Alger, Le Puy, Nîmes, Toulon e Châteauroux, antes da efetivação da contratação pelo CS Constantine em julho de 2026. Vínculo de origem mais recente comprovado entre estes registros: CS Constantine. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_1fec8d0fd5737e5c"
+    },
+    {
+      "candidateId": "4f1ca90c90c9f253ecad78b435be9f60364aa307dd02e8907867b10f3fd2cd3a",
+      "decision": "incorrect_reference",
+      "justification": "Ousmane Diakité (West Bromwich Albion) / Ousmane Diakité (ASO Chlef). O ID 251497 identifica o médio maliano do West Brom, que a Premier League registra com nascimento em 25/07/2000. O ASO Chlef registra outro meio-campista, marfinense de 31/12/1999, proveniente do Inova. Remover a associação externa no Chlef.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/ousmane-diakite/1444582",
+          "description": "Ousmane Diakité (West Bromwich Albion) / Ousmane Diakité (ASO Chlef). O ID 251497 identifica o médio maliano do West Brom, que a Premier League registra com nascimento em 25/07/2000. O ASO Chlef registra outro meio-campista, marfinense de 31/12/1999, proveniente do Inova. Remover a associação externa no Chlef.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.footmercato.net",
+          "reference": "https://www.footmercato.net/joueur/ousmane-diakite-1/",
+          "description": "Ousmane Diakité (West Bromwich Albion) / Ousmane Diakité (ASO Chlef). O ID 251497 identifica o médio maliano do West Brom, que a Premier League registra com nascimento em 25/07/2000. O ASO Chlef registra outro meio-campista, marfinense de 31/12/1999, proveniente do Inova. Remover a associação externa no Chlef.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.fifacm.com",
+          "reference": "https://www.fifacm.com/player/251497/ousmane-diakite",
+          "description": "Ousmane Diakité (West Bromwich Albion) / Ousmane Diakité (ASO Chlef). O ID 251497 identifica o médio maliano do West Brom, que a Premier League registra com nascimento em 25/07/2000. O ASO Chlef registra outro meio-campista, marfinense de 31/12/1999, proveniente do Inova. Remover a associação externa no Chlef.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.premierleague.com",
+          "reference": "https://www.premierleague.com/en/players/218242/ousmane-diakite/overview",
+          "description": "Ousmane Diakité (West Bromwich Albion) / Ousmane Diakité (ASO Chlef). O ID 251497 identifica o médio maliano do West Brom, que a Premier League registra com nascimento em 25/07/2000. O ASO Chlef registra outro meio-campista, marfinense de 31/12/1999, proveniente do Inova. Remover a associação externa no Chlef.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_7f32f85a6d58a639"
+    },
+    {
+      "candidateId": "ea573d318d7f87d7a526e6950220cf86cd2df3a6e18fcde064c7b9e3ca54a3b2",
+      "decision": "same_person",
+      "justification": "Salim Akkal (Le Puy Foot 43 Auvergne) / Salim Akkal (ES Sétif). O anúncio do Le Puy confirma a passagem pelo clube e a imprensa esportiva cita a contratação pelo ES Sétif em julho de 2026. Vínculo de origem mais recente comprovado entre estes registros: ES Sétif. Datas estimadas divergentes na origem não superam essa trajetória.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.competition.dz",
+          "reference": "https://www.competition.dz/actualites/ligue-1/ess-salim-akkal-8e-recrue-de-lentente.html",
+          "description": "Salim Akkal (Le Puy Foot 43 Auvergne) / Salim Akkal (ES Sétif). O anúncio do Le Puy confirma a passagem pelo clube e a imprensa esportiva cita a contratação pelo ES Sétif em julho de 2026. Vínculo de origem mais recente comprovado entre estes registros: ES Sétif. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "lepuyenvelayfc.fr",
+          "reference": "https://lepuyenvelayfc.fr/salim-akkal-rejoint-le-puy-foot-43/",
+          "description": "Salim Akkal (Le Puy Foot 43 Auvergne) / Salim Akkal (ES Sétif). O anúncio do Le Puy confirma a passagem pelo clube e a imprensa esportiva cita a contratação pelo ES Sétif em julho de 2026. Vínculo de origem mais recente comprovado entre estes registros: ES Sétif. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/salim-akkal/profil/spieler/591194",
+          "description": "Salim Akkal (Le Puy Foot 43 Auvergne) / Salim Akkal (ES Sétif). O anúncio do Le Puy confirma a passagem pelo clube e a imprensa esportiva cita a contratação pelo ES Sétif em julho de 2026. Vínculo de origem mais recente comprovado entre estes registros: ES Sétif. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_4fbdadf0dd99435d"
+    },
+    {
+      "candidateId": "c1176851bff31e8a49d892913681b5a70c4f23311f878c20209ec546df4c64a4",
+      "decision": "different_people",
+      "justification": "Zakaria Saidi (JSM Tiaret) / Zakaria Saidi (ES Sétif). A LNFA registra Zakaria Saidi, atacante do JSM Tiaret nascido em Khenchela a 23/04/2002. A ficha do guarda-redes Zakaria Saidi no ES Sétif indica nascimento em Berrouaghia em 05/08/1996. Não são o mesmo jogador.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "lnfa.dz",
+          "reference": "https://lnfa.dz/fr/player/377394",
+          "description": "Zakaria Saidi (JSM Tiaret) / Zakaria Saidi (ES Sétif). A LNFA registra Zakaria Saidi, atacante do JSM Tiaret nascido em Khenchela a 23/04/2002. A ficha do guarda-redes Zakaria Saidi no ES Sétif indica nascimento em Berrouaghia em 05/08/1996. Não são o mesmo jogador.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.fr",
+          "reference": "https://www.transfermarkt.fr/zakaria-saidi/profil/spieler/473444",
+          "description": "Zakaria Saidi (JSM Tiaret) / Zakaria Saidi (ES Sétif). A LNFA registra Zakaria Saidi, atacante do JSM Tiaret nascido em Khenchela a 23/04/2002. A ficha do guarda-redes Zakaria Saidi no ES Sétif indica nascimento em Berrouaghia em 05/08/1996. Não são o mesmo jogador.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.csconstantine.net",
+          "reference": "https://www.csconstantine.net/clubs-participants/player/19-championnat-de-ligue-1-pro-2019-2020/38-jss/1057-zakaria-saidi/",
+          "description": "Zakaria Saidi (JSM Tiaret) / Zakaria Saidi (ES Sétif). A LNFA registra Zakaria Saidi, atacante do JSM Tiaret nascido em Khenchela a 23/04/2002. A ficha do guarda-redes Zakaria Saidi no ES Sétif indica nascimento em Berrouaghia em 05/08/1996. Não são o mesmo jogador.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29"
+    },
+    {
+      "candidateId": "45c5efc4153f81b8b2b74cfcca52bbf5da22597acd061123d9ad71003535bbce",
+      "decision": "same_person",
+      "justification": "Zinedine Ferhat (Angers SCO) / Zinedine Ferhat (MC Alger). Angers confirmou a contratação em 2023; a ficha do MC Alger e o anúncio de contratação registram sua saída ao clube argelino em agosto de 2025. Vínculo de origem mais recente comprovado entre estes registros: MC Alger. Datas estimadas divergentes na origem não superam essa trajetória.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "angers-sco.fr",
+          "reference": "https://angers-sco.fr/zinedine-ferhat-est-angevin-pour-deux-saisons/",
+          "description": "Zinedine Ferhat (Angers SCO) / Zinedine Ferhat (MC Alger). Angers confirmou a contratação em 2023; a ficha do MC Alger e o anúncio de contratação registram sua saída ao clube argelino em agosto de 2025. Vínculo de origem mais recente comprovado entre estes registros: MC Alger. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "mc-alger.com",
+          "reference": "https://mc-alger.com/fr/joueur/zinedine-ferhat",
+          "description": "Zinedine Ferhat (Angers SCO) / Zinedine Ferhat (MC Alger). Angers confirmou a contratação em 2023; a ficha do MC Alger e o anúncio de contratação registram sua saída ao clube argelino em agosto de 2025. Vínculo de origem mais recente comprovado entre estes registros: MC Alger. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "dknews.dz",
+          "reference": "https://dknews.dz/index.php/2025/08/31/foot-ligue-1-transfert-lattaquant-zinedine-ferhat-signe-officiellement-au-mc-alger-club/",
+          "description": "Zinedine Ferhat (Angers SCO) / Zinedine Ferhat (MC Alger). Angers confirmou a contratação em 2023; a ficha do MC Alger e o anúncio de contratação registram sua saída ao clube argelino em agosto de 2025. Vínculo de origem mais recente comprovado entre estes registros: MC Alger. Datas estimadas divergentes na origem não superam essa trajetória.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_feb7412af4964b36"
+    },
+    {
+      "candidateId": "c7a217d9d2626674befab99809898730873479d5f1761bad1819db8fbd51f071",
+      "decision": "incorrect_reference",
+      "justification": "Pape Sy (FC Metz) / Mamadou Sy (MB Rouissat). O ID 73929 é do guarda-redes senegalês Pape Mamadou Sy, de Metz, cuja trajetória Seraing–Metz foi publicada pelos clubes. O Mamadou Sy do Rouissat é centroavante mauritano, nascido em 31/12/2000. Desassociar referência de guarda-redes.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.rfc-seraing.be",
+          "reference": "https://www.rfc-seraing.be/pape-moussa-fall-pape-sy-rejoignent-le-fc-metz/",
+          "description": "Pape Sy (FC Metz) / Mamadou Sy (MB Rouissat). O ID 73929 é do guarda-redes senegalês Pape Mamadou Sy, de Metz, cuja trajetória Seraing–Metz foi publicada pelos clubes. O Mamadou Sy do Rouissat é centroavante mauritano, nascido em 31/12/2000. Desassociar referência de guarda-redes.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.fcmetz.com",
+          "reference": "https://www.fcmetz.com/articles/pape-sy-prolonge-l-aventure",
+          "description": "Pape Sy (FC Metz) / Mamadou Sy (MB Rouissat). O ID 73929 é do guarda-redes senegalês Pape Mamadou Sy, de Metz, cuja trajetória Seraing–Metz foi publicada pelos clubes. O Mamadou Sy do Rouissat é centroavante mauritano, nascido em 31/12/2000. Desassociar referência de guarda-redes.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.footmercato.net",
+          "reference": "https://www.footmercato.net/joueur/mamadou-sy/",
+          "description": "Pape Sy (FC Metz) / Mamadou Sy (MB Rouissat). O ID 73929 é do guarda-redes senegalês Pape Mamadou Sy, de Metz, cuja trajetória Seraing–Metz foi publicada pelos clubes. O Mamadou Sy do Rouissat é centroavante mauritano, nascido em 31/12/2000. Desassociar referência de guarda-redes.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.fut.gg",
+          "reference": "https://www.fut.gg/players/73929-pape-sy/26-73929/",
+          "description": "Pape Sy (FC Metz) / Mamadou Sy (MB Rouissat). O ID 73929 é do guarda-redes senegalês Pape Mamadou Sy, de Metz, cuja trajetória Seraing–Metz foi publicada pelos clubes. O Mamadou Sy do Rouissat é centroavante mauritano, nascido em 31/12/2000. Desassociar referência de guarda-redes.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/mamadou-sy/1465026",
+          "description": "Pape Sy (FC Metz) / Mamadou Sy (MB Rouissat). O ID 73929 é do guarda-redes senegalês Pape Mamadou Sy, de Metz, cuja trajetória Seraing–Metz foi publicada pelos clubes. O Mamadou Sy do Rouissat é centroavante mauritano, nascido em 31/12/2000. Desassociar referência de guarda-redes.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-013 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_cef07fd1831c5910"
+    }
+  ],
+  "playerHistory": {
+    "coverage": 1335,
+    "statistics": null,
+    "reason": "Não há histórico individual completo verificável no catálogo original. As fontes de identidade documentam as trajetórias encontradas; não estimar partidas, gols ou atributos."
+  },
+  "profileCorrections": [
+    {
+      "occurrenceId": "j_dbeff9524a7b1c1e",
+      "name": "Alexandre Oukidja",
+      "clubId": "c_787e73926f2f75f1",
+      "before": {
+        "posicao": "GK",
+        "data_nascimento": "2006-07-09",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "GK",
+        "data_nascimento": "1988-07-19",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.fcmetz.com/fr/Squad/Player?id=858",
+        "https://panafricafootball.com/article/alexandre-oukidja-es-setif",
+        "https://www.sofascore.com/football/player/alexandre-oukidja/32668"
+      ],
+      "reason": "Nascimento publicado pelo FC Metz, clube anterior; guarda-redes contratado pelo ES Sétif."
+    },
+    {
+      "occurrenceId": "j_8afc9669060cd5a2",
+      "name": "Amine Zenadji",
+      "clubId": "c_787e73926f2f75f1",
+      "before": {
+        "posicao": "CB",
+        "data_nascimento": "2001-06-22",
+        "posicoes_secundarias": [
+          "CDM"
+        ]
+      },
+      "after": {
+        "posicao": "RB",
+        "data_nascimento": "1997-07-24",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.fcuna-strassen.lu/post-292685v4/posts/67602",
+        "https://theanalyst.com/players/17793/amine-zenadji",
+        "https://www.transfermarkt.us/amine-zenadji/profil/spieler/696745",
+        "https://footystats.org/players/france/amine-zenadji"
+      ],
+      "reason": "Amine Zenadji. Posição de lateral direito indicada nas fichas específicas, além de participação ofensiva descrita pela imprensa."
+    },
+    {
+      "occurrenceId": "j_08b43332451b4153",
+      "name": "Ayobami Junior",
+      "clubId": "c_59d3e03a5eae8f1c",
+      "before": {
+        "posicao": "ST",
+        "data_nascimento": "1995-12-22",
+        "posicoes_secundarias": [
+          "CF"
+        ]
+      },
+      "after": {
+        "posicao": "CM",
+        "data_nascimento": "1998-12-24",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.sofascore.com/pt/football/player/ayobami-junior/1610350",
+        "https://owosports.com/ayobami-junior-joins-algerian-club-usm-khenchela-from-shooting-stars/",
+        "https://www.transfermarkt.com/ayobami-junior/profil/spieler/893093"
+      ],
+      "reason": "Ayobami Junior, médio central nigeriano."
+    },
+    {
+      "occurrenceId": "j_e242da53be8f1bcd",
+      "name": "Bilal Benkhedim",
+      "clubId": "c_2f298c2326e4bc77",
+      "before": {
+        "posicao": "CM",
+        "data_nascimento": "2009-06-10",
+        "posicoes_secundarias": [
+          "CDM"
+        ]
+      },
+      "after": {
+        "posicao": "CAM",
+        "data_nascimento": "2001-04-20",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.fff.fr/equipe-nationale/joueur/9485-benkhedim-bilal/fiche.html",
+        "https://lagazettedufennec.com/ligue-1-mobilis-un-ancien-grand-espoir-de-las-saint-etienne-signe-au-mc-oran/"
+      ],
+      "reason": "Bilal Benkhedim, médio ofensivo; nascimento no cadastro da FFF."
+    },
+    {
+      "occurrenceId": "j_819a6f39a310062b",
+      "name": "Bilal Hend",
+      "clubId": "c_b019e2b4b81e839c",
+      "before": {
+        "posicao": "RW",
+        "data_nascimento": "1998-06-02",
+        "posicoes_secundarias": [
+          "RM"
+        ]
+      },
+      "after": {
+        "posicao": "CAM",
+        "data_nascimento": "2000-01-18",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.fcprogresniederkorn.lu/joueurs-fanion/26-bilal-hend/",
+        "https://fcversailles.com/bilal-hend/",
+        "https://www.sofascore.com/football/player/bilal-hend/1502283"
+      ],
+      "reason": "Bilal Hend, médio ofensivo; nascimento publicado pelo Progrès e posição pelo Versailles."
+    },
+    {
+      "occurrenceId": "j_6f56ac623c13912a",
+      "name": "Billel Messaoudi",
+      "clubId": "c_8170c7f045c09fbb",
+      "before": {
+        "posicao": "ST",
+        "data_nascimento": "2000-07-01",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "ST",
+        "data_nascimento": "1997-12-21",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://jsk-kabylie.com/fr/joueur/billel-messaoudi",
+        "https://dknews.dz/index.php/2025/08/30/foot-ligue-1-mobilis-js-kabylie-billel-messaoudi-arrive-ivan-ignatev-sen-va/"
+      ],
+      "reason": "Billel Messaoudi, atacante da JS Kabylie, cuja ficha fornece o nascimento e a trajetória."
+    },
+    {
+      "occurrenceId": "j_88fe7bc14d4970da",
+      "name": "Boubacar Traoré",
+      "clubId": "c_2f298c2326e4bc77",
+      "before": {
+        "posicao": "CDM",
+        "data_nascimento": "2001-08-20",
+        "posicoes_secundarias": [
+          "CM",
+          "CB"
+        ]
+      },
+      "after": {
+        "posicao": "ST",
+        "data_nascimento": "1999-12-14",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.transfermarkt.com/boubacar-traore/profil/spieler/639422"
+      ],
+      "reason": "Boubacar Traoré Mbinke, centroavante do MC Oran. Não herdar o perfil FC do médio homônimo."
+    },
+    {
+      "occurrenceId": "j_88378003995ab330",
+      "name": "Farid El Melali",
+      "clubId": "c_7bcc79667a2853c3",
+      "before": {
+        "posicao": "CF",
+        "data_nascimento": "1992-02-02",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "LW",
+        "data_nascimento": "1997-07-13",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://dknews.dz/index.php/2025/09/01/foot-ligue-1-transfert-lattaquant-farid-el-mellali-sco-angers-signe-cinq-ans-au-cr-belouizdad-club/",
+        "https://www.transfermarkt.com.br/farid-el-melali/profil/spieler/425400",
+        "https://angers-sco.fr/farid-el-melali-sera-angevin-jusquen-2025/",
+        "https://www.unfp.org/joueur/farid-el-melali-23418/"
+      ],
+      "reason": "Farid El Melali. O anúncio de renovação do Angers e a UNFP concordam em 13/07/1997; a página de elenco do Angers indica 12/07 e o Sofascore 05/05. Adotar o dado corroborado pelo sindicato de jogadores e pelo comunicado oficial do antigo clube. Ponta-esquerda na ficha de posição."
+    },
+    {
+      "occurrenceId": "j_e9c17c2cdd3a5455",
+      "name": "Hadi Al-Hourani",
+      "clubId": "c_787e73926f2f75f1",
+      "before": {
+        "posicao": "RB",
+        "data_nascimento": "2005-12-06",
+        "posicoes_secundarias": [
+          "RWB"
+        ]
+      },
+      "after": {
+        "posicao": "CB",
+        "data_nascimento": "2000-04-14",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://african.football/mouloudia-and-cr-belouizdad-target-es-setif-star-hadi-al-hourani/",
+        "https://www.sofascore.com/football/player/hadi-al-hourani/1164850",
+        "https://fdp.fifa.org/assetspublic/ce14/pdf/SquadLists-French.pdf#page=5",
+        "https://www.national-football-teams.com/player/84717/Hadi_Al_Hourani.html"
+      ],
+      "reason": "Hadi Al-Hourani, defesa central. Lista oficial da FIFA Arab Cup identifica 14/04/2000; outras fichas informam 14/03. Priorizar o documento oficial FIFA."
+    },
+    {
+      "occurrenceId": "j_1fec8d0fd5737e5c",
+      "name": "Mehdi Beneddine",
+      "clubId": "c_1189967c180f8c43",
+      "before": {
+        "posicao": "CB",
+        "data_nascimento": "1997-06-09",
+        "posicoes_secundarias": [
+          "CDM"
+        ]
+      },
+      "after": {
+        "posicao": "LB",
+        "data_nascimento": "1996-02-26",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.competition.dz/actualites/ligue-1/csc-beneddine-sengage-pour-2-ans.html",
+        "https://www.sofascore.com/football/player/mehdi-beneddine/817810"
+      ],
+      "reason": "Mehdi Beneddine, lateral esquerdo contratado pelo CS Constantine."
+    },
+    {
+      "occurrenceId": "j_04fd6a9e14d9ee22",
+      "name": "Mohamed Idir Hadid",
+      "clubId": "c_5b581df5fcdee9c5",
+      "before": {
+        "posicao": "GK",
+        "data_nascimento": "2000-12-07",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "GK",
+        "data_nascimento": "2002-06-24",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.lrfalger.dz/fr/player/40804"
+      ],
+      "reason": "Mohamed Idir Hadid, data de nascimento e posição do cadastro oficial da Liga Regional."
+    },
+    {
+      "occurrenceId": "j_5bb022855d141ca2",
+      "name": "Mohamed Sylla",
+      "clubId": "c_84b967ac461ca227",
+      "before": {
+        "posicao": "ST",
+        "data_nascimento": "1998-12-04",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "ST",
+        "data_nascimento": "2001-11-12",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.lrfalger.dz/fr/player/377490",
+        "https://www.sofascore.com/football/player/mohamed-sylla/1459298"
+      ],
+      "reason": "Mohamed Sidiki Sylla, atacante identificado no registro oficial da Ligue Régionale de Football d’Alger. Manter subtipo de atacante da origem, sem fusão com o SOL."
+    },
+    {
+      "occurrenceId": "j_7f32f85a6d58a639",
+      "name": "Ousmane Diakité",
+      "clubId": "c_c2706cfbc6560d45",
+      "before": {
+        "posicao": "CDM",
+        "data_nascimento": "2000-07-25",
+        "posicoes_secundarias": [
+          "CM"
+        ]
+      },
+      "after": {
+        "posicao": "CDM",
+        "data_nascimento": "1999-12-31",
+        "posicoes_secundarias": [
+          "CM"
+        ]
+      },
+      "urls": [
+        "https://www.sofascore.com/football/player/ousmane-diakite/1444582",
+        "https://www.footmercato.net/joueur/ousmane-diakite-1/",
+        "https://www.premierleague.com/en/players/218242/ousmane-diakite/overview"
+      ],
+      "reason": "Ousmane Diakité, médio marfinense do ASO Chlef. O registro de posição indica médio sem subtipo; não herdar biografia do West Brom, preservar o código local de médio."
+    },
+    {
+      "occurrenceId": "j_4fbdadf0dd99435d",
+      "name": "Salim Akkal",
+      "clubId": "c_787e73926f2f75f1",
+      "before": {
+        "posicao": "RM",
+        "data_nascimento": "1999-10-04",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "CDM",
+        "data_nascimento": "2000-02-17",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.competition.dz/actualites/ligue-1/ess-salim-akkal-8e-recrue-de-lentente.html",
+        "https://lepuyenvelayfc.fr/salim-akkal-rejoint-le-puy-foot-43/",
+        "https://www.transfermarkt.com/salim-akkal/profil/spieler/591194"
+      ],
+      "reason": "Salim Akkal, médio defensivo transferido do Le Puy para o ES Sétif."
+    },
+    {
+      "occurrenceId": "j_0e4d3131a2343e24",
+      "name": "Zakaria Benchaâ",
+      "clubId": "c_787e73926f2f75f1",
+      "before": {
+        "posicao": "ST",
+        "data_nascimento": "1993-03-10",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "ST",
+        "data_nascimento": "1997-01-11",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.transfermarkt.com/zakaria-benchaa/profil/spieler/359091",
+        "https://www.fotmob.com/players/645143/zakaria-benchaa",
+        "https://www.national-football-teams.com/player/75963/Zakaria_Benchaa.html"
+      ],
+      "reason": "Zakaria Benchaâ, centroavante do ES Sétif. A ficha histórica da seleção e os perfis Transfermarkt/FotMob convergem em 11/01/1997; há ficha divergente com 12/06."
+    },
+    {
+      "occurrenceId": "j_0c104bde5b3b0884",
+      "name": "Zakaria Saidi",
+      "clubId": "c_18ea05ef11c689d1",
+      "before": {
+        "posicao": "ST",
+        "data_nascimento": "2002-08-22",
+        "posicoes_secundarias": [
+          "CF"
+        ]
+      },
+      "after": {
+        "posicao": "ST",
+        "data_nascimento": "2002-04-23",
+        "posicoes_secundarias": [
+          "CF"
+        ]
+      },
+      "urls": [
+        "https://lnfa.dz/fr/player/377394",
+        "https://lnfa.dz/en/player/377394"
+      ],
+      "reason": "Zakaria Saidi da JSM Tiaret, atacante com nascimento de cadastro federativo. Manter subtipo original."
+    },
+    {
+      "occurrenceId": "j_6ee1e066af910225",
+      "name": "Zakaria Saidi",
+      "clubId": "c_787e73926f2f75f1",
+      "before": {
+        "posicao": "GK",
+        "data_nascimento": "2006-09-06",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "GK",
+        "data_nascimento": "1996-08-05",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.transfermarkt.fr/zakaria-saidi/profil/spieler/473444",
+        "https://www.csconstantine.net/clubs-participants/player/19-championnat-de-ligue-1-pro-2019-2020/38-jss/1057-zakaria-saidi/"
+      ],
+      "reason": "Zakaria Saidi do ES Sétif, guarda-redes; nascimento documentado em duas fichas."
+    },
+    {
+      "occurrenceId": "j_feb7412af4964b36",
+      "name": "Zinedine Ferhat",
+      "clubId": "c_b4b4e115e1e03777",
+      "before": {
+        "posicao": "CM",
+        "data_nascimento": "1994-09-26",
+        "posicoes_secundarias": [
+          "CDM",
+          "CAM"
+        ]
+      },
+      "after": {
+        "posicao": "RW",
+        "data_nascimento": "1993-03-01",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://angers-sco.fr/zinedine-ferhat-est-angevin-pour-deux-saisons/",
+        "https://mc-alger.com/fr/joueur/zinedine-ferhat",
+        "https://www.transfermarkt.fr/zinedine-ferhat/profil/spieler/232895"
+      ],
+      "reason": "Zinedine Ferhat, ponta direita, nascimento publicado pelo Angers."
+    },
+    {
+      "occurrenceId": "j_cef07fd1831c5910",
+      "name": "Mamadou Sy",
+      "clubId": "c_b019e2b4b81e839c",
+      "before": {
+        "posicao": "GK",
+        "data_nascimento": "1997-05-02",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "ST",
+        "data_nascimento": "2000-12-31",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.footmercato.net/joueur/mamadou-sy/",
+        "https://www.transfermarkt.co.uk/mamadou-sy/profil/spieler/1101105",
+        "https://www.sofascore.com/football/player/mamadou-sy/1465026"
+      ],
+      "reason": "Mamadou Sy, centroavante mauritano do MB Rouissat; não reutilizar perfil do guarda-redes Pape Sy."
+    }
+  ],
+  "additionalIdentityLinks": [],
+  "freePlayers": {
+    "count": 0,
+    "originalFreeAgentsPreserved": 57,
+    "occurrenceIds": []
+  },
+  "referenceExclusions": [
+    {
+      "occurrenceId": "j_88fe7bc14d4970da",
+      "name": "Boubacar Traoré",
+      "clubId": "c_2f298c2326e4bc77",
+      "action": "preserve_occurrence_without_external_profile",
+      "exclude": [
+        "biography",
+        "attributes",
+        "id_externo"
+      ],
+      "reason": "O ID 252975 pertence ao médio maliano de carreira no Wolves/Metz. O Boubacar Traoré do MC Oran é Mbinke, centroavante nascido em 14/12/1999, e o do Stade d’Abidjan é outro centroavante nascido em 24/05/1998. Não fundir os homônimos nem reutilizar a biografia do médio inglês.",
+      "urls": [
+        "https://www.transfermarkt.com/boubacar-traore/profil/spieler/639422",
+        "https://www.transfermarkt.com/boubacar-traore/profil/spieler/401996",
+        "https://fcradar.gg/fc26/players/latest/boubacar-traore/252975"
+      ]
+    },
+    {
+      "occurrenceId": "j_7f32f85a6d58a639",
+      "name": "Ousmane Diakité",
+      "clubId": "c_c2706cfbc6560d45",
+      "action": "preserve_occurrence_without_external_profile",
+      "exclude": [
+        "biography",
+        "attributes",
+        "id_externo"
+      ],
+      "reason": "O ID 251497 identifica o médio maliano do West Brom, que a Premier League registra com nascimento em 25/07/2000. O ASO Chlef registra outro meio-campista, marfinense de 31/12/1999, proveniente do Inova. Remover a associação externa no Chlef.",
+      "urls": [
+        "https://www.sofascore.com/football/player/ousmane-diakite/1444582",
+        "https://www.footmercato.net/joueur/ousmane-diakite-1/",
+        "https://www.fifacm.com/player/251497/ousmane-diakite",
+        "https://www.premierleague.com/en/players/218242/ousmane-diakite/overview"
+      ]
+    },
+    {
+      "occurrenceId": "j_cef07fd1831c5910",
+      "name": "Mamadou Sy",
+      "clubId": "c_b019e2b4b81e839c",
+      "action": "preserve_occurrence_without_external_profile",
+      "exclude": [
+        "biography",
+        "attributes",
+        "id_externo"
+      ],
+      "reason": "O ID 73929 é do guarda-redes senegalês Pape Mamadou Sy, de Metz, cuja trajetória Seraing–Metz foi publicada pelos clubes. O Mamadou Sy do Rouissat é centroavante mauritano, nascido em 31/12/2000. Desassociar referência de guarda-redes.",
+      "urls": [
+        "https://www.rfc-seraing.be/pape-moussa-fall-pape-sy-rejoignent-le-fc-metz/",
+        "https://www.fcmetz.com/articles/pape-sy-prolonge-l-aventure",
+        "https://www.footmercato.net/joueur/mamadou-sy/",
+        "https://www.fut.gg/players/73929-pape-sy/26-73929/",
+        "https://www.sofascore.com/football/player/mamadou-sy/1465026"
+      ]
+    }
+  ],
+  "profilePolicy": "Aplicar as correções documentadas na ocorrência indicada. Excluir biografia e atributos de IDs FC incorretos sem excluir o jogador da base. Não estimar performance. Posições específicas e nascimento somente quando sustentados por fontes; quando as datas públicas divergem, privilegiar os documentos primários ou convergência documentada. Preservar o código original quando apenas a categoria de posição é comprovada."
+}
