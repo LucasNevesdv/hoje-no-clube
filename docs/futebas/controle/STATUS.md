@@ -123,8 +123,8 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | DAT-006 | APROVADA | [Bélgica](../../entregas/DAT-006.md) | 18 + 15, 257 títulos, 128 decisões novas, cinco reutilizadas e 62 pares preservados. |
 | DAT-007 | APROVADA | [Bielorrússia](../../entregas/DAT-007.md) | 16 + 18 em 2027, dois elencos complementares, 119 títulos, 53 decisões novas, uma reutilizada e 59 pares separados. |
 | DAT-008 | APROVADA | [Bolívia](../../entregas/DAT-008.md) | 16 em 2027, San Juan com 26 atletas, 141 títulos documentados, 68 decisões novas, uma reutilizada e 43 pares separados. |
-| DAT-009 | PRONTA_PARA_REVISAO | [Bósnia e Herzegovina](../../entregas/DAT-009.md) | 10 + 16 + 14, 329 placares conferidos, 180 títulos documentados e 192 pares revisados. |
-| DAT-010 | NAO_INICIADA | — | — |
+| DAT-009 | APROVADA | [Bósnia e Herzegovina](../../entregas/DAT-009.md) | 10 + 16 + 14, 329 placares conferidos, 180 títulos documentados e 192 pares revisados. |
+| DAT-010 | EM_ANDAMENTO | — | — |
 | DAT-011 | NAO_INICIADA | — | — |
 | DAT-012 | NAO_INICIADA | — | — |
 | DAT-013 | NAO_INICIADA | — | — |
