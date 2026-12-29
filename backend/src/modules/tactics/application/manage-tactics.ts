@@ -29,7 +29,7 @@ function fullOrder(raw:Lineup,players:AssessedPlayer[]):string[] {
   const source=raw.rosterOrder??[...raw.reserves,...raw.starters.map(player=>player.occurrenceId)];
   return [...new Set([...source,...availableIds])];
 }
-function resolveLineup(raw:Lineup,players:AssessedPlayer[],blockedNames:Map<string,string>):EffectiveLineup {
+export function resolveLineup(raw:Lineup,players:AssessedPlayer[],blockedNames:Map<string,string>):EffectiveLineup {
   const byId=new Map(players.map(player=>[player.occurrenceId,player]));
   const rosterOrder=fullOrder(raw,players);
   const starters:EffectiveFieldPlayer[]=raw.starters.map(player=>{
