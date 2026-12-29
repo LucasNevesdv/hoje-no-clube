@@ -2103,7 +2103,7 @@
         }
       ],
       "upperSelection": "Excluir BKMA antes de selecionar o último e penúltimo. Preservar a classificação publicada.",
-      "lowerSelection": "Selecionar as duas primeiras equipes principais distintas com licença e sem representação na elite. A primeira sobe. A segunda disputa a repescagem. Não duplicar a promovida.",
+      "lowerSelection": "Selecionar as duas primeiras equipes distintas habilitadas por mérito, inclusive reservas, mantendo as exigências gerais de licença. A presença da principal na elite não impede o acesso. A primeira sobe e a segunda disputa a repescagem. Não duplicar a promovida.",
       "insufficientEligible": "Se houver só uma elegível, cancelar a repescagem e manter o penúltimo elegível. Sem elegíveis, não trocar clubes.",
       "playoff": {
         "matches": 1,
@@ -2254,7 +2254,7 @@
         "terceiro",
         "campeão da Copa"
       ],
-      "cascade": "Se o vencedor da Copa for do top 3, entra o quarto. Para campeão da Copa inelegível, priorizar o vice elegível e depois a liga. Demais impedimentos seguem a ordem da liga. Rodadas de entrada dependem da UEFA.",
+      "cascade": "Se o campeão da Copa for inelegível, inclusive se for reserva, priorizar o vice elegível e depois a liga. Se o campeão for elegível e já estiver entre os três classificados, chamar o próximo elegível da liga. Demais impedimentos seguem a ordem da liga. Rodadas de entrada dependem da UEFA.",
       "integrationTask": "CON-001",
       "excludedClubIds": [
         "c_c8b58fd72803bbf5",
@@ -2355,6 +2355,29 @@
       "edition": "2026",
       "consultedAt": "2026-12-29",
       "confidence": "high"
+    },
+    "reservePolicy": {
+      "decisionRef": "Lucas-2026-12-29-reservas",
+      "scope": "Regra mundial do jogo para reservas, inclusive equipes B, II e sub-23 vinculadas. Aplicar em todas as temporadas e fronteiras. Identificar pela relação com o clube principal, nunca apenas pelo nome.",
+      "allLevels": true,
+      "reservePromotionToElite": true,
+      "eligibleForPromotionPlayoffs": true,
+      "allowParentAndReserveInSameDivision": true,
+      "reserveLimit": null,
+      "forcedRelegationOnParentMovement": false,
+      "continentalEligible": false,
+      "domestic": "Usar a classificação de cada equipe para acesso direto, repescagem e descenso. A reserva pode chegar à elite e enfrentar a principal mesmo na repescagem. Não limitar a quantidade de reservas, alterar sua posição ou excluir uma delas por vínculo com outra equipe. Manter os critérios gerais de licença definidos no jogo, sem veto pelo caráter de reserva.",
+      "continental": "Excluir reservas dos caminhos continentais pela liga, repescagem europeia e Copa. Preservar os resultados nacionais. Se a reserva vencer a Copa, chamar o vice elegível e depois o próximo elegível da liga. Se o beneficiário já tiver vaga inferior, atribuir a superior e redistribuir a liberada. Não duplicar vagas.",
+      "ineligibleCupWinner": {
+        "priority": [
+          "eligible_cup_runner_up",
+          "next_eligible_league_club"
+        ],
+        "skipEqualOrHigher": true,
+        "redistributeLowerSlot": true,
+        "oneSlotPerClub": true
+      },
+      "precedence": "Prevalece sobre restrições federativas de acesso e convivência por vínculo. As referências reais, resultados anteriores e regras de sorteio e entrada nas copas nacionais ficam preservados."
     }
   }
 }

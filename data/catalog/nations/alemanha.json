@@ -2527,10 +2527,7 @@
         "2x15",
         "penalties"
       ],
-      "excludedFromPromotion": [
-        "c_97f408126177af1a",
-        "c_5f8c982947ec9d72"
-      ],
+      "excludedFromPromotion": [],
       "rankAfterFiltering": true,
       "sources": [
         {
@@ -3007,7 +3004,7 @@
           "opponentRank": 16,
           "legs": 2,
           "returnLegHost": "less_rest_before_first_leg_else_draw",
-          "reservesEligible": false
+          "reservesEligible": true
         },
         "downToRegional": {
           "positions": [
@@ -3020,13 +3017,14 @@
           "ifTooFewPromoted": "reduce_sporting_relegations",
           "vacancy": "best_placed_eligible_relegated_club"
         },
-        "reserveRule": "Equipes reservas só podem atuar nos níveis 3 e 4 se a principal ficar na Bundesliga ou 2. Bundesliga. Se a principal cair para o nível 3, a reserva deve ir no máximo ao nível 5.",
+        "reserveRule": "Aplicar reservePolicy a todas as divisões, inclusive às ligas regionais. Classificar as reservas por mérito para as vagas diretas e a repescagem, sem queda obrigatória em função da principal.",
         "sources": [
           "https://www.dfb.de/news/teilnehmerfeld-der-3-liga-steht-fest-havelse-rueckt-fuer-1860-nach/",
           "https://www.dfb.de/news/detail/wo-duerfen-zweite-mannschaften-spielen-das-ist-zu-beachten-144294/",
           "https://media.dfl.de/sites/2/2026/03/Spielordnung-SpOL-2026-03-06-Stand.pdf#page=6",
           "https://assets.dfb.de/uploads/000/328/557/original_Heft_04_Spielordnung_Schiedsrichterordnung_20251128.pdf#page=97"
-        ]
+        ],
+        "officialReserveReference": "Equipes reservas só podem atuar nos níveis 3 e 4 se a principal ficar na Bundesliga ou 2. Bundesliga. Se a principal cair para o nível 3, a reserva deve ir no máximo ao nível 5."
       },
       "promotion": {
         "directChampions": [
@@ -3369,7 +3367,7 @@
           "next_eligible_league_rank"
         ]
       },
-      "cupRoute": "Se o vencedor da copa já tiver vaga por classificação igual ou superior, passar ao próximo elegível da liga. Não transferir ao vice.",
+      "cupRoute": "Se o campeão da Copa for inelegível, inclusive se for reserva, aplicar ineligibleCupWinner. Se for elegível e já possuir vaga igual ou superior, repassar ao próximo elegível da liga.",
       "conditionalPerformanceSpot": "Aplicar apenas mediante confirmação da UEFA para a edição correspondente. Recalcular a fila de classificados sem duplicação.",
       "sources": [
         {
@@ -3486,6 +3484,29 @@
       "edition": "2026",
       "consultedAt": "2026-12-29",
       "confidence": "high"
+    },
+    "reservePolicy": {
+      "decisionRef": "Lucas-2026-12-29-reservas",
+      "scope": "Regra mundial do jogo para reservas, inclusive equipes B, II e sub-23 vinculadas. Aplicar em todas as temporadas e fronteiras. Identificar pela relação com o clube principal, nunca apenas pelo nome.",
+      "allLevels": true,
+      "reservePromotionToElite": true,
+      "eligibleForPromotionPlayoffs": true,
+      "allowParentAndReserveInSameDivision": true,
+      "reserveLimit": null,
+      "forcedRelegationOnParentMovement": false,
+      "continentalEligible": false,
+      "domestic": "Usar a classificação de cada equipe para acesso direto, repescagem e descenso. A reserva pode chegar à elite e enfrentar a principal mesmo na repescagem. Não limitar a quantidade de reservas, alterar sua posição ou excluir uma delas por vínculo com outra equipe. Manter os critérios gerais de licença definidos no jogo, sem veto pelo caráter de reserva.",
+      "continental": "Excluir reservas dos caminhos continentais pela liga, repescagem europeia e Copa. Preservar os resultados nacionais. Se a reserva vencer a Copa, chamar o vice elegível e depois o próximo elegível da liga. Se o beneficiário já tiver vaga inferior, atribuir a superior e redistribuir a liberada. Não duplicar vagas.",
+      "ineligibleCupWinner": {
+        "priority": [
+          "eligible_cup_runner_up",
+          "next_eligible_league_club"
+        ],
+        "skipEqualOrHigher": true,
+        "redistributeLowerSlot": true,
+        "oneSlotPerClub": true
+      },
+      "precedence": "Prevalece sobre restrições federativas de acesso e convivência por vínculo. As referências reais, resultados anteriores e regras de sorteio e entrada nas copas nacionais ficam preservados."
     }
   }
 }

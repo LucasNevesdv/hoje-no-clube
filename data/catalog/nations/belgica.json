@@ -1801,7 +1801,7 @@
       15
     ],
     "consultedAt": "2026-12-29",
-    "binding": "Complemento v1 obrigatório para filtro dos sub-23, segunda vaga de acesso pela final, fronteira amadora e entradas da Copa. Disciplina D01 do jogo. As datas das janelas não representam resultados.",
+    "binding": "Complemento v1 obrigatório para acesso por mérito dos sub-23, segunda vaga de acesso pela final, fronteira amadora e entradas da Copa. Disciplina D01 do jogo. As datas das janelas não representam resultados.",
     "schedule": {
       "timeZone": "Europe/Brussels",
       "rounds": [
@@ -1886,7 +1886,7 @@
         17,
         18
       ],
-      "promotion": "Ordenar os elegíveis sem sub-23. Primeiro sobe. Do segundo ao quinto, cruzar 2 × 5 e 3 × 4. Semifinais e final em ida e volta com melhor classificado recebendo a volta. Vencedor da final sobe sem barragem adicional.",
+      "promotion": "Ordenar os elegíveis incluindo os sub-23. Primeiro sobe. Do segundo ao quinto, cruzar 2 × 5 e 3 × 4. Semifinais e final em ida e volta com melhor classificado recebendo a volta. Vencedor da final sobe sem barragem adicional.",
       "border": {
         "out": [
           14,
@@ -1896,7 +1896,7 @@
           "vv",
           "acff"
         ],
-        "rule": "Um promovido por série. Principal e reserva podem disputar a mesma divisão e jogar entre si. A queda do principal não rebaixa a reserva. Caem somente 14º e 15º. Manter a inelegibilidade sub-23 para a elite."
+        "rule": "Um promovido por série. Principal e reserva podem disputar a mesma divisão e jogar entre si. A queda do principal não rebaixa a reserva. Caem somente 14º e 15º. Equipes sub-23 podem subir à elite por mérito."
       },
       "sources": [
         {
@@ -2480,6 +2480,29 @@
         "Potes da preliminar e janela de setembro",
         "Parâmetros de substituição e desempate dos playoffs"
       ]
+    },
+    "reservePolicy": {
+      "decisionRef": "Lucas-2026-12-29-reservas",
+      "scope": "Regra mundial do jogo para reservas, inclusive equipes B, II e sub-23 vinculadas. Aplicar em todas as temporadas e fronteiras. Identificar pela relação com o clube principal, nunca apenas pelo nome.",
+      "allLevels": true,
+      "reservePromotionToElite": true,
+      "eligibleForPromotionPlayoffs": true,
+      "allowParentAndReserveInSameDivision": true,
+      "reserveLimit": null,
+      "forcedRelegationOnParentMovement": false,
+      "continentalEligible": false,
+      "domestic": "Usar a classificação de cada equipe para acesso direto, repescagem e descenso. A reserva pode chegar à elite e enfrentar a principal mesmo na repescagem. Não limitar a quantidade de reservas, alterar sua posição ou excluir uma delas por vínculo com outra equipe. Manter os critérios gerais de licença definidos no jogo, sem veto pelo caráter de reserva.",
+      "continental": "Excluir reservas dos caminhos continentais pela liga, repescagem europeia e Copa. Preservar os resultados nacionais. Se a reserva vencer a Copa, chamar o vice elegível e depois o próximo elegível da liga. Se o beneficiário já tiver vaga inferior, atribuir a superior e redistribuir a liberada. Não duplicar vagas.",
+      "ineligibleCupWinner": {
+        "priority": [
+          "eligible_cup_runner_up",
+          "next_eligible_league_club"
+        ],
+        "skipEqualOrHigher": true,
+        "redistributeLowerSlot": true,
+        "oneSlotPerClub": true
+      },
+      "precedence": "Prevalece sobre restrições federativas de acesso e convivência por vínculo. As referências reais, resultados anteriores e regras de sorteio e entrada nas copas nacionais ficam preservados."
     }
   }
 }
