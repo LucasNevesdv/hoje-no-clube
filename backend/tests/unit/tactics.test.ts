@@ -1,6 +1,6 @@
 import {describe,it,expect} from "vitest";
 import {formations,normalizeLineupRoles,validateLineup} from "../../src/modules/tactics/domain/lineup.js";
-import {adaptation,eligibility,compatibility,type AssessmentPlayer} from "../../src/modules/tactics/domain/player-assessment.js";
+import {adaptation,adaptationScore,eligibility,compatibility,maximumPositionOverall,type AssessmentPlayer} from "../../src/modules/tactics/domain/player-assessment.js";
 import {recommendLineup} from "../../src/modules/tactics/domain/coach-selection.js";
 import {resolveCareerOrigin,type CareerOrigin} from "../../src/modules/tactics/domain/contract-dates.js";
 import {validLineup} from "../fixtures/catalog/tactics-fixture.js";
@@ -68,6 +68,23 @@ describe("formation coordinates and player assessments",()=>{
   });
   const player:AssessmentPlayer={occurrenceId:"p",clubId:"club",overall:70,primaryPosition:"ST",secondaryPositions:[],attributes:{},overallByPosition:{},initialState:{},contractData:{},contract:{yearsRemaining:1,assignmentKind:"chosen-club-even-split"}};
   const origin:CareerOrigin={date:"2027-01-01",source:"initialization_event",referenceId:"e"};
+  it("preserves the full selection when the preferred formation can be proved optimal within 1%",()=>{
+    const squad = formations.find(formation => formation.id === "4-3-3")!.slots.map((slot,index) => ({
+      ...player, occurrenceId:`squad-${index}`, primaryPosition:slot.position
+    }));
+    for (const variation of [squad, squad.map((p,index) => ({...p,overall:24+index*3,
+      overallByPosition:{ST:88.5,CB:index*9},initialState:{condicao_fisica:35.5+index}})),squad.slice(1)]) {
+      for (const formation of formations) {
+        const input = {players:variation,rosterOrder:variation.map(p => p.occurrenceId),
+          preferredFormation:formation.id,preferredStyle:"contra_ataque"};
+        let exhaustiveReads = 0, boundedReads = 0;
+        const exhaustive = recommendLineup(input,(p,position) => { exhaustiveReads++; return adaptationScore(p,position); });
+        const bounded = recommendLineup(input,(p,position) => { boundedReads++; return adaptationScore(p,position); },maximumPositionOverall);
+        expect(bounded).toEqual(exhaustive);
+        if (variation === squad && formation.id === "4-3-3") expect(boundedReads).toBeLessThan(exhaustiveReads);
+      }
+    }
+  });
   it("uses positional ratings and documented fallbacks without mutating base data",()=>{
     const original=structuredClone(player);
     expect(adaptation(player,"GK")).toMatchObject({projectedOverall:14,source:"role_fallback_estimate"});

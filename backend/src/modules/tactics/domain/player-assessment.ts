@@ -52,6 +52,15 @@ export function adaptationScore(player: AssessmentPlayer, position: Position) {
   return { role, projectedOverall };
 }
 
+/** The fallback in projectPosition never exceeds the general rating. A supplied position can. */
+export function maximumPositionOverall(player: AssessmentPlayer): number {
+  let highest = player.overall;
+  for (const supplied of Object.values(object(player.overallByPosition))) {
+    if (rating(supplied)) highest = Math.max(highest, supplied);
+  }
+  return Math.max(0, Math.min(100, Math.round(highest)));
+}
+
 export function adaptation(player:AssessmentPlayer,position:Position) {
   const attributesUsed: string[] = [];
   const { role, projectedOverall, source } = projectPosition(player, position, attributesUsed);

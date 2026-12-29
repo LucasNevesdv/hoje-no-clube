@@ -1,4 +1,4 @@
-import { adaptationScore, type AssessmentPlayer } from "./player-assessment.js";
+import { adaptationScore, maximumPositionOverall, type AssessmentPlayer } from "./player-assessment.js";
 import { formations, object, type FormationDefinition, type Lineup, type Position, type TacticalChoice } from "./lineup.js";
 
 const styleMap:Record<string,TacticalChoice["style"]>={contra_ataque:"counter_attack",posse_controle:"possession",reativo_defensivo:"reactive",vertical:"vertical",proposicao_ofensiva:"offensive_proposition",equilibrado:"balanced"};
@@ -72,7 +72,8 @@ function bench(players:AssessmentPlayer[],chosen:Set<string>,assess:AssessPositi
 }
 
 export function recommendLineup(input:{players:AssessmentPlayer[];rosterOrder:string[];preferredFormation:string|null;preferredStyle:string|null},
-  assessPosition: AssessPosition = adaptationScore):Lineup {
+  assessPosition: AssessPosition = adaptationScore,
+  upperOverall: ((player: AssessmentPlayer) => number) | undefined = assessPosition === adaptationScore ? maximumPositionOverall : undefined):Lineup {
   const available=input.players.filter(player=>player.clubId!==null&&player.contract!==null)
     .sort((a,b)=>a.occurrenceId.localeCompare(b.occurrenceId));
   const hasKeeper=available.some(player=>player.primaryPosition==="GK"||player.secondaryPositions.includes("GK"));
@@ -96,23 +97,41 @@ export function recommendLineup(input:{players:AssessmentPlayer[];rosterOrder:st
     }
     return scores[position] = { row, highest };
   };
+  const solve = (formation: FormationDefinition, slots: readonly FormationSlot[], matrix: number[][]): ScoredFormation => {
+    const indexes = assignment(matrix, chosenWorkspace);
+    const total = indexes.reduce((sum, chosen, slot) => realPlayer[chosen] ? sum + matrix[slot]![chosen]! : sum, 0);
+    return { formation, slots, indexes, score: total };
+  };
+  const preferredFormation = hasKeeper && available.length >= 11
+    ? formations.find(formation => formation.id === input.preferredFormation) : undefined;
+  const preferred = preferredFormation ? solve(preferredFormation, preferredFormation.slots,
+    preferredFormation.slots.map(slot => scoresFor(slot.position).row)) : undefined;
+  // Each player can occupy only one slot. Rounding fitness upward and allowing a whole point
+  // for the <=0.1 tie break gives an integer ceiling, regardless of slot summation order.
+  let preferredWins = false;
+  if (preferred && upperOverall) {
+    const maxima = available.map((player,index) => realPlayer[index]
+      ? 9001 + 100 * upperOverall(player) + Math.ceil(conditions[index]!) : 0);
+    maxima.sort((left,right) => right - left);
+    const ceiling = maxima.slice(0,slotCount).reduce((sum, value) => sum + value, 0);
+    preferredWins = preferred.score >= ceiling * 0.99;
+  }
   let best: ScoredFormation | undefined;
-  let preferred: ScoredFormation | undefined;
-  for (const formation of formations) {
+  for (const formation of preferredWins ? [] : formations) {
+    if (preferred && formation === preferred.formation) {
+      if (!best || preferred.score > best.score) best = preferred;
+      continue;
+    }
     const slots = hasKeeper ? formation.slots : formation.slots.filter(slot => slot.position !== "GK");
     const rows = slots.map(slot => scoresFor(slot.position));
-    const canPrefer = available.length >= 11 && hasKeeper && formation.id === input.preferredFormation;
     // An assignment can earn at most the highest score per slot. An unfilled slot contributes zero.
     // Add in slot order, as below, to preserve the floating-point bound and the first-formation tie break.
-    if (!canPrefer && best && rows.reduce((upper, row) => upper + row.highest, 0) <= best.score) continue;
+    if (best && rows.reduce((upper, row) => upper + row.highest, 0) <= best.score) continue;
     const matrix = rows.map(row => row.row);
-    const indexes = assignment(matrix, chosenWorkspace);
-    const score = indexes.reduce((sum, chosen, slot) => realPlayer[chosen] ? sum + matrix[slot]![chosen]! : sum, 0);
-    const candidate = { formation, slots, indexes, score };
-    if (!best || score > best.score) best = candidate;
-    if (canPrefer) preferred = candidate;
+    const candidate = solve(formation, slots, matrix);
+    if (!best || candidate.score > best.score) best = candidate;
   }
-  const selected = preferred && preferred.score >= best!.score * 0.99 ? preferred : best!;
+  const selected = preferred && (preferredWins || preferred.score >= best!.score * 0.99) ? preferred : best!;
   const starters = selected.slots.flatMap((slot, index) => {
     const chosen = selected.indexes[index]!;
     return realPlayer[chosen] ? [{ occurrenceId: available[chosen]!.occurrenceId, position: slot.position,

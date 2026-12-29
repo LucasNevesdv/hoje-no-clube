@@ -1,5 +1,5 @@
 ﻿import { recommendLineup, type AssessPosition } from "../../tactics/domain/coach-selection.js";
-import { adaptationScore, adaptationMaterial, type AssessmentPlayer } from "../../tactics/domain/player-assessment.js";
+import { adaptationScore, adaptationMaterial, maximumPositionOverall, type AssessmentPlayer } from "../../tactics/domain/player-assessment.js";
 import { object, positions, type Position } from "../../tactics/domain/lineup.js";
 import type { MatchLineupSelector } from "./load-tactics-match-input.js";
 import type { MatchDayIdentity } from "./match-day-preparation.js";
@@ -78,7 +78,7 @@ export class MatchLineupCache {
         return recommendLineup(input, (player, position) => {
           metrics.adaptations++;
           return adaptationScore(player, position);
-        });
+        }, maximumPositionOverall);
       }
       const key = JSON.stringify([...prefix, clubId]);
       const materials = new Map(input.players.map(player => [player, adaptationMaterial(player)]));
@@ -115,7 +115,7 @@ export class MatchLineupCache {
         const { projectedOverall, role } = adaptationScore(player, position);
         metrics.adaptations++;
         return row[position] = { projectedOverall, role };
-      });
+      }, maximumPositionOverall);
       metrics.recommendations++;
       this.recommendations.put(key, material, value, 2 * (key.length + material.length + JSON.stringify(value).length), now);
       return value;
