@@ -20,7 +20,7 @@ O adaptador reaproveita a tática efetiva. O QA encontrou que um reserva confirm
 
 A preparação interna usa recibos de comando em chave própria, com conta, save, revisão esperada e identidade do confronto. O recibo guarda a entrada congelada, a versão do motor e dos parâmetros e a semente de 128 bits. A versão 1 vincula o algoritmo xoshiro128** à codificação hexadecimal da semente. Retry lê a tentativa gravada. A simulação acontece fora da transação. Uma tentativa nova recebe aleatoriedade própria e uma mesma chave com solicitação incompatível gera conflito.
 
-O lote puxa uma partida por vez e usa a mesma função da retomada individual. A saída padrão contém a cronologia esportiva completa. A projeção resumida atende consultas e medição. A preparação e a confirmação oficiais, a carga agrupada de escalações, a gravação idempotente em blocos e o consumo em segundo plano pelo mundo ficam descritos nas fichas futuras. O avanço mundial atual, o financeiro e as migrations existentes ficam fora do caminho de execução do novo núcleo. [Contratos e plano de integração](evidencias/TASK-029/contratos.md) · [Adendo de desempenho](../decisoes/2026-12-29-task029-simulacao-mundial-e-desempenho.md)
+O lote puxa uma partida por vez e usa a mesma função da retomada individual. A saída padrão contém a cronologia esportiva completa. A saída esportiva compacta usa um dicionário de atletas e eventos em tuplas, com versão própria. A decodificação reconstrói os fatos da saída completa. A projeção resumida que descarta acontecimentos atende somente consultas e medição. A preparação e a confirmação oficiais, a carga agrupada de escalações, a gravação idempotente em blocos e o consumo em segundo plano pelo mundo ficam descritos nas fichas futuras. O avanço mundial atual, o financeiro e as migrations existentes ficam fora do caminho de execução do novo núcleo. [Contratos e plano de integração](evidencias/TASK-029/contratos.md) · [Adendo de desempenho](../decisoes/2026-12-29-task029-simulacao-mundial-e-desempenho.md)
 
 ## Bayern e Mirassol no catálogo oficial
 
@@ -40,3 +40,10 @@ A semente `0000` produziu Bayern **3 × 1** Mirassol e repetiu os 308 eventos em
 O Bayern teve 18 chances, 15 finalizações e seis chutes no alvo. O Mirassol teve dez, oito e quatro. Cada goleiro fez três defesas. A posse contabilizada somou 3.078 e 2.322 segundos, respectivamente. [Dados do ensaio oficial](evidencias/TASK-029/catalogo-oficial.json)
 
 Para repetir o diagnóstico com a base preparada no seu QA isolado, passe a porta, o identificador do cluster e o UUID de uma carreira descartável da mesma versão do catálogo a `node --import tsx backend/tests/manual/task029-official-match.ts <porta> <cluster> <saveId>`. O script confere o destino, o marcador e os papéis antes de consultar.
+
+
+## Janela de processamento simultâneo
+
+A partida do gestor pode ser calculada rapidamente e apresentada pelo cliente durante cerca de dez segundos. A arquitetura reserva essa janela para que o orquestrador futuro calcule os demais compromissos elegíveis e confirme os efeitos em paralelo. O processamento mundial deve terminar preferencialmente até o oitavo segundo. A rodada e a classificação devem usar a mesma visão durável, com objetivo de até 200 ms para abrir os resultados após o fim visual. O servidor é responsável pelo limite de revelação, inclusive nas consultas que poderiam antecipar o desfecho. [Arquitetura de produto e casos excepcionais](../decisoes/2026-12-29-task029-mundo-durante-a-partida.md)
+
+A medição desta tarefa abrange somente o núcleo e as experiências locais de transporte. A confirmação mundial e a jornada real do navegador serão implementadas e medidas nas tarefas de integração. As fichas 032, 033, 065, 069, 071 e 075 foram atualizadas com os novos critérios.

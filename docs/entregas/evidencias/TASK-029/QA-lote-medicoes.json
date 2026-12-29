@@ -1,0 +1,856 @@
+{
+  "source": "qa-lote-v1",
+  "startedAt": "2026-12-29T12:28:50.053Z",
+  "endedAt": "2026-12-29T12:28:58.446Z",
+  "node": "v26.14.0",
+  "platform": "win32",
+  "release": "10.0.26300",
+  "cpu": "AMD Ryzen 5 5600GT with Radeon Graphics        ",
+  "logicalCores": 12,
+  "preparation": {
+    "jobs": 1663,
+    "clubs": 3326,
+    "wallMs": 67.9421,
+    "beforeCorpus": {
+      "rss": 60416000,
+      "heapTotal": 14815232,
+      "heapUsed": 9978744,
+      "external": 3205098,
+      "arrayBuffers": 307502
+    },
+    "afterCorpus": {
+      "rss": 109809664,
+      "heapTotal": 62263296,
+      "heapUsed": 33467064,
+      "external": 2910818,
+      "arrayBuffers": 144403
+    }
+  },
+  "cold": {
+    "matches": 1,
+    "events": 306,
+    "shots": 22,
+    "wallMs": 4.549500000000023,
+    "cpuUserMs": 16,
+    "cpuSystemMs": 0,
+    "firstMs": 4.545700000000011,
+    "itemMedianMs": 4.511099999999999,
+    "itemP95Ms": 4.511099999999999,
+    "matchesPerSecond": 219.8043741070436,
+    "rss": {
+      "initial": 109809664,
+      "final": 110055424,
+      "peakSampled": 110055424,
+      "delta": 245760
+    },
+    "heap": {
+      "initial": 33471792,
+      "final": 35483712,
+      "peakSampled": 35483712,
+      "delta": 2011920
+    }
+  },
+  "warmup": {
+    "matches": 100,
+    "events": 30500,
+    "shots": 2007,
+    "wallMs": 69.77420000000001,
+    "cpuUserMs": 47,
+    "cpuSystemMs": 32,
+    "firstMs": 1.6724000000000103,
+    "itemMedianMs": 0.5679999999999836,
+    "itemP95Ms": 1.3340000000000032,
+    "matchesPerSecond": 1433.1945045589916,
+    "rss": {
+      "initial": 110055424,
+      "final": 148545536,
+      "peakSampled": 148750336,
+      "delta": 38490112
+    },
+    "heap": {
+      "initial": 35496704,
+      "final": 38855504,
+      "peakSampled": 63705048,
+      "delta": 3358800
+    }
+  },
+  "full": [
+    {
+      "size": 1,
+      "samples": [
+        {
+          "matches": 1,
+          "events": 306,
+          "shots": 22,
+          "wallMs": 1.8275000000000148,
+          "cpuUserMs": 0,
+          "cpuSystemMs": 0,
+          "firstMs": 1.8114000000000203,
+          "itemMedianMs": 1.8038999999999987,
+          "itemP95Ms": 1.8038999999999987,
+          "matchesPerSecond": 547.195622435016,
+          "rss": {
+            "initial": 148525056,
+            "final": 148865024,
+            "peakSampled": 148865024,
+            "delta": 339968
+          },
+          "heap": {
+            "initial": 29736584,
+            "final": 30828288,
+            "peakSampled": 30828288,
+            "delta": 1091704
+          }
+        },
+        {
+          "matches": 1,
+          "events": 306,
+          "shots": 22,
+          "wallMs": 1.2109000000000094,
+          "cpuUserMs": 0,
+          "cpuSystemMs": 0,
+          "firstMs": 1.2084000000000117,
+          "itemMedianMs": 1.2064000000000021,
+          "itemP95Ms": 1.2064000000000021,
+          "matchesPerSecond": 825.8320257659528,
+          "rss": {
+            "initial": 148877312,
+            "final": 148312064,
+            "peakSampled": 148877312,
+            "delta": -565248
+          },
+          "heap": {
+            "initial": 30830184,
+            "final": 31728600,
+            "peakSampled": 31728600,
+            "delta": 898416
+          }
+        },
+        {
+          "matches": 1,
+          "events": 306,
+          "shots": 22,
+          "wallMs": 0.8887,
+          "cpuUserMs": 0,
+          "cpuSystemMs": 0,
+          "firstMs": 0.8872000000000071,
+          "itemMedianMs": 0.8858999999999924,
+          "itemP95Ms": 0.8858999999999924,
+          "matchesPerSecond": 1125.2391133115786,
+          "rss": {
+            "initial": 148316160,
+            "final": 148561920,
+            "peakSampled": 148561920,
+            "delta": 245760
+          },
+          "heap": {
+            "initial": 31729912,
+            "final": 32523640,
+            "peakSampled": 32523640,
+            "delta": 793728
+          }
+        }
+      ]
+    },
+    {
+      "size": 100,
+      "samples": [
+        {
+          "matches": 100,
+          "events": 30500,
+          "shots": 2007,
+          "wallMs": 51.16119999999998,
+          "cpuUserMs": 63,
+          "cpuSystemMs": 0,
+          "firstMs": 1.7399000000000058,
+          "itemMedianMs": 0.40550000000001774,
+          "itemP95Ms": 0.8471999999999866,
+          "matchesPerSecond": 1954.6062250299062,
+          "rss": {
+            "initial": 148627456,
+            "final": 148619264,
+            "peakSampled": 149225472,
+            "delta": -8192
+          },
+          "heap": {
+            "initial": 29719864,
+            "final": 42283088,
+            "peakSampled": 59869728,
+            "delta": 12563224
+          }
+        },
+        {
+          "matches": 100,
+          "events": 30500,
+          "shots": 2007,
+          "wallMs": 47.93629999999996,
+          "cpuUserMs": 78,
+          "cpuSystemMs": 0,
+          "firstMs": 0.38400000000001455,
+          "itemMedianMs": 0.36969999999996617,
+          "itemP95Ms": 0.7757000000000289,
+          "matchesPerSecond": 2086.1017642162637,
+          "rss": {
+            "initial": 148619264,
+            "final": 148725760,
+            "peakSampled": 151076864,
+            "delta": 106496
+          },
+          "heap": {
+            "initial": 42311208,
+            "final": 52461576,
+            "peakSampled": 58431416,
+            "delta": 10150368
+          }
+        },
+        {
+          "matches": 100,
+          "events": 30500,
+          "shots": 2007,
+          "wallMs": 36.12209999999999,
+          "cpuUserMs": 31,
+          "cpuSystemMs": 0,
+          "firstMs": 0.342899999999986,
+          "itemMedianMs": 0.3324000000000069,
+          "itemP95Ms": 0.5982999999999947,
+          "matchesPerSecond": 2768.3883273674574,
+          "rss": {
+            "initial": 148725760,
+            "final": 149078016,
+            "peakSampled": 149078016,
+            "delta": 352256
+          },
+          "heap": {
+            "initial": 52488704,
+            "final": 60995888,
+            "peakSampled": 60995888,
+            "delta": 8507184
+          }
+        }
+      ]
+    },
+    {
+      "size": 500,
+      "samples": [
+        {
+          "matches": 500,
+          "events": 151866,
+          "shots": 9961,
+          "wallMs": 248.3721,
+          "cpuUserMs": 297,
+          "cpuSystemMs": 0,
+          "firstMs": 1.8842000000000212,
+          "itemMedianMs": 0.4637000000000171,
+          "itemP95Ms": 0.81899999999996,
+          "matchesPerSecond": 2013.1085576842165,
+          "rss": {
+            "initial": 149139456,
+            "final": 149721088,
+            "peakSampled": 152231936,
+            "delta": 581632
+          },
+          "heap": {
+            "initial": 29769088,
+            "final": 39425752,
+            "peakSampled": 62462144,
+            "delta": 9656664
+          }
+        },
+        {
+          "matches": 500,
+          "events": 151866,
+          "shots": 9961,
+          "wallMs": 184.159,
+          "cpuUserMs": 188,
+          "cpuSystemMs": 0,
+          "firstMs": 0.3229999999999791,
+          "itemMedianMs": 0.3163000000000693,
+          "itemP95Ms": 0.6543000000000347,
+          "matchesPerSecond": 2715.0451512008644,
+          "rss": {
+            "initial": 149721088,
+            "final": 149794816,
+            "peakSampled": 149794816,
+            "delta": 73728
+          },
+          "heap": {
+            "initial": 39588104,
+            "final": 36389952,
+            "peakSampled": 63844096,
+            "delta": -3198152
+          }
+        },
+        {
+          "matches": 500,
+          "events": 151866,
+          "shots": 9961,
+          "wallMs": 189.19219999999996,
+          "cpuUserMs": 187,
+          "cpuSystemMs": 31,
+          "firstMs": 0.3447999999999638,
+          "itemMedianMs": 0.3125,
+          "itemP95Ms": 0.6539999999999964,
+          "matchesPerSecond": 2642.815084342801,
+          "rss": {
+            "initial": 149794816,
+            "final": 149868544,
+            "peakSampled": 153264128,
+            "delta": 73728
+          },
+          "heap": {
+            "initial": 36556824,
+            "final": 64350752,
+            "peakSampled": 64350752,
+            "delta": 27793928
+          }
+        }
+      ]
+    },
+    {
+      "size": 1000,
+      "samples": [
+        {
+          "matches": 1000,
+          "events": 304596,
+          "shots": 20006,
+          "wallMs": 448.4906000000001,
+          "cpuUserMs": 515,
+          "cpuSystemMs": 47,
+          "firstMs": 1.3722999999999956,
+          "itemMedianMs": 0.3448000000000775,
+          "itemP95Ms": 0.6626000000001113,
+          "matchesPerSecond": 2229.701135319224,
+          "rss": {
+            "initial": 149282816,
+            "final": 150052864,
+            "peakSampled": 152653824,
+            "delta": 770048
+          },
+          "heap": {
+            "initial": 29829032,
+            "final": 55180264,
+            "peakSampled": 64320216,
+            "delta": 25351232
+          }
+        },
+        {
+          "matches": 1000,
+          "events": 304596,
+          "shots": 20006,
+          "wallMs": 355.1558,
+          "cpuUserMs": 360,
+          "cpuSystemMs": 0,
+          "firstMs": 0.3302000000001044,
+          "itemMedianMs": 0.30709999999999127,
+          "itemP95Ms": 0.6539999999999964,
+          "matchesPerSecond": 2815.6656881289846,
+          "rss": {
+            "initial": 150052864,
+            "final": 150183936,
+            "peakSampled": 150183936,
+            "delta": 131072
+          },
+          "heap": {
+            "initial": 55537944,
+            "final": 40448720,
+            "peakSampled": 64164848,
+            "delta": -15089224
+          }
+        },
+        {
+          "matches": 1000,
+          "events": 304596,
+          "shots": 20006,
+          "wallMs": 492.3764000000001,
+          "cpuUserMs": 515,
+          "cpuSystemMs": 0,
+          "firstMs": 0.5445999999999458,
+          "itemMedianMs": 0.5257000000001426,
+          "itemP95Ms": 0.7127000000000407,
+          "matchesPerSecond": 2030.9665532304143,
+          "rss": {
+            "initial": 150183936,
+            "final": 150294528,
+            "peakSampled": 153161728,
+            "delta": 110592
+          },
+          "heap": {
+            "initial": 40807832,
+            "final": 58848712,
+            "peakSampled": 64857896,
+            "delta": 18040880
+          }
+        }
+      ]
+    },
+    {
+      "size": 1663,
+      "samples": [
+        {
+          "matches": 1663,
+          "events": 506654,
+          "shots": 33071,
+          "wallMs": 805.9857000000002,
+          "cpuUserMs": 813,
+          "cpuSystemMs": 0,
+          "firstMs": 1.4463000000000648,
+          "itemMedianMs": 0.5273999999999432,
+          "itemP95Ms": 0.7375000000001819,
+          "matchesPerSecond": 2063.312041392297,
+          "rss": {
+            "initial": 150413312,
+            "final": 151777280,
+            "peakSampled": 151830528,
+            "delta": 1363968
+          },
+          "heap": {
+            "initial": 29785752,
+            "final": 64984872,
+            "peakSampled": 64984872,
+            "delta": 35199120
+          }
+        },
+        {
+          "matches": 1663,
+          "events": 506654,
+          "shots": 33071,
+          "wallMs": 511.67830000000004,
+          "cpuUserMs": 484,
+          "cpuSystemMs": 31,
+          "firstMs": 0.34960000000000946,
+          "itemMedianMs": 0.2984000000001288,
+          "itemP95Ms": 0.34429999999974825,
+          "matchesPerSecond": 3250.0889719184884,
+          "rss": {
+            "initial": 151777280,
+            "final": 152559616,
+            "peakSampled": 152559616,
+            "delta": 782336
+          },
+          "heap": {
+            "initial": 32251848,
+            "final": 61423216,
+            "peakSampled": 65257560,
+            "delta": 29171368
+          }
+        },
+        {
+          "matches": 1663,
+          "events": 506654,
+          "shots": 33071,
+          "wallMs": 528.2871999999998,
+          "cpuUserMs": 547,
+          "cpuSystemMs": 0,
+          "firstMs": 0.30369999999993524,
+          "itemMedianMs": 0.29799999999977445,
+          "itemP95Ms": 0.4954000000002452,
+          "matchesPerSecond": 3147.9089404399742,
+          "rss": {
+            "initial": 152559616,
+            "final": 153624576,
+            "peakSampled": 153624576,
+            "delta": 1064960
+          },
+          "heap": {
+            "initial": 62026728,
+            "final": 55840688,
+            "peakSampled": 66831376,
+            "delta": -6186040
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "size": 1,
+      "samples": [
+        {
+          "matches": 1,
+          "events": 0,
+          "shots": 22,
+          "wallMs": 1.9215999999996711,
+          "cpuUserMs": 0,
+          "cpuSystemMs": 0,
+          "firstMs": 1.9188999999996668,
+          "itemMedianMs": 1.8587999999999738,
+          "itemP95Ms": 1.8587999999999738,
+          "matchesPerSecond": 520.3996669443022,
+          "rss": {
+            "initial": 152850432,
+            "final": 153346048,
+            "peakSampled": 153346048,
+            "delta": 495616
+          },
+          "heap": {
+            "initial": 29699256,
+            "final": 30897024,
+            "peakSampled": 30897024,
+            "delta": 1197768
+          }
+        },
+        {
+          "matches": 1,
+          "events": 0,
+          "shots": 22,
+          "wallMs": 1.3697999999994863,
+          "cpuUserMs": 0,
+          "cpuSystemMs": 0,
+          "firstMs": 1.3674999999993815,
+          "itemMedianMs": 1.3635999999996784,
+          "itemP95Ms": 1.3635999999996784,
+          "matchesPerSecond": 730.0335815450248,
+          "rss": {
+            "initial": 153358336,
+            "final": 152731648,
+            "peakSampled": 153358336,
+            "delta": -626688
+          },
+          "heap": {
+            "initial": 30898336,
+            "final": 31914752,
+            "peakSampled": 31914752,
+            "delta": 1016416
+          }
+        },
+        {
+          "matches": 1,
+          "events": 0,
+          "shots": 22,
+          "wallMs": 0.6738999999997759,
+          "cpuUserMs": 0,
+          "cpuSystemMs": 0,
+          "firstMs": 0.6730999999999767,
+          "itemMedianMs": 0.6723000000001775,
+          "itemP95Ms": 0.6723000000001775,
+          "matchesPerSecond": 1483.899688381559,
+          "rss": {
+            "initial": 152731648,
+            "final": 152760320,
+            "peakSampled": 152760320,
+            "delta": 28672
+          },
+          "heap": {
+            "initial": 31916064,
+            "final": 32810760,
+            "peakSampled": 32810760,
+            "delta": 894696
+          }
+        }
+      ]
+    },
+    {
+      "size": 100,
+      "samples": [
+        {
+          "matches": 100,
+          "events": 0,
+          "shots": 2007,
+          "wallMs": 64.72150000000056,
+          "cpuUserMs": 156,
+          "cpuSystemMs": 16,
+          "firstMs": 1.8536000000003696,
+          "itemMedianMs": 0.5183000000006359,
+          "itemP95Ms": 0.9893000000001848,
+          "matchesPerSecond": 1545.0816189365069,
+          "rss": {
+            "initial": 152834048,
+            "final": 152494080,
+            "peakSampled": 152956928,
+            "delta": -339968
+          },
+          "heap": {
+            "initial": 29503080,
+            "final": 51746800,
+            "peakSampled": 58309592,
+            "delta": 22243720
+          }
+        },
+        {
+          "matches": 100,
+          "events": 0,
+          "shots": 2007,
+          "wallMs": 47.06800000000021,
+          "cpuUserMs": 32,
+          "cpuSystemMs": 15,
+          "firstMs": 0.6979000000001179,
+          "itemMedianMs": 0.4242999999996755,
+          "itemP95Ms": 0.8396999999995387,
+          "matchesPerSecond": 2124.585705787362,
+          "rss": {
+            "initial": 152494080,
+            "final": 153165824,
+            "peakSampled": 153165824,
+            "delta": 671744
+          },
+          "heap": {
+            "initial": 51775128,
+            "final": 38768512,
+            "peakSampled": 60323616,
+            "delta": -13006616
+          }
+        },
+        {
+          "matches": 100,
+          "events": 0,
+          "shots": 2007,
+          "wallMs": 52.80420000000049,
+          "cpuUserMs": 78,
+          "cpuSystemMs": 0,
+          "firstMs": 0.4253000000007887,
+          "itemMedianMs": 0.54950000000008,
+          "itemP95Ms": 0.7418999999999869,
+          "matchesPerSecond": 1893.788751652313,
+          "rss": {
+            "initial": 153165824,
+            "final": 152805376,
+            "peakSampled": 153387008,
+            "delta": -360448
+          },
+          "heap": {
+            "initial": 38796184,
+            "final": 48452000,
+            "peakSampled": 55441544,
+            "delta": 9655816
+          }
+        }
+      ]
+    },
+    {
+      "size": 500,
+      "samples": [
+        {
+          "matches": 500,
+          "events": 0,
+          "shots": 9961,
+          "wallMs": 192.07549999999992,
+          "cpuUserMs": 297,
+          "cpuSystemMs": 16,
+          "firstMs": 1.792299999999159,
+          "itemMedianMs": 0.32410000000072614,
+          "itemP95Ms": 0.6642999999994572,
+          "matchesPerSecond": 2603.14303490034,
+          "rss": {
+            "initial": 152944640,
+            "final": 152862720,
+            "peakSampled": 155983872,
+            "delta": -81920
+          },
+          "heap": {
+            "initial": 29583936,
+            "final": 58857680,
+            "peakSampled": 63236064,
+            "delta": 29273744
+          }
+        },
+        {
+          "matches": 500,
+          "events": 0,
+          "shots": 9961,
+          "wallMs": 156.02940000000035,
+          "cpuUserMs": 156,
+          "cpuSystemMs": 0,
+          "firstMs": 0.3605999999999767,
+          "itemMedianMs": 0.3032999999995809,
+          "itemP95Ms": 0.34570000000076107,
+          "matchesPerSecond": 3204.52427555319,
+          "rss": {
+            "initial": 152891392,
+            "final": 152895488,
+            "peakSampled": 152895488,
+            "delta": 4096
+          },
+          "heap": {
+            "initial": 59020784,
+            "final": 52380768,
+            "peakSampled": 62950760,
+            "delta": -6640016
+          }
+        },
+        {
+          "matches": 500,
+          "events": 0,
+          "shots": 9961,
+          "wallMs": 169.29200000000037,
+          "cpuUserMs": 203,
+          "cpuSystemMs": 0,
+          "firstMs": 0.30460000000039145,
+          "itemMedianMs": 0.2997000000004846,
+          "itemP95Ms": 0.6053000000001703,
+          "matchesPerSecond": 2953.4768329277163,
+          "rss": {
+            "initial": 152895488,
+            "final": 152924160,
+            "peakSampled": 156794880,
+            "delta": 28672
+          },
+          "heap": {
+            "initial": 52543904,
+            "final": 44351192,
+            "peakSampled": 63342200,
+            "delta": -8192712
+          }
+        }
+      ]
+    },
+    {
+      "size": 1000,
+      "samples": [
+        {
+          "matches": 1000,
+          "events": 0,
+          "shots": 20006,
+          "wallMs": 342.2546000000002,
+          "cpuUserMs": 344,
+          "cpuSystemMs": 15,
+          "firstMs": 1.3152000000000044,
+          "itemMedianMs": 0.3083999999998923,
+          "itemP95Ms": 0.587800000000243,
+          "matchesPerSecond": 2921.8014893006534,
+          "rss": {
+            "initial": 153006080,
+            "final": 153219072,
+            "peakSampled": 153931776,
+            "delta": 212992
+          },
+          "heap": {
+            "initial": 29691240,
+            "final": 49876000,
+            "peakSampled": 63588680,
+            "delta": 20184760
+          }
+        },
+        {
+          "matches": 1000,
+          "events": 0,
+          "shots": 20006,
+          "wallMs": 310.3864999999996,
+          "cpuUserMs": 312,
+          "cpuSystemMs": 0,
+          "firstMs": 0.31890000000021246,
+          "itemMedianMs": 0.2986000000000786,
+          "itemP95Ms": 0.37770000000000437,
+          "matchesPerSecond": 3221.789607473267,
+          "rss": {
+            "initial": 153247744,
+            "final": 153247744,
+            "peakSampled": 153247744,
+            "delta": 0
+          },
+          "heap": {
+            "initial": 50244896,
+            "final": 33005832,
+            "peakSampled": 63783552,
+            "delta": -17239064
+          }
+        },
+        {
+          "matches": 1000,
+          "events": 0,
+          "shots": 20006,
+          "wallMs": 304.72110000000066,
+          "cpuUserMs": 297,
+          "cpuSystemMs": 0,
+          "firstMs": 0.3058000000000902,
+          "itemMedianMs": 0.2973999999994703,
+          "itemP95Ms": 0.3359999999993306,
+          "matchesPerSecond": 3281.6893874431335,
+          "rss": {
+            "initial": 153247744,
+            "final": 153255936,
+            "peakSampled": 153255936,
+            "delta": 8192
+          },
+          "heap": {
+            "initial": 33356568,
+            "final": 49572368,
+            "peakSampled": 64516312,
+            "delta": 16215800
+          }
+        }
+      ]
+    },
+    {
+      "size": 1663,
+      "samples": [
+        {
+          "matches": 1663,
+          "events": 0,
+          "shots": 33071,
+          "wallMs": 608.6018000000004,
+          "cpuUserMs": 688,
+          "cpuSystemMs": 16,
+          "firstMs": 1.8424000000004526,
+          "itemMedianMs": 0.3114000000005035,
+          "itemP95Ms": 0.6192000000000917,
+          "matchesPerSecond": 2732.4927399163116,
+          "rss": {
+            "initial": 153329664,
+            "final": 153403392,
+            "peakSampled": 155791360,
+            "delta": 73728
+          },
+          "heap": {
+            "initial": 29701592,
+            "final": 34716520,
+            "peakSampled": 63937976,
+            "delta": 5014928
+          }
+        },
+        {
+          "matches": 1663,
+          "events": 0,
+          "shots": 33071,
+          "wallMs": 517.1439,
+          "cpuUserMs": 562,
+          "cpuSystemMs": 0,
+          "firstMs": 0.3202000000001135,
+          "itemMedianMs": 0.2978999999995722,
+          "itemP95Ms": 0.41380000000026484,
+          "matchesPerSecond": 3215.7393715753,
+          "rss": {
+            "initial": 153432064,
+            "final": 153649152,
+            "peakSampled": 155471872,
+            "delta": 217088
+          },
+          "heap": {
+            "initial": 35330032,
+            "final": 61066912,
+            "peakSampled": 65272912,
+            "delta": 25736880
+          }
+        },
+        {
+          "matches": 1663,
+          "events": 0,
+          "shots": 33071,
+          "wallMs": 697.4358999999995,
+          "cpuUserMs": 719,
+          "cpuSystemMs": 0,
+          "firstMs": 0.4804999999996653,
+          "itemMedianMs": 0.3131999999995969,
+          "itemP95Ms": 0.67450000000008,
+          "matchesPerSecond": 2384.4485206454115,
+          "rss": {
+            "initial": 153649152,
+            "final": 153780224,
+            "peakSampled": 153780224,
+            "delta": 131072
+          },
+          "heap": {
+            "initial": 61668176,
+            "final": 53695192,
+            "peakSampled": 65807432,
+            "delta": -7972984
+          }
+        }
+      ]
+    }
+  ],
+  "serialization": {
+    "matches": 1663,
+    "bytes": 76982870,
+    "totalMs": 147.5029000000386
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "description": "Probe complementar, mesmas 512 sementes, perfis sintéticos 60/60, 75/55 e 85/35",
+  "contrasts": [
+    {
+      "ratings": [
+        60,
+        60
+      ],
+      "games": 512,
+      "totals": {
+        "home": {
+          "goals": 665,
+          "chances": 6232,
+          "shots": 4647,
+          "onTarget": 1966,
+          "possessionSeconds": 1379405,
+          "withoutShots": 0,
+          "wins": 204
+        },
+        "away": {
+          "goals": 618,
+          "chances": 6221,
+          "shots": 4640,
+          "onTarget": 1910,
+          "possessionSeconds": 1385395,
+          "withoutShots": 0,
+          "wins": 173
+        }
+      },
+      "draws": 135,
+      "selection": {
+        "selected": 28021,
+        "forced": 35458,
+        "meanHomeProbabilityOnSelection": 0.4992159451839693
+      },
+      "probabilities": {
+        "home": {
+          "progressionProbability": {
+            "observations": 31655,
+            "min": 0.5998719999999998,
+            "mean": 0.6429925974158356,
+            "max": 0.6858595999999999
+          },
+          "chanceProbability": {
+            "observations": 20389,
+            "min": 0.29455999999999993,
+            "mean": 0.30263339106709214,
+            "max": 0.31381599999999993
+          },
+          "shotProbability": {
+            "observations": 6232,
+            "min": 0.6732137967136069,
+            "mean": 0.7410772303044487,
+            "max": 0.8093860173567013
+          },
+          "onTargetProbability": {
+            "observations": 4647,
+            "min": 0.3327100903858781,
+            "mean": 0.4235822259739037,
+            "max": 0.5125146898089352
+          },
+          "goalOnTargetProbability": {
+            "observations": 1966,
+            "min": 0.18470064009811113,
+            "mean": 0.33367868706878046,
+            "max": 0.46268680882357965
+          }
+        },
+        "away": {
+          "progressionProbability": {
+            "observations": 31824,
+            "min": 0.5998719999999998,
+            "mean": 0.6414990685663973,
+            "max": 0.6858595999999999
+          },
+          "chanceProbability": {
+            "observations": 20567,
+            "min": 0.29455999999999993,
+            "mean": 0.3024092862073975,
+            "max": 0.31381599999999993
+          },
+          "shotProbability": {
+            "observations": 6221,
+            "min": 0.6739443069380666,
+            "mean": 0.7405375817550125,
+            "max": 0.8076028120666217
+          },
+          "onTargetProbability": {
+            "observations": 4640,
+            "min": 0.3319257425840888,
+            "mean": 0.42356110611096665,
+            "max": 0.5089637617933013
+          },
+          "goalOnTargetProbability": {
+            "observations": 1910,
+            "min": 0.18348490100533765,
+            "mean": 0.33432055721619436,
+            "max": 0.457893830779617
+          }
+        }
+      }
+    },
+    {
+      "ratings": [
+        75,
+        55
+      ],
+      "games": 512,
+      "totals": {
+        "home": {
+          "goals": 2580,
+          "chances": 10937,
+          "shots": 9017,
+          "onTarget": 4863,
+          "possessionSeconds": 1465899,
+          "withoutShots": 0,
+          "wins": 506
+        },
+        "away": {
+          "goals": 82,
+          "chances": 2755,
+          "shots": 1839,
+          "onTarget": 626,
+          "possessionSeconds": 1298901,
+          "withoutShots": 17,
+          "wins": 1
+        }
+      },
+      "draws": 5,
+      "selection": {
+        "selected": 27291,
+        "forced": 36292,
+        "meanHomeProbabilityOnSelection": 0.5953608882047889
+      },
+      "probabilities": {
+        "home": {
+          "progressionProbability": {
+            "observations": 33713,
+            "min": 0.734641460148148,
+            "mean": 0.7718461689439244,
+            "max": 0.7998595999999999
+          },
+          "chanceProbability": {
+            "observations": 25996,
+            "min": 0.4173053155555554,
+            "mean": 0.42666166510538023,
+            "max": 0.4358159999999998
+          },
+          "shotProbability": {
+            "observations": 10937,
+            "min": 0.7497484906732569,
+            "mean": 0.8145288560050223,
+            "max": 0.8819318278563847
+          },
+          "onTargetProbability": {
+            "observations": 9017,
+            "min": 0.456616473019123,
+            "mean": 0.5446651479405735,
+            "max": 0.6325757704751797
+          },
+          "goalOnTargetProbability": {
+            "observations": 4863,
+            "min": 0.38998847294640715,
+            "mean": 0.5324631099565892,
+            "max": 0.6611924442365285
+          }
+        },
+        "away": {
+          "progressionProbability": {
+            "observations": 29870,
+            "min": 0.485872,
+            "mean": 0.5127469902623146,
+            "max": 0.5504834558814816
+          },
+          "chanceProbability": {
+            "observations": 15400,
+            "min": 0.17255999999999994,
+            "mean": 0.17864292622729416,
+            "max": 0.18817103881481478
+          },
+          "shotProbability": {
+            "observations": 2755,
+            "min": 0.6017077626059282,
+            "mean": 0.6674586919346981,
+            "max": 0.7318318906995132
+          },
+          "onTargetProbability": {
+            "observations": 1839,
+            "min": 0.25627701680790427,
+            "mean": 0.3466879349166397,
+            "max": 0.42977585426601767
+          },
+          "goalOnTargetProbability": {
+            "observations": 626,
+            "min": 0.025,
+            "mean": 0.14119578914406536,
+            "max": 0.2542506911899574
+          }
+        }
+      }
+    },
+    {
+      "ratings": [
+        85,
+        35
+      ],
+      "games": 512,
+      "totals": {
+        "home": {
+          "goals": 10263,
+          "chances": 20410,
+          "shots": 18812,
+          "onTarget": 12521,
+          "possessionSeconds": 1535039,
+          "withoutShots": 0,
+          "wins": 512
+        },
+        "away": {
+          "goals": 0,
+          "chances": 251,
+          "shots": 150,
+          "onTarget": 19,
+          "possessionSeconds": 1229761,
+          "withoutShots": 384,
+          "wins": 0
+        }
+      },
+      "draws": 0,
+      "selection": {
+        "selected": 21871,
+        "forced": 41752,
+        "meanHomeProbabilityOnSelection": 0.7323551735174872
+      },
+      "probabilities": {
+        "home": {
+          "progressionProbability": {
+            "observations": 35354,
+            "min": 0.925,
+            "mean": 0.9465026163040194,
+            "max": 0.9708596
+          },
+          "chanceProbability": {
+            "observations": 33423,
+            "min": 0.601,
+            "mean": 0.6108125468941813,
+            "max": 0.618816
+          },
+          "shotProbability": {
+            "observations": 20410,
+            "min": 0.8564942687677685,
+            "mean": 0.9210141189045259,
+            "max": 0.9699999999999999
+          },
+          "onTargetProbability": {
+            "observations": 18812,
+            "min": 0.5787489228332415,
+            "mean": 0.666362710319857,
+            "max": 0.73
+          },
+          "goalOnTargetProbability": {
+            "observations": 12521,
+            "min": 0.6812632906637487,
+            "mean": 0.8214838450498363,
+            "max": 0.9149999999999999
+          }
+        },
+        "away": {
+          "progressionProbability": {
+            "observations": 28269,
+            "min": 0.314872,
+            "mean": 0.3374643397373233,
+            "max": 0.35885
+          },
+          "chanceProbability": {
+            "observations": 9455,
+            "min": 0.025,
+            "mean": 0.025000000000003873,
+            "max": 0.025
+          },
+          "shotProbability": {
+            "observations": 251,
+            "min": 0.54,
+            "mean": 0.5654885165656713,
+            "max": 0.6227901858815172
+          },
+          "onTargetProbability": {
+            "observations": 150,
+            "min": 0.14999999999999997,
+            "mean": 0.18569662144111676,
+            "max": 0.2549416573611181
+          },
+          "goalOnTargetProbability": {
+            "observations": 19,
+            "min": 0.025,
+            "mean": 0.02500000000000001,
+            "max": 0.025
+          }
+        }
+      }
+    }
+  ],
+  "forcingProof": {
+    "earlyUnderdogGoal": {
+      "type": "shot",
+      "side": "away",
+      "playerId": "beta-s10",
+      "keeperId": "alfa-s0",
+      "outcome": "goal",
+      "assistId": "beta-s1",
+      "chanceSequence": 4,
+      "sequence": 5,
+      "minute": 1,
+      "second": 21,
+      "period": "first_half"
+    },
+    "firstPossession": {
+      "side": "away",
+      "minute": 1,
+      "sequence": 2,
+      "scoreBefore": {
+        "homeGoals": 0,
+        "awayGoals": 0
+      },
+      "activePlayers": 11,
+      "oppositionPlayers": 11,
+      "effectiveAttack": 0,
+      "oppositionExposure": 0,
+      "homePossessionProbability": null,
+      "progressionProbability": 0.355,
+      "chanceProbability": 0.025,
+      "shotProbability": 0.54,
+      "onTargetProbability": 0.14999999999999997,
+      "goalOnTargetProbability": 0.025,
+      "coachAlignment": "unknown"
+    }
+  }
+}
