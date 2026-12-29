@@ -118,7 +118,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | DAT-001 | APROVADA | [Albânia](../../entregas/DAT-001.md) | 10 + 12, 224 títulos e seis decisões verificadas em PostgreSQL isolado. |
 | DAT-002 | APROVADA | [Alemanha](../../entregas/DAT-002.md) | 18 + 18 + 20, 310 títulos, 207 decisões e 37 pares preservados. Reposição pela base em 11 clubes. |
 | DAT-003 | APROVADA | [Armênia](../../entregas/DAT-003.md) | 12 + 14, 109 títulos, 67 decisões e 180 pares preservados. Sem descenso à liga amadora. |
-| DAT-004 | EM_ANDAMENTO | — | — |
+| DAT-004 | PRONTA_PARA_REVISAO | [Áustria](../../entregas/DAT-004.md) | 12 + 16, 274 títulos, Copa com 64 clubes, 85 novas decisões, quatro reutilizadas e 31 pares preservados. |
 | DAT-005 | NAO_INICIADA | — | — |
 | DAT-006 | NAO_INICIADA | — | — |
 | DAT-007 | NAO_INICIADA | — | — |

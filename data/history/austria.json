@@ -1,0 +1,6058 @@
+{
+  "countryId": "p_54e4e194d906d0bd",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "coverage": {
+    "scope": "Títulos nacionais anteriores à abertura de 2026/27 por clube e edição. A associação é a do clube atual, não a organizadora histórica. As divisões regionais históricas do segundo nível são separadas.",
+    "historicalOnly": [
+      "at-supercup",
+      "at-hist-de-league",
+      "at-hist-de-cup",
+      "at-amateur",
+      "at-hist-2-liga-landesliga-steiermark",
+      "at-hist-2-liga-niederosterreich-2-klasse-a",
+      "at-hist-2-liga-regionalliga-mitte",
+      "at-hist-2-liga-regionalliga-ost",
+      "at-hist-2-liga-regionalliga-west",
+      "at-hist-2-liga-staatsliga-b",
+      "at-hist-2-liga-tauernliga",
+      "at-hist-2-liga-tauernliga-nord",
+      "at-hist-2-liga-wien-ii-liga"
+    ],
+    "historicalAliases": {
+      "at-hist-de-league": "de-bundesliga",
+      "at-hist-de-cup": "de-dfb-pokal"
+    },
+    "aliasesPolicy": "Ao consolidar galerias, resolver a competição canônica e contar uma única vez por clube, prova e edição.",
+    "lineage": "Continuidade esportiva documentada para Salzburg, Innsbruck, Admira e GAK. Não transmitir ao novo Austria Salzburg os títulos já atribuídos ao Red Bull Salzburg. Não somar WAC de Viena ao Wolfsberger AC, VÖEST ao Blau-Weiß ou troféus do antigo Bregenz ao atual."
+  },
+  "history": [
+    {
+      "id": "at-2-liga-1974-75-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5e88c2fbb4354f9"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "1974/75",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.grazerak.at/geschichte/gak-1902-geschichte",
+            "edition": "1974/75",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-1975-76-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c21f002239da6242"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "1975/76",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1975/76",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-1977-78-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "1977/78",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1977/78",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-1978-79-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4fb9e199d2e3a1f1"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "1978/79",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1978/79",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-1980-81-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "1980/81",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1980/81",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-1986-87-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "1986/87",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1986/87",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-1991-92-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4fb9e199d2e3a1f1"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "1991/92",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1991/92",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-1992-93-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5e88c2fbb4354f9"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "1992/93",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.grazerak.at/geschichte/gak-1902-geschichte",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-1993-94-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4fb9e199d2e3a1f1"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "1993/94",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-1994-95-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5e88c2fbb4354f9"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.grazerak.at/geschichte/gak-1902-geschichte",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-1996-97-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b5b409300ff23e21"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "1996/97",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-1999-00-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2003-04-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2003/04",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2004-05-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_34df75b7345ee1ea"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2004/05",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2005-06-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e5a0352dc2a34c17"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2005/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2006-07-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4fb9e199d2e3a1f1"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2006/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2007-08-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_366cade6bc439a82"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2007/08",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2009-10-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2010-11-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2011-12-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_128836f816bd1a5b"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2011/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2013-14-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e5a0352dc2a34c17"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2015-16-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b93e0669760091c5"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2016-17-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4fb9e199d2e3a1f1"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2017-18-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2018-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f49569f2bae0fa96"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2019-20-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_34df75b7345ee1ea"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2019/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2020-21-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5a528ffb1523766f"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2021-22-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b5b409300ff23e21"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.2liga.at/de/news/artikel/der-sc-austria-lustenau-ist-meister-der-admiral-2-liga",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2022-23-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5a528ffb1523766f"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2023-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5e88c2fbb4354f9"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.grazerak.at/geschichte/gak-1902-geschichte",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2024-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_34df75b7345ee1ea"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga-2025-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b5b409300ff23e21"
+      },
+      "metric": "title",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.2liga.at/de/news/artikel/der-sc-austria-lustenau-ist-meister-in-der-admiral-2-liga",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-landesliga-steiermark-1948-49-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-landesliga-steiermark",
+      "seasonLabel": "1948/49",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1948/49",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-niederosterreich-2-klasse-a-1911-12-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-niederosterreich-2-klasse-a",
+      "seasonLabel": "1911/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1911/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-niederosterreich-2-klasse-a-1912-13-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-niederosterreich-2-klasse-a",
+      "seasonLabel": "1912/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1912/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-niederosterreich-2-klasse-a-1913-14-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-niederosterreich-2-klasse-a",
+      "seasonLabel": "1913/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1913/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-niederosterreich-2-klasse-a-1918-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c21f002239da6242"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-niederosterreich-2-klasse-a",
+      "seasonLabel": "1918/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1918/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-mitte-1960-61-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_366cade6bc439a82"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-regionalliga-mitte",
+      "seasonLabel": "1960/61",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1960/61",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-mitte-1962-63-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_366cade6bc439a82"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-regionalliga-mitte",
+      "seasonLabel": "1962/63",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1962/63",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-mitte-1963-64-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-regionalliga-mitte",
+      "seasonLabel": "1963/64",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1963/64",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-mitte-1965-66-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-regionalliga-mitte",
+      "seasonLabel": "1965/66",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1965/66",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-ost-1960-61-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-regionalliga-ost",
+      "seasonLabel": "1960/61",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1960/61",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-ost-1961-62-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-regionalliga-ost",
+      "seasonLabel": "1961/62",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1961/62",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-ost-1963-64-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-regionalliga-ost",
+      "seasonLabel": "1963/64",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1963/64",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-ost-1965-66-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-regionalliga-ost",
+      "seasonLabel": "1965/66",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1965/66",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-ost-1967-68-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-regionalliga-ost",
+      "seasonLabel": "1967/68",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1967/68",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-ost-1968-69-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c21f002239da6242"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-regionalliga-ost",
+      "seasonLabel": "1968/69",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1968/69",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-west-1961-62-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-regionalliga-west",
+      "seasonLabel": "1961/62",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1961/62",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-west-1963-64-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-regionalliga-west",
+      "seasonLabel": "1963/64",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1963/64",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-west-1964-65-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-regionalliga-west",
+      "seasonLabel": "1964/65",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1964/65",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-west-1966-67-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-regionalliga-west",
+      "seasonLabel": "1966/67",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1966/67",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-west-1967-68-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f49569f2bae0fa96"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-regionalliga-west",
+      "seasonLabel": "1967/68",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1967/68",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-staatsliga-b-1953-54-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_366cade6bc439a82"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-staatsliga-b",
+      "seasonLabel": "1953/54",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1953/54",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-staatsliga-b-1954-55-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-staatsliga-b",
+      "seasonLabel": "1954/55",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1954/55",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-staatsliga-b-1957-58-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4fb9e199d2e3a1f1"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-staatsliga-b",
+      "seasonLabel": "1957/58",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1957/58",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-tauernliga-1952-53-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-tauernliga",
+      "seasonLabel": "1952/53",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1952/53",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-tauernliga-nord-1957-58-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-tauernliga-nord",
+      "seasonLabel": "1957/58",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1957/58",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-tauernliga-nord-1958-59-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-tauernliga-nord",
+      "seasonLabel": "1958/59",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1958/59",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-wien-ii-liga-1924-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b9a0f792ed0151ce"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-2-liga-wien-ii-liga",
+      "seasonLabel": "1924/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1924/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-de-league-1940-41-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-de-league",
+      "seasonLabel": "1940/41",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1940/41",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-de-cup-1937-38-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-de-cup",
+      "seasonLabel": "1937/38",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1937/38",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-de-cup-1942-43-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c21f002239da6242"
+      },
+      "metric": "title",
+      "competitionId": "at-hist-de-cup",
+      "seasonLabel": "1942/43",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1942/43",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1918-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1918/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1918/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1919-20-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1919/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1919/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1920-21-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1920/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1920/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1923-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1923/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1923/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1924-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1924/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1924/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1925-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1925/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1925/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1926-27-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1926/27",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1926/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1927-28-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1927/28",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1927/28",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1928-29-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c21f002239da6242"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1928/29",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1928/29",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1929-30-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c21f002239da6242"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1929/30",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1929/30",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1931-32-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1931/32",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1931/32",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1932-33-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1932/33",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1932/33",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1933-34-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1933/34",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1933/34",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1934-35-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1934/35",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1934/35",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1935-36-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1935/36",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1935/36",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1936-37-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c21f002239da6242"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1936/37",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1936/37",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1945-46-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1945/46",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1945/46",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1946-47-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1946/47",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1946/47",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1947-48-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1947/48",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1947/48",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1948-49-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1948/49",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1948/49",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1959-60-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1959/60",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1959/60",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1960-61-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1960/61",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1960/61",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1961-62-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1961/62",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1961/62",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1962-63-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1962/63",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1962/63",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1963-64-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1963/64",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1963/64",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1964-65-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4fb9e199d2e3a1f1"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1964/65",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1964/65",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1965-66-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1965/66",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1965/66",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1966-67-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1966/67",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1966/67",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1967-68-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1967/68",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1967/68",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1968-69-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1968/69",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1968/69",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1969-70-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1969/70",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1969/70",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1970-71-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1970/71",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1970/71",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1971-72-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1971/72",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1971/72",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1972-73-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1972/73",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1972/73",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1973-74-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1973/74",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostcuphist.html",
+            "edition": "1973/74",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1974-75-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1974/75",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1974/75",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1975-76-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1975/76",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1975/76",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1976-77-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1976/77",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1976/77",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1977-78-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1977/78",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1977/78",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1978-79-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1978/79",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1978/79",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1979-80-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1979/80",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1979/80",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1980-81-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5e88c2fbb4354f9"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1980/81",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.grazerak.at/geschichte/gak-1902-geschichte",
+            "edition": "1980/81",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1981-82-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1981/82",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1981/82",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1982-83-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1982/83",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1982/83",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1983-84-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1983/84",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1983/84",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1984-85-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1984/85",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1984/85",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1985-86-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1985/86",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1985/86",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1986-87-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1986/87",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1986/87",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1988-89-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1988/89",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1988/89",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1989-90-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1989/90",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1989/90",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1991-92-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1991/92",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1991/92",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1992-93-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1992/93",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1993-94-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1993/94",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1994-95-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1995-96-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1995/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1996-97-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1996/97",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1997-98-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_34df75b7345ee1ea"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1997/98",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1998-99-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1998/99",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-1999-00-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5e88c2fbb4354f9"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.grazerak.at/geschichte/gak-1902-geschichte",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2001-02-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5e88c2fbb4354f9"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2001/02",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.grazerak.at/geschichte/gak-1902-geschichte",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2002-03-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2002/03",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2002/03",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2003-04-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5e88c2fbb4354f9"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2003/04",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.grazerak.at/geschichte/gak-1902-geschichte",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2004-05-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2004/05",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2005-06-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2005/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2006-07-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2006/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2008-09-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2008/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2009-10-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2010-11-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_34df75b7345ee1ea"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2011-12-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2011/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2013-14-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2014-15-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2015-16-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2016-17-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2017-18-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2018-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2019-20-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2019/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2020-21-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2021-22-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2022-23-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2023-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2024-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_128836f816bd1a5b"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup-2025-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4fb9e199d2e3a1f1"
+      },
+      "metric": "title",
+      "competitionId": "at-cup",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-1986-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "1986",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1986",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-1987-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "1987",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1987",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-1988-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "1988",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1988",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-1989-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "1989",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1989",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-1990-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "1990",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1990",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-1991-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "1991",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1991",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-1992-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "1992",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-1993-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "1993",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1993",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-1994-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "1994",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1994",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-1995-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "1995",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1995",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-1996-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "1996",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1996",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-1997-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "1997",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1997",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-1998-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "1998",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1998",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-1999-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "1999",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1999",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-2000-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5e88c2fbb4354f9"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "2000",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.grazerak.at/geschichte/gak-1902-geschichte",
+            "edition": "2000",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-2002-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5e88c2fbb4354f9"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "2002",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.grazerak.at/geschichte/gak-1902-geschichte",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-2003-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "2003",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup-2004-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-supercup",
+      "seasonLabel": "2004",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-amateur-1928-29-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5e88c2fbb4354f9"
+      },
+      "metric": "title",
+      "competitionId": "at-amateur",
+      "seasonLabel": "1928/29",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.grazerak.at/geschichte/gak-1902-geschichte",
+            "edition": "1928/29",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-amateur-1930-31-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4fb9e199d2e3a1f1"
+      },
+      "metric": "title",
+      "competitionId": "at-amateur",
+      "seasonLabel": "1930/31",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostamachamp.html",
+            "edition": "1930/31",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-amateur-1931-32-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5e88c2fbb4354f9"
+      },
+      "metric": "title",
+      "competitionId": "at-amateur",
+      "seasonLabel": "1931/32",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.grazerak.at/geschichte/gak-1902-geschichte",
+            "edition": "1931/32",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-amateur-1932-33-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5e88c2fbb4354f9"
+      },
+      "metric": "title",
+      "competitionId": "at-amateur",
+      "seasonLabel": "1932/33",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.grazerak.at/geschichte/gak-1902-geschichte",
+            "edition": "1932/33",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-amateur-1933-34-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-amateur",
+      "seasonLabel": "1933/34",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostamachamp.html",
+            "edition": "1933/34",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1911-12-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1911/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1911/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1912-13-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1912/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1912/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1915-16-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1915/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1915/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1916-17-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1916/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1916/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1917-18-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b9a0f792ed0151ce"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1917/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1917/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1918-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1918/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1918/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1919-20-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1919/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1919/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1920-21-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1920/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1920/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1922-23-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1922/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1922/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1923-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1923/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1923/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1925-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1925/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1925/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1926-27-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1926/27",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1926/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1927-28-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1927/28",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1927/28",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1928-29-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1928/29",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1928/29",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1929-30-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1929/30",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1929/30",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1930-31-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c21f002239da6242"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1930/31",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1930/31",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1931-32-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1931/32",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1931/32",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1932-33-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c21f002239da6242"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1932/33",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1932/33",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1933-34-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1933/34",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1933/34",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1934-35-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1934/35",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1934/35",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1935-36-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1935/36",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1935/36",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1936-37-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1936/37",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1936/37",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1937-38-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1937/38",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1937/38",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1938-39-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1938/39",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1938/39",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1939-40-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1939/40",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1939/40",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1940-41-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1940/41",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1940/41",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1941-42-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c21f002239da6242"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1941/42",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1941/42",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1942-43-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c21f002239da6242"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1942/43",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1942/43",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1943-44-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c21f002239da6242"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1943/44",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1943/44",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1945-46-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1945/46",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1945/46",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1946-47-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1946/47",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1946/47",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1947-48-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1947/48",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1947/48",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1948-49-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1948/49",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1948/49",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1949-50-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1949/50",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1949/50",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1950-51-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1950/51",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1950/51",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1951-52-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1951/52",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1951/52",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1952-53-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1952/53",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1952/53",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1953-54-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1953/54",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1953/54",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1954-55-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c21f002239da6242"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1954/55",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1954/55",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1955-56-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1955/56",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1955/56",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1956-57-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1956/57",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1956/57",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1959-60-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1959/60",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1959/60",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1960-61-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1960/61",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1960/61",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1961-62-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1961/62",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1961/62",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1962-63-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1962/63",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1962/63",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1963-64-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1963/64",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1963/64",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1964-65-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4fb9e199d2e3a1f1"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1964/65",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1964/65",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1965-66-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2ef67dd54acdd728"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1965/66",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://admirawacker.at/verein/erfolge/",
+            "edition": "1965/66",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1966-67-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1966/67",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1966/67",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1967-68-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1967/68",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1967/68",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1968-69-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1968/69",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1968/69",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1969-70-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1969/70",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1969/70",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1970-71-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1970/71",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1970/71",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1971-72-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1971/72",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1971/72",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1972-73-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1972/73",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tableso/oostchamp.html",
+            "edition": "1972/73",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1974-75-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1974/75",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1974/75",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1975-76-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1975/76",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1975/76",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1976-77-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1976/77",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1976/77",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1977-78-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1977/78",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1977/78",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1978-79-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1978/79",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1978/79",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1979-80-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1979/80",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1979/80",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1980-81-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1980/81",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1980/81",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1981-82-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1981/82",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1981/82",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1982-83-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1982/83",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1982/83",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1983-84-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1983/84",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1983/84",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1984-85-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1984/85",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1984/85",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1985-86-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1985/86",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1985/86",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1986-87-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1986/87",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1986/87",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1987-88-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1987/88",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1987/88",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1988-89-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1988/89",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1988/89",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1989-90-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1989/90",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1989/90",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1990-91-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1990/91",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1990/91",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1991-92-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1991/92",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1991/92",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1992-93-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1992/93",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1993-94-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1993/94",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1994-95-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1995-96-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1995/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1996-97-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1996/97",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1997-98-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1997/98",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1998-99-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1998/99",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-1999-00-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2000-01-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2000/01",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2001-02-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c2dc3d173d8b0fc2"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2001/02",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2002-03-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2002/03",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2002/03",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2003-04-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5e88c2fbb4354f9"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2003/04",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.grazerak.at/geschichte/gak-1902-geschichte",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2004-05-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2004/05",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2005-06-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2005/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2006-07-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2006/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2007-08-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed25557bae05a919"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2007/08",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2008-09-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2008/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2009-10-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2010-11-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2011-12-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2011/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2012-13-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_645e1fc8dc585068"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2013-14-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2014-15-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2015-16-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2016-17-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2017-18-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2018-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2019-20-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2019/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2020-21-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2021-22-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2022-23-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d38df4434d9c3aa"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.redbullsalzburg.at/zahlen-daten-fakten",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2023-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2024-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70954d161cfc6263"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-bundesliga-2025-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4fb9e199d2e3a1f1"
+      },
+      "metric": "title",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,3040 @@
+{
+  "countryId": "p_54e4e194d906d0bd",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "consultedAt": "2026-12-29",
+  "clubs": [
+    {
+      "clubId": "c_645e1fc8dc585068",
+      "name": "FK Austria Wien",
+      "divisionId": "d_b4a3f661a2817fde",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_403555054c26663d",
+        "j_49eb77ce3743e0f8",
+        "j_2081716aff827254",
+        "j_c8880972ae6bf480",
+        "j_556b040c4bd869fc"
+      ],
+      "effectiveOccurrences": 15,
+      "stadium": {
+        "sourceId": "e_103835ca0f892e25",
+        "sourceName": "Generali Arena",
+        "estimatedCapacity": 17656,
+        "verification": {
+          "clubId": "c_645e1fc8dc585068",
+          "venue": "Generali-Arena",
+          "capacity": 15600,
+          "urls": [
+            "https://www.bundesliga.at/de/team/fk-austria-wien/6411/stadion",
+            "https://fk-austria.at/arena/generali-arena/eckdaten",
+            "https://www.2liga.at/de/team/young-violets-austria-wien/6422/stadion"
+          ],
+          "evidence": "FK Austria Wien consta na Bundesliga 2026/27. A liga informa 15.600 lugares em Horrplatz 1, 1100, Wien. A estimativa original é de 17.656 lugares. Compartilha com Young Violets. O Austria confirma 15.600 para jogos nacionais e 14.500 para internacionais."
+        }
+      },
+      "youthPromotionsNeeded": 1,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 1
+    },
+    {
+      "clubId": "c_9d38df4434d9c3aa",
+      "name": "FC Red Bull Salzburg",
+      "divisionId": "d_b4a3f661a2817fde",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_5ccda4b0683a40c1",
+        "j_82290571ae6e35d7",
+        "j_106bbe0f5e02a431",
+        "j_5094e30334fd194b",
+        "j_65c34eac0ef0c775"
+      ],
+      "effectiveOccurrences": 15,
+      "stadium": {
+        "sourceId": "e_e0b74f14ce50925d",
+        "sourceName": "Red Bull Arena",
+        "estimatedCapacity": 30188,
+        "verification": {
+          "clubId": "c_9d38df4434d9c3aa",
+          "venue": "Red Bull Arena",
+          "capacity": 17318,
+          "urls": [
+            "https://www.bundesliga.at/de/team/fc-red-bull-salzburg/6428/stadion",
+            "https://www.redbullsalzburg.at/fancenter/leichte-sprache",
+            "https://www.2liga.at/de/team/fc-liefering/6526/stadion"
+          ],
+          "evidence": "FC Red Bull Salzburg consta na Bundesliga 2026/27. A liga informa 17.318 lugares em Stadionstraße 2/3, 5071, Wals-Siezenheim. A estimativa original é de 30.188 lugares. Compartilha com Liefering. O clube descreve o recinto completo com cerca de 30 mil lugares. Distinguir a configuração da liga da lotação física."
+        }
+      },
+      "youthPromotionsNeeded": 1,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 1
+    },
+    {
+      "clubId": "c_c5e88c2fbb4354f9",
+      "name": "Grazer AK",
+      "divisionId": "d_b4a3f661a2817fde",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_1a08d333a2ea99f8",
+        "j_fd9b7c74cfa0a2be",
+        "j_307e40e1f17e7f61"
+      ],
+      "effectiveOccurrences": 17,
+      "stadium": {
+        "sourceId": "e_dc0e2fd89a53b663",
+        "sourceName": "Merkur Arena",
+        "estimatedCapacity": 16364,
+        "verification": {
+          "clubId": "c_c5e88c2fbb4354f9",
+          "venue": "Stadion Graz-Liebenau",
+          "capacity": 16764,
+          "urls": [
+            "https://www.bundesliga.at/de/team/grazer-ak-1902/6457/stadion",
+            "https://sksturm.at/c/merkur-arena",
+            "https://www.bundesliga.at/de/team/sk-puntigamer-sturm-graz/6505/stadion"
+          ],
+          "evidence": "Grazer AK 1902 consta na Bundesliga 2026/27. A liga informa 16.764 lugares em Stadionplatz 1, 8041, Graz. A estimativa original é de 16.364 lugares. Mesmo estádio do Sturm Graz. O Sturm informa 16.364 para a Merkur Arena em jogos nacionais, divergindo das duas fichas da liga."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_4fb9e199d2e3a1f1",
+      "name": "LASK",
+      "divisionId": "d_b4a3f661a2817fde",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_124b9c73a16b2972",
+        "j_186261ec6fe09dbc",
+        "j_11ae658f7e2a025b",
+        "j_06a979e2535148f2",
+        "j_e8c0676a62bf4590",
+        "j_3760b78d32332769"
+      ],
+      "effectiveOccurrences": 14,
+      "stadium": {
+        "sourceId": "e_491a5d90f37adc46",
+        "sourceName": "Raiffeisen Arena",
+        "estimatedCapacity": 19080,
+        "verification": {
+          "clubId": "c_4fb9e199d2e3a1f1",
+          "venue": "Raiffeisen Arena",
+          "capacity": 19080,
+          "urls": [
+            "https://www.bundesliga.at/de/team/lask/6465/stadion",
+            "https://www.lask.at/de/a/info"
+          ],
+          "evidence": "LASK consta na Bundesliga 2026/27. A liga informa 19.080 lugares em Helmut-Köglberger-Platz 1, 4020, Linz. A capacidade coincide com a base. O LASK confirma a lotação da Raiffeisen Arena de Linz."
+        }
+      },
+      "youthPromotionsNeeded": 2,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 2
+    },
+    {
+      "clubId": "c_b5b409300ff23e21",
+      "name": "SC Austria Lustenau",
+      "divisionId": "d_b4a3f661a2817fde",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_b3a4f83776792a18",
+        "j_1c3ad65afb063553",
+        "j_452d6699284cf119"
+      ],
+      "effectiveOccurrences": 17,
+      "stadium": {
+        "sourceId": "e_6a18d47a590c3cbe",
+        "sourceName": "Planet Pure Stadion",
+        "estimatedCapacity": 5138,
+        "verification": {
+          "clubId": "c_b5b409300ff23e21",
+          "venue": "SUN MINIMEAL Arena",
+          "capacity": 5138,
+          "urls": [
+            "https://www.bundesliga.at/de/team/sc-austria-lustenau/9795/stadion",
+            "https://www.austria-lustenau.at/news/club/neuer-stadionname-neue-energie-jetzt-sun-minimeal-testen"
+          ],
+          "evidence": "SC Austria Lustenau consta na Bundesliga 2026/27. A liga informa 5.138 lugares em Schützengartenstraße 21, 6890, Lustenau. A capacidade coincide com a base. O clube informa o nome SUN MINIMEAL Arena desde 2025/26. A denominação Planet Pure está desatualizada."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 1,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_e5a0352dc2a34c17",
+      "name": "SC Rheindorf Altach",
+      "divisionId": "d_b4a3f661a2817fde",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_319902e3a52d35f5"
+      ],
+      "effectiveOccurrences": 19,
+      "stadium": {
+        "sourceId": "e_063ea2d1544bcae0",
+        "sourceName": "Cashpoint Arena",
+        "estimatedCapacity": 8500,
+        "verification": {
+          "clubId": "c_e5a0352dc2a34c17",
+          "venue": "Stadion Schnabelholz",
+          "capacity": 8200,
+          "urls": [
+            "https://www.bundesliga.at/de/team/scr-altach/6495/stadion",
+            "https://www.scra.at/der-verein/stadion"
+          ],
+          "evidence": "SCR Altach consta na Bundesliga 2026/27. A liga informa 8.200 lugares em Schnabelholz 1, 6844, Altach. A estimativa original é de 8.500 lugares. CASHPOINT Arena e Schnabelholz são referências ao mesmo complexo descrito pelo Altach."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_ed25557bae05a919",
+      "name": "SK Rapid Wien",
+      "divisionId": "d_b4a3f661a2817fde",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_bb91fee642fee039",
+        "j_2c765c320aae7898",
+        "j_9f58c08a7be8171c"
+      ],
+      "effectiveOccurrences": 17,
+      "stadium": {
+        "sourceId": "e_f3e424a3c345ba15",
+        "sourceName": "Allianz Stadion",
+        "estimatedCapacity": 28345,
+        "verification": {
+          "clubId": "c_ed25557bae05a919",
+          "venue": "Allianz Stadion",
+          "capacity": 26000,
+          "urls": [
+            "https://www.bundesliga.at/de/team/sk-rapid/6478/stadion",
+            "https://www.skrapid.at/stadion/das-stadion/",
+            "https://www.2liga.at/de/team/sk-rapid-ii/9529/stadion"
+          ],
+          "evidence": "SK Rapid consta na Bundesliga 2026/27. A liga informa 26.000 lugares em Gerhard-Hanappi-Platz 1, 1140, Wien. A estimativa original é de 28.345 lugares. Também utilizado pelo Rapid II. O clube publica 26.000 com setores em pé e 24.000 na configuração sentada."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_70954d161cfc6263",
+      "name": "SK Sturm Graz",
+      "divisionId": "d_b4a3f661a2817fde",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_06b98da7a54ebe1e",
+        "j_5b6160e8300016d0",
+        "j_d798ca8ff7ea7a4e",
+        "j_766d3bd1dffe34dd",
+        "j_9a26eb6ce0da7ec6",
+        "j_3bf1b0ed11402978"
+      ],
+      "effectiveOccurrences": 14,
+      "stadium": {
+        "sourceId": "e_dc0e2fd89a53b663",
+        "sourceName": "Merkur Arena",
+        "estimatedCapacity": 16364,
+        "verification": {
+          "clubId": "c_70954d161cfc6263",
+          "venue": "Stadion Graz-Liebenau",
+          "capacity": 16764,
+          "urls": [
+            "https://www.bundesliga.at/de/team/sk-puntigamer-sturm-graz/6505/stadion",
+            "https://sksturm.at/c/merkur-arena",
+            "https://www.bundesliga.at/de/team/grazer-ak-1902/6457/stadion"
+          ],
+          "evidence": "SK Puntigamer Sturm Graz consta na Bundesliga 2026/27. A liga informa 16.764 lugares em Stadionplatz 1, 8041, Graz. A estimativa original é de 16.364 lugares. O próprio Sturm informa 16.364 para a Merkur Arena na liga. Registro comum com o Grazer AK, sem duplicação de capacidade."
+        }
+      },
+      "youthPromotionsNeeded": 2,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 2
+    },
+    {
+      "clubId": "c_34df75b7345ee1ea",
+      "name": "SV Ried",
+      "divisionId": "d_b4a3f661a2817fde",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_be2bde3c5e9c9600"
+      ],
+      "effectiveOccurrences": 19,
+      "stadium": {
+        "sourceId": "e_d2753be6f8496832",
+        "sourceName": "Josko Arena",
+        "estimatedCapacity": 7300,
+        "verification": {
+          "clubId": "c_34df75b7345ee1ea",
+          "venue": "BWT Oberösterreichische Arena",
+          "capacity": 7334,
+          "urls": [
+            "https://www.bundesliga.at/de/team/sv-oberbank-ried/6514/stadion",
+            "https://www.svried.at/bwt-oberoesterreichische-arena/"
+          ],
+          "evidence": "SV Oberbank Ried consta na Bundesliga 2026/27. A liga informa 7.334 lugares em Volksfestplatz 2, 4910, Ried. A estimativa original é de 7.300 lugares. A equipe utiliza o nome BWT Oberösterreichische Arena e informa 7.336, dois a mais que na ficha da liga. Josko é a denominação do cadastro antigo."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_e17c19b06b042c26",
+      "name": "TSV Hartberg",
+      "divisionId": "d_b4a3f661a2817fde",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_71b070cc2b59f7ae",
+        "j_b4cc419921be395f",
+        "j_60534bf7d0d54df8"
+      ],
+      "effectiveOccurrences": 17,
+      "stadium": {
+        "sourceId": "e_87615bdaf8f9e0b6",
+        "sourceName": "Profertil Arena Hartberg",
+        "estimatedCapacity": 5024,
+        "verification": {
+          "clubId": "c_e17c19b06b042c26",
+          "venue": "Profertil Arena Hartberg",
+          "capacity": 5024,
+          "urls": [
+            "https://www.bundesliga.at/de/team/tsv-egger-glas-hartberg/6522/stadion",
+            "https://tsv-hartberg-fussball.at/klub/stadion/",
+            "https://tsv-hartberg-fussball.at/bundesliga-spielplan-2026-27/",
+            "https://tsv-hartberg-fussball.at/ticketinfos-fuer-das-heimspiel-gegen-rapid/"
+          ],
+          "evidence": "TSV Egger Glas Hartberg consta na Bundesliga 2026/27. A liga informa 5.024 lugares em Otto-Gerlitz-Platz 2, 8230, Hartberg. A capacidade coincide com a base. O clube indica 5.085 lugares, número divergente da liga. O uso temporário da DATENPOL ARENA durante as obras ocorreu em 2025. O calendário de 2026/27 volta a indicar Hartberg."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 1,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_128836f816bd1a5b",
+      "name": "Wolfsberger AC",
+      "divisionId": "d_b4a3f661a2817fde",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_01d742bae8bb6943",
+        "j_709d30f59eb237d1",
+        "j_744284d1285f0121",
+        "j_dbeec24fe5120667",
+        "j_015eda8e519b3ed5"
+      ],
+      "effectiveOccurrences": 15,
+      "stadium": {
+        "sourceId": "e_742acbfb9f3f40dc",
+        "sourceName": "Lavanttal-Arena",
+        "estimatedCapacity": 7300,
+        "verification": {
+          "clubId": "c_128836f816bd1a5b",
+          "venue": "Lavanttal-Arena",
+          "capacity": 8100,
+          "urls": [
+            "https://www.bundesliga.at/de/team/rz-pellets-wac/9722/stadion",
+            "https://rzpelletswac.at/die-lavanttal-arena/"
+          ],
+          "evidence": "RZ Pellets WAC consta na Bundesliga 2026/27. A liga informa 8.100 lugares em Don Bosco Weg 1, 9400, Wolfsberg. A estimativa original é de 7.300 lugares. O WAC informa 3.000 assentos e 5.100 posições em pé nos jogos nacionais."
+        }
+      },
+      "youthPromotionsNeeded": 1,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 1
+    },
+    {
+      "clubId": "c_f49569f2bae0fa96",
+      "name": "WSG Tirol",
+      "divisionId": "d_b4a3f661a2817fde",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_ce5eb145a65ffb3c",
+        "j_8669e3c79c664a3c",
+        "j_6a4d668476adec55",
+        "j_1636f9eb717522fa"
+      ],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_9d1165da8b44373e",
+        "sourceName": "Tivoli Stadion Tirol",
+        "estimatedCapacity": 16008,
+        "verification": {
+          "clubId": "c_f49569f2bae0fa96",
+          "venue": "Tivoli Stadion Tirol",
+          "capacity": 16008,
+          "urls": [
+            "https://www.bundesliga.at/de/team/wsg-tirol/6540/stadion",
+            "https://www.wsg-fussball.at/de/aktuelles/meldungen/3649462545.php",
+            "https://www.2liga.at/de/team/fc-wacker-innsbruck/6537/stadion"
+          ],
+          "evidence": "WSG Tirol consta na Bundesliga 2026/27. A liga informa 16.008 lugares em Stadionstraße 1b, 6020, Innsbruck. A capacidade coincide com a base. Tivoli compartilhado com o Wacker. Em 20/12/2026 o WSG anunciou retorno ao Gernot Langes Stadion, em Wattens, no decorrer de 2027. Não aplicar mudança em data presumida."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_2ef67dd54acdd728",
+      "name": "Admira Wacker",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_5ff1889440f597ec",
+        "j_094f887720fd7613",
+        "j_948f0a25c98875be",
+        "j_1d62f88cb54f774b"
+      ],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_c07cb9d874fc471b",
+        "sourceName": "Datenpol Arena",
+        "estimatedCapacity": 10600,
+        "verification": {
+          "clubId": "c_2ef67dd54acdd728",
+          "venue": "DATENPOL ARENA",
+          "capacity": 7010,
+          "urls": [
+            "https://www.2liga.at/de/team/admira-wacker/6417/stadion",
+            "https://admirawacker.at/verein/stadion/"
+          ],
+          "evidence": "Admira Wacker consta na 2. Liga 2026/27. A liga informa 7.010 lugares em Johann Steinböckstrasse 5, 2344, Maria Enzersdorf. A estimativa original é de 10.600 lugares. O Admira informa aproximadamente 10.600 para o estádio completo. A ficha da competição usa número menor."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_e226a127b21b6522",
+      "name": "ASK Voitsberg",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 20,
+      "stadium": {
+        "sourceId": "e_acdbb3960f760f87",
+        "sourceName": "Münzer Bioindustrie Sportpark",
+        "estimatedCapacity": 2500,
+        "verification": {
+          "clubId": "c_e226a127b21b6522",
+          "venue": "Münzer Bioindustrie Sportpark",
+          "capacity": 1635,
+          "urls": [
+            "https://www.2liga.at/de/team/ask-voitsberg/6418/stadion",
+            "https://ask-voitsberg.at/pages/tickets"
+          ],
+          "evidence": "ASK Voitsberg consta na 2. Liga 2026/27. A liga informa 1.635 lugares em Burggasse 52, 8570, Voitsberg. A estimativa original é de 2.500 lugares. O clube confirma o Münzer Bioindustrie Sportpark como sede de seus jogos. A capacidade informada é a da liga."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_5a528ffb1523766f",
+      "name": "FC Blau-Weiß Linz",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_106934481d56f434",
+        "j_0d3a356b298cd333",
+        "j_8783a047265962c6"
+      ],
+      "effectiveOccurrences": 17,
+      "stadium": {
+        "sourceId": "e_1ca1eb6c09ce9d6b",
+        "sourceName": "Hofmann Personal Stadion",
+        "estimatedCapacity": 5595,
+        "verification": {
+          "clubId": "c_5a528ffb1523766f",
+          "venue": "Hofmann Personal Stadion",
+          "capacity": 5595,
+          "urls": [
+            "https://www.2liga.at/de/team/fc-blau-wei%C3%9F-linz/6991/stadion",
+            "https://blauweiss-linz.at/news/neuer-stadionname-und-vertragsverlaengerung/"
+          ],
+          "evidence": "FC Blau-Weiß Linz consta na 2. Liga 2026/27. A liga informa 5.595 lugares em Straßerau 3, 4020, Linz. A capacidade coincide com a base. O clube confirma o nome e a lotação de 5.595. Não confundir com o estádio do LASK."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_57c5be5536afd7d5",
+      "name": "FC Hertha Wels",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_649a4da0a62ab865"
+      ],
+      "effectiveOccurrences": 19,
+      "stadium": {
+        "sourceId": "e_193b007b31ba0b04",
+        "sourceName": "Huber Arena",
+        "estimatedCapacity": 3000,
+        "verification": {
+          "clubId": "c_57c5be5536afd7d5",
+          "venue": "EWW Stadion",
+          "capacity": 3000,
+          "urls": [
+            "https://www.2liga.at/de/team/fc-hertha-wels/12378/stadion",
+            "https://www.wels.gv.at/lebensbereiche/freizeit-und-sport/sport-in-wels/sportstaetten/"
+          ],
+          "evidence": "FC Hertha Wels consta na 2. Liga 2026/27. A liga informa 3.000 lugares em Primelstraße 30, 4600, Wels. A capacidade coincide com a base. A prefeitura identifica a Huber Arena no mesmo endereço, com 3.000 lugares. A liga adota EWW Stadion."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_3d9924bc1afb9a8d",
+      "name": "FC Liefering",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_1883290d13ca2b71",
+        "j_7598ad8ad48abe6f",
+        "j_c4336ae80efe7ebc"
+      ],
+      "effectiveOccurrences": 17,
+      "stadium": {
+        "sourceId": "e_e0b74f14ce50925d",
+        "sourceName": "Red Bull Arena",
+        "estimatedCapacity": 30188,
+        "verification": {
+          "clubId": "c_3d9924bc1afb9a8d",
+          "venue": "Red Bull Arena",
+          "capacity": 17318,
+          "urls": [
+            "https://www.2liga.at/de/team/fc-liefering/6526/stadion",
+            "https://www.fc-liefering.at/tickets",
+            "https://www.bundesliga.at/de/team/fc-red-bull-salzburg/6428/stadion",
+            "https://www.redbullsalzburg.at/fancenter/leichte-sprache"
+          ],
+          "evidence": "FC Liefering consta na 2. Liga 2026/27. A liga informa 17.318 lugares em Stadionstraße 2/3, 5071, Wals-Siezenheim. A estimativa original é de 30.188 lugares. O site do Liefering confirma mandos na Red Bull Arena em 2026/27. Compartilha o estádio com Red Bull Salzburg. A capacidade física indicada pelo Salzburg é de cerca de 30 mil."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_c2dc3d173d8b0fc2",
+      "name": "FC Wacker Innsbruck",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 20,
+      "stadium": {
+        "sourceId": "e_9d1165da8b44373e",
+        "sourceName": "Tivoli Stadion Tirol",
+        "estimatedCapacity": 16008,
+        "verification": {
+          "clubId": "c_c2dc3d173d8b0fc2",
+          "venue": "Tivoli Stadion Tirol",
+          "capacity": 16008,
+          "urls": [
+            "https://www.2liga.at/de/team/fc-wacker-innsbruck/6537/stadion",
+            "https://wwww.fc-wacker-innsbruck.at/2026/09/18/westderby-ist-ausverkauft",
+            "https://www.bundesliga.at/de/team/wsg-tirol/6540/stadion"
+          ],
+          "evidence": "FC Wacker Innsbruck consta na 2. Liga 2026/27. A liga informa 16.008 lugares em Stadionstraße 1b, 6020, Innsbruck. A capacidade coincide com a base. Compartilhado com o WSG Tirol. O Wacker anunciou liberação excepcional de 16.125 espectadores para o clássico divulgado em 18/09/2026."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_c21f002239da6242",
+      "name": "First Vienna FC",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_f8ccb69228176d66"
+      ],
+      "effectiveOccurrences": 19,
+      "stadium": {
+        "sourceId": "e_a0ef01b50c25fa49",
+        "sourceName": "Naturarena Hohe Warte",
+        "estimatedCapacity": 5500,
+        "verification": {
+          "clubId": "c_c21f002239da6242",
+          "venue": "Naturarena Hohe Warte",
+          "capacity": 4238,
+          "urls": [
+            "https://www.2liga.at/de/team/first-vienna-fc-1894/6528/stadion",
+            "https://www.firstviennafc.at/news/2026-09-24/zusaetzliche-sicherung-ermoeglicht-weitere-nutzung-der-haupttribuene.html"
+          ],
+          "evidence": "First Vienna FC 1894 consta na 2. Liga 2026/27. A liga informa 4.238 lugares em Klabundgasse 11, 1190, Wien. A estimativa original é de 5.500 lugares. O clube confirmou reforço provisório da arquibancada em setembro de 2026, mantendo a utilização sem restrições adicionais."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_b9a0f792ed0151ce",
+      "name": "Floridsdorfer AC",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_1b3a199d6c4a14b8"
+      ],
+      "effectiveOccurrences": 19,
+      "stadium": {
+        "sourceId": "e_1004392a974aa51c",
+        "sourceName": "FAC-Platz",
+        "estimatedCapacity": 3000,
+        "verification": {
+          "clubId": "c_b9a0f792ed0151ce",
+          "venue": "FAC-Platz",
+          "capacity": 3000,
+          "urls": [
+            "https://www.2liga.at/de/team/fac-wien/7613/stadion",
+            "https://fac.at/en/our-fac/stadium/"
+          ],
+          "evidence": "FAC WIEN consta na 2. Liga 2026/27. A liga informa 3.000 lugares em Hopfengasse 8, 1210, Wien. A capacidade coincide com a base. O Floridsdorfer AC confirma o endereço e a capacidade."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_366cade6bc439a82",
+      "name": "Kapfenberger SV",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 20,
+      "stadium": {
+        "sourceId": "e_b27046643973f05f",
+        "sourceName": "Alpenstadion Kapfenberg",
+        "estimatedCapacity": 12000,
+        "verification": {
+          "clubId": "c_366cade6bc439a82",
+          "venue": "Alpenstadion Kapfenberg",
+          "capacity": 8800,
+          "urls": [
+            "https://www.2liga.at/de/team/ksv-1919/6463/stadion",
+            "https://ksv1919.at/tickets/"
+          ],
+          "evidence": "KSV 1919 consta na 2. Liga 2026/27. A liga informa 8.800 lugares em J.-Brandl-Gasse 25, 8605, Kapfenberg. A estimativa original é de 12.000 lugares. A bilheteria do KSV 1919 aponta o Stadion Kapfenberg. A capacidade indicada é a publicada pela liga."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_1af1e3b5b945d5f0",
+      "name": "Schwarz-Weiß Bregenz",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_e360c4a4cd1f027c",
+        "j_4b5a17bdae5db387"
+      ],
+      "effectiveOccurrences": 18,
+      "stadium": {
+        "sourceId": "e_c3c69aef1c7bbd14",
+        "sourceName": "ImmoAgentur Stadion Bregenz",
+        "estimatedCapacity": 12000,
+        "verification": {
+          "clubId": "c_1af1e3b5b945d5f0",
+          "venue": "ImmoAgentur Stadion",
+          "capacity": 5000,
+          "urls": [
+            "https://www.2liga.at/de/team/schwarz-weiss-bregenz/6521/stadion",
+            "https://sw-bregenz.at/zulassung-fuer-die-admiral-2-liga-in-erster-instanz-erhalten/"
+          ],
+          "evidence": "Schwarz-Weiss Bregenz consta na 2. Liga 2026/27. A liga informa 5.000 lugares em Sägerstraße 1, 6900, Bregenz. A estimativa original é de 12.000 lugares. A autorização para a segunda divisão foi concedida. A primeira avaliação do recinto para a primeira divisão teve resultado distinto e não determina perda da vaga atual."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_3da22baad980da21",
+      "name": "SK Rapid Wien II",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_7ddfb49ffaa93b24",
+        "j_5ad0db05d178c129",
+        "j_5d7c469598beebed",
+        "j_b00b18a81df8b408"
+      ],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_f3e424a3c345ba15",
+        "sourceName": "Allianz Stadion",
+        "estimatedCapacity": 28345,
+        "verification": {
+          "clubId": "c_3da22baad980da21",
+          "venue": "Allianz Stadion",
+          "capacity": 26000,
+          "urls": [
+            "https://www.2liga.at/de/team/sk-rapid-ii/9529/stadion",
+            "https://www.skrapid.at/tickets/naechste-spiele-uebersicht/naechste-spiele-rapid-ii/",
+            "https://www.skrapid.at/stadion/das-stadion/",
+            "https://www.bundesliga.at/de/team/sk-rapid/6478/stadion"
+          ],
+          "evidence": "SK Rapid II consta na 2. Liga 2026/27. A liga informa 26.000 lugares em Gerhard-Hanappi-Platz 1, 1140, Wien. A estimativa original é de 28.345 lugares. O Rapid oferece o pacote dos 15 mandos de 2026/27 no Allianz Stadion, compartilhado com a equipe principal."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_b0b28aa1b367b859",
+      "name": "SK Sturm Graz II",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_85a216e9702abb87"
+      ],
+      "effectiveOccurrences": 19,
+      "stadium": {
+        "sourceId": "e_75c1adb2ef17c9b3",
+        "sourceName": "Solarstadion Gleisdorf",
+        "estimatedCapacity": 1400,
+        "verification": {
+          "clubId": "c_b0b28aa1b367b859",
+          "venue": "Solarstadion Gleisdorf",
+          "capacity": 1000,
+          "urls": [
+            "https://www.2liga.at/de/team/sk-sturm-graz-ii/10255/stadion",
+            "https://sksturm.at/n/vor-stii-vs-a-salzburg",
+            "https://sksturm.at/n/vor-sturm-ii-gegen-amstetten",
+            "https://sksturm.at/n/stadionzulassung-fuer-das-solarstadion-gleisdorf--entzogen"
+          ],
+          "evidence": "SK Sturm Graz II consta na 2. Liga 2026/27. A liga informa 1.000 lugares em Stadionstraße 1, 8200, Gleisdorf. A estimativa original é de 1.400 lugares. O Sturm confirmou jogos da equipe reserva em Gleisdorf em novembro e dezembro de 2026. A alternativa em Leoben foi pontual em outubro de 2025."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_b93e0669760091c5",
+      "name": "SKN St. Pölten",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_7053fc7031de6ed3",
+        "j_f4aac3548956ce97"
+      ],
+      "effectiveOccurrences": 18,
+      "stadium": {
+        "sourceId": "e_6fbc603bcd0c65d6",
+        "sourceName": "NV Arena",
+        "estimatedCapacity": 8000,
+        "verification": {
+          "clubId": "c_b93e0669760091c5",
+          "venue": "NV Arena",
+          "capacity": 8012,
+          "urls": [
+            "https://www.2liga.at/de/team/skn-st-p%C3%B6lten/10301/stadion",
+            "https://www.skn-stpoelten.at/nv-arena/",
+            "https://www.skn-stpoelten.at/news/mit-einem-heimsieg-verabschieden/"
+          ],
+          "evidence": "SKN St. Pölten consta na 2. Liga 2026/27. A liga informa 8.012 lugares em Bimbo Binder Promenade 9, 3100, St. Pölten. A estimativa original é de 8.000 lugares. O SKN identifica a NV Arena como sede e confirmou o mando contra o Sturm II no fim de 2026."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_4bb9dce5534a3e2b",
+      "name": "SKU Amstetten",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_042e0cf1e2b90474"
+      ],
+      "effectiveOccurrences": 19,
+      "stadium": {
+        "sourceId": "e_0dc584edf62b3cc9",
+        "sourceName": "Ertl Glas Stadion",
+        "estimatedCapacity": 3000,
+        "verification": {
+          "clubId": "c_4bb9dce5534a3e2b",
+          "venue": "Ertl Glas-Stadion",
+          "capacity": 3030,
+          "urls": [
+            "https://www.2liga.at/de/team/sku-ertl-glas-amstetten/10308/stadion",
+            "https://www.sku-amstetten.at/aktuelles/news/details/sku-ertl-glas-amstetten-fc-hertha-wels-spielbericht-21082026"
+          ],
+          "evidence": "SKU Ertl Glas Amstetten consta na 2. Liga 2026/27. A liga informa 3.030 lugares em Stadthallestraße 2, 3300, Amstetten. A estimativa original é de 3.000 lugares. A ficha da liga identifica o estádio de Amstetten e o próprio clube confirma o local."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_31afeb65978fafc7",
+      "name": "SV Austria Salzburg",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 20,
+      "stadium": {
+        "sourceId": "e_9b3a636de3e82a9b",
+        "sourceName": "Max Aicher Stadion",
+        "estimatedCapacity": 1566,
+        "verification": {
+          "clubId": "c_31afeb65978fafc7",
+          "venue": "Austria Salzburg-Stadion",
+          "capacity": 1566,
+          "urls": [
+            "https://www.2liga.at/de/team/sv-austria-salzburg/9734/stadion",
+            "https://www.austria-salzburg.at/spiel/sv-austria-salzburg-vs-fc-liefering-3/",
+            "https://www.austria-salzburg.at/spiel/sv-austria-salzburg-vs-fc-wacker-innsbruck/"
+          ],
+          "evidence": "SV Austria Salzburg consta na 2. Liga 2026/27. A liga informa 1.566 lugares em Eichetstraße 29-31, 5020, Salzburg. A capacidade coincide com a base. A agenda do clube usa Austria Salzburg Stadion em Maxglan, inclusive para os confrontos com Liefering e Wacker. Não confundir com a Red Bull Arena."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    },
+    {
+      "clubId": "c_869ced50050d4954",
+      "name": "Young Violets Austria Wien",
+      "divisionId": "d_8e86f266ddd2ccfd",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_f5d662c388b65b16",
+        "j_9f32541b0120ede3",
+        "j_dbd423d1fdfae872"
+      ],
+      "effectiveOccurrences": 17,
+      "stadium": {
+        "sourceId": "e_103835ca0f892e25",
+        "sourceName": "Generali Arena",
+        "estimatedCapacity": 17656,
+        "verification": {
+          "clubId": "c_869ced50050d4954",
+          "venue": "Generali-Arena",
+          "capacity": 15600,
+          "urls": [
+            "https://www.2liga.at/de/team/young-violets-austria-wien/6422/stadion",
+            "https://fk-austria.at/arena/generali-arena/eckdaten",
+            "https://fk-austria.at/news/letztes-heimspiel-des-jahres-gegen-wacker-innsbruck",
+            "https://www.bundesliga.at/de/team/fk-austria-wien/6411/stadion"
+          ],
+          "evidence": "Young Violets Austria Wien consta na 2. Liga 2026/27. A liga informa 15.600 lugares em Horrplatz 1, 1100, Wien. A estimativa original é de 17.656 lugares. O clube confirmou mandos da reserva na Generali-Arena, compartilhada com o Austria Wien. O valor nacional publicado pelo clube coincide com a liga."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0
+    }
+  ],
+  "rosterPolicy": {
+    "decisionBy": "Lucas",
+    "decisionDate": "2026-12-29",
+    "scope": "8.1 · diretriz de reposição pela base",
+    "trigger": "career_start_after_reconciliation",
+    "action": "promote_from_own_youth_academy",
+    "minimum": 16,
+    "maximum": 50,
+    "deficitRule": "Recalcular no início da carreira com os vínculos ativos. Promover da própria base somente a quantidade que faltar para atingir 16. Aplicar a regra de insuficiência da seção 8.1. Não importar atletas adicionais.",
+    "originalFreeAgentsPreserved": 57,
+    "goalkeeperPriority": {
+      "decisionRef": "DAT-003-Lucas-2026-12-29",
+      "condition": "zero_goalkeepers_and_positive_roster_deficit",
+      "firstPromotion": "GK",
+      "remainingPromotions": "random_from_own_academy",
+      "extraPromotions": 0,
+      "recalculateAtCareerStart": true
+    }
+  },
+  "screening": {
+    "candidateCount": 120,
+    "sharedReferenceGroups": 59,
+    "policy": "TASK-006. Aplicar após a Alemanha. Respeitar as decisões de origem, sem criar novas revisões para os mesmos pares. Referência de vínculo restrita aos registros da base. Preservar homônimos sem prova conforme diretriz de 09/12/2026.",
+    "screened": [
+      {
+        "candidateId": "162a6a66365a6393ea0b49683d52a8cfc1148c39c187a41aa982fb906ed949e3",
+        "occurrences": [
+          "j_47f656f1e7293569",
+          "j_e9d9c068f42258e5"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Abdoulaye Diaby (Paris 13 Atletico) / Abdoulaye Diaby (SC Austria Lustenau). O perfil suíço do internacional do Mali não comprova que os outros registros sejam dele.",
+        "researchLinks": [
+          "https://en.wikipedia.org/wiki/Abdoulaye_Diaby",
+          "https://sfl.ch/players/abdoulaye-diaby",
+          "https://www.gcz.ch/spielerdetail/abdoulaye-diaby-461/",
+          "https://www.austria-lustenau.at/news/club/yadaly-diaby-erneut-ausgeliehen"
+        ]
+      },
+      {
+        "candidateId": "fdebc464c5a6ac6399334cace94e2e512ce551b9e5d038c34b71fb715346d8b3",
+        "occurrences": [
+          "j_53083e2376776a05",
+          "j_e9d9c068f42258e5"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Abdoulaye Diaby (Grasshopper Club Zürich) / Abdoulaye Diaby (SC Austria Lustenau). O perfil suíço do internacional do Mali não comprova que os outros registros sejam dele.",
+        "researchLinks": [
+          "https://en.wikipedia.org/wiki/Abdoulaye_Diaby",
+          "https://sfl.ch/players/abdoulaye-diaby",
+          "https://www.gcz.ch/spielerdetail/abdoulaye-diaby-461/",
+          "https://www.austria-lustenau.at/news/club/yadaly-diaby-erneut-ausgeliehen"
+        ]
+      },
+      {
+        "candidateId": "fe28eceab6295a0bd6e507b3d72f2d94e46f06337b59c6485bf717156c2af953",
+        "occurrences": [
+          "j_75dc747aff284544",
+          "j_e9d9c068f42258e5"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Abdoulaye Diaby (Palm City FC) / Abdoulaye Diaby (SC Austria Lustenau). O perfil suíço do internacional do Mali não comprova que os outros registros sejam dele.",
+        "researchLinks": [
+          "https://en.wikipedia.org/wiki/Abdoulaye_Diaby",
+          "https://sfl.ch/players/abdoulaye-diaby",
+          "https://www.gcz.ch/spielerdetail/abdoulaye-diaby-461/",
+          "https://www.austria-lustenau.at/news/club/yadaly-diaby-erneut-ausgeliehen"
+        ]
+      },
+      {
+        "candidateId": "6a16a502ddd37282a0a431c9f0f85362810e25ff80e6123559552af96f7a39c4",
+        "occurrences": [
+          "j_9cbdb6a685e81e9e",
+          "j_d0a6a2100f7bac2a"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Adriano Bertaccini (FC Hertha Wels) / Adriano Bertaccini (RFC Liège). O histórico belga do atacante com passagem pelo Lustenau não demonstra atuação no Hertha Wels.",
+        "researchLinks": [
+          "https://www.anderlecht-online.be/en/playerprofile/440",
+          "https://press.rsca.be/adriano-bertaccini-rejoint-le-rsca"
+        ]
+      },
+      {
+        "candidateId": "90e469d0c1ac4d7328abb091c33fd4929dcd945a5a90e9918fe72902f6bc5af2",
+        "occurrences": [
+          "j_9cbdb6a685e81e9e",
+          "j_e982f422333abbb6"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Adriano Bertaccini (FC Hertha Wels) / Adriano Bertaccini (Sint-Truidense VV). O histórico belga do atacante com passagem pelo Lustenau não demonstra atuação no Hertha Wels.",
+        "researchLinks": [
+          "https://www.anderlecht-online.be/en/playerprofile/440",
+          "https://press.rsca.be/adriano-bertaccini-rejoint-le-rsca"
+        ]
+      },
+      {
+        "candidateId": "16a8ec0953c2e6a20cc14f64ccd3979736f0a5de28ddb42e2be0ff73adf7382f",
+        "occurrences": [
+          "j_51b948a279314c8e",
+          "j_eeb5cbe8e9d74c0c"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Adriel (Brasil de Pelotas) / Adriel (Schwarz-Weiß Bregenz). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC."
+      },
+      {
+        "candidateId": "97605e069f93d5f77098c9307a1776f4ebf040ee19e5af89f4712b229f549fb3",
+        "occurrences": [
+          "j_2245765f91b5610f",
+          "j_b726929ff0645ae9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Anderson (FC Seoul) / Anderson (FC Blau-Weiß Linz). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC.",
+        "researchLinks": [
+          "https://blauweiss-linz.at/news/anderson-verlaengert-beim-fc-blau-weiss-linz/"
+        ]
+      },
+      {
+        "candidateId": "3089650d40ec9aeee87eb930ca5a04031d49db9f8b861fa227800bfbbecd79f5",
+        "occurrences": [
+          "j_4a00f2a767fba2d0",
+          "j_b726929ff0645ae9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Anderson (Tocantinópolis) / Anderson (FC Blau-Weiß Linz). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC.",
+        "researchLinks": [
+          "https://blauweiss-linz.at/news/anderson-verlaengert-beim-fc-blau-weiss-linz/"
+        ]
+      },
+      {
+        "candidateId": "a5ac61e351452e31714609e0be583ede7668c7d65685c5809d9967a681f41226",
+        "occurrences": [
+          "j_77da40ba3c9e49ad",
+          "j_b726929ff0645ae9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Anderson (Chapecoense) / Anderson (FC Blau-Weiß Linz). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC.",
+        "researchLinks": [
+          "https://blauweiss-linz.at/news/anderson-verlaengert-beim-fc-blau-weiss-linz/"
+        ]
+      },
+      {
+        "candidateId": "8496a178390bf586a4b0c295338000970e9c73c171a9d38fc25dfe731c9512ae",
+        "occurrences": [
+          "j_aa50d99a6dc1bed7",
+          "j_b726929ff0645ae9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Anderson (Decisão) / Anderson (FC Blau-Weiß Linz). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC.",
+        "researchLinks": [
+          "https://blauweiss-linz.at/news/anderson-verlaengert-beim-fc-blau-weiss-linz/"
+        ]
+      },
+      {
+        "candidateId": "1569b8f185640ecae119edeaaf96bb87b8ea9af22c0376c5a52a5e81f0b86a7b",
+        "occurrences": [
+          "j_1479b20c3d2dab8e",
+          "j_70dae356e964c07b"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Cristiano (FK Austria Wien) / Cristiano (Goiás). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC.",
+        "researchLinks": [
+          "https://fk-austria.at/en/news/cristiano-returns-to-brazil"
+        ]
+      },
+      {
+        "candidateId": "4d0b3e9d2db53455e87554c0c5de6cb99b2bd475521b71b27f26a7195c602839",
+        "occurrences": [
+          "j_1479b20c3d2dab8e",
+          "j_840313c5bd84e6af"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Cristiano (FK Austria Wien) / Cristiano (Vila Nova). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC.",
+        "researchLinks": [
+          "https://fk-austria.at/en/news/cristiano-returns-to-brazil"
+        ]
+      },
+      {
+        "candidateId": "ebc1dd9bc66637fb74b4fd8bbbc8b159cec1e0440d03985cf6e73ed8a9d2afa2",
+        "occurrences": [
+          "j_1479b20c3d2dab8e",
+          "j_85e87d5f2e61b92d"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Cristiano (FK Austria Wien) / Cristiano (Portuguesa). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC.",
+        "researchLinks": [
+          "https://fk-austria.at/en/news/cristiano-returns-to-brazil"
+        ]
+      },
+      {
+        "candidateId": "d0e85f98357d7cc5bb02e9dd12d39becfec2fde62182eb03574f93d37b4ca8ea",
+        "occurrences": [
+          "j_e750345786ae73c2",
+          "j_fda42340372193e2"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Dijon Kameri (Wieczysta Kraków) / Dijon Kameri (SC Rheindorf Altach). O destino confirmado foi o Cracovia. O Wieczysta é outro clube de Cracóvia.",
+        "researchLinks": [
+          "https://www.redbullsalzburg.at/en/recent/news/dijon-kameri-transfer-sk-cracovia",
+          "https://www.flashscore.pl/wiadomosci/pi-ka-nozna-pko-bp-ekstraklasa-dijon-kameri-nowym-pomocnikiem-cracovii-wychowanek-rb-salzburg-z-wieloletnia-umowa/x2mNn6BD/"
+        ]
+      },
+      {
+        "candidateId": "e9a588208bb1de9168feab2b1a02f0aa14e96e441b2e27180b400d962b8e4b36",
+        "occurrences": [
+          "j_d4b1825d2fdfdf66",
+          "j_ef3e08c4e0f81cae"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Fabian Gmeiner (SKU Amstetten) / Fabian Gmeiner (SC Austria Lustenau). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC.",
+        "researchLinks": [
+          "https://www.skysportaustria.at/bundesliga-aufsteiger-lustenau-verlaengert-mit-defensivspieler/",
+          "https://www.austria-lustenau.at/teams"
+        ]
+      },
+      {
+        "candidateId": "96730367d002be7de304e5152d74b2d03a83d8b5d570513949e230c2b478c1e1",
+        "occurrences": [
+          "j_010ff1e392b99dc6",
+          "j_8db20d085d838ba5"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Flavio (Floridsdorfer AC) / Flávio (CFR 1907 Cluj). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC.",
+        "researchLinks": [
+          "https://en.wikipedia.org/wiki/Flavio_Dos_Santos_Dias"
+        ]
+      },
+      {
+        "candidateId": "786eb46bc4d50ace922bfae1f87c58677a07d4db5abdfa52a926fb694d64f437",
+        "occurrences": [
+          "j_4b46c01e3205da73",
+          "j_a4fd9370c92bb801"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Ibrahim Ouattara (SC Austria Lustenau) / Ibrahim Ouattara (FC OSA Abobo). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC.",
+        "researchLinks": [
+          "https://www.austria-lustenau.at/news/club/ibrahim-ouattara-wechselt-fix-zur-austria",
+          "https://www.bundesliga.at/de/spieler/ibrahim--ouattara/66392",
+          "https://fcosa.ci/team/yeboue-f/"
+        ]
+      },
+      {
+        "candidateId": "ec41b79904ef9e796add9eab1b577da99482a3391a0ce38faa008d75467de6c3",
+        "occurrences": [
+          "j_5e43a9f4dfe488ec",
+          "j_f6e8a704d5dd7041"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Jorge Sánchez (Atlas) / Jorge Sanchez (Kapfenberger SV). A referência 233493 é de Jorge Eduardo Sánchez Ramos, internacional mexicano. Partes do nome não identificam automaticamente os demais registros.",
+        "researchLinks": [
+          "https://en.wikipedia.org/wiki/Jorge_S%C3%A1nchez_%28footballer%2C_born_1997%29",
+          "https://fcradar.gg/fc26/players/latest/jorge-sanchez/233493",
+          "https://www.atlasfc.com.mx/post/del-mundial-a-la-academia",
+          "https://www.mundodeportivo.com/us/resultados/futbol/venezuela/equipo/deportivo-la-guaira/plantilla"
+        ]
+      },
+      {
+        "candidateId": "c1b7ace6fa7ee07473712fa85e9fcae7185a2cdf60acf6f984665aeb274a10ea",
+        "occurrences": [
+          "j_cc51b0b0433d7510",
+          "j_f6e8a704d5dd7041"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Jorge Sanchez (Deportivo La Guaira) / Jorge Sanchez (Kapfenberger SV). A referência 233493 é de Jorge Eduardo Sánchez Ramos, internacional mexicano. Partes do nome não identificam automaticamente os demais registros.",
+        "researchLinks": [
+          "https://en.wikipedia.org/wiki/Jorge_S%C3%A1nchez_%28footballer%2C_born_1997%29",
+          "https://fcradar.gg/fc26/players/latest/jorge-sanchez/233493",
+          "https://www.atlasfc.com.mx/post/del-mundial-a-la-academia",
+          "https://www.mundodeportivo.com/us/resultados/futbol/venezuela/equipo/deportivo-la-guaira/plantilla"
+        ]
+      },
+      {
+        "candidateId": "d7bedd434908dc72e648d35c4d5e0f157775e0f132a16e199ab6a8fd69048242",
+        "occurrences": [
+          "j_744fae29e7092739",
+          "j_88ebc48f87750096"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Nicolas Rossi (Schwarz-Weiß Bregenz) / Nicolás Rossi (Juventud de Las Piedras). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC.",
+        "researchLinks": [
+          "https://sw-bregenz.at/rossi-sturmt-ab-sofort-fur-schwarzweis/",
+          "https://www.futbolistasdelsur.com/wp-content/uploads/2024/02/Ficha-Nicolas-Rossi-FDS.pdf#page=1"
+        ]
+      },
+      {
+        "candidateId": "078f57986b89950baf718c6bf15bf607330d50d68a98f92afdfa46d05a80b289",
+        "occurrences": [
+          "j_744fae29e7092739",
+          "j_b4e1f19dbcd7b327"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Nicolas Rossi (Schwarz-Weiß Bregenz) / Nicolás Rossi (Danubio). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC.",
+        "researchLinks": [
+          "https://sw-bregenz.at/rossi-sturmt-ab-sofort-fur-schwarzweis/",
+          "https://www.futbolistasdelsur.com/wp-content/uploads/2024/02/Ficha-Nicolas-Rossi-FDS.pdf#page=1"
+        ]
+      },
+      {
+        "candidateId": "5aeb83c2da85bfe641a2d850ee8721900d4fe6611e6322388c9b0d0860a9b107",
+        "occurrences": [
+          "j_5c079bdd6cc16dc4",
+          "j_fec23cf49f00b0f7"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Oluwaseun Adewumi (Floridsdorfer AC) / Oluwaseun Adewumi (Dokkal Khairu). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC.",
+        "researchLinks": [
+          "https://www.presseportal.de/pm/39410/6321038",
+          "https://www.2liga.at/de/spieler/oluwaseun-adewumi/65597",
+          "https://www.burnleyfootballclub.com/media-article/adewumi-joins-burnley-and-heads-to-dundee"
+        ]
+      },
+      {
+        "candidateId": "e81d6ea8df0e7cc4a99803981e0092f5a0fdd58cb906475ebccb30163df5fc45",
+        "occurrences": [
+          "j_2d33ec3a3e6cce75",
+          "j_88633c77ff521b1a"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Osmar (Young Violets Austria Wien) / Osmar (Seoul E-Land). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC."
+      },
+      {
+        "candidateId": "b1a9a118f991727ce72a4a00415b3bbbc6fc2529d9b5352f18184450577ef86d",
+        "occurrences": [
+          "j_85c9a8e47dbc513c",
+          "j_87c4d893c1f4c566"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Patrik Mijic (TSV Hartberg) / Patrik Mijić (NK Slaven Belupo). Não considerar partidas contra uma equipe como prova de vínculo.",
+        "researchLinks": [
+          "https://www.laola1.at/de/red/fussball/bundesliga/news/entrup-nachfolger--hartberg-holt-stuermer-mit-oesterreich-erfahrung/",
+          "https://semafor.hns.family/en/players/132268/patrik-mijic/",
+          "https://tsv-hartberg-fussball.at/patrik-mijic-leihweise-nach-griechenland/"
+        ]
+      },
+      {
+        "candidateId": "9839f25eb3afa61434c8fd6bb6154cf04673a1d404326ee1730b18facf72689a",
+        "occurrences": [
+          "j_85c9a8e47dbc513c",
+          "j_eac92b3462fa123c"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Patrik Mijic (TSV Hartberg) / Patrik Mijić (NK BSK Bijelo Brdo). Não considerar partidas contra uma equipe como prova de vínculo.",
+        "researchLinks": [
+          "https://www.laola1.at/de/red/fussball/bundesliga/news/entrup-nachfolger--hartberg-holt-stuermer-mit-oesterreich-erfahrung/",
+          "https://semafor.hns.family/en/players/132268/patrik-mijic/",
+          "https://tsv-hartberg-fussball.at/patrik-mijic-leihweise-nach-griechenland/"
+        ]
+      },
+      {
+        "candidateId": "7f93f797476cc3d4b44a9e4511d6a1d50ca2c576f46737ebb8936985b168461b",
+        "occurrences": [
+          "j_05f3aee0915c793a",
+          "j_151ed90cc3f63155"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Renan (Schwarz-Weiß Bregenz) / Renan (Piauí). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC."
+      },
+      {
+        "candidateId": "3fd3863e4aa8dd7c0255c7612e5201f43ff292291726df782b29898f70e6096f",
+        "occurrences": [
+          "j_05f3aee0915c793a",
+          "j_25437f1e36616cec"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Renan (Schwarz-Weiß Bregenz) / Renan (Figueirense). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC."
+      },
+      {
+        "candidateId": "108560318308ba7ca670fb66b6bf3880ead9a52a4c9b0342b71367c5163eac95",
+        "occurrences": [
+          "j_05f3aee0915c793a",
+          "j_33c3784d78dc63a3"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Renan (Schwarz-Weiß Bregenz) / Renan (São Joseense). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC."
+      },
+      {
+        "candidateId": "08237e5567a26c1488c1739fa33f3a979e32b2b88e141ab8201480454b919a11",
+        "occurrences": [
+          "j_05f3aee0915c793a",
+          "j_d15e6e028c93526a"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Renan (Schwarz-Weiß Bregenz) / Renan (Shabab Al Ahli). Não foi comprovado histórico comum. Não unir por nome, posição estimada ou referência FC."
+      },
+      {
+        "candidateId": "edfd91ba9403c055c0804584df1c7442f6cec5c17c73b1a3dc484f9edf248b49",
+        "occurrences": [
+          "j_2fff593c324e4a57",
+          "j_f6e8a704d5dd7041"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Eduardo Ramos (Trem) / Jorge Sanchez (Kapfenberger SV). A referência 233493 é de Jorge Eduardo Sánchez Ramos, internacional mexicano. Partes do nome não identificam automaticamente os demais registros.",
+        "researchLinks": [
+          "https://en.wikipedia.org/wiki/Jorge_S%C3%A1nchez_%28footballer%2C_born_1997%29",
+          "https://fcradar.gg/fc26/players/latest/jorge-sanchez/233493",
+          "https://www.atlasfc.com.mx/post/del-mundial-a-la-academia",
+          "https://www.mundodeportivo.com/us/resultados/futbol/venezuela/equipo/deportivo-la-guaira/plantilla"
+        ]
+      },
+      {
+        "candidateId": "40b1d9df8b1befe45c963bd887f320b8220c9c0cd2793c8181e7b966fcb8f005",
+        "occurrences": [
+          "j_6a899b1d7b3bb750",
+          "j_f6e8a704d5dd7041"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Jorge Ramos (Universidad César Vallejo) / Jorge Sanchez (Kapfenberger SV). A referência 233493 é de Jorge Eduardo Sánchez Ramos, internacional mexicano. Partes do nome não identificam automaticamente os demais registros.",
+        "researchLinks": [
+          "https://en.wikipedia.org/wiki/Jorge_S%C3%A1nchez_%28footballer%2C_born_1997%29",
+          "https://fcradar.gg/fc26/players/latest/jorge-sanchez/233493",
+          "https://www.atlasfc.com.mx/post/del-mundial-a-la-academia",
+          "https://www.mundodeportivo.com/us/resultados/futbol/venezuela/equipo/deportivo-la-guaira/plantilla"
+        ]
+      }
+    ]
+  },
+  "existingDecisions": [
+    {
+      "candidateId": "fef21f470c87d30a70c1c837a45ff7fe73b6c49c0283c3a8cb7a5f61d0af5f31",
+      "source": "data/identity/alemanha.json",
+      "decision": "same_person",
+      "validLinkOccurrenceId": "j_561b47fe1a0c9ea2"
+    },
+    {
+      "candidateId": "28754b481af7758c8a097431abe717ff75470c622b6f55fb853c8c0148800181",
+      "source": "data/identity/alemanha.json",
+      "decision": "same_person",
+      "validLinkOccurrenceId": "j_2f09906af9a9180d"
+    },
+    {
+      "candidateId": "59aec487c09671341893494d270f1ff7cfda634a60c084b11ba1530d88f6bc7e",
+      "source": "data/identity/alemanha.json",
+      "decision": "incorrect_reference",
+      "incorrectOccurrenceId": "j_094f887720fd7613"
+    },
+    {
+      "candidateId": "db29bd41d1b671b8a7ea1b468cc53738c48cec82749d6186603e3998bc592db3",
+      "source": "data/identity/alemanha.json",
+      "decision": "incorrect_reference",
+      "incorrectOccurrenceId": "j_82017d2877849d32"
+    }
+  ],
+  "decisions": [
+    {
+      "candidateId": "7be8f5c5ff4cb1f9e1b639473c349a76927490ddce229237e1feb5781bde07c7",
+      "decision": "same_person",
+      "justification": "Alexander Briedl (FC Blau-Weiß Linz) / Alexander Briedl (Aberdeen). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Aberdeen.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.afc.co.uk",
+          "reference": "https://www.afc.co.uk/en/teams/mens/alexander-briedl",
+          "description": "Parte do conjunto de fontes para o par 7be8f5c5ff4cb1f9e1b639473c349a76927490ddce229237e1feb5781bde07c7. Alexander Briedl (FC Blau-Weiß Linz) / Alexander Briedl (Aberdeen). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Aberdeen.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_e7831b9910bfbf4f"
+    },
+    {
+      "candidateId": "d2ec88f36deb76394c3665fce9fe3c3c2d3f54da73200800171e2cf8e82efd2a",
+      "decision": "same_person",
+      "justification": "Alexander Murillo (Lecco) / Alexander Murillo (FC Liefering). Empréstimo ao Lecco após atuar no Liefering. Referência entre as ocorrências disponíveis no catálogo de 2026: Lecco.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "calciolecco1912.com",
+          "reference": "https://calciolecco1912.com/tag/calciomercato/",
+          "description": "Parte do conjunto de fontes para o par d2ec88f36deb76394c3665fce9fe3c3c2d3f54da73200800171e2cf8e82efd2a. Alexander Murillo (Lecco) / Alexander Murillo (FC Liefering). Empréstimo ao Lecco após atuar no Liefering. Referência entre as ocorrências disponíveis no catálogo de 2026: Lecco.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_5266550794dd4634"
+    },
+    {
+      "candidateId": "72044782ca899acdf5724bb7d90f1a5f750daa0fbde52b85f82dc19f938e4d77",
+      "decision": "same_person",
+      "justification": "Amar Dedic (FC Red Bull Salzburg) / Amar Dedić (Newcastle United). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Newcastle United.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.newcastleunited.com",
+          "reference": "https://www.newcastleunited.com/en/news/factfile-amar-dedic",
+          "description": "Parte do conjunto de fontes para o par 72044782ca899acdf5724bb7d90f1a5f750daa0fbde52b85f82dc19f938e4d77. Amar Dedic (FC Red Bull Salzburg) / Amar Dedić (Newcastle United). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Newcastle United.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.newcastleunited.com",
+          "reference": "https://www.newcastleunited.com/en/news/newcastle-united-complete-amar-dedic-signing",
+          "description": "Parte do conjunto de fontes para o par 72044782ca899acdf5724bb7d90f1a5f750daa0fbde52b85f82dc19f938e4d77. Amar Dedic (FC Red Bull Salzburg) / Amar Dedić (Newcastle United). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Newcastle United.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_9f73b2cba1711f7c"
+    },
+    {
+      "candidateId": "f9f39d3fa71ac27c770bba2374db3fe0c12ae3c9e667029cc7f410fb2b586f3a",
+      "decision": "same_person",
+      "justification": "Amir Abdijanovic (Floridsdorfer AC) / Amir Abdijanovic (First Vienna FC). Passagem pelo First Vienna e posterior ida ao FAC. Referência entre as ocorrências disponíveis no catálogo de 2026: Floridsdorfer AC.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.firstviennafc.at",
+          "reference": "https://www.firstviennafc.at/news/2025-05-26/vienna-verpflichtet-stuermer-amir-abdijanovic.html?lang=en",
+          "description": "Parte do conjunto de fontes para o par f9f39d3fa71ac27c770bba2374db3fe0c12ae3c9e667029cc7f410fb2b586f3a. Amir Abdijanovic (Floridsdorfer AC) / Amir Abdijanovic (First Vienna FC). Passagem pelo First Vienna e posterior ida ao FAC. Referência entre as ocorrências disponíveis no catálogo de 2026: Floridsdorfer AC.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.ligaportal.at",
+          "reference": "https://www.ligaportal.at/2-liga/allgemein/9050-fac-holt-stuermer-vom-liga-konkurrenten-first-vienna-fc-1894",
+          "description": "Parte do conjunto de fontes para o par f9f39d3fa71ac27c770bba2374db3fe0c12ae3c9e667029cc7f410fb2b586f3a. Amir Abdijanovic (Floridsdorfer AC) / Amir Abdijanovic (First Vienna FC). Passagem pelo First Vienna e posterior ida ao FAC. Referência entre as ocorrências disponíveis no catálogo de 2026: Floridsdorfer AC.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_de3c789bc87d5c6f"
+    },
+    {
+      "candidateId": "4b5ddff0b2a7ee9c1d8876761f689a34a4a85353de7a6a048bf1048363ee9869",
+      "decision": "same_person",
+      "justification": "Andreas Gruber (FK Austria Wien) / Andreas Gruber (FC DAC 1904 Dunajská Streda). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC DAC 1904 Dunajská Streda.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.teraz.sk",
+          "reference": "https://www.teraz.sk/sport/futbal-nl-rakusan-gruber-druhou-letno/888450-clanok.html",
+          "description": "Parte do conjunto de fontes para o par 4b5ddff0b2a7ee9c1d8876761f689a34a4a85353de7a6a048bf1048363ee9869. Andreas Gruber (FK Austria Wien) / Andreas Gruber (FC DAC 1904 Dunajská Streda). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC DAC 1904 Dunajská Streda.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "de.wikipedia.org",
+          "reference": "https://de.wikipedia.org/wiki/Andreas_Gruber_%28Fu%C3%9Fballspieler%29",
+          "description": "Parte do conjunto de fontes para o par 4b5ddff0b2a7ee9c1d8876761f689a34a4a85353de7a6a048bf1048363ee9869. Andreas Gruber (FK Austria Wien) / Andreas Gruber (FC DAC 1904 Dunajská Streda). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC DAC 1904 Dunajská Streda.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_f5253c22b2bd3341"
+    },
+    {
+      "candidateId": "48f3b87c5846e694c28711030d95261c0af46a270b8017c614c26ea33c77338d",
+      "decision": "same_person",
+      "justification": "Atsushi Zaizen (ASK Voitsberg) / Atsushi Zaizen (Grazer AK). O GAK emprestou o atleta ao Voitsberg antes da mudança ao Bregenz. Referência entre as ocorrências disponíveis no catálogo de 2026: ASK Voitsberg.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.ligaportal.at",
+          "reference": "https://www.ligaportal.at/bundesliga/allgemein/17359-gak-1902-abschied-von-trio",
+          "description": "Parte do conjunto de fontes para o par 48f3b87c5846e694c28711030d95261c0af46a270b8017c614c26ea33c77338d. Atsushi Zaizen (ASK Voitsberg) / Atsushi Zaizen (Grazer AK). O GAK emprestou o atleta ao Voitsberg antes da mudança ao Bregenz. Referência entre as ocorrências disponíveis no catálogo de 2026: ASK Voitsberg.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.ligaportal.at",
+          "reference": "https://www.ligaportal.at/2-liga/allgemein/8115-sw-bregenz-sichert-sich-dienste-von-erfahrenem-zweitliga-stuermer",
+          "description": "Parte do conjunto de fontes para o par 48f3b87c5846e694c28711030d95261c0af46a270b8017c614c26ea33c77338d. Atsushi Zaizen (ASK Voitsberg) / Atsushi Zaizen (Grazer AK). O GAK emprestou o atleta ao Voitsberg antes da mudança ao Bregenz. Referência entre as ocorrências disponíveis no catálogo de 2026: ASK Voitsberg.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_4a08b3fb6218f395"
+    },
+    {
+      "candidateId": "3664000e567e428ed61319c20ab32e6a2e2548482b10979eaa9e2547305eba0d",
+      "decision": "same_person",
+      "justification": "Benedikt Zech (Pogoń Szczecin) / Benedikt Zech (SC Rheindorf Altach). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: SC Rheindorf Altach.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.scra.at",
+          "reference": "https://www.scra.at/news/detail/benedikt-zech-kehrt-zurueck-ins-rheindorf",
+          "description": "Parte do conjunto de fontes para o par 3664000e567e428ed61319c20ab32e6a2e2548482b10979eaa9e2547305eba0d. Benedikt Zech (Pogoń Szczecin) / Benedikt Zech (SC Rheindorf Altach). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: SC Rheindorf Altach.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_7a5890b837d88668"
+    },
+    {
+      "candidateId": "648227cf0c6a08af62a43aaac246091854ca9a0018e5cc8f8fbca86a30276c93",
+      "decision": "same_person",
+      "justification": "Branko Jovicic (LASK) / Branko Jovičić (Mladost Lučani). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Mladost Lučani.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "razglas.rs",
+          "reference": "https://razglas.rs/jovicic-zaduzio-dres-lucanaca/",
+          "description": "Parte do conjunto de fontes para o par 648227cf0c6a08af62a43aaac246091854ca9a0018e5cc8f8fbca86a30276c93. Branko Jovicic (LASK) / Branko Jovičić (Mladost Lučani). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Mladost Lučani.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_be1b760596f662ee"
+    },
+    {
+      "candidateId": "6409523541192efa0dadd433dbe5f327a95525dd867bff7e58e23a26c6397f74",
+      "decision": "same_person",
+      "justification": "Cem Üstündag (Amedspor) / Cem Üstündag (WSG Tirol). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Amedspor.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.tff.org",
+          "reference": "https://www.tff.org/Default.aspx?kisiId=2820489&pageId=526",
+          "description": "Parte do conjunto de fontes para o par 6409523541192efa0dadd433dbe5f327a95525dd867bff7e58e23a26c6397f74. Cem Üstündag (Amedspor) / Cem Üstündag (WSG Tirol). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Amedspor.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www--sport--de.c.hs-data.com",
+          "reference": "https://www--sport--de.c.hs-data.com/fussball/pe612599/cem-uestuendag/",
+          "description": "Parte do conjunto de fontes para o par 6409523541192efa0dadd433dbe5f327a95525dd867bff7e58e23a26c6397f74. Cem Üstündag (Amedspor) / Cem Üstündag (WSG Tirol). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Amedspor.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_4b3c586e755b0af6"
+    },
+    {
+      "candidateId": "c89c87081aa45e1bff836d4a147695cb0bf87c3f8d36a388bf9d52c7f77ace5a",
+      "decision": "same_person",
+      "justification": "Chibuike Nwaiwu (Trabzonspor) / Chibuike Nwaiwu (Wolfsberger AC). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Trabzonspor.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.trabzonspor.org.tr",
+          "reference": "https://www.trabzonspor.org.tr/tr/branslar/futbol/a-takimi-5/chibuike-nwaiwu-549",
+          "description": "Parte do conjunto de fontes para o par c89c87081aa45e1bff836d4a147695cb0bf87c3f8d36a388bf9d52c7f77ace5a. Chibuike Nwaiwu (Trabzonspor) / Chibuike Nwaiwu (Wolfsberger AC). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Trabzonspor.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_282629fa32428418"
+    },
+    {
+      "candidateId": "94df242553162a581563592985ea73d874e4bc31025b2ee15094d215f54c135a",
+      "decision": "same_person",
+      "justification": "Claudy M'Buyi (SKN St. Pölten) / Claudy M'Buyi (FC Villefranche Beaujolais). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: SKN St. Pölten.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.laola1.at",
+          "reference": "https://www.laola1.at/de/red/fussball/2--liga/news/variabel-einsetzbar--st--poelten-verpflichtet-angreifer/",
+          "description": "Parte do conjunto de fontes para o par 94df242553162a581563592985ea73d874e4bc31025b2ee15094d215f54c135a. Claudy M'Buyi (SKN St. Pölten) / Claudy M'Buyi (FC Villefranche Beaujolais). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: SKN St. Pölten.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_6c2afc7cb27c7d70"
+    },
+    {
+      "candidateId": "b6c141921a706b98b39c7184ce292ded292a6c8d1b6d2bd2595b8a901037e798",
+      "decision": "same_person",
+      "justification": "Darijo Grujcic (SC Austria Lustenau) / Darijo Grujcic (Fortuna Sittard). Retorno ao Lustenau depois da passagem pelo Fortuna. Referência entre as ocorrências disponíveis no catálogo de 2026: SC Austria Lustenau.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "fortunasittard.nl",
+          "reference": "https://fortunasittard.nl/nieuws/darijo-grujcic-versterkt-achterhoede-fortuna",
+          "description": "Parte do conjunto de fontes para o par b6c141921a706b98b39c7184ce292ded292a6c8d1b6d2bd2595b8a901037e798. Darijo Grujcic (SC Austria Lustenau) / Darijo Grujcic (Fortuna Sittard). Retorno ao Lustenau depois da passagem pelo Fortuna. Referência entre as ocorrências disponíveis no catálogo de 2026: SC Austria Lustenau.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.ligaportal.at",
+          "reference": "https://www.ligaportal.at/bundesliga/allgemein/11317-sc-austria-lustenau",
+          "description": "Parte do conjunto de fontes para o par b6c141921a706b98b39c7184ce292ded292a6c8d1b6d2bd2595b8a901037e798. Darijo Grujcic (SC Austria Lustenau) / Darijo Grujcic (Fortuna Sittard). Retorno ao Lustenau depois da passagem pelo Fortuna. Referência entre as ocorrências disponíveis no catálogo de 2026: SC Austria Lustenau.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_b3c70e5133284d55"
+    },
+    {
+      "candidateId": "cd9cc729e2e81693764fd12ffb137c4538062548905c8450e90ea7a8a0833d5c",
+      "decision": "incorrect_reference",
+      "justification": "David Affengruber (FC Wacker Innsbruck) / David Affengruber (Fulham). O zagueiro contratado pelo Fulham não corresponde ao treinador de goleiros homônimo no Wacker. Não transformar o treinador em atleta.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.weltfussball.at",
+          "reference": "https://www.weltfussball.at/person/pe227114/",
+          "description": "Parte do conjunto de fontes para o par cd9cc729e2e81693764fd12ffb137c4538062548905c8450e90ea7a8a0833d5c. David Affengruber (FC Wacker Innsbruck) / David Affengruber (Fulham). O zagueiro contratado pelo Fulham não corresponde ao treinador de goleiros homônimo no Wacker. Não transformar o treinador em atleta.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.premierleague.com",
+          "reference": "https://www.premierleague.com/en/news/4705835/affengruber-joins-fulham",
+          "description": "Parte do conjunto de fontes para o par cd9cc729e2e81693764fd12ffb137c4538062548905c8450e90ea7a8a0833d5c. David Affengruber (FC Wacker Innsbruck) / David Affengruber (Fulham). O zagueiro contratado pelo Fulham não corresponde ao treinador de goleiros homônimo no Wacker. Não transformar o treinador em atleta.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_96948e78731996c6"
+    },
+    {
+      "candidateId": "12d896a2d6921ccb7e6320e66840da1c786d9b02a97f57069801f20e70d70e66",
+      "decision": "same_person",
+      "justification": "Dejan Zukić (Vojvodina) / Dejan Zukic (Wolfsberger AC). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Vojvodina.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.euronews.rs",
+          "reference": "https://www.euronews.rs/sport/fudbal/229128/dejan-zukic-fk-vojvodina-potpisao-fudbal-transfer/vest",
+          "description": "Parte do conjunto de fontes para o par 12d896a2d6921ccb7e6320e66840da1c786d9b02a97f57069801f20e70d70e66. Dejan Zukić (Vojvodina) / Dejan Zukic (Wolfsberger AC). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Vojvodina.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "rtv.rs",
+          "reference": "https://rtv.rs/sr_lat/vojvodina/novi-sad/dejan-zukic-posle-dve-godine-ponovo-u-vojvodini_1723501.html",
+          "description": "Parte do conjunto de fontes para o par 12d896a2d6921ccb7e6320e66840da1c786d9b02a97f57069801f20e70d70e66. Dejan Zukić (Vojvodina) / Dejan Zukic (Wolfsberger AC). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Vojvodina.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_bd07220d0c3b609f"
+    },
+    {
+      "candidateId": "c96c6f13f70f0f9bb6160f5838a093476bf8a19f782d6b22adaa437bb9570a4e",
+      "decision": "same_person",
+      "justification": "Edmund Baidoo (FC Red Bull Salzburg) / Edmund Baidoo (Sogndal Fotball). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Red Bull Salzburg.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.redbullsalzburg.at",
+          "reference": "https://www.redbullsalzburg.at/en/recent/news/edmund-baidoo-transfer-von-sogndal-il",
+          "description": "Parte do conjunto de fontes para o par c96c6f13f70f0f9bb6160f5838a093476bf8a19f782d6b22adaa437bb9570a4e. Edmund Baidoo (FC Red Bull Salzburg) / Edmund Baidoo (Sogndal Fotball). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Red Bull Salzburg.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_7fc05f99337f7d2a"
+    },
+    {
+      "candidateId": "070bb1294cb7f5ccc8b6f524a50c8a51771ed5226e61723946c15178073547bf",
+      "decision": "same_person",
+      "justification": "Emir Karic (Sporting Kansas City) / Emir Karic (SK Sturm Graz). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Sporting Kansas City.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "fe-en.skc-prd.deltatre.digital",
+          "reference": "https://fe-en.skc-prd.deltatre.digital/news/sporting-kc-acquires-defender-emir-karic-in-transfer-from-sturm-graz",
+          "description": "Parte do conjunto de fontes para o par 070bb1294cb7f5ccc8b6f524a50c8a51771ed5226e61723946c15178073547bf. Emir Karic (Sporting Kansas City) / Emir Karic (SK Sturm Graz). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Sporting Kansas City.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_2ad1817242baf866"
+    },
+    {
+      "candidateId": "c72a22665c1d26d6702c0868d56a5079a43e22d73685d293bc6f4ccfe0414fa5",
+      "decision": "same_person",
+      "justification": "Enes Koc (SC Austria Lustenau) / Enes Koç (Bodrum FK). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Bodrum FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "bodrumspor.com",
+          "reference": "https://bodrumspor.com/transfer-enes-koc/",
+          "description": "Parte do conjunto de fontes para o par c72a22665c1d26d6702c0868d56a5079a43e22d73685d293bc6f4ccfe0414fa5. Enes Koc (SC Austria Lustenau) / Enes Koç (Bodrum FK). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Bodrum FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_ee5bccae619e2bd3"
+    },
+    {
+      "candidateId": "8486607b69ebf93536cd72c7373f01267c9a7e1e35a90aef14cf55374a90176f",
+      "decision": "same_person",
+      "justification": "Erik Kojzek (Wolfsberger AC) / Erik Kojzek (Partizan). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Partizan.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "partizan.rs",
+          "reference": "https://partizan.rs/en/vesti/5303/new-no-9-erik-kojzek",
+          "description": "Parte do conjunto de fontes para o par 8486607b69ebf93536cd72c7373f01267c9a7e1e35a90aef14cf55374a90176f. Erik Kojzek (Wolfsberger AC) / Erik Kojzek (Partizan). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Partizan.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_4f3fd630b105ec15"
+    },
+    {
+      "candidateId": "b408293f853fd313eb5755eaf346221a753ae8a0362741f5b9f6ccfd5be252cc",
+      "decision": "incorrect_reference",
+      "justification": "Ermal Krasniqi (Amedspor) / Ermal Krasniqi (SK Sturm Graz II). O atleta do Sturm II é de 2005. O homônimo no Amedspor é de 1998.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "de.wikipedia.org",
+          "reference": "https://de.wikipedia.org/wiki/Ermal_Krasniqi_%28Fu%C3%9Fballspieler%2C_2005%29",
+          "description": "Parte do conjunto de fontes para o par b408293f853fd313eb5755eaf346221a753ae8a0362741f5b9f6ccfd5be252cc. Ermal Krasniqi (Amedspor) / Ermal Krasniqi (SK Sturm Graz II). O atleta do Sturm II é de 2005. O homônimo no Amedspor é de 1998.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/pt/football/player/ermal-krasniqi/1160858",
+          "description": "Parte do conjunto de fontes para o par b408293f853fd313eb5755eaf346221a753ae8a0362741f5b9f6ccfd5be252cc. Ermal Krasniqi (Amedspor) / Ermal Krasniqi (SK Sturm Graz II). O atleta do Sturm II é de 2005. O homônimo no Amedspor é de 1998.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "sksturm.at",
+          "reference": "https://sksturm.at/n/neue-jungprofis-fuer-den-sk-sturm",
+          "description": "Parte do conjunto de fontes para o par b408293f853fd313eb5755eaf346221a753ae8a0362741f5b9f6ccfd5be252cc. Ermal Krasniqi (Amedspor) / Ermal Krasniqi (SK Sturm Graz II). O atleta do Sturm II é de 2005. O homônimo no Amedspor é de 1998.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_531d1d662b14067c"
+    },
+    {
+      "candidateId": "135f073f1c3986411294df3cad185456a5cb393140ab3aa164f1a1a4c07fed14",
+      "decision": "same_person",
+      "justification": "Fabian Ehmann (ASK Voitsberg) / Fabian Ehmann (TSV Hartberg). A passagem pelo Hartberg antecede a do Voitsberg. Referência entre as ocorrências disponíveis no catálogo de 2026: ASK Voitsberg.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.skysportaustria.at",
+          "reference": "https://www.skysportaustria.at/gak-holt-ex-sturm-torhueter/",
+          "description": "Parte do conjunto de fontes para o par 135f073f1c3986411294df3cad185456a5cb393140ab3aa164f1a1a4c07fed14. Fabian Ehmann (ASK Voitsberg) / Fabian Ehmann (TSV Hartberg). A passagem pelo Hartberg antecede a do Voitsberg. Referência entre as ocorrências disponíveis no catálogo de 2026: ASK Voitsberg.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "tsv-hartberg-fussball.at",
+          "reference": "https://tsv-hartberg-fussball.at/fabian-ehmann-neuer-tormann-in-hartberg/",
+          "description": "Parte do conjunto de fontes para o par 135f073f1c3986411294df3cad185456a5cb393140ab3aa164f1a1a4c07fed14. Fabian Ehmann (ASK Voitsberg) / Fabian Ehmann (TSV Hartberg). A passagem pelo Hartberg antecede a do Voitsberg. Referência entre as ocorrências disponíveis no catálogo de 2026: ASK Voitsberg.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_a36e1d8efad72458"
+    },
+    {
+      "candidateId": "149e93c27ef72831067d2c95fd3a70b667b698350545052fccfd1aba59f88233",
+      "decision": "same_person",
+      "justification": "Furkan Dursun (SK Rapid Wien II) / Furkan Dursun (FC Thun). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Thun.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.skrapid.at",
+          "reference": "https://www.skrapid.at/aktuelles/2026/02/furkan-dursun-wechselt-in-die-schweiz/",
+          "description": "Parte do conjunto de fontes para o par 149e93c27ef72831067d2c95fd3a70b667b698350545052fccfd1aba59f88233. Furkan Dursun (SK Rapid Wien II) / Furkan Dursun (FC Thun). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Thun.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_e5fb99b7c6275d6f"
+    },
+    {
+      "candidateId": "d350e9748bd7d40d2b697d5bee0f2762059fcca6883810e830e7688aa6b4bc4a",
+      "decision": "same_person",
+      "justification": "Gregory Wüthrich (SK Sturm Graz) / Gregory Wüthrich (BSC Young Boys). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: BSC Young Boys.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.bscyb.ch",
+          "reference": "https://www.bscyb.ch/news?nid=15795&pid=17",
+          "description": "Parte do conjunto de fontes para o par d350e9748bd7d40d2b697d5bee0f2762059fcca6883810e830e7688aa6b4bc4a. Gregory Wüthrich (SK Sturm Graz) / Gregory Wüthrich (BSC Young Boys). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: BSC Young Boys.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_a91e0a37b5f4ff24"
+    },
+    {
+      "candidateId": "438ac000d0ff4c5ba155c7ba8175f39117c89b743486b0f63f06c283db8e0c60",
+      "decision": "same_person",
+      "justification": "Hrvoje Smolcic (LASK) / Hrvoje Smolčić (Çorum FK). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Çorum FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "profis.eintracht.de",
+          "reference": "https://profis.eintracht.de/news/abgang-hrvoje-smolcic-wechselt-von-eintracht-frankfurt-zum-corum-fk-178056/",
+          "description": "Parte do conjunto de fontes para o par 438ac000d0ff4c5ba155c7ba8175f39117c89b743486b0f63f06c283db8e0c60. Hrvoje Smolcic (LASK) / Hrvoje Smolčić (Çorum FK). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Çorum FK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.de",
+          "reference": "https://www.transfermarkt.de/nach-zwei-leihen-eintracht-frankfurt-gibt-smolcic-fest-ab-wechsel-zum-corum-fk/view/news/482200",
+          "description": "Parte do conjunto de fontes para o par 438ac000d0ff4c5ba155c7ba8175f39117c89b743486b0f63f06c283db8e0c60. Hrvoje Smolcic (LASK) / Hrvoje Smolčić (Çorum FK). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Çorum FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_f2309b16ed84dfd2"
+    },
+    {
+      "candidateId": "c69465cdc59020ce061fb0fe3a980bf09d7a94499c7f81e882bd9ca0080ad630",
+      "decision": "same_person",
+      "justification": "Ján Murgaš (MFK Ružomberok) / jan Murgas (Admira Wacker). Empréstimo do Admira seguido de vínculo com o Ružomberok. Referência entre as ocorrências disponíveis no catálogo de 2026: MFK Ružomberok.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.mfkruzomberok.sk",
+          "reference": "https://www.mfkruzomberok.sk/clanek.asp?id=8189",
+          "description": "Parte do conjunto de fontes para o par c69465cdc59020ce061fb0fe3a980bf09d7a94499c7f81e882bd9ca0080ad630. Ján Murgaš (MFK Ružomberok) / jan Murgas (Admira Wacker). Empréstimo do Admira seguido de vínculo com o Ružomberok. Referência entre as ocorrências disponíveis no catálogo de 2026: MFK Ružomberok.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "sportnet.sme.sk",
+          "reference": "https://sportnet.sme.sk/spravy/futbal-murgas-ruzomberok-trojrocna-zmluva-nike-liga-2027/",
+          "description": "Parte do conjunto de fontes para o par c69465cdc59020ce061fb0fe3a980bf09d7a94499c7f81e882bd9ca0080ad630. Ján Murgaš (MFK Ružomberok) / jan Murgas (Admira Wacker). Empréstimo do Admira seguido de vínculo com o Ružomberok. Referência entre as ocorrências disponíveis no catálogo de 2026: MFK Ružomberok.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_15e8dcfa6b77c66c"
+    },
+    {
+      "candidateId": "24baf5c759eb024f27d8cdad15c37ddea812e7303572bf4d966cb3809534fce9",
+      "decision": "same_person",
+      "justification": "Jonathan Scherzer (BG Pathum United) / Jonathan Scherzer (Wolfsberger AC). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: BG Pathum United.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.skysportaustria.at",
+          "reference": "https://www.skysportaustria.at/ex-bundesliga-profi-scherzer-wechselt-nach-thailand/",
+          "description": "Parte do conjunto de fontes para o par 24baf5c759eb024f27d8cdad15c37ddea812e7303572bf4d966cb3809534fce9. Jonathan Scherzer (BG Pathum United) / Jonathan Scherzer (Wolfsberger AC). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: BG Pathum United.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_6621dc0645bac2ff"
+    },
+    {
+      "candidateId": "c2d4671b2d1f1aa0bc67f875a7b596500e8177654b11b7b289b4fc31196cc623",
+      "decision": "same_person",
+      "justification": "Jörg Siebenhandl (LASK) / Jörg Siebenhandl (Admira Wacker). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Admira Wacker.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.lask.at",
+          "reference": "https://www.lask.at/de/m/news/jungwirth-fix-im-profikader-siebenhandl-wechselt-zur-admira",
+          "description": "Parte do conjunto de fontes para o par c2d4671b2d1f1aa0bc67f875a7b596500e8177654b11b7b289b4fc31196cc623. Jörg Siebenhandl (LASK) / Jörg Siebenhandl (Admira Wacker). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Admira Wacker.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_2e21dcfbefebdfe8"
+    },
+    {
+      "candidateId": "72dca47089efa5da7c7d91c032d4e793976a7652143f7f298e4b7f5a5dea4c83",
+      "decision": "same_person",
+      "justification": "Jovan Živković (Radnički 1923) / Jovan Zivkovic (SK Rapid Wien II). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Radnički 1923.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.b92.net",
+          "reference": "https://www.b92.net/sport/fudbal/srpski-fudbal/254081/jovan-zivkovic-pojacao-radnicki-1923/vest",
+          "description": "Parte do conjunto de fontes para o par 72dca47089efa5da7c7d91c032d4e793976a7652143f7f298e4b7f5a5dea4c83. Jovan Živković (Radnički 1923) / Jovan Zivkovic (SK Rapid Wien II). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Radnički 1923.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.laola1.com",
+          "reference": "https://www.laola1.com/en/editorial-tree/football/international/league-mix/miscellaneous/jovan-zivkovic-transfer-to-fk-radnicki/",
+          "description": "Parte do conjunto de fontes para o par 72dca47089efa5da7c7d91c032d4e793976a7652143f7f298e4b7f5a5dea4c83. Jovan Živković (Radnički 1923) / Jovan Zivkovic (SK Rapid Wien II). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Radnički 1923.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_448a34611ac9cc78"
+    },
+    {
+      "candidateId": "d2975920e64369fde69514c6c2cd54c9e4142a0f4c9ecb35431fc5679d2bd282",
+      "decision": "same_person",
+      "justification": "Kevin-Prince Milla (Grazer AK) / Kevin-Prince Milla (AC Sparta Praha). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: AC Sparta Praha.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "sparta.cz",
+          "reference": "https://sparta.cz/en/novinky/44027-kevin-prince-milla-joins-sparta",
+          "description": "Parte do conjunto de fontes para o par d2975920e64369fde69514c6c2cd54c9e4142a0f4c9ecb35431fc5679d2bd282. Kevin-Prince Milla (Grazer AK) / Kevin-Prince Milla (AC Sparta Praha). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: AC Sparta Praha.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_a34fa8871a1f99cc"
+    },
+    {
+      "candidateId": "139ca4a0052549cbdde97e41b36b09fde4ef0ec24592d3d07b17a9c6059bf90e",
+      "decision": "same_person",
+      "justification": "Kjell Scherpen (SK Sturm Graz) / Kjell Scherpen (Ipswich Town). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Ipswich Town.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.itfc.co.uk",
+          "reference": "https://www.itfc.co.uk/news/2026/july/28/kjell-scherpen-signs-for-town/",
+          "description": "Parte do conjunto de fontes para o par 139ca4a0052549cbdde97e41b36b09fde4ef0ec24592d3d07b17a9c6059bf90e. Kjell Scherpen (SK Sturm Graz) / Kjell Scherpen (Ipswich Town). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Ipswich Town.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_76dced1d3f7e0fcb"
+    },
+    {
+      "candidateId": "4bc9046f3f80feff2f99a3785c9066de6440b0ac73fd38827a765cf0692c6ba3",
+      "decision": "same_person",
+      "justification": "Kristjan Bendra (FC Liefering) / Kristjan Bendra (NK Olimpija Ljubljana). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: NK Olimpija Ljubljana.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "nkolimpija.si",
+          "reference": "https://nkolimpija.si/en/kristjan-bendra-is-a-dragon/",
+          "description": "Parte do conjunto de fontes para o par 4bc9046f3f80feff2f99a3785c9066de6440b0ac73fd38827a765cf0692c6ba3. Kristjan Bendra (FC Liefering) / Kristjan Bendra (NK Olimpija Ljubljana). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: NK Olimpija Ljubljana.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/kristjan-bendra/profil/spieler/915410",
+          "description": "Parte do conjunto de fontes para o par 4bc9046f3f80feff2f99a3785c9066de6440b0ac73fd38827a765cf0692c6ba3. Kristjan Bendra (FC Liefering) / Kristjan Bendra (NK Olimpija Ljubljana). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: NK Olimpija Ljubljana.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_73c5ce9532cc4f69"
+    },
+    {
+      "candidateId": "7ceac42863da957e70c8cad5d96985b1f3f21dd4c09a6d66de77ec397fabb174",
+      "decision": "same_person",
+      "justification": "Lenny Pintor (LASK) / Lenny Pintor (Eyüpspor). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Eyüpspor.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.lask.at",
+          "reference": "https://www.lask.at/de/m/news/lenny-pintor-wechselt-in-die-tuerkei",
+          "description": "Parte do conjunto de fontes para o par 7ceac42863da957e70c8cad5d96985b1f3f21dd4c09a6d66de77ec397fabb174. Lenny Pintor (LASK) / Lenny Pintor (Eyüpspor). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Eyüpspor.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_4fc45184c0fa3cc9"
+    },
+    {
+      "candidateId": "0361737c269613ae9d8c3edde7cdbb83898ae96eafc4929fffedd08046f23926",
+      "decision": "same_person",
+      "justification": "Leonardo Lukacevic (SC Rheindorf Altach) / Leonardo Lukačević (FC Košice). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Košice.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.scra.at",
+          "reference": "https://www.scra.at/news/detail/leonardo-lukecevic-verlaesst-den-scra",
+          "description": "Parte do conjunto de fontes para o par 0361737c269613ae9d8c3edde7cdbb83898ae96eafc4929fffedd08046f23926. Leonardo Lukacevic (SC Rheindorf Altach) / Leonardo Lukačević (FC Košice). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Košice.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.skysportaustria.at",
+          "reference": "https://www.skysportaustria.at/offiziell-altach-gibt-lukacevic-an-fc-kosice-ab/",
+          "description": "Parte do conjunto de fontes para o par 0361737c269613ae9d8c3edde7cdbb83898ae96eafc4929fffedd08046f23926. Leonardo Lukacevic (SC Rheindorf Altach) / Leonardo Lukačević (FC Košice). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Košice.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_67c209aad87cd5df"
+    },
+    {
+      "candidateId": "de290dd6eae9c780f86717d7aca8549d7aa743b30cf22fac7e813c1068094dc6",
+      "decision": "same_person",
+      "justification": "Lovro Zvonarek (SK Sturm Graz) / Lovro Zvonarek (CF Estrela da Amadora). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: CF Estrela da Amadora.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "estrelamadora.pt",
+          "reference": "https://estrelamadora.pt/en/bem-vindo-lovro-zvonarek/",
+          "description": "Parte do conjunto de fontes para o par de290dd6eae9c780f86717d7aca8549d7aa743b30cf22fac7e813c1068094dc6. Lovro Zvonarek (SK Sturm Graz) / Lovro Zvonarek (CF Estrela da Amadora). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: CF Estrela da Amadora.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "estrelamadora.pt",
+          "reference": "https://estrelamadora.pt/en/jogador/lovro-zvonarek/",
+          "description": "Parte do conjunto de fontes para o par de290dd6eae9c780f86717d7aca8549d7aa743b30cf22fac7e813c1068094dc6. Lovro Zvonarek (SK Sturm Graz) / Lovro Zvonarek (CF Estrela da Amadora). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: CF Estrela da Amadora.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_68bf5f827401a029"
+    },
+    {
+      "candidateId": "a0ef850912192bfc2a43e62fab731f8e363d8f21bbcce53ef0daa677d3501182",
+      "decision": "same_person",
+      "justification": "Luca Pazourek (Young Violets Austria Wien) / Luca Pazourek (FK Austria Wien). Formação nos Young Violets antes de atuar pela equipe principal. Referência entre as ocorrências disponíveis no catálogo de 2026: FK Austria Wien.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "fk-austria.at",
+          "reference": "https://fk-austria.at/spieler/luca-pazourek",
+          "description": "Parte do conjunto de fontes para o par a0ef850912192bfc2a43e62fab731f8e363d8f21bbcce53ef0daa677d3501182. Luca Pazourek (Young Violets Austria Wien) / Luca Pazourek (FK Austria Wien). Formação nos Young Violets antes de atuar pela equipe principal. Referência entre as ocorrências disponíveis no catálogo de 2026: FK Austria Wien.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "fk-austria.at",
+          "reference": "https://fk-austria.at/en/news/luca-pazourek-wechselt-leihweise-nach-hartberg",
+          "description": "Parte do conjunto de fontes para o par a0ef850912192bfc2a43e62fab731f8e363d8f21bbcce53ef0daa677d3501182. Luca Pazourek (Young Violets Austria Wien) / Luca Pazourek (FK Austria Wien). Formação nos Young Violets antes de atuar pela equipe principal. Referência entre as ocorrências disponíveis no catálogo de 2026: FK Austria Wien.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_d85f132f87500057"
+    },
+    {
+      "candidateId": "cb88da145c751ff83e16cf3653fb26ddffca6ea601db19a01fda973589c1714d",
+      "decision": "same_person",
+      "justification": "Lucas Galvao (FK Austria Wien) / Lucas Galvao (Dibba Al Fujairah). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Dibba Al Fujairah.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "fk-austria.at",
+          "reference": "https://fk-austria.at/en/news/austria-verpflichtet-lucas-galv%C3%A3o",
+          "description": "Parte do conjunto de fontes para o par cb88da145c751ff83e16cf3653fb26ddffca6ea601db19a01fda973589c1714d. Lucas Galvao (FK Austria Wien) / Lucas Galvao (Dibba Al Fujairah). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Dibba Al Fujairah.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/pt/football/player/lucas-galvao/338483",
+          "description": "Parte do conjunto de fontes para o par cb88da145c751ff83e16cf3653fb26ddffca6ea601db19a01fda973589c1714d. Lucas Galvao (FK Austria Wien) / Lucas Galvao (Dibba Al Fujairah). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Dibba Al Fujairah.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_abeaabbc146bf3cb"
+    },
+    {
+      "candidateId": "6162c52903ab3efc89d738ad690d356842ac3a323b093d5defb2945966cca7df",
+      "decision": "same_person",
+      "justification": "Lucas Gourna-Douath (FC Red Bull Salzburg) / Lucas Gourna-Douath (Hull City). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Hull City.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "sports.yahoo.com",
+          "reference": "https://sports.yahoo.com/articles/lucas-gourna-douath-moves-premier-090900409.html",
+          "description": "Parte do conjunto de fontes para o par 6162c52903ab3efc89d738ad690d356842ac3a323b093d5defb2945966cca7df. Lucas Gourna-Douath (FC Red Bull Salzburg) / Lucas Gourna-Douath (Hull City). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Hull City.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "bbc.com.im",
+          "reference": "https://bbc.com.im/sport/football/articles/cvg8qgg7qg1o",
+          "description": "Parte do conjunto de fontes para o par 6162c52903ab3efc89d738ad690d356842ac3a323b093d5defb2945966cca7df. Lucas Gourna-Douath (FC Red Bull Salzburg) / Lucas Gourna-Douath (Hull City). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Hull City.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_ff1b451ad798822e"
+    },
+    {
+      "candidateId": "568305afa8b4f71d53d3008a8cefacb9b9366a82b5d5fdfdb2a3fd6ffc9def62",
+      "decision": "same_person",
+      "justification": "Lukas Fridrikas (SC Austria Lustenau) / Lukas Fridrikas (SC Rheindorf Altach). Altach depois do Lustenau, antes da saída para o Hartberg. Referência entre as ocorrências disponíveis no catálogo de 2026: SC Rheindorf Altach.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.scra.at",
+          "reference": "https://www.scra.at/news/detail/lukas-fridrikas-wechselt-ins-rheindorf",
+          "description": "Parte do conjunto de fontes para o par 568305afa8b4f71d53d3008a8cefacb9b9366a82b5d5fdfdb2a3fd6ffc9def62. Lukas Fridrikas (SC Austria Lustenau) / Lukas Fridrikas (SC Rheindorf Altach). Altach depois do Lustenau, antes da saída para o Hartberg. Referência entre as ocorrências disponíveis no catálogo de 2026: SC Rheindorf Altach.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.scra.at",
+          "reference": "https://www.scra.at/news/detail/lukas-fridrikas-verlaesst-den-scra",
+          "description": "Parte do conjunto de fontes para o par 568305afa8b4f71d53d3008a8cefacb9b9366a82b5d5fdfdb2a3fd6ffc9def62. Lukas Fridrikas (SC Austria Lustenau) / Lukas Fridrikas (SC Rheindorf Altach). Altach depois do Lustenau, antes da saída para o Hartberg. Referência entre as ocorrências disponíveis no catálogo de 2026: SC Rheindorf Altach.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_7ac96351250ba0db"
+    },
+    {
+      "candidateId": "9056222b77eb2e5636aac875befea405aae0bb0c7e7190f8a06bb4ab04434de3",
+      "decision": "same_person",
+      "justification": "Lukas Grgic (Bari) / Lukas Grgic (SK Rapid Wien). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Bari.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.tuttomercatoweb.com",
+          "reference": "https://www.tuttomercatoweb.com/serie-c/bari-rinforzo-esperienza-centrocampo-austriaco-lukas-grgic-2256326",
+          "description": "Parte do conjunto de fontes para o par 9056222b77eb2e5636aac875befea405aae0bb0c7e7190f8a06bb4ab04434de3. Lukas Grgic (Bari) / Lukas Grgic (SK Rapid Wien). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Bari.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_626f97a0171faae0"
+    },
+    {
+      "candidateId": "62a6648d6d5e108d5b1a4c3269d0469567755ff6d1f8a867c49459e0d5e13830",
+      "decision": "same_person",
+      "justification": "Lukas Malicsek (Admira Wacker) / Lukas Malicsek (SV Ried). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: SV Ried.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.svried.at",
+          "reference": "https://www.svried.at/news/lukas-malicsek-neu-bei-der-sv-oberbank-ried/",
+          "description": "Parte do conjunto de fontes para o par 62a6648d6d5e108d5b1a4c3269d0469567755ff6d1f8a867c49459e0d5e13830. Lukas Malicsek (Admira Wacker) / Lukas Malicsek (SV Ried). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: SV Ried.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_8d48239cce863a6e"
+    },
+    {
+      "candidateId": "4a5973e79ccae242d83a09f62fa9777fc7742044510a0b45b01468ed51693a40",
+      "decision": "same_person",
+      "justification": "Lukas Parger (Schwarz-Weiß Bregenz) / Lukas Parger (ASK Voitsberg). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: ASK Voitsberg.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.laola1.at",
+          "reference": "https://www.laola1.at/de/red/fussball/2--liga/news/voitsberg-holt-ex-altacher-parger-aus-der-wiener-stadtliga/",
+          "description": "Parte do conjunto de fontes para o par 4a5973e79ccae242d83a09f62fa9777fc7742044510a0b45b01468ed51693a40. Lukas Parger (Schwarz-Weiß Bregenz) / Lukas Parger (ASK Voitsberg). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: ASK Voitsberg.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_d4f1e34e011b253a"
+    },
+    {
+      "candidateId": "1228b34241e49026de6268eec0f58ada9c45930aa3b6bec97e59921f252981bf",
+      "decision": "same_person",
+      "justification": "Lukas Tursch (FC Blau-Weiß Linz) / Lukas Tursch (SKN St. Pölten). Retorno ao Blau-Weiß após o St. Pölten. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Blau-Weiß Linz.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "blauweiss-linz.at",
+          "reference": "https://blauweiss-linz.at/news/tursch-is-back/",
+          "description": "Parte do conjunto de fontes para o par 1228b34241e49026de6268eec0f58ada9c45930aa3b6bec97e59921f252981bf. Lukas Tursch (FC Blau-Weiß Linz) / Lukas Tursch (SKN St. Pölten). Retorno ao Blau-Weiß após o St. Pölten. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Blau-Weiß Linz.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_173ed6c5bb755323"
+    },
+    {
+      "candidateId": "766ae8e9df39b2a18c16df71c3d12e5273af03c704967a153ed91403ba95ea0b",
+      "decision": "same_person",
+      "justification": "Mahamadou Diarra (WSG Tirol) / Mahamadou Diarra (FC Wil 1900). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Wil 1900.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "fcwil.ch",
+          "reference": "https://fcwil.ch/2025/08/22/fc-wil-1900-verpflichtet-wunschstuermer/",
+          "description": "Parte do conjunto de fontes para o par 766ae8e9df39b2a18c16df71c3d12e5273af03c704967a153ed91403ba95ea0b. Mahamadou Diarra (WSG Tirol) / Mahamadou Diarra (FC Wil 1900). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Wil 1900.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.wsg-fussball.at",
+          "reference": "https://www.wsg-fussball.at/de/aktuelles/meldungen/3043769686.php",
+          "description": "Parte do conjunto de fontes para o par 766ae8e9df39b2a18c16df71c3d12e5273af03c704967a153ed91403ba95ea0b. Mahamadou Diarra (WSG Tirol) / Mahamadou Diarra (FC Wil 1900). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Wil 1900.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_8d442bbdd8996d87"
+    },
+    {
+      "candidateId": "f17e9ba46dd994bbfa08526d42a9de0974f2fd1698a60e4c36b8914434cc8019",
+      "decision": "same_person",
+      "justification": "Malcolm Stolt (Kalmar FF) / Malcolm Stolt (SKN St. Pölten). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Kalmar FF.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "kalmarff.se",
+          "reference": "https://kalmarff.se/malcolm-stolt-klar-for-kalmar-ff/",
+          "description": "Parte do conjunto de fontes para o par f17e9ba46dd994bbfa08526d42a9de0974f2fd1698a60e4c36b8914434cc8019. Malcolm Stolt (Kalmar FF) / Malcolm Stolt (SKN St. Pölten). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Kalmar FF.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_4ad988caddf5c885"
+    },
+    {
+      "candidateId": "138dab4b9617f624af3409e81207f2a57bea61427b0b2ee7bdf8fadff2004913",
+      "decision": "same_person",
+      "justification": "Malick Yalcouyé (Brighton & Hove Albion) / Malick Yalcouye (SK Sturm Graz). O Brighton cedeu o jogador ao Sturm. Referência entre as ocorrências disponíveis no catálogo de 2026: Brighton & Hove Albion.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "sksturm.at",
+          "reference": "https://sksturm.at/n/mittelfeld-power-fuer-den-sk-sturm",
+          "description": "Parte do conjunto de fontes para o par 138dab4b9617f624af3409e81207f2a57bea61427b0b2ee7bdf8fadff2004913. Malick Yalcouyé (Brighton & Hove Albion) / Malick Yalcouye (SK Sturm Graz). O Brighton cedeu o jogador ao Sturm. Referência entre as ocorrências disponíveis no catálogo de 2026: Brighton & Hove Albion.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.brightonandhovenews.org",
+          "reference": "https://www.brightonandhovenews.org/2025/08/14/brighton-and-hove-albion-send-teenage-midfielder-to-swansea-on-loan/",
+          "description": "Parte do conjunto de fontes para o par 138dab4b9617f624af3409e81207f2a57bea61427b0b2ee7bdf8fadff2004913. Malick Yalcouyé (Brighton & Hove Albion) / Malick Yalcouye (SK Sturm Graz). O Brighton cedeu o jogador ao Sturm. Referência entre as ocorrências disponíveis no catálogo de 2026: Brighton & Hove Albion.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_608e3c17cb47c657"
+    },
+    {
+      "candidateId": "57a51e255237a61d6af683f382fdb4fdffff9b0e32f587efc41fb76a974ca2ce",
+      "decision": "same_person",
+      "justification": "Mamadou Sangare (SK Rapid Wien) / Mamadou Sangaré (Brentford). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Brentford.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.brentfordfc.com",
+          "reference": "https://www.brentfordfc.com/en/news/first-team-brentford-mamadou-sangare-lens-club-record-transfer",
+          "description": "Parte do conjunto de fontes para o par 57a51e255237a61d6af683f382fdb4fdffff9b0e32f587efc41fb76a974ca2ce. Mamadou Sangare (SK Rapid Wien) / Mamadou Sangaré (Brentford). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Brentford.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_407d8625c8e89aa2"
+    },
+    {
+      "candidateId": "e1c551e683079adbfd4194fb95054f21f858a7baeb211484dd1c9e9e7459c7a9",
+      "decision": "same_person",
+      "justification": "Marcel Monsberger (Schwarz-Weiß Bregenz) / Marcel Monsberger (FC Vaduz). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Vaduz.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.fcvaduz.li",
+          "reference": "https://www.fcvaduz.li/news/fc-vaduz-verpflichtet-neuen-stuermer",
+          "description": "Parte do conjunto de fontes para o par e1c551e683079adbfd4194fb95054f21f858a7baeb211484dd1c9e9e7459c7a9. Marcel Monsberger (Schwarz-Weiß Bregenz) / Marcel Monsberger (FC Vaduz). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Vaduz.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_eaedd4cdec3e4c1e"
+    },
+    {
+      "candidateId": "159eb5c11d7e4ca3943a5a4834a1a916310929d22674f1cc907a894986157f8c",
+      "decision": "same_person",
+      "justification": "Marco Krainz (FC Blau-Weiß Linz) / Marco Krainz (Enosis Neon Paralimni). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Enosis Neon Paralimni.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.laola1.at",
+          "reference": "https://www.laola1.at/de/red/fussball/international/ligen-mix/news/erste-auslandsstation--marco-krainz-findet-neuen-verein/",
+          "description": "Parte do conjunto de fontes para o par 159eb5c11d7e4ca3943a5a4834a1a916310929d22674f1cc907a894986157f8c. Marco Krainz (FC Blau-Weiß Linz) / Marco Krainz (Enosis Neon Paralimni). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Enosis Neon Paralimni.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_f98fb8d135f0729e"
+    },
+    {
+      "candidateId": "e5c45ab1e0ceb85d84516725f67223bb8287842fdd36de45e046223b08a06291",
+      "decision": "same_person",
+      "justification": "Martin Moormann (FC Blau-Weiß Linz) / Martin Moormann (Motherwell). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Motherwell.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.motherwellfc.co.uk",
+          "reference": "https://www.motherwellfc.co.uk/player/martin-moormann/",
+          "description": "Parte do conjunto de fontes para o par e5c45ab1e0ceb85d84516725f67223bb8287842fdd36de45e046223b08a06291. Martin Moormann (FC Blau-Weiß Linz) / Martin Moormann (Motherwell). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Motherwell.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "blauweiss-linz.at",
+          "reference": "https://blauweiss-linz.at/news/moormann-wechselt-zum-fc-blau-weiss-linz/",
+          "description": "Parte do conjunto de fontes para o par e5c45ab1e0ceb85d84516725f67223bb8287842fdd36de45e046223b08a06291. Martin Moormann (FC Blau-Weiß Linz) / Martin Moormann (Motherwell). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Motherwell.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_29ee4031467bd9a8"
+    },
+    {
+      "candidateId": "28fba4c2ee50e832f5ada346f3df4df09c362583ff947fd455815f916e850c27",
+      "decision": "same_person",
+      "justification": "Matteo Meisl (FK Austria Wien) / Matteo Meisl (Young Violets Austria Wien). Young Violets e principal antes da transferência ao Admira. Referência entre as ocorrências disponíveis no catálogo de 2026: FK Austria Wien.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "fk-austria.at",
+          "reference": "https://fk-austria.at/en/news/matteo-meisl-joins-admira",
+          "description": "Parte do conjunto de fontes para o par 28fba4c2ee50e832f5ada346f3df4df09c362583ff947fd455815f916e850c27. Matteo Meisl (FK Austria Wien) / Matteo Meisl (Young Violets Austria Wien). Young Violets e principal antes da transferência ao Admira. Referência entre as ocorrências disponíveis no catálogo de 2026: FK Austria Wien.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_69552a9b0cedcfcd"
+    },
+    {
+      "candidateId": "43f71d80f52421c2a5075799210d09dcafdd093ee7de5c918c54df510f5cafc5",
+      "decision": "same_person",
+      "justification": "Matteo Pérez Vinlöf (GNK Dinamo Zagreb) / Matteo Perez Vinlof (FK Austria Wien). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: GNK Dinamo Zagreb.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "fcbayern.com",
+          "reference": "https://fcbayern.com/de/news/2025/06/matteo-perez-vinloef-zu-dinamo-zagreb",
+          "description": "Parte do conjunto de fontes para o par 43f71d80f52421c2a5075799210d09dcafdd093ee7de5c918c54df510f5cafc5. Matteo Pérez Vinlöf (GNK Dinamo Zagreb) / Matteo Perez Vinlof (FK Austria Wien). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: GNK Dinamo Zagreb.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_3354f61533ab17db"
+    },
+    {
+      "candidateId": "da007b6c88cf12a4e2320d329f3c8201dceb3426725f00c6fa046efe42185ace",
+      "decision": "same_person",
+      "justification": "Maurice Malone (FK Austria Wien) / Maurice Malone (Minnesota United FC). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Minnesota United FC.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.mnufc.com",
+          "reference": "https://www.mnufc.com/news/minnesota-united-signs-forward-maurice-malone",
+          "description": "Parte do conjunto de fontes para o par da007b6c88cf12a4e2320d329f3c8201dceb3426725f00c6fa046efe42185ace. Maurice Malone (FK Austria Wien) / Maurice Malone (Minnesota United FC). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Minnesota United FC.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.mlssoccer.com",
+          "reference": "https://www.mlssoccer.com/news/minnesota-united-acquire-maurice-malone-from-austrian-club",
+          "description": "Parte do conjunto de fontes para o par da007b6c88cf12a4e2320d329f3c8201dceb3426725f00c6fa046efe42185ace. Maurice Malone (FK Austria Wien) / Maurice Malone (Minnesota United FC). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Minnesota United FC.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_f84a5efbe7c7fdb2"
+    },
+    {
+      "candidateId": "9a8da4dc63a0e7150c250fc852696430947152175998fbf73700ccf973422dda",
+      "decision": "incorrect_reference",
+      "justification": "Max Johnston (SK Sturm Graz) / Max Johnston (Finn Harps). O defensor escocês do Sturm e Derby é de 2003. O jogador irlandês do Finn Harps nasceu em 2005.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "finnharps.ie",
+          "reference": "https://finnharps.ie/player/max-johnston/",
+          "description": "Parte do conjunto de fontes para o par 9a8da4dc63a0e7150c250fc852696430947152175998fbf73700ccf973422dda. Max Johnston (SK Sturm Graz) / Max Johnston (Finn Harps). O defensor escocês do Sturm e Derby é de 2003. O jogador irlandês do Finn Harps nasceu em 2005.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.dcfc.co.uk",
+          "reference": "https://www.dcfc.co.uk/teams/player/max-johnston",
+          "description": "Parte do conjunto de fontes para o par 9a8da4dc63a0e7150c250fc852696430947152175998fbf73700ccf973422dda. Max Johnston (SK Sturm Graz) / Max Johnston (Finn Harps). O defensor escocês do Sturm e Derby é de 2003. O jogador irlandês do Finn Harps nasceu em 2005.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_f87bcefb540fe556"
+    },
+    {
+      "candidateId": "0ed20796925534e49a4b242c979558bb037c1a809dfa7be129d645b06555d9ca",
+      "decision": "same_person",
+      "justification": "Maximilian Ullmann (Wolfsberger AC) / Maximilian Ullmann (Grasshopper Club Zürich). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Grasshopper Club Zürich.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.gcz.ch",
+          "reference": "https://www.gcz.ch/news/artikel/1/gc-zuerich-verpflichtet-maximilian-ullmann/",
+          "description": "Parte do conjunto de fontes para o par 0ed20796925534e49a4b242c979558bb037c1a809dfa7be129d645b06555d9ca. Maximilian Ullmann (Wolfsberger AC) / Maximilian Ullmann (Grasshopper Club Zürich). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Grasshopper Club Zürich.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_c8bf693967033b61"
+    },
+    {
+      "candidateId": "3659ee867e3c4fb8fc31754242d46d5dbe74107b0035ce709834acc51e1a0cef",
+      "decision": "same_person",
+      "justification": "Muharem Huskovic (TSV Hartberg) / Muharem Huskovic (FK Austria Wien). Cessão pelo Austria ao Hartberg já encerrada. Referência entre as ocorrências disponíveis no catálogo de 2026: FK Austria Wien.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "fk-austria.at",
+          "reference": "https://fk-austria.at/en/news/muharem-huskovi%C4%87-moves-to-blau-wei%C3%9F-linz-on-loan",
+          "description": "Parte do conjunto de fontes para o par 3659ee867e3c4fb8fc31754242d46d5dbe74107b0035ce709834acc51e1a0cef. Muharem Huskovic (TSV Hartberg) / Muharem Huskovic (FK Austria Wien). Cessão pelo Austria ao Hartberg já encerrada. Referência entre as ocorrências disponíveis no catálogo de 2026: FK Austria Wien.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "fk-austria.at",
+          "reference": "https://fk-austria.at/en/news/muki-huskovi%C4%87-extends-his-contract-and-is-loaned-to-hartberg",
+          "description": "Parte do conjunto de fontes para o par 3659ee867e3c4fb8fc31754242d46d5dbe74107b0035ce709834acc51e1a0cef. Muharem Huskovic (TSV Hartberg) / Muharem Huskovic (FK Austria Wien). Cessão pelo Austria ao Hartberg já encerrada. Referência entre as ocorrências disponíveis no catálogo de 2026: FK Austria Wien.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_a8c0fd2e7c870f32"
+    },
+    {
+      "candidateId": "f2b34cbc91cb77f516492a1551cfe7bf943a01b5277b7a04a1a4058ffaec6195",
+      "decision": "same_person",
+      "justification": "Nermin Haljeta (Floridsdorfer AC) / Nermin Haljeta (PSIM Yogyakarta). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: PSIM Yogyakarta.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "en.wikipedia.org",
+          "reference": "https://en.wikipedia.org/wiki/Nermin_Haljeta",
+          "description": "Parte do conjunto de fontes para o par f2b34cbc91cb77f516492a1551cfe7bf943a01b5277b7a04a1a4058ffaec6195. Nermin Haljeta (Floridsdorfer AC) / Nermin Haljeta (PSIM Yogyakarta). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: PSIM Yogyakarta.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.zerozero.pt",
+          "reference": "https://www.zerozero.pt/jogador/nermin-haljeta/521769?epoca_id=156",
+          "description": "Parte do conjunto de fontes para o par f2b34cbc91cb77f516492a1551cfe7bf943a01b5277b7a04a1a4058ffaec6195. Nermin Haljeta (Floridsdorfer AC) / Nermin Haljeta (PSIM Yogyakarta). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: PSIM Yogyakarta.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_7c9487f2905e23ee"
+    },
+    {
+      "candidateId": "730484fe3925188dc5e3363c30a974b3f1d967fca78ed0712a028a6ad192f4fb",
+      "decision": "different_people",
+      "justification": "Nicolás Rossi (Sportivo Ameliano) / Nicolas Rossi (Schwarz-Weiß Bregenz). O Bregenz contratou um atacante brasileiro com nacionalidade italiana. O homônimo do Ameliano é goleiro, nascido em 1998.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "sw-bregenz.at",
+          "reference": "https://sw-bregenz.at/rossi-sturmt-ab-sofort-fur-schwarzweis/",
+          "description": "Parte do conjunto de fontes para o par 730484fe3925188dc5e3363c30a974b3f1d967fca78ed0712a028a6ad192f4fb. Nicolás Rossi (Sportivo Ameliano) / Nicolas Rossi (Schwarz-Weiß Bregenz). O Bregenz contratou um atacante brasileiro com nacionalidade italiana. O homônimo do Ameliano é goleiro, nascido em 1998.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.futbolistasdelsur.com",
+          "reference": "https://www.futbolistasdelsur.com/wp-content/uploads/2024/02/Ficha-Nicolas-Rossi-FDS.pdf#page=1",
+          "description": "Parte do conjunto de fontes para o par 730484fe3925188dc5e3363c30a974b3f1d967fca78ed0712a028a6ad192f4fb. Nicolás Rossi (Sportivo Ameliano) / Nicolas Rossi (Schwarz-Weiß Bregenz). O Bregenz contratou um atacante brasileiro com nacionalidade italiana. O homônimo do Ameliano é goleiro, nascido em 1998.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29"
+    },
+    {
+      "candidateId": "3870bae7fdc984a1b5e3407ba7b1b1b86e5715a0c95493c39e87c771b2741bd9",
+      "decision": "same_person",
+      "justification": "Nik Prelec (Jagiellonia Białystok) / Nik Prelec (FK Austria Wien). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Jagiellonia Białystok.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.radio.bialystok.pl",
+          "reference": "https://www.radio.bialystok.pl/wiadomosci/index/id/262910",
+          "description": "Parte do conjunto de fontes para o par 3870bae7fdc984a1b5e3407ba7b1b1b86e5715a0c95493c39e87c771b2741bd9. Nik Prelec (Jagiellonia Białystok) / Nik Prelec (FK Austria Wien). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Jagiellonia Białystok.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.footballtransfers.com",
+          "reference": "https://www.footballtransfers.com/en/players/nik-prelec",
+          "description": "Parte do conjunto de fontes para o par 3870bae7fdc984a1b5e3407ba7b1b1b86e5715a0c95493c39e87c771b2741bd9. Nik Prelec (Jagiellonia Białystok) / Nik Prelec (FK Austria Wien). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Jagiellonia Białystok.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_b1f4e88493c60990"
+    },
+    {
+      "candidateId": "2adb3fc4926fb08c0743d670c702e6c9554857ffeb0d779005d8f69e14ef906c",
+      "decision": "different_people",
+      "justification": "Nikola Stosic (SV Ried) / Nikola Stošić (Khorazm Urgench). O jogador do Ried é meio-campista austríaco. O transferido para o Khorezm é goleiro sérvio.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "fc-istiklol.tj",
+          "reference": "https://fc-istiklol.tj/index.php?lang=en&news=7093&view=1",
+          "description": "Parte do conjunto de fontes para o par 2adb3fc4926fb08c0743d670c702e6c9554857ffeb0d779005d8f69e14ef906c. Nikola Stosic (SV Ried) / Nikola Stošić (Khorazm Urgench). O jogador do Ried é meio-campista austríaco. O transferido para o Khorezm é goleiro sérvio.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.svried.at",
+          "reference": "https://www.svried.at/news/nikola-stosic-verlaengert-um-weitere-zwei-jahre/",
+          "description": "Parte do conjunto de fontes para o par 2adb3fc4926fb08c0743d670c702e6c9554857ffeb0d779005d8f69e14ef906c. Nikola Stosic (SV Ried) / Nikola Stošić (Khorazm Urgench). O jogador do Ried é meio-campista austríaco. O transferido para o Khorezm é goleiro sérvio.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29"
+    },
+    {
+      "candidateId": "344df09cb8cb80f0e734afe2944bd52b5f789d213330be99f2b3f881bb80b9f7",
+      "decision": "same_person",
+      "justification": "Osarenren Okungbowa (WSG Tirol) / Osarenren Okungbowa (Lamphun Warriors). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Lamphun Warriors.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.fussballeuropa.com",
+          "reference": "https://www.fussballeuropa.com/spieler/osarenren-okungbowa/transfers",
+          "description": "Parte do conjunto de fontes para o par 344df09cb8cb80f0e734afe2944bd52b5f789d213330be99f2b3f881bb80b9f7. Osarenren Okungbowa (WSG Tirol) / Osarenren Okungbowa (Lamphun Warriors). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Lamphun Warriors.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/osarenren-okungbowa/289261",
+          "description": "Parte do conjunto de fontes para o par 344df09cb8cb80f0e734afe2944bd52b5f789d213330be99f2b3f881bb80b9f7. Osarenren Okungbowa (WSG Tirol) / Osarenren Okungbowa (Lamphun Warriors). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Lamphun Warriors.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_feaedbeb15319b8d"
+    },
+    {
+      "candidateId": "3c78acb0d661b711c0995c29451d2fa68eaaa3590d3b0c38f3533951cde7c9de",
+      "decision": "same_person",
+      "justification": "Oscar Gloukh (AFC Ajax) / Oscar Gloukh (FC Red Bull Salzburg). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: AFC Ajax.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "english.ajax.nl",
+          "reference": "https://english.ajax.nl/articles/ajax-and-rb-salzburg-reach-agreement-on-oscar-gloukh/",
+          "description": "Parte do conjunto de fontes para o par 3c78acb0d661b711c0995c29451d2fa68eaaa3590d3b0c38f3533951cde7c9de. Oscar Gloukh (AFC Ajax) / Oscar Gloukh (FC Red Bull Salzburg). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: AFC Ajax.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_104c0176d13a3797"
+    },
+    {
+      "candidateId": "55e4aac2dccf475af1ed169121bd75dd215873ababe5f38a6ba3fca758ed71cf",
+      "decision": "same_person",
+      "justification": "Patrick Schmidt (Admira Wacker) / Patrick Schmidt (First Vienna FC). O austríaco do Admira que se transferiu para o First Vienna difere do alemão do Saarbrücken. Referência entre as ocorrências disponíveis no catálogo de 2026: First Vienna FC.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.firstviennafc.at",
+          "reference": "https://www.firstviennafc.at/news/2024-06-17/vienna-verpflichtet-stuermer-patrick-schmidt.html",
+          "description": "Parte do conjunto de fontes para o par 55e4aac2dccf475af1ed169121bd75dd215873ababe5f38a6ba3fca758ed71cf. Patrick Schmidt (Admira Wacker) / Patrick Schmidt (First Vienna FC). O austríaco do Admira que se transferiu para o First Vienna difere do alemão do Saarbrücken. Referência entre as ocorrências disponíveis no catálogo de 2026: First Vienna FC.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_82017d2877849d32"
+    },
+    {
+      "candidateId": "469a16cf6c83004d332f3bd0235eeeb890080b7de063a528885bca8a7d8234cd",
+      "decision": "same_person",
+      "justification": "Paul Gobara (FC Hertha Wels) / Paul Gobara (SK Rapid Wien II). Formação no Rapid II e permanência anunciada no Wels. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Hertha Wels.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.fc-hertha.at",
+          "reference": "https://www.fc-hertha.at/paul-gobara-bleibt-beim-fc-hertha-wels/",
+          "description": "Parte do conjunto de fontes para o par 469a16cf6c83004d332f3bd0235eeeb890080b7de063a528885bca8a7d8234cd. Paul Gobara (FC Hertha Wels) / Paul Gobara (SK Rapid Wien II). Formação no Rapid II e permanência anunciada no Wels. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Hertha Wels.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "assets.skrapid.at",
+          "reference": "https://assets.skrapid.at/media/4c/93/1f/0222rap-magazin-web-gesamt-rd.pdf#page=11",
+          "description": "Parte do conjunto de fontes para o par 469a16cf6c83004d332f3bd0235eeeb890080b7de063a528885bca8a7d8234cd. Paul Gobara (FC Hertha Wels) / Paul Gobara (SK Rapid Wien II). Formação no Rapid II e permanência anunciada no Wels. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Hertha Wels.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_35735791dfbbb772"
+    },
+    {
+      "candidateId": "165b73eb46385339a04c64d30ad97b37107aef73a8e36305a416e81d045707f8",
+      "decision": "same_person",
+      "justification": "Philipp Ziereis (LASK) / Philipp Ziereis (Melbourne Victory). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Melbourne Victory.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "melbournevictory.com.au",
+          "reference": "https://melbournevictory.com.au/news/victory-land-german-centre-back-ziereis/",
+          "description": "Parte do conjunto de fontes para o par 165b73eb46385339a04c64d30ad97b37107aef73a8e36305a416e81d045707f8. Philipp Ziereis (LASK) / Philipp Ziereis (Melbourne Victory). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Melbourne Victory.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_7567f7cf984811a8"
+    },
+    {
+      "candidateId": "cb27354a5461c1a5f1d29ca3ebdbbc6284f153c8dd5f39452514332f809268dc",
+      "decision": "same_person",
+      "justification": "Raphael Sallinger (TSV Hartberg) / Raphael Sallinger (Hibernian). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Hibernian.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "sport.orf.at",
+          "reference": "https://sport.orf.at/stories/3142100/",
+          "description": "Parte do conjunto de fontes para o par cb27354a5461c1a5f1d29ca3ebdbbc6284f153c8dd5f39452514332f809268dc. Raphael Sallinger (TSV Hartberg) / Raphael Sallinger (Hibernian). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Hibernian.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "news.stv.tv",
+          "reference": "https://news.stv.tv/sport/hibernian-complete-signing-of-austrian-goalkeeper-raphael-sallinger",
+          "description": "Parte do conjunto de fontes para o par cb27354a5461c1a5f1d29ca3ebdbbc6284f153c8dd5f39452514332f809268dc. Raphael Sallinger (TSV Hartberg) / Raphael Sallinger (Hibernian). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Hibernian.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_7fae489226a25580"
+    },
+    {
+      "candidateId": "4b5b99117ba65597a83f92fa446d0a53c00865ac13fbec63899b18d203122ec2",
+      "decision": "same_person",
+      "justification": "Reinhard Young (Admira Wacker) / Reinhard Young (NK Brinje Grosuplje). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: NK Brinje Grosuplje.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.deradmiraner.at",
+          "reference": "https://www.deradmiraner.at/2026/09/01/september-2026/",
+          "description": "Parte do conjunto de fontes para o par 4b5b99117ba65597a83f92fa446d0a53c00865ac13fbec63899b18d203122ec2. Reinhard Young (Admira Wacker) / Reinhard Young (NK Brinje Grosuplje). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: NK Brinje Grosuplje.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/reinhard-young/1472782",
+          "description": "Parte do conjunto de fontes para o par 4b5b99117ba65597a83f92fa446d0a53c00865ac13fbec63899b18d203122ec2. Reinhard Young (Admira Wacker) / Reinhard Young (NK Brinje Grosuplje). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: NK Brinje Grosuplje.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_c16a268720c8badd"
+    },
+    {
+      "candidateId": "558fd4476952175b13998709559f74e1dc515050ca45559f706f464248edef8a",
+      "decision": "same_person",
+      "justification": "Romeo Vucic (Grazer AK) / Romeo Vucic (Young Violets Austria Wien). Passagem pela formação do Austria e pelo GAK. Referência entre as ocorrências disponíveis no catálogo de 2026: Grazer AK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "fk-austria.at",
+          "reference": "https://fk-austria.at/news/romeo-vu%C4%8Di%C4%87-wechselt-zum-fc-blau-wei%C3%9F-linz",
+          "description": "Parte do conjunto de fontes para o par 558fd4476952175b13998709559f74e1dc515050ca45559f706f464248edef8a. Romeo Vucic (Grazer AK) / Romeo Vucic (Young Violets Austria Wien). Passagem pela formação do Austria e pelo GAK. Referência entre as ocorrências disponíveis no catálogo de 2026: Grazer AK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_b63692c165428aa1"
+    },
+    {
+      "candidateId": "0651a47eac0175d1410f6f48bac8b699711432283819bfd45b85c0ab3bbaac6f",
+      "decision": "same_person",
+      "justification": "Senad Mustafic (SK Sturm Graz II) / Senad Mustafić (NK Osijek). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: NK Osijek.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "nk-osijek.hr",
+          "reference": "https://nk-osijek.hr/vijesti/36843/potpisao-senad-mustafic/",
+          "description": "Parte do conjunto de fontes para o par 0651a47eac0175d1410f6f48bac8b699711432283819bfd45b85c0ab3bbaac6f. Senad Mustafic (SK Sturm Graz II) / Senad Mustafić (NK Osijek). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: NK Osijek.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_c02fb39753533135"
+    },
+    {
+      "candidateId": "d3a9991a4b0ad0b306461ba11bdb05afe168e121254897b52d26836f8da52e86",
+      "decision": "same_person",
+      "justification": "Serge-Philippe Raux-Yao (SK Rapid Wien) / Serge-Philippe Raux-Yao (Rodez AF). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: SK Rapid Wien.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "presse.skrapid.com",
+          "reference": "https://presse.skrapid.com/news-sk-rapid-mediainfo-0732024-erste-neuverpflichtung-fuer-die-saison-202425-kommt-aus-frankreich?id=199698&l=deutsch&menueid=899",
+          "description": "Parte do conjunto de fontes para o par d3a9991a4b0ad0b306461ba11bdb05afe168e121254897b52d26836f8da52e86. Serge-Philippe Raux-Yao (SK Rapid Wien) / Serge-Philippe Raux-Yao (Rodez AF). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: SK Rapid Wien.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_b7b647e45293eab1"
+    },
+    {
+      "candidateId": "38705811537dad86b1ca9f509f55664439e420dc459cccd0bf0dfb89de41963a",
+      "decision": "same_person",
+      "justification": "Simon Nesler-Täubl (SC Austria Lustenau) / Simon Nesler-Täubl (SV Austria Salzburg). Cessão ao Austria Salzburg prorrogada até 2027. Referência entre as ocorrências disponíveis no catálogo de 2026: SV Austria Salzburg.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.austria-salzburg.at",
+          "reference": "https://www.austria-salzburg.at/aktuelles/simon-nesler-taeubl-verlaengert-seinen-leihvertrag-bis-2027/",
+          "description": "Parte do conjunto de fontes para o par 38705811537dad86b1ca9f509f55664439e420dc459cccd0bf0dfb89de41963a. Simon Nesler-Täubl (SC Austria Lustenau) / Simon Nesler-Täubl (SV Austria Salzburg). Cessão ao Austria Salzburg prorrogada até 2027. Referência entre as ocorrências disponíveis no catálogo de 2026: SV Austria Salzburg.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.austria-lustenau.at",
+          "reference": "https://www.austria-lustenau.at/news/club/nesler-taeubl-verlaengert-vorzeitig-wechselt-per-leihe-nach-salzburg",
+          "description": "Parte do conjunto de fontes para o par 38705811537dad86b1ca9f509f55664439e420dc459cccd0bf0dfb89de41963a. Simon Nesler-Täubl (SC Austria Lustenau) / Simon Nesler-Täubl (SV Austria Salzburg). Cessão ao Austria Salzburg prorrogada até 2027. Referência entre as ocorrências disponíveis no catálogo de 2026: SV Austria Salzburg.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_b88ffab31854c3b5"
+    },
+    {
+      "candidateId": "181cfa1351f02237c04e079948ad0879f5aa4abce5d87f4d0c112b869fdbd00c",
+      "decision": "same_person",
+      "justification": "Soumaila Diabate (FC Liefering) / Soumaila Diabate (FC Blau-Weiß Linz). Passagem pelo Liefering anterior à cessão ao Blau-Weiß. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Blau-Weiß Linz.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "blauweiss-linz.at",
+          "reference": "https://blauweiss-linz.at/news/neuigkeiten/mittelfeldpower-fuer-die-blau-weissen/",
+          "description": "Parte do conjunto de fontes para o par 181cfa1351f02237c04e079948ad0879f5aa4abce5d87f4d0c112b869fdbd00c. Soumaila Diabate (FC Liefering) / Soumaila Diabate (FC Blau-Weiß Linz). Passagem pelo Liefering anterior à cessão ao Blau-Weiß. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Blau-Weiß Linz.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.salzkammergut-rundblick.at",
+          "reference": "https://www.salzkammergut-rundblick.at/aktuelles/000007__news__64286.htm",
+          "description": "Parte do conjunto de fontes para o par 181cfa1351f02237c04e079948ad0879f5aa4abce5d87f4d0c112b869fdbd00c. Soumaila Diabate (FC Liefering) / Soumaila Diabate (FC Blau-Weiß Linz). Passagem pelo Liefering anterior à cessão ao Blau-Weiß. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Blau-Weiß Linz.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_bfd060c2017ffc7e"
+    },
+    {
+      "candidateId": "eb217bd5bc82aae84423acba577668d642c32508bf1fe583238c7a89cc8a923e",
+      "decision": "same_person",
+      "justification": "Stefan Feiertag (SKU Amstetten) / Stefan Feiertag (ŁKS Łódź). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: ŁKS Łódź.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "lkslodz.pl",
+          "reference": "https://lkslodz.pl/aktualnosci/stefan-feiertag-w-lks/",
+          "description": "Parte do conjunto de fontes para o par eb217bd5bc82aae84423acba577668d642c32508bf1fe583238c7a89cc8a923e. Stefan Feiertag (SKU Amstetten) / Stefan Feiertag (ŁKS Łódź). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: ŁKS Łódź.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "lodzkisport.pl",
+          "reference": "https://lodzkisport.pl/pilka-nozna/lks-ma-nowego-napastnika-prosto-z-austrii/ODM5M0YzQTQzMEMyNGIw",
+          "description": "Parte do conjunto de fontes para o par eb217bd5bc82aae84423acba577668d642c32508bf1fe583238c7a89cc8a923e. Stefan Feiertag (SKU Amstetten) / Stefan Feiertag (ŁKS Łódź). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: ŁKS Łódź.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_2d98d56299ba1b50"
+    },
+    {
+      "candidateId": "1f778e3d7227e539dea88ff719b2597cdbc08289024ef5275d87bd49a8dfa6e2",
+      "decision": "same_person",
+      "justification": "Stefan Skrbo (WSG Tirol) / Stefan Skrbo (FC Spartak Trnava). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Spartak Trnava.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.wsg-fussball.at",
+          "reference": "https://www.wsg-fussball.at/de/aktuelles/meldungen/1571139651.php",
+          "description": "Parte do conjunto de fontes para o par 1f778e3d7227e539dea88ff719b2597cdbc08289024ef5275d87bd49a8dfa6e2. Stefan Skrbo (WSG Tirol) / Stefan Skrbo (FC Spartak Trnava). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Spartak Trnava.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.at",
+          "reference": "https://www.transfermarkt.at/nach-wsg-abschied-angreifer-skrbo-wechselt-zu-spartak-trnava/view/news/455559",
+          "description": "Parte do conjunto de fontes para o par 1f778e3d7227e539dea88ff719b2597cdbc08289024ef5275d87bd49a8dfa6e2. Stefan Skrbo (WSG Tirol) / Stefan Skrbo (FC Spartak Trnava). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Spartak Trnava.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_80e25e0f5bf9f0b8"
+    },
+    {
+      "candidateId": "a7ffb246a81a3d4876350e7e6de3968887abb03336016496e9647e781c9ec69a",
+      "decision": "same_person",
+      "justification": "Thomas Mayer (SKU Amstetten) / Thomas Mayer (SV Ried). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: SKU Amstetten.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sku-amstetten.at",
+          "reference": "https://www.sku-amstetten.at/aktuelles/news/details/personalnews",
+          "description": "Parte do conjunto de fontes para o par a7ffb246a81a3d4876350e7e6de3968887abb03336016496e9647e781c9ec69a. Thomas Mayer (SKU Amstetten) / Thomas Mayer (SV Ried). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: SKU Amstetten.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.ligaportal.at",
+          "reference": "https://www.ligaportal.at/2-liga/allgemein/7226-sku-amstetten-rueckkehrer-will-zeigen-wofuer-wir-stehen",
+          "description": "Parte do conjunto de fontes para o par a7ffb246a81a3d4876350e7e6de3968887abb03336016496e9647e781c9ec69a. Thomas Mayer (SKU Amstetten) / Thomas Mayer (SV Ried). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: SKU Amstetten.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_5b2f9a0429e33738"
+    },
+    {
+      "candidateId": "7960eb8d8fe1a2bb164f212b69dc5d686f2c189f1170e4af988088b28a54d7ff",
+      "decision": "same_person",
+      "justification": "Tio Cipot (Grazer AK) / Tio Cipot (NK Maribor). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: NK Maribor.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.grazerak.at",
+          "reference": "https://www.grazerak.at/aktuelles/saison-25-26-gak-cipot-aufloesung-leihe",
+          "description": "Parte do conjunto de fontes para o par 7960eb8d8fe1a2bb164f212b69dc5d686f2c189f1170e4af988088b28a54d7ff. Tio Cipot (Grazer AK) / Tio Cipot (NK Maribor). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: NK Maribor.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_2aa2db852e84d3e5"
+    },
+    {
+      "candidateId": "0148c7afb524a0e5bfe9f0e973150d47e9b0d8bf1b6db2f8b7d65adac46ab1aa",
+      "decision": "same_person",
+      "justification": "Tobias Hedl (SK Rapid Wien II) / Tobias Hedl (SV Zulte Waregem). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: SV Zulte Waregem.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.essevee.be",
+          "reference": "https://www.essevee.be/nl/speler/a-kern-tobias-hedl",
+          "description": "Parte do conjunto de fontes para o par 0148c7afb524a0e5bfe9f0e973150d47e9b0d8bf1b6db2f8b7d65adac46ab1aa. Tobias Hedl (SK Rapid Wien II) / Tobias Hedl (SV Zulte Waregem). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: SV Zulte Waregem.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "presse.skrapid.com",
+          "reference": "https://presse.skrapid.com/news-sk-rapid-mediainfo-0032025-tobias-hedl-wechselt-per-leihe-nach-belgien?id=211136&l=deutsch&menueid=893",
+          "description": "Parte do conjunto de fontes para o par 0148c7afb524a0e5bfe9f0e973150d47e9b0d8bf1b6db2f8b7d65adac46ab1aa. Tobias Hedl (SK Rapid Wien II) / Tobias Hedl (SV Zulte Waregem). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: SV Zulte Waregem.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_b70ca01dac194e25"
+    },
+    {
+      "candidateId": "dc60c66e404d41a4f61ad4672821eefeed2e7de555e4e86baf0e95a440345625",
+      "decision": "same_person",
+      "justification": "Tochi Chukwuani (SK Sturm Graz) / Tochi Chukwuani (Rangers). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Rangers.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.rangers.co.uk",
+          "reference": "https://www.rangers.co.uk/article/rangers-announce-signing-of-tochi-chukwuani/6AJZNGPM3gzyusTAMWEkV1",
+          "description": "Parte do conjunto de fontes para o par dc60c66e404d41a4f61ad4672821eefeed2e7de555e4e86baf0e95a440345625. Tochi Chukwuani (SK Sturm Graz) / Tochi Chukwuani (Rangers). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: Rangers.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_f2d714ec56fd6c24"
+    },
+    {
+      "candidateId": "0e39fc03be5d79e943312b384c578c20b4b4694d151cc9d27da2a7de23cb6676",
+      "decision": "same_person",
+      "justification": "Valentin Akrap (NK Varaždin) / Valentin Akrap (FC Hertha Wels). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: NK Varaždin.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "varazdin.club",
+          "reference": "https://varazdin.club/2026/09/valentin-akrap-novi-je-igrac-varazdina/",
+          "description": "Parte do conjunto de fontes para o par 0e39fc03be5d79e943312b384c578c20b4b4694d151cc9d27da2a7de23cb6676. Valentin Akrap (NK Varaždin) / Valentin Akrap (FC Hertha Wels). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: NK Varaždin.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_1198bdab88c674a6"
+    },
+    {
+      "candidateId": "e1b0aab835374d9b010eeb23302a3f460ed8990909045af7ba6763095f8debfa",
+      "decision": "same_person",
+      "justification": "Valon Berisha (FC Zürich) / Valon Berisha (LASK). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Zürich.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.lask.at",
+          "reference": "https://www.lask.at/de/m/news/valon-berisha-wechselt-in-die-schweiz",
+          "description": "Parte do conjunto de fontes para o par e1b0aab835374d9b010eeb23302a3f460ed8990909045af7ba6763095f8debfa. Valon Berisha (FC Zürich) / Valon Berisha (LASK). O histórico esportivo nas fontes anexas vincula os dois registros. Referência entre as ocorrências disponíveis no catálogo de 2026: FC Zürich.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_771af3e5de16bd25"
+    },
+    {
+      "candidateId": "fccf78462021fdedeac9fac3397dda6d0d4bf9dbc305da298e2b3cd853061d10",
+      "decision": "incorrect_reference",
+      "justification": "Cheick Diabate (St Johnstone) / Cheick Mamadou Diabate (Wolfsberger AC). A referência de Cheick Mamadou Diabaté, de 2004, foi reutilizada para o homônimo inglês de 2002 que passou pelo Exeter e pelo St Johnstone.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "careerscout.gg",
+          "reference": "https://careerscout.gg/fc26/players/cheick-mamadou-diabate/70869",
+          "description": "Parte do conjunto de fontes para o par fccf78462021fdedeac9fac3397dda6d0d4bf9dbc305da298e2b3cd853061d10. Cheick Diabate (St Johnstone) / Cheick Mamadou Diabate (Wolfsberger AC). A referência de Cheick Mamadou Diabaté, de 2004, foi reutilizada para o homônimo inglês de 2002 que passou pelo Exeter e pelo St Johnstone.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.zerozero.pt",
+          "reference": "https://www.zerozero.pt/jogador/cheick-diabate/3650641",
+          "description": "Parte do conjunto de fontes para o par fccf78462021fdedeac9fac3397dda6d0d4bf9dbc305da298e2b3cd853061d10. Cheick Diabate (St Johnstone) / Cheick Mamadou Diabate (Wolfsberger AC). A referência de Cheick Mamadou Diabaté, de 2004, foi reutilizada para o homônimo inglês de 2002 que passou pelo Exeter e pelo St Johnstone.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.perthstjohnstonefc.co.uk",
+          "reference": "https://www.perthstjohnstonefc.co.uk/player/cheick-diabate/",
+          "description": "Parte do conjunto de fontes para o par fccf78462021fdedeac9fac3397dda6d0d4bf9dbc305da298e2b3cd853061d10. Cheick Diabate (St Johnstone) / Cheick Mamadou Diabate (Wolfsberger AC). A referência de Cheick Mamadou Diabaté, de 2004, foi reutilizada para o homônimo inglês de 2002 que passou pelo Exeter e pelo St Johnstone.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "en.wikipedia.org",
+          "reference": "https://en.wikipedia.org/wiki/Cheick_Diabate_%28footballer%2C_born_2002%29",
+          "description": "Parte do conjunto de fontes para o par fccf78462021fdedeac9fac3397dda6d0d4bf9dbc305da298e2b3cd853061d10. Cheick Diabate (St Johnstone) / Cheick Mamadou Diabate (Wolfsberger AC). A referência de Cheick Mamadou Diabaté, de 2004, foi reutilizada para o homônimo inglês de 2002 que passou pelo Exeter e pelo St Johnstone.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_0caca6d16f9313c0"
+    },
+    {
+      "candidateId": "b052a69fdb04dac2e84737deab980e6a6cbd47a12d03d75351cc830f3fbf603d",
+      "decision": "incorrect_reference",
+      "justification": "David Kaiki (Batman Petrolspor) / David Flores (Schwarz-Weiß Bregenz). David Flores Martín do Bregenz e David Kaiki Flores da Silva do Batman Petrolspor têm nomes completos e históricos distintos.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.tff.org",
+          "reference": "https://www.tff.org/Default.aspx?kisiId=2935343&pageId=526",
+          "description": "Parte do conjunto de fontes para o par b052a69fdb04dac2e84737deab980e6a6cbd47a12d03d75351cc830f3fbf603d. David Kaiki (Batman Petrolspor) / David Flores (Schwarz-Weiß Bregenz). David Flores Martín do Bregenz e David Kaiki Flores da Silva do Batman Petrolspor têm nomes completos e históricos distintos.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "sw-bregenz.at",
+          "reference": "https://sw-bregenz.at/author/benjamin-fogarasi/page/41/",
+          "description": "Parte do conjunto de fontes para o par b052a69fdb04dac2e84737deab980e6a6cbd47a12d03d75351cc830f3fbf603d. David Kaiki (Batman Petrolspor) / David Flores (Schwarz-Weiß Bregenz). David Flores Martín do Bregenz e David Kaiki Flores da Silva do Batman Petrolspor têm nomes completos e históricos distintos.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_67757949d0658876"
+    },
+    {
+      "candidateId": "97da5fef9ccea13d973b075f9ae6be6c788212f6c0264bc4c1f4c0b59adc013e",
+      "decision": "same_person",
+      "justification": "Ange Ahoussou (Pau FC) / Kouadio Ahoussou (SK Rapid Wien II). Kouadio Guy Ange Ahoussou passou pelo Pau e pelo Rapid. Referência entre as ocorrências disponíveis no catálogo de 2026: SK Rapid Wien II.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "fbref.com",
+          "reference": "https://fbref.com/en/players/6449f935/Ange-Ahoussou",
+          "description": "Parte do conjunto de fontes para o par 97da5fef9ccea13d973b075f9ae6be6c788212f6c0264bc4c1f4c0b59adc013e. Ange Ahoussou (Pau FC) / Kouadio Ahoussou (SK Rapid Wien II). Kouadio Guy Ange Ahoussou passou pelo Pau e pelo Rapid. Referência entre as ocorrências disponíveis no catálogo de 2026: SK Rapid Wien II.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "presse.skrapid.com",
+          "reference": "https://presse.skrapid.com/news-sk-rapid-mediainfo-0232025-ange-ahoussou-sk-rapid?id=212319&imageid=839211&l=deutsch&menueid=899",
+          "description": "Parte do conjunto de fontes para o par 97da5fef9ccea13d973b075f9ae6be6c788212f6c0264bc4c1f4c0b59adc013e. Ange Ahoussou (Pau FC) / Kouadio Ahoussou (SK Rapid Wien II). Kouadio Guy Ange Ahoussou passou pelo Pau e pelo Rapid. Referência entre as ocorrências disponíveis no catálogo de 2026: SK Rapid Wien II.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_ea9d076eaf1f41a9"
+    },
+    {
+      "candidateId": "bd82385660527afb5e5eb2d8d125ced6f9b10b061bb05943ff09f204c5cdbb9f",
+      "decision": "same_person",
+      "justification": "Dorgeles Nene (Fenerbahçe) / Nene Dorgeles (FC Red Bull Salzburg). O Salzburg confirmou a transferência ao Fenerbahçe. Referência entre as ocorrências disponíveis no catálogo de 2026: Fenerbahçe.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.redbullsalzburg.at",
+          "reference": "https://www.redbullsalzburg.at/en/recent/news/dorgeles-nene-wechselt-zu-fenerbahce",
+          "description": "Parte do conjunto de fontes para o par bd82385660527afb5e5eb2d8d125ced6f9b10b061bb05943ff09f204c5cdbb9f. Dorgeles Nene (Fenerbahçe) / Nene Dorgeles (FC Red Bull Salzburg). O Salzburg confirmou a transferência ao Fenerbahçe. Referência entre as ocorrências disponíveis no catálogo de 2026: Fenerbahçe.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_49484799f23e6552"
+    },
+    {
+      "candidateId": "b014a59429c79f49c94de603457b028077990ae02ca54ca1fa2480ff44e8f3a6",
+      "decision": "incorrect_reference",
+      "justification": "Daniel Francis (FC Wacker Innsbruck) / Daniel Anyembe (Viborg FF). O nigeriano Daniel Francis nasceu em 27/09/2003. Daniel Francis Anyembe é o defensor do Viborg de 1998.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.fc-wacker-innsbruck.at",
+          "reference": "https://www.fc-wacker-innsbruck.at/maenner/kader/6a2fea5619ceff70b907a3d1",
+          "description": "Parte do conjunto de fontes para o par b014a59429c79f49c94de603457b028077990ae02ca54ca1fa2480ff44e8f3a6. Daniel Francis (FC Wacker Innsbruck) / Daniel Anyembe (Viborg FF). O nigeriano Daniel Francis nasceu em 27/09/2003. Daniel Francis Anyembe é o defensor do Viborg de 1998.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "footprospects.com",
+          "reference": "https://footprospects.com/en/player/59828/daniel-anyembe",
+          "description": "Parte do conjunto de fontes para o par b014a59429c79f49c94de603457b028077990ae02ca54ca1fa2480ff44e8f3a6. Daniel Francis (FC Wacker Innsbruck) / Daniel Anyembe (Viborg FF). O nigeriano Daniel Francis nasceu em 27/09/2003. Daniel Francis Anyembe é o defensor do Viborg de 1998.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_4f0ae4323cc53945"
+    },
+    {
+      "candidateId": "ea486847c899368e2e0db976dc37425acfc0d2e8ec81f08a0f504427f117d2ec",
+      "decision": "incorrect_reference",
+      "justification": "Cheick Mamadou Diabate (Wolfsberger AC) / Cheick Diabate (Exeter City). A referência de Cheick Mamadou Diabaté, de 2004, foi reutilizada para o homônimo inglês de 2002 que passou pelo Exeter e pelo St Johnstone.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "careerscout.gg",
+          "reference": "https://careerscout.gg/fc26/players/cheick-mamadou-diabate/70869",
+          "description": "Parte do conjunto de fontes para o par ea486847c899368e2e0db976dc37425acfc0d2e8ec81f08a0f504427f117d2ec. Cheick Mamadou Diabate (Wolfsberger AC) / Cheick Diabate (Exeter City). A referência de Cheick Mamadou Diabaté, de 2004, foi reutilizada para o homônimo inglês de 2002 que passou pelo Exeter e pelo St Johnstone.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.zerozero.pt",
+          "reference": "https://www.zerozero.pt/jogador/cheick-diabate/3650641",
+          "description": "Parte do conjunto de fontes para o par ea486847c899368e2e0db976dc37425acfc0d2e8ec81f08a0f504427f117d2ec. Cheick Mamadou Diabate (Wolfsberger AC) / Cheick Diabate (Exeter City). A referência de Cheick Mamadou Diabaté, de 2004, foi reutilizada para o homônimo inglês de 2002 que passou pelo Exeter e pelo St Johnstone.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.perthstjohnstonefc.co.uk",
+          "reference": "https://www.perthstjohnstonefc.co.uk/player/cheick-diabate/",
+          "description": "Parte do conjunto de fontes para o par ea486847c899368e2e0db976dc37425acfc0d2e8ec81f08a0f504427f117d2ec. Cheick Mamadou Diabate (Wolfsberger AC) / Cheick Diabate (Exeter City). A referência de Cheick Mamadou Diabaté, de 2004, foi reutilizada para o homônimo inglês de 2002 que passou pelo Exeter e pelo St Johnstone.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "en.wikipedia.org",
+          "reference": "https://en.wikipedia.org/wiki/Cheick_Diabate_%28footballer%2C_born_2002%29",
+          "description": "Parte do conjunto de fontes para o par ea486847c899368e2e0db976dc37425acfc0d2e8ec81f08a0f504427f117d2ec. Cheick Mamadou Diabate (Wolfsberger AC) / Cheick Diabate (Exeter City). A referência de Cheick Mamadou Diabaté, de 2004, foi reutilizada para o homônimo inglês de 2002 que passou pelo Exeter e pelo St Johnstone.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_df4f91c889f3744f"
+    },
+    {
+      "candidateId": "9bcb39f9ce5acf076a5c81a9649c4a1aa87cb6157b310c7e8b26df10135d50ba",
+      "decision": "same_person",
+      "justification": "Dion Drena Beljo (GNK Dinamo Zagreb) / Dion Beljo (SK Rapid Wien). O atacante do Dinamo passou pelo Rapid por empréstimo. Referência entre as ocorrências disponíveis no catálogo de 2026: GNK Dinamo Zagreb.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "en.wikipedia.org",
+          "reference": "https://en.wikipedia.org/wiki/Dion_Drena_Beljo",
+          "description": "Parte do conjunto de fontes para o par 9bcb39f9ce5acf076a5c81a9649c4a1aa87cb6157b310c7e8b26df10135d50ba. Dion Drena Beljo (GNK Dinamo Zagreb) / Dion Beljo (SK Rapid Wien). O atacante do Dinamo passou pelo Rapid por empréstimo. Referência entre as ocorrências disponíveis no catálogo de 2026: GNK Dinamo Zagreb.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "sports.yahoo.com",
+          "reference": "https://sports.yahoo.com/articles/newcastle-united-consider-january-signing-120839131.html",
+          "description": "Parte do conjunto de fontes para o par 9bcb39f9ce5acf076a5c81a9649c4a1aa87cb6157b310c7e8b26df10135d50ba. Dion Drena Beljo (GNK Dinamo Zagreb) / Dion Beljo (SK Rapid Wien). O atacante do Dinamo passou pelo Rapid por empréstimo. Referência entre as ocorrências disponíveis no catálogo de 2026: GNK Dinamo Zagreb.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-004 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_921c21f7915b6a89"
+    }
+  ],
+  "playerHistory": {
+    "coverage": 560,
+    "statistics": null,
+    "reason": "Sem série histórica individual verificável na origem. Não estimar."
+  }
+}

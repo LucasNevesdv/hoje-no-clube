@@ -1,0 +1,3358 @@
+{
+  "schemaVersion": "futebas-sports-catalog-v1",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "confederations": [
+    {
+      "id": "uefa",
+      "name": "UEFA",
+      "evidence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/nationalassociations/aut/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "associations": [
+    {
+      "id": "oefb",
+      "name": "Österreichischer Fußball-Bund",
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "memberCountryIds": {
+        "status": "confirmed",
+        "value": [
+          "p_54e4e194d906d0bd"
+        ],
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://inside.fifa.com/associations/AUT/snapshot",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.uefa.com/nationalassociations/aut/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "countryAssociationMappings": [
+    {
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "competitions": [
+    {
+      "id": "at-bundesliga",
+      "name": "Bundesliga",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-2-liga",
+      "name": "2. Liga",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://cdn.bundesliga.at/downloads/2026-10-08/BL2-Spielbetriebsrichtlinien_ab%2001072026.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-cup",
+      "name": "ÖFB-Cup",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.oefb.at/cup/News/Cup-Rd1-Draw-Vorschau-22062026/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-supercup",
+      "name": "ÖFB-Supercup",
+      "kind": "super_cup",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.bundesliga.at/de/titel-uebersicht",
+            "edition": "1986",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-de-league",
+      "name": "Campeonato Alemão",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.skrapid.at/verein/chronik/",
+            "edition": "1940/41",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-de-cup",
+      "name": "DFB-Pokal",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1937/38",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-amateur",
+      "name": "Österreichische Amateurstaatsmeisterschaft",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.grazerak.at/geschichte/gak-1902-geschichte",
+            "edition": "1928/29",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-landesliga-steiermark",
+      "name": "2. Liga – Landesliga Steiermark",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1948/49",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-niederosterreich-2-klasse-a",
+      "name": "2. Liga – Niederösterreich 2. Klasse A",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1911/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-mitte",
+      "name": "2. Liga – Regionalliga Mitte",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1960/61",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-ost",
+      "name": "2. Liga – Regionalliga Ost",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1960/61",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-regionalliga-west",
+      "name": "2. Liga – Regionalliga West",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1961/62",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-staatsliga-b",
+      "name": "2. Liga – Staatsliga B",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1953/54",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-tauernliga",
+      "name": "2. Liga – Tauernliga",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1952/53",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-tauernliga-nord",
+      "name": "2. Liga – Tauernliga Nord",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1957/58",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "at-hist-2-liga-wien-ii-liga",
+      "name": "2. Liga – Wien II. Liga",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_54e4e194d906d0bd",
+      "associationId": {
+        "status": "confirmed",
+        "value": "oefb",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AUT/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.austriasoccer.at/menu/meisterschaft2.html",
+            "edition": "1924/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    }
+  ],
+  "editions": [
+    {
+      "id": "at-bundesliga-2026",
+      "competitionId": "at-bundesliga",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-07-31",
+          "sources": [
+            {
+              "url": "https://cdn.bundesliga.at/website_content/2026-08-12/Bundesliga-Rahmenterminplan_2026-27_Neue-Variante.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://www.rsssf.org/tableso/oost2027.html",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-31",
+          "sources": [
+            {
+              "url": "https://cdn.bundesliga.at/website_content/2026-08-12/Bundesliga-Rahmenterminplan_2026-27_Neue-Variante.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Sommer",
+              "startDate": "2026-06-23",
+              "endDate": "2026-09-03"
+            },
+            {
+              "name": "Winter",
+              "startDate": "2027-01-01",
+              "endDate": "2027-02-08"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2026-07-31",
+                "endDate": "2027-02-28"
+              }
+            },
+            {
+              "phaseId": "split",
+              "period": {
+                "startDate": "2027-03-05",
+                "endDate": "2027-05-22"
+              }
+            },
+            {
+              "phaseId": "ec-semi",
+              "period": {
+                "startDate": "2027-05-25",
+                "endDate": "2027-05-25"
+              }
+            },
+            {
+              "phaseId": "ec-final",
+              "period": {
+                "startDate": "2027-05-28",
+                "endDate": "2027-05-31"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://cdn.bundesliga.at/website_content/2026-08-12/Bundesliga-Rahmenterminplan_2026-27_Neue-Variante.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "divisionLevel": {
+        "countryId": "p_54e4e194d906d0bd",
+        "pyramidLevel": 1,
+        "sourceDivisionRecordIds": [
+          "d_b4a3f661a2817fde"
+        ]
+      },
+      "participantRoutes": [
+        {
+          "id": "at-bundesliga-entry",
+          "slots": 12,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_b4a3f661a2817fde"
+          }
+        }
+      ],
+      "format": "mixed",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Liga",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "table",
+              "name": "Bundesliga",
+              "sourceDivisionRecordIds": [
+                "d_b4a3f661a2817fde"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "head_to_head_goals_for",
+              "goal_difference",
+              "goals_for",
+              "wins",
+              "other_configured",
+              "away_goals",
+              "red_cards",
+              "yellow_cards",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        },
+        {
+          "id": "split",
+          "name": "Finaldurchgang",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "meister",
+              "name": "Meistergruppe"
+            },
+            {
+              "id": "quali",
+              "name": "Qualifikationsgruppe"
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "head_to_head_goals_for",
+              "goal_difference",
+              "goals_for",
+              "wins",
+              "other_configured",
+              "away_goals",
+              "red_cards",
+              "yellow_cards",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        },
+        {
+          "id": "ec-semi",
+          "name": "EC-Play-off Halbfinale",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "ec-semi-g",
+              "name": "EC-Play-off Halbfinale"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ec-final",
+          "name": "EC-Play-off Finale",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "ec-final-g",
+              "name": "EC-Play-off Finale"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "regular",
+          "toPhaseId": "split",
+          "advancingEntrants": 12,
+          "selection": {
+            "kind": "table_positions",
+            "positions": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        },
+        {
+          "fromPhaseId": "ec-semi",
+          "toPhaseId": "ec-final",
+          "advancingEntrants": 1,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "relegation",
+          "from": {
+            "countryId": "p_54e4e194d906d0bd",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_b4a3f661a2817fde"
+            ]
+          },
+          "to": {
+            "countryId": "p_54e4e194d906d0bd",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_8e86f266ddd2ccfd"
+            ]
+          },
+          "count": 1,
+          "selector": {
+            "kind": "annual_aggregate_places",
+            "places": [
+              12
+            ]
+          },
+          "evidence": {
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              },
+              {
+                "url": "https://cdn.bundesliga.at/downloads/2026-10-08/BL2-Spielbetriebsrichtlinien_ab%2001072026.pdf",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "sources": [
+          {
+            "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.rsssf.org/tableso/oost2027.html",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 471270000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 449250000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 426310000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 402310000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 377070000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 350370000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 321890000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 291180000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 257550000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 219860000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 175910000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 120150000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "at-2-liga-2026",
+      "competitionId": "at-2-liga",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-07-31",
+          "sources": [
+            {
+              "url": "https://cdn.bundesliga.at/website_content/2026-08-12/Bundesliga-Rahmenterminplan_2026-27_Neue-Variante.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://www.rsssf.org/tableso/oost2027.html",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-23",
+          "sources": [
+            {
+              "url": "https://cdn.bundesliga.at/website_content/2026-08-12/Bundesliga-Rahmenterminplan_2026-27_Neue-Variante.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Sommer",
+              "startDate": "2026-06-23",
+              "endDate": "2026-09-03"
+            },
+            {
+              "name": "Winter",
+              "startDate": "2027-01-01",
+              "endDate": "2027-02-08"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2026-07-31",
+                "endDate": "2027-05-23"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://cdn.bundesliga.at/website_content/2026-08-12/Bundesliga-Rahmenterminplan_2026-27_Neue-Variante.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "divisionLevel": {
+        "countryId": "p_54e4e194d906d0bd",
+        "pyramidLevel": 2,
+        "sourceDivisionRecordIds": [
+          "d_8e86f266ddd2ccfd"
+        ]
+      },
+      "participantRoutes": [
+        {
+          "id": "at-2-liga-entry",
+          "slots": 16,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_8e86f266ddd2ccfd"
+          }
+        }
+      ],
+      "format": "round_robin",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Liga",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "table",
+              "name": "2. Liga",
+              "sourceDivisionRecordIds": [
+                "d_8e86f266ddd2ccfd"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "head_to_head_goals_for",
+              "goal_difference",
+              "goals_for",
+              "wins",
+              "other_configured",
+              "away_goals",
+              "red_cards",
+              "yellow_cards",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "promotion",
+          "from": {
+            "countryId": "p_54e4e194d906d0bd",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_8e86f266ddd2ccfd"
+            ]
+          },
+          "to": {
+            "countryId": "p_54e4e194d906d0bd",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_b4a3f661a2817fde"
+            ]
+          },
+          "count": 1,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              1
+            ]
+          },
+          "evidence": {
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              },
+              {
+                "url": "https://cdn.bundesliga.at/downloads/2026-10-08/BL2-Spielbetriebsrichtlinien_ab%2001072026.pdf",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        },
+        "sources": [
+          {
+            "url": "https://cdn.bundesliga.at/downloads/2026-10-08/BL2-Spielbetriebsrichtlinien_ab%2001072026.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://cdn.bundesliga.at/downloads/2026-10-08/BL2-Spielbetriebsrichtlinien_ab%2001072026.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.rsssf.org/tableso/oost2027.html",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 149200000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 144000000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 138640000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 133100000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 127370000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 121420000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 115220000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 108730000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 101910000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 94690000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 87000000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 78690000
+              }
+            },
+            {
+              "position": 13,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 69610000
+              }
+            },
+            {
+              "position": 14,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 59420000
+              }
+            },
+            {
+              "position": 15,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 47540000
+              }
+            },
+            {
+              "position": 16,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 32470000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "at-cup-2026",
+      "competitionId": "at-cup",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-07-24",
+          "sources": [
+            {
+              "url": "https://cdn.bundesliga.at/website_content/2026-08-12/Bundesliga-Rahmenterminplan_2026-27_Neue-Variante.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://www.rsssf.org/tableso/oost2027.html",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-01",
+          "sources": [
+            {
+              "url": "https://www.oefb.at/oefb/Mediainfo/OeFB-MediaInfo-314-2026-Spielverschiebung-im-UNIQA-OeFB-Cup-Viertelfinale",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Sommer",
+              "startDate": "2026-06-23",
+              "endDate": "2026-09-03"
+            },
+            {
+              "name": "Winter",
+              "startDate": "2027-01-01",
+              "endDate": "2027-02-08"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "r64",
+              "period": {
+                "startDate": "2026-07-24",
+                "endDate": "2026-07-26"
+              }
+            },
+            {
+              "phaseId": "r32",
+              "period": {
+                "startDate": "2026-09-04",
+                "endDate": "2026-09-06"
+              }
+            },
+            {
+              "phaseId": "r16",
+              "period": {
+                "startDate": "2026-10-27",
+                "endDate": "2026-10-29"
+              }
+            },
+            {
+              "phaseId": "qf",
+              "period": {
+                "startDate": "2027-02-09",
+                "endDate": "2027-02-10"
+              }
+            },
+            {
+              "phaseId": "sf",
+              "period": {
+                "startDate": "2027-03-02",
+                "endDate": "2027-03-04"
+              }
+            },
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-05-01",
+                "endDate": "2027-05-01"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.rsssf.org/tableso/oost2027.html",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "medium"
+            },
+            {
+              "url": "https://www.oefb.at/oefb/Mediainfo/OeFB-MediaInfo-314-2026-Spielverschiebung-im-UNIQA-OeFB-Cup-Viertelfinale",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://cdn.bundesliga.at/website_content/2026-08-12/Bundesliga-Rahmenterminplan_2026-27_Neue-Variante.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "at-cup-entry",
+          "slots": "all",
+          "source": {
+            "kind": "all_country_catalog_clubs",
+            "countryId": "p_54e4e194d906d0bd",
+            "approvalRef": "official-scope-19.1"
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "r64",
+          "name": "Primeira fase",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r64-g",
+              "name": "Primeira fase"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "r32",
+          "name": "Segunda fase",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r32-g",
+              "name": "Segunda fase"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "r16",
+          "name": "Oitavas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r16-g",
+              "name": "Oitavas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "qf",
+          "name": "Quartas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "qf-g",
+              "name": "Quartas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sf",
+          "name": "Semifinal",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "sf-g",
+              "name": "Semifinal"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.rsssf.org/tableso/oost2027.html",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "r64",
+          "toPhaseId": "r32",
+          "advancingEntrants": 32,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r32",
+          "toPhaseId": "r16",
+          "advancingEntrants": 16,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r16",
+          "toPhaseId": "qf",
+          "advancingEntrants": 8,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "qf",
+          "toPhaseId": "sf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "sf",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "decisionRef": "DAT-004-Lucas-2026-12-29",
+        "rationale": "Sexta troca observada em 2026/27. Quarta janela conforme precedente de 2025/26 aceito por Lucas.",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.oefb.at/cup/News/Cup-Rd1-Draw-Vorschau-22062026/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.rsssf.org/tableso/oost2027.html",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://www.oefb.at/oefb/Mediainfo/OeFB-MediaInfo-314-2026-Spielverschiebung-im-UNIQA-OeFB-Cup-Viertelfinale",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.stfv.at/stfv/StFV-Handbuch-2025-26-PDF-5-MB-.pdf#page=186",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.wsg-fussball.at/de/aktuelles/meldungen/6350817504.php",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.woerthersee.com/en/dc-new/detail/Event/oefb-cupfinale",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        }
+      }
+    }
+  ],
+  "history": [],
+  "nationalRules": {
+    "task": "DAT-004",
+    "countryId": "p_54e4e194d906d0bd",
+    "referenceSeason": "2026/27",
+    "fixedDivisionSizes": [
+      12,
+      16
+    ],
+    "consultedAt": "2026-12-29",
+    "historicalOnly": [
+      "at-supercup",
+      "at-hist-de-league",
+      "at-hist-de-cup",
+      "at-amateur",
+      "at-hist-2-liga-landesliga-steiermark",
+      "at-hist-2-liga-niederosterreich-2-klasse-a",
+      "at-hist-2-liga-regionalliga-mitte",
+      "at-hist-2-liga-regionalliga-ost",
+      "at-hist-2-liga-regionalliga-west",
+      "at-hist-2-liga-staatsliga-b",
+      "at-hist-2-liga-tauernliga",
+      "at-hist-2-liga-tauernliga-nord",
+      "at-hist-2-liga-wien-ii-liga"
+    ],
+    "binding": "Complemento obrigatório do contrato v1. Aplicar filtros de licença, exceções de movimento, seleções europeias e ampliação da Copa antes de fechar participantes. As fichas oficiais das ligas ficam em leagueReference. D01 prevalece no jogo.",
+    "leagueReference": {
+      "season": "2026/27",
+      "authority": "Österreichische Fußball-Bundesliga e ÖFB",
+      "sources": {
+        "BL1": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+        "BL2": "https://cdn.bundesliga.at/downloads/2026-10-08/BL2-Spielbetriebsrichtlinien_ab%2001072026.pdf",
+        "summary": "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
+        "standings": "https://www.oefb.at/oefb/OeFB-Meisterschaftsregeln-gueltig-ab-01-07-2025.pdf",
+        "calendar": "https://cdn.bundesliga.at/website_content/2026-08-12/Bundesliga-Rahmenterminplan_2026-27_Neue-Variante.pdf",
+        "spring2": "https://www.2liga.at/de/news/artikel/spieltermine-der-admiral-2-liga-im-fruehjahr-2027",
+        "format": "https://www.oefbl.at/de/die-liga/derspielmodus",
+        "relegationPrecedent": "https://cdn.bundesliga.at/downloads/2024-09-16/Richtlinien-Relegations-Bewerb-BL1-BL2_ab-01072023_final.pdf"
+      },
+      "standings": {
+        "reference": "ÖFB §§8–9 e resumo oficial 2026/27",
+        "points": [
+          3,
+          1,
+          0
+        ],
+        "tieBreakers": [
+          "pontos diretos",
+          "saldo direto",
+          "gols marcados diretos",
+          "saldo geral",
+          "gols marcados gerais",
+          "vitórias",
+          "vitórias fora",
+          "gols marcados fora"
+        ],
+        "notes": "Nos empates múltiplos, usar classificação interna entre os empatados. O §9(1)(b) coloca o clube com derrota administrativa por infração ali definida atrás dos demais de mesma pontuação. Após gols fora não foi localizado outro critério oficial."
+      },
+      "first": {
+        "reference": "BL1 §§2, 3a, 3b",
+        "clubs": 12,
+        "regularRounds": 22,
+        "groups": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        ],
+        "groupRounds": 10,
+        "format": "Ida e volta tanto na fase regular quanto dentro de cada grupo. O campeão lidera o grupo superior ao fim da rodada 32.",
+        "matchesWithoutEuropePlayoff": 192,
+        "carryOver": "A partir de 2026/27 preservam-se integralmente pontos, confrontos diretos, gols, vitórias, empates, derrotas, amarelos e suspensões."
+      },
+      "second": {
+        "reference": "BL2 §§2–5",
+        "clubs": 16,
+        "rounds": 30,
+        "matches": 240,
+        "format": "Turno e returno. Os dois últimos, 15º e 16º, são os rebaixados esportivos segundo o §3(2) de 2026/27. O resumo genérico da liga ainda menciona três e diverge da norma.",
+        "reserveTeams": [
+          "SK Rapid Wien II",
+          "SK Sturm Graz II",
+          "Young Violets Austria Wien"
+        ],
+        "reserveRules": "Máximo de três reservas da D1. Não podem subir. Se a equipe principal cair da D1, a reserva vai ao último lugar e sai da D2. Até quatro atletas fora da categoria sub-23 na reserva, com exceção para goleiros. Restrição de uso após mais de 45 minutos na equipe principal na mesma rodada e regras adicionais de fim de campeonato no §5. O Liefering é tratado separadamente em movement.liefering."
+      },
+      "movement": {
+        "reference": "BL1 §2(5–7), BL2 §3, resumo da temporada",
+        "rule": "O campeão da segunda elegível e licenciado substitui o último do grupo inferior da elite. Se o campeão não puder subir, o melhor elegível entre 2º e 4º enfrenta o 12º em ida e volta. Sem elegível entre os quatro, o 12º permanece. A perda ou renúncia de licença na elite desloca o rebaixamento para o clube afetado e protege o rebaixado esportivo. Ver §3(7–8) para decisões administrativas.",
+        "historicalOnly": "O regulamento específico de repescagem encontrado traz a edição 2023/24. Lá os mandos são sorteados e há soma de gols, prorrogação de 2 × 15 na volta e pênaltis. Precedente aceito por Lucas como adaptação para o jogo."
+      },
+      "europe": {
+        "reference": "BL1 §3c e resumo oficial da temporada",
+        "season": "2027/28",
+        "baseAccess": {
+          "champion": "UCL Q2, caminho dos campeões",
+          "cupWinner": "UEL Q1",
+          "runnerUp": "UECL Q2",
+          "playoffWinner": "UECL Q2"
+        },
+        "cupDuplication": "Se o vencedor da Copa tem vaga superior pela liga, a vaga da Copa retorna à liga. Evitar duplicação de clube.",
+        "positions": "Numeração absoluta após a divisão em grupos. Primeiro listado é o mandante da semifinal. O finalista pré-classificado comunica à liga a definição do mando da ida.",
+        "cases": [
+          {
+            "cupWinnerRanks": [
+              1,
+              2,
+              3
+            ],
+            "semi": [
+              7,
+              5
+            ],
+            "seededFinalist": 4
+          },
+          {
+            "cupWinnerRanks": [
+              4
+            ],
+            "semi": [
+              7,
+              5
+            ],
+            "seededFinalist": 3
+          },
+          {
+            "cupWinnerRanks": [
+              7
+            ],
+            "semi": [
+              8,
+              4
+            ],
+            "seededFinalist": 3
+          },
+          {
+            "otherwise": true,
+            "semi": [
+              7,
+              4
+            ],
+            "seededFinalist": 3
+          }
+        ],
+        "format": "Semifinal única. Final ida e volta pela soma dos gols, sem gol fora. Empate ao fim da semifinal ou do agregado na volta leva a 2 × 15 minutos com 5 minutos de intervalo e depois pênaltis. Gols desse playoff não contam para a artilharia da liga.",
+        "discipline": "Ao iniciar o playoff europeu, zeram amarelos e suspensões por acúmulo. Suspensões por segundo amarelo no mesmo jogo e por vermelho direto são mantidas."
+      },
+      "substitutions": {
+        "reference": "BL1 §17(6) e §3c(8), BL2 §19(6)",
+        "benchByTier": [
+          9,
+          7
+        ],
+        "perTeam": 5,
+        "opportunities": 3,
+        "intervalExcluded": true,
+        "reentry": false,
+        "europeExtraTime": "Somam-se uma troca e uma oportunidade. Sobras do tempo normal permanecem. Pausas antes e no meio da prorrogação não consomem oportunidades."
+      },
+      "calendar": {
+        "reference": "Calendário revisto de 09/06/2026, resumo da temporada e comunicação da 2. Liga de 22/12/2026. Datas programadas.",
+        "openingWeekend": [
+          "2026-07-31",
+          "2026-08-02"
+        ],
+        "autumnRounds": 16,
+        "winterRestart": [
+          "2027-01-22",
+          "2027-02-26"
+        ],
+        "round22": [
+          "2027-02-27",
+          "2027-02-28"
+        ],
+        "groupStart": "2027-03-05",
+        "round32": [
+          "2027-05-21",
+          "2027-05-22"
+        ],
+        "secondFinalRound": "2027-05-23",
+        "europePlayoff": [
+          "2027-05-25",
+          "2027-05-28",
+          "2027-05-31"
+        ],
+        "possibleRelegation": [
+          "2027-05-27",
+          "2027-05-30"
+        ],
+        "transfersLocal": [
+          [
+            "2026-06-23T00:00",
+            "2026-09-03T17:00"
+          ],
+          [
+            "2027-01-01T00:00",
+            "2027-02-08T17:00"
+          ]
+        ]
+      }
+    },
+    "schedule": {
+      "timeZone": "Europe/Vienna",
+      "rounds": [
+        32,
+        30
+      ],
+      "leagueGames": [
+        192,
+        240
+      ],
+      "sharedVenues": [
+        {
+          "sourceId": "e_103835ca0f892e25",
+          "name": "Generali Arena",
+          "clubIds": [
+            "c_645e1fc8dc585068",
+            "c_869ced50050d4954"
+          ]
+        },
+        {
+          "sourceId": "e_e0b74f14ce50925d",
+          "name": "Red Bull Arena",
+          "clubIds": [
+            "c_9d38df4434d9c3aa",
+            "c_3d9924bc1afb9a8d"
+          ]
+        },
+        {
+          "sourceId": "e_dc0e2fd89a53b663",
+          "name": "Merkur Arena",
+          "clubIds": [
+            "c_c5e88c2fbb4354f9",
+            "c_70954d161cfc6263"
+          ]
+        },
+        {
+          "sourceId": "e_f3e424a3c345ba15",
+          "name": "Allianz Stadion",
+          "clubIds": [
+            "c_ed25557bae05a919",
+            "c_3da22baad980da21"
+          ]
+        },
+        {
+          "sourceId": "e_9d1165da8b44373e",
+          "name": "Tivoli Stadion Tirol",
+          "clubIds": [
+            "c_f49569f2bae0fa96",
+            "c_c2dc3d173d8b0fc2"
+          ]
+        }
+      ],
+      "exclusiveResources": [
+        "clubId",
+        "physicalVenue"
+      ],
+      "windows": "Prevalecem as datas locais dos regulamentos BL1 e BL2. A FIFA indica 03/01/2027 para abertura internacional de inverno. A liga indica 01/01/2027.",
+      "sources": [
+        {
+          "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://cdn.bundesliga.at/downloads/2026-10-08/BL2-Spielbetriebsrichtlinien_ab%2001072026.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://inside.fifa.com/associations/AUT/snapshot",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "ranking": {
+      "splitPhase": "split",
+      "assignment": {
+        "meister": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "quali": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "groupOrder": [
+        "meister",
+        "quali"
+      ],
+      "carryFraction": 1,
+      "retainAllStatistics": true,
+      "administrativeLossPriority": "Em igualdade de pontos, aplicar a sanção por derrota administrativa prevista no §9 antes da minitabela.",
+      "other_configured": "away_wins",
+      "gameAfterOfficialCriteria": [
+        "red_cards",
+        "yellow_cards",
+        "draw_lots"
+      ],
+      "disciplineOverride": "D01. Três amarelos ou um vermelho suspendem por uma partida na competição. Não zerar na divisão em grupos ou no playoff da mesma edição."
+    },
+    "movement": {
+      "upper": "at-bundesliga",
+      "lower": "at-2-liga",
+      "regularSelectorsConditional": true,
+      "upperAtRisk": {
+        "group": "quali",
+        "place": 6,
+        "overall": 12
+      },
+      "directChampionOnly": true,
+      "ifChampionIneligible": {
+        "eligiblePlaces": [
+          2,
+          3,
+          4
+        ],
+        "takeFirst": 1,
+        "empty": "no_exchange",
+        "playoff": {
+          "legs": 2,
+          "awayGoals": false,
+          "tiedAggregate": [
+            "2x15",
+            "penalties"
+          ],
+          "regulation": "Precedente da repescagem profissional. Aplicar ao jogo sem antecipar sorteio nem resultados.",
+          "source": {
+            "url": "https://cdn.bundesliga.at/downloads/2024-09-16/Richtlinien-Relegations-Bewerb-BL1-BL2_ab-01072023_final.pdf",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          "hostOrder": "draw",
+          "dates": [
+            "2027-05-27",
+            "2027-05-30"
+          ],
+          "decisionRef": "DAT-004-Lucas-2026-12-29"
+        }
+      },
+      "licenceRequired": true,
+      "excludeWaivers": true,
+      "reserves": [
+        {
+          "clubId": "c_3da22baad980da21",
+          "parentClubId": "c_ed25557bae05a919"
+        },
+        {
+          "clubId": "c_b0b28aa1b367b859",
+          "parentClubId": "c_70954d161cfc6263"
+        },
+        {
+          "clubId": "c_869ced50050d4954",
+          "parentClubId": "c_645e1fc8dc585068"
+        }
+      ],
+      "reserveLimit": 3,
+      "ifParentRelegated": "Reclassificar a reserva em último e computar sua saída dentro das vagas de descenso.",
+      "liefering": {
+        "clubId": "c_3d9924bc1afb9a8d",
+        "reserve": false,
+        "canPromoteIfEligibleAndLicensed": true,
+        "automaticWaiver": false,
+        "decisionRef": "DAT-004-Lucas-2026-12-29"
+      },
+      "sources": [
+        {
+          "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://cdn.bundesliga.at/downloads/2026-10-08/BL2-Spielbetriebsrichtlinien_ab%2001072026.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "boundary": {
+      "edition": "2026/27",
+      "consultedAt": "2026-12-29",
+      "decisionRef": "D03",
+      "selectable": false,
+      "retainRelegatedClubHistory": true,
+      "externalGroups": {
+        "ost": {
+          "sources": [
+            "https://vereine.oefb.at/SVDonau/Mannschaften/Saison-2026-27/KM/Tabellen",
+            "https://vereine.oefb.at/LeobendorfSv/Mannschaften/Saison-2026-27/KM/Tabellen"
+          ],
+          "clubs": [
+            {
+              "key": "at-ext-favac",
+              "name": "FavAC"
+            },
+            {
+              "key": "at-ext-fc-marchfeld-donauauen",
+              "name": "FC Marchfeld Donauauen"
+            },
+            {
+              "key": "at-ext-fcm-traiskirchen",
+              "name": "FCM Traiskirchen"
+            },
+            {
+              "key": "at-ext-mattersburger-sportverein-2020",
+              "name": "Mattersburger Sportverein 2020"
+            },
+            {
+              "key": "at-ext-sc-esv-parndorf-1919",
+              "name": "SC/ESV Parndorf 1919"
+            },
+            {
+              "key": "at-ext-scheiblingkirchen-warth",
+              "name": "Scheiblingkirchen - Warth"
+            },
+            {
+              "key": "at-ext-spg-krems-sc-getzersdorf-km",
+              "name": "SPG Krems SC/Getzersdorf KM"
+            },
+            {
+              "key": "at-ext-sr-donaufeld",
+              "name": "SR Donaufeld"
+            },
+            {
+              "key": "at-ext-sv-donau",
+              "name": "SV Donau"
+            },
+            {
+              "key": "at-ext-sv-druckmittel-at-gloggnitz",
+              "name": "SV druckmittel.at Gloggnitz"
+            },
+            {
+              "key": "at-ext-sv-horn",
+              "name": "SV Horn"
+            },
+            {
+              "key": "at-ext-sv-klocher-bau-oberwart",
+              "name": "SV Klöcher Bau Oberwart"
+            },
+            {
+              "key": "at-ext-sv-leobendorf",
+              "name": "SV Leobendorf"
+            },
+            {
+              "key": "at-ext-sv-wienerberg-1921",
+              "name": "SV Wienerberg 1921"
+            },
+            {
+              "key": "at-ext-wiener-sport-club",
+              "name": "Wiener Sport - Club"
+            },
+            {
+              "key": "at-ext-wiener-viktoria",
+              "name": "Wiener Viktoria"
+            }
+          ]
+        },
+        "west": {
+          "sources": [
+            "https://vereine.oefb.at/SvTypicoLochau/Mannschaften/Saison-2026-27/KM/Tabellen",
+            "https://vereine.oefb.at/fcdornbirn1913/Mannschaften/Saison-2026-27/KM/Tabellen"
+          ],
+          "clubs": [
+            {
+              "key": "at-ext-fc-dornbirn-1913",
+              "name": "FC Dornbirn 1913"
+            },
+            {
+              "key": "at-ext-fc-kufstein",
+              "name": "FC Kufstein"
+            },
+            {
+              "key": "at-ext-fc-lustenau-1907",
+              "name": "FC Lustenau 1907"
+            },
+            {
+              "key": "at-ext-fc-powerspine-kitzbuhel",
+              "name": "FC Powerspine Kitzbühel"
+            },
+            {
+              "key": "at-ext-fc-wolfurt",
+              "name": "FC Wolfurt"
+            },
+            {
+              "key": "at-ext-intemann-fc-lauterach",
+              "name": "intemann FC Lauterach"
+            },
+            {
+              "key": "at-ext-sc-eglo-schwaz",
+              "name": "SC EGLO Schwaz"
+            },
+            {
+              "key": "at-ext-sc-rofix-rothis",
+              "name": "SC Röfix Röthis"
+            },
+            {
+              "key": "at-ext-sc-sparkasse-imst-1933",
+              "name": "SC Sparkasse Imst 1933"
+            },
+            {
+              "key": "at-ext-scr-altach-juniors",
+              "name": "SCR Altach Juniors",
+              "parentClubId": "c_e5a0352dc2a34c17"
+            },
+            {
+              "key": "at-ext-sk-st-johann",
+              "name": "SK St.Johann"
+            },
+            {
+              "key": "at-ext-sv-fugen",
+              "name": "SV Fügen"
+            },
+            {
+              "key": "at-ext-sv-typico-lochau",
+              "name": "SV typico Lochau"
+            },
+            {
+              "key": "at-ext-svg-reichenau",
+              "name": "SVG Reichenau"
+            },
+            {
+              "key": "at-ext-vfb-hohenems",
+              "name": "VfB Hohenems"
+            },
+            {
+              "key": "at-ext-wsg-tirol-juniors",
+              "name": "WSG Tirol Juniors",
+              "parentClubId": "c_f49569f2bae0fa96"
+            }
+          ]
+        },
+        "nord": {
+          "sources": [
+            "https://vereine.oefb.at/SvZaunergroupWallern/Mannschaften/Saison-2026-27/KM/Tabellen",
+            "https://vereine.oefb.at/SvGroedig/Mannschaften/Saison-2026-27/KM/Tabellen",
+            "https://www.svried.at/news/32-heimsieg-der-jwr-gegen-dietach/",
+            "https://www.ligaportal.at/regionalliga-nord/tabelle"
+          ],
+          "clubs": [
+            {
+              "key": "at-ext-fc-pinzgau-saalfelden",
+              "name": "FC Pinzgau Saalfelden"
+            },
+            {
+              "key": "at-ext-junge-wikinger-ried",
+              "name": "Junge Wikinger Ried",
+              "parentClubId": "c_34df75b7345ee1ea"
+            },
+            {
+              "key": "at-ext-lask-amat",
+              "name": "LASK Amat.",
+              "parentClubId": "c_4fb9e199d2e3a1f1"
+            },
+            {
+              "key": "at-ext-sk-vorwarts-steyr",
+              "name": "SK Vorwärts Steyr"
+            },
+            {
+              "key": "at-ext-spg-vortuna-bad-leonfelden-schenkenfelden",
+              "name": "SPG VORTUNA Bad Leonfelden/Schenkenfelden"
+            },
+            {
+              "key": "at-ext-spg-wallern-st-marienk-p-km",
+              "name": "SPG Wallern/St. Marienk./P KM"
+            },
+            {
+              "key": "at-ext-sv-grodig",
+              "name": "SV Grödig"
+            },
+            {
+              "key": "at-ext-sv-kuchl",
+              "name": "SV Kuchl"
+            },
+            {
+              "key": "at-ext-sv-sedda-bad-schallerbach",
+              "name": "SV sedda Bad Schallerbach"
+            },
+            {
+              "key": "at-ext-sv-teampool-seekirchen",
+              "name": "SV teampool Seekirchen"
+            },
+            {
+              "key": "at-ext-sv-wals-grunau",
+              "name": "SV Wals - Grünau"
+            },
+            {
+              "key": "at-ext-tsv-mcdonald-s-st-johann",
+              "name": "TSV McDonald´s St. Johann"
+            },
+            {
+              "key": "at-ext-ufc-hallein",
+              "name": "UFC Hallein"
+            },
+            {
+              "key": "at-ext-union-procon-dietach",
+              "name": "Union PROCON Dietach"
+            },
+            {
+              "key": "at-ext-union-raiffeisen-gurten",
+              "name": "Union Raiffeisen Gurten"
+            }
+          ]
+        },
+        "sued": {
+          "sources": [
+            "https://vereine.oefb.at/TsvHartberg/Mannschaften/Saison-2026-27/KM-Amat-/Tabellen",
+            "https://vereine.oefb.at/ScCopacabanaKalsdorf/Mannschaften/Saison-2026-27/KM/Tabellen",
+            "https://www.weltfussball.at/teams/te1642/fc-gleisdorf-09/alle-spiele/",
+            "https://www.weltfussball.at/wettbewerb/co20740/oesterreich-regionalliga-sued/tabelle/",
+            "https://tsv-hartberg-fussball.at/nachwuchs/amateure/",
+            "https://www.stfv.at/stfv/News/Regionalliga-Sued-Neu-ab-2026-2027/"
+          ],
+          "clubs": [
+            {
+              "key": "at-ext-atsv-wolfsberg",
+              "name": "ATSV Wolfsberg",
+              "subgroup": "Kärnten"
+            },
+            {
+              "key": "at-ext-atus-velden",
+              "name": "ATUS Velden",
+              "subgroup": "Kärnten"
+            },
+            {
+              "key": "at-ext-deutschlandsberger-sc",
+              "name": "Deutschlandsberger SC",
+              "subgroup": "Steiermark"
+            },
+            {
+              "key": "at-ext-fc-gleisdorf-09",
+              "name": "FC Gleisdorf 09",
+              "subgroup": "Steiermark"
+            },
+            {
+              "key": "at-ext-fsc-eggendorf-hartberg-amateure",
+              "name": "FSC Eggendorf/Hartberg Amateure",
+              "parentClubId": "c_e17c19b06b042c26",
+              "subgroup": "Steiermark"
+            },
+            {
+              "key": "at-ext-sc-kalsdorf",
+              "name": "SC Kalsdorf",
+              "subgroup": "Steiermark"
+            },
+            {
+              "key": "at-ext-sc-weiz",
+              "name": "SC Weiz",
+              "subgroup": "Steiermark"
+            },
+            {
+              "key": "at-ext-sk-austria-klagenfurt",
+              "name": "SK Austria Klagenfurt",
+              "subgroup": "Kärnten"
+            },
+            {
+              "key": "at-ext-sk-treibach",
+              "name": "SK Treibach",
+              "subgroup": "Kärnten"
+            },
+            {
+              "key": "at-ext-sv-allerheiligen",
+              "name": "SV Allerheiligen",
+              "subgroup": "Steiermark"
+            },
+            {
+              "key": "at-ext-sv-donau-klagenfurt",
+              "name": "SV Donau Klagenfurt",
+              "subgroup": "Kärnten"
+            },
+            {
+              "key": "at-ext-sv-lafnitz",
+              "name": "SV Lafnitz",
+              "subgroup": "Steiermark"
+            },
+            {
+              "key": "at-ext-sv-tillmitsch",
+              "name": "SV Tillmitsch",
+              "subgroup": "Steiermark"
+            },
+            {
+              "key": "at-ext-svg-bleiburg",
+              "name": "SVG Bleiburg",
+              "subgroup": "Kärnten"
+            },
+            {
+              "key": "at-ext-volkermarkter-st-1868",
+              "name": "Völkermarkter ST 1868",
+              "subgroup": "Kärnten"
+            },
+            {
+              "key": "at-ext-wolfsberger-ac-amateure",
+              "name": "Wolfsberger AC Amateure",
+              "parentClubId": "c_128836f816bd1a5b",
+              "subgroup": "Kärnten"
+            }
+          ]
+        }
+      },
+      "downRanks": [
+        15,
+        16
+      ],
+      "promotion": {
+        "matches": [
+          {
+            "firstHost": "ost",
+            "secondHost": "sued"
+          },
+          {
+            "firstHost": "west",
+            "secondHost": "nord"
+          }
+        ],
+        "legs": 2,
+        "awayGoals": false,
+        "tiedAggregate": [
+          "2x15",
+          "penalties"
+        ],
+        "regulation": "Precedente da repescagem profissional. Aplicar ao jogo sem antecipar sorteio nem resultados.",
+        "source": {
+          "url": "https://cdn.bundesliga.at/downloads/2024-09-16/Richtlinien-Relegations-Bewerb-BL1-BL2_ab-01072023_final.pdf",
+          "edition": "2023/24",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        "firstLeg": [
+          "2027-06-01",
+          "2027-06-02"
+        ],
+        "secondLeg": [
+          "2027-06-04",
+          "2027-06-05"
+        ],
+        "slots": 2,
+        "extraSlot": "Se surgir uma terceira vaga conforme §4(2), a prioridade é do perdedor do primeiro confronto.",
+        "eligibility": "Representante habilitado de cada grupo com licença e respeitando o limite de reservas. No Sul, campeão ou vice habilitado. Para os outros grupos, o jogo adota a mesma sucessão se não houver indicação específica.",
+        "shortfall": "Na ausência de um representante, o oponente elegível avança. Sem oponentes elegíveis, reduzir o descenso esportivo para conservar 16 clubes. Dar prioridade à saída administrativa ou obrigatória de reservas.",
+        "future": "Nas edições seguintes, sortear novamente os dois confrontos e mandos. Preservar os IDs e a localização dos clubes rebaixados.",
+        "sources": [
+          {
+            "url": "https://www.ligaportal.at/regionalliga-nord/allgemein/13858-regionalliga-play-off-fuer-2027-ausgelost",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://cdn.bundesliga.at/downloads/2026-10-08/BL2-Spielbetriebsrichtlinien_ab%2001072026.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          {
+            "url": "https://www.stfv.at/stfv/News/Regionalliga-Sued-Neu-ab-2026-2027/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "regionalFormat": {
+        "ost": {
+          "clubs": 16,
+          "legs": 2
+        },
+        "west": {
+          "clubs": 16,
+          "legs": 2
+        },
+        "nord": {
+          "clubs": 15,
+          "legs": 2,
+          "byePerRound": 1
+        },
+        "sued": {
+          "subgroups": [
+            "Kärnten",
+            "Steiermark"
+          ],
+          "clubsEach": 8,
+          "legs": 2,
+          "upperRanks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "lowerRanks": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "secondStageLegs": 2,
+          "upperCarry": "zero",
+          "lowerCarry": "half_floor",
+          "lowerTiePriority": "rounded_down",
+          "sources": [
+            {
+              "url": "https://www.stfv.at/stfv/News/Regionalliga-Sued-Neu-ab-2026-2027/",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://svdellach.at/wp-content/uploads/2025/05/KFV-StFV-Presseaussendung-Regionalliga-Sued-Neu-ab-2026-2027.pdf#page=3",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    "cup": {
+      "decisionRef": "DAT-004-Lucas-2026-12-29",
+      "includeAllCatalogClubs": true,
+      "includeReserves": true,
+      "clubs": 64,
+      "catalogCount": 28,
+      "externalCount": 36,
+      "externalClubKeys": [
+        "at-ext-fcm-traiskirchen",
+        "at-ext-mattersburger-sportverein-2020",
+        "at-ext-sc-esv-parndorf-1919",
+        "at-ext-scheiblingkirchen-warth",
+        "at-ext-spg-krems-sc-getzersdorf-km",
+        "at-ext-sr-donaufeld",
+        "at-ext-sv-horn",
+        "at-ext-sv-klocher-bau-oberwart",
+        "at-ext-sv-leobendorf",
+        "at-ext-sv-wienerberg-1921",
+        "at-ext-wiener-sport-club",
+        "at-ext-wiener-viktoria",
+        "at-ext-fc-dornbirn-1913",
+        "at-ext-fc-lustenau-1907",
+        "at-ext-fc-powerspine-kitzbuhel",
+        "at-ext-intemann-fc-lauterach",
+        "at-ext-sc-eglo-schwaz",
+        "at-ext-sc-sparkasse-imst-1933",
+        "at-ext-svg-reichenau",
+        "at-ext-vfb-hohenems",
+        "at-ext-sk-vorwarts-steyr",
+        "at-ext-spg-vortuna-bad-leonfelden-schenkenfelden",
+        "at-ext-spg-wallern-st-marienk-p-km",
+        "at-ext-sv-kuchl",
+        "at-ext-sv-teampool-seekirchen",
+        "at-ext-sv-wals-grunau",
+        "at-ext-union-procon-dietach",
+        "at-ext-union-raiffeisen-gurten",
+        "at-ext-atus-velden",
+        "at-ext-deutschlandsberger-sc",
+        "at-ext-sc-kalsdorf",
+        "at-ext-sk-austria-klagenfurt",
+        "at-ext-sk-treibach",
+        "at-ext-sv-lafnitz",
+        "at-ext-sv-tillmitsch",
+        "at-ext-svg-bleiburg"
+      ],
+      "selection": "Interseção dos participantes reais de 2026/27 com os 63 clubes regionais. A rota all_country_catalog_clubs cobre 28. Acrescentar uma vez os 36 IDs externos. Não cadastrar clubes fictícios nem reproduzir placares.",
+      "laterEditions": "Usar os clubes ativos em cada nível. Preencher 36 vagas regionais com os melhores elegíveis por grupo nas cotas iniciais. Repassar eventual sobra por posição e aproveitamento, com sorteio apenas em igualdade absoluta. Excluir quem já estiver entre os 28.",
+      "externalQuotas": {
+        "ost": 12,
+        "west": 8,
+        "nord": 8,
+        "sued": 8
+      },
+      "firstRound": "Sortear um visitante das duas ligas profissionais para cada um de 28 mandantes externos distintos. Os oito externos restantes formam quatro confrontos por sorteio.",
+      "hosting": "Até as oitavas inclusive, recebe o clube do nível inferior. Mesmo nível e fases seguintes até a semifinal, primeiro sorteado. Final em campo neutro.",
+      "extraTimeMinutes": [
+        15,
+        15
+      ],
+      "penalties": true,
+      "finalVenue": "Wörthersee Stadion, Klagenfurt",
+      "precedent": "Mando e quarta janela na prorrogação por adaptação do manual 2025/26. A sexta troca também aparece no relatório de 28/10/2026.",
+      "sources": [
+        {
+          "url": "https://www.rsssf.org/tableso/oost2027.html",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://www.oefb.at/cup/News/Cup-Rd1-Draw-Vorschau-22062026/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.oefb.at/oefb/Mediainfo/OeFB-MediaInfo-314-2026-Spielverschiebung-im-UNIQA-OeFB-Cup-Viertelfinale",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.woerthersee.com/en/dc-new/detail/Event/oefb-cupfinale",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.stfv.at/stfv/StFV-Handbuch-2025-26-PDF-5-MB-.pdf#page=186",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.wsg-fussball.at/de/aktuelles/meldungen/6350817504.php",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://sksturm.at/n/steirerduell-gegen-voitsberg",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "superCup": {
+      "active": false,
+      "lastOfficialEdition": "2004",
+      "sources": [
+        {
+          "url": "https://www.austriasoccer.at/menu/supercup.html",
+          "edition": "1986–2004",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://www.derstandard.at/story/2084674/der-supercup-liegt-auf-eis",
+          "edition": "2005",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "europe": {
+      "reference": "BL1 §3c e resumo oficial da temporada",
+      "season": "2027/28",
+      "baseAccess": {
+        "champion": "UCL Q2, caminho dos campeões",
+        "cupWinner": "UEL Q1",
+        "runnerUp": "UECL Q2",
+        "playoffWinner": "UECL Q2"
+      },
+      "cupDuplication": "Se o vencedor da Copa tem vaga superior pela liga, a vaga da Copa retorna à liga. Evitar duplicação de clube.",
+      "positions": "Numeração absoluta após a divisão em grupos. Primeiro listado é o mandante da semifinal. O finalista pré-classificado comunica à liga a definição do mando da ida.",
+      "cases": [
+        {
+          "cupWinnerRanks": [
+            1,
+            2,
+            3
+          ],
+          "semi": [
+            7,
+            5
+          ],
+          "seededFinalist": 4
+        },
+        {
+          "cupWinnerRanks": [
+            4
+          ],
+          "semi": [
+            7,
+            5
+          ],
+          "seededFinalist": 3
+        },
+        {
+          "cupWinnerRanks": [
+            7
+          ],
+          "semi": [
+            8,
+            4
+          ],
+          "seededFinalist": 3
+        },
+        {
+          "otherwise": true,
+          "semi": [
+            7,
+            4
+          ],
+          "seededFinalist": 3
+        }
+      ],
+      "format": "Semifinal única. Final ida e volta pela soma dos gols, sem gol fora. Empate ao fim da semifinal ou do agregado na volta leva a 2 × 15 minutos com 5 minutos de intervalo e depois pênaltis. Gols desse playoff não contam para a artilharia da liga.",
+      "discipline": "Ao iniciar o playoff europeu, zeram amarelos e suspensões por acúmulo. Suspensões por segundo amarelo no mesmo jogo e por vermelho direto são mantidas.",
+      "integrationTask": "CON-001",
+      "decisionRef": "DAT-004-Lucas-2026-12-29",
+      "playoffPhases": [
+        "ec-semi",
+        "ec-final"
+      ],
+      "dates": [
+        "2027-05-25",
+        "2027-05-28",
+        "2027-05-31"
+      ],
+      "distinctSlots": 4,
+      "exclusions": [
+        "c_3da22baad980da21",
+        "c_b0b28aa1b367b859",
+        "c_869ced50050d4954"
+      ],
+      "cupFallback": "Se uma reserva ou o Liefering não puder usar a vaga da Copa, testar primeiro o vice elegível, depois a liga. Usar a posição do beneficiário nos cenários. Se a vaga voltar à liga, usar o cenário de campeão da liga também vencedor da Copa. Nunca atribuir duas vagas ao mesmo clube.",
+      "distribution": "Campeão na Champions. Copa na Europa League. Se o campeão da liga também ganhar a Copa, o vice da liga vai à Europa League. Dar a primeira vaga da Conference ao próximo da classificação sem vaga, e a segunda ao vencedor do playoff.",
+      "disciplineInGame": "D01 prevalece sobre o reinício oficial de amarelos.",
+      "sources": [
+        {
+          "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "gameAwards": [
+      {
+        "sourceDivisionRecordId": "d_b4a3f661a2817fde",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 7150000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 21460000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 429230000
+          }
+        }
+      },
+      {
+        "sourceDivisionRecordId": "d_8e86f266ddd2ccfd",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 2230000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 6700000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 134090000
+          }
+        }
+      }
+    ],
+    "financeSource": {
+      "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+      "edition": "2026",
+      "consultedAt": "2026-12-29",
+      "confidence": "high"
+    }
+  }
+}
