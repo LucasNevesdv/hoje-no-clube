@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
 import { generateSeededMatchEvents, simulateMatchBatch, simulateSeededMatch } from "../../src/modules/match-simulation/application/index.js";
 import { createDirectMatchBlockExecutor, executeMatchDay, startMatchDay, type DayMatchAttempt }
@@ -153,7 +154,7 @@ describe("match simulation v1", () => {
     expect(random.next() * 2 ** 32).toBe(11520);
     expect(random.next() * 2 ** 32).toBe(0);
     expect(() => createMatchRandom(1, "0".repeat(32))).toThrow(expect.objectContaining({ code: "match_seed_invalid" }));
-    expect(() => createMatchRandom(3, seed)).toThrow(expect.objectContaining({ code: "match_engine_version_unsupported" }));
+    expect(() => createMatchRandom(99, seed)).toThrow(expect.objectContaining({ code: "match_engine_version_unsupported" }));
   });
 });
 
@@ -519,4 +520,13 @@ it("binds rosters across captures, including aliases and missing fields, to the 
   circular.next = circular;
   changedAlias.clubs.get(fixture.homeClubId)!.players[0]!.initialState = circular;
   expect(() => deriveMatchRosterDigest(changedAlias, [fixture])).toThrow(expect.objectContaining({ code: "match_player_profile_invalid" }));
+});
+
+it.each([
+  [1, "d3df0dbccab63f4bd2e20fba9f88737457fe507a3edc3cf1a731548e8c4030e0"],
+  [2, "9672e04f3497c9149c539081122543a1b9c44a823ab7667b3d0a7ee1a1ccf77e"]
+] as const)("replays the complete R3 version %i fixture after calibration", (version, expected) => {
+  const input = { ...qaMatch(qaTeam("a", 85), qaTeam("b", 35)), engineVersion: version, parametersVersion: version };
+  const result = simulateSeededMatch({ input, seedHex: qaSeed(351090) });
+  expect(createHash("sha256").update(JSON.stringify(result)).digest("hex")).toBe(expected);
 });

@@ -1,7 +1,7 @@
 import type { CupScore } from "../../competition-catalog/domain/cup/tie-resolution.js";
 import type { EventDetail, MatchFixture, MatchTeam, PossessionDiagnostic, PossessionSource, Side, Zone } from "./model.js";
 import { opposite } from "./model.js";
-import { clamp, competitiveEdge, effectiveAttack, probability, styles, tempos } from "./parameters.js";
+import { clamp, effectiveAttack, probability, styles, tempos } from "./parameters.js";
 import { laneFit, type ActivePlayer, type TeamProfile } from "./profiles.js";
 import { draw, type MatchRandom } from "./random.js";
 
@@ -14,6 +14,7 @@ type MutableDiagnostic = { -readonly [Field in keyof PossessionDiagnostic]: Poss
 
 interface PossessionContext {
   readonly legacy: boolean;
+  readonly edge: (value: number) => number;
   readonly fixture: MatchFixture;
   readonly teams: Readonly<Record<Side, MatchTeam>>;
   readonly profiles: Readonly<Record<Side, TeamProfile>>;
@@ -59,11 +60,11 @@ function possessionOwner(context: PossessionContext, flow: PossessionFlow): {
   side: Side; source: PossessionSource; homeProbability: number | null; unclippedPossession: number | null;
 } {
   if (flow.forced) return { ...flow.forced, homeProbability: null, unclippedPossession: null };
-  const { profiles, teams, fixture, random, legacy } = context;
+  const { profiles, teams, fixture, random, edge } = context;
   const { home, away } = profiles;
   const controlEdge = home.control - away.control;
   const unclippedPossession = 0.5 +
-    0.42 * (legacy ? controlEdge : competitiveEdge(controlEdge)) + 0.026 * (home.count - away.count) +
+    0.42 * edge(controlEdge) + 0.026 * (home.count - away.count) +
     styles[teams.home.tactic.style].retention - styles[teams.away.tactic.style].retention +
     (fixture.venue === "home" ? 0.028 : 0) + (flow.lastSide === "home" ? 0.13 : -0.13);
   const homeProbability = probability(unclippedPossession);
@@ -71,14 +72,11 @@ function possessionOwner(context: PossessionContext, flow: PossessionFlow): {
   return { side, source: side === flow.lastSide ? "retained" : "recovered", homeProbability, unclippedPossession };
 }
 
-function unchangedEdge(value: number): number {
-  return value;
-}
 
 export function playPossession(context: PossessionContext, flow: PossessionFlow): PossessionFlow {
   const { fixture, teams, profiles, random, score, minute, second, duration, append, legacy, playerWeights } = context;
   const { side, source, homeProbability, unclippedPossession } = possessionOwner(context, flow);
-  const edge = legacy ? unchangedEdge : competitiveEdge;
+  const edge = context.edge;
   const opponent = opposite(side);
   const sequence = append({ type: "possession", side, seconds: duration, source }, second);
   const team = teams[side], otherTeam = teams[opponent];

@@ -36,6 +36,11 @@ export function competitiveEdge(value: number): number {
   return value / (1 + Math.abs(value) / 0.30);
 }
 
+/** V3 applies diminishing returns to the same skill advantage across successive stages. */
+export function calibratedEdge(value: number): number {
+  return value / (1 + Math.abs(value) / 0.15);
+}
+
 export function effectiveAttack(tactic: TacticalChoice, fixture: MatchFixture, side: Side, score: CupScore, minute: number): number {
   let margin = score.homeGoals - score.awayGoals;
   if (fixture.rules.kind === "cup-second-leg") {

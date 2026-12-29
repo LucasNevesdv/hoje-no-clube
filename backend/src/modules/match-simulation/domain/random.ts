@@ -17,7 +17,7 @@ function rotateLeft(value: number, bits: number): number {
 
 /** Engine v1: xoshiro128**, with the four state words read in hexadecimal order. */
 export function createMatchRandom(version: number, seedHex: string): MatchRandom {
-  if (version !== LEGACY_MATCH_VERSION && version !== MATCH_ENGINE_VERSION) {
+  if (version !== LEGACY_MATCH_VERSION && version !== 2 && version !== MATCH_ENGINE_VERSION) {
     throw new MatchSimulationError("match_engine_version_unsupported", "Versão do motor de partida não suportada.");
   }
   assertMatchSeed(seedHex);

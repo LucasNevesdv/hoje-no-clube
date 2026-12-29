@@ -2,7 +2,7 @@ import type { CupScore } from "../../competition-catalog/domain/cup/tie-resoluti
 import { LEGACY_MATCH_VERSION, MatchSimulationError, opposite, type EventDetail, type MatchAggregate, type MatchEvent, type MatchInput,
   type MatchResult, type MatchScoreSummary, type MatchSlot, type MatchTeam, type MatchTimeline,
   type Period, type PossessionDiagnostic, type Side } from "./model.js";
-import { tempos } from "./parameters.js";
+import { calibratedEdge, competitiveEdge, tempos } from "./parameters.js";
 import { activePlayer, emergencyKeeper, teamProfile } from "./profiles.js";
 import { draw, type MatchRandom } from "./random.js";
 import { resolveSport, shootout } from "./resolve-sport.js";
@@ -21,6 +21,7 @@ type EmitMatchFact = (event: EventDetail, sequence: number, minute: number, seco
 function playMatch(input: MatchInput, random: MatchRandom, emit: EmitMatchFact, diagnostics?: PossessionDiagnostic[]): MatchScoreSummary {
   validateMatchInput(input);
   const legacy = input.engineVersion === LEGACY_MATCH_VERSION;
+  const edge = legacy ? (value: number) => value : input.parametersVersion === 2 ? competitiveEdge : calibratedEdge;
   const score: CupScore = { homeGoals: 0, awayGoals: 0 };
   const teams = { home: input.home, away: input.away };
   const fieldBySide = { home: field(input.home), away: field(input.away) };
@@ -77,7 +78,7 @@ function playMatch(input: MatchInput, random: MatchRandom, emit: EmitMatchFact, 
 
       const split = draw(random) < 0.38 + 0.16 * tempo ? 22 + Math.floor(draw(random) * 17) : 60;
       const play = (second: number, duration: number) => playPossession({
-        legacy, fixture: input.fixture, teams, profiles, random, score, minute, second, duration, append, diagnostics, playerWeights
+        legacy, edge, fixture: input.fixture, teams, profiles, random, score, minute, second, duration, append, diagnostics, playerWeights
       }, flow);
       flow = play(0, split);
       if (split < 60) flow = play(split, 60 - split);

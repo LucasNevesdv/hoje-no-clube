@@ -4,11 +4,12 @@ import type { KnockoutFormat } from "../../competition-catalog/domain/model.js";
 import type { Position, TacticalChoice } from "../../tactics/domain/lineup.js";
 
 export const LEGACY_MATCH_VERSION = 1;
-export const MATCH_ENGINE_VERSION = 2;
-export const MATCH_PARAMETERS_VERSION = 2;
+export const MATCH_ENGINE_VERSION = 3;
+export const MATCH_PARAMETERS_VERSION = 3;
 
 export function supportedMatchVersions(engineVersion: unknown, parametersVersion: unknown): boolean {
   return (engineVersion === LEGACY_MATCH_VERSION && parametersVersion === LEGACY_MATCH_VERSION) ||
+    (engineVersion === 2 && parametersVersion === 2) ||
     (engineVersion === MATCH_ENGINE_VERSION && parametersVersion === MATCH_PARAMETERS_VERSION);
 }
 
@@ -78,8 +79,8 @@ export type FieldChange = {
 );
 
 export interface MatchInput {
-  readonly engineVersion: typeof LEGACY_MATCH_VERSION | typeof MATCH_ENGINE_VERSION;
-  readonly parametersVersion: typeof LEGACY_MATCH_VERSION | typeof MATCH_PARAMETERS_VERSION;
+  readonly engineVersion: typeof LEGACY_MATCH_VERSION | 2 | typeof MATCH_ENGINE_VERSION;
+  readonly parametersVersion: typeof LEGACY_MATCH_VERSION | 2 | typeof MATCH_PARAMETERS_VERSION;
   readonly attemptId: string;
   readonly fixture: MatchFixture;
   readonly home: MatchTeam;
