@@ -1,0 +1,2753 @@
+{
+  "countryId": "p_9621c07364400953",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "historicalClubs": [
+    {
+      "name": "Litoral (La Paz)",
+      "competitionId": "bo-top",
+      "seasonLabel": "1954",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1954",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "San José (Oruro)",
+      "competitionId": "bo-top",
+      "seasonLabel": "1955",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1955",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jorge Wilstermann",
+      "competitionId": "bo-top",
+      "seasonLabel": "1957/58",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1957/58",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jorge Wilstermann",
+      "competitionId": "bo-top",
+      "seasonLabel": "1958",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1958",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jorge Wilstermann",
+      "competitionId": "bo-top",
+      "seasonLabel": "1959",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1959",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jorge Wilstermann",
+      "competitionId": "bo-top",
+      "seasonLabel": "1960",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1960",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Deportivo Municipal (La Paz)",
+      "competitionId": "bo-top",
+      "seasonLabel": "1961",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1961",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Deportivo Municipal (La Paz)",
+      "competitionId": "bo-top",
+      "seasonLabel": "1965",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1965",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jorge Wilstermann",
+      "competitionId": "bo-top",
+      "seasonLabel": "1967",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1967",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Universitario (La Paz)",
+      "competitionId": "bo-top",
+      "seasonLabel": "1969",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1969",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Chaco Petrolero",
+      "competitionId": "bo-top",
+      "seasonLabel": "1970",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1970",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jorge Wilstermann",
+      "competitionId": "bo-top",
+      "seasonLabel": "1972",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1972",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jorge Wilstermann",
+      "competitionId": "bo-top",
+      "seasonLabel": "1973",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1973",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jorge Wilstermann",
+      "competitionId": "bo-top",
+      "seasonLabel": "1980",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1980",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jorge Wilstermann",
+      "competitionId": "bo-top",
+      "seasonLabel": "1981",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1981",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "San José (Oruro)",
+      "competitionId": "bo-top",
+      "seasonLabel": "1995",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "1995",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jorge Wilstermann",
+      "competitionId": "bo-top",
+      "seasonLabel": "2000",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "2000",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jorge Wilstermann",
+      "competitionId": "bo-top",
+      "seasonLabel": "2006 Clausura",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "2006 Clausura",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "San José (Oruro)",
+      "competitionId": "bo-top",
+      "seasonLabel": "2007 Clausura",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "2007 Clausura",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Universitario (Sucre)",
+      "competitionId": "bo-top",
+      "seasonLabel": "2008 Apertura",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "2008 Apertura",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jorge Wilstermann",
+      "competitionId": "bo-top",
+      "seasonLabel": "2010 Apertura",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "2010 Apertura",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Universitario (Sucre)",
+      "competitionId": "bo-top",
+      "seasonLabel": "2013/14 Clausura",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "2013/14 Clausura",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Sport Boys Warnes",
+      "competitionId": "bo-top",
+      "seasonLabel": "2015/16 Apertura",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "2015/16 Apertura",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jorge Wilstermann",
+      "competitionId": "bo-top",
+      "seasonLabel": "2015/16 Clausura",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "2015/16 Clausura",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jorge Wilstermann",
+      "competitionId": "bo-top",
+      "seasonLabel": "2018 Apertura",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "2018 Apertura",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "San José (Oruro)",
+      "competitionId": "bo-top",
+      "seasonLabel": "2018 Clausura",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "2018 Clausura",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jorge Wilstermann",
+      "competitionId": "bo-top",
+      "seasonLabel": "2019 Clausura",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolchamp.html",
+        "edition": "2019 Clausura",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Enrique Happ",
+      "competitionId": "bo-second",
+      "seasonLabel": "1989",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "1989",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Universidad Cruceña",
+      "competitionId": "bo-second",
+      "seasonLabel": "1990",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "1990",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Enrique Happ",
+      "competitionId": "bo-second",
+      "seasonLabel": "1991",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "1991",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Enrique Happ",
+      "competitionId": "bo-second",
+      "seasonLabel": "1992",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "1992",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Real Santa Cruz",
+      "competitionId": "bo-second",
+      "seasonLabel": "1993",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "1993",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Stormers",
+      "competitionId": "bo-second",
+      "seasonLabel": "1994",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "1994",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Deportivo Municipal (La Paz)",
+      "competitionId": "bo-second",
+      "seasonLabel": "1995",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "1995",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Unión Central",
+      "competitionId": "bo-second",
+      "seasonLabel": "1998",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "1998",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Atlético Pompeya",
+      "competitionId": "bo-second",
+      "seasonLabel": "1999",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "1999",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Iberoamericano",
+      "competitionId": "bo-second",
+      "seasonLabel": "2000",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2000",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "San José (Oruro)",
+      "competitionId": "bo-second",
+      "seasonLabel": "2001",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2001",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "La Paz FC",
+      "competitionId": "bo-second",
+      "seasonLabel": "2003",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2003",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Destroyers",
+      "competitionId": "bo-second",
+      "seasonLabel": "2004",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2004",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Universitario (Sucre)",
+      "competitionId": "bo-second",
+      "seasonLabel": "2005",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2005",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Municipal Real Mamoré",
+      "competitionId": "bo-second",
+      "seasonLabel": "2006",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2006",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Petrolero (Yacuiba)",
+      "competitionId": "bo-second",
+      "seasonLabel": "2011/12",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2011/12",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Universitario (Pando)",
+      "competitionId": "bo-second",
+      "seasonLabel": "2013/14",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2013/14",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Ciclón",
+      "competitionId": "bo-second",
+      "seasonLabel": "2014/15",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2014/15",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Royal Pari FC",
+      "competitionId": "bo-second",
+      "seasonLabel": "2017",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2017",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Atlético Palmaflor",
+      "competitionId": "bo-second",
+      "seasonLabel": "2019",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2019",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Vaca Díez",
+      "competitionId": "bo-second",
+      "seasonLabel": "2022",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2022",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "San Juan FC",
+      "competitionId": "bo-second",
+      "seasonLabel": "2026",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://diez.bo/futbol/san-juan-es-campeon-de-la-copa-simon-bolivar-y-asciende-a-la-division-profesional_1796505518",
+        "edition": "2026",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false,
+      "supplementClubKey": "bo-san-juan"
+    },
+    {
+      "name": "Enrique Happ",
+      "competitionId": "bo-cup",
+      "seasonLabel": "2012",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2012",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "El Torno FC",
+      "competitionId": "bo-cup",
+      "seasonLabel": "2014",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2014",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Royal Pari FC",
+      "competitionId": "bo-cup",
+      "seasonLabel": "2015",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2015",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Destroyers",
+      "competitionId": "bo-cup",
+      "seasonLabel": "2016",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bolcuphist.html",
+        "edition": "2016",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    }
+  ],
+  "coverage": {
+    "scope": "Profissionalismo desde 1950 até 2026, acesso desde 1989, Copa Bolivia de acesso 2012–16 e torneios seriados de 2023–26. Ver periodização e exceções por competição.",
+    "lineage": [
+      {
+        "note": "A contagem histórica de primeira divisão inclui o profissionalismo de La Paz desde 1950, o Integrado de 1954 a 1957 e o Certamen Nacional Mixto de 1957/58. Em 1957 o torneio de La Paz e o certame misto tiveram campeões distintos. Não houve torneio nacional em 1962.",
+        "sources": [
+          "https://rsssf.org/tablesb/bolchamp.html",
+          "https://historiadelfutbolboliviano.com/2021/12/20/los-presidentes-de-los-clubes-campeones-del-futbol-boliviano/"
+        ]
+      },
+      {
+        "note": "A periodização dos torneios curtos segue a RSSSF, inclusive na transição de 2005 e nas temporadas de dois anos. O Clausura de 2004 pertence ao The Strongest após a revisão da punição. O Clausura de 2022 foi abandonado.",
+        "sources": [
+          "https://rsssf.org/tablesb/bolchamp.html"
+        ]
+      },
+      {
+        "note": "A Copa Simón Bolívar de 1960 a 1976 valia o título nacional. A partir de 1989, integra o histórico da segunda divisão, com o Nacional B de 2011/12 a 2015/16. A Copa Bolivia de 2012 a 2016 aparece separada por ter sido disputada paralelamente ao torneio de acesso.",
+        "sources": [
+          "https://rsssf.org/tablesb/bolcuphist.html",
+          "https://rsssf.org/tablesb/bolchamp.html"
+        ]
+      },
+      {
+        "note": "A área de competições da FBF adota a contagem da Copa profissional desde 2023. Segundo o relato do El Deber, ainda sem resolução formal, o Apertura de 2024 do San Antonio entra como Copa. O Bolívar venceu o Clausura e a decisão nacional de 2024 e recebe uma única liga.",
+        "sources": [
+          "https://eldeber.com.bo/futbol/campeon-copa-titulo-ingresa-palmares-club-gane_1795536503",
+          "https://rsssf.org/tablesb/bolchamp.html",
+          "https://bolivar.com.bo/index.php/Noticias/2024-12-19/bolivar-campeon-del-clausura-con-una-fecha-de-anticipacion"
+        ]
+      },
+      {
+        "note": "O Campeonato República de 1958 do The Strongest e a Copa Liga de 1979 do Bolívar são antecedentes históricos fora da série moderna da Copa. A galeria também exclui torneios amistosos de pré-temporada.",
+        "sources": [
+          "https://eldeber.com.bo/futbol/campeon-copa-titulo-ingresa-palmares-club-gane_1795536503",
+          "https://historiadelfutbolboliviano.com/2017/06/27/los-5-clubes-mas-laureados-del-futbol-boliviano/",
+          "https://es.wikipedia.org/wiki/Copa_Liga_1979"
+        ]
+      },
+      {
+        "note": "O GV San José conquistou a segunda divisão em 2023. O San José de Oruro original conserva as ligas de 1955, 1995, Clausura 2007 e Clausura 2018 e a segunda divisão de 2001.",
+        "sources": [
+          "https://rsssf.org/tablesb/bolchamp.html",
+          "https://rsssf.org/tablesb/bolcuphist.html",
+          "https://www.reduno.com.bo/deportes/conoce-a-gv-san-jose-el-flamante-equipo-de-la-division-profesional-del-futbol-boliviano-20231210201251"
+        ]
+      },
+      {
+        "note": "Universitario de Vinto, vencedor da segunda divisão de 2021, é distinto dos clubes homônimos de Sucre, La Paz e Pando. Os títulos desses três clubes permanecem com seus respectivos vencedores.",
+        "sources": [
+          "https://rsssf.org/tablesb/bolcuphist.html",
+          "https://rsssf.org/tablesb/bolchamp.html"
+        ]
+      },
+      {
+        "note": "O Always Ready conquistou a Copa e a liga de 2026. O Real Potosí venceu a segunda divisão em 2025, quando o San Juan FC foi vice. O San Juan FC conquistou o acesso como campeão em 2026.",
+        "sources": [
+          "https://rsssf.org/tablesb/bolcuphist.html",
+          "https://diez.bo/futbol/san-juan-es-campeon-de-la-copa-simon-bolivar-y-asciende-a-la-division-profesional_1796505518",
+          "https://www.reduno.com.bo/deportes/always-ready-se-consagra-campeon-de-la-copa-bolivia-20261125214335",
+          "https://www.reduno.com.bo/deportes/always-ready-es-campeon-gano-y-se-quedo-con-el-titulo-del-futbol-boliviano-20261213161700"
+        ]
+      }
+    ],
+    "decisionRef": "DAT-008-Lucas-2026-12-29"
+  },
+  "history": [
+    {
+      "id": "bo-top-1950-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1950",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1950",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1951-title-c_7d4db7d47025dcad",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7d4db7d47025dcad"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1951",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1951",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1952-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1952",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1952",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1953-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1953",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1953",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1956-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1956",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1956",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1957-title-c_7d4db7d47025dcad",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7d4db7d47025dcad"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1957",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1957",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1963-title-c_1b6475190b420088",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_1b6475190b420088"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1963",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1963",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1964-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1964",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1964",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1966-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1966",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1966",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1968-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1968",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1968",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1971-title-c_394815b52a96e07a",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_394815b52a96e07a"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1971",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1971",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1974-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1974",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1974",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1975-title-c_9d14ce64ac7d1908",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d14ce64ac7d1908"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1975",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1975",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1976-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1976",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1976",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1977-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1977",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1977",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1978-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1978",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1978",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1979-title-c_394815b52a96e07a",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_394815b52a96e07a"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1979",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1979",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1982-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1982",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1982",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1983-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1983",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1983",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1984-title-c_a8200381845645b2",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8200381845645b2"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1984",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1984",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1985-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1985",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1985",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1986-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1986",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1986",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1987-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1987",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1987",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1988-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1988",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1988",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1989-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1989",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1989",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1990-title-c_394815b52a96e07a",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_394815b52a96e07a"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1990",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1990",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1991-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1991",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1991",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1992-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1992",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1993-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1993",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1993",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1994-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1994",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1994",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1996-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1996",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1996",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1997-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1997",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1997",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1998-title-c_a8200381845645b2",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8200381845645b2"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1998",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1998",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-1999-title-c_a8200381845645b2",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8200381845645b2"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "1999",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "1999",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2001-title-c_394815b52a96e07a",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_394815b52a96e07a"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2001",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2001",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2002-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2002",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2003-apertura-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2003 Apertura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2003 Apertura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2003-clausura-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2003 Clausura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2003 Clausura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2004-apertura-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2004 Apertura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2004 Apertura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2004-clausura-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2004 Clausura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2004 Clausura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2005-adecuacio-n-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2005 Adecuación",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2005 Adecuación",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2005-apertura-title-c_a8200381845645b2",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8200381845645b2"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2005 Apertura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2005 Apertura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2006-apertura-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2006 Apertura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2006 Apertura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2007-apertura-title-c_79eb8f6b1d74b1b6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_79eb8f6b1d74b1b6"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2007 Apertura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2007 Apertura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2008-clausura-title-c_1b6475190b420088",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_1b6475190b420088"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2008 Clausura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2008 Clausura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2009-apertura-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2009 Apertura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2009 Apertura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2009-clausura-title-c_a8200381845645b2",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8200381845645b2"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2009 Clausura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2009 Clausura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2010-clausura-title-c_394815b52a96e07a",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_394815b52a96e07a"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2010 Clausura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2010 Clausura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2011-12-adecuacio-n-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2011/12 Adecuación",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2011/12 Adecuación",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2011-12-apertura-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2011/12 Apertura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2011/12 Apertura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2011-12-clausura-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2011/12 Clausura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2011/12 Clausura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2012-13-apertura-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2012/13 Apertura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2012/13 Apertura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2012-13-clausura-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2012/13 Clausura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2012/13 Clausura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2013-14-apertura-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2013/14 Apertura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2013/14 Apertura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2014-15-apertura-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2014/15 Apertura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2014/15 Apertura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2014-15-clausura-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2014/15 Clausura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2014/15 Clausura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2016-17-adecuacio-n-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2016/17 Adecuación",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2016/17 Adecuación",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2016-17-apertura-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2016/17 Apertura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2016/17 Apertura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2016-17-clausura-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2016/17 Clausura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2016/17 Clausura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2019-apertura-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2019 Apertura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2019 Apertura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2020-title-c_7d4db7d47025dcad",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7d4db7d47025dcad"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2020",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2020",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2021-title-c_b7e8516bf1afe223",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b7e8516bf1afe223"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2021",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2021",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2022-apertura-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2022 Apertura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2022 Apertura",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2023-title-c_54612a4690a3f71f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_54612a4690a3f71f"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2023",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2023",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2024-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2024",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2024",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2025-title-c_7d4db7d47025dcad",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7d4db7d47025dcad"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2025",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2025",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-top-2026-title-c_7d4db7d47025dcad",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7d4db7d47025dcad"
+      },
+      "metric": "title",
+      "competitionId": "bo-top",
+      "seasonLabel": "2026",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolchamp.html",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-1996-title-c_a8200381845645b2",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8200381845645b2"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "1996",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "1996",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-1997-title-c_79eb8f6b1d74b1b6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_79eb8f6b1d74b1b6"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "1997",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "1997",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-2002-title-c_1b6475190b420088",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_1b6475190b420088"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "2002",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-2007-title-c_9d14ce64ac7d1908",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d14ce64ac7d1908"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "2007",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-2008-title-c_58e139a791107420",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_58e139a791107420"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "2008",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2008",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-2009-title-c_9d14ce64ac7d1908",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d14ce64ac7d1908"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "2009",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-2010-title-c_58e139a791107420",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_58e139a791107420"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "2010",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-2012-13-title-c_9d14ce64ac7d1908",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d14ce64ac7d1908"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-2015-16-title-c_9d14ce64ac7d1908",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d14ce64ac7d1908"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-2016-17-title-c_1b6475190b420088",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_1b6475190b420088"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-2018-title-c_7d4db7d47025dcad",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7d4db7d47025dcad"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "2018",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2018",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-2020-title-c_9d6326c46811c146",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9d6326c46811c146"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "2020",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2020",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-2021-title-c_85baa88a483e417c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_85baa88a483e417c"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "2021",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2021",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-2023-title-c_41b3b8329a137ec6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_41b3b8329a137ec6"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "2023",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2023",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-2024-title-c_3f32f3b2b7451455",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3f32f3b2b7451455"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "2024",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2024",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second-2025-title-c_79eb8f6b1d74b1b6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_79eb8f6b1d74b1b6"
+      },
+      "metric": "title",
+      "competitionId": "bo-second",
+      "seasonLabel": "2025",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2025",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-cup-2013-title-c_3f32f3b2b7451455",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3f32f3b2b7451455"
+      },
+      "metric": "title",
+      "competitionId": "bo-cup",
+      "seasonLabel": "2013",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-league-cup-2023-title-c_7570a40f8a37958c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7570a40f8a37958c"
+      },
+      "metric": "title",
+      "competitionId": "bo-league-cup",
+      "seasonLabel": "2023",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2023",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-league-cup-2024-apertura-title-c_9e8b2d430e2573b7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9e8b2d430e2573b7"
+      },
+      "metric": "title",
+      "competitionId": "bo-league-cup",
+      "seasonLabel": "2024 Apertura",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://eldeber.com.bo/futbol/campeon-copa-titulo-ingresa-palmares-club-gane_1795536503",
+            "edition": "2024 Apertura",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-league-cup-2025-title-c_58e139a791107420",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_58e139a791107420"
+      },
+      "metric": "title",
+      "competitionId": "bo-league-cup",
+      "seasonLabel": "2025",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2025",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-league-cup-2026-title-c_7d4db7d47025dcad",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7d4db7d47025dcad"
+      },
+      "metric": "title",
+      "competitionId": "bo-league-cup",
+      "seasonLabel": "2026",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1672 @@
+{
+  "schemaVersion": "futebas-sports-catalog-v1",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "confederations": [
+    {
+      "id": "conmebol",
+      "name": "CONMEBOL",
+      "evidence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BOL/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "associations": [
+    {
+      "id": "fbf",
+      "name": "Federación Boliviana de Fútbol",
+      "confederationId": {
+        "status": "confirmed",
+        "value": "conmebol",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BOL/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "memberCountryIds": {
+        "status": "confirmed",
+        "value": [
+          "p_9621c07364400953"
+        ],
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BOL/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://inside.fifa.com/associations/BOL/snapshot",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "countryAssociationMappings": [
+    {
+      "countryId": "p_9621c07364400953",
+      "associationId": {
+        "status": "confirmed",
+        "value": "fbf",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BOL/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "competitions": [
+    {
+      "id": "bo-top",
+      "name": "Liga de la División Profesional",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_9621c07364400953",
+      "associationId": {
+        "status": "confirmed",
+        "value": "fbf",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BOL/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "conmebol",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BOL/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.lostiempos.com/deportes/futbol/20261227/division-profesional-ya-se-conoce-modalidad-torneos-2027",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-second",
+      "name": "Copa Simón Bolívar",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_9621c07364400953",
+      "associationId": {
+        "status": "confirmed",
+        "value": "fbf",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BOL/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "conmebol",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BOL/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://fbf.com.bo/arranca-la-copa-simon-bolivar-2026/",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-league-cup",
+      "name": "Copa de la División Profesional",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_9621c07364400953",
+      "associationId": {
+        "status": "confirmed",
+        "value": "fbf",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BOL/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "conmebol",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BOL/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.vision360.bo/noticias/2026/12/23/83056-la-temporada-2027-arrancara-con-un-seriado-que-tendra-dos-grupos-de-ocho-equipos-cada-uno",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-cup",
+      "name": "Copa Bolivia (acceso)",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_9621c07364400953",
+      "associationId": {
+        "status": "confirmed",
+        "value": "fbf",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BOL/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "conmebol",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BOL/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bolcuphist.html",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bo-super",
+      "name": "Supercopa de Bolivia",
+      "kind": "super_cup",
+      "scope": "national",
+      "countryId": "p_9621c07364400953",
+      "associationId": {
+        "status": "confirmed",
+        "value": "fbf",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BOL/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "conmebol",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BOL/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "adapted",
+        "decisionRef": "DAT-008-Lucas-2026-12-29",
+        "rationale": "Proposta para janeiro de 2027, incluída por decisão do usuário.",
+        "value": "approved_game_adaptation"
+      }
+    }
+  ],
+  "editions": [
+    {
+      "id": "bo-top-2027",
+      "competitionId": "bo-top",
+      "seasonLabel": "2027",
+      "calendar": {
+        "kind": "annual",
+        "startYear": 2027,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "adapted",
+          "decisionRef": "DAT-008-Lucas-2026-12-29",
+          "rationale": "Intervalos operacionais do jogo, ajustáveis por descanso, conflito de estádio e competições continentais. Janelas reproduzem a FIFA de 2026.",
+          "value": "2027-06-01"
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "decisionRef": "DAT-008-Lucas-2026-12-29",
+          "rationale": "Intervalos operacionais do jogo, ajustáveis por descanso, conflito de estádio e competições continentais. Janelas reproduzem a FIFA de 2026.",
+          "value": "2027-12-12"
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "decisionRef": "DAT-008-Lucas-2026-12-29",
+          "rationale": "Intervalos operacionais do jogo, ajustáveis por descanso, conflito de estádio e competições continentais. Janelas reproduzem a FIFA de 2026.",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2027-06-01",
+                "endDate": "2027-12-12"
+              }
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "adapted",
+          "decisionRef": "DAT-008-Lucas-2026-12-29",
+          "rationale": "Intervalos operacionais do jogo, ajustáveis por descanso, conflito de estádio e competições continentais. Janelas reproduzem a FIFA de 2026.",
+          "value": [
+            {
+              "name": "Primeira",
+              "startDate": "2027-01-01",
+              "endDate": "2027-03-20"
+            },
+            {
+              "name": "Segunda",
+              "startDate": "2027-07-04",
+              "endDate": "2027-07-31"
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "bo-top-2027-entry",
+          "slots": 16,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_5467305187beb067"
+          }
+        }
+      ],
+      "format": "round_robin",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Liga de la División Profesional",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "regular-group",
+              "name": "Liga de la División Profesional",
+              "sourceDivisionRecordIds": [
+                "d_5467305187beb067"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "wins",
+              "goal_difference",
+              "goals_for",
+              "head_to_head_points",
+              "red_cards",
+              "yellow_cards",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [
+        {
+          "targetCompetitionId": "bo-super",
+          "slots": 1,
+          "source": {
+            "kind": "competition_winner",
+            "sourceCompetitionId": "bo-top",
+            "sourceEditionId": "bo-top-2027"
+          }
+        }
+      ],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "decisionRef": "DAT-008-Lucas-2026-12-29",
+        "rationale": "Cinco trocas em três janelas, sem prorrogação.",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.lostiempos.com/deportes/futbol/20261227/division-profesional-ya-se-conoce-modalidad-torneos-2027",
+          "edition": "2027",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.vision360.bo/noticias/2026/12/23/83056-la-temporada-2027-arrancara-con-un-seriado-que-tendra-dos-grupos-de-ocho-equipos-cada-uno",
+          "edition": "2027",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://inside.fifa.com/associations/BOL/snapshot",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://fbf.com.bo/temporada-2026-de-la-division-profesional/",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "divisionLevel": {
+        "countryId": "p_9621c07364400953",
+        "pyramidLevel": 1,
+        "sourceDivisionRecordIds": [
+          "d_5467305187beb067"
+        ]
+      },
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 245140000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 236590000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 227780000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 218690000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 209270000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 199490000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 189300000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 178640000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 167440000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 155580000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 142930000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 129300000
+              }
+            },
+            {
+              "position": 13,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 114360000
+              }
+            },
+            {
+              "position": 14,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 97630000
+              }
+            },
+            {
+              "position": 15,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 78110000
+              }
+            },
+            {
+              "position": 16,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 53350000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bo-league-cup-2027",
+      "competitionId": "bo-league-cup",
+      "seasonLabel": "2027",
+      "calendar": {
+        "kind": "annual",
+        "startYear": 2027,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2027-01-29",
+          "sources": [
+            {
+              "url": "https://www.lostiempos.com/deportes/futbol/20261227/division-profesional-ya-se-conoce-modalidad-torneos-2027",
+              "edition": "2026",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "decisionRef": "DAT-008-Lucas-2026-12-29",
+          "rationale": "Intervalos operacionais do jogo, ajustáveis por descanso, conflito de estádio e competições continentais. Janelas reproduzem a FIFA de 2026.",
+          "value": "2027-05-31"
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "decisionRef": "DAT-008-Lucas-2026-12-29",
+          "rationale": "Intervalos operacionais do jogo, ajustáveis por descanso, conflito de estádio e competições continentais. Janelas reproduzem a FIFA de 2026.",
+          "value": [
+            {
+              "phaseId": "a",
+              "period": {
+                "startDate": "2027-01-29",
+                "endDate": "2027-04-25"
+              }
+            },
+            {
+              "phaseId": "b",
+              "period": {
+                "startDate": "2027-01-29",
+                "endDate": "2027-04-25"
+              }
+            },
+            {
+              "phaseId": "qf",
+              "period": {
+                "startDate": "2027-04-26",
+                "endDate": "2027-05-09"
+              }
+            },
+            {
+              "phaseId": "sf",
+              "period": {
+                "startDate": "2027-05-10",
+                "endDate": "2027-05-23"
+              }
+            },
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-05-24",
+                "endDate": "2027-05-31"
+              }
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "adapted",
+          "decisionRef": "DAT-008-Lucas-2026-12-29",
+          "rationale": "Intervalos operacionais do jogo, ajustáveis por descanso, conflito de estádio e competições continentais. Janelas reproduzem a FIFA de 2026.",
+          "value": [
+            {
+              "name": "Primeira",
+              "startDate": "2027-01-01",
+              "endDate": "2027-03-20"
+            },
+            {
+              "name": "Segunda",
+              "startDate": "2027-07-04",
+              "endDate": "2027-07-31"
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "bo-league-cup-2027-entry",
+          "slots": "all",
+          "source": {
+            "kind": "all_country_catalog_clubs",
+            "countryId": "p_9621c07364400953",
+            "approvalRef": "official-scope-19.1"
+          }
+        }
+      ],
+      "format": "mixed",
+      "phases": [
+        {
+          "id": "a",
+          "name": "Grupo A",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "a-group",
+              "name": "Grupo A"
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "wins",
+              "goal_difference",
+              "goals_for",
+              "head_to_head_points",
+              "red_cards",
+              "yellow_cards",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        },
+        {
+          "id": "b",
+          "name": "Grupo B",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "b-group",
+              "name": "Grupo B"
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "wins",
+              "goal_difference",
+              "goals_for",
+              "head_to_head_points",
+              "red_cards",
+              "yellow_cards",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        },
+        {
+          "id": "qf",
+          "name": "Quartas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "qf-g",
+              "name": "Quartas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-008-Lucas-2026-12-29",
+              "rationale": "Decisão direta por pênaltis.",
+              "value": false
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-008-Lucas-2026-12-29",
+              "rationale": "Empate ao fim do confronto.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-008-Lucas-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "sf",
+          "name": "Semifinais",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "sf-g",
+              "name": "Semifinais"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-008-Lucas-2026-12-29",
+              "rationale": "Decisão direta por pênaltis.",
+              "value": false
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-008-Lucas-2026-12-29",
+              "rationale": "Empate ao fim do confronto.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-008-Lucas-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-008-Lucas-2026-12-29",
+              "rationale": "Decisão direta por pênaltis.",
+              "value": false
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-008-Lucas-2026-12-29",
+              "rationale": "Empate ao fim do confronto.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-008-Lucas-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "a",
+          "toPhaseId": "qf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "table_positions",
+            "positions": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "fromPhaseId": "b",
+          "toPhaseId": "qf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "table_positions",
+            "positions": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "fromPhaseId": "qf",
+          "toPhaseId": "sf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "sf",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [
+        {
+          "targetCompetitionId": "bo-super",
+          "slots": 1,
+          "source": {
+            "kind": "competition_winner",
+            "sourceCompetitionId": "bo-league-cup",
+            "sourceEditionId": "bo-league-cup-2027"
+          }
+        }
+      ],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "decisionRef": "DAT-008-Lucas-2026-12-29",
+        "rationale": "Cinco trocas em três janelas, sem prorrogação.",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.lostiempos.com/deportes/futbol/20261227/division-profesional-ya-se-conoce-modalidad-torneos-2027",
+          "edition": "2027",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.vision360.bo/noticias/2026/12/23/83056-la-temporada-2027-arrancara-con-un-seriado-que-tendra-dos-grupos-de-ocho-equipos-cada-uno",
+          "edition": "2027",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://inside.fifa.com/associations/BOL/snapshot",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://fbf.com.bo/temporada-2026-de-la-division-profesional/",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "confirmed",
+          "value": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 3670000
+          },
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "byPhaseAdvance": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "qf",
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 11010000
+              }
+            },
+            {
+              "phaseId": "sf",
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 11010000
+              }
+            },
+            {
+              "phaseId": "final",
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 11010000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bo-super-2027",
+      "competitionId": "bo-super",
+      "seasonLabel": "2027",
+      "calendar": {
+        "kind": "annual",
+        "startYear": 2027,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "adapted",
+          "decisionRef": "DAT-008-Lucas-2026-12-29",
+          "rationale": "Intervalos operacionais do jogo, ajustáveis por descanso, conflito de estádio e competições continentais. Janelas reproduzem a FIFA de 2026.",
+          "value": "2027-12-13"
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "decisionRef": "DAT-008-Lucas-2026-12-29",
+          "rationale": "Intervalos operacionais do jogo, ajustáveis por descanso, conflito de estádio e competições continentais. Janelas reproduzem a FIFA de 2026.",
+          "value": "2027-12-31"
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "decisionRef": "DAT-008-Lucas-2026-12-29",
+          "rationale": "Intervalos operacionais do jogo, ajustáveis por descanso, conflito de estádio e competições continentais. Janelas reproduzem a FIFA de 2026.",
+          "value": [
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-12-13",
+                "endDate": "2027-12-31"
+              }
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "adapted",
+          "decisionRef": "DAT-008-Lucas-2026-12-29",
+          "rationale": "Intervalos operacionais do jogo, ajustáveis por descanso, conflito de estádio e competições continentais. Janelas reproduzem a FIFA de 2026.",
+          "value": [
+            {
+              "name": "Primeira",
+              "startDate": "2027-01-01",
+              "endDate": "2027-03-20"
+            },
+            {
+              "name": "Segunda",
+              "startDate": "2027-07-04",
+              "endDate": "2027-07-31"
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "bo-super-2027-bo-top",
+          "slots": 1,
+          "source": {
+            "kind": "competition_winner",
+            "sourceCompetitionId": "bo-top",
+            "sourceEditionId": "bo-top-2027"
+          }
+        },
+        {
+          "id": "bo-super-2027-bo-league-cup",
+          "slots": 1,
+          "source": {
+            "kind": "competition_winner",
+            "sourceCompetitionId": "bo-league-cup",
+            "sourceEditionId": "bo-league-cup-2027"
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-008-Lucas-2026-12-29",
+              "rationale": "Decisão direta por pênaltis.",
+              "value": false
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-008-Lucas-2026-12-29",
+              "rationale": "Empate ao fim do confronto.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-008-Lucas-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "decisionRef": "DAT-008-Lucas-2026-12-29",
+        "rationale": "Cinco trocas em três janelas, sem prorrogação.",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.lostiempos.com/deportes/futbol/20261227/division-profesional-ya-se-conoce-modalidad-torneos-2027",
+          "edition": "2027",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.vision360.bo/noticias/2026/12/23/83056-la-temporada-2027-arrancara-con-un-seriado-que-tendra-dos-grupos-de-ocho-equipos-cada-uno",
+          "edition": "2027",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://inside.fifa.com/associations/BOL/snapshot",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://fbf.com.bo/temporada-2026-de-la-division-profesional/",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "adapted",
+          "decisionRef": "DAT-008-Lucas-2026-12-29",
+          "rationale": "Pagamento por participação e título somente em gameAwards.",
+          "value": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 0
+          }
+        },
+        "byPhaseAdvance": {
+          "status": "adapted",
+          "decisionRef": "DAT-008-Lucas-2026-12-29",
+          "rationale": "Final única.",
+          "value": []
+        }
+      }
+    }
+  ],
+  "history": [],
+  "nationalRules": {
+    "task": "DAT-008",
+    "countryId": "p_9621c07364400953",
+    "referenceSeason": "2027",
+    "fixedDivisionSizes": [
+      16
+    ],
+    "consultedAt": "2026-12-29",
+    "decisionRef": "DAT-008-Lucas-2026-12-29",
+    "binding": "Resolver opening e promotedClubs antes das rotas de divisão, Copa e pagamentos. As referências v1 preservam o catálogo original. Nas próximas edições usar a divisão atualizada. gameAwards e prêmios v1 representam o mesmo pagamento.",
+    "opening": {
+      "activeClubIdsByLevel": [
+        [
+          "c_3f32f3b2b7451455",
+          "c_7d4db7d47025dcad",
+          "c_1b6475190b420088",
+          "c_a8200381845645b2",
+          "c_7570a40f8a37958c",
+          "c_9d14ce64ac7d1908",
+          "bo-san-juan",
+          "c_b7e8516bf1afe223",
+          "c_58e139a791107420",
+          "c_394815b52a96e07a",
+          "c_79eb8f6b1d74b1b6",
+          "c_9d6326c46811c146",
+          "c_9e8b2d430e2573b7",
+          "c_54612a4690a3f71f",
+          "c_15814992b25191ed",
+          "c_85baa88a483e417c"
+        ]
+      ],
+      "promotedFromSecond": [
+        "bo-san-juan"
+      ],
+      "externalized": [
+        "c_41b3b8329a137ec6"
+      ],
+      "retainedInPlayoff": [
+        "c_3f32f3b2b7451455"
+      ],
+      "sources": [
+        {
+          "url": "https://diez.bo/futbol/san-juan-es-campeon-de-la-copa-simon-bolivar-y-asciende-a-la-division-profesional_1796505518",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://futbol.unitel.bo/division-profesional/es-oficial-gv-san-jose-pierde-la-categoria-y-desciende-de-la-division-profesional-GH25337256",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://futbol.unitel.bo/division-profesional/abb-mantiene-su-plaza-en-la-division-profesional-con-nueva-goleada-a-mineros-CC25635160",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "schedule": {
+      "timeZone": "America/La_Paz",
+      "rounds": [
+        30
+      ],
+      "leagueGames": [
+        240
+      ],
+      "sharedVenues": [
+        {
+          "venue": "Municipal de Villa Ingenio",
+          "clubIds": [
+            "c_3f32f3b2b7451455",
+            "c_7d4db7d47025dcad"
+          ]
+        },
+        {
+          "venue": "Félix Capriles",
+          "clubIds": [
+            "c_1b6475190b420088",
+            "c_85baa88a483e417c"
+          ]
+        },
+        {
+          "venue": "Ramón Tahuichi Aguilera Costas",
+          "clubIds": [
+            "c_a8200381845645b2",
+            "c_394815b52a96e07a"
+          ]
+        },
+        {
+          "venue": "Hernando Siles",
+          "clubIds": [
+            "c_7570a40f8a37958c",
+            "c_54612a4690a3f71f"
+          ]
+        },
+        {
+          "venue": "Jesús Bermúdez",
+          "clubIds": [
+            "c_41b3b8329a137ec6",
+            "c_15814992b25191ed"
+          ]
+        },
+        {
+          "venue": "Víctor Agustín Ugarte",
+          "clubIds": [
+            "c_58e139a791107420",
+            "c_79eb8f6b1d74b1b6"
+          ]
+        }
+      ],
+      "rule": "Bloquear uso simultâneo do mesmo estádio. Preservar descanso e competições CONMEBOL ao remarcar. Janeiro a maio para Copa, junho a dezembro para liga, Supercopa após ambas.",
+      "sources": [
+        {
+          "url": "https://www.lostiempos.com/deportes/futbol/20261227/division-profesional-ya-se-conoce-modalidad-torneos-2027",
+          "edition": "2027",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.vision360.bo/noticias/2026/10/26/74304-la-temporada-2027-de-la-division-profesional-se-jugara-entre-el-31-de-enero-y-el-12-de-diciembre",
+          "edition": "2027",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "ranking": {
+      "decisionRef": "DAT-008-Lucas-2026-12-29",
+      "rule": "Aplicar a proposta de 2027, usando pontos no confronto direto. Sem jogo extra. Antes do sorteio usar menos vermelhos e depois menos amarelos. Na comparação entre grupos omitir confronto direto.",
+      "source": {
+        "url": "https://www.lostiempos.com/deportes/futbol/20261227/division-profesional-ya-se-conoce-modalidad-torneos-2027",
+        "edition": "2027",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      }
+    },
+    "movement": {
+      "decisionRef": "DAT-008-Lucas-2026-12-29",
+      "sourceCompetitionId": "bo-second",
+      "targetCompetitionId": "bo-top",
+      "relegatedPositions": [
+        15,
+        16
+      ],
+      "promotedFinishes": [
+        "winner",
+        "finalist"
+      ],
+      "playoff": false,
+      "external": [
+        {
+          "key": "bo-ext-1",
+          "name": "Huanuni (Oruro)"
+        },
+        {
+          "key": "bo-ext-2",
+          "name": "Libertad (Pando)"
+        },
+        {
+          "key": "bo-ext-3",
+          "name": "Fatic (La Paz)"
+        },
+        {
+          "key": "bo-ext-4",
+          "name": "Atlético Sucre (Sucre)"
+        },
+        {
+          "key": "bo-ext-5",
+          "name": "Chaco FC (Pando)"
+        },
+        {
+          "key": "bo-ext-6",
+          "name": "Hiska Nacional (La Paz)"
+        },
+        {
+          "key": "bo-ext-7",
+          "name": "Ingenieros (Oruro)"
+        },
+        {
+          "key": "bo-ext-8",
+          "name": "26 de Febrero (La Paz)"
+        },
+        {
+          "key": "bo-ext-9",
+          "name": "Atlético Independiente (Cochabamba)"
+        },
+        {
+          "key": "bo-ext-10",
+          "name": "10 de Noviembre (Potosí)"
+        },
+        {
+          "key": "bo-ext-11",
+          "name": "Atlético Junior (Sucre)"
+        },
+        {
+          "key": "bo-ext-12",
+          "name": "Mineros (Potosí)"
+        },
+        {
+          "key": "bo-ext-13",
+          "name": "Virginia USC (Santa Cruz)"
+        },
+        {
+          "key": "bo-ext-14",
+          "name": "Deportivo San Martín (Tarija)"
+        },
+        {
+          "key": "bo-ext-15",
+          "name": "Tiquipaya (Cochabamba)"
+        },
+        {
+          "key": "bo-ext-16",
+          "name": "Universitario (Beni)"
+        },
+        {
+          "key": "bo-ext-17",
+          "name": "Universitario (Sucre)"
+        },
+        {
+          "key": "bo-ext-18",
+          "name": "Tigres FC (Cochabamba)"
+        },
+        {
+          "key": "bo-ext-19",
+          "name": "Universitario (Tarija)"
+        },
+        {
+          "key": "bo-ext-20",
+          "name": "Primero de Mayo (Beni)"
+        },
+        {
+          "key": "bo-ext-21",
+          "name": "Guadalajara (Oruro)"
+        },
+        {
+          "key": "bo-ext-22",
+          "name": "Ciudad Nueva Santa Cruz (Santa Cruz)"
+        },
+        {
+          "key": "bo-ext-23",
+          "name": "Unión Central (Tarija)"
+        }
+      ],
+      "externalPool": [
+        "bo-ext-1",
+        "bo-ext-2",
+        "bo-ext-3",
+        "bo-ext-4",
+        "bo-ext-5",
+        "bo-ext-6",
+        "bo-ext-7",
+        "bo-ext-8",
+        "bo-ext-9",
+        "bo-ext-10",
+        "bo-ext-11",
+        "bo-ext-12",
+        "bo-ext-13",
+        "bo-ext-14",
+        "bo-ext-15",
+        "bo-ext-16",
+        "bo-ext-17",
+        "bo-ext-18",
+        "bo-ext-19",
+        "bo-ext-20",
+        "bo-ext-21",
+        "bo-ext-22",
+        "bo-ext-23",
+        "c_41b3b8329a137ec6"
+      ],
+      "rule": "Adaptação da proposta de dois descensos diretos. Segunda não jogável. Usar a fase nacional de 2026 como referência de fronteira, trocando o promovido pelo rebaixado. Retirar os dois promovidos e incorporar os dois rebaixados a cada virada. Não fixar resultados futuros nem cadastrar liga jogável adicional.",
+      "sources": [
+        {
+          "url": "https://www.lostiempos.com/deportes/futbol/20261227/division-profesional-ya-se-conoce-modalidad-torneos-2027",
+          "edition": "2027",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://fbf.com.bo/arranca-la-copa-simon-bolivar-2026/",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://brujuladigital.net/deportes/2026/08/11/la-copa-simon-bolivar-ya-tiene-conformados-sus-seis-grupos-64877",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "cup": {
+      "decisionRef": "DAT-008-Lucas-2026-12-29",
+      "groups": {
+        "a": [
+          "c_7570a40f8a37958c",
+          "c_a8200381845645b2",
+          "c_79eb8f6b1d74b1b6",
+          "c_1b6475190b420088",
+          "c_9d14ce64ac7d1908",
+          "c_b7e8516bf1afe223",
+          "c_9d6326c46811c146",
+          "c_3f32f3b2b7451455"
+        ],
+        "b": [
+          "c_7d4db7d47025dcad",
+          "c_54612a4690a3f71f",
+          "c_394815b52a96e07a",
+          "c_58e139a791107420",
+          "c_85baa88a483e417c",
+          "c_9e8b2d430e2573b7",
+          "c_15814992b25191ed",
+          "bo-san-juan"
+        ]
+      },
+      "groupRounds": 16,
+      "groupGames": 128,
+      "intergroup": {
+        "drawAtCareerStart": true,
+        "pairs": 8,
+        "protectedPairs": [],
+        "legs": 2,
+        "rule": "Sortear bijeção entre A e B. Computar cada jogo uma vez, cada clube pontua no próprio grupo. Nas temporadas seguintes redistribuir por sorteio os 16 ativos em dois grupos iguais antes dos pares."
+      },
+      "quarterfinals": [
+        [
+          "a1",
+          "b4"
+        ],
+        [
+          "b2",
+          "a3"
+        ],
+        [
+          "b1",
+          "a4"
+        ],
+        [
+          "a2",
+          "b3"
+        ]
+      ],
+      "semifinalsByQuarterNumber": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "returnHome": "Melhor campanha da primeira fase pelos pontos e critérios entre grupos.",
+      "finalNeutral": true,
+      "aggregate": "Soma dos gols e pênaltis no empate. Final única com pênaltis no empate.",
+      "sources": [
+        {
+          "url": "https://www.lostiempos.com/deportes/futbol/20261227/division-profesional-ya-se-conoce-modalidad-torneos-2027",
+          "edition": "2027",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.vision360.bo/noticias/2026/12/23/83056-la-temporada-2027-arrancara-con-un-seriado-que-tendra-dos-grupos-de-ocho-equipos-cada-uno",
+          "edition": "2027",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "superCup": {
+      "decisionRef": "DAT-008-Lucas-2026-12-29",
+      "status": "approved_game_adaptation",
+      "source": {
+        "url": "https://www.lostiempos.com/deportes/futbol/20261227/division-profesional-ya-se-conoce-modalidad-torneos-2027",
+        "edition": "2027",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "participants": [
+        "league_winner",
+        "cup_winner"
+      ],
+      "doubleWinnerFallback": "cup_runner_up",
+      "rule": "Primeira data livre após a liga e a Copa, em campo neutro. Empate leva a pênaltis. Sem vaga continental."
+    },
+    "southAmerica": {
+      "integrationTask": "CON-002",
+      "ineligibleCupWinner": {
+        "decisionRef": "Lucas-2026-12-29-copa-inelegivel",
+        "when": "cup_winner_ineligible",
+        "priority": [
+          "eligible_cup_runner_up",
+          "next_eligible_league_club"
+        ],
+        "skipEqualOrHigher": true,
+        "redistributeLowerSlot": true,
+        "oneSlotPerClub": true,
+        "scope": "Vale para toda associação com vaga continental pela Copa. Se o campeão elegível já tem vaga igual ou superior, aplicar a regra nacional de sobreposição."
+      },
+      "edition": "2027",
+      "libertadores": {
+        "group": [
+          "c_7d4db7d47025dcad",
+          "c_7570a40f8a37958c"
+        ],
+        "phase2": [
+          "c_54612a4690a3f71f"
+        ],
+        "phase1": [
+          "c_79eb8f6b1d74b1b6"
+        ]
+      },
+      "sudamericana": [
+        "c_394815b52a96e07a",
+        "c_58e139a791107420",
+        "c_1b6475190b420088",
+        "c_9d14ce64ac7d1908"
+      ],
+      "source": {
+        "url": "https://futbol.unitel.bo/division-profesional/asi-quedaron-los-premios-para-las-copas-libertadores-y-sudamericana-en-2027-PK25497383",
+        "edition": "2026",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "next": {
+        "edition": "2028",
+        "libertadores": {
+          "groupLeaguePositions": [
+            1,
+            2
+          ],
+          "phase2": "cup_winner",
+          "phase1": "cup_runner_up"
+        },
+        "sudamericanaLeaguePositions": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "distinctSlots": 8,
+        "decisionRef": "DAT-008-Lucas-2026-12-29",
+        "cascade": "Alocar grupos primeiro, depois fase 2 e fase 1. Se um finalista estiver classificado em vaga igual ou superior ou for inelegível, priorizar o outro finalista elegível e depois a liga em ordem. Completar quatro vagas da Sul-Americana pela liga pulando classificados. Uma vaga por clube.",
+        "source": {
+          "url": "https://www.lostiempos.com/deportes/futbol/20261227/division-profesional-ya-se-conoce-modalidad-torneos-2027",
+          "edition": "2027",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      }
+    },
+    "gameAwards": [
+      {
+        "sourceDivisionRecordId": "d_5467305187beb067",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 3670000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 11010000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 220300000
+          }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 27540000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 64250000
+          }
+        }
+      }
+    ],
+    "financeSource": {
+      "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+      "edition": "2026",
+      "consultedAt": "2026-12-29",
+      "confidence": "high"
+    }
+  }
+}

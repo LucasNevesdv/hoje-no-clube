@@ -122,7 +122,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | DAT-005 | APROVADA | [Azerbaijão](../../entregas/DAT-005.md) | 12 + 10, Copa com 34 clubes, 71 títulos vinculados e um histórico separado, 65 novas decisões, duas reutilizadas e 52 pares preservados. |
 | DAT-006 | APROVADA | [Bélgica](../../entregas/DAT-006.md) | 18 + 15, 257 títulos, 128 decisões novas, cinco reutilizadas e 62 pares preservados. |
 | DAT-007 | APROVADA | [Bielorrússia](../../entregas/DAT-007.md) | 16 + 18 em 2027, dois elencos complementares, 119 títulos, 53 decisões novas, uma reutilizada e 59 pares separados. |
-| DAT-008 | EM_ANDAMENTO | — | — |
+| DAT-008 | PRONTA_PARA_REVISAO | [Bolívia](../../entregas/DAT-008.md) | 16 em 2027, San Juan com 26 atletas, 141 títulos documentados, 68 decisões novas, uma reutilizada e 43 pares separados. |
 | DAT-009 | NAO_INICIADA | — | — |
 | DAT-010 | NAO_INICIADA | — | — |
 | DAT-011 | NAO_INICIADA | — | — |

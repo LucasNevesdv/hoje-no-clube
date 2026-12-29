@@ -1,0 +1,3341 @@
+{
+  "countryId": "p_9621c07364400953",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "consultedAt": "2026-12-29",
+  "clubs": [
+    {
+      "clubId": "c_3f32f3b2b7451455",
+      "name": "ABB (Academia del Balompie Boliviano)",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 16,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_fd192d1f423c625b",
+        "sourceName": "Municipal de El Alto",
+        "estimatedCapacity": 25000,
+        "verification": {
+          "clubId": "c_3f32f3b2b7451455",
+          "venue": "Municipal de Villa Ingenio",
+          "capacity": 23000,
+          "urls": [
+            "https://clubabb.com/",
+            "https://elpotosi.net/deporte/20261220_abb-llega-con-ventaja-en-la-pelea-por-el-indirecto.html",
+            "https://abi.bo/alcaldia-de-el-alto-y-always-ready-resuelven-diferencias-y-garantizan-continuidad-en-villa-ingenio/"
+          ],
+          "evidence": "ABB e Always Ready compartilham o Municipal de El Alto. O ABB informa 23.000 lugares e recebeu o Mineros ali em dezembro de 2026. O Always Ready acertou a permanência com a prefeitura em outubro."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_7d4db7d47025dcad",
+      "name": "Always Ready",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_00a22fce12c0bd0f",
+        "j_ff91ecd615bcdaa7"
+      ],
+      "effectiveOccurrences": 18,
+      "stadium": {
+        "sourceId": "e_fd192d1f423c625b",
+        "sourceName": "Municipal de El Alto",
+        "estimatedCapacity": 25000,
+        "verification": {
+          "clubId": "c_7d4db7d47025dcad",
+          "venue": "Municipal de Villa Ingenio",
+          "capacity": 23000,
+          "urls": [
+            "https://clubabb.com/",
+            "https://elpotosi.net/deporte/20261220_abb-llega-con-ventaja-en-la-pelea-por-el-indirecto.html",
+            "https://abi.bo/alcaldia-de-el-alto-y-always-ready-resuelven-diferencias-y-garantizan-continuidad-en-villa-ingenio/"
+          ],
+          "evidence": "ABB e Always Ready compartilham o Municipal de El Alto. O ABB informa 23.000 lugares e recebeu o Mineros ali em dezembro de 2026. O Always Ready acertou a permanência com a prefeitura em outubro."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_1b6475190b420088",
+      "name": "Aurora",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 19,
+      "nonPrimaryOccurrenceIds": [
+        "j_2b5c3fe5ba8d0df1",
+        "j_02178150e32db5b2"
+      ],
+      "effectiveOccurrences": 17,
+      "stadium": {
+        "sourceId": "e_ba65e688aaf4f7d1",
+        "sourceName": "Félix Capriles",
+        "estimatedCapacity": 32000,
+        "verification": {
+          "clubId": "c_1b6475190b420088",
+          "venue": "Félix Capriles",
+          "capacity": 32303,
+          "urls": [
+            "https://www.lostiempos.com/deportes/futbol/20210406/vuelve-publico-al-capriles-autorizan-15-del-aforo",
+            "https://en.wikipedia.org/wiki/2026_FBF_Divisi%C3%B3n_Profesional",
+            "https://elpotosi.net/deporte/20260825_nacional-quiere-sorprender-a-la-u-de-vinto.html",
+            "https://elpais.bo/deportes/20261110_fc-universitario-no-pudo-sostener-la-victoria-ante-aurora.html",
+            "https://en.wikipedia.org/wiki/Estadio_Municipal_de_Quillacollo"
+          ],
+          "evidence": "Aurora e Universitario de Vinto compartilham o estádio em Cochabamba. O Universitario recebeu o Nacional e o Aurora ali em 2026. O aforo documentado é de 32.303. Quillacollo foi outra sede do Universitario."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 1,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 1
+    },
+    {
+      "clubId": "c_a8200381845645b2",
+      "name": "Blooming",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 49,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 49,
+      "stadium": {
+        "sourceId": "e_93b8f012b59266ec",
+        "sourceName": "Ramón Tahuichi Aguilera Costas",
+        "estimatedCapacity": 38500,
+        "verification": {
+          "clubId": "c_a8200381845645b2",
+          "venue": "Ramón Tahuichi Aguilera Costas",
+          "capacity": 31000,
+          "urls": [
+            "https://elmundo.com.bo/refaccion-del-tahuichi-sera-concluida-con-bs-51-millones/",
+            "https://eldia.com.bo/2026-12-16/deportes/sdd-desmiente-exigencia-de-hundir-la-cancha-del-tahuichi-y-espera-recursos-para-iniciar-las-obras.html",
+            "https://sportlumy.com/leagues/bolivia/primera-division/stadiums"
+          ],
+          "evidence": "Blooming e Oriente Petrolero compartilham o estádio em Santa Cruz. As reformas reduziram a capacidade para 31.000. A ampliação planejada para 2027 ainda não entra na contagem."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 4,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 5
+    },
+    {
+      "clubId": "c_7570a40f8a37958c",
+      "name": "Bolivar",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 33,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 33,
+      "stadium": {
+        "sourceId": "e_fe87b1c943666293",
+        "sourceName": "Hernando Siles",
+        "estimatedCapacity": 42000,
+        "verification": {
+          "clubId": "c_7570a40f8a37958c",
+          "venue": "Hernando Siles",
+          "capacity": 41143,
+          "urls": [
+            "https://www.afa.com.ar/es/posts/el-estadio-hernando-siles-sera-el-recinto-del-duelo-entre-bolivia-y-argentina",
+            "https://www.supremacia.uy/estadio/hernando-siles-EST28",
+            "https://en.wikipedia.org/wiki/2026_FBF_Divisi%C3%B3n_Profesional"
+          ],
+          "evidence": "Bolívar e The Strongest compartilham o estádio em La Paz. A AFA informa 41.143 lugares, frente aos 42.000 arredondados na base."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_9d14ce64ac7d1908",
+      "name": "Guabira",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 34,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 34,
+      "stadium": {
+        "sourceId": "e_ce7b907df65420c9",
+        "sourceName": "Gilberto Parada",
+        "estimatedCapacity": 18000,
+        "verification": {
+          "clubId": "c_9d14ce64ac7d1908",
+          "venue": "Gilberto Parada",
+          "capacity": 13000,
+          "urls": [
+            "https://en.wikipedia.org/wiki/2026_FBF_Divisi%C3%B3n_Profesional",
+            "https://pt.wikipedia.org/wiki/Est%C3%A1dio_Gilberto_Parada",
+            "https://sportlumy.com/stadiums/1541-estadio-gilberto-parada",
+            "https://monteronoticias.com/2026/11/28/guabira-esta-obligado-a-ganar-para-volver-a-meterse-en-la-pelea-por-un-torneo-internacional/"
+          ],
+          "evidence": "Guabirá manda jogos em Montero. O quadro da temporada e a ficha do estádio indicam 13.000. A Sportlumy lista os mesmos 18.000 da base."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 4,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 3
+    },
+    {
+      "clubId": "c_41b3b8329a137ec6",
+      "name": "GV San Jose",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 18,
+      "nonPrimaryOccurrenceIds": [
+        "j_c212a6af285dfac6",
+        "j_0276064c96104dcc",
+        "j_881b277e0b410f83",
+        "j_071e58b46c36a016",
+        "j_7ddbf5d006922ac3",
+        "j_394e9f6e561798ce"
+      ],
+      "effectiveOccurrences": 12,
+      "stadium": {
+        "sourceId": "e_6badc76e394afe38",
+        "sourceName": "Jesús Bermúdez",
+        "estimatedCapacity": 33000,
+        "verification": {
+          "clubId": "c_41b3b8329a137ec6",
+          "venue": "Jesús Bermúdez",
+          "capacity": 33000,
+          "urls": [
+            "https://www.sofascore.com/venue/bolivia/estadio-jes-s-berm-dez/1002",
+            "https://www.vision360.bo/noticias/2026/08/29/65084-gualberto-villarroel-san-jose-supera-a-real-oruro-en-el-primer-partido-de-los-clasicos",
+            "https://lapatria.bo/deportes/futbol/cdt-real-oruro-no-cesa-trabajo-clasico-orureno/"
+          ],
+          "evidence": "GV San José e Real Oruro compartilham o palco do clássico de Oruro. A ficha do estádio confirma os 33.000 da base."
+        }
+      },
+      "youthPromotionsNeeded": 4,
+      "goalkeepersInSourceAfterReconciliation": 1,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 4,
+      "goalkeepersAfterCorrections": 1
+    },
+    {
+      "clubId": "c_b7e8516bf1afe223",
+      "name": "Independiente Petrolero",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 17,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 17,
+      "stadium": {
+        "sourceId": "e_e294adc0bf0b1d75",
+        "sourceName": "Olímpico Patria",
+        "estimatedCapacity": 30000,
+        "verification": {
+          "clubId": "c_b7e8516bf1afe223",
+          "venue": "Olímpico Patria",
+          "capacity": 30700,
+          "urls": [
+            "https://pt.aroundus.com/p/4272532-estadio-olimpico-patria",
+            "https://pt.wikipedia.org/wiki/Est%C3%A1dio_Ol%C3%ADmpico_Patria",
+            "https://www.sofascore.com/es/venue/bolivia/estadio-olimpico-patria/1201",
+            "https://es.wikipedia.org/wiki/Club_Independiente_Petrolero"
+          ],
+          "evidence": "O Independiente Petrolero joga em Sucre. Duas fichas registram 30.700 lugares. A Sofascore indica 32.000."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_58e139a791107420",
+      "name": "Nacional Potosi",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_18f7e6a154fbd580",
+        "j_0f18bbc50fa2b63c",
+        "j_6c9e3e33cb41b1c5"
+      ],
+      "effectiveOccurrences": 17,
+      "stadium": {
+        "sourceId": "e_b232721793d706a0",
+        "sourceName": "Víctor Agustín Ugarte",
+        "estimatedCapacity": 32105,
+        "verification": {
+          "clubId": "c_58e139a791107420",
+          "venue": "Víctor Agustín Ugarte",
+          "capacity": 29210,
+          "urls": [
+            "https://elpotosi.net/deporte/20181003_capacidad-del-victor-ugarte-es-de-29-210.html",
+            "https://en.wikipedia.org/wiki/FBF_Divisi%C3%B3n_Profesional",
+            "https://futbol.unitel.bo/division-profesional/real-vence-por-la-minima-a-nacional-en-el-clasico-entre-equipos-potosinos-JK19138076",
+            "https://elpotosi.net/deporte/20260524_la-banda-roja-toma-todos-los-recaudos-para-volver-a-enfrentar-a-real-potosi.html"
+          ],
+          "evidence": "Nacional e Real Potosí compartilham o estádio. Adotou-se a medição de lugares sentados do Sedede publicada em 2018, de 29.210, frente ao valor nominal de 32.105."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_394815b52a96e07a",
+      "name": "Oriente Petrolero",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 23,
+      "nonPrimaryOccurrenceIds": [
+        "j_ea6b8943fe490bfa",
+        "j_d03e9bd11cab0fd6"
+      ],
+      "effectiveOccurrences": 21,
+      "stadium": {
+        "sourceId": "e_93b8f012b59266ec",
+        "sourceName": "Ramón Tahuichi Aguilera Costas",
+        "estimatedCapacity": 38500,
+        "verification": {
+          "clubId": "c_394815b52a96e07a",
+          "venue": "Ramón Tahuichi Aguilera Costas",
+          "capacity": 31000,
+          "urls": [
+            "https://elmundo.com.bo/refaccion-del-tahuichi-sera-concluida-con-bs-51-millones/",
+            "https://eldia.com.bo/2026-12-16/deportes/sdd-desmiente-exigencia-de-hundir-la-cancha-del-tahuichi-y-espera-recursos-para-iniciar-las-obras.html",
+            "https://sportlumy.com/leagues/bolivia/primera-division/stadiums"
+          ],
+          "evidence": "Blooming e Oriente Petrolero compartilham o estádio em Santa Cruz. As reformas reduziram a capacidade para 31.000. A ampliação planejada para 2027 ainda não entra na contagem."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 3
+    },
+    {
+      "clubId": "c_79eb8f6b1d74b1b6",
+      "name": "Real Potosi",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 16,
+      "nonPrimaryOccurrenceIds": [
+        "j_e5ae5ed9e50bda10"
+      ],
+      "effectiveOccurrences": 15,
+      "stadium": {
+        "sourceId": "e_b232721793d706a0",
+        "sourceName": "Víctor Agustín Ugarte",
+        "estimatedCapacity": 32105,
+        "verification": {
+          "clubId": "c_79eb8f6b1d74b1b6",
+          "venue": "Víctor Agustín Ugarte",
+          "capacity": 29210,
+          "urls": [
+            "https://elpotosi.net/deporte/20181003_capacidad-del-victor-ugarte-es-de-29-210.html",
+            "https://en.wikipedia.org/wiki/FBF_Divisi%C3%B3n_Profesional",
+            "https://futbol.unitel.bo/division-profesional/real-vence-por-la-minima-a-nacional-en-el-clasico-entre-equipos-potosinos-JK19138076",
+            "https://elpotosi.net/deporte/20260524_la-banda-roja-toma-todos-los-recaudos-para-volver-a-enfrentar-a-real-potosi.html"
+          ],
+          "evidence": "Nacional e Real Potosí compartilham o estádio. Adotou-se a medição de lugares sentados do Sedede publicada em 2018, de 29.210, frente ao valor nominal de 32.105."
+        }
+      },
+      "youthPromotionsNeeded": 1,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 1,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_9d6326c46811c146",
+      "name": "Real Tomayapo",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 23,
+      "nonPrimaryOccurrenceIds": [
+        "j_0576303275a4f2fb",
+        "j_00cec9c8cfa8c22e",
+        "j_95ebc9f180c4081d"
+      ],
+      "effectiveOccurrences": 20,
+      "stadium": {
+        "sourceId": "e_2d7cff52ec4410c1",
+        "sourceName": "IV Centenario",
+        "estimatedCapacity": 20000,
+        "verification": {
+          "clubId": "c_9d6326c46811c146",
+          "venue": "IV Centenario",
+          "capacity": 23000,
+          "urls": [
+            "https://diputados.gob.bo/wp-content/uploads/2026/02/PL-194-2025-2026.pdf#page=4",
+            "https://www.vision360.bo/amp/noticias/2026/01/05/37956-16000-personas-podran-ingresar-al-estadio-iv-centenario-para-ver-el-18-a-la-verde",
+            "https://premiumsportsbo.com/tomayapo-se-salva-con-un-gol-de-marvin-bejarano-cerca-del-final/"
+          ],
+          "evidence": "O Real Tomayapo joga em Tarija. A Câmara dos Deputados distingue a capacidade total de 23.000 do limite operacional de 16.000 em partidas com setores fechados."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_9e8b2d430e2573b7",
+      "name": "San Antonio Bulo Bulo",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 42,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 42,
+      "stadium": {
+        "sourceId": "e_3e5ef351fa8897c6",
+        "sourceName": "Carlos Villegas",
+        "estimatedCapacity": 17000,
+        "verification": {
+          "clubId": "c_9e8b2d430e2573b7",
+          "venue": "Carlos Villegas",
+          "capacity": 17000,
+          "urls": [
+            "https://eldia.com.bo/2026-12-10/deportes/san-antonio-bulo-bulo-se-mudara-a-santa-cruz-hay-mejores-condiciones.html",
+            "https://www.lostiempos.com/deportes/futbol/20240215/san-antonio-sera-local-tigre-estadio-rios",
+            "https://www.lostiempos.com/deportes/futbol/20261209/parte-recaudacion-san-antonio-bolivar-sera-l-campana-sonrisa-nino"
+          ],
+          "evidence": "O San Antonio confirmou a manutenção dos jogos em Entre Ríos para 2027. A capacidade publicada é aproximada. O Félix Capriles recebeu partidas em caráter alternativo."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 3
+    },
+    {
+      "clubId": "c_54612a4690a3f71f",
+      "name": "The Strongest",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 33,
+      "nonPrimaryOccurrenceIds": [
+        "j_9c757c939ffb4119"
+      ],
+      "effectiveOccurrences": 32,
+      "stadium": {
+        "sourceId": "e_fe87b1c943666293",
+        "sourceName": "Hernando Siles",
+        "estimatedCapacity": 42000,
+        "verification": {
+          "clubId": "c_54612a4690a3f71f",
+          "venue": "Hernando Siles",
+          "capacity": 41143,
+          "urls": [
+            "https://www.afa.com.ar/es/posts/el-estadio-hernando-siles-sera-el-recinto-del-duelo-entre-bolivia-y-argentina",
+            "https://www.supremacia.uy/estadio/hernando-siles-EST28",
+            "https://en.wikipedia.org/wiki/2026_FBF_Divisi%C3%B3n_Profesional"
+          ],
+          "evidence": "Bolívar e The Strongest compartilham o estádio em La Paz. A AFA informa 41.143 lugares, frente aos 42.000 arredondados na base."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 3
+    },
+    {
+      "clubId": "c_15814992b25191ed",
+      "name": "Totora Real Oruro",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 17,
+      "nonPrimaryOccurrenceIds": [
+        "j_c8797995ce734aee"
+      ],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_6badc76e394afe38",
+        "sourceName": "Jesús Bermúdez",
+        "estimatedCapacity": 33000,
+        "verification": {
+          "clubId": "c_15814992b25191ed",
+          "venue": "Jesús Bermúdez",
+          "capacity": 33000,
+          "urls": [
+            "https://www.sofascore.com/venue/bolivia/estadio-jes-s-berm-dez/1002",
+            "https://www.vision360.bo/noticias/2026/08/29/65084-gualberto-villarroel-san-jose-supera-a-real-oruro-en-el-primer-partido-de-los-clasicos",
+            "https://lapatria.bo/deportes/futbol/cdt-real-oruro-no-cesa-trabajo-clasico-orureno/"
+          ],
+          "evidence": "GV San José e Real Oruro compartilham o palco do clássico de Oruro. A ficha do estádio confirma os 33.000 da base."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_85baa88a483e417c",
+      "name": "Universitario de Vinto",
+      "divisionId": "d_5467305187beb067",
+      "occurrences": 19,
+      "nonPrimaryOccurrenceIds": [
+        "j_42a5971cfa3ca957",
+        "j_282e810e7e199a00",
+        "j_986fd0c8617a6d3b"
+      ],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_59394648b8a1dfd5",
+        "sourceName": "Municipal de Quillacollo",
+        "estimatedCapacity": 8000,
+        "verification": {
+          "clubId": "c_85baa88a483e417c",
+          "venue": "Félix Capriles",
+          "capacity": 32303,
+          "urls": [
+            "https://www.lostiempos.com/deportes/futbol/20210406/vuelve-publico-al-capriles-autorizan-15-del-aforo",
+            "https://en.wikipedia.org/wiki/2026_FBF_Divisi%C3%B3n_Profesional",
+            "https://elpotosi.net/deporte/20260825_nacional-quiere-sorprender-a-la-u-de-vinto.html",
+            "https://elpais.bo/deportes/20261110_fc-universitario-no-pudo-sostener-la-victoria-ante-aurora.html",
+            "https://en.wikipedia.org/wiki/Estadio_Municipal_de_Quillacollo"
+          ],
+          "evidence": "Aurora e Universitario de Vinto compartilham o estádio em Cochabamba. O Universitario recebeu o Nacional e o Aurora ali em 2026. O aforo documentado é de 32.303. Quillacollo foi outra sede do Universitario."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 1,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 1
+    }
+  ],
+  "rosterPolicy": {
+    "decisionBy": "Lucas",
+    "decisionDate": "2026-12-29",
+    "scope": "8.1 · diretriz de reposição pela base",
+    "trigger": "career_start_after_reconciliation",
+    "action": "promote_from_own_youth_academy",
+    "minimum": 16,
+    "maximum": 50,
+    "deficitRule": "Recalcular no início da carreira com os vínculos ativos. Promover da própria base somente a quantidade que faltar para atingir 16. Aplicar a regra de insuficiência da seção 8.1. Não importar atletas adicionais.",
+    "originalFreeAgentsPreserved": 57,
+    "goalkeeperPriority": {
+      "decisionRef": "DAT-003-Lucas-2026-12-29",
+      "condition": "zero_goalkeepers_and_positive_roster_deficit",
+      "firstPromotion": "GK",
+      "remainingPromotions": "random_from_own_academy",
+      "extraPromotions": 0,
+      "recalculateAtCareerStart": true
+    }
+  },
+  "screening": {
+    "candidateCount": 112,
+    "sharedReferenceGroups": 30,
+    "policy": "TASK-006. Aplicar após as DAT-001 a DAT-007. Respeitar as decisões de origem, sem criar novas revisões para os mesmos pares. Referência de vínculo restrita aos registros da base. Preservar homônimos sem prova conforme diretriz de 09/12/2026.",
+    "screened": [
+      {
+        "candidateId": "8a07b72c396a11073f651d8d497bb16d323c4d82455abc3f2170c0847ddcf665",
+        "occurrences": [
+          "j_278dd7a7721e3a2f",
+          "j_b81050507c60ce51"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Bruno Khan (Real Potosi) / Bruno Khan (Al-Etisalat). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://futbol.unitel.bo/division-profesional/real-potosi-incorpora-a-gutierrez-y-justiniano-como-caras-nueva-de-su-equipo-PA25709886"
+        ]
+      },
+      {
+        "candidateId": "1a72b83f7a640d7cb77c77317d2cc65744a73ce42f8a686965ee7bd32b218eca",
+        "occurrences": [
+          "j_168e04a23d517b19",
+          "j_c14624a7ff5d3c0d"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Carlos Jiménez (Jeddah) / Carlos Jiménez (Blooming). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.eltelegrafo.com.ec/jugador-copasudamericana/player/southamericancup/team-229/221745"
+        ]
+      },
+      {
+        "candidateId": "d5a748ce1ad9961e2c06272ec91d8202e40c1c9fbc287350f855552d7b344f2d",
+        "occurrences": [
+          "j_b1d37e3de091eb6c",
+          "j_c14624a7ff5d3c0d"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Carlos Jiménez (Sport Huancayo II) / Carlos Jiménez (Blooming). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.eltelegrafo.com.ec/jugador-copasudamericana/player/southamericancup/team-229/221745"
+        ]
+      },
+      {
+        "candidateId": "6157a2cd2b3be71500b73c0af52c94f35be59f8b965c2d9b44d96672fcce7bdc",
+        "occurrences": [
+          "j_9e45742879df5c5c",
+          "j_dca1312dc426d3b8"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Carlos López (Universidad San Martín) / Carlos López (Real Potosi). A ficha copiada pertence ao goleiro do Málaga. O homônimo mexicano passou por Potosí em 2021. Sem comprovação de continuidade, não unir os cadastros.",
+        "researchLinks": [
+          "https://www.malagacf.com/jugadores/carlos",
+          "https://en.wikipedia.org/wiki/Carlos_L%C3%B3pez_%28footballer%2C_born_1991%29"
+        ]
+      },
+      {
+        "candidateId": "888c8670f39bb8e5779bc7072263662c3d200f3c6595314ecb78f298b3614ddf",
+        "occurrences": [
+          "j_dca1312dc426d3b8",
+          "j_ff2dde137866614c"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Carlos López (Real Potosi) / Carlos López (Los Chankas). A ficha copiada pertence ao goleiro do Málaga. O homônimo mexicano passou por Potosí em 2021. Sem comprovação de continuidade, não unir os cadastros.",
+        "researchLinks": [
+          "https://www.malagacf.com/jugadores/carlos",
+          "https://en.wikipedia.org/wiki/Carlos_L%C3%B3pez_%28footballer%2C_born_1991%29"
+        ]
+      },
+      {
+        "candidateId": "1c0af10595abf09a1764bc4c44fa8921e33cade3a7ca042fbfca62e8a47cdcdf",
+        "occurrences": [
+          "j_057b37dbd698b9b2",
+          "j_7dd163b19a1f9619"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Carlos Rodríguez (Oriente Petrolero) / Carlos Rodríguez (Deportes Iquique). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.eldia.com.bo/2026-07-09/deportes/oriente-se-refuerza-con-dieguito-rodriguez-y-julio-herrera-para-el-resto-de-la-temporada.html"
+        ]
+      },
+      {
+        "candidateId": "fec57ea5bacd3e8a013cf6fbaef783e22d3aa40bd25e2b476d7b0b6d8226e221",
+        "occurrences": [
+          "j_057b37dbd698b9b2",
+          "j_bb7ed74e26954a8f"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Carlos Rodríguez (Oriente Petrolero) / Carlos Rodríguez (Cruz Azul). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.eldia.com.bo/2026-07-09/deportes/oriente-se-refuerza-con-dieguito-rodriguez-y-julio-herrera-para-el-resto-de-la-temporada.html"
+        ]
+      },
+      {
+        "candidateId": "69ce6e36eda5a75c796ea1939f01b398b0210191e265577b1d816c3fb1535868",
+        "occurrences": [
+          "j_057b37dbd698b9b2",
+          "j_ceaf10aef5c09f8d"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Carlos Rodríguez (Oriente Petrolero) / Carlos Rodríguez (Alianza FC). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.eldia.com.bo/2026-07-09/deportes/oriente-se-refuerza-con-dieguito-rodriguez-y-julio-herrera-para-el-resto-de-la-temporada.html"
+        ]
+      },
+      {
+        "candidateId": "e4e7899a8075b5cad031d54e12c1b5225d2f8b772e49f5b8a1d2b0549ae0aaf5",
+        "occurrences": [
+          "j_2d2a6026019afeee",
+          "j_7510867e02864e46"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Francisco Rodríguez (Guadalupe FC) / Francisco Rodríguez (San Antonio Bulo Bulo). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://classificacaogeral.com.br/clube/17760/san-antonio-bulo-bulo"
+        ]
+      },
+      {
+        "candidateId": "e1370b83c3ed762cc60b962c741b1c9dbb3febe0ceb91bcefbdd8f0ff40cf6a8",
+        "occurrences": [
+          "j_9ee5034687dc2302",
+          "j_cff036d1a337e6b4"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Gean (Independiente Petrolero) / Gean (Fluminense-PI). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://ge.globo.com/ma/futebol/times/sampaio-correa/noticia/2026/07/09/da-bolivia-querida-para-a-bolivia-artilheiro-do-sampaio-na-serie-d-gean-carlos-acerta-com-clube-boliviano.ghtml"
+        ]
+      },
+      {
+        "candidateId": "229db4de4bb0b5285367374139bb33eec64036884640e81a4e45ea85f35556bb",
+        "occurrences": [
+          "j_09a0ecdd9677336e",
+          "j_11ba453f125edc6c"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Henrique Castro (Campinense) / Henrique Castro (ABB (Academia del Balompie Boliviano)). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.footballinfo.net/Teams/Details/2220"
+        ]
+      },
+      {
+        "candidateId": "2e2a7a12526450cdea063f7bcfa9d8e4af4f8036c1a36d855cc74f36146797a6",
+        "occurrences": [
+          "j_11ba453f125edc6c",
+          "j_98f77688c5550de5"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Henrique Castro (ABB (Academia del Balompie Boliviano)) / Henrique Castro (Rio Branco-AC). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.footballinfo.net/Teams/Details/2220"
+        ]
+      },
+      {
+        "candidateId": "c0e265da6a0069d3a2ba38e97edf9eea40f9ee822c6a44499d4d259278dc88b8",
+        "occurrences": [
+          "j_de8d84153661ffba",
+          "j_f23f25d1370168f1"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Hugo Cardoso (FC Résidence Walferdange) / Hugo Cardoso (San Antonio Bulo Bulo). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.criolosports.com/index.php/en/criolos-no-estrangeiro/futebol-bolivia-hugo-cardoso-estreia-se-a-marcar-pelo-club-deportivo-san-antonio-bulo-bulo"
+        ]
+      },
+      {
+        "candidateId": "4faab7440da98d93c212bd8c43e9b67cd499263d1605837bdeef0da332d307f0",
+        "occurrences": [
+          "j_e376e9b9373d118b",
+          "j_f23f25d1370168f1"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Hugo Cardoso (FC Lorentzweiler) / Hugo Cardoso (San Antonio Bulo Bulo). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.criolosports.com/index.php/en/criolos-no-estrangeiro/futebol-bolivia-hugo-cardoso-estreia-se-a-marcar-pelo-club-deportivo-san-antonio-bulo-bulo"
+        ]
+      },
+      {
+        "candidateId": "faa22788623de1601cebfa34a2b476d2d92f784252a4c3fd7f3cf85350521c55",
+        "occurrences": [
+          "j_00613bbd77c771c1",
+          "j_04eaa7c289e303eb"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Joao Pedro (San Antonio Bulo Bulo) / João Pedro (FC UTA Arad). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.paulinianews.com.br/noticia/destaque-do-paulinense-acerta-com-clube-boliviano"
+        ]
+      },
+      {
+        "candidateId": "02e3b8a6f699cb2aa6db881537ae7344b8d11f8357e51086c3a6324b3aa0df12",
+        "occurrences": [
+          "j_00613bbd77c771c1",
+          "j_06936204c4dbc966"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Joao Pedro (San Antonio Bulo Bulo) / João Pedro (Chelsea). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.paulinianews.com.br/noticia/destaque-do-paulinense-acerta-com-clube-boliviano"
+        ]
+      },
+      {
+        "candidateId": "275f0a36907a1a87d1df8996b2358531578f085ba2f81a41062e816a9ebca34e",
+        "occurrences": [
+          "j_00613bbd77c771c1",
+          "j_14243512918f8ddd"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Joao Pedro (San Antonio Bulo Bulo) / João Pedro (Grêmio). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.paulinianews.com.br/noticia/destaque-do-paulinense-acerta-com-clube-boliviano"
+        ]
+      },
+      {
+        "candidateId": "fa6e361a02aa9e6c587f5a00da3b48c819ad705b63c33e70352124780242748c",
+        "occurrences": [
+          "j_00613bbd77c771c1",
+          "j_2dd23aeb0324a239"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Joao Pedro (San Antonio Bulo Bulo) / João Pedro (CRB). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.paulinianews.com.br/noticia/destaque-do-paulinense-acerta-com-clube-boliviano"
+        ]
+      },
+      {
+        "candidateId": "382228aeb20e0ac8d057bf6a9fb3ba57315f83e7c74bafee739b3f36fdcf2383",
+        "occurrences": [
+          "j_00613bbd77c771c1",
+          "j_3c44e60ceef3f9dd"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Joao Pedro (San Antonio Bulo Bulo) / João Pedro (Santa Cruz). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.paulinianews.com.br/noticia/destaque-do-paulinense-acerta-com-clube-boliviano"
+        ]
+      },
+      {
+        "candidateId": "3dc61355af61daa5a135243a4038ae121bbe6da53b2f74965f57aec0013d9da7",
+        "occurrences": [
+          "j_00613bbd77c771c1",
+          "j_40d0468a771efd75"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Joao Pedro (San Antonio Bulo Bulo) / João Pedro (Gwangju FC). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.paulinianews.com.br/noticia/destaque-do-paulinense-acerta-com-clube-boliviano"
+        ]
+      },
+      {
+        "candidateId": "426529b7ea9aaec40f25bd95634a49fe78bcc80ff31802aea0d9582d5c157fec",
+        "occurrences": [
+          "j_00613bbd77c771c1",
+          "j_5663c7d844715b3f"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Joao Pedro (San Antonio Bulo Bulo) / João Pedro (Corinthians). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.paulinianews.com.br/noticia/destaque-do-paulinense-acerta-com-clube-boliviano"
+        ]
+      },
+      {
+        "candidateId": "befbfbd0cd3b2a8c19a8dab4f29f28796ded4737ff549225afc36feb2be2545e",
+        "occurrences": [
+          "j_00613bbd77c771c1",
+          "j_69d1c30e7d30f4ee"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Joao Pedro (San Antonio Bulo Bulo) / João Pedro (Tallinna FCI Levadia). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.paulinianews.com.br/noticia/destaque-do-paulinense-acerta-com-clube-boliviano"
+        ]
+      },
+      {
+        "candidateId": "2035e11db45e55f3d63912c0cd79f00764c6ee4a283c4ca12bdaeb7bc8041325",
+        "occurrences": [
+          "j_00613bbd77c771c1",
+          "j_6f53667049a20f29"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Joao Pedro (San Antonio Bulo Bulo) / João Pedro (null). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.paulinianews.com.br/noticia/destaque-do-paulinense-acerta-com-clube-boliviano"
+        ]
+      },
+      {
+        "candidateId": "05f3e908cce84cbe67644e321723897b1daea0af085b09b75387557667589173",
+        "occurrences": [
+          "j_00613bbd77c771c1",
+          "j_b3b84bd1b943e271"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Joao Pedro (San Antonio Bulo Bulo) / João Pedro (Atlético San Luis). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.paulinianews.com.br/noticia/destaque-do-paulinense-acerta-com-clube-boliviano"
+        ]
+      },
+      {
+        "candidateId": "6b6f1186d63d29b48df2d148c5759648fbef8c3fdf5453d9f51c5432b946bf0f",
+        "occurrences": [
+          "j_00613bbd77c771c1",
+          "j_b5ad4cef4cf570d2"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Joao Pedro (San Antonio Bulo Bulo) / João Pedro (Brusque). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.paulinianews.com.br/noticia/destaque-do-paulinense-acerta-com-clube-boliviano"
+        ]
+      },
+      {
+        "candidateId": "625e20430e67de0d5c9e59289afa263861215c7b5623e94261639f15acd5b3a7",
+        "occurrences": [
+          "j_00613bbd77c771c1",
+          "j_c2e160c7371ff0ae"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Joao Pedro (San Antonio Bulo Bulo) / João Pedro (Qatar SC). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.paulinianews.com.br/noticia/destaque-do-paulinense-acerta-com-clube-boliviano"
+        ]
+      },
+      {
+        "candidateId": "128c7a86429ecda7f93ebd5b3454ef15d82e4a73b7e8acccc3705c573dcf1c3a",
+        "occurrences": [
+          "j_00613bbd77c771c1",
+          "j_f1b5fceaf60ef9a8"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Joao Pedro (San Antonio Bulo Bulo) / João Pedro (NK Kety Emmi & Impol Bistrica). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.paulinianews.com.br/noticia/destaque-do-paulinense-acerta-com-clube-boliviano"
+        ]
+      },
+      {
+        "candidateId": "cf9fd074258e166aa27d2111eda564c61547a5ab790fbd8b5265ac08c65a3f28",
+        "occurrences": [
+          "j_7512ae840cbdbbee",
+          "j_a6ff017f41157e85"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "José Pinto (Marítimo de La Guaira) / José Pinto (Universitario de Vinto). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.flashscore.com.br/jogador/jose-pinto/Ygd9bOVk/"
+        ]
+      },
+      {
+        "candidateId": "4acae5186f01834d48b91077edcd72fe829f50c8322e4231609f3e4f33e1fffb",
+        "occurrences": [
+          "j_9e20278e6e233e2c",
+          "j_a6ff017f41157e85"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "José Pinto (Sporting FC) / José Pinto (Universitario de Vinto). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.flashscore.com.br/jogador/jose-pinto/Ygd9bOVk/"
+        ]
+      },
+      {
+        "candidateId": "9c50d56c11f7e5fd99c909a2a461d77e74ca1b395f2f40f4ea62811700dba0bc",
+        "occurrences": [
+          "j_a3d7ca466c7708b9",
+          "j_fdfab8a4109d8f2a"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Kevin Chacón (The Strongest) / Kevin Chacón (Real Santander). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.elderribador.com/noticias/entrevista/kevin-chacon-es-el-nuevo-diamante-atigrado-23899/"
+        ]
+      },
+      {
+        "candidateId": "4223d0688741e5a5b8c0c034995a2517d35c4d60ede65f7d87d723f068c76f66",
+        "occurrences": [
+          "j_b5db4f379c19f8b0",
+          "j_bac9ae146d809172"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Maximiliano Gómez (Nacional) / Maximiliano Gómez (Real Potosi). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.transfermarkt.com.br/maximiliano-gomez/profil/spieler/823819"
+        ]
+      },
+      {
+        "candidateId": "5603807debb954eac2750765d892dbe81c61698a81609a3a04fc2c9c523aa8c0",
+        "occurrences": [
+          "j_522227fe3e21c742",
+          "j_986fd0c8617a6d3b"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Maximiliano Núñez (El Linqueno) / Maximiliano Núñez (Universitario de Vinto). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.fotmob.com/es-419/players/1502844/maximiliano-nunez",
+          "https://es.wikipedia.org/wiki/Maximiliano_N%C3%BA%C3%B1ez"
+        ]
+      },
+      {
+        "candidateId": "94360e3115b1f7636a1236d0bf9e24f3f08808257afdb411fbdb2e2fd317717d",
+        "occurrences": [
+          "j_522227fe3e21c742",
+          "j_da27e995eddda216"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Maximiliano Núñez (El Linqueno) / Maximiliano Núñez (Nacional Potosi). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.fotmob.com/es-419/players/1502844/maximiliano-nunez",
+          "https://es.wikipedia.org/wiki/Maximiliano_N%C3%BA%C3%B1ez"
+        ]
+      },
+      {
+        "candidateId": "8502e5f4f42fc64e1f01a96837fabfc1464d61dbae97a4c19ed76f66556279b4",
+        "occurrences": [
+          "j_98879c51ede31671",
+          "j_b73daf95f5c0aecb"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Rafinha (Volta Redonda) / Rafinha (Guabira). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.transfermarkt.pt/rafinha/profil/spieler/438428"
+        ]
+      },
+      {
+        "candidateId": "7ac7fd64c5bac2b605281a0db8ba7a6dfa141a07916b6335212c85bb0a8237a4",
+        "occurrences": [
+          "j_b73daf95f5c0aecb",
+          "j_d094b752e6e81d90"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Rafinha (Guabira) / Rafinha (América de Natal). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.transfermarkt.pt/rafinha/profil/spieler/438428"
+        ]
+      },
+      {
+        "candidateId": "232d88022e75d519fe98461217bb2e9afc0c0853d59bf3822b06aaf955779fcb",
+        "occurrences": [
+          "j_3750869adfabff33",
+          "j_4057e0d5588a8c56"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Roberto Melgar (FAS) / Roberto Melgar (Blooming). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://www.flashscore.com/player/melgar-roberto/xUaKsWMs/"
+        ]
+      },
+      {
+        "candidateId": "f87a673b0e17d3bf641f4994d3df9974df77bbae16edbf6347561580a058900b",
+        "occurrences": [
+          "j_b5439425863a4a40",
+          "j_f31ea31c80be48ff"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Sebastián Álvarez (Nacional Potosi) / Sebastián Álvarez (Chacarita Juniors). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://eju.tv/2026/07/sebastian-alvarez-se-despide-de-oriente-mi-cabeza-ya-no-podia-mas/",
+          "https://rwe-portal.de/spieler/sebastian-alvarez/karriere"
+        ]
+      },
+      {
+        "candidateId": "986273f60afe46ddd00db3d86500754531ed0a021d88d4fb7149cb1690816d67",
+        "occurrences": [
+          "j_ea6b8943fe490bfa",
+          "j_f31ea31c80be48ff"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Sebastián Álvarez (Oriente Petrolero) / Sebastián Álvarez (Chacarita Juniors). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://eju.tv/2026/07/sebastian-alvarez-se-despide-de-oriente-mi-cabeza-ya-no-podia-mas/",
+          "https://rwe-portal.de/spieler/sebastian-alvarez/karriere"
+        ]
+      },
+      {
+        "candidateId": "9fdabca4d9d3cffe2f8baf32ffccd383671682210884256c1058415b18f0646c",
+        "occurrences": [
+          "j_74ede4e4f4e7b757",
+          "j_ddaa488acd48d784"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Thiago Ribeiro (Guabira) / Thiago Ribeiro (Dubai City). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://diez.bo/guabira/sergio-gil-y-thiago-ribeiro-son-las-caras-nuevas-de-guabira_507131/"
+        ]
+      },
+      {
+        "candidateId": "da8b98410f663dea37a43a6a7e596bbe2d4e675f9bf3adca668fa1d78d6fb00c",
+        "occurrences": [
+          "j_05e4bea55c33bec7",
+          "j_7afde61ff499a7f6"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Victor Ramos (Rondoniense) / Victor Ramos (Real Potosi). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://en.wikipedia.org/wiki/Club_Real_Potos%C3%AD"
+        ]
+      },
+      {
+        "candidateId": "1cf9ce11b677bb2947ae9c903ee39331601f75f5413c5c5871d9152abfe9e0c3",
+        "occurrences": [
+          "j_7afde61ff499a7f6",
+          "j_823e7424f7a7d4bd"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Victor Ramos (Real Potosi) / Victor Ramos (Rio Branco-AC). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://en.wikipedia.org/wiki/Club_Real_Potos%C3%AD"
+        ]
+      },
+      {
+        "candidateId": "81ce38560d2da8060a574cd6d3f7bee4b54fa454611b0550a805996c90777ac9",
+        "occurrences": [
+          "j_7afde61ff499a7f6",
+          "j_bb3563e53434cfe7"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Victor Ramos (Real Potosi) / Victor Ramos (Maracanã-CE). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://en.wikipedia.org/wiki/Club_Real_Potos%C3%AD"
+        ]
+      },
+      {
+        "candidateId": "dc2a78315f3c986f9180d9feb3ef14f974a775b3823193fcbcaeee752aa17b87",
+        "occurrences": [
+          "j_7afde61ff499a7f6",
+          "j_c4983f1472e38bb8"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Victor Ramos (Real Potosi) / Victor Ramos (Al-Jaish). As fontes e os dados disponíveis não vinculam de forma conclusiva os dois registros. Nome ou referência coincidente não autoriza fusão. Datas estimadas não comprovam distinção.",
+        "researchLinks": [
+          "https://en.wikipedia.org/wiki/Club_Real_Potos%C3%AD"
+        ]
+      }
+    ]
+  },
+  "existingDecisions": [
+    {
+      "candidateId": "b04fb40d6bb019fb7144ebe47bfadd67050fe3ce941b3f2230c24eae5dd19919",
+      "source": "data/identity/belgica.json",
+      "decision": "incorrect_reference",
+      "incorrectOccurrenceId": "j_af51ec61117e09cd"
+    }
+  ],
+  "decisions": [
+    {
+      "candidateId": "6456e9a61b436ff4eac3baafcd44f09086983783d6269621b4f7bda77326c952",
+      "decision": "same_person",
+      "justification": "Adrián Estacio (Águilas Doradas) / Adrian Estacio (The Strongest). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter The Strongest.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "eldeber.com.bo",
+          "reference": "https://eldeber.com.bo/futbol/colombiano-estacio-llega-reforzar-the-strongest_1768742751",
+          "description": "Parte do conjunto de fontes para o par 6456e9a61b436ff4eac3baafcd44f09086983783d6269621b4f7bda77326c952. Adrián Estacio (Águilas Doradas) / Adrian Estacio (The Strongest). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter The Strongest.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_5528119fe77a9340"
+    },
+    {
+      "candidateId": "52e1a690b4fd7dc5078f29aa4a8ea90dd774dbdf3833cc71df4ff71ad65a8c09",
+      "decision": "different_people",
+      "justification": "Alejandro Torres (Deportivo Lara) / Alejandro Torres (Oriente Petrolero). O venezuelano de 2007 e o goleiro boliviano de 1998 não são Alejandro Granados, titular da referência compartilhada.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.es",
+          "reference": "https://www.transfermarkt.es/alejandro-torres/profil/spieler/840716",
+          "description": "Parte do conjunto de fontes para o par 52e1a690b4fd7dc5078f29aa4a8ea90dd774dbdf3833cc71df4ff71ad65a8c09. Alejandro Torres (Deportivo Lara) / Alejandro Torres (Oriente Petrolero). O venezuelano de 2007 e o goleiro boliviano de 1998 não são Alejandro Granados, titular da referência compartilhada.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "pt.besoccer.com",
+          "reference": "https://pt.besoccer.com/jogador/a-torres-3692632",
+          "description": "Parte do conjunto de fontes para o par 52e1a690b4fd7dc5078f29aa4a8ea90dd774dbdf3833cc71df4ff71ad65a8c09. Alejandro Torres (Deportivo Lara) / Alejandro Torres (Oriente Petrolero). O venezuelano de 2007 e o goleiro boliviano de 1998 não são Alejandro Granados, titular da referência compartilhada.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.fut.gg",
+          "reference": "https://www.fut.gg/pt/jogadores/278499-alejandro-granados/",
+          "description": "Parte do conjunto de fontes para o par 52e1a690b4fd7dc5078f29aa4a8ea90dd774dbdf3833cc71df4ff71ad65a8c09. Alejandro Torres (Deportivo Lara) / Alejandro Torres (Oriente Petrolero). O venezuelano de 2007 e o goleiro boliviano de 1998 não são Alejandro Granados, titular da referência compartilhada.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29"
+    },
+    {
+      "candidateId": "adafcbb073dbb47b1cb0daf7d2c099a8f30a1338046ba0bc8f36036bc1f6acfe",
+      "decision": "same_person",
+      "justification": "Alex Arancibia (Real Tomayapo) / Álex Arancibia (Totora Real Oruro). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Totora Real Oruro.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.elsajama.com",
+          "reference": "https://www.elsajama.com/2026/01/alex-arancibia-firmo-para-real-oruro.html",
+          "description": "Parte do conjunto de fontes para o par adafcbb073dbb47b1cb0daf7d2c099a8f30a1338046ba0bc8f36036bc1f6acfe. Alex Arancibia (Real Tomayapo) / Álex Arancibia (Totora Real Oruro). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Totora Real Oruro.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_793d6130abb018d5"
+    },
+    {
+      "candidateId": "d3220b27151bdc905f5a279ef46c137652a92dc7155c653d4a09071fdf27b202",
+      "decision": "same_person",
+      "justification": "Alex Cáceres (GV San Jose) / Alex Cáceres (Encarnación FC). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter GV San Jose.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.abc.com.py",
+          "reference": "https://www.abc.com.py/deportes/futbol/internacional/2026/10/26/video-alex-caceres-registra-un-doblete-y-llega-a-18-goles-en-bolivia/?outputType=amp",
+          "description": "Parte do conjunto de fontes para o par d3220b27151bdc905f5a279ef46c137652a92dc7155c653d4a09071fdf27b202. Alex Cáceres (GV San Jose) / Alex Cáceres (Encarnación FC). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter GV San Jose.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_20d7d8552213ba92"
+    },
+    {
+      "candidateId": "8b9ed6f7fe7d8981ea510cfbffe6dbe680f2cdbe63688eea06e01f9843e084f2",
+      "decision": "different_people",
+      "justification": "Andres Moreno (Estudiantes de Mérida) / Andres Moreno (Guabira). O goleiro venezuelano de 2006 e o defensor boliviano de 2002 são distintos. A referência do goleiro espanhol não identifica nenhum dos dois.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.es",
+          "reference": "https://www.transfermarkt.es/andres-moreno/profil/spieler/1029312",
+          "description": "Parte do conjunto de fontes para o par 8b9ed6f7fe7d8981ea510cfbffe6dbe680f2cdbe63688eea06e01f9843e084f2. Andres Moreno (Estudiantes de Mérida) / Andres Moreno (Guabira). O goleiro venezuelano de 2006 e o defensor boliviano de 2002 são distintos. A referência do goleiro espanhol não identifica nenhum dos dois.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/andres-moreno/2085937",
+          "description": "Parte do conjunto de fontes para o par 8b9ed6f7fe7d8981ea510cfbffe6dbe680f2cdbe63688eea06e01f9843e084f2. Andres Moreno (Estudiantes de Mérida) / Andres Moreno (Guabira). O goleiro venezuelano de 2006 e o defensor boliviano de 2002 são distintos. A referência do goleiro espanhol não identifica nenhum dos dois.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "tienda.levanteud.com",
+          "reference": "https://tienda.levanteud.com/es/collections/andres-fernandez",
+          "description": "Parte do conjunto de fontes para o par 8b9ed6f7fe7d8981ea510cfbffe6dbe680f2cdbe63688eea06e01f9843e084f2. Andres Moreno (Estudiantes de Mérida) / Andres Moreno (Guabira). O goleiro venezuelano de 2006 e o defensor boliviano de 2002 são distintos. A referência do goleiro espanhol não identifica nenhum dos dois.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29"
+    },
+    {
+      "candidateId": "6cb007beae2a4f1a51bb7461aed038503759460409b351e0fdb75b123c431d9b",
+      "decision": "same_person",
+      "justification": "Ángel Quiñónez (ADT (Asociación Deportiva Tarma)) / Angel Quiñonez (Totora Real Oruro). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Totora Real Oruro.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "es.besoccer.com",
+          "reference": "https://es.besoccer.com/jugador/fichajes/a-quinonez-384916",
+          "description": "Parte do conjunto de fontes para o par 6cb007beae2a4f1a51bb7461aed038503759460409b351e0fdb75b123c431d9b. Ángel Quiñónez (ADT (Asociación Deportiva Tarma)) / Angel Quiñonez (Totora Real Oruro). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Totora Real Oruro.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.es",
+          "reference": "https://www.transfermarkt.es/angel-quinonez/profil/spieler/520501",
+          "description": "Parte do conjunto de fontes para o par 6cb007beae2a4f1a51bb7461aed038503759460409b351e0fdb75b123c431d9b. Ángel Quiñónez (ADT (Asociación Deportiva Tarma)) / Angel Quiñonez (Totora Real Oruro). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Totora Real Oruro.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_dcc4b0ed7c2ce1b9"
+    },
+    {
+      "candidateId": "a819c5a079b82d4a1443c8bede2de87f7b321847d1b68c0974c1d2d2fefee6af",
+      "decision": "same_person",
+      "justification": "Augusto Seimandi (GV San Jose) / Augusto Seimandi (ABB (Academia del Balompie Boliviano)). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter ABB (Academia del Balompie Boliviano).",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.flashscore.com.au",
+          "reference": "https://www.flashscore.com.au/player/seimandi-augusto/GEpc894e/",
+          "description": "Parte do conjunto de fontes para o par a819c5a079b82d4a1443c8bede2de87f7b321847d1b68c0974c1d2d2fefee6af. Augusto Seimandi (GV San Jose) / Augusto Seimandi (ABB (Academia del Balompie Boliviano)). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter ABB (Academia del Balompie Boliviano).",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_89d429bf453d5e8c"
+    },
+    {
+      "candidateId": "e2418559ed88c00a24ee0fdfddc971d7f4c0661877c5abfea0a0f05f432148af",
+      "decision": "same_person",
+      "justification": "Auli Oliveros (Águilas Doradas) / Auli Oliveros (Blooming). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "diez.bo",
+          "reference": "https://diez.bo/futbol/blooming-suma-talento-colombiano-para-reforzar-su-mediocampo_1767201608",
+          "description": "Parte do conjunto de fontes para o par e2418559ed88c00a24ee0fdfddc971d7f4c0661877c5abfea0a0f05f432148af. Auli Oliveros (Águilas Doradas) / Auli Oliveros (Blooming). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_aae3c60d1ec6f7a2"
+    },
+    {
+      "candidateId": "b04b8210433834a5c94bc9633136f673512dd19356cf2862c05c08ed6741c91d",
+      "decision": "same_person",
+      "justification": "Bayron Garcés (Blooming) / Bayron Garcés (Envigado FC). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "eldeber.com.bo",
+          "reference": "https://eldeber.com.bo/diez/bayron-garces-nuevo-atacante-blooming-2026_1767382375",
+          "description": "Parte do conjunto de fontes para o par b04b8210433834a5c94bc9633136f673512dd19356cf2862c05c08ed6741c91d. Bayron Garcés (Blooming) / Bayron Garcés (Envigado FC). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.reduno.com.bo",
+          "reference": "https://www.reduno.com.bo/deportes/quien-es-bayron-garces-el-delantero-que-deslumbro-con-4-goles-ante-independiente-2026222102318",
+          "description": "Parte do conjunto de fontes para o par b04b8210433834a5c94bc9633136f673512dd19356cf2862c05c08ed6741c91d. Bayron Garcés (Blooming) / Bayron Garcés (Envigado FC). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_63072dbb26fdf657"
+    },
+    {
+      "candidateId": "d9022907d282f5bc4227d6cf224a11de79ef1c5b14567bc9483761d2d22cd076",
+      "decision": "same_person",
+      "justification": "Billy Arce (Bolivar) / Billy Arce (Once Caldas). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Bolivar.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "brujuladigital.net",
+          "reference": "https://brujuladigital.net/deportes/2026/06/29/ecuatoriano-billy-arce-llega-a-bolivar-para-reforzar-el-ataque-62867",
+          "description": "Parte do conjunto de fontes para o par d9022907d282f5bc4227d6cf224a11de79ef1c5b14567bc9483761d2d22cd076. Billy Arce (Bolivar) / Billy Arce (Once Caldas). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Bolivar.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_5b6efba7be95205e"
+    },
+    {
+      "candidateId": "a51cd66a54a76264e549735924e117f471fcc44a29d7036e09ac1a4146d8a919",
+      "decision": "incorrect_reference",
+      "justification": "Carlos López (Real Potosi) / Carlos López (Málaga CF). A ficha copiada pertence ao goleiro do Málaga. O homônimo mexicano passou por Potosí em 2021. Sem comprovação de continuidade, não unir os cadastros.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.malagacf.com",
+          "reference": "https://www.malagacf.com/jugadores/carlos",
+          "description": "Parte do conjunto de fontes para o par a51cd66a54a76264e549735924e117f471fcc44a29d7036e09ac1a4146d8a919. Carlos López (Real Potosi) / Carlos López (Málaga CF). A ficha copiada pertence ao goleiro do Málaga. O homônimo mexicano passou por Potosí em 2021. Sem comprovação de continuidade, não unir os cadastros.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "en.wikipedia.org",
+          "reference": "https://en.wikipedia.org/wiki/Carlos_L%C3%B3pez_%28footballer%2C_born_1991%29",
+          "description": "Parte do conjunto de fontes para o par a51cd66a54a76264e549735924e117f471fcc44a29d7036e09ac1a4146d8a919. Carlos López (Real Potosi) / Carlos López (Málaga CF). A ficha copiada pertence ao goleiro do Málaga. O homônimo mexicano passou por Potosí em 2021. Sem comprovação de continuidade, não unir os cadastros.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_dca1312dc426d3b8"
+    },
+    {
+      "candidateId": "5990a7b24ee0ff30bb35e9be1a7ca19a2e734e7714941f365069cc6ff4939312",
+      "decision": "same_person",
+      "justification": "Dairon Asprilla (Bolivar) / Dairon Asprilla (Atlético Nacional). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Bolivar.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "hemeroteca.larazon.bo",
+          "reference": "https://hemeroteca.larazon.bo/marcas/2026/07/01/dairon-asprilla-llega-a-bolivar-para-potenciar-el-ataque/",
+          "description": "Parte do conjunto de fontes para o par 5990a7b24ee0ff30bb35e9be1a7ca19a2e734e7714941f365069cc6ff4939312. Dairon Asprilla (Bolivar) / Dairon Asprilla (Atlético Nacional). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Bolivar.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_44b95567d7d5c5bb"
+    },
+    {
+      "candidateId": "06aafb1b77840cfc7e51355abe9d0b640199ddad3e2df1c0612865b04ee804db",
+      "decision": "same_person",
+      "justification": "Danny Bejarano (Blooming) / Danny Bejarano (Nea Salamis Famagusta). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.flashscore.com.br",
+          "reference": "https://www.flashscore.com.br/jogador/bejarano-danny/2R6EH8Ai/transferencias/",
+          "description": "Parte do conjunto de fontes para o par 06aafb1b77840cfc7e51355abe9d0b640199ddad3e2df1c0612865b04ee804db. Danny Bejarano (Blooming) / Danny Bejarano (Nea Salamis Famagusta). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_3a410ead7821f582"
+    },
+    {
+      "candidateId": "1562c6273406a18e98a217286b114f04f23f759a1dcb26476074946e932f3be0",
+      "decision": "same_person",
+      "justification": "Edisson Restrepo (Nacional Potosi) / Edisson Restrepo (Always Ready). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Always Ready.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.flashscore.com",
+          "reference": "https://www.flashscore.com/player/restrepo-edisson/Clf92QeG/transfers/",
+          "description": "Parte do conjunto de fontes para o par 1562c6273406a18e98a217286b114f04f23f759a1dcb26476074946e932f3be0. Edisson Restrepo (Nacional Potosi) / Edisson Restrepo (Always Ready). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Always Ready.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_2b8298928e6b13dd"
+    },
+    {
+      "candidateId": "9f3d41ebc0bbcf785d965773be09f18eeef32bdd583fe1dbe337068cb467a2ef",
+      "decision": "same_person",
+      "justification": "Facundo Callejo (Nacional Potosi) / Facundo Callejo (Cusco FC). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Cusco FC.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "es.besoccer.com",
+          "reference": "https://es.besoccer.com/jugador/fichajes/f-callejo-178171",
+          "description": "Parte do conjunto de fontes para o par 9f3d41ebc0bbcf785d965773be09f18eeef32bdd583fe1dbe337068cb467a2ef. Facundo Callejo (Nacional Potosi) / Facundo Callejo (Cusco FC). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Cusco FC.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_eee7a1b850aeee29"
+    },
+    {
+      "candidateId": "89a6852bfbbdebd7f590e63e93a7f391a4f55b43a1dde0494c1f4f7912120571",
+      "decision": "same_person",
+      "justification": "Fernando Aguilar (Aurora) / Fernando Aguilar (GV San Jose). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter GV San Jose.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "globalsportsarchive.com",
+          "reference": "https://globalsportsarchive.com/en/soccer/athlete/fernando-aguilar/290735/career",
+          "description": "Parte do conjunto de fontes para o par 89a6852bfbbdebd7f590e63e93a7f391a4f55b43a1dde0494c1f4f7912120571. Fernando Aguilar (Aurora) / Fernando Aguilar (GV San Jose). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter GV San Jose.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_e7d67b2cbf28d9c0"
+    },
+    {
+      "candidateId": "627aceeac03b38a667d243470efcda624ddb0822ee27ab5cb5ec7d5986de4a62",
+      "decision": "same_person",
+      "justification": "Gastón Gómez (Guabira) / Gastón Gómez (San Lorenzo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Guabira.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "diez.bo",
+          "reference": "https://diez.bo/diez/gaston-chila-gomez-llega-para-reforzar-el-arco-de-guabira_1770728627",
+          "description": "Parte do conjunto de fontes para o par 627aceeac03b38a667d243470efcda624ddb0822ee27ab5cb5ec7d5986de4a62. Gastón Gómez (Guabira) / Gastón Gómez (San Lorenzo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Guabira.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_18d3b39831d7c0ce"
+    },
+    {
+      "candidateId": "a898d3c35f214f343a9c098b3e32e9d4014331c123f762bdb069e31b445baea8",
+      "decision": "same_person",
+      "justification": "Gilbert Álvarez (Independiente Petrolero) / Gilbert Álvarez (Oriente Petrolero). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Independiente Petrolero.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.flashscore.es",
+          "reference": "https://www.flashscore.es/jugador/alvarez-gilbert/bBOyAygU/traspasos/",
+          "description": "Parte do conjunto de fontes para o par a898d3c35f214f343a9c098b3e32e9d4014331c123f762bdb069e31b445baea8. Gilbert Álvarez (Independiente Petrolero) / Gilbert Álvarez (Oriente Petrolero). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Independiente Petrolero.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_c1cbae0f3d6dd0a1"
+    },
+    {
+      "candidateId": "77825a2145bc1c8c6a2c4828d2fed05ec3a13df9e0c58a8d7b60a169991955f3",
+      "decision": "same_person",
+      "justification": "Gustavo Almada (Universitario de Vinto) / Gustavo Almada (Blooming). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.eldia.com.bo",
+          "reference": "https://www.eldia.com.bo/2026-10-29/deportes/abogado-de-blooming-asegura-que-el-caso-almada-sigue-en-disputa-ante-el-tas.html",
+          "description": "Parte do conjunto de fontes para o par 77825a2145bc1c8c6a2c4828d2fed05ec3a13df9e0c58a8d7b60a169991955f3. Gustavo Almada (Universitario de Vinto) / Gustavo Almada (Blooming). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.reduno.com.bo",
+          "reference": "https://www.reduno.com.bo/deportes/refuerzo-en-la-porteria-celeste-gustavo-almada-llega-blooming-para-el-2025-202514142459",
+          "description": "Parte do conjunto de fontes para o par 77825a2145bc1c8c6a2c4828d2fed05ec3a13df9e0c58a8d7b60a169991955f3. Gustavo Almada (Universitario de Vinto) / Gustavo Almada (Blooming). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_e2b2328deb2a3349"
+    },
+    {
+      "candidateId": "cc84286e33ecdd5720fa449d54bf4bd7884007f2a913e7d13ac1f810b366aaa4",
+      "decision": "incorrect_reference",
+      "justification": "Gustavo Mendoza (Defensores de Belgrano) / Gustavo Mendoza (Independiente Petrolero). Gustavo Jesús Mendoza, argentino, não é Gustavo Mendoza Salvatierra, boliviano nascido em 2004.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.academiadasapostas.com",
+          "reference": "https://www.academiadasapostas.com/stats/person/argentina/gustavo-mendoza/506456",
+          "description": "Parte do conjunto de fontes para o par cc84286e33ecdd5720fa449d54bf4bd7884007f2a913e7d13ac1f810b366aaa4. Gustavo Mendoza (Defensores de Belgrano) / Gustavo Mendoza (Independiente Petrolero). Gustavo Jesús Mendoza, argentino, não é Gustavo Mendoza Salvatierra, boliviano nascido em 2004.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "es.wikipedia.org",
+          "reference": "https://es.wikipedia.org/wiki/Gustavo_Mendoza_Salvatierra",
+          "description": "Parte do conjunto de fontes para o par cc84286e33ecdd5720fa449d54bf4bd7884007f2a913e7d13ac1f810b366aaa4. Gustavo Mendoza (Defensores de Belgrano) / Gustavo Mendoza (Independiente Petrolero). Gustavo Jesús Mendoza, argentino, não é Gustavo Mendoza Salvatierra, boliviano nascido em 2004.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_28185e0c7c9756f1"
+    },
+    {
+      "candidateId": "5af1d47099a3a5d5ca3629bc7d21ec4ca3b36fadca3959b9136877ce61df6e14",
+      "decision": "incorrect_reference",
+      "justification": "Hector Villalba (Oriente Petrolero) / Héctor Villalba (Libertad). O meia do Oriente nasceu em 2004. A carreira de Tito Villalba, ex-Libertad, é outra.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.fotmob.com",
+          "reference": "https://www.fotmob.com/pt-BR/players/2454181/hector-villalba",
+          "description": "Parte do conjunto de fontes para o par 5af1d47099a3a5d5ca3629bc7d21ec4ca3b36fadca3959b9136877ce61df6e14. Hector Villalba (Oriente Petrolero) / Héctor Villalba (Libertad). O meia do Oriente nasceu em 2004. A carreira de Tito Villalba, ex-Libertad, é outra.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "es.besoccer.com",
+          "reference": "https://es.besoccer.com/jugador/fichajes/h-villalba-143430",
+          "description": "Parte do conjunto de fontes para o par 5af1d47099a3a5d5ca3629bc7d21ec4ca3b36fadca3959b9136877ce61df6e14. Hector Villalba (Oriente Petrolero) / Héctor Villalba (Libertad). O meia do Oriente nasceu em 2004. A carreira de Tito Villalba, ex-Libertad, é outra.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_0bc6f9217edb21d6"
+    },
+    {
+      "candidateId": "3da48a9904270123757bf79e9d258ad326080f40b28b98a6da0450a5ccb9acd3",
+      "decision": "same_person",
+      "justification": "Javier Sanguinetti (GV San Jose) / Javier Sanguinetti (Sport Huancayo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Sport Huancayo.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "es.besoccer.com",
+          "reference": "https://es.besoccer.com/jugador/javier-sanguinetti-208571",
+          "description": "Parte do conjunto de fontes para o par 3da48a9904270123757bf79e9d258ad326080f40b28b98a6da0450a5ccb9acd3. Javier Sanguinetti (GV San Jose) / Javier Sanguinetti (Sport Huancayo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Sport Huancayo.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_a1612cf523fcd8fc"
+    },
+    {
+      "candidateId": "4c5c0a700864aebda05aa03a8355a91e69df4178ca23ff40111a706a7bdfe523",
+      "decision": "different_people",
+      "justification": "Jhon Chávez (Blooming) / Jhon Chávez (Real Tomayapo). O meia do Blooming nasceu em 2008 e o goleiro do Tomayapo em 1996.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.fotmob.com",
+          "reference": "https://www.fotmob.com/es-419/players/2338468/jhon-chavez",
+          "description": "Parte do conjunto de fontes para o par 4c5c0a700864aebda05aa03a8355a91e69df4178ca23ff40111a706a7bdfe523. Jhon Chávez (Blooming) / Jhon Chávez (Real Tomayapo). O meia do Blooming nasceu em 2008 e o goleiro do Tomayapo em 1996.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.fotmob.com",
+          "reference": "https://www.fotmob.com/players/2454166/jhon-chavez",
+          "description": "Parte do conjunto de fontes para o par 4c5c0a700864aebda05aa03a8355a91e69df4178ca23ff40111a706a7bdfe523. Jhon Chávez (Blooming) / Jhon Chávez (Real Tomayapo). O meia do Blooming nasceu em 2008 e o goleiro do Tomayapo em 1996.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29"
+    },
+    {
+      "candidateId": "7e33808b26fd7c51c630583b1e3b444c2d62763592b2664d4995b18c904c0f1e",
+      "decision": "incorrect_reference",
+      "justification": "Jhon Velásquez (SC Farense) / Jhon Velásquez (Bolivar). O colombiano anunciado aos 27 anos pelo Farense em 2022 não é o boliviano de 2003 do Bolívar.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.record.pt",
+          "reference": "https://www.record.pt/futebol/futebol-nacional/2--liga/farense/detalhe/jhon-velasquez-reforca-farense-por-tres-anos",
+          "description": "Parte do conjunto de fontes para o par 7e33808b26fd7c51c630583b1e3b444c2d62763592b2664d4995b18c904c0f1e. Jhon Velásquez (SC Farense) / Jhon Velásquez (Bolivar). O colombiano anunciado aos 27 anos pelo Farense em 2022 não é o boliviano de 2003 do Bolívar.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "es.wikipedia.org",
+          "reference": "https://es.wikipedia.org/wiki/Jhon_Vel%C3%A1squez_Velasco",
+          "description": "Parte do conjunto de fontes para o par 7e33808b26fd7c51c630583b1e3b444c2d62763592b2664d4995b18c904c0f1e. Jhon Velásquez (SC Farense) / Jhon Velásquez (Bolivar). O colombiano anunciado aos 27 anos pelo Farense em 2022 não é o boliviano de 2003 do Bolívar.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_1a1a5303b26d3116"
+    },
+    {
+      "candidateId": "c50e6fd5df7033cd0557c0147a2a33f8b87c6de681a3035f2191802909861c53",
+      "decision": "same_person",
+      "justification": "Joaquín Lencinas (Universitario de Vinto) / Joaquin Lencinas (GV San Jose). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter GV San Jose.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "pt.besoccer.com",
+          "reference": "https://pt.besoccer.com/jogador/j-lencinas-233738",
+          "description": "Parte do conjunto de fontes para o par c50e6fd5df7033cd0557c0147a2a33f8b87c6de681a3035f2191802909861c53. Joaquín Lencinas (Universitario de Vinto) / Joaquin Lencinas (GV San Jose). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter GV San Jose.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_4702d0db3892a836"
+    },
+    {
+      "candidateId": "0402859b13546f6ece5422d5a906f6a0007d2dcaeb8e963cf1c0910a852ed0a5",
+      "decision": "same_person",
+      "justification": "Jonathan Bustos (PSIS Semarang) / Jonathan Bustos (The Strongest). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter PSIS Semarang.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.besoccer.com",
+          "reference": "https://www.besoccer.com/player/transfers/j-bustos-134286",
+          "description": "Parte do conjunto de fontes para o par 0402859b13546f6ece5422d5a906f6a0007d2dcaeb8e963cf1c0910a852ed0a5. Jonathan Bustos (PSIS Semarang) / Jonathan Bustos (The Strongest). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter PSIS Semarang.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_967752767991c5ad"
+    },
+    {
+      "candidateId": "18b0d6697774a4e9410310f8b5f033a82a98685e31d0c25d49b112b34457361a",
+      "decision": "different_people",
+      "justification": "Jose Miranda (Blooming) / José Miranda (Niki Volos). José Elías Miranda Antelo é boliviano de 2007. Josete Miranda, ex-Niki Volos, nasceu em Getafe em 1998. A ficha de 1994 não identifica nenhum deles.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "fbref.com",
+          "reference": "https://fbref.com/en/players/a617948e/matchlogs/2026/Jose-Miranda-Match-Logs",
+          "description": "Parte do conjunto de fontes para o par 18b0d6697774a4e9410310f8b5f033a82a98685e31d0c25d49b112b34457361a. Jose Miranda (Blooming) / José Miranda (Niki Volos). José Elías Miranda Antelo é boliviano de 2007. Josete Miranda, ex-Niki Volos, nasceu em Getafe em 1998. A ficha de 1994 não identifica nenhum deles.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "es.wikipedia.org",
+          "reference": "https://es.wikipedia.org/wiki/Jos%C3%A9_Antonio_Miranda",
+          "description": "Parte do conjunto de fontes para o par 18b0d6697774a4e9410310f8b5f033a82a98685e31d0c25d49b112b34457361a. Jose Miranda (Blooming) / José Miranda (Niki Volos). José Elías Miranda Antelo é boliviano de 2007. Josete Miranda, ex-Niki Volos, nasceu em Getafe em 1998. A ficha de 1994 não identifica nenhum deles.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29"
+    },
+    {
+      "candidateId": "4f6bdae37c1544cc820b33913dfa6dbfc38bb906ff027b4747e438f0fdca4692",
+      "decision": "same_person",
+      "justification": "Juan Orellana (San Martin de Tucuman) / Juan Orellana (Nacional Potosi). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Nacional Potosi.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.lagaceta.com.ar",
+          "reference": "https://www.lagaceta.com.ar/nota/1119876/deportes/juan-orellana-dejo-san-martin-tucuman-fue-oficializado-como-refuerzo-otro-club-primera-nacional.html",
+          "description": "Parte do conjunto de fontes para o par 4f6bdae37c1544cc820b33913dfa6dbfc38bb906ff027b4747e438f0fdca4692. Juan Orellana (San Martin de Tucuman) / Juan Orellana (Nacional Potosi). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Nacional Potosi.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_8cd6c60b463bfd78"
+    },
+    {
+      "candidateId": "47df800199f6e967c6a6acaef3b4c17b87ce898bdd67ea4d7fbca5958c1d4763",
+      "decision": "same_person",
+      "justification": "Julio Vila (Blooming) / Julio Vila (Totora Real Oruro). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.flashscore.com",
+          "reference": "https://www.flashscore.com/player/vila-julio/2P8E915R/transfers/",
+          "description": "Parte do conjunto de fontes para o par 47df800199f6e967c6a6acaef3b4c17b87ce898bdd67ea4d7fbca5958c1d4763. Julio Vila (Blooming) / Julio Vila (Totora Real Oruro). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_64402e99656e8f84"
+    },
+    {
+      "candidateId": "e3a49c9be5d44ace5430d904ddb166e4cc256fd1ef0218b3730df59202d8477f",
+      "decision": "same_person",
+      "justification": "Luca Giossa (San Antonio Bulo Bulo) / Luca Giossa (Miramar Misiones). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "san-antonio-bulo-bulo.bo",
+          "reference": "https://san-antonio-bulo-bulo.bo/plantilla/luca-giossa/",
+          "description": "Parte do conjunto de fontes para o par e3a49c9be5d44ace5430d904ddb166e4cc256fd1ef0218b3730df59202d8477f. Luca Giossa (San Antonio Bulo Bulo) / Luca Giossa (Miramar Misiones). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "osmeusresultados.com",
+          "reference": "https://osmeusresultados.com/jogador/luca-giossa/37422981/",
+          "description": "Parte do conjunto de fontes para o par e3a49c9be5d44ace5430d904ddb166e4cc256fd1ef0218b3730df59202d8477f. Luca Giossa (San Antonio Bulo Bulo) / Luca Giossa (Miramar Misiones). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_864b12cc2699ed10"
+    },
+    {
+      "candidateId": "5e492a3a61cde7ed17d8d8980e0eb73390d68cd9d20bb3ebb645966d838481ec",
+      "decision": "same_person",
+      "justification": "Lucas Galarza (San Antonio Bulo Bulo) / Lucas Galarza (Sportivo San Lorenzo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.soccerway.com",
+          "reference": "https://www.soccerway.com/player/galarza-lucas/t6iJQr86/transfers/",
+          "description": "Parte do conjunto de fontes para o par 5e492a3a61cde7ed17d8d8980e0eb73390d68cd9d20bb3ebb645966d838481ec. Lucas Galarza (San Antonio Bulo Bulo) / Lucas Galarza (Sportivo San Lorenzo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_32bed4f2fef75cc8"
+    },
+    {
+      "candidateId": "6d1086bc4d7e9117e668dcb36c29ba6b2532124d67f9624e44b7cc11fa557ba1",
+      "decision": "different_people",
+      "justification": "Luis Cárdenas (Monterrey) / Luis Cárdenas (Aurora). Goleiro mexicano do Monterrey e Luis Fernando Cárdenas, boliviano que passou por Aurora e Tomayapo.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.leaguescup.com",
+          "reference": "https://www.leaguescup.com/players/luis-cardenas/",
+          "description": "Parte do conjunto de fontes para o par 6d1086bc4d7e9117e668dcb36c29ba6b2532124d67f9624e44b7cc11fa557ba1. Luis Cárdenas (Monterrey) / Luis Cárdenas (Aurora). Goleiro mexicano do Monterrey e Luis Fernando Cárdenas, boliviano que passou por Aurora e Tomayapo.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.soccerway.com",
+          "reference": "https://www.soccerway.com/player/cardenas-luis/0fqM42Ed/transfers/",
+          "description": "Parte do conjunto de fontes para o par 6d1086bc4d7e9117e668dcb36c29ba6b2532124d67f9624e44b7cc11fa557ba1. Luis Cárdenas (Monterrey) / Luis Cárdenas (Aurora). Goleiro mexicano do Monterrey e Luis Fernando Cárdenas, boliviano que passou por Aurora e Tomayapo.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.es",
+          "reference": "https://www.transfermarkt.es/luis-cardenas/profil/spieler/579556",
+          "description": "Parte do conjunto de fontes para o par 6d1086bc4d7e9117e668dcb36c29ba6b2532124d67f9624e44b7cc11fa557ba1. Luis Cárdenas (Monterrey) / Luis Cárdenas (Aurora). Goleiro mexicano do Monterrey e Luis Fernando Cárdenas, boliviano que passou por Aurora e Tomayapo.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29"
+    },
+    {
+      "candidateId": "caa5e9d0b6d0344d2e5049e661ff0392f77acff0896ceca2c272da4116c39ee0",
+      "decision": "different_people",
+      "justification": "Luis Cárdenas (Monterrey) / Luis Cárdenas (Real Tomayapo). Goleiro mexicano do Monterrey e Luis Fernando Cárdenas, boliviano que passou por Aurora e Tomayapo.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.leaguescup.com",
+          "reference": "https://www.leaguescup.com/players/luis-cardenas/",
+          "description": "Parte do conjunto de fontes para o par caa5e9d0b6d0344d2e5049e661ff0392f77acff0896ceca2c272da4116c39ee0. Luis Cárdenas (Monterrey) / Luis Cárdenas (Real Tomayapo). Goleiro mexicano do Monterrey e Luis Fernando Cárdenas, boliviano que passou por Aurora e Tomayapo.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.soccerway.com",
+          "reference": "https://www.soccerway.com/player/cardenas-luis/0fqM42Ed/transfers/",
+          "description": "Parte do conjunto de fontes para o par caa5e9d0b6d0344d2e5049e661ff0392f77acff0896ceca2c272da4116c39ee0. Luis Cárdenas (Monterrey) / Luis Cárdenas (Real Tomayapo). Goleiro mexicano do Monterrey e Luis Fernando Cárdenas, boliviano que passou por Aurora e Tomayapo.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.es",
+          "reference": "https://www.transfermarkt.es/luis-cardenas/profil/spieler/579556",
+          "description": "Parte do conjunto de fontes para o par caa5e9d0b6d0344d2e5049e661ff0392f77acff0896ceca2c272da4116c39ee0. Luis Cárdenas (Monterrey) / Luis Cárdenas (Real Tomayapo). Goleiro mexicano do Monterrey e Luis Fernando Cárdenas, boliviano que passou por Aurora e Tomayapo.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29"
+    },
+    {
+      "candidateId": "91c82b6b61513e50e1aab4a29db93e85a60d90e38b100891ce48c5c18a186bad",
+      "decision": "same_person",
+      "justification": "Luis Cárdenas (Aurora) / Luis Cárdenas (Real Tomayapo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Real Tomayapo.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.soccerway.com",
+          "reference": "https://www.soccerway.com/player/cardenas-luis/0fqM42Ed/transfers/",
+          "description": "Parte do conjunto de fontes para o par 91c82b6b61513e50e1aab4a29db93e85a60d90e38b100891ce48c5c18a186bad. Luis Cárdenas (Aurora) / Luis Cárdenas (Real Tomayapo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Real Tomayapo.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_ef8ce260c5c62a4d"
+    },
+    {
+      "candidateId": "d7fedf4ddf3bb07fd57a18da01d0262fd141da9b38633728a003339059923503",
+      "decision": "incorrect_reference",
+      "justification": "Luis Martínez (Totora Real Oruro) / Luis Martínez (Sportivo Ameliano). O atacante do Oruro nasceu em maio de 2007. O perfil compartilhado de 2000 não lhe corresponde.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.fotmob.com",
+          "reference": "https://www.fotmob.com/pt-BR/players/535675/luis-martinez",
+          "description": "Parte do conjunto de fontes para o par d7fedf4ddf3bb07fd57a18da01d0262fd141da9b38633728a003339059923503. Luis Martínez (Totora Real Oruro) / Luis Martínez (Sportivo Ameliano). O atacante do Oruro nasceu em maio de 2007. O perfil compartilhado de 2000 não lhe corresponde.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_7692a1bd36bae888"
+    },
+    {
+      "candidateId": "75dcc98896acc724a816e90079a375b241a017ad159f4a13ab0e7793602df6c2",
+      "decision": "incorrect_reference",
+      "justification": "Luis Palma (Lech Poznań) / Luis Palma (Independiente Petrolero). O zagueiro paraguaio Luis Braihan Palma Escobar não é o ponta hondurenho do Lech.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/luis-palma/profil/spieler/990173",
+          "description": "Parte do conjunto de fontes para o par 75dcc98896acc724a816e90079a375b241a017ad159f4a13ab0e7793602df6c2. Luis Palma (Lech Poznań) / Luis Palma (Independiente Petrolero). O zagueiro paraguaio Luis Braihan Palma Escobar não é o ponta hondurenho do Lech.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.lechpoznan.pl",
+          "reference": "https://www.lechpoznan.pl/en/news%2C2%2Cpalma2029%2C47730.html",
+          "description": "Parte do conjunto de fontes para o par 75dcc98896acc724a816e90079a375b241a017ad159f4a13ab0e7793602df6c2. Luis Palma (Lech Poznań) / Luis Palma (Independiente Petrolero). O zagueiro paraguaio Luis Braihan Palma Escobar não é o ponta hondurenho do Lech.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_f68ecce3b879f11e"
+    },
+    {
+      "candidateId": "6a2895e6be4818c3eb8535b16e902dd09e3394d6dba19f1a6975bfb424f34f97",
+      "decision": "same_person",
+      "justification": "Martín Cauteruccio (Bolivar) / Martín Cauteruccio (Sporting Cristal). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Bolivar.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "elcomercio.pe",
+          "reference": "https://elcomercio.pe/deporte-total/futbol-peruano/martin-cauteruccio-deja-sporting-cristal-para-jugar-en-bolivar-de-la-paz-liga-1-te-apuesto-ultimas-noticia/?outputType=amp",
+          "description": "Parte do conjunto de fontes para o par 6a2895e6be4818c3eb8535b16e902dd09e3394d6dba19f1a6975bfb424f34f97. Martín Cauteruccio (Bolivar) / Martín Cauteruccio (Sporting Cristal). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Bolivar.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_4b260a433b41b1b9"
+    },
+    {
+      "candidateId": "f147a60e5939b613d59c6c275d339d98323140a880fc3879f585e5ac7f16da25",
+      "decision": "same_person",
+      "justification": "Matías Abisab (Blooming) / Matías Abisab (Deportes Temuco). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "diez.bo",
+          "reference": "https://diez.bo/blooming/blooming-incorpora-al-volante-uruguayo-matias-abisab_507339/",
+          "description": "Parte do conjunto de fontes para o par f147a60e5939b613d59c6c275d339d98323140a880fc3879f585e5ac7f16da25. Matías Abisab (Blooming) / Matías Abisab (Deportes Temuco). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "elpais.bo",
+          "reference": "https://elpais.bo/deportes/20261223_el-uruguayo-matias-abisab-se-pondra-la-casaca-del-millonario.html",
+          "description": "Parte do conjunto de fontes para o par f147a60e5939b613d59c6c275d339d98323140a880fc3879f585e5ac7f16da25. Matías Abisab (Blooming) / Matías Abisab (Deportes Temuco). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_c4714e89c97cafe8"
+    },
+    {
+      "candidateId": "5d067ef24042142cb8e2e1223eb6d5cfd0e5b90785f4933160910f850b60042b",
+      "decision": "same_person",
+      "justification": "Maximiliano Núñez (Universitario de Vinto) / Maximiliano Núñez (Nacional Potosi). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Nacional Potosi.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "es.wikipedia.org",
+          "reference": "https://es.wikipedia.org/wiki/Maximiliano_N%C3%BA%C3%B1ez",
+          "description": "Parte do conjunto de fontes para o par 5d067ef24042142cb8e2e1223eb6d5cfd0e5b90785f4933160910f850b60042b. Maximiliano Núñez (Universitario de Vinto) / Maximiliano Núñez (Nacional Potosi). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Nacional Potosi.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.flashscore.es",
+          "reference": "https://www.flashscore.es/jugador/nunez-maximiliano/29d6bv7b/traspasos/",
+          "description": "Parte do conjunto de fontes para o par 5d067ef24042142cb8e2e1223eb6d5cfd0e5b90785f4933160910f850b60042b. Maximiliano Núñez (Universitario de Vinto) / Maximiliano Núñez (Nacional Potosi). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Nacional Potosi.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_da27e995eddda216"
+    },
+    {
+      "candidateId": "953303df64407fb0ddb63c1360dd29b6e4f4213f1631625c6871408721d909b1",
+      "decision": "same_person",
+      "justification": "Milton Maciel (Guabira) / Milton Maciel (Técnico Universitario). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Guabira.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.365scores.com",
+          "reference": "https://www.365scores.com/pt/football/player/milton-maciel-87895",
+          "description": "Parte do conjunto de fontes para o par 953303df64407fb0ddb63c1360dd29b6e4f4213f1631625c6871408721d909b1. Milton Maciel (Guabira) / Milton Maciel (Técnico Universitario). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Guabira.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_344f468fd59ee118"
+    },
+    {
+      "candidateId": "96e09ca1b2ea2c789e0a7d756e72f520967b5a8921df2fe81e3803ef01d21ac5",
+      "decision": "same_person",
+      "justification": "Miyhel Ortiz (Aurora) / Miyhel Ortiz (Real Potosi). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Aurora.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.statscrew.com",
+          "reference": "https://www.statscrew.com/worldfootball/stats/p-ortizmiy001",
+          "description": "Parte do conjunto de fontes para o par 96e09ca1b2ea2c789e0a7d756e72f520967b5a8921df2fe81e3803ef01d21ac5. Miyhel Ortiz (Aurora) / Miyhel Ortiz (Real Potosi). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Aurora.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.flashscore.com.br",
+          "reference": "https://www.flashscore.com.br/jogador/ortiz-miyhel/IJkhoBBq/transferencias/",
+          "description": "Parte do conjunto de fontes para o par 96e09ca1b2ea2c789e0a7d756e72f520967b5a8921df2fe81e3803ef01d21ac5. Miyhel Ortiz (Aurora) / Miyhel Ortiz (Real Potosi). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Aurora.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_d6ea6ab70114a22f"
+    },
+    {
+      "candidateId": "a131d15fa6eb7858ed981458af60e31523d617435853e2df3d0b5bd158d6ff82",
+      "decision": "same_person",
+      "justification": "Moises Paniagua (Wydad Casablanca) / Moisés Paniagua (Always Ready). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Wydad Casablanca.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "futbol.unitel.bo",
+          "reference": "https://futbol.unitel.bo/futbol/wydad-ac-hace-oficial-la-contratacion-del-boliviano-moises-paniagua-IJ19011584",
+          "description": "Parte do conjunto de fontes para o par a131d15fa6eb7858ed981458af60e31523d617435853e2df3d0b5bd158d6ff82. Moises Paniagua (Wydad Casablanca) / Moisés Paniagua (Always Ready). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Wydad Casablanca.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "futbol.unitel.bo",
+          "reference": "https://futbol.unitel.bo/division-profesional/always-ready-confirma-salida-de-moises-paniagua-al-wydad-ac-de-marruecos-NJ18997956",
+          "description": "Parte do conjunto de fontes para o par a131d15fa6eb7858ed981458af60e31523d617435853e2df3d0b5bd158d6ff82. Moises Paniagua (Wydad Casablanca) / Moisés Paniagua (Always Ready). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Wydad Casablanca.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_431a41048a88d2be"
+    },
+    {
+      "candidateId": "6e5ee5cfd50b4f542460895649fe913a2252cfb024fb376f899648104046fb18",
+      "decision": "same_person",
+      "justification": "Octavio Perdomo (Oriente Petrolero) / octavio Perdomo (Albion FC). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Oriente Petrolero.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/octavio-perdomo/1112865",
+          "description": "Parte do conjunto de fontes para o par 6e5ee5cfd50b4f542460895649fe913a2252cfb024fb376f899648104046fb18. Octavio Perdomo (Oriente Petrolero) / octavio Perdomo (Albion FC). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Oriente Petrolero.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_7f0fb2ff70679926"
+    },
+    {
+      "candidateId": "a438a3c959b5d8770d28dc3f1e5f2a20db254ce9e784bb114bbe032467398a48",
+      "decision": "same_person",
+      "justification": "Pablo Luján (GV San Jose) / Pablo Luján (Guabira). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Guabira.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "pt.besoccer.com",
+          "reference": "https://pt.besoccer.com/jogador/p-lujan-908522",
+          "description": "Parte do conjunto de fontes para o par a438a3c959b5d8770d28dc3f1e5f2a20db254ce9e784bb114bbe032467398a48. Pablo Luján (GV San Jose) / Pablo Luján (Guabira). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Guabira.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_c19680ae557bc1b3"
+    },
+    {
+      "candidateId": "cbf4acbf22d143750f1ff3a7269f0574874cea88b0878e44d21d4a45942c3747",
+      "decision": "same_person",
+      "justification": "Roberto Hinojosa (Junior de Barranquilla) / Roberto Hinojosa (Blooming). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/pt/football/player/roberto-hinojosa/989392",
+          "description": "Parte do conjunto de fontes para o par cbf4acbf22d143750f1ff3a7269f0574874cea88b0878e44d21d4a45942c3747. Roberto Hinojosa (Junior de Barranquilla) / Roberto Hinojosa (Blooming). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Blooming.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_e0efedcb79bd0ec2"
+    },
+    {
+      "candidateId": "96d0e97c94fc351b10311fc36cf9c1e74dbda3187be5780bb604ec4a482d3ca2",
+      "decision": "incorrect_reference",
+      "justification": "Roberto Rivas (Alianza) / Roberto Rivas (GV San Jose). O defensor salvadorenho de 2002 não é o goleiro de Cochabamba Roberto Carlos Rivas Rivera.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/roberto-rivas/1896596",
+          "description": "Parte do conjunto de fontes para o par 96d0e97c94fc351b10311fc36cf9c1e74dbda3187be5780bb604ec4a482d3ca2. Roberto Rivas (Alianza) / Roberto Rivas (GV San Jose). O defensor salvadorenho de 2002 não é o goleiro de Cochabamba Roberto Carlos Rivas Rivera.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/roberto-rivas/profil/spieler/102211",
+          "description": "Parte do conjunto de fontes para o par 96d0e97c94fc351b10311fc36cf9c1e74dbda3187be5780bb604ec4a482d3ca2. Roberto Rivas (Alianza) / Roberto Rivas (GV San Jose). O defensor salvadorenho de 2002 não é o goleiro de Cochabamba Roberto Carlos Rivas Rivera.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_2725f44b18391326"
+    },
+    {
+      "candidateId": "6aac5c466d9975f74bd7d8aae2f35a70a777681d3edbf8516272c45e3272e982",
+      "decision": "same_person",
+      "justification": "Robson Matheus (Always Ready) / Robson Matheus (Bolivar). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Bolivar.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "futbol.unitel.bo",
+          "reference": "https://futbol.unitel.bo/division-profesional/oficial-bolivar-anuncio-la-contratacion-de-robson-matheus-CD14713414",
+          "description": "Parte do conjunto de fontes para o par 6aac5c466d9975f74bd7d8aae2f35a70a777681d3edbf8516272c45e3272e982. Robson Matheus (Always Ready) / Robson Matheus (Bolivar). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Bolivar.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_2aaafa4657c3936d"
+    },
+    {
+      "candidateId": "422aa3103368f286d14faa86c4cdf07ba239a568f3b6341a5e1c5b42dcc78ce2",
+      "decision": "same_person",
+      "justification": "Rodrigo Banegas (The Strongest) / Rodrigo Banegas (GV San Jose). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter The Strongest.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.vision360.bo",
+          "reference": "https://www.vision360.bo/noticias/2024/12/30/17587-banegas-se-despide-de-gv-san-jose-para-ser-el-numero-uno-del-arco-atigrado-en-2025",
+          "description": "Parte do conjunto de fontes para o par 422aa3103368f286d14faa86c4cdf07ba239a568f3b6341a5e1c5b42dcc78ce2. Rodrigo Banegas (The Strongest) / Rodrigo Banegas (GV San Jose). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter The Strongest.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_87ae9d78ca3e5397"
+    },
+    {
+      "candidateId": "680f146e3a363e9fb42101dcd9c03dbcdf96cde51c41b445b8892868829fb83e",
+      "decision": "same_person",
+      "justification": "Samuel Galindo (GV San Jose) / Samuel Galindo (Oriente Petrolero). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Oriente Petrolero.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.vision360.bo",
+          "reference": "https://www.vision360.bo/amp/noticias/2026/07/28/60300-oriente-petrolero-se-refuerza-con-el-mediocampista-samuel-galindo",
+          "description": "Parte do conjunto de fontes para o par 680f146e3a363e9fb42101dcd9c03dbcdf96cde51c41b445b8892868829fb83e. Samuel Galindo (GV San Jose) / Samuel Galindo (Oriente Petrolero). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Oriente Petrolero.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_f1b2152c3fb64707"
+    },
+    {
+      "candidateId": "9d70afcaf1a6034910ec62af35ceb07d4e5ac94fa8a313af1ea4b955e8013a59",
+      "decision": "same_person",
+      "justification": "Santiago Cuiza (Real Tomayapo) / Santiago Cuiza (Kryvbas Kryvyi Rih). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Kryvbas Kryvyi Rih.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "en.fckryvbas.com",
+          "reference": "https://en.fckryvbas.com/post/santyago-kuyisa-futbolist-fk-krivbas",
+          "description": "Parte do conjunto de fontes para o par 9d70afcaf1a6034910ec62af35ceb07d4e5ac94fa8a313af1ea4b955e8013a59. Santiago Cuiza (Real Tomayapo) / Santiago Cuiza (Kryvbas Kryvyi Rih). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Kryvbas Kryvyi Rih.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_5afc920a58e50da9"
+    },
+    {
+      "candidateId": "40abf7ac31560c301a2159cd9a541f11d67df9b115042b52a99f4c0501e87278",
+      "decision": "same_person",
+      "justification": "Saulo Guerra (Nacional Potosi) / Saulo Guerra (San Antonio Bulo Bulo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "transferbol.com",
+          "reference": "https://transferbol.com/player/s-guerra-65910",
+          "description": "Parte do conjunto de fontes para o par 40abf7ac31560c301a2159cd9a541f11d67df9b115042b52a99f4c0501e87278. Saulo Guerra (Nacional Potosi) / Saulo Guerra (San Antonio Bulo Bulo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_525200201ec376d8"
+    },
+    {
+      "candidateId": "99c695eb8594aa81e388b08cf3068c110a3c76d0ceb18010ce5b5abccfd623af",
+      "decision": "same_person",
+      "justification": "Sebastián Álvarez (Nacional Potosi) / Sebastián Álvarez (Oriente Petrolero). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Nacional Potosi.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "rwe-portal.de",
+          "reference": "https://rwe-portal.de/spieler/sebastian-alvarez/karriere",
+          "description": "Parte do conjunto de fontes para o par 99c695eb8594aa81e388b08cf3068c110a3c76d0ceb18010ce5b5abccfd623af. Sebastián Álvarez (Nacional Potosi) / Sebastián Álvarez (Oriente Petrolero). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Nacional Potosi.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "eju.tv",
+          "reference": "https://eju.tv/2026/07/sebastian-alvarez-se-despide-de-oriente-mi-cabeza-ya-no-podia-mas/",
+          "description": "Parte do conjunto de fontes para o par 99c695eb8594aa81e388b08cf3068c110a3c76d0ceb18010ce5b5abccfd623af. Sebastián Álvarez (Nacional Potosi) / Sebastián Álvarez (Oriente Petrolero). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Nacional Potosi.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_b5439425863a4a40"
+    },
+    {
+      "candidateId": "ce2291567fcc456c7f7cf46ef7ccd924f95624e6400cb69e4a5bd9e13160a056",
+      "decision": "same_person",
+      "justification": "Sergio Villamil (San Antonio Bulo Bulo) / Sergio Villamil (GV San Jose). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.besoccer.com",
+          "reference": "https://www.besoccer.com/player/s-villamil-618266",
+          "description": "Parte do conjunto de fontes para o par ce2291567fcc456c7f7cf46ef7ccd924f95624e6400cb69e4a5bd9e13160a056. Sergio Villamil (San Antonio Bulo Bulo) / Sergio Villamil (GV San Jose). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_32eff157c1ea3baf"
+    },
+    {
+      "candidateId": "0a32714bab545e9881168fc395d4aaafc2b3c50cad54d61652276d50c94444f4",
+      "decision": "same_person",
+      "justification": "Sergio Villamil (San Antonio Bulo Bulo) / Sergio Villamil (Real Tomayapo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.besoccer.com",
+          "reference": "https://www.besoccer.com/player/s-villamil-618266",
+          "description": "Parte do conjunto de fontes para o par 0a32714bab545e9881168fc395d4aaafc2b3c50cad54d61652276d50c94444f4. Sergio Villamil (San Antonio Bulo Bulo) / Sergio Villamil (Real Tomayapo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_32eff157c1ea3baf"
+    },
+    {
+      "candidateId": "469fe7c7509c40f258a0e9ee95a51dd20f2fa9c23ec728a73779c343f8184cbd",
+      "decision": "same_person",
+      "justification": "Yonathan Cabral (Gimnasia y Esgrima la Plata) / Yonathan Cabral (San Antonio Bulo Bulo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.gimnasia.org.ar",
+          "reference": "https://www.gimnasia.org.ar/yonathan-cabral-se-suma-a-gimnasia/",
+          "description": "Parte do conjunto de fontes para o par 469fe7c7509c40f258a0e9ee95a51dd20f2fa9c23ec728a73779c343f8184cbd. Yonathan Cabral (Gimnasia y Esgrima la Plata) / Yonathan Cabral (San Antonio Bulo Bulo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.soloascenso.com.ar",
+          "reference": "https://www.soloascenso.com.ar/notas/almagro/un-defensor-campeon-en-primera-division-es-refuerzo-de-mitre/230249",
+          "description": "Parte do conjunto de fontes para o par 469fe7c7509c40f258a0e9ee95a51dd20f2fa9c23ec728a73779c343f8184cbd. Yonathan Cabral (Gimnasia y Esgrima la Plata) / Yonathan Cabral (San Antonio Bulo Bulo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_1c96ef7a2476833c"
+    },
+    {
+      "candidateId": "84ce4def5c83a3a5d0b55d00dabeb7b0c7bc45fc4c8e5857958c288bd01e6917",
+      "decision": "incorrect_reference",
+      "justification": "Marcelo Lima (Al Shabab SC) / Marcelo De Lima (San Antonio Bulo Bulo). A data e a identificação são de Marcelo De Lima Castro, do San Antonio. Não atribuir ao cadastro abreviado do Al Shabab.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/marcelo-de-lima/profil/spieler/981985",
+          "description": "Parte do conjunto de fontes para o par 84ce4def5c83a3a5d0b55d00dabeb7b0c7bc45fc4c8e5857958c288bd01e6917. Marcelo Lima (Al Shabab SC) / Marcelo De Lima (San Antonio Bulo Bulo). A data e a identificação são de Marcelo De Lima Castro, do San Antonio. Não atribuir ao cadastro abreviado do Al Shabab.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "san-antonio-bulo-bulo.bo",
+          "reference": "https://san-antonio-bulo-bulo.bo/plantilla/marcelo-de-lima/",
+          "description": "Parte do conjunto de fontes para o par 84ce4def5c83a3a5d0b55d00dabeb7b0c7bc45fc4c8e5857958c288bd01e6917. Marcelo Lima (Al Shabab SC) / Marcelo De Lima (San Antonio Bulo Bulo). A data e a identificação são de Marcelo De Lima Castro, do San Antonio. Não atribuir ao cadastro abreviado do Al Shabab.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_0b550e12719f5f05"
+    },
+    {
+      "candidateId": "3c8ad1b3b93762d74137bc4ad9979281738297977bdc6fc437cf9a9507f79bec",
+      "decision": "incorrect_reference",
+      "justification": "Luis Barrientos (CS Uruguay de Coronado) / Luis Serrano (GV San Jose). A identificação completa é Luis Alfredo Serrano Barrientos, nascido em Oruro, do GV San José.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.gvsanjose.com",
+          "reference": "https://www.gvsanjose.com/team/serrano",
+          "description": "Parte do conjunto de fontes para o par 3c8ad1b3b93762d74137bc4ad9979281738297977bdc6fc437cf9a9507f79bec. Luis Barrientos (CS Uruguay de Coronado) / Luis Serrano (GV San Jose). A identificação completa é Luis Alfredo Serrano Barrientos, nascido em Oruro, do GV San José.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/luis-serrano/profil/spieler/741973",
+          "description": "Parte do conjunto de fontes para o par 3c8ad1b3b93762d74137bc4ad9979281738297977bdc6fc437cf9a9507f79bec. Luis Barrientos (CS Uruguay de Coronado) / Luis Serrano (GV San Jose). A identificação completa é Luis Alfredo Serrano Barrientos, nascido em Oruro, do GV San José.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_10f2638ab721a63c"
+    },
+    {
+      "candidateId": "fb6ef081659956bb5d58aec6a3ddca6ebbca6ea7220a4e71e355fbd492d7c96b",
+      "decision": "incorrect_reference",
+      "justification": "Wesley (Shenzhen Peng City) / Wesley da Silva (Always Ready). Wesley Tanque da Silva e Wesley Moraes Ferreira da Silva nasceram em meses diferentes de 1996.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com.br",
+          "reference": "https://www.transfermarkt.com.br/wesley-moraes/profil/spieler/381362",
+          "description": "Parte do conjunto de fontes para o par fb6ef081659956bb5d58aec6a3ddca6ebbca6ea7220a4e71e355fbd492d7c96b. Wesley (Shenzhen Peng City) / Wesley da Silva (Always Ready). Wesley Tanque da Silva e Wesley Moraes Ferreira da Silva nasceram em meses diferentes de 1996.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "elguadalupano.com.bo",
+          "reference": "https://elguadalupano.com.bo/always-ready-se-refuerza-con-wesley-da-silva-y-luis-caicedo/",
+          "description": "Parte do conjunto de fontes para o par fb6ef081659956bb5d58aec6a3ddca6ebbca6ea7220a4e71e355fbd492d7c96b. Wesley (Shenzhen Peng City) / Wesley da Silva (Always Ready). Wesley Tanque da Silva e Wesley Moraes Ferreira da Silva nasceram em meses diferentes de 1996.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/wesley-tanque/profil/spieler/395287",
+          "description": "Parte do conjunto de fontes para o par fb6ef081659956bb5d58aec6a3ddca6ebbca6ea7220a4e71e355fbd492d7c96b. Wesley (Shenzhen Peng City) / Wesley da Silva (Always Ready). Wesley Tanque da Silva e Wesley Moraes Ferreira da Silva nasceram em meses diferentes de 1996.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_5abd4f52fba0e322"
+    },
+    {
+      "candidateId": "123a05863fd6fcefa8f294077bcc51bc64ab160e40c05ae4f973887c5200a7b2",
+      "decision": "incorrect_reference",
+      "justification": "Carlos Vargas (Necaxa) / Carlos Melgar (Bolivar). O identificador de Carlos Antonio Melgar Vargas no Bolívar não pertence ao cadastro do Necaxa.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "fifaindex.com",
+          "reference": "https://fifaindex.com/players/253574-carlos-melgar/fc26",
+          "description": "Parte do conjunto de fontes para o par 123a05863fd6fcefa8f294077bcc51bc64ab160e40c05ae4f973887c5200a7b2. Carlos Vargas (Necaxa) / Carlos Melgar (Bolivar). O identificador de Carlos Antonio Melgar Vargas no Bolívar não pertence ao cadastro do Necaxa.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com.br",
+          "reference": "https://www.transfermarkt.com.br/carlos-melgar/profil/spieler/454652",
+          "description": "Parte do conjunto de fontes para o par 123a05863fd6fcefa8f294077bcc51bc64ab160e40c05ae4f973887c5200a7b2. Carlos Vargas (Necaxa) / Carlos Melgar (Bolivar). O identificador de Carlos Antonio Melgar Vargas no Bolívar não pertence ao cadastro do Necaxa.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_2605971f33fcb3c9"
+    },
+    {
+      "candidateId": "f185571480c340b0ea87ea31ecadd597bfe609861297bc77a688469ef8f802cf",
+      "decision": "incorrect_reference",
+      "justification": "Héctor Herrera (Houston Dynamo FC) / Julio Herrera (San Antonio Bulo Bulo). O perfil de 1999 pertence a Julio Héctor Herrera Farel, do San Antonio.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.es",
+          "reference": "https://www.transfermarkt.es/julio-herrera/profil/spieler/598102",
+          "description": "Parte do conjunto de fontes para o par f185571480c340b0ea87ea31ecadd597bfe609861297bc77a688469ef8f802cf. Héctor Herrera (Houston Dynamo FC) / Julio Herrera (San Antonio Bulo Bulo). O perfil de 1999 pertence a Julio Héctor Herrera Farel, do San Antonio.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "promediosinfo.com",
+          "reference": "https://promediosinfo.com/jugador_julio-herrera_65664.html",
+          "description": "Parte do conjunto de fontes para o par f185571480c340b0ea87ea31ecadd597bfe609861297bc77a688469ef8f802cf. Héctor Herrera (Houston Dynamo FC) / Julio Herrera (San Antonio Bulo Bulo). O perfil de 1999 pertence a Julio Héctor Herrera Farel, do San Antonio.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_2c5e71767a2b1537"
+    },
+    {
+      "candidateId": "f5134859b358dc404bb67de59d6b9824ffb3c4c4062ac7b47f0a5dac9ff6f6b7",
+      "decision": "incorrect_reference",
+      "justification": "Julian Rodriguez (Miami FC) / Patricio Rodríguez (Bolivar). A referência do Bolívar identifica Patricio Julián Rodríguez, nascido em Quilmes em 1990. Não associar somente por Julián Rodríguez.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com.br",
+          "reference": "https://www.transfermarkt.com.br/pato-rodriguez/profil/spieler/66587",
+          "description": "Parte do conjunto de fontes para o par f5134859b358dc404bb67de59d6b9824ffb3c4c4062ac7b47f0a5dac9ff6f6b7. Julian Rodriguez (Miami FC) / Patricio Rodríguez (Bolivar). A referência do Bolívar identifica Patricio Julián Rodríguez, nascido em Quilmes em 1990. Não associar somente por Julián Rodríguez.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.bdfa.com.ar",
+          "reference": "https://www.bdfa.com.ar/jugadores-PATRICIO-JULIAN-RODRIGUEZ-64790.html",
+          "description": "Parte do conjunto de fontes para o par f5134859b358dc404bb67de59d6b9824ffb3c4c4062ac7b47f0a5dac9ff6f6b7. Julian Rodriguez (Miami FC) / Patricio Rodríguez (Bolivar). A referência do Bolívar identifica Patricio Julián Rodríguez, nascido em Quilmes em 1990. Não associar somente por Julián Rodríguez.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_4ef496833bb41cac"
+    },
+    {
+      "candidateId": "bb085eb6fd2da6eb9338fb14fba131e0b885642090d7f3d92ca44f6f2532f290",
+      "decision": "incorrect_reference",
+      "justification": "Federico Alonso (Miramar Misiones) / Nicolas López (San Antonio Bulo Bulo). A referência 207715 pertence ao atacante uruguaio. O jovem boliviano do San Antonio nasceu em 2008. Não reutilizar o perfil em nenhum dos dois.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.futwiz.com",
+          "reference": "https://www.futwiz.com/fc26/player/nicolas-lopez/16662",
+          "description": "Parte do conjunto de fontes para o par bb085eb6fd2da6eb9338fb14fba131e0b885642090d7f3d92ca44f6f2532f290. Federico Alonso (Miramar Misiones) / Nicolas López (San Antonio Bulo Bulo). A referência 207715 pertence ao atacante uruguaio. O jovem boliviano do San Antonio nasceu em 2008. Não reutilizar o perfil em nenhum dos dois.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.fotmob.com",
+          "reference": "https://www.fotmob.com/players/2346871/nicolas-lopez",
+          "description": "Parte do conjunto de fontes para o par bb085eb6fd2da6eb9338fb14fba131e0b885642090d7f3d92ca44f6f2532f290. Federico Alonso (Miramar Misiones) / Nicolas López (San Antonio Bulo Bulo). A referência 207715 pertence ao atacante uruguaio. O jovem boliviano do San Antonio nasceu em 2008. Não reutilizar o perfil em nenhum dos dois.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_dcbe88fd323401af"
+    },
+    {
+      "candidateId": "263b8b1b5a1ad47021cd4318eae6c8ef7b3c49bcc4cd04ca0ff06c168d96685b",
+      "decision": "incorrect_reference",
+      "justification": "Andres Moreno (Guabira) / Andrés Fernández (Levante UD). A ficha do espanhol Andrés Fernández Moreno não pertence ao defensor boliviano Andrés Moreno Moreno.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "tienda.levanteud.com",
+          "reference": "https://tienda.levanteud.com/es/collections/andres-fernandez",
+          "description": "Parte do conjunto de fontes para o par 263b8b1b5a1ad47021cd4318eae6c8ef7b3c49bcc4cd04ca0ff06c168d96685b. Andres Moreno (Guabira) / Andrés Fernández (Levante UD). A ficha do espanhol Andrés Fernández Moreno não pertence ao defensor boliviano Andrés Moreno Moreno.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.es",
+          "reference": "https://www.transfermarkt.es/andres-moreno/profil/spieler/1029312",
+          "description": "Parte do conjunto de fontes para o par 263b8b1b5a1ad47021cd4318eae6c8ef7b3c49bcc4cd04ca0ff06c168d96685b. Andres Moreno (Guabira) / Andrés Fernández (Levante UD). A ficha do espanhol Andrés Fernández Moreno não pertence ao defensor boliviano Andrés Moreno Moreno.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_8f5460f801e8c99c"
+    },
+    {
+      "candidateId": "80fba9ef51cb357d2c55ac95bed18a60476f133a51ffa5a5cb4779538a206cfe",
+      "decision": "incorrect_reference",
+      "justification": "Cecilio Domínguez (Cerro Porteño) / Andres Ruiz (Guabira). Andrés Ruiz Julien, do Guabirá, não é Cecilio Andrés Domínguez Ruiz, do Cerro Porteño.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/cecilio-dominguez/profil/spieler/273012",
+          "description": "Parte do conjunto de fontes para o par 80fba9ef51cb357d2c55ac95bed18a60476f133a51ffa5a5cb4779538a206cfe. Cecilio Domínguez (Cerro Porteño) / Andres Ruiz (Guabira). Andrés Ruiz Julien, do Guabirá, não é Cecilio Andrés Domínguez Ruiz, do Cerro Porteño.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.zerozero.pt",
+          "reference": "https://www.zerozero.pt/jogador/andres-julien/3639711?epoca_id=155",
+          "description": "Parte do conjunto de fontes para o par 80fba9ef51cb357d2c55ac95bed18a60476f133a51ffa5a5cb4779538a206cfe. Cecilio Domínguez (Cerro Porteño) / Andres Ruiz (Guabira). Andrés Ruiz Julien, do Guabirá, não é Cecilio Andrés Domínguez Ruiz, do Cerro Porteño.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_f96da6f6d57eb644"
+    },
+    {
+      "candidateId": "44f283d2e911183a6446db886c8134752d36d292fdaa78824c06b85a406cd708",
+      "decision": "incorrect_reference",
+      "justification": "Roberto Rivera (Platense) / Roberto Rivas (GV San Jose). Roberto Carlos Rivas Rivera é o goleiro do GV San José. O cadastro de Platense em El Salvador não corresponde a esse perfil.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/roberto-rivas/profil/spieler/102211",
+          "description": "Parte do conjunto de fontes para o par 44f283d2e911183a6446db886c8134752d36d292fdaa78824c06b85a406cd708. Roberto Rivera (Platense) / Roberto Rivas (GV San Jose). Roberto Carlos Rivas Rivera é o goleiro do GV San José. O cadastro de Platense em El Salvador não corresponde a esse perfil.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.zerozero.pt",
+          "reference": "https://www.zerozero.pt/jogador/roberto-rivera/3498644",
+          "description": "Parte do conjunto de fontes para o par 44f283d2e911183a6446db886c8134752d36d292fdaa78824c06b85a406cd708. Roberto Rivera (Platense) / Roberto Rivas (GV San Jose). Roberto Carlos Rivas Rivera é o goleiro do GV San José. O cadastro de Platense em El Salvador não corresponde a esse perfil.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_a9b7053a5dce0aba"
+    },
+    {
+      "candidateId": "1f02053cb2d954479ceee083e74194478d0b042230fd6734867e4d8752050cd4",
+      "decision": "incorrect_reference",
+      "justification": "Patricio Rodríguez (Bolivar) / Julián Rodríguez (Herrera FC). A referência do Bolívar identifica Patricio Julián Rodríguez, nascido em Quilmes em 1990. Não associar somente por Julián Rodríguez.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com.br",
+          "reference": "https://www.transfermarkt.com.br/pato-rodriguez/profil/spieler/66587",
+          "description": "Parte do conjunto de fontes para o par 1f02053cb2d954479ceee083e74194478d0b042230fd6734867e4d8752050cd4. Patricio Rodríguez (Bolivar) / Julián Rodríguez (Herrera FC). A referência do Bolívar identifica Patricio Julián Rodríguez, nascido em Quilmes em 1990. Não associar somente por Julián Rodríguez.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.bdfa.com.ar",
+          "reference": "https://www.bdfa.com.ar/jugadores-PATRICIO-JULIAN-RODRIGUEZ-64790.html",
+          "description": "Parte do conjunto de fontes para o par 1f02053cb2d954479ceee083e74194478d0b042230fd6734867e4d8752050cd4. Patricio Rodríguez (Bolivar) / Julián Rodríguez (Herrera FC). A referência do Bolívar identifica Patricio Julián Rodríguez, nascido em Quilmes em 1990. Não associar somente por Julián Rodríguez.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_eb7d39c340c81500"
+    },
+    {
+      "candidateId": "239bd8b15d687a0d33e6af69971b795776a1d1940099e59c01e97c4fde13b114",
+      "decision": "same_person",
+      "justification": "facundo Callejo (Aucas) / Facundo Callejo (Nacional Potosi). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Cusco FC.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "es.besoccer.com",
+          "reference": "https://es.besoccer.com/jugador/fichajes/f-callejo-178171",
+          "description": "Parte do conjunto de fontes para o par 239bd8b15d687a0d33e6af69971b795776a1d1940099e59c01e97c4fde13b114. facundo Callejo (Aucas) / Facundo Callejo (Nacional Potosi). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Cusco FC.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_eee7a1b850aeee29"
+    },
+    {
+      "candidateId": "5dbe311ec9dc109cc596402bd6f80a73c8bdceea8982425078f8fc9137470051",
+      "decision": "same_person",
+      "justification": "Sergio Villamil (GV San Jose) / Sergio Villamil (Real Tomayapo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.besoccer.com",
+          "reference": "https://www.besoccer.com/player/s-villamil-618266",
+          "description": "Parte do conjunto de fontes para o par 5dbe311ec9dc109cc596402bd6f80a73c8bdceea8982425078f8fc9137470051. Sergio Villamil (GV San Jose) / Sergio Villamil (Real Tomayapo). As passagens pelos clubes constam da trajetória publicada do atleta. Datas estimadas do catálogo não prevalecem sobre o histórico documentado. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter San Antonio Bulo Bulo.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-008 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_32eff157c1ea3baf"
+    }
+  ],
+  "playerHistory": {
+    "coverage": 399,
+    "statistics": null,
+    "reason": "Sem série histórica individual verificável na origem. Não estimar."
+  },
+  "profileCorrections": [
+    {
+      "occurrenceId": "j_af51ec61117e09cd",
+      "name": "Alejandro Torres",
+      "clubId": "c_394815b52a96e07a",
+      "before": {
+        "posicao": "CM",
+        "data_nascimento": "2006-05-30",
+        "posicoes_secundarias": [
+          "CAM"
+        ]
+      },
+      "after": {
+        "posicao": "GK",
+        "data_nascimento": "1998-03-18",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.transfermarkt.es/alejandro-torres/profil/spieler/840716",
+        "https://www.fut.gg/pt/jogadores/278499-alejandro-granados/"
+      ],
+      "reason": "Goleiro Alejandro William Torres Suárez, não o meia Alejandro Granados."
+    },
+    {
+      "occurrenceId": "j_5528119fe77a9340",
+      "name": "Adrian Estacio",
+      "clubId": "c_54612a4690a3f71f",
+      "before": {
+        "posicao": "ST",
+        "data_nascimento": "2007-04-10",
+        "posicoes_secundarias": [
+          "CF"
+        ]
+      },
+      "after": {
+        "posicao": "RW",
+        "data_nascimento": "1998-04-20",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://eldeber.com.bo/futbol/colombiano-estacio-llega-reforzar-the-strongest_1768742751"
+      ],
+      "reason": "Extremo colombiano apresentado pelo The Strongest."
+    },
+    {
+      "occurrenceId": "j_793d6130abb018d5",
+      "name": "Álex Arancibia",
+      "clubId": "c_15814992b25191ed",
+      "before": {
+        "posicao": "GK",
+        "data_nascimento": "2007-11-15",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "GK",
+        "data_nascimento": "1990-01-28",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://es.wikipedia.org/wiki/Alex_Arancibia",
+        "https://www.elsajama.com/2026/01/alex-arancibia-firmo-para-real-oruro.html"
+      ],
+      "reason": "Goleiro contratado pelo Real Oruro."
+    },
+    {
+      "occurrenceId": "j_8f5460f801e8c99c",
+      "name": "Andres Moreno",
+      "clubId": "c_9d14ce64ac7d1908",
+      "before": {
+        "posicao": "GK",
+        "data_nascimento": "1986-12-16",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "CB",
+        "data_nascimento": "2002-10-09",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.transfermarkt.es/andres-moreno/profil/spieler/1029312"
+      ],
+      "reason": "Andrés Moreno Moreno, zagueiro do Guabirá."
+    },
+    {
+      "occurrenceId": "j_dcc4b0ed7c2ce1b9",
+      "name": "Angel Quiñonez",
+      "clubId": "c_15814992b25191ed",
+      "before": {
+        "posicao": "GK",
+        "data_nascimento": "2008-04-26",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "ST",
+        "data_nascimento": "1996-09-04",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.transfermarkt.es/angel-quinonez/profil/spieler/520501",
+        "https://fbref.com/en/players/f3ca00e5/Angel-Quinonez"
+      ],
+      "reason": "Ángel Fernando Quiñónez Guerrero é centroavante."
+    },
+    {
+      "occurrenceId": "j_3a410ead7821f582",
+      "name": "Danny Bejarano",
+      "clubId": "c_a8200381845645b2",
+      "before": {
+        "posicao": "ST",
+        "data_nascimento": "2006-07-16",
+        "posicoes_secundarias": [
+          "CF"
+        ]
+      },
+      "after": {
+        "posicao": "CM",
+        "data_nascimento": "1994-01-03",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.flashscore.com.br/jogador/bejarano-danny/2R6EH8Ai/transferencias/"
+      ],
+      "reason": "Meio-campista transferido do Nea Salamis."
+    },
+    {
+      "occurrenceId": "j_18d3b39831d7c0ce",
+      "name": "Gastón Gómez",
+      "clubId": "c_9d14ce64ac7d1908",
+      "before": {
+        "posicao": "GK",
+        "data_nascimento": "2002-06-16",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "GK",
+        "data_nascimento": "1996-03-04",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://predio-tita-mattiussi.com.ar/jugadores/gaston-gomez",
+        "https://diez.bo/diez/gaston-chila-gomez-llega-para-reforzar-el-arco-de-guabira_1770728627"
+      ],
+      "reason": "Data de nascimento de Chila Gómez."
+    },
+    {
+      "occurrenceId": "j_c1cbae0f3d6dd0a1",
+      "name": "Gilbert Álvarez",
+      "clubId": "c_b7e8516bf1afe223",
+      "before": {
+        "posicao": "RW",
+        "data_nascimento": "2000-06-06",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "ST",
+        "data_nascimento": "1992-04-07",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.flashscore.es/jugador/alvarez-gilbert/bBOyAygU/traspasos/"
+      ],
+      "reason": "Atacante transferido do Oriente para o Independiente."
+    },
+    {
+      "occurrenceId": "j_e2b2328deb2a3349",
+      "name": "Gustavo Almada",
+      "clubId": "c_a8200381845645b2",
+      "before": {
+        "posicao": "LB",
+        "data_nascimento": "1998-09-13",
+        "posicoes_secundarias": [
+          "LM"
+        ]
+      },
+      "after": {
+        "posicao": "GK",
+        "data_nascimento": "1994-04-29",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://es.wikipedia.org/wiki/Gustavo_Almada",
+        "https://www.reduno.com.bo/deportes/refuerzo-en-la-porteria-celeste-gustavo-almada-llega-blooming-para-el-2025-202514142459"
+      ],
+      "reason": "Goleiro proveniente do Universitario de Vinto."
+    },
+    {
+      "occurrenceId": "j_0bc6f9217edb21d6",
+      "name": "Hector Villalba",
+      "clubId": "c_394815b52a96e07a",
+      "before": {
+        "posicao": "RW",
+        "data_nascimento": "1994-07-26",
+        "posicoes_secundarias": [
+          "RM",
+          "LM"
+        ]
+      },
+      "after": {
+        "posicao": "CM",
+        "data_nascimento": "2004-03-13",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.fotmob.com/pt-BR/players/2454181/hector-villalba"
+      ],
+      "reason": "Meia do Oriente, homônimo do ex-jogador do Libertad."
+    },
+    {
+      "occurrenceId": "j_2c8ae8e58460d869",
+      "name": "Jhon Chávez",
+      "clubId": "c_a8200381845645b2",
+      "before": {
+        "posicao": "RM",
+        "data_nascimento": "2002-08-15",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "CM",
+        "data_nascimento": "2008-02-16",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.fotmob.com/es-419/players/2338468/jhon-chavez"
+      ],
+      "reason": "Meia do Blooming."
+    },
+    {
+      "occurrenceId": "j_d9c586d4ec527980",
+      "name": "Jhon Chávez",
+      "clubId": "c_9d6326c46811c146",
+      "before": {
+        "posicao": "GK",
+        "data_nascimento": "2009-09-14",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "GK",
+        "data_nascimento": "1996-07-10",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.fotmob.com/players/2454166/jhon-chavez"
+      ],
+      "reason": "Goleiro do Real Tomayapo."
+    },
+    {
+      "occurrenceId": "j_c63c23f7cc533832",
+      "name": "Jose Miranda",
+      "clubId": "c_a8200381845645b2",
+      "before": {
+        "posicao": "RB",
+        "data_nascimento": "1994-03-24",
+        "posicoes_secundarias": [
+          "CB",
+          "RM"
+        ]
+      },
+      "after": {
+        "posicao": "CM",
+        "data_nascimento": "2007-03-29",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://fbref.com/en/players/a617948e/matchlogs/2026/Jose-Miranda-Match-Logs",
+        "https://www.fotmob.com/players/2454161/jose-miranda"
+      ],
+      "reason": "José Elías Miranda Antelo, meio-campista do Blooming."
+    },
+    {
+      "occurrenceId": "j_64402e99656e8f84",
+      "name": "Julio Vila",
+      "clubId": "c_a8200381845645b2",
+      "before": {
+        "posicao": "CB",
+        "data_nascimento": "2005-09-24",
+        "posicoes_secundarias": [
+          "CDM"
+        ]
+      },
+      "after": {
+        "posicao": "CB",
+        "data_nascimento": "1996-01-15",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://fbref.com/en/players/d2ba4f99/Julio-Vila",
+        "https://eldeber.com.bo/blooming/ulio-vila-llega-fortalecer-defensa-blooming-2026_1768065568"
+      ],
+      "reason": "Zagueiro argentino do Blooming."
+    },
+    {
+      "occurrenceId": "j_32bed4f2fef75cc8",
+      "name": "Lucas Galarza",
+      "clubId": "c_9e8b2d430e2573b7",
+      "before": {
+        "posicao": "GK",
+        "data_nascimento": "1997-06-17",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "GK",
+        "data_nascimento": "2000-10-18",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.soccerway.com/player/galarza-lucas/t6iJQr86/transfers/"
+      ],
+      "reason": "Goleiro do San Antonio."
+    },
+    {
+      "occurrenceId": "j_ef8ce260c5c62a4d",
+      "name": "Luis Cárdenas",
+      "clubId": "c_9d6326c46811c146",
+      "before": {
+        "posicao": "GK",
+        "data_nascimento": "1999-11-23",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "GK",
+        "data_nascimento": "1991-02-06",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.soccerway.com/player/cardenas-luis/0fqM42Ed/transfers/",
+        "https://www.transfermarkt.es/luis-cardenas/profil/spieler/579556"
+      ],
+      "reason": "Goleiro boliviano que passou pelo Aurora."
+    },
+    {
+      "occurrenceId": "j_7692a1bd36bae888",
+      "name": "Luis Martínez",
+      "clubId": "c_15814992b25191ed",
+      "before": {
+        "posicao": "CM",
+        "data_nascimento": "2000-02-16",
+        "posicoes_secundarias": [
+          "CDM"
+        ]
+      },
+      "after": {
+        "posicao": "ST",
+        "data_nascimento": "2007-05-21",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.fotmob.com/pt-BR/players/535675/luis-martinez"
+      ],
+      "reason": "Atacante do Real Oruro."
+    },
+    {
+      "occurrenceId": "j_f68ecce3b879f11e",
+      "name": "Luis Palma",
+      "clubId": "c_b7e8516bf1afe223",
+      "before": {
+        "posicao": "LW",
+        "data_nascimento": "2000-01-17",
+        "posicoes_secundarias": [
+          "LM"
+        ]
+      },
+      "after": {
+        "posicao": "CB",
+        "data_nascimento": "1994-08-03",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.transfermarkt.com/luis-palma/profil/spieler/990173"
+      ],
+      "reason": "Luis Braihan Palma Escobar, zagueiro paraguaio."
+    },
+    {
+      "occurrenceId": "j_d6ea6ab70114a22f",
+      "name": "Miyhel Ortiz",
+      "clubId": "c_1b6475190b420088",
+      "before": {
+        "posicao": "CB",
+        "data_nascimento": "2001-02-18",
+        "posicoes_secundarias": [
+          "CDM"
+        ]
+      },
+      "after": {
+        "posicao": "CM",
+        "data_nascimento": "2001-10-22",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.flashscore.com.br/jogador/ortiz-miyhel/IJkhoBBq/transferencias/"
+      ],
+      "reason": "Meio-campista do Aurora."
+    },
+    {
+      "occurrenceId": "j_e0efedcb79bd0ec2",
+      "name": "Roberto Hinojosa",
+      "clubId": "c_a8200381845645b2",
+      "before": {
+        "posicao": "RB",
+        "data_nascimento": "2004-07-25",
+        "posicoes_secundarias": [
+          "RWB"
+        ]
+      },
+      "after": {
+        "posicao": "CAM",
+        "data_nascimento": "1999-07-02",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.sofascore.com/pt/football/player/roberto-hinojosa/989392",
+        "https://hoydiariodelmagdalena.com.co/archivos/1318057/roberto-hinojosa-estaria-en-los-planes-de-cienciano/"
+      ],
+      "reason": "Meia ofensivo colombiano emprestado ao Blooming."
+    },
+    {
+      "occurrenceId": "j_5abd4f52fba0e322",
+      "name": "Wesley da Silva",
+      "clubId": "c_7d4db7d47025dcad",
+      "before": {
+        "posicao": "ST",
+        "data_nascimento": "1996-11-24",
+        "posicoes_secundarias": []
+      },
+      "after": {
+        "posicao": "ST",
+        "data_nascimento": "1996-07-14",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://elguadalupano.com.bo/always-ready-se-refuerza-con-wesley-da-silva-y-luis-caicedo/",
+        "https://www.transfermarkt.com/wesley-tanque/profil/spieler/395287"
+      ],
+      "reason": "Wesley Tanque da Silva, e não Wesley Moraes."
+    },
+    {
+      "occurrenceId": "j_f96da6f6d57eb644",
+      "name": "Andres Ruiz",
+      "clubId": "c_9d14ce64ac7d1908",
+      "before": {
+        "posicao": "LM",
+        "data_nascimento": "1994-08-11",
+        "posicoes_secundarias": [
+          "RM",
+          "ST",
+          "LW"
+        ]
+      },
+      "after": {
+        "posicao": "CM",
+        "data_nascimento": "2007-02-23",
+        "posicoes_secundarias": []
+      },
+      "urls": [
+        "https://www.zerozero.pt/jogador/andres-julien/3639711?epoca_id=155"
+      ],
+      "reason": "Andrés Ruiz Julien, meio-campista do Guabirá."
+    }
+  ],
+  "profilePolicy": "Aplicar correções na ocorrência indicada após a reconciliação. Não aproveitar os atributos de uma referência incorreta, nem reativar ocorrências secundárias. Sem novos valores de desempenho.",
+  "promotedClubs": [
+    {
+      "name": "Integración del Norte San Juan Fútbol Club",
+      "stadium": "Samuel Vaca Jiménez",
+      "coach": "Juan Cortés",
+      "sources": [
+        "https://larazon.bo/marcas/2026/12/05/san-juan-es-campeon-de-la-simon-bolivar-y-sube-al-profesionalismo/",
+        "https://www.reduno.com.bo/deportes/revelan-el-estadio-donde-san-juan-oficiara-de-local-tras-lograr-el-ascenso-20261207121315",
+        "https://diez.bo/futbol/la-fbf-inspeccionara-el-estadio-de-warnes-con-miras-a-la-temporada-2027_1797371285",
+        "https://elmundo.com.bo/blooming-busca-habilitar-el-estadio-samuel-vaca-de-warnes/",
+        "https://lapatria.bo/deportes/futbol/perdiguero-deja-banca-in-san-juan-fc-asume-cortes/",
+        "https://lapatria.bo/deportes/futbol/in-san-juan-fc-mantiene-base-equipo/",
+        "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones"
+      ],
+      "players": [
+        {
+          "name": "Carlos Felipe Jiménez Toledo",
+          "position": "GK",
+          "birthDate": "2001-11-11",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/c-jimenez-815503",
+            "https://www.reduno.com.bo/deportes/dejo-la-primera-division-para-jugar-en-san-juan-y-termino-consiguiendo-el-ascenso-20261207114933"
+          ],
+          "sourceName": "Carlos Felipe Jiménez Toledo",
+          "supplementId": "bo-san-juan-b5eda57780f7",
+          "reuseOccurrenceId": "j_c14624a7ff5d3c0d"
+        },
+        {
+          "name": "Gustavo Olguín Mancilla",
+          "position": "CB",
+          "birthDate": "1994-11-13",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/g-olguin-204547"
+          ],
+          "sourceName": "Gustavo Olguín Mancilla",
+          "supplementId": "bo-san-juan-29e10da32286"
+        },
+        {
+          "name": "Kevin Baez Bogarin",
+          "position": "CB",
+          "birthDate": "2004-01-23",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/k-bogarin-3499770"
+          ],
+          "sourceName": "Kevin Baez Bogarin",
+          "supplementId": "bo-san-juan-9721ec6d6ec0"
+        },
+        {
+          "name": "Darek Yerai Ramos Arauz",
+          "position": "LB",
+          "birthDate": "2007-09-19",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/darek-ramos-3836762"
+          ],
+          "sourceName": "Darek Yerai Ramos Arauz",
+          "supplementId": "bo-san-juan-cfef330c5b3a"
+        },
+        {
+          "name": "Jesús Manuel Salas Molina",
+          "position": "LB",
+          "birthDate": "2007-08-31",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/jesus-salas-3805181"
+          ],
+          "sourceName": "Jesús Manuel Salas Molina",
+          "supplementId": "bo-san-juan-6401cebd327d"
+        },
+        {
+          "name": "Hugo Denar Salvatierra Saucedo",
+          "position": "LW",
+          "birthDate": "2003-01-15",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/h-salvatierra-908901"
+          ],
+          "sourceName": "Hugo Denar Salvatierra Saucedo",
+          "supplementId": "bo-san-juan-357f9b806d0c"
+        },
+        {
+          "name": "Limberg Gutiérrez Mojica",
+          "position": "CAM",
+          "birthDate": "1998-06-18",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/l-gutierrez-131157"
+          ],
+          "sourceName": "Limberg Gutiérrez Mojica",
+          "supplementId": "bo-san-juan-addf0d30ce7b"
+        },
+        {
+          "name": "Kevin Bryan De Souza Sena Rivero",
+          "position": "CM",
+          "birthDate": "1999-09-29",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/k-souza-3294066"
+          ],
+          "sourceName": "Kevin Bryan De Souza Sena Rivero",
+          "supplementId": "bo-san-juan-0bb695b98a81"
+        },
+        {
+          "name": "Edilber Josué Lucena Torrealba",
+          "position": "LW",
+          "birthDate": "2000-11-09",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/e-lucena-3763011"
+          ],
+          "sourceName": "Edilber Josué Lucena Torrealba",
+          "supplementId": "bo-san-juan-d52675263fbc"
+        },
+        {
+          "name": "Christian Sebastián Montero",
+          "position": "ST",
+          "birthDate": "1996-08-13",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/c-montero-343110"
+          ],
+          "sourceName": "Christian Sebastián Montero",
+          "supplementId": "bo-san-juan-9b78da2563d8"
+        },
+        {
+          "name": "Luis Carlos Viveros Gilon",
+          "position": "CM",
+          "birthDate": "2002-05-08",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/luis-viveros-3808670"
+          ],
+          "sourceName": "Luis Carlos Viveros Gilon",
+          "supplementId": "bo-san-juan-b6cf6636688c"
+        },
+        {
+          "name": "Walter Emilio Antelo Yncian",
+          "position": "CB",
+          "birthDate": "2000-10-09",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/w-antelo-692502"
+          ],
+          "sourceName": "Walter Emilio Antelo Yncian",
+          "supplementId": "bo-san-juan-f79216dd3dd1"
+        },
+        {
+          "name": "Juan Martín Vivas",
+          "position": "CAM",
+          "birthDate": "2003-04-30",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/juan-vivas-3861858"
+          ],
+          "sourceName": "Juan Martín Vivas",
+          "supplementId": "bo-san-juan-f42efb3e2a3a"
+        },
+        {
+          "name": "Luis Fernando Saldías Muños",
+          "position": "ST",
+          "birthDate": "1997-02-27",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/l-saldias-397535"
+          ],
+          "sourceName": "Luis Fernando Saldías Muños",
+          "supplementId": "bo-san-juan-4360568b0b61"
+        },
+        {
+          "name": "Sebastián Melgar Parada",
+          "position": "ST",
+          "birthDate": "2001-07-16",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/sebastian-melgar-parada-364465"
+          ],
+          "sourceName": "Sebastián Melgar Parada",
+          "supplementId": "bo-san-juan-6c0cda3a42dc"
+        },
+        {
+          "name": "Moises Cuasace Dorado",
+          "position": "RW",
+          "birthDate": "1999-02-18",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/m-cuasace-3429873"
+          ],
+          "sourceName": "Moises Cuasace Dorado",
+          "supplementId": "bo-san-juan-6c7573913806"
+        },
+        {
+          "name": "Sebastián Angulo Gamboa",
+          "position": "GK",
+          "birthDate": "1992-05-03",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/sebastian-angulo-gamboa-365656"
+          ],
+          "sourceName": "Sebastián Angulo Gamboa",
+          "supplementId": "bo-san-juan-4b72d4e49ba5"
+        },
+        {
+          "name": "Ronny Fernando Montero Martínez",
+          "position": "CB",
+          "birthDate": "1991-05-15",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/r-montero-204548"
+          ],
+          "sourceName": "Ronny Fernando Montero Martínez",
+          "supplementId": "bo-san-juan-3950a4bb87f9"
+        },
+        {
+          "name": "Ayrton Cristhian Paz Terán",
+          "position": "LB",
+          "birthDate": "2002-09-28",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/a-paz-3241978"
+          ],
+          "sourceName": "Ayrton Cristhian Paz Terán",
+          "supplementId": "bo-san-juan-fe17be98ca95"
+        },
+        {
+          "name": "Mateo Cicinho Ferreira Rojas",
+          "position": "CM",
+          "birthDate": "2006-04-07",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/m-ferreira-3665899"
+          ],
+          "sourceName": "Mateo Cicinho Ferreira Rojas",
+          "supplementId": "bo-san-juan-5596e0d4bcc8"
+        },
+        {
+          "name": "Diego Armando Rodríguez Campos",
+          "position": "CM",
+          "birthDate": "1993-08-28",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/d-rodriguez-161271"
+          ],
+          "sourceName": "Diego Armando Rodríguez Campos",
+          "supplementId": "bo-san-juan-3cc8b8adb5e1"
+        },
+        {
+          "name": "Jhoset Anthony Arandia",
+          "position": "RW",
+          "birthDate": "2006-09-22",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/a-arandia-3703319",
+            "https://www.sofascore.com/football/player/anthony-arandia/2186452",
+            "https://www.sofascore.com/football/player/anthony-arandia/2050901"
+          ],
+          "sourceName": "Jhoset Anthony Arandia",
+          "supplementId": "bo-san-juan-42bf6d5c85df",
+          "reuseOccurrenceId": "j_52faa964c3030b5c"
+        },
+        {
+          "name": "Angel Vaca Pesoa",
+          "position": "ST",
+          "birthDate": "2002-01-03",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/a-vaca-3189266"
+          ],
+          "sourceName": "Angel Vaca Pesoa",
+          "supplementId": "bo-san-juan-023b56692469"
+        },
+        {
+          "name": "Carlos Abelardo Ribera Guzmán",
+          "position": "CM",
+          "birthDate": "1997-02-06",
+          "sources": [
+            "https://futbol.unitel.bo/division-profesional/san-juan-fc-anuncio-a-murillo-y-a-los-ribera-como-sus-primeros-refuerzos-LC25722900",
+            "https://lapatria.bo/deportes/futbol/in-san-juan-fc-mantiene-base-equipo/",
+            "https://es.wikipedia.org/wiki/Carlos_Ribera"
+          ],
+          "sourceName": "Carlos Abelardo Ribera Guzmán",
+          "supplementId": "bo-san-juan-2b333ecaf0bd"
+        },
+        {
+          "name": "Juan Alexis Ribera Castillo",
+          "position": "CM",
+          "birthDate": "1995-08-15",
+          "sources": [
+            "https://futbol.unitel.bo/division-profesional/san-juan-fc-anuncio-a-murillo-y-a-los-ribera-como-sus-primeros-refuerzos-LC25722900",
+            "https://lapatria.bo/deportes/futbol/in-san-juan-fc-mantiene-base-equipo/",
+            "https://es.wikipedia.org/wiki/Alexis_Ribera"
+          ],
+          "sourceName": "Juan Alexis Ribera Castillo",
+          "supplementId": "bo-san-juan-7cf3e4bde022"
+        },
+        {
+          "name": "Jhonn Edwin Murillo",
+          "position": "CM",
+          "birthDate": "2001-04-26",
+          "sources": [
+            "https://futbol.unitel.bo/division-profesional/san-juan-fc-anuncio-a-murillo-y-a-los-ribera-como-sus-primeros-refuerzos-LC25722900",
+            "https://lapatria.bo/deportes/futbol/in-san-juan-fc-mantiene-base-equipo/",
+            "https://www.sofascore.com/football/player/jhonn-edwin-murillo/2056401"
+          ],
+          "sourceName": "Jhonn Edwin Murillo",
+          "supplementId": "bo-san-juan-b32807c73d99"
+        }
+      ],
+      "clubId": "bo-san-juan",
+      "activeDivisionId": "d_5467305187beb067",
+      "referenceSeason": 2026,
+      "coachEffectiveFrom": "2027-01",
+      "venueNote": "Warnes é a sede pretendida, sujeita a vistoria. Referência de capacidade da imprensa local, sem homologação para 2027.",
+      "referenceCapacity": 9000,
+      "rosterNote": "23 relacionados na final de 5 de dezembro e três reforços anunciados. Sem presumir duração de contrato.",
+      "collisionReview": [
+        {
+          "occurrenceId": "j_c14624a7ff5d3c0d",
+          "fromClubId": "c_a8200381845645b2",
+          "toClubKey": "bo-san-juan",
+          "action": "transfer_existing_occurrence",
+          "sourceBirthDate": "1996-06-08",
+          "sourcePosition": "GK",
+          "birthDate": "2001-11-11",
+          "position": "GK",
+          "reason": "Jiménez documentou a saída do Blooming e o acesso pelo San Juan.",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/c-jimenez-815503",
+            "https://www.reduno.com.bo/deportes/dejo-la-primera-division-para-jugar-en-san-juan-y-termino-consiguiendo-el-ascenso-20261207114933"
+          ]
+        },
+        {
+          "occurrenceId": "j_52faa964c3030b5c",
+          "fromClubId": "c_9e8b2d430e2573b7",
+          "toClubKey": "bo-san-juan",
+          "action": "transfer_existing_occurrence",
+          "sourceBirthDate": "2002-10-04",
+          "sourcePosition": "LW",
+          "birthDate": "2006-09-22",
+          "position": "RW",
+          "reason": "Anthony Arandia nos dois perfis com a mesma data real e relacionado pelo San Juan na final.",
+          "sources": [
+            "https://es.besoccer.com/partido/integracion-norte-san-juan/club-deportivo-mineros-potosi/2026358664/alineaciones",
+            "https://es.besoccer.com/jugador/a-arandia-3703319",
+            "https://www.sofascore.com/football/player/anthony-arandia/2186452",
+            "https://www.sofascore.com/football/player/anthony-arandia/2050901"
+          ]
+        }
+      ]
+    }
+  ],
+  "supplementPolicy": {
+    "decisionRef": "DAT-008-Lucas-2026-12-29",
+    "scope": "Aplicar as duas transferências após conciliar a base e antes de contar os elencos. Reutilizar os IDs assinalados uma única vez. Os outros 24 têm chaves locais. Não herdar atributos do rebaixado.",
+    "attributes": null,
+    "reason": "Sem notas, salários e contratos documentados para novos perfis."
+  },
+  "openingRosters": [
+    {
+      "clubId": "c_3f32f3b2b7451455",
+      "count": 16,
+      "keepers": 2,
+      "promotions": 0
+    },
+    {
+      "clubId": "c_7d4db7d47025dcad",
+      "count": 18,
+      "keepers": 2,
+      "promotions": 0
+    },
+    {
+      "clubId": "c_1b6475190b420088",
+      "count": 17,
+      "keepers": 1,
+      "promotions": 0
+    },
+    {
+      "clubId": "c_a8200381845645b2",
+      "count": 48,
+      "keepers": 4,
+      "promotions": 0
+    },
+    {
+      "clubId": "c_7570a40f8a37958c",
+      "count": 33,
+      "keepers": 2,
+      "promotions": 0
+    },
+    {
+      "clubId": "c_9d14ce64ac7d1908",
+      "count": 34,
+      "keepers": 3,
+      "promotions": 0
+    },
+    {
+      "clubId": "c_b7e8516bf1afe223",
+      "count": 17,
+      "keepers": 2,
+      "promotions": 0
+    },
+    {
+      "clubId": "c_58e139a791107420",
+      "count": 17,
+      "keepers": 2,
+      "promotions": 0
+    },
+    {
+      "clubId": "c_394815b52a96e07a",
+      "count": 21,
+      "keepers": 3,
+      "promotions": 0
+    },
+    {
+      "clubId": "c_79eb8f6b1d74b1b6",
+      "count": 15,
+      "keepers": 2,
+      "promotions": 1
+    },
+    {
+      "clubId": "c_9d6326c46811c146",
+      "count": 20,
+      "keepers": 2,
+      "promotions": 0
+    },
+    {
+      "clubId": "c_9e8b2d430e2573b7",
+      "count": 41,
+      "keepers": 3,
+      "promotions": 0
+    },
+    {
+      "clubId": "c_54612a4690a3f71f",
+      "count": 32,
+      "keepers": 3,
+      "promotions": 0
+    },
+    {
+      "clubId": "c_15814992b25191ed",
+      "count": 16,
+      "keepers": 2,
+      "promotions": 0
+    },
+    {
+      "clubId": "c_85baa88a483e417c",
+      "count": 16,
+      "keepers": 1,
+      "promotions": 0
+    },
+    {
+      "clubId": "bo-san-juan",
+      "count": 26,
+      "keepers": 2,
+      "promotions": 0
+    }
+  ]
+}

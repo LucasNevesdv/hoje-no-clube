@@ -355,3 +355,9 @@ Revisão da DAT-006 após decisões de Lucas. Conferidos 52 participantes único
 [Relatório](../../entregas/DAT-007.md). PostgreSQL isolado, 96 países, 200 divisões e grupos, 3.326 clubes e 78.405 ocorrências originais. TASK-006 com 53 decisões novas, uma anterior e 59 pares sem união. Reaplicações reconhecidas, 46 vínculos distintos selecionados nos grupos unidos. TASK-007 validou catálogo, histórico e sete países com 1.364 títulos. Controle negativo com reference.club. Conferência separada dos 50 atletas do complemento, movimentação de 2027, 11 reposições previstas e duas edições da Copa. Não houve execução de carreira, sorteios, simulação de jogos ou importação dos 50 no banco de origem.
 
 Regra mundial do vice elegível registrada nos sete catálogos. A conferência de priority usa a ordem eligible_cup_runner_up e next_eligible_league_club. A execução pelo motor não faz parte desta validação.
+
+## DAT-008 · Bolívia · 29/12/2026
+
+PostgreSQL isolado, 399 ocorrências e 112 pares. TASK-006 confirmou 68 reaplicações, uma decisão anterior e 41 vínculos distintos nos grupos unidos. Outros 43 pares preservados. TASK-007 validou o país isolado, com histórico e com os sete anteriores, somando 1.452 títulos por ID. Controle negativo rejeitado com reference.club.
+
+Conferência complementar de 16 clubes ativos, 387 atletas antes de uma promoção, 26 perfis do San Juan com dois IDs reaproveitados, 24 clubes na fronteira, 141 jogos de Copa, 240 de liga e oito vagas continentais distintas. Sem simulação ou importação dos perfis adicionais. Detalhes no [relatório](../../entregas/DAT-008.md).
