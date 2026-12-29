@@ -1,10 +1,11 @@
+import { setTimeout as wait } from "node:timers/promises";
 import { checkReplay } from "./replay.mjs";
 import { runSanityControls, sequenceSanity } from "./controls.mjs";
 import process from "node:process";
 import { pairedWins } from "./paired.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { qaSeed } from "../../backend/tests/fixtures/match-simulation-qa-fixture.ts";
@@ -37,6 +38,9 @@ for (const {name,input} of selected) {
   const scores=[], o=observations(), extremeSeeds=[], blocks=[];
   let greatest=-1, peak;
   for (let index=0; index<n; index++) {
+    if (index%500===0 && process.env.FUTEBAS_QA_REALISM_PAUSE_FILE) {
+      while (existsSync(process.env.FUTEBAS_QA_REALISM_PAUSE_FILE)) await wait(500);
+    }
     const seed=qaSeed(start+index), job={input,seedHex:seed};
     const aggregateOnly=training||ref;
     const match=aggregateOnly ? simulateSeededMatchAggregate(job) : generateSeededMatchEvents(job);
