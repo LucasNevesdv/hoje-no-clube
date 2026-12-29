@@ -133,7 +133,7 @@ export interface FinanceStore {
   loadRecurringContracts(context: SaveContext, career: FinanceCareer,
     origin: NonNullable<ReturnType<typeof import("../../tactics/domain/contract-dates.js").resolveCareerOrigin>>,
     clubs: import("./recurring-inputs.js").RecurringClub[], firstCompetence: string, lastCompetence: string,
-    includeSalaryTerms?: boolean, reportStage?: (name: string, elapsedMs: number) => void):
+    includeSalaryTerms?: boolean, reportStage?: (name: string, elapsedMs: number) => void, dailyProjection?: boolean):
     Promise<import("./recurring-inputs.js").RecurringContracts>;
   readProjectionContracts(context: SaveContext, career: FinanceCareer, clubId: string, end: string): Promise<import("./recurring-inputs.js").RecurringContracts>;
 

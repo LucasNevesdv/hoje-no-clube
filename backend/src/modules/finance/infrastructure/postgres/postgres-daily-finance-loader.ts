@@ -147,7 +147,7 @@ export class PostgresDailyFinanceLoader {
     const originContracts = await measure('recurringContractsMs', () => this.finance.loadRecurringContracts(
       context, dateCareer, origin, preparedAiPayrollCompetence ?
         clubs.rows.filter(club => club.id === career.selectedClubId) : clubs.rows, firstCompetence, lastCompetence,
-      includeSalaryTerms, reportContracts));
+      includeSalaryTerms, reportContracts, !preparedAiPayrollCompetence));
     if (preparedAiPayrollCompetence) originContracts.clubs = clubs.rows;
     const individualOrigins = includeSalaryTerms && !preparedAiPayrollCompetence
       ? await measure('salaryOriginIndexMs', () => this.readIndividualSalaryOrigins(context)) : null;

@@ -13,6 +13,7 @@ interface PlayerRow {
   club_override_present: boolean;
   years_remaining: number | null; monthly_salary_cents: string | null; assignment_kind: string | null;
   initial_salary: string | null; override_state: string | null; contract_override_club_id: string | null;
+  starts_on?: string | null; ends_on?: string | null;
 }
 export interface ClubRow { id: string; name: string; financial_data: Record<string, unknown> }
 interface SalaryTermRow {
@@ -30,7 +31,8 @@ interface PlayerSalaryTermStateRow extends SalaryTermRow {
 export async function loadRecurringContracts(tx: QueryRows, context: SaveContext, career: FinanceCareer,
   origin: NonNullable<ReturnType<typeof resolveCareerOrigin>>, clubs: ClubRow[], firstCompetence: string,
   lastCompetence: string, includeSalaryTerms = true,
-  reportStage?: (name: string, elapsedMs: number) => void): Promise<RecurringContracts> {
+  reportStage?: (name: string, elapsedMs: number) => void,
+  dailyProjection = false): Promise<RecurringContracts> {
   if (!includeSalaryTerms) return { origin: origin.date, clubs, terms: [] };
   let stageStarted = performance.now();
   const mark = (name: string) => {
@@ -40,6 +42,15 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
   const terms: EffectiveSalaryTerm[] = [];
   const clubIds = clubs.map(club => club.id);
   const clubIdSet = new Set(clubIds);
+  const initialClubId = career.initialClubId ?? career.selectedClubId;
+  const narrowPlayerDates = dailyProjection && career.worldModel === 2;
+  const playerDates = narrowPlayerDates
+    ? `p.contract_data->>'startsOn' AS starts_on,p.contract_data->>'endsOn' AS ends_on`
+    : 'p.contract_data';
+  const windowEnd = monthBounds(lastCompetence).end;
+  const minimumAiEnd = narrowPlayerDates
+    ? resolveContractDates(null, { yearsRemaining: 2, assignmentKind: 'other-club-draw' }, origin).endsOn
+    : null;
   const players = career.worldModel === 1
     ? await tx.query<PlayerRow>(
       `SELECT sp.occurrence_id,p.club_id,sp.club_id AS current_club_id,p.name,
@@ -58,7 +69,7 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
     : await tx.query<PlayerRow>(
       `SELECT b.occurrence_id,b.original_club_id AS club_id,
               CASE WHEN COALESCE(po.club_override_present,false) THEN po.club_id ELSE b.original_club_id END AS current_club_id,
-              p.name,p.contract_data,NULL::smallint AS years_remaining,
+              p.name,${playerDates},NULL::smallint AS years_remaining,
               COALESCE(po.club_override_present,false) AS club_override_present,NULL::text AS monthly_salary_cents,
               NULL::text AS assignment_kind,p.financial_data->>'salario_mensal' AS initial_salary,
               co.state AS override_state,co.club_id AS contract_override_club_id
@@ -83,12 +94,12 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
     ? (await tx.query<{ occurrence_id: string }>(
       `SELECT sp.occurrence_id FROM save_world_players sp JOIN catalog_players p ON p.source_sha256=$3 AND p.id=sp.occurrence_id
         WHERE sp.account_id=$1 AND sp.save_id=$2 AND p.club_id=$4 ORDER BY sp.occurrence_id`,
-      [context.accountId,context.saveId,career.catalogVersion,career.initialClubId ?? career.selectedClubId])).rows.map(player=>player.occurrence_id)
+      [context.accountId,context.saveId,career.catalogVersion,initialClubId])).rows.map(player=>player.occurrence_id)
     : (await tx.query<{ occurrence_id: string }>(
       `SELECT occurrence_id FROM catalog_world_player_base
         WHERE source_sha256=$1 AND projection_version=$2 AND original_club_id=$3 ORDER BY occurrence_id`,
-      [career.catalogVersion, career.worldBaseVersion, career.initialClubId ?? career.selectedClubId])).rows.map(player => player.occurrence_id);
-  const chosen = new Map(assignChosenClubContracts(seed, career.initialClubId ?? career.selectedClubId, selectedClubRoster)
+      [career.catalogVersion, career.worldBaseVersion, initialClubId])).rows.map(player => player.occurrence_id);
+  const chosen = new Map(assignChosenClubContracts(seed, initialClubId, selectedClubRoster)
     .map(assignment => [assignment.occurrenceId, assignment]));
   mark('seedAndSelectedRoster');
   const termRows = await tx.query<SalaryTermRow>(
@@ -99,7 +110,7 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
                          AND cut.subject_id=t.subject_id),ARRAY[]::text[]) AS cut_dates
        FROM save_finance_salary_terms t WHERE t.account_id=$1 AND t.save_id=$2
          AND t.club_id=ANY($3::text[]) AND t.starts_on<$4::date AND t.ends_on>$5::date`,
-    [context.accountId, context.saveId, clubIds, monthBounds(lastCompetence).end, monthBounds(firstCompetence).start]);
+    [context.accountId, context.saveId, clubIds, windowEnd, monthBounds(firstCompetence).start]);
   mark('salaryTermRows');
   const effectiveTermRows = termRows.rows.map(truncateSalaryTermAtFirstCut);
   const playerTermSubjectIds = [...new Set(termRows.rows.filter(row => row.kind === "player").map(row => row.subject_id))];
@@ -143,26 +154,32 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
     validatePlayerSalaryTermTrajectory(career.worldModel, career.worldDate, termStates.rows.map(truncateSalaryTermAtFirstCut));
   }
   mark('salaryTermStatesAndValidation');
-  const affectedIds = players.rows.map(player => player.occurrence_id);
+  // The daily reader already visits all catalog clubs. Read the save-local changes
+  // once, avoiding a round trip of the entire player-ID list just to find its cuts.
+  const affectedIds = dailyProjection ? null : players.rows.map(player => player.occurrence_id);
+  const dateParameter = dailyProjection ? '$3' : '$4';
+  const termSubjectFilter = dailyProjection ? '' : 'AND t.subject_id=ANY($3::text[])';
+  const cutSubjectFilter = dailyProjection ? '' : 'AND subject_id=ANY($3::text[])';
   const cuts = await tx.query<{ subject_id: string; effective_on: string; has_effective_cut: boolean; started_term_club_ids: string[] }>(
     // A future boundary can limit a projection. It cannot justify an override already effective today.
     `SELECT subject_id,min(effective_on)::text AS effective_on,
-       bool_or(is_cut AND effective_on <= $4::date) AS has_effective_cut,
+       bool_or(is_cut AND effective_on <= ${dateParameter}::date) AS has_effective_cut,
        COALESCE(array_agg(DISTINCT club_id) FILTER (WHERE started_term),ARRAY[]::text[]) AS started_term_club_ids
        FROM (
          SELECT t.subject_id,t.starts_on AS effective_on,t.club_id,false AS is_cut,
-           (t.starts_on <= $4::date AND NOT EXISTS (
+           (t.starts_on <= ${dateParameter}::date AND NOT EXISTS (
              SELECT 1 FROM save_finance_salary_cuts c
              WHERE c.account_id=t.account_id AND c.save_id=t.save_id AND c.kind=t.kind
                AND c.subject_id=t.subject_id AND c.effective_on > t.starts_on AND c.effective_on < t.ends_on
-               AND c.effective_on <= $4::date
+               AND c.effective_on <= ${dateParameter}::date
            )) AS started_term
          FROM save_finance_salary_terms t
-         WHERE t.account_id=$1 AND t.save_id=$2 AND t.kind='player' AND t.subject_id=ANY($3::text[])
+         WHERE t.account_id=$1 AND t.save_id=$2 AND t.kind='player' ${termSubjectFilter}
          UNION ALL
          SELECT subject_id,effective_on,NULL::text,true,false FROM save_finance_salary_cuts
-         WHERE account_id=$1 AND save_id=$2 AND kind='player' AND subject_id=ANY($3::text[])
-       ) x GROUP BY subject_id`, [context.accountId, context.saveId, affectedIds, career.worldDate]);
+         WHERE account_id=$1 AND save_id=$2 AND kind='player' ${cutSubjectFilter}
+       ) x GROUP BY subject_id`, dailyProjection ? [context.accountId, context.saveId, career.worldDate]
+      : [context.accountId, context.saveId, affectedIds, career.worldDate]);
   mark('contractCuts');
   const firstCut = new Map(cuts.rows.map(row => [row.subject_id, row]));
   const initialYearEndCache = new Map<number,string>();
@@ -193,19 +210,31 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
     // Keep its persisted zero salary and duration until that dated transition takes effect.
     const storedInitial = career.worldModel === 1 && !clubChanged &&
       (!transition || transition.effective_on > career.worldDate);
-    const years = (storedInitial ? player.years_remaining : null) ?? (player.club_id === (career.initialClubId ?? career.selectedClubId)
-      ? chosen.get(player.occurrence_id)?.yearsRemaining
-      : drawOtherClubContractYears(seed, player.club_id, player.occurrence_id));
-    if (!years) throw new FinancePlayerContractStateError("FINANCE_RECURRING_INITIAL_CONTRACT_MISSING");
-    const dates = resolveContractDates(player.contract_data, { yearsRemaining: years,
-      assignmentKind: storedInitial ? player.assignment_kind ?? "other-club-draw" : "other-club-draw" }, origin,
-      initialYearEndCache);
-    if (dates.dateSource === "unknown" || !dates.startsOn || !dates.endsOn) {
-      throw new FinancePlayerContractStateError("FINANCE_RECURRING_CONTRACT_DATES_MISSING");
+    let startsOn: string;
+    let endsOn: string;
+    if (minimumAiEnd && windowEnd <= minimumAiEnd && player.club_id !== initialClubId &&
+        player.starts_on === null && player.ends_on === null) {
+      // All initial durations for another club cover this entire queried window.
+      // The daily caller only uses this interval to calculate the months in the window.
+      startsOn = origin.date;
+      endsOn = minimumAiEnd;
+    } else {
+      const years = (storedInitial ? player.years_remaining : null) ?? (player.club_id === initialClubId
+        ? chosen.get(player.occurrence_id)?.yearsRemaining
+        : drawOtherClubContractYears(seed, player.club_id, player.occurrence_id));
+      if (!years) throw new FinancePlayerContractStateError("FINANCE_RECURRING_INITIAL_CONTRACT_MISSING");
+      const rawDates = narrowPlayerDates ? { startsOn: player.starts_on, endsOn: player.ends_on } : player.contract_data;
+      const dates = resolveContractDates(rawDates, { yearsRemaining: years,
+        assignmentKind: storedInitial ? player.assignment_kind ?? "other-club-draw" : "other-club-draw" }, origin,
+        initialYearEndCache);
+      if (dates.dateSource === "unknown" || !dates.startsOn || !dates.endsOn)
+        throw new FinancePlayerContractStateError("FINANCE_RECURRING_CONTRACT_DATES_MISSING");
+      startsOn = dates.startsOn;
+      endsOn = dates.endsOn;
     }
     const cut = transition?.effective_on;
-    const end = cut && cut < dates.endsOn ? cut : dates.endsOn;
-    const start = dates.startsOn < origin.date ? origin.date : dates.startsOn;
+    const end = cut && cut < endsOn ? cut : endsOn;
+    const start = startsOn < origin.date ? origin.date : startsOn;
     if (end <= start) continue;
     const salary = storedInitial && player.monthly_salary_cents !== null ? player.monthly_salary_cents : catalogMoneyCents(player.initial_salary);
     terms.push({ termId: `initial:${player.occurrence_id}`, kind: "player", subjectId: player.occurrence_id,

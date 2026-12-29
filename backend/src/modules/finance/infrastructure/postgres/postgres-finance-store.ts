@@ -203,9 +203,9 @@ export class PostgresFinanceStore implements FinanceStore {
 
   loadRecurringContracts(context: SaveContext, career: FinanceCareer,
     origin: NonNullable<ReturnType<typeof resolveCareerOrigin>>, clubs: RecurringClub[], first: string, last: string,
-    includeSalaryTerms = true, reportStage?: (name: string, elapsedMs: number) => void) {
+    includeSalaryTerms = true, reportStage?: (name: string, elapsedMs: number) => void, dailyProjection = false) {
     return loadRecurringContracts(this.executor, context, career, origin, clubs, first, last,
-      includeSalaryTerms, reportStage);
+      includeSalaryTerms, reportStage, dailyProjection);
   }
 
   async readProjectionContracts(context: SaveContext, career: FinanceCareer, clubId: string, end: string) {
