@@ -1580,9 +1580,22 @@ test('monthly AI posting belongs to the save catalog and a club in that catalog'
       await client.query('ROLLBACK TO SAVEPOINT invalid_posting');
       expect.soft(outcome,attempt.label).toBe('23503');
     }
-    for (const [n,own] of [first,second].entries()) {
-      await client.query(insertPosting,[own.accountId,own.saveId,source,own.b,eventIds[n]]);
+    // A bad row must reject the entire statement, even when another save is valid.
+    const validBatch = [first,second].map((own,index) => ({
+      account:own.accountId, save:own.saveId, club:own.b, event:eventIds[index], posted:'2026-01-31'
+    }));
+    const batchSql = `INSERT INTO save_finance_ai_daily_postings(account_id,save_id,source_sha256,
+      club_id,competence,due_date,posted_game_date,event_id,tv_cents,tv_count)
+      SELECT r.account,r.save,$1,r.club,'2026-01-01','2026-01-31',r.posted,r.event,1,1
+      FROM jsonb_to_recordset($2::jsonb) r(account uuid,save uuid,club text,event uuid,posted date)`;
+    for (const badRow of [{club:second.a},{posted:'2026-02-01'}]) {
+      await client.query('SAVEPOINT invalid_batch');
+      await expect(client.query(batchSql,[source,JSON.stringify([
+        validBatch[0],{...validBatch[1],...badRow}
+      ])])).rejects.toMatchObject({code:'23514'});
+      await client.query('ROLLBACK TO SAVEPOINT invalid_batch');
     }
+    await client.query(batchSql,[source,JSON.stringify(validBatch)]);
     const facts=await client.query(`SELECT save_id,source_sha256,club_id,cash_delta_cents::text AS cash
       FROM save_finance_ai_daily_postings WHERE save_id=ANY($1::uuid[])`,[[first.saveId,second.saveId]]);
     expect(facts.rows).toHaveLength(2);
