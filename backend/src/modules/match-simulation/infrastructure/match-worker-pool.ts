@@ -8,6 +8,8 @@ import type { MatchDayIdentity } from "../application/match-day-preparation.js";
 import { MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, MatchSimulationError, type MatchFixture, type MatchInput } from "../domain/model.js";
 import type { MatchWorkerReply, MatchWorkerRequest } from "./match-day-worker.js";
 
+export { deriveMatchRosterDigest } from "./match-roster-digest.js";
+
 interface MatchWorkerPoolOptions {
   readonly workers: number;
   readonly maxBlockBytes?: number;
@@ -49,6 +51,7 @@ interface WorkerProvenance {
 interface WorkerWitness extends WorkerProvenance {
   readonly size: number;
   readonly digest: string;
+  readonly rosterDigest: string;
   readonly summaries: MatchDayBlockResult["summaries"];
   readonly eventCount: number;
 }
@@ -57,7 +60,7 @@ const workerWitnesses = new WeakMap<MatchDayBlockResult, WorkerWitness>();
 
 /** The caller consumes only the isolated byte copy and metadata verified by the trusted worker. */
 export function copyValidatedMatchWorkerBlock(block: MatchDayBlockResult):
-  (WorkerProvenance & Pick<WorkerWitness, "summaries" | "eventCount"> & { readonly bytes: Buffer }) | undefined {
+  (WorkerProvenance & Pick<WorkerWitness, "summaries" | "eventCount" | "rosterDigest"> & { readonly bytes: Buffer }) | undefined {
   const witness = workerWitnesses.get(block);
   if (!witness) return undefined;
   const source = block.compact;
@@ -70,7 +73,7 @@ export function copyValidatedMatchWorkerBlock(block: MatchDayBlockResult):
   if (createHash("sha256").update(bytes).digest("hex") !== witness.digest) {
     throw new MatchSimulationError("match_day_wire_witness_invalid", "Os bytes do bloco divergem da validação do worker.");
   }
-  return { bytes, manager: witness.manager, eventCount: witness.eventCount,
+  return { bytes, manager: witness.manager, eventCount: witness.eventCount, rosterDigest: witness.rosterDigest,
     ...structuredClone({ day: witness.day, jobs: witness.jobs, summaries: witness.summaries }) };
 }
 
@@ -86,6 +89,10 @@ function provenanceOf(request: MatchDayBlockRequest): WorkerProvenance | undefin
 
 function bounded(value: number, min: number, max: number): boolean {
   return Number.isSafeInteger(value) && value >= min && value <= max;
+}
+
+function validDigest(value: unknown): value is string {
+  return typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
 }
 
 export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlockExecutor & { close(): Promise<void> } {
@@ -137,12 +144,13 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
               return summary.attemptId !== expected.attemptId || summary.matchId !== expected.fixture.matchId ||
                 summary.editionId !== expected.fixture.editionId;
             })) job.reject(new MatchSimulationError("match_day_worker_protocol", "Os resultados do worker divergem dos confrontos do bloco."));
-        else if (!workerFactory && job.provenance && (typeof reply.validatedDigest !== "string" || !/^[0-9a-f]{64}$/.test(reply.validatedDigest))) {
+        else if (!workerFactory && job.provenance && (!validDigest(reply.validatedDigest) || !validDigest(reply.rosterDigest))) {
           job.reject(new MatchSimulationError("match_day_worker_protocol", "O worker não atestou a validação do bloco."));
         } else {
           const delivered = { ...reply.result, metrics: { ...metrics, queueMs: job.started! - job.received, elapsedMs: ended - job.received } };
           if (!workerFactory && job.provenance) workerWitnesses.set(delivered, { ...job.provenance, size: compact.byteLength,
-            digest: reply.validatedDigest!, summaries: structuredClone(summaries), eventCount: metrics.eventCount });
+            digest: reply.validatedDigest!, rosterDigest: reply.rosterDigest!,
+            summaries: structuredClone(summaries), eventCount: metrics.eventCount });
           job.resolve(delivered);
         }
       }

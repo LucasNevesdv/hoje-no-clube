@@ -220,6 +220,7 @@ async function* executePreparedMatchDay(prepared: PreparedMatchDay, options: Mat
       active.delete(id);
       signal.throwIfAborted();
       if (executor.overlapsConsumer) fillWindow();
+      signal.throwIfAborted();
       yield block;
     }
   } finally {
@@ -313,9 +314,12 @@ export function startMatchDay(preparer: MatchDayPreparer, request: MatchDayReque
   async function* receive() {
     const { blocks, first } = await execution;
     try {
+      signal.throwIfAborted();
       const item = await first;
+      signal.throwIfAborted();
       if (!item.done) {
         yield item.value;
+        signal.throwIfAborted();
         yield* blocks;
       }
     } finally {

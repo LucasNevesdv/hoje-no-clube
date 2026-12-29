@@ -408,3 +408,27 @@ it("discards the calculated manager timeline when the same snapshot later fails"
   await expect(started.blocks[Symbol.asyncIterator]().next()).rejects.toThrow("restante do snapshot indisponível");
   expect(submit.mock.calls[0]?.[1]?.aborted).toBe(true);
 });
+
+it.each([false, true])("rejects a ready block after cancellation (first block consumed: %s)", async consumed => {
+  const { day, request, attempts } = dayWithManager();
+  const direct = createDirectMatchBlockExecutor();
+  const submit = vi.fn(direct.submit);
+  const started = startMatchDay({
+    async prepare() { return day; },
+    async revalidate() {}
+  }, request, { attempts, blockSize: 1 }, { ...direct, overlapsConsumer: true, submit });
+  const iterator = started.blocks[Symbol.asyncIterator]();
+
+  await started.prepared;
+  expect((await started.manager)?.manager).toBe(true);
+  // Drain the microtasks of the eager pull before cancelling, without relying on a timer duration.
+  await new Promise<void>(resolve => setImmediate(resolve));
+  expect(submit).toHaveBeenCalledTimes(2);
+  expect((await submit.mock.results[1]?.value)?.compact.byteLength).toBeGreaterThan(0);
+  if (consumed) expect((await iterator.next()).value).toMatchObject({ manager: true });
+
+  started.cancel();
+  await expect(iterator.next()).rejects.toMatchObject({ name: "AbortError" });
+  expect(await iterator.next()).toMatchObject({ done: true });
+  expect(submit).toHaveBeenCalledTimes(2);
+});
