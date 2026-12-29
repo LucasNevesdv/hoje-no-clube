@@ -43,4 +43,3 @@ node scripts/realism/historical.mjs C:/w/t029r4-football
 ```
 
 O último comando exige a revisão OpenFootball `d2e7f3a19cc33c927bc094a6206e6251475cfa20`. Verificamos 24 edições completas e excluímos a edição italiana incompleta. Os 8.602 resultados das ligas contêm 29 placares de 6 × 0 em qualquer sentido e zero margens de dez. O arquivo histórico estratifica por estimativa de força anterior à partida. Essa mistura de equipes mede outro universo que o duelo sintético de XI uniformes. [Referência fixada](https://github.com/openfootball/football.json/tree/d2e7f3a19cc33c927bc094a6206e6251475cfa20)
-

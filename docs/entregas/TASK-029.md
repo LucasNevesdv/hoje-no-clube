@@ -1,5 +1,9 @@
 # TASK-029 · Núcleo probabilístico da partida
 
+## R4 no PC T
+
+A TASK-029 segue em andamento. A V3 mede oportunidades reais do clube menor com referência independente, preserva os replays V1 e V2 e mantém a disciplina e as lesões naturais para a TASK-030. A matriz esportiva inclui 290.000 jogos na candidata, 10.000 adicionais no confronto extremo e 40.000 para reprodução da V2. O fechamento de julho com dez jogos em projeção de QA passou de 3.638,5 ms no pior clique de referência para 2.284,6 ms na C3. O teto conjunto é 1.500 ms. [Experiência do jogador](evidencias/TASK-029/r4/realismo/experiencia.md) · [Rodadas de revisão](evidencias/TASK-029/r4/revisoes.md)
+
 **Revisão corretiva R3 em andamento.** A rodada cobre goleiro emergencial, integridade da cronologia, sensibilidade do motor, independência das partidas e preparo agrupado com prioridade ao gestor. Na candidata agregada, o estresse de 1.663 partidas chegou ao commit e à releitura em até 1.461,1 ms na projeção de QA. O fechamento financeiro combinado com jogos permanece acima de 1.500 ms na prova pelo navegador. [Resultado consolidado no PC T](evidencias/TASK-029/r3/relatorio-pc-t.md) · [Medição do avanço e carga simultânea](evidencias/TASK-029/r3/aditivo/agregacao-ia.md) · [Limites da integração](../decisoes/2026-12-29-task029-mundo-durante-a-partida.md)
 
 O executor entrega cronologia integral na partida do gestor e resultado agregado nas partidas da IA. O formato agregado mantém placar, decisão e autoria de gols e recebe os fatos de cartões e lesões quando a regra esportiva correspondente os produzir. Os dois caminhos usam o mesmo núcleo e a mesma sequência de sorteios. [Contrato e dados da agregação](evidencias/TASK-029/r3/aditivo/agregacao-ia.md)
