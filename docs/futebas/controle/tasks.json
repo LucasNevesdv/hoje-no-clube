@@ -869,6 +869,7 @@
     "paths": "packages/simulation/match/, packages/domain/match/",
     "goal": "Gerar acontecimentos de futebol coerentes, ainda sem apresentação visual.",
     "work": [
+      "Executar uma partida ou um lote pelo mesmo núcleo. Cada item recebe sua entrada e semente, sem consulta ao banco no laço de jogo ou atraso de apresentação.",
       "Entrada imutável com escalações efetivas, atributos, táticas, força por setor, mando e contexto verificável",
       "Gerador aleatório injetável e independente por partida; semente da tentativa persistida para retomar os mesmos eventos, sem consultar resultados de outras partidas",
       "Sequência minuto a minuto de posse, chances, finalizações, gols e assistências elegíveis; ocorrências em campo atualizam o contexto restante",
@@ -876,6 +877,7 @@
       "Estatísticas e placar derivados dos acontecimentos; placares repetidos são legítimos, sem cota, percentual obrigatório de surpresa ou alternância para aparentar variedade"
     ],
     "checks": [
+      "A amostra de 1, 100, 500, 1.000 e 1.663 partidas mede duração, memória e vazão. Partida individual, em lote e em ordem invertida reproduz os mesmos fatos esportivos.",
       "Com a mesma semente e contexto, os eventos são reproduzidos; sementes novas são independentes e podem produzir o mesmo placar",
       "Goleador está em campo; gols nunca excedem finalizações correspondentes",
       "Força, mando e contexto produzem diferenças observáveis em jogadas e oportunidades; favorito vence mais em amostra sem vitória garantida",
@@ -956,12 +958,14 @@
     "paths": "apps/api/src/matches/, apps/worker/src/matches/",
     "goal": "Transformar uma partida simulada em resultado oficial uma única vez.",
     "work": [
+      "Preparar contextos em conjunto e usar o núcleo da TASK-029 individualmente ou em lote. Processar os demais clubes em segundo plano e confirmar resultados e efeitos em grupos idempotentes, com transações curtas.",
       "Preparar contexto e congelar escalações; executar motor fora da transação longa",
       "Confirmar resultado, tabela, estatísticas, disciplina e obrigações em transação curta com revisão",
       "Prêmios de vitória/avanço e liga encerrada por evento único; liga paga no encerramento",
       "Persistir tentativa antes de execução; retry e reconexão retomam a mesma; eventos para moral/notícias posteriores"
     ],
     "checks": [
+      "A ordem de execução ou de retry preserva o mesmo resultado e as mesmas consequências. A integração preserva dia comum de até 1.500 ms e fechamento financeiro de até 5.000 ms até a central utilizável.",
       "Duplo clique confirma um resultado e um conjunto de prêmios",
       "Queda após resultado não perde nem repete salário/prêmio",
       "Cancelar resposta HTTP não permite rerrolar a mesma partida oficial"
@@ -986,12 +990,14 @@
     "paths": "apps/web/src/features/match/",
     "goal": "Entregar o único modo de simulação pedido.",
     "work": [
+      "Reservar a apresentação minuto a minuto de cerca de 10 segundos reais às partidas do clube controlado. As partidas da IA usam o mesmo motor em segundo plano, sem animação, espera artificial ou intervenção do usuário.",
       "Pré-jogo com adversário, contexto, escalação/elegibilidade e leitura do preço-base quando mandante; edição por competição/jogo será integrada nas TASK-057 e TASK-060",
       "Um botão inicia; linha do tempo minuto a minuto até o fim, aproximadamente dez segundos",
       "Separar cálculo do motor, transmissão de eventos e apresentação; informar eventual processamento real",
       "Relatório pós-jogo com estatísticas e explicação sustentada nos eventos; recarga retoma mesmo resultado"
     ],
     "checks": [
+      "Os atrasos da apresentação pertencem ao cliente da partida do clube do gestor. O cálculo do motor e os resultados dos demais clubes continuam disponíveis sem esperar a animação.",
       "Não há modo rápido separado nem pausa para tática",
       "Gol, substituição, expulsão e lesão aparecem na ordem do log",
       "Reconectar não reinicia cronômetro como uma nova partida nem duplica efeitos",
@@ -1900,12 +1906,14 @@
     "paths": "packages/ai/management/, apps/worker/src/ai/",
     "goal": "Completar a vida dos demais clubes além do mercado.",
     "work": [
+      "Usar escalações, atributos e táticas efetivos dos clubes da IA no mesmo núcleo da TASK-029. Preparar os dados agrupados e processar partidas e consequências em segundo plano, sem espera artificial.",
       "Políticas de escalação/tática, comissão, ingressos, patrocínio, obras, financiamento e base",
       "Usar comandos dos mesmos domínios, com recursos e limites reais",
       "Cadências diárias/mensais/sazonais e orçamento computacional por clube",
       "Clube do usuário excluído dessas decisões, exceto substituições e reposição emergencial"
     ],
     "checks": [
+      "A execução da IA preserva as regras e os acontecimentos esportivos da execução individual. Carregamento, cálculo e gravação respeitam o orçamento do avanço mundial verificado na TASK-071.",
       "Clube IA sem patrocinador busca oferta e mantém folha coerente",
       "IA pode ter crise, mas não ignora vencimentos nem cria caixa",
       "Retomar decisão em job não assina duas obras ou dois contratos"
@@ -2087,12 +2095,14 @@
     "paths": "tools/bench/performance/, apps/worker/, índices/",
     "goal": "Medir custo do mundo completo e preservar a experiência.",
     "work": [
+      "Medir a rodada mundial com carga equivalente, decompondo leitura, cálculo, gravação e commit. Medir separadamente o tempo até a central utilizável e a apresentação do clube controlado.",
       "Registrar hardware de referência, RAM, banco e tamanho de cinco saves",
       "Medir inicialização, consultas, um dia normal, rodada mundial, fechamento mensal e virada de temporada",
       "P95 de consulta e fluidez da apresentação; meta inicial consulta <=500 ms local e partida visível ~10 s, sujeitas ao hardware documentado",
       "Otimizar consultas/lotes/índices e execução CPU fora do loop HTTP; preservar eventos e fidelidade em todos os países"
     ],
     "checks": [
+      "Dia comum até 1.500 ms e fechamento financeiro até 5.000 ms no hardware de referência. Apresentação do clube controlado em cerca de 10 segundos reais. Partidas da IA seguem em segundo plano sem espera artificial.",
       "UI não baixa JSON completo; páginas paginadas",
       "CPU de simulação não congela login e consultas",
       "Comparação antes/depois preserva resultado com seed fixa e não desativa países"
