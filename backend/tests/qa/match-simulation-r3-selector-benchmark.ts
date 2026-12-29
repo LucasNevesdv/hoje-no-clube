@@ -86,7 +86,7 @@ function measure(selector: Selector, input: Squad[]) {
   const heapBefore=process.memoryUsage().heapUsed;
   const cpu=process.cpuUsage();
   const start=performance.now();
-  const output=input.map(selector);
+  const output=input.map(squad => selector(squad));
   const wallMs=performance.now()-start;
   const {user,system}=process.cpuUsage(cpu);
   const {rss,heapUsed}=process.memoryUsage();

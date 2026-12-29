@@ -1,0 +1,954 @@
+{
+  "identity": {
+    "cluster": "futebas_t029r3qa55450",
+    "port": "55450",
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "full_page_writes": "on",
+    "saves": 0,
+    "accounts": 0
+  },
+  "node": "v26.14.0",
+  "checks": {
+    "corruptionRejected": true,
+    "wrongDateAndVersionRejected": true,
+    "incompleteReadInvisible": true,
+    "sqlAtomicBlock": true,
+    "sameBlockReplayed": true,
+    "staleRevisionRejected": true,
+    "foreignScopeRejected": true,
+    "replayFromNewProcess": true,
+    "lostResponseReplayed": true,
+    "doubleClickPublicationEffects": 1,
+    "unresolvedDependencyRejected": true,
+    "stored": {
+      "readMs": 1.5550000000000068,
+      "decodeMs": 6.427599999999984,
+      "bytes": 35220,
+      "events": 1228,
+      "digest": "3450d75cb14dfda0a1a031c788750353afdb3f6c9dbec46120a578fee1b85331"
+    }
+  },
+  "rows": [
+    {
+      "sample": 0,
+      "coldFirst": true,
+      "first": {
+        "size": 500,
+        "method": "unnest",
+        "blockSize": 64,
+        "blockCount": 8,
+        "preparedMs": 29.612499999999955,
+        "simulateMs": 360.9527999999999,
+        "stageMs": 207.23379999999975,
+        "stageCommitMs": 42.16099999999983,
+        "firstBlockReadyMs": 96.36709999999994,
+        "firstBlockDurableMs": 117.89089999999999,
+        "allDurableMs": 598.0380999999999,
+        "publishMs": 19.033699999999953,
+        "publishCommitMs": 0.5158000000001266,
+        "publicationPhases": {
+          "attemptLockMs": 0.32389999999986685,
+          "scopeLockMs": 0.2882000000001881,
+          "completenessMs": 1.7898000000000138,
+          "standingsMs": 15.406799999999976,
+          "effectsMs": 0.5805000000000291
+        },
+        "durableMs": 617.0723999999999,
+        "totalMs": 887.1634,
+        "walBytes": 2705160,
+        "memoryBefore": {
+          "rss": 83316736,
+          "heapTotal": 21630976,
+          "heapUsed": 13000512,
+          "external": 5685950,
+          "arrayBuffers": 2842310
+        },
+        "memoryAfter": {
+          "rss": 204091392,
+          "heapTotal": 126283776,
+          "heapUsed": 70241760,
+          "external": 15647858,
+          "arrayBuffers": 12804370
+        },
+        "readMs": 35.39239999999995,
+        "decodeMs": 234.33860000000004,
+        "bytes": 4320262,
+        "events": 151202,
+        "digest": "898c0e793301469091764efec2e5c0f496eec483982db30b6665c2d4b8b66338"
+      },
+      "second": {
+        "size": 500,
+        "method": "values",
+        "blockSize": 64,
+        "blockCount": 8,
+        "preparedMs": 31.922399999999925,
+        "simulateMs": 459.7046999999998,
+        "stageMs": 168.59890000000019,
+        "stageCommitMs": 5.232099999999718,
+        "firstBlockReadyMs": 95.82979999999998,
+        "firstBlockDurableMs": 117.21170000000006,
+        "allDurableMs": 660.4995999999999,
+        "publishMs": 26.702000000000226,
+        "publishCommitMs": 2.080500000000029,
+        "publicationPhases": {
+          "attemptLockMs": 0.3218000000001666,
+          "scopeLockMs": 0.20980000000008658,
+          "completenessMs": 2.8864999999996144,
+          "standingsMs": 20.250800000000254,
+          "effectsMs": 0.8143000000000029
+        },
+        "durableMs": 687.2023999999999,
+        "totalMs": 997.8826000000001,
+        "walBytes": 2706888,
+        "memoryBefore": {
+          "rss": 204165120,
+          "heapTotal": 126283776,
+          "heapUsed": 70292992,
+          "external": 15647962,
+          "arrayBuffers": 12804474
+        },
+        "memoryAfter": {
+          "rss": 234897408,
+          "heapTotal": 140120064,
+          "heapUsed": 94026600,
+          "external": 13489054,
+          "arrayBuffers": 10645566
+        },
+        "readMs": 32.246599999999944,
+        "decodeMs": 277.9650999999999,
+        "bytes": 4320262,
+        "events": 151202,
+        "digest": "898c0e793301469091764efec2e5c0f496eec483982db30b6665c2d4b8b66338"
+      }
+    },
+    {
+      "sample": 1,
+      "coldFirst": false,
+      "first": {
+        "size": 500,
+        "method": "values",
+        "blockSize": 64,
+        "blockCount": 8,
+        "preparedMs": 31.777599999999893,
+        "simulateMs": 332.99119999999994,
+        "stageMs": 144.9744999999998,
+        "stageCommitMs": 6.781200000000354,
+        "firstBlockReadyMs": 91.23739999999998,
+        "firstBlockDurableMs": 112.37660000000005,
+        "allDurableMs": 509.9957999999997,
+        "publishMs": 18.385800000000017,
+        "publishCommitMs": 0.5255000000001928,
+        "publicationPhases": {
+          "attemptLockMs": 0.38220000000001164,
+          "scopeLockMs": 0.2638999999999214,
+          "completenessMs": 2.3912999999997737,
+          "standingsMs": 14.007599999999911,
+          "effectsMs": 0.6176000000000386
+        },
+        "durableMs": 528.3822999999998,
+        "totalMs": 786.2051999999999,
+        "walBytes": 2525112,
+        "memoryBefore": {
+          "rss": 234897408,
+          "heapTotal": 140120064,
+          "heapUsed": 94057208,
+          "external": 13489158,
+          "arrayBuffers": 10645670
+        },
+        "memoryAfter": {
+          "rss": 270635008,
+          "heapTotal": 183373824,
+          "heapUsed": 135871744,
+          "external": 23795559,
+          "arrayBuffers": 20952071
+        },
+        "readMs": 35.17029999999977,
+        "decodeMs": 222.38589999999976,
+        "bytes": 4310572,
+        "events": 150910,
+        "digest": "6e1dd3fb7d5a31144d673d159d96e1c143b60e6a90066b2b440781e6519edd06"
+      },
+      "second": {
+        "size": 500,
+        "method": "unnest",
+        "blockSize": 64,
+        "blockCount": 8,
+        "preparedMs": 24.16690000000017,
+        "simulateMs": 341.08590000000004,
+        "stageMs": 194.1809000000003,
+        "stageCommitMs": 4.848299999998744,
+        "firstBlockReadyMs": 81.6214,
+        "firstBlockDurableMs": 107.11799999999994,
+        "allDurableMs": 559.7310000000002,
+        "publishMs": 17.264500000000226,
+        "publishCommitMs": 0.6073999999998705,
+        "publicationPhases": {
+          "attemptLockMs": 0.3251000000000204,
+          "scopeLockMs": 0.21479999999974098,
+          "completenessMs": 1.7760000000002947,
+          "standingsMs": 13.654399999999896,
+          "effectsMs": 0.5052999999998065
+        },
+        "durableMs": 576.9962,
+        "totalMs": 837.8828999999996,
+        "walBytes": 2714728,
+        "memoryBefore": {
+          "rss": 270635008,
+          "heapTotal": 183373824,
+          "heapUsed": 135892216,
+          "external": 23795663,
+          "arrayBuffers": 20952175
+        },
+        "memoryAfter": {
+          "rss": 326172672,
+          "heapTotal": 227676160,
+          "heapUsed": 181915272,
+          "external": 33642864,
+          "arrayBuffers": 30799376
+        },
+        "readMs": 34.69140000000016,
+        "decodeMs": 225.94140000000016,
+        "bytes": 4310572,
+        "events": 150910,
+        "digest": "6e1dd3fb7d5a31144d673d159d96e1c143b60e6a90066b2b440781e6519edd06"
+      }
+    },
+    {
+      "sample": 2,
+      "coldFirst": false,
+      "first": {
+        "size": 500,
+        "method": "unnest",
+        "blockSize": 64,
+        "blockCount": 8,
+        "preparedMs": 23.178499999999985,
+        "simulateMs": 321.5084999999981,
+        "stageMs": 190.2377000000006,
+        "stageCommitMs": 4.382799999999406,
+        "firstBlockReadyMs": 63.637799999999515,
+        "firstBlockDurableMs": 90.84900000000016,
+        "allDurableMs": 535.1597000000002,
+        "publishMs": 20.23999999999978,
+        "publishCommitMs": 0.21230000000014115,
+        "publicationPhases": {
+          "attemptLockMs": 0.4072999999998501,
+          "scopeLockMs": 0.25600000000031287,
+          "completenessMs": 1.9849000000003798,
+          "standingsMs": 16.41280000000006,
+          "effectsMs": 0.8306999999995242
+        },
+        "durableMs": 555.4003000000002,
+        "totalMs": 898.8071,
+        "walBytes": 2720368,
+        "memoryBefore": {
+          "rss": 326176768,
+          "heapTotal": 227676160,
+          "heapUsed": 181939336,
+          "external": 33642968,
+          "arrayBuffers": 30799480
+        },
+        "memoryAfter": {
+          "rss": 322183168,
+          "heapTotal": 149819392,
+          "heapUsed": 83323064,
+          "external": 14604272,
+          "arrayBuffers": 11760784
+        },
+        "readMs": 27.01800000000003,
+        "decodeMs": 314.7425000000003,
+        "bytes": 4307340,
+        "events": 150864,
+        "digest": "6f131cc8f64ca1327ee0a642457c9e6b114ab57bdef6cb964fcba231849e8aec"
+      },
+      "second": {
+        "size": 500,
+        "method": "values",
+        "blockSize": 64,
+        "blockCount": 8,
+        "preparedMs": 25.678900000000795,
+        "simulateMs": 321.4923000000017,
+        "stageMs": 142.20540000000074,
+        "stageCommitMs": 6.614399999999478,
+        "firstBlockReadyMs": 73.71610000000055,
+        "firstBlockDurableMs": 93.6902,
+        "allDurableMs": 489.6869000000006,
+        "publishMs": 18.794600000000173,
+        "publishCommitMs": 0.5183999999999287,
+        "publicationPhases": {
+          "attemptLockMs": 0.33809999999994034,
+          "scopeLockMs": 0.2556000000004133,
+          "completenessMs": 1.8649999999997817,
+          "standingsMs": 14.998099999999795,
+          "effectsMs": 0.6963999999998123
+        },
+        "durableMs": 508.4819000000007,
+        "totalMs": 798.3487000000005,
+        "walBytes": 2526872,
+        "memoryBefore": {
+          "rss": 322195456,
+          "heapTotal": 149819392,
+          "heapUsed": 83346488,
+          "external": 14604376,
+          "arrayBuffers": 11760888
+        },
+        "memoryAfter": {
+          "rss": 321626112,
+          "heapTotal": 165548032,
+          "heapUsed": 81690520,
+          "external": 11700974,
+          "arrayBuffers": 8857486
+        },
+        "readMs": 33.51270000000022,
+        "decodeMs": 256.0699000000004,
+        "bytes": 4307340,
+        "events": 150864,
+        "digest": "6f131cc8f64ca1327ee0a642457c9e6b114ab57bdef6cb964fcba231849e8aec"
+      }
+    },
+    {
+      "sample": 3,
+      "coldFirst": false,
+      "first": {
+        "size": 500,
+        "method": "values",
+        "blockSize": 64,
+        "blockCount": 8,
+        "preparedMs": 24.264100000000326,
+        "simulateMs": 330.21739999999863,
+        "stageMs": 187.08649999999943,
+        "stageCommitMs": 42.55130000000099,
+        "firstBlockReadyMs": 70.71439999999984,
+        "firstBlockDurableMs": 89.30010000000038,
+        "allDurableMs": 541.8400000000001,
+        "publishMs": 19.938900000000103,
+        "publishCommitMs": 0.5861999999997352,
+        "publicationPhases": {
+          "attemptLockMs": 0.278599999999642,
+          "scopeLockMs": 0.1945000000005166,
+          "completenessMs": 1.9508999999998196,
+          "standingsMs": 16.255600000000413,
+          "effectsMs": 0.5452999999997701
+        },
+        "durableMs": 561.7794999999996,
+        "totalMs": 973.6368000000002,
+        "walBytes": 2717744,
+        "memoryBefore": {
+          "rss": 321626112,
+          "heapTotal": 165548032,
+          "heapUsed": 53814720,
+          "external": 11701078,
+          "arrayBuffers": 8857590
+        },
+        "memoryAfter": {
+          "rss": 330592256,
+          "heapTotal": 171053056,
+          "heapUsed": 124162392,
+          "external": 22073079,
+          "arrayBuffers": 19229591
+        },
+        "readMs": 26.330200000000332,
+        "decodeMs": 385.2482999999993,
+        "bytes": 4328021,
+        "events": 151488,
+        "digest": "ac5e0800d4c1a61329c09d723488388f71b5bd2a585166ebc8d4cd324349d814"
+      },
+      "second": {
+        "size": 500,
+        "method": "unnest",
+        "blockSize": 64,
+        "blockCount": 8,
+        "preparedMs": 33.02319999999963,
+        "simulateMs": 352.4365000000007,
+        "stageMs": 203.59339999999975,
+        "stageCommitMs": 4.813099999999395,
+        "firstBlockReadyMs": 89.15659999999934,
+        "firstBlockDurableMs": 117.85359999999946,
+        "allDurableMs": 589.3458,
+        "publishMs": 22.51429999999982,
+        "publishCommitMs": 0.6856999999999971,
+        "publicationPhases": {
+          "attemptLockMs": 0.36340000000018335,
+          "scopeLockMs": 0.200699999999415,
+          "completenessMs": 2.880500000000211,
+          "standingsMs": 17.465500000000247,
+          "effectsMs": 0.7950000000000728
+        },
+        "durableMs": 611.8607999999995,
+        "totalMs": 876.4308999999994,
+        "walBytes": 2717568,
+        "memoryBefore": {
+          "rss": 330592256,
+          "heapTotal": 171053056,
+          "heapUsed": 124182816,
+          "external": 22073183,
+          "arrayBuffers": 19229695
+        },
+        "memoryAfter": {
+          "rss": 342671360,
+          "heapTotal": 216666112,
+          "heapUsed": 170748960,
+          "external": 32117184,
+          "arrayBuffers": 29273696
+        },
+        "readMs": 28.790500000000065,
+        "decodeMs": 235.41290000000026,
+        "bytes": 4328021,
+        "events": 151488,
+        "digest": "ac5e0800d4c1a61329c09d723488388f71b5bd2a585166ebc8d4cd324349d814"
+      }
+    },
+    {
+      "sample": 4,
+      "coldFirst": false,
+      "first": {
+        "size": 500,
+        "method": "unnest",
+        "blockSize": 64,
+        "blockCount": 8,
+        "preparedMs": 21.842200000000048,
+        "simulateMs": 439.6201999999994,
+        "stageMs": 214.08260000000064,
+        "stageCommitMs": 5.149499999996806,
+        "firstBlockReadyMs": 63.17939999999999,
+        "firstBlockDurableMs": 86.70830000000024,
+        "allDurableMs": 675.8293000000003,
+        "publishMs": 31.7445000000007,
+        "publishCommitMs": 0.9501000000000204,
+        "publicationPhases": {
+          "attemptLockMs": 0.39029999999911524,
+          "scopeLockMs": 0.2514000000010128,
+          "completenessMs": 3.0987999999997555,
+          "standingsMs": 25.852199999999357,
+          "effectsMs": 1.0347000000001572
+        },
+        "durableMs": 707.5742,
+        "totalMs": 1092.4443999999994,
+        "walBytes": 2731360,
+        "memoryBefore": {
+          "rss": 342745088,
+          "heapTotal": 216666112,
+          "heapUsed": 170774768,
+          "external": 32117288,
+          "arrayBuffers": 29273800
+        },
+        "memoryAfter": {
+          "rss": 334168064,
+          "heapTotal": 176877568,
+          "heapUsed": 77476392,
+          "external": 13022284,
+          "arrayBuffers": 10178796
+        },
+        "readMs": 34.522399999999834,
+        "decodeMs": 349.85210000000006,
+        "bytes": 4335546,
+        "events": 151660,
+        "digest": "6e38e05aae7e92e964c9d5b7dcce6026cba16533dc7c9ede76d63d67830411a9"
+      },
+      "second": {
+        "size": 500,
+        "method": "values",
+        "blockSize": 64,
+        "blockCount": 8,
+        "preparedMs": 30.93279999999868,
+        "simulateMs": 440.29859999999826,
+        "stageMs": 175.78739999999925,
+        "stageCommitMs": 6.4865999999983615,
+        "firstBlockReadyMs": 122.66699999999946,
+        "firstBlockDurableMs": 147.2512999999999,
+        "allDurableMs": 647.2804999999989,
+        "publishMs": 19.160099999999147,
+        "publishCommitMs": 0.6262000000006083,
+        "publicationPhases": {
+          "attemptLockMs": 0.3621999999995751,
+          "scopeLockMs": 0.19200000000091677,
+          "completenessMs": 2.0619000000006054,
+          "standingsMs": 15.148199999999633,
+          "effectsMs": 0.6353999999992084
+        },
+        "durableMs": 666.4408000000003,
+        "totalMs": 1072.7798000000003,
+        "walBytes": 2732992,
+        "memoryBefore": {
+          "rss": 334172160,
+          "heapTotal": 176877568,
+          "heapUsed": 77497544,
+          "external": 13022388,
+          "arrayBuffers": 10178900
+        },
+        "memoryAfter": {
+          "rss": 354803712,
+          "heapTotal": 176877568,
+          "heapUsed": 129863016,
+          "external": 23394407,
+          "arrayBuffers": 20550919
+        },
+        "readMs": 24.00879999999961,
+        "decodeMs": 382.02780000000166,
+        "bytes": 4335546,
+        "events": 151660,
+        "digest": "6e38e05aae7e92e964c9d5b7dcce6026cba16533dc7c9ede76d63d67830411a9"
+      }
+    },
+    {
+      "sample": 0,
+      "coldFirst": true,
+      "first": {
+        "size": 1663,
+        "method": "unnest",
+        "blockSize": 64,
+        "blockCount": 26,
+        "preparedMs": 95.40080000000125,
+        "simulateMs": 1439.1863000000012,
+        "stageMs": 868.335600000004,
+        "stageCommitMs": 73.60519999999997,
+        "firstBlockReadyMs": 150.82010000000082,
+        "firstBlockDurableMs": 172.3695000000007,
+        "allDurableMs": 2404.1625000000004,
+        "publishMs": 77.29249999999956,
+        "publishCommitMs": 2.1810999999997875,
+        "publicationPhases": {
+          "attemptLockMs": 0.3726999999998952,
+          "scopeLockMs": 0.1856000000007043,
+          "completenessMs": 5.731899999998859,
+          "standingsMs": 67.95640000000094,
+          "effectsMs": 0.7358000000003813
+        },
+        "durableMs": 2481.455600000001,
+        "totalMs": 3587.2997000000014,
+        "walBytes": 9070840,
+        "memoryBefore": {
+          "rss": 354807808,
+          "heapTotal": 176877568,
+          "heapUsed": 100124584,
+          "external": 23394511,
+          "arrayBuffers": 20551023
+        },
+        "memoryAfter": {
+          "rss": 354881536,
+          "heapTotal": 235864064,
+          "heapUsed": 166957848,
+          "external": 34534792,
+          "arrayBuffers": 31695088
+        },
+        "readMs": 116.10459999999875,
+        "decodeMs": 989.2221999999983,
+        "bytes": 14397448,
+        "events": 503900,
+        "digest": "fb5914302203b35fb6c0400df359f5090d89f2a08bd6ccbd940c9e81c66bad6d"
+      },
+      "second": {
+        "size": 1663,
+        "method": "values",
+        "blockSize": 64,
+        "blockCount": 26,
+        "preparedMs": 87.30309999999918,
+        "simulateMs": 1346.4819999999963,
+        "stageMs": 503.300999999994,
+        "stageCommitMs": 18.214299999990544,
+        "firstBlockReadyMs": 133.20499999999993,
+        "firstBlockDurableMs": 151.72199999999975,
+        "allDurableMs": 1938.3356000000003,
+        "publishMs": 103.8757000000005,
+        "publishCommitMs": 1.3392999999996391,
+        "publicationPhases": {
+          "attemptLockMs": 0.36299999999937427,
+          "scopeLockMs": 0.21080000000074506,
+          "completenessMs": 9.44839999999931,
+          "standingsMs": 91.73459999999977,
+          "effectsMs": 0.6632000000008702
+        },
+        "durableMs": 2042.2119999999995,
+        "totalMs": 3308.411100000001,
+        "walBytes": 9078248,
+        "memoryBefore": {
+          "rss": 354885632,
+          "heapTotal": 235864064,
+          "heapUsed": 166979840,
+          "external": 34534896,
+          "arrayBuffers": 31695192
+        },
+        "memoryAfter": {
+          "rss": 429162496,
+          "heapTotal": 248647680,
+          "heapUsed": 163052024,
+          "external": 34803645,
+          "arrayBuffers": 31965336
+        },
+        "readMs": 107.84239999999954,
+        "decodeMs": 1157.9845000000005,
+        "bytes": 14397448,
+        "events": 503900,
+        "digest": "fb5914302203b35fb6c0400df359f5090d89f2a08bd6ccbd940c9e81c66bad6d"
+      }
+    },
+    {
+      "sample": 1,
+      "coldFirst": false,
+      "first": {
+        "size": 1663,
+        "method": "values",
+        "blockSize": 64,
+        "blockCount": 26,
+        "preparedMs": 119.47170000000187,
+        "simulateMs": 1451.0361999999877,
+        "stageMs": 547.4464000000116,
+        "stageCommitMs": 68.83860000001005,
+        "firstBlockReadyMs": 192.76510000000053,
+        "firstBlockDurableMs": 210.85789999999906,
+        "allDurableMs": 2119.2001999999993,
+        "publishMs": 53.322000000000116,
+        "publishCommitMs": 1.7443999999995867,
+        "publicationPhases": {
+          "attemptLockMs": 0.2356999999974505,
+          "scopeLockMs": 0.17620000000169966,
+          "completenessMs": 4.9232000000010885,
+          "standingsMs": 45.581099999999424,
+          "effectsMs": 0.5678999999981897
+        },
+        "durableMs": 2172.5226000000002,
+        "totalMs": 3005.9242999999988,
+        "walBytes": 8445488,
+        "memoryBefore": {
+          "rss": 429162496,
+          "heapTotal": 248647680,
+          "heapUsed": 163078280,
+          "external": 34803749,
+          "arrayBuffers": 31965440
+        },
+        "memoryAfter": {
+          "rss": 459018240,
+          "heapTotal": 234754048,
+          "heapUsed": 176530552,
+          "external": 28697570,
+          "arrayBuffers": 25859261
+        },
+        "readMs": 116.07200000000012,
+        "decodeMs": 716.9748999999974,
+        "bytes": 14344733,
+        "events": 502106,
+        "digest": "1f88c6aab8f2f42d0e5441710674332737d1ebab42e73be5f05b31c0e30bd7b5"
+      },
+      "second": {
+        "size": 1663,
+        "method": "unnest",
+        "blockSize": 64,
+        "blockCount": 26,
+        "preparedMs": 89.86679999999978,
+        "simulateMs": 1069.4523000000008,
+        "stageMs": 656.8179999999993,
+        "stageCommitMs": 18.945400000000518,
+        "firstBlockReadyMs": 132.22750000000087,
+        "firstBlockDurableMs": 157.2523000000001,
+        "allDurableMs": 1817.1850999999988,
+        "publishMs": 77.27210000000196,
+        "publishCommitMs": 2.087599999998929,
+        "publicationPhases": {
+          "attemptLockMs": 0.33009999999922,
+          "scopeLockMs": 0.18660000000090804,
+          "completenessMs": 7.614000000001397,
+          "standingsMs": 66.39489999999932,
+          "effectsMs": 0.5423000000009779
+        },
+        "durableMs": 1894.4576000000015,
+        "totalMs": 3000.618999999999,
+        "walBytes": 10479448,
+        "memoryBefore": {
+          "rss": 459018240,
+          "heapTotal": 234754048,
+          "heapUsed": 176552352,
+          "external": 28697674,
+          "arrayBuffers": 25859365
+        },
+        "memoryAfter": {
+          "rss": 479911936,
+          "heapTotal": 358748160,
+          "heapUsed": 179245856,
+          "external": 27096884,
+          "arrayBuffers": 24258575
+        },
+        "readMs": 99.5157999999974,
+        "decodeMs": 1006.1040999999968,
+        "bytes": 14344733,
+        "events": 502106,
+        "digest": "1f88c6aab8f2f42d0e5441710674332737d1ebab42e73be5f05b31c0e30bd7b5"
+      }
+    },
+    {
+      "sample": 2,
+      "coldFirst": false,
+      "first": {
+        "size": 1663,
+        "method": "unnest",
+        "blockSize": 64,
+        "blockCount": 26,
+        "preparedMs": 113.11339999999836,
+        "simulateMs": 925.30260000001,
+        "stageMs": 518.5523999999823,
+        "stageCommitMs": 13.735599999996339,
+        "firstBlockReadyMs": 153.86919999999736,
+        "firstBlockDurableMs": 174.05299999999988,
+        "allDurableMs": 1557.9588999999978,
+        "publishMs": 50.65109999999913,
+        "publishCommitMs": 0.2047000000020489,
+        "publicationPhases": {
+          "attemptLockMs": 0.26480000000083237,
+          "scopeLockMs": 0.18519999999989523,
+          "completenessMs": 4.51220000000103,
+          "standingsMs": 44.970000000001164,
+          "effectsMs": 0.41820000000006985
+        },
+        "durableMs": 1608.6103999999978,
+        "totalMs": 2412.4938999999977,
+        "walBytes": 9067464,
+        "memoryBefore": {
+          "rss": 479924224,
+          "heapTotal": 358748160,
+          "heapUsed": 179271912,
+          "external": 27096988,
+          "arrayBuffers": 24258679
+        },
+        "memoryAfter": {
+          "rss": 555597824,
+          "heapTotal": 393150464,
+          "heapUsed": 314292944,
+          "external": 60229528,
+          "arrayBuffers": 57391219
+        },
+        "readMs": 111.13839999999982,
+        "decodeMs": 692.445300000003,
+        "bytes": 14349949,
+        "events": 502438,
+        "digest": "05c7dd7f281ffabed85f3b300f47fe3e2723b5ef582dcd0e5ef4abfc896f80ce"
+      },
+      "second": {
+        "size": 1663,
+        "method": "values",
+        "blockSize": 64,
+        "blockCount": 26,
+        "preparedMs": 86.43350000000282,
+        "simulateMs": 978.6183999999885,
+        "stageMs": 399.8196999999964,
+        "stageCommitMs": 15.365099999999074,
+        "firstBlockReadyMs": 141.4888000000028,
+        "firstBlockDurableMs": 158.08450000000084,
+        "allDurableMs": 1465.8101000000024,
+        "publishMs": 87.9971000000005,
+        "publishCommitMs": 40.2071999999971,
+        "publicationPhases": {
+          "attemptLockMs": 0.21960000000035507,
+          "scopeLockMs": 0.20249999999941792,
+          "completenessMs": 5.070299999999406,
+          "standingsMs": 41.74850000000151,
+          "effectsMs": 0.4543999999987136
+        },
+        "durableMs": 1553.808100000002,
+        "totalMs": 2361.6427000000003,
+        "walBytes": 8593528,
+        "memoryBefore": {
+          "rss": 555601920,
+          "heapTotal": 393150464,
+          "heapUsed": 314311856,
+          "external": 60229632,
+          "arrayBuffers": 57391323
+        },
+        "memoryAfter": {
+          "rss": 665202688,
+          "heapTotal": 425594880,
+          "heapUsed": 164117920,
+          "external": 29346441,
+          "arrayBuffers": 26508132
+        },
+        "readMs": 116.45650000000023,
+        "decodeMs": 690.8014999999978,
+        "bytes": 14349949,
+        "events": 502438,
+        "digest": "05c7dd7f281ffabed85f3b300f47fe3e2723b5ef582dcd0e5ef4abfc896f80ce"
+      }
+    },
+    {
+      "sample": 3,
+      "coldFirst": false,
+      "first": {
+        "size": 1663,
+        "method": "values",
+        "blockSize": 64,
+        "blockCount": 26,
+        "preparedMs": 76.73059999999896,
+        "simulateMs": 1089.7364000000125,
+        "stageMs": 429.45829999999114,
+        "stageCommitMs": 15.526899999997113,
+        "firstBlockReadyMs": 131.01789999999892,
+        "firstBlockDurableMs": 147.52770000000237,
+        "allDurableMs": 1597.0043000000005,
+        "publishMs": 57.303899999998976,
+        "publishCommitMs": 2.111799999998766,
+        "publicationPhases": {
+          "attemptLockMs": 0.5198999999993248,
+          "scopeLockMs": 0.20890000000144937,
+          "completenessMs": 8.027399999999034,
+          "standingsMs": 45.61990000000151,
+          "effectsMs": 0.6169999999983702
+        },
+        "durableMs": 1654.3087000000014,
+        "totalMs": 2571.0324,
+        "walBytes": 9103952,
+        "memoryBefore": {
+          "rss": 665210880,
+          "heapTotal": 425594880,
+          "heapUsed": 164146016,
+          "external": 29346545,
+          "arrayBuffers": 26508236
+        },
+        "memoryAfter": {
+          "rss": 694206464,
+          "heapTotal": 365826048,
+          "heapUsed": 188234992,
+          "external": 30297810,
+          "arrayBuffers": 27459493
+        },
+        "readMs": 110.92089999999735,
+        "decodeMs": 805.3928000000014,
+        "bytes": 14395670,
+        "events": 503896,
+        "digest": "e9c6fefe6a4902486d5c7ca400d35bf573834acb1ac34002400e45d2e1f8a3c4"
+      },
+      "second": {
+        "size": 1663,
+        "method": "unnest",
+        "blockSize": 64,
+        "blockCount": 26,
+        "preparedMs": 73.14240000000063,
+        "simulateMs": 939.3388999999916,
+        "stageMs": 564.0633999999991,
+        "stageCommitMs": 51.16749999998137,
+        "firstBlockReadyMs": 113.2999000000018,
+        "firstBlockDurableMs": 132.9501999999993,
+        "allDurableMs": 1577.5633000000016,
+        "publishMs": 52.21589999999924,
+        "publishCommitMs": 1.745200000001205,
+        "publicationPhases": {
+          "attemptLockMs": 0.2529000000031374,
+          "scopeLockMs": 0.17699999999967986,
+          "completenessMs": 4.982399999997142,
+          "standingsMs": 44.574000000000524,
+          "effectsMs": 0.3786000000000058
+        },
+        "durableMs": 1629.7796999999991,
+        "totalMs": 2570.6247000000003,
+        "walBytes": 9107448,
+        "memoryBefore": {
+          "rss": 694206464,
+          "heapTotal": 365826048,
+          "heapUsed": 155730280,
+          "external": 30297914,
+          "arrayBuffers": 27459597
+        },
+        "memoryAfter": {
+          "rss": 701792256,
+          "heapTotal": 363466752,
+          "heapUsed": 184431992,
+          "external": 30120986,
+          "arrayBuffers": 27282669
+        },
+        "readMs": 115.68449999999939,
+        "decodeMs": 824.7122999999992,
+        "bytes": 14395670,
+        "events": 503896,
+        "digest": "e9c6fefe6a4902486d5c7ca400d35bf573834acb1ac34002400e45d2e1f8a3c4"
+      }
+    },
+    {
+      "sample": 4,
+      "coldFirst": false,
+      "first": {
+        "size": 1663,
+        "method": "unnest",
+        "blockSize": 64,
+        "blockCount": 26,
+        "preparedMs": 85.95160000000033,
+        "simulateMs": 1222.9161999999924,
+        "stageMs": 618.3283999999694,
+        "stageCommitMs": 15.480700000007346,
+        "firstBlockReadyMs": 144.47290000000066,
+        "firstBlockDurableMs": 166.3127999999997,
+        "allDurableMs": 1928.2932999999975,
+        "publishMs": 64.57179999999789,
+        "publishCommitMs": 1.9716000000044005,
+        "publicationPhases": {
+          "attemptLockMs": 0.39940000000206055,
+          "scopeLockMs": 0.19479999999748543,
+          "completenessMs": 8.16649999999936,
+          "standingsMs": 53.09750000000349,
+          "effectsMs": 0.5773999999946682
+        },
+        "durableMs": 1992.8657999999996,
+        "totalMs": 3057.5933000000005,
+        "walBytes": 9082208,
+        "memoryBefore": {
+          "rss": 701792256,
+          "heapTotal": 363466752,
+          "heapUsed": 155407272,
+          "external": 30121090,
+          "arrayBuffers": 27282773
+        },
+        "memoryAfter": {
+          "rss": 528891904,
+          "heapTotal": 359796736,
+          "heapUsed": 181208312,
+          "external": 29248467,
+          "arrayBuffers": 26410150
+        },
+        "readMs": 109.30190000000584,
+        "decodeMs": 954.9614999999976,
+        "bytes": 14371658,
+        "events": 503152,
+        "digest": "9c7b3990a235ac9180f8381c41ca3c02220a8aa7a8482e346a7f1a7c2b203499"
+      },
+      "second": {
+        "size": 1663,
+        "method": "values",
+        "blockSize": 64,
+        "blockCount": 26,
+        "preparedMs": 92.074099999998,
+        "simulateMs": 1401.1967000000004,
+        "stageMs": 567.6827000000121,
+        "stageCommitMs": 63.69459999999526,
+        "firstBlockReadyMs": 178.68349999999919,
+        "firstBlockDurableMs": 201.72290000000066,
+        "allDurableMs": 2061.9689999999973,
+        "publishMs": 64.97400000000198,
+        "publishCommitMs": 2.6880999999993946,
+        "publicationPhases": {
+          "attemptLockMs": 0.3540000000066357,
+          "scopeLockMs": 0.2088999999978114,
+          "completenessMs": 5.972900000000664,
+          "standingsMs": 54.98519999999553,
+          "effectsMs": 0.6070000000036089
+        },
+        "durableMs": 2126.943800000001,
+        "totalMs": 3102.707699999999,
+        "walBytes": 9074536,
+        "memoryBefore": {
+          "rss": 528891904,
+          "heapTotal": 359796736,
+          "heapUsed": 154579168,
+          "external": 29248571,
+          "arrayBuffers": 26410254
+        },
+        "memoryAfter": {
+          "rss": 558690304,
+          "heapTotal": 388550656,
+          "heapUsed": 310022504,
+          "external": 63824311,
+          "arrayBuffers": 60985994
+        },
+        "readMs": 84.0080999999991,
+        "decodeMs": 891.4115999999995,
+        "bytes": 14371658,
+        "events": 503152,
+        "digest": "9c7b3990a235ac9180f8381c41ca3c02220a8aa7a8482e346a7f1a7c2b203499"
+      }
+    }
+  ]
+}

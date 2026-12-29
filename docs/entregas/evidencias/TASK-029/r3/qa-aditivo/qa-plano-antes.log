@@ -1,0 +1,70 @@
+BEGIN
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1663
+INSERT 0 1663
+                                                                                                    QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=24.94..24.96 rows=1 width=44) (actual time=1267.828..1267.829 rows=1.00 loops=1)
+   Buffers: shared hit=920170
+   ->  Nested Loop Left Join  (cost=0.84..24.93 rows=1 width=57) (actual time=0.831..1266.911 rows=1663.00 loops=1)
+         Join Filter: (predecessor.match = d.predecessor)
+         Rows Removed by Join Filter: 2765569
+         Buffers: shared hit=920170
+         ->  Nested Loop Left Join  (cost=0.56..16.61 rows=1 width=91) (actual time=0.205..432.846 rows=1663.00 loops=1)
+               Join Filter: (d.match = r.match)
+               Rows Removed by Join Filter: 1381953
+               Buffers: shared hit=313175
+               ->  Index Scan using due_pkey on due d  (cost=0.28..8.30 rows=1 width=91) (actual time=0.008..0.893 rows=1663.00 loops=1)
+                     Index Cond: ((account = '00000000-0000-4000-8000-000000000010'::uuid) AND (save = '00000000-0000-4000-8000-000000000011'::uuid) AND (request = '00000000-0000-4000-8000-000000000012'::uuid))
+                     Index Searches: 1
+                     Buffers: shared hit=360
+               ->  Index Only Scan using result_pkey on result r  (cost=0.28..8.30 rows=1 width=62) (actual time=0.005..0.200 rows=832.00 loops=1663)
+                     Index Cond: ((account = '00000000-0000-4000-8000-000000000010'::uuid) AND (save = '00000000-0000-4000-8000-000000000011'::uuid) AND (request = '00000000-0000-4000-8000-000000000012'::uuid))
+                     Heap Fetches: 1383616
+                     Index Searches: 1663
+                     Buffers: shared hit=312815
+         ->  Index Only Scan using result_pkey on result predecessor  (cost=0.28..8.30 rows=1 width=62) (actual time=0.005..0.411 rows=1663.00 loops=1663)
+               Index Cond: ((account = '00000000-0000-4000-8000-000000000010'::uuid) AND (save = '00000000-0000-4000-8000-000000000011'::uuid) AND (request = '00000000-0000-4000-8000-000000000012'::uuid))
+               Heap Fetches: 2765569
+               Index Searches: 1663
+               Buffers: shared hit=606995
+ Planning:
+   Buffers: shared hit=255
+ Planning Time: 0.797 ms
+ Execution Time: 1267.903 ms
+(28 rows)
+
+                                                                                                       QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=16.67..16.77 rows=2 width=52) (actual time=322.486..323.443 rows=3326.00 loops=1)
+   Group Key: d.edition, "*VALUES*".column1
+   Buffers: shared hit=313183
+   ->  Incremental Sort  (cost=16.67..16.71 rows=2 width=48) (actual time=322.480..322.580 rows=3326.00 loops=1)
+         Sort Key: d.edition, "*VALUES*".column1
+         Presorted Key: d.edition
+         Full-sort Groups: 1  Sort Method: quicksort  Average Memory: 27kB  Peak Memory: 27kB
+         Pre-sorted Groups: 1  Sort Method: quicksort  Average Memory: 226kB  Peak Memory: 226kB
+         Buffers: shared hit=313183
+         ->  Nested Loop  (cost=0.56..16.66 rows=2 width=48) (actual time=0.049..320.347 rows=3326.00 loops=1)
+               Buffers: shared hit=313180
+               ->  Nested Loop  (cost=0.56..16.61 rows=1 width=46) (actual time=0.045..315.414 rows=1663.00 loops=1)
+                     Join Filter: (d.match = r.match)
+                     Rows Removed by Join Filter: 1381953
+                     Buffers: shared hit=313180
+                     ->  Index Scan using qa_task029_day_result_lookup on due d  (cost=0.28..8.30 rows=1 width=100) (actual time=0.034..0.924 rows=1663.00 loops=1)
+                           Index Cond: ((account = '00000000-0000-4000-8000-000000000010'::uuid) AND (save = '00000000-0000-4000-8000-000000000011'::uuid) AND (request = '00000000-0000-4000-8000-000000000012'::uuid))
+                           Index Searches: 1
+                           Buffers: shared hit=365
+                     ->  Index Scan using result_pkey on result r  (cost=0.28..8.30 rows=1 width=70) (actual time=0.004..0.122 rows=832.00 loops=1663)
+                           Index Cond: ((account = '00000000-0000-4000-8000-000000000010'::uuid) AND (save = '00000000-0000-4000-8000-000000000011'::uuid) AND (request = '00000000-0000-4000-8000-000000000012'::uuid))
+                           Index Searches: 1663
+                           Buffers: shared hit=312815
+               ->  Values Scan on "*VALUES*"  (cost=0.00..0.03 rows=2 width=36) (actual time=0.001..0.002 rows=2.00 loops=1663)
+ Planning:
+   Buffers: shared hit=3
+ Planning Time: 0.301 ms
+ Execution Time: 323.596 ms
+(28 rows)
+
+ROLLBACK

@@ -1,0 +1,224 @@
+import type { Pool, PoolClient } from "pg";
+import type { CompactMatchTimeline } from "../../src/modules/match-simulation/domain/index.js";
+
+const schema = "qa_task029_day";
+export const projectionSql = [
+  "CREATE SCHEMA IF NOT EXISTS " + schema,
+  "CREATE TABLE IF NOT EXISTS " + schema + ".scope (" +
+    "account uuid NOT NULL, save uuid NOT NULL, revision bigint NOT NULL, game_date date NOT NULL, cash bigint NOT NULL, " +
+    "PRIMARY KEY(account,save))",
+  "CREATE TABLE IF NOT EXISTS " + schema + ".attempt (" +
+    "account uuid NOT NULL, save uuid NOT NULL, request uuid NOT NULL, revision bigint NOT NULL, target date NOT NULL, " +
+    "engine int NOT NULL, params int NOT NULL, packet int NOT NULL, reply jsonb, " +
+    "PRIMARY KEY(account,save,request), FOREIGN KEY(account,save) REFERENCES " + schema + ".scope ON DELETE CASCADE)",
+  "CREATE TABLE IF NOT EXISTS " + schema + ".due (" +
+    "account uuid NOT NULL, save uuid NOT NULL, request uuid NOT NULL, match text NOT NULL, " +
+    "edition text NOT NULL, home text NOT NULL, away text NOT NULL, predecessor text, cash bigint NOT NULL, " +
+    "PRIMARY KEY(account,save,request,match), FOREIGN KEY(account,save,request) REFERENCES " + schema + ".attempt ON DELETE CASCADE, " +
+    "CHECK (home <> away AND (predecessor IS NULL OR match <> predecessor)))",
+  "ALTER TABLE " + schema + ".due ADD COLUMN IF NOT EXISTS league bool NOT NULL DEFAULT true",
+  "CREATE TABLE IF NOT EXISTS " + schema + ".result (" +
+    "account uuid NOT NULL, save uuid NOT NULL, request uuid NOT NULL, match text NOT NULL, " +
+    "home_goals int NOT NULL CHECK(home_goals >= 0), away_goals int NOT NULL CHECK(away_goals >= 0), " +
+    "events int NOT NULL CHECK(events > 0), payload bytea NOT NULL CHECK(octet_length(payload) > 0), " +
+    "PRIMARY KEY(account,save,request,match), FOREIGN KEY(account,save,request,match) REFERENCES " + schema + ".due ON DELETE CASCADE)",
+  "CREATE TABLE IF NOT EXISTS " + schema + ".points (" +
+    "account uuid NOT NULL, save uuid NOT NULL, request uuid NOT NULL, edition text NOT NULL, " +
+    "club text NOT NULL, played int NOT NULL CHECK(played > 0), points int NOT NULL CHECK(points >= 0), " +
+    "PRIMARY KEY(account,save,request,edition,club), FOREIGN KEY(account,save,request) REFERENCES " + schema + ".attempt ON DELETE CASCADE)",
+  "CREATE INDEX IF NOT EXISTS qa_task029_day_result_lookup ON " + schema + ".due(account, save, edition, match, request)",
+  "CREATE INDEX IF NOT EXISTS qa_task029_day_points_lookup ON " + schema + ".points(account, save, edition, points DESC, club)",
+  "CREATE OR REPLACE VIEW " + schema + ".published AS " +
+    "SELECT result.* FROM " + schema + ".result result JOIN " + schema + ".attempt a USING(account,save,request) WHERE a.reply IS NOT NULL",
+  "CREATE OR REPLACE VIEW " + schema + ".standings AS " +
+    "SELECT points.* FROM " + schema + ".points points JOIN " + schema + ".attempt a USING(account,save,request) WHERE a.reply IS NOT NULL"
+];
+
+export interface ProjectionScope {
+  account: string;
+  save: string;
+}
+
+export interface ProjectionAttempt extends ProjectionScope {
+  request: string;
+  revision: number;
+  target: string;
+  engine: number;
+  params: number;
+  packet: number;
+}
+
+export interface FixtureFact {
+  match: string;
+  edition: string;
+  home: string;
+  away: string;
+  predecessor?: string;
+  league?: boolean;
+  cash: string;
+}
+
+export interface CompactFact {
+  match: string;
+  timeline: CompactMatchTimeline;
+}
+
+export interface WireFact {
+  match: string;
+  engine: number;
+  params: number;
+  packet: number;
+  homeGoals: number;
+  awayGoals: number;
+  events: number;
+  payload: Buffer;
+}
+
+export interface PublicationReply {
+  matches: number;
+  revision: string;
+  date: string;
+  cash: string;
+}
+
+export type WriterMethod = "unnest" | "values";
+
+export function projectionStore(pool: Pool) {
+  const key = (attempt: ProjectionAttempt) => [attempt.account, attempt.save, attempt.request];
+  const tx = async <T>(run: (client: PoolClient) => Promise<T>) => {
+    const client = await pool.connect();
+    try {
+      await client.query("BEGIN");
+      const result = await run(client);
+      const beforeCommit = performance.now();
+      await client.query("COMMIT");
+      return { result, commitMs: performance.now() - beforeCommit };
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
+  };
+
+  async function open(scope: ProjectionScope, originDate = "2027-07-28") {
+    await pool.query("INSERT INTO " + schema + ".scope(account,save,revision,game_date,cash) VALUES($1,$2,1,$3,1000000)",
+      [scope.account, scope.save, originDate]);
+  }
+
+  async function prepare(attempt: ProjectionAttempt, facts: readonly FixtureFact[]) {
+    await tx(async client => {
+      await client.query("INSERT INTO " + schema + ".attempt(account,save,request,revision,target,engine,params,packet) VALUES($1,$2,$3,$4,$5,$6,$7,$8)",
+        [...key(attempt), attempt.revision, attempt.target, attempt.engine, attempt.params, attempt.packet]);
+      await client.query("INSERT INTO " + schema + ".due(account,save,request,match,edition,home,away,predecessor,cash,league) " +
+        "SELECT $1,$2,$3,match,edition,home,away,predecessor,cash,COALESCE(league,true) FROM jsonb_to_recordset($4) AS facts(" +
+        "match text,edition text,home text,away text,predecessor text,cash bigint,league bool)", [...key(attempt), JSON.stringify(facts)]);
+    });
+  }
+
+  function stage(attempt: ProjectionAttempt, facts: readonly CompactFact[], method: WriterMethod) {
+    return stageWire(attempt, facts.map(({ match, timeline }) => ({
+      match, engine: timeline.engineVersion, params: timeline.parametersVersion, packet: timeline.schemaVersion,
+      homeGoals: timeline.regulation.homeGoals + (timeline.extraTime?.homeGoals ?? 0),
+      awayGoals: timeline.regulation.awayGoals + (timeline.extraTime?.awayGoals ?? 0),
+      events: timeline.events.length, payload: Buffer.from(JSON.stringify(timeline))
+    })), method);
+  }
+
+  async function stageWire(attempt: ProjectionAttempt, facts: readonly WireFact[], method: WriterMethod) {
+    if (!facts.length) return { result: 0, commitMs: 0 };
+    const records = facts.map(({ match, engine, params, packet, homeGoals, awayGoals, events, payload }) => {
+      if (engine !== attempt.engine || params !== attempt.params || packet !== attempt.packet) throw new Error("qa_versions");
+      return [match, homeGoals, awayGoals, events, payload] as const;
+    });
+    if (new Set(records.map(row => row[0])).size !== records.length) throw new Error("qa_duplicate_in_block");
+    const params: unknown[] = [...key(attempt)];
+    const incoming = method === "unnest" ?
+      "SELECT * FROM unnest($4::text[], $5::int[], $6::int[], $7::int[], $8::bytea[])" :
+      "VALUES " + records.map((_, index) => {
+        const start = 4 + index * 5;
+        return "($" + start + "::text,$" + (start + 1) + "::int,$" + (start + 2) + "::int,$" +
+          (start + 3) + "::int,$" + (start + 4) + "::bytea)";
+      }).join(",");
+    if (method === "unnest") [0, 1, 2, 3, 4].forEach(index => params.push(records.map(row => row[index])));
+    else records.forEach(row => params.push(...row));
+
+    return tx(async client => {
+      const header = await client.query("SELECT 1 FROM " + schema + ".attempt WHERE account=$1 AND save=$2 AND request=$3 " +
+        "AND reply IS NULL AND (revision,target,engine,params,packet)=($4,$5,$6,$7,$8) FOR SHARE",
+        [...key(attempt), attempt.revision, attempt.target, attempt.engine, attempt.params, attempt.packet]);
+      if (header.rowCount !== 1) throw new Error("qa_wrong_or_finished_attempt");
+      // A retry is accepted only when the stored bytes agree, without duplicating a result row.
+      const insert = await client.query("WITH incoming(match,home_goals,away_goals,events,payload) AS (" + incoming + ") " +
+        "INSERT INTO " + schema + ".result AS previous(account,save,request,match,home_goals,away_goals,events,payload) " +
+        "SELECT $1,$2,$3,incoming.* FROM incoming ON CONFLICT(account,save,request,match) DO UPDATE " +
+        "SET home_goals=EXCLUDED.home_goals WHERE (previous.home_goals,previous.away_goals,previous.events,previous.payload)=" +
+        "(EXCLUDED.home_goals,EXCLUDED.away_goals,EXCLUDED.events,EXCLUDED.payload)", params);
+      if (insert.rowCount !== facts.length) throw new Error("qa_conflicting_block");
+      return facts.length;
+    });
+  }
+
+  async function publish(attempt: ProjectionAttempt) {
+    return tx(async client => {
+      const args = key(attempt);
+      let checkpoint = performance.now();
+      const { rows: [a] } = await client.query<{ reply: PublicationReply | null; revision: string; target: string }>(
+        "SELECT reply,revision::text,target::text FROM " + schema + ".attempt WHERE account=$1 AND save=$2 AND request=$3 " +
+        "AND (revision,target,engine,params,packet)=($4,$5,$6,$7,$8) FOR UPDATE",
+        [...args, attempt.revision, attempt.target, attempt.engine, attempt.params, attempt.packet]);
+      let stamp = performance.now();
+      const phases = { attemptLockMs: stamp - checkpoint, scopeLockMs: 0, completenessMs: 0, standingsMs: 0, effectsMs: 0 };
+      checkpoint = stamp;
+      if (!a) throw new Error("qa_unknown_attempt");
+      if (a.reply) return { reply: a.reply, replayed: true, phases };
+      const scope = await client.query("SELECT 1 FROM " + schema + ".scope WHERE account=$1 AND save=$2 AND revision=$3 " +
+        "AND game_date+1=$4::date FOR UPDATE", [attempt.account, attempt.save, a.revision, a.target]);
+      if (scope.rowCount !== 1) throw new Error("qa_stale_revision_or_date");
+      stamp = performance.now(); phases.scopeLockMs = stamp - checkpoint; checkpoint = stamp;
+      const { rows: [summary] } = await client.query<{ missing: number; unresolved: number; matches: number; cash: string }>(
+        "SELECT count(*)::int AS matches, count(*) FILTER(WHERE r.match IS NULL)::int AS missing, " +
+        "count(*) FILTER(WHERE d.predecessor IS NOT NULL AND predecessor.match IS NULL)::int AS unresolved, " +
+        "COALESCE(sum(d.cash),0)::text AS cash FROM " + schema + ".due d LEFT JOIN LATERAL (SELECT match FROM " + schema +
+        ".result result WHERE (result.account,result.save,result.request,result.match)=($1,$2,$3,d.match) LIMIT 1) r ON true " +
+        "LEFT JOIN LATERAL (SELECT match FROM " + schema + ".result result WHERE " +
+        "(result.account,result.save,result.request,result.match)=($1,$2,$3,d.predecessor) LIMIT 1) predecessor ON true " +
+        "WHERE (d.account,d.save,d.request)=($1,$2,$3)", args);
+      if (!summary || summary.missing || summary.unresolved) throw new Error("qa_incomplete_round");
+      stamp = performance.now(); phases.completenessMs = stamp - checkpoint; checkpoint = stamp;
+      await client.query("INSERT INTO " + schema + ".points(account,save,request,edition,club,played,points) " +
+        "SELECT $1,$2,$3,d.edition,entry.club,count(*)::int,sum(entry.points)::int FROM " + schema + ".due d " +
+        "JOIN LATERAL (SELECT home_goals,away_goals FROM " + schema + ".result result WHERE " +
+        "(result.account,result.save,result.request,result.match)=($1,$2,$3,d.match) LIMIT 1) r ON true JOIN LATERAL (VALUES " +
+        "(d.home, CASE WHEN r.home_goals > r.away_goals THEN 3 WHEN r.home_goals = r.away_goals THEN 1 ELSE 0 END), " +
+        "(d.away, CASE WHEN r.away_goals > r.home_goals THEN 3 WHEN r.home_goals = r.away_goals THEN 1 ELSE 0 END)) " +
+        "entry(club,points) ON true WHERE (d.account,d.save,d.request)=($1,$2,$3) AND d.league GROUP BY d.edition,entry.club", args);
+      stamp = performance.now(); phases.standingsMs = stamp - checkpoint; checkpoint = stamp;
+      const { rows: [reply] } = await client.query<Omit<PublicationReply, "matches">>("UPDATE " + schema +
+        ".scope SET revision=revision+1,game_date=$3::date,cash=cash+$4::bigint WHERE account=$1 AND save=$2 " +
+        "RETURNING revision::text AS revision, game_date::text AS date, cash::text AS cash",
+        [attempt.account, attempt.save, a.target, summary.cash]);
+      const value = { ...reply!, matches: summary.matches };
+      await client.query("UPDATE " + schema + ".attempt SET reply=$4 WHERE (account,save,request)=($1,$2,$3)", [...args, value]);
+      phases.effectsMs = performance.now() - checkpoint;
+      return { reply: value, replayed: false, phases };
+    });
+  }
+
+  function read(attempt: ProjectionAttempt) {
+    return pool.query<{ match: string; home_goals: number; away_goals: number; events: number; payload: Buffer }>(
+      "SELECT match,home_goals,away_goals,events,payload FROM " + schema +
+      ".published WHERE (account,save,request)=($1,$2,$3) ORDER BY match", key(attempt));
+  }
+
+  function points(attempt: ProjectionAttempt) {
+    return pool.query<{ edition: string; club: string; played: number; points: number }>(
+      "SELECT edition,club,played,points FROM " + schema + ".standings WHERE (account,save,request)=($1,$2,$3) ORDER BY edition,club", key(attempt));
+  }
+
+  function clear(scope: ProjectionScope) {
+    return pool.query("DELETE FROM " + schema + ".scope WHERE account=$1 AND save=$2", [scope.account, scope.save]);
+  }
+
+  return { open, prepare, stage, stageWire, publish, read, points, clear };
+}

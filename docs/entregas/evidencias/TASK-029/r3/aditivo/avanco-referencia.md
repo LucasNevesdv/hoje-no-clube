@@ -1,0 +1,17 @@
+# TASK-029 R3 · Referência do avanço no PC T
+
+SHA `ae00d0d18262f18439fb0071159b865ccbf87d72`, Ryzen 5 5600GT, 15,37 GiB de RAM, SSD NVMe, Node 26.14.0, npm 11.21.3, PostgreSQL 18.7 e Chromium do Playwright. O catálogo `d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987` foi reaproveitado por exportação exclusiva das tabelas de catálogo, projeção preparada e identidades de catálogo. A restauração ocorreu em clusters exclusivos 55457 e 55458, com validações e triggers ativos. A conferência retornou 3.326 clubes, 78.405 ocorrências, 8.232 partidas modelo, projeção 1 e regra 2. A cópia começou sem contas ou saves. O cluster que forneceu o catálogo foi consultado em leitura.
+
+Cinco carreiras com a mesma semente, mesmo clube e 28 avanços preparatórios reais chegaram a 29/07/2027 na revisão 58. O Chromium executou três cliques por carreira, até dia comum, fechamento e virada civil. Relógio monotônico do navegador desde clique confiável até data e caixa coerentes e botão disponível. As prévias de calendário e competição foram aferidas separadamente no mesmo relógio. Os spans do worker e o commit foram associados pelo job, sem subtrair relógios de processos diferentes. O monitor observou 0 HTTP 5xx nos 15 cliques. [Amostras sanitizadas](avanco-referencia.json)
+
+| Clique até central e prévias utilizáveis | Primeira passagem | Mediana | Máximo | Maior transação do worker |
+| --- | ---: | ---: | ---: | ---: |
+| Dia comum para 30/07 | 565,6 ms | 494,7 ms | 565,6 ms | 70,7 ms |
+| Fechamento para 31/07 | 2.768,0 ms | 2.964,8 ms | 4.527,1 ms | 3.904,8 ms |
+| Virada civil para 01/08 | 359,0 ms | 455,7 ms | 515,2 ms | 52,3 ms |
+
+A primeira passagem é o primeiro uso medido no Chromium. O preparo já havia acessado o PostgreSQL. Os cinco pares de data, revisão e caixa coincidiram por cenário. As revisões foram 60, 699 e 701. O máximo do dia comum deixou 934,4 ms diante de 1.500 ms. O fechamento deixou 472,9 ms diante do teto financeiro de 5.000 ms. Se o mesmo custo de fechamento ocorrer em data com jogos da IA, o orçamento combinado já estaria excedido em 3.027,1 ms. A publicação oficial de jogos não participa deste cronômetro.
+
+No fechamento, `recurringCandidate` levou 633,3–1.248,9 ms e `recurringContracts` levou 615,1–917,5 ms dentro da transação. A competência de julho não tinha partidas autorizadas em 31/07 na carreira observada. A agenda nativa registrou dez partidas para 01/08, que é a data da prova de carga esportiva. O inventário de datas dos 8.232 templates desta projeção encontrou zero partidas em último dia de mês. O teste de aceitação da publicação financeira com jogos precisa de uma agenda autorizada que contenha esse caso ou de um cenário integrado de QA explicitamente sintético.
+
+Para reproduzir, provisionar apenas QA descartável, restaurar e verificar o catálogo, confirmar portas, papéis e identificadores e gerar carreiras descartáveis com `backend/tests/qa/match-simulation-r3-clock-fixture.ts`. O manifesto de login temporário fica fora do Git. O spec `frontend/tests/manual/task029-clock-reference.spec.ts` pode ser executado pela configuração Playwright do projeto copiando-o temporariamente para `frontend/tests/e2e` do checkout de QA. Configure `FUTEBAS_TASK029_CLOCK_MANIFEST`, `FUTEBAS_TASK029_CLOCK_OUTPUT`, `E2E_USE_OFFICIAL_CATALOG=1`, `E2E_C5_STAGE_LOG_PATH`, portas HTTP isoladas e os bancos de teste no processo. Nesta prova, `FUTEBAS_AI_PREPARE_BACKGROUND=0` reproduziu o cenário de referência da TASK-028 sem antecipação financeira.

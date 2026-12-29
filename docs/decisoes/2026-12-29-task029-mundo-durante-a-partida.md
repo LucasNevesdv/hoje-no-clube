@@ -22,9 +22,20 @@ Se a aba fechar, o processamento autorizado continua ou retoma o mesmo manifesto
 
 ## Prova e limites
 
-Os limites permanentes do fluxo comum são 1.500 ms até a central utilizável e 5.000 ms no fechamento financeiro. A apresentação da partida do gestor é de aproximadamente dez segundos reais. Seu término só pode revelar uma visão completa. As partidas da IA não têm duração visual nem espera artificial.
+O aditivo da TASK-029 usa um orçamento por ação, contado desde o clique até o estado utilizável. A apresentação e o processamento mundial compartilham o mesmo relógio.
 
-A TASK-029 comprova o cálculo isolado, a equivalência dos fatos e os custos de carga representativa. As TASK-032 e TASK-033 são responsáveis por provar a experiência integrada no PostgreSQL, worker, API e navegador. As TASK-065, TASK-069, TASK-071 e TASK-075 exercitam decisões da IA, cobertura dos países, desempenho e continuidade em temporadas completas.
+| Medida | Limite |
+| --- | ---: |
+| Clique em Jogar até o confronto do gestor começar com a cronologia real | 1.000 ms |
+| Do mesmo clique até o processamento mundial elegível com rodada e classificação prontas | 8.000 ms de objetivo interno |
+| Do mesmo clique até fim da partida e mundo confirmado, disponível para sair | 10.000 ms |
+| Do apito final ou saída imediata até resultados e classificação interativos na revisão confirmada | 200 ms |
+| Clique em Avançar um dia sem jogo do gestor até data, caixa e jogos confirmados e central utilizável | 1.500 ms totais |
+| Fechamento financeiro | 5.000 ms históricos, além da verificação de 1.500 ms para a ação combinada com jogos de IA e sem partida do gestor |
+
+O caminho automático reserva os últimos 200 ms dos 10 s para a rodada. Se o jogador quiser permanecer na partida, o tempo voluntário fica fora da medição. Pausa, intervenção e saída antecipada são casos de aceite separados. A confirmação pode avançar durante essas ações quando o trabalho for independente. As partidas da IA são executadas na velocidade do motor.
+
+A TASK-029 mede o preparo e o cálculo agrupados, a equivalência dos fatos, a persistência representativa em QA e a referência do avanço existente. As TASK-032 e TASK-033 verificam a publicação oficial e a experiência integrada pelo clique em Chromium com PostgreSQL, worker e API reais. As TASK-065, TASK-069, TASK-071 e TASK-075 exercitam decisões da IA, cobertura dos países, desempenho e continuidade em temporadas completas.
 
 O caminho integrado deve medir preparação de entradas, CPU, transporte, escrita, commit, publicação e consulta separadamente. Formações recomendadas custam CPU mesmo com o elenco pré-carregado. Preparação agrupada pode reutilizar dados por clube, identidade de revisão, escalação efetiva e contexto da competição, com invalidação quando qualquer base mudar. Workers limitados só devem ser adotados após comparar vazão, latência e memória com transporte efetivo. A confirmação não mantém uma conexão por partida ou uma transação aberta durante a apresentação. [Decisão do primeiro adendo](2026-12-29-task029-simulacao-mundial-e-desempenho.md)
 

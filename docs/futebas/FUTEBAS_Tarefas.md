@@ -1644,8 +1644,8 @@ Delegar contratações ou gestão diária ao treinador; botão de trocar atleta 
 
 ### Critérios de aceite verificáveis
 
-- Concluir o mundo preferencialmente até o oitavo segundo da apresentação. Visões de rodada declarada concluída vêm de uma revisão completa. Desconexão, falha e clique duplo reaproveitam a mesma tentativa e preservam a última visão íntegra.
-- A ordem de execução ou de retry preserva o mesmo resultado e as mesmas consequências. A integração preserva dia comum de até 1.500 ms e fechamento financeiro de até 5.000 ms até a central utilizável.
+- Contar o mesmo relógio a partir do clique em Jogar. O mundo elegível tem objetivo interno de 8.000 ms e a partida deve terminar com mundo confirmado e disponível em até 10.000 ms. Visões de rodada concluída vêm de uma revisão completa. Desconexão, falha e clique duplo reaproveitam a mesma tentativa e preservam a última visão íntegra.
+- A ordem de execução ou de retry preserva o mesmo resultado e as mesmas consequências. Avançar sem jogo do gestor confirma data, caixa, jogos e central em até 1.500 ms completos. Meça também o teto histórico de 5.000 ms no fechamento financeiro. Se o fechamento incluir jogos da IA sem partida do gestor, a ação combinada tem teto de 1.500 ms. Registre os dois resultados e meça a virada civil separadamente.
 - Duplo clique confirma um resultado e um conjunto de prêmios
 - Queda após resultado não perde nem repete salário/prêmio
 - Cancelar resposta HTTP não permite rerrolar a mesma partida oficial
@@ -1682,7 +1682,7 @@ Modalidade de ressimular resultado confirmado; bilheteria duplicada; longas tran
 
 ### Critérios de aceite verificáveis
 
-- Após o encerramento visual, a rodada transita com objetivo de até 200 ms e a classificação fica disponível. A jornada normal apresenta resultados e central sem etapa adicional de espera. Recarregar retoma a apresentação sem antecipar dados da partida.
+- Pelo clique em Jogar no Chromium, a partida correta começa em até 1.000 ms com a cronologia real. A apresentação termina até 9.800 ms na transição automática e a rodada fica interativa até 200 ms após o apito final ou a saída imediata, dentro dos 10.000 ms do clique inicial. Classificação e rodada refletem a mesma revisão confirmada. Teste também a saída antecipada, quando disponível, e a retomada por recarga sem antecipar dados da partida.
 - Os atrasos da apresentação pertencem ao cliente da partida do clube do gestor. O cálculo do motor e os resultados dos demais clubes continuam disponíveis sem esperar a animação.
 - A prévia do próximo jogo e o pré-jogo resolvem os escudos dos dois clubes pelos IDs reais de mandante e visitante, usando o componente e o acervo da TASK-017.1.
 - A prévia Próxima partida usa confronto e escudos válidos, mando, posições na liga e forças reais de defesa, meio-campo e ataque do save.

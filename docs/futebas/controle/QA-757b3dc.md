@@ -4,6 +4,12 @@
 **Evidência recebida:** [auditoria independente](../../decisoes/auditoria-independente-757b3dc.md), [pacote QA](../../entregas/evidencias/QA-757b3dc/FUTEBAS_QA_PC2_757b3dc.zip) e [protocolo permanente](../../decisoes/2026-12-13-protocolo-qa-por-task-e-60-temporadas.md).
 **Registro:** os 43 achados originais permanecem rastreados. O status da evidência externa descreve a VM auditada; os 21 achados do primeiro lote foram corrigidos e validados no PC 2. Na revisão corretiva do PC 1, QA-05 foi rechecado e QA-44/QA-45 foram reproduzidos, corrigidos e validados. Os 22 achados originais ainda pendentes continuam nos lotes próprios. Nenhum achado é considerado resolvido só por estar registrado.
 
+## TASK-029 R3 · PC T
+
+- **A/B/C · REPRODUZIDOS.** A saída do goleiro provocou 402 gols em 402 chutes no alvo. A leitura compacta admitiu os cinco pacotes adulterados do baseline. A diferença sintética 85 × 35 saturou a probabilidade de chance do lado mais fraco nas três séries. A candidata foi verificada com os casos adversariais e o corpus oficial. [Reprodução](../../entregas/evidencias/TASK-029/r3/qa-baseline.md) · [QA da candidata](../../entregas/evidencias/TASK-029/r3/qa-candidata.md)
+- **R3-B-ASTRA-01 a 04 · REPRODUZIDOS EM REVISÃO INDEPENDENTE.** O GPT-6.3 Astra bloqueou `3bdf533` por repetição indevida de um cobrador, origem de primeira posse impossível, decisão por pênaltis com placar decisório incompatível e troca implícita de goleiro sem contexto. [Parecer e casos](../../entregas/evidencias/TASK-029/r3/astra-rodada-1.md)
+- **Orçamento do dia · REFERÊNCIA MEDIDA.** Cinco carreiras em PostgreSQL isolado e 15 cliques Chromium no SHA `ae00d0d`. A confirmação com prévias levou no máximo 565,6 ms no dia comum, 4.527,1 ms no financeiro e 515,2 ms na virada civil. A referência ainda é o fluxo sem publicação mundial. [Amostras da linha de base](../../entregas/evidencias/TASK-029/r3/aditivo/avanco-referencia.md)
+
 ## TASK-024 — QA PC 2, 27/12/2026 (candidato atual)
 
 - **QA24-PERF-24 / S1 / REPRODUZIDO, CORRIGIDO E MEDIDO:** o fechamento oficial do caminho anterior excedia 10 s, chegando a 46.575 ms no PC 2. O processamento compacto por clube IA/competência e a escrita em lote passaram 369 avanços reais no Chromium com 3.326 clubes, três séries anuais e três cruzadas; piores dias comuns 1.230/1.138 ms, piores fechamentos 8.073/8.141 ms, zero violações. [Dados brutos e resumo verificável](../../entregas/evidencias/TASK-024/pc2-c5/final-parallel-summary.json). Aceite técnico depende dos gates restantes e do parecer independente.
