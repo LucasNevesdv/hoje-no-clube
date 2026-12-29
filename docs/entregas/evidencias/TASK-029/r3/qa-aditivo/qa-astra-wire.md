@@ -37,3 +37,62 @@ O grupo de 500 confirmou todos os pares abaixo de 1.500 ms. Os dez ensaios de es
 Na carreira oficial isolada de 31/07 → 01/08, os cinco pares de 10 partidas entre 20 clubes usaram 13 consultas de preparação e 6 de revalidação, incluindo a fronteira transacional. A primeira execução chegou ao commit em 241,8 ms. As nove seguintes levaram 61,7–75,5 ms. A validação anterior à escrita custou 3,2–5,8 ms e a leitura integral ficou entre 66,1 e 248,7 ms. A fonte 55458 permaneceu somente leitura. A jornada Chromium de data, caixa e próximo clique é medida em outro ensaio.
 
 Os dados brutos estão em `qa-astra-wire-pareados.json` e `qa-astra-wire-oficial.json`. São do desenho conservador com decoder integral no consumidor e devem ser comparados separadamente de novas alternativas.
+
+## Validação no worker e conferência na fronteira
+
+O caminho com atestado mantém a validação integral no worker, com o `MatchInput` congelado, antes de transferir cada bloco. O consumidor pede à infraestrutura uma cópia exclusiva dos bytes autenticados. Confere a carreira, a data, as duas revisões, as fixtures, as versões, a semente e a identidade da tentativa antes de extrair as linhas do bloco. O SQL recebe apenas frações da cópia validada. O consumidor escolhe o caminho integral para objetos de origem sem atestado. O relógio de prontidão do gestor usa a conclusão da conferência e aceita a fixture de mandante ou visitante.
+
+A prova cobriu alterações de bytes, versão, estatísticas, identidade, ordem e semente, além do uso em uma carreira/revisão distinta. Um clone com digest criado pelo chamador foi tratado como sem atestado e a cronologia inválida foi rejeitada. Um clone válido e as oito entregas da factory de teste seguiram pelo decoder integral. A falha injetada no último bloco manteve a publicação invisível até que a nova execução entregasse todos os resultados válidos.
+
+~~~powershell
+node --import tsx backend/tests/qa/match-simulation-r3-qa-publication.ts 55450 futebas_t029r3qa55450 witness-faults 0 0 C:/w/t029r3-runs/qa-astra-witness-green.json
+~~~
+
+### Cinco pares com o atestado habilitado
+
+As duas cargas de estresse usaram quatro threads, um gravador, blocos de 64 e TOAST LZ4. As 340 entregas chegaram pelo caminho com atestado e tiveram paridade de bytes por identidade. O decoder pleno correu nas threads, com o elenco congelado. A coluna de validação nas threads soma seus tempos; essa soma inclui trabalho simultâneo.
+
+| Partidas × método | Mediana até commit | Pior até commit | Validação nas threads, mediana da soma | Verificação no coordenador, mediana | Pior até reler e auditar |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 500 × UNNEST | 677,2 ms | 819,7 ms | 356,5 ms | 16,9 ms | 1.026,8 ms |
+| 500 × VALUES | 614,9 ms | 643,3 ms | 351,0 ms | 14,9 ms | 918,6 ms |
+| 1.663 × UNNEST | 2.027,7 ms | 2.048,6 ms | 1.095,3 ms | 60,7 ms | 2.700,0 ms |
+| 1.663 × VALUES | 2.025,4 ms | 2.060,4 ms | 1.153,1 ms | 61,3 ms | 2.663,5 ms |
+
+As dez execuções de 1.663 partidas sintéticas excederam 1.500 ms, com menor valor de 1.902,6 ms. O RSS máximo observado nos limites dos blocos foi 953 MiB. Este caminho inclui preparação de elenco, cálculo dos jogos, validação, transferência e gravação real no banco de QA. A jornada do calendário e o navegador têm relógios próprios.
+
+Na agenda oficial de 10 jogos em 01/08, os cinco pares produziram 20 blocos atestados. O commit durável levou 66,4–240,2 ms, com primeira execução de 240,2 ms e pior aquecida de 80,1 ms. A releitura integral levou 72,5–247,3 ms. A verificação no coordenador custou 0,4–1,2 ms. O reader usou a sexta carreira de QA como fonte, em transação somente leitura. A conclusão foi aferida na projeção do cluster 55450.
+
+Dados brutos em `qa-astra-witness-integridade.json`, `qa-astra-witness-pareados.json` e `qa-astra-witness-oficial.json`. As medições anteriores no mesmo relatório preservam o caminho conservador de comparação.
+
+### Blocos de 32, reposição antes da entrega e dois gravadores
+
+A montagem da entrada sintética e a seleção esportiva continuaram dentro do cronômetro. A construção redundante de elencos só para obter a identidade e a semente da tentativa foi retirada. No mesmo produto e banco, a comparação direta com a construção anterior preservou o digest em 10 e 33 confrontos para blocos de 16, 32 e 64, com ambos os gravadores SQL. A sonda de gravador lento registrou até dois blocos pendentes, sem novas submissões nos 125 ms de espera após a entrega.
+
+O piloto de 1.663 comparou tamanhos 16, 32 e 64, um gravador em cada opção, e 32 com dois gravadores. Todo o corpus teve o mesmo digest e 506.784 eventos. Cada configuração teve um par, com UNNEST primeiro.
+
+| Bloco × gravadores | UNNEST até o commit | VALUES até o commit |
+| --- | ---: | ---: |
+| 16 × 1 | 2.092,7 ms | 1.771,9 ms |
+| 32 × 1 | 2.110,9 ms | 1.868,7 ms |
+| 64 × 1 | 2.119,1 ms | 1.734,8 ms |
+| 32 × 2 | 2.085,6 ms | 1.849,4 ms |
+
+A qualificação escolheu 32 com dois gravadores pelo menor máximo observado no piloto. A diferença de 7,2 ms sobre 16 com um gravador é pequena e a amostra do piloto não estabelece superioridade estatística. A série qualificada usou cinco pares com ordem alternada, quatro threads e TOAST LZ4 na projeção de QA. Todas as 680 entregas seguiram pelo caminho atestado. Os dois gravadores mantiveram a durabilidade e a visibilidade atômica da rodada.
+
+| Partidas × método | Mediana até commit | Melhor–pior até commit | Pior com releitura integral |
+| --- | ---: | ---: | ---: |
+| 500 × UNNEST | 558,6 ms | 533,2–832,2 ms | 1.056,3 ms |
+| 500 × VALUES | 543,8 ms | 517,8–580,7 ms | 765,1 ms |
+| 1.663 × UNNEST | 1.755,9 ms | 1.745,6–1.935,1 ms | 2.543,5 ms |
+| 1.663 × VALUES | 1.733,3 ms | 1.718,3–1.744,2 ms | 2.507,4 ms |
+
+Os dez ensaios de 500 ficaram abaixo de 1.500 ms até o commit. Os dez de 1.663 excederam esse valor, antes de incluir o calendário e o navegador. O RSS máximo observado nos limites dos blocos foi 931,4 MiB. O WAL em 1.663 variou de 11.679.792 a 11.735.224 bytes. A verificação no coordenador teve mediana de 72,7 ms em UNNEST e 72,1 ms em VALUES; o decoder integral nas threads somou 1.151,4 e 1.133,8 ms de mediana, respectivamente. Esses tempos de threads e de gravações paralelas são somas e podem se sobrepor.
+
+Os quatro pilotos estão nos JSON `qa-configuracao-pilot-*.json`. Os cinco pares por volume estão em `qa-configuracao-pairs-32w2.json`.
+
+~~~powershell
+$env:FUTEBAS_QA_MATCH_TOAST='lz4'
+$env:FUTEBAS_QA_MATCH_WRITERS='2'
+node --import tsx backend/tests/qa/match-simulation-r3-qa-publication.ts 55450 futebas_t029r3qa55450 pipeline-world 500,1663 5 C:/w/t029r3-runs/qa-final-pairs-32w2.json 32
+~~~

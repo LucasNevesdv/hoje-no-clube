@@ -1,0 +1,47 @@
+{
+  "catalog": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "date": "2027-08-01",
+  "storage": "catalog_base_v2",
+  "scopeMode": "all",
+  "cpu": "AMD Ryzen 5 5600GT with Radeon Graphics",
+  "node": "v26.14.0",
+  "report": [
+    {
+      "size": 1663,
+      "clubCount": 3326,
+      "digest": "ef03c8e9311fa4ac5d03b9c07938cfedc49895a601e7dcd6359e7320c605b097",
+      "exactTeams": true,
+      "samples": [
+        {
+          "run": 1,
+          "baseline": {
+            "wallMs": 28105.6027,
+            "cpuMs": 19686,
+            "rssBefore": 88735744,
+            "rssAfter": 226181120,
+            "heapBefore": 18334360,
+            "heapAfter": 81395448
+          },
+          "grouped": {
+            "wallMs": 2887.4856,
+            "cpuMs": 2313,
+            "rssBefore": 226181120,
+            "rssAfter": 352755712,
+            "heapBefore": 81401200,
+            "heapAfter": 218462016
+          },
+          "motor": {
+            "wallMs": 1395.4682999999968,
+            "cpuMs": 1594,
+            "rssBefore": 353812480,
+            "rssAfter": 357212160,
+            "heapBefore": 227869720,
+            "heapAfter": 232076472
+          },
+          "combinedMs": 4282.953899999997,
+          "simulated": 1663
+        }
+      ]
+    }
+  ]
+}

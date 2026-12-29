@@ -81,7 +81,7 @@ async function sample(day: PreparedMatchDay, pool: MatchBlockExecutor) {
   let firstMs: number | null = null, managerMs: number | null = null, peakRss = memory.rss, peakHeap = memory.heapUsed;
   let recommendations = 0, hits = 0, invalidated = 0, events = 0, matches = 0, bytes = 0;
   let adaptations = 0, adaptationHits = 0;
-  let preparationMs = 0, simulationMs = 0, packingMs = 0, maxQueueMs = 0;
+  let preparationMs = 0, simulationMs = 0, packingMs = 0, validationMs = 0, maxQueueMs = 0;
   const buffers: ArrayBuffer[] = [];
   for await (const block of executeMatchDay(day, { attempts, blockSize }, pool)) {
     const time = performance.now() - start;
@@ -103,6 +103,7 @@ async function sample(day: PreparedMatchDay, pool: MatchBlockExecutor) {
     preparationMs += metrics.preparationMs;
     simulationMs += metrics.simulationMs;
     packingMs += metrics.packingMs;
+    validationMs += metrics.validationMs ?? 0;
     maxQueueMs = Math.max(maxQueueMs, metrics.queueMs ?? 0);
   }
   const wallMs = performance.now() - start;
@@ -123,7 +124,7 @@ async function sample(day: PreparedMatchDay, pool: MatchBlockExecutor) {
   assert.equal(byMatch.size, attempts.size);
   const digest = createHash("sha256").update(JSON.stringify([...byMatch.entries()].sort(([left], [right]) => left.localeCompare(right)))).digest("hex");
   return { wallMs, cpuMs: (user + system) / 1000, firstMs, managerMs, recommendations, hits, invalidated, adaptations, adaptationHits, matches, events, bytes,
-    preparationMs, simulationMs, packingMs, maxQueueMs, rssBefore: memory.rss, peakRss, heapBefore: memory.heapUsed, peakHeap,
+    preparationMs, simulationMs, packingMs, validationMs, maxQueueMs, rssBefore: memory.rss, peakRss, heapBefore: memory.heapUsed, peakHeap,
     digest, digestMs: performance.now() - digestStart };
 }
 

@@ -6,6 +6,10 @@ import {
 } from "../../src/modules/match-simulation/domain/index.js";
 import { resolveSport } from "../../src/modules/match-simulation/domain/resolve-sport.js";
 
+import type { DayMatchAttempt, MatchDayBlockResult } from "../../src/modules/match-simulation/application/match-day-execution.js";
+import type { MatchDayIdentity } from "../../src/modules/match-simulation/application/match-day-preparation.js";
+import { copyValidatedMatchWorkerBlock } from "../../src/modules/match-simulation/infrastructure/match-worker-pool.js";
+import { wireFacts } from "./match-simulation-r3-qa-publication-wire.js";
 const schema = "qa_task029_day";
 export const projectionSql = [
   "CREATE SCHEMA IF NOT EXISTS " + schema,
@@ -92,6 +96,19 @@ export interface PublicationReply {
 
 export type WriterMethod = "unnest" | "values";
 
+interface WorkerBinding {
+  day: MatchDayIdentity;
+  fixtures: ReadonlyMap<string, MatchFixture>;
+  attempts: ReadonlyMap<string, DayMatchAttempt>;
+}
+
+type SQLResult = readonly [match: string, homeGoals: number, awayGoals: number, events: number, payload: Buffer];
+
+function checkVersions(attempt: ProjectionAttempt, fact: WireFact): void {
+  if (fact.engine !== attempt.engine || fact.params !== attempt.params || fact.packet !== attempt.packet) {
+    throw new Error("qa_versions");
+  }
+}
 export function projectionStore(pool: Pool) {
   const key = (attempt: ProjectionAttempt) => [attempt.account, attempt.save, attempt.request];
   const tx = async <T>(run: (client: PoolClient) => Promise<T>) => {
@@ -136,11 +153,11 @@ export function projectionStore(pool: Pool) {
 
   async function stageWire(attempt: ProjectionAttempt, facts: readonly WireFact[], method: WriterMethod, onValidated?: () => void) {
     if (!facts.length) return { result: 0, commitMs: 0, validationMs: 0 };
-    if (new Set(facts.map(fact => fact.match)).size !== facts.length) throw new Error("qa_duplicate_in_block");
+    checkUnique(facts);
     const beginValidation = performance.now();
     const records = facts.map(fact => {
       const { match, engine, params, packet, homeGoals, awayGoals, events, input, fixture, summary } = fact;
-      if (engine !== attempt.engine || params !== attempt.params || packet !== attempt.packet) throw new Error("qa_versions");
+      checkVersions(attempt, fact);
       const scheduled = input?.fixture ?? fixture;
       if (scheduled) assert.equal(calendarMatchKey(scheduled), match);
       // Own and validate the bytes passed to PostgreSQL. The parser's events are discarded one match at a time.
@@ -176,6 +193,60 @@ export function projectionStore(pool: Pool) {
     });
     const validationMs = performance.now() - beginValidation;
     onValidated?.();
+    return { ...await writeRows(attempt, records, method), validationMs };
+  }
+
+  function checkUnique(facts: readonly WireFact[]) {
+    if (new Set(facts.map(fact => fact.match)).size !== facts.length) throw new Error("qa_duplicate_in_block");
+  }
+
+  async function stageBlock(attempt: ProjectionAttempt, block: MatchDayBlockResult, binding: WorkerBinding,
+    method: WriterMethod, onValidated?: (matches: readonly string[]) => void) {
+    const beginVerification = performance.now();
+    const proof = copyValidatedMatchWorkerBlock(block);
+    const facts = wireFacts(block, binding.fixtures, proof);
+    checkUnique(facts);
+    if (proof) {
+      const { scope, date, worldDate, catalogVersion, saveRevision, calendarRevision, managerClubId } = binding.day;
+      assert.deepEqual(proof.day, { scope, date, worldDate, catalogVersion, saveRevision, calendarRevision, managerClubId },
+        "O bloco atestado pertence a outra revisão, data ou carreira");
+      assert.equal(block.manager, proof.manager);
+      assert.equal(proof.jobs.length, facts.length);
+    }
+    assert.equal(attempt.target, binding.day.date);
+    const summaries = proof?.summaries ?? block.summaries;
+    for (const [index, fact] of facts.entries()) {
+      const expected = binding.attempts.get(fact.match);
+      assert(expected && fact.fixture);
+      assert.equal(summaries[index]!.attemptId, expected.attemptId);
+      checkVersions(attempt, fact);
+      assert.equal(fact.engine, expected.versions?.engineVersion ?? attempt.engine);
+      assert.equal(fact.params, expected.versions?.parametersVersion ?? attempt.params);
+      if (proof) {
+        const job = proof.jobs[index]!;
+        assert.deepEqual(job.fixture, fact.fixture);
+        assert.equal(job.attemptId, expected.attemptId);
+        assert(job.seedHex === expected.seedHex, "O bloco atestado diverge da semente da tentativa");
+        assert.equal(job.engineVersion, fact.engine);
+        assert.equal(job.parametersVersion, fact.params);
+      }
+      const managed = fact.fixture.homeClubId === binding.day.managerClubId || fact.fixture.awayClubId === binding.day.managerClubId;
+      assert.equal(block.manager, managed, "O bloco não corresponde à partida prioritária");
+    }
+    const validated = () => onValidated?.(facts.map(fact => fact.match));
+    const verificationMs = performance.now() - beginVerification;
+    if (!proof) {
+      const stored = await stageWire(attempt, facts, method, validated);
+      return { ...stored, verificationMs, facts, path: "decoder" as const };
+    }
+    const records: SQLResult[] = facts.map(({ match, homeGoals, awayGoals, events, payload }) =>
+      [match, homeGoals, awayGoals, events, payload]);
+    validated();
+    return { ...await writeRows(attempt, records, method), verificationMs, validationMs: 0, facts, path: "witness" as const };
+  }
+
+  async function writeRows(attempt: ProjectionAttempt, records: readonly SQLResult[], method: WriterMethod) {
+    if (!records.length) return { result: 0, commitMs: 0 };
     const params: unknown[] = [...key(attempt)];
     const incoming = method === "unnest" ?
       "SELECT * FROM unnest($4::text[], $5::int[], $6::int[], $7::int[], $8::bytea[])" :
@@ -187,7 +258,7 @@ export function projectionStore(pool: Pool) {
     if (method === "unnest") [0, 1, 2, 3, 4].forEach(index => params.push(records.map(row => row[index])));
     else records.forEach(row => params.push(...row));
 
-    const stored = await tx(async client => {
+    return tx(async client => {
       const header = await client.query("SELECT 1 FROM " + schema + ".attempt WHERE account=$1 AND save=$2 AND request=$3 " +
         "AND reply IS NULL AND (revision,target,engine,params,packet)=($4,$5,$6,$7,$8) FOR SHARE",
         [...key(attempt), attempt.revision, attempt.target, attempt.engine, attempt.params, attempt.packet]);
@@ -198,10 +269,9 @@ export function projectionStore(pool: Pool) {
         "SELECT $1,$2,$3,incoming.* FROM incoming ON CONFLICT(account,save,request,match) DO UPDATE " +
         "SET home_goals=EXCLUDED.home_goals WHERE (previous.home_goals,previous.away_goals,previous.events,previous.payload)=" +
         "(EXCLUDED.home_goals,EXCLUDED.away_goals,EXCLUDED.events,EXCLUDED.payload)", params);
-      if (insert.rowCount !== facts.length) throw new Error("qa_conflicting_block");
-      return facts.length;
+      if (insert.rowCount !== records.length) throw new Error("qa_conflicting_block");
+      return records.length;
     });
-    return { ...stored, validationMs };
   }
 
   async function publish(attempt: ProjectionAttempt) {
@@ -265,5 +335,5 @@ export function projectionStore(pool: Pool) {
     return pool.query("DELETE FROM " + schema + ".scope WHERE account=$1 AND save=$2", [scope.account, scope.save]);
   }
 
-  return { open, prepare, stage, stageWire, publish, read, points, clear };
+  return { open, prepare, stage, stageWire, stageBlock, publish, read, points, clear };
 }

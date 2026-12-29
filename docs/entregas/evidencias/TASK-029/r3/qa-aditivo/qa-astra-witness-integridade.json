@@ -1,0 +1,92 @@
+{
+  "identity": {
+    "cluster": "futebas_t029r3qa55450",
+    "port": "55450",
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "full_page_writes": "on",
+    "saves": 0,
+    "accounts": 0
+  },
+  "node": "v26.14.0",
+  "mode": "witness-faults",
+  "compression": "pglz",
+  "checks": {
+    "corruptionRejected": true,
+    "wrongDateAndVersionRejected": true,
+    "incompleteReadInvisible": true,
+    "sqlAtomicBlock": true,
+    "sameBlockReplayed": true,
+    "staleRevisionRejected": true,
+    "foreignScopeRejected": true,
+    "replayFromNewProcess": true,
+    "lostResponseReplayed": true,
+    "doubleClickPublicationEffects": 1,
+    "unresolvedDependencyRejected": true,
+    "stored": {
+      "readMs": 1.7619999999999436,
+      "decodeMs": 2.5096999999999525,
+      "bytes": 35220,
+      "events": 1228,
+      "digest": "870012e66e4490b95570f24f3b977d2823bf773d413cf9e95bf47145379b89b2"
+    }
+  },
+  "workerChecks": {
+    "attempted": 14,
+    "threadsCreated": 3,
+    "injectedSlowWriterMs": 125,
+    "submissions": 8,
+    "interruptedThreadRecovered": true,
+    "exactBufferParity": true,
+    "invisibleWhileWriterDelayed": true,
+    "queueBound": 2,
+    "factoryFallbackBlocks": 8
+  },
+  "wireChecks": {
+    "unchanged": {
+      "revision": "1",
+      "game_date": "2027-07-28",
+      "cash": "1000000",
+      "staged": 0,
+      "published": 0,
+      "standings": 0
+    },
+    "away": {
+      "managerReadyMs": 4.303299999999808,
+      "matches": 2
+    },
+    "cup": {
+      "seedIndex": 79403,
+      "rejectedSummaries": 3,
+      "rejectedWinnerOutsideFixture": true,
+      "confirmed": 1,
+      "extraTime": {
+        "homeGoals": 1,
+        "awayGoals": 1
+      },
+      "penalties": {
+        "homeGoals": 1,
+        "awayGoals": 3
+      },
+      "events": 396
+    }
+  },
+  "witnessChecks": {
+    "forgedBytesRejected": true,
+    "forgedVersionRejected": true,
+    "forgedStatisticsRejected": true,
+    "forgedIdentityRejected": true,
+    "wrongScopeAndRevisionRejected": true,
+    "wrongSeedRejected": true,
+    "changedOrderRejected": true,
+    "forgedDigestOnCloneRejected": true,
+    "validClonePath": "decoder",
+    "untrustedDecoderMs": 0.6983000000000175,
+    "authenticatedBlockPath": "witness",
+    "authenticatedVerificationMs": 0.10850000000004911,
+    "lastBlockFailureInvisible": true,
+    "recoveredMatches": 3,
+    "digest": "44ebc789e47113d67522c77f3c0e3937225941377c645da0600b6db2eb127577"
+  },
+  "rows": []
+}

@@ -1,0 +1,53 @@
+{
+  "source": "official",
+  "catalog": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "clubs": 3326,
+  "players": 78348,
+  "cpu": "AMD Ryzen 5 5600GT with Radeon Graphics",
+  "node": "v26.14.0",
+  "inputWallMs": 1235.588,
+  "variant": "candidate",
+  "cold": {
+    "wallMs": 439.05269999999996,
+    "cpuMs": 594,
+    "rssBefore": 215863296,
+    "rssAfter": 239079424,
+    "heapBefore": 105536304,
+    "heapAfter": 113388936
+  },
+  "resultHash": "433979cf44e290f635d05688824b66f904f810aecaa0cebefd000791cc980318",
+  "samples": [
+    {
+      "wallMs": 522.9081999999999,
+      "cpuMs": 609,
+      "rssBefore": 246820864,
+      "rssAfter": 252448768,
+      "heapBefore": 120128112,
+      "heapAfter": 144146920
+    },
+    {
+      "wallMs": 539.8143,
+      "cpuMs": 578,
+      "rssBefore": 252211200,
+      "rssAfter": 258924544,
+      "heapBefore": 127403176,
+      "heapAfter": 126136176
+    },
+    {
+      "wallMs": 616.1556,
+      "cpuMs": 687,
+      "rssBefore": 258887680,
+      "rssAfter": 265134080,
+      "heapBefore": 139401872,
+      "heapAfter": 136491912
+    },
+    {
+      "wallMs": 644.3631,
+      "cpuMs": 641,
+      "rssBefore": 265134080,
+      "rssAfter": 271785984,
+      "heapBefore": 149744392,
+      "heapAfter": 145992120
+    }
+  ]
+}

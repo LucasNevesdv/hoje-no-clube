@@ -43,8 +43,12 @@ export function syntheticDay(size: number, start: number, publication: Projectio
 
 const divider = Buffer.from(',"timeline":');
 
-export function wireFacts(block: MatchDayBlockResult, fixtures: ReadonlyMap<string, MatchFixture>): WireFact[] {
-  const source = Buffer.from(block.compact);
+export function wireFacts(block: MatchDayBlockResult, fixtures: ReadonlyMap<string, MatchFixture>, owned?: {
+  bytes: Buffer; summaries: MatchDayBlockResult["summaries"]; eventCount: number
+}): WireFact[] {
+  const source = owned?.bytes ?? Buffer.from(block.compact);
+  const summaries = owned?.summaries ?? block.summaries;
+  const eventCount = owned?.eventCount ?? block.metrics.eventCount;
   const facts: WireFact[] = [];
   let start = 0;
   while (start < source.length) {
@@ -56,7 +60,7 @@ export function wireFacts(block: MatchDayBlockResult, fixtures: ReadonlyMap<stri
     const header = JSON.parse(source.toString("utf8", start, prefixEnd) + "}") as {
       matchId: string; editionId: string; attemptId: string; eventCount: number
     };
-    const summary = block.summaries[facts.length];
+    const summary = summaries[facts.length];
     assert(summary);
     assert.equal(header.matchId, summary.matchId);
     assert.equal(header.editionId, summary.editionId);
@@ -76,7 +80,7 @@ export function wireFacts(block: MatchDayBlockResult, fixtures: ReadonlyMap<stri
       events: header.eventCount, payload: data, fixture, summary });
     start = end + 1;
   }
-  assert.equal(facts.length, block.summaries.length);
-  assert.equal(facts.reduce((count, fact) => count + fact.events, 0), block.metrics.eventCount);
+  assert.equal(facts.length, summaries.length);
+  assert.equal(facts.reduce((count, fact) => count + fact.events, 0), eventCount);
   return facts;
 }

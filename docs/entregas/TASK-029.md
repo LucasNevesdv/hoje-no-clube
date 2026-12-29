@@ -1,6 +1,6 @@
 # TASK-029 · Núcleo probabilístico da partida
 
-**Revisão corretiva R3 em andamento.** A candidata e os resultados desta rodada estão registrados separadamente da entrega anterior. [Evidências da R3](evidencias/TASK-029/r3/qa-candidata.md)
+**Revisão corretiva R3 em andamento.** A rodada cobre goleiro emergencial, integridade da cronologia, sensibilidade do motor, independência das partidas e preparo agrupado com prioridade ao gestor. O aditivo mede o orçamento conjunto do avanço e a projeção de QA em PostgreSQL. [Correções esportivas](evidencias/TASK-029/r3/qa-candidata.md) · [Medição do avanço e carga simultânea](evidencias/TASK-029/r3/aditivo/carga-chromium.md) · [Fronteira de publicação testada](evidencias/TASK-029/r3/qa-aditivo/qa-astra-wire.md) · [Limites da integração](../decisoes/2026-12-29-task029-mundo-durante-a-partida.md)
 
 Para executar uma demonstração técnica no checkout da entrega, use:
 
