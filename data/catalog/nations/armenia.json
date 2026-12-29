@@ -2217,13 +2217,12 @@
     "superCup": {
       "decisionRef": "DAT-003-Lucas-2026-12-29",
       "respectEuropeanFixtures": true,
-      "firstFreeDateAfterWinterBreak": true,
       "leagueChampion": "c_3a28df193aa379c9",
       "cupWinner": "c_d1a35ababcb7808b",
       "doubleWinnerReplacement": "cup_runner_up",
       "host": "FFA",
       "drawAfter90": "penalties",
-      "dateRule": "Primeira data disponível na retomada após o inverno, sem conflito com jogos europeus e com descanso mínimo entre inícios de partidas.",
+      "dateRule": "Regra mundial para toda Supercopa ativa. Campeonato e Copa com mesmo vencedor dão a segunda vaga ao vice da Copa. Buscar a primeira data livre para ambos após definir os participantes, a partir da abertura da carreira ou da edição aplicável. As datas de calendário são referências, sem impor espera até uma data fixa. Respeitar descanso, férias, estádio e demais competições. Manter os jogos já realizados e não reativar edições extintas.",
       "sources": [
         {
           "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
@@ -2378,6 +2377,19 @@
         "oneSlotPerClub": true
       },
       "precedence": "Prevalece sobre restrições federativas de acesso e convivência por vínculo. As referências reais, resultados anteriores e regras de sorteio e entrada nas copas nacionais ficam preservados."
+    },
+    "superCupPolicy": {
+      "decisionRef": "Lucas-2026-12-29-supercopa",
+      "doubleWinnerReplacement": "cup_runner_up",
+      "schedule": "first_free_date",
+      "after": "both_qualifiers_known",
+      "respect": [
+        "minimum_rest",
+        "vacations",
+        "other_competitions",
+        "venue_availability"
+      ],
+      "precedence": "Regra mundial para toda Supercopa ativa. Campeonato e Copa com mesmo vencedor dão a segunda vaga ao vice da Copa. Buscar a primeira data livre para ambos após definir os participantes, a partir da abertura da carreira ou da edição aplicável. As datas de calendário são referências, sem impor espera até uma data fixa. Respeitar descanso, férias, estádio e demais competições. Manter os jogos já realizados e não reativar edições extintas."
     }
   }
 }
