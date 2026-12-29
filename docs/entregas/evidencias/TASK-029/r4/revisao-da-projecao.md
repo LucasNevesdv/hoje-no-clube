@@ -1,0 +1,7 @@
+# Receitas, folha e realismo na R4
+
+O GPT-6.3 Astra executou contraprovas em um checkout independente. Para a folha C4, avaliou 80 casos de clube e competência com sobreposição de vínculos, janelas e transferências. A migração 0085 levou 4,466 s na cópia oficial isolada, preservando 54 saves, 78.763 jogadores e 3.409 clubes do catálogo. A aplicação só consulta a projeção. A correção de finais de linha em `a5303f6` preserva no Windows os mesmos bytes verificados pelo registro de migrations.
+
+No SHA `95d665d`, Astra comparou 12.096 casos de datas e receitas. Foram 1.705 parcelas, 5.936 rejeições equivalentes e 4.455 competências sem cobrança. Incluiu bissexto, virada de século, dias 31, vigência, categorias, regras de parcelas, centavos residuais, reconciliação e limite de bigint. Zero divergências. Para essa comparação, leu diretamente os blobs Git de cada revisão.
+
+Na amostra de 100 mil partidas, o revisor recalculou os totais da cauda e as proporções. O resultado de 1,791% de vitórias do time inferior é uma observação da família independente de sementes. O jogador pode perder várias partidas consecutivas ou vencer como azarão em partidas seguidas. A revisão financeira identificou que antecipar apenas a inicialização dos processos esportivos não resolveria os dias populosos aquecidos. O parecer técnico geral continua pendente do cronômetro do navegador. [Experiência esportiva](realismo/experiencia.md) · [Medições financeiras e esportivas](finance/medicoes-c4.md) · [Rodadas anteriores](revisoes.md)

@@ -1,0 +1,164 @@
+{
+  "identity": {
+    "cluster": "7724723439810978440",
+    "read_only": "on"
+  },
+  "evidence": [
+    {
+      "label": "anual",
+      "worldDate": "2027-01-26",
+      "topScheduledDays": [
+        {
+          "date": "2027-01-27",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-02-03",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-02-10",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-02-18",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-03-10",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-03-14",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-03-21",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-04-01",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-04-04",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-04-11",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-04-18",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-04-25",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        }
+      ]
+    },
+    {
+      "label": "cruzado",
+      "worldDate": "2027-07-31",
+      "topScheduledDays": [
+        {
+          "date": "2027-08-01",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-08-04",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-08-08",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-08-15",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-08-25",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-09-01",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-09-05",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-09-12",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-09-19",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-10-07",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-10-10",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        },
+        {
+          "date": "2027-10-17",
+          "scheduled": 10,
+          "editions": 1,
+          "manager": 0
+        }
+      ]
+    }
+  ]
+}
