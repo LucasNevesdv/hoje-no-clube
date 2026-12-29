@@ -71,7 +71,7 @@ export class PostgresDailyFinanceProcessor {
       plan.settlements.length > 0 || plan.overdue.length > 0 || plan.alerts.length > 0;
     const writeStages = changed ? await new PostgresDailyFinanceWriter(tx, this.collectCardinality,
       this.measureDeferredConstraints).write(context, current, plan,
-        compacted.postings, compacted.lateSettlements) : {};
+        loaded.pendingOpenings, compacted.postings, compacted.lateSettlements) : {};
     let transactionIdentity: { backendPid: string; xid: string } | undefined;
     let identityQueryMs = 0;
     if (this.collectTransactionIdentity) {

@@ -7,13 +7,19 @@ import type { FinanceCareer, FinanceStore } from '../../application/ports.js';
 import type { ExistingReceipt } from '../../application/daily-finance-plan.js';
 import { controlledClubAtDue, planDailyRecurringBatches, recurringDueStageEligible,
   type RecurringProgress, type PreparedAiPayrollGroup } from '../../application/daily-recurring-plan.js';
-import type { IndividualSalaryOrigins, MaterializedRecurringInput, RecurringClub, RecurringContracts } from '../../application/recurring-inputs.js';
+import { revenueOriginKey, type IndividualRevenueOrigins, type IndividualSalaryOrigins,
+  type MaterializedRecurringInput, type RecurringClub, type RecurringContracts } from '../../application/recurring-inputs.js';
 import type { FinanceObligation, FinanceObligationAlert } from '../../domain/obligations.js';
 import { normalizeFinanceObligationInput } from '../../domain/obligations.js';
-import { addCalendarMonths, monthBounds } from '../../domain/recurring-contracts.js';
+import { addCalendarMonths, catalogRevenueDueDate, monthBounds } from '../../domain/recurring-contracts.js';
 import { readCatalogDailyPayroll } from './postgres-catalog-daily-payroll.js';
 
-const MAX_INDEXED_SALARY_ORIGINS = 2048;
+const MAX_INDEXED_INDIVIDUAL_ORIGINS = 2048;
+
+export interface DailyFinanceOpening {
+  cents: string;
+  source: 'snapshot_v1' | 'catalog_base_v2' | 'legacy_catalog_override';
+}
 
 const parts = <T>(rows: readonly T[], size = 5000): T[][] => {
   const result: T[][] = [];
@@ -35,6 +41,7 @@ export interface LoadedDailyFinance {
   overdue: FinanceObligation[];
   openAlerts: FinanceObligationAlert[];
   balances: Map<string, bigint>;
+  pendingOpenings: ReadonlyMap<string, DailyFinanceOpening>;
   existingReceipts: Map<string, ExistingReceipt>;
   controlHistory: Array<{clubId:string;effectiveGameDate:string}>;
 }
@@ -148,6 +155,11 @@ export class PostgresDailyFinanceLoader {
       : undefined;
     const individualOrigins = includeSalaryTerms && !preparedAiPayrollCompetence
       ? await measure('salaryOriginIndexMs', () => this.readIndividualSalaryOrigins(context)) : null;
+    const nextSchedule = recurringProgress.schedule?.completed ? addCalendarMonths(recurringProgress.schedule.competence,1) :
+      recurringProgress.schedule?.competence ?? `${firstCompetence}-01`;
+    const revenueOrigins = !preparedAiPayrollCompetence && this.hasher === nodePayloadHasher &&
+      catalogRevenueDueDate(origin.date, nextSchedule.slice(0,7)) <= gameDate
+      ? await measure('revenueOriginIndexMs', () => this.readIndividualRevenueOrigins(context)) : null;
     const controlledClub = (date: string) => controlledClubAtDue(controlHistory, date, career.initialClubId ?? career.selectedClubId);
     // SQL computes the same canonical origin of a regular catalog player as the Node hasher.
     // Resume a partial cursor or multiple due competencies with the general contract reader.
@@ -168,8 +180,8 @@ export class PostgresDailyFinanceLoader {
       : undefined;
     const candidate = await measure('recurringCandidateMs', () => planDailyRecurringBatches(
       originContracts, gameDate, recurringProgress, [], career.catalogVersion, this.hasher,
-      reportCandidate, preparedAiPayrollCompetence ? preparedByClub : undefined, individualOrigins ? {
-        individualOrigins, controlledClub, catalogPayroll
+      reportCandidate, preparedAiPayrollCompetence ? preparedByClub : undefined, individualOrigins || revenueOrigins ? {
+        individualOrigins: individualOrigins ?? undefined, controlledClub, catalogPayroll, revenueOrigins: revenueOrigins ?? undefined
       } : undefined));
     const existingAiGroupKeys = new Set(await measure('aiGroupKeysMs', () =>
       this.finance.readAiPayrollGroupKeys(context,
@@ -178,7 +190,12 @@ export class PostgresDailyFinanceLoader {
       this.finance.readAiRevenueGroupKeys(context,
         [...new Set(candidate.batches.filter(batch => batch.stage === 'schedule').map(batch => batch.competence))])));
     const allInputs = candidate.batches.flatMap(batch => batch.inputs);
-    let originsToCheck = allInputs.filter(input => preparedAiPayrollCompetence || input.sourceType !== 'salary.ai-payroll-group');
+    let originsToCheck = allInputs.filter(input => {
+      if (input.sourceType === 'revenue.ai-catalog-group') return false;
+      if (revenueOrigins?.size === 0 && (input.sourceType === 'tv.initial-catalog' || input.sourceType === 'sponsor.initial-catalog'))
+        return false;
+      return Boolean(preparedAiPayrollCompetence) || input.sourceType !== 'salary.ai-payroll-group';
+    });
     if (individualOrigins?.size === 0) {
       originsToCheck = originsToCheck.filter(input => input.sourceType !== 'salary.player' && input.sourceType !== 'salary.staff');
     } else if (preparedAiPayrollCompetence && allInputs.some(input => input.sourceType === 'salary.player' || input.sourceType === 'salary.staff')) {
@@ -217,7 +234,8 @@ export class PostgresDailyFinanceLoader {
       key: row.idempotency_key, commandType: row.command_type, schemaVersion: row.schema_version,
       expectedRevision: row.expected_revision, payloadHash: row.payload_hash, result: row.result
     }]));
-    const balances = await measure('balancesMs', () => this.loadBalances(context, career, clubs.rows.map(club => club.id)));
+    const { balances, pendingOpenings } = await measure('balancesMs', () =>
+      this.loadBalances(context, career, clubs.rows.map(club => club.id)));
     const openRows = await measure('openAlertsMs', () => this.db.query<{
       club_id: string; game_date: string; due_cents: string; cash_cents: string;
       shortfall_cents: string; state: 'open';
@@ -244,7 +262,7 @@ export class PostgresDailyFinanceLoader {
     return { originContracts, recurringCandidate: candidate, preparedAiPayroll,
       preparedAiPayrollCompetence, existingAiGroupKeys, existingAiRevenueGroupKeys,
       recurringProgress, materialized, scheduledDue, overdue,
-      openAlerts, balances, existingReceipts, controlHistory, readStages };
+      openAlerts, balances, pendingOpenings, existingReceipts, controlHistory, readStages };
   }
 
   private async readIndividualSalaryOrigins(context: SaveContext): Promise<IndividualSalaryOrigins | null> {
@@ -261,8 +279,8 @@ export class PostgresDailyFinanceLoader {
            AND g.group_obligation_id=d.group_obligation_id AND g.posting_state='posted'
         WHERE d.account_id=$1 AND d.save_id=$2
           AND d.source_type IN ('salary.player','salary.staff') AND d.installment_number=1
-       LIMIT $3`, [context.accountId, context.saveId, MAX_INDEXED_SALARY_ORIGINS + 1]);
-    if (result.rows.length > MAX_INDEXED_SALARY_ORIGINS) return null;
+       LIMIT $3`, [context.accountId, context.saveId, MAX_INDEXED_INDIVIDUAL_ORIGINS + 1]);
+    if (result.rows.length > MAX_INDEXED_INDIVIDUAL_ORIGINS) return null;
     const indexed = new Map<'player' | 'staff', Set<string>>();
     for (const row of result.rows) {
       let ids = indexed.get(row.kind);
@@ -272,8 +290,28 @@ export class PostgresDailyFinanceLoader {
     return indexed;
   }
 
-  private async loadBalances(context: SaveContext, career: FinanceCareer, clubIds: string[]): Promise<Map<string, bigint>> {
-    const result = await this.db.query<{ club_id: string; cents: string | null }>(
+  private async readIndividualRevenueOrigins(context: SaveContext): Promise<IndividualRevenueOrigins | null> {
+    type Source = 'tv.initial-catalog' | 'sponsor.initial-catalog';
+    const result = await this.db.query<{ source_type: Source; source_id: string; installment_number: number }>(
+      `SELECT source_type,source_id,installment_number FROM save_finance_obligations
+        WHERE account_id=$1 AND save_id=$2 AND source_type IN ('tv.initial-catalog','sponsor.initial-catalog')
+       UNION ALL
+       SELECT source_type,source_id,installment_number FROM save_finance_ai_revenue_details
+        WHERE account_id=$1 AND save_id=$2 AND source_type IN ('tv.initial-catalog','sponsor.initial-catalog')
+       LIMIT $3`, [context.accountId, context.saveId, MAX_INDEXED_INDIVIDUAL_ORIGINS + 1]);
+    if (result.rows.length > MAX_INDEXED_INDIVIDUAL_ORIGINS) return null;
+    const indexed = new Map<Source, Set<string>>();
+    for (const row of result.rows) {
+      let keys = indexed.get(row.source_type);
+      if (!keys) indexed.set(row.source_type, keys = new Set());
+      keys.add(revenueOriginKey(row.source_id, row.installment_number));
+    }
+    return indexed;
+  }
+
+  private async loadBalances(context: SaveContext, career: FinanceCareer, clubIds: string[]) {
+    const result = await this.db.query<{ club_id: string; cents: string | null;
+      opening_cents: string | null; opening_source: DailyFinanceOpening['source'] | null }>(
       `WITH openings AS (
          SELECT club_id,opening_balance_cents FROM save_finance_openings
          WHERE account_id=$1 AND save_id=$2
@@ -285,13 +323,18 @@ export class PostgresDailyFinanceLoader {
            WHERE o.club_id IS NULL OR requested.club_id IS NULL
          ) AS complete
        ), bases AS (
-         SELECT club_id,opening_balance_cents AS cents FROM openings WHERE (SELECT complete FROM coverage)
+         SELECT club_id,opening_balance_cents AS cents,NULL::text AS opening_source
+         FROM openings WHERE (SELECT complete FROM coverage)
          UNION ALL
          SELECT c.id,COALESCE(o.opening_balance_cents,
            CASE WHEN s.world_model=1 THEN snapshot_club.balance_cents
                 WHEN club_override.field_overrides ? 'balanceCents'
                   THEN (club_override.field_overrides->>'balanceCents')::bigint
-                ELSE base_club.balance_cents END)
+                ELSE base_club.balance_cents END),
+           CASE WHEN o.club_id IS NOT NULL THEN NULL
+                WHEN s.world_model=1 AND snapshot_club.club_id IS NOT NULL THEN 'snapshot_v1'
+                WHEN base_club.club_id IS NOT NULL AND club_override.field_overrides ? 'balanceCents' THEN 'legacy_catalog_override'
+                WHEN base_club.club_id IS NOT NULL THEN 'catalog_base_v2' END
          FROM saves s JOIN catalog_clubs c ON c.source_sha256=s.catalog_version_sha256
          LEFT JOIN openings o ON o.club_id=c.id
          LEFT JOIN save_world_clubs snapshot_club ON snapshot_club.account_id=s.account_id
@@ -313,16 +356,20 @@ export class PostgresDailyFinanceLoader {
        ), deltas AS (
          SELECT club_id,sum(cents) AS cents FROM movements GROUP BY club_id
        )
-       SELECT b.club_id,(b.cents+COALESCE(d.cents,0))::text AS cents
+       SELECT b.club_id,(b.cents+COALESCE(d.cents,0))::text AS cents,
+         CASE WHEN b.opening_source IS NOT NULL THEN b.cents::text END AS opening_cents,b.opening_source
        FROM bases b LEFT JOIN deltas d USING (club_id)`, [context.accountId,context.saveId,clubIds]);
     const balances = new Map<string, bigint>();
+    const pendingOpenings = new Map<string, DailyFinanceOpening>();
     for (const row of result.rows) {
       if (row.cents === null) throw new Error('FINANCE_DAILY_OPENING_MISSING');
       balances.set(row.club_id, BigInt(row.cents));
+      if (row.opening_source && row.opening_cents !== null)
+        pendingOpenings.set(row.club_id, { cents: row.opening_cents, source: row.opening_source });
     }
     if (!balances.size) throw new Error('FINANCE_DAILY_CATALOG_MISSING');
     if (career.selectedClubId && !balances.has(career.selectedClubId))
       throw new Error('FINANCE_DAILY_SELECTED_CLUB_MISSING');
-    return balances;
+    return { balances, pendingOpenings };
   }
 }

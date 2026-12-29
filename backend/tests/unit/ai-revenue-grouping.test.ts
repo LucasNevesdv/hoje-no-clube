@@ -1,9 +1,11 @@
 import { expect, it } from 'vitest';
-import { aiRevenueGroupKey, groupAiRevenueInputs } from '../../src/modules/finance/application/recurring-inputs.js';
+import { aiRevenueGroupKey, generateRecurringInputs, groupAiRevenueInputs, revenueOriginKey,
+  type MaterializedRecurringInput } from '../../src/modules/finance/application/recurring-inputs.js';
 import type { CreateFinanceObligationInput } from '../../src/modules/finance/domain/obligations.js';
 import { nodePayloadHasher } from '../../src/modules/save-context/infrastructure/postgres/node-runtime-services.js';
 import { planCompactedDailyFinance, planDailyFinance } from '../../src/modules/finance/application/daily-finance-plan.js';
 import { compactAiFinancePlan } from '../../src/modules/finance/application/compact-ai-finance-plan.js';
+import { planDailyRecurringBatches } from '../../src/modules/finance/application/daily-recurring-plan.js';
 import type { FinanceCareer } from '../../src/modules/finance/application/ports.js';
 
 function revenue(clubId: string, sourceType: 'tv.initial-catalog' | 'sponsor.initial-catalog',
@@ -77,4 +79,46 @@ it('plans one aggregate AI revenue obligation with exact category counts and kee
   const compacted = planCompactedDailyFinance(due);
   expect(compacted.postings).toEqual(expected.postings);
   expect({ ...compacted.plan, calculationStages: {} }).toEqual({ ...expected.plan, calculationStages: {} });
+});
+
+it('summarizes catalog revenue before expanding obligations and retains the same booked facts and receipts', () => {
+  const financial_data = { televisao: { pagamento: 'mensal', valor_anual: '1200', valor_mensal: '100' },
+    patrocinios_iniciais: [
+      { categoria: 'master', empresa: 'Principal', duracao_anos: 2, pagamento: 'mensal', valor_anual: '1001' },
+      { categoria: 'comum', empresa: 'Parceiro', duracao_anos: 1, pagamento: 'mensal', valor_anual: '123' }
+    ] };
+  const contracts = { origin: '2027-07-01', terms: [], clubs: [
+    { id: 'ai', name: 'Clube IA', financial_data }, { id: 'user', name: 'Gestor', financial_data }
+  ] };
+  const career: FinanceCareer = { accountId: 'a', saveId: 's', catalogVersion: 'catalog',
+    worldBaseVersion: 1, worldModel: 2, worldDate: '2027-07-30', selectedClubId: 'user',
+    revision: 0n, state: 'ready' };
+  const gameDate = '2027-07-31';
+  const progress = { schedule: null, due: null };
+  const materializedAi = generateRecurringInputs({ ...contracts, clubs: contracts.clubs.slice(0,1) },
+    '2027-07', 'schedule', nodePayloadHasher)[0]!;
+  const evaluate = (compact: boolean, materialized: MaterializedRecurringInput[] = []) => {
+    let serial = 0;
+    const revenueOrigins = new Map<'tv.initial-catalog', Set<string>>();
+    if (materialized.length)
+      revenueOrigins.set('tv.initial-catalog', new Set([revenueOriginKey(materializedAi.sourceId, materializedAi.installmentNumber)]));
+    const candidate = planDailyRecurringBatches(contracts, gameDate, progress, [], career.catalogVersion,
+      nodePayloadHasher, undefined, undefined, compact ? { controlledClub: () => 'user', revenueOrigins } : undefined);
+    const result = planCompactedDailyFinance({ career, originContracts: contracts, recurringCandidate: candidate,
+      recurringProgress: progress, materialized, scheduledDue: [], overdue: [], openAlerts: [],
+      balances: new Map([['ai', 0n], ['user',0n]]), gameDate, effectiveDate: gameDate, existingReceipts: new Map(),
+      ids: { next: () => `id-${++serial}` }, hasher: nodePayloadHasher });
+    return { candidate, result: { ...result, plan: { ...result.plan, calculationStages: {} } } };
+  };
+
+  const optimized = evaluate(true);
+  expect(optimized.result).toEqual(evaluate(false).result);
+  expect(optimized.candidate.batches[0]?.inputs).toHaveLength(4);
+  expect(optimized.result.postings).toMatchObject([{ clubId: 'ai', tvCents: '10000', tvCount: 1, sponsorCount: 2 }]);
+
+  const prior = [{ input: materializedAi, sourceSha256: career.catalogVersion }];
+  expect(evaluate(true, prior).candidate.batches[0]?.revenueGroups).toBeUndefined();
+  expect(evaluate(true, prior).result).toEqual(evaluate(false, prior).result);
+  expect(() => evaluate(true, [{ ...prior[0]!, input: { ...materializedAi, clubId: 'user', dueDate: '2027-08-31' } }]))
+    .toThrow('A origem econômica e a parcela já existem');
 });

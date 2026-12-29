@@ -616,10 +616,11 @@ for (const model of [1,2] as const) test(`daily cash balance lookup preserves op
   expect(baseByClub.size).toBe(2);
 
   // With no persisted openings or entries, the snapshot/catalog fallback is authoritative.
-  const initially = await loader["loadBalances"](context,career,clubIds);
+  const { balances: initially, pendingOpenings: pending } = await loader["loadBalances"](context,career,clubIds);
   expect(initially.size).toBe(clubIds.length);
   expect(initially.get(a)).toBe(baseByClub.get(a));
   expect(initially.get(b)).toBe(baseByClub.get(b));
+  expect(pending.get(a)).toEqual({ cents: baseByClub.get(a)!.toString(), source: model === 1 ? 'snapshot_v1' : 'catalog_base_v2' });
 
   await composition.financeApplication.recordInfrastructureFinancing(context,randomUUID(),career.revision,{
     clubId:a,principalCents:"50000",gameDate:"2026-01-31",
@@ -646,8 +647,8 @@ for (const model of [1,2] as const) test(`daily cash balance lookup preserves op
       WHERE account_id=$1 AND save_id=$2 AND club_id=$3 AND account_code='cash'`,
     [accountId,saveId,b]);
   expect(bCash.rows[0]?.count).toBe(0);
-  const complete = await loader["loadBalances"](context,career,[a,b]);
-  const fallback = await loader["loadBalances"](context,career,clubIds);
+  const { balances: complete, pendingOpenings: completePending } = await loader["loadBalances"](context,career,[a,b]);
+  const { balances: fallback, pendingOpenings: fallbackPending } = await loader["loadBalances"](context,career,clubIds);
   const reconciledA = await composition.financeApplication.reconcile(context,a);
   const reconciledB = await composition.financeApplication.reconcile(context,b);
   const expectedA = baseByClub.get(a)!+50000n;
@@ -657,6 +658,8 @@ for (const model of [1,2] as const) test(`daily cash balance lookup preserves op
   expect(complete.get(b)).toBe(baseByClub.get(b));
   expect(fallback.get(a)).toBe(expectedA);
   expect(fallback.get(b)).toBe(baseByClub.get(b));
+  expect(completePending.size).toBe(0);
+  expect(fallbackPending.has(a) || fallbackPending.has(b)).toBe(false);
   expect(reconciledA?.balanceCents).toBe(expectedA.toString());
   expect(reconciledB?.balanceCents).toBe(baseByClub.get(b)!.toString());
   const cash = await admin.query<{club_id:string; cents:string}>(
@@ -821,16 +824,32 @@ test("daily finance planner and writer use the new current club",async()=>{
     VALUES($1,$2,'2026-02-01',true)`,[accountId,saveId]);
   await admin.query("UPDATE saves SET world_date='2026-02-28' WHERE account_id=$1 AND id=$2",[accountId,saveId]);
   await admin.query("UPDATE save_worlds SET world_date='2026-02-28' WHERE account_id=$1 AND save_id=$2",[accountId,saveId]);
+  await admin.query(`INSERT INTO save_world_club_overrides(account_id,save_id,club_id,field_overrides)
+    VALUES($1,$2,$3,'{"balanceCents":"1234567890"}')`,[accountId,saveId,a]);
   const runtime=createPostgresPool(readTestDatabaseSettings().runtimeUrl,1);
   try {
     const uow=new PostgresUnitOfWork(runtime,client=>Object.assign(new PostgresTransaction(client),{
       finance:new PostgresFinanceStore(client)}),32);
+    const openings = () => admin.query<{ club_id:string; cents:string; source:string; reference:unknown }>(
+      `SELECT club_id,opening_balance_cents::text AS cents,opening_source AS source,source_reference AS reference
+       FROM save_finance_openings WHERE account_id=$1 AND save_id=$2 ORDER BY club_id`,[accountId,saveId]);
+    const before = await openings();
+    await expect(uow.execute(async tx=>{
+      await tx.saves.lockAndFind(context);
+      await new PostgresDailyFinanceProcessor(nodeIdGenerator,nodePayloadHasher).process(tx,context,"2026-02-28",null);
+      throw new Error('injected opening rollback');
+    })).rejects.toThrow('injected opening rollback');
+    expect((await openings()).rows).toEqual(before.rows);
     const result=await uow.execute(async tx=>{
       await tx.saves.lockAndFind(context);
       return new PostgresDailyFinanceProcessor(nodeIdGenerator,nodePayloadHasher)
         .process(tx,context,"2026-02-28",null);
     });
     expect(result.changed).toBe(true);
+    expect((await openings()).rows.find(row=>row.club_id===a)).toEqual({
+      club_id:a,cents:'1234567890',source:'legacy_catalog_override',reference:{ worldModel:2,catalogVersion:source,
+        worldBaseVersion:1,worldDate:'2026-02-28',balanceSource:'save_world_club_overrides.balanceCents' }
+    });
     const groups=await admin.query<{club_id:string;player_salary_cents:string}>(
       `SELECT club_id,player_salary_cents::text FROM save_finance_ai_daily_postings
        WHERE account_id=$1 AND save_id=$2 AND competence='2026-02-01'
@@ -1525,10 +1544,10 @@ test('daily balances compare opening club identities for empty, duplicate and mi
   const career=await store.getCareer(context);
   if (!career) throw new Error('QA career missing');
   const loader=new PostgresDailyFinanceLoader(admin,store,nodePayloadHasher);
-  const duplicate=await loader["loadBalances"](context,career,[a,a]);
+  const {balances:duplicate}=await loader["loadBalances"](context,career,[a,a]);
   expect([...duplicate]).toEqual([[a,0n]]);
-  const mismatched=await loader["loadBalances"](context,career,[b]);
-  const empty=await loader["loadBalances"](context,career,[]);
+  const {balances:mismatched}=await loader["loadBalances"](context,career,[b]);
+  const {balances:empty}=await loader["loadBalances"](context,career,[]);
   const expected=await admin.query<{id:string}>('SELECT id FROM catalog_clubs WHERE source_sha256=$1',[source]);
   expect(new Set(mismatched.keys())).toEqual(new Set(expected.rows.map(row=>row.id)));
   expect(empty).toEqual(mismatched);

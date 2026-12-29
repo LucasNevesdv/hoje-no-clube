@@ -1,7 +1,8 @@
 import type { PayloadHasher } from '../../save-context/application/ports.js';
 import { addCalendarMonths, catalogRevenueDueDate, createInitialRevenueEvaluator, monthBounds } from '../domain/recurring-contracts.js';
-import { generateDailySalaryInputs, generateRecurringInputs, makeAiPayrollInput, recurringIdentity, unmaterializedRecurringInputsIndexed,
-  type DailyAiPayrollGroup, type IndividualSalaryOrigins,
+import { generateDailyRevenueInputs, generateDailySalaryInputs, generateRecurringInputs,
+  makeAiPayrollInput, recurringIdentity, unmaterializedRecurringInputsIndexed,
+  type DailyAiPayrollGroup, type DailyAiRevenueGroup, type IndividualRevenueOrigins, type IndividualSalaryOrigins,
   type MaterializedRecurringInput, type RecurringContracts } from './recurring-inputs.js';
 import type { CreateFinanceObligationInput } from '../domain/obligations.js';
 import type { EffectiveSalaryTerm } from '../domain/recurring-contracts.js';
@@ -16,6 +17,7 @@ export interface DailyRecurringBatch {
   key: string;
   inputs: CreateFinanceObligationInput[];
   payrollGroups?: DailyAiPayrollGroup[];
+  revenueGroups?: DailyAiRevenueGroup[];
 }
 export interface PreparedAiPayrollGroup {
   obligationId: string;
@@ -71,8 +73,8 @@ export function planDailyRecurringBatches(contracts: RecurringContracts, gameDat
   existing: MaterializedRecurringInput[], catalogVersion: string,
   hasher: PayloadHasher, reportStage?: (name: string, elapsedMs: number) => void,
   preparedGroups?: ReadonlyMap<string, readonly PreparedAiPayrollGroup[]>,
-  dailyPayroll?: { individualOrigins: IndividualSalaryOrigins; controlledClub(dueDate: string): string;
-    catalogPayroll?: CatalogDailyPayroll }):
+  daily?: { individualOrigins?: IndividualSalaryOrigins; controlledClub(dueDate: string): string;
+    catalogPayroll?: CatalogDailyPayroll; revenueOrigins?: IndividualRevenueOrigins }):
   { batches: DailyRecurringBatch[]; finalProgress: typeof progress } {
   const indexedAt = reportStage ? performance.now() : 0;
   const clubs = [...contracts.clubs].sort((a,b)=>compareFinanceUtf8(a.id,b.id));
@@ -125,8 +127,11 @@ export function planDailyRecurringBatches(contracts: RecurringContracts, gameDat
     if (reportStage) cursorMs += performance.now() - cursorAt;
     const generationAt = reportStage ? performance.now() : 0;
     let compact: ReturnType<typeof generateDailySalaryInputs> = null;
-    if (stage === 'due' && dailyPayroll && !preparedGroups && existing.length === 0) {
-      const catalog = dailyPayroll.catalogPayroll;
+    const revenueGroups = stage === 'schedule' && daily?.revenueOrigins && existing.length === 0
+      ? generateDailyRevenueInputs(scopedContracts, competence, daily.controlledClub, daily.revenueOrigins, hasher, revenue!.evaluate)
+      : null;
+    if (stage === 'due' && daily?.individualOrigins && !preparedGroups && existing.length === 0) {
+      const catalog = daily.catalogPayroll;
       if (catalog?.competence === competence && selectedClubs.every(club => catalog.groupedClubs.has(club.id))) {
         if (scopedContracts.terms.length > 0) throw new Error('FINANCE_CATALOG_PAYROLL_OVERLAPPING_TERMS');
         const groups = selectedClubs.flatMap(club => {
@@ -140,12 +145,12 @@ export function planDailyRecurringBatches(contracts: RecurringContracts, gameDat
         if (catalog?.competence === competence && selectedClubs.some(club => catalog.groupedClubs.has(club.id)))
           throw new Error('FINANCE_CATALOG_PAYROLL_SPLIT_BATCH');
         compact = generateDailySalaryInputs(scopedContracts.terms, competence.slice(0,7),
-          dailyPayroll.controlledClub(bounds.dueDate), dailyPayroll.individualOrigins, hasher);
+          daily.controlledClub(bounds.dueDate), daily.individualOrigins, hasher);
       }
     }
-    if (compact && reportStage) preaggregationMs += performance.now() - generationAt;
+    if ((compact || revenueGroups) && reportStage) preaggregationMs += performance.now() - generationAt;
     const generated = stage === 'schedule'
-      ? generateRecurringInputs(scopedContracts,competence.slice(0,7),'schedule',hasher,undefined,revenue!.evaluate)
+      ? revenueGroups?.inputs ?? generateRecurringInputs(scopedContracts,competence.slice(0,7),'schedule',hasher,undefined,revenue!.evaluate)
       : compact?.inputs ?? generateRecurringInputs(scopedContracts,competence.slice(0,7),'due',hasher,
       reportStage ? (name, elapsedMs) => {
         if (name === 'build') buildMs += elapsedMs;
@@ -162,7 +167,8 @@ export function planDailyRecurringBatches(contracts: RecurringContracts, gameDat
     const cursorClubId = completed ? null : selectedClubs.at(-1)?.id ?? prior?.cursorClubId ?? null;
     const key = `finance-recurring:${stage}:${competence}:${hasher.hash({cursor:cursorClubId ?? 'end'}).slice(0,16)}`;
     batches.push({stage,competence,cursorClubId,completed,key,inputs,
-      ...(compact ? { payrollGroups: compact.groups } : {})});
+      ...(compact ? { payrollGroups: compact.groups } : {}),
+      ...(revenueGroups ? { revenueGroups: revenueGroups.groups } : {})});
     finalProgress[stage]={competence,cursorClubId,completed};
     // Identity collisions across newly generated inputs are still a hard error.
     for (const input of inputs) {

@@ -2,7 +2,7 @@ import type { PayloadHasher } from "../../save-context/application/ports.js";
 import { FinanceObligationOriginConflictError, normalizeFinanceObligationInput, type CreateFinanceObligationInput } from "../domain/obligations.js";
 import { assertIdentifier, POSTGRES_BIGINT_MAX } from "../domain/ledger.js";
 import { catalogMoneyCents, createInitialRevenueEvaluator, monthBounds,
-  salaryForCompetence, type EffectiveSalaryTerm } from "../domain/recurring-contracts.js";
+  salaryForCompetence, type EffectiveSalaryTerm, type RecurringInstallment } from "../domain/recurring-contracts.js";
 export interface RecurringClub { id: string; name: string; financial_data: Record<string, unknown> }
 export interface RecurringContracts { origin: string; clubs: RecurringClub[]; terms: EffectiveSalaryTerm[] }
 export interface MaterializedRecurringInput { input: CreateFinanceObligationInput; sourceSha256: string }
@@ -21,6 +21,20 @@ export interface AiRevenueGroup {
   members: CreateFinanceObligationInput[];
   competence: string;
 }
+export interface DailyAiRevenueGroup {
+  input: CreateFinanceObligationInput;
+  tvCents: string;
+  sponsorCents: string;
+  tvCount: number;
+  sponsorCount: number;
+}
+type CatalogRevenueSource = 'tv.initial-catalog' | 'sponsor.initial-catalog';
+export type IndividualRevenueOrigins = ReadonlyMap<CatalogRevenueSource, ReadonlySet<string>>;
+
+export function revenueOriginKey(sourceId: string, installment: number): string {
+  return JSON.stringify([sourceId, installment]);
+}
+
 export function aiRevenueGroupKey(clubId: string, competence: string, dueDate: string): string {
   return JSON.stringify([clubId,competence,dueDate]);
 }
@@ -62,13 +76,8 @@ export function groupAiRevenueInputs(inputs: CreateFinanceObligationInput[], sel
     let group = groups.get(key);
     const isNew = group === undefined;
     if (!group) {
-      const sourceId = hasher.hash(["ai-catalog-revenue", input.clubId, competence, input.dueDate]);
-      group = { input: normalizeFinanceObligationInput({ direction: "receivable", clubId: input.clubId,
-        counterpartyType: "organization", counterpartyId: null, counterpartyName: "Receitas de TV e patrocínio",
-        beneficiaryId: input.clubId, beneficiaryName: input.beneficiaryName, category: "receitas_ia",
-        sourceType: "revenue.ai-catalog-group", sourceId, installmentNumber: 1,
-        amountCents: input.amountCents, dueDate: input.dueDate, currency: "BRL" }),
-      members: [], competence };
+      group = { input: makeAiRevenueInput(input.clubId, input.beneficiaryName, competence, input.dueDate,
+        input.amountCents, hasher), members: [], competence };
       groups.set(key, group);
       output.push(group.input);
     }
@@ -78,6 +87,67 @@ export function groupAiRevenueInputs(inputs: CreateFinanceObligationInput[], sel
     group.input.amountCents = sum.toString();
   }
   return { inputs: output, groups: [...groups.values()] };
+}
+
+function makeAiRevenueInput(clubId: string, clubName: string, competence: string, dueDate: string,
+  amountCents: string, hasher: PayloadHasher): CreateFinanceObligationInput {
+  const sourceId = hasher.hash(["ai-catalog-revenue", clubId, competence, dueDate]);
+  return normalizeFinanceObligationInput({ direction: "receivable", clubId,
+    counterpartyType: "organization", counterpartyId: null, counterpartyName: "Receitas de TV e patrocínio",
+    beneficiaryId: clubId, beneficiaryName: clubName, category: "receitas_ia",
+    sourceType: "revenue.ai-catalog-group", sourceId, installmentNumber: 1, amountCents, dueDate, currency: "BRL" });
+}
+
+/** A partially materialized legacy club uses the same originating batch and economic conflict checks. */
+export function generateDailyRevenueInputs(contracts: RecurringContracts, competence: string,
+  controlledClub: (dueDate: string) => string, origins: IndividualRevenueOrigins, hasher: PayloadHasher,
+  evaluate: ReturnType<typeof createInitialRevenueEvaluator>):
+  { inputs: CreateFinanceObligationInput[]; groups: DailyAiRevenueGroup[] } | null {
+  const inputs: CreateFinanceObligationInput[] = [];
+  const groups: DailyAiRevenueGroup[] = [];
+  for (const club of contracts.clubs) {
+    const seen = new Set<string>();
+    const byDate = new Map<string, { input: CreateFinanceObligationInput;
+      tvCents: bigint; sponsorCents: bigint; tvCount: number; sponsorCount: number }>();
+    for (const part of catalogRevenueParts(club, contracts.origin, evaluate)) {
+      const { dueDate, amountCents } = part.installment;
+      const controlled = controlledClub(dueDate) === club.id;
+      const existing = origins.get(part.sourceType);
+      if (controlled || existing?.size) {
+        const sourceId = catalogRevenueSourceId(part, club.id, hasher);
+        if (existing?.has(revenueOriginKey(sourceId, part.installmentNumber))) return null;
+        if (controlled) {
+          inputs.push(normalizeFinanceObligationInput(catalogRevenueInput(club, part, sourceId)));
+          continue;
+        }
+      }
+      assertIdentifier(part.counterpartyName, "O nome da contraparte", 200);
+      const identity = JSON.stringify([part.sourceType, part.originLabel, part.period, part.installmentNumber]);
+      if (seen.has(identity)) throw new Error('FINANCE_RECURRING_DUPLICATE_IDENTITY');
+      seen.add(identity);
+      let group = byDate.get(dueDate);
+      if (!group) {
+        const input = makeAiRevenueInput(club.id, club.name, competence, dueDate, amountCents, hasher);
+        group = { input, tvCents: 0n, sponsorCents: 0n, tvCount: 0, sponsorCount: 0 };
+        byDate.set(dueDate, group);
+        inputs.push(input);
+      }
+      if (part.sourceType === 'tv.initial-catalog') {
+        group.tvCents += BigInt(amountCents);
+        group.tvCount += 1;
+      } else {
+        group.sponsorCents += BigInt(amountCents);
+        group.sponsorCount += 1;
+      }
+    }
+    for (const group of byDate.values()) {
+      const total = group.tvCents + group.sponsorCents;
+      if (total > POSTGRES_BIGINT_MAX) throw new Error('FINANCE_AI_REVENUE_TOTAL_OVERFLOW');
+      group.input.amountCents = total.toString();
+      groups.push({ ...group, tvCents: group.tvCents.toString(), sponsorCents: group.sponsorCents.toString() });
+    }
+  }
+  return { inputs, groups };
 }
 export function aiPayrollGroupKey(clubId: string, category: string, competence: string): string {
   return JSON.stringify([clubId,category,competence]);
@@ -263,17 +333,30 @@ function salaryInput(term: EffectiveSalaryTerm, installment: NonNullable<ReturnT
 
 function addCatalogRevenue(inputs: CreateFinanceObligationInput[], club: RecurringClub, origin: string,
   hasher: PayloadHasher, evaluate: ReturnType<typeof createInitialRevenueEvaluator>): void {
+  for (const part of catalogRevenueParts(club, origin, evaluate))
+    inputs.push(catalogRevenueInput(club, part, catalogRevenueSourceId(part, club.id, hasher)));
+}
+
+interface CatalogRevenuePart {
+  category: 'direitos_tv' | 'patrocinio';
+  sourceType: CatalogRevenueSource;
+  originLabel: string;
+  period: string;
+  counterpartyName: string;
+  installmentNumber: number;
+  installment: RecurringInstallment;
+}
+
+function* catalogRevenueParts(club: RecurringClub, origin: string, evaluate: ReturnType<typeof createInitialRevenueEvaluator>):
+  Generator<CatalogRevenuePart> {
   const tv = club.financial_data.televisao as Record<string, unknown> | undefined;
   if (tv) {
     const installment = evaluate({ durationMonths: 12,
       payment: paymentKind(tv.pagamento), annualCents: catalogMoneyCents(tv.valor_anual),
       monthlyCents: tv.valor_mensal === undefined ? undefined : catalogMoneyCents(tv.valor_mensal) });
-    if (installment) inputs.push({ direction: "receivable", clubId: club.id, counterpartyType: "organization",
-      counterpartyId: null, counterpartyName: "Direitos de transmissão", beneficiaryId: club.id,
-      beneficiaryName: club.name, category: "direitos_tv", sourceType: "tv.initial-catalog",
-      sourceId: stableOrigin(hasher, "tv", club.id, String(Math.floor((installment.installmentNumber - 1) / 12))),
-      installmentNumber: installment.installmentNumber % 12 || 12,
-      amountCents: installment.amountCents, dueDate: installment.dueDate, currency: "BRL" });
+    if (installment) yield { counterpartyName: "Direitos de transmissão", category: "direitos_tv", sourceType: "tv.initial-catalog",
+      originLabel: "tv", period: String(Math.floor((installment.installmentNumber - 1) / 12)),
+      installmentNumber: installment.installmentNumber % 12 || 12, installment };
   }
   const sponsorships = club.financial_data.patrocinios_iniciais;
   if (!Array.isArray(sponsorships)) return;
@@ -285,13 +368,22 @@ function addCatalogRevenue(inputs: CreateFinanceObligationInput[], club: Recurri
       payment: paymentKind(sponsor.pagamento), annualCents: catalogMoneyCents(sponsor.valor_anual),
       monthlyCents: sponsor.valor_mensal === undefined ? undefined : catalogMoneyCents(sponsor.valor_mensal) });
     if (!installment) continue;
-    inputs.push({ direction: "receivable", clubId: club.id, counterpartyType: "organization", counterpartyId: null,
-      counterpartyName: String(sponsor.empresa), beneficiaryId: club.id, beneficiaryName: club.name,
-      category: "patrocinio", sourceType: "sponsor.initial-catalog",
-      sourceId: stableOrigin(hasher, `sponsor:${sponsor.categoria}:${sponsor.empresa}`, club.id, origin),
-      installmentNumber: installment.installmentNumber, amountCents: installment.amountCents,
-      dueDate: installment.dueDate, currency: "BRL" });
+    const name = String(sponsor.empresa);
+    yield { counterpartyName: name, category: "patrocinio", sourceType: "sponsor.initial-catalog",
+      originLabel: `sponsor:${sponsor.categoria}:${name}`, period: origin,
+      installmentNumber: installment.installmentNumber, installment };
   }
+}
+
+function catalogRevenueSourceId(part: CatalogRevenuePart, clubId: string, hasher: PayloadHasher): string {
+  return stableOrigin(hasher, part.originLabel, clubId, part.period);
+}
+
+function catalogRevenueInput(club: RecurringClub, part: CatalogRevenuePart, sourceId: string): CreateFinanceObligationInput {
+  return { direction: "receivable", clubId: club.id, counterpartyType: "organization", counterpartyId: null,
+    counterpartyName: part.counterpartyName, beneficiaryId: club.id, beneficiaryName: club.name,
+    category: part.category, sourceType: part.sourceType, sourceId, installmentNumber: part.installmentNumber,
+    amountCents: part.installment.amountCents, dueDate: part.installment.dueDate, currency: "BRL" };
 }
 
 function paymentKind(value: unknown): "mensal" | "anual" {

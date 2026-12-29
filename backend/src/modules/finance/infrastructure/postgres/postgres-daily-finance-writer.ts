@@ -4,6 +4,7 @@ import type { FinanceCareer } from '../../application/ports.js';
 import type { DailyFinancePlan, PlannedAlert } from '../../application/daily-finance-plan.js';
 import type { AiDailyPosting, AiLateSettlement } from '../../application/compact-ai-finance-plan.js';
 import { monthBounds } from '../../domain/recurring-contracts.js';
+import type { DailyFinanceOpening } from './postgres-daily-finance-loader.js';
 
 const chunks = <T>(rows: readonly T[], size = 5000): T[][] => {
   const parts: T[][] = [];
@@ -38,6 +39,7 @@ export class PostgresDailyFinanceWriter {
   }
 
   async write(context: SaveContext, career: FinanceCareer, plan: DailyFinancePlan,
+    pendingOpenings: ReadonlyMap<string, DailyFinanceOpening>,
     aiDailyPostings: readonly AiDailyPosting[] = [],
     aiLateSettlements: readonly AiLateSettlement[] = []): Promise<Record<string, number>> {
     this.diagnosticQueryCount = 0;
@@ -90,8 +92,12 @@ export class PostgresDailyFinanceWriter {
     for (const row of plan.overdue) openingClubs.add(row.clubId);
     for (const row of plan.alerts) openingClubs.add(row.clubId);
     recordRows('openingCandidates', openingClubs.size, 5000);
-    const openingRowsInserted = openingClubs.size
-      ? await this.ensureOpenings(context, [...openingClubs]) : 0;
+    const openingRows = [...openingClubs].flatMap(clubId => {
+      const opening = pendingOpenings.get(clubId);
+      return opening ? [{ clubId, ...opening }] : [];
+    });
+    recordRows('openingWrites', openingRows.length, 5000);
+    const openingRowsInserted = await this.ensureOpenings(context, career, openingRows);
     recordRows('openingRowsInserted', openingRowsInserted);
     mark('openingsMs');
     recordRows('receipts', plan.receipts.length, 5000);
@@ -383,40 +389,23 @@ export class PostgresDailyFinanceWriter {
     return stages;
   }
 
-  private async ensureOpenings(context: SaveContext, clubIds: string[]): Promise<number> {
+  private async ensureOpenings(context: SaveContext, career: FinanceCareer,
+    openings: Array<DailyFinanceOpening & { clubId: string }>): Promise<number> {
     let inserted = 0;
-    for (const batch of chunks(clubIds)) {
+    for (const batch of chunks(openings)) {
       const result = await this.measuredQuery(
         `INSERT INTO save_finance_openings(account_id,save_id,source_sha256,club_id,
            opening_balance_cents,opening_source,source_reference)
-         SELECT s.account_id,s.id,s.catalog_version_sha256,ids.club_id,
-           CASE WHEN s.world_model=1 THEN snapshot_club.balance_cents
-                WHEN club_override.field_overrides ? 'balanceCents'
-                  THEN (club_override.field_overrides->>'balanceCents')::bigint
-                ELSE base_club.balance_cents END,
-           CASE WHEN s.world_model=1 THEN 'snapshot_v1'
-                WHEN club_override.field_overrides ? 'balanceCents' THEN 'legacy_catalog_override'
-                ELSE 'catalog_base_v2' END,
-           jsonb_build_object('worldModel',s.world_model,'catalogVersion',s.catalog_version_sha256,
-             'worldBaseVersion',s.world_base_version,'worldDate',s.world_date::text,
-             'balanceSource',CASE WHEN s.world_model=1 THEN 'save_world_clubs.balance_cents'
-               WHEN club_override.field_overrides ? 'balanceCents'
-                 THEN 'save_world_club_overrides.balanceCents'
+         SELECT $1,$2,$3,p.club_id,p.cents,p.source,
+           jsonb_build_object('worldModel',$4::smallint,'catalogVersion',$3::text,
+             'worldBaseVersion',$5::smallint,'worldDate',$6::text,
+             'balanceSource',CASE p.source WHEN 'snapshot_v1' THEN 'save_world_clubs.balance_cents'
+               WHEN 'legacy_catalog_override' THEN 'save_world_club_overrides.balanceCents'
                ELSE 'catalog_world_club_base.balance_cents' END)
-         FROM unnest($3::text[]) AS ids(club_id)
-         JOIN saves s ON s.account_id=$1 AND s.id=$2 AND s.lifecycle_state='ready'
-           AND s.world_date IS NOT NULL
-         LEFT JOIN save_world_clubs snapshot_club ON snapshot_club.account_id=s.account_id
-           AND snapshot_club.save_id=s.id AND snapshot_club.club_id=ids.club_id AND s.world_model=1
-         LEFT JOIN catalog_world_club_base base_club ON base_club.source_sha256=s.catalog_version_sha256
-           AND base_club.projection_version=s.world_base_version AND base_club.club_id=ids.club_id
-           AND s.world_model=2
-         LEFT JOIN save_world_club_overrides club_override ON club_override.account_id=s.account_id
-           AND club_override.save_id=s.id AND club_override.club_id=ids.club_id AND s.world_model=2
-         WHERE (s.world_model=1 AND snapshot_club.club_id IS NOT NULL)
-            OR (s.world_model=2 AND base_club.club_id IS NOT NULL)
+         FROM unnest($7::text[],$8::bigint[],$9::text[]) AS p(club_id,cents,source)
          ON CONFLICT (account_id,save_id,club_id) DO NOTHING`,
-        [context.accountId, context.saveId, batch]);
+        [context.accountId, context.saveId, career.catalogVersion, career.worldModel, career.worldBaseVersion,
+          career.worldDate, batch.map(row => row.clubId), batch.map(row => row.cents), batch.map(row => row.source)]);
       if (result.rowCount === null) throw new Error('FINANCE_DAILY_OPENING_WRITE_FAILED');
       inserted += result.rowCount;
     }

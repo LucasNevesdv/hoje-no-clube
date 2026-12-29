@@ -5,8 +5,8 @@ import { financeBeneficiarySortKey, type FinanceObligation, type FinanceObligati
 import type { FinanceCareer, FinanceBatchOverdue, FinanceBatchSettlement } from './ports.js';
 import { applyMaterializedRecurringInputs, controlledClubAtDue, planDailyRecurringBatches,
   type RecurringProgress, type PreparedAiPayrollGroup } from './daily-recurring-plan.js';
-import { aiPayrollGroupKey, groupAiPayrollInputs, groupAiRevenueInputs,
-  type MaterializedRecurringInput, type RecurringContracts } from './recurring-inputs.js';
+import { aiPayrollGroupKey, aiRevenueGroupKey, groupAiPayrollInputs, groupAiRevenueInputs,
+  type AiRevenueGroup, type DailyAiRevenueGroup, type MaterializedRecurringInput, type RecurringContracts } from './recurring-inputs.js';
 import { planDailyDueSteps } from '../domain/daily-due-plan.js';
 import { planDailyDueAlertState, type DailyAlertEffect } from '../domain/daily-due-alert-plan.js';
 import { compactAiFinancePlan } from './compact-ai-finance-plan.js';
@@ -183,10 +183,20 @@ function buildDailyFinance(input: DailyFinanceInput, compactNewGroups: boolean):
     if (batch.inputs.some(row=>row.dueDate!==dueDate))
       throw new Error('FINANCE_RECURRING_MIXED_DUE_DATES');
     const controlledAtDue=controlledClubAtDue(input.controlHistory, dueDate, career.initialClubId ?? career.selectedClubId);
-    const revenueGrouped = groupAiRevenueInputs(batch.inputs, controlledAtDue, batch.competence, hasher,
-      input.recurringCandidate?.batches[batchIndex]?.inputs ?? batch.inputs,
-      input.existingAiRevenueGroupKeys);
-    let payrollInputs = revenueGrouped.inputs;
+    const originalInputs = input.recurringCandidate?.batches[batchIndex]?.inputs ?? batch.inputs;
+    let payrollInputs = batch.inputs;
+    let revenueGroups = batch.revenueGroups;
+    if (revenueGroups) {
+      for (const group of revenueGroups) {
+        if (input.existingAiRevenueGroupKeys?.has(aiRevenueGroupKey(group.input.clubId, batch.competence, group.input.dueDate)))
+          throw new Error('FINANCE_AI_REVENUE_GROUP_ALREADY_EXISTS');
+      }
+    } else {
+      const grouped = groupAiRevenueInputs(batch.inputs, controlledAtDue, batch.competence, hasher,
+        originalInputs, input.existingAiRevenueGroupKeys);
+      payrollInputs = grouped.inputs;
+      revenueGroups = grouped.groups.map(summarizeRevenueGroup);
+    }
     let payrollGroups = batch.payrollGroups;
     if (payrollGroups) {
       for (const group of payrollGroups) {
@@ -195,12 +205,12 @@ function buildDailyFinance(input: DailyFinanceInput, compactNewGroups: boolean):
       }
     } else {
       const grouped = groupAiPayrollInputs(payrollInputs, controlledAtDue, batch.competence, hasher,
-        input.recurringCandidate?.batches[batchIndex]?.inputs ?? batch.inputs, input.existingAiGroupKeys);
+        originalInputs, input.existingAiGroupKeys);
       payrollInputs = grouped.inputs;
       payrollGroups = grouped.groups.map(group => ({ input: group.input, memberCount: group.members.length }));
     }
     const groupsBySource = new Map(payrollGroups.map(group => [group.input.sourceId, group]));
-    const revenueGroupsBySource = new Map(revenueGrouped.groups.map(group => [group.input.sourceId, group]));
+    const revenueGroupsBySource = new Map(revenueGroups.map(group => [group.input.sourceId, group]));
     const receipt = command(batch.key, 'finance.recurring-batch',
       { stage: batch.stage, competence: batch.competence, cursor: batch.cursorClubId, count: payrollInputs.length },
       { revision: (revision + 1n).toString(), count: payrollInputs.length });
@@ -231,14 +241,10 @@ function buildDailyFinance(input: DailyFinanceInput, compactNewGroups: boolean):
         category: row.category, competence: batch.competence, dueDate: row.dueDate,
         amountCents: row.amountCents, memberCount: group.memberCount });
       if (revenueGroup) aiRevenueGroups.push({ groupObligationId: obligationId, clubId: row.clubId,
-        competence: revenueGroup.competence, dueDate: row.dueDate,
-        amountCents: row.amountCents, memberCount: revenueGroup.members.length,
-        tvCents: revenueGroup.members.filter(member => member.category === 'direitos_tv')
-          .reduce((total, member) => total + BigInt(member.amountCents), 0n).toString(),
-        sponsorCents: revenueGroup.members.filter(member => member.category === 'patrocinio')
-          .reduce((total, member) => total + BigInt(member.amountCents), 0n).toString(),
-        tvCount: revenueGroup.members.filter(member => member.category === 'direitos_tv').length,
-        sponsorCount: revenueGroup.members.filter(member => member.category === 'patrocinio').length });
+        competence: batch.competence, dueDate: row.dueDate, amountCents: row.amountCents,
+        memberCount: revenueGroup.tvCount + revenueGroup.sponsorCount,
+        tvCents: revenueGroup.tvCents, sponsorCents: revenueGroup.sponsorCents,
+        tvCount: revenueGroup.tvCount, sponsorCount: revenueGroup.sponsorCount });
     });
   }
   mark('obligationReceiptsEventsMs');
@@ -372,4 +378,18 @@ function buildDailyFinance(input: DailyFinanceInput, compactNewGroups: boolean):
     preparedAiPayrollCompetence: input.preparedAiPayrollCompetence ?? null,
     settlements, overdue, alerts, progress,
     finalRevision: revision.toString(), finalBalances: duePlan.balances };
+}
+
+function summarizeRevenueGroup(group: AiRevenueGroup): DailyAiRevenueGroup {
+  let tvCents = 0n, sponsorCents = 0n, tvCount = 0, sponsorCount = 0;
+  for (const member of group.members) {
+    if (member.category === 'direitos_tv') {
+      tvCents += BigInt(member.amountCents);
+      tvCount += 1;
+    } else {
+      sponsorCents += BigInt(member.amountCents);
+      sponsorCount += 1;
+    }
+  }
+  return { input: group.input, tvCents: tvCents.toString(), sponsorCents: sponsorCents.toString(), tvCount, sponsorCount };
 }
