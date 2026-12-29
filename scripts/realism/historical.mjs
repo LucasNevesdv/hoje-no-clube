@@ -35,4 +35,3 @@ for(const league of ["en","de","es","it","fr"]) {
 }
 assert.equal(total.games,8602);
 process.stdout.write(JSON.stringify({revision,source:"OpenFootball football.json",total,strata,editions},null,2)+"\n");
-

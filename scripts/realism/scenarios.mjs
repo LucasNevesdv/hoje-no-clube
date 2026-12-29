@@ -45,4 +45,3 @@ export function scenarios(corpusFile, version, train) {
   add("aligned-coach",{...a,coachStyle:"equilibrado"},b);
   return cases;
 }
-

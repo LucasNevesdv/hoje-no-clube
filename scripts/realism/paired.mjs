@@ -21,4 +21,3 @@ export function pairedWins(before,after,comparisonCount=1) {
   return {familywise95:[Math.max(-1,mean-halfWidth),Math.min(1,mean+halfWidth)],comparisonCount,n,discordant:counts[0]+counts[2],homeWinDelta:(counts[2]-counts[0])/n,
     low:draws[12],high:draws[487],method:"percentile bootstrap 500 paired resamples, by seed"};
 }
-

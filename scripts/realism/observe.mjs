@@ -71,4 +71,3 @@ export function finishObservation(o) {
   for(const p of Object.values(o.perPlayer)) {p.goalsPer90=p.minutes?90*p.goals/p.minutes:null;p.conversion=p.shots?p.goals/p.shots:null;}
   return {...o,concentration};
 }
-

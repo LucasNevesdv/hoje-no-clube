@@ -1,3 +1,4 @@
+import { checkReplay } from "./replay.mjs";
 import { runSanityControls, sequenceSanity } from "./controls.mjs";
 import process from "node:process";
 import { pairedWins } from "./paired.mjs";
@@ -30,7 +31,7 @@ const cases=scenarios(opts.corpus,version,training||confirm);
 const selected=ref?cases.filter(c=>["70-70","70-70-home","80-65","85-35"].includes(c.name)):cases;
 mkdirSync(opts.out,{recursive:true});
 const failures=[], rows=[];
-writeFileSync(join(opts.out,"controles.json"), JSON.stringify(runSanityControls(),null,2)+"\n");
+writeFileSync(join(opts.out,"controles.json"), JSON.stringify({...runSanityControls(),replay:checkReplay(version)},null,2)+"\n");
 const comparisons = new Map();
 for (const {name,input} of selected) {
   const scores=[], o=observations(), extremeSeeds=[], blocks=[];
@@ -64,7 +65,18 @@ for (const {name,input} of selected) {
   const base=name.startsWith("85-")?"85-35":"70-70";
   const paired=comparisons.has(base) && base!==name ? {against:base,perspective:name==="70-70-away"?"original A away":"home",...pairedWins(comparisons.get(base),name==="70-70-away"?signed.map(margin=>-margin):signed,selected.length)} : null;
   const series=sequenceSanity(scores,{permutations:profile==="quick"||training?99:1999});
-  const report={manifest,name,blocks,series,regulationScores:scores.join(","),...outcomes,paired,extremeSeeds,critical,observations:training||ref?null:finishObservation(o)};
+  // Confirm two predeclared sequence families; other configurations are exploratory.
+  const ordered=Object.entries(series.comparison).sort((a,b)=>a[1].pTwoSided-b[1].pTwoSided);
+  let previousAdjusted=0;
+  const sequenceFlags=[];
+  for (const [index,[metric,result]] of ordered.entries()) {
+    result.holmWithinScenario=Math.min(1,Math.max(previousAdjusted,result.pTwoSided*(ordered.length-index)));
+    previousAdjusted=result.holmWithinScenario;
+    if (result.holmWithinScenario < .025) sequenceFlags.push(metric);
+  }
+  if ((profile==="full"||confirm) && ["70-70","85-35"].includes(name) && sequenceFlags.length)
+    failures.push("Série requer investigação independente: "+name+" "+sequenceFlags.join(","));
+  const report={manifest,name,blocks,series,sequenceFlags,regulationScores:scores.join(","),...outcomes,paired,extremeSeeds,critical,observations:training||ref?null:finishObservation(o)};
   writeFileSync(join(opts.out,name+".json"),JSON.stringify(report)+"\n");
   const row={name,n,outcomes:outcomes.outcomes.map(s=>s.count),maxMargin:greatest,distinct:outcomes.distinct};
   rows.push(row);process.stdout.write(JSON.stringify(row)+"\n");
@@ -76,4 +88,3 @@ for (const {name,input} of selected) {
 }
 writeFileSync(join(opts.out,"manifest.json"),JSON.stringify({...manifest,rows,failures},null,2)+"\n");
 if(failures.length) {process.stderr.write(failures.join("\n")+"\n");process.exitCode=1;}
-

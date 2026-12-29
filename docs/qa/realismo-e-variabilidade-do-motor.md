@@ -40,4 +40,3 @@ Na TASK-029, uma saída injetada verifica coerência de campo. Amarelos, vermelh
 ## Publicação e revisão
 
 O relatório inclui SHA executado, manifesto, denominadores, extremos, controles, limitações e exemplos consecutivos. O revisor usa outro checkout do SHA publicado, outro confronto e sementes próprias, refaz pelo menos três indicadores a partir dos fatos e procura padrões estruturais. Investigue desvios materiais inexplicados antes de liberar. Documente a tarefa proprietária e o gatilho de toda prova que depender de funcionalidade futura.
-

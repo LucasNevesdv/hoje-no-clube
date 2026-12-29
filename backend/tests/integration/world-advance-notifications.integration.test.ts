@@ -33,4 +33,3 @@ it("wakes a listening worker after commit and drops a rolled back signal", async
     await pool.end();
   }
 });
-
