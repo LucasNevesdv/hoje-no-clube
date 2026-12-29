@@ -331,3 +331,13 @@ Os testes de dados conferiram a matriz do inventário PostgreSQL, os 12 casos de
 Banco PostgreSQL 18.6 isolado, reprovisionado com 96 países, 3.326 clubes e 78.405 ocorrências. Reaplicadas as decisões anteriores de Albânia, Alemanha e Armênia. A TASK-006 gravou 85 novas decisões e reconheceu todas na repetição. A consulta SQL conferiu as 89 decisões do recorte com as quatro preexistentes, os 78 vínculos de referência distintos e as 560 ocorrências por clube. A TASK-007 aceitou o catálogo isolado, o catálogo com histórico e os quatro países com 917 títulos e uma única referência UEFA. Um clube histórico inválido foi rejeitado com reference.club.
 
 Conferidos os IDs do inventário, os limites de elenco, as reservas, os 63 clubes regionais, os 36 externos da Copa, a chave com 64 participantes e 63 jogos, as contagens das ligas e a distribuição das vagas do playoff para cada posição do vencedor da Copa. Validação de dados e contrato. A versão 1 não executa nationalRules, a seleção dos externos nem promoções da base. Nenhum resultado ou carreira foi simulado. Sem mudança de produto, rota ou interface, sem suíte global, CI ou E2E nesta entrega.
+
+### DAT-005 · Azerbaijão · 29/12/2026
+
+[Relatório](../../entregas/DAT-005.md). Sete clubes precisam de 14 promoções na abertura.
+
+A validação usou PostgreSQL isolado com a base integral de 96 países, 200 divisões/grupos, 3.326 clubes e 78.405 ocorrências. A TASK-006 aceitou 65 decisões novas e reconheceu as 65 reaplicações. Conferidos 67 pares com decisão, incluindo dois já decididos na Armênia, e 49 vínculos distintos selecionados nos grupos unidos. A consulta das 400 ocorrências foi conciliada por clube com a regra complementar de grafias de Cənnətov. Esse par adicional e as três correções de perfil são dados complementares, fora do gravador de decisões. Os 52 pares sem prova suficiente permanecem separados.
+
+O validador esportivo aceitou o catálogo nacional, o catálogo com histórico e a união dos cinco países com 988 títulos vinculados e uma UEFA. O controle negativo rejeitou clube histórico inexistente com reference.club. Verificações locais cobriram IDs por divisão, limites de elenco após reposição prevista, goleiros, 34 entradas únicas da Copa, encadeamento dos 33 confrontos, 39 partidas, turnos, compartilhamentos, vagas europeias sem duplicação, exclusão do título do Şəfa atual, ausência de filtro de licença e sorteio do mando da ida nas semifinais.
+
+Validação de dados. O contrato v1 não executa as extensões nacionais, o histórico de clubes antigos, os ajustes de perfil, a conciliação complementar ou as promoções. Sem simulação de carreira, placares ou transferências. Sem alterações de produto, CI, E2E ou suíte global nesta entrega.

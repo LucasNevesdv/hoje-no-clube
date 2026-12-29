@@ -1,0 +1,2387 @@
+{
+  "schemaVersion": "futebas-sports-catalog-v1",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "confederations": [
+    {
+      "id": "uefa",
+      "name": "UEFA",
+      "evidence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "associations": [
+    {
+      "id": "affa",
+      "name": "Association of Football Federations of Azerbaijan",
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "memberCountryIds": {
+        "status": "confirmed",
+        "value": [
+          "p_cbed9cfa41f534b9"
+        ],
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://inside.fifa.com/associations/AZE/snapshot",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "countryAssociationMappings": [
+    {
+      "countryId": "p_cbed9cfa41f534b9",
+      "associationId": {
+        "status": "confirmed",
+        "value": "affa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "competitions": [
+    {
+      "id": "az-premyer",
+      "name": "Premyer Liqa",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_cbed9cfa41f534b9",
+      "associationId": {
+        "status": "confirmed",
+        "value": "affa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://pfl.az/t%C9%99qvim",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-i-liqa",
+      "name": "I Liqa",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_cbed9cfa41f534b9",
+      "associationId": {
+        "status": "confirmed",
+        "value": "affa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://liqa1.pfl.az/t%C9%99qvim",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup",
+      "name": "Azərbaycan Kuboku",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_cbed9cfa41f534b9",
+      "associationId": {
+        "status": "confirmed",
+        "value": "affa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.pfl.az/kubok-t%C9%99qvimi",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-supercup",
+      "name": "Azərbaycan Superkuboku",
+      "kind": "super_cup",
+      "scope": "national",
+      "countryId": "p_cbed9cfa41f534b9",
+      "associationId": {
+        "status": "confirmed",
+        "value": "affa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azersupcuphist.html",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-ii-liqa",
+      "name": "II Liqa",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_cbed9cfa41f534b9",
+      "associationId": {
+        "status": "confirmed",
+        "value": "affa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://az.trend.az/azerbaijan/sports/3899330.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-region",
+      "name": "AFFA Region Liqası",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_cbed9cfa41f534b9",
+      "associationId": {
+        "status": "confirmed",
+        "value": "affa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/AZE/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.affa.az/index.php/news/region-liqasnn-qalibi-blli-olub-fotoreportaj/75738",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "editions": [
+    {
+      "id": "az-premyer-2026",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-08-14",
+          "sources": [
+            {
+              "url": "https://pfl.az/t%C9%99qvim",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://gabalafc.az/az/xeber/2026-27-movsumunun-teqvimi-mueyyenlesdi-7457",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-23",
+          "sources": [
+            {
+              "url": "https://gabalafc.az/az/xeber/2026-27-movsumunun-teqvimi-mueyyenlesdi-7457",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-06-19",
+              "endDate": "2026-09-10"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-14",
+              "endDate": "2027-02-10"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://inside.fifa.com/associations/AZE/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2026-08-14",
+                "endDate": "2027-05-23"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://pfl.az/t%C9%99qvim",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://gabalafc.az/az/xeber/2026-27-movsumunun-teqvimi-mueyyenlesdi-7457",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "divisionLevel": {
+        "countryId": "p_cbed9cfa41f534b9",
+        "pyramidLevel": 1,
+        "sourceDivisionRecordIds": [
+          "d_07a293ce39be120b"
+        ]
+      },
+      "participantRoutes": [
+        {
+          "id": "az-premyer-entry",
+          "slots": 12,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_07a293ce39be120b"
+          }
+        }
+      ],
+      "format": "round_robin",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Premyer Liqa",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "table",
+              "name": "Premyer Liqa",
+              "sourceDivisionRecordIds": [
+                "d_07a293ce39be120b"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 3,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "wins",
+              "goal_difference",
+              "goals_for",
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "other_configured",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "as_published",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "relegation",
+          "from": {
+            "countryId": "p_cbed9cfa41f534b9",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_07a293ce39be120b"
+            ]
+          },
+          "to": {
+            "countryId": "p_cbed9cfa41f534b9",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_397996a15510e688"
+            ]
+          },
+          "count": 1,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              12
+            ]
+          },
+          "evidence": {
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-yarislarin-teskili-ve-kecirilme-sertleri",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "medium"
+              },
+              {
+                "url": "https://pfl.az/%C9%99sasnam%C9%99",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "sources": [
+          {
+            "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-yarislarin-teskili-ve-kecirilme-sertleri",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://pfl.az/t%C9%99qvim",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://gabalafc.az/az/xeber/2026-27-movsumunun-teqvimi-mueyyenlesdi-7457",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-yarislarin-teskili-ve-kecirilme-sertleri",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://pfl.az/%C9%99sasnam%C9%99",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 60290000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 57470000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 54540000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 51470000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 48240000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 44820000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 41180000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 37250000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 32950000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 28130000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 22500000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 15370000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "az-i-liqa-2026",
+      "competitionId": "az-i-liqa",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-09-03",
+          "sources": [
+            {
+              "url": "https://liqa1.pfl.az/t%C9%99qvim",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://apasport.az/index.php/azerbaycan/i-liqa-movsumun-oyun-teqvimi-aciqlanib-234035",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-21",
+          "sources": [
+            {
+              "url": "https://apasport.az/index.php/azerbaycan/i-liqa-movsumun-oyun-teqvimi-aciqlanib-234035",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-06-19",
+              "endDate": "2026-09-10"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-14",
+              "endDate": "2027-02-10"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://inside.fifa.com/associations/AZE/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2026-09-03",
+                "endDate": "2027-05-21"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://liqa1.pfl.az/t%C9%99qvim",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://apasport.az/index.php/azerbaycan/i-liqa-movsumun-oyun-teqvimi-aciqlanib-234035",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "divisionLevel": {
+        "countryId": "p_cbed9cfa41f534b9",
+        "pyramidLevel": 2,
+        "sourceDivisionRecordIds": [
+          "d_397996a15510e688"
+        ]
+      },
+      "participantRoutes": [
+        {
+          "id": "az-i-liqa-entry",
+          "slots": 10,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_397996a15510e688"
+          }
+        }
+      ],
+      "format": "round_robin",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "I Liqa",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "table",
+              "name": "I Liqa",
+              "sourceDivisionRecordIds": [
+                "d_397996a15510e688"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 3,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "wins",
+              "goal_difference",
+              "goals_for",
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "other_configured",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "as_published",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "promotion",
+          "from": {
+            "countryId": "p_cbed9cfa41f534b9",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_397996a15510e688"
+            ]
+          },
+          "to": {
+            "countryId": "p_cbed9cfa41f534b9",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_07a293ce39be120b"
+            ]
+          },
+          "count": 1,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              1
+            ]
+          },
+          "evidence": {
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-yarislarin-teskili-ve-kecirilme-sertleri",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "medium"
+              },
+              {
+                "url": "https://pfl.az/%C9%99sasnam%C9%99",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "sources": [
+          {
+            "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-yarislarin-teskili-ve-kecirilme-sertleri",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://liqa1.pfl.az/t%C9%99qvim",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://apasport.az/index.php/azerbaycan/i-liqa-movsumun-oyun-teqvimi-aciqlanib-234035",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-yarislarin-teskili-ve-kecirilme-sertleri",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://pfl.az/%C9%99sasnam%C9%99",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 13130000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 12390000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 11610000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 10790000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 9910000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 8970000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 7930000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 6770000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 5420000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 3700000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "az-cup-2026",
+      "competitionId": "az-cup",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-10-07",
+          "sources": [
+            {
+              "url": "https://www.pfl.az/kubok-t%C9%99qvimi",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://gabalafc.az/az/xeber/2026-27-movsumunun-teqvimi-mueyyenlesdi-7457",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-12",
+          "sources": [
+            {
+              "url": "https://gabalafc.az/az/xeber/2026-27-movsumunun-teqvimi-mueyyenlesdi-7457",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-06-19",
+              "endDate": "2026-09-10"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-14",
+              "endDate": "2027-02-10"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://inside.fifa.com/associations/AZE/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "q1",
+              "period": {
+                "startDate": "2026-10-07",
+                "endDate": "2026-10-09"
+              }
+            },
+            {
+              "phaseId": "q2",
+              "period": {
+                "startDate": "2026-10-27",
+                "endDate": "2026-10-29"
+              }
+            },
+            {
+              "phaseId": "r16",
+              "period": {
+                "startDate": "2026-12-01",
+                "endDate": "2026-12-02"
+              }
+            },
+            {
+              "phaseId": "qf",
+              "period": {
+                "startDate": "2027-02-02",
+                "endDate": "2027-02-18"
+              }
+            },
+            {
+              "phaseId": "sf",
+              "period": {
+                "startDate": "2027-03-02",
+                "endDate": "2027-04-22"
+              }
+            },
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-05-12",
+                "endDate": "2027-05-12"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.pfl.az/kubok-t%C9%99qvimi",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://gabalafc.az/az/xeber/2026-27-movsumunun-teqvimi-mueyyenlesdi-7457",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "az-cup-entry",
+          "slots": "all",
+          "source": {
+            "kind": "all_country_catalog_clubs",
+            "countryId": "p_cbed9cfa41f534b9",
+            "approvalRef": "official-scope-19.1"
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "q1",
+          "name": "Primeira fase",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "q1-g",
+              "name": "Primeira fase"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "name": "Segunda fase",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "q2-g",
+              "name": "Segunda fase"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "r16",
+          "name": "Oitavas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r16-g",
+              "name": "Oitavas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "qf",
+          "name": "Quartas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "qf-g",
+              "name": "Quartas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sf",
+          "name": "Semifinal",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "sf-g",
+              "name": "Semifinal"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "medium"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "q1",
+          "toPhaseId": "q2",
+          "advancingEntrants": 6,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "q2",
+          "toPhaseId": "r16",
+          "advancingEntrants": 12,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r16",
+          "toPhaseId": "qf",
+          "advancingEntrants": 8,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "qf",
+          "toPhaseId": "sf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "sf",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "sources": [
+          {
+            "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-yarislarin-teskili-ve-kecirilme-sertleri",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.pfl.az/kubok-t%C9%99qvimi",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://gabalafc.az/az/xeber/2026-27-movsumunun-teqvimi-mueyyenlesdi-7457",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-yarislarin-teskili-ve-kecirilme-sertleri",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://pfl.az/%C9%99sasnam%C9%99",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        }
+      }
+    }
+  ],
+  "history": [],
+  "nationalRules": {
+    "task": "DAT-005",
+    "countryId": "p_cbed9cfa41f534b9",
+    "referenceSeason": "2026/27",
+    "fixedDivisionSizes": [
+      12,
+      10
+    ],
+    "consultedAt": "2026-12-29",
+    "binding": "Complemento do contrato v1. Incorporar a II Liqa externa, entradas escalonadas da Copa, e repescagens. D01 prevalece sobre a disciplina da PFL. Aplicar o limite de relacionados do jogo do escopo oficial. Referência federativa em leagueReference.",
+    "leagueReference": {
+      "season": "2026/27",
+      "sources": {
+        "officialSummary": "https://pfl.az/%C9%99sasnam%C9%99",
+        "topCalendar": "https://pfl.az/t%C9%99qvim",
+        "secondCalendar": "https://liqa1.pfl.az/t%C9%99qvim",
+        "calendar1": "https://gabalafc.az/az/xeber/2026-27-movsumunun-teqvimi-mueyyenlesdi-7457",
+        "calendar2": "https://apasport.az/index.php/azerbaycan/i-liqa-movsumun-oyun-teqvimi-aciqlanib-234035",
+        "regulation3": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-yarislarin-teskili-ve-kecirilme-sertleri",
+        "regulation8": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+        "regulation15": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-mukafatlandirma",
+        "regulation19": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-sari-ve-qirmizi-vereqeler",
+        "aliases": "https://oxu.az/idman/azerbaycanin-iki-klubu-bundan-sonra-yeni-adla-mubarize-aparacaq"
+      },
+      "scope": "O resumo oficial da PFL confirma o formato da elite, as vagas e os desempates. A numeração dos artigos e os detalhes adicionais vêm da transcrição do regulamento 2026/27 publicada pelo Sportdam.",
+      "identity": "Cəbrayıl passou a Gəncəbasar e Quba a Hypers em 05/08/2026. Preservar a identidade do cadastro.",
+      "leagues": {
+        "reference": "3.4, 3.7–3.9",
+        "format": "Ambas as ligas jogam três turnos. Ida e volta nos dois primeiros, mandos do terceiro por sorteio em ordem alfabética.",
+        "premier": {
+          "clubs": 12,
+          "rounds": 33,
+          "matches": 198,
+          "opening": [
+            "2026-08-14",
+            "2026-08-17"
+          ],
+          "restart": [
+            "2027-01-22",
+            "2027-01-24"
+          ],
+          "finalRound": [
+            "2027-05-21",
+            "2027-05-23"
+          ]
+        },
+        "firstLeague": {
+          "clubs": 10,
+          "rounds": 27,
+          "matches": 135,
+          "opening": [
+            "2026-09-03",
+            "2026-09-05"
+          ],
+          "restart": [
+            "2027-02-03",
+            "2027-02-06"
+          ],
+          "finalRound": [
+            "2027-05-19",
+            "2027-05-21"
+          ]
+        }
+      },
+      "standings": {
+        "reference": "8.1–8.2",
+        "points": [
+          3,
+          1,
+          0
+        ],
+        "priorToKickoff": "ordem alfabética",
+        "tieBreakers": [
+          "vitórias",
+          "saldo de gols geral",
+          "gols marcados gerais",
+          "pontos nos confrontos diretos",
+          "saldo nos confrontos diretos sem gol fora",
+          "menor pontuação disciplinar",
+          "sorteio"
+        ],
+        "discipline": {
+          "yellow": 1,
+          "secondYellowDismissal": 2,
+          "directRed": 3,
+          "scope": "Contam jogadores e oficiais do time ao longo da temporada."
+        }
+      },
+      "movement": {
+        "reference": "3.4 e 3.9–3.11",
+        "premierToFirst": {
+          "direct": [
+            12,
+            1
+          ],
+          "playoff": [
+            11,
+            2
+          ],
+          "date": "2027-05-28"
+        },
+        "firstToSecond": {
+          "direct": [
+            10,
+            1
+          ],
+          "playoff": [
+            9,
+            2
+          ],
+          "date": "2027-05-27"
+        },
+        "playoff": "Partida única em campo neutro escolhido pela PFL, mando nominal sorteado. Aplicam-se as normas da divisão superior. Prorrogação 2 × 15 e pênaltis. Vencedor na divisão superior, perdedor na inferior.",
+        "licensing": "Na falta de licença do campeão, sobe o mais bem classificado licenciado. Se clube que não terminou em último perde a licença, ele e o último saem, cancela-se a repescagem dessa fronteira e sobem tantos licenciados em ordem de classificação quantas forem as saídas. Na elite também vale para encerramento de atividades no campeonato. A decisão final das vagas da elite cabe ao executivo da AFFA.",
+        "licensingScope": "Somente referência da PFL. Não usar no jogo."
+      },
+      "match": {
+        "reference": "3.6, 3.12, 3.20, 3.31",
+        "matchday": 23,
+        "bench": 12,
+        "startingMin": 7,
+        "startingMax": 11,
+        "substitutions": 5,
+        "opportunities": 3,
+        "halfTimeExcluded": true,
+        "cupAndPlayoffExtraTime": "Uma substituição extra e possibilidade de quarta parada. Carregam-se as trocas e oportunidades remanescentes.",
+        "foreignPlayers": "Elite e Copa admitem até 17 estrangeiros entre 23 e até 11 titulares. A I Liqa limita os titulares estrangeiros a três."
+      },
+      "officialDiscipline": {
+        "reference": "3.11 e 19.2–19.8",
+        "sourceOnly": "Ligas suspendem a cada quarto amarelo, Copa a cada segundo com perdão por acúmulo antes da final. Na repescagem só impedem participação as sanções aplicáveis a todas as competições. Sanções da repescagem aplicam-se na liga seguinte. Separar das regras próprias do jogo."
+      },
+      "uefa": {
+        "reference": "3.5",
+        "base": "Campeão na Champions, campeão da Copa na Europa League, segundo e terceiro na Conference League.",
+        "cascade": "Se o campeão da Copa terminou em segundo ou terceiro, ocupa a vaga da Europa League e o quarto entra na Conference. Se o campeão nacional fizer a dobradinha, o vice disputa a Europa League e o terceiro e quarto a Conference. Eventuais indisponibilidades passam aos melhores restantes licenciados pela UEFA."
+      },
+      "awards": "O artigo 15 prevê troféus e medalhas. Não especifica premiação monetária para os campeões."
+    },
+    "schedule": {
+      "timeZone": "Asia/Baku",
+      "rounds": [
+        33,
+        27
+      ],
+      "leagueGames": [
+        198,
+        135
+      ],
+      "sharedVenues": [
+        {
+          "venue": "Yevlax şəhər stadionu",
+          "clubIds": [
+            "c_f0b3cb35ab8db060",
+            "c_c6175fcea927be6b"
+          ]
+        },
+        {
+          "venue": "Şəfa stadionu",
+          "clubIds": [
+            "c_e601b372b7b620a4",
+            "c_d6003b0f1bc75132"
+          ]
+        },
+        {
+          "venue": "Gəncə şəhər stadionu",
+          "clubIds": [
+            "c_086fbc0c736969a4",
+            "c_b03ebf4d839b1c8c"
+          ]
+        },
+        {
+          "venue": "Binə qəsəbə stadionu",
+          "clubIds": [
+            "c_ba7183b78ffde436",
+            "c_359e7626bc5956e7"
+          ]
+        }
+      ],
+      "exclusiveResources": [
+        "clubId",
+        "physicalVenue"
+      ]
+    },
+    "ranking": {
+      "other_configured": {
+        "yellow": 1,
+        "secondYellowDismissal": 2,
+        "directRed": 3,
+        "scope": "Contam jogadores e oficiais do time ao longo da temporada."
+      },
+      "thirdRound": "Mando conforme sorteio da PFL após ida e volta.",
+      "afterDiscipline": "Sorteio previsto no art. 8.2, sem jogo extra."
+    },
+    "movement": {
+      "levels": [
+        "az-premyer",
+        "az-i-liqa",
+        "az-ii-liqa"
+      ],
+      "premierToFirst": {
+        "direct": [
+          12,
+          1
+        ],
+        "playoff": [
+          11,
+          2
+        ],
+        "date": "2027-05-28"
+      },
+      "firstToSecond": {
+        "direct": [
+          10,
+          1
+        ],
+        "playoff": [
+          9,
+          2
+        ],
+        "date": "2027-05-27"
+      },
+      "playoff": "Partida única em campo neutro escolhido pela PFL, mando nominal sorteado. Aplicam-se as normas da divisão superior. Prorrogação 2 × 15 e pênaltis. Vencedor na divisão superior, perdedor na inferior.",
+      "decisionRef": "DAT-005-Lucas-2026-12-29",
+      "applyLicensing": false,
+      "selection": "Somente classificação esportiva em ambas as fronteiras. Primeiro sobe direto e segundo joga a repescagem."
+    },
+    "cup": {
+      "name": "Azərbaycan Kuboku",
+      "edition": "2026/27",
+      "consultedAt": "2026-12-29",
+      "drawDate": "2026-09-18",
+      "teams": 34,
+      "ties": 33,
+      "matches": 39,
+      "externalGroups": {
+        "iiLiqa": {
+          "name": "II Liqa",
+          "tier": 3,
+          "selectable": false,
+          "clubs": [
+            {
+              "key": "az-ext-marafon",
+              "name": "Marafon"
+            },
+            {
+              "key": "az-ext-dinamo",
+              "name": "Dinamo"
+            },
+            {
+              "key": "az-ext-qaradag-lokbatan",
+              "name": "Qaradağ Lökbatan"
+            },
+            {
+              "key": "az-ext-seki",
+              "name": "Şəki"
+            },
+            {
+              "key": "az-ext-sirvan",
+              "name": "Şirvan"
+            },
+            {
+              "key": "az-ext-kur-araz",
+              "name": "Kür-Araz"
+            },
+            {
+              "key": "az-ext-agdas",
+              "name": "Ağdaş"
+            },
+            {
+              "key": "az-ext-hypers",
+              "name": "Hypers"
+            },
+            {
+              "key": "az-ext-semkir",
+              "name": "Şəmkir"
+            },
+            {
+              "key": "az-ext-agstafa-gencleri",
+              "name": "Ağstafa Gəncləri"
+            },
+            {
+              "key": "az-ext-difai",
+              "name": "Difai"
+            },
+            {
+              "key": "az-ext-zengezur",
+              "name": "Zəngəzur"
+            }
+          ],
+          "sources": [
+            "https://liqa2.pfl.az/",
+            "https://www.pfl.az/kubok-t%C9%99qvimi",
+            "https://az.trend.az/azerbaijan/sports/4225464.html",
+            "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-yarislarin-teskili-ve-kecirilme-sertleri"
+          ],
+          "rules": [
+            "Os mesmos 12 clubes formam a fronteira externa e disputam a primeira preliminar.",
+            "10º desce, campeão sobe. Sem filtro de licença no jogo.",
+            "O 9º da I Liqa enfrenta o vice da II Liqa em jogo único em campo neutro, com mando nominal sorteado e organização definida pela PFL.",
+            "A classificação é definida pela temporada do jogo. Não importar resultados."
+          ]
+        }
+      },
+      "phases": [
+        {
+          "key": "Q1",
+          "name": "Primeira preliminar",
+          "entrants": [
+            "az-ext-marafon",
+            "az-ext-dinamo",
+            "az-ext-qaradag-lokbatan",
+            "az-ext-seki",
+            "az-ext-sirvan",
+            "az-ext-kur-araz",
+            "az-ext-agdas",
+            "az-ext-hypers",
+            "az-ext-semkir",
+            "az-ext-agstafa-gencleri",
+            "az-ext-difai",
+            "az-ext-zengezur"
+          ],
+          "ties": 6,
+          "legs": 1,
+          "windows": [
+            [
+              "2026-10-07",
+              "2026-10-09"
+            ]
+          ],
+          "phaseId": "q1"
+        },
+        {
+          "key": "Q2",
+          "name": "Segunda preliminar",
+          "entrants": [
+            "c_e002d971de9d48d5",
+            "c_e601b372b7b620a4",
+            "c_ce1d416563618adf",
+            "c_f0b3cb35ab8db060",
+            "c_c90788c434d0758b",
+            "c_8af80978fd54b7a3",
+            "c_517dbff0b19004c0",
+            "c_ba7183b78ffde436",
+            "c_359e7626bc5956e7",
+            "c_773dd8ad822fdfe7",
+            "c_b03ebf4d839b1c8c",
+            "c_2671e6320f6fe905",
+            "c_d6003b0f1bc75132",
+            "c_c6175fcea927be6b",
+            "c_412497435a71fa54",
+            "c_d3aa64a3c735c4c4",
+            "c_086fbc0c736969a4",
+            "c_9cbb6e65bc8d500c"
+          ],
+          "ties": 12,
+          "legs": 1,
+          "windows": [
+            [
+              "2026-10-27",
+              "2026-10-29"
+            ]
+          ],
+          "phaseId": "q2"
+        },
+        {
+          "key": "R16",
+          "name": "Oitavas de final",
+          "entrants": [
+            "c_0cdbe6225c5ab0af",
+            "c_a4f607dd3e4fb48a",
+            "c_d2f287e042aa498e",
+            "c_42de16daced86e5e"
+          ],
+          "ties": 8,
+          "legs": 1,
+          "windows": [
+            [
+              "2026-12-01",
+              "2026-12-02"
+            ]
+          ],
+          "phaseId": "r16"
+        },
+        {
+          "key": "QF",
+          "name": "Quartas de final",
+          "entrants": [],
+          "ties": 4,
+          "legs": 2,
+          "windows": [
+            [
+              "2027-02-02",
+              "2027-02-03"
+            ],
+            [
+              "2027-02-09",
+              "2027-02-11"
+            ],
+            [
+              "2027-02-16",
+              "2027-02-18"
+            ]
+          ],
+          "phaseId": "qf"
+        },
+        {
+          "key": "SF",
+          "name": "Semifinais",
+          "entrants": [],
+          "ties": 2,
+          "legs": 2,
+          "windows": [
+            [
+              "2027-03-02",
+              "2027-03-03"
+            ],
+            [
+              "2027-04-21",
+              "2027-04-22"
+            ]
+          ],
+          "phaseId": "sf"
+        },
+        {
+          "key": "F",
+          "name": "Final",
+          "entrants": [],
+          "ties": 1,
+          "legs": 1,
+          "windows": [
+            [
+              "2027-05-12",
+              "2027-05-12"
+            ]
+          ],
+          "phaseId": "final"
+        }
+      ],
+      "bracket": [
+        {
+          "tie": 1,
+          "phase": "Q1",
+          "upper": "az-ext-marafon",
+          "lower": "az-ext-dinamo",
+          "date": "2026-10-08"
+        },
+        {
+          "tie": 2,
+          "phase": "Q1",
+          "upper": "az-ext-qaradag-lokbatan",
+          "lower": "az-ext-seki",
+          "date": "2026-10-07"
+        },
+        {
+          "tie": 3,
+          "phase": "Q1",
+          "upper": "az-ext-sirvan",
+          "lower": "az-ext-kur-araz",
+          "date": "2026-10-08"
+        },
+        {
+          "tie": 4,
+          "phase": "Q1",
+          "upper": "az-ext-agdas",
+          "lower": "az-ext-hypers",
+          "date": "2026-10-09"
+        },
+        {
+          "tie": 5,
+          "phase": "Q1",
+          "upper": "az-ext-semkir",
+          "lower": "az-ext-agstafa-gencleri",
+          "date": "2026-10-07"
+        },
+        {
+          "tie": 6,
+          "phase": "Q1",
+          "upper": "az-ext-difai",
+          "lower": "az-ext-zengezur",
+          "date": "2026-10-08"
+        },
+        {
+          "tie": 7,
+          "phase": "Q2",
+          "upper": "c_e002d971de9d48d5",
+          "lower": "c_e601b372b7b620a4",
+          "date": "2026-10-27"
+        },
+        {
+          "tie": 8,
+          "phase": "Q2",
+          "upper": "winner:1",
+          "lower": "c_ce1d416563618adf",
+          "date": "2026-10-27"
+        },
+        {
+          "tie": 9,
+          "phase": "Q2",
+          "upper": "c_f0b3cb35ab8db060",
+          "lower": "winner:2",
+          "date": "2026-10-28"
+        },
+        {
+          "tie": 10,
+          "phase": "Q2",
+          "upper": "winner:3",
+          "lower": "c_c90788c434d0758b",
+          "date": "2026-10-27"
+        },
+        {
+          "tie": 11,
+          "phase": "Q2",
+          "upper": "c_8af80978fd54b7a3",
+          "lower": "c_517dbff0b19004c0",
+          "date": "2026-10-27"
+        },
+        {
+          "tie": 12,
+          "phase": "Q2",
+          "upper": "c_ba7183b78ffde436",
+          "lower": "c_359e7626bc5956e7",
+          "date": "2026-10-28"
+        },
+        {
+          "tie": 13,
+          "phase": "Q2",
+          "upper": "c_773dd8ad822fdfe7",
+          "lower": "c_b03ebf4d839b1c8c",
+          "date": "2026-10-29"
+        },
+        {
+          "tie": 14,
+          "phase": "Q2",
+          "upper": "winner:4",
+          "lower": "c_2671e6320f6fe905",
+          "date": "2026-10-28"
+        },
+        {
+          "tie": 15,
+          "phase": "Q2",
+          "upper": "c_d6003b0f1bc75132",
+          "lower": "winner:5",
+          "date": "2026-10-28"
+        },
+        {
+          "tie": 16,
+          "phase": "Q2",
+          "upper": "winner:6",
+          "lower": "c_c6175fcea927be6b",
+          "date": "2026-10-29"
+        },
+        {
+          "tie": 17,
+          "phase": "Q2",
+          "upper": "c_412497435a71fa54",
+          "lower": "c_d3aa64a3c735c4c4",
+          "date": "2026-10-27"
+        },
+        {
+          "tie": 18,
+          "phase": "Q2",
+          "upper": "c_086fbc0c736969a4",
+          "lower": "c_9cbb6e65bc8d500c",
+          "date": "2026-10-28"
+        },
+        {
+          "tie": 19,
+          "phase": "R16",
+          "upper": "winner:7",
+          "lower": "winner:8",
+          "date": "2026-12-02"
+        },
+        {
+          "tie": 20,
+          "phase": "R16",
+          "upper": "c_0cdbe6225c5ab0af",
+          "lower": "winner:9",
+          "date": "2026-12-01"
+        },
+        {
+          "tie": 21,
+          "phase": "R16",
+          "upper": "winner:10",
+          "lower": "c_a4f607dd3e4fb48a",
+          "date": "2026-12-02"
+        },
+        {
+          "tie": 22,
+          "phase": "R16",
+          "upper": "winner:11",
+          "lower": "winner:12",
+          "date": "2026-12-02"
+        },
+        {
+          "tie": 23,
+          "phase": "R16",
+          "upper": "winner:13",
+          "lower": "winner:14",
+          "date": "2026-12-02"
+        },
+        {
+          "tie": 24,
+          "phase": "R16",
+          "upper": "c_d2f287e042aa498e",
+          "lower": "winner:15",
+          "date": "2026-12-02"
+        },
+        {
+          "tie": 25,
+          "phase": "R16",
+          "upper": "winner:16",
+          "lower": "winner:17",
+          "date": "2026-12-01"
+        },
+        {
+          "tie": 26,
+          "phase": "R16",
+          "upper": "c_42de16daced86e5e",
+          "lower": "winner:18",
+          "date": "2026-12-01"
+        },
+        {
+          "tie": 27,
+          "phase": "QF",
+          "upper": "winner:19",
+          "lower": "winner:20"
+        },
+        {
+          "tie": 28,
+          "phase": "QF",
+          "upper": "winner:21",
+          "lower": "winner:22"
+        },
+        {
+          "tie": 29,
+          "phase": "QF",
+          "upper": "winner:23",
+          "lower": "winner:24"
+        },
+        {
+          "tie": 30,
+          "phase": "QF",
+          "upper": "winner:25",
+          "lower": "winner:26"
+        },
+        {
+          "tie": 31,
+          "phase": "SF",
+          "upper": "winner:27",
+          "lower": "winner:28"
+        },
+        {
+          "tie": 32,
+          "phase": "SF",
+          "upper": "winner:29",
+          "lower": "winner:30"
+        },
+        {
+          "tie": 33,
+          "phase": "F",
+          "upper": "winner:31",
+          "lower": "winner:32"
+        }
+      ],
+      "rules": [
+        "O sorteio considera as classificações da temporada anterior e coloca o detentor da copa no primeiro pote. A chave de 2026/27 já foi sorteada e não deve ser refeita.",
+        "upper e lower indicam a posição na chave. Cada referência winner:N recebe o vencedor do confronto N. Até as oitavas inclusive, o time superior manda o jogo único.",
+        "Quartas e semifinais em ida e volta pelo agregado, sem gol qualificado. Nas quartas, clube superior da chave manda a ida. Nas semifinais, sortear o mandante da ida e inverter na volta por decisão de Lucas.",
+        "Empate após 90 minutos em partida única ou no agregado ao fim da volta leva a dois tempos de 15 minutos e, persistindo o empate, pênaltis. Recusa ou ausência injustificada no jogo de volta elimina o infrator independentemente da ida.",
+        "Final única no Gəncə şəhər stadionu. A PFL escolhe a sede e sorteia o mandante nominal.",
+        "Até cinco substituições em três janelas, sem contar o intervalo. Na prorrogação, as substituições e janelas não usadas são mantidas e há uma substituição adicional e uma janela extra.",
+        "Campeão na Europa League conforme redistribuição de nationalRules.europe."
+      ],
+      "calendarNotes": [
+        "A PFL inclui Ağdaş contra Hypers em 09/10, além de 07 e 08/10 previstos inicialmente.",
+        "Nas quartas, a primeira janela é de ida. A volta usa apenas uma das outras duas janelas, de 09 a 11/02 se houver clube ainda na Copa também no playoff europeu para as oitavas, ou de 16 a 18/02 sem essa sobreposição. A marcação horária futura depende da PFL."
+      ],
+      "sources": {
+        "draw": [
+          "https://az.trend.az/azerbaijan/sports/4225464.html",
+          "https://cbcsport.az/2026/09/18/az%C9%99rbaycan-kubokunda-yeni-movsumun-pusku-atildi/",
+          "https://cbcsport.az/wp-content/uploads/2026/09/240594_2tejfctk4c.jpg",
+          "https://cbcsport.az/wp-content/uploads/2026/09/240595_rl00gd737z.jpg"
+        ],
+        "calendar": [
+          "https://www.pfl.az/kubok-t%C9%99qvimi",
+          "https://gabalafc.az/az/xeber/2026-27-movsumunun-teqvimi-mueyyenlesdi-7457",
+          "https://www.neftchi.az/en/news/our-potential-opponents-in-the-azerbaijan-cup-have-been-determined",
+          "https://sabahfc.az/news/426"
+        ],
+        "rules": [
+          "https://pfl.az/%C9%99sasnam%C9%99",
+          "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-yarislarin-teskili-ve-kecirilme-sertleri",
+          "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-qaliblerin-mueyyen-olunmasi",
+          "https://special.azertag.az/az/xeber/4483596"
+        ]
+      },
+      "sourceNote": "Os artigos 3 e 8 foram consultados em reprodução do regulamento da PFL pelo Sportdam. A PFL, os clubes e a chave oficial reproduzida pela CBC fundamentam os participantes e as datas.",
+      "semifinalHost": {
+        "firstLeg": "draw",
+        "secondLeg": "reverse",
+        "decisionRef": "DAT-005-Lucas-2026-12-29"
+      },
+      "includeAllCatalogClubs": true,
+      "externalClubKeys": [
+        "az-ext-marafon",
+        "az-ext-dinamo",
+        "az-ext-qaradag-lokbatan",
+        "az-ext-seki",
+        "az-ext-sirvan",
+        "az-ext-kur-araz",
+        "az-ext-agdas",
+        "az-ext-hypers",
+        "az-ext-semkir",
+        "az-ext-agstafa-gencleri",
+        "az-ext-difai",
+        "az-ext-zengezur"
+      ],
+      "laterEditions": "Usar as equipes pelos níveis ativos, com os 12 externos na primeira preliminar. A chave identificada por clube vale apenas para 2026/27."
+    },
+    "superCup": {
+      "active": false,
+      "lastOfficialEdition": "2013",
+      "sources": [
+        {
+          "url": "https://www.rsssf.org/tablesa/azersupcuphist.html",
+          "edition": "1992–2013",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://pfl.az/%C9%99sasnam%C9%99",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "europe": {
+      "base": "Campeão na Champions, campeão da Copa na Europa League, segundo e terceiro na Conference League.",
+      "cascade": "Se o campeão da Copa terminou em segundo ou terceiro, ocupa a vaga da Europa League e o quarto entra na Conference. Se o campeão nacional fizer a dobradinha, o vice disputa a Europa League e o terceiro e quarto a Conference. Eventuais indisponibilidades passam aos melhores restantes por ordem esportiva.",
+      "decisionRef": "DAT-005-Lucas-2026-12-29",
+      "applyLicensing": false,
+      "integrationTask": "CON-001",
+      "distinctSlots": 4,
+      "targets": [
+        "UEFA Champions League",
+        "UEFA Europa League",
+        "UEFA Conference League"
+      ],
+      "sources": [
+        {
+          "url": "https://pfl.az/%C9%99sasnam%C9%99",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://sportdam.com/futbol-qaydalari/pfl-esasname-2026-27-yarislarin-teskili-ve-kecirilme-sertleri",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        }
+      ]
+    },
+    "gameAwards": [
+      {
+        "sourceDivisionRecordId": "d_07a293ce39be120b",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 920000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 2750000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 54910000
+          }
+        }
+      },
+      {
+        "sourceDivisionRecordId": "d_397996a15510e688",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 200000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 600000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 12070000
+          }
+        }
+      }
+    ],
+    "financeSource": {
+      "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+      "edition": "2026",
+      "consultedAt": "2026-12-29",
+      "confidence": "high"
+    }
+  }
+}

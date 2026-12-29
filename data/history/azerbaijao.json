@@ -1,0 +1,1596 @@
+{
+  "countryId": "p_cbed9cfa41f534b9",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "historicalClubs": [
+    {
+      "name": "Şəfa Bakı",
+      "competitionId": "az-cup",
+      "seasonLabel": "2000/01",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.shafafc.com/demo/club/",
+        "edition": "2000/01",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false,
+      "decisionRef": "DAT-005-Lucas-2026-12-29"
+    }
+  ],
+  "coverage": {
+    "scope": "Azerbaijão independente desde 1992 até 2025/26. Campeões nacionais das seis provas representados no catálogo. Apenas finais nacionais da liga regional. Ausência de registro não prova ausência de títulos.",
+    "lineage": "Inter e Keşlə acompanham Şamaxı. Cəbrayıl passou a Gəncəbasar. Não herdar títulos do antigo Turan, Karvan, Lokomotiv İmişli, Xəzər Sumqayıt ou de equipes B por semelhança de nome. Şəfa de 2022 não recebe a Copa de 2000/01.",
+    "sources": [
+      "https://pfl.az/x%C9%99b%C9%99rl%C9%99r/15526",
+      "https://www.shafafc.com/demo/club/",
+      "https://www.sportinfo.az/idman_xeberleri/turan/196252.html",
+      "https://oxu.az/idman/azerbaycanin-iki-klubu-bundan-sonra-yeni-adla-mubarize-aparacaq"
+    ],
+    "exceptions": "Supercopa automática de 1993 incluída. Sem Supercopa em 1994. Liga 2001/02 inconclusa, Copa de 2001/02 reconhecida. Sem campeões em 2002/03 ou na Copa de 2019/20."
+  },
+  "history": [
+    {
+      "id": "az-region-2023-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e002d971de9d48d5"
+      },
+      "metric": "title",
+      "competitionId": "az-region",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.affa.az/index.php/news/region-liqasnn-qalibi-blli-olub-fotoreportaj/75738",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-region-2024-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_773dd8ad822fdfe7"
+      },
+      "metric": "title",
+      "competitionId": "az-region",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.affa.az/index.php/news/affa-region-liqasnn-qalibi-blli-olub-fotoreportaj/78258",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-1992-93-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "1992/93",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-1993-94-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_086fbc0c736969a4"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "1993/94",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-1994-95-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-1995-96-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "1995/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-1996-97-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_086fbc0c736969a4"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "1996/97",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-1997-98-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_086fbc0c736969a4"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "1997/98",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-1998-99-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "1998/99",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-1999-00-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_086fbc0c736969a4"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2001-02-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2001/02",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2003-04-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2003/04",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2005-06-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2005/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2008-09-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2008/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2012-13-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2013-14-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2014-15-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2015-16-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2016-17-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2017-18-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2671e6320f6fe905"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2018-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8af80978fd54b7a3"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2020-21-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2671e6320f6fe905"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2021-22-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2022-23-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8af80978fd54b7a3"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2023-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2024-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0cdbe6225c5ab0af"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azercuphist.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-cup-2025-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0cdbe6225c5ab0af"
+      },
+      "metric": "title",
+      "competitionId": "az-cup",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://pfl.az/x%C9%99b%C9%99rl%C9%99r/15512",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-supercup-1992-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-supercup",
+      "seasonLabel": "1992",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azersupcuphist.html",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-supercup-1993-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-supercup",
+      "seasonLabel": "1993",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://qarabagh.com/az/news/60-ci-qol-20-ci-titul/12798",
+            "edition": "1993",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-supercup-1995-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-supercup",
+      "seasonLabel": "1995",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/azersupcuphist.html",
+            "edition": "1995",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-i-liqa-2000-01-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ba7183b78ffde436"
+      },
+      "metric": "title",
+      "competitionId": "az-i-liqa",
+      "seasonLabel": "2000/01",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.sportinfo.az/idman_xeberleri/1_divizion/250156.html",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-i-liqa-2005-06-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8af80978fd54b7a3"
+      },
+      "metric": "title",
+      "competitionId": "az-i-liqa",
+      "seasonLabel": "2005/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.sportinfo.az/idman_xeberleri/1_divizion/250156.html",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-i-liqa-2009-10-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_086fbc0c736969a4"
+      },
+      "metric": "title",
+      "competitionId": "az-i-liqa",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.sportinfo.az/idman_xeberleri/1_divizion/250156.html",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-i-liqa-2013-14-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e601b372b7b620a4"
+      },
+      "metric": "title",
+      "competitionId": "az-i-liqa",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.sportinfo.az/idman_xeberleri/1_divizion/250156.html",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-i-liqa-2016-17-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_42de16daced86e5e"
+      },
+      "metric": "title",
+      "competitionId": "az-i-liqa",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.sportinfo.az/idman_xeberleri/1_divizion/250156.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-i-liqa-2018-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ba7183b78ffde436"
+      },
+      "metric": "title",
+      "competitionId": "az-i-liqa",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.sportinfo.az/idman_xeberleri/1_divizion/250156.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-i-liqa-2019-20-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_42de16daced86e5e"
+      },
+      "metric": "title",
+      "competitionId": "az-i-liqa",
+      "seasonLabel": "2019/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.sportinfo.az/idman_xeberleri/1_divizion/250156.html",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-i-liqa-2022-23-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e601b372b7b620a4"
+      },
+      "metric": "title",
+      "competitionId": "az-i-liqa",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.sportinfo.az/idman_xeberleri/1_divizion/250156.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-i-liqa-2023-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2671e6320f6fe905"
+      },
+      "metric": "title",
+      "competitionId": "az-i-liqa",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.sportinfo.az/idman_xeberleri/1_divizion/250156.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-i-liqa-2024-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8af80978fd54b7a3"
+      },
+      "metric": "title",
+      "competitionId": "az-i-liqa",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.sportinfo.az/idman_xeberleri/1_divizion/250156.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-i-liqa-2025-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d6003b0f1bc75132"
+      },
+      "metric": "title",
+      "competitionId": "az-i-liqa",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.sportinfo.az/idman_xeberleri/1_divizion/250156.html",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-ii-liqa-2023-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9cbb6e65bc8d500c"
+      },
+      "metric": "title",
+      "competitionId": "az-ii-liqa",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://az.trend.az/azerbaijan/sports/3899330.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-ii-liqa-2024-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_359e7626bc5956e7"
+      },
+      "metric": "title",
+      "competitionId": "az-ii-liqa",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://teleqraf.az/news/futbol/476166.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-ii-liqa-2025-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_773dd8ad822fdfe7"
+      },
+      "metric": "title",
+      "competitionId": "az-ii-liqa",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://report.az/futbol-xeberleri/ii-liqanin-qalibi-olan-xankendi-i-liqaya-yukselib",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-1992-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "1992",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-1993-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "1993",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "1993",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-1994-95-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_086fbc0c736969a4"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-1995-96-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "1995/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-1996-97-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "1996/97",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-1997-98-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_086fbc0c736969a4"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "1997/98",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-1998-99-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_086fbc0c736969a4"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "1998/99",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2003-04-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2003/04",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2004-05-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2004/05",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2007-08-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2671e6320f6fe905"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2007/08",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2009-10-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2671e6320f6fe905"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2010-11-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2011-12-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2011/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2012-13-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2013-14-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2014-15-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2015-16-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2016-17-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2017-18-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2018-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2019-20-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2019/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2020-21-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d2f287e042aa498e"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2021-22-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2022-23-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2023-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2024-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a4f607dd3e4fb48a"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/14683",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "az-premyer-2025-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0cdbe6225c5ab0af"
+      },
+      "metric": "title",
+      "competitionId": "az-premyer",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/15466",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ]
+}

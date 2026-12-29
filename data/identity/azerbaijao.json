@@ -1,0 +1,3078 @@
+{
+  "countryId": "p_cbed9cfa41f534b9",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "consultedAt": "2026-12-29",
+  "clubs": [
+    {
+      "clubId": "c_a4f607dd3e4fb48a",
+      "name": "Qarabağ FK",
+      "divisionId": "d_07a293ce39be120b",
+      "occurrences": 24,
+      "nonPrimaryOccurrenceIds": [
+        "j_6d494644a5bd07fb",
+        "j_cf1a3f1970246289",
+        "j_7cd13ce87722f3a8",
+        "j_52add6928c897c22",
+        "j_26b5da4b3defda65",
+        "j_e56d06d6f43da9c9"
+      ],
+      "effectiveOccurrences": 18,
+      "stadium": {
+        "sourceId": "e_9acf2af076d9d27a",
+        "sourceName": "Tofiq Bahramov Republican Stadium",
+        "estimatedCapacity": 31200,
+        "verification": {
+          "clubId": "c_a4f607dd3e4fb48a",
+          "venue": "Azersun Arena",
+          "capacity": 4677,
+          "urls": [
+            "https://www.pfl.az/klublar/2",
+            "https://pfl.az/x%C9%99b%C9%99rl%C9%99r/15951",
+            "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/15787"
+          ],
+          "evidence": "A PFL registra Qarabağ em Azersun Arena com 4.677 lugares. A liga marcou o jogo de 17/12 na Azersun e também indicou o Tofiq Bəhramov para 06/11. O estádio do cadastro segue como opção alternativa. Estimativa anterior de 31.200 lugares."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 3
+    },
+    {
+      "clubId": "c_0cdbe6225c5ab0af",
+      "name": "Sabah FK",
+      "divisionId": "d_07a293ce39be120b",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_af3aec5f3cbc73cd",
+        "j_e6d253ae81e1213c",
+        "j_2a54ecc957d0f0fe",
+        "j_4d0f7cd75d518a19"
+      ],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_9dc0e20be13f8b8c",
+        "sourceName": "Bank Respublika Arena",
+        "estimatedCapacity": 8969,
+        "verification": {
+          "clubId": "c_0cdbe6225c5ab0af",
+          "venue": "Sabah Arena",
+          "capacity": 5300,
+          "urls": [
+            "https://www.pfl.az/klublar/8",
+            "https://pfl.az/x%C9%99b%C9%99rl%C9%99r/15951",
+            "https://sabahfc.az/club/stadium",
+            "https://www.idman.biz/az/news/beach-football/162893"
+          ],
+          "evidence": "A PFL registra Sabah em Sabah Arena com 6.700 lugares. O clube informa a estreia em 25/10/2026 no antigo Dalğa Arena em Mərdəkan e capacidade de 5.300, adotada aqui. A PFL informa 6.700. A antiga casa em Masazır passou a receber o Səbail. Estimativa anterior de 8.969 lugares."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 0,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 1
+    },
+    {
+      "clubId": "c_d2f287e042aa498e",
+      "name": "Neftçi PFK",
+      "divisionId": "d_07a293ce39be120b",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_2695b3cca2d3d52d",
+        "j_04d0f95a3772d82e",
+        "j_853b79c3766da196"
+      ],
+      "effectiveOccurrences": 17,
+      "stadium": {
+        "sourceId": "e_4489ac91688735fb",
+        "sourceName": "Neftçi Arena",
+        "estimatedCapacity": 10289,
+        "verification": {
+          "clubId": "c_d2f287e042aa498e",
+          "venue": "Palms Sports Arena",
+          "capacity": 10289,
+          "urls": [
+            "https://www.pfl.az/klublar/1",
+            "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/15787"
+          ],
+          "evidence": "A PFL registra Neftçi em Palms Sports Arena com 10.289 lugares. O calendário da 11ª rodada usa o nome Palms Sports Arena."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_d3aa64a3c735c4c4",
+      "name": "Zira FK",
+      "divisionId": "d_07a293ce39be120b",
+      "occurrences": 20,
+      "nonPrimaryOccurrenceIds": [
+        "j_a3741a1fd7e304f5"
+      ],
+      "effectiveOccurrences": 19,
+      "stadium": {
+        "sourceId": "e_10339dc2a8f8bcd9",
+        "sourceName": "Zira Olympic Sport Complex Stadium",
+        "estimatedCapacity": 1256,
+        "verification": {
+          "clubId": "c_d3aa64a3c735c4c4",
+          "venue": "Zirə İdman Kompleksinin stadionu",
+          "capacity": 1300,
+          "urls": [
+            "https://www.pfl.az/klublar/6",
+            "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/15787"
+          ],
+          "evidence": "A PFL registra Zirə em Zirə İdman Kompleksinin stadionu com 1.300 lugares. A 11ª rodada confirma o estádio do complexo esportivo de Zirə. Estimativa anterior de 1.256 lugares."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_42de16daced86e5e",
+      "name": "Turan Tovuz IK",
+      "divisionId": "d_07a293ce39be120b",
+      "occurrences": 19,
+      "nonPrimaryOccurrenceIds": [
+        "j_106d01f48fbf5aec",
+        "j_47138e774d62eb11",
+        "j_f1d97658d3baccc5",
+        "j_c5e20eb8045d184d"
+      ],
+      "effectiveOccurrences": 15,
+      "stadium": {
+        "sourceId": "e_b9677e7b6f4af818",
+        "sourceName": "Tovuz City Stadium",
+        "estimatedCapacity": 6500,
+        "verification": {
+          "clubId": "c_42de16daced86e5e",
+          "venue": "Tovuz şəhər stadionu",
+          "capacity": 6500,
+          "urls": [
+            "https://www.pfl.az/klublar/10",
+            "https://www.pfl.az/t%C9%99qvim"
+          ],
+          "evidence": "A PFL registra Turan Tovuz em Tovuz şəhər stadionu com 6.500 lugares. A PFL marcou o jogo contra o Araz-Naxçıvan para Tovuz em 14/12."
+        }
+      },
+      "youthPromotionsNeeded": 1,
+      "goalkeepersInSourceAfterReconciliation": 1,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 1,
+      "goalkeepersAfterCorrections": 1
+    },
+    {
+      "clubId": "c_c90788c434d0758b",
+      "name": "Sumqayit PFK",
+      "divisionId": "d_07a293ce39be120b",
+      "occurrences": 19,
+      "nonPrimaryOccurrenceIds": [
+        "j_fb15df28efcbae38",
+        "j_3450465030d51613",
+        "j_45fe2094e171668d",
+        "j_a8a137ce63a2a36d",
+        "j_21f5144e2efcb0b4",
+        "j_19671ad61121683e"
+      ],
+      "effectiveOccurrences": 13,
+      "stadium": {
+        "sourceId": "e_cf89814e7add11c6",
+        "sourceName": "Mehdi Huseynzade Stadium",
+        "estimatedCapacity": 9502,
+        "verification": {
+          "clubId": "c_c90788c434d0758b",
+          "venue": "Mehdi Hüseynzadə adına Sumqayıt şəhər stadionu",
+          "capacity": 9502,
+          "urls": [
+            "https://www.pfl.az/klublar/5",
+            "https://www.pfl.az/t%C9%99qvim"
+          ],
+          "evidence": "A PFL registra Sumqayıt em Mehdi Hüseynzadə adına Sumqayıt şəhər stadionu com 9.502 lugares. A liga abrevia o nome como M.H. Sumqayıt no calendário."
+        }
+      },
+      "youthPromotionsNeeded": 3,
+      "goalkeepersInSourceAfterReconciliation": 1,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 3,
+      "goalkeepersAfterCorrections": 1
+    },
+    {
+      "clubId": "c_8af80978fd54b7a3",
+      "name": "FK Gabala",
+      "divisionId": "d_07a293ce39be120b",
+      "occurrences": 18,
+      "nonPrimaryOccurrenceIds": [
+        "j_1001b7c0ae18fda8",
+        "j_e9ea1e06c29a4f61",
+        "j_f8fbcab5784ffbb7",
+        "j_95f775c07b831f4a",
+        "j_d468168c72f0c5dd",
+        "j_0eedb0f96387307a"
+      ],
+      "effectiveOccurrences": 12,
+      "stadium": {
+        "sourceId": "e_1f25d5edcdc6446b",
+        "sourceName": "Gabala City Stadium",
+        "estimatedCapacity": 3748,
+        "verification": {
+          "clubId": "c_8af80978fd54b7a3",
+          "venue": "Qəbələ şəhər stadionu",
+          "capacity": 4500,
+          "urls": [
+            "https://www.pfl.az/klublar/4",
+            "https://www.pfl.az/t%C9%99qvim"
+          ],
+          "evidence": "A PFL registra Qəbələ em Qəbələ şəhər stadionu com 4.500 lugares. A 15ª rodada prevê mando em Qəbələ contra o Kəpəz. Estimativa anterior de 3.748 lugares."
+        }
+      },
+      "youthPromotionsNeeded": 4,
+      "goalkeepersInSourceAfterReconciliation": 1,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 4,
+      "goalkeepersAfterCorrections": 1
+    },
+    {
+      "clubId": "c_f0b3cb35ab8db060",
+      "name": "FC Imishli",
+      "divisionId": "d_07a293ce39be120b",
+      "occurrences": 18,
+      "nonPrimaryOccurrenceIds": [
+        "j_058dc6bcd4110df2"
+      ],
+      "effectiveOccurrences": 17,
+      "stadium": {
+        "sourceId": "e_15d984e0d3ddae7b",
+        "sourceName": "Heydar Aliyev Stadium",
+        "estimatedCapacity": 8500,
+        "verification": {
+          "clubId": "c_f0b3cb35ab8db060",
+          "venue": "Yevlax şəhər stadionu",
+          "capacity": 6000,
+          "urls": [
+            "https://www.pfl.az/klublar/69",
+            "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/15787",
+            "https://liqa1.pfl.az/klublar/29"
+          ],
+          "evidence": "A PFL registra İmişli em Yevlax şəhər stadionu com 6.000 lugares. A 11ª rodada confirma Yevlax, compartilhado com o Karvan-Yevlax. Estimativa anterior de 8.500 lugares."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_e601b372b7b620a4",
+      "name": "Araz-Nakhchivan PFK",
+      "divisionId": "d_07a293ce39be120b",
+      "occurrences": 19,
+      "nonPrimaryOccurrenceIds": [
+        "j_9a409868e8e1db50",
+        "j_cdd6cad00049fc23",
+        "j_792e03194240fd47",
+        "j_2b14d772d529ff12",
+        "j_31ea81384ab11ff0"
+      ],
+      "effectiveOccurrences": 14,
+      "stadium": {
+        "sourceId": "e_c471c1c319e72035",
+        "sourceName": "Dalga Arena",
+        "estimatedCapacity": 6502,
+        "verification": {
+          "clubId": "c_e601b372b7b620a4",
+          "venue": "Şəfa stadionu",
+          "capacity": 5800,
+          "urls": [
+            "https://www.pfl.az/klublar/3",
+            "https://pfl.az/x%C9%99b%C9%99rl%C9%99r/15913",
+            "https://www.idman.biz/az/news/az-football/163775",
+            "https://www.pfl.az/klublar/99",
+            "https://pfl.az/t%C9%99qvim/6856"
+          ],
+          "evidence": "A PFL registra Araz-Naxçıvan em Şəfa stadionu com 5.800 lugares. O jogo de 22/11 ocorreu no estádio municipal de Şamaxı. A PFL autorizou o uso da Baku Arena (Şəfa stadionu) a partir de 19/12, condicionado à documentação. A ficha atual indica a mesma sede do Şəfa. Estimativa anterior de 6.502 lugares."
+        }
+      },
+      "youthPromotionsNeeded": 2,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 2,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_086fbc0c736969a4",
+      "name": "Kapaz PFK",
+      "divisionId": "d_07a293ce39be120b",
+      "occurrences": 18,
+      "nonPrimaryOccurrenceIds": [
+        "j_fae16c24e2980e64",
+        "j_d80234611a044f00",
+        "j_575d7e3117bc3640",
+        "j_30bd058a344f7d9a"
+      ],
+      "effectiveOccurrences": 14,
+      "stadium": {
+        "sourceId": "e_44c5e79a24629139",
+        "sourceName": "Ganja City Stadium",
+        "estimatedCapacity": 15343,
+        "verification": {
+          "clubId": "c_086fbc0c736969a4",
+          "venue": "Gəncə şəhər stadionu",
+          "capacity": 15464,
+          "urls": [
+            "https://www.pfl.az/klublar/9",
+            "https://pfl.az/t%C9%99qvim/6858",
+            "https://liqa1.pfl.az/klublar/95"
+          ],
+          "evidence": "A PFL registra Kəpəz em Gəncə şəhər stadionu com 15.464 lugares. O protocolo de 22/11 contra o Qarabağ confirma o campo principal de Gəncə, compartilhado com o Gəncəbasar. Estimativa anterior de 15.343 lugares."
+        }
+      },
+      "youthPromotionsNeeded": 2,
+      "goalkeepersInSourceAfterReconciliation": 3,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 2,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_d6003b0f1bc75132",
+      "name": "Shafa Baku FK",
+      "divisionId": "d_07a293ce39be120b",
+      "occurrences": 16,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_d6100168872b90fa",
+        "sourceName": "Shafa Stadium (Baku Arena)",
+        "estimatedCapacity": 8300,
+        "verification": {
+          "clubId": "c_d6003b0f1bc75132",
+          "venue": "Şəfa stadionu",
+          "capacity": 5800,
+          "urls": [
+            "https://www.pfl.az/klublar/99",
+            "https://pfl.az/x%C9%99b%C9%99rl%C9%99r/15913",
+            "https://www.idman.biz/az/news/az-football/163775",
+            "https://www.pfl.az/klublar/3",
+            "https://www.pfl.az/x%C9%99b%C9%99rl%C9%99r/15787"
+          ],
+          "evidence": "A PFL registra Şəfa em Şəfa stadionu com 5.800 lugares. A PFL registra fundação em 2022 e autorizou a mudança para Baku Arena (Şəfa stadionu) em dezembro. Compartilha com Araz-Naxçıvan. A 11ª rodada previa SOCAR Polymer Arena. Estimativa anterior de 8.300 lugares."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_2671e6320f6fe905",
+      "name": "Shamakhi FK",
+      "divisionId": "d_07a293ce39be120b",
+      "occurrences": 18,
+      "nonPrimaryOccurrenceIds": [
+        "j_862c8e019417e455",
+        "j_f9a6c6b1311b1d4e"
+      ],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_4567cd020322002c",
+        "sourceName": "Shamakhi City Stadium",
+        "estimatedCapacity": 2176,
+        "verification": {
+          "clubId": "c_2671e6320f6fe905",
+          "venue": "Şamaxı şəhər stadionu",
+          "capacity": 2200,
+          "urls": [
+            "https://www.pfl.az/klublar/106",
+            "https://www.pfl.az/t%C9%99qvim"
+          ],
+          "evidence": "A PFL registra Şamaxı em Şamaxı şəhər stadionu com 2.200 lugares. O estádio municipal também recebeu o Araz-Naxçıvan. É distinto do complexo olímpico usado pelo Şimal. Estimativa anterior de 2.176 lugares."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_412497435a71fa54",
+      "name": "Səbail FK",
+      "divisionId": "d_397996a15510e688",
+      "occurrences": 27,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 27,
+      "stadium": {
+        "sourceId": "e_cd24129531bfe354",
+        "sourceName": "ASCO Arena",
+        "estimatedCapacity": 3200,
+        "verification": {
+          "clubId": "c_412497435a71fa54",
+          "venue": "Bank Respublika Arena",
+          "capacity": 8900,
+          "urls": [
+            "https://liqa1.pfl.az/klublar/7",
+            "https://liqa1.pfl.az/x%C9%99b%C9%99rl%C9%99r/15943",
+            "https://www.idman.biz/az/news/beach-football/162893"
+          ],
+          "evidence": "A PFL registra Səbail em Bank Respublika Arena com 8.900 lugares. A 11ª rodada confirma o antigo estádio do Sabah, em Masazır. Estimativa anterior de 3.200 lugares."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_c6175fcea927be6b",
+      "name": "Karvan İK",
+      "divisionId": "d_397996a15510e688",
+      "occurrences": 16,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_ed8a23c52e27a32d",
+        "sourceName": "Yevlakh City Stadium",
+        "estimatedCapacity": 6000,
+        "verification": {
+          "clubId": "c_c6175fcea927be6b",
+          "venue": "Yevlax şəhər stadionu",
+          "capacity": 6000,
+          "urls": [
+            "https://liqa1.pfl.az/klublar/29",
+            "https://liqa1.pfl.az/x%C9%99b%C9%99rl%C9%99r/15911",
+            "https://www.pfl.az/klublar/69",
+            "https://report.az/amp/futbol-xeberleri/pfl-resmisi-karvan-yevlax-in-butun-senedleri-qaydasibndadir-loqo-meselesi-ise-klubun-sexsi-isidir"
+          ],
+          "evidence": "A PFL registra Karvan-Yevlax em Yevlax şəhər stadionu com 6.000 lugares. A liga registra Karvan-Yevlax, fundado em 2022, no mesmo estádio do İmişli. A correspondência com o ID do catálogo é pela vaga atual. Não transferir o histórico do Karvan de 2004."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_ba7183b78ffde436",
+      "name": "MOIK Baku",
+      "divisionId": "d_397996a15510e688",
+      "occurrences": 16,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_bf2e5da12a9fac6a",
+        "sourceName": "Binə Stadium",
+        "estimatedCapacity": 1500,
+        "verification": {
+          "clubId": "c_ba7183b78ffde436",
+          "venue": "Binə qəsəbə stadionu",
+          "capacity": 800,
+          "urls": [
+            "https://liqa1.pfl.az/klublar/33",
+            "https://liqa1.pfl.az/x%C9%99b%C9%99rl%C9%99r/15943",
+            "https://liqa1.pfl.az/klublar/100"
+          ],
+          "evidence": "A PFL registra MOİK em Binə qəsəbə stadionu com 800 lugares. A 11ª rodada confirma Binə, compartilhado com Şahdağ Qusar. Estimativa anterior de 1.500 lugares."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_9cbb6e65bc8d500c",
+      "name": "Baku Sporting",
+      "divisionId": "d_397996a15510e688",
+      "occurrences": 16,
+      "nonPrimaryOccurrenceIds": [
+        "j_41ee90c61c3fc80c"
+      ],
+      "effectiveOccurrences": 15,
+      "stadium": {
+        "sourceId": "e_1a0210366fb6636a",
+        "sourceName": "Baku Sporting Arena",
+        "estimatedCapacity": 600,
+        "verification": {
+          "clubId": "c_9cbb6e65bc8d500c",
+          "venue": "Baku Sportinq Arena",
+          "capacity": 600,
+          "urls": [
+            "https://liqa1.pfl.az/klublar/94",
+            "https://liqa1.pfl.az/x%C9%99b%C9%99rl%C9%99r/15911"
+          ],
+          "evidence": "A PFL registra Baku Sportinq em Baku Sportinq Arena com 600 lugares. A grafia na liga é Baku Sportinq. A 10ª rodada confirma o estádio."
+        }
+      },
+      "youthPromotionsNeeded": 1,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 1,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_ce1d416563618adf",
+      "name": "Zaqatala PFK",
+      "divisionId": "d_397996a15510e688",
+      "occurrences": 16,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_15227c9487ab6b85",
+        "sourceName": "Zaqatala City Stadium",
+        "estimatedCapacity": 2800,
+        "verification": {
+          "clubId": "c_ce1d416563618adf",
+          "venue": "Zaqatala Olimpiya İdman Kompleksinin stadionu",
+          "capacity": 2800,
+          "urls": [
+            "https://liqa1.pfl.az/klublar/56",
+            "https://liqa1.pfl.az/x%C9%99b%C9%99rl%C9%99r/15943"
+          ],
+          "evidence": "A PFL registra Zaqatala em Zaqatala Olimpiya İdman Kompleksinin stadionu com 2.800 lugares. A 11ª rodada indica Zaqatala OİK, o estádio do complexo olímpico."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_359e7626bc5956e7",
+      "name": "FK Şahdağ Qusar",
+      "divisionId": "d_397996a15510e688",
+      "occurrences": 16,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_1a88e8f80f20e497",
+        "sourceName": "Shamakhi OSC Stadium (mando temporário)",
+        "estimatedCapacity": 2000,
+        "verification": {
+          "clubId": "c_359e7626bc5956e7",
+          "venue": "Binə qəsəbə stadionu",
+          "capacity": 800,
+          "urls": [
+            "https://liqa1.pfl.az/klublar/100",
+            "https://liqa1.pfl.az/x%C9%99b%C9%99rl%C9%99r/15943",
+            "https://liqa1.pfl.az/klublar/33"
+          ],
+          "evidence": "A PFL registra Şahdağ Qusar em Binə qəsəbə stadionu com 800 lugares. A 11ª rodada confirma Binə, compartilhado com MOİK. Estimativa anterior de 2.000 lugares."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_517dbff0b19004c0",
+      "name": "Mingəçevir FK",
+      "divisionId": "d_397996a15510e688",
+      "occurrences": 16,
+      "nonPrimaryOccurrenceIds": [
+        "j_16d6258838d6bf87"
+      ],
+      "effectiveOccurrences": 15,
+      "stadium": {
+        "sourceId": "e_7f7833c537887b35",
+        "sourceName": "Yashar Mammadzade Stadium",
+        "estimatedCapacity": 5200,
+        "verification": {
+          "clubId": "c_517dbff0b19004c0",
+          "venue": "Yaşar Məmmədzadə adına Mingəçevir şəhər stadionu",
+          "capacity": 5200,
+          "urls": [
+            "https://liqa1.pfl.az/klublar/68",
+            "https://liqa1.pfl.az/x%C9%99b%C9%99rl%C9%99r/15911"
+          ],
+          "evidence": "A PFL registra Mingəçevir em Yaşar Məmmədzadə adına Mingəçevir şəhər stadionu com 5.200 lugares. Os 5.200 lugares referem-se ao estádio principal. A liga marcou o jogo da 10ª rodada no campo auxiliar do complexo, sem capacidade verificada para esse campo."
+        }
+      },
+      "youthPromotionsNeeded": 1,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 1,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_b03ebf4d839b1c8c",
+      "name": "Gəncəbasar FK",
+      "divisionId": "d_397996a15510e688",
+      "occurrences": 16,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_8c9e6cc79d2e1210",
+        "sourceName": "ASCO Arena (mando alternativo)",
+        "estimatedCapacity": 3200,
+        "verification": {
+          "clubId": "c_b03ebf4d839b1c8c",
+          "venue": "Gəncə şəhər stadionu",
+          "capacity": 15464,
+          "urls": [
+            "https://liqa1.pfl.az/klublar/95",
+            "https://liqa1.pfl.az/x%C9%99b%C9%99rl%C9%99r/15943",
+            "https://www.pfl.az/klublar/9",
+            "https://report.az/futbol-xeberleri/gencebasar-klubu-fealiyyetini-gencede-davam-etdirecek"
+          ],
+          "evidence": "A PFL registra Gəncəbasar em Gəncə şəhər stadionu com 15.464 lugares. O antigo Cəbrayıl passou a Gəncəbasar e se instalou em Gəncə. A 11ª rodada confirma o estádio compartilhado com Kəpəz. Estimativa anterior de 3.200 lugares."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_773dd8ad822fdfe7",
+      "name": "Xankəndi FK",
+      "divisionId": "d_397996a15510e688",
+      "occurrences": 16,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_936277a59db39fcc",
+        "sourceName": "Khankendi City Stadium",
+        "estimatedCapacity": 9200,
+        "verification": {
+          "clubId": "c_773dd8ad822fdfe7",
+          "venue": "Xankəndi şəhər stadionu",
+          "capacity": 8554,
+          "urls": [
+            "https://liqa1.pfl.az/klublar/190",
+            "https://liqa1.pfl.az/x%C9%99b%C9%99rl%C9%99r/15911"
+          ],
+          "evidence": "A PFL registra Xankəndi em Xankəndi şəhər stadionu com 8.554 lugares. A 10ª rodada confirma o estádio de Xankəndi. Estimativa anterior de 9.200 lugares."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 2
+    },
+    {
+      "clubId": "c_e002d971de9d48d5",
+      "name": "Şimal FK",
+      "divisionId": "d_397996a15510e688",
+      "occurrences": 16,
+      "nonPrimaryOccurrenceIds": [],
+      "effectiveOccurrences": 16,
+      "stadium": {
+        "sourceId": "e_3f2ab9f73fd29dc0",
+        "sourceName": "Siyazan City Stadium",
+        "estimatedCapacity": 980,
+        "verification": {
+          "clubId": "c_e002d971de9d48d5",
+          "venue": "Şamaxı OİK stadionu",
+          "capacity": 2000,
+          "urls": [
+            "https://liqa1.pfl.az/klublar/134",
+            "https://liqa1.pfl.az/x%C9%99b%C9%99rl%C9%99r/15911",
+            "https://www.pfl.az/klublar/106"
+          ],
+          "evidence": "A PFL registra Şimal em Şamaxı OİK stadionu com 2.000 lugares. A PFL registra a sede em Xaçmaz e o mando no complexo olímpico de Şamaxı, distinto do estádio municipal. A 10ª rodada confirma esse campo. Estimativa anterior de 980 lugares."
+        }
+      },
+      "youthPromotionsNeeded": 0,
+      "goalkeepersInSourceAfterReconciliation": 2,
+      "prioritizeGoalkeeperCount": 0,
+      "randomPromotionsNeeded": 0,
+      "goalkeepersAfterCorrections": 1
+    }
+  ],
+  "rosterPolicy": {
+    "decisionBy": "Lucas",
+    "decisionDate": "2026-12-29",
+    "scope": "8.1 · diretriz de reposição pela base",
+    "trigger": "career_start_after_reconciliation",
+    "action": "promote_from_own_youth_academy",
+    "minimum": 16,
+    "maximum": 50,
+    "deficitRule": "Recalcular no início da carreira com os vínculos ativos. Promover da própria base somente a quantidade que faltar para atingir 16. Aplicar a regra de insuficiência da seção 8.1. Não importar atletas adicionais.",
+    "originalFreeAgentsPreserved": 57,
+    "goalkeeperPriority": {
+      "decisionRef": "DAT-003-Lucas-2026-12-29",
+      "condition": "zero_goalkeepers_and_positive_roster_deficit",
+      "firstPromotion": "GK",
+      "remainingPromotions": "random_from_own_academy",
+      "extraPromotions": 0,
+      "recalculateAtCareerStart": true
+    }
+  },
+  "screening": {
+    "candidateCount": 119,
+    "sharedReferenceGroups": 11,
+    "policy": "TASK-006. Aplicar após a Armênia. Respeitar as decisões de origem, sem criar novas revisões para os mesmos pares. Referência de vínculo restrita aos registros da base. Preservar homônimos sem prova conforme diretriz de 09/12/2026.",
+    "screened": [
+      {
+        "candidateId": "a5daf2f6bf57ca4f68ed387c04001a3449a00b0cfccd2db30a196e210821761a",
+        "occurrences": [
+          "j_31ea81384ab11ff0",
+          "j_924e184a5ed349b9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Benny (Araz-Nakhchivan PFK) / Benny (Batman Petrolspor). A carreira de Bernardo Oliveira Dias liga Araz e Ararat. O apelido sozinho não vincula os demais.",
+        "researchLinks": [
+          "https://www.idman.biz/en/news/football/35240",
+          "https://www.zerozero.pt/jogador/benny/372903"
+        ]
+      },
+      {
+        "candidateId": "fa0922fb2236a8aad9c15fd9a8575510110a2930c01e411e4eea2979ce814e20",
+        "occurrences": [
+          "j_31ea81384ab11ff0",
+          "j_b3f0024f9bdac84f"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Benny (Araz-Nakhchivan PFK) / Benny (FA Šiauliai). A carreira de Bernardo Oliveira Dias liga Araz e Ararat. O apelido sozinho não vincula os demais.",
+        "researchLinks": [
+          "https://www.idman.biz/en/news/football/35240",
+          "https://www.zerozero.pt/jogador/benny/372903"
+        ]
+      },
+      {
+        "candidateId": "1d53ec6bfcf4bfeeb119f447e95e7350d71ba66506b848d60fa1ee2cc4ed8a77",
+        "occurrences": [
+          "j_43fdd0d7fd913507",
+          "j_4d571607ba76abe4"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Carlos Eduardo (Athletic) / Carlos Eduardo (Sabah FK). Carlos Eduardo Borges Parente passou pelo Felgueiras e Gil Vicente antes do empréstimo ao Sabah. Nascimento em 10/08/2002. Não estender a identificação aos demais homônimos.",
+        "researchLinks": [
+          "https://www.record.pt/futebol/futebol-nacional/liga-betclic/gil-vicente/detalhe/gil-vicente-empresta-carlos-eduardo-ao-sabah",
+          "https://www.zerozero.pt/noticias/gil-vicente-renova-com-avancado-e-cede-o-a-equipa-do-azerbaijao/1196961?redirm=1",
+          "https://en.wikipedia.org/wiki/Carlos_Eduardo_%28footballer%2C_born_2002%29"
+        ]
+      },
+      {
+        "candidateId": "74a06fc19e38c33d6bd8b1f086d5573f977f4c503a584023597b88419c4723ad",
+        "occurrences": [
+          "j_4d571607ba76abe4",
+          "j_96915d74df54d17d"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Carlos Eduardo (Sabah FK) / Carlos Eduardo (Nakhon Ratchasima Mazda FC). Carlos Eduardo Borges Parente passou pelo Felgueiras e Gil Vicente antes do empréstimo ao Sabah. Nascimento em 10/08/2002. Não estender a identificação aos demais homônimos.",
+        "researchLinks": [
+          "https://www.record.pt/futebol/futebol-nacional/liga-betclic/gil-vicente/detalhe/gil-vicente-empresta-carlos-eduardo-ao-sabah",
+          "https://www.zerozero.pt/noticias/gil-vicente-renova-com-avancado-e-cede-o-a-equipa-do-azerbaijao/1196961?redirm=1",
+          "https://en.wikipedia.org/wiki/Carlos_Eduardo_%28footballer%2C_born_2002%29"
+        ]
+      },
+      {
+        "candidateId": "982d91c5f8a1f8042c7fb44a3542fe493bfa5a81204f808e7b993b8597d256a2",
+        "occurrences": [
+          "j_4d571607ba76abe4",
+          "j_bbe5df64855e6f3a"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Carlos Eduardo (Sabah FK) / Carlos Eduardo (Mirassol). Carlos Eduardo Borges Parente passou pelo Felgueiras e Gil Vicente antes do empréstimo ao Sabah. Nascimento em 10/08/2002. Não estender a identificação aos demais homônimos.",
+        "researchLinks": [
+          "https://www.record.pt/futebol/futebol-nacional/liga-betclic/gil-vicente/detalhe/gil-vicente-empresta-carlos-eduardo-ao-sabah",
+          "https://www.zerozero.pt/noticias/gil-vicente-renova-com-avancado-e-cede-o-a-equipa-do-azerbaijao/1196961?redirm=1",
+          "https://en.wikipedia.org/wiki/Carlos_Eduardo_%28footballer%2C_born_2002%29"
+        ]
+      },
+      {
+        "candidateId": "b2d4b6ed8cc883a4bff8909f6b54f2b15b84700e0021531a24b41fa444b4040f",
+        "occurrences": [
+          "j_4efe0d7487818da4",
+          "j_bb588d459367b973"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Cristian (Figueirense) / Cristian (Turan Tovuz IK). Cristian da Silva aparece no Turan. O anúncio do Figueirense trata de Cristian Renato. O prenome isolado não identifica os cadastros.",
+        "researchLinks": [
+          "https://www.idman.biz/en/news/football/91594",
+          "https://figueirense.com.br/atacante-cristian-renato-reforca-o-figueira/"
+        ]
+      },
+      {
+        "candidateId": "8b35234f763ab4fdc1a90090d5368cee87e175a6d852bc52d7f18f1775c88791",
+        "occurrences": [
+          "j_815112aafc9dd397",
+          "j_fa25d92035416052"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Cristian Avram (Araz-Nakhchivan PFK) / Cristian Avram (fc stauceni). A federação documenta o goleiro no Araz, sem demonstrar o vínculo com Stăuceni.",
+        "researchLinks": [
+          "https://fmf.md/noutate/18448/cristian-avram-la-vllaznia?lang=ro",
+          "https://fmf.md/noutate/7991/cristian-avram-transferat-in-azerbaidjan"
+        ]
+      },
+      {
+        "candidateId": "b688db2f43cd6f020849d2f8b3a093a3c272adaddf867ee42e8639c6ca4bb6d1",
+        "occurrences": [
+          "j_29485e9664c3c12a",
+          "j_d2116e85b264a636"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Davit Volkovi (fc gareji sagarejo) / Davit Volkovi (Zira FK). A trajetória no Zira não comprova atuação no Gareji.",
+        "researchLinks": [
+          "https://www.transfermarkt.com/davit-volkovi/profil/spieler/369612",
+          "https://www.sofascore.com/football/player/davit-volkovi/299774"
+        ]
+      },
+      {
+        "candidateId": "d9b91f930939e3df1cf82f9091fd806876d790c7dc34d195c4e1b45c194b1ed3",
+        "occurrences": [
+          "j_970e18e3bf30db03",
+          "j_da1096facfc47e65"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Denis Marandici (fc stauceni) / Denis Marandici (Turan Tovuz IK). O anúncio da federação sobre o Turan não comprova passagem por Stăuceni.",
+        "researchLinks": [
+          "https://fmf.md/noutate/6680/denis-marandici-la-turan-tovuz"
+        ]
+      },
+      {
+        "candidateId": "c1715750837e3e77cf1420a5bb77f97013f78f325c8e7d36656657beb5c6e5e5",
+        "occurrences": [
+          "j_9943146bcc3f9e9c",
+          "j_c15379075df929b4"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Edgars Gauračs (Shamakhi FK) / Edgars Gauračs (ogre united). O histórico do internacional letão não comprova a combinação de clubes.",
+        "researchLinks": [
+          "https://en.wikipedia.org/wiki/Edgars_Gaura%C4%8Ds",
+          "https://lff.lv/speletaji/edgars-gauracs-21547/"
+        ]
+      },
+      {
+        "candidateId": "7184b630bd968c61aad40012f918da80a239864d864291cb266e1fb97aab1357",
+        "occurrences": [
+          "j_3aec14d3ec3b75a3",
+          "j_fd55aeef80cdf001"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Elnur Jafarov (Xankəndi FK) / Elnur Jafarov (Shafa Baku FK). A renovação do Şəfa não comprova passagem pelo Xankəndi.",
+        "researchLinks": [
+          "https://apasport.az/xeber/apa-sport/azerbaycan/sefada-yeni-muqavile-resmi-231855",
+          "https://en.wikipedia.org/wiki/Elnur_Jafarov"
+        ]
+      },
+      {
+        "candidateId": "339038956301ea4b17870afb0eb2c6c1cfbc661bca8aff6bd3c380974cd2d111",
+        "occurrences": [
+          "j_16d6258838d6bf87",
+          "j_3864714305d7db50"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Elvin Aliyev (Mingəçevir FK) / Elvin Aliyev (Karvan İK). O perfil de 02/02/2002 liga Mingəçevir e Şimal, com divergências de posição e data. Não demonstra passagem pelo Karvan.",
+        "researchLinks": [
+          "https://www.besoccer.com/player/e-aliyev-3383241",
+          "https://www.sofascore.com/football/player/elvin-aliyev/2009504"
+        ]
+      },
+      {
+        "candidateId": "5bab674e1bf58474a6a486c292ddab3bd54e36bbbb01d96dcbddc66ff0892c6e",
+        "occurrences": [
+          "j_3864714305d7db50",
+          "j_6413ffcac0bec850"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Elvin Aliyev (Karvan İK) / Elvin Aliyev (Şimal FK). O perfil de 02/02/2002 liga Mingəçevir e Şimal, com divergências de posição e data. Não demonstra passagem pelo Karvan.",
+        "researchLinks": [
+          "https://www.besoccer.com/player/e-aliyev-3383241",
+          "https://www.sofascore.com/football/player/elvin-aliyev/2009504"
+        ]
+      },
+      {
+        "candidateId": "b1347e171514711b5ea19cac8c15f7b9fbe44a42e21817fab8d9baf9b4d7f223",
+        "occurrences": [
+          "j_75e71032b6d8e65e",
+          "j_a419665946af9098"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Elvin Badalov (Xankəndi FK) / Elvin Badalov (Sumqayit PFK). Confirmado no Sumqayıt, sem vínculo duplo comprovado.",
+        "researchLinks": [
+          "https://en.wikipedia.org/wiki/Elvin_Badalov",
+          "https://report.az/futbol-xeberleri/sumqayit-heyetine-yeni-futbolcu-celb-edib"
+        ]
+      },
+      {
+        "candidateId": "28912286192db63ed063234bb9f3ea0757e4a0ff0cba1ef610dc4ce9244df2c8",
+        "occurrences": [
+          "j_89961ed230103770",
+          "j_bf935b4dcb9c7db8"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Elvin Mammadov (FK Şahdağ Qusar) / Elvin Mammadov (Gəncəbasar FK). A notícia do confronto entre Cəbrayıl e Şahdağ não demonstra transferência entre os times.",
+        "researchLinks": [
+          "https://en.wikipedia.org/wiki/Elvin_Mammadov",
+          "https://presssport.az/example.php?id=1980"
+        ]
+      },
+      {
+        "candidateId": "1003a3324d984d0a5cc7e88422fa554d5dd7ca8f50f0556fa73639d6cad574d1",
+        "occurrences": [
+          "j_058dc6bcd4110df2",
+          "j_b451ed34d892b684"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Elvin Yunuszade (FC Imishli) / Elvin Yunuszade (Gəncəbasar FK). Elvin Yunuszadə, defensor de 1992, aparece no İmişli antes do Boluspor. Não comprovada passagem pelo Gəncəbasar.",
+        "researchLinks": [
+          "https://www.presssport.az/example.php?id=2383",
+          "https://www.tff.org/Default.aspx?kisiId=2935144&pageId=526",
+          "https://en.wikipedia.org/wiki/Elvin_Yunuszade"
+        ]
+      },
+      {
+        "candidateId": "72d2efcf7a9f758d90915d2cc62c04d72d0b1a0b9a8f9dc84deec20fea2b444e",
+        "occurrences": [
+          "j_385be5bd9879ed50",
+          "j_b451ed34d892b684"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Elvin Yunuszade (Boluspor) / Elvin Yunuszade (Gəncəbasar FK). Elvin Yunuszadə, defensor de 1992, aparece no İmişli antes do Boluspor. Não comprovada passagem pelo Gəncəbasar.",
+        "researchLinks": [
+          "https://www.presssport.az/example.php?id=2383",
+          "https://www.tff.org/Default.aspx?kisiId=2935144&pageId=526",
+          "https://en.wikipedia.org/wiki/Elvin_Yunuszade"
+        ]
+      },
+      {
+        "candidateId": "44d4ccef1af6452e3c572589ac5a211b5be2e524d244e4a8d635112ea10a07b7",
+        "occurrences": [
+          "j_1be2b946414ad54f",
+          "j_fa1697adde07b5d4"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Emin Zamanov (Shamakhi FK) / Emin Zamanov (FC Imishli). A carreira consultada não confirma o İmişli.",
+        "researchLinks": [
+          "https://shamakhifc.az/teams/a-team/dzalendar/player/10-premyer-liqa-2024-25/12-emin-zamanov",
+          "https://www.sofascore.com/football/player/emin-zamanov/823119"
+        ]
+      },
+      {
+        "candidateId": "630bc7839ea0bae807cefd0578bcc97b22c455e10f1c5bfe8ccaaa227de01271",
+        "occurrences": [
+          "j_13289ebc86d24052",
+          "j_152de97f32861f3b"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Farid Nabiyev (Turan Tovuz IK) / Farid Nabiyev (Xankəndi FK). A saída do Turan não demonstra passagem pelo Xankəndi.",
+        "researchLinks": [
+          "https://www.idman.biz/en/news/football/30912",
+          "https://www.flashscore.com/player/nabiyev-farid/vTB3ruuQ/"
+        ]
+      },
+      {
+        "candidateId": "fdecbd12ccd0fc5a0424015fb4e7710e04a91ab1ed6a72cc0ee809ad2f8683f7",
+        "occurrences": [
+          "j_9ddf761cf554843a",
+          "j_f148d54bd78e8d52"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Ilkin Qirtimov (Kapaz PFK) / Ilkin Qirtimov (FC Imishli). O Kəpəz anunciou a chegada do Qəbələ. A presença em partida contra o İmişli não basta para atribuir vínculo com esse adversário.",
+        "researchLinks": [
+          "https://az.trend.az/azerbaijan/sports/3928443.html",
+          "https://www.fussballeuropa.com/spieler/ilkin-qirtimov/transfers"
+        ]
+      },
+      {
+        "candidateId": "e0797423213ff6995b544f3289240c77f0839ebf93cb5e70144886e515138ed0",
+        "occurrences": [
+          "j_e9ea1e06c29a4f61",
+          "j_f148d54bd78e8d52"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Ilkin Qirtimov (FK Gabala) / Ilkin Qirtimov (FC Imishli). O Kəpəz anunciou a chegada do Qəbələ. A presença em partida contra o İmişli não basta para atribuir vínculo com esse adversário.",
+        "researchLinks": [
+          "https://az.trend.az/azerbaijan/sports/3928443.html",
+          "https://www.fussballeuropa.com/spieler/ilkin-qirtimov/transfers"
+        ]
+      },
+      {
+        "candidateId": "4f332fed692f30f65499684ace425147bbe58fe314183fa97be6cd6de53a20cf",
+        "occurrences": [
+          "j_1d7bd9f96b944bd0",
+          "j_e56d06d6f43da9c9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Juninho (FC Midtjylland) / Juninho (Qarabağ FK). O atacante Olávio Vieira dos Santos Júnior deixou o Qarabağ pelo Flamengo e seguiu ao Pumas. A data de 2009 na origem não corresponde ao profissional. Apelido insuficiente para identificar os demais registros.",
+        "researchLinks": [
+          "https://smgbrasil.com.br/cliente/juninho/",
+          "https://www.flamengo.com.br/noticias/futebol/flamengo-acerta-a-contratacao-do-atacante-juninho"
+        ]
+      },
+      {
+        "candidateId": "09f0e71fe45661318db76578e8077ca4528e08bcf9e81f279a5a4c4a4d7cf704",
+        "occurrences": [
+          "j_31810d8633735428",
+          "j_e56d06d6f43da9c9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Juninho (Paysandu) / Juninho (Qarabağ FK). O atacante Olávio Vieira dos Santos Júnior deixou o Qarabağ pelo Flamengo e seguiu ao Pumas. A data de 2009 na origem não corresponde ao profissional. Apelido insuficiente para identificar os demais registros.",
+        "researchLinks": [
+          "https://smgbrasil.com.br/cliente/juninho/",
+          "https://www.flamengo.com.br/noticias/futebol/flamengo-acerta-a-contratacao-do-atacante-juninho"
+        ]
+      },
+      {
+        "candidateId": "2e1c7f7bbf227cb2d968308d260e087e9d05784856de1fe32603d8efb3355f4a",
+        "occurrences": [
+          "j_3295860fd62447ad",
+          "j_e56d06d6f43da9c9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Juninho (Santa Catarina) / Juninho (Qarabağ FK). O atacante Olávio Vieira dos Santos Júnior deixou o Qarabağ pelo Flamengo e seguiu ao Pumas. A data de 2009 na origem não corresponde ao profissional. Apelido insuficiente para identificar os demais registros.",
+        "researchLinks": [
+          "https://smgbrasil.com.br/cliente/juninho/",
+          "https://www.flamengo.com.br/noticias/futebol/flamengo-acerta-a-contratacao-do-atacante-juninho"
+        ]
+      },
+      {
+        "candidateId": "93535350ca0fe8a4790e0e356fab8331e570a0ae747ce644b593db5b59adb685",
+        "occurrences": [
+          "j_46b69629abe914af",
+          "j_e56d06d6f43da9c9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Juninho (Treze) / Juninho (Qarabağ FK). O atacante Olávio Vieira dos Santos Júnior deixou o Qarabağ pelo Flamengo e seguiu ao Pumas. A data de 2009 na origem não corresponde ao profissional. Apelido insuficiente para identificar os demais registros.",
+        "researchLinks": [
+          "https://smgbrasil.com.br/cliente/juninho/",
+          "https://www.flamengo.com.br/noticias/futebol/flamengo-acerta-a-contratacao-do-atacante-juninho"
+        ]
+      },
+      {
+        "candidateId": "5b0ccba2cc55672d135b90e126ad7ead4e99d6c9bca236f0bef028ae2274bccd",
+        "occurrences": [
+          "j_48bf32a572d74b7a",
+          "j_e56d06d6f43da9c9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Juninho (Internacional) / Juninho (Qarabağ FK). O atacante Olávio Vieira dos Santos Júnior deixou o Qarabağ pelo Flamengo e seguiu ao Pumas. A data de 2009 na origem não corresponde ao profissional. Apelido insuficiente para identificar os demais registros.",
+        "researchLinks": [
+          "https://smgbrasil.com.br/cliente/juninho/",
+          "https://www.flamengo.com.br/noticias/futebol/flamengo-acerta-a-contratacao-do-atacante-juninho"
+        ]
+      },
+      {
+        "candidateId": "49db371ad104f7bf42d9d7d97dde32442490c09d154dacc5b99f39fba155361b",
+        "occurrences": [
+          "j_6224a51fe365e489",
+          "j_e56d06d6f43da9c9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Juninho (Goiás) / Juninho (Qarabağ FK). O atacante Olávio Vieira dos Santos Júnior deixou o Qarabağ pelo Flamengo e seguiu ao Pumas. A data de 2009 na origem não corresponde ao profissional. Apelido insuficiente para identificar os demais registros.",
+        "researchLinks": [
+          "https://smgbrasil.com.br/cliente/juninho/",
+          "https://www.flamengo.com.br/noticias/futebol/flamengo-acerta-a-contratacao-do-atacante-juninho"
+        ]
+      },
+      {
+        "candidateId": "756e56fceab64cdab41942e43722f457a4d48251a43fd0a940c59cd5758c075c",
+        "occurrences": [
+          "j_7d60585a90a5db70",
+          "j_e56d06d6f43da9c9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Juninho (Kalba) / Juninho (Qarabağ FK). O atacante Olávio Vieira dos Santos Júnior deixou o Qarabağ pelo Flamengo e seguiu ao Pumas. A data de 2009 na origem não corresponde ao profissional. Apelido insuficiente para identificar os demais registros.",
+        "researchLinks": [
+          "https://smgbrasil.com.br/cliente/juninho/",
+          "https://www.flamengo.com.br/noticias/futebol/flamengo-acerta-a-contratacao-do-atacante-juninho"
+        ]
+      },
+      {
+        "candidateId": "9d42bc29c693f67243a7d33b4482f1191a8df9d6fea296ab16fbb1222629e484",
+        "occurrences": [
+          "j_7d71c23c87362006",
+          "j_e56d06d6f43da9c9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Juninho (Águilas FC) / Juninho (Qarabağ FK). O atacante Olávio Vieira dos Santos Júnior deixou o Qarabağ pelo Flamengo e seguiu ao Pumas. A data de 2009 na origem não corresponde ao profissional. Apelido insuficiente para identificar os demais registros.",
+        "researchLinks": [
+          "https://smgbrasil.com.br/cliente/juninho/",
+          "https://www.flamengo.com.br/noticias/futebol/flamengo-acerta-a-contratacao-do-atacante-juninho"
+        ]
+      },
+      {
+        "candidateId": "95d77efa0dfa7ffd4530b5ab2ceca44cbf6c061bd3cf4f9a5dbc7e759c98a690",
+        "occurrences": [
+          "j_a80643ad78d2f8d1",
+          "j_e56d06d6f43da9c9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Juninho (Zorya Luhansk) / Juninho (Qarabağ FK). O atacante Olávio Vieira dos Santos Júnior deixou o Qarabağ pelo Flamengo e seguiu ao Pumas. A data de 2009 na origem não corresponde ao profissional. Apelido insuficiente para identificar os demais registros.",
+        "researchLinks": [
+          "https://smgbrasil.com.br/cliente/juninho/",
+          "https://www.flamengo.com.br/noticias/futebol/flamengo-acerta-a-contratacao-do-atacante-juninho"
+        ]
+      },
+      {
+        "candidateId": "94af4215e7475e0a20a457d3923e94a94ec140101f7dfa207072cfc8dde6f09f",
+        "occurrences": [
+          "j_bd2acac8d7f25eea",
+          "j_e56d06d6f43da9c9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Juninho (América Mineiro) / Juninho (Qarabağ FK). O atacante Olávio Vieira dos Santos Júnior deixou o Qarabağ pelo Flamengo e seguiu ao Pumas. A data de 2009 na origem não corresponde ao profissional. Apelido insuficiente para identificar os demais registros.",
+        "researchLinks": [
+          "https://smgbrasil.com.br/cliente/juninho/",
+          "https://www.flamengo.com.br/noticias/futebol/flamengo-acerta-a-contratacao-do-atacante-juninho"
+        ]
+      },
+      {
+        "candidateId": "4f3d18f2668c2622a85e4c7169f8c41a4656b227a7a3fe3aa4d709b2d3934443",
+        "occurrences": [
+          "j_cf3a39cace6bc965",
+          "j_e56d06d6f43da9c9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Juninho (Inter de Limeira) / Juninho (Qarabağ FK). O atacante Olávio Vieira dos Santos Júnior deixou o Qarabağ pelo Flamengo e seguiu ao Pumas. A data de 2009 na origem não corresponde ao profissional. Apelido insuficiente para identificar os demais registros.",
+        "researchLinks": [
+          "https://smgbrasil.com.br/cliente/juninho/",
+          "https://www.flamengo.com.br/noticias/futebol/flamengo-acerta-a-contratacao-do-atacante-juninho"
+        ]
+      },
+      {
+        "candidateId": "45f82aa230836f3b185864dd60c59607f6d7d86d4c49d77b4455571be88bf3d2",
+        "occurrences": [
+          "j_4e4e0c33e7df3715",
+          "j_ce7c7ba8a9ebf13b"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Kanan Manafov (Karvan İK) / Kanan Manafov (Xankəndi FK). O homônimo do futsal não comprova uma transferência no futebol de campo.",
+        "researchLinks": [
+          "https://www.uefa.com/uefafutsalchampionsleague/clubs/players/250042682--kanan-manafov/",
+          "https://www.affa.az/index.php/milli-komandalar/azrbaycan-futzal/knan-manafov/536?pid=1710"
+        ]
+      },
+      {
+        "candidateId": "bf141b77b0b660b2dc19d238214aadb34467eb3e1e94c3e4437d3e588c4ef18c",
+        "occurrences": [
+          "j_931ad566f69664ee",
+          "j_d45d2157f554e3c4"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Kanan Quliyev (Şimal FK) / Kanan Quliyev (Səbail FK). O Səbail contratou o atleta vindo de Mingəçevir. O Şimal figura como adversário.",
+        "researchLinks": [
+          "https://apasport.az/xeber/apa-sport/azerbaycan/i-liqa-klubunda-yeni-muqavile-resmi-232518",
+          "https://sportal.az/news/202432/sebail-simala-qalib-geldi"
+        ]
+      },
+      {
+        "candidateId": "14150dc7fc9802e7b47e384020372f65a4aaa5780c872c0415fcb1dbccbf276c",
+        "occurrences": [
+          "j_5c3d69e3740287b6",
+          "j_a2af04e4710662a7"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Márk Tamás (Nyíregyháza Spartacus FC) / Mark Tamás (Neftçi PFK). O húngaro saiu do Neftçi para o Sepsi, depois Diósgyőr e Olympiakos Nicósia. Sem comprovação de passagem pelo Nyíregyháza.",
+        "researchLinks": [
+          "https://m4sport.hu/magyar-foci/cikk/2025/01/05/hivatalos-tavozott-a-magyar-valogatott-vedo-az-azeri-neftcitol/",
+          "https://www.footballtransfers.com/en/players/mark-tamas/transfer-history"
+        ]
+      },
+      {
+        "candidateId": "4028be01170fbeacf1c42fe8b8b5ea87e11179aac4dbbb5fe9cefeed737d5ecb",
+        "occurrences": [
+          "j_22015c8aa92380b6",
+          "j_98d6ef6cd32fd38e"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Nijat Qurbanov (Şimal FK) / Nijat Qurbanov (Mingəçevir FK). O ex-internacional homônimo encerrou a carreira e trabalha como treinador nos EUA em 2026. Não há identificação comum de um zagueiro no Şimal e no Mingəçevir.",
+        "researchLinks": [
+          "https://www.idman.biz/az/news/football/129578",
+          "https://en.wikipedia.org/wiki/Nijat_Gurbanov"
+        ]
+      },
+      {
+        "candidateId": "e03ef96cb36e01bcf28a76ac3e4e6d5a66228c28620abf4e64dbe921e4e56d30",
+        "occurrences": [
+          "j_205dba333cf9e650",
+          "j_72ae9cb6fe4a819b"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Nurlan Novruzov (Gəncəbasar FK) / Nurlan Novruzov (Shafa Baku FK). O jogador identificado é atacante de 1993 que passou do Sheki City para o Mingəçevir em fevereiro de 2026. Sem comprovação de que o mesmo zagueiro atuou por Gəncəbasar e Şəfa.",
+        "researchLinks": [
+          "https://report.az/futbol-xeberleri/azerbaycan-premyer-liqasinin-kecmis-bombardiri-i-liqa-klubuna-kecib",
+          "https://www.transfermarkt.com/nurlan-novruzov/profil/spieler/174273"
+        ]
+      },
+      {
+        "candidateId": "6fe7b0c80a48c84ddcebe5212e70881f57560d2d80cf72f9245eb42725a74455",
+        "occurrences": [
+          "j_8311de7799d7aeb6",
+          "j_950ee29df2860d2f"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Orkhan Aliyev (FC Imishli) / Orkhan Aliyev (Xankəndi FK). O atacante do Araz nasceu em 21/12/1995 e passou por Kəpəz e Turan Tovuz antes do Uzgen. Sem elo comprovado entre as quatro fichas de datas diferentes. Pares 0/1, 0/2, 0/3, 1/2, 1/3 e 2/3 inconclusivos.",
+        "researchLinks": [
+          "https://www.footballtransfers.com/en/players/orkhan-aliyev/transfer-history",
+          "https://www.transfermarkt.co.uk/orkhan-aliyev/profil/spieler/242313"
+        ]
+      },
+      {
+        "candidateId": "7f03472ca4e8dc4e1b34a34a2f5b0a97e26839f71fa5d43094f0adb2e406f24b",
+        "occurrences": [
+          "j_8311de7799d7aeb6",
+          "j_a0ec4fdf829e0615"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Orkhan Aliyev (FC Imishli) / Orkhan Aliyev (Araz-Nakhchivan PFK). O atacante do Araz nasceu em 21/12/1995 e passou por Kəpəz e Turan Tovuz antes do Uzgen. Sem elo comprovado entre as quatro fichas de datas diferentes. Pares 0/1, 0/2, 0/3, 1/2, 1/3 e 2/3 inconclusivos.",
+        "researchLinks": [
+          "https://www.footballtransfers.com/en/players/orkhan-aliyev/transfer-history",
+          "https://www.transfermarkt.co.uk/orkhan-aliyev/profil/spieler/242313"
+        ]
+      },
+      {
+        "candidateId": "f13bd5ef5fc6c504a154387346d4c5982713b4879f95813d33e8b3dca7f62e81",
+        "occurrences": [
+          "j_8311de7799d7aeb6",
+          "j_b4a8c919a9b43aa7"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Orkhan Aliyev (FC Imishli) / Orkhan Aliyev (Baku Sporting). O atacante do Araz nasceu em 21/12/1995 e passou por Kəpəz e Turan Tovuz antes do Uzgen. Sem elo comprovado entre as quatro fichas de datas diferentes. Pares 0/1, 0/2, 0/3, 1/2, 1/3 e 2/3 inconclusivos.",
+        "researchLinks": [
+          "https://www.footballtransfers.com/en/players/orkhan-aliyev/transfer-history",
+          "https://www.transfermarkt.co.uk/orkhan-aliyev/profil/spieler/242313"
+        ]
+      },
+      {
+        "candidateId": "187a499cbb0542704794456b9893a1790aab8d9edd9668127932bc97d4af4af0",
+        "occurrences": [
+          "j_950ee29df2860d2f",
+          "j_a0ec4fdf829e0615"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Orkhan Aliyev (Xankəndi FK) / Orkhan Aliyev (Araz-Nakhchivan PFK). O atacante do Araz nasceu em 21/12/1995 e passou por Kəpəz e Turan Tovuz antes do Uzgen. Sem elo comprovado entre as quatro fichas de datas diferentes. Pares 0/1, 0/2, 0/3, 1/2, 1/3 e 2/3 inconclusivos.",
+        "researchLinks": [
+          "https://www.footballtransfers.com/en/players/orkhan-aliyev/transfer-history",
+          "https://www.transfermarkt.co.uk/orkhan-aliyev/profil/spieler/242313"
+        ]
+      },
+      {
+        "candidateId": "bb697f07454b35c7b7e1a4950e3980a9a4c2910850b90e1e0f278496ef157ae4",
+        "occurrences": [
+          "j_950ee29df2860d2f",
+          "j_b4a8c919a9b43aa7"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Orkhan Aliyev (Xankəndi FK) / Orkhan Aliyev (Baku Sporting). O atacante do Araz nasceu em 21/12/1995 e passou por Kəpəz e Turan Tovuz antes do Uzgen. Sem elo comprovado entre as quatro fichas de datas diferentes. Pares 0/1, 0/2, 0/3, 1/2, 1/3 e 2/3 inconclusivos.",
+        "researchLinks": [
+          "https://www.footballtransfers.com/en/players/orkhan-aliyev/transfer-history",
+          "https://www.transfermarkt.co.uk/orkhan-aliyev/profil/spieler/242313"
+        ]
+      },
+      {
+        "candidateId": "38c2ebcad013bdabbf918f576189cac12525e877ab3514132438a433a8aaeef7",
+        "occurrences": [
+          "j_a0ec4fdf829e0615",
+          "j_b4a8c919a9b43aa7"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Orkhan Aliyev (Araz-Nakhchivan PFK) / Orkhan Aliyev (Baku Sporting). O atacante do Araz nasceu em 21/12/1995 e passou por Kəpəz e Turan Tovuz antes do Uzgen. Sem elo comprovado entre as quatro fichas de datas diferentes. Pares 0/1, 0/2, 0/3, 1/2, 1/3 e 2/3 inconclusivos.",
+        "researchLinks": [
+          "https://www.footballtransfers.com/en/players/orkhan-aliyev/transfer-history",
+          "https://www.transfermarkt.co.uk/orkhan-aliyev/profil/spieler/242313"
+        ]
+      },
+      {
+        "candidateId": "1873ab0799f6169afd79b095ce188a0ee1b249986b3bd76ae31ad32a23b8e0c5",
+        "occurrences": [
+          "j_adbfc1a92ed66bde",
+          "j_d7526591efe7f0e5"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Rahil Mammadov (FC Imishli) / Rahil Mammadov (Radomiak Radom). O zagueiro passou do Radomiak ao Araz-Naxçıvan em 2025 e depois ao Turan Tovuz. Nenhum vínculo comprovado com o İmişli.",
+        "researchLinks": [
+          "https://www.footballtransfers.com/us/players/rahil-memmedov/transfer-history",
+          "https://en.wikipedia.org/wiki/Rahil_Mammadov"
+        ]
+      },
+      {
+        "candidateId": "a247fc97d9f57cc3e560a1bb1b16dfccb83dae4b0864660697f137db3e0ef9a2",
+        "occurrences": [
+          "j_333ae3919ae05ba3",
+          "j_3485fe8e4b50290f"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Ramil Hasanov (Zaqatala PFK) / Ramil Hasanov (Xankəndi FK). O homônimo identificado é atacante de 15/02/1996 ligado ao Qəbələ. Não foi possível vincular o meia do Zaqatala ao lateral do Xankəndi.",
+        "researchLinks": [
+          "https://www.foot-direct.com/joueur/ramil-h-s-nov",
+          "https://sportnet.az/futbol/30865-ramil-hesenov-qebelede-leginerlere-ustunluk-verilir.html"
+        ]
+      },
+      {
+        "candidateId": "83f7b171e78a3bae2c38aef3d34f0a3c3a4b51eea3b2eb3a1cf0764da218abc1",
+        "occurrences": [
+          "j_0e4ead21f656a8e6",
+          "j_978367f314db38e6"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Rauf Aliyev (Xankəndi FK) / Rauf Aliyev (Shafa Baku FK). Rauf Əliyev consta no elenco do Xankəndi, mas a referência no Şəfa em 2026 é a um auxiliar técnico. Sem histórico comprovado como jogador dos dois clubes.",
+        "researchLinks": [
+          "https://www.idman.biz/az/news/az-football/6264",
+          "https://sportagon.az/s%C9%99fanin-m%C9%99sqci-hey%C9%99ti-mu%C9%99yy%C9%99nl%C9%99sdi/"
+        ]
+      },
+      {
+        "candidateId": "f3c39bf6906f21ff39db8a39f00900a9ebed0dab333b511594f87148ce7445ba",
+        "occurrences": [
+          "j_0a562537d8a0afa8",
+          "j_40cab0d3ddba62ce"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Samir Aliyev (FK Şahdağ Qusar) / Samir Aliyev (Şimal FK). O gol de Samir Əliyev na rodada em que o Şimal venceu o Qusar foi pelo Füzuli. A rodada não vincula o atleta ao Şimal nem ao Şahdağ Qusar. Datas e posições não coincidem.",
+        "researchLinks": [
+          "https://www.fanat.az/az/azerbaycan-futbolu/135002/2-ci-liqa-quotsimalquot-quotqusarquoti-yendi/test",
+          "https://www.sofascore.com/football/player/samir-aliyev/12313"
+        ]
+      },
+      {
+        "candidateId": "9b5744f7b245b56a50d220f9f7f650425fbe2eb8eef5e545dc2b4ef5aab97c85",
+        "occurrences": [
+          "j_9108ed7f092ee173",
+          "j_ae8617b77746f009"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Samir Zargarov (Xankəndi FK) / Samir Zargarov (Karvan İK). O homônimo documentado nasceu em 1986 e atua como treinador de base. Não foi comprovado que o mesmo meia defendeu Xankəndi e Karvan.",
+        "researchLinks": [
+          "https://www.fanat.az/az/samir-zergerov-neftcide",
+          "https://sportdam.com/player/samir-zergerov"
+        ]
+      },
+      {
+        "candidateId": "7a673000c11cb1949442988951662104e22e3de8faf449f8efb2a050f415ef1f",
+        "occurrences": [
+          "j_21310cec343d7ff3",
+          "j_c3676c7e20744d9d"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Silviu Balaure (FC Universitatea Cluj) / Silviu Balaure (Sumqayit PFK). O FC Argeș anunciou Balaure vindo do Hermannstadt em julho de 2026. A trajetória publicada não comprova vínculo com Universitatea Cluj ou Sumqayıt.",
+        "researchLinks": [
+          "https://argesfc.ro/silviu-balaure-este-noul-jucator-al-echipei-noastre/",
+          "https://agerpres.ro/sport/2026/07/17/fotbal-fc-arges-l-a-achizitionat-pe-mijlocasul-silviu-balaure--1577018"
+        ]
+      },
+      {
+        "candidateId": "28745a644f891ee7da82734ecdb1bec275d4d12442c42a908e6a9db72f5b92b6",
+        "occurrences": [
+          "j_5cc8ef9a387fbe5c",
+          "j_9d370a6f9ed34379"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Tural Akhundov (Xankəndi FK) / Tural Akhundov (FC Imishli). A carreira publicada do lateral de Neftçi, Keşlə e Kəpəz não comprova os vínculos com Xankəndi e İmişli. Nascimentos divergentes.",
+        "researchLinks": [
+          "https://offsideplus.az/en/azerbaijan-premier-league/keshla/25741-tural-akhundov-s-completes-transfer-to-a-new-club",
+          "https://ww.apasport.az/xeber/apa-sport/azerbaycan/tural-axundov-ilqar-nadiri-ile-islemekdense-klubsuz-qalaram-daha-yaxsidir-musahibe-197991"
+        ]
+      },
+      {
+        "candidateId": "265b075f86e4eff88346437eae08413daea17e316bcb121496138380b708b14b",
+        "occurrences": [
+          "j_42c85241da70361f",
+          "j_f06ac13b989d7805"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Vugar Asgarov (MOIK Baku) / Vugar Asgarov (Xankəndi FK). O atacante internacional homônimo é de 1985 e tem passagem por Sumqayıt e clubes letões. Não há vínculo duplo comprovado entre os meias de MOIK e Xankəndi.",
+        "researchLinks": [
+          "https://www.peckatv.sk/futbal/hraci/vugar-asgarov",
+          "https://en.wikipedia.org/wiki/Vugar_Asgarov"
+        ]
+      },
+      {
+        "candidateId": "279ee8495d54ee53be61d2d337dbc0f786a50a97db9d423427cb5562aeff759d",
+        "occurrences": [
+          "j_b7cf06191dee1309",
+          "j_f2cac2aa4bee4ad9"
+        ],
+        "policy": "preserve_separate_occurrences",
+        "reason": "Vusal Isgandarli (Gəncəbasar FK) / Vusal Isgandarli (KF Malisheva). O vínculo com o Malisheva vem do Partizani em 2026. Não encontrei passagem comprovada por Gəncəbasar ou Cəbrayıl.",
+        "researchLinks": [
+          "https://www.footballtransfers.com/en/players/vusal-isgenderli/transfer-history",
+          "https://www.ain.az/article/29869204"
+        ]
+      }
+    ]
+  },
+  "existingDecisions": [
+    {
+      "candidateId": "59663b19fbb2750be4a013047d8e31b50d5e96c17f73a5517f6174b23a0b6e2e",
+      "source": "data/identity/armenia.json",
+      "decision": "same_person",
+      "validLinkOccurrenceId": "j_27a6ef39a1c0aa74"
+    },
+    {
+      "candidateId": "47af5582a393982e429889823b575dfe2baf2b6d554caa98aeefd4b8b860ee44",
+      "source": "data/identity/armenia.json",
+      "decision": "same_person",
+      "validLinkOccurrenceId": "j_068c0b115ce61ea5"
+    }
+  ],
+  "decisions": [
+    {
+      "candidateId": "f016d0d591bf018135f29962cd34f655c06ce480ed0be877e63f891e14ccc234",
+      "decision": "same_person",
+      "justification": "Abdellah Zoubir (Qarabağ FK) / Abdellah Zoubir (Al-Orobah). Compromisso com o Al-Orobah após o Qarabağ. Houve disputa de registro. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Al-Orobah.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.lequipe.fr",
+          "reference": "https://www.lequipe.fr/Football/Actualites/Mercato-abdellah-zoubir-libre-apres-un-imbroglio-en-arabie-saoudite/1717141",
+          "description": "Parte do conjunto de fontes para o par f016d0d591bf018135f29962cd34f655c06ce480ed0be877e63f891e14ccc234. Abdellah Zoubir (Qarabağ FK) / Abdellah Zoubir (Al-Orobah). Compromisso com o Al-Orobah após o Qarabağ. Houve disputa de registro. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Al-Orobah.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.idman.biz",
+          "reference": "https://www.idman.biz/en/news/azerbaijan-championship/155437",
+          "description": "Parte do conjunto de fontes para o par f016d0d591bf018135f29962cd34f655c06ce480ed0be877e63f891e14ccc234. Abdellah Zoubir (Qarabağ FK) / Abdellah Zoubir (Al-Orobah). Compromisso com o Al-Orobah após o Qarabağ. Houve disputa de registro. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Al-Orobah.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_83870d3328f6e7e8"
+    },
+    {
+      "candidateId": "d98c67e12f5bfc1d7e4cda4e1f509f4e07b26e633f0caeb9cfb56df76fc794e0",
+      "decision": "same_person",
+      "justification": "Alan Dias (FC Kaspiy Aktau) / Alan Dias (Sumqayit PFK). Sumqayıt, Ordabasy e depois Kaspiy. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Kaspiy Aktau.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.besoccer.com",
+          "reference": "https://www.besoccer.com/player/transfers/alan-874255",
+          "description": "Parte do conjunto de fontes para o par d98c67e12f5bfc1d7e4cda4e1f509f4e07b26e633f0caeb9cfb56df76fc794e0. Alan Dias (FC Kaspiy Aktau) / Alan Dias (Sumqayit PFK). Sumqayıt, Ordabasy e depois Kaspiy. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Kaspiy Aktau.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_17f0636847dc47fa"
+    },
+    {
+      "candidateId": "b93a114102151aeb5097c627770f5a80e239f0c5e77b179dd23772df185b459b",
+      "decision": "same_person",
+      "justification": "Alex Souza (Kyoto Sanga) / Alex Souza (Turan Tovuz IK). O Kyoto anunciou a chegada do Turan. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Kyoto Sanga.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sanga-fc.jp",
+          "reference": "https://www.sanga-fc.jp/news/detail/20660utm_source%3Dtwitter%26amp%3Butm_medium%3Dsocial",
+          "description": "Parte do conjunto de fontes para o par b93a114102151aeb5097c627770f5a80e239f0c5e77b179dd23772df185b459b. Alex Souza (Kyoto Sanga) / Alex Souza (Turan Tovuz IK). O Kyoto anunciou a chegada do Turan. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Kyoto Sanga.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_4d9a837ccc249628"
+    },
+    {
+      "candidateId": "5c5d7d196a75b6e088bc600b323a49f6f89c96a8f7cfea4da898a5bca53b6973",
+      "decision": "same_person",
+      "justification": "Azar Salahly (Neftçi PFK) / Azar Salahly (FC Imishli). Deixou o Neftçi pelo İmişli. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Imishli.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "sportnet.az",
+          "reference": "https://sportnet.az/futbol/108666-azer-salahli-imishlide.html",
+          "description": "Parte do conjunto de fontes para o par 5c5d7d196a75b6e088bc600b323a49f6f89c96a8f7cfea4da898a5bca53b6973. Azar Salahly (Neftçi PFK) / Azar Salahly (FC Imishli). Deixou o Neftçi pelo İmişli. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Imishli.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_c73c77370bca2409"
+    },
+    {
+      "candidateId": "9da68ebaa1540a91c9b72440f3153f818aebbcd81d9604a54a104117df215bdc",
+      "decision": "same_person",
+      "justification": "Babacar Mboup (Radnički Niš) / Babacar Mboup (Səbail FK). Transferência do Radnički para o Səbail. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/babacar-mboup/1566364",
+          "description": "Parte do conjunto de fontes para o par 9da68ebaa1540a91c9b72440f3153f818aebbcd81d9604a54a104117df215bdc. Babacar Mboup (Radnički Niš) / Babacar Mboup (Səbail FK). Transferência do Radnički para o Səbail. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "operativmm.az",
+          "reference": "https://operativmm.az/en/post/sabail-sign-mbup-babacar-on-a-one-plus-one-year-deal/81366",
+          "description": "Parte do conjunto de fontes para o par 9da68ebaa1540a91c9b72440f3153f818aebbcd81d9604a54a104117df215bdc. Babacar Mboup (Radnički Niš) / Babacar Mboup (Səbail FK). Transferência do Radnički para o Səbail. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_918c5f59edc1b2ee"
+    },
+    {
+      "candidateId": "dca2af9fe04d93a30605da6f18a0baa437e98790515d93eafbd6748d5eef9abb",
+      "decision": "same_person",
+      "justification": "Bakhtiyar Hasanalizada (FC Imishli) / Bakhtiyar Hasanalizada (Araz-Nakhchivan PFK). O İmişli contratou o defensor que estava no Araz. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Imishli.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.flashscore.com",
+          "reference": "https://www.flashscore.com/player/hasanalyzada-bakhtiyar/d4vrCz9t/transfers/",
+          "description": "Parte do conjunto de fontes para o par dca2af9fe04d93a30605da6f18a0baa437e98790515d93eafbd6748d5eef9abb. Bakhtiyar Hasanalizada (FC Imishli) / Bakhtiyar Hasanalizada (Araz-Nakhchivan PFK). O İmişli contratou o defensor que estava no Araz. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Imishli.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "special.azertag.az",
+          "reference": "https://special.azertag.az/az/xeber/4306590",
+          "description": "Parte do conjunto de fontes para o par dca2af9fe04d93a30605da6f18a0baa437e98790515d93eafbd6748d5eef9abb. Bakhtiyar Hasanalizada (FC Imishli) / Bakhtiyar Hasanalizada (Araz-Nakhchivan PFK). O İmişli contratou o defensor que estava no Araz. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Imishli.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_04d0e38a606efa63"
+    },
+    {
+      "candidateId": "506b2484e8554634232dda5ef015f7c3161036f9e6d4031ced88fa33b8c0b540",
+      "decision": "same_person",
+      "justification": "Belajdi Pusi (Shamakhi FK) / Belajdi Pusi (Turan Tovuz IK). Passou do Turan ao Şamaxı antes de seguir à Rússia. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Shamakhi FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "en.wikipedia.org",
+          "reference": "https://en.wikipedia.org/wiki/Belajdi_Pusi",
+          "description": "Parte do conjunto de fontes para o par 506b2484e8554634232dda5ef015f7c3161036f9e6d4031ced88fa33b8c0b540. Belajdi Pusi (Shamakhi FK) / Belajdi Pusi (Turan Tovuz IK). Passou do Turan ao Şamaxı antes de seguir à Rússia. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Shamakhi FK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sportinfo.az",
+          "reference": "https://www.sportinfo.az/idman_xeberleri/premyer_liqa/266767.html",
+          "description": "Parte do conjunto de fontes para o par 506b2484e8554634232dda5ef015f7c3161036f9e6d4031ced88fa33b8c0b540. Belajdi Pusi (Shamakhi FK) / Belajdi Pusi (Turan Tovuz IK). Passou do Turan ao Şamaxı antes de seguir à Rússia. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Shamakhi FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_06c1c14c07341a0b"
+    },
+    {
+      "candidateId": "8d9a7b89404ef72f37a5b4ddd0d22c0d9fd36874abdfaf09783c4df83a24320e",
+      "decision": "same_person",
+      "justification": "Bobur Abdikholikov (Sumqayit PFK) / Bobur Abdikholikov (Nasaf Qarshi). Voltou ao Nasaf em janeiro de 2026 após o Sumqayıt. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Nasaf Qarshi.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.footballtransfers.com",
+          "reference": "https://www.footballtransfers.com/en/players/bobur-abdukholikov/transfer-history",
+          "description": "Parte do conjunto de fontes para o par 8d9a7b89404ef72f37a5b4ddd0d22c0d9fd36874abdfaf09783c4df83a24320e. Bobur Abdikholikov (Sumqayit PFK) / Bobur Abdikholikov (Nasaf Qarshi). Voltou ao Nasaf em janeiro de 2026 após o Sumqayıt. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Nasaf Qarshi.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/bobur-abdikholikov/profil/spieler/431912",
+          "description": "Parte do conjunto de fontes para o par 8d9a7b89404ef72f37a5b4ddd0d22c0d9fd36874abdfaf09783c4df83a24320e. Bobur Abdikholikov (Sumqayit PFK) / Bobur Abdikholikov (Nasaf Qarshi). Voltou ao Nasaf em janeiro de 2026 após o Sumqayıt. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Nasaf Qarshi.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_532282412ef69f44"
+    },
+    {
+      "candidateId": "a2ebce711df121e5e3112ec33a8a940c5f062848b5b374cbed5d6025461cd74c",
+      "decision": "same_person",
+      "justification": "Carlos Eduardo (Sabah FK) / Carlos Eduardo (FC Felgueiras 1932). Carlos Eduardo Borges Parente passou pelo Felgueiras e Gil Vicente antes do empréstimo ao Sabah. Nascimento em 10/08/2002. Não estender a identificação aos demais homônimos. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Sabah FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.record.pt",
+          "reference": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/gil-vicente/detalhe/gil-vicente-empresta-carlos-eduardo-ao-sabah",
+          "description": "Parte do conjunto de fontes para o par a2ebce711df121e5e3112ec33a8a940c5f062848b5b374cbed5d6025461cd74c. Carlos Eduardo (Sabah FK) / Carlos Eduardo (FC Felgueiras 1932). Carlos Eduardo Borges Parente passou pelo Felgueiras e Gil Vicente antes do empréstimo ao Sabah. Nascimento em 10/08/2002. Não estender a identificação aos demais homônimos. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Sabah FK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.zerozero.pt",
+          "reference": "https://www.zerozero.pt/noticias/gil-vicente-renova-com-avancado-e-cede-o-a-equipa-do-azerbaijao/1196961?redirm=1",
+          "description": "Parte do conjunto de fontes para o par a2ebce711df121e5e3112ec33a8a940c5f062848b5b374cbed5d6025461cd74c. Carlos Eduardo (Sabah FK) / Carlos Eduardo (FC Felgueiras 1932). Carlos Eduardo Borges Parente passou pelo Felgueiras e Gil Vicente antes do empréstimo ao Sabah. Nascimento em 10/08/2002. Não estender a identificação aos demais homônimos. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Sabah FK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "en.wikipedia.org",
+          "reference": "https://en.wikipedia.org/wiki/Carlos_Eduardo_%28footballer%2C_born_2002%29",
+          "description": "Parte do conjunto de fontes para o par a2ebce711df121e5e3112ec33a8a940c5f062848b5b374cbed5d6025461cd74c. Carlos Eduardo (Sabah FK) / Carlos Eduardo (FC Felgueiras 1932). Carlos Eduardo Borges Parente passou pelo Felgueiras e Gil Vicente antes do empréstimo ao Sabah. Nascimento em 10/08/2002. Não estender a identificação aos demais homônimos. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Sabah FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_4d571607ba76abe4"
+    },
+    {
+      "candidateId": "ea073bda9c60b66636ee52a4d8b2ec33c4976b73a424ed1a4d44d50284e7b67c",
+      "decision": "same_person",
+      "justification": "Carlos Eduardo (Sabah FK) / Carlos Eduardo (Gil Vicente FC). Carlos Eduardo Borges Parente passou pelo Felgueiras e Gil Vicente antes do empréstimo ao Sabah. Nascimento em 10/08/2002. Não estender a identificação aos demais homônimos. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Sabah FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.record.pt",
+          "reference": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/gil-vicente/detalhe/gil-vicente-empresta-carlos-eduardo-ao-sabah",
+          "description": "Parte do conjunto de fontes para o par ea073bda9c60b66636ee52a4d8b2ec33c4976b73a424ed1a4d44d50284e7b67c. Carlos Eduardo (Sabah FK) / Carlos Eduardo (Gil Vicente FC). Carlos Eduardo Borges Parente passou pelo Felgueiras e Gil Vicente antes do empréstimo ao Sabah. Nascimento em 10/08/2002. Não estender a identificação aos demais homônimos. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Sabah FK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.zerozero.pt",
+          "reference": "https://www.zerozero.pt/noticias/gil-vicente-renova-com-avancado-e-cede-o-a-equipa-do-azerbaijao/1196961?redirm=1",
+          "description": "Parte do conjunto de fontes para o par ea073bda9c60b66636ee52a4d8b2ec33c4976b73a424ed1a4d44d50284e7b67c. Carlos Eduardo (Sabah FK) / Carlos Eduardo (Gil Vicente FC). Carlos Eduardo Borges Parente passou pelo Felgueiras e Gil Vicente antes do empréstimo ao Sabah. Nascimento em 10/08/2002. Não estender a identificação aos demais homônimos. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Sabah FK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "en.wikipedia.org",
+          "reference": "https://en.wikipedia.org/wiki/Carlos_Eduardo_%28footballer%2C_born_2002%29",
+          "description": "Parte do conjunto de fontes para o par ea073bda9c60b66636ee52a4d8b2ec33c4976b73a424ed1a4d44d50284e7b67c. Carlos Eduardo (Sabah FK) / Carlos Eduardo (Gil Vicente FC). Carlos Eduardo Borges Parente passou pelo Felgueiras e Gil Vicente antes do empréstimo ao Sabah. Nascimento em 10/08/2002. Não estender a identificação aos demais homônimos. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Sabah FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_4d571607ba76abe4"
+    },
+    {
+      "candidateId": "ad4ae214cd06c3bb0361e379458f5801097d39329a3106575308610c60c43aa8",
+      "decision": "same_person",
+      "justification": "Casimir Ninga (Sumqayit PFK) / Casimir Ninga (Al Nasr SC). Depois do Sumqayıt e do Tadhamon, o atacante aparece no Al Nasr do Kuwait. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Al Nasr SC.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/casimir-ninga/812126",
+          "description": "Parte do conjunto de fontes para o par ad4ae214cd06c3bb0361e379458f5801097d39329a3106575308610c60c43aa8. Casimir Ninga (Sumqayit PFK) / Casimir Ninga (Al Nasr SC). Depois do Sumqayıt e do Tadhamon, o atacante aparece no Al Nasr do Kuwait. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Al Nasr SC.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.idman.biz",
+          "reference": "https://www.idman.biz/en/news/football/36177",
+          "description": "Parte do conjunto de fontes para o par ad4ae214cd06c3bb0361e379458f5801097d39329a3106575308610c60c43aa8. Casimir Ninga (Sumqayit PFK) / Casimir Ninga (Al Nasr SC). Depois do Sumqayıt e do Tadhamon, o atacante aparece no Al Nasr do Kuwait. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Al Nasr SC.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_a2107a24dc9407a9"
+    },
+    {
+      "candidateId": "33259dcacdcf078ef73503b54ab435c1345796199b3739a56db5f2ab56ede727",
+      "decision": "same_person",
+      "justification": "Dembo Darboe (fk shkupi) / Dembo Darboe (Neftçi PFK). Passou pelo Shkupi e depois pelo Neftçi. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Neftçi PFK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "en.wikipedia.org",
+          "reference": "https://en.wikipedia.org/wiki/Dembo_Darboe",
+          "description": "Parte do conjunto de fontes para o par 33259dcacdcf078ef73503b54ab435c1345796199b3739a56db5f2ab56ede727. Dembo Darboe (fk shkupi) / Dembo Darboe (Neftçi PFK). Passou pelo Shkupi e depois pelo Neftçi. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Neftçi PFK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.flashscore.com",
+          "reference": "https://www.flashscore.com/player/darboe-dembo/vaKMvbGd/transfers/",
+          "description": "Parte do conjunto de fontes para o par 33259dcacdcf078ef73503b54ab435c1345796199b3739a56db5f2ab56ede727. Dembo Darboe (fk shkupi) / Dembo Darboe (Neftçi PFK). Passou pelo Shkupi e depois pelo Neftçi. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Neftçi PFK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "thepoint.gm",
+          "reference": "https://thepoint.gm/africa/gambia/sports/dembo-darboe-scores-hat-trick-for-shkupi",
+          "description": "Parte do conjunto de fontes para o par 33259dcacdcf078ef73503b54ab435c1345796199b3739a56db5f2ab56ede727. Dembo Darboe (fk shkupi) / Dembo Darboe (Neftçi PFK). Passou pelo Shkupi e depois pelo Neftçi. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Neftçi PFK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_aa8da933bf84a86d"
+    },
+    {
+      "candidateId": "02a70cea042b744fc5e778d341e6332694fe1a6f5fbe91126d73d8d9bfe445bf",
+      "decision": "same_person",
+      "justification": "Edvin Kuč (Neftçi PFK) / Edvin Kuč (FC Ballkani). Retornou ao Ballkani em julho de 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Ballkani.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.flashscore.com",
+          "reference": "https://www.flashscore.com/player/kuc-edvin/8fSnyfDO/transfers/",
+          "description": "Parte do conjunto de fontes para o par 02a70cea042b744fc5e778d341e6332694fe1a6f5fbe91126d73d8d9bfe445bf. Edvin Kuč (Neftçi PFK) / Edvin Kuč (FC Ballkani). Retornou ao Ballkani em julho de 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Ballkani.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/edvin-kuc/profil/spieler/333252",
+          "description": "Parte do conjunto de fontes para o par 02a70cea042b744fc5e778d341e6332694fe1a6f5fbe91126d73d8d9bfe445bf. Edvin Kuč (Neftçi PFK) / Edvin Kuč (FC Ballkani). Retornou ao Ballkani em julho de 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Ballkani.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_9fa73bc2838491d6"
+    },
+    {
+      "candidateId": "08e70b3ce355809df3a568013760f28250280e93ee4f9751fd344c06ee4b4366",
+      "decision": "same_person",
+      "justification": "Elmaddin Sultanov (FK Gabala) / Elmaddin Sultanov (Baku Sporting). Qəbələ antes do İmişli e Baku Sporting, com destino posterior ao Şahdağ. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Baku Sporting.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/elmaddin-sultanov/1134563",
+          "description": "Parte do conjunto de fontes para o par 08e70b3ce355809df3a568013760f28250280e93ee4f9751fd344c06ee4b4366. Elmaddin Sultanov (FK Gabala) / Elmaddin Sultanov (Baku Sporting). Qəbələ antes do İmişli e Baku Sporting, com destino posterior ao Şahdağ. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Baku Sporting.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "apasport.az",
+          "reference": "https://apasport.az/index.php/xeber/apa-sport/azerbaycan/sahdag-qusardan-yeni-transfer-231721",
+          "description": "Parte do conjunto de fontes para o par 08e70b3ce355809df3a568013760f28250280e93ee4f9751fd344c06ee4b4366. Elmaddin Sultanov (FK Gabala) / Elmaddin Sultanov (Baku Sporting). Qəbələ antes do İmişli e Baku Sporting, com destino posterior ao Şahdağ. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Baku Sporting.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_c67e42000811f825"
+    },
+    {
+      "candidateId": "0782ea9b1e27dd8e34469afa3db60a1fb7c389a56e1d861d629603a18e1d7c6d",
+      "decision": "same_person",
+      "justification": "Elvin Aliyev (Mingəçevir FK) / Elvin Aliyev (Şimal FK). O perfil de 02/02/2002 liga Mingəçevir e Şimal, com divergências de posição e data. Não demonstra passagem pelo Karvan. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Şimal FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.besoccer.com",
+          "reference": "https://www.besoccer.com/player/e-aliyev-3383241",
+          "description": "Parte do conjunto de fontes para o par 0782ea9b1e27dd8e34469afa3db60a1fb7c389a56e1d861d629603a18e1d7c6d. Elvin Aliyev (Mingəçevir FK) / Elvin Aliyev (Şimal FK). O perfil de 02/02/2002 liga Mingəçevir e Şimal, com divergências de posição e data. Não demonstra passagem pelo Karvan. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Şimal FK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/elvin-aliyev/2009504",
+          "description": "Parte do conjunto de fontes para o par 0782ea9b1e27dd8e34469afa3db60a1fb7c389a56e1d861d629603a18e1d7c6d. Elvin Aliyev (Mingəçevir FK) / Elvin Aliyev (Şimal FK). O perfil de 02/02/2002 liga Mingəçevir e Şimal, com divergências de posição e data. Não demonstra passagem pelo Karvan. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Şimal FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_6413ffcac0bec850"
+    },
+    {
+      "candidateId": "0a035565cb0a6ef92519c30c4935426fab2908f30abe6a15a0ba644d10d240dd",
+      "decision": "same_person",
+      "justification": "Elvin Yunuszade (FC Imishli) / Elvin Yunuszade (Boluspor). Elvin Yunuszadə, defensor de 1992, aparece no İmişli antes do Boluspor. Não comprovada passagem pelo Gəncəbasar. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Boluspor.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.presssport.az",
+          "reference": "https://www.presssport.az/example.php?id=2383",
+          "description": "Parte do conjunto de fontes para o par 0a035565cb0a6ef92519c30c4935426fab2908f30abe6a15a0ba644d10d240dd. Elvin Yunuszade (FC Imishli) / Elvin Yunuszade (Boluspor). Elvin Yunuszadə, defensor de 1992, aparece no İmişli antes do Boluspor. Não comprovada passagem pelo Gəncəbasar. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Boluspor.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.tff.org",
+          "reference": "https://www.tff.org/Default.aspx?kisiId=2935144&pageId=526",
+          "description": "Parte do conjunto de fontes para o par 0a035565cb0a6ef92519c30c4935426fab2908f30abe6a15a0ba644d10d240dd. Elvin Yunuszade (FC Imishli) / Elvin Yunuszade (Boluspor). Elvin Yunuszadə, defensor de 1992, aparece no İmişli antes do Boluspor. Não comprovada passagem pelo Gəncəbasar. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Boluspor.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "en.wikipedia.org",
+          "reference": "https://en.wikipedia.org/wiki/Elvin_Yunuszade",
+          "description": "Parte do conjunto de fontes para o par 0a035565cb0a6ef92519c30c4935426fab2908f30abe6a15a0ba644d10d240dd. Elvin Yunuszade (FC Imishli) / Elvin Yunuszade (Boluspor). Elvin Yunuszadə, defensor de 1992, aparece no İmişli antes do Boluspor. Não comprovada passagem pelo Gəncəbasar. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Boluspor.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_385be5bd9879ed50"
+    },
+    {
+      "candidateId": "0444f64e14adbec9ae5f6bfc038fc574ee5693f5bef76824f7d46210b01ff416",
+      "decision": "same_person",
+      "justification": "Emil Safarov (Neftçi PFK) / Emil Safarov (FK Gabala). Formação no Qəbələ antes do Neftçi. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Neftçi PFK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.neftchi.az",
+          "reference": "https://www.neftchi.az/en/news/we-have-signed-a-new-contract-with-emil-safarov",
+          "description": "Parte do conjunto de fontes para o par 0444f64e14adbec9ae5f6bfc038fc574ee5693f5bef76824f7d46210b01ff416. Emil Safarov (Neftçi PFK) / Emil Safarov (FK Gabala). Formação no Qəbələ antes do Neftçi. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Neftçi PFK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_7b523891584650f8"
+    },
+    {
+      "candidateId": "3cb4129eb665968cb0b3cee64d671d2f5d69becb5e4df7356b33eb83e32e70ce",
+      "decision": "same_person",
+      "justification": "Felipe Santos (Araz-Nakhchivan PFK) / Felipe Santos (Bangkok United). Do Araz para o Bangkok United em julho de 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Bangkok United.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/felipe-santos/923995",
+          "description": "Parte do conjunto de fontes para o par 3cb4129eb665968cb0b3cee64d671d2f5d69becb5e4df7356b33eb83e32e70ce. Felipe Santos (Araz-Nakhchivan PFK) / Felipe Santos (Bangkok United). Do Araz para o Bangkok United em julho de 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Bangkok United.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_b22f582f4d3fe4a2"
+    },
+    {
+      "candidateId": "e33454cd30459409a818ed6fd296ba0d3faec0a250d9aff207b29ef1c5a05feb",
+      "decision": "same_person",
+      "justification": "Fuad Bayramov (Zira FK) / Fuad Bayramov (Səbail FK). Saída do Zirə para o Səbail. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "cbcsport.az",
+          "reference": "https://cbcsport.az/2026/07/13/fuad-bayramov-s%C9%99bail%C9%99-kecib/",
+          "description": "Parte do conjunto de fontes para o par e33454cd30459409a818ed6fd296ba0d3faec0a250d9aff207b29ef1c5a05feb. Fuad Bayramov (Zira FK) / Fuad Bayramov (Səbail FK). Saída do Zirə para o Səbail. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "eksseda.com",
+          "reference": "https://eksseda.com/zireden-ayrilan-fuad-bayramov-sebaile-kecib/",
+          "description": "Parte do conjunto de fontes para o par e33454cd30459409a818ed6fd296ba0d3faec0a250d9aff207b29ef1c5a05feb. Fuad Bayramov (Zira FK) / Fuad Bayramov (Səbail FK). Saída do Zirə para o Səbail. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_a4b3a7abdb651be2"
+    },
+    {
+      "candidateId": "064f1b2f79abca62277f97b99f6f1a9a2a8c28bc0c6a456df8cd9d0fc00487f7",
+      "decision": "same_person",
+      "justification": "Giorgi Kantaria (Shamakhi FK) / Giorgi Kantaria (fc telavi). Telavi antes do Nejmeh e do Şamaxı. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Shamakhi FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.aiscore.com",
+          "reference": "https://www.aiscore.com/player-giorgi-kantaria/xvkjoion95ni679",
+          "description": "Parte do conjunto de fontes para o par 064f1b2f79abca62277f97b99f6f1a9a2a8c28bc0c6a456df8cd9d0fc00487f7. Giorgi Kantaria (Shamakhi FK) / Giorgi Kantaria (fc telavi). Telavi antes do Nejmeh e do Şamaxı. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Shamakhi FK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.365scores.com",
+          "reference": "https://www.365scores.com/football/player/giorgi-kantaria-75246",
+          "description": "Parte do conjunto de fontes para o par 064f1b2f79abca62277f97b99f6f1a9a2a8c28bc0c6a456df8cd9d0fc00487f7. Giorgi Kantaria (Shamakhi FK) / Giorgi Kantaria (fc telavi). Telavi antes do Nejmeh e do Şamaxı. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Shamakhi FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_0489fb818af93020"
+    },
+    {
+      "candidateId": "0f1e4aeacc0068648913eb4341a7b159122e7ab0d6664258024ef1a657c0ac60",
+      "decision": "same_person",
+      "justification": "Ilkin Qirtimov (Kapaz PFK) / Ilkin Qirtimov (FK Gabala). O Kəpəz anunciou a chegada do Qəbələ. A presença em partida contra o İmişli não basta para atribuir vínculo com esse adversário. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Kapaz PFK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "az.trend.az",
+          "reference": "https://az.trend.az/azerbaijan/sports/3928443.html",
+          "description": "Parte do conjunto de fontes para o par 0f1e4aeacc0068648913eb4341a7b159122e7ab0d6664258024ef1a657c0ac60. Ilkin Qirtimov (Kapaz PFK) / Ilkin Qirtimov (FK Gabala). O Kəpəz anunciou a chegada do Qəbələ. A presença em partida contra o İmişli não basta para atribuir vínculo com esse adversário. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Kapaz PFK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.fussballeuropa.com",
+          "reference": "https://www.fussballeuropa.com/spieler/ilkin-qirtimov/transfers",
+          "description": "Parte do conjunto de fontes para o par 0f1e4aeacc0068648913eb4341a7b159122e7ab0d6664258024ef1a657c0ac60. Ilkin Qirtimov (Kapaz PFK) / Ilkin Qirtimov (FK Gabala). O Kəpəz anunciou a chegada do Qəbələ. A presença em partida contra o İmişli não basta para atribuir vínculo com esse adversário. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Kapaz PFK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_9ddf761cf554843a"
+    },
+    {
+      "candidateId": "8f285c0bf50162fe199b9e7625fa6e5ce8bf7ea3d85c4d2d15ac676eda881dac",
+      "decision": "same_person",
+      "justification": "Ivan Konovalov (Turan Tovuz IK) / Ivan Konovalov (FC Altai Oskemen). Turan Tovuz em 2024 e Altai em 2026 antes do Yelimay. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Altai Oskemen.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.idman.biz",
+          "reference": "https://www.idman.biz/en/news/football/33537",
+          "description": "Parte do conjunto de fontes para o par 8f285c0bf50162fe199b9e7625fa6e5ce8bf7ea3d85c4d2d15ac676eda881dac. Ivan Konovalov (Turan Tovuz IK) / Ivan Konovalov (FC Altai Oskemen). Turan Tovuz em 2024 e Altai em 2026 antes do Yelimay. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Altai Oskemen.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.flashscore.co.uk",
+          "reference": "https://www.flashscore.co.uk/player/konovalov-ivan/tE7OGxN0/transfers/",
+          "description": "Parte do conjunto de fontes para o par 8f285c0bf50162fe199b9e7625fa6e5ce8bf7ea3d85c4d2d15ac676eda881dac. Ivan Konovalov (Turan Tovuz IK) / Ivan Konovalov (FC Altai Oskemen). Turan Tovuz em 2024 e Altai em 2026 antes do Yelimay. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Altai Oskemen.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_6f58401ead6eb189"
+    },
+    {
+      "candidateId": "4ba7a923ca06ad04600d14ec1ecfe9978d310c65d2c647e3512c77b51c2772cc",
+      "decision": "same_person",
+      "justification": "Jordan Rezabala (Sumqayit PFK) / Jordan Rezabala (Guayaquil City). De Guayaquil City ao Sumqayıt antes do Dorados. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Sumqayit PFK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "pt.besoccer.com",
+          "reference": "https://pt.besoccer.com/jogador/transferencias/jordan-leninrezabala-anzules-364866",
+          "description": "Parte do conjunto de fontes para o par 4ba7a923ca06ad04600d14ec1ecfe9978d310c65d2c647e3512c77b51c2772cc. Jordan Rezabala (Sumqayit PFK) / Jordan Rezabala (Guayaquil City). De Guayaquil City ao Sumqayıt antes do Dorados. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Sumqayit PFK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/jordan-rezabala/1049725",
+          "description": "Parte do conjunto de fontes para o par 4ba7a923ca06ad04600d14ec1ecfe9978d310c65d2c647e3512c77b51c2772cc. Jordan Rezabala (Sumqayit PFK) / Jordan Rezabala (Guayaquil City). De Guayaquil City ao Sumqayıt antes do Dorados. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Sumqayit PFK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_421b544f9c96353b"
+    },
+    {
+      "candidateId": "e933052517de52cccc1125dad2727fae5fb526cacfa3fc6f93da4d6332b4c069",
+      "decision": "same_person",
+      "justification": "Juninho (Pumas UNAM) / Juninho (Qarabağ FK). O atacante Olávio Vieira dos Santos Júnior deixou o Qarabağ pelo Flamengo e seguiu ao Pumas. A data de 2009 na origem não corresponde ao profissional. Apelido insuficiente para identificar os demais registros. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Pumas UNAM.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "smgbrasil.com.br",
+          "reference": "https://smgbrasil.com.br/cliente/juninho/",
+          "description": "Parte do conjunto de fontes para o par e933052517de52cccc1125dad2727fae5fb526cacfa3fc6f93da4d6332b4c069. Juninho (Pumas UNAM) / Juninho (Qarabağ FK). O atacante Olávio Vieira dos Santos Júnior deixou o Qarabağ pelo Flamengo e seguiu ao Pumas. A data de 2009 na origem não corresponde ao profissional. Apelido insuficiente para identificar os demais registros. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Pumas UNAM.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.flamengo.com.br",
+          "reference": "https://www.flamengo.com.br/noticias/futebol/flamengo-acerta-a-contratacao-do-atacante-juninho",
+          "description": "Parte do conjunto de fontes para o par e933052517de52cccc1125dad2727fae5fb526cacfa3fc6f93da4d6332b4c069. Juninho (Pumas UNAM) / Juninho (Qarabağ FK). O atacante Olávio Vieira dos Santos Júnior deixou o Qarabağ pelo Flamengo e seguiu ao Pumas. A data de 2009 na origem não corresponde ao profissional. Apelido insuficiente para identificar os demais registros. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Pumas UNAM.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_71ef3a315d028779"
+    },
+    {
+      "candidateId": "798f5a1eaf4e3c772d6d3cb684c3d4c5b2b2c6f3e9a5f816606d9ff2b9613e07",
+      "decision": "same_person",
+      "justification": "Kady Borges (Ferencvárosi TC) / Kady Borges (Qarabağ FK). Retorno do Ferencváros ao Qarabağ em fevereiro de 2025. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Qarabağ FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/kady-borges/1194442",
+          "description": "Parte do conjunto de fontes para o par 798f5a1eaf4e3c772d6d3cb684c3d4c5b2b2c6f3e9a5f816606d9ff2b9613e07. Kady Borges (Ferencvárosi TC) / Kady Borges (Qarabağ FK). Retorno do Ferencváros ao Qarabağ em fevereiro de 2025. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Qarabağ FK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.footballtransfers.com",
+          "reference": "https://www.footballtransfers.com/en/players/kady-iuri-kady/transfer-history",
+          "description": "Parte do conjunto de fontes para o par 798f5a1eaf4e3c772d6d3cb684c3d4c5b2b2c6f3e9a5f816606d9ff2b9613e07. Kady Borges (Ferencvárosi TC) / Kady Borges (Qarabağ FK). Retorno do Ferencváros ao Qarabağ em fevereiro de 2025. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Qarabağ FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_7d9f2a0184906a75"
+    },
+    {
+      "candidateId": "718c7329c092b8f5b9db961736398189b37c558b77c712c38f84b863f5d27bab",
+      "decision": "different_people",
+      "justification": "Kevin Medina (Qarabağ FK) / Kevin Medina (Málaga CF). O zagueiro colombiano do Qarabağ e o ponta espanhol do Málaga são homônimos.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "offsideplus.az",
+          "reference": "https://offsideplus.az/en/category/misli-premier-league/31779/official-qarabag-part-ways-with-colombian-defender-kevin-medina",
+          "description": "Parte do conjunto de fontes para o par 718c7329c092b8f5b9db961736398189b37c558b77c712c38f84b863f5d27bab. Kevin Medina (Qarabağ FK) / Kevin Medina (Málaga CF). O zagueiro colombiano do Qarabağ e o ponta espanhol do Málaga são homônimos.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.malagacf.com",
+          "reference": "https://www.malagacf.com/en/news/malaga-siempre-sera-tu-casa-kevin",
+          "description": "Parte do conjunto de fontes para o par 718c7329c092b8f5b9db961736398189b37c558b77c712c38f84b863f5d27bab. Kevin Medina (Qarabağ FK) / Kevin Medina (Málaga CF). O zagueiro colombiano do Qarabağ e o ponta espanhol do Málaga são homônimos.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29"
+    },
+    {
+      "candidateId": "bd2ca1d782c609d4cad55e33ced4908f257c59e4525b9ae57444a5b40b943230",
+      "decision": "same_person",
+      "justification": "Lassana N'Diaye (Kapaz PFK) / Lassana N'Diaye (Al-Etisalat). O atacante passou pelo Kəpəz antes da etapa no Catar e da contratação no Egito. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Al-Etisalat.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/football/player/lassana-ndiaye/906046",
+          "description": "Parte do conjunto de fontes para o par bd2ca1d782c609d4cad55e33ced4908f257c59e4525b9ae57444a5b40b943230. Lassana N'Diaye (Kapaz PFK) / Lassana N'Diaye (Al-Etisalat). O atacante passou pelo Kəpəz antes da etapa no Catar e da contratação no Egito. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Al-Etisalat.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "africasoccer.com",
+          "reference": "https://africasoccer.com/al-etisalat-secure-mali-striker-lassana-ndiaye-after-handren-sc-spell/",
+          "description": "Parte do conjunto de fontes para o par bd2ca1d782c609d4cad55e33ced4908f257c59e4525b9ae57444a5b40b943230. Lassana N'Diaye (Kapaz PFK) / Lassana N'Diaye (Al-Etisalat). O atacante passou pelo Kəpəz antes da etapa no Catar e da contratação no Egito. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Al-Etisalat.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_63b447eeb65b4d3a"
+    },
+    {
+      "candidateId": "6df5cb7239ea16094a1ea502de161d0b09fc1b75182c6f8c3315c6df377b7d31",
+      "decision": "same_person",
+      "justification": "Leandro Andrade (Qarabağ FK) / Leandro Andrade (Polissya Zhytomyr). O Polissya contratou o ponta em junho de 2026 após a passagem pelo Qarabağ. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Polissya Zhytomyr.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "mezha.net",
+          "reference": "https://mezha.net/eng/news/aedf9081_polissya_signs_leandro/",
+          "description": "Parte do conjunto de fontes para o par 6df5cb7239ea16094a1ea502de161d0b09fc1b75182c6f8c3315c6df377b7d31. Leandro Andrade (Qarabağ FK) / Leandro Andrade (Polissya Zhytomyr). O Polissya contratou o ponta em junho de 2026 após a passagem pelo Qarabağ. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Polissya Zhytomyr.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_ffd154950928407f"
+    },
+    {
+      "candidateId": "f0cbaeef4f20e78e1d158b35ef8ea185c597684a45db385f7e2b781b68bff806",
+      "decision": "same_person",
+      "justification": "Lucas Áfrico (FC Kairat) / Lucas Africo (FK Gabala). O zagueiro nasceu em 05/02/1995, data diferente das três fichas. Gabala → Farense em 2024, depois Vanspor e Kairat em janeiro de 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Kairat.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.flashscore.com.br",
+          "reference": "https://www.flashscore.com.br/jogador/lucas-africo/EJRDTQOu/transferencias/",
+          "description": "Parte do conjunto de fontes para o par f0cbaeef4f20e78e1d158b35ef8ea185c597684a45db385f7e2b781b68bff806. Lucas Áfrico (FC Kairat) / Lucas Africo (FK Gabala). O zagueiro nasceu em 05/02/1995, data diferente das três fichas. Gabala → Farense em 2024, depois Vanspor e Kairat em janeiro de 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Kairat.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_db8a1fa4f0937794"
+    },
+    {
+      "candidateId": "7cfd76e369066b4f08785b3ed49ab65ca1d1c47faa2d1ff3652ddb910a87a212",
+      "decision": "incorrect_reference",
+      "justification": "Marko Janković (Qarabağ FK) / Marko Jankovic (OFK Vršac). Homônimos. O meia montenegrino do Qarabağ nasceu em 09/07/1995. O lateral sérvio do Vršac nasceu em 29/08/2000. A segunda ficha repete os dados do primeiro.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "fscg.me",
+          "reference": "https://fscg.me/en/players/marko-jankovic-111680/",
+          "description": "Parte do conjunto de fontes para o par 7cfd76e369066b4f08785b3ed49ab65ca1d1c47faa2d1ff3652ddb910a87a212. Marko Janković (Qarabağ FK) / Marko Jankovic (OFK Vršac). Homônimos. O meia montenegrino do Qarabağ nasceu em 09/07/1995. O lateral sérvio do Vršac nasceu em 29/08/2000. A segunda ficha repete os dados do primeiro.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/marko-jankovic/profil/spieler/502118",
+          "description": "Parte do conjunto de fontes para o par 7cfd76e369066b4f08785b3ed49ab65ca1d1c47faa2d1ff3652ddb910a87a212. Marko Janković (Qarabağ FK) / Marko Jankovic (OFK Vršac). Homônimos. O meia montenegrino do Qarabağ nasceu em 09/07/1995. O lateral sérvio do Vršac nasceu em 29/08/2000. A segunda ficha repete os dados do primeiro.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.vrsaconline.com",
+          "reference": "https://www.vrsaconline.com/marko-jankovic-ostaje-u-ofk-vrsac-potpisan-novi-jednogodisnji-ugovor/",
+          "description": "Parte do conjunto de fontes para o par 7cfd76e369066b4f08785b3ed49ab65ca1d1c47faa2d1ff3652ddb910a87a212. Marko Janković (Qarabağ FK) / Marko Jankovic (OFK Vršac). Homônimos. O meia montenegrino do Qarabağ nasceu em 09/07/1995. O lateral sérvio do Vršac nasceu em 29/08/2000. A segunda ficha repete os dados do primeiro.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_daca692d645a95a9"
+    },
+    {
+      "candidateId": "9f5892196c97672980b5b9d04fc73f419ecefaec610bca850f5dacb44c1eee41",
+      "decision": "same_person",
+      "justification": "Mateusz Kochalski (Qarabağ FK) / Mateusz Kochalski (Wieczysta Kraków). Stal Mielec → Qarabağ em 2024 → Wieczysta em 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Wieczysta Kraków.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "sportowefakty.wp.pl",
+          "reference": "https://sportowefakty.wp.pl/pilka-nozna/1272754/oficjalnie-gral-w-lidze-mistrzow-podpisal-kontrakt-z-wieczysta",
+          "description": "Parte do conjunto de fontes para o par 9f5892196c97672980b5b9d04fc73f419ecefaec610bca850f5dacb44c1eee41. Mateusz Kochalski (Qarabağ FK) / Mateusz Kochalski (Wieczysta Kraków). Stal Mielec → Qarabağ em 2024 → Wieczysta em 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Wieczysta Kraków.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.kswieczysta.com",
+          "reference": "https://www.kswieczysta.com/kadra",
+          "description": "Parte do conjunto de fontes para o par 9f5892196c97672980b5b9d04fc73f419ecefaec610bca850f5dacb44c1eee41. Mateusz Kochalski (Qarabağ FK) / Mateusz Kochalski (Wieczysta Kraków). Stal Mielec → Qarabağ em 2024 → Wieczysta em 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Wieczysta Kraków.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_caa2339e829d78f3"
+    },
+    {
+      "candidateId": "58ca96cef0f0a0fd516dbd7b935f291ed14cb3c9e286d3f4070e3539cc7b2175",
+      "decision": "different_people",
+      "justification": "Matheus Silva (Marsaxlokk FC) / Matheus Silva (Qarabağ FK). O Marsaxlokk contratou o atacante Matheus Vieira da Silva. O lateral do Qarabağ é Matheus de Barros da Silva.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.maltafootball.com",
+          "reference": "https://www.maltafootball.com/2026/06/27/marsaxlokk-sign-brazilian-forward-2/",
+          "description": "Parte do conjunto de fontes para o par 58ca96cef0f0a0fd516dbd7b935f291ed14cb3c9e286d3f4070e3539cc7b2175. Matheus Silva (Marsaxlokk FC) / Matheus Silva (Qarabağ FK). O Marsaxlokk contratou o atacante Matheus Vieira da Silva. O lateral do Qarabağ é Matheus de Barros da Silva.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com.br",
+          "reference": "https://www.transfermarkt.com.br/matheus-silva/profil/spieler/593208",
+          "description": "Parte do conjunto de fontes para o par 58ca96cef0f0a0fd516dbd7b935f291ed14cb3c9e286d3f4070e3539cc7b2175. Matheus Silva (Marsaxlokk FC) / Matheus Silva (Qarabağ FK). O Marsaxlokk contratou o atacante Matheus Vieira da Silva. O lateral do Qarabağ é Matheus de Barros da Silva.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29"
+    },
+    {
+      "candidateId": "0eae7a47473fbe3a7197d1320cb5ed28ecdb4a6cb938b3c14875fe1c7f74694d",
+      "decision": "same_person",
+      "justification": "Mićo Kuzmanović (Araz-Nakhchivan PFK) / Mićo Kuzmanović (Radnički 1923). O atacante nascido em 18/03/1996 passou pelo Araz, depois pelo Velež e chegou ao Radnički 1923 em julho de 2026. Ambas as datas e posições cadastrais divergem. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Radnički 1923.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.rezultati.com",
+          "reference": "https://www.rezultati.com/igrac/kuzmanovic-mico/jJwWkoTr/transferi/",
+          "description": "Parte do conjunto de fontes para o par 0eae7a47473fbe3a7197d1320cb5ed28ecdb4a6cb938b3c14875fe1c7f74694d. Mićo Kuzmanović (Araz-Nakhchivan PFK) / Mićo Kuzmanović (Radnički 1923). O atacante nascido em 18/03/1996 passou pelo Araz, depois pelo Velež e chegou ao Radnički 1923 em julho de 2026. Ambas as datas e posições cadastrais divergem. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Radnički 1923.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "zurnal.politika.rs",
+          "reference": "https://zurnal.politika.rs/sr/clanak/259037/fudbal/super-liga/pun-pogodak-u-kragujevcu",
+          "description": "Parte do conjunto de fontes para o par 0eae7a47473fbe3a7197d1320cb5ed28ecdb4a6cb938b3c14875fe1c7f74694d. Mićo Kuzmanović (Araz-Nakhchivan PFK) / Mićo Kuzmanović (Radnički 1923). O atacante nascido em 18/03/1996 passou pelo Araz, depois pelo Velež e chegou ao Radnički 1923 em julho de 2026. Ambas as datas e posições cadastrais divergem. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Radnički 1923.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_940417cea6b6acb3"
+    },
+    {
+      "candidateId": "eac398a116f866b15b5a8c88ff1cbeb9a5de5baaac04dd615c8656a17c2f0cd9",
+      "decision": "same_person",
+      "justification": "Miloš Milović (Sumqayit PFK) / Miloš Milović (FK Budućnost Podgorica). O zagueiro internacional montenegrino jogou no Sumqayıt em 2024/25 antes de ser apresentado no Budućnost em janeiro de 2026. As duas datas são incompatíveis com os 29 anos na contratação pelo Sumqayıt. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FK Budućnost Podgorica.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.sfc.az",
+          "reference": "https://www.sfc.az/news/post/151",
+          "description": "Parte do conjunto de fontes para o par eac398a116f866b15b5a8c88ff1cbeb9a5de5baaac04dd615c8656a17c2f0cd9. Miloš Milović (Sumqayit PFK) / Miloš Milović (FK Budućnost Podgorica). O zagueiro internacional montenegrino jogou no Sumqayıt em 2024/25 antes de ser apresentado no Budućnost em janeiro de 2026. As duas datas são incompatíveis com os 29 anos na contratação pelo Sumqayıt. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FK Budućnost Podgorica.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.vijesti.me",
+          "reference": "https://www.vijesti.me/amp/792569/buducnost-predstavila-petorku-bice-jos-pojacanja",
+          "description": "Parte do conjunto de fontes para o par eac398a116f866b15b5a8c88ff1cbeb9a5de5baaac04dd615c8656a17c2f0cd9. Miloš Milović (Sumqayit PFK) / Miloš Milović (FK Budućnost Podgorica). O zagueiro internacional montenegrino jogou no Sumqayıt em 2024/25 antes de ser apresentado no Budućnost em janeiro de 2026. As duas datas são incompatíveis com os 29 anos na contratação pelo Sumqayıt. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FK Budućnost Podgorica.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_57c681e849c5cb88"
+    },
+    {
+      "candidateId": "fc6895bf4355a03d3410a682458ad0ca193b5bdac995f2faae9da1916d913685",
+      "decision": "same_person",
+      "justification": "Nariman Akhundzade (Qarabağ FK) / Nariman Akhundzade (Erzurumspor). O atacante saiu do Qarabağ para o Columbus Crew em fevereiro e foi emprestado ao Erzurumspor em agosto de 2026. As datas cadastrais divergem. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Erzurumspor.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.idman.biz",
+          "reference": "https://www.idman.biz/en/news/az-football/173765",
+          "description": "Parte do conjunto de fontes para o par fc6895bf4355a03d3410a682458ad0ca193b5bdac995f2faae9da1916d913685. Nariman Akhundzade (Qarabağ FK) / Nariman Akhundzade (Erzurumspor). O atacante saiu do Qarabağ para o Columbus Crew em fevereiro e foi emprestado ao Erzurumspor em agosto de 2026. As datas cadastrais divergem. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Erzurumspor.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_9b94115251bc26c2"
+    },
+    {
+      "candidateId": "7d915f1ff915ab21145064c3f9b2ae4791f509492ce055247e1e87c039d97af3",
+      "decision": "same_person",
+      "justification": "Nicat Mehbaliyev (Shafa Baku FK) / Nicat Mehbaliyev (Sabah FK). O goleiro deixou o Sabah e assinou com o Şəfa após a temporada 2025/26. A fonte indica 25 anos, incompatíveis com as datas das duas fichas. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Shafa Baku FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "cbcsport.az",
+          "reference": "https://cbcsport.az/2026/06/09/s%C9%99fa-nicat-mehbaliyevl%C9%99-muqavil%C9%99-imzalayib/",
+          "description": "Parte do conjunto de fontes para o par 7d915f1ff915ab21145064c3f9b2ae4791f509492ce055247e1e87c039d97af3. Nicat Mehbaliyev (Shafa Baku FK) / Nicat Mehbaliyev (Sabah FK). O goleiro deixou o Sabah e assinou com o Şəfa após a temporada 2025/26. A fonte indica 25 anos, incompatíveis com as datas das duas fichas. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Shafa Baku FK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "sabahfc.az",
+          "reference": "https://sabahfc.az/news/371",
+          "description": "Parte do conjunto de fontes para o par 7d915f1ff915ab21145064c3f9b2ae4791f509492ce055247e1e87c039d97af3. Nicat Mehbaliyev (Shafa Baku FK) / Nicat Mehbaliyev (Sabah FK). O goleiro deixou o Sabah e assinou com o Şəfa após a temporada 2025/26. A fonte indica 25 anos, incompatíveis com as datas das duas fichas. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Shafa Baku FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_374df189adab9b9d"
+    },
+    {
+      "candidateId": "45f79ca3bbc29de96d55d0d9c33a3694179d099aeaaaa57ae2b810d32653f0c6",
+      "decision": "same_person",
+      "justification": "Pavol Šafranko (Sabah FK) / Pavol Šafranko (FC DAC 1904 Dunajská Streda). O DAC confirmou o retorno de Šafranko após o Sabah. Nascimento oficial em 16/11/1994, divergente das datas de 2004. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC DAC 1904 Dunajská Streda.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "dac1904.sk",
+          "reference": "https://dac1904.sk/en/clanek.asp?id=Pavol-Safranko-returns-12701",
+          "description": "Parte do conjunto de fontes para o par 45f79ca3bbc29de96d55d0d9c33a3694179d099aeaaaa57ae2b810d32653f0c6. Pavol Šafranko (Sabah FK) / Pavol Šafranko (FC DAC 1904 Dunajská Streda). O DAC confirmou o retorno de Šafranko após o Sabah. Nascimento oficial em 16/11/1994, divergente das datas de 2004. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC DAC 1904 Dunajská Streda.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_f86af811e82fa551"
+    },
+    {
+      "candidateId": "38619aeeab749a9da159ed00e2c6be176650a946b6c647b81bb1fb15bdabe495",
+      "decision": "same_person",
+      "justification": "Rauf Hüseynli (Kapaz PFK) / Rauf Huseynli (Shamakhi FK). Após o Şamaxı, o defensor jogou no Kəpəz em 2025/26 e saiu para o Şəfa em junho de 2026. O Kəpəz é o último entre as opções. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Kapaz PFK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "cbcsport.az",
+          "reference": "https://cbcsport.az/2026/06/08/s%C9%99fa-yay-transfer-don%C9%99mind%C9%99-ilk-futbolcu-kecidini-r%C9%99smil%C9%99sdirib/",
+          "description": "Parte do conjunto de fontes para o par 38619aeeab749a9da159ed00e2c6be176650a946b6c647b81bb1fb15bdabe495. Rauf Hüseynli (Kapaz PFK) / Rauf Huseynli (Shamakhi FK). Após o Şamaxı, o defensor jogou no Kəpəz em 2025/26 e saiu para o Şəfa em junho de 2026. O Kəpəz é o último entre as opções. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Kapaz PFK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_3a0681adb02e45df"
+    },
+    {
+      "candidateId": "515e268259c6873702d9b0b37dd97eecb85e6a2ae2527c72c60fb70d83138cd1",
+      "decision": "same_person",
+      "justification": "Rubin Seyidov (Baku Sporting) / Rubin Seyidov (Səbail FK). O defensor retornou ao Səbail após defender o Baku Sportinq. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "arena.az",
+          "reference": "https://arena.az/rubin-seyidov-s%C9%99baild%C9%99/",
+          "description": "Parte do conjunto de fontes para o par 515e268259c6873702d9b0b37dd97eecb85e6a2ae2527c72c60fb70d83138cd1. Rubin Seyidov (Baku Sporting) / Rubin Seyidov (Səbail FK). O defensor retornou ao Səbail após defender o Baku Sportinq. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_e9a74b46ecc702cc"
+    },
+    {
+      "candidateId": "dad18e5c4f0fe7dbcf81aea1b517a37a5390f3fd9113f7659962dc9b1da6cc15",
+      "decision": "same_person",
+      "justification": "Sadiq Shafiyev (Kapaz PFK) / Sadiq Shafiyev (Turan Tovuz IK). O atacante atuou por empréstimo no Kəpəz e voltou ao Turan Tovuz em 30/06/2026, antes da negociação na Eslováquia. O último clube em campo entre as opções foi o Kəpəz, mas o registro mais recente é o retorno ao Turan. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Turan Tovuz IK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.flashscore.com",
+          "reference": "https://www.flashscore.com/player/shafiyev-sadiq/hK0xUC91/transfers/",
+          "description": "Parte do conjunto de fontes para o par dad18e5c4f0fe7dbcf81aea1b517a37a5390f3fd9113f7659962dc9b1da6cc15. Sadiq Shafiyev (Kapaz PFK) / Sadiq Shafiyev (Turan Tovuz IK). O atacante atuou por empréstimo no Kəpəz e voltou ao Turan Tovuz em 30/06/2026, antes da negociação na Eslováquia. O último clube em campo entre as opções foi o Kəpəz, mas o registro mais recente é o retorno ao Turan. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Turan Tovuz IK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "bizim.media",
+          "reference": "https://bizim.media/az/idman/618949/azerbaycanli-futbolcu-slovakiya-klubunda/",
+          "description": "Parte do conjunto de fontes para o par dad18e5c4f0fe7dbcf81aea1b517a37a5390f3fd9113f7659962dc9b1da6cc15. Sadiq Shafiyev (Kapaz PFK) / Sadiq Shafiyev (Turan Tovuz IK). O atacante atuou por empréstimo no Kəpəz e voltou ao Turan Tovuz em 30/06/2026, antes da negociação na Eslováquia. O último clube em campo entre as opções foi o Kəpəz, mas o registro mais recente é o retorno ao Turan. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Turan Tovuz IK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.idman.biz",
+          "reference": "https://www.idman.biz/az/news/football/97312",
+          "description": "Parte do conjunto de fontes para o par dad18e5c4f0fe7dbcf81aea1b517a37a5390f3fd9113f7659962dc9b1da6cc15. Sadiq Shafiyev (Kapaz PFK) / Sadiq Shafiyev (Turan Tovuz IK). O atacante atuou por empréstimo no Kəpəz e voltou ao Turan Tovuz em 30/06/2026, antes da negociação na Eslováquia. O último clube em campo entre as opções foi o Kəpəz, mas o registro mais recente é o retorno ao Turan. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Turan Tovuz IK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_ca8ecce4f129c739"
+    },
+    {
+      "candidateId": "7327490f7a1ea81134c4ea56d34a536bf786f2ecb336bf5e02fd7aae3a5c7edb",
+      "decision": "same_person",
+      "justification": "Samuel Nongoh (af elbasani) / Samuel Nongoh (Səbail FK). O camaronês foi anunciado pelo Elbasani em janeiro de 2026 e figura no Səbail no segundo semestre. A ficha individual liga os dois clubes e indica 04/03/2004, diferente da base. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "rtsh.al",
+          "reference": "https://rtsh.al/elbasani-zyrtarizon-blerjen-e-re/",
+          "description": "Parte do conjunto de fontes para o par 7327490f7a1ea81134c4ea56d34a536bf786f2ecb336bf5e02fd7aae3a5c7edb. Samuel Nongoh (af elbasani) / Samuel Nongoh (Səbail FK). O camaronês foi anunciado pelo Elbasani em janeiro de 2026 e figura no Səbail no segundo semestre. A ficha individual liga os dois clubes e indica 04/03/2004, diferente da base. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.footballtransfers.com",
+          "reference": "https://www.footballtransfers.com/en/players/nongoh-samuel-bakia",
+          "description": "Parte do conjunto de fontes para o par 7327490f7a1ea81134c4ea56d34a536bf786f2ecb336bf5e02fd7aae3a5c7edb. Samuel Nongoh (af elbasani) / Samuel Nongoh (Səbail FK). O camaronês foi anunciado pelo Elbasani em janeiro de 2026 e figura no Səbail no segundo semestre. A ficha individual liga os dois clubes e indica 04/03/2004, diferente da base. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.fanat.az",
+          "reference": "https://www.fanat.az/en/affa-disciplinary-committee-hands-moik-player-three-match-ban",
+          "description": "Parte do conjunto de fontes para o par 7327490f7a1ea81134c4ea56d34a536bf786f2ecb336bf5e02fd7aae3a5c7edb. Samuel Nongoh (af elbasani) / Samuel Nongoh (Səbail FK). O camaronês foi anunciado pelo Elbasani em janeiro de 2026 e figura no Səbail no segundo semestre. A ficha individual liga os dois clubes e indica 04/03/2004, diferente da base. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_646ca970b4c9c806"
+    },
+    {
+      "candidateId": "4092276399e68db1633b77dea7f5b9282b86dd079e4553c3f8224c8b95611e61",
+      "decision": "same_person",
+      "justification": "Seymur Mammadov (Sabah FK) / Seymur Mammadov (FK Şahdağ Qusar). O Şahdağ Qusar contratou o jogador do Sabah após empréstimo ao Mingəçevir. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FK Şahdağ Qusar.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.football-plus.az",
+          "reference": "https://www.football-plus.az/86016-Sahdag-qusardan-novbeti-transfer.html",
+          "description": "Parte do conjunto de fontes para o par 4092276399e68db1633b77dea7f5b9282b86dd079e4553c3f8224c8b95611e61. Seymur Mammadov (Sabah FK) / Seymur Mammadov (FK Şahdağ Qusar). O Şahdağ Qusar contratou o jogador do Sabah após empréstimo ao Mingəçevir. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FK Şahdağ Qusar.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_3d7188a5a16815bf"
+    },
+    {
+      "candidateId": "12c60e84304235e23bdab54c474f8b64a218e5d5b6982e0d9e45ee088661a779",
+      "decision": "same_person",
+      "justification": "Slavik Alkhasov (Səbail FK) / Slavik Alkhasov (Sumqayit PFK). Sumqayıt foi anterior ao Araz-Naxçıvan, último clube antes da assinatura com o Səbail para 2026/27. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "sportal.az",
+          "reference": "https://sportal.az/news/200005/araz-naxcivandan-ayrilan-mudafieci-sebailde?sec=newsline",
+          "description": "Parte do conjunto de fontes para o par 12c60e84304235e23bdab54c474f8b64a218e5d5b6982e0d9e45ee088661a779. Slavik Alkhasov (Səbail FK) / Slavik Alkhasov (Sumqayit PFK). Sumqayıt foi anterior ao Araz-Naxçıvan, último clube antes da assinatura com o Səbail para 2026/27. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_a6e520ebf439a2c1"
+    },
+    {
+      "candidateId": "71e7b47514119cf2c145c76ace2a863795fb2e63c73e6fb57d5634f0aedfbcf2",
+      "decision": "same_person",
+      "justification": "Slavik Alkhasov (Səbail FK) / Slavik Alkhasov (Araz-Nakhchivan PFK). Sumqayıt foi anterior ao Araz-Naxçıvan, último clube antes da assinatura com o Səbail para 2026/27. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "sportal.az",
+          "reference": "https://sportal.az/news/200005/araz-naxcivandan-ayrilan-mudafieci-sebailde?sec=newsline",
+          "description": "Parte do conjunto de fontes para o par 71e7b47514119cf2c145c76ace2a863795fb2e63c73e6fb57d5634f0aedfbcf2. Slavik Alkhasov (Səbail FK) / Slavik Alkhasov (Araz-Nakhchivan PFK). Sumqayıt foi anterior ao Araz-Naxçıvan, último clube antes da assinatura com o Səbail para 2026/27. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_a6e520ebf439a2c1"
+    },
+    {
+      "candidateId": "86ea6f760937bb095060c34bfbc330cbf06a869dde19b1d50de26870e1bb6959",
+      "decision": "different_people",
+      "justification": "Tiago Silva (Vitória SC) / Tiago Silva (Zira FK). O meia do Vitória SC seguiu ao Al Shamal. O goleiro do Zira é Tiago Fernando Penela Silva, e o jovem do Porto é Tiago Gonçalves da Silva.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.pt",
+          "reference": "https://www.transfermarkt.pt/tiago-silva/profil/spieler/375369",
+          "description": "Parte do conjunto de fontes para o par 86ea6f760937bb095060c34bfbc330cbf06a869dde19b1d50de26870e1bb6959. Tiago Silva (Vitória SC) / Tiago Silva (Zira FK). O meia do Vitória SC seguiu ao Al Shamal. O goleiro do Zira é Tiago Fernando Penela Silva, e o jovem do Porto é Tiago Gonçalves da Silva.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/pt/football/player/tiago-silva/252095",
+          "description": "Parte do conjunto de fontes para o par 86ea6f760937bb095060c34bfbc330cbf06a869dde19b1d50de26870e1bb6959. Tiago Silva (Vitória SC) / Tiago Silva (Zira FK). O meia do Vitória SC seguiu ao Al Shamal. O goleiro do Zira é Tiago Fernando Penela Silva, e o jovem do Porto é Tiago Gonçalves da Silva.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "bolanarede.pt",
+          "reference": "https://bolanarede.pt/especial-bola-na-rede/atualidade/tiago-silva-reforca-o-al-shamal-e-continua-no-catar/",
+          "description": "Parte do conjunto de fontes para o par 86ea6f760937bb095060c34bfbc330cbf06a869dde19b1d50de26870e1bb6959. Tiago Silva (Vitória SC) / Tiago Silva (Zira FK). O meia do Vitória SC seguiu ao Al Shamal. O goleiro do Zira é Tiago Fernando Penela Silva, e o jovem do Porto é Tiago Gonçalves da Silva.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.abola.pt",
+          "reference": "https://www.abola.pt/noticias/oficial-tiago-silva-renova-pelo-fc-porto-ate-2031-2026033019453677562",
+          "description": "Parte do conjunto de fontes para o par 86ea6f760937bb095060c34bfbc330cbf06a869dde19b1d50de26870e1bb6959. Tiago Silva (Vitória SC) / Tiago Silva (Zira FK). O meia do Vitória SC seguiu ao Al Shamal. O goleiro do Zira é Tiago Fernando Penela Silva, e o jovem do Porto é Tiago Gonçalves da Silva.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29"
+    },
+    {
+      "candidateId": "18515abec001708ad993cb065ab7bc04e152cd361156ed6dae8eda6060defa91",
+      "decision": "different_people",
+      "justification": "Tiago Silva (Al-Shamal) / Tiago Silva (Zira FK). O meia do Vitória SC seguiu ao Al Shamal. O goleiro do Zira é Tiago Fernando Penela Silva, e o jovem do Porto é Tiago Gonçalves da Silva.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.pt",
+          "reference": "https://www.transfermarkt.pt/tiago-silva/profil/spieler/375369",
+          "description": "Parte do conjunto de fontes para o par 18515abec001708ad993cb065ab7bc04e152cd361156ed6dae8eda6060defa91. Tiago Silva (Al-Shamal) / Tiago Silva (Zira FK). O meia do Vitória SC seguiu ao Al Shamal. O goleiro do Zira é Tiago Fernando Penela Silva, e o jovem do Porto é Tiago Gonçalves da Silva.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/pt/football/player/tiago-silva/252095",
+          "description": "Parte do conjunto de fontes para o par 18515abec001708ad993cb065ab7bc04e152cd361156ed6dae8eda6060defa91. Tiago Silva (Al-Shamal) / Tiago Silva (Zira FK). O meia do Vitória SC seguiu ao Al Shamal. O goleiro do Zira é Tiago Fernando Penela Silva, e o jovem do Porto é Tiago Gonçalves da Silva.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "bolanarede.pt",
+          "reference": "https://bolanarede.pt/especial-bola-na-rede/atualidade/tiago-silva-reforca-o-al-shamal-e-continua-no-catar/",
+          "description": "Parte do conjunto de fontes para o par 18515abec001708ad993cb065ab7bc04e152cd361156ed6dae8eda6060defa91. Tiago Silva (Al-Shamal) / Tiago Silva (Zira FK). O meia do Vitória SC seguiu ao Al Shamal. O goleiro do Zira é Tiago Fernando Penela Silva, e o jovem do Porto é Tiago Gonçalves da Silva.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.abola.pt",
+          "reference": "https://www.abola.pt/noticias/oficial-tiago-silva-renova-pelo-fc-porto-ate-2031-2026033019453677562",
+          "description": "Parte do conjunto de fontes para o par 18515abec001708ad993cb065ab7bc04e152cd361156ed6dae8eda6060defa91. Tiago Silva (Al-Shamal) / Tiago Silva (Zira FK). O meia do Vitória SC seguiu ao Al Shamal. O goleiro do Zira é Tiago Fernando Penela Silva, e o jovem do Porto é Tiago Gonçalves da Silva.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29"
+    },
+    {
+      "candidateId": "e0201f522c236abece552671b0c070dd9ff0475c477c548588eeb46c2b2acb17",
+      "decision": "different_people",
+      "justification": "Tiago Silva (FC Porto) / Tiago Silva (Zira FK). O meia do Vitória SC seguiu ao Al Shamal. O goleiro do Zira é Tiago Fernando Penela Silva, e o jovem do Porto é Tiago Gonçalves da Silva.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.pt",
+          "reference": "https://www.transfermarkt.pt/tiago-silva/profil/spieler/375369",
+          "description": "Parte do conjunto de fontes para o par e0201f522c236abece552671b0c070dd9ff0475c477c548588eeb46c2b2acb17. Tiago Silva (FC Porto) / Tiago Silva (Zira FK). O meia do Vitória SC seguiu ao Al Shamal. O goleiro do Zira é Tiago Fernando Penela Silva, e o jovem do Porto é Tiago Gonçalves da Silva.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sofascore.com",
+          "reference": "https://www.sofascore.com/pt/football/player/tiago-silva/252095",
+          "description": "Parte do conjunto de fontes para o par e0201f522c236abece552671b0c070dd9ff0475c477c548588eeb46c2b2acb17. Tiago Silva (FC Porto) / Tiago Silva (Zira FK). O meia do Vitória SC seguiu ao Al Shamal. O goleiro do Zira é Tiago Fernando Penela Silva, e o jovem do Porto é Tiago Gonçalves da Silva.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "bolanarede.pt",
+          "reference": "https://bolanarede.pt/especial-bola-na-rede/atualidade/tiago-silva-reforca-o-al-shamal-e-continua-no-catar/",
+          "description": "Parte do conjunto de fontes para o par e0201f522c236abece552671b0c070dd9ff0475c477c548588eeb46c2b2acb17. Tiago Silva (FC Porto) / Tiago Silva (Zira FK). O meia do Vitória SC seguiu ao Al Shamal. O goleiro do Zira é Tiago Fernando Penela Silva, e o jovem do Porto é Tiago Gonçalves da Silva.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.abola.pt",
+          "reference": "https://www.abola.pt/noticias/oficial-tiago-silva-renova-pelo-fc-porto-ate-2031-2026033019453677562",
+          "description": "Parte do conjunto de fontes para o par e0201f522c236abece552671b0c070dd9ff0475c477c548588eeb46c2b2acb17. Tiago Silva (FC Porto) / Tiago Silva (Zira FK). O meia do Vitória SC seguiu ao Al Shamal. O goleiro do Zira é Tiago Fernando Penela Silva, e o jovem do Porto é Tiago Gonçalves da Silva.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29"
+    },
+    {
+      "candidateId": "68fc57d99b73a7acafb2c6779765718efd5e7ac656bc6325b968e8c0385848f1",
+      "decision": "same_person",
+      "justification": "Toral Bayramov (Qarabağ FK) / Toral Bayramov (Bursaspor). Qarabağ anunciou a transferência. A TFF registra Toral Bayramov, nascido em 23/02/2001, no Bursaspor de 01/07/2026 a 30/06/2029. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Bursaspor.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.tff.org",
+          "reference": "https://www.tff.org/Default.aspx?kisiId=2935067&pageId=526",
+          "description": "Parte do conjunto de fontes para o par 68fc57d99b73a7acafb2c6779765718efd5e7ac656bc6325b968e8c0385848f1. Toral Bayramov (Qarabağ FK) / Toral Bayramov (Bursaspor). Qarabağ anunciou a transferência. A TFF registra Toral Bayramov, nascido em 23/02/2001, no Bursaspor de 01/07/2026 a 30/06/2029. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Bursaspor.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "az.trend.az",
+          "reference": "https://az.trend.az/azerbaijan/sports/4190888.html",
+          "description": "Parte do conjunto de fontes para o par 68fc57d99b73a7acafb2c6779765718efd5e7ac656bc6325b968e8c0385848f1. Toral Bayramov (Qarabağ FK) / Toral Bayramov (Bursaspor). Qarabağ anunciou a transferência. A TFF registra Toral Bayramov, nascido em 23/02/2001, no Bursaspor de 01/07/2026 a 30/06/2029. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Bursaspor.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_d120fb924699e6cc"
+    },
+    {
+      "candidateId": "fb591c327e1137a1265f51070ea65d3c3e23b9190920ab5daa3f602ed0230230",
+      "decision": "same_person",
+      "justification": "Turan Manafov (Stellenbosch FC) / Turan Manafov (Kapaz PFK). O Stellenbosch anunciou a contratação do defensor vindo do Kəpəz em setembro de 2025 e depois o empréstimo ao Gabala. A posição ST e as datas da base divergem do perfil real. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Stellenbosch FC.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.stellenboschfc.com",
+          "reference": "https://www.stellenboschfc.com/media/view/2025/09/10/stellenbosch-fc-signs-azerbaijani-defender-turan-manafov/",
+          "description": "Parte do conjunto de fontes para o par fb591c327e1137a1265f51070ea65d3c3e23b9190920ab5daa3f602ed0230230. Turan Manafov (Stellenbosch FC) / Turan Manafov (Kapaz PFK). O Stellenbosch anunciou a contratação do defensor vindo do Kəpəz em setembro de 2025 e depois o empréstimo ao Gabala. A posição ST e as datas da base divergem do perfil real. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Stellenbosch FC.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.stellenboschfc.com",
+          "reference": "https://www.stellenboschfc.com/media/view/2026/01/24/turan-manafov-joins-gabala-fc-on-loan/",
+          "description": "Parte do conjunto de fontes para o par fb591c327e1137a1265f51070ea65d3c3e23b9190920ab5daa3f602ed0230230. Turan Manafov (Stellenbosch FC) / Turan Manafov (Kapaz PFK). O Stellenbosch anunciou a contratação do defensor vindo do Kəpəz em setembro de 2025 e depois o empréstimo ao Gabala. A posição ST e as datas da base divergem do perfil real. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Stellenbosch FC.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.sportal.az",
+          "reference": "https://www.sportal.az/news/200162/azerbaycan-millisinin-sabiq-mudafiecisinin-turkiye-klublarina-kecidine-fifa-mane-oldu?sec=newsline",
+          "description": "Parte do conjunto de fontes para o par fb591c327e1137a1265f51070ea65d3c3e23b9190920ab5daa3f602ed0230230. Turan Manafov (Stellenbosch FC) / Turan Manafov (Kapaz PFK). O Stellenbosch anunciou a contratação do defensor vindo do Kəpəz em setembro de 2025 e depois o empréstimo ao Gabala. A posição ST e as datas da base divergem do perfil real. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Stellenbosch FC.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_583675d3c7f1f240"
+    },
+    {
+      "candidateId": "98f068b1c02058446f0719d9ea05f81b9e1e76f9f292e67e7f9ce9bb3fe5f8cd",
+      "decision": "same_person",
+      "justification": "Ulvi Isgandarov (FK Gabala) / Ulvi Isgandarov (Araz-Nakhchivan PFK). Após atuar pelo Qəbələ, o atacante ingressou no Araz em 2024/25 e renovou em 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Araz-Nakhchivan PFK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "anpfc.az",
+          "reference": "https://anpfc.az/xeberler/Premyer-Liqa/%C3%9Clvi-%C4%B0sg%C9%99nd%C9%99rovla-yeni-m%C3%BCqavil%C9%99",
+          "description": "Parte do conjunto de fontes para o par 98f068b1c02058446f0719d9ea05f81b9e1e76f9f292e67e7f9ce9bb3fe5f8cd. Ulvi Isgandarov (FK Gabala) / Ulvi Isgandarov (Araz-Nakhchivan PFK). Após atuar pelo Qəbələ, o atacante ingressou no Araz em 2024/25 e renovou em 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Araz-Nakhchivan PFK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.idman.biz",
+          "reference": "https://www.idman.biz/az/news/azerbaijan-championship/165823",
+          "description": "Parte do conjunto de fontes para o par 98f068b1c02058446f0719d9ea05f81b9e1e76f9f292e67e7f9ce9bb3fe5f8cd. Ulvi Isgandarov (FK Gabala) / Ulvi Isgandarov (Araz-Nakhchivan PFK). Após atuar pelo Qəbələ, o atacante ingressou no Araz em 2024/25 e renovou em 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Araz-Nakhchivan PFK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_ae813a2d4552655b"
+    },
+    {
+      "candidateId": "730bf9ff3eba79ccaeab15b5045bb2395968129533db30995607a5134b7b5efa",
+      "decision": "different_people",
+      "justification": "Vanderson (Araz-Nakhchivan PFK) / Vanderson (AS Monaco). O meia do Araz é Vanderson Melo. O lateral do Monaco é Vanderson de Oliveira Campos.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "cbcsport.az",
+          "reference": "https://cbcsport.az/2026/05/12/araz-naxcivan-vanderson-melo-il%C9%99-muqavil%C9%99y%C9%99-qarsiliqli-raziliq-%C9%99sasinda-xitam-verib/",
+          "description": "Parte do conjunto de fontes para o par 730bf9ff3eba79ccaeab15b5045bb2395968129533db30995607a5134b7b5efa. Vanderson (Araz-Nakhchivan PFK) / Vanderson (AS Monaco). O meia do Araz é Vanderson Melo. O lateral do Monaco é Vanderson de Oliveira Campos.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.asmonaco.com",
+          "reference": "https://www.asmonaco.com/en/news/vanderson-to-as-monaco-for-a-five-year-deal",
+          "description": "Parte do conjunto de fontes para o par 730bf9ff3eba79ccaeab15b5045bb2395968129533db30995607a5134b7b5efa. Vanderson (Araz-Nakhchivan PFK) / Vanderson (AS Monaco). O meia do Araz é Vanderson Melo. O lateral do Monaco é Vanderson de Oliveira Campos.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29"
+    },
+    {
+      "candidateId": "722b6a0ac1792d6bad17654afcd3f1b30f18fc6db25c80b80f10caa7fac33043",
+      "decision": "same_person",
+      "justification": "Vasilije Bakić (Zemun) / Vasilije Bakić (Shamakhi FK). O zagueiro passou pelo Shamakhi em 2024/25 e pelo Ilves antes de atuar pelo Zemun em 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Zemun.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.besoccer.com",
+          "reference": "https://www.besoccer.com/player/v-bakic-848114",
+          "description": "Parte do conjunto de fontes para o par 722b6a0ac1792d6bad17654afcd3f1b30f18fc6db25c80b80f10caa7fac33043. Vasilije Bakić (Zemun) / Vasilije Bakić (Shamakhi FK). O zagueiro passou pelo Shamakhi em 2024/25 e pelo Ilves antes de atuar pelo Zemun em 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Zemun.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.365scores.com",
+          "reference": "https://www.365scores.com/football/player/vasilije-bakic-124948",
+          "description": "Parte do conjunto de fontes para o par 722b6a0ac1792d6bad17654afcd3f1b30f18fc6db25c80b80f10caa7fac33043. Vasilije Bakić (Zemun) / Vasilije Bakić (Shamakhi FK). O zagueiro passou pelo Shamakhi em 2024/25 e pelo Ilves antes de atuar pelo Zemun em 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Zemun.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_ecadc2395feafab1"
+    },
+    {
+      "candidateId": "93a63b61faf1c49637eb70142516df03ee92e02830bd970d28237d6325f666b0",
+      "decision": "incorrect_reference",
+      "justification": "Víctor Braga (AEL Limassol) / Victor Braga (Kapaz PFK). Conflito na referência FC. O goleiro nascido em 17/02/1992 atuou no AEL, depois Al Najma e Académica. O jogador comprovado do Kəpəz é o atacante João Victor da Silva Braga, de 26/07/2001. Não transferir o perfil do goleiro ao atacante.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.flashscore.com",
+          "reference": "https://www.flashscore.com/player/victor-braga/bXfvgNet/transfers/",
+          "description": "Parte do conjunto de fontes para o par 93a63b61faf1c49637eb70142516df03ee92e02830bd970d28237d6325f666b0. Víctor Braga (AEL Limassol) / Victor Braga (Kapaz PFK). Conflito na referência FC. O goleiro nascido em 17/02/1992 atuou no AEL, depois Al Najma e Académica. O jogador comprovado do Kəpəz é o atacante João Victor da Silva Braga, de 26/07/2001. Não transferir o perfil do goleiro ao atacante.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.besoccer.com",
+          "reference": "https://www.besoccer.com/player/joao-victor-906053",
+          "description": "Parte do conjunto de fontes para o par 93a63b61faf1c49637eb70142516df03ee92e02830bd970d28237d6325f666b0. Víctor Braga (AEL Limassol) / Victor Braga (Kapaz PFK). Conflito na referência FC. O goleiro nascido em 17/02/1992 atuou no AEL, depois Al Najma e Académica. O jogador comprovado do Kəpəz é o atacante João Victor da Silva Braga, de 26/07/2001. Não transferir o perfil do goleiro ao atacante.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "globalsportsarchive.com",
+          "reference": "https://globalsportsarchive.com/en/soccer/match/2024-08-17/kapaz-pfk-vs-turan-tovuz-pfk/3445996",
+          "description": "Parte do conjunto de fontes para o par 93a63b61faf1c49637eb70142516df03ee92e02830bd970d28237d6325f666b0. Víctor Braga (AEL Limassol) / Victor Braga (Kapaz PFK). Conflito na referência FC. O goleiro nascido em 17/02/1992 atuou no AEL, depois Al Najma e Académica. O jogador comprovado do Kəpəz é o atacante João Victor da Silva Braga, de 26/07/2001. Não transferir o perfil do goleiro ao atacante.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_e42902f7eaf4ccf3"
+    },
+    {
+      "candidateId": "402719f265e83277b7ddc1091e90699729b3bac02622ac2d9a00ea0493bc2021",
+      "decision": "same_person",
+      "justification": "Vusal Masimov (Turan Tovuz IK) / Vüsal Masimov (Səbail FK). O lateral deixou o Turan Tovuz pelo Kəpəz em 2023 e retornou ao Səbail em julho de 2026 após o Karvan. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.footballtransfers.com",
+          "reference": "https://www.footballtransfers.com/en/players/vusal-mesimov/transfer-history",
+          "description": "Parte do conjunto de fontes para o par 402719f265e83277b7ddc1091e90699729b3bac02622ac2d9a00ea0493bc2021. Vusal Masimov (Turan Tovuz IK) / Vüsal Masimov (Səbail FK). O lateral deixou o Turan Tovuz pelo Kəpəz em 2023 e retornou ao Səbail em julho de 2026 após o Karvan. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.idman.biz",
+          "reference": "https://www.idman.biz/az/news/az-football/144031",
+          "description": "Parte do conjunto de fontes para o par 402719f265e83277b7ddc1091e90699729b3bac02622ac2d9a00ea0493bc2021. Vusal Masimov (Turan Tovuz IK) / Vüsal Masimov (Səbail FK). O lateral deixou o Turan Tovuz pelo Kəpəz em 2023 e retornou ao Səbail em julho de 2026 após o Karvan. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_7117fa5fdd7e9327"
+    },
+    {
+      "candidateId": "e4fc861a2dcfe7478e3260687a3e8e85c9b6e1ef491562aa563ad05002d747b1",
+      "decision": "same_person",
+      "justification": "Yegor Khvalko (FC Atyrau) / Yegor Khvalko (Kapaz PFK). O sindicato dos jogadores do Cazaquistão registra o ex-defensor do Kəpəz no Atyrau após a passagem pelo Tobol em 2025. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Atyrau.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "players.kz",
+          "reference": "https://players.kz/en/news/754",
+          "description": "Parte do conjunto de fontes para o par e4fc861a2dcfe7478e3260687a3e8e85c9b6e1ef491562aa563ad05002d747b1. Yegor Khvalko (FC Atyrau) / Yegor Khvalko (Kapaz PFK). O sindicato dos jogadores do Cazaquistão registra o ex-defensor do Kəpəz no Atyrau após a passagem pelo Tobol em 2025. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Atyrau.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "ajansspor.com",
+          "reference": "https://ajansspor.com/takim/3/atyrau/kadro",
+          "description": "Parte do conjunto de fontes para o par e4fc861a2dcfe7478e3260687a3e8e85c9b6e1ef491562aa563ad05002d747b1. Yegor Khvalko (FC Atyrau) / Yegor Khvalko (Kapaz PFK). O sindicato dos jogadores do Cazaquistão registra o ex-defensor do Kəpəz no Atyrau após a passagem pelo Tobol em 2025. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Atyrau.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_5b9e580df45c594f"
+    },
+    {
+      "candidateId": "df3643c82f87c1f7f8037db657b45456d2452c502072ceedca3eb90db30248bc",
+      "decision": "same_person",
+      "justification": "Yuri Matias (Neftçi PFK) / Yuri Matias (Ajman). O zagueiro saiu do Neftçi para o Ajman em julho de 2025 e renovou em 2026. A posição CM da base diverge. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Ajman.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "ge.globo.com",
+          "reference": "https://ge.globo.com/pb/futebol/noticia/2025/07/30/apos-duas-temporadas-no-azerbaijao-paraibano-acerta-com-clube-da-elite-nos-emirados-arabes.ghtml",
+          "description": "Parte do conjunto de fontes para o par df3643c82f87c1f7f8037db657b45456d2452c502072ceedca3eb90db30248bc. Yuri Matias (Neftçi PFK) / Yuri Matias (Ajman). O zagueiro saiu do Neftçi para o Ajman em julho de 2025 e renovou em 2026. A posição CM da base diverge. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Ajman.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "ge.globo.com",
+          "reference": "https://ge.globo.com/google/amp/pb/futebol/noticia/2026/07/08/paraibano-renova-com-time-dos-emirados-arabes-e-completa-uma-decada-atuando-no-exterior.ghtml",
+          "description": "Parte do conjunto de fontes para o par df3643c82f87c1f7f8037db657b45456d2452c502072ceedca3eb90db30248bc. Yuri Matias (Neftçi PFK) / Yuri Matias (Ajman). O zagueiro saiu do Neftçi para o Ajman em julho de 2025 e renovou em 2026. A posição CM da base diverge. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Ajman.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_ea6ff46de38ae116"
+    },
+    {
+      "candidateId": "4923a933d57bb0469798561d43c69990fed24bc349a3520125e687be8de6659a",
+      "decision": "same_person",
+      "justification": "Yusif Imanov (FC Imishli) / Yusif Imanov (Sabah FK). O goleiro ex-Sabah, Malisheva e Kəpəz assinou com o İmişli em julho de 2026 aos 23 anos. Os dois nascimentos de 1997 divergem. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Imishli.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "report.az",
+          "reference": "https://report.az/futbol-xeberleri/imisli-kepez-den-ayrilan-yusif-imanovu-heyetine-qatdigini-aciqlayib",
+          "description": "Parte do conjunto de fontes para o par 4923a933d57bb0469798561d43c69990fed24bc349a3520125e687be8de6659a. Yusif Imanov (FC Imishli) / Yusif Imanov (Sabah FK). O goleiro ex-Sabah, Malisheva e Kəpəz assinou com o İmişli em julho de 2026 aos 23 anos. Os dois nascimentos de 1997 divergem. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Imishli.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_7860f91070402126"
+    },
+    {
+      "candidateId": "d24ee614d286df07a833d4a1b95f75d0c63afeb5068138835463032ce9beaaa6",
+      "decision": "incorrect_reference",
+      "justification": "David Tavares (Turan Tovuz IK) / Sidnei Tavares (Moreirense FC). A data 29/09/2001 é de Sidnei Tavares. David do Turan nasceu em 18/03/1999. Não propagar a referência aos dois Wilson angolanos.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "ligaportugalstorage.blob.core.windows.net",
+          "reference": "https://ligaportugalstorage.blob.core.windows.net/backoffice/assets/Santa_Clara_Moreirense_FC_Jornada_25_a549a1c1af.pdf#page=9",
+          "description": "Parte do conjunto de fontes para o par d24ee614d286df07a833d4a1b95f75d0c63afeb5068138835463032ce9beaaa6. David Tavares (Turan Tovuz IK) / Sidnei Tavares (Moreirense FC). A data 29/09/2001 é de Sidnei Tavares. David do Turan nasceu em 18/03/1999. Não propagar a referência aos dois Wilson angolanos.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.zerozero.pt",
+          "reference": "https://www.zerozero.pt/jogador/david-tavares/377102",
+          "description": "Parte do conjunto de fontes para o par d24ee614d286df07a833d4a1b95f75d0c63afeb5068138835463032ce9beaaa6. David Tavares (Turan Tovuz IK) / Sidnei Tavares (Moreirense FC). A data 29/09/2001 é de Sidnei Tavares. David do Turan nasceu em 18/03/1999. Não propagar a referência aos dois Wilson angolanos.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.zerozero.co.mz",
+          "reference": "https://www.zerozero.co.mz/jogador/wilson-david/3580285",
+          "description": "Parte do conjunto de fontes para o par d24ee614d286df07a833d4a1b95f75d0c63afeb5068138835463032ce9beaaa6. David Tavares (Turan Tovuz IK) / Sidnei Tavares (Moreirense FC). A data 29/09/2001 é de Sidnei Tavares. David do Turan nasceu em 18/03/1999. Não propagar a referência aos dois Wilson angolanos.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_255804ec71c8b17c"
+    },
+    {
+      "candidateId": "010daf790cdf43f4d641dcd2dfb5a2dacf3ea0a8f86fb9308bdfb7d5f6278d1c",
+      "decision": "incorrect_reference",
+      "justification": "David Tavares (Turan Tovuz IK) / Wilson David (Académica do Lobito). A data 29/09/2001 é de Sidnei Tavares. David do Turan nasceu em 18/03/1999. Não propagar a referência aos dois Wilson angolanos.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "ligaportugalstorage.blob.core.windows.net",
+          "reference": "https://ligaportugalstorage.blob.core.windows.net/backoffice/assets/Santa_Clara_Moreirense_FC_Jornada_25_a549a1c1af.pdf#page=9",
+          "description": "Parte do conjunto de fontes para o par 010daf790cdf43f4d641dcd2dfb5a2dacf3ea0a8f86fb9308bdfb7d5f6278d1c. David Tavares (Turan Tovuz IK) / Wilson David (Académica do Lobito). A data 29/09/2001 é de Sidnei Tavares. David do Turan nasceu em 18/03/1999. Não propagar a referência aos dois Wilson angolanos.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.zerozero.pt",
+          "reference": "https://www.zerozero.pt/jogador/david-tavares/377102",
+          "description": "Parte do conjunto de fontes para o par 010daf790cdf43f4d641dcd2dfb5a2dacf3ea0a8f86fb9308bdfb7d5f6278d1c. David Tavares (Turan Tovuz IK) / Wilson David (Académica do Lobito). A data 29/09/2001 é de Sidnei Tavares. David do Turan nasceu em 18/03/1999. Não propagar a referência aos dois Wilson angolanos.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.zerozero.co.mz",
+          "reference": "https://www.zerozero.co.mz/jogador/wilson-david/3580285",
+          "description": "Parte do conjunto de fontes para o par 010daf790cdf43f4d641dcd2dfb5a2dacf3ea0a8f86fb9308bdfb7d5f6278d1c. David Tavares (Turan Tovuz IK) / Wilson David (Académica do Lobito). A data 29/09/2001 é de Sidnei Tavares. David do Turan nasceu em 18/03/1999. Não propagar a referência aos dois Wilson angolanos.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_255804ec71c8b17c"
+    },
+    {
+      "candidateId": "ab68da9ddb753f89d7360e2598c98f0fccaa4afa95d820663580978b35ad67ff",
+      "decision": "incorrect_reference",
+      "justification": "David Tavares (Turan Tovuz IK) / Wilson Tavares (Dimbwela Atlético de Catete). A data 29/09/2001 é de Sidnei Tavares. David do Turan nasceu em 18/03/1999. Não propagar a referência aos dois Wilson angolanos.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "ligaportugalstorage.blob.core.windows.net",
+          "reference": "https://ligaportugalstorage.blob.core.windows.net/backoffice/assets/Santa_Clara_Moreirense_FC_Jornada_25_a549a1c1af.pdf#page=9",
+          "description": "Parte do conjunto de fontes para o par ab68da9ddb753f89d7360e2598c98f0fccaa4afa95d820663580978b35ad67ff. David Tavares (Turan Tovuz IK) / Wilson Tavares (Dimbwela Atlético de Catete). A data 29/09/2001 é de Sidnei Tavares. David do Turan nasceu em 18/03/1999. Não propagar a referência aos dois Wilson angolanos.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.zerozero.pt",
+          "reference": "https://www.zerozero.pt/jogador/david-tavares/377102",
+          "description": "Parte do conjunto de fontes para o par ab68da9ddb753f89d7360e2598c98f0fccaa4afa95d820663580978b35ad67ff. David Tavares (Turan Tovuz IK) / Wilson Tavares (Dimbwela Atlético de Catete). A data 29/09/2001 é de Sidnei Tavares. David do Turan nasceu em 18/03/1999. Não propagar a referência aos dois Wilson angolanos.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.zerozero.co.mz",
+          "reference": "https://www.zerozero.co.mz/jogador/wilson-david/3580285",
+          "description": "Parte do conjunto de fontes para o par ab68da9ddb753f89d7360e2598c98f0fccaa4afa95d820663580978b35ad67ff. David Tavares (Turan Tovuz IK) / Wilson Tavares (Dimbwela Atlético de Catete). A data 29/09/2001 é de Sidnei Tavares. David do Turan nasceu em 18/03/1999. Não propagar a referência aos dois Wilson angolanos.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_255804ec71c8b17c"
+    },
+    {
+      "candidateId": "c1202367a66eddb6900dfe64c93afbbf001a7cd386cd865b4b7b0585477f8398",
+      "decision": "incorrect_reference",
+      "justification": "Júlio Rodrigues (Maringá) / Júlio Romão (Qarabağ FK). A referência do volante Júlio Romão foi aplicada ao atacante Júlio Rodrigues do Maringá.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.fradi.hu",
+          "reference": "https://www.fradi.hu/en/football/men-s/news/brazilian-midfielder-joins-o",
+          "description": "Parte do conjunto de fontes para o par c1202367a66eddb6900dfe64c93afbbf001a7cd386cd865b4b7b0585477f8398. Júlio Rodrigues (Maringá) / Júlio Romão (Qarabağ FK). A referência do volante Júlio Romão foi aplicada ao atacante Júlio Rodrigues do Maringá.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "maringafc.com.br",
+          "reference": "https://maringafc.com.br/noticia/maringa-fc-confirma-o-retorno-do-atacante-julio-rodrigues-para-a-reta-final-da-serie-c/",
+          "description": "Parte do conjunto de fontes para o par c1202367a66eddb6900dfe64c93afbbf001a7cd386cd865b4b7b0585477f8398. Júlio Rodrigues (Maringá) / Júlio Romão (Qarabağ FK). A referência do volante Júlio Romão foi aplicada ao atacante Júlio Rodrigues do Maringá.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.livesoccertv.com",
+          "reference": "https://www.livesoccertv.com/pt/player/julio/436537/",
+          "description": "Parte do conjunto de fontes para o par c1202367a66eddb6900dfe64c93afbbf001a7cd386cd865b4b7b0585477f8398. Júlio Rodrigues (Maringá) / Júlio Romão (Qarabağ FK). A referência do volante Júlio Romão foi aplicada ao atacante Júlio Rodrigues do Maringá.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_71a91356048f0442"
+    },
+    {
+      "candidateId": "b7ddc44c664767fd1c38a0ec1aa77eef8dd044de019a66a5b6b3f6b5e8b063a5",
+      "decision": "incorrect_reference",
+      "justification": "Dani Bolt (Qarabağ FK) / Daniel Lima (Operário-PR). Daniel Lima de Castro é o lateral Dani Bolt de 1999. O Operário anunciou um centroavante de 19 anos do Atlético-GO.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.transfermarkt.com",
+          "reference": "https://www.transfermarkt.com/dani-bolt/profil/spieler/735790",
+          "description": "Parte do conjunto de fontes para o par b7ddc44c664767fd1c38a0ec1aa77eef8dd044de019a66a5b6b3f6b5e8b063a5. Dani Bolt (Qarabağ FK) / Daniel Lima (Operário-PR). Daniel Lima de Castro é o lateral Dani Bolt de 1999. O Operário anunciou um centroavante de 19 anos do Atlético-GO.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "ge.globo.com",
+          "reference": "https://ge.globo.com/pr/futebol/times/operario-pr/noticia/2024/04/11/quem-e-daniel-lima-novo-centroavante-do-operario-pr-foi-um-dos-artilheiros-da-copinha.ghtml",
+          "description": "Parte do conjunto de fontes para o par b7ddc44c664767fd1c38a0ec1aa77eef8dd044de019a66a5b6b3f6b5e8b063a5. Dani Bolt (Qarabağ FK) / Daniel Lima (Operário-PR). Daniel Lima de Castro é o lateral Dani Bolt de 1999. O Operário anunciou um centroavante de 19 anos do Atlético-GO.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "incorrectOccurrenceId": "j_e836c55ab25aa51f"
+    },
+    {
+      "candidateId": "5feee1fb3f9eaa70cce450a08b835be2bcbccac14e3a9f1864e8d57ad801f711",
+      "decision": "same_person",
+      "justification": "Lucas Áfrico (SC Farense) / Lucas Africo (FK Gabala). O zagueiro nasceu em 05/02/1995, data diferente das três fichas. Gabala → Farense em 2024, depois Vanspor e Kairat em janeiro de 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Kairat.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.flashscore.com.br",
+          "reference": "https://www.flashscore.com.br/jogador/lucas-africo/EJRDTQOu/transferencias/",
+          "description": "Parte do conjunto de fontes para o par 5feee1fb3f9eaa70cce450a08b835be2bcbccac14e3a9f1864e8d57ad801f711. Lucas Áfrico (SC Farense) / Lucas Africo (FK Gabala). O zagueiro nasceu em 05/02/1995, data diferente das três fichas. Gabala → Farense em 2024, depois Vanspor e Kairat em janeiro de 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter FC Kairat.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_db8a1fa4f0937794"
+    },
+    {
+      "candidateId": "a5abd696e0143a2ac68b21f948a617762729acb98e9d4ffd7ccbaa2bc25e6519",
+      "decision": "same_person",
+      "justification": "Mateusz Kochalski (Qarabağ FK) / Mateusz Kochalski (Stal Mielec). Stal Mielec → Qarabağ em 2024 → Wieczysta em 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Wieczysta Kraków.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "sportowefakty.wp.pl",
+          "reference": "https://sportowefakty.wp.pl/pilka-nozna/1272754/oficjalnie-gral-w-lidze-mistrzow-podpisal-kontrakt-z-wieczysta",
+          "description": "Parte do conjunto de fontes para o par a5abd696e0143a2ac68b21f948a617762729acb98e9d4ffd7ccbaa2bc25e6519. Mateusz Kochalski (Qarabağ FK) / Mateusz Kochalski (Stal Mielec). Stal Mielec → Qarabağ em 2024 → Wieczysta em 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Wieczysta Kraków.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.kswieczysta.com",
+          "reference": "https://www.kswieczysta.com/kadra",
+          "description": "Parte do conjunto de fontes para o par a5abd696e0143a2ac68b21f948a617762729acb98e9d4ffd7ccbaa2bc25e6519. Mateusz Kochalski (Qarabağ FK) / Mateusz Kochalski (Stal Mielec). Stal Mielec → Qarabağ em 2024 → Wieczysta em 2026. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Wieczysta Kraków.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_caa2339e829d78f3"
+    },
+    {
+      "candidateId": "0d85afec19911c620349477cb7499ec7e99477d848a722041dd52e35a8af065b",
+      "decision": "same_person",
+      "justification": "Slavik Alkhasov (Sumqayit PFK) / Slavik Alkhasov (Araz-Nakhchivan PFK). Sumqayıt foi anterior ao Araz-Naxçıvan, último clube antes da assinatura com o Səbail para 2026/27. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "sportal.az",
+          "reference": "https://sportal.az/news/200005/araz-naxcivandan-ayrilan-mudafieci-sebailde?sec=newsline",
+          "description": "Parte do conjunto de fontes para o par 0d85afec19911c620349477cb7499ec7e99477d848a722041dd52e35a8af065b. Slavik Alkhasov (Sumqayit PFK) / Slavik Alkhasov (Araz-Nakhchivan PFK). Sumqayıt foi anterior ao Araz-Naxçıvan, último clube antes da assinatura com o Səbail para 2026/27. Vínculo mais recente entre as ocorrências comprovadas deste grupo na base de origem, sem atualização de mercado para terceiros. Manter Səbail FK.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "DAT-005 · catálogo v2 · vínculos de origem 2026 · 2026-12-29",
+      "validLinkOccurrenceId": "j_a6e520ebf439a2c1"
+    }
+  ],
+  "playerHistory": {
+    "coverage": 400,
+    "statistics": null,
+    "reason": "Sem série histórica individual verificável na origem. Não estimar."
+  },
+  "additionalIdentityLinks": [
+    {
+      "decision": "same_person",
+      "name": "Mehdi Cənnətov",
+      "occurrences": [
+        "j_fb15df28efcbae38",
+        "j_d8efc9508fa21061"
+      ],
+      "validLinkOccurrenceId": "j_d8efc9508fa21061",
+      "reason": "Grafias Jannatov e Cannatov. O Səbail anunciou a chegada do goleiro do Sumqayıt. Caso adicional fora da fila nominal da TASK-006.",
+      "urls": [
+        "https://report.az/futbol-xeberleri/sebail-mehdi-cennetovun-transferini-aciqlayib",
+        "https://medianews.az/en/sebail-sumqayitin-qapicisini-transfer-etdi"
+      ]
+    }
+  ],
+  "profileCorrections": [
+    {
+      "occurrenceId": "j_6acbd652c8bde148",
+      "name": "Stas Pokatilov",
+      "clubId": "c_0cdbe6225c5ab0af",
+      "before": {
+        "posicao": "CB",
+        "posicoes_secundarias": [
+          "CDM"
+        ],
+        "data_nascimento": "1990-08-13",
+        "overall": 49,
+        "overall_por_posicao": {
+          "GK": 8,
+          "CB": 49,
+          "LB": 31,
+          "RB": 31,
+          "LWB": 31,
+          "RWB": 31,
+          "CDM": 49,
+          "CM": 30,
+          "CAM": 28,
+          "LM": 25,
+          "RM": 25,
+          "LW": 24,
+          "RW": 24,
+          "CF": 28,
+          "ST": 30
+        },
+        "atributos": {
+          "cruzamento": 34,
+          "finalizacao": 28,
+          "cabeceio": 55,
+          "passe_curto": 36,
+          "voleio": 35,
+          "drible": 20,
+          "curva": 48,
+          "falta": 40,
+          "passe_longo": 46,
+          "controle_bola": 51,
+          "aceleracao": 26,
+          "velocidade": 37,
+          "agilidade": 38,
+          "reacao": 41,
+          "equilibrio": 42,
+          "forca_chute": 48,
+          "impulsao": 35,
+          "folego": 26,
+          "forca": 48,
+          "chute_longe": 29,
+          "agressividade": 39,
+          "interceptacao": 56,
+          "posicionamento_ataque": 37,
+          "visao": 41,
+          "penalti": 44,
+          "compostura": 38,
+          "marcacao": 49,
+          "desarme": 49,
+          "carrinho": 35,
+          "gk_elasticidade": 6,
+          "gk_manejo": 9,
+          "gk_reposicao": 15,
+          "gk_posicionamento": 17,
+          "gk_reflexos": 8
+        }
+      },
+      "after": {
+        "posicao": "GK",
+        "posicoes_secundarias": [],
+        "data_nascimento": "1992-12-08",
+        "overall": 70,
+        "overall_por_posicao": {
+          "GK": 70
+        },
+        "atributos": {
+          "gk_elasticidade": 75,
+          "gk_manejo": 68,
+          "gk_reposicao": 66,
+          "gk_posicionamento": 68,
+          "gk_reflexos": 71,
+          "reacao": 72
+        }
+      },
+      "urls": [
+        "https://sabahfc.az/player/12",
+        "https://www.uefa.com/european-qualifiers/teams/players/250059361--stas-pokatilov/",
+        "https://cmtracker.net/en/players/26031000/233238/stas-pokatilov"
+      ],
+      "reason": "Clube e UEFA identificam goleiro. Corrigir estimativa de zagueiro. Valores de jogo da ficha 233238 de 10/03/2026, sem importar o clube da ficha."
+    },
+    {
+      "occurrenceId": "j_e42902f7eaf4ccf3",
+      "name": "Victor Braga",
+      "clubId": "c_086fbc0c736969a4",
+      "before": {
+        "posicao": "GK",
+        "posicoes_secundarias": [],
+        "data_nascimento": "1992-02-17"
+      },
+      "after": {
+        "posicao": "ST",
+        "posicoes_secundarias": [],
+        "data_nascimento": "2001-07-26"
+      },
+      "urls": [
+        "https://www.flashscore.com/player/victor-braga/bXfvgNet/transfers/",
+        "https://www.besoccer.com/player/joao-victor-906053",
+        "https://globalsportsarchive.com/en/soccer/match/2024-08-17/kapaz-pfk-vs-turan-tovuz-pfk/3445996"
+      ],
+      "reason": "Conflito na referência FC. O goleiro nascido em 17/02/1992 atuou no AEL, depois Al Najma e Académica. O jogador comprovado do Kəpəz é o atacante João Victor da Silva Braga, de 26/07/2001. Não transferir o perfil do goleiro ao atacante."
+    },
+    {
+      "occurrenceId": "j_6413ffcac0bec850",
+      "name": "Elvin Aliyev",
+      "clubId": "c_e002d971de9d48d5",
+      "before": {
+        "posicao": "GK",
+        "posicoes_secundarias": [],
+        "data_nascimento": "2000-11-18"
+      },
+      "after": {
+        "posicao": "ST",
+        "posicoes_secundarias": [],
+        "data_nascimento": "2002-02-02"
+      },
+      "urls": [
+        "https://www.besoccer.com/player/e-aliyev-3383241",
+        "https://www.sofascore.com/football/player/elvin-aliyev/2009504"
+      ],
+      "reason": "O perfil de 02/02/2002 liga Mingəçevir e Şimal, com divergências de posição e data. Não demonstra passagem pelo Karvan."
+    }
+  ],
+  "profilePolicy": "Aplicar campos informados sobre a ocorrência sem alterar a origem. Mesclar subcampos de atributos. Remover referências incorretas antes de ler o perfil. Não usar o overall de goleiro como valor de atacante."
+}
