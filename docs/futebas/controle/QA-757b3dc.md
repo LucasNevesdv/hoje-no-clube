@@ -367,3 +367,9 @@ Conferência complementar de 16 clubes ativos, 387 atletas antes de uma promoç�
 Em PostgreSQL isolado, após as oito DAT anteriores, a TASK-006 aceitou 66 decisões novas e reconheceu as 66 reaplicações. A triagem cobre 192 pares, incluindo o vínculo triplo de Modić e 125 pares separados sem prova de identidade. Conferidos 660 registros, 605 vínculos efetivos e 39 reposições previstas em 18 clubes. Sem promoções executadas.
 
 As três tabelas oficiais conferem com os 329 resultados, considerando a dedução do Bratstvo uma vez. A TASK-007 aceitou o país isolado, com títulos por ID e consolidado com os oito anteriores, somando 1.593 títulos por ID. Controle negativo com reference.club. Auditoria complementar das fases de Copa, grupos da Srpska, vagas por entidade e dados históricos. Nenhuma simulação. [Relatório](../../entregas/DAT-009.md).
+
+## DAT-010 · Brasil · 29/12/2026
+
+A TASK-006 em PostgreSQL isolado conferiu 348 pares decididos e a reaplicação das 337 decisões novas. Os 4.243 pares têm tratamento registrado. Preservados 33 livres e previstas 15 promoções da base. A TASK-007 aceitou os três recortes, inclusive o consolidado com 3.613 títulos por ID. O controle negativo rejeitou referência a clube inexistente.
+
+Conferidos 27 estaduais, 380 jogos da Série A, 64 da tabela paulista e a composição da Copa com 175 clubes. Sem partidas ou sorteios executados. O [relatório](../../entregas/DAT-010.md) identifica as adaptações e as condições de integração dos complementos.
