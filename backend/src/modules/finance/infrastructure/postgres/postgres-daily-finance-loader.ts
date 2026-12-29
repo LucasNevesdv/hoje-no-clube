@@ -1,6 +1,7 @@
 import type { SaveContext } from '../../../save-context/domain/model.js';
 import type { PayloadHasher } from '../../../save-context/application/ports.js';
 import type { PostgresQueryExecutor } from '../../../save-context/infrastructure/postgres/postgres-transaction.js';
+import { nodePayloadHasher } from '../../../save-context/infrastructure/postgres/node-runtime-services.js';
 import { resolveCareerOrigin } from '../../../tactics/domain/contract-dates.js';
 import type { FinanceCareer, FinanceStore } from '../../application/ports.js';
 import type { ExistingReceipt } from '../../application/daily-finance-plan.js';
@@ -9,7 +10,8 @@ import { controlledClubAtDue, planDailyRecurringBatches, recurringDueStageEligib
 import type { IndividualSalaryOrigins, MaterializedRecurringInput, RecurringClub, RecurringContracts } from '../../application/recurring-inputs.js';
 import type { FinanceObligation, FinanceObligationAlert } from '../../domain/obligations.js';
 import { normalizeFinanceObligationInput } from '../../domain/obligations.js';
-import { addCalendarMonths } from '../../domain/recurring-contracts.js';
+import { addCalendarMonths, monthBounds } from '../../domain/recurring-contracts.js';
+import { readCatalogDailyPayroll } from './postgres-catalog-daily-payroll.js';
 
 const MAX_INDEXED_SALARY_ORIGINS = 2048;
 
@@ -144,21 +146,30 @@ export class PostgresDailyFinanceLoader {
     const reportContracts = process.env.FUTEBAS_PERF_PROFILE_FILE
       ? (name: string, elapsedMs: number) => { readStages[`contracts.${name}Ms`] = elapsedMs; }
       : undefined;
-    const originContracts = await measure('recurringContractsMs', () => this.finance.loadRecurringContracts(
-      context, dateCareer, origin, preparedAiPayrollCompetence ?
-        clubs.rows.filter(club => club.id === career.selectedClubId) : clubs.rows, firstCompetence, lastCompetence,
-      includeSalaryTerms, reportContracts, !preparedAiPayrollCompetence));
-    if (preparedAiPayrollCompetence) originContracts.clubs = clubs.rows;
     const individualOrigins = includeSalaryTerms && !preparedAiPayrollCompetence
       ? await measure('salaryOriginIndexMs', () => this.readIndividualSalaryOrigins(context)) : null;
+    const controlledClub = (date: string) => controlledClubAtDue(controlHistory, date, career.initialClubId ?? career.selectedClubId);
+    // SQL computes the same canonical origin of a regular catalog player as the Node hasher.
+    // Resume a partial cursor or multiple due competencies with the general contract reader.
+    const catalogPayroll = individualOrigins && this.hasher === nodePayloadHasher && nextDueCompetence === dueCompetence &&
+        (!recurringProgress.due?.cursorClubId || recurringProgress.due.completed)
+      ? await measure('catalogSalarySummaryMs', () => readCatalogDailyPayroll(this.db, context, dateCareer, origin,
+        clubs.rows, dueCompetence, controlledClub(monthBounds(lastCompetence).dueDate), individualOrigins))
+      : undefined;
+    const originContracts = await measure('recurringContractsMs', () => this.finance.loadRecurringContracts(
+      context, dateCareer, origin, preparedAiPayrollCompetence ?
+        clubs.rows.filter(club => club.id === career.selectedClubId) : catalogPayroll ?
+          clubs.rows.filter(club => !catalogPayroll.groupedClubs.has(club.id)) : clubs.rows, firstCompetence, lastCompetence,
+      includeSalaryTerms, reportContracts, preparedAiPayrollCompetence ? undefined :
+        { exceptionClubsOnly: Boolean(catalogPayroll?.groupedClubs.size) }));
+    if (preparedAiPayrollCompetence || catalogPayroll) originContracts.clubs = clubs.rows;
     const reportCandidate = process.env.FUTEBAS_PERF_PROFILE_FILE
       ? (name: string, elapsedMs: number) => { readStages[`candidate.${name}Ms`] = elapsedMs; }
       : undefined;
     const candidate = await measure('recurringCandidateMs', () => planDailyRecurringBatches(
       originContracts, gameDate, recurringProgress, [], career.catalogVersion, this.hasher,
       reportCandidate, preparedAiPayrollCompetence ? preparedByClub : undefined, individualOrigins ? {
-        individualOrigins,
-        controlledClub: date => controlledClubAtDue(controlHistory, date, career.initialClubId ?? career.selectedClubId)
+        individualOrigins, controlledClub, catalogPayroll
       } : undefined));
     const existingAiGroupKeys = new Set(await measure('aiGroupKeysMs', () =>
       this.finance.readAiPayrollGroupKeys(context,

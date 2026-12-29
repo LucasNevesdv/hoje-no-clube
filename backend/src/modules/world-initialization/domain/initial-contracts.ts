@@ -1,5 +1,6 @@
 export type ChosenClubContractYears = 1 | 2;
-export type OtherClubContractYears = 2 | 3 | 4;
+export const MINIMUM_OTHER_CLUB_CONTRACT_YEARS = 2;
+export type OtherClubContractYears = typeof MINIMUM_OTHER_CLUB_CONTRACT_YEARS | 3 | 4;
 
 export interface ChosenClubContractAssignment {
   occurrenceId: string;
@@ -45,7 +46,7 @@ export function drawOtherClubContractYears(
   }
   const clubState = hashText(clubId, otherPrefixState);
   const playerState = hashText(occurrenceId, hashText(":", clubState));
-  return (2 + Number(hashValue(playerState) % 3n)) as OtherClubContractYears;
+  return (MINIMUM_OTHER_CLUB_CONTRACT_YEARS + Number(hashValue(playerState) % 3n)) as OtherClubContractYears;
 }
 
 export function seededIndex(seed: string, purpose: string, upperBound: number): number {

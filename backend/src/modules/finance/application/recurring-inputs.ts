@@ -134,7 +134,7 @@ export function groupAiPayrollInputs(inputs: CreateFinanceObligationInput[], sel
   return { inputs: output, groups: [...groups.values()] };
 }
 
-function makeAiPayrollInput(clubId: string, category: string, competence: string, dueDate: string,
+export function makeAiPayrollInput(clubId: string, category: string, competence: string, dueDate: string,
   amountCents: string, hasher: PayloadHasher): CreateFinanceObligationInput {
   const sourceId = hasher.hash(["ai-payroll",clubId,category,competence]);
   const name = category === "salario_jogadores" ? "Folha salarial de jogadores" : "Folha salarial de funcionários";

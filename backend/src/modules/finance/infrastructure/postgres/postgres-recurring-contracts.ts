@@ -4,6 +4,7 @@ import type { RecurringContracts } from "../../application/recurring-inputs.js";
 import { assignChosenClubContracts, drawOtherClubContractYears } from "../../../world-initialization/domain/initial-contracts.js";
 import { resolveContractDates, type resolveCareerOrigin } from "../../../tactics/domain/contract-dates.js";
 import { catalogMoneyCents, FinancePlayerContractStateError, monthBounds, type EffectiveSalaryTerm } from "../../domain/recurring-contracts.js";
+import { minimumInitialAiSalaryEnd } from './postgres-catalog-daily-payroll.js';
 interface QueryRows {
   query<Row extends Record<string, unknown>>(text: string, values?: readonly unknown[]): Promise<{ rows: Row[] }>;
 }
@@ -32,7 +33,7 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
   origin: NonNullable<ReturnType<typeof resolveCareerOrigin>>, clubs: ClubRow[], firstCompetence: string,
   lastCompetence: string, includeSalaryTerms = true,
   reportStage?: (name: string, elapsedMs: number) => void,
-  dailyProjection = false): Promise<RecurringContracts> {
+  dailyProjection?: { exceptionClubsOnly: boolean }): Promise<RecurringContracts> {
   if (!includeSalaryTerms) return { origin: origin.date, clubs, terms: [] };
   let stageStarted = performance.now();
   const mark = (name: string) => {
@@ -48,9 +49,16 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
     ? `p.contract_data->>'startsOn' AS starts_on,p.contract_data->>'endsOn' AS ends_on`
     : 'p.contract_data';
   const windowEnd = monthBounds(lastCompetence).end;
-  const minimumAiEnd = narrowPlayerDates
-    ? resolveContractDates(null, { yearsRemaining: 2, assignmentKind: 'other-club-draw' }, origin).endsOn
-    : null;
+  const minimumAiEnd = narrowPlayerDates ? minimumInitialAiSalaryEnd(origin) : null;
+  const playerScope = dailyProjection?.exceptionClubsOnly ? `WITH selected AS (
+      SELECT occurrence_id FROM catalog_world_player_base
+        WHERE source_sha256=$3 AND projection_version=$4 AND original_club_id=ANY($5::text[])
+      UNION SELECT occurrence_id FROM save_world_player_overrides
+        WHERE account_id=$1 AND save_id=$2 AND club_override_present AND club_id=ANY($5::text[])
+    )` : '';
+  const scopedSelection = dailyProjection?.exceptionClubsOnly ? 'JOIN selected USING (occurrence_id)' : '';
+  const wholeWorldFilter = dailyProjection?.exceptionClubsOnly ? '' :
+    'AND (b.original_club_id=ANY($5::text[]) OR (po.club_override_present AND po.club_id=ANY($5::text[])))';
   const players = career.worldModel === 1
     ? await tx.query<PlayerRow>(
       `SELECT sp.occurrence_id,p.club_id,sp.club_id AS current_club_id,p.name,
@@ -67,21 +75,20 @@ export async function loadRecurringContracts(tx: QueryRows, context: SaveContext
           AND (p.club_id=ANY($4::text[]) OR sp.club_id=ANY($4::text[]))
         ORDER BY sp.occurrence_id`, [context.accountId, context.saveId, career.catalogVersion, clubIds])
     : await tx.query<PlayerRow>(
-      `SELECT b.occurrence_id,b.original_club_id AS club_id,
+      `${playerScope} SELECT b.occurrence_id,b.original_club_id AS club_id,
               CASE WHEN COALESCE(po.club_override_present,false) THEN po.club_id ELSE b.original_club_id END AS current_club_id,
               p.name,${playerDates},NULL::smallint AS years_remaining,
               COALESCE(po.club_override_present,false) AS club_override_present,NULL::text AS monthly_salary_cents,
               NULL::text AS assignment_kind,p.financial_data->>'salario_mensal' AS initial_salary,
               co.state AS override_state,co.club_id AS contract_override_club_id
-         FROM catalog_world_player_base b JOIN catalog_players p
+         FROM catalog_world_player_base b ${scopedSelection} JOIN catalog_players p
            ON p.source_sha256=b.source_sha256 AND p.id=b.occurrence_id
          LEFT JOIN save_world_player_overrides po
            ON po.account_id=$1 AND po.save_id=$2 AND po.occurrence_id=b.occurrence_id
          LEFT JOIN save_world_player_contract_overrides co
            ON co.account_id=$1 AND co.save_id=$2 AND co.occurrence_id=b.occurrence_id
         WHERE b.source_sha256=$3 AND b.projection_version=$4
-          AND (b.original_club_id=ANY($5::text[])
-            OR (po.club_override_present AND po.club_id=ANY($5::text[])))
+          ${wholeWorldFilter}
         ORDER BY b.occurrence_id`, [context.accountId, context.saveId, career.catalogVersion, career.worldBaseVersion, clubIds]);
   mark('players');
   const seedResult = await tx.query<{ seed: string }>(
