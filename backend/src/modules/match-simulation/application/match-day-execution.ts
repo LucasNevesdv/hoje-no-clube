@@ -17,6 +17,12 @@ export interface DayMatchAttempt {
   readonly versions?: Pick<MatchInput, "engineVersion" | "parametersVersion">;
 }
 
+export function copyDayMatchAttempt({ attemptId, seedHex, versions }: DayMatchAttempt): DayMatchAttempt {
+  return { attemptId, seedHex, ...(versions != null && { versions: {
+    engineVersion: versions.engineVersion, parametersVersion: versions.parametersVersion
+  } }) };
+}
+
 interface DayBlockJob {
   readonly fixture: MatchFixture;
   readonly attempt: DayMatchAttempt;
@@ -69,18 +75,19 @@ export function runMatchDayBlock(request: MatchDayBlockRequest, cache: MatchLine
     const versions = attempt?.versions ?? defaultVersions;
     const t0 = performance.now();
     const selection = cache.selector(request.day, `${versions.engineVersion}/${versions.parametersVersion}`, counts);
-    const teams = buildMatchTeams(request.roster, fixture, selection, evaluate);
+    const { home, away } = buildMatchTeams(request.roster, fixture, selection, evaluate);
     const t1 = performance.now();
     preparationMs += t1 - t0;
     if (!attempt) continue;
-    const input = { ...teams, ...versions, attemptId: attempt.attemptId, fixture };
+    const input: MatchInput = { home, away, fixture, attemptId: attempt.attemptId,
+      engineVersion: versions.engineVersion, parametersVersion: versions.parametersVersion };
     const timeline = simulateSeededMatch({ input, seedHex: attempt.seedHex });
     const t2 = performance.now();
     const { events, ...summary } = timeline;
     const { attemptId } = attempt;
     const { editionId, matchId } = fixture;
     const summarized = { ...summary, attemptId, editionId, matchId };
-    const line = JSON.stringify({ attemptId, editionId, matchId, eventCount: events.length, timeline: encodeMatchTimeline(versions, timeline) });
+    const line = JSON.stringify({ attemptId, editionId, matchId, eventCount: events.length, timeline: encodeMatchTimeline(input, timeline) });
     characters += line.length + 1;
     if (characters > maxBytes) throw new MatchSimulationError("match_day_block_bytes_exceeded", "O bloco excede o limite de transporte.");
     const t3 = performance.now();
@@ -146,7 +153,8 @@ function executionPlan(day: MatchDayIdentity, fixtures: readonly MatchFixture[],
   for (const fixture of fixtures) {
     validateMatchFixture(fixture);
     const key = calendarMatchKey(fixture);
-    const attempt = options.attempts.get(key);
+    const supplied = options.attempts.get(key);
+    const attempt = supplied && copyDayMatchAttempt(supplied);
     if (fixture.date !== day.date || expected.has(key) || !attempt || typeof attempt.attemptId !== "string" ||
         attempt.attemptId.length === 0 || attempt.attemptId.length > 200 || attempt.attemptId.trim() !== attempt.attemptId ||
         attemptIds.has(attempt.attemptId)) {
@@ -159,7 +167,7 @@ function executionPlan(day: MatchDayIdentity, fixtures: readonly MatchFixture[],
     if (!supportedMatchVersions(versions.engineVersion, versions.parametersVersion)) {
       throw new MatchSimulationError("match_version_unsupported", "A tentativa exige versões conhecidas do motor e dos parâmetros.", key);
     }
-    const job = { fixture: structuredClone(fixture), attempt: structuredClone(attempt) };
+    const job = { fixture: structuredClone(fixture), attempt };
     if (fixture.homeClubId === day.managerClubId || fixture.awayClubId === day.managerClubId) {
       if (managed) throw new MatchSimulationError("match_day_manager_conflict", "Mais de um confronto do gestor está liberado para a data.");
       managed = job;
@@ -222,6 +230,7 @@ async function* executePreparedMatchDay(prepared: PreparedMatchDay, options: Mat
       if (executor.overlapsConsumer) fillWindow();
       signal.throwIfAborted();
       yield block;
+      signal.throwIfAborted();
     }
   } finally {
     abort.abort();
@@ -251,7 +260,7 @@ export function startMatchDay(preparer: MatchDayPreparer, request: MatchDayReque
   executor: MatchBlockExecutor) {
   const abort = new AbortController();
   const signal = options.signal ? AbortSignal.any([options.signal, abort.signal]) : abort.signal;
-  const attempts = new Map([...options.attempts].map(([key, attempt]) => [key, structuredClone(attempt)]));
+  const attempts = new Map([...options.attempts].map(([key, attempt]) => [key, copyDayMatchAttempt(attempt)]));
   let resolveManager!: (block: MatchDayBlockResult | null) => void;
   let rejectManager!: (error: unknown) => void;
   const manager = new Promise<MatchDayBlockResult | null>((resolve, reject) => {
@@ -321,6 +330,7 @@ export function startMatchDay(preparer: MatchDayPreparer, request: MatchDayReque
         yield item.value;
         signal.throwIfAborted();
         yield* blocks;
+        signal.throwIfAborted();
       }
     } finally {
       await blocks.return(undefined);

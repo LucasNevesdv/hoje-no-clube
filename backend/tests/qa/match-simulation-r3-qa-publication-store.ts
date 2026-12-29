@@ -120,7 +120,11 @@ export function capturePublicationBinding(prepared: PreparedMatchDay, attempts: 
     roster: roster ? { worldDate: roster.worldDate, origin: deepFreeze(roster.origin),
       clubs: freezeEntries(roster.clubs), confirmed: freezeEntries(roster.confirmed) } : null,
     fixtures: new Map(prepared.fixtures.map(fixture => [calendarMatchKey(fixture), deepFreeze(fixture)])),
-    attempts: new Map([...attempts].map(([match, attempt]) => [match, structuredClone(attempt)]))
+    attempts: new Map([...attempts].map(([match, { attemptId, seedHex, versions }]) => [match, {
+      attemptId, seedHex, ...(versions && { versions: {
+        engineVersion: versions.engineVersion, parametersVersion: versions.parametersVersion
+      } })
+    }]))
   };
 }
 type SQLResult = readonly [match: string, homeGoals: number, awayGoals: number, events: number, payload: Buffer];
@@ -263,7 +267,8 @@ export function projectionStore(pool: Pool) {
         const fixture = binding.fixtures.get(fact.match)!;
         assertMatchSeed(expected.seedHex);
         const versions = expected.versions ?? { engineVersion: MATCH_ENGINE_VERSION, parametersVersion: MATCH_PARAMETERS_VERSION };
-        const input: MatchInput = { ...buildMatchTeams(roster, fixture, undefined, evaluate), ...versions,
+        const input: MatchInput = { ...buildMatchTeams(roster, fixture, undefined, evaluate),
+          engineVersion: versions.engineVersion, parametersVersion: versions.parametersVersion,
           attemptId: expected.attemptId, fixture };
         return [fact.match, { input, seedHex: expected.seedHex }] as const;
       }));

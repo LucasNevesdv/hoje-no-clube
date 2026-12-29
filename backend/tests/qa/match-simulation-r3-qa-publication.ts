@@ -8,11 +8,13 @@ import { Worker } from "node:worker_threads";
 import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
 import { createDirectMatchBlockExecutor, executeMatchDay, type MatchBlockExecutor, type MatchDayBlockResult } from "../../src/modules/match-simulation/application/match-day-execution.js";
 import type { PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
+import { buildMatchTeams } from "../../src/modules/match-simulation/application/load-tactics-match-input.js";
 import { createPostgresMatchDayPreparation } from "../../src/modules/match-simulation/infrastructure/postgres-match-day-preparation.js";
 import { copyValidatedMatchWorkerBlock, createMatchWorkerPool } from "../../src/modules/match-simulation/infrastructure/match-worker-pool.js";
-import { simulateMatchBatch, type MatchSimulationJob } from "../../src/modules/match-simulation/application/match-execution.js";
+import { simulateMatchBatch, simulateSeededMatch, type MatchSimulationJob } from "../../src/modules/match-simulation/application/match-execution.js";
 import {
-  consolidateMatch, decodeMatchTimeline, MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, MATCH_TIMELINE_SCHEMA_VERSION
+  consolidateMatch, decodeMatchTimeline, encodeMatchTimeline, MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, MATCH_TIMELINE_SCHEMA_VERSION,
+  type CompactMatchTimeline, type MatchInput, type MatchTeam
 } from "../../src/modules/match-simulation/domain/index.js";
 import { createPostgresPool } from "../../src/modules/save-context/infrastructure/postgres/database-pool.js";
 import { verifyDatabaseIdentity } from "../../src/modules/save-context/infrastructure/postgres/migration-runner.js";
@@ -458,6 +460,94 @@ function overwriteDigit(block: MatchDayBlockResult, field: string) {
   bytes[index] = bytes[index] === 57 ? 48 : 57;
 }
 
+async function versionEnvelopeFaults() {
+  const attempt = await open();
+  const day = syntheticDay(1, 79600, attempt, false);
+  const fixture = day.fixtures[0]!;
+  const match = calendarMatchKey(fixture);
+  const roster = day.roster!;
+  const expected = qaBatchAttempt(79600);
+  const versions = { engineVersion: MATCH_ENGINE_VERSION, parametersVersion: MATCH_PARAMETERS_VERSION };
+  const cleanAttempts = new Map([[match, { ...expected, versions }]]);
+  const clean = capturePublicationBinding(day, cleanAttempts);
+  const teams = buildMatchTeams(roster, fixture);
+  const remap = (id: string) => "qa-version-IMPOSTOR-" + id;
+  const impostorTeam = (team: MatchTeam): MatchTeam => ({
+    ...team, players: team.players.map(player => ({ ...player, occurrenceId: remap(player.occurrenceId) })),
+    starters: team.starters.map(slot => ({ ...slot, occurrenceId: slot.occurrenceId === null ? null : remap(slot.occurrenceId) })),
+    reserves: team.reserves.map(remap)
+  });
+  const fakeHome = impostorTeam(teams.home);
+  const fakeAway = impostorTeam(teams.away);
+  const injectedVersions = {
+    ...versions, home: fakeHome, away: fakeAway,
+    changes: [{ minute: 10, side: "home", outOccurrenceId: fakeHome.starters[0]!.occurrenceId!, reason: "injected_removal" }]
+  } satisfies Pick<MatchInput, "engineVersion" | "parametersVersion" | "home" | "away" | "changes">;
+  const injectedAttempts = new Map([[match, { ...expected, versions: injectedVersions }]]);
+  const captured = capturePublicationBinding(day, injectedAttempts);
+  assert.deepEqual(captured.attempts.get(match)?.versions, versions);
+  const untrusted = { ...clean, attempts: injectedAttempts };
+  const deliberatelyForged = simulateSeededMatch({
+    input: { ...injectedVersions, attemptId: expected.attemptId, fixture }, seedHex: expected.seedHex
+  });
+  const { events, ...forgedSummary } = deliberatelyForged;
+  const envelope = { matchId: fixture.matchId, editionId: fixture.editionId, attemptId: expected.attemptId };
+  const forged: MatchDayBlockResult = { manager: false,
+    compact: new TextEncoder().encode(JSON.stringify({
+      ...envelope, eventCount: events.length, timeline: encodeMatchTimeline(versions, deliberatelyForged)
+    })).buffer,
+    summaries: [{ ...forgedSummary, ...envelope }],
+    metrics: { recommendations: 0, hits: 0, invalidated: 0, adaptations: 0, adaptationHits: 0,
+      preparationMs: 0, simulationMs: 0, packingMs: 0, eventCount: events.length }
+  };
+  assert(Buffer.from(forged.compact).includes("qa-version-IMPOSTOR-"));
+
+  const fixtureFact = { match, edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId, cash: "0" };
+  const attacked = { ...attempt, request: randomUUID() };
+  await store.prepare(attacked, [fixtureFact]);
+  const denied = await store.stageBlock(attacked, forged, untrusted, "values")
+    .then(() => false, (error: unknown) => {
+      assert(error instanceof Error && "code" in error && error.code === "match_timeline_invalid");
+      return true;
+    });
+  const { rows: [prior] } = await migrator.query<{ staged: number }>(
+    "SELECT count(*)::int AS staged FROM qa_task029_day.result WHERE (account,save,request)=($1,$2,$3)",
+    [attacked.account, attacked.save, attacked.request]);
+  console.info("QA_ASTRA_VERSIONS " + JSON.stringify({ denied, staged: prior!.staged, published: (await store.read(attacked)).rowCount }));
+  assert(denied);
+  assert.equal(prior!.staged, 0);
+  await assert.rejects(store.publish(attacked), /qa_incomplete_round/);
+
+  const direct = createDirectMatchBlockExecutor();
+  const worker = createMatchWorkerPool({ workers: 1, reserveManagerWorker: false });
+  async function capture(engine: MatchBlockExecutor, attempts: typeof cleanAttempts) {
+    for await (const block of executeMatchDay(day, { attempts, blockSize: 1 }, engine)) return block;
+    throw new Error("A prova de versões não produziu confronto");
+  }
+  try {
+    const authorized = await capture(direct, cleanAttempts);
+    const injectedDirect = await capture(direct, injectedAttempts);
+    const injectedWorker = await capture(worker, injectedAttempts);
+    const canonical = Buffer.from(authorized.compact);
+    assert(canonical.equals(Buffer.from(injectedDirect.compact)));
+    assert(canonical.equals(Buffer.from(injectedWorker.compact)));
+    assert(!canonical.includes("qa-version-IMPOSTOR-"));
+    const { timeline: packet } = JSON.parse(canonical.toString("utf8")) as { timeline: CompactMatchTimeline };
+    const allowed = new Set([...teams.home.players, ...teams.away.players].map(player => player.occurrenceId));
+    assert(packet.athletes.length > 0 && packet.athletes.every(id => allowed.has(id)));
+    await store.prepare(attempt, [fixtureFact]);
+    const staged = await store.stageBlock(attempt, injectedWorker, clean, "values");
+    assert.equal(staged.path, "witness");
+    const published = await store.publish(attempt);
+    const reread = await compareRound(attempt, [fixtureFact], new Map(staged.facts.map(fact => [fact.match, fact])));
+    assert.equal(published.result.reply.matches, 1);
+    return { forgedRejected: true, stagedForgedRows: 0, realWorkerDigest: createHash("sha256").update(canonical).digest("hex"),
+      projectionDigest: reread.digest, injectedAthletesInAuthorizedPacket: 0, authorizedMatches: published.result.reply.matches };
+  } finally {
+    await worker.close();
+  }
+}
+
 async function frozenAuthorityFaults() {
   const attempt = await open();
   const day = syntheticDay(1, 79600, attempt, false);
@@ -714,6 +804,7 @@ try {
     const wireChecks = mode === "wire-faults" || mode === "witness-faults" ? await wireValidationFaults() : null;
     const witnessChecks = mode === "witness-faults" ? await workerWitnessFaults() : null;
     const authorityChecks = mode === "authority-faults" ? await frozenAuthorityFaults() : null;
+    const versionChecks = mode === "version-faults" ? await versionEnvelopeFaults() : null;
     if (mode === "bench") {
       const sizes = (target ?? "0,10,100,500,1000,1663").split(",").map(Number);
       const count = Number(samples ?? 5);
@@ -837,7 +928,7 @@ try {
         await Promise.all([readOnly.end(), engine.close()]);
       }
     }
-    const evidence = { identity, sourceIdentity, node: process.version, mode, compression, checks, workerChecks, wireChecks, witnessChecks, authorityChecks, rows };
+    const evidence = { identity, sourceIdentity, node: process.version, mode, compression, checks, workerChecks, wireChecks, witnessChecks, authorityChecks, versionChecks, rows };
     if (!single && output) writeFileSync(output, JSON.stringify(evidence, null, 2) + "\n");
     else if (!single) console.info(JSON.stringify(evidence, null, 2));
   }

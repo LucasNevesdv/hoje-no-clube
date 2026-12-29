@@ -117,3 +117,17 @@ O controle positivo do clone legítimo passou pelo replay e confirmou uma partid
 node --import tsx backend/tests/qa/match-simulation-r3-qa-publication.ts 55450 futebas_t029r3qa55450 authority-faults 0 0 C:/w/t029r3-runs/qa-astra-authority-green.json
 node --import tsx backend/tests/qa/match-simulation-r3-qa-publication.ts 55450 futebas_t029r3qa55450 witness-faults 0 0 C:/w/t029r3-runs/qa-astra-authority-witness-green.json
 ~~~
+
+## ASTRA-11 · campos extras no envelope de versão
+
+A sonda usou uma partida sintética, com fixture, identidade e semente corretas. O objeto `versions` recebeu elencos adulterados nos campos extras `home` e `away`, além de uma remoção no campo `changes`. Os atletas injetados tinham ocorrências marcadas por `qa-version-IMPOSTOR-`.
+
+No fallback anterior, a simulação adulterada passou pela comparação e gravou 1 linha privada. Após a correção, o binding do consumidor e a montagem do `MatchInput` copiaram apenas `engineVersion` e `parametersVersion`. A contraprova enviou também o binding bruto, com os extras, diretamente ao consumidor. O pacote forjado foi rejeitado com 0 linhas preparadas e 0 publicadas.
+
+O executor direto e o worker real receberam a mesma tentativa com extras e produziram bytes idênticos ao pacote limpo. Todos os atletas do evento pertenciam aos times congelados. Uma partida autorizada passou pela projeção, pelo commit e pela releitura. O recorte ASTRA-09 continuou rejeitando os cinco casos anteriores. Foram sondas funcionais no cluster isolado 55450.
+
+Veja `qa-astra-version-red.json` e `qa-astra-version-green.json` para as contagens e os digests.
+
+~~~powershell
+node --import tsx backend/tests/qa/match-simulation-r3-qa-publication.ts 55450 futebas_t029r3qa55450 version-faults 0 0 C:/w/t029r3-runs/qa-astra-version-green.json
+~~~

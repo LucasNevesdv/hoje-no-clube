@@ -2,7 +2,7 @@ import { Worker, type WorkerOptions } from "node:worker_threads";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { serialize } from "node:v8";
-import { DEFAULT_MATCH_BLOCK_BYTES, type MatchBlockExecutor,
+import { DEFAULT_MATCH_BLOCK_BYTES, copyDayMatchAttempt, type MatchBlockExecutor,
   type MatchDayBlockRequest, type MatchDayBlockResult } from "../application/match-day-execution.js";
 import type { MatchDayIdentity } from "../application/match-day-preparation.js";
 import { MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, MatchSimulationError, type MatchFixture, type MatchInput } from "../domain/model.js";
@@ -229,7 +229,10 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
           lane = firstLane + ((hash >>> 0) % (workers - firstLane));
         }
         const received = performance.now();
-        const fixed = request.preload ? request : { ...request, day: structuredClone(request.day), jobs: structuredClone(request.jobs) };
+        const fixed = request.preload ? request : {
+          ...request, day: structuredClone(request.day), jobs: request.jobs.map(({ fixture, attempt }) =>
+            ({ fixture: structuredClone(fixture), attempt: copyDayMatchAttempt(attempt) }))
+        };
         const provenance = provenanceOf(fixed);
         // Capture the full input once. Queued work and retries carry the same serialized bytes.
         const snapshot = serialize(fixed);

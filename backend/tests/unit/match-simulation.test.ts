@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { generateSeededMatchEvents, simulateMatchBatch, simulateSeededMatch } from "../../src/modules/match-simulation/application/index.js";
-import { createDirectMatchBlockExecutor, startMatchDay, type DayMatchAttempt } from "../../src/modules/match-simulation/application/match-day-execution.js";
+import { createDirectMatchBlockExecutor, executeMatchDay, startMatchDay, type DayMatchAttempt }
+  from "../../src/modules/match-simulation/application/match-day-execution.js";
 import type { PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
 import { consolidateMatch, createMatchRandom, decodeMatchTimeline, encodeMatchTimeline, generateMatchEvents,
   simulateMatch, toCalendarResult, type CompactMatchTimeline, type MatchEvent, type MatchInput, type MatchTeam }
@@ -8,6 +9,7 @@ import { consolidateMatch, createMatchRandom, decodeMatchTimeline, encodeMatchTi
 import type { EvidenceClaim, KnockoutFormat } from "../../src/modules/competition-catalog/domain/model.js";
 import { formations } from "../../src/modules/tactics/domain/lineup.js";
 import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
+import { deriveMatchRosterDigest } from "../../src/modules/match-simulation/infrastructure/match-worker-pool.js";
 import { knockout, qaSample, qaMatch, qaSeed, qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
 import { syntheticDay } from "../qa/match-simulation-r3-qa-publication-wire.js";
 
@@ -431,4 +433,80 @@ it.each([false, true])("rejects a ready block after cancellation (first block co
   await expect(iterator.next()).rejects.toMatchObject({ name: "AbortError" });
   expect(await iterator.next()).toMatchObject({ done: true });
   expect(submit).toHaveBeenCalledTimes(2);
+});
+
+it("rejects cancellation after delivering the last block", async () => {
+  const { day, request, attempts } = dayWithManager();
+  const fixtures = [day.fixtures[0]!, day.fixtures.at(-1)!];
+  const keys = new Set(fixtures.map(calendarMatchKey));
+  const started = startMatchDay({
+    async prepare() { return { ...day, fixtures }; },
+    async revalidate() {}
+  }, request, { attempts: new Map([...attempts].filter(([id]) => keys.has(id))), blockSize: 1 }, createDirectMatchBlockExecutor());
+  const iterator = started.blocks[Symbol.asyncIterator]();
+
+  expect((await iterator.next()).value).toMatchObject({ manager: true });
+  expect((await iterator.next()).value).toMatchObject({ manager: false });
+  started.cancel();
+  await expect(iterator.next()).rejects.toMatchObject({ name: "AbortError" });
+  expect(await iterator.next()).toMatchObject({ done: true });
+});
+
+it.each(["home", "away", "changes"] as const)("ignores %s inside attempt versions under the same match binding", async extra => {
+  const { day, attempts } = dayWithManager();
+  const only = day.fixtures[0]!;
+  const key = calendarMatchKey(only);
+  const prepared = { ...day, fixtures: [only], managerClubId: "idle" };
+  const cleanVersions = { engineVersion: 2, parametersVersion: 2 } as const;
+  const attempt = { ...attempts.get(key)!, versions: cleanVersions };
+  const value = extra === "changes" ? [{ minute: 1, side: "home", reason: "injected_removal", outOccurrenceId: "IMPOSTOR" }] :
+    qaTeam(extra === "home" ? only.homeClubId : only.awayClubId, 90);
+  const injected = { ...attempt, versions: { ...cleanVersions, [extra]: value } };
+  const direct = createDirectMatchBlockExecutor();
+  const block = { day, roster: day.roster!, manager: false, jobs: [{ fixture: only, attempt }] };
+  const expected = (await direct.submit(block)).compact;
+  const unsafeInput = { ...block, jobs: [{ fixture: only, attempt: injected }] };
+  const observed = await direct.submit(unsafeInput).then(result => Buffer.from(result.compact).equals(Buffer.from(expected)), () => false);
+  expect(observed).toBe(true);
+
+  const submit = vi.fn(direct.submit);
+  const iterator = executeMatchDay(prepared, { attempts: new Map([[key, injected]]) }, { ...direct, submit })[Symbol.asyncIterator]();
+  expect((await iterator.next()).done).toBe(false);
+  const submitted = submit.mock.calls[0]![0];
+  expect(submitted.preload).toBeUndefined();
+  if (!submitted.preload) expect(submitted.jobs[0]?.attempt.versions).toStrictEqual(cleanVersions);
+  expect((await iterator.next()).done).toBe(true);
+});
+
+it("binds rosters across captures, even with aliases and cycles, to the effective participants and tactical state", () => {
+  const { day } = dayWithManager();
+  const fixture = day.fixtures[0]!;
+  const roster = day.roster!;
+  const material = { fitness: 70, restored: false, optional: undefined, rating: -0 };
+  const cycle = { material, next: undefined as unknown };
+  cycle.next = cycle;
+  const nextRoster = () => {
+    const copy = structuredClone(roster);
+    const home = copy.clubs.get(fixture.homeClubId)!;
+    home.players[0]!.initialState = { condicao_fisica: 70, cycle, alias: material };
+    return copy;
+  };
+  const binder = nextRoster();
+  const expected = deriveMatchRosterDigest(binder, [fixture]);
+  expect(deriveMatchRosterDigest(structuredClone(binder), [fixture])).toBe(expected);
+  expect(deriveMatchRosterDigest({ ...binder, clubs: new Map([...binder.clubs].reverse()) }, [fixture, fixture])).toBe(expected);
+
+  const changedPlayer = nextRoster();
+  changedPlayer.clubs.get(fixture.homeClubId)!.players[0]!.occurrenceId += "-alternative";
+  expect(deriveMatchRosterDigest(changedPlayer, [fixture])).not.toBe(expected);
+  const changedFitness = nextRoster();
+  changedFitness.clubs.get(fixture.homeClubId)!.players[0]!.initialState = { condicao_fisica: 71, cycle, alias: material };
+  expect(deriveMatchRosterDigest(changedFitness, [fixture])).not.toBe(expected);
+  const changedCoach = nextRoster();
+  const clubs = new Map(changedCoach.clubs);
+  clubs.set(fixture.homeClubId, { ...clubs.get(fixture.homeClubId)!, coachStyle: "vertical" });
+  expect(deriveMatchRosterDigest({ ...changedCoach, clubs }, [fixture])).not.toBe(expected);
+  const changedAlias = nextRoster();
+  changedAlias.clubs.get(fixture.homeClubId)!.players[0]!.initialState = { condicao_fisica: 70, cycle, alias: { ...material } };
+  expect(deriveMatchRosterDigest(changedAlias, [fixture])).not.toBe(expected);
 });

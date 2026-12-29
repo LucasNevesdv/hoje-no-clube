@@ -1,0 +1,47 @@
+{
+  "identity": {
+    "cluster": "futebas_t029r3qa55450",
+    "port": "55450",
+    "fsync": "on",
+    "synchronous_commit": "on",
+    "full_page_writes": "on",
+    "saves": 0,
+    "accounts": 0
+  },
+  "node": "v26.14.0",
+  "mode": "version-faults",
+  "compression": "pglz",
+  "checks": {
+    "corruptionRejected": true,
+    "wrongDateAndVersionRejected": true,
+    "incompleteReadInvisible": true,
+    "sqlAtomicBlock": true,
+    "sameBlockReplayed": true,
+    "staleRevisionRejected": true,
+    "foreignScopeRejected": true,
+    "replayFromNewProcess": true,
+    "lostResponseReplayed": true,
+    "doubleClickPublicationEffects": 1,
+    "unresolvedDependencyRejected": true,
+    "stored": {
+      "readMs": 1.5592000000000326,
+      "decodeMs": 2.111499999999978,
+      "bytes": 35220,
+      "events": 1228,
+      "digest": "870012e66e4490b95570f24f3b977d2823bf773d413cf9e95bf47145379b89b2"
+    }
+  },
+  "workerChecks": null,
+  "wireChecks": null,
+  "witnessChecks": null,
+  "authorityChecks": null,
+  "versionChecks": {
+    "forgedRejected": true,
+    "stagedForgedRows": 0,
+    "realWorkerDigest": "7bb8ba4f696f93bbd007ae46c107a9cc6883bb21e21e6565eea55053c7c5e5be",
+    "projectionDigest": "a64abb8ce564e33b79d688d4aa0033d14d5b253c5c6e8b9e883f10e85bdbfa80",
+    "injectedAthletesInAuthorizedPacket": 0,
+    "authorizedMatches": 1
+  },
+  "rows": []
+}
