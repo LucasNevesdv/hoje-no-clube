@@ -41,6 +41,8 @@ interface CalendarPage {
   context: Context;
   items: SportsMatch[];
   pending: SportsMatch[];
+  pendingTotal: number;
+  competitions: { id: string; name: string }[];
   total: number;
   page: number;
   pageSize: number;
@@ -127,6 +129,247 @@ test.beforeAll(async () => {
 });
 
 test.afterAll(async () => qa?.close());
+
+async function openSecondaryFinal(page: Page) {
+  await signIn(page);
+  await openCareer(page, a);
+  await panel(page, "competitions").getByRole("heading", { name: "Competições", exact: true }).click();
+  await page.getByRole("button", { name: "Continentais", exact: true }).click();
+  await page.getByRole("link", { name: new RegExp(secondaryCupName) }).click();
+  await expect(page.getByRole("heading", { name: secondaryCupName, exact: true })).toBeVisible();
+  const final = page.locator(".sports-fixture a").first();
+  await expect(final).toContainText("Final");
+  return final;
+}
+
+test("TASK-028 R3-02 final secundária de jogo único na lista e na ficha", async ({ page }) => {
+  const final = await openSecondaryFinal(page);
+  const listLabel = await final.locator(".sports-match-context small").innerText();
+  await final.click();
+  const detail = page.locator(".sports-scoreboard header p");
+  await expect(detail).toContainText("Final");
+  const detailLabel = await detail.innerText();
+  expect([listLabel, detailLabel]).toEqual(["Final · Rodada 1 · Jogo único", "Final · Rodada 1 · Jogo único"]);
+  await expect(detail).toBeInViewport({ ratio: 1 });
+  await capture(page, "r04-final-secundaria.png");
+});
+
+test("TASK-028 R3-03 nome da copa na ficha mantém alcance, edição e fase no diretório", async ({ page }) => {
+  const final = await openSecondaryFinal(page);
+  await final.click();
+  const edition = new URL(page.url()).pathname.split("/competitions/")[1]!.split("/")[0]!;
+  const directory = page.waitForResponse(response => {
+    const url = new URL(response.url());
+    return url.pathname === "/saves/" + a.saveId + "/world/competitions" && response.ok();
+  });
+  await page.getByRole("link", { name: secondaryCupName, exact: true }).click();
+  const request = new URL((await directory).url());
+  await expect(page.getByRole("heading", { name: secondaryCupName, exact: true })).toBeVisible();
+  const params = new URL(page.url()).searchParams;
+  expect({
+    scope: params.get("scope"), region: params.get("region"), edition: params.get("edition"),
+    tab: params.get("tab"), phase: params.get("phaseId"), directory: request.searchParams.get("scope"),
+    selected: await page.getByRole("button", { name: "Continentais", exact: true }).getAttribute("aria-pressed")
+  }).toEqual({ scope: "continental", region: "Confederação QA", edition, tab: "results", phase: "final", directory: "continental", selected: "true" });
+  await expect(page.locator(".sports-directory a[aria-current='page']")).toContainText(secondaryCupName);
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(page.getByRole("heading", { name: secondaryCupName, exact: true })).toBeInViewport({ ratio: 1 });
+  await capture(page, "r05-diretorio-continental.png");
+});
+
+test("TASK-028 R01 muda mês e ano pelos controles e restaura as pendências no histórico", async ({ page }) => {
+  const career = await qa.createCareer(owner, "QA janela no navegador", 5);
+  await awaitReady(career);
+  expect(await qa.publishCalendar(career, "2027-01-01", false, { startDate: "2027-08-10", endDate: "2027-08-12" }))
+    .toMatchObject({ revision: 1 });
+  expect(await qa.reschedule(career, 1, rainMatch, "2027-08-11", "chuva")).toMatchObject({ revision: 2 });
+  expect(await qa.reschedule(career, 2, rainMatch, null, "vistoria")).toMatchObject({ revision: 3 });
+  await signIn(page);
+  await openCareer(page, career);
+  await panel(page, "calendar").getByRole("heading", { name: "Calendário", exact: true }).click();
+  const months = page.getByRole("group", { name: "Meses do calendário" });
+  const undated = page.locator(".sports-undated");
+  const option = page.getByRole("combobox", { name: "Competição", exact: true }).locator("option");
+  async function check(month: number, year: number, expected: number) {
+    const api = await read<CalendarPage>(page, career, "calendar?year=" + year + "&month=" + month);
+    expect(api.pendingTotal).toBe(expected);
+    await expect(undated.locator(".sports-fixture a")).toHaveCount(expected);
+    if (expected) await expect(undated.locator(".sports-fixture a")).toHaveAttribute("id", "sports-match-" + api.pending[0]!.id);
+    else await expect(undated).toContainText("Nenhuma pendência sem data.");
+    await expect(option).toHaveText(["Todas as competições", ...api.competitions.map(row => row.name)]);
+  }
+  await months.getByRole("button", { name: "agosto", exact: true }).click();
+  await check(8, 2027, 1);
+  await capture(page, "r01-agosto-pendente.png");
+  await months.getByRole("button", { name: "setembro", exact: true }).click();
+  await check(9, 2027, 0);
+  await capture(page, "r01-setembro-sem-pendencia.png");
+  await page.goBack();
+  await check(8, 2027, 1);
+  await page.goForward();
+  await check(9, 2027, 0);
+  const nextYear = page.getByRole("button", { name: "Próximo ano" });
+  await nextYear.click();
+  await months.getByRole("button", { name: "janeiro", exact: true }).click();
+  await check(1, 2028, 0);
+  for (let year = 2029; year <= 2040; year++) {
+    await nextYear.click();
+    await expect(page.locator(".sports-period strong")).toHaveText(String(year));
+  }
+  await months.getByRole("button", { name: "agosto", exact: true }).click();
+  await check(8, 2040, 0);
+});
+
+test("TASK-028 R04 R05 calendário de grupos, mata-mata com mandos invertidos e campeonato estrangeiro", async ({ page }) => {
+  await signIn(page);
+  await openCareer(page, a);
+  await panel(page, "calendar").getByRole("heading", { name: "Calendário", exact: true }).click();
+  await page.getByRole("button", { name: "janeiro", exact: true }).click();
+  await page.getByRole("combobox", { name: "Competição", exact: true }).selectOption(opaque(mainCupId));
+  const group = page.locator(".sports-fixture a").filter({ hasText: "Fase de grupos" }).first();
+  await expect(group.locator(".sports-match-context small")).toHaveText("Fase de grupos · Rodada 1");
+  await group.click();
+  await expect(page.locator(".sports-scoreboard header p")).toHaveText("Fase de grupos · Rodada 1");
+  await page.getByRole("link", { name: mainCupName, exact: true }).click();
+  await expect(page).toHaveURL(url => url.searchParams.get("scope") === "continental" && url.searchParams.get("groupId") === "main"
+    && url.searchParams.get("phaseId") === "groups" && url.searchParams.get("region") === "Confederação QA");
+  await expect(page.getByRole("button", { name: "Continentais", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("combobox", { name: /^Fase/ }).selectOption("final");
+  await page.getByRole("combobox", { name: /^Rodada/ }).selectOption("1");
+  const labels = page.locator(".sports-fixtures .sports-match-context small");
+  await expect(labels).toHaveText(["Final · Rodada 1 · Ida", "Final · Rodada 1 · Volta"]);
+  await page.locator(".sports-fixture a").last().click();
+  const board = page.locator(".sports-scoreboard");
+  await expect(board).toContainText("Final · Rodada 1 · Volta");
+  await expect(board).toContainText("Pênaltis 5 × 4");
+  await expect(page.locator(".sports-round")).toContainText("2 × 2");
+  await expect(page.locator(".sports-round .sports-match-context small")).toHaveText("Final · Rodada 1 · Ida");
+  await capture(page, "r04-ida-volta.png");
+  await page.getByRole("link", { name: mainCupName, exact: true }).click();
+  await page.getByRole("button", { name: "Nacionais", exact: true }).click();
+  await expect(page).toHaveURL(url => !url.searchParams.has("edition"));
+  const country = page.getByRole("combobox", { name: "País" });
+  await country.click();
+  await page.getByRole("option", { name: /Atlântida/ }).click();
+  await page.getByRole("link", { name: /Liga Cruzada QA/ }).last().click();
+  await page.getByRole("button", { name: "Fases e resultados" }).click();
+  await page.locator(".sports-fixture a").first().click();
+  await page.getByRole("link", { name: "Liga Cruzada QA", exact: true }).click();
+  const assertForeign = async () => {
+    await expect(page).toHaveURL(url => url.searchParams.get("scope") === "national" && url.searchParams.get("countryId") === foreignCountry
+      && url.searchParams.get("phaseId") === "league" && url.searchParams.get("groupId") === "all" && !url.searchParams.has("region"));
+    await expect(page.getByRole("button", { name: "Nacionais", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".sports-directory a[aria-current='page']")).toContainText("Liga Cruzada QA");
+    await expect(page.getByRole("heading", { name: "Liga Cruzada QA", exact: true })).toBeVisible();
+  };
+  await assertForeign();
+  await page.reload();
+  await assertForeign();
+});
+
+test("TASK-028 R05 edição publicada sem alcance e fase sem regra conservam apenas os fatos conhecidos", async ({ page }) => {
+  const account = await qa.createAccount();
+  const career = await qa.createCareer(account, "QA alcance desconhecido", 1);
+  await awaitReady(career);
+  expect(await qa.composition.competitionCalendarScheduler.publish(career, { key: randomUUID(), expectedRevision: 0, input: {
+    scope: career, catalogVersion: qa.catalogVersion, worldDate: "2027-01-01",
+    fixtures: [{ editionId: "qa028-no-scope", matchId: "sem-formato", competitionId: "qa028-no-metadata", phaseId: "sem-regra",
+      round: 3, leg: 3, homeClubId: managerClub, awayClubId: opponents[0], venueId: "qa", window: null,
+      plannedDate: null, status: "postponed" }],
+    venues: [{ id: "qa", physicalId: "qa" }],
+    policy: { version: "1", source: "qa-r3", restDays: 0, searchBudget: 300, allowPartial: true }
+  } })).toMatchObject({ revision: 1 });
+  await signIn(page, account);
+  await openCareer(page, career);
+  await panel(page, "calendar").getByRole("heading", { name: "Calendário", exact: true }).click();
+  const match = page.locator(".sports-undated .sports-fixture a");
+  await expect(match.locator(".sports-match-context small")).toHaveText("Rodada 3");
+  await match.click();
+  await expect(page.locator(".sports-scoreboard header p")).toHaveText("Rodada 3");
+  await page.locator(".sports-scoreboard header a").click();
+  await expect(page.getByText("Alcance não informado para esta edição.")).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Alcance" }).locator("[aria-pressed=true]")).toHaveCount(0);
+  await expect(page).toHaveURL(url => !url.searchParams.has("scope") && url.searchParams.get("edition") === opaque("qa028-no-scope"));
+  await expect(page.getByRole("heading", { name: "Competição da agenda" })).toBeVisible();
+});
+
+test.describe("TASK-028 R05 R06 telefone emulado", () => {
+  test.use({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
+  test("torneio intercontinental pela ficha, retorno, giro e abertura de links antigos", async ({ page }) => {
+    await signIn(page);
+    await openCareer(page, a);
+    await panel(page, "competitions").tap();
+    await page.getByRole("button", { name: "Intercontinentais" }).tap();
+    const search = page.getByRole("searchbox", { name: "Buscar competição" });
+    await search.fill("Intercontinental");
+    await expect(page).toHaveURL(url => url.searchParams.get("q") === "Intercontinental");
+    await page.getByRole("link", { name: new RegExp(globalCupName) }).tap();
+    const editionUrl = new URL(page.url());
+    const edition = editionUrl.searchParams.get("edition");
+    const match = page.locator(".sports-fixture a").first();
+    await expect(match).toContainText("Jogo único");
+    await expect(match).toContainText("Neutro");
+    await match.tap();
+    await expect(page.locator(".sports-scoreboard")).toContainText("Campo neutro");
+    await expect(page.locator(".sports-scoreboard header p")).toHaveText("Final · Rodada 1 · Jogo único");
+    const matchUrl = new URL(page.url());
+    await page.getByRole("link", { name: "← Voltar" }).tap();
+    await expect(page).toHaveURL(editionUrl.href);
+    await expect(match).toBeFocused();
+    await expect(search).toHaveValue("Intercontinental");
+    await match.tap();
+    const directories: URL[] = [];
+    page.on("response", response => {
+      const url = new URL(response.url());
+      if (response.ok() && url.pathname === "/saves/" + a.saveId + "/world/competitions") directories.push(url);
+    });
+    await page.getByRole("link", { name: globalCupName, exact: true }).tap();
+    async function assertEdition() {
+      await expect(page).toHaveURL(url => url.searchParams.get("scope") === "intercontinental" && !url.searchParams.has("region")
+        && !url.searchParams.has("countryId") && url.searchParams.get("edition") === edition && url.searchParams.get("phaseId") === "final");
+      await expect(page.getByRole("button", { name: "Intercontinentais" })).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator(".sports-directory a[aria-current='page']")).toContainText(globalCupName);
+      await expect(page.getByRole("heading", { name: globalCupName, exact: true })).toBeVisible();
+      await expect.poll(() => directories.at(-1)?.searchParams.get("scope")).toBe("intercontinental");
+    }
+    await assertEdition();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.getByText("Gire o celular para jogar", { exact: true })).toBeVisible();
+    await page.setViewportSize({ width: 740, height: 360 });
+    await assertEdition();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    const label = page.getByRole("heading", { name: globalCupName, exact: true });
+    await label.scrollIntoViewIfNeeded();
+    await capture(page, "r06-intercontinental-740x360.png");
+    await page.setViewportSize({ width: 844, height: 390 });
+    const button = page.getByRole("button", { name: "Intercontinentais" });
+    await button.scrollIntoViewIfNeeded();
+    await capture(page, "r06-intercontinental-844x390.png");
+    const canonical = new URL(page.url());
+    for (const conflicting of [false, true]) {
+      const legacy = new URL(canonical.href);
+      legacy.searchParams.delete("scope");
+      if (conflicting) {
+        legacy.searchParams.set("scope", "national");
+        legacy.searchParams.set("countryId", foreignCountry);
+      }
+      const length = await page.evaluate(() => history.length);
+      directories.length = 0;
+      await page.goto(legacy.href);
+      await assertEdition();
+      expect(await page.evaluate(() => history.length)).toBe(length + 1);
+      await page.reload();
+      await assertEdition();
+      expect(await page.evaluate(() => history.length)).toBe(length + 1);
+    }
+    matchUrl.searchParams.set("from", careerUrl(b, "calendar"));
+    await page.goto(matchUrl.href);
+    await expect(page.locator(".sports-scoreboard header p")).toContainText("Jogo único");
+    await page.getByRole("link", { name: "← Voltar" }).tap();
+    await assertEdition();
+    expect(new URL(page.url()).pathname).toBe(careerUrl(a, "competitions"));
+  });
+});
 
 async function signIn(page: Page, account = owner) {
   await page.goto("/");
@@ -317,7 +560,7 @@ test("TASK-028 C05 C06 distingue zero válido e reconstitui a classificação de
     expect(summary.nextMatch).toMatchObject({ date: "2027-01-04", status: "today", result: null });
     expect(summary.overdueMatch).toMatchObject({ date: "2027-01-03", status: "overdue", result: null });
     const atEnd = await read<CalendarPage>(page, a, "calendar?year=2028&month=12&clubId=" + managerClub);
-    expect(atEnd).toMatchObject({ total: 0, items: [] });
+    expect(atEnd).toMatchObject({ total: 0, items: [], pendingTotal: 0, pending: [] });
   } finally {
     await setDate(0, later[0]!.date);
     await setDate(1, later[1]!.date);

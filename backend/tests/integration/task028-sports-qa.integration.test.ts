@@ -7,6 +7,7 @@ import {
   annualEdition, mainCupId, managerClub, opponents, rainMatch, SportsQaFixture, type SportsQaAccount, type SportsQaCareer
 } from "../../../frontend/tests/manual/task028-sports-fixture.js";
 import type { CalendarResponse, CompetitionsResponse, EditionResponse, SportsSummary } from "../../src/modules/competition-catalog/application/sports-reader.js";
+import type { CalendarFixture } from "../../src/modules/competition-catalog/domain/calendar/model.js";
 
 const run = promisify(execFile);
 const origin = "http://127.0.0.1:4280";
@@ -92,6 +93,155 @@ beforeAll(async () => {
   owner = await qa.createAccount();
 }, 15_000);
 afterAll(async () => qa?.close());
+
+it("TASK-028 R3-01 reconcilia pendência nativa no agendador, no leitor e no HTTP por período civil", async () => {
+  const account = await qa.createAccount();
+  const career = await qa.createCareer(account, "QA janela de agosto", 1);
+  await runWorker(career);
+  const api = await startApi();
+  try {
+    const cookie = await signIn(api, account);
+    const august = "calendar?year=2027&month=8&clubId=" + managerClub;
+    const original = (await read<CalendarResponse>(api, cookie, career, august)).items.find(item => item.date === rainMatch.date);
+    expect(original).toBeDefined();
+    expect(await qa.publishCalendar(career, "2027-01-01", false, { startDate: "2027-08-10", endDate: "2027-08-12" }))
+      .toMatchObject({ status: "published", revision: 1 });
+    expect(await qa.reschedule(career, 1, rainMatch, "2027-08-11", "chuva")).toMatchObject({ revision: 2 });
+    expect((await read<CalendarResponse>(api, cookie, career, august)).items).toContainEqual(expect.objectContaining({
+      id: original!.id, editionId: original!.editionId, date: "2027-08-11", previousDate: "2027-08-10"
+    }));
+    expect(await qa.reschedule(career, 2, rainMatch, null, "vistoria")).toMatchObject({ revision: 3 });
+    const periods = [
+      [2027, 8, "2027-08-01", "2027-09-01", 1], [2027, 9, "2027-09-01", "2027-10-01", 0],
+      [2028, 1, "2028-01-01", "2028-02-01", 0], [2040, 8, "2040-08-01", "2040-09-01", 0]
+    ] as const;
+    for (const [year, month, startDate, endDate, expected] of periods) {
+      const domain = await qa.composition.competitionCalendarScheduler.query(career, { period: { startDate, endDate } });
+      expect(domain!.pending.map(entry => [entry.fixture.editionId, entry.fixture.matchId]))
+        .toEqual(expected ? [[rainMatch.editionId, rainMatch.id]] : []);
+      const reader = await qa.composition.sportsReader.calendar(career, { year, month, clubId: managerClub });
+      const http = await read<CalendarResponse>(api, cookie, career, "calendar?year=" + year + "&month=" + month + "&clubId=" + managerClub);
+      console.info("R3-01", startDate, "esperado/agendador/leitor/http", expected, domain!.pending.length, reader.pendingTotal, http.pendingTotal);
+      for (const response of [reader, http]) {
+        expect.soft(response.pendingTotal, startDate).toBe(expected);
+        expect.soft(response.pending.map(row => [row.editionId, row.id]), startDate)
+          .toEqual(expected ? [[original!.editionId, original!.id]] : []);
+      }
+    }
+    const edition = await read<EditionResponse>(api, cookie, career, "competitions/" + original!.editionId);
+    expect(edition.pending.map(row => row.id)).toContain(original!.id);
+  } finally { await api.close(); }
+}, 30_000);
+
+it("TASK-028 R02 R03 janelas inclusivas, fevereiro bissexto, facetas e páginas em publicação persistida", async () => {
+  const account = await qa.createAccount();
+  const career = await qa.createCareer(account, "QA limites civis", 1);
+  const other = await qa.createCareer(account, "QA controle civil", 2);
+  await runWorker(career);
+  await runWorker(other);
+  const otherBefore = await worldFingerprint(other);
+  const hash = (value: string) => createHash("sha256").update(value).digest("hex");
+  const matchId = (id: string) => hash(hash(annualEdition) + hash(id));
+  function postponed(id: string, start: string | null, end: string | null): CalendarFixture {
+    return {
+      editionId: annualEdition, matchId: id, competitionId: "annual", phaseId: rainMatch.phaseId, groupId: rainMatch.groupId,
+      round: rainMatch.round, leg: 1, venueId: "stadium", homeClubId: rainMatch.home, awayClubId: rainMatch.away,
+      window: start && end ? { startDate: start, endDate: end } : null, plannedDate: start, status: "postponed"
+    };
+  }
+  const fixtures = [
+    { ...postponed(rainMatch.id, "2027-08-30", "2027-09-01"), plannedDate: rainMatch.date },
+    { ...postponed("starts-september", "2027-09-01", "2027-09-03"), homeClubId: opponents[0], awayClubId: managerClub },
+    postponed("out-of-month", "2027-08-28", "2027-08-29"),
+    postponed("new-year", "2027-12-31", "2028-01-01"),
+    postponed("leap-day", "2028-02-29", "2028-02-29"),
+    { ...postponed("unknown-window", null, null), homeClubId: opponents[1], awayClubId: "alignment-1-1" }
+  ];
+  const api = await startApi();
+  try {
+    const cookie = await signIn(api, account);
+    const published = await qa.composition.competitionCalendarScheduler.publish(career, {
+      key: randomUUID(), expectedRevision: 0, input: {
+        scope: career, worldDate: "2027-01-01", catalogVersion: qa.catalogVersion, fixtures,
+        venues: [{ id: "stadium", physicalId: "stadium" }],
+        policy: { source: "qa-r3", version: "1", restDays: 0, allowPartial: true, searchBudget: 300 }
+      }
+    });
+    expect(published).toMatchObject({ status: "published", revision: 1 });
+    // Concrete membership enumerated independently of the production interval predicate.
+    for (const [start, end, expected] of [
+      ["2027-08-01", "2027-09-01", [rainMatch.id, "out-of-month"]],
+      ["2027-09-01", "2027-10-01", [rainMatch.id, "starts-september"]],
+      ["2027-12-01", "2028-01-01", ["new-year"]], ["2028-01-01", "2028-02-01", ["new-year"]],
+      ["2028-02-01", "2028-03-01", ["leap-day"]], ["2028-03-01", "2028-04-01", []]
+    ] as const) {
+      const year = Number(start.slice(0, 4)), month = Number(start.slice(5, 7));
+      const domain = await qa.composition.competitionCalendarScheduler.query(career, { clubId: managerClub, period: { startDate: start, endDate: end } });
+      expect(domain!.pending.map(item => item.fixture.matchId).sort()).toEqual([...expected].sort());
+      const page = await read<CalendarResponse>(api, cookie, career, "calendar?year=" + year + "&month=" + month);
+      expect(page.pending.map(row => row.id).sort()).toEqual(expected.map(matchId).sort());
+      expect(page.pendingTotal).toBe(expected.length);
+      const unknown = await read<CalendarResponse>(api, cookie, career, "calendar?year=" + year + "&month=" + month + "&clubId=alignment-1-1");
+      expect(unknown.pending.map(row => row.id)).toEqual([matchId("unknown-window")]);
+    }
+    const edition = await read<EditionResponse>(api, cookie, career, "competitions/" + hash(annualEdition));
+    expect(edition.pending.map(row => row.id).sort()).toEqual(fixtures.map(f => matchId(f.matchId)).sort());
+    const native = await qa.pool.query("SELECT match_id FROM save_world_matches WHERE account_id=$1 AND save_id=$2 AND edition_id=$3 AND match_id=ANY($4)",
+      [career.accountId, career.saveId, annualEdition, fixtures.map(f => f.matchId)]);
+    expect(native.rows).toEqual([{ match_id: rainMatch.id }]);
+    const path = "calendar?year=2027&month=9&pageSize=1&competitionId=" + hash("annual");
+    const get = (tail = "") => read<CalendarResponse>(api, cookie, career, path + tail);
+    const [first, second, past, home, away, wrongCompetition] = await Promise.all([
+      get(), get("&pendingPage=2"), get("&pendingPage=3"), get("&state=postponed&venue=home"),
+      get("&state=postponed&venue=away"),
+      read<CalendarResponse>(api, cookie, career, "calendar?year=2027&month=9&competitionId=" + hash(mainCupId))
+    ]);
+    expect(first).toMatchObject({ total: 1, pendingTotal: 2, competitions: [{ name: "Liga Anual QA" }] });
+    expect(first.items[0]?.date).toBe("2027-09-10");
+    expect([...first.pending, ...second.pending].map(row => row.id).sort()).toEqual([matchId(rainMatch.id), matchId("starts-september")].sort());
+    expect(second).toMatchObject({ pendingPage: 2, pendingTotal: 2 });
+    expect(past).toMatchObject({ pending: [], pendingTotal: 2 });
+    expect(home).toMatchObject({ total: 0, pendingTotal: 1, pending: [{ id: matchId(rainMatch.id) }] });
+    expect(away).toMatchObject({ total: 0, pendingTotal: 1, pending: [{ id: matchId("starts-september") }] });
+    expect(wrongCompetition).toMatchObject({ total: 0, pendingTotal: 0 });
+    expect(await qa.reschedule(career, 1, rainMatch, "2027-09-01", "campo liberado")).toMatchObject({ status: "published", revision: 2 });
+    const resolved = await read<CalendarResponse>(api, cookie, career, "calendar?year=2027&month=9");
+    expect(resolved.items.filter(row => row.id === matchId(rainMatch.id))).toMatchObject([{ date: "2027-09-01" }]);
+    expect(resolved.pending.map(row => row.id)).toEqual([matchId("starts-september")]);
+    expect(await worldFingerprint(other)).toEqual(otherBefore);
+  } finally { await api.close(); }
+}, 30_000);
+
+it("TASK-028 R04 conserva o índice técnico sem rotular um terceiro encontro ou uma fase desconhecida", async () => {
+  const account = await qa.createAccount();
+  const career = await qa.createCareer(account, "QA formato de três turnos", 1);
+  await runWorker(career);
+  await qa.inCareer(career, client => client.query(
+    "UPDATE save_world_editions SET definition=jsonb_set(definition,'{edition,phases,0,roundRobin,legsPerPairing}','3') " +
+    "WHERE account_id=$1 AND save_id=$2 AND edition_id=$3", [career.accountId, career.saveId, annualEdition]));
+  const third: CalendarFixture = {
+    editionId: annualEdition, matchId: "qa-terceiro-encontro", competitionId: "annual", phaseId: rainMatch.phaseId,
+    groupId: rainMatch.groupId, round: 3, leg: 3, homeClubId: managerClub, awayClubId: opponents[0],
+    venueId: "qa-stadium", window: { startDate: "2027-08-01", endDate: "2027-08-03" },
+    plannedDate: "2027-08-01", status: "postponed"
+  };
+  const unknown: CalendarFixture = { ...third, editionId: "qa-edicao-sem-regra", competitionId: "qa-sem-alcance",
+    matchId: "qa-jogo-sem-regra", phaseId: "sem-regra", leg: 1 };
+  expect(await qa.composition.competitionCalendarScheduler.publish(career, { key: randomUUID(), expectedRevision: 0, input: {
+    scope: career, catalogVersion: qa.catalogVersion, worldDate: "2027-01-01", fixtures: [third, unknown],
+    venues: [{ id: "qa-stadium", physicalId: "qa-stadium" }],
+    policy: { source: "qa-r3", version: "1", restDays: 0, allowPartial: true, searchBudget: 300 }
+  } })).toMatchObject({ revision: 1 });
+  const labels = await qa.composition.sportsReader.calendar(career, { year: 2027, month: 8 });
+  expect(labels.pending).toHaveLength(2);
+  for (const fixture of [third, unknown]) {
+    const row = labels.pending.find(item => item.phaseId === fixture.phaseId)!;
+    expect(row).toMatchObject({ leg: fixture.leg, legKind: null });
+    const detail = await qa.composition.sportsReader.match(career, row.editionId, row.id);
+    expect(detail.match).toMatchObject({ leg: fixture.leg, legKind: null });
+    if (fixture === unknown) expect(detail.competition.scope).toBeNull();
+  }
+}, 15_000);
 
 it("TASK-028 C03 conserva o jogo remarcado em PostgreSQL depois de reiniciar HTTP e worker, e preserva o save irmão", async () => {
   const a = await qa.createCareer(owner, "QA 028 reinício A", 1);
@@ -190,6 +340,12 @@ it("TASK-028 C07 conserva os placares e a ordem de desempate entre grupos e fase
     const cup = cups.find(item => item.competitionId === createHash("sha256").update(mainCupId).digest("hex"));
     expect(cup?.editionId).toBeTruthy();
     const edition = "competitions/" + cup!.editionId;
+    const [ida, volta] = await Promise.all([1, 2].map(page =>
+      read<EditionResponse>(api, cookie, career, edition + "?phaseId=final&round=1&pageSize=1&page=" + page)));
+    expect(ida!.items).toMatchObject([{ leg: 1, legKind: "first", home: { id: managerClub }, away: { id: opponents[0] } }]);
+    expect(volta!.items).toMatchObject([{ leg: 2, legKind: "second", home: { id: opponents[0] }, away: { id: managerClub },
+      result: { penalties: { homeGoals: 5, awayGoals: 4 } } }]);
+    expect(ida!.ties[0]).toMatchObject({ aggregate: { firstGoals: 2, secondGoals: 2 }, winner: { id: opponents[0] } });
     const partial = await read<EditionResponse>(api, cookie, career, edition + "?phaseId=partial&groupId=incomplete");
     expect(partial.items.map(item => item.result)).toEqual([{ homeGoals: 1, awayGoals: 0 }, { homeGoals: 3, awayGoals: 0 }]);
     expect(partial.tables[0]?.rows.map(row => [row.club.id, row.position, row.points, row.goalDifference])).toEqual([

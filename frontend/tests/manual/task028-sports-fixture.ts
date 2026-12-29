@@ -320,12 +320,13 @@ export class SportsQaFixture {
     return { expectedMatches, expectedTable };
   }
 
-  async publishCalendar(career: SportsQaCareer, worldDate: string, withCups = false) {
+  async publishCalendar(career: SportsQaCareer, worldDate: string, withCups = false, rainWindow?: CalendarFixture["window"]) {
     const scheduled: CalendarFixture[] = [rainMatch, pendingMatch].map(match => ({
       editionId: match.editionId, matchId: match.id, competitionId: "annual", phaseId: match.phaseId,
       groupId: match.groupId, round: match.round, leg: match.round > 3 ? 2 : 1,
       homeClubId: match.home, awayClubId: match.away, status: "scheduled", plannedDate: match.date,
-      venueId: "qa028-stadium", window: { startDate: match.date, endDate: match.date.slice(0, 8) + "15" }
+      venueId: "qa028-stadium", window: match === rainMatch && rainWindow !== undefined ? rainWindow
+        : { startDate: match.date, endDate: match.date.slice(0, 8) + "15" }
     }));
     if (withCups) await this.seedCupEditions(career);
     const fixtures = [...scheduled, ...(withCups ? cupMatches() : [])];
