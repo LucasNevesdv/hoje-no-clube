@@ -1,7 +1,7 @@
 import type { PayloadHasher } from "../../save-context/application/ports.js";
 import { FinanceObligationOriginConflictError, normalizeFinanceObligationInput, type CreateFinanceObligationInput } from "../domain/obligations.js";
 import { assertIdentifier, POSTGRES_BIGINT_MAX } from "../domain/ledger.js";
-import { catalogMoneyCents, initialRevenueForCompetence, monthBounds,
+import { catalogMoneyCents, createInitialRevenueEvaluator, monthBounds,
   salaryForCompetence, type EffectiveSalaryTerm } from "../domain/recurring-contracts.js";
 export interface RecurringClub { id: string; name: string; financial_data: Record<string, unknown> }
 export interface RecurringContracts { origin: string; clubs: RecurringClub[]; terms: EffectiveSalaryTerm[] }
@@ -216,11 +216,14 @@ export function unmaterializedRecurringInputsIndexed(inputs: CreateFinanceObliga
 }
 export function generateRecurringInputs(contracts: RecurringContracts, competence: string,
   stage: "schedule" | "due", hasher: PayloadHasher,
-  reportStage?: (name: string, elapsedMs: number) => void): CreateFinanceObligationInput[] {
+  reportStage?: (name: string, elapsedMs: number) => void,
+  revenueSchedule?: ReturnType<typeof createInitialRevenueEvaluator>): CreateFinanceObligationInput[] {
   const inputs: CreateFinanceObligationInput[] = [];
   const started = reportStage ? performance.now() : 0;
-  if (stage === "schedule") for (const club of contracts.clubs) addCatalogRevenue(inputs, club, contracts.origin, competence, hasher);
-  else {
+  if (stage === "schedule") {
+    const evaluate = revenueSchedule ?? createInitialRevenueEvaluator(contracts.origin, competence);
+    for (const club of contracts.clubs) addCatalogRevenue(inputs, club, contracts.origin, hasher, evaluate);
+  } else {
     let bounds: ReturnType<typeof monthBounds> | undefined;
     const validatedDates = new Set<string>();
     for (const term of contracts.terms) {
@@ -258,13 +261,13 @@ function salaryInput(term: EffectiveSalaryTerm, installment: NonNullable<ReturnT
     amountCents: installment.amountCents, dueDate: installment.dueDate, currency: "BRL" };
 }
 
-function addCatalogRevenue(inputs: CreateFinanceObligationInput[], club: RecurringClub, origin: string, competence: string,
-  hasher: PayloadHasher): void {
+function addCatalogRevenue(inputs: CreateFinanceObligationInput[], club: RecurringClub, origin: string,
+  hasher: PayloadHasher, evaluate: ReturnType<typeof createInitialRevenueEvaluator>): void {
   const tv = club.financial_data.televisao as Record<string, unknown> | undefined;
   if (tv) {
-    const installment = initialRevenueForCompetence({ startsOn: origin, durationMonths: 12,
+    const installment = evaluate({ durationMonths: 12,
       payment: paymentKind(tv.pagamento), annualCents: catalogMoneyCents(tv.valor_anual),
-      monthlyCents: tv.valor_mensal === undefined ? undefined : catalogMoneyCents(tv.valor_mensal) }, competence);
+      monthlyCents: tv.valor_mensal === undefined ? undefined : catalogMoneyCents(tv.valor_mensal) });
     if (installment) inputs.push({ direction: "receivable", clubId: club.id, counterpartyType: "organization",
       counterpartyId: null, counterpartyName: "Direitos de transmissão", beneficiaryId: club.id,
       beneficiaryName: club.name, category: "direitos_tv", sourceType: "tv.initial-catalog",
@@ -278,9 +281,9 @@ function addCatalogRevenue(inputs: CreateFinanceObligationInput[], club: Recurri
     if (sponsor.categoria !== "master" && sponsor.categoria !== "comum") continue;
     const duration = Number(sponsor.duracao_anos);
     if (!Number.isInteger(duration) || duration < 1 || duration > 100) throw new Error("FINANCE_SPONSOR_DURATION_INVALID");
-    const installment = initialRevenueForCompetence({ startsOn: origin, durationMonths: duration * 12,
+    const installment = evaluate({ durationMonths: duration * 12,
       payment: paymentKind(sponsor.pagamento), annualCents: catalogMoneyCents(sponsor.valor_anual),
-      monthlyCents: sponsor.valor_mensal === undefined ? undefined : catalogMoneyCents(sponsor.valor_mensal) }, competence);
+      monthlyCents: sponsor.valor_mensal === undefined ? undefined : catalogMoneyCents(sponsor.valor_mensal) });
     if (!installment) continue;
     inputs.push({ direction: "receivable", clubId: club.id, counterpartyType: "organization", counterpartyId: null,
       counterpartyName: String(sponsor.empresa), beneficiaryId: club.id, beneficiaryName: club.name,

@@ -1,5 +1,5 @@
 import type { PayloadHasher } from '../../save-context/application/ports.js';
-import { addCalendarMonths, catalogRevenueDueDate, monthBounds } from '../domain/recurring-contracts.js';
+import { addCalendarMonths, catalogRevenueDueDate, createInitialRevenueEvaluator, monthBounds } from '../domain/recurring-contracts.js';
 import { generateDailySalaryInputs, generateRecurringInputs, makeAiPayrollInput, recurringIdentity, unmaterializedRecurringInputsIndexed,
   type DailyAiPayrollGroup, type IndividualSalaryOrigins,
   type MaterializedRecurringInput, type RecurringContracts } from './recurring-inputs.js';
@@ -91,14 +91,20 @@ export function planDailyRecurringBatches(contracts: RecurringContracts, gameDat
   const next = (prior: RecurringProgress | null) => prior?.completed ?
     addCalendarMonths(prior.competence,1) : prior?.competence ?? initialCompetence;
   const batches: DailyRecurringBatch[] = [];
+  let month: { competence: string; bounds: ReturnType<typeof monthBounds> } | undefined;
+  let revenue: { competence: string; dueDate: string; evaluate: ReturnType<typeof createInitialRevenueEvaluator> } | undefined;
   while (true) {
     const cursorAt = reportStage ? performance.now() : 0;
     const nextSchedule = next(finalProgress.schedule), nextDue = next(finalProgress.due);
     const stage: 'schedule' | 'due' = nextSchedule <= nextDue ? 'schedule' : 'due';
     const competence = stage === 'schedule' ? nextSchedule : nextDue;
-    const bounds = monthBounds(competence.slice(0,7));
-    if ((stage === 'schedule' ? catalogRevenueDueDate(contracts.origin, competence.slice(0,7))
-      : bounds.dueDate) > gameDate) break;
+    if (month?.competence !== competence) month = { competence, bounds: monthBounds(competence.slice(0,7)) };
+    const { bounds } = month;
+    if (stage === 'schedule' && revenue?.competence !== competence) {
+      revenue = { competence, dueDate: catalogRevenueDueDate(contracts.origin, competence.slice(0,7)),
+        evaluate: createInitialRevenueEvaluator(contracts.origin, competence.slice(0,7)) };
+    }
+    if ((stage === 'schedule' ? revenue!.dueDate : bounds.dueDate) > gameDate) break;
     const prior = finalProgress[stage];
     let firstClub = 0;
     if (prior?.cursorClubId && !prior.completed) {
@@ -139,7 +145,7 @@ export function planDailyRecurringBatches(contracts: RecurringContracts, gameDat
     }
     if (compact && reportStage) preaggregationMs += performance.now() - generationAt;
     const generated = stage === 'schedule'
-      ? generateRecurringInputs(scopedContracts,competence.slice(0,7),'schedule',hasher)
+      ? generateRecurringInputs(scopedContracts,competence.slice(0,7),'schedule',hasher,undefined,revenue!.evaluate)
       : compact?.inputs ?? generateRecurringInputs(scopedContracts,competence.slice(0,7),'due',hasher,
       reportStage ? (name, elapsedMs) => {
         if (name === 'build') buildMs += elapsedMs;

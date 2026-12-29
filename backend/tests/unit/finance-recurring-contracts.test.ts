@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addCalendarMonths, catalogMoneyCents, initialRevenueForCompetence, monthBounds, salaryForCompetence,
+import { addCalendarMonths, catalogMoneyCents, createInitialRevenueEvaluator, initialRevenueForCompetence, monthBounds, salaryForCompetence,
   splitContractTotal, type EffectiveSalaryTerm } from "../../src/modules/finance/domain/recurring-contracts.js";
 
 const salary: EffectiveSalaryTerm = {
@@ -41,6 +41,18 @@ describe("contratos recorrentes", () => {
     const annual = { ...monthly, payment: "anual" as const };
     expect(initialRevenueForCompetence(annual, "2027-12")).toBeNull();
     expect(initialRevenueForCompetence(annual, "2028-01")?.amountCents).toBe("1200");
+  });
+
+  it("compartilha as datas sem misturar parcelas, prazos ou periodicidades dos contratos", () => {
+    const evaluate = createInitialRevenueEvaluator("2028-01-31", "2028-02");
+    const tv = { durationMonths: 12, payment: "mensal" as const, annualCents: "1001" };
+    const sponsor = { durationMonths: 24, payment: "mensal" as const, annualCents: "1200", monthlyCents: "100" };
+    expect(evaluate(tv)).toEqual({ competence: "2028-02", installmentNumber: 1, dueDate: "2028-02-28", amountCents: "84" });
+    expect(evaluate({ ...sponsor, payment: "anual" })).toBeNull();
+    expect(evaluate({ ...tv, durationMonths: 0 })).toBeNull();
+    expect(evaluate(sponsor)?.amountCents).toBe("100");
+    expect(evaluate(tv)?.amountCents).toBe("84");
+    expect(() => evaluate({ ...sponsor, monthlyCents: "101" })).toThrow("Parcela mensal não concilia");
   });
 
   it("encerra TV inicial após 12 parcelas e patrocínio após 24", () => {

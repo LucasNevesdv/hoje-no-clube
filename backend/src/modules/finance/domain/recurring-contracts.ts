@@ -99,6 +99,11 @@ export function salaryForCompetence(term: EffectiveSalaryTerm, competence: strin
 
 /** A contract total is partitioned exactly; any remainder goes to earlier installments. */
 export function splitContractTotal(totalCents: string, count: number): string[] {
+  const { basic, remainder } = splitContractParts(totalCents, count);
+  return Array.from({ length: count }, (_, index) => (basic + (BigInt(index) < remainder ? 1n : 0n)).toString());
+}
+
+function splitContractParts(totalCents: string, count: number): { basic: bigint; remainder: bigint } {
   if (!/^\d+$/.test(totalCents) || !Number.isSafeInteger(count) || count < 1 || count > 32767) {
     throw new FinanceInputError("Parcelamento contratual inválido.");
   }
@@ -106,9 +111,7 @@ export function splitContractTotal(totalCents: string, count: number): string[] 
   if (total < 1n || total > POSTGRES_BIGINT_MAX) throw new FinanceInputError("Valor contratual inválido.");
   if (total < BigInt(count)) throw new FinanceInputError("O contrato não comporta parcelas positivas.");
   const divisor = BigInt(count);
-  const basic = total / divisor;
-  const remainder = total % divisor;
-  return Array.from({ length: count }, (_, index) => (basic + (BigInt(index) < remainder ? 1n : 0n)).toString());
+  return { basic: total / divisor, remainder: total % divisor };
 }
 
 export function catalogMoneyCents(value: unknown): string {
@@ -131,28 +134,50 @@ export interface InitialRevenueContract {
 }
 
 export function initialRevenueForCompetence(contract: InitialRevenueContract, competence: string): RecurringInstallment | null {
-  assertCalendarDate(contract.startsOn);
-  const bounds = monthBounds(competence);
-  const firstMonth = contract.startsOn.slice(0, 7);
-  const approximate = (Number(competence.slice(0, 4)) - Number(firstMonth.slice(0, 4))) * 12
-    + Number(competence.slice(5, 7)) - Number(firstMonth.slice(5, 7));
+  return createInitialRevenueEvaluator(contract.startsOn, competence)(contract);
+}
+
+/** TV and sponsorship contracts in one career share their origin and candidate payment dates. */
+export function createInitialRevenueEvaluator(startsOn: string, competence: string):
+  (contract: Omit<InitialRevenueContract, 'startsOn'>) => RecurringInstallment | null {
+  let calendar: { bounds: ReturnType<typeof monthBounds>; approximate: number; dates: Map<number, string> } | undefined;
+  return contract => {
+    if (!calendar) {
+      assertCalendarDate(startsOn);
+      const bounds = monthBounds(competence);
+      const firstMonth = startsOn.slice(0, 7);
+      const approximate = (Number(competence.slice(0, 4)) - Number(firstMonth.slice(0, 4))) * 12
+        + Number(competence.slice(5, 7)) - Number(firstMonth.slice(5, 7));
+      calendar = { bounds, approximate, dates: new Map() };
+    }
+    return evaluateInitialRevenue(contract, competence, startsOn, calendar);
+  };
+}
+
+function evaluateInitialRevenue(contract: Omit<InitialRevenueContract, 'startsOn'>, competence: string, startsOn: string,
+  calendar: { bounds: ReturnType<typeof monthBounds>; approximate: number; dates: Map<number, string> }): RecurringInstallment | null {
+  const { bounds, approximate, dates } = calendar;
   const annual = BigInt(contract.annualCents);
   if (annual < 1n || annual > POSTGRES_BIGINT_MAX) throw new FinanceInputError("Receita anual inválida.");
   if (contract.payment !== "mensal" && contract.payment !== "anual") throw new FinanceInputError("Periodicidade contratual inválida.");
   const installments = contract.payment === "mensal"
-    ? contract.monthlyCents ? null : splitContractTotal(contract.annualCents, 12) : null;
+    ? contract.monthlyCents ? null : splitContractParts(contract.annualCents, 12) : null;
   if (contract.monthlyCents && BigInt(contract.monthlyCents) * 12n !== annual) {
     throw new FinanceInputError("Parcela mensal não concilia com o valor anual.");
   }
   for (let elapsed = Math.max(0, approximate - 1); elapsed <= approximate + 1; elapsed += 1) {
     if (contract.durationMonths !== null && elapsed >= contract.durationMonths) continue;
     if (contract.payment === "anual" && elapsed % 12 !== 11) continue;
-    const nextDue = new Date(`${addCalendarMonths(contract.startsOn, elapsed + 1)}T00:00:00.000Z`);
-    nextDue.setUTCDate(nextDue.getUTCDate() - 1);
-    const dueDate = nextDue.toISOString().slice(0, 10);
+    let dueDate = dates.get(elapsed);
+    if (dueDate === undefined) {
+      const nextDue = new Date(`${addCalendarMonths(startsOn, elapsed + 1)}T00:00:00.000Z`);
+      nextDue.setUTCDate(nextDue.getUTCDate() - 1);
+      dueDate = nextDue.toISOString().slice(0, 10);
+      dates.set(elapsed, dueDate);
+    }
     if (dueDate < bounds.start || dueDate >= bounds.end) continue;
     const amountCents = contract.payment === "mensal"
-      ? contract.monthlyCents ?? installments![elapsed % 12]!
+      ? contract.monthlyCents ?? (installments!.basic + (BigInt(elapsed % 12) < installments!.remainder ? 1n : 0n)).toString()
       : contract.annualCents;
     if (!/^\d+$/.test(amountCents) || BigInt(amountCents) < 1n) throw new FinanceInputError("Parcela contratual inválida.");
     return { competence, dueDate, amountCents, installmentNumber: contract.payment === "mensal" ? elapsed + 1 : Math.floor(elapsed / 12) + 1 };
