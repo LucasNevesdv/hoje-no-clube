@@ -2327,6 +2327,18 @@
       "cupWinnerEighth": {
         "origin": "Lucas · 29/12/2026",
         "reason": "O oitavo campeão da copa conserva a vaga direta. O sexto o substitui na semifinal contra o terceiro. Adaptação expressa ao art. 19.7."
+      },
+      "ineligibleCupWinner": {
+        "decisionRef": "Lucas-2026-12-29-copa-inelegivel",
+        "when": "cup_winner_ineligible",
+        "priority": [
+          "eligible_cup_runner_up",
+          "next_eligible_league_club"
+        ],
+        "skipEqualOrHigher": true,
+        "redistributeLowerSlot": true,
+        "oneSlotPerClub": true,
+        "scope": "Vale para toda associação com vaga continental pela Copa. Se o campeão elegível já tem vaga igual ou superior, aplicar a regra nacional de sobreposição."
       }
     },
     "officialChampionAwards": {

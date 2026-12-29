@@ -1,0 +1,3351 @@
+{
+  "countryId": "p_26ca4975848743b8",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "historicalClubs": [
+    {
+      "name": "Shakhtyor Soligorsk",
+      "competitionId": "by-top",
+      "seasonLabel": "2005",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witrchamp.html",
+        "edition": "2005",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Shakhtyor Soligorsk",
+      "competitionId": "by-top",
+      "seasonLabel": "2020",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witrchamp.html",
+        "edition": "2020",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Shakhtyor Soligorsk",
+      "competitionId": "by-top",
+      "seasonLabel": "2021",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witrchamp.html",
+        "edition": "2021",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Dinamo-2 Minsk (Dinamo-93)",
+      "competitionId": "by-first",
+      "seasonLabel": "1992",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr2champ.html",
+        "edition": "1992",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Transmash Mogilev",
+      "competitionId": "by-first",
+      "seasonLabel": "1996",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr2champ.html",
+        "edition": "1996",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Kommunalnik Slonim",
+      "competitionId": "by-first",
+      "seasonLabel": "1999",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr2champ.html",
+        "edition": "1999",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Darida Minsk Raion",
+      "competitionId": "by-first",
+      "seasonLabel": "2002",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr2champ.html",
+        "edition": "2002",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Lokomotiv Minsk",
+      "competitionId": "by-first",
+      "seasonLabel": "2004",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr2champ.html",
+        "edition": "2004",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Savit Mogilev",
+      "competitionId": "by-first",
+      "seasonLabel": "2007",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr2champ.html",
+        "edition": "2007",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Granit Mikashevichi",
+      "competitionId": "by-first",
+      "seasonLabel": "2014",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr2champ.html",
+        "edition": "2014",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Luch Minsk",
+      "competitionId": "by-first",
+      "seasonLabel": "2017",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr2champ.html",
+        "edition": "2017",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Sputnik Rechitsa",
+      "competitionId": "by-first",
+      "seasonLabel": "2020",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/Belarusian_First_League",
+        "edition": "2020",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Smena Minsk",
+      "competitionId": "by-second",
+      "seasonLabel": "1992",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "1992",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Brestbytkhim Brest",
+      "competitionId": "by-second",
+      "seasonLabel": "1992/93",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "1992/93",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Kardan-Flyers Grodno",
+      "competitionId": "by-second",
+      "seasonLabel": "1993/94",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "1993/94",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Fomalgaut Borisov",
+      "competitionId": "by-second",
+      "seasonLabel": "1994/95",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "1994/95",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "MPKC-2 Mozyr",
+      "competitionId": "by-second",
+      "seasonLabel": "1995",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "1995",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Veino Mogilev",
+      "competitionId": "by-second",
+      "seasonLabel": "1996",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "1996",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Dinamo-Energo Vitebsk",
+      "competitionId": "by-second",
+      "seasonLabel": "1997",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "1997",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Granit Mikashevichi",
+      "competitionId": "by-second",
+      "seasonLabel": "1998",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "1998",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Traktor Minsk",
+      "competitionId": "by-second",
+      "seasonLabel": "1999",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "1999",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "FC Luninets",
+      "competitionId": "by-second",
+      "seasonLabel": "1999",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "1999",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Darida Stalbtsy",
+      "competitionId": "by-second",
+      "seasonLabel": "2000",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "2000",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Lokomotiv Minsk",
+      "competitionId": "by-second",
+      "seasonLabel": "2001",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "2001",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "MTZ-RIPO Minsk",
+      "competitionId": "by-second",
+      "seasonLabel": "2002",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "2002",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Smena Minsk",
+      "competitionId": "by-second",
+      "seasonLabel": "2004",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "2004",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Torpedo-SKA Minsk",
+      "competitionId": "by-second",
+      "seasonLabel": "2005",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "2005",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Dinamo-Belcard Grodno",
+      "competitionId": "by-second",
+      "seasonLabel": "2006",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "2006",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "PMC Postavy",
+      "competitionId": "by-second",
+      "seasonLabel": "2007",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "2007",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "DSK Gomel",
+      "competitionId": "by-second",
+      "seasonLabel": "2008",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "2008",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Rudensk",
+      "competitionId": "by-second",
+      "seasonLabel": "2009",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "2009",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Gorodeya",
+      "competitionId": "by-second",
+      "seasonLabel": "2010",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "2010",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Smolevichi-STI",
+      "competitionId": "by-second",
+      "seasonLabel": "2012",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "2012",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Gomelzheldortrans",
+      "competitionId": "by-second",
+      "seasonLabel": "2013",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "2013",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Luch Minsk",
+      "competitionId": "by-second",
+      "seasonLabel": "2015",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "2015",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "UAS Zhitkovichi",
+      "competitionId": "by-second",
+      "seasonLabel": "2017",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "2017",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Rukh Brest",
+      "competitionId": "by-second",
+      "seasonLabel": "2018",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witr3champ.html",
+        "edition": "2018",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Partizan Soligorsk",
+      "competitionId": "by-second",
+      "seasonLabel": "2023",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://2liga.by/all-winners/",
+        "edition": "2023",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Isloch-2",
+      "competitionId": "by-second",
+      "seasonLabel": "2026",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://2liga.by/all-winners/",
+        "edition": "2026",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Dinamo-93 Minsk",
+      "competitionId": "by-cup",
+      "seasonLabel": "1994/95",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witrcuphist.html",
+        "edition": "1994/95",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Shakhtyor Soligorsk",
+      "competitionId": "by-cup",
+      "seasonLabel": "2003/04",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witrcuphist.html",
+        "edition": "2003/04",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "MTZ-RIPO Minsk",
+      "competitionId": "by-cup",
+      "seasonLabel": "2004/05",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witrcuphist.html",
+        "edition": "2004/05",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "MTZ-RIPO Minsk",
+      "competitionId": "by-cup",
+      "seasonLabel": "2007/08",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witrcuphist.html",
+        "edition": "2007/08",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Shakhtyor Soligorsk",
+      "competitionId": "by-cup",
+      "seasonLabel": "2013/14",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witrcuphist.html",
+        "edition": "2013/14",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Shakhtyor Soligorsk",
+      "competitionId": "by-cup",
+      "seasonLabel": "2018/19",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesw/witrcuphist.html",
+        "edition": "2018/19",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Shakhtyor Soligorsk",
+      "competitionId": "by-super",
+      "seasonLabel": "2021",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+        "edition": "2021",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Shakhtyor Soligorsk",
+      "competitionId": "by-super",
+      "seasonLabel": "2023",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+        "edition": "2023",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    }
+  ],
+  "coverage": {
+    "scope": "Desde 1992 até dezembro de 2026. Liga, segunda, terceira (incluindo séries), Copa até 2025/26, Supercopa até 2026 e Copa da Federação de 2007. RSSSF — Yevgeniy Shtutin, Erlan Manaschev, Karel Stokkermans e Roberto Di Maggio.",
+    "lineage": [
+      {
+        "note": "O título de 2022 foi retirado do Shakhtyor. Nenhum título redistribuído. O diretor do novo FK Soligorsk nega sucessão ao Shakhtyor, cujas conquistas ficam separadas. O Partizan Soligorsk também é equipe distinta.",
+        "sources": [
+          "https://rsssf.org/tablesw/witrchamp.html",
+          "https://metaratings.by/news/direktor-fk-soligorsk-nikakikh-svyazei-s-shakhterom-u-nas-net-578707/",
+          "https://by.tribuna.com/football/club/fk-soligorsk/history/"
+        ]
+      },
+      {
+        "note": "O Maxline do catálogo mudou para ML Vitebsk. O FC Vitebsk, anteriormente Lokomotiv-96 e Lokomotiv Vitebsk, é outro clube.",
+        "sources": [
+          "https://football.by/news/196642",
+          "https://en.wikipedia.org/wiki/FC_Vitebsk"
+        ]
+      },
+      {
+        "note": "O Dinamo-2 campeão de 1992 se tornou o independente Dinamo-93. Não transferir seus títulos para a reserva atual Dinamo-BGUFK. O SKA-1938 corresponde ao Zvezda-VA-BGU e Energetik-BGU.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/FC_Dinamo-93_Minsk",
+          "https://football.by/news/199324",
+          "https://by.tribuna.com/football/1113060098-energetykbdu-zmyaniu-nazvu-na-ska1938/",
+          "https://en.wikipedia.org/wiki/FC_SKA-1938_Minsk"
+        ]
+      },
+      {
+        "note": "O Dnepr de Mogilev foi recriado em 2020. Atribuição pelo histórico esportivo reconhecido desde antes da recriação, incluindo 1998 e 2012. Não inclui os títulos anteriores do Transmash nem os do Luch Minsk.",
+        "sources": [
+          "https://football.by/news/135715",
+          "https://football.by/news/179957",
+          "https://en.wikipedia.org/wiki/FC_Dnepr_Mogilev"
+        ]
+      },
+      {
+        "note": "A licença do Smena foi transferida em 2006 ao recém-criado FC Minsk. Os títulos anteriores seguem separados. O Slonim-2017 continua a vaga esportiva do Beltransgaz, por isso não herdou o título do Kommunalnik de 1999.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/FC_Minsk",
+          "https://en.wikipedia.org/wiki/FC_Minsk-2",
+          "https://en.wikipedia.org/wiki/FC_Slonim-2017"
+        ]
+      },
+      {
+        "note": "Shinnik Bobruisk é o atual Belshina. Obuvshchik corresponde ao Lida. MPKC Mozyr é o atual Slavia. Maxim-Legmash corresponde ao Orsha e Svisloch-Krovlya ao Osipovichi. O clube de Molodechno possui uma trajetória esportiva com várias designações.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/FC_Belshina_Bobruisk",
+          "https://www.kick-off.by/abff/clubs/lida.htm",
+          "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+          "https://en.wikipedia.org/wiki/FC_Orsha",
+          "https://en.wikipedia.org/wiki/FC_Osipovichi",
+          "https://en.wikipedia.org/wiki/FC_Molodechno"
+        ]
+      },
+      {
+        "note": "A Supercopa é identificada pelo ano da partida, de 2010 a 2026. Os jogos da Copa da Temporada em 1992 e 1994 ficam fora da série oficial. A Copa da Federação de 2007 é competição histórica distinta da Copa nacional.",
+        "sources": [
+          "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+          "https://www.kick-off.by/abff/1992scupf.htm",
+          "https://www.kick-off.by/abff/1994scupf.htm",
+          "https://rsssf.org/tablesw/witrcuphist.html"
+        ]
+      }
+    ],
+    "decisionRef": "DAT-007-Lucas-2026-12-29",
+    "dnepr": "Manter os títulos de 1998 e 2012 no clube atual com indicação da recriação em 2020."
+  },
+  "history": [
+    {
+      "id": "by-top-1992-title-c_dfc55176f4a33653",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dfc55176f4a33653"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "1992",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-1992-93-title-c_dfc55176f4a33653",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dfc55176f4a33653"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "1992/93",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-1993-94-title-c_dfc55176f4a33653",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dfc55176f4a33653"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "1993/94",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-1994-95-title-c_dfc55176f4a33653",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dfc55176f4a33653"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-1995-title-c_dfc55176f4a33653",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dfc55176f4a33653"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "1995",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "1995",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-1996-title-c_adfa3c7c3c15d8bb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_adfa3c7c3c15d8bb"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "1996",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "1996",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-1997-title-c_dfc55176f4a33653",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dfc55176f4a33653"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "1997",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "1997",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-1998-title-c_acccd9e1ceb4dde4",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_acccd9e1ceb4dde4"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "1998",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "1998",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-1999-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "1999",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "1999",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2000-title-c_adfa3c7c3c15d8bb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_adfa3c7c3c15d8bb"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2000",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2000",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2001-title-c_d8e716addd9c3b7e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d8e716addd9c3b7e"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2001",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2001",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2002-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2002",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2003-title-c_5e08f44d52ad16ff",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5e08f44d52ad16ff"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2003",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2004-title-c_dfc55176f4a33653",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dfc55176f4a33653"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2004",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2006-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2006",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2007-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2007",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2008-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2008",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2008",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2009-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2009",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2010-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2010",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2011-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2011",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2012-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2012",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2012",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2013-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2013",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2014-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2014",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2015-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2015",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2016-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2016",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2017-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2017",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2017",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2018-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2018",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2018",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2019-title-c_ee251ddd6fa6a726",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee251ddd6fa6a726"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2019",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2019",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2023-title-c_dfc55176f4a33653",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dfc55176f4a33653"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2023",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2023",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2024-title-c_dfc55176f4a33653",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dfc55176f4a33653"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2024",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2024",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2025-title-c_86f3a21215794c1c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_86f3a21215794c1c"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2025",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2025",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-top-2026-title-c_86f3a21215794c1c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_86f3a21215794c1c"
+      },
+      "metric": "title",
+      "competitionId": "by-top",
+      "seasonLabel": "2026",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrchamp.html",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-1992-93-title-c_d8e716addd9c3b7e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d8e716addd9c3b7e"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "1992/93",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-1993-94-title-c_917218dddf2d86c6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_917218dddf2d86c6"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "1993/94",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-1994-95-title-c_adfa3c7c3c15d8bb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_adfa3c7c3c15d8bb"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-1995-title-c_70febcb0d0d2c65b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70febcb0d0d2c65b"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "1995",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "1995",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-1997-title-c_5e08f44d52ad16ff",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5e08f44d52ad16ff"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "1997",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "1997",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-1998-title-c_917218dddf2d86c6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_917218dddf2d86c6"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "1998",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "1998",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2000-title-c_76c053efdfbdec5e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_76c053efdfbdec5e"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2000",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "2000",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2001-title-c_f1b33fb21a630d2c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f1b33fb21a630d2c"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2001",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "2001",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2003-title-c_5d19cfb64b9763af",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5d19cfb64b9763af"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2003",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2005-title-c_d8e716addd9c3b7e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d8e716addd9c3b7e"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2005",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2006-title-c_2eb6a09a5d5cf62c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2eb6a09a5d5cf62c"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2006",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2008-title-c_2eb6a09a5d5cf62c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2eb6a09a5d5cf62c"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2008",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "2008",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2009-title-c_d8e716addd9c3b7e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d8e716addd9c3b7e"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2009",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2010-title-c_5e08f44d52ad16ff",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5e08f44d52ad16ff"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2010",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2011-title-c_adfa3c7c3c15d8bb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_adfa3c7c3c15d8bb"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2011",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2012-title-c_acccd9e1ceb4dde4",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_acccd9e1ceb4dde4"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2012",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "2012",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2013-title-c_25f1aa8a3d86ecb5",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_25f1aa8a3d86ecb5"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2013",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2015-title-c_073fdefa440d7641",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_073fdefa440d7641"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2015",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2016-title-c_5e08f44d52ad16ff",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5e08f44d52ad16ff"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2016",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2018-title-c_adfa3c7c3c15d8bb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_adfa3c7c3c15d8bb"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2018",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr2champ.html",
+            "edition": "2018",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2019-title-c_d8e716addd9c3b7e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d8e716addd9c3b7e"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2019",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Belarusian_First_League",
+            "edition": "2019",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2021-title-c_2b9456658c1ed800",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2b9456658c1ed800"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2021",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Belarusian_First_League",
+            "edition": "2021",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2022-title-c_70febcb0d0d2c65b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70febcb0d0d2c65b"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2022",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Belarusian_First_League",
+            "edition": "2022",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2023-title-c_2b9456658c1ed800",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2b9456658c1ed800"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2023",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Belarusian_First_League",
+            "edition": "2023",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2024-title-c_76c053efdfbdec5e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_76c053efdfbdec5e"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2024",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Belarusian_First_League",
+            "edition": "2024",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2025-title-c_88ffad12ef7fc588",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_88ffad12ef7fc588"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2025",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Belarusian_First_League",
+            "edition": "2025",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first-2026-title-c_7c2d09d5e7be0c14",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7c2d09d5e7be0c14"
+      },
+      "metric": "title",
+      "competitionId": "by-first",
+      "seasonLabel": "2026",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://kick-off.by/abff/2026d2.htm",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second-1994-95-title-c_70febcb0d0d2c65b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70febcb0d0d2c65b"
+      },
+      "metric": "title",
+      "competitionId": "by-second",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr3champ.html",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second-1995-title-c_46fd4b6c7f5e268d",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_46fd4b6c7f5e268d"
+      },
+      "metric": "title",
+      "competitionId": "by-second",
+      "seasonLabel": "1995",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr3champ.html",
+            "edition": "1995",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second-1996-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-second",
+      "seasonLabel": "1996",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr3champ.html",
+            "edition": "1996",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second-1997-title-c_059b69d2ba1aea63",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_059b69d2ba1aea63"
+      },
+      "metric": "title",
+      "competitionId": "by-second",
+      "seasonLabel": "1997",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr3champ.html",
+            "edition": "1997",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second-1998-title-c_f22de84386a52496",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f22de84386a52496"
+      },
+      "metric": "title",
+      "competitionId": "by-second",
+      "seasonLabel": "1998",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr3champ.html",
+            "edition": "1998",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second-2003-title-c_88ffad12ef7fc588",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_88ffad12ef7fc588"
+      },
+      "metric": "title",
+      "competitionId": "by-second",
+      "seasonLabel": "2003",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr3champ.html",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second-2011-title-c_917218dddf2d86c6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_917218dddf2d86c6"
+      },
+      "metric": "title",
+      "competitionId": "by-second",
+      "seasonLabel": "2011",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr3champ.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second-2014-title-c_88ffad12ef7fc588",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_88ffad12ef7fc588"
+      },
+      "metric": "title",
+      "competitionId": "by-second",
+      "seasonLabel": "2014",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr3champ.html",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second-2016-title-c_b421351674f962b0",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b421351674f962b0"
+      },
+      "metric": "title",
+      "competitionId": "by-second",
+      "seasonLabel": "2016",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witr3champ.html",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second-2019-title-c_2b9456658c1ed800",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2b9456658c1ed800"
+      },
+      "metric": "title",
+      "competitionId": "by-second",
+      "seasonLabel": "2019",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Belarusian_Second_League",
+            "edition": "2019",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second-2020-title-c_acccd9e1ceb4dde4",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_acccd9e1ceb4dde4"
+      },
+      "metric": "title",
+      "competitionId": "by-second",
+      "seasonLabel": "2020",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Belarusian_Second_League",
+            "edition": "2020",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second-2021-title-c_e5875192ee5d5cb5",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e5875192ee5d5cb5"
+      },
+      "metric": "title",
+      "competitionId": "by-second",
+      "seasonLabel": "2021",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://2liga.by/all-winners/",
+            "edition": "2021",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second-2022-title-c_7c2d09d5e7be0c14",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7c2d09d5e7be0c14"
+      },
+      "metric": "title",
+      "competitionId": "by-second",
+      "seasonLabel": "2022",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://2liga.by/all-winners/",
+            "edition": "2022",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second-2024-title-c_fa0a8fd027b6677f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_fa0a8fd027b6677f"
+      },
+      "metric": "title",
+      "competitionId": "by-second",
+      "seasonLabel": "2024",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://2liga.by/all-winners/",
+            "edition": "2024",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second-2025-title-c_f22de84386a52496",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f22de84386a52496"
+      },
+      "metric": "title",
+      "competitionId": "by-second",
+      "seasonLabel": "2025",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://2liga.by/all-winners/",
+            "edition": "2025",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-1992-title-c_dfc55176f4a33653",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dfc55176f4a33653"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "1992",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-1992-93-title-c_67776be648ef5fff",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_67776be648ef5fff"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "1992/93",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-1993-94-title-c_dfc55176f4a33653",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dfc55176f4a33653"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "1993/94",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-1995-96-title-c_adfa3c7c3c15d8bb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_adfa3c7c3c15d8bb"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "1995/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-1996-97-title-c_d8e716addd9c3b7e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d8e716addd9c3b7e"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "1996/97",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-1997-98-title-c_5d19cfb64b9763af",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5d19cfb64b9763af"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "1997/98",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-1998-99-title-c_d8e716addd9c3b7e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d8e716addd9c3b7e"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "1998/99",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-1999-00-title-c_adfa3c7c3c15d8bb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_adfa3c7c3c15d8bb"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2000-01-title-c_d8e716addd9c3b7e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d8e716addd9c3b7e"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2000/01",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2001-02-title-c_5e08f44d52ad16ff",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5e08f44d52ad16ff"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2001/02",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2002-03-title-c_dfc55176f4a33653",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dfc55176f4a33653"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2002/03",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2002/03",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2005-06-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2005/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2006-07-title-c_ee251ddd6fa6a726",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee251ddd6fa6a726"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2006/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2008-09-title-c_70febcb0d0d2c65b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70febcb0d0d2c65b"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2008/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2009-10-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2010-11-title-c_5e08f44d52ad16ff",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5e08f44d52ad16ff"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2011-12-title-c_70febcb0d0d2c65b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70febcb0d0d2c65b"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2011/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2012-13-title-c_2eb6a09a5d5cf62c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2eb6a09a5d5cf62c"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2014-15-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2015-16-title-c_f1b33fb21a630d2c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f1b33fb21a630d2c"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2016-17-title-c_ee251ddd6fa6a726",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee251ddd6fa6a726"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2017-18-title-c_ee251ddd6fa6a726",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee251ddd6fa6a726"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2019-20-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2019/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2020-21-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2021-22-title-c_5e08f44d52ad16ff",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5e08f44d52ad16ff"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2022-23-title-c_f1b33fb21a630d2c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f1b33fb21a630d2c"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2023-24-title-c_67776be648ef5fff",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_67776be648ef5fff"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2024-25-title-c_67776be648ef5fff",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_67776be648ef5fff"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup-2025-26-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-cup",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super-2010-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-super",
+      "seasonLabel": "2010",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super-2011-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-super",
+      "seasonLabel": "2011",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super-2012-title-c_5e08f44d52ad16ff",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5e08f44d52ad16ff"
+      },
+      "metric": "title",
+      "competitionId": "by-super",
+      "seasonLabel": "2012",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+            "edition": "2012",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super-2013-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-super",
+      "seasonLabel": "2013",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super-2014-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-super",
+      "seasonLabel": "2014",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super-2015-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-super",
+      "seasonLabel": "2015",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super-2016-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-super",
+      "seasonLabel": "2016",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super-2017-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-super",
+      "seasonLabel": "2017",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+            "edition": "2017",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super-2018-title-c_ee251ddd6fa6a726",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee251ddd6fa6a726"
+      },
+      "metric": "title",
+      "competitionId": "by-super",
+      "seasonLabel": "2018",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+            "edition": "2018",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super-2019-title-c_ee251ddd6fa6a726",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee251ddd6fa6a726"
+      },
+      "metric": "title",
+      "competitionId": "by-super",
+      "seasonLabel": "2019",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+            "edition": "2019",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super-2020-title-c_ee251ddd6fa6a726",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee251ddd6fa6a726"
+      },
+      "metric": "title",
+      "competitionId": "by-super",
+      "seasonLabel": "2020",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+            "edition": "2020",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super-2022-title-c_b86a1649b2fd3d6f",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b86a1649b2fd3d6f"
+      },
+      "metric": "title",
+      "competitionId": "by-super",
+      "seasonLabel": "2022",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+            "edition": "2022",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super-2024-title-c_f1b33fb21a630d2c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f1b33fb21a630d2c"
+      },
+      "metric": "title",
+      "competitionId": "by-super",
+      "seasonLabel": "2024",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+            "edition": "2024",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super-2025-title-c_dfc55176f4a33653",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dfc55176f4a33653"
+      },
+      "metric": "title",
+      "competitionId": "by-super",
+      "seasonLabel": "2025",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+            "edition": "2025",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super-2026-title-c_67776be648ef5fff",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_67776be648ef5fff"
+      },
+      "metric": "title",
+      "competitionId": "by-super",
+      "seasonLabel": "2026",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesw/witrnewsupcuphist.html",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-federation-2007-title-c_70febcb0d0d2c65b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_70febcb0d0d2c65b"
+      },
+      "metric": "title",
+      "competitionId": "by-federation",
+      "seasonLabel": "2007",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    }
+  ]
+}

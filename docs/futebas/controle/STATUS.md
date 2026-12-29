@@ -121,7 +121,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | DAT-004 | APROVADA | [Áustria](../../entregas/DAT-004.md) | 12 + 16, 274 títulos, Copa com 64 clubes, 85 novas decisões, quatro reutilizadas e 31 pares preservados. |
 | DAT-005 | APROVADA | [Azerbaijão](../../entregas/DAT-005.md) | 12 + 10, Copa com 34 clubes, 71 títulos vinculados e um histórico separado, 65 novas decisões, duas reutilizadas e 52 pares preservados. |
 | DAT-006 | APROVADA | [Bélgica](../../entregas/DAT-006.md) | 18 + 15, 257 títulos, 128 decisões novas, cinco reutilizadas e 62 pares preservados. |
-| DAT-007 | EM_ANDAMENTO | — | — |
+| DAT-007 | PRONTA_PARA_REVISAO | [Bielorrússia](../../entregas/DAT-007.md) | 16 + 18 em 2027, dois elencos complementares, 119 títulos, 53 decisões novas, uma reutilizada e 59 pares separados. |
 | DAT-008 | NAO_INICIADA | — | — |
 | DAT-009 | NAO_INICIADA | — | — |
 | DAT-010 | NAO_INICIADA | — | — |
@@ -228,3 +228,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 **Retomada no PC T, 16/12/2026:** `homologação` foi sincronizada por fast-forward ao HEAD `02d8a0f401971aa5f56a55a99c15f13319285745`, cujo [workflow #61](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/49720532241) passou. Lucas autorizou expressamente o [aceite técnico da TASK-023](../../decisoes/2026-12-16-aceite-tecnico-task-023.md), sem aceite visual. A [preparação local](../../entregas/evidencias/TASK-024/preparacao-pc-t.md) identificou e preservou os clusters originais na porta 5432 e QA isolado na porta 5433; migrations incrementais 0025–0027 foram aplicadas, e o catálogo oficial preparado foi reutilizado. TASK-023 `APROVADA`; TASK-024 `EM_ANDAMENTO`, sem aceite; TASK-025 `NAO_INICIADA`.
 
 **Fechamento técnico TASK-024, 16/12/2026:** implementação e evidências no [relatório](../../entregas/TASK-024.md), 219/219 testes locais, 18/18 E2E Chromium, prova oficial opt-in 1/1, lint/tipos/arquitetura/build e [Actions #62 do commit de produto `fc783ab`](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/49842302222) aprovados. Migrations 0028–0029 aplicadas incrementalmente; catálogos, saves e duas cópias originais preservados. [Revisor independente](../../entregas/evidencias/TASK-024/parecer-revisor.md): não bloqueia com ressalvas. TASK-024 `PRONTA_PARA_REVISAO`, **sem aceite de Lucas**; TASK-025 `NAO_INICIADA`. O commit documental final será conferido em CI separada.
+
+## Regra permanente das DAT e CON · 29/12/2026
+
+Lucas definiu para todos os países que, quando o campeão da Copa for inelegível para a vaga continental, o vice elegível tem prioridade. Se o vice também for inelegível ou já tiver vaga igual ou superior, passar ao próximo clube elegível da liga. Repassar eventual vaga inferior sem duplicar participantes. Preservar a regra nacional de sobreposição quando o campeão for elegível e já possuir vaga igual ou superior. Aplicar nas próximas entregas em nationalRules.europe.ineligibleCupWinner ou equivalente continental. Referência Lucas-2026-12-29-copa-inelegivel.

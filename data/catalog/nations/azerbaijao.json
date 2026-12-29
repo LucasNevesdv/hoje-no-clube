@@ -2316,7 +2316,7 @@
     },
     "europe": {
       "base": "Campeão na Champions, campeão da Copa na Europa League, segundo e terceiro na Conference League.",
-      "cascade": "Se o campeão da Copa terminou em segundo ou terceiro, ocupa a vaga da Europa League e o quarto entra na Conference. Se o campeão nacional fizer a dobradinha, o vice disputa a Europa League e o terceiro e quarto a Conference. Eventuais indisponibilidades passam aos melhores restantes por ordem esportiva.",
+      "cascade": "Se o campeão da Copa terminou em segundo ou terceiro, ocupa a vaga da Europa League e o quarto entra na Conference. Se o campeão nacional fizer a dobradinha, o vice disputa a Europa League e o terceiro e quarto a Conference. Se o campeão da Copa for inelegível, chamar primeiro o vice elegível da Copa e depois a liga. Outras indisponibilidades passam aos melhores restantes por ordem esportiva.",
       "decisionRef": "DAT-005-Lucas-2026-12-29",
       "applyLicensing": false,
       "integrationTask": "CON-001",
@@ -2339,7 +2339,19 @@
           "consultedAt": "2026-12-29",
           "confidence": "medium"
         }
-      ]
+      ],
+      "ineligibleCupWinner": {
+        "decisionRef": "Lucas-2026-12-29-copa-inelegivel",
+        "when": "cup_winner_ineligible",
+        "priority": [
+          "eligible_cup_runner_up",
+          "next_eligible_league_club"
+        ],
+        "skipEqualOrHigher": true,
+        "redistributeLowerSlot": true,
+        "oneSlotPerClub": true,
+        "scope": "Vale para toda associação com vaga continental pela Copa. Se o campeão elegível já tem vaga igual ou superior, aplicar a regra nacional de sobreposição."
+      }
     },
     "gameAwards": [
       {

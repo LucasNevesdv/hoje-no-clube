@@ -2383,7 +2383,7 @@
         "UECL"
       ],
       "cup": "UEL",
-      "cascade": "Campeão sub-23 inelegível passa a vaga ao vice da Copa se elegível e sem vaga igual ou superior, depois à liga. Se o campeão elegível já tiver vaga superior, repassar à liga. Elevar vagas inferiores e completar pela liga, sem duplicações.",
+      "cascade": "Campeão inelegível, inclusive sub-23 passa a vaga ao vice da Copa se elegível e sem vaga igual ou superior, depois à liga. Se o campeão elegível já tiver vaga superior, repassar à liga. Elevar vagas inferiores e completar pela liga, sem duplicações.",
       "integrationTask": "CON-001",
       "source": {
         "url": "https://www.proleague.be/nieuws/qanda-wat-verandert-er-aan-het-competitieformat",
@@ -2391,7 +2391,19 @@
         "consultedAt": "2026-12-29",
         "confidence": "high"
       },
-      "scope": "Posições 1–4 e Copa. Rodadas de entrada e redistribuições UEFA externas pertencem à CON-001."
+      "scope": "Posições 1–4 e Copa. Rodadas de entrada e redistribuições UEFA externas pertencem à CON-001.",
+      "ineligibleCupWinner": {
+        "decisionRef": "Lucas-2026-12-29-copa-inelegivel",
+        "when": "cup_winner_ineligible",
+        "priority": [
+          "eligible_cup_runner_up",
+          "next_eligible_league_club"
+        ],
+        "skipEqualOrHigher": true,
+        "redistributeLowerSlot": true,
+        "oneSlotPerClub": true,
+        "scope": "Vale para toda associação com vaga continental pela Copa. Se o campeão elegível já tem vaga igual ou superior, aplicar a regra nacional de sobreposição."
+      }
     },
     "gameAwards": [
       {

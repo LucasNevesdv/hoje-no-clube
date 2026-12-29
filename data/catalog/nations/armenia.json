@@ -2254,7 +2254,7 @@
         "terceiro",
         "campeão da Copa"
       ],
-      "cascade": "Se o vencedor da Copa for do top 3, entra o quarto. Recusa, falta de licença UEFA ou vaga do BKMA repassam o lugar ao próximo elegível. Rodadas de entrada dependem da UEFA.",
+      "cascade": "Se o vencedor da Copa for do top 3, entra o quarto. Para campeão da Copa inelegível, priorizar o vice elegível e depois a liga. Demais impedimentos seguem a ordem da liga. Rodadas de entrada dependem da UEFA.",
       "integrationTask": "CON-001",
       "excludedClubIds": [
         "c_c8b58fd72803bbf5",
@@ -2275,7 +2275,19 @@
           "consultedAt": "2026-12-29",
           "confidence": "high"
         }
-      ]
+      ],
+      "ineligibleCupWinner": {
+        "decisionRef": "Lucas-2026-12-29-copa-inelegivel",
+        "when": "cup_winner_ineligible",
+        "priority": [
+          "eligible_cup_runner_up",
+          "next_eligible_league_club"
+        ],
+        "skipEqualOrHigher": true,
+        "redistributeLowerSlot": true,
+        "oneSlotPerClub": true,
+        "scope": "Vale para toda associação com vaga continental pela Copa. Se o campeão elegível já tem vaga igual ou superior, aplicar a regra nacional de sobreposição."
+      }
     },
     "gameSquad": {
       "maxRoster": 50,

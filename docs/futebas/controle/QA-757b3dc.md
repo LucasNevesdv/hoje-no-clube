@@ -349,3 +349,9 @@ Validação de dados. O contrato v1 não executa as extensões nacionais, o hist
 A TASK-007 aceitou o catálogo belga, o conjunto com histórico e os seis países com 1.245 títulos. O ID histórico inválido retornou reference.club. Conferidos IDs de divisão, premiações por colocação, contagem de jogos das ligas, recintos e unicidade das entradas da Copa. As adaptações estão identificadas no relatório. Não foram executados sorteios, jogos, carreiras, CI ou E2E. A execução das extensões nacionais cabe ao motor.
 
 Revisão da DAT-006 após decisões de Lucas. Conferidos 52 participantes únicos (33 cadastrados e 19 externos), quatro confrontos preliminares, 51 confrontos e 53 partidas. Principal e reserva podem coexistir. Vice elegível recebe prioridade se o campeão da Copa for sub-23. Final na primeira data livre após o encerramento da liga e dos playoffs. Validações isolada, com histórico e conjunta repetidas com sucesso, incluindo rejeição da referência inválida. Nenhum sorteio ou partida executado.
+
+### DAT-007 · Bielorrússia · 29/12/2026
+
+[Relatório](../../entregas/DAT-007.md). PostgreSQL isolado, 96 países, 200 divisões e grupos, 3.326 clubes e 78.405 ocorrências originais. TASK-006 com 53 decisões novas, uma anterior e 59 pares sem união. Reaplicações reconhecidas, 46 vínculos distintos selecionados nos grupos unidos. TASK-007 validou catálogo, histórico e sete países com 1.364 títulos. Controle negativo com reference.club. Conferência separada dos 50 atletas do complemento, movimentação de 2027, 11 reposições previstas e duas edições da Copa. Não houve execução de carreira, sorteios, simulação de jogos ou importação dos 50 no banco de origem.
+
+Regra mundial do vice elegível registrada nos sete catálogos. A conferência de priority usa a ordem eligible_cup_runner_up e next_eligible_league_club. A execução pelo motor não faz parte desta validação.

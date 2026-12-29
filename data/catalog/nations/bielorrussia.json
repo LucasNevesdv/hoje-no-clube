@@ -1,0 +1,2656 @@
+{
+  "schemaVersion": "futebas-sports-catalog-v1",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "confederations": [
+    {
+      "id": "uefa",
+      "name": "UEFA",
+      "evidence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "associations": [
+    {
+      "id": "abff",
+      "name": "Belarus Football Federation",
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "memberCountryIds": {
+        "status": "confirmed",
+        "value": [
+          "p_26ca4975848743b8"
+        ],
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "countryAssociationMappings": [
+    {
+      "countryId": "p_26ca4975848743b8",
+      "associationId": {
+        "status": "confirmed",
+        "value": "abff",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "competitions": [
+    {
+      "id": "by-top",
+      "name": "Vysshaya Liha",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_26ca4975848743b8",
+      "associationId": {
+        "status": "confirmed",
+        "value": "abff",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.kick-off.by/abff/2026d1.htm",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-first",
+      "name": "Pershaya Liha",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_26ca4975848743b8",
+      "associationId": {
+        "status": "confirmed",
+        "value": "abff",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://kick-off.by/abff/2026d2.htm",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-cup",
+      "name": "Kubak Belarusi",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_26ca4975848743b8",
+      "associationId": {
+        "status": "confirmed",
+        "value": "abff",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://football.by/news/217888",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-super",
+      "name": "Superkubak Belarusi",
+      "kind": "super_cup",
+      "scope": "national",
+      "countryId": "p_26ca4975848743b8",
+      "associationId": {
+        "status": "confirmed",
+        "value": "abff",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://by.tribuna.com/be/football/1113098406-ml-i-bate-zgulyayucz-u-matchy-za-superkubak-belarusi2027/",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-second",
+      "name": "Druhaya Liha",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_26ca4975848743b8",
+      "associationId": {
+        "status": "confirmed",
+        "value": "abff",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://football.by/news/225036",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "by-federation",
+      "name": "Kubak Federatsyi",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_26ca4975848743b8",
+      "associationId": {
+        "status": "confirmed",
+        "value": "abff",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesw/witrcuphist.html",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    }
+  ],
+  "editions": [
+    {
+      "id": "by-top-2027",
+      "competitionId": "by-top",
+      "seasonLabel": "2027",
+      "calendar": {
+        "kind": "annual",
+        "startYear": 2027,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": "2027-03-20"
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": "2027-11-28"
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2027-03-20",
+                "endDate": "2027-11-28"
+              }
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": [
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-12",
+              "endDate": "2027-03-19"
+            },
+            {
+              "name": "Verão",
+              "startDate": "2027-07-04",
+              "endDate": "2027-08-14"
+            }
+          ]
+        }
+      },
+      "divisionLevel": {
+        "countryId": "p_26ca4975848743b8",
+        "pyramidLevel": 1,
+        "sourceDivisionRecordIds": [
+          "d_c21dd1933c30d1bf"
+        ]
+      },
+      "participantRoutes": [
+        {
+          "id": "by-top-2027-entry",
+          "slots": 16,
+          "source": {
+            "kind": "club_ids",
+            "clubIds": [
+              "c_86f3a21215794c1c",
+              "c_dfc55176f4a33653",
+              "c_073fdefa440d7641",
+              "c_ee251ddd6fa6a726",
+              "c_67776be648ef5fff",
+              "c_5e08f44d52ad16ff",
+              "c_5d19cfb64b9763af",
+              "c_f1b33fb21a630d2c",
+              "c_2eb6a09a5d5cf62c",
+              "c_adfa3c7c3c15d8bb",
+              "c_88ffad12ef7fc588",
+              "c_acccd9e1ceb4dde4",
+              "c_d8e716addd9c3b7e",
+              "c_2b9456658c1ed800",
+              "c_7c2d09d5e7be0c14",
+              "c_917218dddf2d86c6"
+            ]
+          }
+        }
+      ],
+      "format": "round_robin",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Vysshaya Liha",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "table",
+              "name": "Vysshaya Liha",
+              "sourceDivisionRecordIds": [
+                "d_c21dd1933c30d1bf"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "head_to_head_points",
+              "other_configured",
+              "head_to_head_goal_difference",
+              "head_to_head_goals_for",
+              "goal_difference",
+              "wins",
+              "goals_for",
+              "red_cards",
+              "yellow_cards",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "relegation",
+          "from": {
+            "countryId": "p_26ca4975848743b8",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_c21dd1933c30d1bf"
+            ]
+          },
+          "to": {
+            "countryId": "p_26ca4975848743b8",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_c760f38c04e71821"
+            ]
+          },
+          "count": 2,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              15,
+              16
+            ]
+          },
+          "evidence": {
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://www.kick-off.by/abff/2026d1.htm",
+                "edition": "2026",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "decisionRef": "DAT-007-Lucas-2026-12-29",
+        "rationale": "Configuração do jogo. Janela adicional somente em prorrogação.",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.kick-off.by/abff/2026d1.htm",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://football.by/news/220272",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 65220000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 62940000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 60600000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 58180000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 55670000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 53070000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 50360000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 47530000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 44540000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 41390000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 38030000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 34400000
+              }
+            },
+            {
+              "position": 13,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 30420000
+              }
+            },
+            {
+              "position": 14,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 25970000
+              }
+            },
+            {
+              "position": 15,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 20780000
+              }
+            },
+            {
+              "position": 16,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 14190000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "by-first-2027",
+      "competitionId": "by-first",
+      "seasonLabel": "2027",
+      "calendar": {
+        "kind": "annual",
+        "startYear": 2027,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": "2027-04-03"
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": "2027-11-22"
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2027-04-03",
+                "endDate": "2027-11-22"
+              }
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": [
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-12",
+              "endDate": "2027-03-19"
+            },
+            {
+              "name": "Verão",
+              "startDate": "2027-07-04",
+              "endDate": "2027-08-14"
+            }
+          ]
+        }
+      },
+      "divisionLevel": {
+        "countryId": "p_26ca4975848743b8",
+        "pyramidLevel": 2,
+        "sourceDivisionRecordIds": [
+          "d_c760f38c04e71821"
+        ]
+      },
+      "participantRoutes": [
+        {
+          "id": "by-first-2027-entry",
+          "slots": 18,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_c760f38c04e71821"
+          }
+        }
+      ],
+      "format": "round_robin",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Pershaya Liha",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "table",
+              "name": "Pershaya Liha",
+              "sourceDivisionRecordIds": [
+                "d_c760f38c04e71821"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "head_to_head_goals_for",
+              "goal_difference",
+              "wins",
+              "goals_for",
+              "red_cards",
+              "yellow_cards",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "promotion",
+          "from": {
+            "countryId": "p_26ca4975848743b8",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_c760f38c04e71821"
+            ]
+          },
+          "to": {
+            "countryId": "p_26ca4975848743b8",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_c21dd1933c30d1bf"
+            ]
+          },
+          "count": 2,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              1,
+              2
+            ]
+          },
+          "evidence": {
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://kick-off.by/abff/2026d2.htm",
+                "edition": "2026",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "decisionRef": "DAT-007-Lucas-2026-12-29",
+        "rationale": "Configuração do jogo. Janela adicional somente em prorrogação.",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        }
+      },
+      "sources": [
+        {
+          "url": "https://kick-off.by/abff/2026d2.htm",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://football.by/news/220272",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 14620000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 14170000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 13710000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 13230000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 12740000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 12230000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 11700000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 11150000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 10580000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 9990000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 9360000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 8700000
+              }
+            },
+            {
+              "position": 13,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 7990000
+              }
+            },
+            {
+              "position": 14,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 7230000
+              }
+            },
+            {
+              "position": 15,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 6390000
+              }
+            },
+            {
+              "position": 16,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 5460000
+              }
+            },
+            {
+              "position": 17,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 4370000
+              }
+            },
+            {
+              "position": 18,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 2980000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "by-cup-2026",
+      "competitionId": "by-cup",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Retomada nas quartas em março. Não refazer fases encerradas.",
+          "value": "2027-03-01"
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": "2027-05-31"
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": [
+            {
+              "phaseId": "qf",
+              "period": {
+                "startDate": "2027-03-01",
+                "endDate": "2027-03-19"
+              }
+            },
+            {
+              "phaseId": "sf",
+              "period": {
+                "startDate": "2027-04-01",
+                "endDate": "2027-04-30"
+              }
+            },
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-05-10",
+                "endDate": "2027-05-31"
+              }
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": [
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-12",
+              "endDate": "2027-03-19"
+            },
+            {
+              "name": "Verão",
+              "startDate": "2027-07-04",
+              "endDate": "2027-08-14"
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "by-cup-2026-entry",
+          "slots": 8,
+          "source": {
+            "kind": "club_ids",
+            "clubIds": [
+              "c_acccd9e1ceb4dde4",
+              "c_adfa3c7c3c15d8bb",
+              "c_5d19cfb64b9763af",
+              "c_86f3a21215794c1c",
+              "c_b86a1649b2fd3d6f",
+              "c_2eb6a09a5d5cf62c",
+              "c_88ffad12ef7fc588",
+              "c_67776be648ef5fff"
+            ]
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "qf",
+          "name": "Quartas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "qf-g",
+              "name": "Quartas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Prorrogação na Copa ao fim da eliminatória empatada. Supercopa vai direto aos pênaltis.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Persistindo igualdade.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "sf",
+          "name": "Semifinais",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "sf-g",
+              "name": "Semifinais"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Prorrogação na Copa ao fim da eliminatória empatada. Supercopa vai direto aos pênaltis.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Persistindo igualdade.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Prorrogação na Copa ao fim da eliminatória empatada. Supercopa vai direto aos pênaltis.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Persistindo igualdade.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "qf",
+          "toPhaseId": "sf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "sf",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "decisionRef": "DAT-007-Lucas-2026-12-29",
+        "rationale": "Configuração do jogo. Janela adicional somente em prorrogação.",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        }
+      },
+      "sources": [
+        {
+          "url": "https://by.tribuna.com/football/1113099273-use-pary-14-finalu-kubka-belarusi202627/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://football.by/news/220272",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        }
+      }
+    },
+    {
+      "id": "by-cup-2027",
+      "competitionId": "by-cup",
+      "seasonLabel": "2027/28",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2027,
+        "endYear": 2028,
+        "officialStart": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": "2027-04-12"
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": "2028-05-31"
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": [
+            {
+              "phaseId": "pre",
+              "period": {
+                "startDate": "2027-04-12",
+                "endDate": "2027-05-10"
+              }
+            },
+            {
+              "phaseId": "r64",
+              "period": {
+                "startDate": "2027-05-18",
+                "endDate": "2027-05-31"
+              }
+            },
+            {
+              "phaseId": "r32",
+              "period": {
+                "startDate": "2027-06-15",
+                "endDate": "2027-07-31"
+              }
+            },
+            {
+              "phaseId": "r16",
+              "period": {
+                "startDate": "2027-08-01",
+                "endDate": "2027-12-06"
+              }
+            },
+            {
+              "phaseId": "qf",
+              "period": {
+                "startDate": "2028-03-01",
+                "endDate": "2028-03-19"
+              }
+            },
+            {
+              "phaseId": "sf",
+              "period": {
+                "startDate": "2028-04-01",
+                "endDate": "2028-04-30"
+              }
+            },
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2028-05-10",
+                "endDate": "2028-05-31"
+              }
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": [
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-12",
+              "endDate": "2027-03-19"
+            },
+            {
+              "name": "Verão",
+              "startDate": "2027-07-04",
+              "endDate": "2027-08-14"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2028-01-12",
+              "endDate": "2028-03-19"
+            },
+            {
+              "name": "Verão",
+              "startDate": "2028-07-04",
+              "endDate": "2028-08-14"
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "by-cup-2027-entry",
+          "slots": "all",
+          "source": {
+            "kind": "all_country_catalog_clubs",
+            "countryId": "p_26ca4975848743b8",
+            "approvalRef": "official-scope-19.1"
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "pre",
+          "name": "Preliminar",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "pre-g",
+              "name": "Preliminar"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Prorrogação na Copa ao fim da eliminatória empatada. Supercopa vai direto aos pênaltis.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Persistindo igualdade.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "r64",
+          "name": "Terceira rodada",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r64-g",
+              "name": "Terceira rodada"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Prorrogação na Copa ao fim da eliminatória empatada. Supercopa vai direto aos pênaltis.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Persistindo igualdade.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "r32",
+          "name": "Dezesseis avos",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r32-g",
+              "name": "Dezesseis avos"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Prorrogação na Copa ao fim da eliminatória empatada. Supercopa vai direto aos pênaltis.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Persistindo igualdade.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "r16",
+          "name": "Oitavas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r16-g",
+              "name": "Oitavas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Prorrogação na Copa ao fim da eliminatória empatada. Supercopa vai direto aos pênaltis.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Persistindo igualdade.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "qf",
+          "name": "Quartas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "qf-g",
+              "name": "Quartas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Prorrogação na Copa ao fim da eliminatória empatada. Supercopa vai direto aos pênaltis.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Persistindo igualdade.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "sf",
+          "name": "Semifinais",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "sf-g",
+              "name": "Semifinais"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Prorrogação na Copa ao fim da eliminatória empatada. Supercopa vai direto aos pênaltis.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Persistindo igualdade.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Prorrogação na Copa ao fim da eliminatória empatada. Supercopa vai direto aos pênaltis.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Persistindo igualdade.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "pre",
+          "toPhaseId": "r64",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r64",
+          "toPhaseId": "r32",
+          "advancingEntrants": 16,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r32",
+          "toPhaseId": "r16",
+          "advancingEntrants": 16,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r16",
+          "toPhaseId": "qf",
+          "advancingEntrants": 8,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "qf",
+          "toPhaseId": "sf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "sf",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "decisionRef": "DAT-007-Lucas-2026-12-29",
+        "rationale": "Configuração do jogo. Janela adicional somente em prorrogação.",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        }
+      },
+      "sources": [
+        {
+          "url": "https://football.by/news/217888",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://football.by/news/220272",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        }
+      }
+    },
+    {
+      "id": "by-super-2027",
+      "competitionId": "by-super",
+      "seasonLabel": "2027",
+      "calendar": {
+        "kind": "annual",
+        "startYear": 2027,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": "2027-02-20"
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": "2027-02-28"
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": [
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-02-20",
+                "endDate": "2027-02-28"
+              }
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "adapted",
+          "decisionRef": "DAT-007-Lucas-2026-12-29",
+          "rationale": "Janela de jogo conforme calendário de referência de 2026. Ajustar por descanso, estádio e UEFA. Não indica homologação de datas futuras.",
+          "value": [
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-12",
+              "endDate": "2027-03-19"
+            },
+            {
+              "name": "Verão",
+              "startDate": "2027-07-04",
+              "endDate": "2027-08-14"
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "by-super-2027-entry",
+          "slots": 2,
+          "source": {
+            "kind": "club_ids",
+            "clubIds": [
+              "c_86f3a21215794c1c",
+              "c_b86a1649b2fd3d6f"
+            ]
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Prorrogação na Copa ao fim da eliminatória empatada. Supercopa vai direto aos pênaltis.",
+              "value": false
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Persistindo igualdade.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-007-Lucas-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "decisionRef": "DAT-007-Lucas-2026-12-29",
+        "rationale": "Configuração do jogo. Janela adicional somente em prorrogação.",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        }
+      },
+      "sources": [
+        {
+          "url": "https://by.tribuna.com/be/football/1113098406-ml-i-bate-zgulyayucz-u-matchy-za-superkubak-belarusi2027/",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://football.by/news/220272",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Final única. O catálogo fornece participação e título."
+        }
+      }
+    }
+  ],
+  "history": [],
+  "nationalRules": {
+    "task": "DAT-007",
+    "countryId": "p_26ca4975848743b8",
+    "referenceSeason": "2027",
+    "fixedDivisionSizes": [
+      16,
+      18
+    ],
+    "consultedAt": "2026-12-29",
+    "decisionRef": "DAT-007-Lucas-2026-12-29",
+    "binding": "Aplicar opening antes de criar ligas, pagamentos ou entradas da Copa. No v1, catalog_division e all_country_catalog_clubs identificam os registros de origem. Substituir pelos IDs ativos abaixo, sem somar o elenco externo ao original. Resolver IDs by-isloch-2 e by-neman-2 em data/identity/bielorrussia.json, campo promotedClubs. Nunca iniciar silenciosamente a temporada com a distribuição de 2026.",
+    "opening": {
+      "activeClubIdsByLevel": [
+        [
+          "c_86f3a21215794c1c",
+          "c_dfc55176f4a33653",
+          "c_073fdefa440d7641",
+          "c_ee251ddd6fa6a726",
+          "c_67776be648ef5fff",
+          "c_5e08f44d52ad16ff",
+          "c_5d19cfb64b9763af",
+          "c_f1b33fb21a630d2c",
+          "c_2eb6a09a5d5cf62c",
+          "c_adfa3c7c3c15d8bb",
+          "c_88ffad12ef7fc588",
+          "c_acccd9e1ceb4dde4",
+          "c_d8e716addd9c3b7e",
+          "c_2b9456658c1ed800",
+          "c_7c2d09d5e7be0c14",
+          "c_917218dddf2d86c6"
+        ],
+        [
+          "c_b86a1649b2fd3d6f",
+          "c_70febcb0d0d2c65b",
+          "c_25f1aa8a3d86ecb5",
+          "c_f22de84386a52496",
+          "c_77eece384dfac919",
+          "c_76c053efdfbdec5e",
+          "c_b421351674f962b0",
+          "c_17db87fbedc5aaea",
+          "c_e5875192ee5d5cb5",
+          "c_46fd4b6c7f5e268d",
+          "c_9a6314d4aef25399",
+          "c_059b69d2ba1aea63",
+          "c_c034b8f2d8b7b898",
+          "c_b80e62bbfec44b28",
+          "c_68de3789d13acfc1",
+          "c_fa0a8fd027b6677f",
+          "by-isloch-2",
+          "by-neman-2"
+        ]
+      ],
+      "promotedFromSecond": [
+        "c_7c2d09d5e7be0c14",
+        "c_917218dddf2d86c6"
+      ],
+      "relegatedFromTop": [
+        "c_b86a1649b2fd3d6f",
+        "c_70febcb0d0d2c65b"
+      ],
+      "retainedInPlayoff": [
+        "c_2b9456658c1ed800",
+        "c_25f1aa8a3d86ecb5"
+      ],
+      "externalized": [
+        "c_440ecace861e91e8",
+        "c_112249c543082753"
+      ],
+      "promotedFromThird": [
+        "by-isloch-2",
+        "by-neman-2"
+      ],
+      "sources": [
+        {
+          "url": "https://www.kick-off.by/abff/2026d1.htm",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://kick-off.by/abff/2026d2.htm",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://by.tribuna.com/football/1113097465-lida-vyjshla-u-vyshejshuyu-ligu-upershynyu-z-2000-goda/",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://by.tribuna.com/football/1113097469-islach2-vyjgrala-druguyu-ligu-i-vyjshla-u-d2/",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://by.tribuna.com/football/1113097582-nyoman2-zamenicz-gomel2-u-pershaj-lize/",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://1liga.by/tur-16-2026/",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://24sport.by/rezultaty-vysshey-ligi-belarusi",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://metaratings.by/blog/ml-vitebsk-s-titulom-isloch-s-medalyu-bate-v-pervoi-lige-itogi-vysshei-ligi-sezona-2026/",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "schedule": {
+      "timeZone": "Europe/Minsk",
+      "rounds": [
+        30,
+        34
+      ],
+      "leagueGames": [
+        240,
+        306
+      ],
+      "sharedVenues": [
+        {
+          "venue": "CSK Vitebsky",
+          "clubIds": [
+            "c_86f3a21215794c1c",
+            "c_5d19cfb64b9763af"
+          ]
+        },
+        {
+          "venue": "Dinamo-Yuni (Minsk)",
+          "clubIds": [
+            "c_c034b8f2d8b7b898",
+            "c_b80e62bbfec44b28"
+          ]
+        }
+      ],
+      "alternateResources": [
+        {
+          "venue": "FC Minsk Stadium",
+          "clubIds": [
+            "c_073fdefa440d7641",
+            "c_2eb6a09a5d5cf62c",
+            "c_fa0a8fd027b6677f"
+          ]
+        },
+        {
+          "venue": "RCOP-Staiki",
+          "clubIds": [
+            "c_f22de84386a52496",
+            "c_c034b8f2d8b7b898"
+          ]
+        }
+      ],
+      "exclusiveResources": [
+        "clubId",
+        "physicalVenue"
+      ],
+      "transferPeriods": {
+        "standard": [
+          {
+            "name": "Inverno",
+            "startDate": "2027-01-12",
+            "endDate": "2027-03-19"
+          },
+          {
+            "name": "Verão",
+            "startDate": "2027-07-04",
+            "endDate": "2027-08-14"
+          }
+        ],
+        "europeanEntrantsSummer": {
+          "startDate": "2027-06-29",
+          "endDate": "2027-08-09",
+          "replaceStandardSummer": true
+        },
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/BLR/snapshot",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          {
+            "url": "https://football.by/news/220272",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "policy": "Períodos de referência de 2026 transpostos como regras de jogo. Ajustar por descanso e UEFA. Sem resultados ou datas de partidas gerados."
+    },
+    "ranking": {
+      "other_configured": "Vitórias nos confrontos diretos na elite, imediatamente após pontos entre empatados.",
+      "decision": "Dispensar jogo de desempate, aplicar menos vermelhos, menos amarelos e sorteio ao fim dos critérios esportivos.",
+      "sources": [
+        {
+          "url": "https://www.kick-off.by/abff/2026d1.htm",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://kick-off.by/abff/2026d2.htm",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "movement": {
+      "reserves": [
+        {
+          "clubId": "c_b80e62bbfec44b28",
+          "parentClubId": "c_dfc55176f4a33653"
+        },
+        {
+          "clubId": "c_fa0a8fd027b6677f",
+          "parentClubId": "c_2eb6a09a5d5cf62c"
+        },
+        {
+          "clubId": "by-isloch-2",
+          "parentClubId": "c_073fdefa440d7641"
+        },
+        {
+          "clubId": "by-neman-2",
+          "parentClubId": "c_67776be648ef5fff"
+        },
+        {
+          "clubId": "c_440ecace861e91e8",
+          "parentClubId": "c_b86a1649b2fd3d6f"
+        },
+        {
+          "clubId": "c_112249c543082753",
+          "parentClubId": "c_5e08f44d52ad16ff"
+        }
+      ],
+      "allowParentAndReserveInSameDivision": true,
+      "reservePromotionToElite": false,
+      "selection": "Para subir à elite, ordenar os elegíveis sem reservas. Dois acessos diretos e terceiro elegível na repescagem. Na segunda podem atuar reservas.",
+      "topToSecond": {
+        "down": [
+          15,
+          16
+        ],
+        "up": [
+          1,
+          2
+        ],
+        "playoff": [
+          14,
+          3
+        ],
+        "source": {
+          "url": "https://by.tribuna.com/football/1113063626-sistema-rataczyi-klubau-pamizh-vyshejshaj-i-pershaj-ligami-/",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      },
+      "secondToThird": {
+        "fromSeason": 2027,
+        "down": [
+          18
+        ],
+        "up": [
+          1
+        ],
+        "playoff": [
+          17,
+          2
+        ],
+        "decisionRef": "DAT-007-Lucas-2026-12-29",
+        "externalPool": [
+          "by-ext-1",
+          "by-ext-2",
+          "by-ext-3",
+          "by-ext-5",
+          "by-ext-6",
+          "by-ext-7",
+          "by-ext-8",
+          "by-ext-9",
+          "by-ext-10",
+          "by-ext-11",
+          "by-ext-12",
+          "by-ext-13",
+          "by-ext-14",
+          "by-ext-15",
+          "by-ext-16",
+          "by-ext-17",
+          "by-ext-18",
+          "by-d3-1",
+          "by-d3-2",
+          "by-d3-3",
+          "by-d3-4",
+          "by-d3-5",
+          "by-d3-6",
+          "by-d3-7",
+          "by-d3-8",
+          "c_440ecace861e91e8",
+          "c_112249c543082753"
+        ],
+        "otherD3": [
+          {
+            "name": "Витебск-2",
+            "key": "by-d3-1",
+            "parentClubId": "c_5d19cfb64b9763af"
+          },
+          {
+            "name": "Торпедо-БелАЗ-2",
+            "key": "by-d3-2",
+            "parentClubId": "c_f1b33fb21a630d2c"
+          },
+          {
+            "name": "Динамо Брест-2",
+            "key": "by-d3-3",
+            "parentClubId": "c_ee251ddd6fa6a726"
+          },
+          {
+            "name": "Колос Червень",
+            "key": "by-d3-4"
+          },
+          {
+            "name": "МЛ Витебск-2",
+            "key": "by-d3-5",
+            "parentClubId": "c_86f3a21215794c1c"
+          },
+          {
+            "name": "Серволюкс Агро",
+            "key": "by-d3-6"
+          },
+          {
+            "name": "Миоры",
+            "key": "by-d3-7"
+          },
+          {
+            "name": "Днепр-2",
+            "key": "by-d3-8",
+            "parentClubId": "c_acccd9e1ceb4dde4"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://football.by/news/225036",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          {
+            "url": "https://football.by/news/217888",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ],
+        "policy": "Lista de clubes externos reais para a fronteira, sem afirmar cobertura da terceira inteira. Usar campeão e vice distintos da classificação externa vigente. Atualizar o conjunto com as trocas anuais. Não reaplicar a regra ao acesso real de 2026."
+      },
+      "playoff": {
+        "legs": 2,
+        "firstHost": "upper",
+        "awayGoals": false,
+        "extraTime": true,
+        "penalties": true,
+        "window": [
+          "2027-12-01",
+          "2027-12-12"
+        ],
+        "note": "Configuração de jogo para ambas as interfaces. Inverter mando na volta."
+      }
+    },
+    "cup": {
+      "decisionRef": "DAT-007-Lucas-2026-12-29",
+      "carryIn": {
+        "editionId": "by-cup-2026",
+        "startPhase": "qf",
+        "pairs": [
+          [
+            "c_acccd9e1ceb4dde4",
+            "c_adfa3c7c3c15d8bb"
+          ],
+          [
+            "c_5d19cfb64b9763af",
+            "c_86f3a21215794c1c"
+          ],
+          [
+            "c_b86a1649b2fd3d6f",
+            "c_2eb6a09a5d5cf62c"
+          ],
+          [
+            "c_88ffad12ef7fc588",
+            "c_67776be648ef5fff"
+          ]
+        ],
+        "source": {
+          "url": "https://by.tribuna.com/football/1113099273-use-pary-14-finalu-kubka-belarusi202627/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        "rule": "Somente quartas em diante, sem repetir nem premiar fases encerradas. Primeiro listado como mandante inicial por configuração."
+      },
+      "editionId": "by-cup-2027",
+      "includeAllCatalogClubs": true,
+      "externalClubs": [
+        {
+          "key": "by-ext-1",
+          "name": "БГУ Минск",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-2",
+          "name": "Щучин",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-3",
+          "name": "Урожайная",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-4",
+          "name": "Технолог-БГУТ",
+          "level": null,
+          "cupOnly": true
+        },
+        {
+          "key": "by-ext-5",
+          "name": "Полоцк-2019",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-6",
+          "name": "Минское море",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-7",
+          "name": "Бобовня",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-8",
+          "name": "Лесхоз Гомель",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-9",
+          "name": "Стэнлес Пинск",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-10",
+          "name": "Крумкачы",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-11",
+          "name": "Кречет Берёза",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-12",
+          "name": "Друть Белыничи",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-13",
+          "name": "Мосты",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-14",
+          "name": "Газовик Витебск",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-15",
+          "name": "Ивацевичи",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-16",
+          "name": "Вертикаль Калинковичи",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-17",
+          "name": "Виктория Марьина Горка",
+          "level": 3,
+          "cupOnly": false
+        },
+        {
+          "key": "by-ext-18",
+          "name": "Надежда Барановичский район",
+          "level": 3,
+          "cupOnly": false
+        }
+      ],
+      "externalClubKeys": [
+        "by-ext-1",
+        "by-ext-2",
+        "by-ext-3",
+        "by-ext-4",
+        "by-ext-5",
+        "by-ext-6",
+        "by-ext-7",
+        "by-ext-8",
+        "by-ext-9",
+        "by-ext-10",
+        "by-ext-11",
+        "by-ext-12",
+        "by-ext-13",
+        "by-ext-14",
+        "by-ext-15",
+        "by-ext-16",
+        "by-ext-17",
+        "by-ext-18"
+      ],
+      "preliminary": {
+        "pots": [
+          [
+            "c_b80e62bbfec44b28",
+            "c_fa0a8fd027b6677f",
+            "by-isloch-2",
+            "by-neman-2"
+          ],
+          [
+            "by-ext-9",
+            "by-ext-10",
+            "by-ext-17",
+            "by-ext-18"
+          ]
+        ],
+        "ties": 4,
+        "draw": "Uma reserva e um externo por confronto. Sorteio de mandos na carreira."
+      },
+      "r64": {
+        "direct": [
+          "c_b86a1649b2fd3d6f",
+          "c_70febcb0d0d2c65b",
+          "c_25f1aa8a3d86ecb5",
+          "c_f22de84386a52496",
+          "c_77eece384dfac919",
+          "c_76c053efdfbdec5e",
+          "c_b421351674f962b0",
+          "c_17db87fbedc5aaea",
+          "c_e5875192ee5d5cb5",
+          "c_46fd4b6c7f5e268d",
+          "c_9a6314d4aef25399",
+          "c_059b69d2ba1aea63",
+          "c_c034b8f2d8b7b898",
+          "c_68de3789d13acfc1",
+          "by-ext-1",
+          "by-ext-2",
+          "by-ext-3",
+          "by-ext-4",
+          "by-ext-5",
+          "by-ext-6",
+          "by-ext-7",
+          "by-ext-8",
+          "by-ext-11",
+          "by-ext-12",
+          "by-ext-13",
+          "by-ext-14",
+          "by-ext-15",
+          "by-ext-16"
+        ],
+        "fromPreliminary": 4
+      },
+      "r32": {
+        "direct": [
+          "c_86f3a21215794c1c",
+          "c_dfc55176f4a33653",
+          "c_073fdefa440d7641",
+          "c_ee251ddd6fa6a726",
+          "c_67776be648ef5fff",
+          "c_5e08f44d52ad16ff",
+          "c_5d19cfb64b9763af",
+          "c_f1b33fb21a630d2c",
+          "c_2eb6a09a5d5cf62c",
+          "c_adfa3c7c3c15d8bb",
+          "c_88ffad12ef7fc588",
+          "c_acccd9e1ceb4dde4",
+          "c_d8e716addd9c3b7e",
+          "c_2b9456658c1ed800",
+          "c_7c2d09d5e7be0c14",
+          "c_917218dddf2d86c6"
+        ],
+        "fromPrevious": 16
+      },
+      "rules": "Fase de 32 com elite contra classificados. Sorteio nas demais fases. Mando do clube de divisão inferior em jogo único, sorteado entre iguais. Quartas e semifinais em ida e volta com ordem sorteada e placar agregado. Final única neutra. Sem gol fora. Prorrogação e pênaltis em empate.",
+      "laterEditions": "Recalcular os 34 ativos a cada edição. Selecionar quatro da segunda priorizando reservas, depois os piores remanescentes. Selecionar 18 externos distintos fora dos 34, substituindo promovidos por outros da fronteira. Manter 52 participantes.",
+      "sources": [
+        {
+          "url": "https://football.by/news/217888",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://football.by/news/217874",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://w.wildstat.ru/p/2802/ch/BLR_CUP_2026_2027/stg/all/tour/all/club1/BLR_BDU_Minsk",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://by.tribuna.com/football/1113099273-use-pary-14-finalu-kubka-belarusi202627/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://football.by/news/217435",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.soccer.ru/tournament/belarus-kubok-belarusi/reglament",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "superCup": {
+      "participants": [
+        "c_86f3a21215794c1c",
+        "c_b86a1649b2fd3d6f"
+      ],
+      "sources": [
+        {
+          "url": "https://by.tribuna.com/be/football/1113098406-ml-i-bate-zgulyayucz-u-matchy-za-superkubak-belarusi2027/",
+          "edition": "2027",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://football.by/news/214644",
+          "edition": "2026",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "rule": "Campeão nacional e vencedor da Copa encerrada no mesmo ano civil. Em dobradinha usar o vice da Copa. Jogo único antes da liga, pênaltis diretos."
+    },
+    "europe": {
+      "integrationTask": "CON-001",
+      "ineligibleCupWinner": {
+        "decisionRef": "Lucas-2026-12-29-copa-inelegivel",
+        "when": "cup_winner_ineligible",
+        "priority": [
+          "eligible_cup_runner_up",
+          "next_eligible_league_club"
+        ],
+        "skipEqualOrHigher": true,
+        "redistributeLowerSlot": true,
+        "oneSlotPerClub": true,
+        "scope": "Vale para toda associação com vaga continental pela Copa. Se o campeão elegível já tem vaga igual ou superior, aplicar a regra nacional de sobreposição."
+      },
+      "edition": "2027/28",
+      "uclQ1": [
+        "c_86f3a21215794c1c"
+      ],
+      "ueclQ1": [
+        "c_dfc55176f4a33653",
+        "c_073fdefa440d7641"
+      ],
+      "remainingUECLQ1": {
+        "sourceEditionId": "by-cup-2026",
+        "topThreeOverlap": "c_ee251ddd6fa6a726"
+      },
+      "distinctSlots": 4,
+      "cascade": "Campeão da Copa inelegível dá prioridade ao vice elegível e depois à liga. Se o campeão elegível já estiver no top 3, chamar o quarto. Excluir reservas e duplicações. Para o próximo ciclo combinar liga 2027 e Copa 2027/28, observando a lista UEFA da edição.",
+      "source": {
+        "url": "https://metaratings.by/blog/uspekhi-sbornoi-chempionstvo-ml-vitebsk-i-vylet-bate-itogi-2026-goda-v-belorusskom-futbole/",
+        "edition": "2027/28",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      }
+    },
+    "gameAwards": [
+      {
+        "sourceDivisionRecordId": "d_c21dd1933c30d1bf",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 980000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 2930000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 58610000
+          }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 7330000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 17090000
+          }
+        }
+      },
+      {
+        "sourceDivisionRecordId": "d_c760f38c04e71821",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 220000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 650000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 13080000
+          }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 1640000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 3820000
+          }
+        }
+      }
+    ],
+    "financeSource": {
+      "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+      "edition": "2026",
+      "consultedAt": "2026-12-29",
+      "confidence": "high"
+    }
+  }
+}
