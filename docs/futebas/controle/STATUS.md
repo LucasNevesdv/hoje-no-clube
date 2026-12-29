@@ -128,8 +128,8 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | DAT-011 | APROVADA | [Bulgária](../../entregas/DAT-011.md) | 32 clubes, 280 placares, 10 adiamentos, 108 pares e 384 títulos documentados. |
 | DAT-012 | APROVADA | [Angola](../../entregas/DAT-012.md) | 41 clubes, 825 atletas, 191 placares, 127 pares e 177 títulos documentados. |
 | DAT-013 | APROVADA | [Argélia](../../entregas/DAT-013.md) | 48 clubes, 1.335 atletas, 338 placares, 27 pares e 460 títulos documentados. |
-| DAT-014 | PRONTA_PARA_REVISAO | [Argentina](../../entregas/DAT-014.md) | 125 clubes, 2.021 ocorrências, 450 confrontos, 708 pares e 674 títulos documentados. |
-| DAT-015 | NAO_INICIADA | — | — |
+| DAT-014 | APROVADA | [Argentina](../../entregas/DAT-014.md) | 125 clubes, 2.021 ocorrências, 450 confrontos, 708 pares e 674 títulos documentados. |
+| DAT-015 | EM_ANDAMENTO | — | — |
 | DAT-016 | NAO_INICIADA | — | — |
 | DAT-017 | NAO_INICIADA | — | — |
 | DAT-018 | NAO_INICIADA | — | — |
