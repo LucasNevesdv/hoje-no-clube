@@ -22,7 +22,7 @@ const version=opts.version?Number(opts.version):MATCH_ENGINE_VERSION;
 const start=Number(opts.start??(training?610000:confirm?970000:ref?350000:750000));
 const n=Number(opts.n??(training?2500:profile==="quick"?120:10000));
 assert.ok(Number.isSafeInteger(start) && start>=0 && Number.isSafeInteger(n) && n>10);
-if (profile==="full"||confirm||ref) assert.ok(n>10000 && n%4===0);
+if (profile==="full"||confirm||ref) assert.ok(n>=10000 && n%4===0);
 const manifest={profile,n,start,version,seed:"qaSeed(start + index), paired across scenarios",head:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),
   worktreeChanges:execFileSync("git",["diff","--name-only","HEAD","--","backend/src/modules/match-simulation","scripts/realism"],{encoding:"utf8"}).trim().split(/\r?\n/).filter(Boolean),
   node:process.version,pending:"Cartões naturais, expulsões e contusões aguardam geração da TASK-030."};
