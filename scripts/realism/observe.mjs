@@ -23,10 +23,11 @@ export function observe(o,input,match,seed,index,aggregate) {
     const sideStats=o.perSide[side]; const period=o.byPeriod[e.period+"|"+side] ??= {};
     if (e.type==="field_change") {
       assert.ok(active[side].delete(e.outOccurrenceId));
-      player(side,e.outOccurrenceId).minutes+=minute-started[side].get(e.outOccurrenceId);
+      const elapsed=minute-1; // field changes precede the first possession of that minute.
+      player(side,e.outOccurrenceId).minutes+=elapsed-started[side].get(e.outOccurrenceId);
       if (e.inOccurrenceId) {
         assert.ok(!active[side].has(e.inOccurrenceId));
-        active[side].add(e.inOccurrenceId); started[side].set(e.inOccurrenceId,minute);
+        active[side].add(e.inOccurrenceId); started[side].set(e.inOccurrenceId,elapsed);
         positions[side].set(e.inOccurrenceId,positions[side].get(e.outOccurrenceId));
       }
     }

@@ -33,6 +33,9 @@ export function checkReplay(version) {
   const changed=simulateSeededMatch({...job,input:removal}), observation=observations();
   const aggregate=simulateSeededMatchAggregate({...job,input:removal});
   observe(observation,removal,changed,job.seedHex,0,aggregate);
+  assert.equal(observation.perPlayer["home|"+home.starters[0].occurrenceId].minutes,22);
+  assert.equal(observation.perPlayer["away|"+away.starters[5].occurrenceId].minutes,63);
+  assert.equal(observation.perPlayer["away|"+away.reserves[0]].minutes,(changed.extraTime?120:90)-63);
   assert.deepEqual([aggregate.cards,aggregate.injuries],[[],[]]);
   assert.equal(changed.events.filter(e=>e.type==="field_change").length,2);
   assert.equal(changed.events.filter(e=>e.type==="keeper_reassigned").length,Number(version>=2));
