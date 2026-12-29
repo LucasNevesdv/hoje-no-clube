@@ -2400,7 +2400,7 @@
       "TASK-006",
       "TASK-007"
     ],
-    "status": "PRONTA_PARA_REVISAO",
+    "status": "APROVADA",
     "section": "DAT-010"
   },
   {
@@ -2416,7 +2416,7 @@
       "TASK-006",
       "TASK-007"
     ],
-    "status": "NAO_INICIADA",
+    "status": "EM_ANDAMENTO",
     "section": "DAT-011"
   },
   {
