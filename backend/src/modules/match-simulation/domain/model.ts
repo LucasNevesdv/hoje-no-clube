@@ -144,12 +144,15 @@ export interface PossessionDiagnostic {
   readonly preClipping?: Readonly<Record<"possession" | "progression" | "chance" | "shot" | "onTarget" | "goal", number | null>>;
 }
 
-export interface MatchTimeline {
-  readonly events: readonly MatchEvent[];
+export interface MatchScoreSummary {
   readonly regulation: Readonly<CupScore>;
   readonly extraTime?: Readonly<CupScore>;
   readonly penalties?: Readonly<CupScore>;
   readonly decision?: Readonly<CupMatchDecision>;
+}
+
+export interface MatchTimeline extends MatchScoreSummary {
+  readonly events: readonly MatchEvent[];
   readonly diagnostics?: readonly PossessionDiagnostic[];
 }
 
@@ -157,7 +160,25 @@ export interface MatchResult extends MatchTimeline {
   readonly statistics: Readonly<Record<Side, TeamStatistics>>;
 }
 
-export function toCalendarResult(result: MatchResult): CalendarResult {
+export interface MatchAggregateCard {
+  readonly side: Side;
+  readonly playerId: string;
+  readonly card: "yellow" | "red";
+}
+
+export interface MatchAggregateInjury {
+  readonly side: Side;
+  readonly playerId: string;
+}
+
+export interface MatchAggregate extends MatchScoreSummary {
+  /** Goals during regulation and extra time, by player occurrence and side. */
+  readonly scorers: Readonly<Record<Side, Readonly<Record<string, number>>>>;
+  readonly cards: readonly MatchAggregateCard[];
+  readonly injuries: readonly MatchAggregateInjury[];
+}
+
+export function toCalendarResult(result: MatchScoreSummary): CalendarResult {
   return {
     ...result.regulation,
     ...(result.extraTime && { extraTime: { ...result.extraTime } }),

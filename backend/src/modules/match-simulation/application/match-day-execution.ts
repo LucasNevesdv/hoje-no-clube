@@ -2,11 +2,11 @@ import { calendarMatchKey } from "../../competition-catalog/domain/calendar/mode
 import type { ConfirmedLineup } from "../../tactics/application/ports.js";
 import type { WorldMatchClubData } from "../../world-initialization/application/world-state-reader.js";
 import { MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, MatchSimulationError, supportedMatchVersions,
-  type MatchFixture, type MatchInput, type MatchResult } from "../domain/model.js";
+  type MatchAggregate, type MatchFixture, type MatchInput, type MatchResult } from "../domain/model.js";
 import { assertMatchSeed } from "../domain/random.js";
 import { encodeMatchTimeline } from "../domain/timeline-codec.js";
 import { buildMatchTeams, createMatchEligibility, type MatchRosterSnapshot } from "./load-tactics-match-input.js";
-import { simulateSeededMatch } from "./match-execution.js";
+import { simulateSeededMatch, simulateSeededMatchAggregate } from "./match-execution.js";
 import type { MatchDayIdentity, MatchDayPreparer, MatchDayRequest, PreparedMatchDay } from "./match-day-preparation.js";
 import { MatchLineupCache, type MatchLineupCacheMetrics } from "./match-lineup-cache.js";
 import { validateMatchFixture } from "../domain/validate-input.js";
@@ -28,14 +28,22 @@ interface DayBlockJob {
   readonly attempt: DayMatchAttempt;
 }
 
+export type MatchDayOutputFormat = "timeline" | "aggregate";
+export const MATCH_AGGREGATE_SCHEMA_VERSION = 1;
+
 export type MatchDayBlockRequest = {
   readonly day: MatchDayIdentity;
   readonly manager: boolean;
   readonly roster: MatchRosterSnapshot;
+  readonly worldOutput?: "timeline";
 } & ({ readonly preload?: false; readonly jobs: readonly DayBlockJob[] } |
   { readonly preload: true; readonly jobs: readonly { readonly fixture: MatchFixture }[] });
 
-type MatchDayResult = Omit<MatchResult, "events" | "diagnostics"> & {
+export function matchDayOutputFormat({ manager, worldOutput }: Pick<MatchDayBlockRequest, "manager" | "worldOutput">): MatchDayOutputFormat {
+  return manager || worldOutput === "timeline" ? "timeline" : "aggregate";
+}
+
+type MatchDayResult = (Omit<MatchResult, "events" | "diagnostics"> | MatchAggregate) & {
   readonly attemptId: string; readonly editionId: string; readonly matchId: string;
 };
 
@@ -43,6 +51,7 @@ export type MatchDayLineVerifier = (line: string, input: MatchInput, summary: Ma
 
 export interface MatchDayBlockResult {
   readonly manager: boolean;
+  readonly format: MatchDayOutputFormat;
   readonly compact: ArrayBuffer;
   readonly summaries: readonly MatchDayResult[];
   readonly metrics: MatchLineupCacheMetrics & {
@@ -63,6 +72,7 @@ export const DEFAULT_MATCH_BLOCK_BYTES = 4 * 1024 * 1024;
 /** Per worker, prepare and execute one fixture at a time. The wire is NDJSON in request order. */
 export function runMatchDayBlock(request: MatchDayBlockRequest, cache: MatchLineupCache,
   maxBytes = DEFAULT_MATCH_BLOCK_BYTES, verifyLine?: MatchDayLineVerifier): MatchDayBlockResult {
+  const format = matchDayOutputFormat(request);
   const counts: MatchLineupCacheMetrics = { recommendations: 0, hits: 0, invalidated: 0, adaptations: 0, adaptationHits: 0 };
   let preparationMs = 0, simulationMs = 0, packingMs = 0, validationMs = 0, eventCount = 0;
   const summaries: MatchDayResult[] = [];
@@ -81,22 +91,25 @@ export function runMatchDayBlock(request: MatchDayBlockRequest, cache: MatchLine
     if (!attempt) continue;
     const input: MatchInput = { home, away, fixture, attemptId: attempt.attemptId,
       engineVersion: versions.engineVersion, parametersVersion: versions.parametersVersion };
-    const timeline = simulateSeededMatch({ input, seedHex: attempt.seedHex });
-    const t2 = performance.now();
-    const { events, ...summary } = timeline;
     const { attemptId } = attempt;
     const { editionId, matchId } = fixture;
-    const summarized = { ...summary, attemptId, editionId, matchId };
-    const line = JSON.stringify({ attemptId, editionId, matchId, eventCount: events.length, timeline: encodeMatchTimeline(input, timeline) });
+    const identity = { attemptId, editionId, matchId };
+    const simulation = { input, seedHex: attempt.seedHex };
+    const completed = format === "timeline" ? { timeline: simulateSeededMatch(simulation) } :
+      { aggregate: simulateSeededMatchAggregate(simulation) };
+    const t2 = performance.now();
+    const detail = completed.timeline === undefined ? packAggregate(input, completed.aggregate) : packTimeline(input, completed.timeline);
+    const summarized = { ...detail.summary, ...identity };
+    const line = JSON.stringify({ ...identity, eventCount: detail.eventCount, ...detail.payload });
     characters += line.length + 1;
     if (characters > maxBytes) throw new MatchSimulationError("match_day_block_bytes_exceeded", "O bloco excede o limite de transporte.");
     const t3 = performance.now();
-    if (verifyLine) verifyLine(line, input, summarized, events.length);
+    if (verifyLine) verifyLine(line, input, summarized, detail.eventCount);
     const t4 = performance.now();
     validationMs += t4 - t3;
     packed.push(line);
     summaries.push(summarized);
-    eventCount += events.length;
+    eventCount += detail.eventCount;
     simulationMs += t2 - t1;
     packingMs += t3 - t2 + performance.now() - t4;
   }
@@ -104,8 +117,20 @@ export function runMatchDayBlock(request: MatchDayBlockRequest, cache: MatchLine
   const compact = new TextEncoder().encode(packed.join("\n")).buffer;
   if (compact.byteLength > maxBytes) throw new MatchSimulationError("match_day_block_bytes_exceeded", "O bloco excede o limite de transporte.");
   packingMs += performance.now() - t0;
-  return { compact, manager: request.manager, summaries,
+  return { compact, manager: request.manager, format, summaries,
     metrics: { ...counts, preparationMs, simulationMs, packingMs, eventCount, ...(verifyLine && { validationMs }) } };
+}
+
+function packTimeline(input: MatchInput, result: MatchResult) {
+  const { events, ...summary } = result;
+  return { summary, eventCount: events.length, payload: { timeline: encodeMatchTimeline(input, result) } };
+}
+
+function packAggregate({ engineVersion, parametersVersion }: MatchInput, summary: MatchAggregate) {
+  const count = (goals: Readonly<Record<string, number>>) =>
+    Object.values(goals).reduce((total, goalsByAthlete) => total + goalsByAthlete, 0);
+  return { summary, eventCount: count(summary.scorers.home) + count(summary.scorers.away) + summary.cards.length + summary.injuries.length,
+    payload: { aggregate: { schemaVersion: MATCH_AGGREGATE_SCHEMA_VERSION, engineVersion, parametersVersion, ...summary } } };
 }
 
 export function createDirectMatchBlockExecutor(cache = new MatchLineupCache(0)): MatchBlockExecutor {
@@ -116,6 +141,8 @@ interface MatchDayExecutionOptions {
   readonly attempts: ReadonlyMap<string, DayMatchAttempt>;
   readonly blockSize?: number;
   readonly signal?: AbortSignal;
+  /** Allows QA to compare the same non-managed fixtures with the journey reserved for the manager. */
+  readonly worldOutput?: "timeline";
 }
 
 function blockRoster(roster: MatchRosterSnapshot, jobs: readonly { readonly fixture: MatchFixture }[]): MatchRosterSnapshot {
@@ -179,8 +206,9 @@ function executionPlan(day: MatchDayIdentity, fixtures: readonly MatchFixture[],
   return { blockSize, managed, world };
 }
 
-function verifyBlock(block: MatchDayBlockResult, jobs: readonly DayBlockJob[], manager: boolean): MatchDayBlockResult {
-  if (block.manager !== manager || block.summaries.length !== jobs.length || block.summaries.some((summary, index) => {
+function verifyBlock(block: MatchDayBlockResult, jobs: readonly DayBlockJob[], manager: boolean, worldOutput?: "timeline"): MatchDayBlockResult {
+  if (block.manager !== manager || block.format !== matchDayOutputFormat({ manager, worldOutput }) ||
+      block.summaries.length !== jobs.length || block.summaries.some((summary, index) => {
     const job = jobs[index]!;
     return summary.attemptId !== job.attempt.attemptId || summary.editionId !== job.fixture.editionId || summary.matchId !== job.fixture.matchId;
   })) throw new MatchSimulationError("match_day_worker_protocol", "Os resultados do worker divergem dos confrontos do bloco.");
@@ -204,8 +232,10 @@ async function* executePreparedMatchDay(prepared: PreparedMatchDay, options: Mat
   let cursor = 0, sequence = 0;
   const queue = (jobs: DayBlockJob[], manager: boolean) => {
     const id = ++sequence;
-    const promise = (manager && startedManager ? startedManager : executor.submit({ day, manager, jobs, roster: blockRoster(roster, jobs) }, signal))
-      .then(block => ({ id, block: verifyBlock(block, jobs, manager) }));
+    const { worldOutput } = options;
+    const promise = (manager && startedManager ? startedManager : executor.submit({
+      day, manager, worldOutput, jobs, roster: blockRoster(roster, jobs)
+    }, signal)).then(block => ({ id, block: verifyBlock(block, jobs, manager, worldOutput) }));
     // Another block can fail while the consumer is persisting the current one.
     void promise.catch(() => undefined);
     active.set(id, promise);

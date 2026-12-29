@@ -6,15 +6,15 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { promisify } from "node:util";
 import { Worker } from "node:worker_threads";
 import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
-import { createDirectMatchBlockExecutor, executeMatchDay, type MatchBlockExecutor, type MatchDayBlockResult } from "../../src/modules/match-simulation/application/match-day-execution.js";
+import { createDirectMatchBlockExecutor, executeMatchDay, matchDayOutputFormat, type MatchBlockExecutor, type MatchDayBlockResult } from "../../src/modules/match-simulation/application/match-day-execution.js";
 import type { PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
 import { buildMatchTeams } from "../../src/modules/match-simulation/application/load-tactics-match-input.js";
 import { createPostgresMatchDayPreparation } from "../../src/modules/match-simulation/infrastructure/postgres-match-day-preparation.js";
 import { copyValidatedMatchWorkerBlock, createMatchWorkerPool } from "../../src/modules/match-simulation/infrastructure/match-worker-pool.js";
-import { simulateMatchBatch, simulateSeededMatch, type MatchSimulationJob } from "../../src/modules/match-simulation/application/match-execution.js";
+import { simulateMatchBatch, simulateSeededMatch, simulateSeededMatchAggregate, type MatchSimulationJob } from "../../src/modules/match-simulation/application/match-execution.js";
 import {
   consolidateMatch, decodeMatchTimeline, encodeMatchTimeline, MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, MATCH_TIMELINE_SCHEMA_VERSION,
-  type CompactMatchTimeline, type MatchInput, type MatchTeam
+  type CompactMatchTimeline, type MatchAggregate, type MatchInput, type MatchTeam
 } from "../../src/modules/match-simulation/domain/index.js";
 import { createPostgresPool } from "../../src/modules/save-context/infrastructure/postgres/database-pool.js";
 import { verifyDatabaseIdentity } from "../../src/modules/save-context/infrastructure/postgres/migration-runner.js";
@@ -23,11 +23,13 @@ import { qaBatchAttempt, qaBatchJob } from "../fixtures/match-simulation-qa-batc
 import { knockout } from "../fixtures/match-simulation-qa-fixture.js";
 import {
   capturePublicationBinding, projectionSql, projectionStore, type CompactFact, type FixtureFact, type ProjectionAttempt, type ProjectionScope,
-  type WireFact, type WriterMethod
+  schema, type WireFact, type WriterMethod
 } from "./match-simulation-r3-qa-publication-store.js";
-import { syntheticDay, wireFacts } from "./match-simulation-r3-qa-publication-wire.js";
+import { aggregateFactCount, aggregatePacket, syntheticDay, wireFacts, type AggregatePacket } from "./match-simulation-r3-qa-publication-wire.js";
 
-const [port, cluster, mode, target, samples, output, requestedBlockSize = "64"] = process.argv.slice(2);
+const [port, cluster, mode, target, samples, output, requestedBlockSize = "64", requestedWorldOutput = "aggregate"] = process.argv.slice(2);
+assert(requestedWorldOutput === "aggregate" || requestedWorldOutput === "timeline");
+const benchmarkWorldOutput = requestedWorldOutput === "timeline" ? "timeline" : undefined;
 assert(["16", "32", "64"].includes(requestedBlockSize), "O tamanho do bloco de medição deve ser 16, 32 ou 64.");
 const benchmarkBlockSize = Number(requestedBlockSize);
 assert(port && /^[1-9][0-9]{3,4}$/.test(port) && port !== "5432");
@@ -57,7 +59,8 @@ function scenario(size: number, start: number) {
   });
   const fixtures: FixtureFact[] = jobs.map(({ input: { fixture } }, index) => ({
     match: calendarMatchKey(fixture), edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId,
-    league: fixture.rules.kind === "league", cash: String(index % 5 === 0 ? 98 : -35)
+    league: fixture.rules.kind === "league",
+    cash: String(index % 5 === 0 ? 98 : -35)
   }));
   return { jobs, fixtures };
 }
@@ -110,23 +113,44 @@ async function compareRound(attempt: ProjectionAttempt, seeds: readonly FixtureF
   assert.equal(rows.length, seeds.length);
   const digest = createHash("sha256");
   const startDecode = performance.now();
-  let events = 0, bytes = 0;
+  const timeline = { matches: 0, events: 0, bytes: 0 };
+  const aggregate = { matches: 0, facts: 0, bytes: 0, goals: 0, cards: 0, injuries: 0 };
   for (const row of rows) {
     const fact = facts.get(row.match);
     assert(fact);
-    const original = "payload" in fact ? fact.payload : Buffer.from(JSON.stringify(fact.timeline));
+    const wire = "payload" in fact;
+    const original = wire ? fact.payload : Buffer.from(JSON.stringify(fact.timeline));
     assert(original.equals(row.payload));
-    const recovered = consolidateMatch(decodeMatchTimeline(JSON.parse(row.payload.toString("utf8"))));
-    assert.equal(recovered.events.length, row.events);
-    assert.equal(recovered.statistics.home.goals, row.home_goals);
-    assert.equal(recovered.statistics.away.goals, row.away_goals);
+    assert.equal(row.format, wire ? fact.format : "timeline");
+    assert.equal(row.packet, wire ? fact.packet : fact.timeline.schemaVersion);
+    if (row.format === "timeline") {
+      const recovered = consolidateMatch(decodeMatchTimeline(JSON.parse(row.payload.toString("utf8"))));
+      assert.equal(recovered.events.length, row.events);
+      assert.equal(recovered.statistics.home.goals, row.home_goals);
+      assert.equal(recovered.statistics.away.goals, row.away_goals);
+      timeline.matches++;
+      timeline.events += row.events;
+      timeline.bytes += row.payload.length;
+    } else {
+      const decoded = aggregatePacket(row.payload);
+      const { regulation, extraTime, cards, injuries } = decoded.facts;
+      assert.equal(decoded.packet, row.packet);
+      assert.equal(aggregateFactCount(decoded.facts), row.events);
+      assert.equal(regulation.homeGoals + (extraTime?.homeGoals ?? 0), row.home_goals);
+      assert.equal(regulation.awayGoals + (extraTime?.awayGoals ?? 0), row.away_goals);
+      aggregate.matches++;
+      aggregate.facts += row.events;
+      aggregate.bytes += row.payload.length;
+      aggregate.goals += row.home_goals + row.away_goals;
+      aggregate.cards += cards.length;
+      aggregate.injuries += injuries.length;
+    }
     digest.update(row.match);
     digest.update(row.payload);
-    events += row.events;
-    bytes += row.payload.length;
   }
   assert.deepEqual(points, expectedPoints(seeds, facts));
-  return { readMs, decodeMs: performance.now() - startDecode, bytes, events, digest: digest.digest("hex") };
+  return { readMs, decodeMs: performance.now() - startDecode, bytes: timeline.bytes + aggregate.bytes,
+    events: timeline.events, timeline, aggregate, digest: digest.digest("hex") };
 }
 
 async function bench(size: number, start: number, method: WriterMethod, blockSize = 64) {
@@ -186,7 +210,8 @@ interface OfficialSource {
 }
 
 async function pipeline(size: number, start: number, method: WriterMethod, executor: MatchBlockExecutor,
-  hasManager: boolean | "away" = false, blockSize = 64, official?: OfficialSource, keepProjection = false) {
+  hasManager: boolean | "away" = false, blockSize = 64, official?: OfficialSource, keepProjection = false,
+  worldOutput?: "timeline") {
   const beforeWal = await readWal();
   const begin = performance.now();
   const memoryBefore = process.memoryUsage();
@@ -201,11 +226,12 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
     fixture.homeClubId === prepared.managerClubId || fixture.awayClubId === prepared.managerClubId);
   const fixtures = prepared.fixtures.map((fixture, index) => ({
     match: calendarMatchKey(fixture), edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId,
-    league: fixture.rules.kind === "league", cash: String(index % 5 === 0 ? 98 : -35)
+    league: fixture.rules.kind === "league", format: matchDayOutputFormat({ manager: fixture === manager, worldOutput }),
+    cash: String(index % 5 === 0 ? 98 : -35)
   }));
   const attempts = new Map(prepared.fixtures.map((fixture, index) =>
     [calendarMatchKey(fixture), qaBatchAttempt(start + index)]));
-  const binding = capturePublicationBinding(prepared, attempts);
+  const binding = capturePublicationBinding(prepared, attempts, worldOutput);
   await store.prepare(attempt, fixtures);
   const preparedMs = performance.now() - begin;
   const facts = new Map<string, WireFact>();
@@ -219,7 +245,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   assert(writerConcurrency === 1 || writerConcurrency === 2);
   const writes = new Set<Promise<void>>();
   try {
-    for await (const block of executeMatchDay(prepared, { attempts, blockSize }, executor)) {
+    for await (const block of executeMatchDay(prepared, { attempts, blockSize, worldOutput }, executor)) {
       lastBlockReadyMs = performance.now() - begin;
       firstBlockReadyMs ??= lastBlockReadyMs;
 
@@ -285,7 +311,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   const reread = await compareRound(attempt, fixtures, facts);
   const totalMs = performance.now() - begin;
   if (!keepProjection) await store.clear(attempt);
-  return { size: actualSize, pending: prepared.pending.length, clubs: prepared.roster?.clubs.size ?? 0, method, blockSize,
+  return { size: actualSize, worldOutput: worldOutput ?? "aggregate", pending: prepared.pending.length, clubs: prepared.roster?.clubs.size ?? 0, method, blockSize,
     blockCount, preparedMs, sourcePreparationMs, sourcePreparationQueries, sourceRevalidationMs, sourceRevalidationQueries,
     managerReadyMs, firstBlockReadyMs, lastBlockReadyMs, firstWriteMs, firstBlockDurableMs,
     writerConcurrency, stageMs, stageCommitMs, validationMs, verificationMs, witnessedBlocks, fallbackBlocks,
@@ -328,7 +354,7 @@ async function cupWireSummary() {
     league: false, cash: "0" }]);
   const [fact] = wireFacts(checked, lookup);
   const summary = checked.summaries[0]!;
-  assert(fact && summary.extraTime && summary.penalties && summary.decision);
+  assert(fact && summary.extraTime && summary.penalties && summary.decision && "statistics" in summary);
   const mutated = [
     { ...summary, extraTime: { ...summary.extraTime, homeGoals: 99 } },
     { ...summary, penalties: { ...summary.penalties, homeGoals: 99 } },
@@ -358,13 +384,13 @@ async function wireValidationFaults() {
   const corrupt: MatchBlockExecutor = { parallelism: direct.parallelism, async submit(request, signal) {
     return corruptFirstTimeline(await direct.submit(request, signal));
   } };
-  await assert.rejects(pipeline(2, 79000, "values", corrupt), { code: "match_timeline_invalid" });
+  await assert.rejects(pipeline(2, 79000, "values", corrupt, false, 64, undefined, false, "timeline"), { code: "match_timeline_invalid" });
   const scope = owned.at(-1)!;
   const { rows: [unchanged] } = await migrator.query(
-    "SELECT revision::text,game_date::text,cash::text,(SELECT count(*)::int FROM qa_task029_day.result r " +
-    "WHERE (r.account,r.save)=(s.account,s.save)) AS staged,(SELECT count(*)::int FROM qa_task029_day.published p " +
-    "WHERE (p.account,p.save)=(s.account,s.save)) AS published,(SELECT count(*)::int FROM qa_task029_day.standings p " +
-    "WHERE (p.account,p.save)=(s.account,s.save)) AS standings FROM qa_task029_day.scope s WHERE (account,save)=($1,$2)",
+    "SELECT revision::text,game_date::text,cash::text,(SELECT count(*)::int FROM " + schema + ".result r " +
+    "WHERE (r.account,r.save)=(s.account,s.save)) AS staged,(SELECT count(*)::int FROM " + schema + ".published p " +
+    "WHERE (p.account,p.save)=(s.account,s.save)) AS published,(SELECT count(*)::int FROM " + schema + ".standings p " +
+    "WHERE (p.account,p.save)=(s.account,s.save)) AS standings FROM " + schema + ".scope s WHERE (account,save)=($1,$2)",
     [scope.account, scope.save]);
   const away = await pipeline(2, 79000, "values", direct, "away")
     .then(result => ({ managerReadyMs: result.managerReadyMs, matches: result.size }), () => null);
@@ -374,6 +400,103 @@ async function wireValidationFaults() {
   });
   assert(away?.managerReadyMs !== null && away?.matches === 2);
   return { unchanged, away, cup: await cupWireSummary() };
+}
+
+async function mixedAggregateFaults() {
+  const attempt = await open();
+  const day = syntheticDay(3, 79625, attempt, "away");
+  const direct = createDirectMatchBlockExecutor();
+  const roster = day.roster!;
+  const attempts = new Map(day.fixtures.map((fixture, index) => [calendarMatchKey(fixture), qaBatchAttempt(79625 + index)]));
+  // Pick one legitimate 0–0 and one legitimate scorer so both SQL and the author oracle are exercised.
+  for (const [index, fixture] of day.fixtures.slice(0, 2).entries()) {
+    const key = calendarMatchKey(fixture);
+    const request = attempts.get(key)!;
+    const input: MatchInput = { ...buildMatchTeams(roster, fixture), fixture, attemptId: request.attemptId,
+      engineVersion: MATCH_ENGINE_VERSION, parametersVersion: MATCH_PARAMETERS_VERSION };
+    const candidates = Array.from({ length: 24 }, (_, offset) => qaBatchAttempt(87720 + offset).seedHex);
+    const seedHex = candidates.find(seed => {
+      const scored = simulateSeededMatchAggregate({ input, seedHex: seed }).regulation;
+      return (scored.homeGoals + scored.awayGoals === 0) === (index === 0);
+    });
+    assert(seedHex);
+    attempts.set(key, { ...request, seedHex });
+  }
+  const binding = capturePublicationBinding(day, attempts);
+  const fixtures: FixtureFact[] = day.fixtures.map(fixture => ({
+    match: calendarMatchKey(fixture), edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId,
+    format: matchDayOutputFormat({ manager: fixture.awayClubId === day.managerClubId }), cash: "0"
+  }));
+  const normal = new Map<string, MatchDayBlockResult>();
+  for await (const block of executeMatchDay(day, { attempts, blockSize: 1 }, direct)) {
+    normal.set(calendarMatchKey(block.summaries[0]!), block);
+  }
+  const full = new Map<string, MatchDayBlockResult>();
+  for await (const block of executeMatchDay(day, { attempts, blockSize: 1, worldOutput: "timeline" }, direct)) {
+    full.set(calendarMatchKey(block.summaries[0]!), block);
+  }
+  const [zeroFixture, scorerFixture] = fixtures;
+  const zero = normal.get(zeroFixture!.match)!;
+  const scorer = normal.get(scorerFixture!.match)!;
+  assert.equal(zero.format, "aggregate");
+  assert.equal(zero.metrics.eventCount, 0);
+  assert.equal(scorer.format, "aggregate");
+  const original = JSON.parse(Buffer.from(scorer.compact).toString("utf8")) as {
+    attemptId: string; matchId: string; editionId: string; eventCount: number; aggregate: AggregatePacket
+  };
+  const homeOrAway = Object.keys(original.aggregate.scorers.home).length ? "home" : "away";
+  const [[author, count]] = Object.entries(original.aggregate.scorers[homeOrAway]);
+  assert(author && count);
+  const scorerSideWithoutAuthor = Object.fromEntries(Object.entries(original.aggregate.scorers[homeOrAway])
+    .filter(([id]) => id !== author));
+  const variants: Array<Partial<MatchAggregate>> = [
+    { scorers: { ...original.aggregate.scorers, [homeOrAway]: { ...scorerSideWithoutAuthor, "qa-autor-intruso": count } } },
+    { cards: [{ side: homeOrAway, playerId: author, card: "yellow" }] },
+    { injuries: [{ side: homeOrAway, playerId: author }] }
+  ];
+
+  await store.prepare(attempt, fixtures);
+  await assert.rejects(store.stageBlock(attempt, full.get(scorerFixture!.match)!, binding, "values"),
+    /Formato diverge da saída autorizada/);
+  for (const variant of variants) {
+    const aggregate = { ...original.aggregate, ...variant };
+    const eventCount = aggregateFactCount(aggregate);
+    const forged: MatchDayBlockResult = { ...scorer,
+      compact: new TextEncoder().encode(JSON.stringify({ ...original, eventCount, aggregate })).buffer,
+      summaries: [{ ...scorer.summaries[0]!, ...variant }], metrics: { ...scorer.metrics, eventCount } };
+    await assert.rejects(store.stageBlock(attempt, forged, binding, "values"), /agregado diverge do replay/);
+  }
+  const partial = await migrator.query<{ count: number }>(
+    "SELECT count(*)::int FROM " + schema + ".result WHERE (account,save,request)=($1,$2,$3)",
+    [attempt.account, attempt.save, attempt.request]);
+  assert.equal(partial.rows[0]!.count, 0);
+  const stored = new Map<string, WireFact>();
+  for (const fixture of fixtures) {
+    const block = normal.get(fixture.match)!;
+    const result = await store.stageBlock(attempt, block, binding, "values");
+    assert.equal(result.path, "decoder");
+    const [fact] = result.facts;
+    assert(fact);
+    if (fact.format === "aggregate") {
+      const legacy = wireFacts(full.get(fixture.match)!, binding.fixtures)[0]!;
+      const old = consolidateMatch(decodeMatchTimeline(JSON.parse(legacy.payload.toString("utf8"))));
+      const { regulation, extraTime, penalties, decision, statistics } = old;
+      const reduced = aggregatePacket(fact.payload).facts;
+      assert.deepEqual(reduced, { regulation, ...(extraTime && { extraTime }), ...(penalties && { penalties }),
+        ...(decision && { decision }), scorers: { home: statistics.home.playerGoals, away: statistics.away.playerGoals },
+        cards: [], injuries: [] });
+    }
+    stored.set(fact.match, fact);
+    assert.equal((await store.read(attempt)).rowCount, 0);
+  }
+  const confirmed = await store.publish(attempt);
+  const retry = await store.publish(attempt);
+  assert.equal(confirmed.result.reply.matches, 3);
+  assert.deepEqual(retry.result, { ...confirmed.result, replayed: true, phases: retry.result.phases });
+  const reread = await compareRound(attempt, fixtures, stored);
+  assert.equal(reread.timeline.matches, 1);
+  assert.equal(reread.aggregate.matches, 2);
+  return { forgedFormatRejected: true, forgedAggregateFieldsRejected: variants.length, zeroFactsPersisted: true, ...reread };
 }
 
 async function workerFaults() {
@@ -387,11 +510,11 @@ async function workerFaults() {
     const job = qaBatchJob(76000 + index);
     return [calendarMatchKey(fixture), { attemptId: job.input.attemptId, seedHex: job.seedHex }];
   }));
-  const binding = capturePublicationBinding(day, identity);
+  const binding = capturePublicationBinding(day, identity, "timeline");
   const baselinePool = createMatchWorkerPool({ workers: 2, reserveManagerWorker: false });
   const facts = new Map<string, Buffer>();
   try {
-    for await (const block of executeMatchDay(day, { attempts: identity, blockSize: 2 }, baselinePool)) {
+    for await (const block of executeMatchDay(day, { attempts: identity, blockSize: 2, worldOutput: "timeline" }, baselinePool)) {
       for (const row of wireFacts(block, fixturesByKey)) facts.set(row.match, row.payload);
     }
   } finally {
@@ -418,7 +541,7 @@ async function workerFaults() {
   let factoryFallbackBlocks = 0;
   let deliveredBlocks = 0, peakPendingBlocks = 0;
   try {
-    for await (const block of executeMatchDay(day, { attempts: identity, blockSize: 2 }, tracked)) {
+    for await (const block of executeMatchDay(day, { attempts: identity, blockSize: 2, worldOutput: "timeline" }, tracked)) {
       deliveredBlocks++;
       peakPendingBlocks = Math.max(peakPendingBlocks, submissions - deliveredBlocks);
       assert(peakPendingBlocks <= tracked.parallelism);
@@ -469,7 +592,7 @@ async function versionEnvelopeFaults() {
   const expected = qaBatchAttempt(79600);
   const versions = { engineVersion: MATCH_ENGINE_VERSION, parametersVersion: MATCH_PARAMETERS_VERSION } as const;
   const cleanAttempts = new Map([[match, { ...expected, versions }]]);
-  const clean = capturePublicationBinding(day, cleanAttempts);
+  const clean = capturePublicationBinding(day, cleanAttempts, "timeline");
   const teams = buildMatchTeams(roster, fixture);
   const remap = (id: string) => "qa-version-IMPOSTOR-" + id;
   const impostorTeam = (team: MatchTeam): MatchTeam => ({
@@ -484,7 +607,7 @@ async function versionEnvelopeFaults() {
     changes: [{ minute: 10, side: "home", outOccurrenceId: fakeHome.starters[0]!.occurrenceId!, reason: "injected_removal" }]
   } satisfies Pick<MatchInput, "engineVersion" | "parametersVersion" | "home" | "away" | "changes">;
   const injectedAttempts = new Map([[match, { ...expected, versions: injectedVersions }]]);
-  const captured = capturePublicationBinding(day, injectedAttempts);
+  const captured = capturePublicationBinding(day, injectedAttempts, "timeline");
   assert.deepEqual(captured.attempts.get(match)?.versions, versions);
   const untrusted = { ...clean, attempts: injectedAttempts };
   const deliberatelyForged = simulateSeededMatch({
@@ -492,7 +615,7 @@ async function versionEnvelopeFaults() {
   });
   const { events, ...forgedSummary } = deliberatelyForged;
   const envelope = { matchId: fixture.matchId, editionId: fixture.editionId, attemptId: expected.attemptId };
-  const forged: MatchDayBlockResult = { manager: false,
+  const forged: MatchDayBlockResult = { manager: false, format: "timeline",
     compact: new TextEncoder().encode(JSON.stringify({
       ...envelope, eventCount: events.length, timeline: encodeMatchTimeline(versions, deliberatelyForged)
     })).buffer,
@@ -511,7 +634,7 @@ async function versionEnvelopeFaults() {
       return true;
     });
   const { rows: [prior] } = await migrator.query<{ staged: number }>(
-    "SELECT count(*)::int AS staged FROM qa_task029_day.result WHERE (account,save,request)=($1,$2,$3)",
+    "SELECT count(*)::int AS staged FROM " + schema + ".result WHERE (account,save,request)=($1,$2,$3)",
     [attacked.account, attacked.save, attacked.request]);
   console.info("QA_ASTRA_VERSIONS " + JSON.stringify({ denied, staged: prior!.staged, published: (await store.read(attacked)).rowCount }));
   assert(denied);
@@ -521,7 +644,7 @@ async function versionEnvelopeFaults() {
   const direct = createDirectMatchBlockExecutor();
   const worker = createMatchWorkerPool({ workers: 1, reserveManagerWorker: false });
   async function capture(engine: MatchBlockExecutor, attempts: typeof cleanAttempts) {
-    for await (const block of executeMatchDay(day, { attempts, blockSize: 1 }, engine)) return block;
+    for await (const block of executeMatchDay(day, { attempts, blockSize: 1, worldOutput: "timeline" }, engine)) return block;
     throw new Error("A prova de versões não produziu confronto");
   }
   try {
@@ -554,11 +677,11 @@ async function frozenAuthorityFaults() {
   const fixture = day.fixtures[0]!;
   const match = calendarMatchKey(fixture);
   const expected = qaBatchAttempt(79600);
-  const binding = capturePublicationBinding(day, new Map([[match, expected]]));
+  const binding = capturePublicationBinding(day, new Map([[match, expected]]), "timeline");
   const fixtureFact = { match, edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId, cash: "0" };
   const worker = createMatchWorkerPool({ workers: 1, reserveManagerWorker: false });
   async function capture(prepared: PreparedMatchDay) {
-    for await (const block of executeMatchDay(prepared, { attempts: binding.attempts, blockSize: 1 }, worker)) return block;
+    for await (const block of executeMatchDay(prepared, { attempts: binding.attempts, blockSize: 1, worldOutput: "timeline" }, worker)) return block;
     throw new Error("A prova de autoridade não produziu confronto");
   }
   async function rejectBeforeWrite(block: MatchDayBlockResult, rules: typeof binding) {
@@ -571,7 +694,7 @@ async function frozenAuthorityFaults() {
       rejected = true;
     }
     const { rows: [count] } = await migrator.query<{ staged: number }>(
-      "SELECT count(*)::int AS staged FROM qa_task029_day.result WHERE (account,save,request)=($1,$2,$3)",
+      "SELECT count(*)::int AS staged FROM " + schema + ".result WHERE (account,save,request)=($1,$2,$3)",
       [probe.account, probe.save, probe.request]);
     return { rejected, staged: count!.staged, published: (await store.read(probe)).rowCount };
   }
@@ -628,11 +751,11 @@ async function workerWitnessFaults() {
     match: calendarMatchKey(fixture), edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId, cash: "-10"
   }));
   const binding = capturePublicationBinding(day, new Map(day.fixtures.map((fixture, index) =>
-    [calendarMatchKey(fixture), qaBatchAttempt(79600 + index)] as const)));
+    [calendarMatchKey(fixture), qaBatchAttempt(79600 + index)] as const)), "timeline");
   const worker = createMatchWorkerPool({ workers: 2, reserveManagerWorker: false });
   const fresh = async () => {
     const blocks: MatchDayBlockResult[] = [];
-    for await (const block of executeMatchDay(day, { attempts: binding.attempts, blockSize: 2 }, worker)) blocks.push(block);
+    for await (const block of executeMatchDay(day, { attempts: binding.attempts, blockSize: 2, worldOutput: "timeline" }, worker)) blocks.push(block);
     assert.equal(blocks.length, 2);
     for (const block of blocks) assert(copyValidatedMatchWorkerBlock(block));
     return blocks.sort((a, b) => b.summaries.length - a.summaries.length);
@@ -648,7 +771,9 @@ async function workerWitnessFaults() {
     await assert.rejects(store.stageBlock(attempt, versions!, binding, "values"), { code: "match_day_wire_witness_invalid" });
 
     const [summary] = await fresh();
-    const team = summary!.summaries[0]!.statistics.home;
+    const summaryItem = summary!.summaries[0]!;
+    assert("statistics" in summaryItem);
+    const team = summaryItem.statistics.home;
     team.shots++;
     await assert.rejects(store.stageBlock(attempt, summary!, binding, "values"), { code: "match_day_wire_witness_invalid" });
 
@@ -786,14 +911,14 @@ try {
   } else {
     for (const sql of projectionSql) await migrator.query(sql);
     const { rows: [projection] } = await migrator.query<{ active: number; compression: string }>(
-      "SELECT (SELECT count(*)::int FROM qa_task029_day.scope) AS active, " +
+      "SELECT (SELECT count(*)::int FROM " + schema + ".scope) AS active, " +
       "CASE column_meta.attcompression WHEN 'l' THEN 'lz4' WHEN 'p' THEN 'pglz' ELSE current_setting('default_toast_compression') END " +
-      "AS compression FROM pg_attribute column_meta WHERE attrelid='qa_task029_day.result'::regclass AND attname='payload'");
+      "AS compression FROM pg_attribute column_meta WHERE attrelid='" + schema + ".result'::regclass AND attname='payload'");
     assert.equal(projection?.active, 0);
     const compression = process.env.FUTEBAS_QA_MATCH_TOAST ?? "pglz";
     assert(compression === "pglz" || compression === "lz4");
     if (projection.compression !== compression) {
-      await migrator.query("ALTER TABLE qa_task029_day.result ALTER COLUMN payload SET COMPRESSION " + compression);
+      await migrator.query("ALTER TABLE " + schema + ".result ALTER COLUMN payload SET COMPRESSION " + compression);
     }
     const rows = [];
     const clock = mode === "official-clock";
@@ -802,6 +927,7 @@ try {
     const integrated = mode === "pipeline" || mode === "pipeline-world";
     const workerChecks = integrated || mode === "worker-faults" || mode === "witness-faults" ? await workerFaults() : null;
     const wireChecks = mode === "wire-faults" || mode === "witness-faults" ? await wireValidationFaults() : null;
+    const aggregateChecks = mode === "aggregate-faults" || mode === "witness-faults" ? await mixedAggregateFaults() : null;
     const witnessChecks = mode === "witness-faults" ? await workerWitnessFaults() : null;
     const authorityChecks = mode === "authority-faults" ? await frozenAuthorityFaults() : null;
     const versionChecks = mode === "version-faults" ? await versionEnvelopeFaults() : null;
@@ -819,7 +945,7 @@ try {
           assert.equal(first.digest, second.digest);
           rows.push({ sample, coldFirst: sample === 0, first, second });
           console.info(JSON.stringify({ size, sample, first: first.method, firstMs: first.durableMs,
-            second: second.method, secondMs: second.durableMs, bytes: first.bytes, events: first.events }));
+            second: second.method, secondMs: second.durableMs, bytes: first.bytes, events: first.events, timeline: first.timeline, aggregate: first.aggregate }));
         }
       }
     }
@@ -833,13 +959,13 @@ try {
           for (let sample = 0; sample < count; sample++) {
             const order = sample % 2 ? ["values", "unnest"] as const : ["unnest", "values"] as const;
             const start = 61000 + sample * 1700;
-            const first = await pipeline(size, start, order[0], threads, mode === "pipeline", benchmarkBlockSize);
-            const second = await pipeline(size, start, order[1], threads, mode === "pipeline", benchmarkBlockSize);
+            const first = await pipeline(size, start, order[0], threads, mode === "pipeline", benchmarkBlockSize, undefined, false, benchmarkWorldOutput);
+            const second = await pipeline(size, start, order[1], threads, mode === "pipeline", benchmarkBlockSize, undefined, false, benchmarkWorldOutput);
             assert.equal(first.digest, second.digest);
             rows.push({ sample, coldFirst: rows.length === 0, first, second });
             console.info(JSON.stringify({ size, sample, first: first.method, firstMs: first.durableMs,
               firstManager: first.managerReadyMs, second: second.method, secondMs: second.durableMs,
-              secondManager: second.managerReadyMs, bytes: first.bytes, events: first.events }));
+              secondManager: second.managerReadyMs, bytes: first.bytes, events: first.events, timeline: first.timeline, aggregate: first.aggregate }));
           }
         }
       } finally {
@@ -903,7 +1029,7 @@ try {
             verificationMs: result.verificationMs, witnessedBlocks: result.witnessedBlocks, fallbackBlocks: result.fallbackBlocks,
             preparationQueries: result.sourcePreparationQueries, revalidationMs: result.sourceRevalidationMs,
             revalidationQueries: result.sourceRevalidationQueries, games: result.size, clubs: result.clubs,
-            pending: result.pending, events: result.events, bytes: result.bytes, digest: result.digest };
+            pending: result.pending, events: result.events, bytes: result.bytes, timeline: result.timeline, aggregate: result.aggregate, digest: result.digest };
           if (clock) {
             const cleanup = once(process, "message", { signal: AbortSignal.timeout(90000) });
             process.send!(evidence);
@@ -928,7 +1054,7 @@ try {
         await Promise.all([readOnly.end(), engine.close()]);
       }
     }
-    const evidence = { identity, sourceIdentity, node: process.version, mode, compression, checks, workerChecks, wireChecks, witnessChecks, authorityChecks, versionChecks, rows };
+    const evidence = { identity, sourceIdentity, node: process.version, mode, compression, checks, workerChecks, wireChecks, aggregateChecks, witnessChecks, authorityChecks, versionChecks, rows };
     if (!single && output) writeFileSync(output, JSON.stringify(evidence, null, 2) + "\n");
     else if (!single) console.info(JSON.stringify(evidence, null, 2));
   }

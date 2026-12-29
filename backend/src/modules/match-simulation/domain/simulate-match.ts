@@ -1,13 +1,13 @@
 import type { CupScore } from "../../competition-catalog/domain/cup/tie-resolution.js";
-import { LEGACY_MATCH_VERSION, MatchSimulationError, opposite, type EventDetail, type MatchEvent, type MatchInput, type MatchTeam,
-  type MatchResult, type MatchTimeline, type MatchSlot,
+import { LEGACY_MATCH_VERSION, MatchSimulationError, opposite, type EventDetail, type MatchAggregate, type MatchEvent, type MatchInput,
+  type MatchResult, type MatchScoreSummary, type MatchSlot, type MatchTeam, type MatchTimeline,
   type Period, type PossessionDiagnostic, type Side } from "./model.js";
 import { tempos } from "./parameters.js";
 import { activePlayer, emergencyKeeper, teamProfile } from "./profiles.js";
 import { draw, type MatchRandom } from "./random.js";
 import { resolveSport, shootout } from "./resolve-sport.js";
 import { playPossession, type PossessionFlow } from "./possessions.js";
-import { consolidateMatch } from "./statistics.js";
+import { consolidateMatch, countGoalAuthor } from "./statistics.js";
 import { chronologicalChanges, validateMatchInput } from "./validate-input.js";
 
 function field(team: MatchTeam) {
@@ -16,11 +16,11 @@ function field(team: MatchTeam) {
   return { players, active };
 }
 
-export function generateMatchEvents(input: MatchInput, random: MatchRandom, options: { diagnostics?: boolean } = {}): MatchTimeline {
+type EmitMatchFact = (event: EventDetail, sequence: number, minute: number, second: number, period: Period) => void;
+
+function playMatch(input: MatchInput, random: MatchRandom, emit: EmitMatchFact, diagnostics?: PossessionDiagnostic[]): MatchScoreSummary {
   validateMatchInput(input);
-  const events: MatchEvent[] = [];
   const legacy = input.engineVersion === LEGACY_MATCH_VERSION;
-  const diagnostics: PossessionDiagnostic[] | undefined = options.diagnostics ? [] : undefined;
   const score: CupScore = { homeGoals: 0, awayGoals: 0 };
   const teams = { home: input.home, away: input.away };
   const fieldBySide = { home: field(input.home), away: field(input.away) };
@@ -33,9 +33,9 @@ export function generateMatchEvents(input: MatchInput, random: MatchRandom, opti
   let changeIndex = 0;
   let minute = 0;
   let period: Period = "first_half";
+  let sequence = 0;
   const append = (event: EventDetail, second: number): number => {
-    const sequence = events.length + 1;
-    events.push({ ...event, sequence, minute, second, period });
+    emit(event, ++sequence, minute, second, period);
     return sequence;
   };
 
@@ -98,9 +98,28 @@ export function generateMatchEvents(input: MatchInput, random: MatchRandom, opti
     period = "shootout";
     return shootout(profiles, random, event => append(event, 59));
   });
+  return { regulation, ...deciders };
+}
+
+export function generateMatchEvents(input: MatchInput, random: MatchRandom, options: { diagnostics?: boolean } = {}): MatchTimeline {
+  const events: MatchEvent[] = [];
+  const diagnostics: PossessionDiagnostic[] | undefined = options.diagnostics ? [] : undefined;
+  const score = playMatch(input, random, (event, sequence, minute, second, period) => {
+    events.push({ ...event, sequence, minute, second, period });
+  }, diagnostics);
+  return { events, ...score, ...(diagnostics && { diagnostics }) };
+}
+
+/** Simulates the same facts and keeps only the ones carried by the aggregate. */
+export function simulateMatchAggregate(input: MatchInput, random: MatchRandom): MatchAggregate {
+  const goals = { home: new Map<string, number>(), away: new Map<string, number>() };
+  const score = playMatch(input, random, event => {
+    if (event.type === "shot" && event.outcome === "goal") countGoalAuthor(goals[event.side], event.playerId);
+  });
   return {
-    events, regulation, ...deciders,
-    ...(diagnostics && { diagnostics })
+    ...score,
+    scorers: { home: Object.fromEntries(goals.home), away: Object.fromEntries(goals.away) },
+    cards: [], injuries: []
   };
 }
 

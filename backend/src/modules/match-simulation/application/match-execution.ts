@@ -1,6 +1,6 @@
-import type { MatchInput, MatchResult, MatchTimeline } from "../domain/model.js";
+import type { MatchAggregate, MatchInput, MatchResult, MatchTimeline } from "../domain/model.js";
 import { createMatchRandom } from "../domain/random.js";
-import { generateMatchEvents } from "../domain/simulate-match.js";
+import { generateMatchEvents, simulateMatchAggregate } from "../domain/simulate-match.js";
 import { consolidateMatch } from "../domain/statistics.js";
 import { encodeMatchTimeline, type CompactMatchTimeline } from "../domain/timeline-codec.js";
 
@@ -33,6 +33,10 @@ export function generateSeededMatchEvents(job: MatchSimulationJob, options: { di
 
 export function simulateSeededMatch(job: MatchSimulationJob, options: { diagnostics?: boolean } = {}): MatchResult {
   return consolidateMatch(generateSeededMatchEvents(job, options));
+}
+
+export function simulateSeededMatchAggregate({ input, seedHex }: MatchSimulationJob): MatchAggregate {
+  return simulateMatchAggregate(input, createMatchRandom(input.engineVersion, seedHex));
 }
 
 function batchItem(job: MatchSimulationJob, includeTimeline: boolean | "compact", diagnostics: boolean): MatchBatchOutput {

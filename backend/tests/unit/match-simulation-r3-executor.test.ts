@@ -4,10 +4,11 @@ import { createDirectMatchBlockExecutor, executeMatchDay, prewarmMatchDay, start
   type MatchBlockExecutor, type MatchDayBlockResult } from "../../src/modules/match-simulation/application/match-day-execution.js";
 import type { MatchDayPreparer, PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
 import { MatchLineupCache } from "../../src/modules/match-simulation/application/match-lineup-cache.js";
+import { copyValidatedMatchWorkerBlock, createMatchWorkerPool } from "../../src/modules/match-simulation/infrastructure/match-worker-pool.js";
 import { qaSeed } from "../fixtures/match-simulation-qa-fixture.js";
 import { syntheticDay } from "../qa/match-simulation-r3-qa-publication-wire.js";
 
-function fixtureDay(hasManager: boolean) {
+function fixtureDay(hasManager: boolean | "away") {
   return syntheticDay(4, 0, { account: "00000000-0000-4000-a000-000000002901", save: "00000000-0000-4000-a000-000000002902",
     request: "qa-day", revision: 24, target: "2027-07-29", engine: 2, params: 2, packet: 2 }, hasManager);
 }
@@ -86,5 +87,39 @@ describe("executor técnico do dia", () => {
     const executor = { parallelism: 1, submit };
     await expect(collect(executeMatchDay(day, { attempts: new Map() }, executor))).rejects.toMatchObject({ code: "match_day_attempts_invalid" });
     expect(submit).not.toHaveBeenCalled();
+  });
+
+  it.each([true, "away"] as const)("reserva a cronologia ao gestor e conserva os fatos com o mesmo sorteio (%s)", async manager => {
+    const day = fixtureDay(manager);
+    const attempts = attemptsFor(day);
+    const pool = createMatchWorkerPool({ workers: 2 });
+    try {
+      const mixed = await collect(executeMatchDay(day, { attempts, blockSize: 2 }, pool));
+      const original = await collect(executeMatchDay(day, { attempts, worldOutput: "timeline" }, createDirectMatchBlockExecutor()));
+      const fullById = new Map(original.flatMap(block => block.summaries.map(summary => [summary.matchId, summary] as const)));
+      expect(mixed[0]).toMatchObject({ manager: true, format: "timeline" });
+      expect(mixed.slice(1).every(block => !block.manager && block.format === "aggregate")).toBe(true);
+      expect(wire(mixed.slice(1)).every(line => JSON.parse(line).timeline === undefined)).toBe(true);
+      for (const block of mixed) {
+        expect(copyValidatedMatchWorkerBlock(block)?.format).toBe(block.format);
+        for (const summary of block.summaries) {
+          const full = fullById.get(summary.matchId)!;
+          expect(summary.regulation).toEqual(full.regulation);
+          expect(summary.extraTime).toEqual(full.extraTime);
+          expect(summary.penalties).toEqual(full.penalties);
+          expect(summary.decision).toEqual(full.decision);
+          if ("scorers" in summary && "statistics" in full) {
+            expect(summary.scorers).toEqual({ home: full.statistics.home.playerGoals, away: full.statistics.away.playerGoals });
+            expect(summary.cards).toEqual([]);
+            expect(summary.injuries).toEqual([]);
+          }
+        }
+      }
+      const last = mixed.at(-1)!;
+      Object.assign(last, { format: "timeline" });
+      expect(() => copyValidatedMatchWorkerBlock(last)).toThrow(expect.objectContaining({ code: "match_day_wire_witness_invalid" }));
+    } finally {
+      await pool.close();
+    }
   });
 });

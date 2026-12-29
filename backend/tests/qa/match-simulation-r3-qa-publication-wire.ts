@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
-import type { MatchDayBlockResult } from "../../src/modules/match-simulation/application/match-day-execution.js";
+import {
+  MATCH_AGGREGATE_SCHEMA_VERSION, type MatchDayBlockResult, type MatchDayOutputFormat
+} from "../../src/modules/match-simulation/application/match-day-execution.js";
 import type { PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
-import type { MatchFixture, MatchTeam } from "../../src/modules/match-simulation/domain/index.js";
+import type { MatchAggregate, MatchFixture, MatchTeam } from "../../src/modules/match-simulation/domain/index.js";
 import type { WorldMatchClubData, WorldMatchRosterPlayer } from "../../src/modules/world-initialization/application/world-state-reader.js";
 import { qaBatchJob } from "../fixtures/match-simulation-qa-batch.js";
 import { qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
@@ -41,21 +43,45 @@ export function syntheticDay(size: number, start: number, publication: Projectio
     roster: !size ? null : { worldDate: "2027-07-28", origin: null, clubs, confirmed: new Map() } };
 }
 
-const divider = Buffer.from(',"timeline":');
+const dividers: Record<MatchDayOutputFormat, Buffer> = {
+  timeline: Buffer.from(',"timeline":'), aggregate: Buffer.from(',"aggregate":')
+};
+
+export interface AggregatePacket extends MatchAggregate {
+  schemaVersion: number;
+  engineVersion: number;
+  parametersVersion: number;
+}
+
+export function aggregatePacket(payload: Buffer): { packet: number; engine: number; params: number; facts: MatchAggregate } {
+  const { schemaVersion, engineVersion, parametersVersion, ...facts } = JSON.parse(payload.toString("utf8")) as AggregatePacket;
+  assert.equal(schemaVersion, MATCH_AGGREGATE_SCHEMA_VERSION);
+  assert(facts.scorers && Array.isArray(facts.cards) && Array.isArray(facts.injuries));
+  return { packet: schemaVersion, engine: engineVersion, params: parametersVersion, facts };
+}
+
+export function aggregateFactCount(facts: MatchAggregate): number {
+  const goalsByAthlete = [...Object.values(facts.scorers.home), ...Object.values(facts.scorers.away)];
+  assert(goalsByAthlete.every(count => Number.isSafeInteger(count) && count > 0));
+  return goalsByAthlete.reduce((sum, goals) => sum + goals, 0) + facts.cards.length + facts.injuries.length;
+}
 
 export function wireFacts(block: MatchDayBlockResult, fixtures: ReadonlyMap<string, MatchFixture>, owned?: {
-  bytes: Buffer; summaries: MatchDayBlockResult["summaries"]; eventCount: number
+  bytes: Buffer; summaries: MatchDayBlockResult["summaries"]; eventCount: number; format: MatchDayOutputFormat
 }): WireFact[] {
   const source = owned?.bytes ?? Buffer.from(block.compact);
   const summaries = owned?.summaries ?? block.summaries;
   const eventCount = owned?.eventCount ?? block.metrics.eventCount;
+  const format = owned?.format ?? block.format;
+  assert(format === "timeline" || format === "aggregate", "Formato de projeção desconhecido");
+  const divider = dividers[format];
   const facts: WireFact[] = [];
   let start = 0;
   while (start < source.length) {
     const newline = source.indexOf(10, start);
     const end = newline < 0 ? source.length : newline;
     const prefixEnd = source.indexOf(divider, start);
-    assert(prefixEnd > start && prefixEnd < end);
+    assert(prefixEnd > start && prefixEnd < end, "Envelope diverge do formato de projeção");
     assert.equal(source[end - 1], 125);
     const header = JSON.parse(source.toString("utf8", start, prefixEnd) + "}") as {
       matchId: string; editionId: string; attemptId: string; eventCount: number
@@ -65,7 +91,13 @@ export function wireFacts(block: MatchDayBlockResult, fixtures: ReadonlyMap<stri
     assert.equal(header.matchId, summary.matchId);
     assert.equal(header.editionId, summary.editionId);
     assert.equal(header.attemptId, summary.attemptId);
-    assert(Number.isSafeInteger(header.eventCount) && header.eventCount > 0);
+    assert.deepEqual(Object.keys(header).sort(), ["attemptId", "editionId", "eventCount", "matchId"]);
+    assert(Number.isSafeInteger(header.eventCount) && header.eventCount >= (format === "timeline" ? 1 : 0));
+    if (format === "timeline") assert("statistics" in summary);
+    else {
+      assert("scorers" in summary);
+      assert.equal(header.eventCount, aggregateFactCount(summary), "Contagem agregada diverge do resumo");
+    }
     const data = source.subarray(prefixEnd + divider.length, end - 1);
     const versions = /^\{"schemaVersion":([0-9]+),"engineVersion":([0-9]+),"parametersVersion":([0-9]+),/
       .exec(data.toString("utf8", 0, Math.min(130, data.length)));
@@ -74,7 +106,7 @@ export function wireFacts(block: MatchDayBlockResult, fixtures: ReadonlyMap<stri
     const match = calendarMatchKey(header);
     const fixture = fixtures.get(match);
     assert(fixture);
-    facts.push({ match, engine: Number(engine), params: Number(params), packet: Number(packet),
+    facts.push({ match, format, engine: Number(engine), params: Number(params), packet: Number(packet),
       homeGoals: summary.regulation.homeGoals + (summary.extraTime?.homeGoals ?? 0),
       awayGoals: summary.regulation.awayGoals + (summary.extraTime?.awayGoals ?? 0),
       events: header.eventCount, payload: data, fixture, summary });

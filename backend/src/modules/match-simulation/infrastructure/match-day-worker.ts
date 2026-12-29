@@ -2,7 +2,7 @@ import { parentPort, workerData } from "node:worker_threads";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { deserialize } from "node:v8";
-import { runMatchDayBlock, type MatchDayBlockRequest, type MatchDayBlockResult, type MatchDayLineVerifier }
+import { MATCH_AGGREGATE_SCHEMA_VERSION, runMatchDayBlock, type MatchDayBlockRequest, type MatchDayBlockResult, type MatchDayLineVerifier }
   from "../application/match-day-execution.js";
 import { MatchLineupCache } from "../application/match-lineup-cache.js";
 import { MatchSimulationError } from "../domain/model.js";
@@ -21,7 +21,15 @@ export type MatchWorkerReply = { readonly id: number; readonly result: MatchDayB
 
 const verifyLine: MatchDayLineVerifier = (line, input, summary, eventCount) => {
   const wire = JSON.parse(line) as Record<string, unknown>;
-  const { attemptId, editionId, matchId } = summary;
+  const { attemptId, editionId, matchId, ...payload } = summary;
+  if ("scorers" in payload) {
+    const { engineVersion, parametersVersion } = input;
+    const aggregate = { schemaVersion: MATCH_AGGREGATE_SCHEMA_VERSION, engineVersion, parametersVersion, ...payload };
+    if (!isDeepStrictEqual(wire, { attemptId, editionId, matchId, eventCount, aggregate })) {
+      throw new MatchSimulationError("match_day_wire_validation_failed", "O agregado serializado diverge dos fatos produzidos pelo motor.");
+    }
+    return;
+  }
   const decoded = decodeMatchTimeline(wire.timeline, input);
   const consolidated = consolidateMatch(decoded);
   const { events, ...facts } = consolidated;

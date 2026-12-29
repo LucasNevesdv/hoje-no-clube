@@ -5,6 +5,10 @@ function emptyStatistics(): TeamStatistics {
   return { possessionSeconds: 0, chances: 0, shots: 0, shotsOnTarget: 0, saves: 0, goals: 0, playerGoals: {}, playerAssists: {} };
 }
 
+export function countGoalAuthor(authors: Map<string, number>, playerId: string): void {
+  authors.set(playerId, (authors.get(playerId) ?? 0) + 1);
+}
+
 function summarizeMatch(events: readonly MatchEvent[]): Record<Side, TeamStatistics> {
   const statistics = { home: emptyStatistics(), away: emptyStatistics() };
   const goals = { home: new Map<string, number>(), away: new Map<string, number>() };
@@ -24,8 +28,7 @@ function summarizeMatch(events: readonly MatchEvent[]): Record<Side, TeamStatist
         if (event.outcome === "saved") statistics[opposite(event.side)].saves++;
         if (event.outcome === "goal") {
           team.goals++;
-          const authors = goals[event.side];
-          authors.set(event.playerId, (authors.get(event.playerId) ?? 0) + 1);
+          countGoalAuthor(goals[event.side], event.playerId);
           if (event.assistId !== null) {
             const providers = assists[event.side];
             providers.set(event.assistId, (providers.get(event.assistId) ?? 0) + 1);

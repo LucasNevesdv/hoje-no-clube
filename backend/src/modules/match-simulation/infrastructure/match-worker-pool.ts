@@ -2,8 +2,8 @@ import { Worker, type WorkerOptions } from "node:worker_threads";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { serialize } from "node:v8";
-import { DEFAULT_MATCH_BLOCK_BYTES, copyDayMatchAttempt, type MatchBlockExecutor,
-  type MatchDayBlockRequest, type MatchDayBlockResult } from "../application/match-day-execution.js";
+import { DEFAULT_MATCH_BLOCK_BYTES, copyDayMatchAttempt, matchDayOutputFormat, type MatchBlockExecutor,
+  type MatchDayBlockRequest, type MatchDayBlockResult, type MatchDayOutputFormat } from "../application/match-day-execution.js";
 import type { MatchDayIdentity } from "../application/match-day-preparation.js";
 import { MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, MatchSimulationError, type MatchFixture, type MatchInput } from "../domain/model.js";
 import type { MatchWorkerReply, MatchWorkerRequest } from "./match-day-worker.js";
@@ -25,6 +25,7 @@ interface PendingBlock {
   readonly key: string;
   readonly snapshot: Uint8Array;
   readonly manager: boolean;
+  readonly format: MatchDayOutputFormat;
   readonly preload: boolean;
   readonly resolve: (value: MatchDayBlockResult) => void;
   readonly reject: (error: unknown) => void;
@@ -46,6 +47,7 @@ interface WorkerProvenance {
   readonly day: MatchDayIdentity;
   readonly jobs: readonly WorkerJobIdentity[];
   readonly manager: boolean;
+  readonly format: MatchDayOutputFormat;
 }
 
 interface WorkerWitness extends WorkerProvenance {
@@ -65,7 +67,7 @@ export function copyValidatedMatchWorkerBlock(block: MatchDayBlockResult):
   if (!witness) return undefined;
   const source = block.compact;
   if (!(source instanceof ArrayBuffer) || source.byteLength !== witness.size ||
-      block.manager !== witness.manager || block.metrics?.eventCount !== witness.eventCount ||
+      block.manager !== witness.manager || block.format !== witness.format || block.metrics?.eventCount !== witness.eventCount ||
       !isDeepStrictEqual(block.summaries, witness.summaries)) {
     throw new MatchSimulationError("match_day_wire_witness_invalid", "O bloco mudou depois de ser validado pelo worker.");
   }
@@ -73,7 +75,7 @@ export function copyValidatedMatchWorkerBlock(block: MatchDayBlockResult):
   if (createHash("sha256").update(bytes).digest("hex") !== witness.digest) {
     throw new MatchSimulationError("match_day_wire_witness_invalid", "Os bytes do bloco divergem da validação do worker.");
   }
-  return { bytes, manager: witness.manager, eventCount: witness.eventCount, rosterDigest: witness.rosterDigest,
+  return { bytes, manager: witness.manager, format: witness.format, eventCount: witness.eventCount, rosterDigest: witness.rosterDigest,
     ...structuredClone({ day: witness.day, jobs: witness.jobs, summaries: witness.summaries }) };
 }
 
@@ -84,7 +86,7 @@ function provenanceOf(request: MatchDayBlockRequest): WorkerProvenance | undefin
     engineVersion: attempt.versions?.engineVersion ?? MATCH_ENGINE_VERSION,
     parametersVersion: attempt.versions?.parametersVersion ?? MATCH_PARAMETERS_VERSION
   }));
-  return { day: request.day, jobs, manager: request.manager };
+  return { day: request.day, jobs, manager: request.manager, format: matchDayOutputFormat(request) };
 }
 
 function bounded(value: number, min: number, max: number): boolean {
@@ -135,9 +137,9 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
       const ended = performance.now();
       if ("error" in reply) job.reject(new MatchSimulationError(reply.error.code, reply.error.message));
       else {
-        const { compact, manager, summaries, metrics } = reply.result;
+        const { compact, manager, format, summaries, metrics } = reply.result;
         const expectedIds = job.provenance?.jobs ?? [];
-        if (!(compact instanceof ArrayBuffer) || compact.byteLength > maxBlockBytes || manager !== job.manager ||
+        if (!(compact instanceof ArrayBuffer) || compact.byteLength > maxBlockBytes || manager !== job.manager || format !== job.format ||
             !Array.isArray(summaries) || summaries.length !== expectedIds.length ||
             summaries.some((summary, index) => {
               const expected = expectedIds[index]!;
@@ -236,7 +238,7 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
         const provenance = provenanceOf(fixed);
         // Capture the full input once. Queued work and retries carry the same serialized bytes.
         const snapshot = serialize(fixed);
-        const job: PendingBlock = { id: ++sequence, key, snapshot, manager: fixed.manager, preload: Boolean(fixed.preload),
+        const job: PendingBlock = { id: ++sequence, key, snapshot, manager: fixed.manager, format: matchDayOutputFormat(fixed), preload: Boolean(fixed.preload),
           resolve, reject, signal, received, failures: 0, lane, provenance };
         if (signal) {
           job.cancel = () => {

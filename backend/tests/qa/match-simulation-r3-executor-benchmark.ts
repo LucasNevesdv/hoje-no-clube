@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { cpus } from "node:os";
 import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
-import { createDirectMatchBlockExecutor, executeMatchDay, type DayMatchAttempt, type MatchBlockExecutor } from "../../src/modules/match-simulation/application/match-day-execution.js";
+import { createDirectMatchBlockExecutor, executeMatchDay, type DayMatchAttempt, type MatchBlockExecutor, type MatchDayBlockResult } from "../../src/modules/match-simulation/application/match-day-execution.js";
 import type { PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
 import { MatchLineupCache } from "../../src/modules/match-simulation/application/match-lineup-cache.js";
 import { createMatchWorkerPool } from "../../src/modules/match-simulation/infrastructure/match-worker-pool.js";
@@ -10,13 +10,15 @@ import { formations, positions } from "../../src/modules/tactics/domain/lineup.j
 import type { WorldMatchClubData, WorldMatchRosterPlayer } from "../../src/modules/world-initialization/application/world-state-reader.js";
 import { qaSeed } from "../fixtures/match-simulation-qa-fixture.js";
 
-const [workerArgument = "4", blockArgument = "32", repeatsArgument = "5", sizesArgument = "500,1663", affinity = "dynamic"] = process.argv.slice(2);
+const [workerArgument = "4", blockArgument = "32", repeatsArgument = "5", sizesArgument = "500,1663", affinity = "dynamic",
+  worldOutput = "aggregate"] = process.argv.slice(2);
 const workers = Number(workerArgument), blockSize = Number(blockArgument), repeats = Number(repeatsArgument);
 const sizes = sizesArgument.split(",").map(Number);
 assert([0, 1, 2, 4].includes(workers) && [16, 32, 64].includes(blockSize));
 assert(Number.isInteger(repeats) && repeats > 0 && repeats <= 100);
 assert(sizes.every(size => Number.isInteger(size) && size >= 0 && size <= 1663));
 assert(affinity === "dynamic" || affinity === "participants");
+assert(worldOutput === "aggregate" || worldOutput === "timeline");
 const workerAffinity: "dynamic" | "participants" = affinity;
 
 const date = "2027-04-28";
@@ -80,10 +82,13 @@ async function sample(day: PreparedMatchDay, pool: MatchBlockExecutor) {
   const start = performance.now();
   let firstMs: number | null = null, managerMs: number | null = null, peakRss = memory.rss, peakHeap = memory.heapUsed;
   let recommendations = 0, hits = 0, invalidated = 0, events = 0, matches = 0, bytes = 0;
+  let timelineBytes = 0, aggregateBytes = 0;
   let adaptations = 0, adaptationHits = 0;
   let preparationMs = 0, simulationMs = 0, packingMs = 0, validationMs = 0, maxQueueMs = 0;
   const buffers: ArrayBuffer[] = [];
-  for await (const block of executeMatchDay(day, { attempts, blockSize }, pool)) {
+  const summaries: MatchDayBlockResult["summaries"][number][] = [];
+  for await (const block of executeMatchDay(day, { attempts, blockSize,
+    ...(worldOutput === "timeline" && { worldOutput }) }, pool)) {
     const time = performance.now() - start;
     if (firstMs === null) firstMs = time;
     if (block.manager) managerMs = time;
@@ -91,8 +96,11 @@ async function sample(day: PreparedMatchDay, pool: MatchBlockExecutor) {
     peakRss = Math.max(peakRss, usage.rss);
     peakHeap = Math.max(peakHeap, usage.heapUsed);
     matches += block.summaries.length;
+    summaries.push(...block.summaries);
     buffers.push(block.compact);
     bytes += block.compact.byteLength;
+    if (block.format === "timeline") timelineBytes += block.compact.byteLength;
+    else aggregateBytes += block.compact.byteLength;
     const metrics = block.metrics;
     events += metrics.eventCount;
     recommendations += metrics.recommendations;
@@ -123,9 +131,17 @@ async function sample(day: PreparedMatchDay, pool: MatchBlockExecutor) {
   }
   assert.equal(byMatch.size, attempts.size);
   const digest = createHash("sha256").update(JSON.stringify([...byMatch.entries()].sort(([left], [right]) => left.localeCompare(right)))).digest("hex");
+  const sports = summaries.map(summary => {
+    const { editionId, matchId, regulation, extraTime, penalties, decision } = summary;
+    const scorers = "scorers" in summary ? summary.scorers :
+      { home: summary.statistics.home.playerGoals, away: summary.statistics.away.playerGoals };
+    return [calendarMatchKey({ editionId, matchId }), regulation, extraTime, penalties, decision, scorers] as const;
+  }).sort(([left], [right]) => left.localeCompare(right));
+  const sportsDigest = createHash("sha256").update(JSON.stringify(sports)).digest("hex");
   return { wallMs, cpuMs: (user + system) / 1000, firstMs, managerMs, recommendations, hits, invalidated, adaptations, adaptationHits, matches, events, bytes,
+    timelineBytes, aggregateBytes,
     preparationMs, simulationMs, packingMs, validationMs, maxQueueMs, rssBefore: memory.rss, peakRss, heapBefore: memory.heapUsed, peakHeap,
-    digest, digestMs: performance.now() - digestStart };
+    digest, sportsDigest, digestMs: performance.now() - digestStart };
 }
 
 const report = [];
@@ -159,9 +175,9 @@ for (const size of sizes) {
     }
     const priority = executor(true, true);
     const prioritized = await sample(schedule(clubs, true), priority).finally(() => priority.close());
-    assert.equal(prioritized.digest, cold.digest);
+    assert.equal(prioritized.sportsDigest, cold.sportsDigest);
     report.push({ size, clubs: clubs.length, players: clubs.reduce((sum, club) => sum + club.players.length, 0),
       cold, pairs, changes, prioritized });
   } finally { await Promise.all([cached.close(), noCache.close()]); }
 }
-console.log(JSON.stringify({ node: process.version, cpu: cpus()[0]?.model.trim(), workers, blockSize, repeats, affinity, report }, null, 2));
+console.log(JSON.stringify({ node: process.version, cpu: cpus()[0]?.model.trim(), workers, blockSize, repeats, affinity, worldOutput, report }, null, 2));
