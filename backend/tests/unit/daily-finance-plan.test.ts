@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { planDailyFinance } from '../../src/modules/finance/application/daily-finance-plan.js';
+import { planCompactedDailyFinance, planDailyFinance } from '../../src/modules/finance/application/daily-finance-plan.js';
 import { compactAiFinancePlan } from '../../src/modules/finance/application/compact-ai-finance-plan.js';
 import { controlledClubAtDue, planDailyRecurringBatches } from '../../src/modules/finance/application/daily-recurring-plan.js';
 import { aiPayrollGroupKey, generateRecurringInputs, type MaterializedRecurringInput } from '../../src/modules/finance/application/recurring-inputs.js';
@@ -124,7 +124,7 @@ describe('daily AI payroll before obligation expansion', () => {
   const progress = { schedule: null, due: null };
   const gameDate = '2027-01-31';
   const run = (optimize: boolean, materialized: MaterializedRecurringInput[] = [],
-    existingAiGroupKeys = new Set<string>()) => {
+    existingAiGroupKeys = new Set<string>(), omitUnpublishedDetails = false) => {
     const indexes = new Map<EffectiveSalaryTerm['kind'], Set<string>>();
     for (const { input } of materialized) {
       const kind = input.sourceType === 'salary.staff' ? 'staff' : 'player';
@@ -137,17 +137,19 @@ describe('daily AI payroll before obligation expansion', () => {
         individualOrigins: indexes, controlledClub: date => controlledClubAtDue(controlHistory, date, 'club')
       } : undefined);
     let serial = 0;
-    const result = compactAiFinancePlan(planDailyFinance({ career: { ...career, selectedClubId: 'ai', initialClubId: 'club' },
+    const input = { career: { ...career, selectedClubId: 'ai', initialClubId: 'club' },
       originContracts: contracts, recurringProgress: progress, recurringCandidate: candidate, materialized,
       existingAiGroupKeys, scheduledDue: [], overdue: [], openAlerts: [], balances: new Map([['ai', 70n], ['club', 22n]]),
       gameDate, effectiveDate: gameDate, existingReceipts: new Map(), controlHistory,
-      ids: { next: () => `id-${++serial}` }, hasher: nodePayloadHasher }));
+      ids: { next: () => `id-${++serial}` }, hasher: nodePayloadHasher };
+    const result = omitUnpublishedDetails ? planCompactedDailyFinance(input) : compactAiFinancePlan(planDailyFinance(input));
     return { candidate, result: { ...result, plan: { ...result.plan, calculationStages: {} } } };
   };
 
   it('preserves the same postings, debts, detailed club and receipts across a control change', () => {
     const optimized = run(true);
     expect(optimized.result).toEqual(run(false).result);
+    expect(run(true, [], new Set(), true).result).toEqual(run(false).result);
     expect(optimized.candidate.batches.find(batch => batch.stage === 'due')?.inputs).toHaveLength(3);
     expect(optimized.result.postings).toMatchObject([{ clubId: 'ai', playerSalaryCount: 3, staffSalaryCount: 1,
       playerSalaryCents: '5530', playerPaidOverrideCents: '0' }]);

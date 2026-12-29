@@ -2,7 +2,8 @@ import { expect, it } from 'vitest';
 import { aiRevenueGroupKey, groupAiRevenueInputs } from '../../src/modules/finance/application/recurring-inputs.js';
 import type { CreateFinanceObligationInput } from '../../src/modules/finance/domain/obligations.js';
 import { nodePayloadHasher } from '../../src/modules/save-context/infrastructure/postgres/node-runtime-services.js';
-import { planDailyFinance } from '../../src/modules/finance/application/daily-finance-plan.js';
+import { planCompactedDailyFinance, planDailyFinance } from '../../src/modules/finance/application/daily-finance-plan.js';
+import { compactAiFinancePlan } from '../../src/modules/finance/application/compact-ai-finance-plan.js';
 import type { FinanceCareer } from '../../src/modules/finance/application/ports.js';
 
 function revenue(clubId: string, sourceType: 'tv.initial-catalog' | 'sponsor.initial-catalog',
@@ -54,7 +55,7 @@ it('plans one aggregate AI revenue obligation with exact category counts and kee
     worldBaseVersion: 1, worldModel: 2, worldDate: '2027-01-01', selectedClubId: 'user',
     revision: 0n, state: 'ready' };
   let serial = 0;
-  const plan = planDailyFinance({ career,
+  const input: Parameters<typeof planDailyFinance>[0] = { career,
     originContracts: { origin: '2027-01-01', clubs: [], terms: [] },
     recurringCandidate: { batches: [{ stage: 'schedule', competence: '2027-01-01',
       cursorClubId: null, completed: true, key: 'batch', inputs: generated }],
@@ -62,10 +63,18 @@ it('plans one aggregate AI revenue obligation with exact category counts and kee
     recurringProgress: { schedule: null, due: null }, materialized: [], scheduledDue: [], overdue: [],
     openAlerts: [], balances: new Map([['user', 0n], ['ai', 0n]]),
     gameDate: '2027-01-01', effectiveDate: '2027-01-01', existingReceipts: new Map(),
-    ids: { next: () => `id-${++serial}` }, hasher: nodePayloadHasher });
+    ids: { next: () => `id-${++serial}` }, hasher: nodePayloadHasher };
+  const plan = planDailyFinance(input);
   expect(plan.obligations).toHaveLength(2);
   expect(plan.aiRevenueGroups).toMatchObject([{ clubId: 'ai', amountCents: '41',
     memberCount:3,tvCount:1,sponsorCount:2,tvCents:'11',sponsorCents:'30' }]);
   expect(plan.obligations.find(row => row.input.clubId === 'user')?.input.sourceId).toBe('user-tv');
   expect(plan.events.filter(row => row.eventType === 'finance.obligation-recorded')).toHaveLength(2);
+  const due = { ...input, gameDate: '2027-01-31', effectiveDate: '2027-01-31' };
+  serial = 0;
+  const expected = compactAiFinancePlan(planDailyFinance(due));
+  serial = 0;
+  const compacted = planCompactedDailyFinance(due);
+  expect(compacted.postings).toEqual(expected.postings);
+  expect({ ...compacted.plan, calculationStages: {} }).toEqual({ ...expected.plan, calculationStages: {} });
 });

@@ -49,6 +49,7 @@ export function planDailyDueSteps(obligations: FinanceObligation[], gameDate: st
   }
   const payerIds = [...grouped.keys()].sort(compareFinanceText);
   let externalCursor = 0;
+  let checkedPayerBalances = false;
   while (externalCursor < external.length || payerIds.length) {
     let chosen: FinanceObligation[], payerClubIds: string[], kind: DailyDueStep['kind'];
     if (externalCursor < external.length) {
@@ -57,16 +58,25 @@ export function planDailyDueSteps(obligations: FinanceObligation[], gameDate: st
       payerClubIds = [];
       kind = 'external';
     } else {
-      const affordable = payerIds.filter(id => {
-        const cash = balances.get(id);
-        if (cash === undefined) throw new Error('FINANCE_DUE_PAYER_OPENING_MISSING');
-        return grouped.get(id)!.total <= cash;
-      }).slice(0, 16);
-      payerClubIds = affordable.length ? affordable : payerIds.slice(0, 16);
+      if (!checkedPayerBalances) {
+        for (const id of payerIds) if (!balances.has(id)) throw new Error('FINANCE_DUE_PAYER_OPENING_MISSING');
+        checkedPayerBalances = true;
+      }
+      const selectedPositions: number[] = [];
+      payerClubIds = [];
+      for (let index = 0; index < payerIds.length && payerClubIds.length < 16; index++) {
+        const id = payerIds[index]!;
+        if (grouped.get(id)!.total > balances.get(id)!) continue;
+        selectedPositions.push(index);
+        payerClubIds.push(id);
+      }
+      const affordable = payerClubIds.length > 0;
+      if (!affordable) payerClubIds = payerIds.splice(0, 16);
       chosen = payerClubIds.flatMap(id => grouped.get(id)!.obligations).sort(byStorageOrder);
-      kind = affordable.length ? 'payer-settlement' : 'payer-overdue';
-      const selectedSet = new Set(payerClubIds);
-      for (let i = payerIds.length - 1; i >= 0; i--) if (selectedSet.has(payerIds[i]!)) payerIds.splice(i, 1);
+      kind = affordable ? 'payer-settlement' : 'payer-overdue';
+      if (selectedPositions.at(-1) === payerClubIds.length - 1) payerIds.splice(0, payerClubIds.length);
+      else for (let index = selectedPositions.length - 1; index >= 0; index--)
+        payerIds.splice(selectedPositions[index]!, 1);
       for (const id of payerClubIds) grouped.delete(id);
     }
     if (kind !== 'payer-overdue') chosen.sort(bySettlementOrder);

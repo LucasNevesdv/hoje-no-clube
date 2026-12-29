@@ -9,6 +9,7 @@ import { aiPayrollGroupKey, groupAiPayrollInputs, groupAiRevenueInputs,
   type MaterializedRecurringInput, type RecurringContracts } from './recurring-inputs.js';
 import { planDailyDueSteps } from '../domain/daily-due-plan.js';
 import { planDailyDueAlertState, type DailyAlertEffect } from '../domain/daily-due-alert-plan.js';
+import { compactAiFinancePlan } from './compact-ai-finance-plan.js';
 
 export interface PlannedReceipt {
   commandId: string;
@@ -103,8 +104,7 @@ export interface DailyFinancePlan {
   finalBalances: Map<string, bigint>;
 }
 
-/** Builds the exact logical writes before any table is changed. The caller holds the save lock. */
-export function planDailyFinance(input: {
+type DailyFinanceInput = {
   career: FinanceCareer;
   originContracts: RecurringContracts;
   recurringCandidate?: ReturnType<typeof planDailyRecurringBatches>;
@@ -124,7 +124,19 @@ export function planDailyFinance(input: {
   controlHistory?: ReadonlyArray<{clubId:string;effectiveGameDate:string}>;
   ids: IdGenerator;
   hasher: PayloadHasher;
-}): DailyFinancePlan {
+};
+
+/** Builds the exact logical writes before any table is changed. The caller holds the save lock. */
+export function planDailyFinance(input: DailyFinanceInput): DailyFinancePlan {
+  return buildDailyFinance(input, false);
+}
+
+/** Only the compacted plan can leave this function. Receipt identities still follow the full sequence. */
+export function planCompactedDailyFinance(input: DailyFinanceInput): ReturnType<typeof compactAiFinancePlan> {
+  return compactAiFinancePlan(buildDailyFinance(input, true));
+}
+
+function buildDailyFinance(input: DailyFinanceInput, compactNewGroups: boolean): DailyFinancePlan {
   const { career, gameDate, ids, hasher } = input;
   const calculationStages: Record<string, number> = {};
   let stageStarted = performance.now();
@@ -133,6 +145,7 @@ export function planDailyFinance(input: {
   const receipts: PlannedReceipt[] = [], events: PlannedEvent[] = [], obligations: PlannedObligation[] = [];
   const aiPayrollGroups: PlannedAiPayrollGroup[] = [];
   const aiRevenueGroups: PlannedAiRevenueGroup[] = [];
+  const compactGroups = compactNewGroups && !input.preparedAiPayrollCompetence ? new Set<string>() : null;
   const settlements: PlannedSettlement[] = [], overdue: PlannedOverdue[] = [], alerts: PlannedAlert[] = [];
   const progress: PlannedProgress[] = [];
   const command = (key: string, commandType: string, payload: JsonValue, result: JsonValue): PlannedReceipt => {
@@ -199,7 +212,11 @@ export function planDailyFinance(input: {
       const prepared = row.sourceType === 'salary.ai-payroll-group' ?
         input.preparedAiPayroll?.get(row.sourceId) : undefined;
       const obligationId = prepared?.obligationId ?? ids.next();
-      const eventId = event(receipt, index + 1, 'finance.obligation-recorded', {
+      const group = groupsBySource.get(row.sourceId);
+      const revenueGroup = revenueGroupsBySource.get(row.sourceId);
+      const summarized = compactGroups !== null && (group !== undefined || revenueGroup !== undefined);
+      if (summarized) compactGroups.add(obligationId);
+      const eventId = event(receipt, index + 1, 'finance.obligation-recorded', summarized ? null : {
         obligationId, direction: row.direction, clubId: row.clubId,
         counterpartyType: row.counterpartyType, counterpartyId: row.counterpartyId,
         beneficiaryId: row.beneficiaryId, beneficiaryName: row.beneficiaryName,
@@ -209,12 +226,10 @@ export function planDailyFinance(input: {
       });
       obligations.push({ obligationId, eventId, input: row,
         beneficiarySortKey: financeBeneficiarySortKey(row.beneficiaryName),
-        originFingerprint: hasher.hash(row as unknown as JsonValue), createdGameDate: gameDate });
-      const group = groupsBySource.get(row.sourceId);
+        originFingerprint: summarized ? '' : hasher.hash(row as unknown as JsonValue), createdGameDate: gameDate });
       if (group) aiPayrollGroups.push({ groupObligationId: obligationId, clubId: row.clubId,
         category: row.category, competence: batch.competence, dueDate: row.dueDate,
         amountCents: row.amountCents, memberCount: group.memberCount });
-      const revenueGroup = revenueGroupsBySource.get(row.sourceId);
       if (revenueGroup) aiRevenueGroups.push({ groupObligationId: obligationId, clubId: row.clubId,
         competence: revenueGroup.competence, dueDate: row.dueDate,
         amountCents: row.amountCents, memberCount: revenueGroup.members.length,
@@ -294,14 +309,14 @@ export function planDailyFinance(input: {
       { saveId: career.saveId, effectiveDate: input.effectiveDate }, result as unknown as JsonValue);
     let eventIndex = 0;
     if (!staleOnly && step.kind !== 'payer-overdue') for (const row of step.obligations) {
-      const amount = BigInt(row.amountCents);
       const payerClubId = row.direction === 'payable' ? row.clubId : row.counterpartyId;
       const recipientClubId = row.direction === 'receivable' ? row.clubId :
         row.counterpartyType === 'club' ? row.counterpartyId : null;
       if (row.counterpartyType === 'club' && (!payerClubId || !recipientClubId || payerClubId === recipientClubId))
         throw new Error('FINANCE_DUE_INVALID_INTERCLUB_SETTLEMENT');
       const transactionId = ids.next();
-      const eventId = event(receipt, eventIndex++, 'finance.obligation-settled', {
+      const summarized = compactGroups?.has(row.obligationId);
+      const eventId = event(receipt, eventIndex++, 'finance.obligation-settled', summarized ? null : {
         obligationId: row.obligationId, direction: row.direction, payerClubId, recipientClubId,
         amountCents: row.amountCents, currency: row.currency, dueDate: row.dueDate,
         settledGameDate: gameDate, transactionId, sourceType: row.sourceType, sourceId: row.sourceId,
@@ -313,11 +328,10 @@ export function planDailyFinance(input: {
         payerClubId, recipientClubId, sourceType: row.sourceType, sourceId: row.sourceId,
         installmentNumber: row.installmentNumber, amountCents: row.amountCents, dueDate: row.dueDate,
         transactionId, eventId, eventIndex: eventIndex - 1,
-        sourceFingerprint: hasher.hash({ obligationId: row.obligationId,
+        sourceFingerprint: summarized ? '' : hasher.hash({ obligationId: row.obligationId,
           amountCents: row.amountCents, gameDate }), commandId: receipt.commandId,
         revision: revision.toString(), gameDate });
       plannedSettled.push({ obligationId: row.obligationId, amountCents: row.amountCents, transactionId, eventId });
-      void amount;
     }
     if (!staleOnly && step.kind === 'payer-overdue') for (const row of step.obligations) {
       if (row.sourceType === 'salary.ai-summary') continue;
@@ -328,7 +342,7 @@ export function planDailyFinance(input: {
       const payerClubId = row.payerClubId ?? row.clubId;
       const daysLate = Math.max(0, Math.floor((Date.parse(`${gameDate}T00:00:00.000Z`) -
         Date.parse(`${row.dueDate}T00:00:00.000Z`)) / 86_400_000));
-      const eventId = aiPayroll ? event(receipt, eventIndex++, 'finance.ai-payroll-overdue', {
+      const eventId = aiPayroll ? event(receipt, eventIndex++, 'finance.ai-payroll-overdue', compactGroups?.has(row.obligationId) ? null : {
         obligationId: row.obligationId, clubId: payerClubId, category: row.category,
         memberCount: row.aiPayrollMemberCount!, amountCents: row.amountCents,
         competence: row.dueDate.slice(0, 7), dueDate: row.dueDate,

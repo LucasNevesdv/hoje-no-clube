@@ -2,8 +2,7 @@ import type { SaveContext } from '../../../save-context/domain/model.js';
 import type { IdGenerator, PayloadHasher } from '../../../save-context/application/ports.js';
 import type { PostgresQueryExecutor } from '../../../save-context/infrastructure/postgres/postgres-transaction.js';
 import type { WorldTimeTransaction } from '../../../world-time/application/ports.js';
-import { planDailyFinance } from '../../application/daily-finance-plan.js';
-import { compactAiFinancePlan } from '../../application/compact-ai-finance-plan.js';
+import { planCompactedDailyFinance } from '../../application/daily-finance-plan.js';
 import type { FinanceStore } from '../../application/ports.js';
 import { PostgresDailyFinanceLoader } from './postgres-daily-finance-loader.js';
 import { PostgresDailyFinanceWriter } from './postgres-daily-finance-writer.js';
@@ -40,8 +39,8 @@ export class PostgresDailyFinanceProcessor {
     const loaded = await new PostgresDailyFinanceLoader(tx, tx.finance, this.hasher)
       .load(context, current, gameDate);
     const calculationStarted = performance.now();
-    const compacted = compactAiFinancePlan(planDailyFinance({ career: current, ...loaded,
-      gameDate, effectiveDate, ids: this.ids, hasher: this.hasher }));
+    const compacted = planCompactedDailyFinance({ career: current, ...loaded,
+      gameDate, effectiveDate, ids: this.ids, hasher: this.hasher });
     const plan = compacted.plan;
     const cardinality = this.collectCardinality ? (() => {
       const newObligationsBySourceAndDirection: Record<string, number> = {};

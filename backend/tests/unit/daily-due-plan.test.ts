@@ -40,6 +40,19 @@ describe('pure daily due selection', () => {
     expect(result.balances).toEqual(new Map([['ana', 10n], ['bruno', 0n], ['carlos', 10n]]));
   });
 
+  it('reconsiders payer order after a bounded group funds an earlier club', () => {
+    const clubs = Array.from({ length: 19 }, (_, index) => `p${String(index).padStart(2, '0')}`);
+    const rows = clubs.map((id, index) => due(`debt-${id}`, id, '1', 'payable', index === 1 ? 'p00' : null));
+    const result = planDailyDueSteps(rows, '2027-01-31', new Map(clubs.map(id =>
+      [id, id === 'p00' || id === 'p18' ? 0n : 1n])));
+    expect(result.steps.map(step => [step.kind, step.payerClubIds])).toEqual([
+      ['payer-settlement', clubs.slice(1, 17)],
+      ['payer-settlement', ['p00', 'p17']],
+      ['payer-overdue', ['p18']]
+    ]);
+    expect([...result.balances.values()]).toEqual(clubs.map(() => 0n));
+  });
+
   it('matches the existing code-point comparator for valid Unicode text', () => {
     const samples = ['', 'a', 'aa', 'z', 'Á', 'á', '漢', '😀', '𐀀', 'club-1', 'club-10'];
     for (const a of samples) for (const b of samples)
