@@ -71,7 +71,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-026 | APROVADA | [Relatório](../../entregas/TASK-026.md) · [Parecer R4](../../entregas/evidencias/TASK-026/revisao-sol/sol-r4.md) · [Aceite de Lucas](../../decisoes/2026-12-28-aceite-task-026.md) | Aceite pessoal em 28/12/2026 para o código `4500e72` e o fechamento `35d7d78`, Actions #110 e #111 verdes. |
 | TASK-027 | APROVADA | [Relatório](../../entregas/TASK-027.md) · [Matriz R4](../../entregas/evidencias/TASK-027/r4/qa16.json) · [Parecer R4](../../entregas/evidencias/TASK-027/r4/sol-r4.md) | [Aceite pessoal de Lucas em 28/12/2026](../../decisoes/2026-12-28-aceite-task-027-r4.md) |
 | TASK-028 | APROVADA | [Relatório R3](../../entregas/evidencias/TASK-028/r3/validacao.md) · [Sol](../../entregas/evidencias/TASK-028/r3/parecer-sol-ci.md) · [Actions #130](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52510540570) | [Aceite pessoal de Lucas em 29/12/2026](../../decisoes/2026-12-29-aceite-task-028-r3.md). |
-| TASK-029 | NAO_INICIADA | — | — |
+| TASK-029 | EM_ANDAMENTO | Núcleo probabilístico, tentativa técnica e QA independente | Aceite pessoal em aberto. |
 | TASK-030 | NAO_INICIADA | — | — |
 | TASK-031 | NAO_INICIADA | — | — |
 | TASK-032 | NAO_INICIADA | — | — |

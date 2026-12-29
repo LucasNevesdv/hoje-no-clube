@@ -885,13 +885,13 @@
       "O relatório docs/entregas/TASK-029.md informa os testes realmente executados e um roteiro de conferência."
     ],
     "excluded": "Cartões/lesões completos, modo interativo, placar independente das ações, ajustes secretos para favorecer usuário.",
-    "extra": "Contexto futuro: TASK-053 (moral, crise e expectativas), TASK-054 (relações, hierarquia e promessas assumidas) e TASK-055 (notícias e repercussão de eventos persistidos). Essas tasks continuam NAO_INICIADA e não fornecem cotas nem compensações de placar.",
+    "extra": "Contexto futuro: TASK-053 (moral, crise e expectativas), TASK-054 (relações, hierarquia e promessas assumidas) e TASK-055 (notícias e repercussão de eventos persistidos). Essas tasks continuam EM_ANDAMENTO e não fornecem cotas nem compensações de placar.",
     "deps": [
       "TASK-018",
       "TASK-025",
       "TASK-026"
     ],
-    "status": "NAO_INICIADA",
+    "status": "EM_ANDAMENTO",
     "file": "docs/futebas/FUTEBAS_Tarefas.md",
     "section": "TASK-029"
   },
