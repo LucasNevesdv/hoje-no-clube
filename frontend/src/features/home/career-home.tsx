@@ -7,7 +7,7 @@ import { WorldTimeControls } from "./world-time-controls.js";
 import type { SaveView } from "../../api/saves-api.js";
 import { type PointerEvent as ReactPointerEvent } from "react";
 import { SportsHomePreview } from "../calendar/sports-home-preview.js";
-import { rememberSportsLink, sportsHref, useSportsFocus } from "../calendar/sports-navigation.js";
+import { editionParams, rememberSportsLink, sportsHref, useSportsFocus } from "../calendar/sports-navigation.js";
 import { useSports, type SportsSummary } from "../calendar/sports-query.js";
 import "./career-home.css";
 
@@ -167,19 +167,8 @@ export function CareerHome({ save, login, notice, refreshError, logoutPending, o
   const sports = useSports<SportsSummary>(save, "sports-summary");
   useSportsFocus(Boolean(sports.data), save.id);
   const preview = sports.data?.preview;
-  const competitions = new URLSearchParams();
-  if (preview?.kind === "table" || preview?.kind === "tie") {
-    const { competition } = preview;
-    if (competition.editionId) competitions.set("edition", competition.editionId);
-    if (competition.scope) competitions.set("scope", competition.scope);
-    if (competition.countryId) competitions.set("countryId", competition.countryId);
-    if (competition.region) competitions.set("region", competition.region);
-    competitions.set("tab", preview.kind === "table" ? "table" : "results");
-    const phaseId = preview.kind === "table" ? preview.phaseId : preview.match.phaseId;
-    const groupId = preview.kind === "table" ? preview.groupId : preview.match.groupId;
-    if (phaseId) competitions.set("phaseId", phaseId);
-    if (groupId) competitions.set("groupId", groupId);
-  }
+  const competitions = preview?.kind === "table" ? editionParams(preview.competition, "table", preview)
+    : preview?.kind === "tie" ? editionParams(preview.competition, "results", preview.match) : undefined;
 
   return (
     <section className="career-home" aria-labelledby="career-club-heading">

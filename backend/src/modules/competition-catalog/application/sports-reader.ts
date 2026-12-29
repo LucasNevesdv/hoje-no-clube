@@ -43,6 +43,7 @@ export interface SportsMatch {
   groupId: string | null;
   round: number | null;
   leg: number | null;
+  legKind?: "single" | "first" | "second" | null;
   date: string | null;
   previousDate: string | null;
   reason: string | null;

@@ -50,7 +50,9 @@ O **revisor independente GPT-6.2 Sol**, modelo `gpt-6.2-sol`, emitiu [parecer fa
 
 ## Como experimentar no PC T
 
-Abra `C:\w\t028` no VS Code. Com a configuração de desenvolvimento local do [guia de ambiente](../ambiente-local.md), rode `npm run dev` e acesse `http://127.0.0.1:5173`. Use `npm run dev:worker` em outro terminal se for criar uma carreira ou executar o avanço. A TASK-028 utiliza a migration 0084 da R4. Os QAs de prova foram isolados e o checkout original em `C:\Pj\FUTEBAS`, a árvore da R4 e os saves pessoais foram preservados.
+Abra `C:\w\t028r3` no VS Code. Com a configuração de desenvolvimento local do [guia de ambiente](../ambiente-local.md), rode `npm run dev` nesse diretório e acesse `http://127.0.0.1:5173`. O supervisor inicia a API, o frontend e o worker que processa a criação da carreira e o avanço do dia. Para encerrar os três processos, pressione Ctrl+C nesse terminal. A TASK-028 utiliza a migration 0084 da R4.
+
+Na R2, os QAs de prova foram isolados e o checkout original em `C:\Pj\FUTEBAS`, a árvore da R4 e os saves pessoais foram preservados.
 
 - TASK-027 `APROVADA`, com aceite pessoal no commit documental separado `077668c27e7fb54ff7157e6c3798adb0a79e4ffd`.
 - TASK-028 `PRONTA_PARA_REVISAO`, com aceite pessoal em aberto.

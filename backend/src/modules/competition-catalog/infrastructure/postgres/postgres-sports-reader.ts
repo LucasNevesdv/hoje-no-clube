@@ -128,6 +128,13 @@ function club(id: string, names: Map<string, string>): SportsClub {
   return { id, name: names.get(id) ?? null };
 }
 
+function matchLegKind(phase: CompetitionPhase | undefined, leg: number | null): SportsMatch["legKind"] {
+  if (phase?.format === "knockout" && phase.knockout?.legsPerTie === 1) return "single";
+  const legs = phase?.format === "knockout" ? phase.knockout?.legsPerTie : phase?.roundRobin?.legsPerPairing;
+  if (legs !== 2) return null;
+  return leg === 1 ? "first" : leg === 2 ? "second" : null;
+}
+
 function matchDto(row: StoredSportsMatch, competition: CompetitionMetadata, context: SportsContext,
   clubId: string, names: Map<string, string>, previous?: { previousDate: string | null; reason: string | null }): SportsMatch {
   const status = !row.date ? (row.diagnostic === "DEPENDENCY_PENDING" || !row.homeClubId || !row.awayClubId
@@ -137,11 +144,12 @@ function matchDto(row: StoredSportsMatch, competition: CompetitionMetadata, cont
   const reason = previous?.reason ??
     (row.diagnostic === "POSTPONED" ? "Adiamento registrado" : row.diagnostic === "DEPENDENCY_PENDING" ? "Aguardando definição da fase anterior" : null);
   const phase = competition.phases.find(p => p.id === row.phaseId);
+  const leg = row.fixture?.leg ?? null;
   return {
     id: sportsMatchKey(row.editionId, row.matchId), editionId: sportsHash(row.editionId),
     competitionId: sportsHash(competition.competitionId), competitionName: competition.name,
     phaseId: row.phaseId ?? "", phaseName: phase?.name ?? null, groupId: row.groupId, round: row.round,
-    leg: row.fixture?.leg ?? null, date: row.date, previousDate, reason, status,
+    leg, legKind: matchLegKind(phase, leg), date: row.date, previousDate, reason, status,
     rescheduled: Boolean(row.date && previousDate && previousDate !== row.date),
     venue: competition.neutralMatchIds.includes(row.matchId) ? "neutral"
       : row.homeClubId === clubId ? "home" : row.awayClubId === clubId ? "away" : null,
@@ -325,6 +333,7 @@ class SportsView {
       if (!source) continue;
       row.fixture = source.fixture;
       row.phaseId ??= source.fixture.phaseId;
+      row.groupId ??= source.fixture.groupId ?? null;
       row.round ??= source.fixture.round;
       row.originalDate = source.fixture.plannedDate ?? row.originalDate;
     }

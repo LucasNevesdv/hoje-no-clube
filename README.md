@@ -54,7 +54,7 @@ O provisionamento administrativo usa `DATABASE_ADMIN_URL` somente nos comandos `
 
 Os bancos `gestor_futebol_dev` e `gestor_futebol_test` já existem neste PostgreSQL. O catálogo oficial está persistido em `gestor_futebol_dev`; para importar novamente de forma idempotente use `npm run catalog:import`, e para conferir versão, contagens e consultas use `npm run catalog:verify`. `gestor_futebol_test` é reservado aos testes automatizados. Para conferir a conexão do papel de runtime, use `npm run db:verify:dev`.
 
-Para iniciar API e frontend juntos em um terminal PowerShell na raiz:
+Na raiz do projeto, inicie API, frontend e worker com um comando no PowerShell.
 
 ~~~powershell
 npm run dev

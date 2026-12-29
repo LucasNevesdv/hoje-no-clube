@@ -4,6 +4,7 @@ import type { SaveView } from "../../api/saves-api.js";
 import type { SportsContext } from "./sports-contract.js";
 import type { SportsClub, SportsMatch, SportsStanding, SportsTie } from "./sports-query.js";
 import { matchHref, rememberSportsLink, sportsBack } from "./sports-navigation.js";
+import { matchPhaseLabel } from "./sports-labels.js";
 import "./sports.css";
 
 const days = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short", timeZone: "UTC" });
@@ -81,7 +82,7 @@ export function MatchRow({ match, save, source }: { match: SportsMatch; save: Sa
       <span className="sports-match-date">{match.date ? <time dateTime={match.date}>{sportsDate(match.date)}</time> : "Sem data"}
         {match.venue && <small>{venueText[match.venue]}</small>}</span>
       <span className="sports-match-context"><span>{match.competitionName}</span>
-        <small>{[match.phaseName,match.round && "Rodada " + match.round,match.leg && (match.leg === 1 ? "Ida" : "Volta")].filter(Boolean).join(" · ")}</small></span>
+        <small>{matchPhaseLabel(match)}</small></span>
       <span className="sports-match-teams">
         <ClubName club={match.home} version={save.catalogVersion}/>
         <span className="sports-score" data-outcome={outcome}>

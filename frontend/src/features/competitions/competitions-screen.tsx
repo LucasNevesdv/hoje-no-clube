@@ -6,7 +6,7 @@ import { countryFlagPath } from "../saves/country-flags.js";
 import {
   MatchRow, RemainingPages, SportsLayout, SportsState, Standings, TieFacts, sportsPresentation
 } from "../calendar/sports-components.js";
-import { changeSportsUrl, sportsHref, jumpToSportsSection, useSportsFocus } from "../calendar/sports-navigation.js";
+import { changeSportsUrl, competitionArea, editionParams, sportsHref, jumpToSportsSection, useSportsFocus } from "../calendar/sports-navigation.js";
 import { useSports, type CompetitionsResponse, type EditionResponse, type SportsCompetition } from "../calendar/sports-query.js";
 
 const scopes = [
@@ -28,24 +28,39 @@ function searchOf(params: URLSearchParams, keys: readonly string[]) {
 }
 
 function competitionHref(save: SaveView, params: URLSearchParams, value: SportsCompetition) {
-  const next = searchOf(params, ["scope","countryId","region","q","catalogPage"]);
-  if (value.editionId) next.set("edition",value.editionId);
-  next.set("tab",value.kind === "cup" ? "results" : "table");
+  const next = editionParams(value, value.kind === "cup" ? "results" : "table");
+  if (params.has("q")) next.set("q", params.get("q")!);
+  const sameArea = ["scope","countryId","region"].every(key => params.get(key) === next.get(key));
+  if (sameArea && params.has("catalogPage")) next.set("catalogPage", params.get("catalogPage")!);
   return sportsHref(save.id,"competitions",next);
 }
 
 export function CompetitionsScreen({ save, search }: { save: SaveView; search: string }) {
   const params = new URLSearchParams(search);
-  const scope = params.get("scope") ?? "national";
   const selectedEdition = params.get("edition");
-  const source = sportsHref(save.id,"competitions",params);
-  const catalogQuery = searchOf(params,["countryId","region","q"]);
-  catalogQuery.set("scope",scope);
-  catalogQuery.set("pageSize","16");
-  if (params.get("catalogPage")) catalogQuery.set("page",params.get("catalogPage")!);
-  const catalog = useSports<CompetitionsResponse>(save,"competitions?" + catalogQuery);
   const details = useSports<EditionResponse>(save,selectedEdition
     ? "competitions/" + selectedEdition + "?" + searchOf(params,editionFilters) : null);
+  const edition = details.data;
+  const original = sportsHref(save.id,"competitions",params);
+  if (edition) {
+    const area = competitionArea(edition.competition);
+    if (params.get("scope") !== area.get("scope") ||
+      ["countryId","region"].some(key => params.has(key) && params.get(key) !== area.get(key))) {
+      for (const key of ["scope","countryId","region","catalogPage"]) params.delete(key);
+      area.forEach((value, key) => params.set(key, value));
+    }
+  }
+  const source = sportsHref(save.id,"competitions",params);
+  useLayoutEffect(() => {
+    if (source !== original) changeSportsUrl(source, true);
+  }, [source, original]);
+  const scope = params.get("scope") ?? (selectedEdition ? null : "national");
+  const catalogQuery = searchOf(params,["countryId","region","q"]);
+  if (scope) catalogQuery.set("scope",scope);
+  catalogQuery.set("pageSize","16");
+  if (params.get("catalogPage")) catalogQuery.set("page",params.get("catalogPage")!);
+  const awaitingScope = selectedEdition && !scope && !edition && !details.error;
+  const catalog = useSports<CompetitionsResponse>(save,awaitingScope ? null : "competitions?" + catalogQuery);
   useSportsFocus(Boolean(catalog.data && (!selectedEdition || details.data)),source);
   const appliedSearch = params.get("q") ?? "";
   const [draft, setDraft] = useState({ source, value: appliedSearch });
@@ -77,7 +92,6 @@ export function CompetitionsScreen({ save, search }: { save: SaveView; search: s
     changeSportsUrl(href,typedSearch !== undefined);
   }
 
-  const edition = details.data;
   const displayed = sportsPresentation(save,edition?.context ?? catalog.data?.context);
   const phase = edition?.phases.find(item => item.id === edition.selectedPhaseId);
   const tab = params.get("tab") ?? (edition?.competition.kind === "cup" ? "results" : "table");
@@ -86,6 +100,7 @@ export function CompetitionsScreen({ save, search }: { save: SaveView; search: s
     <nav className="sports-tabs" aria-label="Alcance">
       {scopes.map(([value,name]) => <button key={value} type="button" aria-pressed={scope === value} onClick={() => filter("scope",value)}>{name}</button>)}
     </nav>
+    {edition && !scope && <p>Alcance não informado para esta edição.</p>}
     <div className="sports-filters">
       {scope === "national" && <CatalogPicker id="sports-country" label="País" placeholder="Buscar país"
         options={[{ id: "", name: "Todos os países" }, ...(catalog.data?.countries ?? [])]} selectedId={params.get("countryId") ?? ""}

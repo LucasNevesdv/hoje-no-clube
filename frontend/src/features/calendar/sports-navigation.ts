@@ -1,4 +1,5 @@
 import { useLayoutEffect, type MouseEvent } from "react";
+import type { SportsCompetition, SportsMatch } from "./sports-contract.js";
 
 const eventName = "futebas:navigate";
 interface RestoreTarget { scroll: number; focus: string }
@@ -9,6 +10,24 @@ function regularClick(event: MouseEvent<HTMLAnchorElement>) {
 export function sportsHref(saveId: string, screen: "calendar" | "competitions", params?: URLSearchParams) {
   const search = params?.toString();
   return "/career/" + saveId + "/" + screen + (search ? "?" + search : "");
+}
+
+export function competitionArea(competition: SportsCompetition) {
+  const area = new URLSearchParams();
+  if (competition.scope) area.set("scope", competition.scope);
+  if (competition.scope === "national" && competition.countryId) area.set("countryId", competition.countryId);
+  if (competition.scope === "continental" && competition.region) area.set("region", competition.region);
+  return area;
+}
+
+export function editionParams(competition: SportsCompetition, tab: "results" | "table",
+  selection?: Pick<SportsMatch, "phaseId" | "groupId">) {
+  const params = competitionArea(competition);
+  if (competition.editionId) params.set("edition", competition.editionId);
+  params.set("tab", tab);
+  if (selection?.phaseId) params.set("phaseId", selection.phaseId);
+  if (selection?.groupId) params.set("groupId", selection.groupId);
+  return params;
 }
 
 export function changeSportsUrl(href: string, replace = false) {
@@ -62,11 +81,11 @@ export function rememberSportsLink(event: MouseEvent<HTMLAnchorElement>) {
   history.replaceState({ ...history.state, sportsSource: previous }, "");
 }
 
-export function resolveReturn(saveId: string, supplied: string | null, edition?: string) {
+export function resolveReturn(saveId: string, supplied: string | null, edition: URLSearchParams) {
   const calendar = sportsHref(saveId,"calendar");
   const competitions = sportsHref(saveId,"competitions");
   if (supplied && [calendar,competitions].includes(supplied.split("?")[0]!) && !supplied.includes("#")) return supplied;
-  return edition ? competitions + "?edition=" + encodeURIComponent(edition) + "&tab=results" : "/career/" + saveId;
+  return sportsHref(saveId, "competitions", edition);
 }
 
 export function useSportsFocus(ready: boolean, identity: string) {

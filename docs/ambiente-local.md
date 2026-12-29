@@ -91,20 +91,23 @@ npm run catalog:verify
 
 ## Processos
 
-Na raiz do projeto, use este comando para iniciar backend e frontend juntos no mesmo terminal PowerShell:
+Na raiz do projeto, inicie backend, frontend e worker com um comando no PowerShell.
 
 ~~~powershell
 npm run dev
 ~~~
 
-Os logs são identificados por `[backend]` e `[frontend]`. Um Ctrl+C encerra os dois processos e libera as portas; se um processo falhar, o outro é encerrado e o comando termina com código de falha. Os scripts individuais continuam disponíveis quando for útil iniciar um processo sozinho:
+O supervisor identifica os logs com `[backend]`, `[frontend]` e `[worker]`. O worker prepara carreiras e processa o avanço do dia. Ctrl+C nesse terminal encerra os três processos e libera as portas. Se um processo falhar, o supervisor encerra os demais e termina com código de falha.
+
+Para executar um componente avulso, escolha o comando correspondente.
 
 ~~~powershell
 npm run dev:backend
 npm run dev:frontend
+npm run dev:worker
 ~~~
 
-O worker continua independente e pode ser iniciado em outro terminal com `npm run dev:worker`. Ele consome a solicitação persistida da TASK-011 e prepara a carreira em etapas retomáveis. Use `npm run dev:worker -- --once` para processar pedidos pendentes e sair; acrescente `--save-id=<UUID>` para limitar uma carreira. A opção `--target=test` existe para verificações automatizadas e exige `gestor_futebol_test`.
+Em execução avulsa, use `npm run dev:worker -- --once` para processar pedidos pendentes e sair. Acrescente `--save-id=<UUID>` para limitar o processamento a uma carreira. A opção `--target=test` existe para verificações automatizadas e exige `gestor_futebol_test`.
 
 | Processo | Endereço | Papel atual |
 |---|---|---|
@@ -112,7 +115,7 @@ O worker continua independente e pode ser iniciado em outro terminal com `npm ru
 | Frontend | http://127.0.0.1:5173 | Tela de login e área protegida inicial; usa cookie de sessão do backend. Não carrega `.env`. |
 | Worker | sem porta | Processo independente; materializa o estado inicial por save e publica pronto somente após conferência de integridade. |
 
-O endpoint `/healthz` responde `status: ok`; ele é liveness e não verifica a disponibilidade do banco. Use `npm run db:verify:dev` para testar a conexão PostgreSQL com o papel de runtime. Ao usar `npm run dev`, Ctrl+C encerra backend e frontend. O worker encerra com Ctrl+C no terminal em que foi iniciado. Se for interrompido, o lease expira e outra execução retoma da última etapa confirmada.
+O endpoint `/healthz` responde `status: ok` quando a API está no ar. Use `npm run db:verify:dev` para testar a conexão PostgreSQL com o papel de runtime. Se o worker for interrompido, o lease expira e outra execução retoma da última etapa confirmada.
 
 ## Verificações
 
@@ -153,6 +156,6 @@ npm --version
 npm run dev
 ```
 
-O worker continua separado: `npm run dev:worker -- --once`. A recuperação administrativa está em [recuperacao-save.md](recuperacao-save.md).
+O supervisor também inicia o worker nesse ambiente. A recuperação administrativa está em [recuperacao-save.md](recuperacao-save.md).
 
 No PC 1, atualize a branch `homologação` com `git pull --ff-only`, aplique `npm run db:migrate:dev` e `npm run db:migrate:test`. Execute `npm ci` se o lockfile mudou. O Git sincroniza código e migrations; saves pessoais permanecem no PostgreSQL de cada computador.

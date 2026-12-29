@@ -130,7 +130,13 @@ export async function readSportsMatches(db: PostgresQueryExecutor, keys: string[
         AND ($7::text IS NULL OR ${sportsMatchHashSql("m.edition_id","m.match_id")}=$7)
         AND ($8::text IS NULL OR m.phase_id=$8) AND ($9::text IS NULL OR m.group_id=$9)
         AND ($10::integer IS NULL OR m.round_number=$10)
-        AND (m.match_date IS NULL OR (($11::date IS NULL OR m.match_date >= $11) AND ($12::date IS NULL OR m.match_date < $12)))
+        AND (
+          (m.match_date IS NOT NULL AND ($11::date IS NULL OR m.match_date >= $11)
+            AND ($12::date IS NULL OR m.match_date < $12))
+          OR (m.match_date IS NULL
+            AND ($11::date IS NULL OR m.fixture#>>'{window,endDate}' IS NULL OR (m.fixture#>>'{window,endDate}')::date >= $11)
+            AND ($12::date IS NULL OR m.fixture#>>'{window,startDate}' IS NULL OR (m.fixture#>>'{window,startDate}')::date < $12))
+        )
         AND ($14::text IS NULL OR $14 = CASE WHEN
           (m.edition_id || chr(31) || m.match_id)=ANY($15::text[]) THEN 'neutral'
           WHEN m.home_club_id=$4 THEN 'home' WHEN m.away_club_id=$4 THEN 'away' END)
