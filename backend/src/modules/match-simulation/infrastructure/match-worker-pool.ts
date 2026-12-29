@@ -1,7 +1,11 @@
 import { Worker, type WorkerOptions } from "node:worker_threads";
+import { createHash } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
+import { serialize } from "node:v8";
 import { DEFAULT_MATCH_BLOCK_BYTES, type MatchBlockExecutor,
   type MatchDayBlockRequest, type MatchDayBlockResult } from "../application/match-day-execution.js";
-import { MatchSimulationError } from "../domain/model.js";
+import type { MatchDayIdentity } from "../application/match-day-preparation.js";
+import { MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, MatchSimulationError, type MatchFixture, type MatchInput } from "../domain/model.js";
 import type { MatchWorkerReply, MatchWorkerRequest } from "./match-day-worker.js";
 
 interface MatchWorkerPoolOptions {
@@ -17,15 +21,67 @@ interface MatchWorkerPoolOptions {
 interface PendingBlock {
   readonly id: number;
   readonly key: string;
-  readonly request: MatchDayBlockRequest;
+  readonly snapshot: Uint8Array;
+  readonly manager: boolean;
+  readonly preload: boolean;
   readonly resolve: (value: MatchDayBlockResult) => void;
   readonly reject: (error: unknown) => void;
   readonly signal?: AbortSignal;
   readonly received: number;
   readonly lane?: number;
+  readonly provenance?: WorkerProvenance;
   started?: number;
   cancel?: () => void;
   failures: number;
+}
+
+type WorkerJobIdentity = Pick<MatchInput, "engineVersion" | "parametersVersion" | "attemptId"> & {
+  readonly fixture: MatchFixture;
+  readonly seedHex: string;
+};
+
+interface WorkerProvenance {
+  readonly day: MatchDayIdentity;
+  readonly jobs: readonly WorkerJobIdentity[];
+  readonly manager: boolean;
+}
+
+interface WorkerWitness extends WorkerProvenance {
+  readonly size: number;
+  readonly digest: string;
+  readonly summaries: MatchDayBlockResult["summaries"];
+  readonly eventCount: number;
+}
+
+const workerWitnesses = new WeakMap<MatchDayBlockResult, WorkerWitness>();
+
+/** The caller consumes only the isolated byte copy and metadata verified by the trusted worker. */
+export function copyValidatedMatchWorkerBlock(block: MatchDayBlockResult):
+  (WorkerProvenance & Pick<WorkerWitness, "summaries" | "eventCount"> & { readonly bytes: Buffer }) | undefined {
+  const witness = workerWitnesses.get(block);
+  if (!witness) return undefined;
+  const source = block.compact;
+  if (!(source instanceof ArrayBuffer) || source.byteLength !== witness.size ||
+      block.manager !== witness.manager || block.metrics?.eventCount !== witness.eventCount ||
+      !isDeepStrictEqual(block.summaries, witness.summaries)) {
+    throw new MatchSimulationError("match_day_wire_witness_invalid", "O bloco mudou depois de ser validado pelo worker.");
+  }
+  const bytes = Buffer.from(new Uint8Array(source));
+  if (createHash("sha256").update(bytes).digest("hex") !== witness.digest) {
+    throw new MatchSimulationError("match_day_wire_witness_invalid", "Os bytes do bloco divergem da validação do worker.");
+  }
+  return { bytes, manager: witness.manager, eventCount: witness.eventCount,
+    ...structuredClone({ day: witness.day, jobs: witness.jobs, summaries: witness.summaries }) };
+}
+
+function provenanceOf(request: MatchDayBlockRequest): WorkerProvenance | undefined {
+  if (request.preload) return undefined;
+  const jobs = request.jobs.map(({ fixture, attempt }) => ({
+    fixture, attemptId: attempt.attemptId, seedHex: attempt.seedHex,
+    engineVersion: attempt.versions?.engineVersion ?? MATCH_ENGINE_VERSION,
+    parametersVersion: attempt.versions?.parametersVersion ?? MATCH_PARAMETERS_VERSION
+  }));
+  return { day: request.day, jobs, manager: request.manager };
 }
 
 function bounded(value: number, min: number, max: number): boolean {
@@ -34,7 +90,7 @@ function bounded(value: number, min: number, max: number): boolean {
 
 export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlockExecutor & { close(): Promise<void> } {
   const { workers, maxBlockBytes = DEFAULT_MATCH_BLOCK_BYTES, cacheBytes = 16 * 1024 * 1024,
-    cacheEntries = 1536, reserveManagerWorker = true, affinity = "dynamic", workerFactory = (url, config) => new Worker(url, config) } = options;
+    cacheEntries = 1536, reserveManagerWorker = true, affinity = "dynamic", workerFactory } = options;
   if (!bounded(workers, 1, 4) || !bounded(maxBlockBytes, 1024, 16 * 1024 * 1024) ||
       !bounded(cacheEntries, 0, 4096) || !bounded(cacheBytes, 0, 32 * 1024 * 1024)) {
     throw new MatchSimulationError("match_day_batch_limits_invalid", "Configuração do executor diário inválida.");
@@ -52,8 +108,8 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
   }
 
   function workerFor(slot: typeof slots[number]): Worker {
-    const worker = workerFactory(url, { execArgv: ts ? ["--import", "tsx"] : [],
-      workerData: { maxBlockBytes, cacheEntries, cacheBytes } });
+    const config = { execArgv: ts ? ["--import", "tsx"] : [], workerData: { maxBlockBytes, cacheEntries, cacheBytes } };
+    const worker = workerFactory ? workerFactory(url, config) : new Worker(url, config);
     slot.worker = worker;
     worker.on("message", (reply: MatchWorkerReply) => {
       if (slot.worker !== worker) return;
@@ -64,18 +120,31 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
       }
       slot.running = undefined;
       release(job);
+      if (job.signal?.aborted) {
+        job.reject(job.signal.reason);
+        dispatch();
+        return;
+      }
       const ended = performance.now();
       if ("error" in reply) job.reject(new MatchSimulationError(reply.error.code, reply.error.message));
       else {
         const { compact, manager, summaries, metrics } = reply.result;
-        const expectedJobs = job.request.preload ? [] : job.request.jobs;
-        if (compact.byteLength > maxBlockBytes || manager !== job.request.manager || summaries.length !== expectedJobs.length ||
+        const expectedIds = job.provenance?.jobs ?? [];
+        if (!(compact instanceof ArrayBuffer) || compact.byteLength > maxBlockBytes || manager !== job.manager ||
+            !Array.isArray(summaries) || summaries.length !== expectedIds.length ||
             summaries.some((summary, index) => {
-              const expected = expectedJobs[index]!;
-              return summary.attemptId !== expected.attempt.attemptId || summary.matchId !== expected.fixture.matchId ||
+              const expected = expectedIds[index]!;
+              return summary.attemptId !== expected.attemptId || summary.matchId !== expected.fixture.matchId ||
                 summary.editionId !== expected.fixture.editionId;
             })) job.reject(new MatchSimulationError("match_day_worker_protocol", "Os resultados do worker divergem dos confrontos do bloco."));
-        else job.resolve({ ...reply.result, metrics: { ...metrics, queueMs: job.started! - job.received, elapsedMs: ended - job.received } });
+        else if (!workerFactory && job.provenance && (typeof reply.validatedDigest !== "string" || !/^[0-9a-f]{64}$/.test(reply.validatedDigest))) {
+          job.reject(new MatchSimulationError("match_day_worker_protocol", "O worker não atestou a validação do bloco."));
+        } else {
+          const delivered = { ...reply.result, metrics: { ...metrics, queueMs: job.started! - job.received, elapsedMs: ended - job.received } };
+          if (!workerFactory && job.provenance) workerWitnesses.set(delivered, { ...job.provenance, size: compact.byteLength,
+            digest: reply.validatedDigest!, summaries: structuredClone(summaries), eventCount: metrics.eventCount });
+          job.resolve(delivered);
+        }
       }
       dispatch();
     });
@@ -103,13 +172,13 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
     if (closed) return;
     for (const [index, slot] of slots.entries()) {
       if (slot.running || !wait.length) continue;
-      let next = wait.findIndex(job => job.request.manager && job.key !== lastScope);
-      if (next < 0) next = wait.findIndex(job => job.request.manager);
-      const managerLane = reserveManagerWorker && workers > 1 && index === 0 && !slots.slice(1).some(item => item.running?.request.manager);
+      let next = wait.findIndex(job => job.manager && job.key !== lastScope);
+      if (next < 0) next = wait.findIndex(job => job.manager);
+      const managerLane = reserveManagerWorker && workers > 1 && index === 0 && !slots.slice(1).some(item => item.running?.manager);
       if (next < 0 && managerLane) continue;
       const laneMatches = (job: PendingBlock) => job.lane === undefined || job.lane === index;
-      if (next < 0) next = wait.findIndex(job => laneMatches(job) && !job.request.preload && job.key !== lastScope);
-      if (next < 0) next = wait.findIndex(job => laneMatches(job) && !job.request.preload);
+      if (next < 0) next = wait.findIndex(job => laneMatches(job) && !job.preload && job.key !== lastScope);
+      if (next < 0) next = wait.findIndex(job => laneMatches(job) && !job.preload);
       if (next < 0) next = wait.findIndex(laneMatches);
       if (next < 0) continue;
       const [job] = wait.splice(next, 1);
@@ -117,7 +186,7 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
       slot.running = job;
       job!.started = performance.now();
       try {
-        (slot.worker ?? workerFor(slot)).postMessage({ id: job!.id, block: job!.request } satisfies MatchWorkerRequest);
+        (slot.worker ?? workerFor(slot)).postMessage({ id: job!.id, snapshot: job!.snapshot } satisfies MatchWorkerRequest);
       } catch (error) {
         slot.running = undefined;
         release(job!);
@@ -129,13 +198,14 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
 
   return {
     parallelism: workers,
+    overlapsConsumer: true,
     submit(request, signal) {
       return new Promise((resolve, reject) => {
         if (closed) return reject(new MatchSimulationError("match_day_worker_pool_closed", "Executor de partidas encerrado."));
         if (signal?.aborted) return reject(signal.reason);
         const running = slots.filter(slot => slot.running !== undefined).length;
         const reservation = reserveManagerWorker && workers > 1 && !request.manager &&
-          !slots.some(slot => slot.running?.request.manager) && !wait.some(job => job.request.manager) ? 1 : 0;
+          !slots.some(slot => slot.running?.manager) && !wait.some(job => job.manager) ? 1 : 0;
         if (wait.length + running >= workers * 2 - reservation) {
           return reject(new MatchSimulationError("match_day_worker_busy", "A fila do executor de partidas atingiu o limite."));
         }
@@ -150,7 +220,13 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
           }
           lane = firstLane + ((hash >>> 0) % (workers - firstLane));
         }
-        const job: PendingBlock = { id: ++sequence, key, request, resolve, reject, signal, received: performance.now(), failures: 0, lane };
+        const received = performance.now();
+        const fixed = request.preload ? request : { ...request, day: structuredClone(request.day), jobs: structuredClone(request.jobs) };
+        const provenance = provenanceOf(fixed);
+        // Capture the full input once. Queued work and retries carry the same serialized bytes.
+        const snapshot = serialize(fixed);
+        const job: PendingBlock = { id: ++sequence, key, snapshot, manager: fixed.manager, preload: Boolean(fixed.preload),
+          resolve, reject, signal, received, failures: 0, lane, provenance };
         if (signal) {
           job.cancel = () => {
             const queued = wait.indexOf(job);

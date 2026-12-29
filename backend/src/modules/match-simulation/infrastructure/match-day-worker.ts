@@ -1,25 +1,45 @@
 import { parentPort, workerData } from "node:worker_threads";
 import { createHash } from "node:crypto";
-import { runMatchDayBlock, type MatchDayBlockRequest, type MatchDayBlockResult } from "../application/match-day-execution.js";
+import { isDeepStrictEqual } from "node:util";
+import { deserialize } from "node:v8";
+import { runMatchDayBlock, type MatchDayBlockRequest, type MatchDayBlockResult, type MatchDayLineVerifier }
+  from "../application/match-day-execution.js";
 import { MatchLineupCache } from "../application/match-lineup-cache.js";
 import { MatchSimulationError } from "../domain/model.js";
+import { consolidateMatch } from "../domain/statistics.js";
+import { decodeMatchTimeline } from "../domain/timeline-codec.js";
 
 export interface MatchWorkerRequest {
   readonly id: number;
-  readonly block: MatchDayBlockRequest;
+  readonly snapshot: Uint8Array;
 }
 
-export type MatchWorkerReply = { readonly id: number; readonly result: MatchDayBlockResult } |
+export type MatchWorkerReply = { readonly id: number; readonly result: MatchDayBlockResult; readonly validatedDigest?: string } |
   { readonly id: number; readonly error: { code: string; message: string } };
+
+const verifyLine: MatchDayLineVerifier = (line, input, summary, eventCount) => {
+  const wire = JSON.parse(line) as Record<string, unknown>;
+  const { attemptId, editionId, matchId } = summary;
+  const decoded = decodeMatchTimeline(wire.timeline, input);
+  const consolidated = consolidateMatch(decoded);
+  const { events, ...facts } = consolidated;
+  if (wire.attemptId !== attemptId || wire.editionId !== editionId || wire.matchId !== matchId ||
+      wire.eventCount !== events.length || events.length !== eventCount ||
+      !isDeepStrictEqual({ ...facts, attemptId, editionId, matchId }, summary)) {
+    throw new MatchSimulationError("match_day_wire_validation_failed", "A cronologia serializada diverge dos fatos produzidos pelo motor.");
+  }
+};
 
 if (parentPort) {
   const port = parentPort;
   const cache = new MatchLineupCache(workerData.cacheEntries, workerData.cacheBytes, 120_000,
     material => createHash("sha256").update(material).digest("hex"));
-  port.on("message", ({ id, block }: MatchWorkerRequest) => {
+  port.on("message", ({ id, snapshot }: MatchWorkerRequest) => {
     try {
-      const result = runMatchDayBlock(block, cache, workerData.maxBlockBytes);
-      port.postMessage({ id, result } satisfies MatchWorkerReply, [result.compact]);
+      const block = deserialize(snapshot) as MatchDayBlockRequest;
+      const result = runMatchDayBlock(block, cache, workerData.maxBlockBytes, verifyLine);
+      const validatedDigest = block.preload ? undefined : createHash("sha256").update(new Uint8Array(result.compact)).digest("hex");
+      port.postMessage({ id, result, ...(validatedDigest !== undefined && { validatedDigest }) } satisfies MatchWorkerReply, [result.compact]);
     } catch (error) {
       port.postMessage({ id, error: {
         code: error instanceof MatchSimulationError ? error.code : "match_day_worker_error",

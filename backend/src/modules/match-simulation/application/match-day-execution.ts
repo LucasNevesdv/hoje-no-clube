@@ -33,18 +33,21 @@ type MatchDayResult = Omit<MatchResult, "events" | "diagnostics"> & {
   readonly attemptId: string; readonly editionId: string; readonly matchId: string;
 };
 
+export type MatchDayLineVerifier = (line: string, input: MatchInput, summary: MatchDayResult, eventCount: number) => void;
+
 export interface MatchDayBlockResult {
   readonly manager: boolean;
   readonly compact: ArrayBuffer;
   readonly summaries: readonly MatchDayResult[];
   readonly metrics: MatchLineupCacheMetrics & {
     readonly preparationMs: number; readonly simulationMs: number; readonly packingMs: number; readonly eventCount: number;
-    readonly queueMs?: number; readonly elapsedMs?: number;
+    readonly queueMs?: number; readonly elapsedMs?: number; readonly validationMs?: number;
   };
 }
 
 export interface MatchBlockExecutor {
   readonly parallelism: number;
+  readonly overlapsConsumer?: boolean;
   submit(request: MatchDayBlockRequest, signal?: AbortSignal): Promise<MatchDayBlockResult>;
 }
 
@@ -53,9 +56,9 @@ export const DEFAULT_MATCH_BLOCK_BYTES = 4 * 1024 * 1024;
 
 /** Per worker, prepare and execute one fixture at a time. The wire is NDJSON in request order. */
 export function runMatchDayBlock(request: MatchDayBlockRequest, cache: MatchLineupCache,
-  maxBytes = DEFAULT_MATCH_BLOCK_BYTES): MatchDayBlockResult {
+  maxBytes = DEFAULT_MATCH_BLOCK_BYTES, verifyLine?: MatchDayLineVerifier): MatchDayBlockResult {
   const counts: MatchLineupCacheMetrics = { recommendations: 0, hits: 0, invalidated: 0, adaptations: 0, adaptationHits: 0 };
-  let preparationMs = 0, simulationMs = 0, packingMs = 0, eventCount = 0;
+  let preparationMs = 0, simulationMs = 0, packingMs = 0, validationMs = 0, eventCount = 0;
   const summaries: MatchDayResult[] = [];
   const packed: string[] = [];
   const evaluate = createMatchEligibility(request.roster.origin);
@@ -76,20 +79,26 @@ export function runMatchDayBlock(request: MatchDayBlockRequest, cache: MatchLine
     const { events, ...summary } = timeline;
     const { attemptId } = attempt;
     const { editionId, matchId } = fixture;
+    const summarized = { ...summary, attemptId, editionId, matchId };
     const line = JSON.stringify({ attemptId, editionId, matchId, eventCount: events.length, timeline: encodeMatchTimeline(versions, timeline) });
     characters += line.length + 1;
     if (characters > maxBytes) throw new MatchSimulationError("match_day_block_bytes_exceeded", "O bloco excede o limite de transporte.");
+    const t3 = performance.now();
+    if (verifyLine) verifyLine(line, input, summarized, events.length);
+    const t4 = performance.now();
+    validationMs += t4 - t3;
     packed.push(line);
-    summaries.push({ ...summary, attemptId, editionId, matchId });
+    summaries.push(summarized);
     eventCount += events.length;
     simulationMs += t2 - t1;
-    packingMs += performance.now() - t2;
+    packingMs += t3 - t2 + performance.now() - t4;
   }
   const t0 = performance.now();
   const compact = new TextEncoder().encode(packed.join("\n")).buffer;
   if (compact.byteLength > maxBytes) throw new MatchSimulationError("match_day_block_bytes_exceeded", "O bloco excede o limite de transporte.");
   packingMs += performance.now() - t0;
-  return { compact, manager: request.manager, summaries, metrics: { ...counts, preparationMs, simulationMs, packingMs, eventCount } };
+  return { compact, manager: request.manager, summaries,
+    metrics: { ...counts, preparationMs, simulationMs, packingMs, eventCount, ...(verifyLine && { validationMs }) } };
 }
 
 export function createDirectMatchBlockExecutor(cache = new MatchLineupCache(0)): MatchBlockExecutor {
@@ -170,13 +179,13 @@ function verifyBlock(block: MatchDayBlockResult, jobs: readonly DayBlockJob[], m
   return block;
 }
 
-/** Delivers independently completed blocks. Pausing the consumer also stops submitting new blocks. */
+/** Holds at most one delivered block plus the executor's bounded window of outstanding blocks. */
 async function* executePreparedMatchDay(prepared: PreparedMatchDay, options: MatchDayExecutionOptions,
-  executor: MatchBlockExecutor, plan = executionPlan(prepared, prepared.fixtures, options, executor),
+  executor: MatchBlockExecutor, plan?: ReturnType<typeof executionPlan>,
   startedManager?: Promise<MatchDayBlockResult>): AsyncGenerator<MatchDayBlockResult> {
   const { roster } = prepared;
   const day = identityOf(prepared);
-  const { blockSize, managed, world } = plan;
+  const { blockSize, managed, world } = plan ?? executionPlan(prepared, prepared.fixtures, options, executor);
   if (!roster && (managed || world.length > 0)) {
     throw new MatchSimulationError("match_day_attempts_invalid", "Elencos indisponíveis para os confrontos autorizados.");
   }
@@ -194,17 +203,23 @@ async function* executePreparedMatchDay(prepared: PreparedMatchDay, options: Mat
     active.set(id, promise);
     return id;
   };
+  const fillWindow = () => {
+    while (active.size < executor.parallelism && cursor < world.length) {
+      signal.throwIfAborted();
+      queue(world.slice(cursor, cursor + blockSize), false);
+      cursor += blockSize;
+    }
+  };
   try {
     let priorityId = managed ? queue([managed], true) : undefined;
     while (active.size || cursor < world.length) {
       signal.throwIfAborted();
-      while (active.size < executor.parallelism && cursor < world.length) {
-        queue(world.slice(cursor, cursor + blockSize), false);
-        cursor += blockSize;
-      }
+      fillWindow();
       const { id, block } = priorityId === undefined ? await Promise.race(active.values()) : await active.get(priorityId)!;
       priorityId = undefined;
       active.delete(id);
+      signal.throwIfAborted();
+      if (executor.overlapsConsumer) fillWindow();
       yield block;
     }
   } finally {
