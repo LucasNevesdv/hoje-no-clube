@@ -1,0 +1,39 @@
+{
+  "scope": "CPU com workers pre-aquecidos, sem transferência de cronologias, banco ou confirmação",
+  "cpu": "AMD Ryzen 5 5600GT with Radeon Graphics        ",
+  "node": "v26.14.0",
+  "counts": {
+    "matches": 1663,
+    "events": 506654,
+    "goals": 6236
+  },
+  "equality": "SHA-256 da cronologia e dos resultados por fatia igual à execução serial",
+  "samplesMs": {
+    "1": [
+      618.983,
+      547.9393999999998,
+      563.9626999999996,
+      534.2493999999997,
+      518.4709000000003
+    ],
+    "2": [
+      552.328,
+      339.7608,
+      433.58160000000044,
+      291.3221999999996,
+      556.04
+    ],
+    "4": [
+      333.3503999999998,
+      331.9920000000002,
+      267.4341000000004,
+      301.0488999999998,
+      274.33340000000044
+    ]
+  },
+  "medianMs": {
+    "1": 547.9393999999998,
+    "2": 433.58160000000044,
+    "4": 301.0488999999998
+  }
+}
