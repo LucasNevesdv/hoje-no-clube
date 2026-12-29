@@ -1,0 +1,47 @@
+{
+  "identity": "Apenas catalogVersion aleat?rio normalizado, demais bytes iguais",
+  "engineVersion": 3,
+  "parametersVersion": 3,
+  "cases": [
+    {
+      "matches": 0,
+      "start": 61000,
+      "manager": false,
+      "v8Bytes": 212,
+      "v8Sha256": "6ed2f56f307b3e63e398cd7a2fa2c0ab1a4b013971e4ba457effd9b7d81ed76c",
+      "matchedFactSamples": 0
+    },
+    {
+      "matches": 1,
+      "start": 72200,
+      "manager": "away",
+      "v8Bytes": 20403,
+      "v8Sha256": "4688ccb4796d555fde4490a234cd772b3f96026b52d990b3cd4ce21dc07532aa",
+      "matchedFactSamples": 1
+    },
+    {
+      "matches": 12,
+      "start": 61000,
+      "manager": true,
+      "v8Bytes": 299078,
+      "v8Sha256": "93a71c1dbff0da1304f1940252038d9600fc17ba48ca7b875e809d190efb17e2",
+      "matchedFactSamples": 6
+    },
+    {
+      "matches": 500,
+      "start": 62700,
+      "manager": false,
+      "v8Bytes": 12708101,
+      "v8Sha256": "580003da3a6387f69bd87d20290f69d53cd30f57521f8896e275dfb285364df7",
+      "matchedFactSamples": 6
+    },
+    {
+      "matches": 1663,
+      "start": 67800,
+      "manager": false,
+      "v8Bytes": 42300525,
+      "v8Sha256": "6459dd55abd3a8e46145bb381a147e0efdf4d20c6adcdeae5a47eda36dba7817",
+      "matchedFactSamples": 6
+    }
+  ]
+}

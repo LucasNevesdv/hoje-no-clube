@@ -37,17 +37,15 @@ export function qaTeam(clubId: string, level = 60, formation = "4-3-3", benchSiz
   };
 }
 
+export function qaMatchFixture(homeClubId: string, awayClubId: string, venue: MatchInput["fixture"]["venue"]): MatchInput["fixture"] {
+  return { matchId: "qa-match", competitionId: "qa-league", editionId: "qa-edition", phaseId: "qa-phase",
+    date: "2027-09-07", homeClubId, awayClubId, venue, rules: { kind: "league" } };
+}
+
 export function qaMatch(
   home = qaTeam("alfa"), away = qaTeam("beta"), venue: MatchInput["fixture"]["venue"] = "neutral"
 ): MatchInput {
-  return {
-    engineVersion: 1, parametersVersion: 1, attemptId: "qa-attempt",
-    fixture: {
-      matchId: "qa-match", competitionId: "qa-league", editionId: "qa-edition", phaseId: "qa-phase",
-      date: "2027-09-07", homeClubId: home.clubId, awayClubId: away.clubId, venue, rules: { kind: "league" }
-    },
-    home, away
-  };
+  return { engineVersion: 1, parametersVersion: 1, attemptId: "qa-attempt", fixture: qaMatchFixture(home.clubId, away.clubId, venue), home, away };
 }
 
 export function boost(team: MatchTeam, positions: readonly string[], keys: readonly string[], rating = 85): MatchTeam {

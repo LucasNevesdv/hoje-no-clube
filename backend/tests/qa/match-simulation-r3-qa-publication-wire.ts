@@ -5,9 +5,9 @@ import {
   MATCH_AGGREGATE_SCHEMA_VERSION, type MatchDayBlockResult, type MatchDayOutputFormat
 } from "../../src/modules/match-simulation/application/match-day-execution.js";
 import type { PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
-import type { MatchAggregate, MatchFixture, MatchTeam } from "../../src/modules/match-simulation/domain/index.js";
+import type { MatchAggregate, MatchFixture } from "../../src/modules/match-simulation/domain/index.js";
 import type { WorldMatchClubData, WorldMatchRosterPlayer } from "../../src/modules/world-initialization/application/world-state-reader.js";
-import { qaBatchJob } from "../fixtures/match-simulation-qa-batch.js";
+import { qaBatchDefinition } from "../fixtures/match-simulation-qa-batch.js";
 import { qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
 import type { ProjectionAttempt, WireFact } from "./match-simulation-r3-qa-publication-store.js";
 
@@ -15,9 +15,9 @@ export function syntheticDay(size: number, start: number, publication: Projectio
   worldDate = "2027-07-28"): PreparedMatchDay {
   const startDate = "2027-01-01", endDate = "2029-01-01";
   const rosterContract = { startsOn: startDate, endsOn: endDate };
-  function club(id: string, team: MatchTeam, index: number): WorldMatchClubData {
-    const [first] = team.players;
-    const sample = qaTeam(id, first!.overall, team.formation, 5 + index % 11);
+  function club(spec: ReturnType<typeof qaBatchDefinition>["home"], index: number): WorldMatchClubData {
+    const id = spec.clubId;
+    const sample = qaTeam(id, spec.level, spec.formation, 5 + index % 11);
     return {
       id, name: sample.name!, coachStyle: "equilibrado", coachFormation: sample.formation,
       players: sample.players.map((player): WorldMatchRosterPlayer => ({
@@ -31,11 +31,10 @@ export function syntheticDay(size: number, start: number, publication: Projectio
   }
   const clubs = new Map<string, WorldMatchClubData>();
   const fixtures = Array.from({ length: size }, (_, index) => {
-    const { input } = qaBatchJob(start + index);
-    const { home, away } = input;
-    clubs.set(home.clubId, club(home.clubId, home, index));
-    clubs.set(away.clubId, club(away.clubId, away, index + 1));
-    return { ...input.fixture, date: publication.target };
+    const { fixture, home, away } = qaBatchDefinition(start + index);
+    clubs.set(home.clubId, club(home, index));
+    clubs.set(away.clubId, club(away, index + 1));
+    return { ...fixture, date: publication.target };
   });
   return { scope: { accountId: publication.account, saveId: publication.save },
     date: publication.target, worldDate, saveRevision: BigInt(publication.revision), calendarRevision: 1,

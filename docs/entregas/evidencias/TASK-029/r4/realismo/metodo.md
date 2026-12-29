@@ -39,6 +39,7 @@ Use Node e npm fixados e o worktree do SHA que consta no manifesto. O export de 
 npm run qa:match:realism -- --profile reference --version 2 --corpus C:/w/t029-runs/perfis-oficiais.local.json --out test-results/realismo/referencia
 npm run qa:match:realism -- --profile full --corpus C:/w/t029-runs/perfis-oficiais.local.json --out test-results/realismo/matriz
 npm run qa:match:realism -- --profile confirmation --out test-results/realismo/confirmacao
+npm run qa:match:realism -- --profile confirmation --version 3 --start 1010000 --n 100000 --out test-results/realismo/cauda-100mil
 node scripts/realism/historical.mjs C:/w/t029r4-football
 ```
 
