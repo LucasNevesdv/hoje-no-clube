@@ -1,0 +1,5335 @@
+{
+  "countryId": "p_22b9653281793ae7",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "historicalClubs": [
+    {
+      "name": "Petro do Huambo",
+      "competitionId": "ao-b",
+      "seasonLabel": "1980",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/ango2champ.html",
+        "edition": "1980",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Porcelana FC do Cazengo",
+      "competitionId": "ao-b",
+      "seasonLabel": "2012",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/ango2champ.html",
+        "edition": "2012",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Domant FC",
+      "competitionId": "ao-b",
+      "seasonLabel": "2017",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/ango2champ.html",
+        "edition": "2017",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Redonda FC",
+      "competitionId": "ao-b",
+      "seasonLabel": "2024/25",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://opais.ao/desporto/tecnico-do-redonda-do-bengo-enaltece-empenho-dos-atletas/",
+        "edition": "2024/25",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Clube Beneficente e Recreativo do Cubal",
+      "competitionId": "ao-b-colonial",
+      "seasonLabel": "1971",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/ango2champ.html",
+        "edition": "1971",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Clube Recreativo do Uíge",
+      "competitionId": "ao-b-colonial",
+      "seasonLabel": "1972",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/ango2champ.html",
+        "edition": "1972",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Clube Recreativo da Jamba",
+      "competitionId": "ao-b-colonial",
+      "seasonLabel": "1973",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/ango2champ.html",
+        "edition": "1973",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Sport Benguela e Benfica",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1943",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angochamp.html",
+        "edition": "1943",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Sport Clube da Catumbela",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1945",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angochamp.html",
+        "edition": "1945",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Ferroviário de Luanda",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1953",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angochamp.html",
+        "edition": "1953",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Lobito Sport Clube",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1954",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angochamp.html",
+        "edition": "1954",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Ferroviário de Luanda",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1957",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angochamp.html",
+        "edition": "1957",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Sport Clube da Catumbela",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1958",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angochamp.html",
+        "edition": "1958",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Ferroviário de Luanda",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1962",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angochamp.html",
+        "edition": "1962",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Independente (Tômbwa)",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1969",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angochamp.html",
+        "edition": "1969",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Independente (Tômbwa)",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1970",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angochamp.html",
+        "edition": "1970",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Independente (Tômbwa)",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1971",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angochamp.html",
+        "edition": "1971",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Sport Nova Lisboa e Benfica",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1972",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angochamp.html",
+        "edition": "1972",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Futebol Clube do Moxico",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1973",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angochamp.html",
+        "edition": "1973",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Ferroviário da Huíla",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1985",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angocuphist.html",
+        "edition": "1985",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Ferroviário da Huíla",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1989",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angocuphist.html",
+        "edition": "1989",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Progresso Sambizanga",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1996",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angocuphist.html",
+        "edition": "1996",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Desportivo Sonangol (Namibe)",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2001",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angocuphist.html",
+        "edition": "2001",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Desportivo Sonangol (Namibe)",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2004",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angocuphist.html",
+        "edition": "2004",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Santos FC (Luanda)",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2008",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angocuphist.html",
+        "edition": "2008",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Benfica de Luanda",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2014",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angocuphist.html",
+        "edition": "2014",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Independente (Tômbwa)",
+      "competitionId": "ao-super",
+      "seasonLabel": "1995",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+        "edition": "1995",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Benfica de Luanda",
+      "competitionId": "ao-super",
+      "seasonLabel": "2007",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+        "edition": "2007",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Santos FC (Luanda)",
+      "competitionId": "ao-super",
+      "seasonLabel": "2009",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+        "edition": "2009",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    }
+  ],
+  "coverage": {
+    "scope": "Palmarés nacional masculino de Angola (Girabola, Segundona, Taça de Angola e Supertaça), títulos coloniais separados, registos de vencedores zonais com fonte e competições complementares em notas. Corte 29/12/2026; sem resultados produzidos por simulação.",
+    "lineage": [
+      {
+        "note": "Girabola moderno desde 1979, com 47 títulos completos até 2025/26 e edição 2019/20 interrompida sem campeão. Temporadas até 2018 eram por ano civil; 2018 e 2018/19 são distintas. O título colonial é arquivado separadamente, sem inflar o palmarés pós-independência.",
+        "sources": [
+          "https://rsssf.org/tablesa/angochamp.html",
+          "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+          "https://rsssf.org/tablesa/ango2026.html"
+        ]
+      },
+      {
+        "note": "Campeonato Provincial de Angola anterior à independência: 31 campeões identificados de 1941 a 1974; 1948–50 não identificados nas fontes consultadas; 1975 interrompido sem campeão; não atribuir títulos de 1976–78. O campeonato colonial de 2ª divisão tem quatro vencedores documentados (1971–74; a final de 1974 foi disputada em janeiro de 1975).",
+        "sources": [
+          "https://rsssf.org/tablesa/angochamp.html",
+          "https://rsssf.org/tablesa/ango2champ.html"
+        ]
+      },
+      {
+        "note": "Nacional de Benguela é a continuidade de Sport Clube Portugal de Benguela. Sporting de Luanda, ASA e Ferrovia do Huambo são os clubes coloniais correspondentes. Ferroviário de Luanda, Ferroviário da Huíla e Ferrovia do Huambo são entidades distintas. Lobito Sport Clube não é Académica do Lobito. Os títulos do Ferroviário da Huíla não são atribuídos ao Desportivo da Huíla.",
+        "sources": [
+          "https://rsssf.org/tablesa/angochamp.html",
+          "https://rsssf.org/tablesa/ango74.html",
+          "https://pt.wikipedia.org/wiki/Clube_Desportivo_Ferrovia",
+          "https://rsssf.org/tablesa/angocuphist.html"
+        ]
+      },
+      {
+        "note": "As temporadas da Taça têm rótulo pelo ano da final, em conformidade com a lista histórica. Há 43 títulos oficiais desde 1982; 2018 não foi disputada e 2019/20 abandonada por COVID-19. O arquivo regista Nacional de Benguela (1980) e TAAG, antiga denominação do ASA (1981), como torneios não oficiais; não contam em ao-cup.",
+        "sources": [
+          "https://rsssf.org/tablesa/angocuphist.html",
+          "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+          "https://www.campeoesdofutebol.com.br/angola_copa.html",
+          "https://www.abola.pt/noticias/historico-wiliete-vence-taca-de-angola-2026060221104437554"
+        ]
+      },
+      {
+        "note": "Supertaça: 36 finais documentadas, com rótulo pelo ano efetivo da decisão; 1986 foi disputada em outubro de 1987 (Interclube), 1987 em fevereiro de 1988 (Petro), 1991 em 1992 (1º de Agosto), 1992 em 1993 (1º de Agosto) e 1993 em 1994 (Petro). Não duplicar jogo por ano nominal e efetivo. O palmarés oficial divulgado pelo Petro em 2026 declara 10 títulos, embora o arquivo de finais identifique 8 vitórias; a lista do GiraNotícias inclui os anos nominais 1987/1993 e efetivos 1988/1994 simultaneamente e diverge também sobre 1986. Preservar divergência documental; não fabricar finais adicionais para reconciliar a contagem.",
+        "sources": [
+          "https://rsssf.org/tablesa/angosupcuphist.html",
+          "https://petroatletico.co.ao/noticia/118487",
+          "https://www.giranoticias.com/desporto/2026/08/30921-futebol-petro-vence-supertaca-ao-derrotar-wiliete-de-benguela.html",
+          "https://rsssf.org/tablesa/ango86.html",
+          "https://rsssf.org/tablesa/ango87.html",
+          "https://rsssf.org/tablesa/ango91.html",
+          "https://rsssf.org/tablesa/ango92.html",
+          "https://rsssf.org/tablesa/ango93.html"
+        ]
+      },
+      {
+        "note": "Segundo nível: campeão nacional não é sinónimo de vencedor de zona nem de clube promovido. Registados 16 títulos nacionais identificados (1980, 2004, 2011–2019, 2021/22–2025/26), 2019/20 interrompido e 2020/21 apenas apuramento; 2005–10 apenas apuramento sem atribuição de campeão nacional. As fontes de épocas 1981–2003 não identificam os vencedores nacionais. A lista histórica de RSSSF explicita essa lacuna e os arquivos anuais confirmam que, em muitas dessas épocas, só se conhecem apurados/posições de grupo. Não extrapolar campeão a partir de classificação ou promoção.",
+        "sources": [
+          "https://rsssf.org/tablesa/ango2champ.html",
+          "https://en.wikipedia.org/wiki/Segundona",
+          "https://rsssf.org/tablesa/ango04.html",
+          "https://rsssf.org/tablesa/ango2021.html",
+          "https://rsssf.org/tablesa/ango2022.html",
+          "https://rna.ao/rna.ao/2023/07/01/sao-salvador-do-zaire-e-o-vencedor-do-campeonato-nacional-da-segunda-divisao/",
+          "https://opais.ao/desporto/isaac-de-benguela-encaixa-akz-6-milhoes/",
+          "https://opais.ao/desporto/tecnico-do-redonda-do-bengo-enaltece-empenho-dos-atletas/",
+          "https://www.abola.pt/noticias/recreativo-da-caala-campeao-da-segunda-divisao-2026062200243092977"
+        ]
+      },
+      {
+        "note": "Grupos históricos do segundo nível: preservados 2001–2019, 2020/21–2025/26, com o nome da época. Para 2001–2006 e 2009 dados de síntese de séries (fonte secundária) sem transformá-los em títulos nacionais. Para 2008 a tabela de RSSSF coloca Académica do Soyo e Académica do Lobito no topo, enquanto o quadro de síntese atribui inexplicavelmente a Série B à Caála (2ª colocada por saldo de golos). A tabela detalhada prevalece; não converter posição em troféu. Em 2019/20 a interrupção impede declarar vencedor mesmo se houver líder. Na Série B 2021/22, GD Mundo Verde e Malanje SC foram desqualificados, assim como outros dois clubes; Escolinha Isaac subiu e disputou a final nacional sem ser declarado campeão da série. A Série A 2020/21 foi decidida em playoff (Kabuscorp sobre ASK Dragão).",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Segundona",
+          "https://rsssf.org/tablesa/ango08.html",
+          "https://rsssf.org/tablesa/ango09.html",
+          "https://meusescapes2.blogspot.com/2009/11/girabola2010.html",
+          "https://rsssf.org/tablesa/ango2020.html",
+          "https://rsssf.org/tablesa/ango2021.html",
+          "https://rsssf.org/tablesa/ango2022.html"
+        ]
+      },
+      {
+        "note": "Escolinha Isaac de Benguela conquistou o segundo nível em 2023/24. Em outubro de 2025 o seu presidente confirmou a transferência de sede para Cunene, com mudança de nome; o título pertence ao clube cadastrado GD Escolinha Isaac do Cunene.",
+        "sources": [
+          "https://opais.ao/desporto/isaac-de-benguela-encaixa-akz-6-milhoes/",
+          "https://opais.ao/desporto/desportivo-isaac-deixa-de-pertencer-a-benguela-e-passa-para-o-cunene/",
+          "https://rsssf.org/tablesa/ango2024.html"
+        ]
+      },
+      {
+        "note": "Taça Coca-Cola de 2004: Interclube venceu a competição de oito equipas da elite anterior, em torneio independente. Taça Independência de 2016: Interclube venceu o primeiro torneio de clubes da capital, criado para atividade na pausa da liga. Arquivados nesta nota, sem contar como Taça de Angola ou Supertaça; não foi identificada série nacional oficial recorrente.",
+        "sources": [
+          "https://rsssf.org/tablesa/ango04.html",
+          "https://www.redeangola.info/interclube-e-o-campeao-da-taca-independencia/"
+        ]
+      }
+    ],
+    "groupWinners": [
+      {
+        "seasonLabel": "2001",
+        "group": "A",
+        "winner": "Sporting de Cabinda",
+        "clubId": "c_d4b6330c9f8681e5",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2001",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2001",
+        "group": "B",
+        "winner": "Desportivo da Huíla",
+        "clubId": "c_14dc85dd2558ab6b",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2001",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2001",
+        "group": "C",
+        "winner": "Sporting do Bié",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2001",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2002",
+        "group": "A",
+        "winner": "Progresso Sambizanga",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2002",
+        "group": "B",
+        "winner": "1º de Maio de Benguela",
+        "clubId": "c_8e13fdf030252e62",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2002",
+        "group": "C",
+        "winner": "Ritondo de Malanje",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2003",
+        "group": "A",
+        "winner": "Académica do Soyo",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2003",
+        "group": "B",
+        "winner": "Benfica do Lubango",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2003",
+        "group": "C",
+        "winner": "Bravos do Maquis",
+        "clubId": "c_edc57e43609070c8",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2004",
+        "group": "A",
+        "winner": "Benfica de Luanda",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2004",
+        "group": "B",
+        "winner": "Desportivo da Huíla",
+        "clubId": "c_14dc85dd2558ab6b",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2004",
+        "group": "C",
+        "winner": "Sporting do Bié",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2005",
+        "group": "A",
+        "winner": "Académica do Soyo",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2005",
+        "group": "B",
+        "winner": "Benfica do Lubango",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2005",
+        "group": "C",
+        "winner": "Ritondo de Malanje",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2006",
+        "group": "A",
+        "winner": "Santos FC (Luanda)",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2006",
+        "group": "B",
+        "winner": "Petro do Huambo",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2006",
+        "group": "C",
+        "winner": "Inter do Moxico",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2007",
+        "group": "A",
+        "winner": "Kabuscorp do Palanca",
+        "clubId": "c_755116603a8d0884",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango07.html",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2007",
+        "group": "B",
+        "winner": "Bravos do Maquis",
+        "clubId": "c_edc57e43609070c8",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango07.html",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2008",
+        "group": "A",
+        "winner": "Académica do Soyo",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango08.html",
+            "edition": "2008",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2008",
+        "group": "B",
+        "winner": "Académica do Lobito",
+        "clubId": "c_e0f602bc37f4e19a",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango08.html",
+            "edition": "2008",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2009",
+        "group": "A",
+        "winner": "Sporting de Cabinda",
+        "clubId": "c_d4b6330c9f8681e5",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango09.html",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2009",
+        "group": "B",
+        "winner": "Benfica do Lubango",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango09.html",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2009",
+        "group": "C",
+        "winner": "Sagrada Esperança",
+        "clubId": "c_2e12eb78d928bc00",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Segundona",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango09.html",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2010",
+        "group": "A",
+        "winner": "Progresso Sambizanga",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2010.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2010",
+        "group": "B",
+        "winner": "1º de Maio de Benguela",
+        "clubId": "c_8e13fdf030252e62",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2010.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2011",
+        "group": "A",
+        "winner": "Sporting de Cabinda",
+        "clubId": "c_d4b6330c9f8681e5",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2011.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2011",
+        "group": "B",
+        "winner": "Atlético do Namibe",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2011.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2012",
+        "group": "A",
+        "winner": "Porcelana FC do Cazengo",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2012.html",
+            "edition": "2012",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2012",
+        "group": "B",
+        "winner": "Desportivo da Huíla",
+        "clubId": "c_14dc85dd2558ab6b",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2012.html",
+            "edition": "2012",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2013",
+        "group": "A",
+        "winner": "Sporting de Cabinda",
+        "clubId": "c_d4b6330c9f8681e5",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2013.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2013",
+        "group": "B",
+        "winner": "Benfica do Lubango",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2013.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2013",
+        "group": "C",
+        "winner": "União SC do Uíge",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2013.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2014",
+        "group": "A",
+        "winner": "Domant FC",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2014.html",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2014",
+        "group": "B",
+        "winner": "Académica do Lobito",
+        "clubId": "c_e0f602bc37f4e19a",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2014.html",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2014",
+        "group": "C",
+        "winner": "Progresso da Lunda Sul",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2014.html",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2015",
+        "group": "A",
+        "winner": "Porcelana FC do Cazengo",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2015.html",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2015",
+        "group": "B",
+        "winner": "1º de Maio de Benguela",
+        "clubId": "c_8e13fdf030252e62",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2015.html",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2016",
+        "group": "A",
+        "winner": "Santa Rita de Cássia",
+        "clubId": "c_00bee5090b35ccec",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2016.html",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2016",
+        "group": "B",
+        "winner": "Bravos do Maquis",
+        "clubId": "c_edc57e43609070c8",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2016.html",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2017",
+        "group": "A",
+        "winner": "Domant FC",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2017.html",
+            "edition": "2017",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2017",
+        "group": "B",
+        "winner": "FC Casa Militar",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2017.html",
+            "edition": "2017",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2018",
+        "group": "A",
+        "winner": "Atlético Sport Aviação",
+        "clubId": "c_a93153c1067a08cd",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2018.html",
+            "edition": "2018",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2018",
+        "group": "B",
+        "winner": "Bikuku FC",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2018.html",
+            "edition": "2018",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2018/19",
+        "group": "Único",
+        "winner": "Ferrovia do Huambo",
+        "clubId": "c_c5ef01cec9246ced",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2019.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2020/21",
+        "group": "A1",
+        "winner": "Kabuscorp do Palanca",
+        "clubId": "c_755116603a8d0884",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2021.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2020/21",
+        "group": "A2",
+        "winner": "ASK Dragão",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2021.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2020/21",
+        "group": "B",
+        "winner": "Sporting de Benguela",
+        "clubId": "c_4138f3f287a01acc",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2021.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2020/21",
+        "group": "C",
+        "winner": "Desportivo da Lunda Sul",
+        "clubId": "c_24752b734e978f9f",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2021.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2021/22",
+        "group": "A",
+        "winner": "Santa Rita de Cássia",
+        "clubId": "c_00bee5090b35ccec",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2022.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2022/23",
+        "group": "A",
+        "winner": "São Salvador do Kongo",
+        "clubId": "c_6b6e3940ed44f7eb",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2023.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2022/23",
+        "group": "B",
+        "winner": "União de Malanje",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2023.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2023/24",
+        "group": "A",
+        "winner": "Carmona SC",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2024.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2023/24",
+        "group": "B",
+        "winner": "GD Escolinha Isaac de Benguela",
+        "clubId": "c_44f399529fffeecc",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2024.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2024/25",
+        "group": "A",
+        "winner": "Redonda FC",
+        "clubId": null,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2025.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2024/25",
+        "group": "B",
+        "winner": "1º de Maio de Benguela",
+        "clubId": "c_8e13fdf030252e62",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2025.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2025/26",
+        "group": "A",
+        "winner": "FC de Cabinda",
+        "clubId": "c_86cdc1a7b90cae04",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2026.html",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      },
+      {
+        "seasonLabel": "2025/26",
+        "group": "B",
+        "winner": "Recreativo da Caála",
+        "clubId": "c_3b0f49705f1d2f77",
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2026.html",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    ],
+    "decisionRef": "DAT-012"
+  },
+  "history": [
+    {
+      "id": "ao-a-1979-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1979",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1979",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1979",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1980-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1980",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1980",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1980",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1981-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1981",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1981",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1981",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1982-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1982",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1982",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1982",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1983-title-c_8e13fdf030252e62",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8e13fdf030252e62"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1983",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1983",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1983",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1984-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1984",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1984",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1984",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1985-title-c_8e13fdf030252e62",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8e13fdf030252e62"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1985",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1985",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1985",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1986-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1986",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1986",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1986",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1987-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1987",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1987",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1987",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1988-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1988",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1988",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1988",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1989-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1989",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1989",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1989",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1990-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1990",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1990",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1990",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1991-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1991",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1991",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1991",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1992-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1992",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1993-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1993",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1993",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1993",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1994-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1994",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1994",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1994",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1995-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1995",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1995",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1995",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1996-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1996",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1996",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1996",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1997-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1997",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1997",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1997",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1998-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1998",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1998",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1998",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-1999-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "1999",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1999",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "1999",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2000-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2000",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2000",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2000",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2001-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2001",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2001",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2001",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2002-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2002",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2003-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2003",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2004-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2004",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2005-title-c_2e12eb78d928bc00",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2e12eb78d928bc00"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2005",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2006-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2006",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2007-title-c_42ff3205ad9f81cf",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_42ff3205ad9f81cf"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2007",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2008-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2008",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2008",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2008",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2009-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2009",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2010-title-c_42ff3205ad9f81cf",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_42ff3205ad9f81cf"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2010",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2011-title-c_daa698668f4a5e0d",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_daa698668f4a5e0d"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2011",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2012-title-c_daa698668f4a5e0d",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_daa698668f4a5e0d"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2012",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2012",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2012",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2013-title-c_755116603a8d0884",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_755116603a8d0884"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2013",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2014-title-c_daa698668f4a5e0d",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_daa698668f4a5e0d"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2014",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2015-title-c_daa698668f4a5e0d",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_daa698668f4a5e0d"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2015",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2016-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2016",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2017-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2017",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2017",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2017",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2018-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2018",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2018",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2018",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2018-19-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2020-21-title-c_2e12eb78d928bc00",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2e12eb78d928bc00"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2021-22-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2022-23-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2023-24-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2024-25-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://prodesporto.com/wp-content/uploads/2025/09/Guia-do-Girabola-20252026.pdf#page=5",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-a-2025-26-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-a",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango2026.html",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-b-2004-title-c_14dc85dd2558ab6b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_14dc85dd2558ab6b"
+      },
+      "metric": "title",
+      "competitionId": "ao-b",
+      "seasonLabel": "2004",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2champ.html",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango04.html",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-b-2011-title-c_d4b6330c9f8681e5",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d4b6330c9f8681e5"
+      },
+      "metric": "title",
+      "competitionId": "ao-b",
+      "seasonLabel": "2011",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2champ.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango2011.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-b-2013-title-c_d4b6330c9f8681e5",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d4b6330c9f8681e5"
+      },
+      "metric": "title",
+      "competitionId": "ao-b",
+      "seasonLabel": "2013",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2champ.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango2013.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-b-2014-title-c_e0f602bc37f4e19a",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e0f602bc37f4e19a"
+      },
+      "metric": "title",
+      "competitionId": "ao-b",
+      "seasonLabel": "2014",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2champ.html",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango2014.html",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-b-2015-title-c_8e13fdf030252e62",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8e13fdf030252e62"
+      },
+      "metric": "title",
+      "competitionId": "ao-b",
+      "seasonLabel": "2015",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2champ.html",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango2015.html",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-b-2016-title-c_00bee5090b35ccec",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_00bee5090b35ccec"
+      },
+      "metric": "title",
+      "competitionId": "ao-b",
+      "seasonLabel": "2016",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2champ.html",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango2016.html",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-b-2018-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-b",
+      "seasonLabel": "2018",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2champ.html",
+            "edition": "2018",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango2018.html",
+            "edition": "2018",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-b-2018-19-title-c_c5ef01cec9246ced",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5ef01cec9246ced"
+      },
+      "metric": "title",
+      "competitionId": "ao-b",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2champ.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango2019.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-b-2021-22-title-c_00bee5090b35ccec",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_00bee5090b35ccec"
+      },
+      "metric": "title",
+      "competitionId": "ao-b",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2champ.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango2022.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-b-2022-23-title-c_6b6e3940ed44f7eb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6b6e3940ed44f7eb"
+      },
+      "metric": "title",
+      "competitionId": "ao-b",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rna.ao/rna.ao/2023/07/01/sao-salvador-do-zaire-e-o-vencedor-do-campeonato-nacional-da-segunda-divisao/",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango2023.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-b-2023-24-title-c_44f399529fffeecc",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_44f399529fffeecc"
+      },
+      "metric": "title",
+      "competitionId": "ao-b",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://opais.ao/desporto/isaac-de-benguela-encaixa-akz-6-milhoes/",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango2024.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://opais.ao/desporto/desportivo-isaac-deixa-de-pertencer-a-benguela-e-passa-para-o-cunene/",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-b-2025-26-title-c_3b0f49705f1d2f77",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3b0f49705f1d2f77"
+      },
+      "metric": "title",
+      "competitionId": "ao-b",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.abola.pt/noticias/recreativo-da-caala-campeao-da-segunda-divisao-2026062200243092977",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango2026.html",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-b-colonial-1974-title-c_ae544a0cfbc32c23",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ae544a0cfbc32c23"
+      },
+      "metric": "title",
+      "competitionId": "ao-b-colonial",
+      "seasonLabel": "1974",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/ango2champ.html",
+            "edition": "1974",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1941-title-c_078dd1b61d3c1d27",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_078dd1b61d3c1d27"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1941",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1941",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1941",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1942-title-c_078dd1b61d3c1d27",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_078dd1b61d3c1d27"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1942",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1942",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1942",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1944-title-c_078dd1b61d3c1d27",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_078dd1b61d3c1d27"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1944",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1944",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1944",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1946-title-c_078dd1b61d3c1d27",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_078dd1b61d3c1d27"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1946",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1946",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1946",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1947-title-c_078dd1b61d3c1d27",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_078dd1b61d3c1d27"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1947",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1947",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1947",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1951-title-c_c5ef01cec9246ced",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5ef01cec9246ced"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1951",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1951",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1951",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1952-title-c_5eb6af988b5594c0",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5eb6af988b5594c0"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1952",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1952",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1952",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1955-title-c_078dd1b61d3c1d27",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_078dd1b61d3c1d27"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1955",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1955",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1955",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1956-title-c_078dd1b61d3c1d27",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_078dd1b61d3c1d27"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1956",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1956",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1956",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1959-title-c_5eb6af988b5594c0",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5eb6af988b5594c0"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1959",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1959",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1959",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1960-title-c_5eb6af988b5594c0",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5eb6af988b5594c0"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1960",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1960",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1960",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1961-title-c_5eb6af988b5594c0",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5eb6af988b5594c0"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1961",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1961",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1961",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1963-title-c_078dd1b61d3c1d27",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_078dd1b61d3c1d27"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1963",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1963",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1963",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1964-title-c_5eb6af988b5594c0",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5eb6af988b5594c0"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1964",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1964",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1964",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1965-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1965",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1965",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1965",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1966-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1966",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1966",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1966",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1967-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1967",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1967",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1967",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1968-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1968",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1968",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1968",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-colonial-1974-title-c_c5ef01cec9246ced",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c5ef01cec9246ced"
+      },
+      "metric": "title",
+      "competitionId": "ao-colonial",
+      "seasonLabel": "1974",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angochamp.html",
+            "edition": "1974",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango74.html",
+            "edition": "1974",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-1982-title-c_8e13fdf030252e62",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8e13fdf030252e62"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1982",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "1982",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "1982",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-1983-title-c_8e13fdf030252e62",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8e13fdf030252e62"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1983",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "1983",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "1983",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-1984-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1984",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "1984",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "1984",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-1986-title-c_42ff3205ad9f81cf",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_42ff3205ad9f81cf"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1986",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "1986",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "1986",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-1987-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1987",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "1987",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "1987",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-1988-title-c_2e12eb78d928bc00",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2e12eb78d928bc00"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1988",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "1988",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "1988",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-1990-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1990",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "1990",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "1990",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-1991-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1991",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "1991",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "1991",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-1992-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1992",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-1993-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1993",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "1993",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "1993",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-1994-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1994",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "1994",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "1994",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-1995-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1995",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "1995",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "1995",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-1997-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1997",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "1997",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "1997",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-1998-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1998",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "1998",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "1998",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-1999-title-c_2e12eb78d928bc00",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2e12eb78d928bc00"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "1999",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "1999",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "1999",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2000-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2000",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2000",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "2000",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2002-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2002",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2003-title-c_42ff3205ad9f81cf",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_42ff3205ad9f81cf"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2003",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2005-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2005",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2006-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2006",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2007-title-c_8e13fdf030252e62",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8e13fdf030252e62"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2007",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2009-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2009",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2010-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2010",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2011-title-c_42ff3205ad9f81cf",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_42ff3205ad9f81cf"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2011",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2012-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2012",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2012",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "2012",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2013-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2013",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2015-title-c_edc57e43609070c8",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_edc57e43609070c8"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2015",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2016-title-c_daa698668f4a5e0d",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_daa698668f4a5e0d"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2016",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2017-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2017",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2017",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "2017",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2019-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2019",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2019",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.dn.pt/arquivo/diario-de-noticias/futebol-taca-de-angola---historial-dos-vencedores-10942354.html",
+            "edition": "2019",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2021-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2021",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2021",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://faf.co.ao/TacaAngola",
+            "edition": "2021",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2022-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2022",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2022",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://faf.co.ao/TacaAngola",
+            "edition": "2022",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2023-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2023",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2023",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://faf.co.ao/TacaAngola",
+            "edition": "2023",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2024-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2024",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2024",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://faf.co.ao/TacaAngola",
+            "edition": "2024",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2025-title-c_755116603a8d0884",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_755116603a8d0884"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2025",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2025",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://faf.co.ao/TacaAngola",
+            "edition": "2025",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-cup-2026-title-c_e18bd06e8ad4c997",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e18bd06e8ad4c997"
+      },
+      "metric": "title",
+      "competitionId": "ao-cup",
+      "seasonLabel": "2026",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angocuphist.html",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.abola.pt/noticias/historico-wiliete-vence-taca-de-angola-2026060221104437554",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-1985-title-c_8e13fdf030252e62",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8e13fdf030252e62"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "1985",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "1985",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-1987-title-c_42ff3205ad9f81cf",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_42ff3205ad9f81cf"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "1987",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "1987",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango86.html",
+            "edition": "1987",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-1988-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "1988",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "1988",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango87.html",
+            "edition": "1988",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-1992-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "1992",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango91.html",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-1993-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "1993",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "1993",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango92.html",
+            "edition": "1993",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-1994-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "1994",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "1994",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://rsssf.org/tablesa/ango93.html",
+            "edition": "1994",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-1996-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "1996",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "1996",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-1997-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "1997",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "1997",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-1998-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "1998",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "1998",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-1999-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "1999",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "1999",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2000-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2000",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2000",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2001-title-c_42ff3205ad9f81cf",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_42ff3205ad9f81cf"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2001",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2001",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2002-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2002",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2003-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2003",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2004-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2004",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2005-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2005",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2006-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2006",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2008-title-c_42ff3205ad9f81cf",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_42ff3205ad9f81cf"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2008",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2008",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2010-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2010",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2011-title-c_a93153c1067a08cd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a93153c1067a08cd"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2011",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2012-title-c_42ff3205ad9f81cf",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_42ff3205ad9f81cf"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2012",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2012",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2013-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2013",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2014-title-c_755116603a8d0884",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_755116603a8d0884"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2014",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2015-title-c_daa698668f4a5e0d",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_daa698668f4a5e0d"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2015",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2016-title-c_daa698668f4a5e0d",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_daa698668f4a5e0d"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2016",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2017-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2017",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2017",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2019-title-c_7979f56df58ca761",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7979f56df58ca761"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2019",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2019",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2021-title-c_2e12eb78d928bc00",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2e12eb78d928bc00"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2021",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2021",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2022-title-c_14dc85dd2558ab6b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_14dc85dd2558ab6b"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2022",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2022",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2023-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2023",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2023",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2024-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2024",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2024",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2025-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2025",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2025",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ao-super-2026-title-c_2db42b2b3522b426",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2db42b2b3522b426"
+      },
+      "metric": "title",
+      "competitionId": "ao-super",
+      "seasonLabel": "2026",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/angosupcuphist.html",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://petroatletico.co.ao/noticia/118487",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ]
+}

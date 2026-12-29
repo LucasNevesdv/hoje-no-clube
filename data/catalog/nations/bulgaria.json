@@ -6277,6 +6277,10 @@
       "drawAfter90": "penalties",
       "europeanSlot": false,
       "from2027_28": "Oito melhores da liga anterior. Sorteios livres de pares e mandos nas quartas e semifinais, sem potes. Na final neutra sortear o mandante administrativo. Manter jogo único e pênaltis."
+    },
+    "firstSeasonPolicy": {
+      "decisionRef": "Lucas-2026-12-29-competicoes-primeira-temporada",
+      "scope": "Todas as competições ativas do mundo devem existir desde a primeira temporada do save. Se o certame estava em andamento na data de início de carreira, importar somente fatos reais e retomar da fase correta. Se já concluído, preservar a edição encerrada e agendar a próxima. Se competição criada ou reativada no jogo, sua primeira edição jogável deve começar na primeira data livre da primeira temporada. Não inventar resultados anteriores ao save."
     }
   }
 }

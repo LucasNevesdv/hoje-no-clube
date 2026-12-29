@@ -126,7 +126,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | DAT-009 | APROVADA | [Bósnia e Herzegovina](../../entregas/DAT-009.md) | 10 + 16 + 14, 329 placares conferidos, 180 títulos documentados e 192 pares revisados. |
 | DAT-010 | APROVADA | [Brasil](../../entregas/DAT-010.md) | 160 clubes, 27 elites estaduais, Copa com 175, 4.243 pares e 3.011 títulos documentados. |
 | DAT-011 | APROVADA | [Bulgária](../../entregas/DAT-011.md) | 32 clubes, 280 placares, 10 adiamentos, 108 pares e 384 títulos documentados. |
-| DAT-012 | EM_ANDAMENTO | — | — |
+| DAT-012 | PRONTA_PARA_REVISAO | [Angola](../../entregas/DAT-012.md) | 41 clubes, 825 atletas, 191 placares, 127 pares e 177 títulos documentados. |
 | DAT-013 | NAO_INICIADA | — | — |
 | DAT-014 | NAO_INICIADA | — | — |
 | DAT-015 | NAO_INICIADA | — | — |
@@ -236,3 +236,7 @@ Lucas definiu para todos os países que, quando o campeão da Copa for inelegív
 ### Decisões mundiais de dados · 29/12/2026
 
 Supercopa obrigatória para os 96 países, inclusive reativada ou criada como adaptação de jogo. Todas as seis confederações terão Supercopa continental entre campeões da primeira e segunda competição continental, com nomenclatura oficial onde existente e adaptação documentada nos demais casos. Usar a primeira data livre e preservar fatos históricos reais. A definição detalhada dos torneios continentais pertence às CON. Os catálogos DAT-001 a DAT-011 estão atualizados.
+
+### Competições desde a primeira temporada · 29/12/2026
+
+Lucas determinou que todas as competições ativas estejam disponíveis na primeira temporada da carreira. Retomar fases reais em andamento, preservar edições já concluídas, começar as criadas/reativadas na primeira data livre; inclusive a Taça da Liga de Angola em 2026/27. A regra universal das Supercopas e Recopas prevalece sobre extinção histórica. Aplicar a todas as DAT/CON, sem criar resultados antes do save. Referência `Lucas-2026-12-29-competicoes-primeira-temporada`.
