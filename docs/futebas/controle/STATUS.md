@@ -6,7 +6,7 @@
 
 **TASK-027 — correção R4, PC T.** Agenda durável e recuperação verificadas em processos distintos e após restart do PostgreSQL. Os 12 HTTP 500 foram eliminados e os 16 IDs históricos têm prova individual. O GPT-6.2 Sol aprovou tecnicamente o SHA `e0ffac281fefb29b1e30c9170336c8685edf6a37`. Lucas aprovou pessoalmente o fechamento `ee22c4d` em 28/12/2026. [Aceite pessoal](../../decisoes/2026-12-28-aceite-task-027-r4.md) [Relatório](../../entregas/TASK-027.md) · [CI da candidata](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52361524674)
 
-**TASK-029 pronta para revisão, PC T, 29/12/2026.** Núcleo probabilístico único para execução individual e em lote, com retomada por recibo e fatos esportivos compactos reversíveis. CI #144 e parecer do Sol confirmaram a candidata `bc9ed11`. [Entrega e limites medidos](../../entregas/TASK-029.md)
+**TASK-029 R3 reaberta no PC T.** A rodada corretiva trata a substituição emergencial de goleiro, a integridade da cronologia compacta, a sensibilidade do motor e a preparação de escalações da IA. A revisão anterior e seus limites permanecem no [relatório da entrega](../../entregas/TASK-029.md).
 
 **Aceite pessoal da TASK-028 R3 em 29/12/2026.** Lucas aprovou o fechamento publicado em `5471729`. [Decisão](../../decisoes/2026-12-29-aceite-task-028-r3.md)
 

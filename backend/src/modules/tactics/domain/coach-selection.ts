@@ -20,36 +20,49 @@ function assignment(scores:number[][]):number[] {
   const result=Array(n).fill(-1) as number[];for(let j=1;j<=m;j++)if(p[j])result[p[j]-1]=j-1;return result;
 }
 
-function score(player:AssessmentPlayer,position:Position,index:number):number {
-  const assessed=adaptation(player,position);const role=assessed.role==="primary"?9000:assessed.role==="secondary"?3500:0;
+type AssessPosition = (player: AssessmentPlayer, position: Position) => ReturnType<typeof adaptation>;
+
+function cachedAssessment(): AssessPosition {
+  const byPlayer = new Map<AssessmentPlayer, Partial<Record<Position, ReturnType<typeof adaptation>>>>();
+  return (player, position) => {
+    let row = byPlayer.get(player);
+    if (!row) {
+      row = {};
+      byPlayer.set(player, row);
+    }
+    return row[position] ??= adaptation(player, position);
+  };
+}
+
+function score(player:AssessmentPlayer,assessed:ReturnType<typeof adaptation>,index:number):number {
+  const role=assessed.role==="primary"?9000:assessed.role==="secondary"?3500:0;
   const condition=object(player.initialState).condicao_fisica;
   const fitness=typeof condition==="number"&&Number.isFinite(condition)?Math.max(0,Math.min(100,condition)):60;
   return assessed.projectedOverall*100+role+fitness+(100-index)/1000;
 }
 
-function solve(formation:FormationDefinition,available:AssessmentPlayer[]):{starters:Lineup["starters"];score:number;chosen:string[]} {
-  const hasKeeper=available.some(player=>player.primaryPosition==="GK"||player.secondaryPositions.includes("GK"));
+function solve(formation:FormationDefinition, players:readonly AssessmentPlayer[], hasKeeper:boolean,
+  scoresFor:(position:Position,slots:number)=>number[]):{starters:Lineup["starters"];score:number;chosen:string[]} {
   const slots=hasKeeper?formation.slots:formation.slots.filter(slot=>slot.position!=="GK");
-  const players=[...available].sort((a,b)=>a.occurrenceId.localeCompare(b.occurrenceId));
-  const candidates=players.length<slots.length
-    ? [...players,...Array.from({length:slots.length-players.length},(_,i)=>({occurrenceId:`\u0000empty-${i}`} as AssessmentPlayer))]
-    : players;
-  const scores=slots.map(slot=>candidates.map((player,index)=>player.occurrenceId.startsWith("\u0000empty-")?-1_000_000:score(player,slot.position,index)));
+  const scores=slots.map(slot=>scoresFor(slot.position,slots.length));
   const chosen=assignment(scores);let total=0;
   const starters=slots.flatMap((slot,index)=>{
-    const player=candidates[chosen[index]];if(!player||player.occurrenceId.startsWith("\u0000empty-"))return [];
+    const player=players[chosen[index]];if(!player||player.occurrenceId.startsWith("\u0000empty-"))return [];
     total+=scores[index][chosen[index]];
     return [{occurrenceId:player.occurrenceId,position:slot.position,x:slot.x,y:slot.y,roleId:slot.id}];
   });
   return {starters,score:total,chosen:starters.map(player=>player.occurrenceId)};
 }
 
-function bench(players:AssessmentPlayer[],chosen:Set<string>):string[] {
-  const candidates=players.filter(player=>!chosen.has(player.occurrenceId)).sort((a,b)=>a.occurrenceId.localeCompare(b.occurrenceId));
+function bench(players:AssessmentPlayer[],chosen:Set<string>,assess:AssessPosition):string[] {
+  const candidates=players.filter(player=>!chosen.has(player.occurrenceId));
   const remaining=new Map(candidates.map(player=>[player.occurrenceId,player]));const result:string[]=[];
   const coverage:Position[][]=[["GK"],["CB","RB","LB","RWB","LWB"],["CDM","CM","CAM","RM","LM"],["RW","LW","CF","ST"]];
   for(const positions of coverage){
-    const best=[...remaining.values()].map(player=>({player,value:Math.max(...positions.map(position=>adaptation(player,position).projectedOverall*100+(adaptation(player,position).role==="primary"?600:adaptation(player,position).role==="secondary"?250:0)))}))
+    const best=[...remaining.values()].map(player=>({player,value:Math.max(...positions.map(position=>{
+      const rated = assess(player, position);
+      return rated.projectedOverall * 100 + (rated.role === "primary" ? 600 : rated.role === "secondary" ? 250 : 0);
+    }))}))
       .sort((a,b)=>b.value-a.value||a.player.occurrenceId.localeCompare(b.player.occurrenceId))[0];
     if(best){result.push(best.player.occurrenceId);remaining.delete(best.player.occurrenceId);}
   }
@@ -59,13 +72,21 @@ function bench(players:AssessmentPlayer[],chosen:Set<string>):string[] {
 }
 
 export function recommendLineup(input:{players:AssessmentPlayer[];rosterOrder:string[];preferredFormation:string|null;preferredStyle:string|null}):Lineup {
-  const available=input.players.filter(player=>player.clubId!==null&&player.contract!==null);
-  const candidates=formations.map(formation=>({formation,result:solve(formation,available)}));
+  const available=input.players.filter(player=>player.clubId!==null&&player.contract!==null)
+    .sort((a,b)=>a.occurrenceId.localeCompare(b.occurrenceId));
+  const hasKeeper=available.some(player=>player.primaryPosition==="GK"||player.secondaryPositions.includes("GK"));
+  const assess = cachedAssessment();
+  const scores: Partial<Record<Position, number[]>> = {};
+  const scoresFor = (position: Position, slots: number) => {
+    const row = scores[position] ??= available.map((player, index) => player.occurrenceId.startsWith("\u0000empty-") ?
+      -1_000_000 : score(player, assess(player, position), index));
+    return row.length < slots ? [...row, ...Array<number>(slots - row.length).fill(-1_000_000)] : row;
+  };
+  const candidates=formations.map(formation=>({formation,result:solve(formation,available,hasKeeper,scoresFor)}));
   const best=candidates.reduce((winner,candidate)=>candidate.result.score>winner.result.score?candidate:winner,candidates[0]!);
   const preferred=candidates.find(candidate=>candidate.formation.id===input.preferredFormation);
-  const hasKeeper=available.some(player=>player.primaryPosition==="GK"||player.secondaryPositions.includes("GK"));
   const selected=preferred&&available.length>=11&&hasKeeper&&preferred.result.score>=best.result.score*0.99?preferred:best;
-  const result=selected.result,style=styleMap[input.preferredStyle??""]??"balanced",reserves=bench(available,new Set(result.chosen));
+  const result=selected.result,style=styleMap[input.preferredStyle??""]??"balanced",reserves=bench(available,new Set(result.chosen),assess);
   const availableIds=new Set(available.map(player=>player.occurrenceId)),reserveIds=new Set(reserves),starterIds=new Set(result.chosen);
   const rosterOrder=[...reserves,...input.rosterOrder.filter(id=>availableIds.has(id)&&!reserveIds.has(id)&&!starterIds.has(id)),...result.chosen,...input.rosterOrder.filter(id=>!availableIds.has(id))];
   return {formation:selected.formation.id,starters:result.starters,reserves,rosterOrder,

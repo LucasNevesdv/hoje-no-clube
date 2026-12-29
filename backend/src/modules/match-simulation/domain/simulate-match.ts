@@ -1,8 +1,9 @@
 import type { CupScore } from "../../competition-catalog/domain/cup/tie-resolution.js";
-import { opposite, type EventDetail, type MatchEvent, type MatchInput, type MatchResult, type MatchTeam, type MatchTimeline,
+import { LEGACY_MATCH_VERSION, MatchSimulationError, opposite, type EventDetail, type MatchEvent, type MatchInput, type MatchTeam,
+  type MatchResult, type MatchTimeline, type MatchSlot,
   type Period, type PossessionDiagnostic, type Side } from "./model.js";
 import { tempos } from "./parameters.js";
-import { activePlayer, teamProfile } from "./profiles.js";
+import { activePlayer, emergencyKeeper, teamProfile } from "./profiles.js";
 import { draw, type MatchRandom } from "./random.js";
 import { resolveSport, shootout } from "./resolve-sport.js";
 import { playPossession, type PossessionFlow } from "./possessions.js";
@@ -18,6 +19,7 @@ function field(team: MatchTeam) {
 export function generateMatchEvents(input: MatchInput, random: MatchRandom, options: { diagnostics?: boolean } = {}): MatchTimeline {
   validateMatchInput(input);
   const events: MatchEvent[] = [];
+  const legacy = input.engineVersion === LEGACY_MATCH_VERSION;
   const diagnostics: PossessionDiagnostic[] | undefined = options.diagnostics ? [] : undefined;
   const score: CupScore = { homeGoals: 0, awayGoals: 0 };
   const teams = { home: input.home, away: input.away };
@@ -43,6 +45,8 @@ export function generateMatchEvents(input: MatchInput, random: MatchRandom, opti
     append({ type: "period_start" }, 0);
     let flow: PossessionFlow = { lastSide: kickoff, forced: { side: kickoff, source: "restart" } };
     for (minute = start; minute <= end; minute++) {
+      let changed: Set<Side> | undefined;
+      let vacancies: Partial<Record<Side, MatchSlot>> | undefined;
       while (changes[changeIndex]?.minute === minute) {
         const change = changes[changeIndex++]!;
         const side = change.side;
@@ -52,14 +56,27 @@ export function generateMatchEvents(input: MatchInput, random: MatchRandom, opti
         if (change.reason === "injected_substitution") {
           const player = players.get(change.inOccurrenceId)!;
           active.set(player.occurrenceId, activePlayer(player, { ...previousSlot, occurrenceId: player.occurrenceId }));
+        } else if (!legacy && previousSlot.position === "GK") {
+          (vacancies ??= {})[side] = previousSlot;
         }
-        profiles[side] = teamProfile(active.values(), teams[side]);
+        (changed ??= new Set()).add(side);
         append({ ...change, type: "field_change" }, 0);
+      }
+      if (changed) for (const side of changed) {
+        const field = fieldBySide[side];
+        const vacantSlot = vacancies?.[side];
+        if (vacantSlot) {
+          const keeper = emergencyKeeper(field.active.keys(), field.players, vacantSlot);
+          if (!keeper) throw new MatchSimulationError("match_keeper_unavailable", "Nenhum atleta em campo pode assumir o gol.");
+          field.active.set(keeper.id, keeper);
+          append({ type: "keeper_reassigned", side, playerId: keeper.id }, 0);
+        }
+        profiles[side] = teamProfile(field.active.values(), teams[side]);
       }
 
       const split = draw(random) < 0.38 + 0.16 * tempo ? 22 + Math.floor(draw(random) * 17) : 60;
       const play = (second: number, duration: number) => playPossession({
-        fixture: input.fixture, teams, profiles, random, score, minute, second, duration, append, diagnostics
+        legacy, fixture: input.fixture, teams, profiles, random, score, minute, second, duration, append, diagnostics
       }, flow);
       flow = play(0, split);
       if (split < 60) flow = play(split, 60 - split);

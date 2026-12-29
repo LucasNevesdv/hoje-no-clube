@@ -1,10 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import { generateSeededMatchEvents, simulateMatchBatch, simulateSeededMatch } from "../../src/modules/match-simulation/application/index.js";
 import { consolidateMatch, createMatchRandom, decodeMatchTimeline, encodeMatchTimeline, generateMatchEvents,
-  simulateMatch, toCalendarResult, type CompactMatchTimeline, type EventDetail, type MatchEvent, type MatchInput, type MatchTeam }
+  simulateMatch, toCalendarResult, type CompactMatchTimeline, type MatchInput, type MatchTeam }
   from "../../src/modules/match-simulation/domain/index.js";
 import type { EvidenceClaim, KnockoutFormat } from "../../src/modules/competition-catalog/domain/model.js";
 import { formations } from "../../src/modules/tactics/domain/lineup.js";
+import { qaSample, qaMatch, qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
 
 const seed = "2b8e84382adf4b236446142276cc1d1a";
 
@@ -146,62 +147,43 @@ describe("match simulation v1", () => {
     expect(random.next() * 2 ** 32).toBe(11520);
     expect(random.next() * 2 ** 32).toBe(0);
     expect(() => createMatchRandom(1, "0".repeat(32))).toThrow(expect.objectContaining({ code: "match_seed_invalid" }));
-    expect(() => createMatchRandom(2, seed)).toThrow(expect.objectContaining({ code: "match_engine_version_unsupported" }));
+    expect(() => createMatchRandom(3, seed)).toThrow(expect.objectContaining({ code: "match_engine_version_unsupported" }));
   });
 });
 
 
 describe("compact sporting history v1", () => {
   it("reconstructs every event type, authors, changes, score and decision after JSON transport", () => {
-    const events: MatchEvent[] = [];
-    function append(event: EventDetail, minute: number, second: number, period: MatchEvent["period"] = "first_half") {
-      events.push({ ...event, sequence: events.length + 1, minute, second, period });
-    }
-    append({ type: "period_start" }, 0, 0);
-    append({ type: "possession", side: "home", seconds: 31, source: "restart" }, 1, 0);
-    append({ type: "progression", side: "home", passerId: "pass", receiverId: "shot", zone: "left" }, 1, 3);
-    append({ type: "chance", side: "home", playerId: "shot", quality: 0.71972213212 }, 1, 21);
-    append({ type: "shot", side: "home", playerId: "shot", keeperId: "keeper-away", outcome: "goal",
-      assistId: "pass", chanceSequence: 4 }, 1, 30);
-    append({ type: "turnover", side: "away", playerId: "pass-away", recoveredById: "pass" }, 1, 36);
-    append({ type: "field_change", side: "home", reason: "injected_removal", outOccurrenceId: "keeper-home" }, 6, 0);
-    append({ type: "field_change", side: "away", reason: "injected_substitution",
-      outOccurrenceId: "pass-away", inOccurrenceId: "replacement" }, 6, 0);
-    append({ type: "period_end" }, 45, 59);
-    append({ type: "period_start" }, 46, 0, "second_half");
-    append({ type: "chance", side: "home", playerId: "shot", quality: 0.5 }, 90, 42, "second_half");
-    append({ type: "shot", side: "home", playerId: "shot", keeperId: "keeper-away", outcome: "saved",
-      assistId: null, chanceSequence: 11 }, 90, 55, "second_half");
-    append({ type: "period_end" }, 90, 59, "second_half");
-    append({ type: "period_start" }, 91, 0, "extra_first_half");
-    append({ type: "period_end" }, 105, 59, "extra_first_half");
-    append({ type: "period_start" }, 106, 0, "extra_second_half");
-    append({ type: "period_end" }, 120, 59, "extra_second_half");
-    append({ type: "period_start" }, 120, 59, "shootout");
-    for (let round = 1; round <= 5; round++) {
-      append({ type: "penalty", side: "home", playerId: "home-" + round, keeperId: "keeper-away",
-        outcome: round === 5 ? "goal" : "saved" }, 120, 59, "shootout");
-      append({ type: "penalty", side: "away", playerId: "away-" + round, keeperId: null, outcome: "off_target" }, 120, 59, "shootout");
-    }
-    append({ type: "period_end" }, 120, 59, "shootout");
-    const regulation = { homeGoals: 1, awayGoals: 0 };
-    const extraTime = { homeGoals: 0, awayGoals: 0 };
-    const penalties = { homeGoals: 1, awayGoals: 0 };
-    const decision = { reason: "penalties" as const, winnerClubId: "home",
-      regulation: { homeGoals: 1, awayGoals: 1 }, extraTime, penalties };
-    const timeline = { events, regulation, extraTime, penalties, decision };
-    const compact = encodeMatchTimeline(fixture(), { ...timeline, diagnostics: [] });
+    const original = qaMatch(qaTeam("home", 60, "4-3-3", 1), qaTeam("away", 60, "4-3-3", 1));
+    const input: MatchInput = {
+      ...original,
+      fixture: { ...original.fixture, rules: {
+        kind: "cup-single", format: { legsPerTie: 1, extraTime: claim(true), penalties: claim(true), awayGoals: claim(false) }
+      } },
+      changes: [{
+        minute: 6, side: "away", reason: "injected_substitution",
+        outOccurrenceId: original.away.starters[5]!.occurrenceId!, inOccurrenceId: original.away.reserves[0]!
+      }]
+    };
+    const timeline = qaSample.slice(0, 64).map(seedHex => generateSeededMatchEvents({ input, seedHex }))
+      .find(match => match.penalties && match.events.some(event => event.type === "shot" && event.assistId !== null));
+    expect(timeline).toBeDefined();
+    const events = timeline!.events;
+    expect(new Set(events.map(event => event.type))).toEqual(new Set([
+      "period_start", "period_end", "field_change", "possession", "progression", "turnover", "chance", "shot", "penalty"
+    ]));
+    const compact = encodeMatchTimeline(input, { ...timeline!, diagnostics: [] });
     const wire = JSON.stringify(compact);
-    const decoded = decodeMatchTimeline(JSON.parse(wire) as CompactMatchTimeline);
+    const decoded = decodeMatchTimeline(JSON.parse(wire), input);
 
     expect(compact).toMatchObject({ schemaVersion: 1, engineVersion: 1, parametersVersion: 1 });
-    expect(compact.athletes.filter(id => id === "shot")).toHaveLength(1);
+    expect(new Set(compact.athletes).size).toBe(compact.athletes.length);
     expect(decoded).toStrictEqual(timeline);
-    expect(consolidateMatch(decoded)).toEqual(consolidateMatch(timeline));
+    expect(consolidateMatch(decoded)).toEqual(consolidateMatch(timeline!));
     expect(wire.length).toBeLessThan(JSON.stringify(timeline).length);
     expect(() => decodeMatchTimeline({ ...compact, schemaVersion: 2 } as unknown as CompactMatchTimeline))
       .toThrow(expect.objectContaining({ code: "match_timeline_version_unsupported" }));
-    expect(() => encodeMatchTimeline(fixture(), { ...timeline, events: events.slice(1) }))
+    expect(() => encodeMatchTimeline(fixture(), { ...timeline!, events: events.slice(1) }))
       .toThrow(expect.objectContaining({ code: "match_timeline_invalid" }));
   });
 

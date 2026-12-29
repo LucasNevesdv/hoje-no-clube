@@ -59,6 +59,17 @@ export function activePlayer(player: MatchPlayer, slot: MatchSlot): ActivePlayer
   } };
 }
 
+export function emergencyKeeper(activeIds: Iterable<string>, players: ReadonlyMap<string, MatchPlayer>,
+  slot: MatchSlot): ActivePlayer | undefined {
+  let best: ActivePlayer | undefined;
+  for (const id of activeIds) {
+    const candidate = activePlayer(players.get(id)!, { ...slot, occurrenceId: id });
+    if (!best || candidate.skills.goalkeeping > best.skills.goalkeeping ||
+        (candidate.skills.goalkeeping === best.skills.goalkeeping && compareId(id, best.id) < 0)) best = candidate;
+  }
+  return best;
+}
+
 export interface TeamProfile {
   readonly count: number;
   readonly outfield: readonly ActivePlayer[];

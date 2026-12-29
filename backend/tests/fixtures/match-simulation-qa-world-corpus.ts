@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import type { MatchSimulationJob } from "../../src/modules/match-simulation/application/index.js";
-import type { MatchTeam } from "../../src/modules/match-simulation/domain/index.js";
+import { MATCH_ENGINE_VERSION, type MatchInput, type MatchTeam } from "../../src/modules/match-simulation/domain/index.js";
 import { qaSeed } from "./match-simulation-qa-fixture.js";
 
 interface WorldCorpus {
@@ -32,7 +32,8 @@ function clone(team: MatchTeam, clubId: string): MatchTeam {
   };
 }
 
-export function* worldJobs(corpus: WorldCorpus, size: number, start = 0): IterableIterator<MatchSimulationJob> {
+export function* worldJobs(corpus: WorldCorpus, size: number, start = 0,
+  engineVersion: MatchInput["engineVersion"] = MATCH_ENGINE_VERSION): IterableIterator<MatchSimulationJob> {
   const pairs = corpus.teams.length / 2;
   for (let index = start; index < start + size; index++) {
     const first = (index % pairs) * 2;
@@ -42,7 +43,7 @@ export function* worldJobs(corpus: WorldCorpus, size: number, start = 0): Iterab
     yield {
       seedHex: qaSeed(index),
       input: {
-        engineVersion: 1, parametersVersion: 1, attemptId: "world-attempt-" + index,
+        engineVersion, parametersVersion: engineVersion, attemptId: "world-attempt-" + index,
         fixture: { homeClubId: home.clubId, awayClubId: away.clubId, matchId: "world-fixture-" + index,
           competitionId: "world-diagnostic", editionId: "world-edition-" + (index % pairs), phaseId: "qa",
           date: corpus.date, venue: index % 3 === 0 ? "neutral" : "home", rules: { kind: "league" } },

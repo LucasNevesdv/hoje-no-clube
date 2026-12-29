@@ -1,5 +1,7 @@
 # TASK-029 · Núcleo probabilístico da partida
 
+**Revisão corretiva R3 em andamento.** A candidata e os resultados desta rodada estão registrados separadamente da entrega anterior. [Evidências da R3](evidencias/TASK-029/r3/qa-candidata.md)
+
 Para executar uma demonstração técnica no checkout da entrega, use:
 
 ```powershell

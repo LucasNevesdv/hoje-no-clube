@@ -1,7 +1,7 @@
 import { readEvidenceValue } from "../../competition-catalog/domain/cup/tie-resolution.js";
 import { calendarDate } from "../../tactics/domain/contract-dates.js";
 import { positions, validateLineup } from "../../tactics/domain/lineup.js";
-import { MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, MatchSimulationError, type FieldChange,
+import { MatchSimulationError, supportedMatchVersions, type FieldChange,
   type MatchFixture, type MatchInput, type MatchPlayer, type MatchTeam } from "./model.js";
 
 function reject(code: string, message: string, details?: unknown): never {
@@ -170,7 +170,7 @@ export function chronologicalChanges(changes: readonly FieldChange[]): FieldChan
 }
 
 export function validateMatchInput(input: MatchInput): void {
-  if (input?.engineVersion !== MATCH_ENGINE_VERSION || input.parametersVersion !== MATCH_PARAMETERS_VERSION) {
+  if (!supportedMatchVersions(input?.engineVersion, input?.parametersVersion)) {
     reject("match_version_unsupported", "A tentativa exige versões conhecidas do motor e dos parâmetros.");
   }
   if (!isId(input.attemptId)) reject("match_attempt_id_invalid", "A partida exige uma identidade de tentativa.");

@@ -3,8 +3,14 @@ import type { CupLegScore, CupMatchDecision, CupScore } from "../../competition-
 import type { KnockoutFormat } from "../../competition-catalog/domain/model.js";
 import type { Position, TacticalChoice } from "../../tactics/domain/lineup.js";
 
-export const MATCH_ENGINE_VERSION = 1;
-export const MATCH_PARAMETERS_VERSION = 1;
+export const LEGACY_MATCH_VERSION = 1;
+export const MATCH_ENGINE_VERSION = 2;
+export const MATCH_PARAMETERS_VERSION = 2;
+
+export function supportedMatchVersions(engineVersion: unknown, parametersVersion: unknown): boolean {
+  return (engineVersion === LEGACY_MATCH_VERSION && parametersVersion === LEGACY_MATCH_VERSION) ||
+    (engineVersion === MATCH_ENGINE_VERSION && parametersVersion === MATCH_PARAMETERS_VERSION);
+}
 
 export type Side = "home" | "away";
 export type Zone = "left" | "center" | "right";
@@ -72,8 +78,8 @@ export type FieldChange = {
 );
 
 export interface MatchInput {
-  readonly engineVersion: typeof MATCH_ENGINE_VERSION;
-  readonly parametersVersion: typeof MATCH_PARAMETERS_VERSION;
+  readonly engineVersion: typeof LEGACY_MATCH_VERSION | typeof MATCH_ENGINE_VERSION;
+  readonly parametersVersion: typeof LEGACY_MATCH_VERSION | typeof MATCH_PARAMETERS_VERSION;
   readonly attemptId: string;
   readonly fixture: MatchFixture;
   readonly home: MatchTeam;
@@ -89,6 +95,7 @@ export type ShotOutcome = "off_target" | "saved" | "goal";
 export type EventDetail =
   | { type: "period_start" | "period_end" }
   | ({ type: "field_change" } & Omit<FieldChange, "minute">)
+  | { type: "keeper_reassigned"; side: Side; playerId: string }
   | { type: "possession"; side: Side; seconds: number; source: PossessionSource }
   | { type: "progression"; side: Side; passerId: string; receiverId: string; zone: Zone }
   | { type: "turnover"; side: Side; playerId: string; recoveredById: string }
@@ -133,6 +140,8 @@ export interface PossessionDiagnostic {
   readonly onTargetProbability: number | null;
   readonly goalOnTargetProbability: number | null;
   readonly coachAlignment: "aligned" | "different_choice" | "unknown";
+  /** Probabilities before clipping; null denotes an unplayed or forced stage. */
+  readonly preClipping?: Readonly<Record<"possession" | "progression" | "chance" | "shot" | "onTarget" | "goal", number | null>>;
 }
 
 export interface MatchTimeline {

@@ -31,6 +31,11 @@ export function probability(value: number): number {
   return clamp(value, 0.025, 0.975);
 }
 
+/** Keeps extreme skill gaps from compounding linearly at each stage of the same possession. */
+export function competitiveEdge(value: number): number {
+  return value / (1 + Math.abs(value) / 0.30);
+}
+
 export function effectiveAttack(tactic: TacticalChoice, fixture: MatchFixture, side: Side, score: CupScore, minute: number): number {
   let margin = score.homeGoals - score.awayGoals;
   if (fixture.rules.kind === "cup-second-leg") {

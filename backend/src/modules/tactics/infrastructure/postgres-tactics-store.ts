@@ -17,6 +17,13 @@ export class PostgresTacticsStore implements TacticsStore {
     const r=await this.db.query<{confirmed:ConfirmedLineup}>("SELECT confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2 AND club_id=$3",[c.accountId,c.saveId,clubId]);
     return r.rows[0]?.confirmed??null;
   }
+  async readMany(context: SaveContext, clubIds: readonly string[]): Promise<ReadonlyMap<string, ConfirmedLineup>> {
+    const result = await this.db.query<{ club_id: string; confirmed: ConfirmedLineup }>(
+      "SELECT club_id,confirmed FROM save_tactics WHERE account_id=$1 AND save_id=$2 AND club_id=ANY($3::text[])",
+      [context.accountId, context.saveId, clubIds]
+    );
+    return new Map(result.rows.filter(row => row.confirmed != null).map(row => [row.club_id, row.confirmed]));
+  }
   async write(c:SaveContext,clubId:string,value:ConfirmedLineup) {
     await this.db.query(`INSERT INTO save_tactics(account_id,save_id,club_id,confirmed) VALUES($1,$2,$3,$4)
       ON CONFLICT(account_id,save_id,club_id) DO UPDATE SET confirmed=EXCLUDED.confirmed`,[c.accountId,c.saveId,clubId,JSON.stringify(value)]);

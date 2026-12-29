@@ -2,18 +2,21 @@ import { strict as assert } from "node:assert";
 import { cpus, platform, release } from "node:os";
 import { performance } from "node:perf_hooks";
 import { generateSeededMatchEvents, simulateMatchBatch, simulateSeededMatch } from "../../src/modules/match-simulation/application/index.js";
-import { consolidateMatch, decodeMatchTimeline, encodeMatchTimeline } from "../../src/modules/match-simulation/domain/index.js";
+import { consolidateMatch, decodeMatchTimeline, encodeMatchTimeline, MATCH_ENGINE_VERSION } from "../../src/modules/match-simulation/domain/index.js";
 import { readWorldCorpus, worldJobs, worldSizes } from "../fixtures/match-simulation-qa-world-corpus.js";
 
 const sizes = worldSizes;
 const repetitions = 20;
 const profilePath = process.argv[2];
 assert(profilePath, "Informe o arquivo de perfis oficiais do corpus.");
+const requestedVersion = process.argv[3];
+assert(requestedVersion === undefined || requestedVersion === "1" || requestedVersion === "2");
+const engineVersion = requestedVersion === "1" ? 1 : requestedVersion === "2" ? 2 : MATCH_ENGINE_VERSION;
 const startedAt = new Date().toISOString();
 const beforeCorpus = process.memoryUsage();
 const preparationStarted = performance.now();
 const corpus = await readWorldCorpus(profilePath);
-const jobs = [...worldJobs(corpus, 1663)];
+const jobs = [...worldJobs(corpus, 1663, 0, engineVersion)];
 const preparationMs = performance.now() - preparationStarted;
 const afterCorpus = process.memoryUsage();
 
@@ -220,7 +223,7 @@ for (const [index, group] of full.entries()) {
 const serialization = { full: serializations("full"), summary: serializations("summary"), compact: serializations("compact") };
 const decomposition = phases();
 console.info(JSON.stringify({
-  startedAt, endedAt: new Date().toISOString(), node: process.version,
+  startedAt, endedAt: new Date().toISOString(), node: process.version, engineVersion,
   platform: platform() + " " + release(), cpu: cpus()[0]?.model, logicalCores: cpus().length,
   source: { catalog: corpus.catalog, date: corpus.date, clubProfiles: corpus.teams.length },
   preparation: { preparationMs, beforeCorpus, afterCorpus, jobs: jobs.length },

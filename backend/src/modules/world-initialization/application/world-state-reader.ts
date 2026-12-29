@@ -1,4 +1,5 @@
 import type { SaveContext } from "../../save-context/domain/model.js";
+import type { CareerOrigin } from "../../tactics/domain/contract-dates.js";
 import type { WorldPlayerMarketStatus } from "../domain/world-state-resolution.js";
 export type { WorldPlayerMarketStatus } from "../domain/world-state-resolution.js";
 
@@ -35,6 +36,20 @@ export interface WorldRosterResult {
   worldBaseVersion: number;
   rulesVersion: number;
   players: WorldRosterPlayer[];
+}
+
+export interface WorldMatchClubData {
+  readonly id: string;
+  readonly name: string;
+  readonly coachStyle: string | null;
+  readonly coachFormation: string | null;
+  readonly players: readonly WorldRosterPlayer[];
+}
+
+export interface WorldMatchPreparationData {
+  readonly worldDate: string;
+  readonly origin: CareerOrigin | null;
+  readonly clubs: ReadonlyMap<string, WorldMatchClubData>;
 }
 
 export interface WorldStandingsResult {

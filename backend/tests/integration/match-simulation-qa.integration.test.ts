@@ -3,8 +3,8 @@ import { randomUUID } from "node:crypto";
 import { promisify } from "node:util";
 import type { Pool } from "pg";
 import { afterAll, beforeAll, expect, it } from "vitest";
-import { createMatchAttempts } from "../../src/modules/match-simulation/application/index.js";
-import { createMatchRandom, simulateMatch, type MatchInput } from "../../src/modules/match-simulation/domain/index.js";
+import { createMatchAttempts, loadTacticsMatchInput, loadTacticsMatchInputs } from "../../src/modules/match-simulation/application/index.js";
+import { MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, createMatchRandom, simulateMatch, type MatchInput } from "../../src/modules/match-simulation/domain/index.js";
 import { createBackendComposition } from "../../src/shared/composition.js";
 import { readTestDatabaseSettings } from "../../src/shared/config/database-config.js";
 import type { SaveContext } from "../../src/modules/save-context/domain/model.js";
@@ -14,6 +14,10 @@ import { nodeIdGenerator, nodePayloadHasher } from "../../src/modules/save-conte
 import { PostgresUnitOfWork } from "../../src/modules/save-context/infrastructure/postgres/postgres-unit-of-work.js";
 import { tacticsClub, validLineup } from "../fixtures/catalog/tactics-fixture.js";
 import { createPostgresMatchAttempts } from "../../src/modules/match-simulation/infrastructure/postgres-match-attempts.js";
+import { createPostgresMatchInputLoader } from "../../src/modules/match-simulation/infrastructure/postgres-match-inputs.js";
+import { PostgresTacticsStore } from "../../src/modules/tactics/infrastructure/postgres-tactics-store.js";
+import { PostgresWorldStateReader } from "../../src/modules/world-initialization/infrastructure/postgres/postgres-world-state-reader.js";
+import type { PostgresQueryExecutor } from "../../src/modules/save-context/infrastructure/postgres/postgres-transaction.js";
 import { prepareMatchQaCatalog, qaAwayClub } from "../fixtures/match-simulation-qa-catalog.js";
 import { knockout, qaMatch, qaSeed, qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
 
@@ -145,11 +149,13 @@ it("M07 concorre em duas conexões, perde a resposta e retoma após nova revisã
   }]);
   expect(receipt).toMatchObject({
     command_id: starts[0]?.attemptId, command_type: "match-simulation.prepare", schema_version: 1,
-    result: { seedHex: qaSeed(100), input: { engineVersion: 1, parametersVersion: 1, fixture, home: valid.home, away: valid.away } }
+    result: { seedHex: qaSeed(100), input: {
+      engineVersion: MATCH_ENGINE_VERSION, parametersVersion: MATCH_PARAMETERS_VERSION, fixture, home: valid.home, away: valid.away
+    } }
   });
   const persisted = receipt!.result;
   const initial = await first.resume(snapshot, { idempotencyKey: key, attemptId: receipt!.command_id });
-  const equal = simulateMatch(persisted.input, createMatchRandom(1, persisted.seedHex));
+  const equal = simulateMatch(persisted.input, createMatchRandom(persisted.input.engineVersion, persisted.seedHex));
   expect(initial).toEqual(equal);
 
   const edited = validLineup(0);
@@ -207,10 +213,10 @@ it("M18 isola a mesma chave e confronto em dois formatos de save e rejeita conta
   await expect(app.resume(catalog, credentials)).rejects.toThrow();
   expect(await readReceipt(foreign, key)).toEqual([]);
   expect(await app.resume(snapshot, credentials)).toEqual(
-    simulateMatch(one!.result.input, createMatchRandom(1, qaSeed(110)))
+    simulateMatch(one!.result.input, createMatchRandom(one!.result.input.engineVersion, qaSeed(110)))
   );
   expect(await app.resume(catalog, { idempotencyKey: key, attemptId: two!.command_id })).toEqual(
-    simulateMatch(two!.result.input, createMatchRandom(1, qaSeed(111)))
+    simulateMatch(two!.result.input, createMatchRandom(two!.result.input.engineVersion, qaSeed(111)))
   );
   expect(await Promise.all([state(snapshot), state(catalog)])).toEqual(before);
   console.info("M18 " + JSON.stringify({ models: ["snapshot_v1", "catalog_base_v2"], attempts: 2, scopedCrossReads: 2, before }));
@@ -224,6 +230,7 @@ it("M18 adaptador real congela ocorrências e tática do PostgreSQL nos dois for
     const pending = await app.prepare(scope, {
       idempotencyKey, expectedRevision: BigInt(before.revision), fixture: { ...fixture, date: before.game_date }
     });
+
     const [stored] = await readReceipt(scope, idempotencyKey);
     expect(stored?.command_id).toBe(pending.attemptId);
     expect(stored?.result.seedHex).toMatch(/^[a-f0-9]{32}$/);
@@ -235,7 +242,7 @@ it("M18 adaptador real congela ocorrências e tática do PostgreSQL nos dois for
       expect(source[side].starters.every(player => player.occurrenceId && known.has(player.occurrenceId))).toBe(true);
       expect(source[side].players.every(player => player.eligible && known.has(player.occurrenceId))).toBe(true);
     }
-    const expected = simulateMatch(source, createMatchRandom(1, stored!.result.seedHex));
+    const expected = simulateMatch(source, createMatchRandom(source.engineVersion, stored!.result.seedHex));
     expect(await app.resume(scope, { idempotencyKey, attemptId: pending.attemptId })).toEqual(expected);
     expect(await state(scope)).toEqual(before);
     proof.push({ starters: [source.home.starters.length, source.away.starters.length], homeTactic: source.home.tactic,
@@ -350,3 +357,52 @@ it.each(["field-change", "cup-rules", "team-profile"] as const)(
     expect(await state(scope)).toEqual(before);
   }
 );
+
+it("prepara confrontos em lote nos dois formatos com os mesmos times e consultas por conjunto", async () => {
+  const load = createPostgresMatchInputLoader(runtime);
+  const unit = new PostgresUnitOfWork(runtime);
+  const proof = [];
+  for (const [scope, storageModel, expectedReads] of [[snapshot, "snapshot_v1", 6], [catalog, "catalog_base_v2", 7]] as const) {
+    const before = await state(scope);
+    const today = { ...fixture, date: before.game_date };
+    const fixtures = [today, {
+      ...today, matchId: today.matchId + "-return", editionId: today.editionId + "-cup", competitionId: today.competitionId + "-cup",
+      homeClubId: today.awayClubId, awayClubId: today.homeClubId
+    }, { ...today, matchId: today.matchId + "-repeat" }];
+
+    const measurement = await unit.execute(async transaction => {
+      let queries = 0;
+      const measured: PostgresQueryExecutor = {
+        query(text, values) { queries++; return transaction.query(text, values); }
+      };
+      const world = new PostgresWorldStateReader(measured);
+      const tactics = new PostgresTacticsStore(measured);
+      const groupedReader = {
+        getMatchPreparationData: world.getMatchPreparationData.bind(world), readMany: tactics.readMany.bind(tactics)
+      };
+      const grouped = await loadTacticsMatchInputs(groupedReader, scope, fixtures);
+      const groupedReads = queries;
+      const more = await loadTacticsMatchInputs(groupedReader, scope, [...fixtures, ...fixtures]);
+      expect(queries - groupedReads).toBe(groupedReads);
+      expect(more).toEqual([...grouped, ...grouped]);
+      const bulkReads = queries;
+      const isolated = [];
+      for (const match of fixtures) {
+        isolated.push(await loadTacticsMatchInput(Object.assign(transaction, { world, tactics }), scope, match));
+      }
+      return { grouped, isolated, groupedReads, isolatedReads: queries - bulkReads };
+    }, { isolationLevel: "REPEATABLE READ", readOnly: true });
+
+    expect(measurement.grouped).toEqual(measurement.isolated);
+    expect(measurement.groupedReads).toBe(expectedReads);
+    expect(measurement.isolatedReads).toBeGreaterThan(measurement.groupedReads);
+    expect(await load(scope, fixtures)).toEqual(measurement.isolated);
+    expect(await load(scope, [...fixtures].reverse())).toEqual([...measurement.isolated].reverse());
+    expect(await state(scope)).toEqual(before);
+    proof.push({ storageModel, fixtures: fixtures.length, groupedReads: measurement.groupedReads, isolatedReads: measurement.isolatedReads });
+  }
+  await expect(load({ accountId: catalog.accountId, saveId: snapshot.saveId }, [fixture])).rejects.toMatchObject({
+    code: "CAREER_WORLD_NOT_READY"
+  });
+  console.info("R3 D " + JSON.stringify(proof));
+});

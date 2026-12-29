@@ -1,9 +1,10 @@
 import {
-  MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, MatchSimulationError, type MatchEvent, type MatchInput,
+  LEGACY_MATCH_VERSION, MatchSimulationError, supportedMatchVersions, type MatchEvent, type MatchInput,
   type MatchTimeline, type Period, type PossessionSource, type ShotOutcome, type Side, type Zone
 } from "./model.js";
+import { checkTimelineIntegrity, isAthleteId, isRecord, malformedTimeline as malformed } from "./timeline-integrity.js";
 
-export const MATCH_TIMELINE_SCHEMA_VERSION = 1;
+export const MATCH_TIMELINE_SCHEMA_VERSION = 2;
 
 type Versions = Pick<MatchInput, "engineVersion" | "parametersVersion">;
 type SideCode = 0 | 1;
@@ -20,10 +21,11 @@ type CompactEvent =
   | readonly [type: 6, ...Clock, side: SideCode, player: Athlete, quality: number]
   | readonly [type: 7, ...Clock, side: SideCode, player: Athlete, keeper: Athlete | null, outcome: ShotOutcome,
     assist: Athlete | null, chanceSequence: number]
-  | readonly [type: 8, ...Clock, side: SideCode, player: Athlete, keeper: Athlete | null, outcome: ShotOutcome];
+  | readonly [type: 8, ...Clock, side: SideCode, player: Athlete, keeper: Athlete | null, outcome: ShotOutcome]
+  | readonly [type: 9, ...Clock, side: SideCode, player: Athlete];
 
 export interface CompactMatchTimeline extends Versions, Omit<MatchTimeline, "events" | "diagnostics"> {
-  readonly schemaVersion: typeof MATCH_TIMELINE_SCHEMA_VERSION;
+  readonly schemaVersion: 1 | typeof MATCH_TIMELINE_SCHEMA_VERSION;
   readonly athletes: readonly string[];
   /** Event sequence is its one-based array index. Athlete references are zero-based. */
   readonly events: readonly CompactEvent[];
@@ -34,14 +36,12 @@ const periodCode: Readonly<Record<Period, PeriodCode>> = {
   first_half: 0, second_half: 1, extra_first_half: 2, extra_second_half: 3, shootout: 4
 };
 
-function malformed(): never {
-  throw new MatchSimulationError("match_timeline_invalid", "A cronologia compacta tem fatos ou referências inválidas.");
+function unsupportedVersion(): never {
+  throw new MatchSimulationError("match_timeline_version_unsupported", "Versão da cronologia compacta não suportada.");
 }
 
 function checkVersions({ engineVersion, parametersVersion }: Versions): void {
-  if (engineVersion !== MATCH_ENGINE_VERSION || parametersVersion !== MATCH_PARAMETERS_VERSION) {
-    throw new MatchSimulationError("match_timeline_version_unsupported", "O motor e os parâmetros da cronologia precisam ser reconhecidos.");
-  }
+  if (!supportedMatchVersions(engineVersion, parametersVersion)) unsupportedVersion();
 }
 
 function encodeEvent(event: MatchEvent, athlete: (id: string) => Athlete): CompactEvent {
@@ -67,6 +67,7 @@ function encodeEvent(event: MatchEvent, athlete: (id: string) => Athlete): Compa
     case "shot": return [7, ...clock, side(event.side), athlete(event.playerId), actor(event.keeperId), event.outcome,
       actor(event.assistId), event.chanceSequence];
     case "penalty": return [8, ...clock, side(event.side), athlete(event.playerId), actor(event.keeperId), event.outcome];
+    case "keeper_reassigned": return [9, ...clock, side(event.side), athlete(event.playerId)];
   }
 }
 
@@ -89,7 +90,7 @@ export function encodeMatchTimeline(versions: Versions, timeline: MatchTimeline)
   });
   const { regulation, extraTime, penalties, decision } = timeline;
   return {
-    schemaVersion: MATCH_TIMELINE_SCHEMA_VERSION,
+    schemaVersion: versions.engineVersion === LEGACY_MATCH_VERSION ? 1 : MATCH_TIMELINE_SCHEMA_VERSION,
     engineVersion: versions.engineVersion, parametersVersion: versions.parametersVersion,
     regulation, ...(extraTime && { extraTime }), ...(penalties && { penalties }), ...(decision && { decision }),
     athletes, events
@@ -122,23 +123,38 @@ function decodeEvent(row: CompactEvent, sequence: number, athlete: (id: Athlete)
       assistId: actor(row[8]), chanceSequence: row[9], ...clock
     };
     case 8: return { type: "penalty", side: side(row[4]), playerId: athlete(row[5]), keeperId: actor(row[6]), outcome: row[7], ...clock };
+    case 9: return { type: "keeper_reassigned", side: side(row[4]), playerId: athlete(row[5]), ...clock };
     default: return malformed();
   }
 }
 
-export function decodeMatchTimeline(compact: CompactMatchTimeline): MatchTimeline {
-  if (compact.schemaVersion !== MATCH_TIMELINE_SCHEMA_VERSION) {
-    throw new MatchSimulationError("match_timeline_version_unsupported", "Versão da cronologia compacta não suportada.");
-  }
-  checkVersions(compact);
+const eventLengths = [4, 4, 6, 7, 8, 7, 7, 10, 8, 6];
+
+function checkRow(row: unknown, legacy: boolean): asserts row is CompactEvent {
+  if (!Array.isArray(row) || !Number.isInteger(row[0]) || row[0] < 0 || row[0] >= eventLengths.length ||
+      (row.length !== eventLengths[row[0]] && !(row[0] === 2 && row.length === 7 && row[6] !== undefined)) ||
+      !Number.isInteger(row[1]) || !Number.isInteger(row[2]) || !Number.isInteger(row[3]) ||
+      row[3] < 0 || row[3] >= periods.length || (legacy && row[0] === 9)) malformed();
+}
+
+export function decodeMatchTimeline(compact: unknown, input?: MatchInput): MatchTimeline {
+  if (!isRecord(compact)) malformed();
+  const { schemaVersion, engineVersion, parametersVersion, athletes, events } = compact;
+  if (!supportedMatchVersions(engineVersion, parametersVersion) ||
+      schemaVersion !== (engineVersion === LEGACY_MATCH_VERSION ? 1 : MATCH_TIMELINE_SCHEMA_VERSION)) unsupportedVersion();
+  if (!Array.isArray(athletes) || !Array.isArray(events)) malformed();
+  if (new Set(athletes).size !== athletes.length) malformed();
+  for (const id of athletes) if (!isAthleteId(id)) malformed();
   const athlete = (index: Athlete) => {
-    const id = compact.athletes[index];
-    if (typeof id !== "string") malformed();
-    return id;
+    if (!Number.isSafeInteger(index) || index < 0 || index >= athletes.length) malformed();
+    return athletes[index] as string;
   };
-  const { regulation, extraTime, penalties, decision } = compact;
-  return {
-    events: compact.events.map((row, index) => decodeEvent(row, index + 1, athlete)),
-    regulation, ...(extraTime && { extraTime }), ...(penalties && { penalties }), ...(decision && { decision })
-  };
+  const legacy = engineVersion === LEGACY_MATCH_VERSION;
+  const decoded: MatchEvent[] = [];
+  for (const row of events) {
+    checkRow(row, legacy);
+    decoded.push(decodeEvent(row, decoded.length + 1, athlete));
+  }
+  if (input && (input.engineVersion !== engineVersion || input.parametersVersion !== parametersVersion)) malformed();
+  return checkTimelineIntegrity(compact, decoded, legacy, input);
 }
