@@ -311,3 +311,7 @@ Todos os 16 IDs autorizados têm um caso antes e depois, com código, evidência
 ### DAT-001 · Validação final em 29/12/2026
 
 [Relatório](../../entregas/DAT-001.md). PostgreSQL 18.6, catálogo nacional e catálogo com histórico válidos. Seis decisões aplicadas uma vez, seis repetições idempotentes. Verificados o 8º contra o vencedor do playoff e o 6º na repescagem europeia quando o 8º ganha a copa. Complemento nationalRules conferido estaticamente, sem execução do motor ou simulação de partidas. Sem aceite pessoal registrado.
+
+### DAT-002 · Alemanha · 29/12/2026
+
+[Relatório e matriz](../../entregas/DAT-002.md). PostgreSQL 18.6 isolado com catálogo completo e DAT-001. Validadores da TASK-007 passaram com e sem histórico. ID inválido de clube histórico rejeitado. Aplicação e repetição de 207 decisões da TASK-006 passaram. Os 37 pares restantes conservam identidades separadas sem decisão conclusiva. Onze clubes abaixo de 16 após reconciliação. Conferidos 22 nomes adicionais em arquivo separado da base original, sem importação pelo motor. Verificados potes, fases e 91 chaves regionais. Sem alteração de produto, telas, rotas ou migração. Sem execução de carreiras, suíte global, E2E ou CI nesta verificação.

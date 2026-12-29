@@ -1,0 +1,6861 @@
+{
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "countryId": "p_212b93a4ce977a01",
+  "coverage": {
+    "scope": "Títulos oficiais nacionais por edição e por identidade de clube. A ausência de título atribuído não equivale a zero. Não somar títulos do time B ao principal. Antes de 1963, de-bundesliga designa o campeonato nacional anterior à liga profissional. O vínculo com o DFB é de catálogo atual. As competições históricas da Alemanha Oriental eram organizadas pelo DFV ou seus antecessores.",
+    "historicalOnly": [
+      "de-ligapokal",
+      "de-2-nord",
+      "de-2-sued",
+      "de-ddr-oberliga",
+      "de-fdgb-pokal"
+    ],
+    "excluded": "A edição 2026 da Supercopa pertence ao calendário de entrada. Manter o fato real fora da contagem inicial para impedir crédito em dobro."
+  },
+  "history": [
+    {
+      "id": "de-dfb-pokal-2025-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2024-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24e19815ab1bed5b"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2023-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4666900010f418af"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2022-23-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_1d2965c061e7dccd"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2021-22-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_1d2965c061e7dccd"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2020-21-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2019-20-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2019/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2018-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2017-18-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_049469b97170172f"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2016-17-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2015-16-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2014-15-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_06de597621c73327"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2013-14-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2012-13-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2011-12-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2011/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2010-11-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2009-10-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2008-09-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_069e5c42a4e15d31"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2008/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2007-08-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2007/08",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2006-07-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2006/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2005-06-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2005/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2004-05-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2004/05",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2003-04-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_069e5c42a4e15d31"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2003/04",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2002-03-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2002/03",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2002/03",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2001-02-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2001/02",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2000-01-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2000/01",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1999-00-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1998-99-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_069e5c42a4e15d31"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1998/99",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1997-98-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1997/98",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1996-97-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24e19815ab1bed5b"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1996/97",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1995-96-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6007438e2261c0ae"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1995/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1994-95-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_664a769cf085c04c"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1993-94-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_069e5c42a4e15d31"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1993/94",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1992-93-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4666900010f418af"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1992/93",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1991-92-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3325981dd9b1de3b"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1991/92",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1991/92",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1990-91-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_069e5c42a4e15d31"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1990/91",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1990/91",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1989-90-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6007438e2261c0ae"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1989/90",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1989/90",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1988-89-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1988/89",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1988/89",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1987-88-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_049469b97170172f"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1987/88",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1987/88",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1986-87-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c4ba58c8de8f0f0"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1986/87",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1986/87",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1985-86-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1985/86",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1985/86",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1983-84-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1983/84",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1983/84",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1982-83-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_48e36bf86ea20152"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1982/83",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1982/83",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1981-82-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1981/82",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1981/82",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1980-81-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_049469b97170172f"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1980/81",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1980/81",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1979-80-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6364cb467717d4e2"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1979/80",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1979/80",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1978-79-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6364cb467717d4e2"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1978/79",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1978/79",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1977-78-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_48e36bf86ea20152"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1977/78",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1977/78",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1976-77-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_48e36bf86ea20152"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1976/77",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1976/77",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1975-76-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c4ba58c8de8f0f0"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1975/76",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1975/76",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1974-75-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_049469b97170172f"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1974/75",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1974/75",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1973-74-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_049469b97170172f"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1973/74",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1973/74",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1972-73-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_664a769cf085c04c"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1972/73",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1972/73",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1971-72-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1971/72",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1971/72",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1970-71-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1970/71",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1970/71",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1968-69-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1968/69",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1968/69",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1967-68-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_48e36bf86ea20152"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1967/68",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1967/68",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1966-67-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1966/67",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1966/67",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1965-66-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1965/66",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1965/66",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1964-65-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1964/65",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1964/65",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1962-63-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c4ba58c8de8f0f0"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1962/63",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1962/63",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1961-62-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1961/62",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1961/62",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1960-61-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_069e5c42a4e15d31"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1960/61",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1960/61",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1959-60-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_664a769cf085c04c"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1959/60",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1959/60",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1957-58-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24e19815ab1bed5b"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1957/58",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1957/58",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1956-57-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1956/57",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1956/57",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1955-56-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e3dda6dcae3dfe23"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1955/56",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1955/56",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1954-55-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e3dda6dcae3dfe23"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1954/55",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1954/55",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1953-54-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24e19815ab1bed5b"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1953/54",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1953/54",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1952-53-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_741fb436a76d4df5"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1952/53",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1952/53",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1938-39-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1938/39",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1938/39",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1936-37-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1936/37",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1936/37",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal-1934-35-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "1934/35",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/statistik/bisherige-sieger",
+            "edition": "1934/35",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga-2025-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6c5ee7b3247877e7"
+      },
+      "metric": "title",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/turniere/maenner/bisherige-meister",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga-2024-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4aefaca77c543ecd"
+      },
+      "metric": "title",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/turniere/maenner/bisherige-meister",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga-2022-23-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1908e3a1d9034cb"
+      },
+      "metric": "title",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/turniere/maenner/bisherige-meister",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga-2021-22-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_65d3c4198d8a95b7"
+      },
+      "metric": "title",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/turniere/maenner/bisherige-meister",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga-2020-21-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/turniere/maenner/bisherige-meister",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga-2018-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6c5ee7b3247877e7"
+      },
+      "metric": "title",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/turniere/maenner/bisherige-meister",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga-2017-18-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_65d3c4198d8a95b7"
+      },
+      "metric": "title",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/turniere/maenner/bisherige-meister",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga-2016-17-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6fe795a3965d8dd3"
+      },
+      "metric": "title",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/turniere/maenner/bisherige-meister",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga-2015-16-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/turniere/maenner/bisherige-meister",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga-2014-15-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4aefaca77c543ecd"
+      },
+      "metric": "title",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/turniere/maenner/bisherige-meister",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga-2013-14-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3052317e99ef0834"
+      },
+      "metric": "title",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/turniere/maenner/bisherige-meister",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga-2012-13-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e3dda6dcae3dfe23"
+      },
+      "metric": "title",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/turniere/maenner/bisherige-meister",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga-2010-11-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3de6f9412dea177b"
+      },
+      "metric": "title",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/turniere/maenner/bisherige-meister",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga-2009-10-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6c5ee7b3247877e7"
+      },
+      "metric": "title",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/turniere/maenner/bisherige-meister",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga-2008-09-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_463ed163a5f66c06"
+      },
+      "metric": "title",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2008/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dfb.de/turniere/maenner/bisherige-meister",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1908-09-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e3dda6dcae3dfe23"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1908/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.ksc.de/profis/saison/news/show/article/100-jahre-deutscher-meister/",
+            "edition": "1908/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1911-12-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7318eff6b2d949fb"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1911/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.holstein-kiel.de/historisch/114-jahre-deutsche-meisterschaft-der-groesste-erfolg-der-vereinsgeschichte-im-oeffentlichen-bild/",
+            "edition": "1911/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1913-14-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e0d3fd2b21837e95"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1913/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1913/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1919-20-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1919/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1919/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1920-21-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1920/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1920/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1922-23-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c4ba58c8de8f0f0"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1922/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1922/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1923-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1923/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1923/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1924-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1924/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1924/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1925-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e0d3fd2b21837e95"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1925/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.sgf1903.de/news/profis/100-jahre-deutsche-meisterschaft-1926",
+            "edition": "1925/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1926-27-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1926/27",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1926/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1927-28-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c4ba58c8de8f0f0"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1927/28",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1927/28",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1928-29-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e0d3fd2b21837e95"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1928/29",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1928/29",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1929-30-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e879cf603f1b4e5d"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1929/30",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1929/30",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1930-31-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e879cf603f1b4e5d"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1930/31",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1930/31",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1931-32-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1931/32",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1931/32",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1932-33-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6364cb467717d4e2"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1932/33",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1932/33",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1933-34-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1933/34",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1933/34",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1934-35-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1934/35",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1934/35",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1935-36-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1935/36",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1935/36",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1936-37-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1936/37",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1936/37",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1937-38-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3325981dd9b1de3b"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1937/38",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1937/38",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1938-39-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1938/39",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1938/39",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1939-40-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1939/40",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1939/40",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1941-42-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1941/42",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1941/42",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1947-48-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1947/48",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1947/48",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1949-50-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24e19815ab1bed5b"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1949/50",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1949/50",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1950-51-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6007438e2261c0ae"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1950/51",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1950/51",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1951-52-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24e19815ab1bed5b"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1951/52",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1951/52",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1952-53-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6007438e2261c0ae"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1952/53",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1952/53",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1953-54-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3325981dd9b1de3b"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1953/54",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1953/54",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1954-55-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_741fb436a76d4df5"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1954/55",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1954/55",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1955-56-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1955/56",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1955/56",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1956-57-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1956/57",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1956/57",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1957-58-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1957/58",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1957/58",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1958-59-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_049469b97170172f"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1958/59",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1958/59",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1959-60-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c4ba58c8de8f0f0"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1959/60",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1959/60",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1960-61-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1960/61",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1960/61",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1961-62-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_48e36bf86ea20152"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1961/62",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1961/62",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1962-63-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1962/63",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1962/63",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1963-64-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_48e36bf86ea20152"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1963/64",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1963/64",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1964-65-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_069e5c42a4e15d31"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1964/65",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1964/65",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1966-67-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3de6f9412dea177b"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1966/67",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1966/67",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1967-68-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1967/68",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1967/68",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1968-69-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1968/69",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1968/69",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1969-70-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_664a769cf085c04c"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1969/70",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1969/70",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1970-71-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_664a769cf085c04c"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1970/71",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1970/71",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1971-72-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1971/72",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1971/72",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1972-73-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1972/73",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1972/73",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1973-74-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1973/74",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1973/74",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1974-75-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_664a769cf085c04c"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1974/75",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1974/75",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1975-76-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_664a769cf085c04c"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1975/76",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1975/76",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1976-77-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_664a769cf085c04c"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1976/77",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1976/77",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1977-78-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_48e36bf86ea20152"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1977/78",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1977/78",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1978-79-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c4ba58c8de8f0f0"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1978/79",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1978/79",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1979-80-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1979/80",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1979/80",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1980-81-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1980/81",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1980/81",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1981-82-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c4ba58c8de8f0f0"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1981/82",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1981/82",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1982-83-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c4ba58c8de8f0f0"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1982/83",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1982/83",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1983-84-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24e19815ab1bed5b"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1983/84",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1983/84",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1984-85-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1984/85",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1984/85",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1985-86-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1985/86",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1985/86",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1986-87-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1986/87",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1986/87",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1987-88-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_069e5c42a4e15d31"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1987/88",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1987/88",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1988-89-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1988/89",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1988/89",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1989-90-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1989/90",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1989/90",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1990-91-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6007438e2261c0ae"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1990/91",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1990/91",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1991-92-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24e19815ab1bed5b"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1991/92",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1991/92",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1992-93-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_069e5c42a4e15d31"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1992/93",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1993-94-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1993/94",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1994-95-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1995-96-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1995/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1996-97-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1996/97",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1997-98-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6007438e2261c0ae"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1997/98",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1998-99-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1998/99",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-1999-00-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2000-01-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2000/01",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2001-02-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2001/02",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2002-03-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2002/03",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2002/03",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2003-04-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_069e5c42a4e15d31"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2003/04",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2004-05-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2004/05",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2005-06-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2005/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2006-07-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24e19815ab1bed5b"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2006/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2007-08-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2007/08",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2008-09-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_06de597621c73327"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2008/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2009-10-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2010-11-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2011-12-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2011/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2012-13-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2013-14-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2014-15-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2015-16-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2016-17-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2017-18-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2018-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2019-20-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2019/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2020-21-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2021-22-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2022-23-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2023-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4666900010f418af"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2024-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitchamp.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-bundesliga-2025-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/fc-bayern-muenchen-vfb-stuttgart-spieltag-30-spielbericht-highlights-36978",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ddr-oberliga-1952-53-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-ddr-oberliga",
+      "seasonLabel": "1952/53",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/ddrchamp.html",
+            "edition": "1952/53",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ddr-oberliga-1970-71-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-ddr-oberliga",
+      "seasonLabel": "1970/71",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/ddrchamp.html",
+            "edition": "1970/71",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ddr-oberliga-1971-72-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_65d3c4198d8a95b7"
+      },
+      "metric": "title",
+      "competitionId": "de-ddr-oberliga",
+      "seasonLabel": "1971/72",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/ddrchamp.html",
+            "edition": "1971/72",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ddr-oberliga-1972-73-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-ddr-oberliga",
+      "seasonLabel": "1972/73",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/ddrchamp.html",
+            "edition": "1972/73",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ddr-oberliga-1973-74-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_65d3c4198d8a95b7"
+      },
+      "metric": "title",
+      "competitionId": "de-ddr-oberliga",
+      "seasonLabel": "1973/74",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/ddrchamp.html",
+            "edition": "1973/74",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ddr-oberliga-1974-75-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_65d3c4198d8a95b7"
+      },
+      "metric": "title",
+      "competitionId": "de-ddr-oberliga",
+      "seasonLabel": "1974/75",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/ddrchamp.html",
+            "edition": "1974/75",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ddr-oberliga-1975-76-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-ddr-oberliga",
+      "seasonLabel": "1975/76",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/ddrchamp.html",
+            "edition": "1975/76",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ddr-oberliga-1976-77-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-ddr-oberliga",
+      "seasonLabel": "1976/77",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/ddrchamp.html",
+            "edition": "1976/77",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ddr-oberliga-1977-78-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-ddr-oberliga",
+      "seasonLabel": "1977/78",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/ddrchamp.html",
+            "edition": "1977/78",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ddr-oberliga-1988-89-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-ddr-oberliga",
+      "seasonLabel": "1988/89",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/ddrchamp.html",
+            "edition": "1988/89",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ddr-oberliga-1989-90-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-ddr-oberliga",
+      "seasonLabel": "1989/90",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/ddrchamp.html",
+            "edition": "1989/90",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ddr-oberliga-1990-91-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f83d18ebf15b227f"
+      },
+      "metric": "title",
+      "competitionId": "de-ddr-oberliga",
+      "seasonLabel": "1990/91",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/ddrchamp.html",
+            "edition": "1990/91",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1951-52-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1951/52",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.dynamo-dresden.de/aktuelles/news/verein/erster-fdgb-pokalsieg-der-vereinsgeschichte/",
+            "edition": "1951/52",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1963-64-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_65d3c4198d8a95b7"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1963/64",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://1.fc-magdeburg.de/news/verein/60-jahre-fdgb-pokalsieg",
+            "edition": "1963/64",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1964-65-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_65d3c4198d8a95b7"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1964/65",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesd/ddrcuphist.html",
+            "edition": "1964/65",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1967-68-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_463ed163a5f66c06"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1967/68",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesd/ddrcuphist.html",
+            "edition": "1967/68",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1968-69-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_65d3c4198d8a95b7"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1968/69",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesd/ddrcuphist.html",
+            "edition": "1968/69",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1970-71-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1970/71",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesd/ddrcuphist.html",
+            "edition": "1970/71",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1972-73-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_65d3c4198d8a95b7"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1972/73",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesd/ddrcuphist.html",
+            "edition": "1972/73",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1976-77-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1976/77",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesd/ddrcuphist.html",
+            "edition": "1976/77",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1977-78-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_65d3c4198d8a95b7"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1977/78",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesd/ddrcuphist.html",
+            "edition": "1977/78",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1978-79-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_65d3c4198d8a95b7"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1978/79",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesd/ddrcuphist.html",
+            "edition": "1978/79",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1981-82-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1981/82",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesd/ddrcuphist.html",
+            "edition": "1981/82",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1982-83-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_65d3c4198d8a95b7"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1982/83",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesd/ddrcuphist.html",
+            "edition": "1982/83",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1983-84-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1983/84",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesd/ddrcuphist.html",
+            "edition": "1983/84",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1984-85-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1984/85",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesd/ddrcuphist.html",
+            "edition": "1984/85",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1989-90-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_add09ff66b47ab21"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1989/90",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesd/ddrcuphist.html",
+            "edition": "1989/90",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal-1990-91-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f83d18ebf15b227f"
+      },
+      "metric": "title",
+      "competitionId": "de-fdgb-pokal",
+      "seasonLabel": "1990/91",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesd/ddrcuphist.html",
+            "edition": "1990/91",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-nord-1974-75-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3325981dd9b1de3b"
+      },
+      "metric": "title",
+      "competitionId": "de-2-nord",
+      "seasonLabel": "1974/75",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1974/75",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-sued-1974-75-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e3dda6dcae3dfe23"
+      },
+      "metric": "title",
+      "competitionId": "de-2-sued",
+      "seasonLabel": "1974/75",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1974/75",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-sued-1975-76-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f0441e86f27bac1e"
+      },
+      "metric": "title",
+      "competitionId": "de-2-sued",
+      "seasonLabel": "1975/76",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1975/76",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-nord-1976-77-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4b66ea7d1cc55ea7"
+      },
+      "metric": "title",
+      "competitionId": "de-2-nord",
+      "seasonLabel": "1976/77",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1976/77",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-sued-1976-77-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24e19815ab1bed5b"
+      },
+      "metric": "title",
+      "competitionId": "de-2-sued",
+      "seasonLabel": "1976/77",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1976/77",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-nord-1977-78-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4aefaca77c543ecd"
+      },
+      "metric": "title",
+      "competitionId": "de-2-nord",
+      "seasonLabel": "1977/78",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1977/78",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-sued-1977-78-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2533c830afa2ba58"
+      },
+      "metric": "title",
+      "competitionId": "de-2-sued",
+      "seasonLabel": "1977/78",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1977/78",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-nord-1978-79-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4666900010f418af"
+      },
+      "metric": "title",
+      "competitionId": "de-2-nord",
+      "seasonLabel": "1978/79",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1978/79",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-nord-1979-80-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4aefaca77c543ecd"
+      },
+      "metric": "title",
+      "competitionId": "de-2-nord",
+      "seasonLabel": "1979/80",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1979/80",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-sued-1979-80-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-2-sued",
+      "seasonLabel": "1979/80",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1979/80",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-nord-1980-81-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_069e5c42a4e15d31"
+      },
+      "metric": "title",
+      "competitionId": "de-2-nord",
+      "seasonLabel": "1980/81",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1980/81",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-sued-1980-81-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2533c830afa2ba58"
+      },
+      "metric": "title",
+      "competitionId": "de-2-sued",
+      "seasonLabel": "1980/81",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1980/81",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1981-82-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1981/82",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1981/82",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1982-83-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0bef07864494ca4a"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1982/83",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1982/83",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1983-84-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e3dda6dcae3dfe23"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1983/84",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1983/84",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1984-85-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1984/85",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1984/85",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1986-87-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3325981dd9b1de3b"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1986/87",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1986/87",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1988-89-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6364cb467717d4e2"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1988/89",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1988/89",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1989-90-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e879cf603f1b4e5d"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1989/90",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1989/90",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1990-91-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1990/91",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1990/91",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-sued-1991-92-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f0441e86f27bac1e"
+      },
+      "metric": "title",
+      "competitionId": "de-2-sued",
+      "seasonLabel": "1991/92",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1991/92",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1992-93-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_76af6537e1d0d653"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1992/93",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1993-94-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_15578e26f1694a89"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1993/94",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1994-95-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f83d18ebf15b227f"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1995-96-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_15578e26f1694a89"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1995/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1996-97-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6007438e2261c0ae"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1996/97",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1997-98-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_049469b97170172f"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1997/98",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1998-99-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4aefaca77c543ecd"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1998/99",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-1999-00-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_48e36bf86ea20152"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2000-01-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2000/01",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2001-02-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3325981dd9b1de3b"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2001/02",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2002-03-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_76af6537e1d0d653"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2002/03",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2002/03",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2003-04-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24f3cd4464666641"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2003/04",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2004-05-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_48e36bf86ea20152"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2004/05",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2005-06-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_15578e26f1694a89"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2005/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2006-07-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e3dda6dcae3dfe23"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2006/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2007-08-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_664a769cf085c04c"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2007/08",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2008-09-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_76af6537e1d0d653"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2008/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2009-10-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6007438e2261c0ae"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2010-11-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e879cf603f1b4e5d"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2011-12-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e0d3fd2b21837e95"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2011/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2012-13-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e879cf603f1b4e5d"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2013-14-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_48e36bf86ea20152"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2014-15-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_1a3742e1648442a7"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2015-16-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_76af6537e1d0d653"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2016-17-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24e19815ab1bed5b"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2017-18-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6364cb467717d4e2"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2018-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_48e36bf86ea20152"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2019-20-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4aefaca77c543ecd"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2019/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2020-21-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_15578e26f1694a89"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2021-22-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2022-23-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3052317e99ef0834"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2023-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4b66ea7d1cc55ea7"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2024-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_48e36bf86ea20152"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2025-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/2bundesliga/news/sv-elversberg-siegt-schalke-04-ist-meister-2-bundesliga-37217",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-1987-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "1987",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "1987",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-1988-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_069e5c42a4e15d31"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "1988",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "1988",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-1989-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "1989",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "1989",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-1990-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "1990",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "1990",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-1991-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6007438e2261c0ae"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "1991",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "1991",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-1992-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_24e19815ab1bed5b"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "1992",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-1993-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_069e5c42a4e15d31"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "1993",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "1993",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-1994-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_069e5c42a4e15d31"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "1994",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "1994",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-1995-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "1995",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "1995",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-1996-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "1996",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "1996",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2010-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2010",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2011-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2011",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2012-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2012",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2012",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2013-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2013",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2014-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2014",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2015-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_06de597621c73327"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2015",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2016-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2016",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2017-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2017",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2017",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2018-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2018",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2018",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2019-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6755e7a04deaf2ff"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2019",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2019",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2020-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2020",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2020",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2021-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2021",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2021",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2022-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2022",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2022",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2023-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_1d2965c061e7dccd"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2023",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2023",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2024-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4666900010f418af"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2024",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2024",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup-2025-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2025",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/bundesliga/news/supercup-historie-rekorde-alle-spiele-tore-meister-pokalsieger-5786",
+            "edition": "2025",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ligapokal-1972-73-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c4ba58c8de8f0f0"
+      },
+      "metric": "title",
+      "competitionId": "de-ligapokal",
+      "seasonLabel": "1972/73",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitsupcuphist.html",
+            "edition": "1972/73",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ligapokal-1997-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-ligapokal",
+      "seasonLabel": "1997",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitsupcuphist.html",
+            "edition": "1997",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ligapokal-1998-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-ligapokal",
+      "seasonLabel": "1998",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitsupcuphist.html",
+            "edition": "1998",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ligapokal-1999-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-ligapokal",
+      "seasonLabel": "1999",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitsupcuphist.html",
+            "edition": "1999",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ligapokal-2000-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-ligapokal",
+      "seasonLabel": "2000",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitsupcuphist.html",
+            "edition": "2000",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ligapokal-2001-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e879cf603f1b4e5d"
+      },
+      "metric": "title",
+      "competitionId": "de-ligapokal",
+      "seasonLabel": "2001",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitsupcuphist.html",
+            "edition": "2001",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ligapokal-2002-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e879cf603f1b4e5d"
+      },
+      "metric": "title",
+      "competitionId": "de-ligapokal",
+      "seasonLabel": "2002",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitsupcuphist.html",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ligapokal-2003-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c4ba58c8de8f0f0"
+      },
+      "metric": "title",
+      "competitionId": "de-ligapokal",
+      "seasonLabel": "2003",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitsupcuphist.html",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ligapokal-2004-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-ligapokal",
+      "seasonLabel": "2004",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitsupcuphist.html",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ligapokal-2005-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_dae5fb8dd9a1d780"
+      },
+      "metric": "title",
+      "competitionId": "de-ligapokal",
+      "seasonLabel": "2005",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitsupcuphist.html",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ligapokal-2006-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_069e5c42a4e15d31"
+      },
+      "metric": "title",
+      "competitionId": "de-ligapokal",
+      "seasonLabel": "2006",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitsupcuphist.html",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ligapokal-2007-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-ligapokal",
+      "seasonLabel": "2007",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitsupcuphist.html",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    }
+  ],
+  "excludedFromSave": [
+    {
+      "id": "de-supercup-2026-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fd83f65af3938e6"
+      },
+      "metric": "title",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2026",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/en/bundesliga/news/borussia-dortmund-bayern-munich-match-report-highlights-supercup-38747",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ]
+}

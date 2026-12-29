@@ -1,0 +1,3479 @@
+{
+  "schemaVersion": "futebas-sports-catalog-v1",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "confederations": [
+    {
+      "id": "uefa",
+      "name": "UEFA",
+      "evidence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/nationalassociations/ger/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "associations": [
+    {
+      "id": "dfb",
+      "name": "Deutscher Fußball-Bund",
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "memberCountryIds": {
+        "status": "confirmed",
+        "value": [
+          "p_212b93a4ce977a01"
+        ],
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.uefa.com/nationalassociations/ger/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "countryAssociationMappings": [
+    {
+      "countryId": "p_212b93a4ce977a01",
+      "associationId": {
+        "status": "confirmed",
+        "value": "dfb",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "competitions": [
+    {
+      "id": "de-bundesliga",
+      "name": "Bundesliga",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_212b93a4ce977a01",
+      "associationId": {
+        "status": "confirmed",
+        "value": "dfb",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2026-27-munich-dortmund-37962",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-bundesliga",
+      "name": "2. Bundesliga",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_212b93a4ce977a01",
+      "associationId": {
+        "status": "confirmed",
+        "value": "dfb",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/2bundesliga/spieltag/2026-2027/1",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-3-liga",
+      "name": "3. Liga",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_212b93a4ce977a01",
+      "associationId": {
+        "status": "confirmed",
+        "value": "dfb",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/18",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-dfb-pokal",
+      "name": "DFB-Pokal",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_212b93a4ce977a01",
+      "associationId": {
+        "status": "confirmed",
+        "value": "dfb",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-supercup",
+      "name": "Franz Beckenbauer Supercup",
+      "kind": "super_cup",
+      "scope": "national",
+      "countryId": "p_212b93a4ce977a01",
+      "associationId": {
+        "status": "confirmed",
+        "value": "dfb",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/en/bundesliga/news/dfl-confirm-details-2026-franz-beckenbauer-supercup-bayern-munich-borussia-dortmund-37584",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ligapokal",
+      "name": "Ligapokal",
+      "kind": "league_cup",
+      "scope": "national",
+      "countryId": "p_212b93a4ce977a01",
+      "associationId": {
+        "status": "confirmed",
+        "value": "dfb",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duitsupcuphist.html",
+            "edition": "1972/73",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-nord",
+      "name": "2. Bundesliga Nord",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_212b93a4ce977a01",
+      "associationId": {
+        "status": "confirmed",
+        "value": "dfb",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1974/75",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-2-sued",
+      "name": "2. Bundesliga Süd",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_212b93a4ce977a01",
+      "associationId": {
+        "status": "confirmed",
+        "value": "dfb",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/duit2champ.html",
+            "edition": "1974/75",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-ddr-oberliga",
+      "name": "DDR-Oberliga",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_212b93a4ce977a01",
+      "associationId": {
+        "status": "confirmed",
+        "value": "dfb",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesd/ddrchamp.html",
+            "edition": "1952/53",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "de-fdgb-pokal",
+      "name": "FDGB-Pokal",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_212b93a4ce977a01",
+      "associationId": {
+        "status": "confirmed",
+        "value": "dfb",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.dynamo-dresden.de/aktuelles/news/verein/erster-fdgb-pokalsieg-der-vereinsgeschichte/",
+            "edition": "1951/52",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    }
+  ],
+  "editions": [
+    {
+      "id": "de-bundesliga-2026",
+      "competitionId": "de-bundesliga",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-08-28",
+          "sources": [
+            {
+              "url": "https://www.dfb.de/rahmenterminkalender",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-22",
+          "sources": [
+            {
+              "url": "https://www.dfb.de/rahmenterminkalender",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Sommer",
+              "startDate": "2026-07-01",
+              "endDate": "2026-09-01"
+            },
+            {
+              "name": "Winter",
+              "startDate": "2027-01-01",
+              "endDate": "2027-02-01"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2026-08-28",
+                "endDate": "2027-05-22"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.dfb.de/rahmenterminkalender",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "divisionLevel": {
+        "countryId": "p_212b93a4ce977a01",
+        "pyramidLevel": 1,
+        "sourceDivisionRecordIds": [
+          "d_4f446a568f4f0b80"
+        ]
+      },
+      "participantRoutes": [
+        {
+          "id": "de-bundesliga-entry",
+          "slots": 18,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_4f446a568f4f0b80"
+          }
+        }
+      ],
+      "format": "round_robin",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Liga",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "table",
+              "name": "Bundesliga",
+              "sourceDivisionRecordIds": [
+                "d_4f446a568f4f0b80"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "goal_difference",
+              "goals_for",
+              "head_to_head_goal_difference",
+              "head_to_head_away_goals",
+              "away_goals",
+              "red_cards",
+              "yellow_cards",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "relegation",
+          "from": {
+            "countryId": "p_212b93a4ce977a01",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_4f446a568f4f0b80"
+            ]
+          },
+          "to": {
+            "countryId": "p_212b93a4ce977a01",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_0f290b5b02ac97d9"
+            ]
+          },
+          "count": 2,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              17,
+              18
+            ]
+          },
+          "evidence": {
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://www.bundesliga.com/en/bundesliga/news/how-does-promotion-and-relegation-work-in-the-bundesliga-10645",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              },
+              {
+                "url": "https://media.dfl.de/sites/2/2026/03/Spielordnung-SpOL-2026-03-06-Stand.pdf#page=6",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        },
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/faq/wie-sehen-die-fussball-regeln-aus/fussball-regeln-und-anwendungen-im-spiel-23053",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/news/stadiums-germany-2026-27-munich-dortmund-37962",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.dfb.de/rahmenterminkalender",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.bundesliga.com/de/bundesliga/tabellenrechner",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 5368980000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 5202820000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 5032200000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 4856710000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 4675870000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 4489120000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 4295780000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 4095040000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 3885900000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 3667120000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 3437090000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 3193710000
+              }
+            },
+            {
+              "position": 13,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 2934100000
+              }
+            },
+            {
+              "position": 14,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 2654150000
+              }
+            },
+            {
+              "position": 15,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 2347600000
+              }
+            },
+            {
+              "position": 16,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 2004050000
+              }
+            },
+            {
+              "position": 17,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 1603460000
+              }
+            },
+            {
+              "position": 18,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 1095200000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "de-2-bundesliga-2026",
+      "competitionId": "de-2-bundesliga",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-08-07",
+          "sources": [
+            {
+              "url": "https://www.dfb.de/rahmenterminkalender",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-23",
+          "sources": [
+            {
+              "url": "https://www.dfb.de/rahmenterminkalender",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Sommer",
+              "startDate": "2026-07-01",
+              "endDate": "2026-09-01"
+            },
+            {
+              "name": "Winter",
+              "startDate": "2027-01-01",
+              "endDate": "2027-02-01"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2026-08-07",
+                "endDate": "2027-05-23"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.dfb.de/rahmenterminkalender",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "divisionLevel": {
+        "countryId": "p_212b93a4ce977a01",
+        "pyramidLevel": 2,
+        "sourceDivisionRecordIds": [
+          "d_0f290b5b02ac97d9"
+        ]
+      },
+      "participantRoutes": [
+        {
+          "id": "de-2-bundesliga-entry",
+          "slots": 18,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_0f290b5b02ac97d9"
+          }
+        }
+      ],
+      "format": "round_robin",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Liga",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "table",
+              "name": "2. Bundesliga",
+              "sourceDivisionRecordIds": [
+                "d_0f290b5b02ac97d9"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "goal_difference",
+              "goals_for",
+              "head_to_head_goal_difference",
+              "head_to_head_away_goals",
+              "away_goals",
+              "red_cards",
+              "yellow_cards",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "relegation",
+          "from": {
+            "countryId": "p_212b93a4ce977a01",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_0f290b5b02ac97d9"
+            ]
+          },
+          "to": {
+            "countryId": "p_212b93a4ce977a01",
+            "pyramidLevel": 3,
+            "sourceDivisionRecordIds": [
+              "d_eac38da1c8bbb475"
+            ]
+          },
+          "count": 2,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              17,
+              18
+            ]
+          },
+          "evidence": {
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://www.bundesliga.com/en/bundesliga/news/how-does-promotion-and-relegation-work-in-the-bundesliga-10645",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              },
+              {
+                "url": "https://media.dfl.de/sites/2/2026/03/Spielordnung-SpOL-2026-03-06-Stand.pdf#page=6",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
+          }
+        },
+        {
+          "direction": "promotion",
+          "from": {
+            "countryId": "p_212b93a4ce977a01",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_0f290b5b02ac97d9"
+            ]
+          },
+          "to": {
+            "countryId": "p_212b93a4ce977a01",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_4f446a568f4f0b80"
+            ]
+          },
+          "count": 2,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              1,
+              2
+            ]
+          },
+          "evidence": {
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://www.bundesliga.com/en/bundesliga/news/how-does-promotion-and-relegation-work-in-the-bundesliga-10645",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              },
+              {
+                "url": "https://media.dfl.de/sites/2/2026/03/Spielordnung-SpOL-2026-03-06-Stand.pdf#page=6",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        },
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/faq/wie-sehen-die-fussball-regeln-aus/fussball-regeln-und-anwendungen-im-spiel-23053",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.bundesliga.com/de/2bundesliga/spieltag/2026-2027/1",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.dfb.de/rahmenterminkalender",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.bundesliga.com/de/bundesliga/tabellenrechner",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 1675930000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 1624060000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 1570800000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 1516020000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 1459580000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 1401280000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 1340930000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 1278270000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 1212990000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 1144690000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 1072890000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 996920000
+              }
+            },
+            {
+              "position": 13,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 915880000
+              }
+            },
+            {
+              "position": 14,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 828490000
+              }
+            },
+            {
+              "position": 15,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 732810000
+              }
+            },
+            {
+              "position": 16,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 625570000
+              }
+            },
+            {
+              "position": 17,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 500520000
+              }
+            },
+            {
+              "position": 18,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 341870000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "de-3-liga-2026",
+      "competitionId": "de-3-liga",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-08-07",
+          "sources": [
+            {
+              "url": "https://www.dfb.de/rahmenterminkalender",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-22",
+          "sources": [
+            {
+              "url": "https://www.dfb.de/rahmenterminkalender",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Sommer",
+              "startDate": "2026-07-01",
+              "endDate": "2026-09-01"
+            },
+            {
+              "name": "Winter",
+              "startDate": "2027-01-01",
+              "endDate": "2027-02-01"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2026-08-07",
+                "endDate": "2027-05-22"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.dfb.de/rahmenterminkalender",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "divisionLevel": {
+        "countryId": "p_212b93a4ce977a01",
+        "pyramidLevel": 3,
+        "sourceDivisionRecordIds": [
+          "d_eac38da1c8bbb475"
+        ]
+      },
+      "participantRoutes": [
+        {
+          "id": "de-3-liga-entry",
+          "slots": 20,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_eac38da1c8bbb475"
+          }
+        }
+      ],
+      "format": "round_robin",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Liga",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "table",
+              "name": "3. Liga",
+              "sourceDivisionRecordIds": [
+                "d_eac38da1c8bbb475"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "goal_difference",
+              "goals_for",
+              "head_to_head_goal_difference",
+              "head_to_head_away_goals",
+              "away_goals",
+              "red_cards",
+              "yellow_cards",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "promotion",
+          "from": {
+            "countryId": "p_212b93a4ce977a01",
+            "pyramidLevel": 3,
+            "sourceDivisionRecordIds": [
+              "d_eac38da1c8bbb475"
+            ]
+          },
+          "to": {
+            "countryId": "p_212b93a4ce977a01",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_0f290b5b02ac97d9"
+            ]
+          },
+          "count": 2,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              1,
+              2
+            ]
+          },
+          "evidence": {
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://www.bundesliga.com/en/bundesliga/news/how-does-promotion-and-relegation-work-in-the-bundesliga-10645",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              },
+              {
+                "url": "https://media.dfl.de/sites/2/2026/03/Spielordnung-SpOL-2026-03-06-Stand.pdf#page=6",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        },
+        "sources": [
+          {
+            "url": "https://assets.dfb.de/uploads/000/331/772/original_Heft_05_Durchfuehrungsbestimmungen_20260331.pdf#page=28",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://datencenter.dfb.de/datencenter/3-liga/2026-2027/18",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.dfb.de/rahmenterminkalender",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://assets.dfb.de/uploads/000/315/873/original_Heft_04_Spielordnung_Schiedsrichterordnung_20250101.pdf#page=79",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 551180000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 535850000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 520150000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 504050000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 487520000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 470520000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 453000000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 434910000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 416180000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 396730000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 376470000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 355270000
+              }
+            },
+            {
+              "position": 13,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 332990000
+              }
+            },
+            {
+              "position": 14,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 309410000
+              }
+            },
+            {
+              "position": 15,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 284260000
+              }
+            },
+            {
+              "position": 16,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 257140000
+              }
+            },
+            {
+              "position": 17,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 227440000
+              }
+            },
+            {
+              "position": 18,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 194150000
+              }
+            },
+            {
+              "position": 19,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 155350000
+              }
+            },
+            {
+              "position": 20,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 106100000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "de-dfb-pokal-2026",
+      "competitionId": "de-dfb-pokal",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-08-21",
+          "sources": [
+            {
+              "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/rahmentermine",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-29",
+          "sources": [
+            {
+              "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/rahmentermine",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Sommer",
+              "startDate": "2026-07-01",
+              "endDate": "2026-09-01"
+            },
+            {
+              "name": "Winter",
+              "startDate": "2027-01-01",
+              "endDate": "2027-02-01"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "r64",
+              "period": {
+                "startDate": "2026-08-21",
+                "endDate": "2026-09-02"
+              }
+            },
+            {
+              "phaseId": "r32",
+              "period": {
+                "startDate": "2026-10-27",
+                "endDate": "2026-10-28"
+              }
+            },
+            {
+              "phaseId": "r16",
+              "period": {
+                "startDate": "2026-12-01",
+                "endDate": "2026-12-02"
+              }
+            },
+            {
+              "phaseId": "qf",
+              "period": {
+                "startDate": "2027-02-02",
+                "endDate": "2027-02-10"
+              }
+            },
+            {
+              "phaseId": "sf",
+              "period": {
+                "startDate": "2027-04-20",
+                "endDate": "2027-04-21"
+              }
+            },
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-05-29",
+                "endDate": "2027-05-29"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/rahmentermine",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "de-dfb-pokal-entry",
+          "slots": "all",
+          "source": {
+            "kind": "all_country_catalog_clubs",
+            "countryId": "p_212b93a4ce977a01",
+            "approvalRef": "official-scope-19.1"
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "r64",
+          "name": "1. Runde",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r64-g",
+              "name": "1. Runde"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "r32",
+          "name": "2. Runde",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r32-g",
+              "name": "2. Runde"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "r16",
+          "name": "Achtelfinale",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r16-g",
+              "name": "Achtelfinale"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "qf",
+          "name": "Viertelfinale",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "qf-g",
+              "name": "Viertelfinale"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sf",
+          "name": "Halbfinale",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "sf-g",
+              "name": "Halbfinale"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Finale",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Finale"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "r64",
+          "toPhaseId": "r32",
+          "advancingEntrants": 24,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r32",
+          "toPhaseId": "r16",
+          "advancingEntrants": 16,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r16",
+          "toPhaseId": "qf",
+          "advancingEntrants": 8,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "qf",
+          "toPhaseId": "sf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "sf",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": true
+        },
+        "sources": [
+          {
+            "url": "https://assets.dfb.de/uploads/000/331/772/original_Heft_05_Durchfuehrungsbestimmungen_20260331.pdf#page=28",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/rahmentermine",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        }
+      }
+    },
+    {
+      "id": "de-supercup-2026",
+      "competitionId": "de-supercup",
+      "seasonLabel": "2026",
+      "calendar": {
+        "kind": "annual",
+        "startYear": 2026,
+        "endYear": 2026,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-08-22",
+          "sources": [
+            {
+              "url": "https://www.bundesliga.com/en/bundesliga/news/dfl-confirm-details-2026-franz-beckenbauer-supercup-bayern-munich-borussia-dortmund-37584",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2026-08-22",
+          "sources": [
+            {
+              "url": "https://www.bundesliga.com/en/bundesliga/news/dfl-confirm-details-2026-franz-beckenbauer-supercup-bayern-munich-borussia-dortmund-37584",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Sommer",
+              "startDate": "2026-07-01",
+              "endDate": "2026-09-01"
+            },
+            {
+              "name": "Winter",
+              "startDate": "2027-01-01",
+              "endDate": "2027-02-01"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://legal.fifa.com/de/associations/GER/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2026-08-22",
+                "endDate": "2026-08-22"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.bundesliga.com/en/bundesliga/news/dfl-confirm-details-2026-franz-beckenbauer-supercup-bayern-munich-borussia-dortmund-37584",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "de-supercup-entry",
+          "slots": 2,
+          "source": {
+            "kind": "club_ids",
+            "clubIds": [
+              "c_6755e7a04deaf2ff",
+              "c_0fd83f65af3938e6"
+            ]
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "final",
+          "name": "Finale",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Finale"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://media.dfl.de/sites/2/2026/03/Spielordnung-SpOL-2026-03-06-Stand.pdf#page=46",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://media.dfl.de/sites/2/2026/03/Spielordnung-SpOL-2026-03-06-Stand.pdf#page=46",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://media.dfl.de/sites/2/2026/03/Spielordnung-SpOL-2026-03-06-Stand.pdf#page=46",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        },
+        "sources": [
+          {
+            "url": "https://www.bundesliga.com/de/faq/wie-sehen-die-fussball-regeln-aus/fussball-regeln-und-anwendungen-im-spiel-23053",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/news/dfl-confirm-details-2026-franz-beckenbauer-supercup-bayern-munich-borussia-dortmund-37584",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/news/dfl-confirm-details-2026-franz-beckenbauer-supercup-bayern-munich-borussia-dortmund-37584",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://media.dfl.de/sites/2/2026/03/Spielordnung-SpOL-2026-03-06-Stand.pdf#page=46",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Final única. O catálogo fornece participação e título."
+        }
+      }
+    }
+  ],
+  "history": [],
+  "nationalRules": {
+    "task": "DAT-002",
+    "countryId": "p_212b93a4ce977a01",
+    "referenceSeason": "2026/27",
+    "fixedDivisionSizes": [
+      18,
+      18,
+      20
+    ],
+    "historicalOnly": [
+      "de-ligapokal",
+      "de-2-nord",
+      "de-2-sued",
+      "de-ddr-oberliga",
+      "de-fdgb-pokal"
+    ],
+    "binding": "Complemento de dados ao contrato v1. Consumir em conjunto, respeitando a elegibilidade antes de selecionar posições. Não contar edições históricas como torneios atuais.",
+    "schedule": {
+      "timeZone": "Europe/Berlin",
+      "rounds": [
+        34,
+        34,
+        38
+      ],
+      "leagueGames": [
+        306,
+        306,
+        380
+      ],
+      "synchronousFinalRound": true,
+      "blockedLeagueDates": [
+        "2027-05-01"
+      ],
+      "promotionPlayoffsCompleteBy": "2027-06-01",
+      "exclusiveResources": [
+        "clubId",
+        "physicalVenue"
+      ],
+      "sharedVenues": [
+        {
+          "name": "WIRmachenDRUCK Arena",
+          "clubIds": [
+            "c_0076c9df35c978fc",
+            "c_5f8c982947ec9d72"
+          ]
+        },
+        {
+          "name": "Heinz von Heiden Arena",
+          "clubIds": [
+            "c_3325981dd9b1de3b",
+            "c_282b906b793af1be"
+          ],
+          "condition": "quando o Havelse utilizar o estádio alternativo"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dfb.de/rahmenterminkalender",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "tiebreak": {
+      "realLastCriterion": "neutral_playoff",
+      "gameLastCriteria": [
+        "red_cards",
+        "yellow_cards",
+        "draw_lots"
+      ],
+      "sources": [
+        {
+          "url": "https://www.bundesliga.com/de/bundesliga/tabellenrechner",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://assets.dfb.de/uploads/000/315/873/original_Heft_04_Spielordnung_Schiedsrichterordnung_20250101.pdf#page=79",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "movement": {
+      "directUpEligibleRanks": [
+        1,
+        2
+      ],
+      "directDown": [
+        17,
+        18
+      ],
+      "playoffs": [
+        {
+          "upper": "de-bundesliga",
+          "lower": "de-2-bundesliga"
+        },
+        {
+          "upper": "de-2-bundesliga",
+          "lower": "de-3-liga"
+        }
+      ],
+      "upperRank": 16,
+      "lowerEligibleRank": 3,
+      "legs": 2,
+      "secondLegHost": "less_rest_before_first_leg_else_draw",
+      "awayGoals": false,
+      "tiedAfterAggregate": [
+        "2x15",
+        "penalties"
+      ],
+      "excludedFromPromotion": [
+        "c_97f408126177af1a",
+        "c_5f8c982947ec9d72"
+      ],
+      "rankAfterFiltering": true,
+      "sources": [
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/news/how-does-promotion-and-relegation-work-in-the-bundesliga-10645",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://media.dfl.de/sites/2/2026/03/Spielordnung-SpOL-2026-03-06-Stand.pdf#page=6",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "boundary": {
+      "edition": "2026/27",
+      "consultedAt": "2026-12-29",
+      "decisionRef": "D03",
+      "selectable": false,
+      "retainRelegatedClubHistory": true,
+      "externalGroups": {
+        "nord": {
+          "sources": [
+            "https://datencenter.dfb.de/en/data-center/107/current/fair-play",
+            "https://www.nordfv.de/news/regionalliga-nord-der-herren-2026-2027-1",
+            "https://datencenter.dfb.de/en/clubs/ssv-jeddeloh?datacenter_name=data-center"
+          ],
+          "clubs": [
+            {
+              "key": "de-ext-1-fc-phoenix-luebeck",
+              "name": "1. FC Phönix Lübeck"
+            },
+            {
+              "key": "de-ext-atlas-delmenhorst",
+              "name": "Atlas Delmenhorst"
+            },
+            {
+              "key": "de-ext-bremer-sv",
+              "name": "Bremer SV"
+            },
+            {
+              "key": "de-ext-eimsbuetteler-tv",
+              "name": "Eimsbütteler TV"
+            },
+            {
+              "key": "de-ext-eintracht-norderstedt",
+              "name": "Eintracht Norderstedt"
+            },
+            {
+              "key": "de-ext-fc-st-pauli-ii",
+              "name": "FC St. Pauli II",
+              "parentClubId": "c_4b66ea7d1cc55ea7"
+            },
+            {
+              "key": "de-ext-fsv-schoeningen",
+              "name": "FSV Schöningen"
+            },
+            {
+              "key": "de-ext-hamburger-sv-ii",
+              "name": "Hamburger SV II",
+              "parentClubId": "c_4c4ba58c8de8f0f0"
+            },
+            {
+              "key": "de-ext-hannover-96-ii",
+              "name": "Hannover 96 II",
+              "parentClubId": "c_3325981dd9b1de3b"
+            },
+            {
+              "key": "de-ext-hsc-hannover",
+              "name": "HSC Hannover"
+            },
+            {
+              "key": "de-ext-kickers-emden",
+              "name": "Kickers Emden"
+            },
+            {
+              "key": "de-ext-sc-weiche-flensburg-08",
+              "name": "SC Weiche Flensburg 08"
+            },
+            {
+              "key": "de-ext-ssv-jeddeloh-ii",
+              "name": "SSV Jeddeloh II"
+            },
+            {
+              "key": "de-ext-sv-drochtersen-assel",
+              "name": "SV Drochtersen/Assel"
+            },
+            {
+              "key": "de-ext-sv-todesfelde",
+              "name": "SV Todesfelde"
+            },
+            {
+              "key": "de-ext-sv-werder-bremen-ii",
+              "name": "SV Werder Bremen II",
+              "parentClubId": "c_069e5c42a4e15d31"
+            },
+            {
+              "key": "de-ext-vfb-luebeck",
+              "name": "VfB Lübeck"
+            },
+            {
+              "key": "de-ext-vfb-oldenburg",
+              "name": "VfB Oldenburg"
+            }
+          ],
+          "note": "SSV Jeddeloh II é a equipe principal. FC St. Pauli e Werder Bremen aparecem abreviados na tabela da DFB e representam equipes reservas."
+        },
+        "nordost": {
+          "sources": [
+            "https://datencenter.dfb.de/teams/bfc-dynamo"
+          ],
+          "clubs": [
+            {
+              "key": "de-ext-1-fc-lok-leipzig",
+              "name": "1. FC Lok Leipzig"
+            },
+            {
+              "key": "de-ext-1-fc-magdeburg-ii",
+              "name": "1. FC Magdeburg II",
+              "parentClubId": "c_65d3c4198d8a95b7"
+            },
+            {
+              "key": "de-ext-bfc-dynamo",
+              "name": "BFC Dynamo"
+            },
+            {
+              "key": "de-ext-bfc-preussen-1894",
+              "name": "BFC Preussen 1894"
+            },
+            {
+              "key": "de-ext-bsg-chemie-leipzig",
+              "name": "BSG Chemie Leipzig"
+            },
+            {
+              "key": "de-ext-chemnitzer-fc",
+              "name": "Chemnitzer FC"
+            },
+            {
+              "key": "de-ext-erzgebirge-aue",
+              "name": "Erzgebirge Aue"
+            },
+            {
+              "key": "de-ext-fc-carl-zeiss-jena",
+              "name": "FC Carl Zeiss Jena"
+            },
+            {
+              "key": "de-ext-fc-rot-weiss-erfurt",
+              "name": "FC Rot-Weiß Erfurt"
+            },
+            {
+              "key": "de-ext-fsv-63-luckenwalde",
+              "name": "FSV 63 Luckenwalde"
+            },
+            {
+              "key": "de-ext-fsv-zwickau",
+              "name": "FSV Zwickau"
+            },
+            {
+              "key": "de-ext-greifswalder-fc",
+              "name": "Greifswalder FC"
+            },
+            {
+              "key": "de-ext-hallescher-fc",
+              "name": "Hallescher FC"
+            },
+            {
+              "key": "de-ext-hertha-bsc-ii",
+              "name": "Hertha BSC II",
+              "parentClubId": "c_e879cf603f1b4e5d"
+            },
+            {
+              "key": "de-ext-rsv-eintracht-1949",
+              "name": "RSV Eintracht 1949"
+            },
+            {
+              "key": "de-ext-sv-babelsberg-03",
+              "name": "SV Babelsberg 03"
+            },
+            {
+              "key": "de-ext-sv-tasmania-berlin",
+              "name": "SV Tasmania Berlin"
+            },
+            {
+              "key": "de-ext-vsg-altglienicke",
+              "name": "VSG Altglienicke"
+            }
+          ]
+        },
+        "west": {
+          "sources": [
+            "https://datencenter.dfb.de/teams/sc-wiedenbrueck"
+          ],
+          "clubs": [
+            {
+              "key": "de-ext-1-fc-bocholt",
+              "name": "1. FC Bocholt"
+            },
+            {
+              "key": "de-ext-1-fc-koeln-ii",
+              "name": "1. FC Köln II",
+              "parentClubId": "c_48e36bf86ea20152"
+            },
+            {
+              "key": "de-ext-bonner-sc",
+              "name": "Bonner SC"
+            },
+            {
+              "key": "de-ext-borussia-dortmund-ii",
+              "name": "Borussia Dortmund II",
+              "parentClubId": "c_6755e7a04deaf2ff"
+            },
+            {
+              "key": "de-ext-borussia-moenchengladbach-ii",
+              "name": "Borussia Mönchengladbach II",
+              "parentClubId": "c_664a769cf085c04c"
+            },
+            {
+              "key": "de-ext-fc-guetersloh",
+              "name": "FC Gütersloh"
+            },
+            {
+              "key": "de-ext-fc-schalke-04-ii",
+              "name": "FC Schalke 04 II",
+              "parentClubId": "c_dae5fb8dd9a1d780"
+            },
+            {
+              "key": "de-ext-rot-weiss-oberhausen",
+              "name": "Rot-Weiß Oberhausen"
+            },
+            {
+              "key": "de-ext-sc-paderborn-07-ii",
+              "name": "SC Paderborn 07 II",
+              "parentClubId": "c_7aae668510ae1ca0"
+            },
+            {
+              "key": "de-ext-sc-wiedenbrueck",
+              "name": "SC Wiedenbrück"
+            },
+            {
+              "key": "de-ext-sg-wattenscheid-09",
+              "name": "SG Wattenscheid 09"
+            },
+            {
+              "key": "de-ext-sportfreunde-lotte",
+              "name": "Sportfreunde Lotte"
+            },
+            {
+              "key": "de-ext-sportfreunde-siegen",
+              "name": "Sportfreunde Siegen"
+            },
+            {
+              "key": "de-ext-sv-bergisch-gladbach-09",
+              "name": "SV Bergisch Gladbach 09"
+            },
+            {
+              "key": "de-ext-sv-roedinghausen",
+              "name": "SV Rödinghausen"
+            },
+            {
+              "key": "de-ext-sv-westfalia-rhynern",
+              "name": "SV Westfalia Rhynern"
+            },
+            {
+              "key": "de-ext-vfb-03-hilden",
+              "name": "VfB 03 Hilden"
+            },
+            {
+              "key": "de-ext-vfl-bochum-ii",
+              "name": "VfL Bochum II",
+              "parentClubId": "c_15578e26f1694a89"
+            }
+          ]
+        },
+        "suedwest": {
+          "sources": [
+            "https://datencenter.dfb.de/teams/1-fc-kaiserslautern-ii"
+          ],
+          "clubs": [
+            {
+              "key": "de-ext-1-fc-kaiserslautern-ii",
+              "name": "1. FC Kaiserslautern II",
+              "parentClubId": "c_6007438e2261c0ae"
+            },
+            {
+              "key": "de-ext-1-fsv-mainz-05-ii",
+              "name": "1. FSV Mainz 05 II",
+              "parentClubId": "c_07df30c4f84d8497"
+            },
+            {
+              "key": "de-ext-eintracht-frankfurt-ii",
+              "name": "Eintracht Frankfurt II",
+              "parentClubId": "c_049469b97170172f"
+            },
+            {
+              "key": "de-ext-eintracht-trier",
+              "name": "Eintracht Trier"
+            },
+            {
+              "key": "de-ext-fc-08-homburg",
+              "name": "FC 08 Homburg"
+            },
+            {
+              "key": "de-ext-fc-astoria-walldorf",
+              "name": "FC-Astoria Walldorf"
+            },
+            {
+              "key": "de-ext-fsv-frankfurt",
+              "name": "FSV Frankfurt"
+            },
+            {
+              "key": "de-ext-hessen-kassel",
+              "name": "Hessen Kassel"
+            },
+            {
+              "key": "de-ext-kickers-offenbach",
+              "name": "Kickers Offenbach"
+            },
+            {
+              "key": "de-ext-sc-freiburg-ii",
+              "name": "SC Freiburg II",
+              "parentClubId": "c_76af6537e1d0d653"
+            },
+            {
+              "key": "de-ext-sg-barockstadt-fulda-lehnerz",
+              "name": "SG Barockstadt Fulda-Lehnerz"
+            },
+            {
+              "key": "de-ext-sgv-heilbronn-freiberg",
+              "name": "SGV Heilbronn-Freiberg"
+            },
+            {
+              "key": "de-ext-ssv-ulm-1846-fussball",
+              "name": "SSV Ulm 1846 Fussball"
+            },
+            {
+              "key": "de-ext-stuttgarter-kickers",
+              "name": "Stuttgarter Kickers"
+            },
+            {
+              "key": "de-ext-sv-sandhausen",
+              "name": "SV Sandhausen"
+            },
+            {
+              "key": "de-ext-tsv-steinbach-haiger",
+              "name": "TSV Steinbach Haiger"
+            },
+            {
+              "key": "de-ext-vfr-aalen",
+              "name": "VfR Aalen"
+            },
+            {
+              "key": "de-ext-vfr-mannheim",
+              "name": "VfR Mannheim"
+            }
+          ]
+        },
+        "bayern": {
+          "sources": [
+            "https://datencenter.dfb.de/teams/bayern-muenchen-ii?datacenter_name=datencenter",
+            "https://www.dfb.de/news/teilnehmerfeld-der-3-liga-steht-fest-havelse-rueckt-fuer-1860-nach/"
+          ],
+          "clubs": [
+            {
+              "key": "de-ext-1-fc-nuernberg-ii",
+              "name": "1. FC Nürnberg II",
+              "parentClubId": "c_24f3cd4464666641"
+            },
+            {
+              "key": "de-ext-1-fc-schweinfurt-05",
+              "name": "1. FC Schweinfurt 05"
+            },
+            {
+              "key": "de-ext-djk-vilzing",
+              "name": "DJK Vilzing"
+            },
+            {
+              "key": "de-ext-fc-augsburg-ii",
+              "name": "FC Augsburg II",
+              "parentClubId": "c_46cdf8492671c66f"
+            },
+            {
+              "key": "de-ext-fc-bayern-muenchen-ii",
+              "name": "FC Bayern München II",
+              "parentClubId": "c_0fd83f65af3938e6"
+            },
+            {
+              "key": "de-ext-fc-memmingen",
+              "name": "FC Memmingen"
+            },
+            {
+              "key": "de-ext-fv-illertissen",
+              "name": "FV Illertissen"
+            },
+            {
+              "key": "de-ext-sc-eltersdorf",
+              "name": "SC Eltersdorf"
+            },
+            {
+              "key": "de-ext-spvgg-ansbach",
+              "name": "SpVgg Ansbach"
+            },
+            {
+              "key": "de-ext-spvgg-greuther-fuerth-ii",
+              "name": "SpVgg Greuther Fürth II",
+              "parentClubId": "c_e0d3fd2b21837e95"
+            },
+            {
+              "key": "de-ext-spvgg-oberfranken-bayreuth",
+              "name": "SpVgg Oberfranken Bayreuth"
+            },
+            {
+              "key": "de-ext-spvgg-unterhaching",
+              "name": "SpVgg Unterhaching"
+            },
+            {
+              "key": "de-ext-sv-wacker-burghausen",
+              "name": "SV Wacker Burghausen"
+            },
+            {
+              "key": "de-ext-tsv-1860-muenchen",
+              "name": "TSV 1860 München"
+            },
+            {
+              "key": "de-ext-tsv-aubstadt",
+              "name": "TSV Aubstadt"
+            },
+            {
+              "key": "de-ext-tsv-buchbach",
+              "name": "TSV Buchbach"
+            },
+            {
+              "key": "de-ext-tsv-landsberg",
+              "name": "TSV Landsberg"
+            },
+            {
+              "key": "de-ext-tsv-schwaben-augsburg",
+              "name": "TSV Schwaben Augsburg"
+            },
+            {
+              "key": "de-ext-vfb-eichstaett",
+              "name": "VfB Eichstätt"
+            }
+          ],
+          "note": "TSV 1860 München não obteve licença para a 3. Liga. O TSV Havelse manteve a vaga."
+        }
+      },
+      "thirdTier": {
+        "size": 20,
+        "start": "2026-08-07",
+        "end": "2027-05-22",
+        "rounds": 38,
+        "matchCount": 380,
+        "winterBreakAfter": "2026-12-20",
+        "restart": "2027-01-15",
+        "blockedDate": "2027-05-01",
+        "reserveTeams": [
+          {
+            "clubId": "c_97f408126177af1a",
+            "parentClubId": "c_e405733ed82ddacd"
+          },
+          {
+            "clubId": "c_5f8c982947ec9d72",
+            "parentClubId": "c_24e19815ab1bed5b"
+          }
+        ],
+        "upToSecond": {
+          "directEligibleRanks": [
+            1,
+            2
+          ],
+          "playoffEligibleRank": 3,
+          "opponentRank": 16,
+          "legs": 2,
+          "returnLegHost": "less_rest_before_first_leg_else_draw",
+          "reservesEligible": false
+        },
+        "downToRegional": {
+          "positions": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "destination": "regional_association",
+          "ifTooFewPromoted": "reduce_sporting_relegations",
+          "vacancy": "best_placed_eligible_relegated_club"
+        },
+        "reserveRule": "Equipes reservas só podem atuar nos níveis 3 e 4 se a principal ficar na Bundesliga ou 2. Bundesliga. Se a principal cair para o nível 3, a reserva deve ir no máximo ao nível 5.",
+        "sources": [
+          "https://www.dfb.de/news/teilnehmerfeld-der-3-liga-steht-fest-havelse-rueckt-fuer-1860-nach/",
+          "https://www.dfb.de/news/detail/wo-duerfen-zweite-mannschaften-spielen-das-ist-zu-beachten-144294/",
+          "https://media.dfl.de/sites/2/2026/03/Spielordnung-SpOL-2026-03-06-Stand.pdf#page=6",
+          "https://assets.dfb.de/uploads/000/328/557/original_Heft_04_Spielordnung_Schiedsrichterordnung_20251128.pdf#page=97"
+        ]
+      },
+      "promotion": {
+        "directChampions": [
+          "west",
+          "suedwest",
+          "nordost"
+        ],
+        "playoff": {
+          "champions": [
+            "nord",
+            "bayern"
+          ],
+          "legs": 2,
+          "hostOrder": "DFB_draw",
+          "firstHost": null,
+          "awayGoals": false,
+          "ifTiedAfterTwoLegs": [
+            "2x15",
+            "penalties"
+          ]
+        },
+        "licensing": "§§ 55a e 55b. Substituir inelegível pelo próximo elegível do mesmo grupo. Perda de licença do vencedor depois da repescagem transfere a vaga ao perdedor. Sem representantes elegíveis, reduzir o descenso da 3. Liga.",
+        "sources": [
+          "https://assets.dfb.de/uploads/000/328/557/original_Heft_04_Spielordnung_Schiedsrichterordnung_20251128.pdf#page=99",
+          "https://www.nofv-online.de/index.php/regionalliga-nordost.html",
+          "https://www.dfb.de/news/detail/aufstieg-von-regionalliga-zur-3-liga-fragen-und-antworten-208044/",
+          "https://www.dfb.de/news/lok-leipzig-oder-wuerzburg-wer-schafft-es-in-die-3-liga/"
+        ]
+      },
+      "future": {
+        "qualifyingSeason": "2027/28",
+        "effective": "2028/29",
+        "format": "Kompassmodell",
+        "groups": 4,
+        "teamsPerGroup": 20,
+        "allChampionsPromoted": true,
+        "source": "https://www.dfb.de/news/kompassmodell-kommt-dfb-bundestag-beschliesst-regionalliga-reform/"
+      },
+      "dfbPokalReal": {
+        "edition": "2026/27",
+        "purpose": "Referência histórica de elegibilidade. A copa adaptada do jogo inclui todos os clubes do catálogo nacional conforme escopo 19.1.",
+        "previousTopTwoTiers": 36,
+        "previousThirdTierEligible": 4,
+        "associationCount": 21,
+        "extraAssociations": [
+          "Bayern",
+          "Niedersachsen",
+          "Westfalen"
+        ],
+        "reserveTeamsAllowed": false,
+        "oneTeamPerClub": true,
+        "regionalSlots": [
+          {
+            "association": "Baden",
+            "route": "landespokal_winner",
+            "clubId": "c_0bef07864494ca4a"
+          },
+          {
+            "association": "Bayern",
+            "route": "eligible_finalist",
+            "externalKey": "de-ext-tsv-1860-muenchen"
+          },
+          {
+            "association": "Bayern",
+            "route": "regional_amateur_champion",
+            "clubId": "c_e371feb92706c5db"
+          },
+          {
+            "association": "Berlin",
+            "route": "landespokal_winner",
+            "externalKey": "de-ext-vsg-altglienicke"
+          },
+          {
+            "association": "Brandenburg",
+            "route": "landespokal_winner",
+            "outsideRegionalliga": "VfB Krieschow"
+          },
+          {
+            "association": "Bremen",
+            "route": "landespokal_winner",
+            "outsideRegionalliga": "SV Hemelingen"
+          },
+          {
+            "association": "Hamburg",
+            "route": "landespokal_winner",
+            "outsideRegionalliga": "Hamburg Eimsbütteler Ballspiel Club"
+          },
+          {
+            "association": "Hessen",
+            "route": "landespokal_winner",
+            "clubId": "c_63a294519d407545"
+          },
+          {
+            "association": "Mecklenburg-Vorpommern",
+            "route": "landespokal_winner",
+            "clubId": "c_f83d18ebf15b227f"
+          },
+          {
+            "association": "Mittelrhein",
+            "route": "landespokal_winner",
+            "clubId": "c_329ba99f442ac49e"
+          },
+          {
+            "association": "Niederrhein",
+            "route": "eligible_finalist",
+            "outsideRegionalliga": "SC St. Tönis 11/20"
+          },
+          {
+            "association": "Niedersachsen",
+            "route": "cup_oberliga_and_below",
+            "outsideRegionalliga": "Lüneburger SK Hansa"
+          },
+          {
+            "association": "Niedersachsen",
+            "route": "cup_third_and_regional",
+            "externalKey": "de-ext-ssv-jeddeloh-ii"
+          },
+          {
+            "association": "Rheinland",
+            "route": "landespokal_winner",
+            "externalKey": "de-ext-eintracht-trier"
+          },
+          {
+            "association": "Saarland",
+            "route": "landespokal_winner",
+            "clubId": "c_f0441e86f27bac1e"
+          },
+          {
+            "association": "Sachsen",
+            "route": "landespokal_winner",
+            "externalKey": "de-ext-erzgebirge-aue"
+          },
+          {
+            "association": "Sachsen-Anhalt",
+            "route": "landespokal_winner",
+            "externalKey": "de-ext-hallescher-fc"
+          },
+          {
+            "association": "Schleswig-Holstein",
+            "route": "landespokal_winner",
+            "externalKey": "de-ext-1-fc-phoenix-luebeck"
+          },
+          {
+            "association": "Südbaden",
+            "route": "landespokal_winner",
+            "outsideRegionalliga": "Bahlinger SC"
+          },
+          {
+            "association": "Südwest",
+            "route": "landespokal_winner",
+            "outsideRegionalliga": "TSV Schott Mainz"
+          },
+          {
+            "association": "Thüringen",
+            "route": "landespokal_winner",
+            "externalKey": "de-ext-fc-carl-zeiss-jena"
+          },
+          {
+            "association": "Westfalen",
+            "route": "landespokal_winner",
+            "clubId": "c_9676e0c78b50136f"
+          },
+          {
+            "association": "Westfalen",
+            "route": "oberliga_champion",
+            "externalKey": "de-ext-sv-westfalia-rhynern"
+          },
+          {
+            "association": "Württemberg",
+            "route": "landespokal_winner",
+            "clubId": "c_0076c9df35c978fc"
+          }
+        ],
+        "sources": [
+          "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+          "https://www.fussball.de/newsdetail/dfb-pokal-2026/2027-diese-amateurteams-sind-dabei/-/article-id/10065780",
+          "https://www.dfb.de/news/rekord-eingestellt-zwoelf-drittligaklubs-im-dfb-pokal-am-start/"
+        ]
+      }
+    },
+    "cup": {
+      "decisionRef": "official-scope-19.1",
+      "clubs": 56,
+      "includeAllCatalogClubs": true,
+      "includeReserves": true,
+      "byesToSecondRound": [
+        "c_0fd83f65af3938e6",
+        "c_6755e7a04deaf2ff",
+        "c_1d2965c061e7dccd",
+        "c_24e19815ab1bed5b",
+        "c_e405733ed82ddacd",
+        "c_4666900010f418af",
+        "c_76af6537e1d0d653",
+        "c_049469b97170172f"
+      ],
+      "byeRule": "Oito primeiros da Bundesliga anterior",
+      "firstRoundLowerPot": [
+        "c_3de6f9412dea177b",
+        "c_e0d3fd2b21837e95",
+        "c_07c10fb32bc21383",
+        "c_6c5ee7b3247877e7",
+        "c_dd08386b2ba41898",
+        "c_6fe795a3965d8dd3",
+        "c_6364cb467717d4e2",
+        "c_741fb436a76d4df5",
+        "c_0076c9df35c978fc",
+        "c_282b906b793af1be",
+        "c_97f408126177af1a",
+        "c_1a3742e1648442a7",
+        "c_f2ff141d0f782b53",
+        "c_329ba99f442ac49e",
+        "c_0bef07864494ca4a",
+        "c_b006c6ee359735e3",
+        "c_cc5ba0a4cf0c290c",
+        "c_8a3d5d55379fd702",
+        "c_f83d18ebf15b227f",
+        "c_f0441e86f27bac1e",
+        "c_5f8c982947ec9d72",
+        "c_9676e0c78b50136f",
+        "c_63a294519d407545",
+        "c_e371feb92706c5db"
+      ],
+      "firstRoundUpperPot": [
+        "c_46cdf8492671c66f",
+        "c_463ed163a5f66c06",
+        "c_069e5c42a4e15d31",
+        "c_c1908e3a1d9034cb",
+        "c_4c4ba58c8de8f0f0",
+        "c_48e36bf86ea20152",
+        "c_07df30c4f84d8497",
+        "c_664a769cf085c04c",
+        "c_7aae668510ae1ca0",
+        "c_dae5fb8dd9a1d780",
+        "c_e879cf603f1b4e5d",
+        "c_4aefaca77c543ecd",
+        "c_15578e26f1694a89",
+        "c_2533c830afa2ba58",
+        "c_add09ff66b47ab21",
+        "c_3325981dd9b1de3b",
+        "c_3052317e99ef0834",
+        "c_6007438e2261c0ae",
+        "c_e3dda6dcae3dfe23",
+        "c_7318eff6b2d949fb",
+        "c_65d3c4198d8a95b7",
+        "c_24f3cd4464666641",
+        "c_4b66ea7d1cc55ea7",
+        "c_06de597621c73327"
+      ],
+      "roundOneHome": "lower_pot",
+      "roundTwo": "Separar Bundesliga e 2. Bundesliga das demais. O pote inferior recebe primeiro. Se um pote se esgotar, sortear o restante do outro.",
+      "roundsOf16Through4": "Sorteio único. Primeiro sorteado recebe, exceto quando amador enfrenta profissional, com mando do amador.",
+      "finalVenue": "Olympiastadion Berlin",
+      "matchWindows": {
+        "r64": [
+          [
+            "2026-08-21",
+            "2026-08-24"
+          ],
+          [
+            "2026-09-01",
+            "2026-09-02"
+          ]
+        ],
+        "qf": [
+          [
+            "2027-02-02",
+            "2027-02-03"
+          ],
+          [
+            "2027-02-09",
+            "2027-02-10"
+          ]
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/modus",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.dfb.de/maenner/wettbewerbe/dfb-pokal/rahmentermine",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://schalke04.de/dfb-pokal/teilnehmerfeld-2026-2027/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.bundesliga.com/de/bundesliga/spieltag/2025-2026/19/fc-bayern-muenchen-vs-fc-augsburg/table",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "superCup": {
+      "hostClubId": "c_6755e7a04deaf2ff",
+      "visitorClubId": "c_0fd83f65af3938e6",
+      "qualification": [
+        "league_champion",
+        "cup_winner"
+      ],
+      "doubleWinnerReplacement": "league_runner_up",
+      "drawAfter90": "penalties",
+      "sources": [
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/news/dfl-confirm-details-2026-franz-beckenbauer-supercup-bayern-munich-borussia-dortmund-37584",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://media.dfl.de/sites/2/2026/03/Spielordnung-SpOL-2026-03-06-Stand.pdf#page=46",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "europe": {
+      "integrationTask": "CON-001",
+      "base": {
+        "championsLeague": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "europaLeague": [
+          5,
+          "cup_winner"
+        ],
+        "conferenceLeague": [
+          "next_eligible_league_rank"
+        ]
+      },
+      "cupRoute": "Se o vencedor da copa já tiver vaga por classificação igual ou superior, passar ao próximo elegível da liga. Não transferir ao vice.",
+      "conditionalPerformanceSpot": "Aplicar apenas mediante confirmação da UEFA para a edição correspondente. Recalcular a fila de classificados sem duplicação.",
+      "sources": [
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/news/will-the-bundesliga-win-a-fifth-uefa-champions-league-spot-coefficients-26569",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.bundesliga.com/en/bundesliga/news/germany-nine-teams-qualify-for-europe-2026-27-bayern-munich-freiburg-36936",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "gameAwards": [
+      {
+        "sourceDivisionRecordId": "d_4f446a568f4f0b80",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 80050000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 240140000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 4802880000
+          }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 600360000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 1400840000
+          }
+        }
+      },
+      {
+        "sourceDivisionRecordId": "d_0f290b5b02ac97d9",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 24990000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 74960000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 1499220000
+          }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 187400000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 437270000
+          }
+        }
+      },
+      {
+        "sourceDivisionRecordId": "d_eac38da1c8bbb475",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 8190000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 24560000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 491250000
+          }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 61410000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 143280000
+          }
+        }
+      }
+    ],
+    "financeSource": {
+      "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+      "edition": "2026",
+      "consultedAt": "2026-12-29",
+      "confidence": "high"
+    }
+  }
+}

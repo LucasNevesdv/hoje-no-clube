@@ -116,7 +116,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-075 | NAO_INICIADA | — | — |
 | TASK-076 | NAO_INICIADA | — | — |
 | DAT-001 | APROVADA | [Albânia](../../entregas/DAT-001.md) | 10 + 12, 224 títulos e seis decisões verificadas em PostgreSQL isolado. |
-| DAT-002 | EM_ANDAMENTO | — | — |
+| DAT-002 | PRONTA_PARA_REVISAO | [Alemanha](../../entregas/DAT-002.md) | 18 + 18 + 20, 310 títulos, 207 decisões e 37 pares preservados. Complemento separado para 11 clubes. |
 | DAT-003 | NAO_INICIADA | — | — |
 | DAT-004 | NAO_INICIADA | — | — |
 | DAT-005 | NAO_INICIADA | — | — |
