@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { promisify } from "node:util";
 import { Worker } from "node:worker_threads";
 import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
-import { executeMatchDay, type MatchBlockExecutor } from "../../src/modules/match-simulation/application/match-day-execution.js";
+import { createDirectMatchBlockExecutor, executeMatchDay, type MatchBlockExecutor, type MatchDayBlockResult } from "../../src/modules/match-simulation/application/match-day-execution.js";
 import type { PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
 import { createPostgresMatchDayPreparation } from "../../src/modules/match-simulation/infrastructure/postgres-match-day-preparation.js";
 import { createMatchWorkerPool } from "../../src/modules/match-simulation/infrastructure/match-worker-pool.js";
@@ -18,6 +18,7 @@ import { createPostgresPool } from "../../src/modules/save-context/infrastructur
 import { verifyDatabaseIdentity } from "../../src/modules/save-context/infrastructure/postgres/migration-runner.js";
 import { readTestDatabaseSettings } from "../../src/shared/config/database-config.js";
 import { qaBatchJob } from "../fixtures/match-simulation-qa-batch.js";
+import { knockout } from "../fixtures/match-simulation-qa-fixture.js";
 import {
   projectionSql, projectionStore, type CompactFact, type FixtureFact, type ProjectionAttempt, type ProjectionScope,
   type WireFact, type WriterMethod
@@ -65,8 +66,8 @@ async function open(targetDate = date, originDate = "2027-07-28") {
     engine: MATCH_ENGINE_VERSION, params: MATCH_PARAMETERS_VERSION, packet: MATCH_TIMELINE_SCHEMA_VERSION } satisfies ProjectionAttempt;
 }
 
-function sportFact(output: ReturnType<typeof collect>[number]): CompactFact {
-  return { match: calendarMatchKey(output), timeline: output.compactTimeline };
+function sportFact(output: ReturnType<typeof collect>[number], input?: MatchSimulationJob["input"]): CompactFact {
+  return { match: calendarMatchKey(output), timeline: output.compactTimeline, input };
 }
 
 function collect(jobs: readonly MatchSimulationJob[]) {
@@ -133,17 +134,20 @@ async function bench(size: number, start: number, method: WriterMethod, blockSiz
   await store.prepare(attempt, fixtures);
   const prepared = performance.now() - begin;
   const facts = new Map<string, CompactFact>();
-  let simulateMs = 0, stageMs = 0, stageCommitMs = 0, firstBlockReadyMs: number | null = null;
+  let simulateMs = 0, stageMs = 0, stageCommitMs = 0, validationMs = 0, firstBlockReadyMs: number | null = null;
   let firstBlockDurableMs: number | null = null;
   let blockCount = 0;
   for (let i = 0; i < jobs.length; i += blockSize) {
     const blockBegin = performance.now();
-    const block = collect(jobs.slice(i, i + blockSize)).map(sportFact);
+    const blockJobs = jobs.slice(i, i + blockSize);
+    const block = collect(blockJobs).map((output, index) => sportFact(output, blockJobs[index]!.input));
     simulateMs += performance.now() - blockBegin;
     firstBlockReadyMs ??= performance.now() - begin;
     for (const fact of block) facts.set(fact.match, fact);
     const writeBegin = performance.now();
-    stageCommitMs += (await store.stage(attempt, block, method)).commitMs;
+    const stored = await store.stage(attempt, block, method);
+    stageCommitMs += stored.commitMs;
+    validationMs += stored.validationMs;
     stageMs += performance.now() - writeBegin;
     firstBlockDurableMs ??= performance.now() - begin;
     blockCount++;
@@ -163,7 +167,7 @@ async function bench(size: number, start: number, method: WriterMethod, blockSiz
   const memoryAfter = process.memoryUsage();
   await store.clear(attempt);
   return {
-    size, method, blockSize, blockCount, preparedMs: prepared, simulateMs, stageMs, stageCommitMs, firstBlockReadyMs,
+    size, method, blockSize, blockCount, preparedMs: prepared, simulateMs, stageMs, stageCommitMs, validationMs, firstBlockReadyMs,
     firstBlockDurableMs, allDurableMs, publishMs, publishCommitMs: publication.commitMs, publicationPhases: publication.result.phases, durableMs, totalMs,
     walBytes: Number(wal.rows[0]!.bytes), memoryBefore, memoryAfter, ...relearning
   };
@@ -178,7 +182,7 @@ interface OfficialSource {
 }
 
 async function pipeline(size: number, start: number, method: WriterMethod, executor: MatchBlockExecutor,
-  hasManager = false, blockSize = 64, official?: OfficialSource, keepProjection = false) {
+  hasManager: boolean | "away" = false, blockSize = 64, official?: OfficialSource, keepProjection = false) {
   const beforeWal = await readWal();
   const begin = performance.now();
   const memoryBefore = process.memoryUsage();
@@ -189,12 +193,13 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   const sourcePreparationMs = performance.now() - beforeAgenda;
   const sourcePreparationQueries = (official?.queryCount() ?? 0) - queriesBefore;
   const actualSize = prepared.fixtures.length;
-  const expectedManager = prepared.fixtures.some(fixture =>
+  const manager = prepared.fixtures.find(fixture =>
     fixture.homeClubId === prepared.managerClubId || fixture.awayClubId === prepared.managerClubId);
   const fixtures = prepared.fixtures.map((fixture, index) => ({
     match: calendarMatchKey(fixture), edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId,
     league: fixture.rules.kind === "league", cash: String(index % 5 === 0 ? 98 : -35)
   }));
+  const fixturesByKey = new Map(prepared.fixtures.map(fixture => [calendarMatchKey(fixture), fixture]));
   const attempts = new Map(prepared.fixtures.map((fixture, index) => {
     const job = qaBatchJob(start + index);
     return [calendarMatchKey(fixture), { attemptId: job.input.attemptId, seedHex: job.seedHex }];
@@ -202,7 +207,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   await store.prepare(attempt, fixtures);
   const preparedMs = performance.now() - begin;
   const facts = new Map<string, WireFact>();
-  let stageMs = 0, stageCommitMs = 0, transportBytes = 0, blockCount = 0, recommendations = 0, peakRss = memoryBefore.rss;
+  let stageMs = 0, stageCommitMs = 0, validationMs = 0, transportBytes = 0, blockCount = 0, recommendations = 0, peakRss = memoryBefore.rss;
   let managerReadyMs: number | null = null, firstBlockReadyMs: number | null = null, firstBlockDurableMs: number | null = null;
   let workerPrepMs = 0, workerSimMs = 0, workerPackMs = 0, largestWorkerQueueMs = 0;
   let firstWriteMs: number | null = null, lastBlockReadyMs: number | null = null;
@@ -213,7 +218,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
     for await (const block of executeMatchDay(prepared, { attempts, blockSize }, executor)) {
       lastBlockReadyMs = performance.now() - begin;
       firstBlockReadyMs ??= lastBlockReadyMs;
-      const rows = wireFacts(block);
+      const rows = wireFacts(block, fixturesByKey);
       for (const row of rows) {
         assert(!facts.has(row.match));
         facts.set(row.match, row);
@@ -221,11 +226,8 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
       if (block.manager) {
         assert.equal(rows.length, 1);
         assert.equal(managerReadyMs, null);
-        const manager = prepared.fixtures.find(match => match.homeClubId === prepared.managerClubId);
         assert(manager);
         assert.equal(rows[0]!.match, calendarMatchKey(manager));
-        decodeMatchTimeline(JSON.parse(rows[0]!.payload.toString("utf8")));
-        managerReadyMs = performance.now() - begin;
       }
       peakRss = Math.max(peakRss, process.memoryUsage().rss);
       transportBytes += block.compact.byteLength;
@@ -236,8 +238,10 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
       largestWorkerQueueMs = Math.max(largestWorkerQueueMs, block.metrics.queueMs ?? 0);
       const writeBegin = performance.now();
       firstWriteMs ??= writeBegin - begin;
-      const write = store.stageWire(attempt, rows, method).then(stored => {
+      const onValidated = block.manager ? () => { managerReadyMs = performance.now() - begin; } : undefined;
+      const write = store.stageWire(attempt, rows, method, onValidated).then(stored => {
         stageCommitMs += stored.commitMs;
+        validationMs += stored.validationMs;
         stageMs += performance.now() - writeBegin;
         firstBlockDurableMs ??= performance.now() - begin;
       });
@@ -253,7 +257,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
     await Promise.allSettled(writes);
   }
   assert.equal(facts.size, actualSize);
-  assert.equal(managerReadyMs !== null, expectedManager);
+  assert.equal(managerReadyMs !== null, Boolean(manager));
   const allDurableMs = performance.now() - begin;
   const revalidateBegin = performance.now();
   const beforeRevalidation = official?.queryCount() ?? 0;
@@ -273,9 +277,85 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   return { size: actualSize, pending: prepared.pending.length, clubs: prepared.roster?.clubs.size ?? 0, method, blockSize,
     blockCount, preparedMs, sourcePreparationMs, sourcePreparationQueries, sourceRevalidationMs, sourceRevalidationQueries,
     managerReadyMs, firstBlockReadyMs, lastBlockReadyMs, firstWriteMs, firstBlockDurableMs,
-    writerConcurrency, stageMs, stageCommitMs, workerPrepMs, workerSimMs, workerPackMs, largestWorkerQueueMs, recommendations,
+    writerConcurrency, stageMs, stageCommitMs, validationMs, workerPrepMs, workerSimMs, workerPackMs, largestWorkerQueueMs, recommendations,
     allDurableMs, publishMs, publishCommitMs: publication.commitMs, publicationPhases: publication.result.phases,
     durableMs, totalMs, walBytes: Number(wal.rows[0]!.bytes), transportBytes, peakRss, memoryBefore, ...reread };
+}
+
+function corruptFirstTimeline(block: MatchDayBlockResult): MatchDayBlockResult {
+  const lines = Buffer.from(block.compact).toString("utf8").split("\n");
+  const first = JSON.parse(lines[0]!);
+  first.timeline.regulation.homeGoals = 99;
+  lines[0] = JSON.stringify(first);
+  return { ...block, compact: new TextEncoder().encode(lines.join("\n")).buffer };
+}
+
+async function cupWireSummary() {
+  const attempt = await open();
+  const day = syntheticDay(1, 79415, attempt, true);
+  const fixture = { ...day.fixtures[0]!, rules: { kind: "cup-single", format: knockout(1, true) } } as const;
+  const key = calendarMatchKey(fixture);
+  const lookup = new Map([[key, fixture]]);
+  const engine = createDirectMatchBlockExecutor();
+  let checked: MatchDayBlockResult | undefined;
+  let index = 0;
+  for (; index < 80 && !checked; index++) {
+    const attempts = new Map([[key, { attemptId: "qa-cup", seedHex: qaBatchJob(79400 + index).seedHex }]]);
+    for await (const block of executeMatchDay({ ...day, fixtures: [fixture] }, { attempts }, engine)) {
+      if (block.summaries[0]?.extraTime && block.summaries[0]?.penalties) checked = block;
+    }
+  }
+  assert(checked);
+  await store.prepare(attempt, [{ match: key, edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId,
+    league: false, cash: "0" }]);
+  const [fact] = wireFacts(checked, lookup);
+  const summary = checked.summaries[0]!;
+  assert(fact && summary.extraTime && summary.penalties && summary.decision);
+  const mutated = [
+    { ...summary, extraTime: { ...summary.extraTime, homeGoals: 99 } },
+    { ...summary, penalties: { ...summary.penalties, homeGoals: 99 } },
+    { ...summary, statistics: { ...summary.statistics,
+      home: { ...summary.statistics.home, shots: summary.statistics.home.shots + 99 } } }
+  ];
+  for (const alteration of mutated) {
+    await assert.rejects(store.stageWire(attempt, [{ ...fact, summary: alteration }], "values"), /Resumo esportivo diverge/);
+  }
+  const packet = JSON.parse(fact.payload.toString("utf8"));
+  packet.decision.winnerClubId = "qa-club-not-in-fixture";
+  const alteredWinner = { ...summary, decision: { ...summary.decision, winnerClubId: packet.decision.winnerClubId } };
+  await assert.rejects(store.stageWire(attempt, [{ ...fact, summary: alteredWinner, payload: Buffer.from(JSON.stringify(packet)) }], "values"),
+    /Decisão diverge do regulamento/);
+  assert.equal((await store.read(attempt)).rowCount, 0);
+  await assert.rejects(store.publish(attempt), /qa_incomplete_round/);
+  await store.stageWire(attempt, [fact], "values");
+  const confirmed = await store.publish(attempt);
+  const stored = await compareRound(attempt, [{ match: key, edition: fixture.editionId, home: fixture.homeClubId,
+    away: fixture.awayClubId, league: false, cash: "0" }], new Map([[key, fact]]));
+  return { seedIndex: 79400 + index - 1, rejectedSummaries: mutated.length, rejectedWinnerOutsideFixture: true,
+    confirmed: confirmed.result.reply.matches, extraTime: summary.extraTime, penalties: summary.penalties, events: stored.events };
+}
+
+async function wireValidationFaults() {
+  const direct = createDirectMatchBlockExecutor();
+  const corrupt: MatchBlockExecutor = { parallelism: direct.parallelism, async submit(request, signal) {
+    return corruptFirstTimeline(await direct.submit(request, signal));
+  } };
+  await assert.rejects(pipeline(2, 79000, "values", corrupt), { code: "match_timeline_invalid" });
+  const scope = owned.at(-1)!;
+  const { rows: [unchanged] } = await migrator.query(
+    "SELECT revision::text,game_date::text,cash::text,(SELECT count(*)::int FROM qa_task029_day.result r " +
+    "WHERE (r.account,r.save)=(s.account,s.save)) AS staged,(SELECT count(*)::int FROM qa_task029_day.published p " +
+    "WHERE (p.account,p.save)=(s.account,s.save)) AS published,(SELECT count(*)::int FROM qa_task029_day.standings p " +
+    "WHERE (p.account,p.save)=(s.account,s.save)) AS standings FROM qa_task029_day.scope s WHERE (account,save)=($1,$2)",
+    [scope.account, scope.save]);
+  const away = await pipeline(2, 79000, "values", direct, "away")
+    .then(result => ({ managerReadyMs: result.managerReadyMs, matches: result.size }), () => null);
+  console.info("QA_ASTRA_WIRE " + JSON.stringify({ unchanged, away }));
+  assert.deepEqual(unchanged, {
+    revision: "1", game_date: "2027-07-28", cash: "1000000", staged: 0, published: 0, standings: 0
+  });
+  assert(away?.managerReadyMs !== null && away?.matches === 2);
+  return { unchanged, away, cup: await cupWireSummary() };
 }
 
 async function workerFaults() {
@@ -284,6 +364,7 @@ async function workerFaults() {
   const fixtures = day.fixtures.map(fixture => ({
     match: calendarMatchKey(fixture), edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId, cash: "-10"
   }));
+  const fixturesByKey = new Map(day.fixtures.map(fixture => [calendarMatchKey(fixture), fixture]));
   const identity = new Map(day.fixtures.map((fixture, index) => {
     const job = qaBatchJob(76000 + index);
     return [calendarMatchKey(fixture), { attemptId: job.input.attemptId, seedHex: job.seedHex }];
@@ -292,7 +373,7 @@ async function workerFaults() {
   const facts = new Map<string, Buffer>();
   try {
     for await (const block of executeMatchDay(day, { attempts: identity, blockSize: 2 }, baselinePool)) {
-      for (const row of wireFacts(block)) facts.set(row.match, row.payload);
+      for (const row of wireFacts(block, fixturesByKey)) facts.set(row.match, row.payload);
     }
   } finally {
     await baselinePool.close();
@@ -324,7 +405,7 @@ async function workerFaults() {
         assert.equal(submissions, before);
         assert.equal((await store.read(attempt)).rowCount, 0);
       }
-      const rows = wireFacts(block);
+      const rows = wireFacts(block, fixturesByKey);
       for (const row of rows) {
         assert(!persisted.has(row.match));
         persisted.set(row.match, row);
@@ -346,19 +427,21 @@ async function workerFaults() {
 
 async function faults() {
   const { jobs, fixtures } = scenario(4, 62001);
-  const facts = collect(jobs).map(sportFact);
+  const facts = collect(jobs).map((output, index) => sportFact(output, jobs[index]!.input));
   const staged = await open();
   await store.prepare(staged, fixtures);
   await store.stage(staged, facts.slice(0, 2), "unnest");
   assert.equal((await store.read(staged)).rowCount, 0);
   assert.equal((await store.points(staged)).rowCount, 0);
   await assert.rejects(store.publish(staged), /qa_incomplete_round/);
-  await assert.rejects(store.stage(staged, [facts[2]!, { ...facts[3]!, match: "not-due" }], "values"), { code: "23503" });
+  await assert.rejects(store.stage(staged, [facts[2]!, { ...facts[3]!, input: undefined, match: "not-due" }], "values"), { code: "23503" });
   await assert.rejects(store.publish(staged), /qa_incomplete_round/);
   await store.stage(staged, facts.slice(0, 2), "values");
   await assert.rejects(store.stage(staged, [facts[0]!, facts[0]!], "unnest"), /qa_duplicate_in_block/);
   const corrupted = { ...facts[0]!, timeline: { ...facts[0]!.timeline, regulation: { homeGoals: 99, awayGoals: 0 } } };
-  await assert.rejects(store.stage(staged, [corrupted], "unnest"), /qa_conflicting_block/);
+  await assert.rejects(store.stage(staged, [corrupted], "unnest"), { code: "match_timeline_invalid" });
+  const alternate = collect([{ ...jobs[0]!, seedHex: qaBatchJob(69991).seedHex }])[0]!;
+  await assert.rejects(store.stage(staged, [sportFact(alternate, jobs[0]!.input)], "unnest"), /qa_conflicting_block/);
   await assert.rejects(store.stage({ ...staged, packet: 99 }, [facts[2]!], "unnest"), /qa_versions/);
   await assert.rejects(store.stage({ ...staged, target: "2027-07-30" }, [facts[2]!], "unnest"), /qa_wrong_or_finished_attempt/);
   const unique = await open();
@@ -432,6 +515,7 @@ try {
     const checks = single ? null : await faults();
     const integrated = mode === "pipeline" || mode === "pipeline-world";
     const workerChecks = integrated || mode === "worker-faults" ? await workerFaults() : null;
+    const wireChecks = mode === "wire-faults" ? await wireValidationFaults() : null;
     if (mode === "bench") {
       const sizes = (target ?? "0,10,100,500,1000,1663").split(",").map(Number);
       const count = Number(samples ?? 5);
@@ -526,7 +610,7 @@ try {
           const result = await pipeline(0, 91000 + sampleIndex * 50, "values", engine, false, 8, sourceMaterial, clock);
           const evidence = { type: "done", method: result.method, source: "official_read_only",
             preparationMs: result.sourcePreparationMs, durableMs: result.durableMs, readyMs: result.totalMs,
-            rereadMs: result.readMs, preparationQueries: result.sourcePreparationQueries, revalidationMs: result.sourceRevalidationMs,
+            rereadMs: result.readMs, validationMs: result.validationMs, preparationQueries: result.sourcePreparationQueries, revalidationMs: result.sourceRevalidationMs,
             revalidationQueries: result.sourceRevalidationQueries, games: result.size, clubs: result.clubs,
             pending: result.pending, events: result.events, bytes: result.bytes, digest: result.digest };
           if (clock) {
@@ -553,7 +637,7 @@ try {
         await Promise.all([readOnly.end(), engine.close()]);
       }
     }
-    const evidence = { identity, sourceIdentity, node: process.version, mode, compression, checks, workerChecks, rows };
+    const evidence = { identity, sourceIdentity, node: process.version, mode, compression, checks, workerChecks, wireChecks, rows };
     if (!single && output) writeFileSync(output, JSON.stringify(evidence, null, 2) + "\n");
     else if (!single) console.info(JSON.stringify(evidence, null, 2));
   }

@@ -24,7 +24,8 @@ interface Marks {
 }
 
 type ProjectionResult = { type: "done"; games: number; clubs: number; pending: number; events: number; bytes: number;
-  digest: string; preparationMs: number; durableMs: number; readyMs: number; rereadMs: number; revalidationMs: number };
+  digest: string; preparationMs: number; durableMs: number; readyMs: number; rereadMs: number; revalidationMs: number;
+  validationMs?: number };
 
 function startProjection(manifest: string, trial: number) {
   const start = performance.now();

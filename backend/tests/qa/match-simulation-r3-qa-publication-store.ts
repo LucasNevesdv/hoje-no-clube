@@ -1,5 +1,10 @@
+import assert from "node:assert/strict";
 import type { Pool, PoolClient } from "pg";
-import type { CompactMatchTimeline } from "../../src/modules/match-simulation/domain/index.js";
+import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
+import {
+  consolidateMatch, decodeMatchTimeline, type CompactMatchTimeline, type MatchFixture, type MatchInput, type MatchResult
+} from "../../src/modules/match-simulation/domain/index.js";
+import { resolveSport } from "../../src/modules/match-simulation/domain/resolve-sport.js";
 
 const schema = "qa_task029_day";
 export const projectionSql = [
@@ -61,6 +66,7 @@ export interface FixtureFact {
 export interface CompactFact {
   match: string;
   timeline: CompactMatchTimeline;
+  input?: MatchInput;
 }
 
 export interface WireFact {
@@ -72,6 +78,9 @@ export interface WireFact {
   awayGoals: number;
   events: number;
   payload: Buffer;
+  fixture?: MatchFixture;
+  input?: MatchInput;
+  summary?: Pick<MatchResult, "regulation" | "extraTime" | "penalties" | "decision" | "statistics">;
 }
 
 export interface PublicationReply {
@@ -117,21 +126,56 @@ export function projectionStore(pool: Pool) {
   }
 
   function stage(attempt: ProjectionAttempt, facts: readonly CompactFact[], method: WriterMethod) {
-    return stageWire(attempt, facts.map(({ match, timeline }) => ({
+    return stageWire(attempt, facts.map(({ match, timeline, input }) => ({
       match, engine: timeline.engineVersion, params: timeline.parametersVersion, packet: timeline.schemaVersion,
       homeGoals: timeline.regulation.homeGoals + (timeline.extraTime?.homeGoals ?? 0),
       awayGoals: timeline.regulation.awayGoals + (timeline.extraTime?.awayGoals ?? 0),
-      events: timeline.events.length, payload: Buffer.from(JSON.stringify(timeline))
+      events: timeline.events.length, input, payload: Buffer.from(JSON.stringify(timeline))
     })), method);
   }
 
-  async function stageWire(attempt: ProjectionAttempt, facts: readonly WireFact[], method: WriterMethod) {
-    if (!facts.length) return { result: 0, commitMs: 0 };
-    const records = facts.map(({ match, engine, params, packet, homeGoals, awayGoals, events, payload }) => {
+  async function stageWire(attempt: ProjectionAttempt, facts: readonly WireFact[], method: WriterMethod, onValidated?: () => void) {
+    if (!facts.length) return { result: 0, commitMs: 0, validationMs: 0 };
+    if (new Set(facts.map(fact => fact.match)).size !== facts.length) throw new Error("qa_duplicate_in_block");
+    const beginValidation = performance.now();
+    const records = facts.map(fact => {
+      const { match, engine, params, packet, homeGoals, awayGoals, events, input, fixture, summary } = fact;
       if (engine !== attempt.engine || params !== attempt.params || packet !== attempt.packet) throw new Error("qa_versions");
+      const scheduled = input?.fixture ?? fixture;
+      if (scheduled) assert.equal(calendarMatchKey(scheduled), match);
+      // Own and validate the bytes passed to PostgreSQL. The parser's events are discarded one match at a time.
+      const payload = Buffer.from(fact.payload);
+      const compact: CompactMatchTimeline = JSON.parse(payload.toString("utf8"));
+      const timeline = decodeMatchTimeline(compact, input);
+      if (compact.engineVersion !== engine || compact.parametersVersion !== params || compact.schemaVersion !== packet) {
+        throw new Error("qa_versions");
+      }
+      assert.equal(timeline.events.length, events, "Contagem de eventos diverge do pacote");
+      assert.equal(timeline.regulation.homeGoals + (timeline.extraTime?.homeGoals ?? 0), homeGoals);
+      assert.equal(timeline.regulation.awayGoals + (timeline.extraTime?.awayGoals ?? 0), awayGoals);
+      if (summary) {
+        const { regulation, extraTime, penalties, decision, statistics } = consolidateMatch(timeline);
+        assert.deepEqual({ regulation, extraTime, penalties, decision, statistics }, {
+          regulation: summary.regulation, extraTime: summary.extraTime, penalties: summary.penalties,
+          decision: summary.decision, statistics: summary.statistics
+        }, "Resumo esportivo diverge da cronologia");
+      }
+      if (fixture && !input) {
+        const resolved = resolveSport(fixture, timeline.regulation, () => {
+          assert(timeline.extraTime, "A prorrogação exigida está ausente");
+          return timeline.extraTime;
+        }, () => {
+          assert(timeline.penalties, "Os pênaltis exigidos estão ausentes");
+          return timeline.penalties;
+        });
+        assert.deepEqual({ extraTime: timeline.extraTime, penalties: timeline.penalties, decision: timeline.decision }, {
+          extraTime: resolved.extraTime, penalties: resolved.penalties, decision: resolved.decision
+        }, "Decisão diverge do regulamento do confronto");
+      }
       return [match, homeGoals, awayGoals, events, payload] as const;
     });
-    if (new Set(records.map(row => row[0])).size !== records.length) throw new Error("qa_duplicate_in_block");
+    const validationMs = performance.now() - beginValidation;
+    onValidated?.();
     const params: unknown[] = [...key(attempt)];
     const incoming = method === "unnest" ?
       "SELECT * FROM unnest($4::text[], $5::int[], $6::int[], $7::int[], $8::bytea[])" :
@@ -143,7 +187,7 @@ export function projectionStore(pool: Pool) {
     if (method === "unnest") [0, 1, 2, 3, 4].forEach(index => params.push(records.map(row => row[index])));
     else records.forEach(row => params.push(...row));
 
-    return tx(async client => {
+    const stored = await tx(async client => {
       const header = await client.query("SELECT 1 FROM " + schema + ".attempt WHERE account=$1 AND save=$2 AND request=$3 " +
         "AND reply IS NULL AND (revision,target,engine,params,packet)=($4,$5,$6,$7,$8) FOR SHARE",
         [...key(attempt), attempt.revision, attempt.target, attempt.engine, attempt.params, attempt.packet]);
@@ -157,6 +201,7 @@ export function projectionStore(pool: Pool) {
       if (insert.rowCount !== facts.length) throw new Error("qa_conflicting_block");
       return facts.length;
     });
+    return { ...stored, validationMs };
   }
 
   async function publish(attempt: ProjectionAttempt) {

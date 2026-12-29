@@ -3,14 +3,14 @@ import { randomUUID } from "node:crypto";
 import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
 import type { MatchDayBlockResult } from "../../src/modules/match-simulation/application/match-day-execution.js";
 import type { PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
-import type { MatchTeam } from "../../src/modules/match-simulation/domain/index.js";
+import type { MatchFixture, MatchTeam } from "../../src/modules/match-simulation/domain/index.js";
 import { contractRemaining } from "../../src/modules/tactics/domain/contract-dates.js";
 import type { WorldMatchClubData } from "../../src/modules/world-initialization/application/world-state-reader.js";
 import { qaBatchJob } from "../fixtures/match-simulation-qa-batch.js";
 import { qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
 import type { ProjectionAttempt, WireFact } from "./match-simulation-r3-qa-publication-store.js";
 
-export function syntheticDay(size: number, start: number, publication: ProjectionAttempt, hasManager: boolean): PreparedMatchDay {
+export function syntheticDay(size: number, start: number, publication: ProjectionAttempt, hasManager: boolean | "away"): PreparedMatchDay {
   const startDate = "2027-01-01", endDate = "2029-01-01";
   const rosterContract = { startsOn: startDate, endsOn: endDate };
   const remaining = contractRemaining(publication.target, startDate, endDate);
@@ -37,13 +37,13 @@ export function syntheticDay(size: number, start: number, publication: Projectio
   return { scope: { accountId: publication.account, saveId: publication.save },
     date: publication.target, worldDate: "2027-07-28", saveRevision: BigInt(publication.revision), calendarRevision: 1,
     catalogVersion: "qa-catalog-projection-" + randomUUID(), managerClubId: hasManager && fixtures.length > 0
-      ? fixtures.at(-1)!.homeClubId : "qa-manager-absent", fixtures, pending: [],
+      ? (hasManager === "away" ? fixtures.at(-1)!.awayClubId : fixtures.at(-1)!.homeClubId) : "qa-manager-absent", fixtures, pending: [],
     roster: !size ? null : { worldDate: "2027-07-28", origin: null, clubs, confirmed: new Map() } };
 }
 
 const divider = Buffer.from(',"timeline":');
 
-export function wireFacts(block: MatchDayBlockResult): WireFact[] {
+export function wireFacts(block: MatchDayBlockResult, fixtures: ReadonlyMap<string, MatchFixture>): WireFact[] {
   const source = Buffer.from(block.compact);
   const facts: WireFact[] = [];
   let start = 0;
@@ -67,10 +67,13 @@ export function wireFacts(block: MatchDayBlockResult): WireFact[] {
       .exec(data.toString("utf8", 0, Math.min(130, data.length)));
     assert(versions);
     const [, packet, engine, params] = versions;
-    facts.push({ match: calendarMatchKey(header), engine: Number(engine), params: Number(params), packet: Number(packet),
+    const match = calendarMatchKey(header);
+    const fixture = fixtures.get(match);
+    assert(fixture);
+    facts.push({ match, engine: Number(engine), params: Number(params), packet: Number(packet),
       homeGoals: summary.regulation.homeGoals + (summary.extraTime?.homeGoals ?? 0),
       awayGoals: summary.regulation.awayGoals + (summary.extraTime?.awayGoals ?? 0),
-      events: header.eventCount, payload: data });
+      events: header.eventCount, payload: data, fixture, summary });
     start = end + 1;
   }
   assert.equal(facts.length, block.summaries.length);

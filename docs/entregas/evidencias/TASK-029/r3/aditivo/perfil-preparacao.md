@@ -1,0 +1,16 @@
+# TASK-029 R3 · Perfil da preparação e execução a frio
+
+Os pilotos em 1.663 partidas com 3.326 clubes distintos apontaram a formação das escalações como maior custo acumulado do worker. No perfil serial de três passagens, o algoritmo de atribuição somou cerca de 1.264 ms de amostras de CPU. A validação repetida das mesmas datas civis em três pontos da elegibilidade somou cerca de 1.328 ms. O recorte usa os mesmos elencos e sementes no mesmo PC T, sem depender de animação ou publicação de resultados.
+
+A otimização reutiliza o espaço de trabalho do algoritmo de atribuição e descarta soluções que não superam a melhor formação pelo limite superior de pontuação. A formação preferida continua submetida ao critério de 99%. Datas civis já verificadas são reaproveitadas somente no contexto local de preparação. A comparação dos insumos e escalações por clube permaneceu integralmente igual. A elegibilidade continua a ser avaliada para cada confronto.
+
+| Recorte pareado | Antes | Depois |
+| --- | ---: | ---: |
+| Preparação serial de 500, duas amostras | 476–519 ms | 273–285 ms |
+| Preparação serial de 1.663, duas amostras | 1.617–1.943 ms | 980–1.013 ms |
+| Preparação, motor e compacto de 500, quatro workers aquecidos e escalações recalculadas | 481 ms | 367 ms |
+| Preparação, motor e compacto de 1.663, quatro workers aquecidos e escalações recalculadas, duas amostras | 1.354–1.619 ms | 793–1.063 ms |
+
+Os dois lados da comparação de 1.663 conservaram 509.452 eventos, 15.148.326 bytes e o digest `4956766173b57efd2b10695670b7a998be0746c9ed12ca25f2d1260cfda0223f`. A prova do seletor reaproveitou a versão oficial já preparada em 55457, com 78.348 atletas associados aos 3.326 clubes. O digest de todas as recomendações permaneceu `433979cf44e290f635d05688824b66f904f810aecaa0cebefd000791cc980318`. A primeira seleção em processo separado durou 439 ms e as quatro repetições duraram 523, 540, 616 e 644 ms. Banco, motor e transporte ficaram fora do cronômetro do seletor.
+
+O protótipo do aditivo também foi executado em `022f210`, com perfis sintéticos já distribuídos em quatro workers e transferência dos buffers. Em V2, as cinco amostras para 1.663 jogos tiveram máximos de 1.113 ms com todas as recomendações recalculadas, 592 ms recalculando uma em cada dez e 525 ms com recomendações preexistentes. Em cada repetição os três modos entregaram os mesmos fatos. O piloto de compatibilidade V1 usou o mesmo procedimento. Esse cronômetro excluiu busca de elencos, validação por carreira, escrita e interface. [Saída V1](benchmark-anexo-022f210-v1.txt) · [Saída V2](benchmark-anexo-022f210-v2.txt)
