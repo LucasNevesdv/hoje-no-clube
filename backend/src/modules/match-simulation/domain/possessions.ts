@@ -19,6 +19,7 @@ interface PossessionContext {
   readonly profiles: Readonly<Record<Side, TeamProfile>>;
   readonly random: MatchRandom;
   readonly score: CupScore;
+  readonly playerWeights: Float64Array;
   readonly minute: number;
   readonly second: number;
   readonly duration: number;
@@ -29,15 +30,29 @@ interface PossessionContext {
 function pickPlayer(
   players: readonly ActivePlayer[],
   weight: (player: ActivePlayer) => number,
-  random: MatchRandom
+  random: MatchRandom,
+  weights: Float64Array,
+  excludedOccurrenceId?: string
 ): ActivePlayer {
-  const weights = players.map(weight);
-  let cursor = draw(random) * weights.reduce((sum, value) => sum + value, 0);
-  for (const [index, player] of players.entries()) {
-    cursor -= weights[index]!;
+  let count = 0;
+  let lastEligible: ActivePlayer | undefined;
+  for (const player of players) {
+    if (player.id === excludedOccurrenceId) continue;
+    weights[count++] = weight(player);
+    lastEligible = player;
+  }
+  const point = draw(random);
+  // Preserve the order of the additions and the draw used by existing attempts.
+  let total = 0;
+  for (let index = 0; index < count; index++) total += weights[index]!;
+  let cursor = point * total;
+  let index = 0;
+  for (const player of players) {
+    if (player.id === excludedOccurrenceId) continue;
+    cursor -= weights[index++]!;
     if (cursor < 0) return player;
   }
-  return players[players.length - 1]!;
+  return lastEligible!;
 }
 
 function possessionOwner(context: PossessionContext, flow: PossessionFlow): {
@@ -61,7 +76,7 @@ function unchangedEdge(value: number): number {
 }
 
 export function playPossession(context: PossessionContext, flow: PossessionFlow): PossessionFlow {
-  const { fixture, teams, profiles, random, score, minute, second, duration, append, legacy } = context;
+  const { fixture, teams, profiles, random, score, minute, second, duration, append, legacy, playerWeights } = context;
   const { side, source, homeProbability, unclippedPossession } = possessionOwner(context, flow);
   const edge = legacy ? unchangedEdge : competitiveEdge;
   const opponent = opposite(side);
@@ -82,12 +97,12 @@ export function playPossession(context: PossessionContext, flow: PossessionFlow)
 
   const passer = pickPlayer(profile.outfield, p =>
     laneFit(p, zone) * (p.sector === "midfield" ? 3.6 : p.sector === "defence" ? 1.3 : 0.65) *
-    (0.4 + p.skills.pass), random);
-  const receiver = pickPlayer(profile.outfield.filter(p => p.id !== passer.id), p =>
+    (0.4 + p.skills.pass), random, playerWeights);
+  const receiver = pickPlayer(profile.outfield, p =>
     laneFit(p, zone) * (0.35 + p.skills.movement) * (0.3 + p.slot.y * 2.3) *
-    (p.sector === "attack" ? 2.15 : 1), random);
+    (p.sector === "attack" ? 2.15 : 1), random, playerWeights, passer.id);
   const marker = pickPlayer(defence.outfield, p =>
-    laneFit(p, zone, true) * (1.1 - p.slot.y * 0.65) * (0.4 + p.skills.screen), random);
+    laneFit(p, zone, true) * (1.1 - p.slot.y * 0.65) * (0.4 + p.skills.screen), random, playerWeights);
   const buildup = 0.56 * passer.skills.pass + 0.25 * receiver.skills.control + 0.19 * profile.control;
   const pressure = 0.56 * marker.skills.screen + 0.44 * defence.coverage;
   const buildupEdge = edge(buildup - pressure);
