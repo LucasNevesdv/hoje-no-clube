@@ -361,3 +361,9 @@ Regra mundial do vice elegível registrada nos sete catálogos. A conferência d
 PostgreSQL isolado, 399 ocorrências e 112 pares. TASK-006 confirmou 68 reaplicações, uma decisão anterior e 41 vínculos distintos nos grupos unidos. Outros 43 pares preservados. TASK-007 validou o país isolado, com histórico e com os sete anteriores, somando 1.452 títulos por ID. Controle negativo rejeitado com reference.club.
 
 Conferência complementar de 16 clubes ativos, 387 atletas antes de uma promoção, 26 perfis do San Juan com dois IDs reaproveitados, 24 clubes na fronteira, 141 jogos de Copa, 240 de liga e oito vagas continentais distintas. Sem simulação ou importação dos perfis adicionais. Detalhes no [relatório](../../entregas/DAT-008.md).
+
+## DAT-009 · Bósnia e Herzegovina · 29/12/2026
+
+Em PostgreSQL isolado, após as oito DAT anteriores, a TASK-006 aceitou 66 decisões novas e reconheceu as 66 reaplicações. A triagem cobre 192 pares, incluindo o vínculo triplo de Modić e 125 pares separados sem prova de identidade. Conferidos 660 registros, 605 vínculos efetivos e 39 reposições previstas em 18 clubes. Sem promoções executadas.
+
+As três tabelas oficiais conferem com os 329 resultados, considerando a dedução do Bratstvo uma vez. A TASK-007 aceitou o país isolado, com títulos por ID e consolidado com os oito anteriores, somando 1.593 títulos por ID. Controle negativo com reference.club. Auditoria complementar das fases de Copa, grupos da Srpska, vagas por entidade e dados históricos. Nenhuma simulação. [Relatório](../../entregas/DAT-009.md).

@@ -1,0 +1,4778 @@
+{
+  "countryId": "p_121bec10bc2d7e8a",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "historicalClubs": [
+    {
+      "name": "Brotnjo Čitluk",
+      "competitionId": "ba-top",
+      "seasonLabel": "1999/00",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihchamp.html",
+        "edition": "1999/00",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Modriča Maksima",
+      "competitionId": "ba-top",
+      "seasonLabel": "2007/08",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihchamp.html",
+        "edition": "2007/08",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Bosna Visoko",
+      "competitionId": "ba-cup",
+      "seasonLabel": "1998/99",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "1998/99",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Modriča Maksima",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2003/04",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "2003/04",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Orašje",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2005/06",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "2005/06",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Olimpik Sarajevo",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2014/15",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "2014/15",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Bosna Visoko",
+      "competitionId": "ba-super",
+      "seasonLabel": "1998/99",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "1998/99",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Grude",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2000/01",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bih01.html",
+        "edition": "2000/01",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Žepče",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2001/02",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bih02.html",
+        "edition": "2001/02",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Olimpik Sarajevo",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2008/09",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.nsfbih.ba/savez/o-savezu",
+        "edition": "2008/09",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Gradina Srebrenik",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2011/12",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.nsfbih.ba/savez/o-savezu",
+        "edition": "2011/12",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Mladost Doboj Kakanj",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2014/15",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.nsfbih.ba/savez/o-savezu",
+        "edition": "2014/15",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Metalleghe BSI Jajce",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2015/16",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.nsfbih.ba/savez/o-savezu",
+        "edition": "2015/16",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Sloga Simin Han",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2017/18",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.nsfbih.ba/savez/o-savezu",
+        "edition": "2017/18",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Olimpik Sarajevo",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2019/20",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.nsfbih.ba/vijesti/12823/takmicarska-sezona-20202021-u-prvoj-i-drugoj-ligi-fbih-pocinje-08.08.2020.-godine",
+        "edition": "2019/20",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Modriča Maksima",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2002/03",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bih03.html",
+        "edition": "2002/03",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Mladost Velika Obarska",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2012/13",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bih2013.html",
+        "edition": "2012/13",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Krupa",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2015/16",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bih2016.html",
+        "edition": "2015/16",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Krupa",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2019/20",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bih2020.html",
+        "edition": "2019/20",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Krupa",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2021/22",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bih2022.html",
+        "edition": "2021/22",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Krupa",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2022/23",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bih2023.html",
+        "edition": "2022/23",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Sloga Trn",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "1996/97",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "1996/97",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Rudar Ugljevik",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "1997/98",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "1997/98",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Rudar Ugljevik",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "1998/99",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "1998/99",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jedinstvo Brčko",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2002/03",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "2002/03",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Jedinstvo Brčko",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2004/05",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "2004/05",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Modriča Maksima",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2006/07",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "2006/07",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Krupa",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2021/22",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://lat.rtrs.tv/vijesti/vijest.php?id=473875",
+        "edition": "2021/22",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Boksit Milići",
+      "competitionId": "ba-rs-pre",
+      "seasonLabel": "1995/96",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihchamp.html",
+        "edition": "1995/96",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Rudar Ugljevik",
+      "competitionId": "ba-rs-pre",
+      "seasonLabel": "1996/97",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihchamp.html",
+        "edition": "1996/97",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Rudar Ugljevik",
+      "competitionId": "ba-rs-pre",
+      "seasonLabel": "1997/98",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihchamp.html",
+        "edition": "1997/98",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Boksit Milići",
+      "competitionId": "ba-rs-pre",
+      "seasonLabel": "1999/00",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihchamp.html",
+        "edition": "1999/00",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Ljubuški",
+      "competitionId": "ba-hb-cup",
+      "seasonLabel": "1994/95",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "1994/95",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Ljubuški",
+      "competitionId": "ba-hb-cup",
+      "seasonLabel": "1995/96",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "1995/96",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Troglav Livno",
+      "competitionId": "ba-hb-cup",
+      "seasonLabel": "1996/97",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "1996/97",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Orašje",
+      "competitionId": "ba-hb-cup",
+      "seasonLabel": "1997/98",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "1997/98",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Brotnjo Čitluk",
+      "competitionId": "ba-hb-cup",
+      "seasonLabel": "1998/99",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "1998/99",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Kiseljak",
+      "competitionId": "ba-hb-cup",
+      "seasonLabel": "1999/00",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihcuphist.html",
+        "edition": "1999/00",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Bosna Visoko",
+      "competitionId": "ba-nsbih-regional",
+      "seasonLabel": "1997/98",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/bihchamp.html",
+        "edition": "1997/98",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "linkToCurrentClub": false
+    }
+  ],
+  "coverage": {
+    "scope": "Séries nacionais e das entidades, arquivos regionais e títulos iugoslavos dos clubes bósnios. Critérios e fronteiras históricas descritos nas notas.",
+    "lineage": [
+      {
+        "note": "A série nacional segue os campeões reconhecidos pela NSBiH desde 1994/95. Em 1997/98 e 1999/00, Željezničar e Brotnjo venceram as decisões nacionais. Bosna Visoko e Jedinstvo Bihać venceram suas ligas regionais. Em 1998/99, a decisão foi cancelada e o Sarajevo recebeu o título nacional uma única vez.",
+        "sources": [
+          "https://rsssf.org/tablesb/bihchamp.html"
+        ]
+      },
+      {
+        "note": "A liga e a copa da Herceg-Bosna têm séries regionais próprias. Os cinco títulos de liga de 1993/94 a 1997/98 pertencem ao Široki Brijeg, anteriormente chamado Mladost Dubint e Mladost. As duas conquistas seguintes pertencem ao Posušje.",
+        "sources": [
+          "https://rsssf.org/tablesb/bihchamp.html",
+          "https://rsssf.org/tablesb/bihcuphist.html",
+          "https://www.nk-sirokibrijeg.com/index.php/hr/novosti/vijesti/1507-25-godina-od-povijesne-prve-titule-prvaka-herceg-bosne-",
+          "https://nk-sirokibrijeg.com/docs/press_zlatne_godine.pdf#page=148"
+        ]
+      },
+      {
+        "note": "A Prva liga da Republika Srpska teve sete temporadas independentes até 2001/02. Desde 2002/03, vale como segundo nível. O Borac soma um título no primeiro período e quatro no segundo. O BSK de Banja Luka venceu pela primeira vez em 2025/26.",
+        "sources": [
+          "https://rsssf.org/tablesb/bihchamp.html",
+          "https://lat.rtrs.tv/vijesti/vijest.php?id=518224",
+          "https://fsrs.org/sr-BA/vijesti-clanak/%D0%B1%D1%81%D0%BA-%D0%BD%D0%BE%D0%B2%D0%B8-%D1%88%D0%B0%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD-%D1%80%D0%B5%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B5-%D1%81%D1%80%D0%BF%D1%81%D0%BA%D0%B5.html"
+        ]
+      },
+      {
+        "note": "Os dois primeiros campeões da segunda divisão da Federação foram Grude e Žepče. O histórico organizado pela NS FBiH começa em 2002/03. O campeão da temporada permanece na galeria mesmo quando outro clube ocupa a vaga de acesso.",
+        "sources": [
+          "https://rsssf.org/tablesb/bih01.html",
+          "https://rsssf.org/tablesb/bih02.html",
+          "https://www.nsfbih.ba/savez/o-savezu",
+          "https://www.nsfbih.ba/vijesti/13631/foto-urucene-medalje-i-pehar-nk-stupcanica-za-prvaka-wwin-prve-lige-federacije-bih",
+          "https://nsfbih.ba/vijesti/13854/nk-celik-zenica-prvak-wwin-prve-lige-federacije-bih"
+        ]
+      },
+      {
+        "note": "A copa nacional tem um vencedor por edição. Sarajevo em 1997/98 e Bosna Visoko em 1998/99 aparecem uma vez cada, ainda que constem em duas listas da RSSSF. As copas nacional e da Republika Srpska de 2019/20 foram interrompidas sem campeão. A fase final da Copa da Federação classifica vários clubes à copa nacional e não gera um campeão único.",
+        "sources": [
+          "https://rsssf.org/tablesb/bihcuphist.html",
+          "https://www.nsfbih.ba/vijesti/13895/zrijeb-kupa-ns-federacije-bih",
+          "https://nsfbih.ba/vijesti/13897/izvrsen-zrijeb-parova-kupa-ns-federacije-bih"
+        ]
+      },
+      {
+        "note": "A Supercopa usa a temporada que conferiu a vaga. O Željezničar reconhece os títulos de 1998, 2000 e 2001, o último pela dobradinha. O Zrinjski ganhou as edições de 2023/24 e 2024/25, disputadas em maio de 2025 e março de 2026. A edição de 2025/26 entre Borac e Zrinjski foi adiada e está sem campeão registrado no corte.",
+        "sources": [
+          "https://rsssf.org/tablesb/bihcuphist.html",
+          "https://fkzeljeznicar.ba/klub/opce-informacije/",
+          "https://en.wikipedia.org/wiki/Supercup_of_Bosnia_and_Herzegovina",
+          "https://www.nfsbih.ba/vijesti/nogomet-m/wwin-liga-bih/zrinjskom-trofej-superkupa/",
+          "https://www.nfsbih.ba/vijesti/odgodena-utakmica-superkupa-bosne-i-hercegovine/"
+        ]
+      },
+      {
+        "note": "Os registros iugoslavos abrangem os títulos de elite e da copa nacional conquistados por clubes da base bósnia. Sarajevo e Željezničar ganharam a liga. Velež Mostar e Borac Banja Luka ganharam a copa. Esses troféus são separados dos bósnios.",
+        "sources": [
+          "https://rsssf.org/tablesj/joegchamp.html",
+          "https://rsssf.org/tablesj/joegcuphist.html"
+        ]
+      },
+      {
+        "note": "Foram distinguidos Velež Mostar e Velež Nevesinje, Zvijezda Gradačac e Zvijezda 09, Radnik Bijeljina e Radnik Hadžići, Jedinstvo Bihać e Jedinstvo Brčko, além de Sloga Doboj, Sloga Trn e Sloga Simin Han. A grafia Slavia Istočno Sarajevo da copa de 2008/09 corresponde ao FK Slavija.",
+        "sources": [
+          "https://rsssf.org/tablesb/bihcuphist.html",
+          "https://rsssf.org/tablesb/bihchamp.html",
+          "https://www.nsfbih.ba/savez/o-savezu",
+          "https://rsssf.org/tablesb/bih2018.html",
+          "https://lat.rtrs.tv/vijesti/vijest.php?id=557105"
+        ]
+      }
+    ],
+    "decisionRef": "DAT-009-Lucas-2026-12-29"
+  },
+  "history": [
+    {
+      "id": "ba-top-1994-95-title-c_0820a78e337fcfbc",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0820a78e337fcfbc"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-1995-96-title-c_0820a78e337fcfbc",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0820a78e337fcfbc"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "1995/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-1996-97-title-c_0820a78e337fcfbc",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0820a78e337fcfbc"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "1996/97",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-1997-98-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "1997/98",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-1998-99-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "1998/99",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2000-01-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2000/01",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2001-02-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2001/02",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2002-03-title-c_5d82d5c7b1975ffa",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5d82d5c7b1975ffa"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2002/03",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2002/03",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2003-04-title-c_39cbf02e031950a1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_39cbf02e031950a1"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2003/04",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2004-05-title-c_a8895dc0fc86354e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8895dc0fc86354e"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2004/05",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2005-06-title-c_39cbf02e031950a1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_39cbf02e031950a1"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2005/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2006-07-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2006/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2008-09-title-c_a8895dc0fc86354e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8895dc0fc86354e"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2008/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2009-10-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2010-11-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2011-12-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2011/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2012-13-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2013-14-title-c_a8895dc0fc86354e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8895dc0fc86354e"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2014-15-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2015-16-title-c_a8895dc0fc86354e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8895dc0fc86354e"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2016-17-title-c_a8895dc0fc86354e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8895dc0fc86354e"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2017-18-title-c_a8895dc0fc86354e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8895dc0fc86354e"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2018-19-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2019-20-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2019/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2020-21-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2021-22-title-c_a8895dc0fc86354e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8895dc0fc86354e"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2022-23-title-c_a8895dc0fc86354e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8895dc0fc86354e"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2023-24-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2024-25-title-c_a8895dc0fc86354e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8895dc0fc86354e"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-top-2025-26-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-top",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nfsbih.ba/vijesti/nogomet-m/wwin-liga-bih/trofej-za-fudbalere-borca/",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-1994-95-title-c_0820a78e337fcfbc",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0820a78e337fcfbc"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-1995-96-title-c_0820a78e337fcfbc",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0820a78e337fcfbc"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "1995/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-1996-97-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "1996/97",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-1997-98-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "1997/98",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-1999-00-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2000-01-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2000/01",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2001-02-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2001/02",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2002-03-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2002/03",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2002/03",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2004-05-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2004/05",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2006-07-title-c_39cbf02e031950a1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_39cbf02e031950a1"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2006/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2007-08-title-c_a8895dc0fc86354e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8895dc0fc86354e"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2007/08",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2008-09-title-c_d5d4396deb9ddc76",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d5d4396deb9ddc76"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2008/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2009-10-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2010-11-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2011-12-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2011/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2012-13-title-c_39cbf02e031950a1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_39cbf02e031950a1"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2013-14-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2015-16-title-c_5a4f9922713bd6fb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5a4f9922713bd6fb"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2016-17-title-c_39cbf02e031950a1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_39cbf02e031950a1"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2017-18-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2018-19-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2020-21-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2021-22-title-c_5504ea78161b13bf",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5504ea78161b13bf"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2022-23-title-c_a8895dc0fc86354e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8895dc0fc86354e"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2023-24-title-c_a8895dc0fc86354e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8895dc0fc86354e"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2024-25-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-cup-2025-26-title-c_a8895dc0fc86354e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8895dc0fc86354e"
+      },
+      "metric": "title",
+      "competitionId": "ba-cup",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nfsbih.ba/vijesti/nogomet-m/kup-bih-m/hsk-zrinjski-pobjednik-je-kupa-bosne-i-hercegovine/",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-super-1996-97-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-super",
+      "seasonLabel": "1996/97",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-super-1997-98-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-super",
+      "seasonLabel": "1997/98",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-super-1999-00-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-super",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-super-2000-01-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-super",
+      "seasonLabel": "2000/01",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://media.fkzeljeznicar.ba/2020/06/FK-%C5%BDELJEZNI%C4%8CAR-s-potpisima.pdf-Revizorski-izvje%C5%A1taj.pdf#page=8",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-super-2023-24-title-c_a8895dc0fc86354e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8895dc0fc86354e"
+      },
+      "metric": "title",
+      "competitionId": "ba-super",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-super-2024-25-title-c_a8895dc0fc86354e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a8895dc0fc86354e"
+      },
+      "metric": "title",
+      "competitionId": "ba-super",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nfsbih.ba/vijesti/nogomet-m/wwin-liga-bih/zrinjskom-trofej-superkupa/",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2002-03-title-c_221e37532668063e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_221e37532668063e"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2002/03",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nsfbih.ba/savez/o-savezu",
+            "edition": "2002/03",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2003-04-title-c_9c26b012a5c4f30a",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9c26b012a5c4f30a"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2003/04",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nsfbih.ba/savez/o-savezu",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2004-05-title-c_a40876db38430a55",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a40876db38430a55"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2004/05",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nsfbih.ba/savez/o-savezu",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2005-06-title-c_5504ea78161b13bf",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5504ea78161b13bf"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2005/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nsfbih.ba/savez/o-savezu",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2006-07-title-c_221e37532668063e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_221e37532668063e"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2006/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nsfbih.ba/savez/o-savezu",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2007-08-title-c_0eac0c4c377f387d",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0eac0c4c377f387d"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2007/08",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nsfbih.ba/savez/o-savezu",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2009-10-title-c_9c26b012a5c4f30a",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9c26b012a5c4f30a"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nsfbih.ba/savez/o-savezu",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2010-11-title-c_a87a6f4d0e03e097",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a87a6f4d0e03e097"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nsfbih.ba/savez/o-savezu",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2012-13-title-c_554ec6d4576f3a54",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_554ec6d4576f3a54"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nsfbih.ba/savez/o-savezu",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2013-14-title-c_2548136bd174e50b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2548136bd174e50b"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nsfbih.ba/savez/o-savezu",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2016-17-title-c_a87a6f4d0e03e097",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a87a6f4d0e03e097"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nsfbih.ba/savez/o-savezu",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2018-19-title-c_5504ea78161b13bf",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5504ea78161b13bf"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nsfbih.ba/savez/o-savezu",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2020-21-title-c_707d46360a27d25b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_707d46360a27d25b"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih2021.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2021-22-title-c_62b7ea3dc026fdab",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_62b7ea3dc026fdab"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih2022.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2022-23-title-c_a87a6f4d0e03e097",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a87a6f4d0e03e097"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nsfbih.ba/vijesti/13256/nk-gosk-urucen-pehar-i-medalje-za-osvojenu-titulu-prvaka-mtel-prve-lige-fbih",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2023-24-title-c_2548136bd174e50b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2548136bd174e50b"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih2024.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2024-25-title-c_d8664b3cdbcba776",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d8664b3cdbcba776"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.nsfbih.ba/vijesti/13631/foto-urucene-medalje-i-pehar-nk-stupcanica-za-prvaka-wwin-prve-lige-federacije-bih",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-fbih-2025-26-title-c_0820a78e337fcfbc",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0820a78e337fcfbc"
+      },
+      "metric": "title",
+      "competitionId": "ba-fbih",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://nsfbih.ba/vijesti/13854/nk-celik-zenica-prvak-wwin-prve-lige-federacije-bih",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2003-04-title-c_d5d4396deb9ddc76",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d5d4396deb9ddc76"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2003/04",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih04.html",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2004-05-title-c_5a4f9922713bd6fb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5a4f9922713bd6fb"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2004/05",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih05.html",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2005-06-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2005/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih06.html",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2006-07-title-c_aff8a3b56dabd5a5",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_aff8a3b56dabd5a5"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2006/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih07.html",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2007-08-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2007/08",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih08.html",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2008-09-title-c_d461c2c4ebb906ae",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d461c2c4ebb906ae"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2008/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih09.html",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2009-10-title-c_38d3562b8bea9914",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_38d3562b8bea9914"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih2010.html",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2010-11-title-c_083e692c67b1a070",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_083e692c67b1a070"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih2011.html",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2011-12-title-c_5a4f9922713bd6fb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5a4f9922713bd6fb"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2011/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih2012.html",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2013-14-title-c_38d3562b8bea9914",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_38d3562b8bea9914"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih2014.html",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2014-15-title-c_d461c2c4ebb906ae",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d461c2c4ebb906ae"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih2015.html",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2016-17-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih2017.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2017-18-title-c_97059b26a8be6ffb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_97059b26a8be6ffb"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih2018.html",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2018-19-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih2019.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2020-21-title-c_d461c2c4ebb906ae",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d461c2c4ebb906ae"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih2021.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2023-24-title-c_5a4f9922713bd6fb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5a4f9922713bd6fb"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih2024.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2024-25-title-c_aff8a3b56dabd5a5",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_aff8a3b56dabd5a5"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bih2025.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-2025-26-title-c_bf3d044fb4c74dbd",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_bf3d044fb4c74dbd"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://fsrs.org/sr-BA/vijesti-clanak/%D0%B1%D1%81%D0%BA-%D0%BD%D0%BE%D0%B2%D0%B8-%D1%88%D0%B0%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD-%D1%80%D0%B5%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B5-%D1%81%D1%80%D0%BF%D1%81%D0%BA%D0%B5.html",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-1993-94-title-c_083e692c67b1a070",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_083e692c67b1a070"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "1993/94",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-1994-95-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-1995-96-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "1995/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-1999-00-title-c_083e692c67b1a070",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_083e692c67b1a070"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2000-01-title-c_083e692c67b1a070",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_083e692c67b1a070"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2000/01",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2001-02-title-c_5d82d5c7b1975ffa",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5d82d5c7b1975ffa"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2001/02",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2003-04-title-c_5d82d5c7b1975ffa",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5d82d5c7b1975ffa"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2003/04",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2005-06-title-c_d5d4396deb9ddc76",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d5d4396deb9ddc76"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2005/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2007-08-title-c_d5d4396deb9ddc76",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d5d4396deb9ddc76"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2007/08",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2008-09-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2008/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2009-10-title-c_5a4f9922713bd6fb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5a4f9922713bd6fb"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2010-11-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2011-12-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2011/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2012-13-title-c_5a4f9922713bd6fb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5a4f9922713bd6fb"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2013-14-title-c_5a4f9922713bd6fb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5a4f9922713bd6fb"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2014-15-title-c_d461c2c4ebb906ae",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d461c2c4ebb906ae"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2015-16-title-c_5a4f9922713bd6fb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5a4f9922713bd6fb"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2016-17-title-c_5a4f9922713bd6fb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5a4f9922713bd6fb"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2017-18-title-c_5a4f9922713bd6fb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5a4f9922713bd6fb"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2018-19-title-c_5a4f9922713bd6fb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5a4f9922713bd6fb"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihcuphist.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2020-21-title-c_5d82d5c7b1975ffa",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5d82d5c7b1975ffa"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://meridiansport.ba/fudbal/krupa-ponovo-nije-uspjela-leotar-prvak-kupa-republike-srpske/",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2022-23-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://lat.rtrs.tv/vijesti/vijest.php?id=518224",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2023-24-title-c_97059b26a8be6ffb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_97059b26a8be6ffb"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://lat.rtrs.tv/vijesti/vijest.php?id=557105",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2024-25-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://lat.rtrs.tv/vijesti/vijest.php?id=601921",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-cup-2025-26-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-cup",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://lat.rtrs.tv/vijesti/vijest.php?id=646341",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-pre-1998-99-title-c_5a4f9922713bd6fb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5a4f9922713bd6fb"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-pre",
+      "seasonLabel": "1998/99",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-pre-2000-01-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-pre",
+      "seasonLabel": "2000/01",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-rs-pre-2001-02-title-c_5d82d5c7b1975ffa",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5d82d5c7b1975ffa"
+      },
+      "metric": "title",
+      "competitionId": "ba-rs-pre",
+      "seasonLabel": "2001/02",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-hb-top-1993-94-title-c_39cbf02e031950a1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_39cbf02e031950a1"
+      },
+      "metric": "title",
+      "competitionId": "ba-hb-top",
+      "seasonLabel": "1993/94",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-hb-top-1994-95-title-c_39cbf02e031950a1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_39cbf02e031950a1"
+      },
+      "metric": "title",
+      "competitionId": "ba-hb-top",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-hb-top-1995-96-title-c_39cbf02e031950a1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_39cbf02e031950a1"
+      },
+      "metric": "title",
+      "competitionId": "ba-hb-top",
+      "seasonLabel": "1995/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-hb-top-1996-97-title-c_39cbf02e031950a1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_39cbf02e031950a1"
+      },
+      "metric": "title",
+      "competitionId": "ba-hb-top",
+      "seasonLabel": "1996/97",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-hb-top-1997-98-title-c_39cbf02e031950a1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_39cbf02e031950a1"
+      },
+      "metric": "title",
+      "competitionId": "ba-hb-top",
+      "seasonLabel": "1997/98",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-hb-top-1998-99-title-c_707d46360a27d25b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_707d46360a27d25b"
+      },
+      "metric": "title",
+      "competitionId": "ba-hb-top",
+      "seasonLabel": "1998/99",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-hb-top-1999-00-title-c_707d46360a27d25b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_707d46360a27d25b"
+      },
+      "metric": "title",
+      "competitionId": "ba-hb-top",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-nsbih-regional-1999-00-title-c_a40876db38430a55",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a40876db38430a55"
+      },
+      "metric": "title",
+      "competitionId": "ba-nsbih-regional",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/bihchamp.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-yu-top-1966-67-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-yu-top",
+      "seasonLabel": "1966/67",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesj/joegchamp.html",
+            "edition": "1966/67",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-yu-top-1971-72-title-c_810d2b56a6cdee36",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_810d2b56a6cdee36"
+      },
+      "metric": "title",
+      "competitionId": "ba-yu-top",
+      "seasonLabel": "1971/72",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesj/joegchamp.html",
+            "edition": "1971/72",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-yu-top-1984-85-title-c_45e4d9f9f808cac6",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_45e4d9f9f808cac6"
+      },
+      "metric": "title",
+      "competitionId": "ba-yu-top",
+      "seasonLabel": "1984/85",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesj/joegchamp.html",
+            "edition": "1984/85",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-yu-cup-1980-81-title-c_5504ea78161b13bf",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5504ea78161b13bf"
+      },
+      "metric": "title",
+      "competitionId": "ba-yu-cup",
+      "seasonLabel": "1980/81",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesj/joegcuphist.html",
+            "edition": "1980/81",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-yu-cup-1985-86-title-c_5504ea78161b13bf",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5504ea78161b13bf"
+      },
+      "metric": "title",
+      "competitionId": "ba-yu-cup",
+      "seasonLabel": "1985/86",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesj/joegcuphist.html",
+            "edition": "1985/86",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-yu-cup-1987-88-title-c_f780b5cabf85fa05",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_f780b5cabf85fa05"
+      },
+      "metric": "title",
+      "competitionId": "ba-yu-cup",
+      "seasonLabel": "1987/88",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesj/joegcuphist.html",
+            "edition": "1987/88",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    }
+  ],
+  "scoringRecords": {
+    "scope": "Gols publicados na pausa de inverno de 2026/27. Registros nominais de competição, sem criar atletas, substituir o clube do JSON ou atribuir gols por semelhança de nome. Não somar gols contra à artilharia. Ausência de nome não equivale a zero.",
+    "consultedAt": "2026-12-29",
+    "series": [
+      {
+        "editionId": "ba-top-2026",
+        "rounds": 18,
+        "url": "https://www.nfsbih.ba/takmicenja/nogomet-muskarci/wwin-liga-bih/lista-strijelaca-wwin-lige-bih/",
+        "goals": [
+          {
+            "sourceName": "Bilbija Nemanja",
+            "goals": 13
+          },
+          {
+            "sourceName": "Ilić Antonio",
+            "goals": 11
+          },
+          {
+            "sourceName": "Teodorović Danilo",
+            "goals": 10
+          },
+          {
+            "sourceName": "Juričić Luka",
+            "goals": 9
+          },
+          {
+            "sourceName": "Barišić Bartol",
+            "goals": 8
+          },
+          {
+            "sourceName": "Ćuže Mario",
+            "goals": 8
+          },
+          {
+            "sourceName": "Deket Matej",
+            "goals": 8
+          },
+          {
+            "sourceName": "Mašić Anes",
+            "goals": 7
+          },
+          {
+            "sourceName": "Čavić David",
+            "goals": 6
+          },
+          {
+            "sourceName": "Marčetić Stefan",
+            "goals": 6
+          },
+          {
+            "sourceName": "Elezi Agon",
+            "goals": 5
+          },
+          {
+            "sourceName": "Matić Filip",
+            "goals": 5
+          },
+          {
+            "sourceName": "Fernandez Serrano Ruben",
+            "goals": 5
+          },
+          {
+            "sourceName": "Pascual Urbon Abel",
+            "goals": 4
+          },
+          {
+            "sourceName": "Mikić Leo",
+            "goals": 4
+          },
+          {
+            "sourceName": "Husković Muharem",
+            "goals": 4
+          },
+          {
+            "sourceName": "Hiroš Amer",
+            "goals": 3
+          },
+          {
+            "sourceName": "Roguljić Ante",
+            "goals": 3
+          },
+          {
+            "sourceName": "Markovina Bartul",
+            "goals": 3
+          },
+          {
+            "sourceName": "Romera Andujar Daniel",
+            "goals": 3
+          },
+          {
+            "sourceName": "Kyeremeh Francis",
+            "goals": 3
+          },
+          {
+            "sourceName": "Keranović Nedim",
+            "goals": 3
+          },
+          {
+            "sourceName": "Šarkić Oliver",
+            "goals": 3
+          },
+          {
+            "sourceName": "Piloto De Oliveira Rodrigo",
+            "goals": 3
+          },
+          {
+            "sourceName": "Herera Kardona Sebastijan",
+            "goals": 3
+          },
+          {
+            "sourceName": "Bradonjić Vladimir",
+            "goals": 3
+          },
+          {
+            "sourceName": "Hrvanović Aldin",
+            "goals": 2
+          },
+          {
+            "sourceName": "Mešić Aldin",
+            "goals": 2
+          },
+          {
+            "sourceName": "Pejić Aleksa",
+            "goals": 2
+          },
+          {
+            "sourceName": "Aganspahić Almir",
+            "goals": 2
+          },
+          {
+            "sourceName": "Caraballo Florez Ricardo Andres",
+            "goals": 2
+          },
+          {
+            "sourceName": "Hrkać Ante",
+            "goals": 2
+          },
+          {
+            "sourceName": "Ijoma Anthony",
+            "goals": 2
+          },
+          {
+            "sourceName": "Ivančić Antonio",
+            "goals": 2
+          },
+          {
+            "sourceName": "Virgili Fernandez David",
+            "goals": 2
+          },
+          {
+            "sourceName": "Vuković David",
+            "goals": 2
+          },
+          {
+            "sourceName": "Vidić Dejan",
+            "goals": 2
+          },
+          {
+            "sourceName": "Dizdarević Denis",
+            "goals": 2
+          },
+          {
+            "sourceName": "Ghorzi Mohamed Faiz",
+            "goals": 2
+          },
+          {
+            "sourceName": "Gogić Faruk",
+            "goals": 2
+          },
+          {
+            "sourceName": "Cunha Geraldo Gabriel",
+            "goals": 2
+          },
+          {
+            "sourceName": "Cueto Suarez Javier",
+            "goals": 2
+          },
+          {
+            "sourceName": "Perić Karlo",
+            "goals": 2
+          },
+          {
+            "sourceName": "Henrique Guedes Luiz",
+            "goals": 2
+          },
+          {
+            "sourceName": "Rahimić Mahir",
+            "goals": 2
+          },
+          {
+            "sourceName": "Stojanović Nino",
+            "goals": 2
+          },
+          {
+            "sourceName": "Klenpić Ognjen",
+            "goals": 2
+          },
+          {
+            "sourceName": "Radošević Ognjen",
+            "goals": 2
+          },
+          {
+            "sourceName": "Moya Martinez Victor",
+            "goals": 2
+          },
+          {
+            "sourceName": "Nukić Ajdin",
+            "goals": 1
+          },
+          {
+            "sourceName": "Redžić Ajdin",
+            "goals": 1
+          },
+          {
+            "sourceName": "Korora Aldian",
+            "goals": 1
+          },
+          {
+            "sourceName": "Subić Aleksandar",
+            "goals": 1
+          },
+          {
+            "sourceName": "Mašetić Amer",
+            "goals": 1
+          },
+          {
+            "sourceName": "Omerović Anes",
+            "goals": 1
+          },
+          {
+            "sourceName": "Galešić Antonio",
+            "goals": 1
+          },
+          {
+            "sourceName": "Konate Ateef",
+            "goals": 1
+          },
+          {
+            "sourceName": "Tatar Benjamin",
+            "goals": 1
+          },
+          {
+            "sourceName": "Dimitrić Božidar",
+            "goals": 1
+          },
+          {
+            "sourceName": "Cipetić Branimir",
+            "goals": 1
+          },
+          {
+            "sourceName": "Jenjić Bruno",
+            "goals": 1
+          },
+          {
+            "sourceName": "Lagumdžija Dan",
+            "goals": 1
+          },
+          {
+            "sourceName": "Milošević Deni",
+            "goals": 1
+          },
+          {
+            "sourceName": "Puce Dženan",
+            "goals": 1
+          },
+          {
+            "sourceName": "Sijamija Dževad",
+            "goals": 1
+          },
+          {
+            "sourceName": "Dragović Eldar",
+            "goals": 1
+          },
+          {
+            "sourceName": "Šarić Ivan",
+            "goals": 1
+          },
+          {
+            "sourceName": "Horić Kenan",
+            "goals": 1
+          },
+          {
+            "sourceName": "Čuić Mario",
+            "goals": 1
+          },
+          {
+            "sourceName": "Maurelo Del Huerto Mario",
+            "goals": 1
+          },
+          {
+            "sourceName": "Matić Marko",
+            "goals": 1
+          },
+          {
+            "sourceName": "Barać Mateo",
+            "goals": 1
+          },
+          {
+            "sourceName": "Andačić Mateo",
+            "goals": 1
+          },
+          {
+            "sourceName": "Savić Milan",
+            "goals": 1
+          },
+          {
+            "sourceName": "Savić Miloš",
+            "goals": 1
+          },
+          {
+            "sourceName": "Đurasek Neven",
+            "goals": 1
+          },
+          {
+            "sourceName": "Đajić Pavle",
+            "goals": 1
+          },
+          {
+            "sourceName": "Mamić Petar",
+            "goals": 1
+          },
+          {
+            "sourceName": "Faraj Samy",
+            "goals": 1
+          },
+          {
+            "sourceName": "Pidro Selmir",
+            "goals": 1
+          },
+          {
+            "sourceName": "Savić Stefan",
+            "goals": 1
+          },
+          {
+            "sourceName": "Tomić Tomislav",
+            "goals": 1
+          },
+          {
+            "sourceName": "Jović Toni",
+            "goals": 1
+          },
+          {
+            "sourceName": "Salčin Đani",
+            "goals": 1
+          },
+          {
+            "sourceName": "Ćosić Đorđe",
+            "goals": 1
+          }
+        ],
+        "ownGoals": [
+          {
+            "sourceName": "Karačić Goran",
+            "ownGoals": 1
+          },
+          {
+            "sourceName": "Karamarko Marin",
+            "ownGoals": 1
+          },
+          {
+            "sourceName": "Stevanović Miladin",
+            "ownGoals": 1
+          }
+        ]
+      },
+      {
+        "editionId": "ba-fbih-2026",
+        "rounds": 15,
+        "coverage": "Recorte de artilheiros com contagem corroborada. O total de Ali considera os dez gols até a 12ª rodada, o pênalti da 13ª e o gol da 15ª. Não extrapolar para os demais.",
+        "sources": [
+          "https://travnik.ba/faris-djelilbasic-i-ali-medjuseljac-predvode-listu-strijelaca-prve-lige/",
+          "https://meridiansport.ba/bh-sport/najbolji-strijelac-prva-liga-fbih/",
+          "https://bihacdanas.ba/sport/jedinstvo-savladalo-stupcanicu-3-2-odlucio-penal-meduseljca/",
+          "https://sportsport.ba/fudbal/prva-liga-lista-strijelaca/534913"
+        ],
+        "goals": [
+          {
+            "sourceName": "Faris Đelilbašić",
+            "sourceClub": "Travnik",
+            "goals": 12
+          },
+          {
+            "sourceName": "Ali Međuseljac",
+            "sourceClub": "Jedinstvo Bihać",
+            "goals": 12
+          },
+          {
+            "sourceName": "Mirzad Mehanović",
+            "sourceClub": "Sloboda Tuzla",
+            "goals": 9
+          },
+          {
+            "sourceName": "Mak Varešanović",
+            "sourceClub": "Stupčanica Olovo",
+            "goals": 8
+          }
+        ]
+      },
+      {
+        "editionId": "ba-rs-2026",
+        "rounds": 17,
+        "url": "https://fsrs.org/prva-liga?prikaz=strijelci",
+        "goals": [
+          {
+            "sourceName": "Шикањић Милан",
+            "sourceClub": "ФК Лакташи",
+            "goals": 19
+          },
+          {
+            "sourceName": "Велинов Душан",
+            "sourceClub": "ФК Романија",
+            "goals": 14
+          },
+          {
+            "sourceName": "Кнежевић Арсен",
+            "sourceClub": "ФК Лакташи",
+            "goals": 11
+          },
+          {
+            "sourceName": "Аћимовић Милош",
+            "sourceClub": "ФК Леотар",
+            "goals": 8
+          },
+          {
+            "sourceName": "Богданић Сергеј",
+            "sourceClub": "ФК Леотар",
+            "goals": 8
+          },
+          {
+            "sourceName": "Цмиљановић Сретен",
+            "sourceClub": "ФК Леотар",
+            "goals": 8
+          },
+          {
+            "sourceName": "Стјепић Лазар",
+            "sourceClub": "ФК Славија",
+            "goals": 7
+          },
+          {
+            "sourceName": "Драшковић Срђан",
+            "sourceClub": "ФК Вележ",
+            "goals": 6
+          },
+          {
+            "sourceName": "Јаћимовић Огњен",
+            "sourceClub": "ФК Омарска",
+            "goals": 6
+          },
+          {
+            "sourceName": "Перовић Милош",
+            "sourceClub": "ФК Лакташи",
+            "goals": 6
+          },
+          {
+            "sourceName": "Радуловић Лука",
+            "sourceClub": "ФК Рудар",
+            "goals": 6
+          },
+          {
+            "sourceName": "Росић Бранко",
+            "sourceClub": "ФК Поткозарје",
+            "goals": 6
+          },
+          {
+            "sourceName": "Стевић Урош",
+            "sourceClub": "ФК Мајевица",
+            "goals": 6
+          },
+          {
+            "sourceName": "Асентић Лука",
+            "sourceClub": "ФК Фамос",
+            "goals": 5
+          },
+          {
+            "sourceName": "Драгичевић Милош",
+            "sourceClub": "ФК Звијезда 09",
+            "goals": 5
+          },
+          {
+            "sourceName": "Гаћеша Ђорђе",
+            "sourceClub": "ФК Омарска",
+            "goals": 5
+          },
+          {
+            "sourceName": "Јањић Стефан",
+            "sourceClub": "ФК Дрина",
+            "goals": 5
+          },
+          {
+            "sourceName": "Марковић Марио",
+            "sourceClub": "ФК Романија",
+            "goals": 5
+          },
+          {
+            "sourceName": "Микан Михајло",
+            "sourceClub": "ФК Дрина",
+            "goals": 5
+          },
+          {
+            "sourceName": "Милинковић Никола",
+            "sourceClub": "ФК Дрина",
+            "goals": 5
+          },
+          {
+            "sourceName": "Тешић Вук",
+            "sourceClub": "ФК Мајевица",
+            "goals": 5
+          },
+          {
+            "sourceName": "Тревон Брајан",
+            "sourceClub": "ФК Мајевица",
+            "goals": 5
+          },
+          {
+            "sourceName": "Албијанић Милорад",
+            "sourceClub": "ФК Леотар",
+            "goals": 4
+          },
+          {
+            "sourceName": "Бабић Марко",
+            "sourceClub": "ФК Козара",
+            "goals": 4
+          },
+          {
+            "sourceName": "Балић Аимар",
+            "sourceClub": "ФК Фамос",
+            "goals": 4
+          },
+          {
+            "sourceName": "Барац Петар",
+            "sourceClub": "ФК Рудар",
+            "goals": 4
+          },
+          {
+            "sourceName": "Батар Бојан",
+            "sourceClub": "ФК Рудар",
+            "goals": 4
+          },
+          {
+            "sourceName": "Бобић Лука",
+            "sourceClub": "ФК Поткозарје",
+            "goals": 4
+          },
+          {
+            "sourceName": "Драгутиновић Немања",
+            "sourceClub": "ФК Дрина",
+            "goals": 4
+          },
+          {
+            "sourceName": "Китић Давид",
+            "sourceClub": "ФК Лакташи",
+            "goals": 4
+          },
+          {
+            "sourceName": "Пекија Немања",
+            "sourceClub": "ФК Рудар",
+            "goals": 4
+          },
+          {
+            "sourceName": "Шкорић Огњен",
+            "sourceClub": "ФК Козара",
+            "goals": 4
+          },
+          {
+            "sourceName": "Бардак Марко",
+            "sourceClub": "ФК Мајевица",
+            "goals": 3
+          },
+          {
+            "sourceName": "Ерић Данијел",
+            "sourceClub": "ФК Дрина",
+            "goals": 3
+          },
+          {
+            "sourceName": "Ковач Лука",
+            "sourceClub": "ФК Поткозарје",
+            "goals": 3
+          },
+          {
+            "sourceName": "Мандић Владан",
+            "sourceClub": "ФК Славија",
+            "goals": 3
+          },
+          {
+            "sourceName": "Марковић Бојан",
+            "sourceClub": "ФК Козара",
+            "goals": 3
+          },
+          {
+            "sourceName": "Мундо Да Роша Желсон Карлос",
+            "sourceClub": "ФК Леотар",
+            "goals": 3
+          },
+          {
+            "sourceName": "Остојић Стеван",
+            "sourceClub": "ФК Дрина",
+            "goals": 3
+          },
+          {
+            "sourceName": "Поповић Алекса",
+            "sourceClub": "ФК Лакташи",
+            "goals": 3
+          },
+          {
+            "sourceName": "Растока Маринко",
+            "sourceClub": "ФК Поткозарје",
+            "goals": 3
+          },
+          {
+            "sourceName": "Сантрач Стефан",
+            "sourceClub": "ФК Звијезда 09",
+            "goals": 3
+          },
+          {
+            "sourceName": "Стоисављевић Алекса",
+            "sourceClub": "ФК Дрина",
+            "goals": 3
+          },
+          {
+            "sourceName": "Тривић Игор",
+            "sourceClub": "ФК Лакташи",
+            "goals": 3
+          },
+          {
+            "sourceName": "Алдауд Ибрахима",
+            "sourceClub": "ФК Вележ",
+            "goals": 2
+          },
+          {
+            "sourceName": "Арбиња Стефан",
+            "sourceClub": "ФК Славија",
+            "goals": 2
+          },
+          {
+            "sourceName": "Бабић Небојша",
+            "sourceClub": "ФК Козара",
+            "goals": 2
+          },
+          {
+            "sourceName": "Шамседин Малик",
+            "sourceClub": "ФК Мајевица",
+            "goals": 2
+          },
+          {
+            "sourceName": "Цвијановић Обрен",
+            "sourceClub": "ФК Козара",
+            "goals": 2
+          },
+          {
+            "sourceName": "Цвјетиновић Лука",
+            "sourceClub": "ФК Мајевица",
+            "goals": 2
+          },
+          {
+            "sourceName": "Гаврић Небојша",
+            "sourceClub": "ФК Мајевица",
+            "goals": 2
+          },
+          {
+            "sourceName": "Хаџиефендић Амар",
+            "sourceClub": "ФК Романија",
+            "goals": 2
+          },
+          {
+            "sourceName": "Енрикес Педро",
+            "sourceClub": "ФК Фамос",
+            "goals": 2
+          },
+          {
+            "sourceName": "Караклајић Петар",
+            "sourceClub": "ФК Романија",
+            "goals": 2
+          },
+          {
+            "sourceName": "Караселимовић Ноа",
+            "sourceClub": "ФК Козара",
+            "goals": 2
+          },
+          {
+            "sourceName": "Љубојевић Павле",
+            "sourceClub": "ФК Омарска",
+            "goals": 2
+          },
+          {
+            "sourceName": "Мајемба Вембанвуанда Стар",
+            "sourceClub": "ФК Вележ",
+            "goals": 2
+          },
+          {
+            "sourceName": "Мехмедовић Зехрудин",
+            "sourceClub": "ФК Фамос",
+            "goals": 2
+          },
+          {
+            "sourceName": "Меубри Тео Дањел",
+            "sourceClub": "ФК Сутјеска",
+            "goals": 2
+          },
+          {
+            "sourceName": "Милановић Огњен",
+            "sourceClub": "ФК Рудар",
+            "goals": 2
+          },
+          {
+            "sourceName": "Милић Далибор",
+            "sourceClub": "ФК Лакташи",
+            "goals": 2
+          },
+          {
+            "sourceName": "Мојовић Никола",
+            "sourceClub": "ФК Сутјеска",
+            "goals": 2
+          },
+          {
+            "sourceName": "Опоку Џозеф Осеи Опоку",
+            "sourceClub": "ФК Леотар",
+            "goals": 2
+          },
+          {
+            "sourceName": "Петковић Владимир",
+            "sourceClub": "ФК Лакташи",
+            "goals": 2
+          },
+          {
+            "sourceName": "Продановић Сергеј",
+            "sourceClub": "ФК Вележ",
+            "goals": 2
+          },
+          {
+            "sourceName": "Радаковић Стефан",
+            "sourceClub": "ФК Фамос",
+            "goals": 2
+          },
+          {
+            "sourceName": "Шаботић Дино",
+            "sourceClub": "ФК Сутјеска",
+            "goals": 2
+          },
+          {
+            "sourceName": "Самарџија Петар",
+            "sourceClub": "ФК Лакташи",
+            "goals": 2
+          },
+          {
+            "sourceName": "Савановић Михајло",
+            "sourceClub": "ФК Рудар",
+            "goals": 2
+          },
+          {
+            "sourceName": "Шушњар Марко",
+            "sourceClub": "ФК Сутјеска",
+            "goals": 2
+          },
+          {
+            "sourceName": "Тешић Перо",
+            "sourceClub": "ФК Мајевица",
+            "goals": 2
+          },
+          {
+            "sourceName": "Васић Миленко",
+            "sourceClub": "ФК Лакташи",
+            "goals": 2
+          },
+          {
+            "sourceName": "Вуковић Мирко",
+            "sourceClub": "ФК Мајевица",
+            "goals": 2
+          },
+          {
+            "sourceName": "Живковић Зоран",
+            "sourceClub": "ФК Дрина",
+            "goals": 2
+          },
+          {
+            "sourceName": "Андрић Лука",
+            "sourceClub": "ФК Фамос",
+            "goals": 1
+          },
+          {
+            "sourceName": "Бабић Лука",
+            "sourceClub": "ФК Леотар",
+            "goals": 1
+          },
+          {
+            "sourceName": "Бегагић Бакир",
+            "sourceClub": "ФК Звијезда 09",
+            "goals": 1
+          },
+          {
+            "sourceName": "Бјелош Никола",
+            "sourceClub": "ФК Славија",
+            "goals": 1
+          },
+          {
+            "sourceName": "Благојевић Милан",
+            "sourceClub": "ФК Сутјеска",
+            "goals": 1
+          },
+          {
+            "sourceName": "Богдановић Лука",
+            "sourceClub": "ФК Леотар",
+            "goals": 1
+          },
+          {
+            "sourceName": "Богосављевић Стефан",
+            "sourceClub": "ФК Козара",
+            "goals": 1
+          },
+          {
+            "sourceName": "Бурњаковић Ђорђе",
+            "sourceClub": "ФК Звијезда 09",
+            "goals": 1
+          },
+          {
+            "sourceName": "Ћетојевић Немања",
+            "sourceClub": "ФК Омарска",
+            "goals": 1
+          },
+          {
+            "sourceName": "Ћурковић Вук",
+            "sourceClub": "ФК Омарска",
+            "goals": 1
+          },
+          {
+            "sourceName": "Даничић Вукашин",
+            "sourceClub": "ФК Поткозарје",
+            "goals": 1
+          },
+          {
+            "sourceName": "Даниловић Никола",
+            "sourceClub": "ФК Фамос",
+            "goals": 1
+          },
+          {
+            "sourceName": "Дураковић Армин",
+            "sourceClub": "ФК Звијезда 09",
+            "goals": 1
+          },
+          {
+            "sourceName": "Ђерман Огњен",
+            "sourceClub": "ФК Омарска",
+            "goals": 1
+          },
+          {
+            "sourceName": "Гијом Антонен Кореја",
+            "sourceClub": "ФК Вележ",
+            "goals": 1
+          },
+          {
+            "sourceName": "Херић Елведин",
+            "sourceClub": "ФК Леотар",
+            "goals": 1
+          },
+          {
+            "sourceName": "Илић Саво",
+            "sourceClub": "ФК Романија",
+            "goals": 1
+          },
+          {
+            "sourceName": "Јанковић Вук",
+            "sourceClub": "ФК Дрина",
+            "goals": 1
+          },
+          {
+            "sourceName": "Калабић Сергеј",
+            "sourceClub": "ФК Поткозарје",
+            "goals": 1
+          },
+          {
+            "sourceName": "Карић Махир",
+            "sourceClub": "ФК Славија",
+            "goals": 1
+          },
+          {
+            "sourceName": "Каришик Армин",
+            "sourceClub": "ФК Романија",
+            "goals": 1
+          },
+          {
+            "sourceName": "Кецман Миљан",
+            "sourceClub": "ФК Лакташи",
+            "goals": 1
+          },
+          {
+            "sourceName": "Керић Стефан",
+            "sourceClub": "ФК Леотар",
+            "goals": 1
+          },
+          {
+            "sourceName": "Китић Матеј",
+            "sourceClub": "ФК Звијезда 09",
+            "goals": 1
+          },
+          {
+            "sourceName": "Кметич Мај",
+            "sourceClub": "ФК Рудар",
+            "goals": 1
+          },
+          {
+            "sourceName": "Коцић Бранислав",
+            "sourceClub": "ФК Рудар",
+            "goals": 1
+          },
+          {
+            "sourceName": "Колић Малик",
+            "sourceClub": "ФК Рудар",
+            "goals": 1
+          },
+          {
+            "sourceName": "Лошић Андрија",
+            "sourceClub": "ФК Дрина",
+            "goals": 1
+          },
+          {
+            "sourceName": "Максимовић Дејан",
+            "sourceClub": "ФК Козара",
+            "goals": 1
+          },
+          {
+            "sourceName": "Мариновић Михајло",
+            "sourceClub": "ФК Омарска",
+            "goals": 1
+          },
+          {
+            "sourceName": "Матковић Драган",
+            "sourceClub": "ФК Славија",
+            "goals": 1
+          },
+          {
+            "sourceName": "Мазић Никола",
+            "sourceClub": "ФК Мајевица",
+            "goals": 1
+          },
+          {
+            "sourceName": "Мешић Санин",
+            "sourceClub": "ФК Фамос",
+            "goals": 1
+          },
+          {
+            "sourceName": "Мијић Синиша",
+            "sourceClub": "ФК Рудар",
+            "goals": 1
+          },
+          {
+            "sourceName": "Миљковић Игор",
+            "sourceClub": "ФК Леотар",
+            "goals": 1
+          },
+          {
+            "sourceName": "Милошевић Марко",
+            "sourceClub": "ФК Вележ",
+            "goals": 1
+          },
+          {
+            "sourceName": "Мишић Симон",
+            "sourceClub": "ФК Романија",
+            "goals": 1
+          },
+          {
+            "sourceName": "Овојеми Усман Аџибола",
+            "sourceClub": "ФК Звијезда 09",
+            "goals": 1
+          },
+          {
+            "sourceName": "Пантић Игор",
+            "sourceClub": "ФК Сутјеска",
+            "goals": 1
+          },
+          {
+            "sourceName": "Пејић Драган",
+            "sourceClub": "ФК Козара",
+            "goals": 1
+          },
+          {
+            "sourceName": "Перић Давор",
+            "sourceClub": "ФК Леотар",
+            "goals": 1
+          },
+          {
+            "sourceName": "Перишић Марко",
+            "sourceClub": "ФК Славија",
+            "goals": 1
+          },
+          {
+            "sourceName": "Ристановић Предраг",
+            "sourceClub": "ФК Мајевица",
+            "goals": 1
+          },
+          {
+            "sourceName": "Сајак Марио",
+            "sourceClub": "ФК Рудар",
+            "goals": 1
+          },
+          {
+            "sourceName": "Шемдин Аиман",
+            "sourceClub": "ФК Леотар",
+            "goals": 1
+          },
+          {
+            "sourceName": "Шкрба Марко",
+            "sourceClub": "ФК Фамос",
+            "goals": 1
+          },
+          {
+            "sourceName": "Ступар Ђорђе",
+            "sourceClub": "ФК Сутјеска",
+            "goals": 1
+          },
+          {
+            "sourceName": "Теодоровић Миле",
+            "sourceClub": "ФК Мајевица",
+            "goals": 1
+          },
+          {
+            "sourceName": "Тодоровић Огњен",
+            "sourceClub": "ФК Славија",
+            "goals": 1
+          },
+          {
+            "sourceName": "Томић Давид",
+            "sourceClub": "ФК Звијезда 09",
+            "goals": 1
+          },
+          {
+            "sourceName": "Велинов Урош",
+            "sourceClub": "ФК Романија",
+            "goals": 1
+          },
+          {
+            "sourceName": "Врачар Милан",
+            "sourceClub": "ФК Омарска",
+            "goals": 1
+          },
+          {
+            "sourceName": "Вујичић Данило",
+            "sourceClub": "ФК Козара",
+            "goals": 1
+          },
+          {
+            "sourceName": "Вујмиловић Алекс",
+            "sourceClub": "ФК Поткозарје",
+            "goals": 1
+          }
+        ],
+        "coverage": "346 gols na lista nominal da FSRS. A tabela tem 355, incluindo resultados administrativos. Não distribuir a diferença entre atletas."
+      }
+    ]
+  }
+}
