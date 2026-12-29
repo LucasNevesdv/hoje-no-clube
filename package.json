@@ -12,6 +12,7 @@
     "frontend"
   ],
   "scripts": {
+    "qa:match:realism": "node --import tsx scripts/realism/run.mjs",
     "dev": "node --env-file-if-exists=.env scripts/dev-supervisor.mjs",
     "dev:frontend": "npm run dev --workspace=@futebas/frontend",
     "dev:web": "npm run dev:frontend",
