@@ -146,12 +146,16 @@ for (const size of sizes) {
     }
     const changes = [];
     for (const fraction of [10, 100] as const) {
-      await sample(day, cached);
       const changed = schedule(changedClubs(clubs, fraction), false);
       const reference = await sample(changed, noCache);
-      const refreshed = await sample(changed, cached);
-      assert.equal(reference.digest, refreshed.digest);
-      changes.push({ fraction, reference, refreshed });
+      const mutationCache = executor(true);
+      try {
+        const fill = await sample(day, mutationCache);
+        assert.equal(fill.digest, cold.digest);
+        const refreshed = await sample(changed, mutationCache);
+        assert.equal(reference.digest, refreshed.digest);
+        changes.push({ fraction, fillMs: fill.wallMs, reference, refreshed });
+      } finally { await mutationCache.close(); }
     }
     const priority = executor(true, true);
     const prioritized = await sample(schedule(clubs, true), priority).finally(() => priority.close());

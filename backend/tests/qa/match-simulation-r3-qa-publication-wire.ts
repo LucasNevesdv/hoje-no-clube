@@ -4,8 +4,7 @@ import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/c
 import type { MatchDayBlockResult } from "../../src/modules/match-simulation/application/match-day-execution.js";
 import type { PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
 import type { MatchFixture, MatchTeam } from "../../src/modules/match-simulation/domain/index.js";
-import { contractRemaining } from "../../src/modules/tactics/domain/contract-dates.js";
-import type { WorldMatchClubData } from "../../src/modules/world-initialization/application/world-state-reader.js";
+import type { WorldMatchClubData, WorldMatchRosterPlayer } from "../../src/modules/world-initialization/application/world-state-reader.js";
 import { qaBatchJob } from "../fixtures/match-simulation-qa-batch.js";
 import { qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
 import type { ProjectionAttempt, WireFact } from "./match-simulation-r3-qa-publication-store.js";
@@ -13,17 +12,18 @@ import type { ProjectionAttempt, WireFact } from "./match-simulation-r3-qa-publi
 export function syntheticDay(size: number, start: number, publication: ProjectionAttempt, hasManager: boolean | "away"): PreparedMatchDay {
   const startDate = "2027-01-01", endDate = "2029-01-01";
   const rosterContract = { startsOn: startDate, endsOn: endDate };
-  const remaining = contractRemaining(publication.target, startDate, endDate);
   function club(id: string, team: MatchTeam, index: number): WorldMatchClubData {
     const [first] = team.players;
     const sample = qaTeam(id, first!.overall, team.formation, 5 + index % 11);
     return {
       id, name: sample.name!, coachStyle: "equilibrado", coachFormation: sample.formation,
-      players: sample.players.map(player => ({ ...player, name: player.name!, personId: player.occurrenceId,
-        secondaryPositions: [...player.secondaryPositions], ageYears: 25, ageBasis: "qa", summaryAttributes: null,
-        overallByPosition: player.overallByPosition ?? {}, potential: null, profile: null, initialState: { condicao_fisica: 100 },
-        financialData: null, contractData: rosterContract, contract: { yearsRemaining: 2, monthlySalaryCents: "100000",
-          assignmentKind: "qa", remaining, precontractEligible: false } }))
+      players: sample.players.map((player): WorldMatchRosterPlayer => ({
+        occurrenceId: player.occurrenceId, name: player.name!, clubId: player.clubId, overall: player.overall,
+        primaryPosition: player.primaryPosition, secondaryPositions: [...player.secondaryPositions],
+        attributes: player.attributes, overallByPosition: player.overallByPosition ?? {},
+        initialState: { condicao_fisica: 100 }, contractData: rosterContract,
+        contract: { yearsRemaining: 2, assignmentKind: "qa" }
+      }))
     };
   }
   const clubs = new Map<string, WorldMatchClubData>();

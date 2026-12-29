@@ -131,3 +131,15 @@ Veja `qa-astra-version-red.json` e `qa-astra-version-green.json` para as contage
 ~~~powershell
 node --import tsx backend/tests/qa/match-simulation-r3-qa-publication.ts 55450 futebas_t029r3qa55450 version-faults 0 0 C:/w/t029r3-runs/qa-astra-version-green.json
 ~~~
+
+## Equivalência da projeção sintética com o leitor real
+
+O corpus sintético passou a carregar a mesma projeção esportiva de `WorldMatchRosterPlayer`. Foram conferidos todos os valores que o leitor entrega, incluindo posição, atributos, condição, dados de contrato, prazo e tipo de vínculo. As partidas, os elencos, as escolhas esportivas e as sementes foram mantidos.
+
+| Partidas | Atletas | Roster anterior serializado | Roster projetado serializado | Eventos idênticos |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 33 | 26.262 bytes | 19.995 bytes | 308 |
+| 10 | 420 | 330.018 bytes | 252.113 bytes | 3.122 |
+| 33 | 1.386 | 1.087.347 bytes | 830.621 bytes | 10.104 |
+
+A contraprova usou o mesmo executor direto e as mesmas sementes para os dois formatos, com casos sem gestor, gestor mandante e gestor visitante. Os resumos e cada cronologia compacta coincidiam byte a byte. A série com 33 partidas preservou o digest `fcc3978c87b463e2c265937fee6a407d3d8ad2837607d4803e3aa3ef71e45db9` e reduziu os bytes serializados em 23,6%. Esta sonda mede volume em memória. A série anterior de PostgreSQL permanece registrada com o corpus usado na época.

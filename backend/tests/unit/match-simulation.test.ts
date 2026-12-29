@@ -478,17 +478,15 @@ it.each(["home", "away", "changes"] as const)("ignores %s inside attempt version
   expect((await iterator.next()).done).toBe(true);
 });
 
-it("binds rosters across captures, even with aliases and cycles, to the effective participants and tactical state", () => {
+it("binds rosters across captures, including aliases and missing fields, to the effective participants and tactical state", () => {
   const { day } = dayWithManager();
   const fixture = day.fixtures[0]!;
   const roster = day.roster!;
   const material = { fitness: 70, restored: false, optional: undefined, rating: -0 };
-  const cycle = { material, next: undefined as unknown };
-  cycle.next = cycle;
   const nextRoster = () => {
     const copy = structuredClone(roster);
     const home = copy.clubs.get(fixture.homeClubId)!;
-    home.players[0]!.initialState = { condicao_fisica: 70, cycle, alias: material };
+    home.players[0]!.initialState = { condicao_fisica: 70, material, alias: material };
     return copy;
   };
   const binder = nextRoster();
@@ -500,13 +498,25 @@ it("binds rosters across captures, even with aliases and cycles, to the effectiv
   changedPlayer.clubs.get(fixture.homeClubId)!.players[0]!.occurrenceId += "-alternative";
   expect(deriveMatchRosterDigest(changedPlayer, [fixture])).not.toBe(expected);
   const changedFitness = nextRoster();
-  changedFitness.clubs.get(fixture.homeClubId)!.players[0]!.initialState = { condicao_fisica: 71, cycle, alias: material };
+  changedFitness.clubs.get(fixture.homeClubId)!.players[0]!.initialState = { condicao_fisica: 71, material, alias: material };
   expect(deriveMatchRosterDigest(changedFitness, [fixture])).not.toBe(expected);
   const changedCoach = nextRoster();
   const clubs = new Map(changedCoach.clubs);
   clubs.set(fixture.homeClubId, { ...clubs.get(fixture.homeClubId)!, coachStyle: "vertical" });
   expect(deriveMatchRosterDigest({ ...changedCoach, clubs }, [fixture])).not.toBe(expected);
   const changedAlias = nextRoster();
-  changedAlias.clubs.get(fixture.homeClubId)!.players[0]!.initialState = { condicao_fisica: 70, cycle, alias: { ...material } };
+  changedAlias.clubs.get(fixture.homeClubId)!.players[0]!.initialState = { condicao_fisica: 70, material, alias: { ...material } };
   expect(deriveMatchRosterDigest(changedAlias, [fixture])).not.toBe(expected);
+  const omitted = nextRoster();
+  const noOptional = { fitness: 70, restored: false, rating: -0 };
+  omitted.clubs.get(fixture.homeClubId)!.players[0]!.initialState = { condicao_fisica: 70, material: noOptional, alias: noOptional };
+  expect(deriveMatchRosterDigest(omitted, [fixture])).not.toBe(expected);
+  const renamedUndefined = nextRoster();
+  const renamed = { fitness: 70, restored: false, another: undefined, rating: -0 };
+  renamedUndefined.clubs.get(fixture.homeClubId)!.players[0]!.initialState = { condicao_fisica: 70, material: renamed, alias: renamed };
+  expect(deriveMatchRosterDigest(renamedUndefined, [fixture])).not.toBe(expected);
+  const circular = { next: undefined as unknown };
+  circular.next = circular;
+  changedAlias.clubs.get(fixture.homeClubId)!.players[0]!.initialState = circular;
+  expect(() => deriveMatchRosterDigest(changedAlias, [fixture])).toThrow(expect.objectContaining({ code: "match_player_profile_invalid" }));
 });
