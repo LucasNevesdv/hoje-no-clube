@@ -20,7 +20,7 @@ import { readTestDatabaseSettings } from "../../src/shared/config/database-confi
 import { qaBatchAttempt, qaBatchJob } from "../fixtures/match-simulation-qa-batch.js";
 import { knockout } from "../fixtures/match-simulation-qa-fixture.js";
 import {
-  projectionSql, projectionStore, type CompactFact, type FixtureFact, type ProjectionAttempt, type ProjectionScope,
+  capturePublicationBinding, projectionSql, projectionStore, type CompactFact, type FixtureFact, type ProjectionAttempt, type ProjectionScope,
   type WireFact, type WriterMethod
 } from "./match-simulation-r3-qa-publication-store.js";
 import { syntheticDay, wireFacts } from "./match-simulation-r3-qa-publication-wire.js";
@@ -201,14 +201,13 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
     match: calendarMatchKey(fixture), edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId,
     league: fixture.rules.kind === "league", cash: String(index % 5 === 0 ? 98 : -35)
   }));
-  const fixturesByKey = new Map(prepared.fixtures.map(fixture => [calendarMatchKey(fixture), fixture]));
   const attempts = new Map(prepared.fixtures.map((fixture, index) =>
     [calendarMatchKey(fixture), qaBatchAttempt(start + index)]));
+  const binding = capturePublicationBinding(prepared, attempts);
   await store.prepare(attempt, fixtures);
   const preparedMs = performance.now() - begin;
   const facts = new Map<string, WireFact>();
   const acceptedMatches = new Set<string>();
-  const binding = { day: prepared, fixtures: fixturesByKey, attempts };
   let stageMs = 0, stageCommitMs = 0, validationMs = 0, transportBytes = 0, blockCount = 0, recommendations = 0, peakRss = memoryBefore.rss;
   let managerReadyMs: number | null = null, firstBlockReadyMs: number | null = null, firstBlockDurableMs: number | null = null;
   let workerPrepMs = 0, workerSimMs = 0, workerPackMs = 0, workerValidationMs = 0, largestWorkerQueueMs = 0;
@@ -309,14 +308,20 @@ async function cupWireSummary() {
   const lookup = new Map([[key, fixture]]);
   const engine = createDirectMatchBlockExecutor();
   let checked: MatchDayBlockResult | undefined;
+  let binding: ReturnType<typeof capturePublicationBinding> | undefined;
+  const cupDay = { ...day, fixtures: [fixture] };
   let index = 0;
   for (; index < 80 && !checked; index++) {
     const attempts = new Map([[key, { attemptId: "qa-cup", seedHex: qaBatchJob(79400 + index).seedHex }]]);
-    for await (const block of executeMatchDay({ ...day, fixtures: [fixture] }, { attempts }, engine)) {
-      if (block.summaries[0]?.extraTime && block.summaries[0]?.penalties) checked = block;
+    const candidateBinding = capturePublicationBinding(cupDay, attempts);
+    for await (const block of executeMatchDay(cupDay, { attempts }, engine)) {
+      if (block.summaries[0]?.extraTime && block.summaries[0]?.penalties) {
+        checked = block;
+        binding = candidateBinding;
+      }
     }
   }
-  assert(checked);
+  assert(checked && binding);
   await store.prepare(attempt, [{ match: key, edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId,
     league: false, cash: "0" }]);
   const [fact] = wireFacts(checked, lookup);
@@ -329,16 +334,16 @@ async function cupWireSummary() {
       home: { ...summary.statistics.home, shots: summary.statistics.home.shots + 99 } } }
   ];
   for (const alteration of mutated) {
-    await assert.rejects(store.stageWire(attempt, [{ ...fact, summary: alteration }], "values"), /Resumo esportivo diverge/);
+    await assert.rejects(store.stageBlock(attempt, { ...checked, summaries: [alteration] }, binding, "values"), /Resumo esportivo diverge/);
   }
-  const packet = JSON.parse(fact.payload.toString("utf8"));
-  packet.decision.winnerClubId = "qa-club-not-in-fixture";
-  const alteredWinner = { ...summary, decision: { ...summary.decision, winnerClubId: packet.decision.winnerClubId } };
-  await assert.rejects(store.stageWire(attempt, [{ ...fact, summary: alteredWinner, payload: Buffer.from(JSON.stringify(packet)) }], "values"),
-    /Decisão diverge do regulamento/);
+  const packet = JSON.parse(Buffer.from(checked.compact).toString("utf8"));
+  packet.timeline.decision.winnerClubId = "qa-club-not-in-fixture";
+  const alteredWinner = { ...summary, decision: { ...summary.decision, winnerClubId: packet.timeline.decision.winnerClubId } };
+  await assert.rejects(store.stageBlock(attempt, { ...checked, summaries: [alteredWinner],
+    compact: new TextEncoder().encode(JSON.stringify(packet)).buffer }, binding, "values"), { code: "match_timeline_invalid" });
   assert.equal((await store.read(attempt)).rowCount, 0);
   await assert.rejects(store.publish(attempt), /qa_incomplete_round/);
-  await store.stageWire(attempt, [fact], "values");
+  await store.stageBlock(attempt, checked, binding, "values");
   const confirmed = await store.publish(attempt);
   const stored = await compareRound(attempt, [{ match: key, edition: fixture.editionId, home: fixture.homeClubId,
     away: fixture.awayClubId, league: false, cash: "0" }], new Map([[key, fact]]));
@@ -380,6 +385,7 @@ async function workerFaults() {
     const job = qaBatchJob(76000 + index);
     return [calendarMatchKey(fixture), { attemptId: job.input.attemptId, seedHex: job.seedHex }];
   }));
+  const binding = capturePublicationBinding(day, identity);
   const baselinePool = createMatchWorkerPool({ workers: 2, reserveManagerWorker: false });
   const facts = new Map<string, Buffer>();
   try {
@@ -422,7 +428,7 @@ async function workerFaults() {
         assert.equal((await store.read(attempt)).rowCount, 0);
       }
       assert.equal(copyValidatedMatchWorkerBlock(block), undefined);
-      const staged = await store.stageBlock(attempt, block, { day, fixtures: fixturesByKey, attempts: identity }, "values");
+      const staged = await store.stageBlock(attempt, block, binding, "values");
       assert.equal(staged.path, "decoder");
       factoryFallbackBlocks++;
       for (const row of staged.facts) {
@@ -452,19 +458,87 @@ function overwriteDigit(block: MatchDayBlockResult, field: string) {
   bytes[index] = bytes[index] === 57 ? 48 : 57;
 }
 
+async function frozenAuthorityFaults() {
+  const attempt = await open();
+  const day = syntheticDay(1, 79600, attempt, false);
+  const fixture = day.fixtures[0]!;
+  const match = calendarMatchKey(fixture);
+  const expected = qaBatchAttempt(79600);
+  const binding = capturePublicationBinding(day, new Map([[match, expected]]));
+  const fixtureFact = { match, edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId, cash: "0" };
+  const worker = createMatchWorkerPool({ workers: 1, reserveManagerWorker: false });
+  async function capture(prepared: PreparedMatchDay) {
+    for await (const block of executeMatchDay(prepared, { attempts: binding.attempts, blockSize: 1 }, worker)) return block;
+    throw new Error("A prova de autoridade não produziu confronto");
+  }
+  async function rejectBeforeWrite(block: MatchDayBlockResult, rules: typeof binding) {
+    const probe = { ...attempt, request: randomUUID() };
+    await store.prepare(probe, [fixtureFact]);
+    let rejected = false;
+    try {
+      await store.stageBlock(probe, block, rules, "values");
+    } catch {
+      rejected = true;
+    }
+    const { rows: [count] } = await migrator.query<{ staged: number }>(
+      "SELECT count(*)::int AS staged FROM qa_task029_day.result WHERE (account,save,request)=($1,$2,$3)",
+      [probe.account, probe.save, probe.request]);
+    return { rejected, staged: count!.staged, published: (await store.read(probe)).rowCount };
+  }
+
+  try {
+    const authentic = await capture(day);
+    assert(copyValidatedMatchWorkerBlock(authentic));
+    const plain = structuredClone(authentic);
+    assert.equal(copyValidatedMatchWorkerBlock(plain), undefined);
+    const envelope = JSON.parse(Buffer.from(plain.compact).toString("utf8"));
+    envelope.timeline.athletes[0] = "qa-intruso-na-cronologia";
+    const invented = { ...plain, compact: new TextEncoder().encode(JSON.stringify(envelope)).buffer,
+      summaries: [{ ...plain.summaries[0]!, statistics: consolidateMatch(decodeMatchTimeline(envelope.timeline)).statistics }] };
+    const intruder = await rejectBeforeWrite(invented, binding);
+    const wrongSeed = await rejectBeforeWrite(plain, {
+      ...binding, attempts: new Map([[match, { ...expected, seedHex: qaBatchAttempt(79731).seedHex }]])
+    });
+
+    const otherDay = structuredClone(day);
+    const otherRoster = otherDay.roster!;
+    const officialHome = otherRoster.clubs.get(fixture.homeClubId)!;
+    const clubs = new Map(otherRoster.clubs);
+    clubs.set(fixture.homeClubId, { ...officialHome, players: officialHome.players.map(player => ({
+      ...player, occurrenceId: "qa-intruso-" + player.occurrenceId
+    })) });
+    const foreignRoster = await capture({ ...otherDay, roster: { ...otherRoster, clubs } });
+    assert(copyValidatedMatchWorkerBlock(foreignRoster));
+    assert(Buffer.from(foreignRoster.compact).includes("qa-intruso-"));
+    const trustedIntruder = await rejectBeforeWrite(foreignRoster, binding);
+    const missingRoster = await rejectBeforeWrite(plain, { ...binding, roster: null });
+    const missingSeed = await rejectBeforeWrite(plain, {
+      ...binding, attempts: new Map([[match, { ...expected, seedHex: "" }]])
+    });
+    const cases = { intruder, wrongSeed, trustedIntruder, missingRoster, missingSeed };
+    console.info("QA_ASTRA_AUTHORITY " + JSON.stringify(cases));
+    for (const result of Object.values(cases)) assert.deepEqual(result, { rejected: true, staged: 0, published: 0 });
+
+    await store.prepare(attempt, [fixtureFact]);
+    const staged = await store.stageBlock(attempt, plain, binding, "values");
+    assert.equal(staged.path, "decoder");
+    const published = await store.publish(attempt);
+    assert.equal(published.result.reply.matches, 1);
+    const reread = await compareRound(attempt, [fixtureFact], new Map(staged.facts.map(fact => [fact.match, fact])));
+    return { cases, validReplayMatches: published.result.reply.matches, digest: reread.digest };
+  } finally {
+    await worker.close();
+  }
+}
+
 async function workerWitnessFaults() {
   const attempt = await open();
   const day = syntheticDay(3, 79600, attempt, false);
   const fixtures = day.fixtures.map(fixture => ({
     match: calendarMatchKey(fixture), edition: fixture.editionId, home: fixture.homeClubId, away: fixture.awayClubId, cash: "-10"
   }));
-  const binding = {
-    day, fixtures: new Map(day.fixtures.map(fixture => [calendarMatchKey(fixture), fixture] as const)),
-    attempts: new Map(day.fixtures.map((fixture, index) => {
-      const job = qaBatchJob(79600 + index);
-      return [calendarMatchKey(fixture), { attemptId: job.input.attemptId, seedHex: job.seedHex }] as const;
-    }))
-  };
+  const binding = capturePublicationBinding(day, new Map(day.fixtures.map((fixture, index) =>
+    [calendarMatchKey(fixture), qaBatchAttempt(79600 + index)] as const)));
   const worker = createMatchWorkerPool({ workers: 2, reserveManagerWorker: false });
   const fresh = async () => {
     const blocks: MatchDayBlockResult[] = [];
@@ -639,6 +713,7 @@ try {
     const workerChecks = integrated || mode === "worker-faults" || mode === "witness-faults" ? await workerFaults() : null;
     const wireChecks = mode === "wire-faults" || mode === "witness-faults" ? await wireValidationFaults() : null;
     const witnessChecks = mode === "witness-faults" ? await workerWitnessFaults() : null;
+    const authorityChecks = mode === "authority-faults" ? await frozenAuthorityFaults() : null;
     if (mode === "bench") {
       const sizes = (target ?? "0,10,100,500,1000,1663").split(",").map(Number);
       const count = Number(samples ?? 5);
@@ -762,7 +837,7 @@ try {
         await Promise.all([readOnly.end(), engine.close()]);
       }
     }
-    const evidence = { identity, sourceIdentity, node: process.version, mode, compression, checks, workerChecks, wireChecks, witnessChecks, rows };
+    const evidence = { identity, sourceIdentity, node: process.version, mode, compression, checks, workerChecks, wireChecks, witnessChecks, authorityChecks, rows };
     if (!single && output) writeFileSync(output, JSON.stringify(evidence, null, 2) + "\n");
     else if (!single) console.info(JSON.stringify(evidence, null, 2));
   }

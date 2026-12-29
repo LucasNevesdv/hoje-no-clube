@@ -96,3 +96,24 @@ $env:FUTEBAS_QA_MATCH_TOAST='lz4'
 $env:FUTEBAS_QA_MATCH_WRITERS='2'
 node --import tsx backend/tests/qa/match-simulation-r3-qa-publication.ts 55450 futebas_t029r3qa55450 pipeline-world 500,1663 5 C:/w/t029r3-runs/qa-final-pairs-32w2.json 32
 ~~~
+
+## ASTRA-09 · identidade do elenco e da semente
+
+O QA reproduziu a terceira rodada da auditoria em PostgreSQL descartável 55450, no ponto entre a entrada de um bloco e suas instruções de escrita. Os ataques usaram confrontos sintéticos e deixaram a publicação fechada para observar separadamente a chegada ao staging.
+
+| Caso adversarial | Em ae0e6de | Após a correção |
+| --- | --- | --- |
+| Clone sem atestado com atleta inventado e estatística recalculada | 1 linha de staging | Rejeitado, 0 linhas |
+| Clone sem atestado com semente esperada diferente | 1 linha de staging | Rejeitado, 0 linhas |
+| Worker genuíno recebeu elenco adulterado com mesma fixture, dia e tentativa | 1 linha de staging | Rejeitado, 0 linhas |
+| Clone sem elenco congelado | 1 linha de staging | Rejeitado, 0 linhas |
+| Clone sem semente esperada | 1 linha de staging | Rejeitado, 0 linhas |
+
+O consumidor captura o binding antes do despacho, com mapas próprios e registros de elenco e escalações imutáveis. Em blocos atestados, compara a impressão canônica de data, origem, atletas e táticas dos participantes com a impressão do material realmente consumido pelo worker. Em blocos sem atestado, reconstrói a escalação autorizada, decodifica a cronologia nesse contexto e executa novamente a tentativa com a semente registrada. A gravação exige igualdade entre cronologia, resumo e replay autorizado. A ausência de contexto ou semente termina a operação antes da escrita.
+
+O controle positivo do clone legítimo passou pelo replay e confirmou uma partida. A bateria de witness voltou a exercitar confirmação idempotente, recuperação, gestor visitante, desempate com prorrogação e pênaltis, interrupção e atraso de escrita. O ataque e a contraprova estão em `qa-astra-authority-red.json` e `qa-astra-authority-green.json`. O recorte de witness está em `qa-astra-authority-witness-green.json`. Os tempos dessas sondas não compõem a série de desempenho.
+
+~~~powershell
+node --import tsx backend/tests/qa/match-simulation-r3-qa-publication.ts 55450 futebas_t029r3qa55450 authority-faults 0 0 C:/w/t029r3-runs/qa-astra-authority-green.json
+node --import tsx backend/tests/qa/match-simulation-r3-qa-publication.ts 55450 futebas_t029r3qa55450 witness-faults 0 0 C:/w/t029r3-runs/qa-astra-authority-witness-green.json
+~~~

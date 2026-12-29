@@ -1,0 +1,325 @@
+{
+    "clubs":  3326,
+    "players":  78348,
+    "wallMs":  1961.9487000000001,
+    "queries":  [
+                    {
+                        "digest":  "33fe82c1b10fd1875902f774a17a39d121538d73025eb17bd91956a983e2f468",
+                        "rows":  1,
+                        "wallMs":  2.3541999999999916
+                    },
+                    {
+                        "digest":  "8e306b86dafea538ff58ad94a6e56125ba598cbda863adc920077c3e8d18fd2b",
+                        "rows":  2,
+                        "wallMs":  3.3640000000000043
+                    },
+                    {
+                        "digest":  "4f4c87e5c4ad3f3c7a900e0c357d2c60043cd94fa74cc1edd9f49b75f31f4afa",
+                        "rows":  2,
+                        "wallMs":  3.1195999999999913
+                    },
+                    {
+                        "digest":  "e4cf5583016ee5f84d9f1b3b9f48d97e7ce4a905ecd774267a3ae4649f26c23c",
+                        "rows":  3326,
+                        "wallMs":  21.34140000000002
+                    },
+                    {
+                        "digest":  "3ae2baf09aed4e6009acea085d08b98261b43054af06bd542519d4d70103294d",
+                        "rows":  37,
+                        "wallMs":  2.3204999999999814
+                    },
+                    {
+                        "digest":  "809e8e7c9f7865b21791079a66b1ee8e657af8260b8d507be35dec76d620074e",
+                        "rows":  78348,
+                        "wallMs":  1801.348
+                    }
+                ],
+    "planningMs":  7.63,
+    "executionMs":  1370.877,
+    "serialization":  {
+                          "Time":  364.055,
+                          "Output Volume":  87102,
+                          "Format":  "text",
+                          "Shared Hit Blocks":  0,
+                          "Shared Read Blocks":  0,
+                          "Shared Dirtied Blocks":  0,
+                          "Shared Written Blocks":  0,
+                          "Local Hit Blocks":  0,
+                          "Local Read Blocks":  0,
+                          "Local Dirtied Blocks":  0,
+                          "Local Written Blocks":  0,
+                          "Temp Read Blocks":  0,
+                          "Temp Written Blocks":  0
+                      },
+    "plan":  {
+                 "node":  "Merge Join",
+                 "table":  null,
+                 "index":  null,
+                 "estimated":  38955,
+                 "rows":  78348,
+                 "loops":  1,
+                 "actualTotalMs":  986.955,
+                 "sharedHits":  9755,
+                 "sharedReads":  13025,
+                 "children":  [
+                                  {
+                                      "node":  "Aggregate",
+                                      "table":  null,
+                                      "index":  null,
+                                      "estimated":  77698,
+                                      "rows":  78348,
+                                      "loops":  1,
+                                      "actualTotalMs":  39.948,
+                                      "sharedHits":  1546,
+                                      "sharedReads":  0,
+                                      "children":  [
+                                                       {
+                                                           "node":  "Append",
+                                                           "table":  null,
+                                                           "index":  null,
+                                                           "estimated":  77698,
+                                                           "rows":  78348,
+                                                           "loops":  1,
+                                                           "actualTotalMs":  16.706,
+                                                           "sharedHits":  1546,
+                                                           "sharedReads":  0,
+                                                           "children":  [
+                                                                            {
+                                                                                "node":  "Seq Scan",
+                                                                                "table":  "catalog_world_player_base",
+                                                                                "index":  null,
+                                                                                "estimated":  77697,
+                                                                                "rows":  78348,
+                                                                                "loops":  1,
+                                                                                "actualTotalMs":  12.921,
+                                                                                "sharedHits":  1544,
+                                                                                "sharedReads":  0,
+                                                                                "children":  [
+
+                                                                                             ]
+                                                                            },
+                                                                            {
+                                                                                "node":  "Index Only Scan",
+                                                                                "table":  "save_world_player_overrides",
+                                                                                "index":  "save_world_player_overrides_club_idx",
+                                                                                "estimated":  1,
+                                                                                "rows":  0,
+                                                                                "loops":  1,
+                                                                                "actualTotalMs":  0.151,
+                                                                                "sharedHits":  2,
+                                                                                "sharedReads":  0,
+                                                                                "children":  [
+
+                                                                                             ]
+                                                                            }
+                                                                        ]
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "node":  "Gather Merge",
+                                      "table":  null,
+                                      "index":  null,
+                                      "estimated":  39145,
+                                      "rows":  78348,
+                                      "loops":  1,
+                                      "actualTotalMs":  292.784,
+                                      "sharedHits":  8209,
+                                      "sharedReads":  13025,
+                                      "children":  [
+                                                       {
+                                                           "node":  "Merge Join",
+                                                           "table":  null,
+                                                           "index":  null,
+                                                           "estimated":  16310,
+                                                           "rows":  26116,
+                                                           "loops":  3,
+                                                           "actualTotalMs":  169.343,
+                                                           "sharedHits":  8209,
+                                                           "sharedReads":  13025,
+                                                           "children":  [
+                                                                            {
+                                                                                "node":  "Sort",
+                                                                                "table":  null,
+                                                                                "index":  null,
+                                                                                "estimated":  16310,
+                                                                                "rows":  26116,
+                                                                                "loops":  3,
+                                                                                "actualTotalMs":  162.277,
+                                                                                "sharedHits":  8209,
+                                                                                "sharedReads":  13025,
+                                                                                "children":  [
+                                                                                                 {
+                                                                                                     "node":  "Hash Join",
+                                                                                                     "table":  null,
+                                                                                                     "index":  null,
+                                                                                                     "estimated":  16310,
+                                                                                                     "rows":  26116,
+                                                                                                     "loops":  3,
+                                                                                                     "actualTotalMs":  69.276,
+                                                                                                     "sharedHits":  8199,
+                                                                                                     "sharedReads":  13025,
+                                                                                                     "children":  [
+                                                                                                                      {
+                                                                                                                          "node":  "Hash Join",
+                                                                                                                          "table":  null,
+                                                                                                                          "index":  null,
+                                                                                                                          "estimated":  32621,
+                                                                                                                          "rows":  26135,
+                                                                                                                          "loops":  3,
+                                                                                                                          "actualTotalMs":  59.38,
+                                                                                                                          "sharedHits":  8199,
+                                                                                                                          "sharedReads":  13025,
+                                                                                                                          "children":  [
+                                                                                                                                           {
+                                                                                                                                               "node":  "Seq Scan",
+                                                                                                                                               "table":  "catalog_players",
+                                                                                                                                               "index":  null,
+                                                                                                                                               "estimated":  32660,
+                                                                                                                                               "rows":  26135,
+                                                                                                                                               "loops":  3,
+                                                                                                                                               "actualTotalMs":  20.21,
+                                                                                                                                               "sharedHits":  6655,
+                                                                                                                                               "sharedReads":  13025,
+                                                                                                                                               "children":  [
+
+                                                                                                                                                            ]
+                                                                                                                                           },
+                                                                                                                                           {
+                                                                                                                                               "node":  "Hash",
+                                                                                                                                               "table":  null,
+                                                                                                                                               "index":  null,
+                                                                                                                                               "estimated":  46053,
+                                                                                                                                               "rows":  26135,
+                                                                                                                                               "loops":  3,
+                                                                                                                                               "actualTotalMs":  12.217,
+                                                                                                                                               "sharedHits":  1544,
+                                                                                                                                               "sharedReads":  0,
+                                                                                                                                               "children":  [
+                                                                                                                                                                {
+                                                                                                                                                                    "node":  "Seq Scan",
+                                                                                                                                                                    "table":  "catalog_world_player_base",
+                                                                                                                                                                    "index":  null,
+                                                                                                                                                                    "estimated":  46053,
+                                                                                                                                                                    "rows":  78405,
+                                                                                                                                                                    "loops":  1,
+                                                                                                                                                                    "actualTotalMs":  16.181,
+                                                                                                                                                                    "sharedHits":  1544,
+                                                                                                                                                                    "sharedReads":  0,
+                                                                                                                                                                    "children":  [
+
+                                                                                                                                                                                 ]
+                                                                                                                                                                }
+                                                                                                                                                            ]
+                                                                                                                                           }
+                                                                                                                                       ]
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                          "node":  "Hash",
+                                                                                                                          "table":  null,
+                                                                                                                          "index":  null,
+                                                                                                                          "estimated":  1,
+                                                                                                                          "rows":  0,
+                                                                                                                          "loops":  3,
+                                                                                                                          "actualTotalMs":  0.069,
+                                                                                                                          "sharedHits":  0,
+                                                                                                                          "sharedReads":  0,
+                                                                                                                          "children":  [
+                                                                                                                                           {
+                                                                                                                                               "node":  "Seq Scan",
+                                                                                                                                               "table":  "save_world_player_overrides",
+                                                                                                                                               "index":  null,
+                                                                                                                                               "estimated":  1,
+                                                                                                                                               "rows":  0,
+                                                                                                                                               "loops":  3,
+                                                                                                                                               "actualTotalMs":  0.066,
+                                                                                                                                               "sharedHits":  0,
+                                                                                                                                               "sharedReads":  0,
+                                                                                                                                               "children":  [
+
+                                                                                                                                                            ]
+                                                                                                                                           }
+                                                                                                                                       ]
+                                                                                                                      }
+                                                                                                                  ]
+                                                                                                 }
+                                                                                             ]
+                                                                            },
+                                                                            {
+                                                                                "node":  "Sort",
+                                                                                "table":  null,
+                                                                                "index":  null,
+                                                                                "estimated":  1,
+                                                                                "rows":  0,
+                                                                                "loops":  3,
+                                                                                "actualTotalMs":  0.132,
+                                                                                "sharedHits":  0,
+                                                                                "sharedReads":  0,
+                                                                                "children":  [
+                                                                                                 {
+                                                                                                     "node":  "Seq Scan",
+                                                                                                     "table":  "save_world_player_contract_overrides",
+                                                                                                     "index":  null,
+                                                                                                     "estimated":  1,
+                                                                                                     "rows":  0,
+                                                                                                     "loops":  3,
+                                                                                                     "actualTotalMs":  0.118,
+                                                                                                     "sharedHits":  0,
+                                                                                                     "sharedReads":  0,
+                                                                                                     "children":  [
+
+                                                                                                                  ]
+                                                                                                 }
+                                                                                             ]
+                                                                            }
+                                                                        ]
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "node":  "Materialize",
+                                      "table":  null,
+                                      "index":  null,
+                                      "estimated":  77698,
+                                      "rows":  78348,
+                                      "loops":  1,
+                                      "actualTotalMs":  87.019,
+                                      "sharedHits":  1546,
+                                      "sharedReads":  0,
+                                      "children":  [
+                                                       {
+                                                           "node":  "Sort",
+                                                           "table":  null,
+                                                           "index":  null,
+                                                           "estimated":  77698,
+                                                           "rows":  78348,
+                                                           "loops":  1,
+                                                           "actualTotalMs":  69.834,
+                                                           "sharedHits":  1546,
+                                                           "sharedReads":  0,
+                                                           "children":  [
+                                                                            {
+                                                                                "node":  "CTE Scan",
+                                                                                "table":  null,
+                                                                                "index":  null,
+                                                                                "estimated":  77698,
+                                                                                "rows":  78348,
+                                                                                "loops":  1,
+                                                                                "actualTotalMs":  52.667,
+                                                                                "sharedHits":  1546,
+                                                                                "sharedReads":  0,
+                                                                                "children":  [
+
+                                                                                             ]
+                                                                            }
+                                                                        ]
+                                                       }
+                                                   ]
+                                  }
+                              ]
+             },
+    "avgAttributeTextBytes":  598,
+    "avgPositionTextBytes":  154,
+    "avgInitialStateTextBytes":  70,
+    "avgContractTextBytes":  53
+}

@@ -1,14 +1,21 @@
 import assert from "node:assert/strict";
+import { isDeepStrictEqual } from "node:util";
 import type { Pool, PoolClient } from "pg";
 import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
 import {
-  consolidateMatch, decodeMatchTimeline, type CompactMatchTimeline, type MatchFixture, type MatchInput, type MatchResult
+  consolidateMatch, decodeMatchTimeline, MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION,
+  type CompactMatchTimeline, type MatchFixture, type MatchInput, type MatchResult
 } from "../../src/modules/match-simulation/domain/index.js";
-import { resolveSport } from "../../src/modules/match-simulation/domain/resolve-sport.js";
+import { assertMatchSeed } from "../../src/modules/match-simulation/domain/random.js";
 
 import type { DayMatchAttempt, MatchDayBlockResult } from "../../src/modules/match-simulation/application/match-day-execution.js";
-import type { MatchDayIdentity } from "../../src/modules/match-simulation/application/match-day-preparation.js";
-import { copyValidatedMatchWorkerBlock } from "../../src/modules/match-simulation/infrastructure/match-worker-pool.js";
+import type { MatchDayIdentity, PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
+import { buildMatchTeams, createMatchEligibility, type MatchRosterSnapshot } from "../../src/modules/match-simulation/application/load-tactics-match-input.js";
+import { simulateSeededMatch, type MatchSimulationJob } from "../../src/modules/match-simulation/application/match-execution.js";
+import {
+  copyValidatedMatchWorkerBlock, deriveMatchRosterDigest
+} from "../../src/modules/match-simulation/infrastructure/match-worker-pool.js";
+import { deepFreeze } from "../fixtures/match-simulation-qa-fixture.js";
 import { wireFacts } from "./match-simulation-r3-qa-publication-wire.js";
 const schema = "qa_task029_day";
 export const projectionSql = [
@@ -98,10 +105,24 @@ export type WriterMethod = "unnest" | "values";
 
 interface WorkerBinding {
   day: MatchDayIdentity;
+  roster: MatchRosterSnapshot | null;
   fixtures: ReadonlyMap<string, MatchFixture>;
   attempts: ReadonlyMap<string, DayMatchAttempt>;
 }
 
+export function capturePublicationBinding(prepared: PreparedMatchDay, attempts: ReadonlyMap<string, DayMatchAttempt>): WorkerBinding {
+  const { scope, date, worldDate, catalogVersion, saveRevision, calendarRevision, managerClubId, roster } = prepared;
+  const freezeEntries = <T>(source: ReadonlyMap<string, T>): ReadonlyMap<string, T> =>
+    new Map([...source].map(([id, value]) => [id, deepFreeze(value)]));
+  return {
+    day: { scope: { ...scope }, date, worldDate, catalogVersion, saveRevision, calendarRevision, managerClubId },
+    // The binding's maps stay with the consumer. Shared roster records are immutable before dispatch.
+    roster: roster ? { worldDate: roster.worldDate, origin: deepFreeze(roster.origin),
+      clubs: freezeEntries(roster.clubs), confirmed: freezeEntries(roster.confirmed) } : null,
+    fixtures: new Map(prepared.fixtures.map(fixture => [calendarMatchKey(fixture), deepFreeze(fixture)])),
+    attempts: new Map([...attempts].map(([match, attempt]) => [match, structuredClone(attempt)]))
+  };
+}
 type SQLResult = readonly [match: string, homeGoals: number, awayGoals: number, events: number, payload: Buffer];
 
 function checkVersions(attempt: ProjectionAttempt, fact: WireFact): void {
@@ -151,14 +172,18 @@ export function projectionStore(pool: Pool) {
     })), method);
   }
 
-  async function stageWire(attempt: ProjectionAttempt, facts: readonly WireFact[], method: WriterMethod, onValidated?: () => void) {
+  async function stageWire(attempt: ProjectionAttempt, facts: readonly WireFact[], method: WriterMethod,
+    onValidated?: () => void, replays?: ReadonlyMap<string, MatchSimulationJob>) {
     if (!facts.length) return { result: 0, commitMs: 0, validationMs: 0 };
     checkUnique(facts);
     const beginValidation = performance.now();
     const records = facts.map(fact => {
-      const { match, engine, params, packet, homeGoals, awayGoals, events, input, fixture, summary } = fact;
+      const { match, engine, params, packet, homeGoals, awayGoals, events, summary } = fact;
+      const replay = replays?.get(match);
+      if (replays) assert(replay);
+      const input = replay?.input ?? fact.input;
       checkVersions(attempt, fact);
-      const scheduled = input?.fixture ?? fixture;
+      const scheduled = input?.fixture ?? fact.fixture;
       if (scheduled) assert.equal(calendarMatchKey(scheduled), match);
       // Own and validate the bytes passed to PostgreSQL. The parser's events are discarded one match at a time.
       const payload = Buffer.from(fact.payload);
@@ -168,26 +193,21 @@ export function projectionStore(pool: Pool) {
         throw new Error("qa_versions");
       }
       assert.equal(timeline.events.length, events, "Contagem de eventos diverge do pacote");
-      assert.equal(timeline.regulation.homeGoals + (timeline.extraTime?.homeGoals ?? 0), homeGoals);
-      assert.equal(timeline.regulation.awayGoals + (timeline.extraTime?.awayGoals ?? 0), awayGoals);
-      if (summary) {
-        const { regulation, extraTime, penalties, decision, statistics } = consolidateMatch(timeline);
+      assert.equal(timeline.regulation.homeGoals + (timeline.extraTime?.homeGoals ?? 0), homeGoals,
+        "Resumo esportivo diverge do placar do mandante");
+      assert.equal(timeline.regulation.awayGoals + (timeline.extraTime?.awayGoals ?? 0), awayGoals,
+        "Resumo esportivo diverge do placar do visitante");
+      const validated = summary || replay ? consolidateMatch(timeline) : undefined;
+      if (summary && validated) {
+        const { regulation, extraTime, penalties, decision, statistics } = validated;
         assert.deepEqual({ regulation, extraTime, penalties, decision, statistics }, {
           regulation: summary.regulation, extraTime: summary.extraTime, penalties: summary.penalties,
           decision: summary.decision, statistics: summary.statistics
         }, "Resumo esportivo diverge da cronologia");
       }
-      if (fixture && !input) {
-        const resolved = resolveSport(fixture, timeline.regulation, () => {
-          assert(timeline.extraTime, "A prorrogação exigida está ausente");
-          return timeline.extraTime;
-        }, () => {
-          assert(timeline.penalties, "Os pênaltis exigidos estão ausentes");
-          return timeline.penalties;
-        });
-        assert.deepEqual({ extraTime: timeline.extraTime, penalties: timeline.penalties, decision: timeline.decision }, {
-          extraTime: resolved.extraTime, penalties: resolved.penalties, decision: resolved.decision
-        }, "Decisão diverge do regulamento do confronto");
+      if (replay) {
+        assert(isDeepStrictEqual(validated, simulateSeededMatch(replay)),
+          "A cronologia diverge do replay da semente autorizada");
       }
       return [match, homeGoals, awayGoals, events, payload] as const;
     });
@@ -233,12 +253,27 @@ export function projectionStore(pool: Pool) {
       const managed = fact.fixture.homeClubId === binding.day.managerClubId || fact.fixture.awayClubId === binding.day.managerClubId;
       assert.equal(block.manager, managed, "O bloco não corresponde à partida prioritária");
     }
+    const roster = binding.roster;
+    assert(roster && roster.worldDate === binding.day.worldDate, "A preparação autorizada precisa do elenco congelado");
     const validated = () => onValidated?.(facts.map(fact => fact.match));
-    const verificationMs = performance.now() - beginVerification;
     if (!proof) {
-      const stored = await stageWire(attempt, facts, method, validated);
+      const evaluate = createMatchEligibility(roster.origin);
+      const replays = new Map(facts.map(fact => {
+        const expected = binding.attempts.get(fact.match)!;
+        const fixture = binding.fixtures.get(fact.match)!;
+        assertMatchSeed(expected.seedHex);
+        const versions = expected.versions ?? { engineVersion: MATCH_ENGINE_VERSION, parametersVersion: MATCH_PARAMETERS_VERSION };
+        const input: MatchInput = { ...buildMatchTeams(roster, fixture, undefined, evaluate), ...versions,
+          attemptId: expected.attemptId, fixture };
+        return [fact.match, { input, seedHex: expected.seedHex }] as const;
+      }));
+      const verificationMs = performance.now() - beginVerification;
+      const stored = await stageWire(attempt, facts, method, validated, replays);
       return { ...stored, verificationMs, facts, path: "decoder" as const };
     }
+    const authorized = deriveMatchRosterDigest(roster, facts.map(fact => binding.fixtures.get(fact.match)!));
+    assert(authorized === proof.rosterDigest, "O bloco atestado diverge do elenco autorizado");
+    const verificationMs = performance.now() - beginVerification;
     const records: SQLResult[] = facts.map(({ match, homeGoals, awayGoals, events, payload }) =>
       [match, homeGoals, awayGoals, events, payload]);
     validated();
@@ -335,5 +370,5 @@ export function projectionStore(pool: Pool) {
     return pool.query("DELETE FROM " + schema + ".scope WHERE account=$1 AND save=$2", [scope.account, scope.save]);
   }
 
-  return { open, prepare, stage, stageWire, stageBlock, publish, read, points, clear };
+  return { open, prepare, stage, stageBlock, publish, read, points, clear };
 }
