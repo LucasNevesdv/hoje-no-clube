@@ -1,0 +1,2348 @@
+{
+  "schemaVersion": "futebas-sports-catalog-v1",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "confederations": [
+    {
+      "id": "uefa",
+      "name": "UEFA",
+      "evidence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/nationalassociations/arm/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "associations": [
+    {
+      "id": "ffa",
+      "name": "Football Federation of Armenia",
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "memberCountryIds": {
+        "status": "confirmed",
+        "value": [
+          "p_cfa152bb7d1db959"
+        ],
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.uefa.com/nationalassociations/arm/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "countryAssociationMappings": [
+    {
+      "countryId": "p_cfa152bb7d1db959",
+      "associationId": {
+        "status": "confirmed",
+        "value": "ffa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "competitions": [
+    {
+      "id": "am-premier",
+      "name": "Armenian Premier League",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_cfa152bb7d1db959",
+      "associationId": {
+        "status": "confirmed",
+        "value": "ffa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          {
+            "url": "https://www.rsssf.org/tablesa/arme2027.html",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-first",
+      "name": "Armenian First League",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_cfa152bb7d1db959",
+      "associationId": {
+        "status": "confirmed",
+        "value": "ffa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          {
+            "url": "https://www.ffa.am/hy/first-league",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup",
+      "name": "Armenian Cup",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_cfa152bb7d1db959",
+      "associationId": {
+        "status": "confirmed",
+        "value": "ffa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          {
+            "url": "https://www.ffa.am/hy/armeniancup",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup",
+      "name": "Armenian Supercup",
+      "kind": "super_cup",
+      "scope": "national",
+      "countryId": "p_cfa152bb7d1db959",
+      "associationId": {
+        "status": "confirmed",
+        "value": "ffa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          {
+            "url": "https://www.ffa.am/en/supercup",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-hist-ussr-second",
+      "name": "Soviet Class A Second Group",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_cfa152bb7d1db959",
+      "associationId": {
+        "status": "confirmed",
+        "value": "ffa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tabless/su65.html",
+            "edition": "1965",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-hist-ussr-cup",
+      "name": "Soviet Cup",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_cfa152bb7d1db959",
+      "associationId": {
+        "status": "confirmed",
+        "value": "ffa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/news-media/news/021e-0f85ecad3e9e-0a27e11d183d-1000--armenia-always-a-football-hotbed/",
+            "edition": "1973",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-hist-ussr-league",
+      "name": "Soviet Top League",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_cfa152bb7d1db959",
+      "associationId": {
+        "status": "confirmed",
+        "value": "ffa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/news-media/news/021e-0f85ecad3e9e-0a27e11d183d-1000--armenia-always-a-football-hotbed/",
+            "edition": "1973",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-amateur-a",
+      "name": "Armenian Amateur League A",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_cfa152bb7d1db959",
+      "associationId": {
+        "status": "confirmed",
+        "value": "ffa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/arme2025.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    }
+  ],
+  "editions": [
+    {
+      "id": "am-premier-2026",
+      "competitionId": "am-premier",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-07-31",
+          "sources": [
+            {
+              "url": "https://www.rsssf.org/tablesa/arme2027.html",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "medium"
+            },
+            {
+              "url": "https://www.rsssf.org/tablesa/arme2027.html",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-30",
+          "sources": [
+            {
+              "url": "https://www.rsssf.org/tablesa/arme2027.html",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-06-21",
+              "endDate": "2026-09-12"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-02-01",
+              "endDate": "2027-02-28"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2026-07-31",
+                "endDate": "2027-05-30"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.rsssf.org/tablesa/arme2027.html",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "medium"
+            },
+            {
+              "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "divisionLevel": {
+        "countryId": "p_cfa152bb7d1db959",
+        "pyramidLevel": 1,
+        "sourceDivisionRecordIds": [
+          "d_6b10a6d133ab50e0"
+        ]
+      },
+      "participantRoutes": [
+        {
+          "id": "am-premier-entry",
+          "slots": 12,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_6b10a6d133ab50e0"
+          }
+        }
+      ],
+      "format": "round_robin",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Liga",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "table",
+              "name": "Armenian Premier League",
+              "sourceDivisionRecordIds": [
+                "d_6b10a6d133ab50e0"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 3,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "head_to_head_goals_for",
+              "wins",
+              "goals_for",
+              "goal_difference",
+              "red_cards",
+              "yellow_cards",
+              "fair_play",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "as_published",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "relegation",
+          "from": {
+            "countryId": "p_cfa152bb7d1db959",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_6b10a6d133ab50e0"
+            ]
+          },
+          "to": {
+            "countryId": "p_cfa152bb7d1db959",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_28d8f9f31ae723b7"
+            ]
+          },
+          "count": 1,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              12
+            ]
+          },
+          "evidence": {
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        },
+        "sources": [
+          {
+            "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.rsssf.org/tablesa/arme2027.html",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://rsssf.org/tablesa/arme2026.html",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        }
+      ],
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 46170000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 44020000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 41770000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 39420000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 36940000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 34330000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 31540000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 28530000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 25230000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 21540000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 17240000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 11770000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "am-first-2026",
+      "competitionId": "am-first",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-08-03",
+          "sources": [
+            {
+              "url": "https://www.ffa.am/hy/first-league",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://www.rsssf.org/tablesa/arme2027.html",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "decisionRef": "DAT-003-calendario",
+          "rationale": "Limite do art. 14.06 da FFA para fechar 26 rodadas. Não é uma data anunciada para a última partida.",
+          "value": "2027-05-31"
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-06-21",
+              "endDate": "2026-09-12"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-02-01",
+              "endDate": "2027-02-28"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2026-08-03",
+                "endDate": "2027-05-31"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.rsssf.org/tablesa/arme2027.html",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "medium"
+            },
+            {
+              "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "divisionLevel": {
+        "countryId": "p_cfa152bb7d1db959",
+        "pyramidLevel": 2,
+        "sourceDivisionRecordIds": [
+          "d_28d8f9f31ae723b7"
+        ]
+      },
+      "participantRoutes": [
+        {
+          "id": "am-first-entry",
+          "slots": 14,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_28d8f9f31ae723b7"
+          }
+        }
+      ],
+      "format": "round_robin",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Liga",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "table",
+              "name": "Armenian First League",
+              "sourceDivisionRecordIds": [
+                "d_28d8f9f31ae723b7"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "head_to_head_goals_for",
+              "wins",
+              "goals_for",
+              "goal_difference",
+              "red_cards",
+              "yellow_cards",
+              "fair_play",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "promotion",
+          "from": {
+            "countryId": "p_cfa152bb7d1db959",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_28d8f9f31ae723b7"
+            ]
+          },
+          "to": {
+            "countryId": "p_cfa152bb7d1db959",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_6b10a6d133ab50e0"
+            ]
+          },
+          "count": 1,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              1
+            ]
+          },
+          "evidence": {
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        },
+        "sources": [
+          {
+            "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.ffa.am/hy/first-league",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://rsssf.org/tablesa/arme2026.html",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        }
+      ],
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 12580000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 12080000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 11560000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 11020000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 10460000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 9870000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 9250000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 8590000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 7890000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 7140000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 6320000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 5390000
+              }
+            },
+            {
+              "position": 13,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 4310000
+              }
+            },
+            {
+              "position": 14,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 2950000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "am-cup-2026",
+      "competitionId": "am-cup",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-08-24",
+          "sources": [
+            {
+              "url": "https://www.ffa.am/hy/armeniancup",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://www.rsssf.org/tablesa/arme2027.html",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-12",
+          "sources": [
+            {
+              "url": "https://www.rsssf.org/tablesa/arme2027.html",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-06-21",
+              "endDate": "2026-09-12"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-02-01",
+              "endDate": "2027-02-28"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "pre",
+              "period": {
+                "startDate": "2026-08-24",
+                "endDate": "2026-08-27"
+              }
+            },
+            {
+              "phaseId": "r16",
+              "period": {
+                "startDate": "2026-10-25",
+                "endDate": "2026-10-29"
+              }
+            },
+            {
+              "phaseId": "qf",
+              "period": {
+                "startDate": "2027-03-16",
+                "endDate": "2027-03-17"
+              }
+            },
+            {
+              "phaseId": "sf",
+              "period": {
+                "startDate": "2027-04-13",
+                "endDate": "2027-04-14"
+              }
+            },
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-05-11",
+                "endDate": "2027-05-12"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.rsssf.org/tablesa/arme2027.html",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "medium"
+            },
+            {
+              "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "am-cup-entry",
+          "slots": "all",
+          "source": {
+            "kind": "all_country_catalog_clubs",
+            "countryId": "p_cfa152bb7d1db959",
+            "approvalRef": "official-scope-19.1"
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "pre",
+          "name": "Preliminar",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "pre-g",
+              "name": "Preliminar"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "r16",
+          "name": "Oitavas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r16-g",
+              "name": "Oitavas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "qf",
+          "name": "Quartas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "qf-g",
+              "name": "Quartas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sf",
+          "name": "Semifinal",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "sf-g",
+              "name": "Semifinal"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "pre",
+          "toPhaseId": "r16",
+          "advancingEntrants": 10,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r16",
+          "toPhaseId": "qf",
+          "advancingEntrants": 8,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "qf",
+          "toPhaseId": "sf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "sf",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "sources": [
+          {
+            "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.ffa.am/hy/armeniancup",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://rsssf.org/tablesa/arme2026.html",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        }
+      }
+    },
+    {
+      "id": "am-supercup-2026",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2026",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "adapted",
+          "decisionRef": "DAT-003-calendario",
+          "rationale": "Intervalo de agendamento do jogo. Art. 14.06 delega a data à FFA conforme compromissos europeus. Não é uma data oficial fixa.",
+          "value": "2027-02-20"
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "decisionRef": "DAT-003-calendario",
+          "rationale": "Intervalo de agendamento do jogo. Art. 14.06 delega a data à FFA conforme compromissos europeus. Não é uma data oficial fixa.",
+          "value": "2027-05-31"
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-06-21",
+              "endDate": "2026-09-12"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-02-01",
+              "endDate": "2027-02-28"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "decisionRef": "DAT-003-calendario",
+          "rationale": "Intervalo de agendamento do jogo. Art. 14.06 delega a data à FFA conforme compromissos europeus. Não é uma data oficial fixa.",
+          "value": [
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-02-20",
+                "endDate": "2027-05-31"
+              }
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "am-supercup-entry",
+          "slots": 2,
+          "source": {
+            "kind": "club_ids",
+            "clubIds": [
+              "c_3a28df193aa379c9",
+              "c_d1a35ababcb7808b"
+            ]
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        },
+        "sources": [
+          {
+            "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.ffa.am/en/supercup",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://rsssf.org/tablesa/arme2026.html",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Final única. O catálogo fornece participação e título."
+        }
+      }
+    }
+  ],
+  "history": [],
+  "nationalRules": {
+    "task": "DAT-003",
+    "countryId": "p_cfa152bb7d1db959",
+    "referenceSeason": "2026/27",
+    "fixedDivisionSizes": [
+      12,
+      14
+    ],
+    "consultedAt": "2026-12-29",
+    "historicalOnly": [
+      "am-hist-ussr-second",
+      "am-hist-ussr-cup",
+      "am-hist-ussr-league",
+      "am-amateur-a"
+    ],
+    "binding": "Complemento obrigatório do contrato v1. Filtrar elegibilidade antes dos seletores de posição. O regulamento real está em ffa. As adaptações nacionais e universais prevalecem no jogo.",
+    "ffa": {
+      "season": "2026/27",
+      "sources": {
+        "regulation": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+        "index": "https://www.ffa.am/hy/regulations",
+        "second": "https://www.ffa.am/hy/first-league",
+        "cup": "https://www.ffa.am/hy/armeniancup",
+        "crosscheck": "https://www.rsssf.org/tablesa/arme2027.html"
+      },
+      "leagues": {
+        "articles": "6.02–6.06, 12.01–12.02, 14.01–14.06",
+        "calendar": "Tabela Berger, números iniciais por sorteio. Última rodada simultânea salvo exceção da FFA. As datas limite podem ser revistas pela FFA.",
+        "premier": {
+          "clubs": 12,
+          "roundRobins": 3,
+          "thirdLeg": "Repete o primeiro turno",
+          "rounds": 33,
+          "matches": 198,
+          "authorizedFrom": "2026-07-24",
+          "opening": "2026-07-31",
+          "authorizedUntil": "2027-05-31"
+        },
+        "first": {
+          "active": 14,
+          "removed": [
+            "Gandzasar-2",
+            "Hayk"
+          ],
+          "roundRobins": 2,
+          "rounds": 26,
+          "matches": 182,
+          "authorizedFrom": "2026-08-01",
+          "opening": "2026-08-03",
+          "authorizedUntil": "2027-05-31",
+          "reserveTeams": [
+            "BKMA-2",
+            "Sardarapat-2",
+            "Pyunik Academy",
+            "Noah-2",
+            "Urartu-2",
+            "Ararat-2",
+            "Shirak-2",
+            "Ararat-Armenia-2"
+          ],
+          "lowerBoundary": "O art. 6 não estabelece descenso automático da segunda divisão a uma terceira liga profissional."
+        }
+      },
+      "standings": {
+        "articles": "9.02–9.04, 13.01–13.02",
+        "points": [
+          3,
+          1,
+          0
+        ],
+        "tieBreakers": [
+          "pontos nos confrontos diretos",
+          "saldo nos confrontos diretos",
+          "gols marcados nos confrontos diretos",
+          "vitórias totais",
+          "gols marcados totais",
+          "saldo total",
+          "menos cartões vermelhos",
+          "menos cartões amarelos",
+          "maior fair play",
+          "sorteio"
+        ],
+        "fairPlay": "Soma das notas de 1 a 10 do delegado, considerando cartões, respeito ao árbitro e ao adversário, comportamento da comissão e dos torcedores."
+      },
+      "movement": {
+        "articles": "6.02–6.06",
+        "directRelegation": 12,
+        "playoffRank": 11,
+        "bkmaExceptions": [
+          {
+            "rank": 12,
+            "relegated": 11,
+            "playoff": 10
+          },
+          {
+            "rank": 11,
+            "relegated": 12,
+            "playoff": 10
+          }
+        ],
+        "promotion": "A D1 admite equipes principais licenciadas. Acesso direto do campeão da D2 e repescagem do segundo. Se o clube já está na elite, buscar o próximo elegível. Na repescagem também avançar ao próximo licenciado se o segundo não tiver licença.",
+        "ambiguity": "A alocação deve excluir o promovido da repescagem para não duplicar a vaga. O artigo 6.06 não detalha a substituição de um campeão independente sem licença. A regra de quarto lugar citada na RSSSF não consta no art. 6.06.",
+        "playoff": {
+          "matches": 1,
+          "neutral": true,
+          "extraTime": true,
+          "penalties": true
+        }
+      },
+      "match": {
+        "articles": "20.01–20.03, 31.07–31.12, 33.01–33.06",
+        "registeredPerTeam": 30,
+        "matchday": 23,
+        "bench": 12,
+        "localDefinition": "Formado na Armênia ou integrante das seleções nacionais armênias, inclusive de base.",
+        "localMinimums": {
+          "premier": {
+            "registered": 9,
+            "matchday": 9,
+            "onPitch": 3
+          },
+          "first": {
+            "registered": 15,
+            "matchday": 15,
+            "onPitch": 7
+          }
+        },
+        "exceptions": "A expulsão de jogador formado no país ou lesão sem trocas disponíveis não obriga reposição da cota em campo.",
+        "substitutions": 5,
+        "opportunities": 3,
+        "intervalsExcluded": true,
+        "unusedCarryOverToExtraTime": true,
+        "cupExtraTimeAdditional": {
+          "substitutions": 1,
+          "opportunities": 1
+        }
+      },
+      "cup": {
+        "articles": "Anexo 2, 12.03–12.06, 14.06, 33.05",
+        "authorizedFrom": "2026-08-01",
+        "authorizedUntil": "2027-05-31",
+        "scheduledParticipants": 22,
+        "directToRoundOf16": "Dez clubes da elite 2025/26",
+        "preliminary": "Dois promovidos, sete independentes da D2 antes da exclusão de Hayk e os três melhores da liga amadora A 2025/26.",
+        "amateurs": [
+          "Kilikia",
+          "Ejmiatsin SA",
+          "EcoVil"
+        ],
+        "observed": "Hayk x Olympia cancelado. Olympia consta nas oitavas. Cinco jogos disputados na preliminar.",
+        "format": "Todas as fases em partida única. Novo sorteio após cada fase. Primeiro sorteado recebe, final organizada pela FFA com mando formal sorteado. Prorrogação 2 × 15, depois pênaltis."
+      },
+      "supercup": {
+        "articles": "12.05–12.07, 14.06",
+        "format": "Partida organizada pela FFA em data definida conforme calendário europeu. Empate aos 90 minutos leva diretamente aos pênaltis."
+      },
+      "economics": {
+        "articles": "8.01, 10.04–10.08",
+        "currency": "AMD",
+        "entryFees": {
+          "premier": 4500000,
+          "first": 1500000,
+          "cup": 0,
+          "supercup": 0
+        },
+        "championAwards": {
+          "premier": 10000000,
+          "first": null,
+          "cup": 6000000,
+          "supercup": null
+        },
+        "note": "Valor nulo indica ausência de prêmio em dinheiro especificado nesses artigos."
+      },
+      "europe": {
+        "articles": "49.01–49.06",
+        "season": "2027/28",
+        "champion": "UEFA Champions League",
+        "otherSlots": [
+          "segundo",
+          "terceiro",
+          "campeão da Copa"
+        ],
+        "cascade": "Se o vencedor da Copa for do top 3, entra o quarto. Recusa, falta de licença UEFA ou vaga do BKMA repassam o lugar ao próximo elegível. Rodadas de entrada dependem da UEFA."
+      }
+    },
+    "schedule": {
+      "timeZone": "Asia/Yerevan",
+      "respectGameRest": true,
+      "rounds": [
+        33,
+        26
+      ],
+      "leagueGames": [
+        198,
+        182
+      ],
+      "synchronousFinalRound": true,
+      "thirdLeg": "repeat_first_leg",
+      "sharedVenues": [
+        {
+          "name": "Abovyan City Stadium",
+          "clubIds": [
+            "c_d1a35ababcb7808b",
+            "c_ee594ae247e7e0ac"
+          ]
+        },
+        {
+          "name": "Junior Sport Stadium",
+          "clubIds": [
+            "c_da1ebd5c323054c7",
+            "c_b6a2110205b45748",
+            "c_1e01acc5a912d77e",
+            "c_a55d6343ab197fd8"
+          ]
+        },
+        {
+          "name": "Yerevan Football Academy Stadium",
+          "clubIds": [
+            "c_3a28df193aa379c9",
+            "c_c8b58fd72803bbf5",
+            "c_b42a43e224bdfcb9"
+          ]
+        },
+        {
+          "name": "Hakob Tonoyan Stadium",
+          "clubIds": [
+            "c_ed2e66476603dbc1",
+            "c_0fdcb612d36faa8c"
+          ]
+        },
+        {
+          "name": "Gyumri City Stadium",
+          "clubIds": [
+            "c_55b5798ea7534629",
+            "c_d0375ae62b6c3a32"
+          ]
+        },
+        {
+          "name": "Ayg Stadium",
+          "clubIds": [
+            "c_615b138942b9dd86",
+            "c_525e082af38797ba"
+          ]
+        }
+      ],
+      "exclusiveResources": [
+        "clubId",
+        "physicalVenue"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.rsssf.org/tablesa/arme2027.html",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://inside.fifa.com/en/associations/ARM/snapshot",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "movement": {
+      "upper": "am-premier",
+      "lower": "am-first",
+      "protectedClubId": "c_c8b58fd72803bbf5",
+      "reserveTeams": [
+        {
+          "clubId": "c_b42a43e224bdfcb9",
+          "parentClubId": "c_c8b58fd72803bbf5"
+        },
+        {
+          "clubId": "c_0fdcb612d36faa8c",
+          "parentClubId": "c_ed2e66476603dbc1"
+        },
+        {
+          "clubId": "c_3b00457a8f53ad99",
+          "parentClubId": "c_da1ebd5c323054c7"
+        },
+        {
+          "clubId": "c_45825f7f05be85e7",
+          "parentClubId": "c_d1a35ababcb7808b"
+        },
+        {
+          "clubId": "c_ba96fd216b5151ea",
+          "parentClubId": "c_c6d641f361d1befe"
+        },
+        {
+          "clubId": "c_7ff2884157575bf3",
+          "parentClubId": "c_90777fa0816e2778"
+        },
+        {
+          "clubId": "c_d0375ae62b6c3a32",
+          "parentClubId": "c_55b5798ea7534629"
+        },
+        {
+          "clubId": "c_a55d6343ab197fd8",
+          "parentClubId": "c_3a28df193aa379c9"
+        }
+      ],
+      "upperSelection": "Excluir BKMA antes de selecionar o último e penúltimo. Preservar a classificação publicada.",
+      "lowerSelection": "Selecionar as duas primeiras equipes principais distintas com licença e sem representação na elite. A primeira sobe. A segunda disputa a repescagem. Não duplicar a promovida.",
+      "insufficientEligible": "Se houver só uma elegível, cancelar a repescagem e manter o penúltimo elegível. Sem elegíveis, não trocar clubes.",
+      "playoff": {
+        "matches": 1,
+        "neutral": true,
+        "extraTime": true,
+        "penalties": true,
+        "legs": 1,
+        "extraTimeMinutes": [
+          15,
+          15
+        ],
+        "extraSubstitutions": 0
+      },
+      "sources": [
+        {
+          "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "boundary": {
+      "decisionRef": "DAT-003-Lucas-2026-12-29",
+      "lowerDivisionId": "d_28d8f9f31ae723b7",
+      "automaticRelegations": 0,
+      "automaticPromotions": 0,
+      "downRanks": [],
+      "rule": "Manter a segunda divisão sem descenso e sem reposição pela liga amadora. Não aplicar 4/4. A Amadora A só entra no histórico dos clubes cadastrados.",
+      "sources": [
+        {
+          "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "cup": {
+      "decisionRef": "DAT-003-Lucas-2026-12-29",
+      "clubs": 26,
+      "includeAllCatalogClubs": true,
+      "includeReserves": true,
+      "byesToRoundOf16": [
+        "c_3a28df193aa379c9",
+        "c_d1a35ababcb7808b",
+        "c_da1ebd5c323054c7",
+        "c_ee594ae247e7e0ac",
+        "c_c6d641f361d1befe",
+        "c_2eb82959797f04d0"
+      ],
+      "byeRule": "Seis primeiros da elite anterior.",
+      "preliminary": [
+        "c_ed2e66476603dbc1",
+        "c_55b5798ea7534629",
+        "c_4fe5bb164c15f286",
+        "c_c8b58fd72803bbf5",
+        "c_90777fa0816e2778",
+        "c_b6a2110205b45748",
+        "c_1e01acc5a912d77e",
+        "c_2a9f6768873acfff",
+        "c_c0e24ef9cb4a003f",
+        "c_b42a43e224bdfcb9",
+        "c_4640ebe12cdcf705",
+        "c_615b138942b9dd86",
+        "c_525e082af38797ba",
+        "c_0fdcb612d36faa8c",
+        "c_3b00457a8f53ad99",
+        "c_45825f7f05be85e7",
+        "c_ba96fd216b5151ea",
+        "c_7ff2884157575bf3",
+        "c_d0375ae62b6c3a32",
+        "c_a55d6343ab197fd8"
+      ],
+      "legs": 1,
+      "drawEachRound": true,
+      "firstDrawnHosts": true,
+      "finalHost": "FFA",
+      "afterDraw": [
+        "2x15",
+        "penalties"
+      ],
+      "allowTransferredPlayer": true,
+      "sources": [
+        {
+          "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.ffa.am/hy/armeniancup",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://rsssf.org/tablesa/arme2026.html",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://www.rsssf.org/tablesa/arme2027.html",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        }
+      ]
+    },
+    "superCup": {
+      "decisionRef": "DAT-003-Lucas-2026-12-29",
+      "respectEuropeanFixtures": true,
+      "firstFreeDateAfterWinterBreak": true,
+      "leagueChampion": "c_3a28df193aa379c9",
+      "cupWinner": "c_d1a35ababcb7808b",
+      "doubleWinnerReplacement": "cup_runner_up",
+      "host": "FFA",
+      "drawAfter90": "penalties",
+      "dateRule": "Primeira data disponível na retomada após o inverno, sem conflito com jogos europeus e com descanso mínimo entre inícios de partidas.",
+      "sources": [
+        {
+          "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.ffa.am/en/supercup",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://rsssf.org/tablesa/arme2026.html",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        }
+      ]
+    },
+    "europe": {
+      "articles": "49.01–49.06",
+      "season": "2027/28",
+      "champion": "UEFA Champions League",
+      "otherSlots": [
+        "segundo",
+        "terceiro",
+        "campeão da Copa"
+      ],
+      "cascade": "Se o vencedor da Copa for do top 3, entra o quarto. Recusa, falta de licença UEFA ou vaga do BKMA repassam o lugar ao próximo elegível. Rodadas de entrada dependem da UEFA.",
+      "integrationTask": "CON-001",
+      "excludedClubIds": [
+        "c_c8b58fd72803bbf5",
+        "c_b42a43e224bdfcb9",
+        "c_0fdcb612d36faa8c",
+        "c_3b00457a8f53ad99",
+        "c_45825f7f05be85e7",
+        "c_ba96fd216b5151ea",
+        "c_7ff2884157575bf3",
+        "c_d0375ae62b6c3a32",
+        "c_a55d6343ab197fd8"
+      ],
+      "distinctClubCount": 4,
+      "sources": [
+        {
+          "url": "https://www.ffa.am/storage/uploads/Mrcumneri%20kanonakarg/2026-27%20akanonakarg.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "gameSquad": {
+      "maxRoster": 50,
+      "maxMatchday": 26,
+      "source": "Escopo oficial 8.1 e regras globais. Cotas de formação e limites da federação em ffa.match são dados de referência. Não inferir formação a partir do nome."
+    },
+    "gameAwards": [
+      {
+        "sourceDivisionRecordId": "d_6b10a6d133ab50e0",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 700000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 2100000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 42060000
+          }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 5260000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 12270000
+          }
+        }
+      },
+      {
+        "sourceDivisionRecordId": "d_28d8f9f31ae723b7",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 190000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 570000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 11370000
+          }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 1420000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 3320000
+          }
+        }
+      }
+    ],
+    "financeSource": {
+      "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+      "edition": "2026",
+      "consultedAt": "2026-12-29",
+      "confidence": "high"
+    }
+  }
+}

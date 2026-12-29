@@ -1,0 +1,2425 @@
+{
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "countryId": "p_cfa152bb7d1db959",
+  "coverage": {
+    "scope": "Títulos nacionais de clubes cadastrados até 2025/26. Ano da final na Copa e ano da edição na Supercopa. A FFA é a referência cadastral atual, sem atribuição de organização das provas soviéticas. Não inferir ausência de títulos a partir de lacuna documental.",
+    "exceptions": [
+      "Em 1992, Shirak e o antecessor do Pyunik dividiram o campeonato. Em 1995 a transição não produziu campeão geral.",
+      "Supercopa 2025 decidida em 12/03/2026. Não antecipar o título da edição 2026.",
+      "Van 2019/20 reconhecido como vencedor pelo clube e pela RSSSF. Encerramento antecipado, sem ato de homologação localizado.",
+      "Não atribuir ao atual Shirak-2 os títulos do Aragats nem ao Avshar as conquistas do antigo Tsement."
+    ]
+  },
+  "history": [
+    {
+      "id": "am-amateur-a-2024-25-615b138942b9dd86",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_615b138942b9dd86"
+      },
+      "metric": "title",
+      "competitionId": "am-amateur-a",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/arme2025.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://sportaran.com/en/post/araks-iz-ararata-sygraet-v-pervoj-lige-armenii/",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-1992-c6d641f361d1befe",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c6d641f361d1befe"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "1992",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.fcurartu.am/en/club/history/",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-1993-90777fa0816e2778",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_90777fa0816e2778"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "1993",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "1993",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-1994-90777fa0816e2778",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_90777fa0816e2778"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "1994",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "1994",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-1995-90777fa0816e2778",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_90777fa0816e2778"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "1995",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "1995",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-1996-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "1996",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "1996",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-1997-90777fa0816e2778",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_90777fa0816e2778"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "1997",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "1997",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2000-4640ebe12cdcf705",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4640ebe12cdcf705"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2000",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2000",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2001-4640ebe12cdcf705",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4640ebe12cdcf705"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2001",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2001",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2002-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2002",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2003-4640ebe12cdcf705",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4640ebe12cdcf705"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2003",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2004-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2004",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2005-4640ebe12cdcf705",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4640ebe12cdcf705"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2005",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2006-4640ebe12cdcf705",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4640ebe12cdcf705"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2006",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2007-c6d641f361d1befe",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c6d641f361d1befe"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2007",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.fcurartu.am/en/club/history/",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2008-90777fa0816e2778",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_90777fa0816e2778"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2008",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2008",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2009-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2009",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2010-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2010",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2011-4640ebe12cdcf705",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4640ebe12cdcf705"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2011",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2012-55b5798ea7534629",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_55b5798ea7534629"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2012",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2012",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2013-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2013",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2014-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2014",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2015-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2015",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2016-c6d641f361d1befe",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c6d641f361d1befe"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2016",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.fcurartu.am/en/club/history/",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2017-55b5798ea7534629",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_55b5798ea7534629"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2017",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2017",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2018-b6a2110205b45748",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b6a2110205b45748"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2018",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2018",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2019-ee594ae247e7e0ac",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee594ae247e7e0ac"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2019",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2019",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2020-d1a35ababcb7808b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d1a35ababcb7808b"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2020",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2020",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2021-90777fa0816e2778",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_90777fa0816e2778"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2021",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2021",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2023-c6d641f361d1befe",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c6d641f361d1befe"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2023",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.fcurartu.am/en/club/history/",
+            "edition": "2023",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2024-3a28df193aa379c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3a28df193aa379c9"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2024",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2024",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2025-d1a35ababcb7808b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d1a35ababcb7808b"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2025",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/armecuphist.html",
+            "edition": "2025",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-cup-2026-d1a35ababcb7808b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d1a35ababcb7808b"
+      },
+      "metric": "title",
+      "competitionId": "am-cup",
+      "seasonLabel": "2026",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://noah.am/en/media/fc-noah-are-the-armenian-cup-winners",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-first-2000-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-first",
+      "seasonLabel": "2000",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/arme00.html",
+            "edition": "2000",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-first-2004-3b00457a8f53ad99",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3b00457a8f53ad99"
+      },
+      "metric": "title",
+      "competitionId": "am-first",
+      "seasonLabel": "2004",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/arme04.html",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-first-2005-3b00457a8f53ad99",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3b00457a8f53ad99"
+      },
+      "metric": "title",
+      "competitionId": "am-first",
+      "seasonLabel": "2005",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/arme05.html",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-first-2006-3b00457a8f53ad99",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3b00457a8f53ad99"
+      },
+      "metric": "title",
+      "competitionId": "am-first",
+      "seasonLabel": "2006",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/arme06.html",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-first-2007-3b00457a8f53ad99",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3b00457a8f53ad99"
+      },
+      "metric": "title",
+      "competitionId": "am-first",
+      "seasonLabel": "2007",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/arme07.html",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-first-2010-90777fa0816e2778",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_90777fa0816e2778"
+      },
+      "metric": "title",
+      "competitionId": "am-first",
+      "seasonLabel": "2010",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/arme2010.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-first-2012-13-ee594ae247e7e0ac",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee594ae247e7e0ac"
+      },
+      "metric": "title",
+      "competitionId": "am-first",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/arme2013.html",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-first-2013-14-ba96fd216b5151ea",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ba96fd216b5151ea"
+      },
+      "metric": "title",
+      "competitionId": "am-first",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/arme2014.html",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-first-2016-17-ba96fd216b5151ea",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ba96fd216b5151ea"
+      },
+      "metric": "title",
+      "competitionId": "am-first",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/arme2017.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-first-2019-20-2eb82959797f04d0",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2eb82959797f04d0"
+      },
+      "metric": "title",
+      "competitionId": "am-first",
+      "seasonLabel": "2019/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/arme2champ.html",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://sport.news.am/hy/news/122563",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-first-2021-22-525e082af38797ba",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_525e082af38797ba"
+      },
+      "metric": "title",
+      "competitionId": "am-first",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/arme2022.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-first-2023-24-b6a2110205b45748",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b6a2110205b45748"
+      },
+      "metric": "title",
+      "competitionId": "am-first",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/arme2024.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-first-2024-25-b42a43e224bdfcb9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b42a43e224bdfcb9"
+      },
+      "metric": "title",
+      "competitionId": "am-first",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/arme2025.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-first-2025-26-ed2e66476603dbc1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ed2e66476603dbc1"
+      },
+      "metric": "title",
+      "competitionId": "am-first",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/arme2026.html",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-1992-55b5798ea7534629",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_55b5798ea7534629"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "1992",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-1992-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "1992",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://fcpyunik.am/en/history",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-1993-90777fa0816e2778",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_90777fa0816e2778"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "1993",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "1993",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-1994-55b5798ea7534629",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_55b5798ea7534629"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "1994",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "1994",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-1995-96-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "1995/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://fcpyunik.am/en/history",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-1996-97-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "1996/97",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://fcpyunik.am/en/history",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-1999-55b5798ea7534629",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_55b5798ea7534629"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "1999",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "1999",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2001-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2001",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2001",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2002-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2002",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2003-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2003",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2004-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2004",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2005-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2005",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2006-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2006",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2007-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2007",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2008-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2008",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2008",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2009-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2009",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2010-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2010",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2012-13-55b5798ea7534629",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_55b5798ea7534629"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2013-14-c6d641f361d1befe",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c6d641f361d1befe"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.fcurartu.am/en/club/history/",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2014-15-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2015-16-ee594ae247e7e0ac",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee594ae247e7e0ac"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2016-17-ee594ae247e7e0ac",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee594ae247e7e0ac"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2017-18-ee594ae247e7e0ac",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee594ae247e7e0ac"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2018-19-3a28df193aa379c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3a28df193aa379c9"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2019-20-3a28df193aa379c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3a28df193aa379c9"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2019/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2020-21-ee594ae247e7e0ac",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee594ae247e7e0ac"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2021-22-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2022-23-c6d641f361d1befe",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c6d641f361d1befe"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.fcurartu.am/en/club/history/",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2023-24-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2024-25-d1a35ababcb7808b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d1a35ababcb7808b"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://noah.am/en/media/noah-become-armenian-champions-for-the-first-time-in-history",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-premier-2025-26-3a28df193aa379c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3a28df193aa379c9"
+      },
+      "metric": "title",
+      "competitionId": "am-premier",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armechamp.html",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-1996-55b5798ea7534629",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_55b5798ea7534629"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "1996",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "1996",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-1997-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "1997",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "1997",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-1999-55b5798ea7534629",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_55b5798ea7534629"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "1999",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "1999",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2001-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2001",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2001",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2002-55b5798ea7534629",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_55b5798ea7534629"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2002",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2004-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2004",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2005-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2005",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2006-4640ebe12cdcf705",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4640ebe12cdcf705"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2006",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2007-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2007",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2008-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2008",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2008",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2009-90777fa0816e2778",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_90777fa0816e2778"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2009",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2010-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2010",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2011-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2011",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2012-4640ebe12cdcf705",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4640ebe12cdcf705"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2012",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2012",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2013-55b5798ea7534629",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_55b5798ea7534629"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2013",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2014-c6d641f361d1befe",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c6d641f361d1befe"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2014",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.fcurartu.am/en/club/history/",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2015-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2015",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2016-ee594ae247e7e0ac",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee594ae247e7e0ac"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2016",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2017-55b5798ea7534629",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_55b5798ea7534629"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2017",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2017",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2018-ee594ae247e7e0ac",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee594ae247e7e0ac"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2018",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2018",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2019-3a28df193aa379c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3a28df193aa379c9"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2019",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2019",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2020-d1a35ababcb7808b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d1a35ababcb7808b"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2020",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://noah.am/en/about-us",
+            "edition": "2020",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2021-ee594ae247e7e0ac",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_ee594ae247e7e0ac"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2021",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2021",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2022-da1ebd5c323054c7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_da1ebd5c323054c7"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2022",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2022",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2023-55b5798ea7534629",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_55b5798ea7534629"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2023",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2023",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2024-3a28df193aa379c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3a28df193aa379c9"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2024",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesa/armesupcuphist.html",
+            "edition": "2024",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-supercup-2025-d1a35ababcb7808b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d1a35ababcb7808b"
+      },
+      "metric": "title",
+      "competitionId": "am-supercup",
+      "seasonLabel": "2025",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://noah.am/en/media/noah-is-the-winner-of-the-armenian-super-cup",
+            "edition": "2025",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-hist-ussr-second-1965-90777fa0816e2778",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_90777fa0816e2778"
+      },
+      "metric": "title",
+      "competitionId": "am-hist-ussr-second",
+      "seasonLabel": "1965",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tabless/su65.html",
+            "edition": "1965",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-hist-ussr-cup-1973-90777fa0816e2778",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_90777fa0816e2778"
+      },
+      "metric": "title",
+      "competitionId": "am-hist-ussr-cup",
+      "seasonLabel": "1973",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.uefa.com/news-media/news/021e-0f85ecad3e9e-0a27e11d183d-1000--armenia-always-a-football-hotbed/",
+            "edition": "1973",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-hist-ussr-cup-1975-90777fa0816e2778",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_90777fa0816e2778"
+      },
+      "metric": "title",
+      "competitionId": "am-hist-ussr-cup",
+      "seasonLabel": "1975",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.uefa.com/news-media/news/021e-0f85ecad3e9e-0a27e11d183d-1000--armenia-always-a-football-hotbed/",
+            "edition": "1975",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "am-hist-ussr-league-1973-90777fa0816e2778",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_90777fa0816e2778"
+      },
+      "metric": "title",
+      "competitionId": "am-hist-ussr-league",
+      "seasonLabel": "1973",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.uefa.com/news-media/news/021e-0f85ecad3e9e-0a27e11d183d-1000--armenia-always-a-football-hotbed/",
+            "edition": "1973",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -315,3 +315,11 @@ Todos os 16 IDs autorizados têm um caso antes e depois, com código, evidência
 ### DAT-002 · Alemanha · 29/12/2026
 
 [Relatório e matriz](../../entregas/DAT-002.md). PostgreSQL 18.6 isolado com catálogo completo e DAT-001. Validadores da TASK-007 passaram com e sem histórico. ID inválido de clube histórico rejeitado. Aplicação e repetição de 207 decisões da TASK-006 passaram. Os 37 pares restantes conservam identidades separadas sem decisão conclusiva. Onze clubes abaixo de 16 após reconciliação. Conferido déficit de 22 vínculos para reposição pela base no início da carreira, conforme decisão de Lucas. Sem contratação ou geração de jogadores nesta entrega. Verificados potes, fases e 91 chaves regionais. Sem alteração de produto, telas, rotas ou migração. Sem execução de carreiras, suíte global, E2E ou CI nesta verificação.
+
+### DAT-003 · Armênia · 29/12/2026
+
+[Relatório](../../entregas/DAT-003.md). Sete equipes precisam de 26 promoções, incluindo uma prioritária para goleiro em cada uma das equipes Urartu-2 e Shirak-2. Preservados 180 pares sem comprovação de identidade comum.
+
+PostgreSQL 18.6 isolado. Base recém-provisionada com 96 países, 3.326 clubes e 78.405 ocorrências. Aplicadas as seis decisões da Albânia e as 207 da Alemanha antes das 67 da Armênia. A repetição reconheceu todas as 67 sem duplicação. A consulta SQL verificou os vínculos de referência e a contagem por clube nas 493 ocorrências. A TASK-007 validou o catálogo armênio separado, o mesmo catálogo com os títulos e a combinação dos três países com uma única UEFA e 643 títulos. O controle negativo com clube histórico inexistente retornou reference.club.
+
+Os testes de dados conferiram a matriz do inventário PostgreSQL, os 12 casos de posição do BKMA, os seis isentos, o total de 25 jogos da Copa, a ausência de descenso da segunda divisão, os oito vínculos de reserva e a repartição das 26 promoções projetadas. A política de promoção de goleiro e os demais complementos são dados para integração. O validador v1 não executa essas regras no motor. Sem mudanças em produto, rotas, banco pessoal ou interface. Não houve simulação, teste de carreira, suíte global, CI ou E2E nesta entrega.
