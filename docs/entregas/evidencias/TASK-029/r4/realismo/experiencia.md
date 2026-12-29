@@ -1,0 +1,15 @@
+# O que acontece com quem escolhe o time menor
+
+Em campo neutro, o clube sintético de força 35 venceu o de força 85 em **184 dos 10.000 jogos reservados para confirmação**. O favorito ganhou 9.238 e houve 578 empates. A zebra nasceu de uma sequência normal de criação, finalização e defesa. A mesma tentativa é reproduzível ao reabrir; uma nova partida recebe sua própria semente.
+
+Com os mesmos adversários e sementes da matriz principal, a chance observada de o clube inferior vencer passou de 1,66% para 2,80% ao trocar a tática equilibrada por contra-ataque. Mantendo a tática equilibrada, subir os atributos de 35 para 55 elevou as vitórias para 3,61%; chegar a 70 elevou para 8,28%. É possível ganhar mesmo na primeira configuração, e melhorar os jogadores altera tanto o volume quanto o aproveitamento. O clube de força 35 criou 7,79 chances, finalizou 5,42 vezes e marcou 0,34 gol por partida. O de força 70 criou 9,16, finalizou 6,53 e marcou 0,74. As comparações isolam o efeito esportivo dessas mudanças; o tempo necessário para montar um elenco melhor depende das regras da carreira.
+
+No catálogo oficial, o Mirassol venceu 17,96% dos 10.000 confrontos neutros com o Bayern. Mandante contra o Bayern, venceu 21,37%. Com mando do Bayern, venceu 15,56%. A diferença de forças de dois elencos reais depende dos titulares, atributos e funções. Atribuir a todos os jogadores do mesmo clube o nível 35 ou 85 é um teste de limite.
+
+**Repetição.** Entre iguais em campo neutro, houve 54 placares distintos; o 1 × 1 liderou com 1.183 ocorrências. A medida de diversidade correspondeu a 20,2 placares igualmente frequentes. No 85 × 35, foram 48 placares e uma diversidade efetiva de 15,8. O 3 × 0 aconteceu 1.548 vezes. No mesmo cenário houve 897 pares adjacentes de placares idênticos e 19 pares de 2 × 1 consecutivos. A maior sequência de vitórias do favorito durou 74 jogos, dentro do intervalo 66–125 obtido ao reordenar os mesmos resultados. Abrir espaço para a zebra preservou sequências longas de vitórias legítimas.
+
+**Goleadas.** Na matriz 85 × 35, a maior margem foi 11 gols. Houve vinte margens de dez gols ou mais. A referência V2 teve 290 por 10 mil. Os JSON por confronto registram o placar parcial reconstruível, os autores, os minutos dos gols e as probabilidades por etapa no extremo. O recorte empírico de cinco ligas europeias contém outra mistura de forças; ele não permite estimar diretamente a taxa real de um duelo sintético extremo.
+
+**Autoria.** Contra o Bayern, dez jogadores distintos do Mirassol marcaram ao longo do experimento. Os três mais produtivos responderam por 65,66% dos gols. O equivalente a 4,26 artilheiros igualmente produtivos expressa essa concentração. A seleção dos atletas depende de quem estava em campo e da jogada, e um placar pode se repetir com outros autores. Cartões e lesões naturais aguardam a TASK-030.
+
+[Metodologia e comandos](metodo.md) · [Eventos dos dez jogos consecutivos, atletas e extremos de 85 × 35](matriz/85-35.json) · [Confirmação em sementes reservadas](confirmacao/85-35.json) · [Confronto oficial](matriz/bayern-mirassol.json)
