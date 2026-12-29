@@ -1119,9 +1119,9 @@
         "endYear": 2027,
         "officialStart": {
           "status": "adapted",
-          "decisionRef": "DAT-006-2026-12-29",
-          "rationale": "Entrada jogável na sexta rodada.",
-          "value": "2026-09-26"
+          "decisionRef": "DAT-006-Lucas-2026-12-29",
+          "value": "2026-09-01",
+          "rationale": "Início da janela de planejamento da preliminar. Escolher data livre antes da sexta rodada, respeitando descanso."
         },
         "officialEnd": {
           "status": "adapted",
@@ -1155,8 +1155,15 @@
         "phasePeriods": {
           "status": "adapted",
           "decisionRef": "DAT-006-2026-12-29",
-          "rationale": "Final móvel após a liga.",
+          "rationale": "Preliminar em janela do jogo. Final na primeira data livre após o encerramento efetivo da liga e playoffs, respeitando descanso e compromissos europeus.",
           "value": [
+            {
+              "phaseId": "pre",
+              "period": {
+                "startDate": "2026-09-01",
+                "endDate": "2026-09-22"
+              }
+            },
             {
               "phaseId": "r64",
               "period": {
@@ -1215,6 +1222,38 @@
       ],
       "format": "knockout",
       "phases": [
+        {
+          "id": "pre",
+          "name": "Preliminar",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "pre-g",
+              "name": "Preliminar"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": false
+            }
+          }
+        },
         {
           "id": "r64",
           "name": "Sexta rodada",
@@ -1427,6 +1466,14 @@
         }
       ],
       "transitions": [
+        {
+          "fromPhaseId": "pre",
+          "toPhaseId": "r64",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
         {
           "fromPhaseId": "r64",
           "toPhaseId": "r32",
@@ -1849,7 +1896,7 @@
           "vv",
           "acff"
         ],
-        "rule": "Um promovido por série, primeiro elegível. Sub-23 sem proteção e sem acesso à elite. Se o principal cair, computar a reserva entre os dois descensos e completar pelos piores restantes. Excluir da subida reservas com principal na segunda. Repor o grupo externo de origem geográfica e manter dois acessos."
+        "rule": "Um promovido por série. Principal e reserva podem disputar a mesma divisão e jogar entre si. A queda do principal não rebaixa a reserva. Caem somente 14º e 15º. Manter a inelegibilidade sub-23 para a elite."
       },
       "sources": [
         {
@@ -1864,10 +1911,11 @@
           "consultedAt": "2026-12-29",
           "confidence": "high"
         }
-      ]
+      ],
+      "allowParentAndReserveInSameDivision": true
     },
     "cup": {
-      "decisionRef": "DAT-006-2026-12-29",
+      "decisionRef": "DAT-006-Lucas-2026-12-29",
       "includeAllCatalogClubs": true,
       "externalGroups": [
         {
@@ -2071,7 +2119,11 @@
         "be-acff-2",
         "be-ext-7",
         "be-ext-8",
-        "be-vv-2"
+        "be-vv-2",
+        "be-ext-1",
+        "be-ext-2",
+        "be-ext-5",
+        "be-acff-1"
       ],
       "source": {
         "url": "https://www.voetbalprimeur.be/nieuws/2126643/croky-cup-affiches-ronde-6-bekend.html",
@@ -2203,12 +2255,6 @@
           "c_cae4171e093f7560"
         ]
       ],
-      "drawPool": [
-        "c_47072cc945feb456",
-        "c_c8d6b8d2ec1136eb",
-        "c_ef75d17bef20a0cd",
-        "c_217b1c66b449d426"
-      ],
       "drawTieCount": 2,
       "directToRoundOf32": [
         "c_5c14610a15ec7741",
@@ -2228,7 +2274,7 @@
         "c_58811ec24362551c",
         "c_e2463f5b02e5c6e6"
       ],
-      "adaptation": "Manter os confrontos dos 13 profissionais e o duelo entre dois clubes da D1 ACFF. Os quatro sub-23 ocupam os demais lugares por sorteio, sem pré-definir mandos.",
+      "adaptation": "52 clubes. Os quatro sub-23 entram na preliminar contra os quatro externos dos dois confrontos substituídos. Manter os outros 14 confrontos publicados. A tabela original em publishedRoundSix é apenas documental.",
       "rules": "Sorteio na fase de 32 entre os 16 protegidos e os 16 vencedores. Sorteio livre nas oitavas, quartas e semifinais. Mandante sorteado, com inversão na volta da semifinal. Final em campo neutro. Empate após jogo único ou agregado sem gol qualificado leva a prorrogação e pênaltis.",
       "semifinals": [
         "2027-03-02",
@@ -2236,8 +2282,8 @@
         "2027-04-20",
         "2027-04-22"
       ],
-      "final": "Primeira data livre após a liga, observando descanso e Europa. Limite de planejamento flexível.",
-      "laterEditions": "Reservar 16 isenções aos melhores da elite anterior ainda na elite e preencher pela classificação de acesso. Usar as equipes ativas das duas divisões e 15 externos elegíveis sem duplicação. Sortear confrontos iniciais.",
+      "final": "Primeira data livre após o encerramento efetivo da liga e dos playoffs, respeitando descanso e agenda europeia. Ampliar a janela se necessário.",
+      "laterEditions": "16 isentos da elite pelos resultados anteriores. Dos 33 cadastrados e 19 externos únicos, colocar oito na preliminar, quatro da segunda (priorizar reservas, completar pelos piores da edição anterior ainda na divisão) e quatro externos sorteados. Outros 28 entram na sexta rodada com os quatro vencedores. Sortear os confrontos na carreira.",
       "sources": [
         {
           "url": "https://www.voetbalprimeur.be/nieuws/2126643/croky-cup-affiches-ronde-6-bekend.html",
@@ -2264,14 +2310,33 @@
           "confidence": "high"
         }
       ],
-      "excludedFromRoundSix": [
-        "be-ext-1",
-        "be-ext-2",
-        "be-ext-5",
-        "be-acff-1"
-      ],
       "finalVenue": "neutral",
-      "semifinalDraw": "Definir cruzamentos das semifinais no sorteio das quartas."
+      "semifinalDraw": "Definir cruzamentos das semifinais no sorteio das quartas.",
+      "preliminary": {
+        "phaseId": "pre",
+        "pots": [
+          [
+            "c_47072cc945feb456",
+            "c_c8d6b8d2ec1136eb",
+            "c_ef75d17bef20a0cd",
+            "c_217b1c66b449d426"
+          ],
+          [
+            "be-ext-1",
+            "be-ext-2",
+            "be-ext-5",
+            "be-acff-1"
+          ]
+        ],
+        "ties": 4,
+        "legs": 1,
+        "pairing": "Sortear um clube de cada pote por confronto e o mando na carreira. Os quatro vencedores entram no sorteio dos dois confrontos restantes da sexta rodada."
+      },
+      "drawSource": {
+        "phaseId": "pre",
+        "selection": "phase_winners",
+        "count": 4
+      }
     },
     "superCup": {
       "active": true,
@@ -2308,7 +2373,7 @@
           "consultedAt": "2026-12-29",
           "confidence": "high"
         },
-        "order": "Distribuir UCL primeiro, depois UEL-PO da Copa (ou primeiro da liga ainda livre), UEL-Q2 e UECL-Q2 pela liga sem repetir."
+        "order": "Distribuir UCL, aplicar cascade para UEL-PO da Copa, depois UEL-Q2 e UECL-Q2 pela ordem da liga entre elegíveis ainda livres."
       },
       "distinctSlots": 5,
       "base": [
@@ -2318,7 +2383,7 @@
         "UECL"
       ],
       "cup": "UEL",
-      "cascade": "Se o campeão tiver vaga superior ou for inelegível, redistribuir pela liga. Se ocupar vaga inferior, promover à vaga da Copa. Preencher pela ordem da tabela sem duplicar clubes e sem reservas.",
+      "cascade": "Campeão sub-23 inelegível passa a vaga ao vice da Copa se elegível e sem vaga igual ou superior, depois à liga. Se o campeão elegível já tiver vaga superior, repassar à liga. Elevar vagas inferiores e completar pela liga, sem duplicações.",
       "integrationTask": "CON-001",
       "source": {
         "url": "https://www.proleague.be/nieuws/qanda-wat-verandert-er-aan-het-competitieformat",
@@ -2391,15 +2456,17 @@
       "confidence": "high"
     },
     "adaptations": {
-      "decisionRef": "DAT-006-2026-12-29",
-      "origin": "Configuração proposta na DAT-006 para revisão, sem atribuição de aceite ao usuário.",
+      "decisionRef": "DAT-006-Lucas-2026-12-29",
+      "origin": "Decisões de Lucas para a Bélgica",
       "items": [
-        "Entrada das reservas na Copa e sorteio entre elas",
-        "Repasse pela liga se o campeão da Copa for inelegível",
-        "Descenso de reserva dentro da cota se houver conflito com a equipe principal",
-        "Final móvel após a liga",
-        "Substituições e desempate dos playoffs",
-        "Preenchimento das vagas por ordem de elegibilidade"
+        "Copa com os 33 cadastrados e 19 externos, quatro confrontos preliminares",
+        "Permitir principal e reserva na mesma divisão",
+        "Vice elegível da Copa antes da liga se o campeão for sub-23",
+        "Final na primeira data livre após o encerramento da liga"
+      ],
+      "configuration": [
+        "Potes da preliminar e janela de setembro",
+        "Parâmetros de substituição e desempate dos playoffs"
       ]
     }
   }
