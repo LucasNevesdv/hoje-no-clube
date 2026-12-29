@@ -1,6 +1,6 @@
 import type { PayloadHasher } from "../../save-context/application/ports.js";
 import { FinanceObligationOriginConflictError, normalizeFinanceObligationInput, type CreateFinanceObligationInput } from "../domain/obligations.js";
-import { POSTGRES_BIGINT_MAX } from "../domain/ledger.js";
+import { assertIdentifier, POSTGRES_BIGINT_MAX } from "../domain/ledger.js";
 import { catalogMoneyCents, initialRevenueForCompetence, monthBounds,
   salaryForCompetence, type EffectiveSalaryTerm } from "../domain/recurring-contracts.js";
 export interface RecurringClub { id: string; name: string; financial_data: Record<string, unknown> }
@@ -11,6 +11,11 @@ export interface AiPayrollGroup {
   members: CreateFinanceObligationInput[];
   competence: string;
 }
+export interface DailyAiPayrollGroup {
+  input: CreateFinanceObligationInput;
+  memberCount: number;
+}
+export type IndividualSalaryOrigins = ReadonlyMap<EffectiveSalaryTerm['kind'], ReadonlySet<string>>;
 export interface AiRevenueGroup {
   input: CreateFinanceObligationInput;
   members: CreateFinanceObligationInput[];
@@ -115,14 +120,8 @@ export function groupAiPayrollInputs(inputs: CreateFinanceObligationInput[], sel
     let group = groups.get(key);
     const isNew = group === undefined;
     if (!group) {
-      const sourceId = hasher.hash(["ai-payroll",input.clubId,input.category,competence]);
-      const name = input.category === "salario_jogadores" ? "Folha salarial de jogadores" : "Folha salarial de funcionários";
-      group = { input: normalizeFinanceObligationInput({ direction: "payable", clubId: input.clubId,
-        counterpartyType: "organization", counterpartyId: null, counterpartyName: name,
-        beneficiaryId: sourceId, beneficiaryName: name, category: input.category,
-        sourceType: "salary.ai-payroll-group", sourceId, installmentNumber: 1,
-        amountCents: input.amountCents, dueDate: input.dueDate, currency: "BRL" }),
-      members: [], competence };
+      group = { input: makeAiPayrollInput(input.clubId,input.category,competence,input.dueDate,input.amountCents,hasher),
+        members: [], competence };
       groups.set(key,group);
       output.push(group.input);
     }
@@ -134,6 +133,64 @@ export function groupAiPayrollInputs(inputs: CreateFinanceObligationInput[], sel
   }
   return { inputs: output, groups: [...groups.values()] };
 }
+
+function makeAiPayrollInput(clubId: string, category: string, competence: string, dueDate: string,
+  amountCents: string, hasher: PayloadHasher): CreateFinanceObligationInput {
+  const sourceId = hasher.hash(["ai-payroll",clubId,category,competence]);
+  const name = category === "salario_jogadores" ? "Folha salarial de jogadores" : "Folha salarial de funcionários";
+  return normalizeFinanceObligationInput({ direction: "payable", clubId,
+    counterpartyType: "organization", counterpartyId: null, counterpartyName: name,
+    beneficiaryId: sourceId, beneficiaryName: name, category,
+    sourceType: "salary.ai-payroll-group", sourceId, installmentNumber: 1, amountCents, dueDate, currency: "BRL" });
+}
+
+/** Only histories without a matching individual origin can be summarized without expanding the batch. */
+export function generateDailySalaryInputs(terms: readonly EffectiveSalaryTerm[], competence: string,
+  controlledClub: string, origins: IndividualSalaryOrigins, hasher: PayloadHasher):
+  { inputs: CreateFinanceObligationInput[]; groups: DailyAiPayrollGroup[] } | null {
+  const inputs: CreateFinanceObligationInput[] = [];
+  const groups = new Map<string, Map<EffectiveSalaryTerm['kind'], {
+    terms: Set<string>; group: DailyAiPayrollGroup; cents: bigint;
+  }>>();
+  const bounds = monthBounds(competence);
+  const validatedDates = new Set<string>();
+  const competenceDate = bounds.start;
+  for (const term of terms) {
+    const installment = salaryForCompetence(term, competence, bounds, validatedDates);
+    if (!installment) continue;
+    if (term.clubId === controlledClub) {
+      inputs.push(normalizeFinanceObligationInput(salaryInput(term, installment, hasher)));
+      continue;
+    }
+    const materialized = origins.get(term.kind);
+    if (materialized?.size && materialized.has(salarySourceId(term, installment.competence, hasher))) return null;
+    assertIdentifier(term.clubId, "O clube responsável", 200);
+    assertIdentifier(term.subjectName, "O nome da contraparte", 200);
+    assertIdentifier(term.subjectId, "A identidade do beneficiário", 200);
+    let categories = groups.get(term.clubId);
+    if (!categories) groups.set(term.clubId, categories = new Map());
+    let entry = categories.get(term.kind);
+    if (!entry) {
+      const input = makeAiPayrollInput(term.clubId, salaryCategory(term.kind), competenceDate,
+        installment.dueDate, installment.amountCents, hasher);
+      entry = { terms: new Set(), group: { input, memberCount: 0 }, cents: 0n };
+      categories.set(term.kind, entry);
+      inputs.push(input);
+    }
+    if (entry.terms.has(term.termId)) throw new Error('FINANCE_RECURRING_DUPLICATE_IDENTITY');
+    entry.terms.add(term.termId);
+    entry.cents += BigInt(installment.amountCents);
+    if (entry.cents > POSTGRES_BIGINT_MAX) throw new Error('FINANCE_AI_PAYROLL_TOTAL_OVERFLOW');
+    entry.group.memberCount += 1;
+  }
+  const payrollGroups: DailyAiPayrollGroup[] = [];
+  for (const categories of groups.values()) for (const { group, cents } of categories.values()) {
+    group.input.amountCents = cents.toString();
+    payrollGroups.push(group);
+  }
+  return { inputs, groups: payrollGroups };
+}
+
 export function recurringIdentity(input: Pick<CreateFinanceObligationInput,"sourceType"|"sourceId"|"installmentNumber">): string {
   return JSON.stringify([input.sourceType,input.sourceId,input.installmentNumber]);
 }
@@ -181,11 +238,24 @@ function addSalary(inputs: CreateFinanceObligationInput[], term: EffectiveSalary
   hasher: PayloadHasher, bounds?: ReturnType<typeof monthBounds>, validatedDates?: Set<string>): void {
   const installment = salaryForCompetence(term, competence, bounds, validatedDates);
   if (!installment) return;
-  inputs.push({ direction: "payable", clubId: term.clubId, counterpartyType: "person", counterpartyId: null,
+  inputs.push(salaryInput(term, installment, hasher));
+}
+
+function salaryCategory(kind: EffectiveSalaryTerm['kind']): 'salario_jogadores' | 'salario_funcionarios' {
+  return kind === "player" ? "salario_jogadores" : "salario_funcionarios";
+}
+
+function salarySourceId(term: EffectiveSalaryTerm, competence: string, hasher: PayloadHasher): string {
+  return stableOrigin(hasher, term.termId, term.clubId, competence);
+}
+
+function salaryInput(term: EffectiveSalaryTerm, installment: NonNullable<ReturnType<typeof salaryForCompetence>>,
+  hasher: PayloadHasher): CreateFinanceObligationInput {
+  return { direction: "payable", clubId: term.clubId, counterpartyType: "person", counterpartyId: null,
     counterpartyName: term.subjectName, beneficiaryId: term.subjectId, beneficiaryName: term.subjectName,
-    category: term.kind === "player" ? "salario_jogadores" : "salario_funcionarios",
-    sourceType: `salary.${term.kind}`, sourceId: stableOrigin(hasher, term.termId, term.clubId, competence),
-    installmentNumber: 1, amountCents: installment.amountCents, dueDate: installment.dueDate, currency: "BRL" });
+    category: salaryCategory(term.kind), sourceType: `salary.${term.kind}`,
+    sourceId: salarySourceId(term, installment.competence, hasher), installmentNumber: 1,
+    amountCents: installment.amountCents, dueDate: installment.dueDate, currency: "BRL" };
 }
 
 function addCatalogRevenue(inputs: CreateFinanceObligationInput[], club: RecurringClub, origin: string, competence: string,

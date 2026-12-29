@@ -4,12 +4,14 @@ import type { PostgresQueryExecutor } from '../../../save-context/infrastructure
 import { resolveCareerOrigin } from '../../../tactics/domain/contract-dates.js';
 import type { FinanceCareer, FinanceStore } from '../../application/ports.js';
 import type { ExistingReceipt } from '../../application/daily-finance-plan.js';
-import { planDailyRecurringBatches, recurringDueStageEligible,
+import { controlledClubAtDue, planDailyRecurringBatches, recurringDueStageEligible,
   type RecurringProgress, type PreparedAiPayrollGroup } from '../../application/daily-recurring-plan.js';
-import type { MaterializedRecurringInput, RecurringClub, RecurringContracts } from '../../application/recurring-inputs.js';
+import type { IndividualSalaryOrigins, MaterializedRecurringInput, RecurringClub, RecurringContracts } from '../../application/recurring-inputs.js';
 import type { FinanceObligation, FinanceObligationAlert } from '../../domain/obligations.js';
 import { normalizeFinanceObligationInput } from '../../domain/obligations.js';
 import { addCalendarMonths } from '../../domain/recurring-contracts.js';
+
+const MAX_INDEXED_SALARY_ORIGINS = 2048;
 
 const parts = <T>(rows: readonly T[], size = 5000): T[][] => {
   const result: T[][] = [];
@@ -147,12 +149,17 @@ export class PostgresDailyFinanceLoader {
         clubs.rows.filter(club => club.id === career.selectedClubId) : clubs.rows, firstCompetence, lastCompetence,
       includeSalaryTerms, reportContracts));
     if (preparedAiPayrollCompetence) originContracts.clubs = clubs.rows;
+    const individualOrigins = includeSalaryTerms && !preparedAiPayrollCompetence
+      ? await measure('salaryOriginIndexMs', () => this.readIndividualSalaryOrigins(context)) : null;
     const reportCandidate = process.env.FUTEBAS_PERF_PROFILE_FILE
       ? (name: string, elapsedMs: number) => { readStages[`candidate.${name}Ms`] = elapsedMs; }
       : undefined;
     const candidate = await measure('recurringCandidateMs', () => planDailyRecurringBatches(
       originContracts, gameDate, recurringProgress, [], career.catalogVersion, this.hasher,
-      reportCandidate, preparedAiPayrollCompetence ? preparedByClub : undefined));
+      reportCandidate, preparedAiPayrollCompetence ? preparedByClub : undefined, individualOrigins ? {
+        individualOrigins,
+        controlledClub: date => controlledClubAtDue(controlHistory, date, career.initialClubId ?? career.selectedClubId)
+      } : undefined));
     const existingAiGroupKeys = new Set(await measure('aiGroupKeysMs', () =>
       this.finance.readAiPayrollGroupKeys(context,
         [...new Set(candidate.batches.filter(batch => batch.stage === 'due').map(batch => batch.competence))])));
@@ -160,8 +167,10 @@ export class PostgresDailyFinanceLoader {
       this.finance.readAiRevenueGroupKeys(context,
         [...new Set(candidate.batches.filter(batch => batch.stage === 'schedule').map(batch => batch.competence))])));
     const allInputs = candidate.batches.flatMap(batch => batch.inputs);
-    let originsToCheck = allInputs;
-    if (allInputs.some(input => input.sourceType === 'salary.player' || input.sourceType === 'salary.staff')) {
+    let originsToCheck = allInputs.filter(input => preparedAiPayrollCompetence || input.sourceType !== 'salary.ai-payroll-group');
+    if (individualOrigins?.size === 0) {
+      originsToCheck = originsToCheck.filter(input => input.sourceType !== 'salary.player' && input.sourceType !== 'salary.staff');
+    } else if (preparedAiPayrollCompetence && allInputs.some(input => input.sourceType === 'salary.player' || input.sourceType === 'salary.staff')) {
       // A save with no salary obligation or AI detail cannot have a previously
       // materialized salary origin. This only skips the first salary lookup;
       // retries and legacy/older competencies retain the full identity check.
@@ -225,6 +234,31 @@ export class PostgresDailyFinanceLoader {
       preparedAiPayrollCompetence, existingAiGroupKeys, existingAiRevenueGroupKeys,
       recurringProgress, materialized, scheduledDue, overdue,
       openAlerts, balances, existingReceipts, controlHistory, readStages };
+  }
+
+  private async readIndividualSalaryOrigins(context: SaveContext): Promise<IndividualSalaryOrigins | null> {
+    // Match the persisted identity itself. Due date, club and other economic fields can
+    // disagree on a conflicting origin and must not be used to rule out that conflict.
+    const result = await this.db.query<{ kind: 'player' | 'staff'; source_id: string }>(
+      `SELECT substring(o.source_type from 8) AS kind,o.source_id
+         FROM save_finance_obligations o WHERE o.account_id=$1 AND o.save_id=$2
+           AND o.source_type IN ('salary.player','salary.staff') AND o.installment_number=1
+       UNION ALL
+       SELECT substring(d.source_type from 8) AS kind,d.source_id
+         FROM save_finance_ai_payroll_details d
+         JOIN save_finance_ai_payroll_groups g ON g.account_id=d.account_id AND g.save_id=d.save_id
+           AND g.group_obligation_id=d.group_obligation_id AND g.posting_state='posted'
+        WHERE d.account_id=$1 AND d.save_id=$2
+          AND d.source_type IN ('salary.player','salary.staff') AND d.installment_number=1
+       LIMIT $3`, [context.accountId, context.saveId, MAX_INDEXED_SALARY_ORIGINS + 1]);
+    if (result.rows.length > MAX_INDEXED_SALARY_ORIGINS) return null;
+    const indexed = new Map<'player' | 'staff', Set<string>>();
+    for (const row of result.rows) {
+      let ids = indexed.get(row.kind);
+      if (!ids) indexed.set(row.kind, ids = new Set());
+      ids.add(row.source_id);
+    }
+    return indexed;
   }
 
   private async loadBalances(context: SaveContext, career: FinanceCareer, clubIds: string[]): Promise<Map<string, bigint>> {

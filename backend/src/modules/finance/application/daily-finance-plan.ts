@@ -3,9 +3,9 @@ import type { JsonValue } from '../../save-context/domain/model.js';
 import { IdempotencyConflictError } from '../../save-context/application/errors.js';
 import { financeBeneficiarySortKey, type FinanceObligation, type FinanceObligationAlert } from '../domain/obligations.js';
 import type { FinanceCareer, FinanceBatchOverdue, FinanceBatchSettlement } from './ports.js';
-import { applyMaterializedRecurringInputs, planDailyRecurringBatches,
+import { applyMaterializedRecurringInputs, controlledClubAtDue, planDailyRecurringBatches,
   type RecurringProgress, type PreparedAiPayrollGroup } from './daily-recurring-plan.js';
-import { groupAiPayrollInputs, groupAiRevenueInputs,
+import { aiPayrollGroupKey, groupAiPayrollInputs, groupAiRevenueInputs,
   type MaterializedRecurringInput, type RecurringContracts } from './recurring-inputs.js';
 import { planDailyDueSteps } from '../domain/daily-due-plan.js';
 import { planDailyDueAlertState, type DailyAlertEffect } from '../domain/daily-due-alert-plan.js';
@@ -169,24 +169,33 @@ export function planDailyFinance(input: {
     const dueDate=batch.inputs[0]!.dueDate;
     if (batch.inputs.some(row=>row.dueDate!==dueDate))
       throw new Error('FINANCE_RECURRING_MIXED_DUE_DATES');
-    const controlledAtDue=input.controlHistory?.filter(row=>row.effectiveGameDate<=dueDate).at(-1)?.clubId ??
-      career.initialClubId ?? career.selectedClubId;
+    const controlledAtDue=controlledClubAtDue(input.controlHistory, dueDate, career.initialClubId ?? career.selectedClubId);
     const revenueGrouped = groupAiRevenueInputs(batch.inputs, controlledAtDue, batch.competence, hasher,
       input.recurringCandidate?.batches[batchIndex]?.inputs ?? batch.inputs,
       input.existingAiRevenueGroupKeys);
-    const grouped = groupAiPayrollInputs(revenueGrouped.inputs, controlledAtDue, batch.competence, hasher,
-      input.recurringCandidate?.batches[batchIndex]?.inputs ?? batch.inputs,
-      input.existingAiGroupKeys);
-    const groupsBySource = new Map(grouped.groups.map(group => [group.input.sourceId, group]));
+    let payrollInputs = revenueGrouped.inputs;
+    let payrollGroups = batch.payrollGroups;
+    if (payrollGroups) {
+      for (const group of payrollGroups) {
+        if (input.existingAiGroupKeys?.has(aiPayrollGroupKey(group.input.clubId, group.input.category, batch.competence)))
+          throw new Error('FINANCE_AI_PAYROLL_GROUP_ALREADY_EXISTS');
+      }
+    } else {
+      const grouped = groupAiPayrollInputs(payrollInputs, controlledAtDue, batch.competence, hasher,
+        input.recurringCandidate?.batches[batchIndex]?.inputs ?? batch.inputs, input.existingAiGroupKeys);
+      payrollInputs = grouped.inputs;
+      payrollGroups = grouped.groups.map(group => ({ input: group.input, memberCount: group.members.length }));
+    }
+    const groupsBySource = new Map(payrollGroups.map(group => [group.input.sourceId, group]));
     const revenueGroupsBySource = new Map(revenueGrouped.groups.map(group => [group.input.sourceId, group]));
     const receipt = command(batch.key, 'finance.recurring-batch',
-      { stage: batch.stage, competence: batch.competence, cursor: batch.cursorClubId, count: grouped.inputs.length },
-      { revision: (revision + 1n).toString(), count: grouped.inputs.length });
+      { stage: batch.stage, competence: batch.competence, cursor: batch.cursorClubId, count: payrollInputs.length },
+      { revision: (revision + 1n).toString(), count: payrollInputs.length });
     event(receipt, 0, 'finance.recurring-batch-recorded', {
       stage: batch.stage, competence: batch.competence, cursor: batch.cursorClubId,
-      count: grouped.inputs.length, completed: batch.completed
+      count: payrollInputs.length, completed: batch.completed
     });
-    grouped.inputs.forEach((row, index) => {
+    payrollInputs.forEach((row, index) => {
       const prepared = row.sourceType === 'salary.ai-payroll-group' ?
         input.preparedAiPayroll?.get(row.sourceId) : undefined;
       const obligationId = prepared?.obligationId ?? ids.next();
@@ -203,8 +212,8 @@ export function planDailyFinance(input: {
         originFingerprint: hasher.hash(row as unknown as JsonValue), createdGameDate: gameDate });
       const group = groupsBySource.get(row.sourceId);
       if (group) aiPayrollGroups.push({ groupObligationId: obligationId, clubId: row.clubId,
-        category: row.category, competence: group.competence, dueDate: row.dueDate,
-        amountCents: row.amountCents, memberCount: group.members.length });
+        category: row.category, competence: batch.competence, dueDate: row.dueDate,
+        amountCents: row.amountCents, memberCount: group.memberCount });
       const revenueGroup = revenueGroupsBySource.get(row.sourceId);
       if (revenueGroup) aiRevenueGroups.push({ groupObligationId: obligationId, clubId: row.clubId,
         competence: revenueGroup.competence, dueDate: row.dueDate,
