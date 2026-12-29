@@ -76,3 +76,7 @@ Os agentes seguem o [protocolo permanente de QA](docs/decisoes/2026-12-13-protoc
 - Não apresentar mocks como funcionalidades implementadas.
 - Não marcar aprovação em nome do usuário; `PRONTA_PARA_REVISAO` é um estado técnico, não aprovação.
 - Entregar evidências da task e parar; aguardar novo pedido antes de iniciar outra.
+
+## Realismo dos motores
+
+Toda task que altere ou integre um motor executa e anexa a [bateria de realismo e variabilidade](docs/qa/realismo-e-variabilidade-do-motor.md). Exija replay, novas sementes, influências isoladas, extremos, sequências, coerência de fatos e consequências, equivalência individual/lote, referência comparável, incerteza e revisão adversarial da experiência do jogador. Investigue desvios materiais antes de liberar. Preserve a diversidade natural e registre tarefa e gatilho de toda prova que ainda depende de implementação.

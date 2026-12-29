@@ -1514,6 +1514,8 @@ Apresentar competição apenas pelo nome como se estivesse implementada.
 
 ## TASK-029 — Núcleo probabilístico da partida
 
+Executar a matriz de realismo do núcleo e reconciliar os autores entre cronologia e agregado. [Protocolo permanente](../qa/realismo-e-variabilidade-do-motor.md)
+
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-018, TASK-025, TASK-026.  
 **Referência funcional:** seções 7, 8 do Escopo Oficial.  
@@ -1558,6 +1560,8 @@ Cartões/lesões completos, modo interativo, placar independente das ações, aj
 
 ## TASK-030 — Condição física, lesões e disciplina
 
+A primeira candidata com cartões, expulsões e lesões naturais ativa as métricas e os controles negativos de exposição, disciplina por competição, recuperação e consequências. [Protocolo permanente](../qa/realismo-e-variabilidade-do-motor.md)
+
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-024, TASK-029.  
 **Referência funcional:** seções 7, 20 do Escopo Oficial.  
@@ -1592,6 +1596,8 @@ Punições reais diferentes da regra do usuário; cartão sem evento; antecipar 
 
 ## TASK-031 — Substituições automáticas do treinador
 
+Conferir exposição e elegibilidade dos atletas após substituições. [Protocolo permanente](../qa/realismo-e-variabilidade-do-motor.md)
+
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-018, TASK-030.  
 **Referência funcional:** seções 5, 7, 11 do Escopo Oficial.  
@@ -1625,6 +1631,8 @@ Delegar contratações ou gestão diária ao treinador; botão de trocar atleta 
 ---
 
 ## TASK-032 — Confirmação de partida e efeitos esportivos/financeiros
+
+Revalidar replay, ordem e equivalência da simulação integrada ao mundo. [Protocolo permanente](../qa/realismo-e-variabilidade-do-motor.md)
 
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-020, TASK-024, TASK-025, TASK-026, TASK-031.  
@@ -1663,6 +1671,8 @@ Modalidade de ressimular resultado confirmado; bilheteria duplicada; longas tran
 ---
 
 ## TASK-033 — Próxima partida e acompanhamento de cerca de dez segundos
+
+Reconciliar a apresentação com os fatos esportivos confirmados. [Protocolo permanente](../qa/realismo-e-variabilidade-do-motor.md)
 
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-019, TASK-028, TASK-032.  
@@ -1738,6 +1748,8 @@ Pesquisar todo o histórico mundial nesta task; misturar assistências de clube 
 ---
 
 ## TASK-035 — Calibração estatística do motor
+
+Calibrar por temporadas, repetindo também a matriz completa de lesões e disciplina. [Protocolo permanente](../qa/realismo-e-variabilidade-do-motor.md)
 
 **Estado inicial:** NAO_INICIADA.  
 **Depende de:** TASK-029, TASK-030, TASK-031, TASK-032.  
