@@ -62,10 +62,12 @@ export function catalogRevenueDueDate(origin: string, competence: string): strin
   const months = (Number(competence.slice(0, 4)) - Number(origin.slice(0, 4))) * 12
     + Number(competence.slice(5, 7)) - Number(origin.slice(5, 7));
   if (months < 0) throw new FinanceInputError("Competência anterior ao início da carreira.");
-  const next = new Date(`${addCalendarMonths(origin, months + 1)}T00:00:00.000Z`);
-  next.setUTCDate(next.getUTCDate() - 1);
-  const dueDate = next.toISOString().slice(0, 10);
-  return dueDate >= bounds.start && dueDate < bounds.end ? dueDate : bounds.dueDate;
+  const originDay = Number(origin.slice(8, 10));
+  if (originDay === 1) return bounds.dueDate;
+  // The anniversary still falls inside this month after clamping, even when
+  // the original day is the 31st. The installment is due the day before it.
+  const dueDay = Math.min(originDay, bounds.days) - 1;
+  return `${competence}-${String(dueDay).padStart(2, "0")}`;
 }
 
 /** Responsibility is [startsOn, endsOn). Half cents round up. */
