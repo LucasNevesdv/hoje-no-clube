@@ -1,0 +1,333 @@
+{
+  "profile": "full",
+  "n": 10000,
+  "start": 750000,
+  "version": 3,
+  "seed": "qaSeed(start + index), paired across scenarios",
+  "head": "df65a8c47ac9cca7e8305fdeefd62de81e94a236",
+  "worktreeChanges": [],
+  "node": "v26.14.0",
+  "pending": "Cartões naturais, expulsões e contusões aguardam geração da TASK-030.",
+  "rows": [
+    {
+      "name": "85-35",
+      "n": 10000,
+      "outcomes": [
+        9209,
+        625,
+        166
+      ],
+      "maxMargin": 11,
+      "distinct": 48
+    },
+    {
+      "name": "70-70",
+      "n": 10000,
+      "outcomes": [
+        3689,
+        2472,
+        3839
+      ],
+      "maxMargin": 7,
+      "distinct": 54
+    },
+    {
+      "name": "70-70-home",
+      "n": 10000,
+      "outcomes": [
+        4196,
+        2390,
+        3414
+      ],
+      "maxMargin": 7,
+      "distinct": 56
+    },
+    {
+      "name": "70-70-away",
+      "n": 10000,
+      "outcomes": [
+        4196,
+        2390,
+        3414
+      ],
+      "maxMargin": 7,
+      "distinct": 56
+    },
+    {
+      "name": "75-70",
+      "n": 10000,
+      "outcomes": [
+        5754,
+        2075,
+        2171
+      ],
+      "maxMargin": 9,
+      "distinct": 54
+    },
+    {
+      "name": "85-55",
+      "n": 10000,
+      "outcomes": [
+        8767,
+        872,
+        361
+      ],
+      "maxMargin": 12,
+      "distinct": 51
+    },
+    {
+      "name": "85-70",
+      "n": 10000,
+      "outcomes": [
+        7751,
+        1421,
+        828
+      ],
+      "maxMargin": 12,
+      "distinct": 58
+    },
+    {
+      "name": "85-35-counter",
+      "n": 10000,
+      "outcomes": [
+        8898,
+        822,
+        280
+      ],
+      "maxMargin": 12,
+      "distinct": 46
+    },
+    {
+      "name": "80-65",
+      "n": 10000,
+      "outcomes": [
+        7656,
+        1501,
+        843
+      ],
+      "maxMargin": 11,
+      "distinct": 56
+    },
+    {
+      "name": "65-80",
+      "n": 10000,
+      "outcomes": [
+        898,
+        1394,
+        7708
+      ],
+      "maxMargin": 10,
+      "distinct": 51
+    },
+    {
+      "name": "bayern-mirassol",
+      "n": 10000,
+      "outcomes": [
+        6374,
+        1830,
+        1796
+      ],
+      "maxMargin": 9,
+      "distinct": 62
+    },
+    {
+      "name": "bayern-mirassol-home",
+      "n": 10000,
+      "outcomes": [
+        6883,
+        1561,
+        1556
+      ],
+      "maxMargin": 9,
+      "distinct": 62
+    },
+    {
+      "name": "mirassol-bayern-home",
+      "n": 10000,
+      "outcomes": [
+        2137,
+        1823,
+        6040
+      ],
+      "maxMargin": 9,
+      "distinct": 61
+    },
+    {
+      "name": "Guadalajara-Pachuca",
+      "n": 10000,
+      "outcomes": [
+        4909,
+        1834,
+        3257
+      ],
+      "maxMargin": 9,
+      "distinct": 81
+    },
+    {
+      "name": "Inter Miami CF-Seattle Sounders FC",
+      "n": 10000,
+      "outcomes": [
+        4524,
+        2633,
+        2843
+      ],
+      "maxMargin": 7,
+      "distinct": 41
+    },
+    {
+      "name": "Real Madrid-Real Madrid Castilla",
+      "n": 10000,
+      "outcomes": [
+        7244,
+        1942,
+        814
+      ],
+      "maxMargin": 9,
+      "distinct": 39
+    },
+    {
+      "name": "Manchester City-Rotherham United",
+      "n": 10000,
+      "outcomes": [
+        6899,
+        1932,
+        1169
+      ],
+      "maxMargin": 9,
+      "distinct": 50
+    },
+    {
+      "name": "knockout-single",
+      "n": 10000,
+      "outcomes": [
+        3689,
+        2472,
+        3839
+      ],
+      "maxMargin": 7,
+      "distinct": 54
+    },
+    {
+      "name": "knockout-first-leg",
+      "n": 10000,
+      "outcomes": [
+        4196,
+        2390,
+        3414
+      ],
+      "maxMargin": 7,
+      "distinct": 56
+    },
+    {
+      "name": "knockout-second-leg",
+      "n": 10000,
+      "outcomes": [
+        3655,
+        2501,
+        3844
+      ],
+      "maxMargin": 7,
+      "distinct": 54
+    },
+    {
+      "name": "finishing",
+      "n": 10000,
+      "outcomes": [
+        4571,
+        2281,
+        3148
+      ],
+      "maxMargin": 8,
+      "distinct": 59
+    },
+    {
+      "name": "keeper",
+      "n": 10000,
+      "outcomes": [
+        4143,
+        2519,
+        3338
+      ],
+      "maxMargin": 7,
+      "distinct": 52
+    },
+    {
+      "name": "creation",
+      "n": 10000,
+      "outcomes": [
+        4241,
+        2373,
+        3386
+      ],
+      "maxMargin": 7,
+      "distinct": 58
+    },
+    {
+      "name": "screen",
+      "n": 10000,
+      "outcomes": [
+        4638,
+        2575,
+        2787
+      ],
+      "maxMargin": 7,
+      "distinct": 50
+    },
+    {
+      "name": "fast",
+      "n": 10000,
+      "outcomes": [
+        3800,
+        2292,
+        3908
+      ],
+      "maxMargin": 8,
+      "distinct": 54
+    },
+    {
+      "name": "attacking",
+      "n": 10000,
+      "outcomes": [
+        3206,
+        1959,
+        4835
+      ],
+      "maxMargin": 9,
+      "distinct": 63
+    },
+    {
+      "name": "vertical",
+      "n": 10000,
+      "outcomes": [
+        3574,
+        2093,
+        4333
+      ],
+      "maxMargin": 10,
+      "distinct": 65
+    },
+    {
+      "name": "formation",
+      "n": 10000,
+      "outcomes": [
+        3689,
+        2472,
+        3839
+      ],
+      "maxMargin": 7,
+      "distinct": 54
+    },
+    {
+      "name": "aligned-coach",
+      "n": 10000,
+      "outcomes": [
+        3998,
+        2399,
+        3603
+      ],
+      "maxMargin": 8,
+      "distinct": 54
+    }
+  ],
+  "failures": []
+}

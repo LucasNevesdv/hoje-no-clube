@@ -1,0 +1,58 @@
+{
+  "profile": "reference",
+  "n": 10000,
+  "start": 350000,
+  "version": 2,
+  "seed": "qaSeed(start + index), paired across scenarios",
+  "head": "df65a8c47ac9cca7e8305fdeefd62de81e94a236",
+  "worktreeChanges": [],
+  "node": "v26.14.0",
+  "pending": "Cartões naturais, expulsões e contusões aguardam geração da TASK-030.",
+  "rows": [
+    {
+      "name": "85-35",
+      "n": 10000,
+      "outcomes": [
+        9880,
+        104,
+        16
+      ],
+      "maxMargin": 14,
+      "distinct": 46
+    },
+    {
+      "name": "70-70",
+      "n": 10000,
+      "outcomes": [
+        3805,
+        2416,
+        3779
+      ],
+      "maxMargin": 8,
+      "distinct": 56
+    },
+    {
+      "name": "70-70-home",
+      "n": 10000,
+      "outcomes": [
+        4212,
+        2350,
+        3438
+      ],
+      "maxMargin": 7,
+      "distinct": 58
+    },
+    {
+      "name": "80-65",
+      "n": 10000,
+      "outcomes": [
+        8498,
+        996,
+        506
+      ],
+      "maxMargin": 10,
+      "distinct": 51
+    }
+  ],
+  "failures": []
+}

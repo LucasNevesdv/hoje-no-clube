@@ -1,0 +1,191 @@
+{
+  "revision": "d2e7f3a19cc33c927bc094a6206e6251475cfa20",
+  "source": "OpenFootball football.json",
+  "total": {
+    "games": 8602,
+    "home21": 714,
+    "home60": 21,
+    "away60": 8,
+    "margin6": 58,
+    "margin10": 0,
+    "max": 9
+  },
+  "strata": [
+    {
+      "n": 3057,
+      "w": 1233,
+      "d": 854,
+      "l": 970,
+      "margin6": 8,
+      "zero": 234
+    },
+    {
+      "n": 3467,
+      "w": 1730,
+      "d": 897,
+      "l": 840,
+      "margin6": 17,
+      "zero": 213
+    },
+    {
+      "n": 2078,
+      "w": 1417,
+      "d": 420,
+      "l": 241,
+      "margin6": 33,
+      "zero": 98
+    }
+  ],
+  "editions": [
+    {
+      "file": "2020-21/en.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2021-22/en.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2022-23/en.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2023-24/en.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2024-25/en.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2020-21/de.1.json",
+      "scored": 306,
+      "total": 306,
+      "used": true
+    },
+    {
+      "file": "2021-22/de.1.json",
+      "scored": 306,
+      "total": 306,
+      "used": true
+    },
+    {
+      "file": "2022-23/de.1.json",
+      "scored": 306,
+      "total": 306,
+      "used": true
+    },
+    {
+      "file": "2023-24/de.1.json",
+      "scored": 306,
+      "total": 306,
+      "used": true
+    },
+    {
+      "file": "2024-25/de.1.json",
+      "scored": 306,
+      "total": 306,
+      "used": true
+    },
+    {
+      "file": "2020-21/es.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2021-22/es.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2022-23/es.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2023-24/es.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2024-25/es.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2020-21/it.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2021-22/it.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2022-23/it.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2023-24/it.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2024-25/it.1.json",
+      "scored": 370,
+      "total": 380,
+      "used": false
+    },
+    {
+      "file": "2020-21/fr.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2021-22/fr.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2022-23/fr.1.json",
+      "scored": 380,
+      "total": 380,
+      "used": true
+    },
+    {
+      "file": "2023-24/fr.1.json",
+      "scored": 306,
+      "total": 306,
+      "used": true
+    },
+    {
+      "file": "2024-25/fr.1.json",
+      "scored": 306,
+      "total": 306,
+      "used": true
+    }
+  ]
+}
