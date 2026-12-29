@@ -1,11 +1,11 @@
 import { opposite, type FieldChange, type MatchEvent, type MatchInput, type MatchTeam, type Side } from "./model.js";
-import { emergencyKeeper } from "./profiles.js";
+import { activePlayer, emergencyKeeper, penaltyOrder } from "./profiles.js";
 import { chronologicalChanges } from "./validate-input.js";
 
 function initialParticipants(team: MatchTeam) {
   const keeperSlot = team.starters.find(slot => slot.position === "GK")!;
   return {
-    active: new Set(team.starters.map(slot => slot.occurrenceId!)),
+    active: new Map(team.starters.map(slot => [slot.occurrenceId!, slot])),
     bench: new Set(team.reserves),
     players: new Map(team.players.map(player => [player.occurrenceId, player])),
     keeperSlot,
@@ -19,6 +19,10 @@ export function trackTimelineParticipants(legacy: boolean, input?: MatchInput) {
   let nextChange = 0;
   const sideByAthlete = new Map<string, Side>();
   const removed = new Set<string>();
+  const remaining = { home: 11, away: 11 };
+  const takers: Record<Side, string[]> = { home: [], away: [] };
+  const observedKeepers: Partial<Record<Side, string>> = {};
+  const observedOutfield = new Set<string>();
   const inferSide = (id: string, side: Side): boolean => {
     const prior = sideByAthlete.get(id);
     if (prior !== undefined) return prior === side;
@@ -27,9 +31,21 @@ export function trackTimelineParticipants(legacy: boolean, input?: MatchInput) {
   };
   const active = (id: string, side: Side): boolean => roster ? roster[side].active.has(id) :
     !removed.has(id) && inferSide(id, side);
-  const outfield = (id: string, side: Side): boolean => active(id, side) && (!roster || roster[side].keeper !== id);
-  const keeper = (id: string | null, side: Side): boolean => roster ? roster[side].keeper === id :
-    id === null || active(id, side);
+  const outfield = (id: string, side: Side): boolean => {
+    if (!active(id, side)) return false;
+    if (roster) return roster[side].keeper !== id;
+    if (observedKeepers[side] === id) return false;
+    observedOutfield.add(id);
+    return true;
+  };
+  const keeper = (id: string | null, side: Side): boolean => {
+    if (roster) return roster[side].keeper === id;
+    const known = observedKeepers[side];
+    if (id === null) return known === undefined;
+    if ((known !== undefined && known !== id) || observedOutfield.has(id) || !active(id, side)) return false;
+    observedKeepers[side] = id;
+    return true;
+  };
 
   function matchesChange(event: Extract<MatchEvent, { type: "field_change" }>, change?: FieldChange): boolean {
     return change?.minute === event.minute && change.side === event.side && change.reason === event.reason &&
@@ -47,24 +63,35 @@ export function trackTimelineParticipants(legacy: boolean, input?: MatchInput) {
           if (roster) {
             if (!matchesChange(event, changes[nextChange++])) return false;
             const team = roster[side];
+            const slot = team.active.get(outOccurrenceId)!;
             team.active.delete(outOccurrenceId);
             if (inOccurrenceId !== undefined) {
               if (!team.bench.delete(inOccurrenceId)) return false;
-              team.active.add(inOccurrenceId);
+              team.active.set(inOccurrenceId, { ...slot, occurrenceId: inOccurrenceId });
             }
             if (team.keeper === outOccurrenceId) team.keeper = inOccurrenceId ?? null;
             return team.active.size >= 7;
           }
           removed.add(outOccurrenceId);
+          if (observedKeepers[side] === outOccurrenceId) observedKeepers[side] = inOccurrenceId;
+          if (inOccurrenceId !== undefined && observedOutfield.has(outOccurrenceId)) observedOutfield.add(inOccurrenceId);
           // A replacement cannot have appeared before its first entrance, even if the initial line-up is absent.
-          return inOccurrenceId === undefined || (!sideByAthlete.has(inOccurrenceId) && inferSide(inOccurrenceId, side));
+          return inOccurrenceId === undefined ? --remaining[side] >= 7 :
+            !sideByAthlete.has(inOccurrenceId) && inferSide(inOccurrenceId, side);
         }
         case "keeper_reassigned": {
           if (!active(event.playerId, event.side)) return false;
-          if (!roster) return true;
+          if (!roster) {
+            if (observedKeepers[event.side] !== undefined) return false;
+            observedKeepers[event.side] = event.playerId;
+            observedOutfield.delete(event.playerId);
+            return true;
+          }
           const team = roster[event.side];
           if (team.keeper !== null) return false;
-          if (emergencyKeeper(team.active, team.players, team.keeperSlot)?.id !== event.playerId) return false;
+          const candidate = emergencyKeeper(team.active.keys(), team.players, team.keeperSlot);
+          if (candidate?.id !== event.playerId) return false;
+          team.active.set(candidate.id, candidate.slot);
           team.keeper = event.playerId;
           return true;
         }
@@ -77,11 +104,24 @@ export function trackTimelineParticipants(legacy: boolean, input?: MatchInput) {
         case "shot":
           return outfield(event.playerId, event.side) && keeper(event.keeperId, opposite(event.side)) &&
             (event.assistId === null || event.outcome === "goal" && event.assistId !== event.playerId && outfield(event.assistId, event.side));
-        case "penalty":
-          return active(event.playerId, event.side) && keeper(event.keeperId, opposite(event.side));
         default:
           return true;
       }
+    },
+    checkPenalty(event: Extract<MatchEvent, { type: "penalty" }>, index: number): boolean {
+      const { side, playerId, keeperId } = event;
+      if (!active(playerId, side) || !keeper(keeperId, opposite(side))) return false;
+      if (roster && index === 0) {
+        const team = roster[side];
+        takers[side] = penaltyOrder([...team.active].map(([id, slot]) => activePlayer(team.players.get(id)!, slot)))
+          .map(player => player.id);
+      }
+      const order = takers[side];
+      if (!roster && index < remaining[side]) {
+        if (order.includes(playerId)) return false;
+        order.push(playerId);
+      }
+      return playerId === order[index % (roster ? order.length : remaining[side])];
     },
     completed(lastMinute: number): boolean {
       return changes[nextChange] === undefined || changes[nextChange]!.minute > lastMinute;

@@ -44,11 +44,14 @@ function readDecision(value: unknown): CupMatchDecision {
 type ScoreClaims = Omit<MatchTimeline, "events" | "diagnostics">;
 
 function checkDecision({ regulation, extraTime, penalties, decision }: ScoreClaims, input?: MatchInput): void {
+  const regulationTied = decision?.regulation.homeGoals === decision?.regulation.awayGoals;
+  const extraTimeTied = extraTime?.homeGoals === extraTime?.awayGoals;
   if ((decision && (!sameScore(decision.extraTime, extraTime) || !sameScore(decision.penalties, penalties) ||
       (decision.reason === "penalties") !== (penalties !== undefined) ||
-      (decision.reason === "regulation" && (!sameScore(decision.regulation, regulation) || regulation.homeGoals === regulation.awayGoals)) ||
-      (decision.reason === "aggregate" && decision.regulation.homeGoals === decision.regulation.awayGoals) ||
-      (decision.reason === "extra_time" && (!extraTime || extraTime.homeGoals === extraTime.awayGoals)))) ||
+      (decision.reason === "regulation" && (!sameScore(decision.regulation, regulation) || regulationTied || extraTime)) ||
+      (decision.reason === "aggregate" && (regulationTied || extraTime)) ||
+      (decision.reason === "extra_time" && (!regulationTied || extraTimeTied)) ||
+      ((decision.reason === "penalties" || decision.reason === "away_goals") && (!regulationTied || !extraTimeTied)))) ||
       (!decision && (extraTime || penalties))) malformedTimeline();
   if (!input) return;
   try {
@@ -67,8 +70,8 @@ type Chance = Extract<MatchEvent, { type: "chance" }>;
 
 function sportingPeriod(
   events: readonly MatchEvent[], start: number, period: Period, first: number, last: number, score: CupScore,
-  participants: ReturnType<typeof trackTimelineParticipants>, legacy: boolean
-): number {
+  participants: ReturnType<typeof trackTimelineParticipants>, legacy: boolean, kickoffSide?: Side
+): { cursor: number; kickoff: Side } {
   const opening = events[start];
   if (opening?.type !== "period_start" || opening.period !== period || opening.minute !== (first === 1 ? 0 : first) ||
       opening.second !== 0) malformedTimeline();
@@ -78,6 +81,8 @@ function sportingPeriod(
   let progression: Progression | undefined;
   let chance: Chance | undefined;
   let ended = false;
+  let kickoff: Side | undefined;
+  let forced: { side?: Side; source: "restart" | "recovered" } | undefined = { side: kickoffSide, source: "restart" };
   const reassigned = new Set<Side>();
   let reassignmentMinute = 0;
   for (let index = start + 1; index < events.length; index++) {
@@ -88,9 +93,9 @@ function sportingPeriod(
     lastClock = clock;
     switch (event.type) {
       case "period_end":
-        if (event.minute !== last || event.second !== 59 || nextSecond !== (last + 1) * 60 ||
+        if (!kickoff || event.minute !== last || event.second !== 59 || nextSecond !== (last + 1) * 60 ||
             (possession && (!progression || chance) && !ended)) malformedTimeline();
-        return index + 1;
+        return { cursor: index + 1, kickoff };
       case "field_change":
       case "keeper_reassigned":
         if (event.second !== 0 || nextSecond !== clock) malformedTimeline();
@@ -101,8 +106,12 @@ function sportingPeriod(
         break;
       case "possession":
         if (!Number.isSafeInteger(event.seconds) || event.seconds < 1 || event.second + event.seconds > 60 ||
-            clock !== nextSecond || (event.source !== "restart" && event.source !== "retained" && event.source !== "recovered") ||
+            clock !== nextSecond ||
             (possession && (!progression || chance) && !ended)) malformedTimeline();
+        if (forced ? event.source !== forced.source || (forced.side !== undefined && event.side !== forced.side) :
+          event.source !== (event.side === possession?.side ? "retained" : "recovered")) malformedTimeline();
+        kickoff ??= event.side;
+        forced = undefined;
         nextSecond += event.seconds;
         possession = event;
         progression = undefined;
@@ -120,6 +129,7 @@ function sportingPeriod(
             (progression ? chance?.playerId !== event.playerId || clock !== nextSecond - 1 :
               event.second !== possession.second + 3)) malformedTimeline();
         ended = true;
+        forced = { side: opposite(event.side), source: "recovered" };
         break;
       case "chance":
         if (!possession || ended || !progression || chance || event.side !== possession.side || event.minute !== possession.minute ||
@@ -134,6 +144,7 @@ function sportingPeriod(
             (event.assistId !== null && event.assistId !== progression?.passerId)) malformedTimeline();
         countShot(event, score, legacy);
         ended = true;
+        forced = { side: opposite(event.side), source: "restart" };
         break;
       default:
         malformedTimeline();
@@ -160,7 +171,7 @@ function shootoutPeriod(events: readonly MatchEvent[], start: number, minute: nu
     if (event.period !== "shootout" || event.minute !== minute || event.second !== 59) malformedTimeline();
     if (event.type === "period_end" && decided) return index + 1;
     if (event.type !== "penalty" || decided || (expectedSide && expectedSide !== event.side) ||
-        ++kicks[event.side] > 1000 || !participants.check(event)) malformedTimeline();
+        kicks[event.side] >= 1000 || !participants.checkPenalty(event, kicks[event.side]++)) malformedTimeline();
     countShot(event, score, legacy);
     expectedSide = opposite(event.side);
     const { homeGoals, awayGoals } = score;
@@ -187,11 +198,13 @@ export function checkTimelineIntegrity(compact: Record<string, unknown>, events:
   const regulationFacts = { homeGoals: 0, awayGoals: 0 };
   const extraTimeFacts = { homeGoals: 0, awayGoals: 0 };
   const penaltiesFacts = { homeGoals: 0, awayGoals: 0 };
-  let cursor = sportingPeriod(events, 0, "first_half", 1, 45, regulationFacts, participants, legacy);
-  cursor = sportingPeriod(events, cursor, "second_half", 46, 90, regulationFacts, participants, legacy);
+  const firstHalf = sportingPeriod(events, 0, "first_half", 1, 45, regulationFacts, participants, legacy);
+  let { cursor } = sportingPeriod(events, firstHalf.cursor, "second_half", 46, 90, regulationFacts, participants, legacy,
+    opposite(firstHalf.kickoff));
   if (extraTime) {
-    cursor = sportingPeriod(events, cursor, "extra_first_half", 91, 105, extraTimeFacts, participants, legacy);
-    cursor = sportingPeriod(events, cursor, "extra_second_half", 106, 120, extraTimeFacts, participants, legacy);
+    const firstExtra = sportingPeriod(events, cursor, "extra_first_half", 91, 105, extraTimeFacts, participants, legacy);
+    ({ cursor } = sportingPeriod(events, firstExtra.cursor, "extra_second_half", 106, 120, extraTimeFacts, participants, legacy,
+      opposite(firstExtra.kickoff)));
   }
   const finalMinute = extraTime ? 120 : 90;
   if (penalties) cursor = shootoutPeriod(events, cursor, finalMinute, penaltiesFacts, participants, legacy);

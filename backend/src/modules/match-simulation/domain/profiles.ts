@@ -70,6 +70,10 @@ export function emergencyKeeper(activeIds: Iterable<string>, players: ReadonlyMa
   return best;
 }
 
+export function penaltyOrder(players: Iterable<ActivePlayer>): ActivePlayer[] {
+  return [...players].sort((a, b) => b.skills.finishing - a.skills.finishing || compareId(a.id, b.id));
+}
+
 export interface TeamProfile {
   readonly count: number;
   readonly outfield: readonly ActivePlayer[];

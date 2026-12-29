@@ -5,7 +5,7 @@ import { consolidateMatch, createMatchRandom, decodeMatchTimeline, encodeMatchTi
   from "../../src/modules/match-simulation/domain/index.js";
 import type { EvidenceClaim, KnockoutFormat } from "../../src/modules/competition-catalog/domain/model.js";
 import { formations } from "../../src/modules/tactics/domain/lineup.js";
-import { qaSample, qaMatch, qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
+import { knockout, qaSample, qaMatch, qaSeed, qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
 
 const seed = "2b8e84382adf4b236446142276cc1d1a";
 
@@ -250,4 +250,85 @@ describe("match simulation batch", () => {
       expect(result.diagnostics).toBeUndefined();
     }
   });
+});
+
+describe.each([[1, 38001], [2, 38004]] as const)("compact sporting history v%i possession and shootout order", (version, seedIndex) => {
+  const original = qaMatch();
+  const input: MatchInput = {
+    ...original, engineVersion: version, parametersVersion: version,
+    fixture: { ...original.fixture, rules: { kind: "cup-single", format: knockout(1, false) } },
+    changes: (["home", "away"] as const).flatMap(side => [0, 1, 10, 2].map((index, minute) => ({
+      side, minute: minute + 1, reason: "injected_removal" as const, outOccurrenceId: original[side].starters[index]!.occurrenceId!
+    })))
+  };
+  const timeline = generateSeededMatchEvents({ input, seedHex: qaSeed(seedIndex) });
+
+  it("checks taker rotation and the engine's order when the frozen teams are available", () => {
+    const kicks = timeline.events.filter(event => event.type === "penalty");
+    expect(kicks[0]?.side).toBe(kicks[2]?.side);
+    expect(kicks[0]?.playerId).not.toBe(kicks[2]?.playerId);
+    const thirdKick = kicks[2]!;
+    const duplicated = timeline.events.map(event => event.sequence === thirdKick.sequence ?
+      { ...thirdKick, playerId: kicks[0]!.playerId } : event);
+    const reordered = timeline.events.map(event => {
+      if (event.sequence === kicks[0]!.sequence) return { ...kicks[0]!, playerId: thirdKick.playerId };
+      if (event.sequence === thirdKick.sequence) return { ...thirdKick, playerId: kicks[0]!.playerId };
+      return event;
+    });
+    expect(decodeMatchTimeline(encodeMatchTimeline(input, timeline), input)).toEqual(timeline);
+    expect(() => decodeMatchTimeline(encodeMatchTimeline(input, { ...timeline, events: duplicated })))
+      .toThrow(expect.objectContaining({ code: "match_timeline_invalid" }));
+    expect(() => decodeMatchTimeline(encodeMatchTimeline(input, { ...timeline, events: reordered }), input))
+      .toThrow(expect.objectContaining({ code: "match_timeline_invalid" }));
+  });
+
+  it("checks possession sources and sides at the kickoff and after a turnover or shot", () => {
+    const firstPossession = timeline.events.find(event => event.type === "possession")!;
+    const secondHalf = timeline.events.find(event => event.type === "possession" && event.period === "second_half")!;
+    const afterTurnover = timeline.events.find((event, index) => event.type === "possession" &&
+      timeline.events[index - 1]?.type === "turnover" && timeline.events[index - 1]?.minute !== event.minute)!;
+    const afterShot = timeline.events.find((event, index) => event.type === "possession" && timeline.events[index - 1]?.type === "shot")!;
+    const tampered = [
+      { ...firstPossession, source: "retained" as const },
+      { ...secondHalf, side: firstPossession.side },
+      { ...afterTurnover, source: "retained" as const },
+      { ...afterShot, source: "recovered" as const }
+    ];
+    expect(decodeMatchTimeline(encodeMatchTimeline(input, timeline))).toEqual(timeline);
+    for (const replacement of tampered) {
+      expect(replacement.type).toBe("possession");
+      const events = timeline.events.map(event => event.sequence === replacement.sequence ? replacement : event);
+      expect(() => decodeMatchTimeline(encodeMatchTimeline(input, { ...timeline, events })))
+        .toThrow(expect.objectContaining({ code: "match_timeline_invalid" }));
+    }
+  });
+});
+
+it("checks the deciding score even when a cup chronology has no frozen input to identify its format", () => {
+  const original = qaMatch();
+  const input: MatchInput = { ...original, engineVersion: 2, parametersVersion: 2,
+    fixture: { ...original.fixture, rules: { kind: "cup-single", format: knockout(1, false) } } };
+  const timeline = generateSeededMatchEvents({ input, seedHex: qaSeed(40006) });
+  expect(timeline.decision?.reason).toBe("penalties");
+  expect(decodeMatchTimeline(encodeMatchTimeline(input, timeline))).toEqual(timeline);
+  const altered = encodeMatchTimeline(input, { ...timeline, decision: {
+    ...timeline.decision!, regulation: { ...timeline.decision!.regulation, homeGoals: 99 }
+  } });
+  expect(() => decodeMatchTimeline(altered)).toThrow(expect.objectContaining({ code: "match_timeline_invalid" }));
+  expect(() => decodeMatchTimeline(altered, input)).toThrow(expect.objectContaining({ code: "match_timeline_invalid" }));
+});
+
+it("rejects a replacement keeper inferred from shot data without a corresponding field change", () => {
+  const input: MatchInput = { ...qaMatch(), engineVersion: 2, parametersVersion: 2 };
+  const timeline = generateSeededMatchEvents({ input, seedHex: qaSeed(43000) });
+  const [firstShot, secondShot, thirdShot] = timeline.events.filter(event => event.type === "shot").filter(event => event.side === "away");
+  const passer = timeline.events.filter(event => event.type === "progression").find(event => event.side === "home");
+  expect(passer?.type).toBe("progression");
+  expect(firstShot?.keeperId).toBe(thirdShot?.keeperId);
+  expect(firstShot?.keeperId).not.toBe(passer!.passerId);
+  const events = timeline.events.map(event => event.sequence === secondShot!.sequence ?
+    { ...secondShot!, keeperId: passer!.passerId } : event);
+  expect(decodeMatchTimeline(encodeMatchTimeline(input, timeline))).toEqual(timeline);
+  expect(() => decodeMatchTimeline(encodeMatchTimeline(input, { ...timeline, events })))
+    .toThrow(expect.objectContaining({ code: "match_timeline_invalid" }));
 });

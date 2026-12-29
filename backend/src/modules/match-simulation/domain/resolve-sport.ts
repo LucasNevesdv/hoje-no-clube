@@ -2,7 +2,7 @@ import { readEvidenceValue, resolveSingleMatch, resolveTwoLegTie, type CupMatchD
   from "../../competition-catalog/domain/cup/tie-resolution.js";
 import { MatchSimulationError, opposite, type EventDetail, type MatchFixture, type Side, type ShotOutcome } from "./model.js";
 import { probability } from "./parameters.js";
-import { compareId, type TeamProfile } from "./profiles.js";
+import { penaltyOrder, type TeamProfile } from "./profiles.js";
 import { draw, type MatchRandom } from "./random.js";
 
 export function resolveSport(
@@ -50,8 +50,7 @@ export function shootout(
 ): CupScore {
   const order = (side: Side) => {
     const { outfield, keeper } = profiles[side];
-    return [...outfield, ...(keeper ? [keeper] : [])]
-      .sort((a, b) => b.skills.finishing - a.skills.finishing || compareId(a.id, b.id));
+    return penaltyOrder(keeper ? [...outfield, keeper] : outfield);
   };
   const takers = { home: order("home"), away: order("away") };
   const goals = { home: 0, away: 0 };
