@@ -142,7 +142,9 @@ export class PostgresWorldStateReader implements WorldStateReader {
     const chosenAssignments = new Map(assignChosenClubContracts(seed, header.selected_club_id, chosenRows.rows.map(row => row.occurrence_id))
       .map(assignment => [assignment.occurrenceId, assignment]));
     const { rows } = await this.pool.query<MatchRosterIdentityRow & {
-      original_club_id: string | null; club_id: string; profile: Record<string, unknown>; state_overrides: Record<string, unknown> | null;
+      original_club_id: string | null; club_id: string; overall: number; primary_position: string; secondary_positions: string[];
+      attributes: unknown; overall_by_position: unknown; initial_state: unknown; contract_data: unknown;
+      state_overrides: Record<string, unknown> | null;
       initial_monthly_salary: string | null; contract_state: "active" | "released" | null; contract_club_id: string | null;
       contract_years: number | null; contract_salary: string | null;
     }>(`WITH roster_candidates AS MATERIALIZED (
@@ -154,8 +156,7 @@ export class PostgresWorldStateReader implements WorldStateReader {
        )
        SELECT base.occurrence_id,base.original_club_id,p.name,
          CASE WHEN COALESCE(o.club_override_present,false) THEN o.club_id ELSE base.original_club_id END AS club_id,
-         jsonb_build_object('overall',p.overall,'primaryPosition',p.primary_position,'secondaryPositions',p.secondary_positions,
-           'attributes',p.attributes,'overallByPosition',p.overall_by_position,'initialState',p.initial_state,'contractData',p.contract_data) AS profile,
+         p.overall,p.primary_position,p.secondary_positions,p.attributes,p.overall_by_position,p.initial_state,p.contract_data,
          p.financial_data->>'salario_mensal' AS initial_monthly_salary,o.state_overrides,
          co.state AS contract_state,co.club_id AS contract_club_id,co.years_remaining AS contract_years,co.monthly_salary_cents::text AS contract_salary
        FROM catalog_world_player_base base
@@ -175,7 +176,12 @@ export class PostgresWorldStateReader implements WorldStateReader {
           yearsRemaining: row.contract_years, monthlySalaryCents: row.contract_salary } : null
       });
       if (contract?.clubId !== row.club_id) throw new WorldQueryError("ROSTER_CONTRACT_STATE_INVALID");
-      return matchRosterPlayer(row, { ...row.profile, ...row.state_overrides }, row.club_id, {
+      const state = {
+        overall: row.overall, primaryPosition: row.primary_position, secondaryPositions: row.secondary_positions,
+        attributes: row.attributes, overallByPosition: row.overall_by_position, initialState: row.initial_state,
+        contractData: row.contract_data, ...row.state_overrides
+      };
+      return matchRosterPlayer(row, state, row.club_id, {
         yearsRemaining: contract.yearsRemaining, assignmentKind: contract.assignmentKind
       });
     });

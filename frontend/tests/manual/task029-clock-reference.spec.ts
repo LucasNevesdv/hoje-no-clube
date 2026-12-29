@@ -113,6 +113,8 @@ test("TASK-029 · referência real do avanço normal", async ({ page, context })
     start: string; catalogVersion: string; cases: { trial: number; login: string; password: string; saveId: string }[];
   };
   const projectionManifest = process.env.FUTEBAS_TASK029_PROBE_MANIFEST;
+  const financialLoad = process.env.FUTEBAS_TASK029_FINANCIAL_LOAD === "1";
+  if (financialLoad && !projectionManifest) throw new Error("A carga financeira de QA exige a fonte esportiva");
   let runProjection: (() => Promise<void>) | undefined;
   if (projectionManifest) {
     await page.exposeBinding("task029WorldProbe", () => {
@@ -135,17 +137,20 @@ test("TASK-029 · referência real do avanço normal", async ({ page, context })
     const advance = page.getByRole("button", { name: "Avançar um dia", exact: true });
     await expect(advance).toBeEnabled();
     for (const scenario of scenarios.filter(item => item.date > manifest.start)) {
-      const useProjection = Boolean(projectionManifest && scenario.kind === "rollover");
+      const load = scenario.kind === "rollover" ? "native-rollover" :
+        scenario.kind === "finance" && financialLoad ? "qa-finance-overlap" : null;
+      const useProjection = Boolean(projectionManifest && load);
+      const projectionTrial = load === "qa-finance-overlap" ? trial + manifest.cases.length : trial;
       let probe: ReturnType<typeof startProjection> | undefined;
       let initializationMs: number | null = null;
       let projection: ProjectionResult | undefined;
       if (useProjection) {
         if (trial > 1) {
-          probe = startProjection(projectionManifest!, trial);
+          probe = startProjection(projectionManifest!, projectionTrial);
           initializationMs = await probe.ready;
         }
         runProjection = async () => {
-          probe ??= startProjection(projectionManifest!, trial);
+          probe ??= startProjection(projectionManifest!, projectionTrial);
           initializationMs ??= await probe.ready;
           projection = await probe.run();
         };
@@ -170,15 +175,18 @@ test("TASK-029 · referência real do avanço normal", async ({ page, context })
         const fullMs = marks.full === null ? null : marks.full - marks.click;
         const worldReadyMs = marks.worldReady === null ? null : marks.worldReady - marks.click;
         const combinedMs = fullMs === null || worldReadyMs === null ? null : Math.max(fullMs, worldReadyMs);
+        const advanceMs = fullMs ?? usefulMs;
         if (useProjection) {
           expect(projection?.games).toBe(10);
           expect(projection?.clubs).toBe(20);
           expect(combinedMs).not.toBeNull();
         }
-        report.push({ trial, ...scenario, status: acceptance.status(), jobId: response.job?.id ?? response.result?.job?.id ?? null,
+        report.push({ trial, ...scenario, load: useProjection ? load : null,
+          status: acceptance.status(), jobId: response.job?.id ?? response.result?.job?.id ?? null,
           acceptedMs: marks.accepted === null ? null : marks.accepted - marks.click, usefulMs, fullMs, combinedMs, worldReadyMs,
           projection, initializationMs, startedProbeOnClick: useProjection && trial === 1,
-          marginTo1500Ms: 1500 - (combinedMs ?? fullMs ?? usefulMs), exceeded: (combinedMs ?? usefulMs) > scenario.maxMs, display });
+          marginTo1500Ms: 1500 - (combinedMs ?? advanceMs), exceeded: (combinedMs ?? advanceMs) > (useProjection ? 1500 : scenario.maxMs),
+          exceededFinancialReference: scenario.kind === "finance" && advanceMs > scenario.maxMs, display });
         await probe?.close();
       } finally {
         runProjection = undefined;
