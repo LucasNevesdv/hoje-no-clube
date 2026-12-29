@@ -293,6 +293,45 @@ test("TASK-028 R05 edição publicada sem alcance e fase sem regra conservam ape
   await expect(page.getByRole("heading", { name: "Competição da agenda" })).toBeVisible();
 });
 
+test("TASK-028 R06 diretório continental atrasado da carreira A chega depois do nacional da B", async ({ page }) => {
+  await signIn(page);
+  await openCareer(page, a);
+  await panel(page, "competitions").click();
+  let deliver!: () => void;
+  const held = new Promise<void>(resolve => { deliver = resolve; });
+  let captured: CompetitionPage | undefined;
+  let delivered = false;
+  const endpoint = new URL(worldUrl(a, "competitions")).pathname;
+  await page.route(url => url.pathname === endpoint && url.searchParams.get("scope") === "continental", async route => {
+    const response = await route.fetch();
+    expect(response.status()).toBe(200);
+    captured = await response.json() as CompetitionPage;
+    await held;
+    try { await route.fulfill({ response }); }
+    catch (error) { if (!/abort|already handled|invalid interception/i.test(String(error))) throw error; }
+    finally { delivered = true; }
+  }, { times: 1 });
+  try {
+    await page.getByRole("button", { name: "Continentais", exact: true }).click();
+    await expect.poll(() => captured?.context.saveId).toBe(a.saveId);
+    expect(captured!.items.some(row => row.name === secondaryCupName)).toBe(true);
+    await page.getByRole("link", { name: /Central da carreira/ }).click();
+    await page.getByRole("button", { name: "Meus jogos" }).click();
+    await openCareer(page, b);
+    await panel(page, "competitions").click();
+    const heading = page.getByRole("heading", { name: "Liga Anual QA", exact: true });
+    const directory = page.getByRole("region", { name: "Torneios e edições" });
+    await expect(heading).toBeVisible();
+    await expect(directory.getByRole("link", { name: /Liga Anual QA/ })).toBeVisible();
+    deliver();
+    await expect.poll(() => delivered).toBe(true);
+    await expect(page).toHaveURL(url => url.pathname === careerUrl(b, "competitions") && url.searchParams.get("scope") === "national");
+    await expect(page.getByRole("button", { name: "Nacionais" })).toHaveAttribute("aria-pressed", "true");
+    await expect(directory).not.toContainText(secondaryCupName);
+    await expect(heading).toBeVisible();
+  } finally { deliver(); }
+});
+
 test.describe("TASK-028 R05 R06 telefone emulado", () => {
   test.use({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
   test("torneio intercontinental pela ficha, retorno, giro e abertura de links antigos", async ({ page }) => {
