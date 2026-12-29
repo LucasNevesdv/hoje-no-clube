@@ -1,3 +1,4 @@
+import { runSanityControls, sequenceSanity } from "./controls.mjs";
 import process from "node:process";
 import { pairedWins } from "./paired.mjs";
 import assert from "node:assert/strict";
@@ -20,8 +21,8 @@ const training=profile==="training", confirm=profile==="confirmation", ref=profi
 const version=opts.version?Number(opts.version):MATCH_ENGINE_VERSION;
 const start=Number(opts.start??(training?610000:confirm?970000:ref?350000:750000));
 const n=Number(opts.n??(training?2500:profile==="quick"?120:10000));
-assert.ok(Number.isSafeInteger(start) && start>=0 && Number.isSafeInteger(n) && n>=10);
-if (profile==="full"||confirm||ref) assert.ok(n>=10000 && n%4===0);
+assert.ok(Number.isSafeInteger(start) && start>=0 && Number.isSafeInteger(n) && n>10);
+if (profile==="full"||confirm||ref) assert.ok(n>10000 && n%4===0);
 const manifest={profile,n,start,version,seed:"qaSeed(start + index), paired across scenarios",head:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),
   worktreeChanges:execFileSync("git",["diff","--name-only","HEAD","--","backend/src/modules/match-simulation","scripts/realism"],{encoding:"utf8"}).trim().split(/\r?\n/).filter(Boolean),
   node:process.version,pending:"Cartões naturais, expulsões e contusões aguardam geração da TASK-030."};
@@ -29,6 +30,7 @@ const cases=scenarios(opts.corpus,version,training||confirm);
 const selected=ref?cases.filter(c=>["70-70","70-70-home","80-65","85-35"].includes(c.name)):cases;
 mkdirSync(opts.out,{recursive:true});
 const failures=[], rows=[];
+writeFileSync(join(opts.out,"controles.json"), JSON.stringify(runSanityControls(),null,2)+"\n");
 const comparisons = new Map();
 for (const {name,input} of selected) {
   const scores=[], o=observations(), extremeSeeds=[], blocks=[];
@@ -61,7 +63,8 @@ for (const {name,input} of selected) {
   if(["70-70","85-35"].includes(name)) comparisons.set(name,signed);
   const base=name.startsWith("85-")?"85-35":"70-70";
   const paired=comparisons.has(base) && base!==name ? {against:base,perspective:name==="70-70-away"?"original A away":"home",...pairedWins(comparisons.get(base),name==="70-70-away"?signed.map(margin=>-margin):signed,selected.length)} : null;
-  const report={manifest,name,blocks,regulationScores:scores.join(","),...outcomes,paired,extremeSeeds,critical,observations:training||ref?null:finishObservation(o)};
+  const series=sequenceSanity(scores,{permutations:profile==="quick"||training?99:1999});
+  const report={manifest,name,blocks,series,regulationScores:scores.join(","),...outcomes,paired,extremeSeeds,critical,observations:training||ref?null:finishObservation(o)};
   writeFileSync(join(opts.out,name+".json"),JSON.stringify(report)+"\n");
   const row={name,n,outcomes:outcomes.outcomes.map(s=>s.count),maxMargin:greatest,distinct:outcomes.distinct};
   rows.push(row);process.stdout.write(JSON.stringify(row)+"\n");
