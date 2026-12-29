@@ -166,7 +166,7 @@ Essas características definem o ponto de partida. Potencial dinâmico, evoluç�
 
 ### 7.1. Único modo de simular
 
-As partidas do clube controlado pelo gestor usam apresentação minuto a minuto com duração aproximada de dez segundos reais. As demais partidas usam o mesmo núcleo probabilístico, atributos, regras, táticas e consequências. O processamento da IA ocorre em segundo plano e sem animação, interação do usuário ou espera artificial. O tempo de apresentação pertence à interface do clube controlado.
+As partidas do clube controlado pelo gestor usam apresentação minuto a minuto com duração aproximada de dez segundos reais. As demais partidas usam o mesmo núcleo probabilístico, atributos, regras, táticas e consequências. O processamento da IA ocorre em segundo plano e sem animação, interação do usuário ou espera artificial. O tempo de apresentação pertence à interface do clube controlado. Durante a apresentação, os demais compromissos elegíveis da data são calculados e consolidados em paralelo. O objetivo é concluir o mundo até o oitavo segundo e apresentar a rodada até 200 ms após o fim visual, com classificação já disponível e sem uma etapa adicional de espera. O servidor libera os acontecimentos de acordo com a revelação autorizada.
 
 O usuário inicia e acompanha até o fim. Não haverá um modo rápido separado nem outro modo interativo para substituir ou ajustar tática durante o jogo. As substituições serão feitas pelo treinador.
 

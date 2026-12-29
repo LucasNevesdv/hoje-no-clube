@@ -1523,6 +1523,7 @@ Apresentar competição apenas pelo nome como se estivesse implementada.
 
 ### Fazer nesta task
 
+- Medir o núcleo único em lotes de 1, 10, 50, 100, 250, 500, 1.000 e 1.663 partidas com perfis representativos do catálogo. Separar geração, consolidação, serialização e transporte na avaliação.
 - Executar uma partida ou um lote pelo mesmo núcleo. Cada item recebe sua entrada e semente, sem consulta ao banco no laço de jogo ou atraso de apresentação.
 - Entrada imutável com escalações, atributos, táticas, mando e contexto
 - Gerador aleatório injetável e independente por partida; semente da tentativa nova persistida para retomar os mesmos eventos. Resultados anteriores não alteram o sorteio de outra partida.
@@ -1533,6 +1534,7 @@ Apresentar competição apenas pelo nome como se estivesse implementada.
 
 ### Critérios de aceite verificáveis
 
+- Comprovar a capacidade isolada de cálculo para a janela mundial preferencial de oito segundos e a equivalência dos fatos esportivos na saída compacta. Os alvos de experiência dependem da validação integrada nas TASK-032 e TASK-033.
 - A amostra de 1, 100, 500, 1.000 e 1.663 partidas mede duração, memória e vazão. Partida individual, em lote e em ordem invertida reproduz os mesmos fatos esportivos.
 - Com a mesma semente de teste e o mesmo contexto, os eventos são reproduzidos; sementes novas são independentes e podem produzir o mesmo placar
 - Goleador está em campo; gols nunca excedem finalizações correspondentes
@@ -1633,6 +1635,7 @@ Delegar contratações ou gestão diária ao treinador; botão de trocar atleta 
 
 ### Fazer nesta task
 
+- Iniciar o processamento mundial elegível junto com a partida do gestor. Validar data efetiva e dependências, persistir por lotes idempotentes, conciliar efeitos e publicar uma versão durável consistente da rodada e classificação.
 - Preparar contextos em conjunto e usar o núcleo da TASK-029 individualmente ou em lote. Processar os demais clubes em segundo plano e confirmar resultados e efeitos em grupos idempotentes, com transações curtas.
 - Preparar contexto e congelar escalações; executar motor fora da transação longa
 - Confirmar resultado, tabela, estatísticas, disciplina e obrigações em transação curta com revisão
@@ -1641,6 +1644,7 @@ Delegar contratações ou gestão diária ao treinador; botão de trocar atleta 
 
 ### Critérios de aceite verificáveis
 
+- Concluir o mundo preferencialmente até o oitavo segundo da apresentação. Visões de rodada declarada concluída vêm de uma revisão completa. Desconexão, falha e clique duplo reaproveitam a mesma tentativa e preservam a última visão íntegra.
 - A ordem de execução ou de retry preserva o mesmo resultado e as mesmas consequências. A integração preserva dia comum de até 1.500 ms e fechamento financeiro de até 5.000 ms até a central utilizável.
 - Duplo clique confirma um resultado e um conjunto de prêmios
 - Queda após resultado não perde nem repete salário/prêmio
@@ -1669,6 +1673,7 @@ Modalidade de ressimular resultado confirmado; bilheteria duplicada; longas tran
 
 ### Fazer nesta task
 
+- Enquanto o gestor acompanha sua partida nos cerca de 10 segundos reais, o backend processa as demais partidas elegíveis. Separar a cadência visual do cálculo e respeitar no servidor o limite de revelação dos acontecimentos.
 - Reservar a apresentação minuto a minuto de cerca de 10 segundos reais às partidas do clube controlado. As partidas da IA usam o mesmo motor em segundo plano, sem animação, espera artificial ou intervenção do usuário.
 - Pré-jogo com adversário, contexto, escalação/elegibilidade e leitura do preço-base quando mandante; edição por competição/jogo será integrada nas TASK-057 e TASK-060
 - Um botão inicia; linha do tempo minuto a minuto até o fim, aproximadamente dez segundos
@@ -1677,6 +1682,7 @@ Modalidade de ressimular resultado confirmado; bilheteria duplicada; longas tran
 
 ### Critérios de aceite verificáveis
 
+- Após o encerramento visual, a rodada transita com objetivo de até 200 ms e a classificação fica disponível. A jornada normal apresenta resultados e central sem etapa adicional de espera. Recarregar retoma a apresentação sem antecipar dados da partida.
 - Os atrasos da apresentação pertencem ao cliente da partida do clube do gestor. O cálculo do motor e os resultados dos demais clubes continuam disponíveis sem esperar a animação.
 - A prévia do próximo jogo e o pré-jogo resolvem os escudos dos dois clubes pelos IDs reais de mandante e visitante, usando o componente e o acervo da TASK-017.1.
 - A prévia Próxima partida usa confronto e escudos válidos, mando, posições na liga e forças reais de defesa, meio-campo e ataque do save.
@@ -2802,6 +2808,7 @@ Ofertas de emprego reais; reiniciar save para esconder problemas.
 
 ### Fazer nesta task
 
+- Usar o mesmo motor probabilístico com a mesma fidelidade para toda a IA. Preparar as entradas e processar os lotes elegíveis para a data em paralelo à apresentação do gestor, sem ritmo artificial.
 - Usar escalações, atributos e táticas efetivos dos clubes da IA no mesmo núcleo da TASK-029. Preparar os dados agrupados e processar partidas e consequências em segundo plano, sem espera artificial.
 - Políticas de escalação/tática, comissão, ingressos, patrocínio, obras, financiamento e base
 - Usar comandos dos mesmos domínios, com recursos e limites reais
@@ -2810,6 +2817,7 @@ Ofertas de emprego reais; reiniciar save para esconder problemas.
 
 ### Critérios de aceite verificáveis
 
+- Os clubes devolvem resultados e fatos no prazo da rodada pertinente. Partidas futuras, adiadas e com dependências pendentes conservam seu agendamento.
 - A execução da IA preserva as regras e os acontecimentos esportivos da execução individual. Carregamento, cálculo e gravação respeitam o orçamento do avanço mundial verificado na TASK-071.
 - Clube IA sem patrocinador busca oferta e mantém folha coerente
 - IA pode ter crise, mas não ignora vencimentos nem cria caixa
@@ -2940,6 +2948,7 @@ Pesquisar 96 países dentro desta task; reduzir países para fazer teste passar.
 
 ### Fazer nesta task
 
+- Exercitar competições habilitadas nos 96 países no processamento mundial simultâneo, respeitando data, disponibilidade, regulamento e dependências de edição e fase.
 - Criar saves completos anual e cruzado usando versão consolidada
 - Exercitar importação, cronograma inicial, clubes, contratos, receitas e competições regionais
 - Verificar cada divisão/grupo, torneio principal/secundário e liga/copa/supercopa aplicável
@@ -2947,6 +2956,7 @@ Pesquisar 96 países dentro desta task; reduzir países para fazer teste passar.
 
 ### Critérios de aceite verificáveis
 
+- Provar que a publicação de rodadas e tabelas é coerente entre competições nacionais e internacionais, com preservação do calendário e sem esperar o navegador para processar a IA.
 - 96 países continuam presentes e funcionalmente ativos
 - Criar save não deixa referências sem clube/fase/temporada
 - Carreira no Brasil e na Europa inicia na data correta e resto do mundo tem estado coerente
@@ -3008,6 +3018,7 @@ Garantir lucro em todos os meses; considerar projeção anterior de 60 meses pro
 
 ### Fazer nesta task
 
+- Medir a jornada real sob escala mundial, incluindo preparação, CPU, transporte, persistência, commit, publicação de classificações e resposta no navegador.
 - Medir a rodada mundial com carga equivalente, decompondo leitura, cálculo, gravação e commit. Medir separadamente o tempo até a central utilizável e a apresentação do clube controlado.
 - Registrar hardware de referência, RAM, banco e tamanho de cinco saves
 - Medir inicialização, consultas, um dia normal, rodada mundial, fechamento mensal e virada de temporada
@@ -3016,6 +3027,7 @@ Garantir lucro em todos os meses; considerar projeção anterior de 60 meses pro
 
 ### Critérios de aceite verificáveis
 
+- Dia comum até 1.500 ms, fechamento financeiro até 5.000 ms, processamento mundial preferencialmente até 8 s durante a apresentação e transição de resultados com objetivo de até 200 ms depois do fim visual. Registrar exceções e hardware.
 - Dia comum até 1.500 ms e fechamento financeiro até 5.000 ms no hardware de referência. Apresentação do clube controlado em cerca de 10 segundos reais. Partidas da IA seguem em segundo plano sem espera artificial.
 - UI não baixa JSON completo; páginas paginadas
 - CPU de simulação não congela login e consultas
@@ -3146,6 +3158,7 @@ Publicar na internet, criar serviços pagos ou alterar computador antigo sem sol
 
 ### Fazer nesta task
 
+- Nas temporadas completas, incluir partidas do clube controlado com mundo simultâneo, fechamento durável, retorno à central e confirmação de resultados nacionais e internacionais.
 - Percorrer matriz de requisitos, 40 sugestões e exemplos da seção 26
 - Roteiro real: conta, save, tática, partida, finanças, mercado, base, obras, patrocinador, crise e demissão
 - Auditar países/torneios, longevidade, dados e limitações aceitas; classificar defeitos bloqueantes
@@ -3153,6 +3166,7 @@ Publicar na internet, criar serviços pagos ou alterar computador antigo sem sol
 
 ### Critérios de aceite verificáveis
 
+- Nas jornadas normais, validar ausência de espera adicional ao terminar a apresentação. Validar retomada, clique duplo e caminho excepcional sem inventar ou duplicar resultados.
 - Cada requisito tem task, evidência e situação, sem caixa marcada apenas por código existente
 - Zero falha bloqueante em integridade, acesso ou funcionalidades obrigatórias
 - Relatório distingue pronto para avaliação de aprovado por Lucas
@@ -8926,7 +8940,7 @@ Essas características definem o ponto de partida. Potencial dinâmico, evoluç�
 
 ### 7.1. Único modo de simular
 
-As partidas do clube controlado pelo gestor usam apresentação minuto a minuto com duração aproximada de dez segundos reais. As demais partidas usam o mesmo núcleo probabilístico, atributos, regras, táticas e consequências. O processamento da IA ocorre em segundo plano e sem animação, interação do usuário ou espera artificial. O tempo de apresentação pertence à interface do clube controlado.
+As partidas do clube controlado pelo gestor usam apresentação minuto a minuto com duração aproximada de dez segundos reais. As demais partidas usam o mesmo núcleo probabilístico, atributos, regras, táticas e consequências. O processamento da IA ocorre em segundo plano e sem animação, interação do usuário ou espera artificial. O tempo de apresentação pertence à interface do clube controlado. Durante a apresentação, os demais compromissos elegíveis da data são calculados e consolidados em paralelo. O objetivo é concluir o mundo até o oitavo segundo e apresentar a rodada até 200 ms após o fim visual, com classificação já disponível e sem uma etapa adicional de espera. O servidor libera os acontecimentos de acordo com a revelação autorizada.
 
 O usuário inicia e acompanha até o fim. Não haverá um modo rápido separado nem outro modo interativo para substituir ou ajustar tática durante o jogo. As substituições serão feitas pelo treinador.
 

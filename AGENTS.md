@@ -43,6 +43,8 @@ Alterações no calendário ou em dependências do avanço precisam preservar o 
 
 Os limites permanentes até a central utilizável são 1.500 ms para o dia comum e 5.000 ms para o fechamento financeiro. A apresentação de aproximadamente dez segundos reais é exclusiva das partidas do clube controlado. Os demais clubes usam o mesmo núcleo probabilístico e as mesmas regras, com processamento em segundo plano sem espera artificial. Acompanhe cálculo, leitura, gravação e commit separadamente nos testes de volume. [Decisão da TASK-029](docs/decisoes/2026-12-29-task029-simulacao-mundial-e-desempenho.md)
 
+Durante a apresentação da partida do gestor, processe os demais compromissos elegíveis da data em paralelo. O objetivo é concluir o mundo até o oitavo segundo, publicar a rodada e a classificação completas e abrir os resultados até 200 ms após o fim visual. Preserve o ritmo visual apenas no cliente e aplique o limite de revelação também nas consultas do servidor. Registre falhas excepcionais e preserve a versão anterior íntegra. [Decisão de processamento simultâneo](docs/decisoes/2026-12-29-task029-mundo-durante-a-partida.md)
+
 ## Testes e relatório
 
 Rodar testes apropriados e dizer quais rodaram. Mudança persistente exige integração com PostgreSQL real. UI exige uso real no navegador, estados de erro e tamanhos pertinentes. Aleatoriedade exige testes de distribuição e invariantes, não placares escolhidos a dedo.

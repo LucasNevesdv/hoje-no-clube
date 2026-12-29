@@ -1,0 +1,29 @@
+# Processamento mundial durante a apresentação da partida
+
+Em 29/12/2026, Lucas determinou que as partidas e os acontecimentos mundiais elegíveis da data sejam processados em paralelo à apresentação da partida do clube controlado. A arquitetura deve usar a janela visual de cerca de dez segundos. Em condições normais, a rodada e a classificação aparecem imediatamente quando a apresentação termina e as demais competições já processadas ficam disponíveis na central.
+
+| Camada | Responsabilidade |
+|---|---|
+| Cálculo esportivo | Núcleo probabilístico único, entradas congeladas, semente individual e geração de acontecimentos esportivos. Placar e estatísticas são derivados desses acontecimentos. |
+| Processamento mundial | Orquestrador isolado da API por conta, save e data civil. O lote do mundo começa junto do cálculo da partida do gestor e progride por ondas de dependências satisfeitas. Trabalho de CPU é limitado e não depende de a aba continuar aberta. |
+| Persistência | Tentativas e manifesto duráveis antes do cálculo. Resultados e efeitos idempotentes são gravados em conjuntos curtos. Um marcador confirma a versão completa de resultados e projeções. |
+| Apresentação | O servidor expõe só o prefixo de eventos devido à sessão e seu cursor. O cliente controla a cadência visual e retoma pelo estado registrado ao recarregar. |
+| Consultas | Resultados, tabela, classificação e chaveamento usam a mesma versão publicada. Apenas competições e clubes afetados são atualizados. |
+
+## Cronograma e visibilidade
+
+Em T0, o servidor autoriza a simulação, deduplica o clique, verifica a publicação canônica do calendário e registra o manifesto com os confrontos esperados, versões e tentativas. Entre T0 e T1, calcula ou começa a gerar o registro do clube controlado e despacha os demais jogos elegíveis. Durante a apresentação, processa lotes independentes, confirma efeitos e atualiza as projeções. A meta é concluir o processamento mundial preferencialmente até o oitavo segundo, deixando margem para finalização e consultas. Ao fim visual, a transição à rodada tem objetivo de até 200 ms.
+
+O conjunto elegível usa a data efetiva do compromisso e as dependências registradas, inclusive participantes conhecidos, descanso e fases anteriores confirmadas. Datas futuras, compromissos adiados e fases pendentes ficam fora do lote elegível. A unidade contábil da publicação distingue jogo confirmado de rodada completa. Antes de declarar uma rodada concluída, o marcador exige todos os resultados esperados e suas projeções na mesma versão.
+
+O limite de revelação é aplicado no servidor a eventos, contagens, tabelas, resultados e consultas que poderiam revelar o desfecho da partida observada. O cliente recebe apenas o prefixo autorizado e o estado necessário à recuperação visual. Nem a transmissão progressiva nem a cadência do navegador atrasam a confirmação durável dos fatos. O estado pode estar confirmado internamente antes da sua revelação na interface.
+
+Se a aba fechar, o processamento autorizado continua ou retoma o mesmo manifesto e as mesmas sementes. A comparação de revisão, a propriedade da execução e as chaves idempotentes impedem duplicidade de partidas, eventos e efeitos. Caso excepcional de falha ou excesso do orçamento deve manter a última visão íntegra, exibir o estado real e registrar a violação de desempenho. A apresentação normal não tem uma segunda espera intencional.
+
+## Prova e limites
+
+Os limites permanentes do fluxo comum são 1.500 ms até a central utilizável e 5.000 ms no fechamento financeiro. A apresentação da partida do gestor é de aproximadamente dez segundos reais. Seu término só pode revelar uma visão completa. As partidas da IA não têm duração visual nem espera artificial.
+
+A TASK-029 comprova o cálculo isolado, a equivalência dos fatos e os custos de carga representativa. As TASK-032 e TASK-033 são responsáveis por provar a experiência integrada no PostgreSQL, worker, API e navegador. As TASK-065, TASK-069, TASK-071 e TASK-075 exercitam decisões da IA, cobertura dos países, desempenho e continuidade em temporadas completas.
+
+O caminho integrado deve medir preparação de entradas, CPU, transporte, escrita, commit, publicação e consulta separadamente. Formações recomendadas custam CPU mesmo com o elenco pré-carregado. Preparação agrupada pode reutilizar dados por clube, identidade de revisão, escalação efetiva e contexto da competição, com invalidação quando qualquer base mudar. Workers limitados só devem ser adotados após comparar vazão, latência e memória com transporte efetivo. A confirmação não mantém uma conexão por partida ou uma transação aberta durante a apresentação. [Decisão do primeiro adendo](2026-12-29-task029-simulacao-mundial-e-desempenho.md)
