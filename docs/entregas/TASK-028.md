@@ -56,6 +56,8 @@ A R3 aplica a interseção da janela antes da paginação, deriva o rótulo da r
 
 [Reprodução anterior](evidencias/TASK-028/r3/reproducao.md) · [Matriz de regressão e capturas](evidencias/TASK-028/r3/qa-matriz.md) · [Supervisor e comparação de desempenho](evidencias/TASK-028/r3/supervisor-e-desempenho.md)
 
+O Sol concluiu a revisão técnica do SHA publicado e a CI #130 passou. A matriz R01–R08 inclui as duas suítes locais, a comparação pareada das leituras e o teste do supervisor. [Validação R3](evidencias/TASK-028/r3/validacao.md) · [Parecer da candidata final](evidencias/TASK-028/r3/parecer-sol-ci.md)
+
 ## Como experimentar no PC T
 
 Abra `C:\w\t028r3` no VS Code. Com a configuração de desenvolvimento local do [guia de ambiente](../ambiente-local.md), rode `npm run dev` nesse diretório e acesse `http://127.0.0.1:5173`. O supervisor inicia a API, o frontend e o worker que processa a criação da carreira e o avanço do dia. Para encerrar os três processos, pressione Ctrl+C nesse terminal. A TASK-028 utiliza a migration 0084 da R4.
@@ -63,5 +65,5 @@ Abra `C:\w\t028r3` no VS Code. Com a configuração de desenvolvimento local do 
 Na R2, os QAs de prova foram isolados e o checkout original em `C:\Pj\FUTEBAS`, a árvore da R4 e os saves pessoais foram preservados.
 
 - TASK-027 `APROVADA`, com aceite pessoal no commit documental separado `077668c27e7fb54ff7157e6c3798adb0a79e4ffd`.
-- TASK-028 R3 `EM_ANDAMENTO`, com aceite pessoal em aberto.
+- TASK-028 R3 `PRONTA_PARA_REVISAO`, com aceite pessoal em aberto.
 - TASK-029 `NAO_INICIADA`.
