@@ -232,3 +232,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 ## Regra permanente das DAT e CON · 29/12/2026
 
 Lucas definiu para todos os países que, quando o campeão da Copa for inelegível para a vaga continental, o vice elegível tem prioridade. Se o vice também for inelegível ou já tiver vaga igual ou superior, passar ao próximo clube elegível da liga. Repassar eventual vaga inferior sem duplicar participantes. Preservar a regra nacional de sobreposição quando o campeão for elegível e já possuir vaga igual ou superior. Aplicar nas próximas entregas em nationalRules.europe.ineligibleCupWinner ou equivalente continental. Referência Lucas-2026-12-29-copa-inelegivel.
+
+### Decisões mundiais de dados · 29/12/2026
+
+Supercopa obrigatória para os 96 países, inclusive reativada ou criada como adaptação de jogo. Todas as seis confederações terão Supercopa continental entre campeões da primeira e segunda competição continental, com nomenclatura oficial onde existente e adaptação documentada nos demais casos. Usar a primeira data livre e preservar fatos históricos reais. A definição detalhada dos torneios continentais pertence às CON. Os catálogos DAT-001 a DAT-011 estão atualizados.

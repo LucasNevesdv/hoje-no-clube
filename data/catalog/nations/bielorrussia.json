@@ -2555,7 +2555,7 @@
       ],
       "rule": "Campeão nacional e vencedor da Copa encerrada no mesmo ano civil. Em dobradinha usar o vice da Copa. Jogo único na primeira data livre, pênaltis diretos.",
       "doubleWinnerReplacement": "cup_runner_up",
-      "dateRule": "Regra mundial para toda Supercopa ativa. Campeonato e Copa com mesmo vencedor dão a segunda vaga ao vice da Copa. Buscar a primeira data livre para ambos após definir os participantes, a partir da abertura da carreira ou da edição aplicável. As datas de calendário são referências, sem impor espera até uma data fixa. Respeitar descanso, férias, estádio e demais competições. Manter os jogos já realizados e não reativar edições extintas."
+      "dateRule": "Toda nação tem Supercopa no jogo, inclusive onde extinta ou jamais disputada. Campeonato e Copa com mesmo vencedor dão a segunda vaga ao vice da Copa. Primeira data livre para ambas as equipes após definir os participantes ou abrir a carreira, respeitando descanso, férias, disponibilidade do estádio e outras competições. Preservar edições concluídas. Edições reativadas ou criadas são adaptações do jogo; não atribuir títulos históricos fictícios."
     },
     "europe": {
       "integrationTask": "CON-001",
@@ -2678,7 +2678,7 @@
       "precedence": "Prevalece sobre restrições federativas de acesso e convivência por vínculo. As referências reais, resultados anteriores e regras de sorteio e entrada nas copas nacionais ficam preservados."
     },
     "superCupPolicy": {
-      "decisionRef": "Lucas-2026-12-29-supercopa",
+      "decisionRef": "Lucas-2026-12-29-supercopa-universal",
       "doubleWinnerReplacement": "cup_runner_up",
       "schedule": "first_free_date",
       "after": "both_qualifiers_known",
@@ -2688,7 +2688,8 @@
         "other_competitions",
         "venue_availability"
       ],
-      "precedence": "Regra mundial para toda Supercopa ativa. Campeonato e Copa com mesmo vencedor dão a segunda vaga ao vice da Copa. Buscar a primeira data livre para ambos após definir os participantes, a partir da abertura da carreira ou da edição aplicável. As datas de calendário são referências, sem impor espera até uma data fixa. Respeitar descanso, férias, estádio e demais competições. Manter os jogos já realizados e não reativar edições extintas."
+      "precedence": "Toda nação tem Supercopa no jogo, inclusive onde extinta ou jamais disputada. Campeonato e Copa com mesmo vencedor dão a segunda vaga ao vice da Copa. Primeira data livre para ambas as equipes após definir os participantes ou abrir a carreira, respeitando descanso, férias, disponibilidade do estádio e outras competições. Preservar edições concluídas. Edições reativadas ou criadas são adaptações do jogo; não atribuir títulos históricos fictícios.",
+      "mandatory": true
     }
   }
 }

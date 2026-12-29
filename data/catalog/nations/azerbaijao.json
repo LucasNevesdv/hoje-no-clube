@@ -1572,6 +1572,176 @@
           "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
         }
       }
+    },
+    {
+      "id": "az-supercup-2026",
+      "competitionId": "az-supercup",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "adapted",
+          "decisionRef": "Lucas-2026-12-29-supercopa-universal",
+          "rationale": "Reativação no jogo por decisão de Lucas. Edição fictícia sem resultado ou título histórico.",
+          "value": "2027-01-01"
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "decisionRef": "Lucas-2026-12-29-supercopa-universal",
+          "rationale": "Reativação no jogo por decisão de Lucas. Edição fictícia sem resultado ou título histórico.",
+          "value": "2027-06-30"
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-06-19",
+              "endDate": "2026-09-10"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-14",
+              "endDate": "2027-02-10"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://inside.fifa.com/associations/AZE/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "decisionRef": "Lucas-2026-12-29-supercopa-universal",
+          "rationale": "Reativação no jogo por decisão de Lucas. Edição fictícia sem resultado ou título histórico.",
+          "value": [
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-01-01",
+                "endDate": "2027-06-30"
+              }
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "az-supercup-2026-entry",
+          "slots": 2,
+          "source": {
+            "kind": "club_ids",
+            "clubIds": [
+              "c_0cdbe6225c5ab0af",
+              "c_d3aa64a3c735c4c4"
+            ]
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "Lucas-2026-12-29-supercopa-universal",
+              "rationale": "Reativação no jogo por decisão de Lucas. Edição fictícia sem resultado ou título histórico.",
+              "value": false
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "Lucas-2026-12-29-supercopa-universal",
+              "rationale": "Reativação no jogo por decisão de Lucas. Edição fictícia sem resultado ou título histórico.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "Lucas-2026-12-29-supercopa-universal",
+              "rationale": "Reativação no jogo por decisão de Lucas. Edição fictícia sem resultado ou título histórico.",
+              "value": false
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "decisionRef": "Lucas-2026-12-29-supercopa-universal",
+        "rationale": "Reativação no jogo por decisão de Lucas. Edição fictícia sem resultado ou título histórico.",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.rsssf.org/tablesa/azersupcuphist.html",
+          "edition": "1992–2013",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://pfl.az/%C9%99sasnam%C9%99",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.affa.az/index.php/news/fc-sabah-won-azerbaijan-cup-for-second-time-in-a-row/80784",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.affa.az/index.php/news/azrbaycan-empionuna-mkafat-tqdim-olunub/80794",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Final única. O catálogo fornece participação e título."
+        }
+      }
     }
   ],
   "history": [],
@@ -2297,7 +2467,7 @@
       "laterEditions": "Usar as equipes pelos níveis ativos, com os 12 externos na primeira preliminar. A chave identificada por clube vale apenas para 2026/27."
     },
     "superCup": {
-      "active": false,
+      "active": true,
       "lastOfficialEdition": "2013",
       "sources": [
         {
@@ -2311,8 +2481,31 @@
           "edition": "2026/27",
           "consultedAt": "2026-12-29",
           "confidence": "high"
+        },
+        {
+          "url": "https://www.affa.az/index.php/news/fc-sabah-won-azerbaijan-cup-for-second-time-in-a-row/80784",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.affa.az/index.php/news/azrbaycan-empionuna-mkafat-tqdim-olunub/80794",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
         }
-      ]
+      ],
+      "dateRule": "Toda nação tem Supercopa no jogo, inclusive onde extinta ou jamais disputada. Campeonato e Copa com mesmo vencedor dão a segunda vaga ao vice da Copa. Primeira data livre para ambas as equipes após definir os participantes ou abrir a carreira, respeitando descanso, férias, disponibilidade do estádio e outras competições. Preservar edições concluídas. Edições reativadas ou criadas são adaptações do jogo; não atribuir títulos históricos fictícios.",
+      "officiallyDiscontinued": true,
+      "gameAdaptation": true,
+      "doubleWinnerReplacement": "cup_runner_up",
+      "participants": [
+        "c_0cdbe6225c5ab0af",
+        "c_d3aa64a3c735c4c4"
+      ],
+      "qualificationSeason": "2025/26",
+      "drawAfter90": "penalties",
+      "host": "neutral"
     },
     "europe": {
       "base": "Campeão na Champions, campeão da Copa na Europa League, segundo e terceiro na Conference League.",
@@ -2369,6 +2562,16 @@
             "currency": "BRL_JOGO",
             "minorUnits": 54910000
           }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 6860000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 16010000
+          }
         }
       },
       {
@@ -2385,6 +2588,16 @@
           "title": {
             "currency": "BRL_JOGO",
             "minorUnits": 12070000
+          }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 1510000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 3520000
           }
         }
       }
@@ -2419,7 +2632,7 @@
       "precedence": "Prevalece sobre restrições federativas de acesso e convivência por vínculo. As referências reais, resultados anteriores e regras de sorteio e entrada nas copas nacionais ficam preservados."
     },
     "superCupPolicy": {
-      "decisionRef": "Lucas-2026-12-29-supercopa",
+      "decisionRef": "Lucas-2026-12-29-supercopa-universal",
       "doubleWinnerReplacement": "cup_runner_up",
       "schedule": "first_free_date",
       "after": "both_qualifiers_known",
@@ -2429,7 +2642,9 @@
         "other_competitions",
         "venue_availability"
       ],
-      "precedence": "Regra mundial para toda Supercopa ativa. Campeonato e Copa com mesmo vencedor dão a segunda vaga ao vice da Copa. Buscar a primeira data livre para ambos após definir os participantes, a partir da abertura da carreira ou da edição aplicável. As datas de calendário são referências, sem impor espera até uma data fixa. Respeitar descanso, férias, estádio e demais competições. Manter os jogos já realizados e não reativar edições extintas."
-    }
+      "precedence": "Toda nação tem Supercopa no jogo, inclusive onde extinta ou jamais disputada. Campeonato e Copa com mesmo vencedor dão a segunda vaga ao vice da Copa. Primeira data livre para ambas as equipes após definir os participantes ou abrir a carreira, respeitando descanso, férias, disponibilidade do estádio e outras competições. Preservar edições concluídas. Edições reativadas ou criadas são adaptações do jogo; não atribuir títulos históricos fictícios.",
+      "mandatory": true
+    },
+    "historicalOnly": []
   }
 }

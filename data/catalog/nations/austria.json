@@ -2247,6 +2247,182 @@
           "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
         }
       }
+    },
+    {
+      "id": "at-supercup-2026",
+      "competitionId": "at-supercup",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "adapted",
+          "decisionRef": "Lucas-2026-12-29-supercopa-universal",
+          "rationale": "Reativação no jogo por decisão de Lucas. Edição fictícia sem resultado ou título histórico.",
+          "value": "2027-01-01"
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "decisionRef": "Lucas-2026-12-29-supercopa-universal",
+          "rationale": "Reativação no jogo por decisão de Lucas. Edição fictícia sem resultado ou título histórico.",
+          "value": "2027-06-30"
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Sommer",
+              "startDate": "2026-06-23",
+              "endDate": "2026-09-03"
+            },
+            {
+              "name": "Winter",
+              "startDate": "2027-01-01",
+              "endDate": "2027-02-08"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.bundesliga.at/de/news/artikel/alles-wissenswerte-zur-saison-2026-27",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://cdn.bundesliga.at/website_content/2026-10-28/BL1-Spielbetriebsrichtlinien_ab%2007102026.pdf",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "decisionRef": "Lucas-2026-12-29-supercopa-universal",
+          "rationale": "Reativação no jogo por decisão de Lucas. Edição fictícia sem resultado ou título histórico.",
+          "value": [
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-01-01",
+                "endDate": "2027-06-30"
+              }
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "at-supercup-2026-entry",
+          "slots": 2,
+          "source": {
+            "kind": "club_ids",
+            "clubIds": [
+              "c_4fb9e199d2e3a1f1",
+              "c_e5a0352dc2a34c17"
+            ]
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "Lucas-2026-12-29-supercopa-universal",
+              "rationale": "Reativação no jogo por decisão de Lucas. Edição fictícia sem resultado ou título histórico.",
+              "value": false
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "Lucas-2026-12-29-supercopa-universal",
+              "rationale": "Reativação no jogo por decisão de Lucas. Edição fictícia sem resultado ou título histórico.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "Lucas-2026-12-29-supercopa-universal",
+              "rationale": "Reativação no jogo por decisão de Lucas. Edição fictícia sem resultado ou título histórico.",
+              "value": false
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "decisionRef": "Lucas-2026-12-29-supercopa-universal",
+        "rationale": "Reativação no jogo por decisão de Lucas. Edição fictícia sem resultado ou título histórico.",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.austriasoccer.at/menu/supercup.html",
+          "edition": "1986–2004",
+          "consultedAt": "2026-12-29",
+          "confidence": "medium"
+        },
+        {
+          "url": "https://www.derstandard.at/story/2084674/der-supercup-liegt-auf-eis",
+          "edition": "2005",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.bundesliga.at/de/titel-uebersicht",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://cdn.bundesliga.at/website_content/2026-11-30/BL-GF%2025-26%20Einzelseite.pdf#page=18",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Final única. O catálogo fornece participação e título."
+        }
+      }
     }
   ],
   "history": [],
@@ -2260,7 +2436,6 @@
     ],
     "consultedAt": "2026-12-29",
     "historicalOnly": [
-      "at-supercup",
       "at-hist-de-league",
       "at-hist-de-cup",
       "at-amateur",
@@ -3205,7 +3380,7 @@
       ]
     },
     "superCup": {
-      "active": false,
+      "active": true,
       "lastOfficialEdition": "2004",
       "sources": [
         {
@@ -3219,8 +3394,31 @@
           "edition": "2005",
           "consultedAt": "2026-12-29",
           "confidence": "high"
+        },
+        {
+          "url": "https://www.bundesliga.at/de/titel-uebersicht",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://cdn.bundesliga.at/website_content/2026-11-30/BL-GF%2025-26%20Einzelseite.pdf#page=18",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
         }
-      ]
+      ],
+      "dateRule": "Toda nação tem Supercopa no jogo, inclusive onde extinta ou jamais disputada. Campeonato e Copa com mesmo vencedor dão a segunda vaga ao vice da Copa. Primeira data livre para ambas as equipes após definir os participantes ou abrir a carreira, respeitando descanso, férias, disponibilidade do estádio e outras competições. Preservar edições concluídas. Edições reativadas ou criadas são adaptações do jogo; não atribuir títulos históricos fictícios.",
+      "officiallyDiscontinued": true,
+      "gameAdaptation": true,
+      "doubleWinnerReplacement": "cup_runner_up",
+      "participants": [
+        "c_4fb9e199d2e3a1f1",
+        "c_e5a0352dc2a34c17"
+      ],
+      "qualificationSeason": "2025/26",
+      "drawAfter90": "penalties",
+      "host": "neutral"
     },
     "europe": {
       "reference": "BL1 §3c e resumo oficial da temporada",
@@ -3340,6 +3538,16 @@
             "currency": "BRL_JOGO",
             "minorUnits": 429230000
           }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 53650000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 125190000
+          }
         }
       },
       {
@@ -3356,6 +3564,16 @@
           "title": {
             "currency": "BRL_JOGO",
             "minorUnits": 134090000
+          }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 16760000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 39110000
           }
         }
       }
@@ -3390,7 +3608,7 @@
       "precedence": "Prevalece sobre restrições federativas de acesso e convivência por vínculo. As referências reais, resultados anteriores e regras de sorteio e entrada nas copas nacionais ficam preservados."
     },
     "superCupPolicy": {
-      "decisionRef": "Lucas-2026-12-29-supercopa",
+      "decisionRef": "Lucas-2026-12-29-supercopa-universal",
       "doubleWinnerReplacement": "cup_runner_up",
       "schedule": "first_free_date",
       "after": "both_qualifiers_known",
@@ -3400,7 +3618,8 @@
         "other_competitions",
         "venue_availability"
       ],
-      "precedence": "Regra mundial para toda Supercopa ativa. Campeonato e Copa com mesmo vencedor dão a segunda vaga ao vice da Copa. Buscar a primeira data livre para ambos após definir os participantes, a partir da abertura da carreira ou da edição aplicável. As datas de calendário são referências, sem impor espera até uma data fixa. Respeitar descanso, férias, estádio e demais competições. Manter os jogos já realizados e não reativar edições extintas."
+      "precedence": "Toda nação tem Supercopa no jogo, inclusive onde extinta ou jamais disputada. Campeonato e Copa com mesmo vencedor dão a segunda vaga ao vice da Copa. Primeira data livre para ambas as equipes após definir os participantes ou abrir a carreira, respeitando descanso, férias, disponibilidade do estádio e outras competições. Preservar edições concluídas. Edições reativadas ou criadas são adaptações do jogo; não atribuir títulos históricos fictícios.",
+      "mandatory": true
     }
   }
 }
