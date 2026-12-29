@@ -261,10 +261,10 @@
         "endYear": 2027,
         "officialStart": {
           "status": "confirmed",
-          "value": "2026-08-22",
+          "value": "2026-08-21",
           "sources": [
             {
-              "url": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+              "url": "https://fshf.org/sq/abissnet-superiore-2026-2027-percaktohen-datat-dhe-oraret-e-5-javeve-te-para-te-sezonit-te-ri/",
               "edition": "2026/27",
               "consultedAt": "2026-12-29",
               "confidence": "high"
@@ -307,9 +307,8 @@
           ]
         },
         "phasePeriods": {
-          "status": "pending",
-          "ownerTask": "DAT-001",
-          "missing": "Conferir datas por fase e remarcações"
+          "status": "unknown",
+          "reason": "FSHF art. 34. Programação por rodadas, sem intervalos completos publicados por fase. Sequência em nationalRules. Não atribuir datas fictícias."
         }
       },
       "divisionLevel": {
@@ -466,18 +465,102 @@
             ]
           },
           "evidence": {
-            "status": "pending",
-            "ownerTask": "DAT-001",
-            "missing": "Confirmar leitura das posições finais do grupo de permanência como 9º e 10º nacionais. Preservar 10/12 conforme decisão de Lucas de 29/12/2026. Modelo de referência FSHF 2025/26."
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://fshf.org/app/uploads/2024/08/Rregullore-e-Aktivitetit-Abissnet-Superiore-2025-2026.pdf#page=26",
+                "edition": "2025/26",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
           }
         }
       ],
       "leagueAwards": {
         "paymentTiming": "edition_end",
         "byFinalPosition": {
-          "status": "pending",
-          "ownerTask": "DAT-001",
-          "missing": "Calibração econômica e conversão monetária"
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 39460000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 37240000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 34910000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 32430000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 29800000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 26950000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 23840000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 20350000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 16280000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 11120000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
         }
       },
       "discipline": {
@@ -494,9 +577,27 @@
         "approvedBy": "D01"
       },
       "substitutions": {
-        "status": "pending",
-        "ownerTask": "DAT-001",
-        "missing": "Validar janelas e exceções por etapa"
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "sources": [
+          {
+            "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          {
+            "url": "https://downloads.theifab.com/downloads/laws-of-the-game-202627-single-pages?l=en#page=60",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
       },
       "sources": [
         {
@@ -532,7 +633,7 @@
           "value": "2026-09-05",
           "sources": [
             {
-              "url": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+              "url": "https://fshf.org/sq/kategoria-e-pare-nis-sezonin-e-ri-gjashte-perballje-emocionuese-ne-javen-e-pare/",
               "edition": "2026/27",
               "consultedAt": "2026-12-29",
               "confidence": "high"
@@ -575,9 +676,8 @@
           ]
         },
         "phasePeriods": {
-          "status": "pending",
-          "ownerTask": "DAT-001",
-          "missing": "Conferir datas por fase e remarcações"
+          "status": "unknown",
+          "reason": "FSHF art. 34. Programação por rodadas, sem intervalos completos publicados por fase. Sequência em nationalRules. Não atribuir datas fictícias."
         }
       },
       "divisionLevel": {
@@ -791,9 +891,101 @@
       "leagueAwards": {
         "paymentTiming": "edition_end",
         "byFinalPosition": {
-          "status": "pending",
-          "ownerTask": "DAT-001",
-          "missing": "Calibração econômica e conversão monetária"
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 16930000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 16140000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 15320000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 14450000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 13550000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 12590000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 11570000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 10460000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 9250000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 7900000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 6320000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 4320000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
         }
       },
       "discipline": {
@@ -810,9 +1002,27 @@
         "approvedBy": "D01"
       },
       "substitutions": {
-        "status": "pending",
-        "ownerTask": "DAT-001",
-        "missing": "Validar janelas e exceções por etapa"
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "sources": [
+          {
+            "url": "https://fshf.org/app/uploads/2025/08/Rregullore-e-Veprimtarise-Sportive-Kategoria-e-Pare-2026-2027-OK.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          {
+            "url": "https://downloads.theifab.com/downloads/laws-of-the-game-202627-single-pages?l=en#page=60",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
       },
       "sources": [
         {
@@ -885,9 +1095,50 @@
           ]
         },
         "phasePeriods": {
-          "status": "pending",
-          "ownerTask": "DAT-001",
-          "missing": "Conferir datas por fase e remarcações"
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "first",
+              "period": {
+                "startDate": "2026-10-06",
+                "endDate": "2026-10-06"
+              }
+            },
+            {
+              "phaseId": "second",
+              "period": {
+                "startDate": "2026-11-18",
+                "endDate": "2026-11-18"
+              }
+            },
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-05-12",
+                "endDate": "2027-05-12"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://fshf.org/sq/kupa-e-shqiperise-2026-27-nis-me-6-tetor-percaktohen-ciftet-e-turit-te-pare-1-32/",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://fshf.org/sq/kupa-e-shqiperise-percaktohen-ciftet-e-raundit-te-1-8-ve-ne-gare-hyjne-edhe-tete-ekipet-e-abissnet-superiore/",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
         }
       },
       "participantRoutes": [
@@ -905,12 +1156,62 @@
       "phases": [
         {
           "id": "first",
-          "name": "Primeira fase do jogo",
+          "name": "1/32 · clubes do catálogo",
           "format": "knockout",
           "groups": [
             {
               "id": "first-g",
               "name": "Primeira fase do jogo"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "second",
+          "name": "1/16",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "second-g",
+              "name": "1/16"
             }
           ],
           "knockout": {
@@ -1157,11 +1458,19 @@
       "transitions": [
         {
           "fromPhaseId": "first",
-          "toPhaseId": "r16",
-          "advancingEntrants": 6,
+          "toPhaseId": "second",
           "selection": {
             "kind": "phase_winners"
-          }
+          },
+          "advancingEntrants": 1
+        },
+        {
+          "fromPhaseId": "second",
+          "toPhaseId": "r16",
+          "selection": {
+            "kind": "phase_winners"
+          },
+          "advancingEntrants": 5
         },
         {
           "fromPhaseId": "r16",
@@ -1192,14 +1501,12 @@
       "promotionRelegation": [],
       "cupAwards": {
         "perWin": {
-          "status": "pending",
-          "ownerTask": "DAT-001",
-          "missing": "Calibração econômica e conversão monetária"
+          "status": "unknown",
+          "reason": "Varia por divisão. Usar nationalRules.gameAwards por divisão de origem."
         },
         "byPhaseAdvance": {
-          "status": "pending",
-          "ownerTask": "DAT-001",
-          "missing": "Calibração econômica e conversão monetária"
+          "status": "unknown",
+          "reason": "Não há valor único. Consultar nationalRules.gameAwards por divisão de origem."
         }
       },
       "discipline": {
@@ -1216,9 +1523,27 @@
         "approvedBy": "D01"
       },
       "substitutions": {
-        "status": "pending",
-        "ownerTask": "DAT-001",
-        "missing": "Validar janelas e exceções por etapa"
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        },
+        "sources": [
+          {
+            "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          {
+            "url": "https://downloads.theifab.com/downloads/laws-of-the-game-202627-single-pages?l=en#page=60",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
       },
       "sources": [
         {
@@ -1229,6 +1554,24 @@
         },
         {
           "url": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://fshf.org/sq/kupa-e-shqiperise-2026-27-nis-me-6-tetor-percaktohen-ciftet-e-turit-te-pare-1-32/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://fshf.org/sq/kupa-e-shqiperise-percaktohen-ciftet-e-raundit-te-1-8-ve-ne-gare-hyjne-edhe-tete-ekipet-e-abissnet-superiore/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://fshf.org/competition/kupa-e-shqiperise/",
           "edition": "2026/27",
           "consultedAt": "2026-12-29",
           "confidence": "high"
@@ -1291,9 +1634,24 @@
           ]
         },
         "phasePeriods": {
-          "status": "pending",
-          "ownerTask": "DAT-001",
-          "missing": "Conferir datas por fase e remarcações"
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2026-12-27",
+                "endDate": "2026-12-27"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://fshf.org/sq/dinamo-city-triumfon-ne-superkupen-e-shqiperise-mposht-egnatian-3-2-ne-finale/",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
         }
       },
       "participantRoutes": [
@@ -1367,14 +1725,12 @@
       "promotionRelegation": [],
       "cupAwards": {
         "perWin": {
-          "status": "pending",
-          "ownerTask": "DAT-001",
-          "missing": "Calibração econômica e conversão monetária"
+          "status": "unknown",
+          "reason": "O catálogo informa participação e título, sem bônus autônomo por vitória."
         },
         "byPhaseAdvance": {
-          "status": "pending",
-          "ownerTask": "DAT-001",
-          "missing": "Calibração econômica e conversão monetária"
+          "status": "unknown",
+          "reason": "Final única, sem fase posterior."
         }
       },
       "discipline": {
@@ -1391,9 +1747,27 @@
         "approvedBy": "D01"
       },
       "substitutions": {
-        "status": "pending",
-        "ownerTask": "DAT-001",
-        "missing": "Validar janelas e exceções por etapa"
+        "status": "confirmed",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        },
+        "sources": [
+          {
+            "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          {
+            "url": "https://downloads.theifab.com/downloads/laws-of-the-game-202627-single-pages?l=en#page=60",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
       },
       "sources": [
         {
@@ -1411,5 +1785,656 @@
       ]
     }
   ],
-  "history": []
+  "history": [],
+  "nationalRules": {
+    "task": "DAT-001",
+    "countryId": "p_b4da9da75f4e782f",
+    "referenceSeason": "2026/27",
+    "sources": [
+      {
+        "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+        "edition": "2026/27",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      {
+        "url": "https://fshf.org/app/uploads/2025/08/Rregullore-e-Veprimtarise-Sportive-Kategoria-e-Pare-2026-2027-OK.pdf",
+        "edition": "2026/27",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      {
+        "url": "https://fshf.org/app/uploads/2025/09/Rregullorja-e-Veprimtarise-Sportive-Kategoria-e-Dyte-2026-2027-OK-25092026.pdf",
+        "edition": "2026/27",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      {
+        "url": "https://fshf.org/wp-content/uploads/2024/08/Rregullore-e-Aktivitetit-Abissnet-Superiore-2025-2026.pdf#page=26",
+        "edition": "2025/26",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      {
+        "url": "https://fshf.org/app/uploads/2025/09/Rregullore-e-veprimtarise-futbollistike-%E2%80%93-Kategoria-e-Dyte-2025-2026.pdf#page=25",
+        "edition": "2025/26",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      {
+        "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+        "edition": "catálogo 2026",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      }
+    ],
+    "fixedDivisionSizes": [
+      10,
+      12
+    ],
+    "decision": "Lucas, 29/12/2026. Manter os quantitativos do JSON. Não aplicar expansão temporária da FSHF.",
+    "schedule": {
+      "timeZone": "Europe/Tirane",
+      "authority": "FSHF arts. 34–35. Datas oficiais de abertura e encerramento em calendar. Respeitar alterações publicadas. Não inferir datas de fase a partir de resultados.",
+      "rounds": {
+        "regularTopTier": 27,
+        "top": 10,
+        "bottom": 9,
+        "regularSecondTier": 33
+      },
+      "afterRegular": {
+        "alb-superiore": [
+          [
+            "top",
+            "bottom"
+          ]
+        ],
+        "alb-pare": [
+          [
+            "semi"
+          ],
+          [
+            "final"
+          ]
+        ]
+      },
+      "cupPhaseOrder": [
+        "first",
+        "second",
+        "r16",
+        "qf",
+        "sf",
+        "final"
+      ],
+      "exclusiveResources": [
+        "clubId",
+        "physicalVenue"
+      ],
+      "crossCompetitionConstraint": "A repescagem de permanência e o playoff europeu podem requisitar o mesmo clube. Reservar datas distintas e reaplicar as regras de descanso do calendário global. Não eliminar uma vaga por conflito de agenda.",
+      "sharedVenueGroups": [
+        {
+          "venue": "Elbasan Arena",
+          "clubIds": [
+            "c_041c0b88ae3aff81",
+            "c_e9f8f97de49545fb"
+          ]
+        },
+        {
+          "venue": "Stadiumi Redi Maloku",
+          "clubIds": [
+            "c_e1fd02f058b40b13",
+            "c_739fa86ce638aee5"
+          ],
+          "condition": "when_both_assigned_to_this_venue"
+        }
+      ],
+      "source": "FSHF arts. 34–35, D10 e matriz de estádios em data/identity/albania.json"
+    },
+    "topTier": {
+      "regularPhase": "regular",
+      "pointsCarry": {
+        "numerator": 1,
+        "denominator": 2,
+        "rounding": "floor",
+        "initialTieOrder": "previous_rank"
+      },
+      "finalPhaseStats": "current_group_only",
+      "rankRanges": {
+        "top": [
+          1,
+          6
+        ],
+        "bottom": [
+          7,
+          10
+        ]
+      },
+      "sourceArticles": [
+        "23",
+        "24"
+      ]
+    },
+    "secondTier": {
+      "promotionSemis": [
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "semiVenue": "higher_rank",
+      "drawAfter90": "higher_rank",
+      "finalVenue": "FSHF",
+      "finalDraw": [
+        "2x15",
+        "penalties"
+      ]
+    },
+    "boundary": {
+      "decisionRef": "D03",
+      "source": {
+        "url": "https://fshf.org/sq/komiteti-ekzekutiv-miraton-ndarjen-e-grupeve-te-kategorise-se-dyte-per-sezonin-2026-27/",
+        "edition": "2026/27",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "selectable": false,
+      "retainRelegatedClubHistory": true,
+      "externalGroups": {
+        "A": [
+          {
+            "name": "Lushnja",
+            "key": "alb-ext-lushnja"
+          },
+          {
+            "name": "Shiroka",
+            "key": "alb-ext-shiroka"
+          },
+          {
+            "name": "Erzeni",
+            "key": "alb-ext-erzeni"
+          },
+          {
+            "name": "Tërbuni",
+            "key": "alb-ext-terbuni"
+          },
+          {
+            "name": "Luzi 2008",
+            "key": "alb-ext-luzi-2008"
+          },
+          {
+            "name": "Veleçiku",
+            "key": "alb-ext-veleciku"
+          },
+          {
+            "name": "Naftëtari",
+            "key": "alb-ext-naftetari"
+          },
+          {
+            "name": "Gramshi",
+            "key": "alb-ext-gramshi"
+          },
+          {
+            "name": "Basania",
+            "key": "alb-ext-basania"
+          },
+          {
+            "name": "Vllaznia B",
+            "key": "alb-ext-vllaznia-b",
+            "parentClubId": "c_c1de11829486063f"
+          },
+          {
+            "name": "Partizani B",
+            "key": "alb-ext-partizani-b",
+            "parentClubId": "c_6315e7b60d566396"
+          },
+          {
+            "name": "Eagle Football",
+            "key": "alb-ext-eagle-football"
+          }
+        ],
+        "B": [
+          {
+            "name": "AF Luftëtari",
+            "key": "alb-ext-af-luftetari"
+          },
+          {
+            "name": "Apolonia",
+            "key": "alb-ext-apolonia"
+          },
+          {
+            "name": "Butrinti",
+            "key": "alb-ext-butrinti"
+          },
+          {
+            "name": "Bylis B",
+            "key": "alb-ext-bylis-b",
+            "parentClubId": "c_a41f9f7d9e4599d1"
+          },
+          {
+            "name": "Maliqi",
+            "key": "alb-ext-maliqi"
+          },
+          {
+            "name": "Tomori",
+            "key": "alb-ext-tomori"
+          },
+          {
+            "name": "Devolli",
+            "key": "alb-ext-devolli"
+          },
+          {
+            "name": "Delvina",
+            "key": "alb-ext-delvina"
+          },
+          {
+            "name": "Këlcyra",
+            "key": "alb-ext-kelcyra"
+          },
+          {
+            "name": "Albpetrol",
+            "key": "alb-ext-albpetrol"
+          },
+          {
+            "name": "Memaliaj",
+            "key": "alb-ext-memaliaj"
+          }
+        ]
+      },
+      "reserveRule": "FSHF D3 arts. 27.5–6. Se o principal cair para a divisão da reserva, a reserva desce. Havendo troca de divisões por mérito no mesmo ano, admite-se inversão.",
+      "directRelegation": [
+        11,
+        12
+      ],
+      "automaticPromotion": [
+        {
+          "group": "A",
+          "rank": 1
+        },
+        {
+          "group": "B",
+          "rank": 1
+        }
+      ],
+      "playoffPlacesPerGroup": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "singleMatchPlayoffs": [
+        {
+          "secondTierRank": 9,
+          "externalGroupWinnerOfPlayoff": "A"
+        },
+        {
+          "secondTierRank": 10,
+          "externalGroupWinnerOfPlayoff": "B"
+        }
+      ],
+      "venue": "FSHF",
+      "tiedAfter90": [
+        "2x15",
+        "penalties"
+      ],
+      "sources": [
+        {
+          "url": "https://fshf.org/app/uploads/2025/09/Rregullore-e-veprimtarise-futbollistike-%E2%80%93-Kategoria-e-Dyte-2025-2026.pdf#page=25",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://fshf.org/app/uploads/2025/09/Rregullorja-e-Veprimtarise-Sportive-Kategoria-e-Dyte-2026-2027-OK-25092026.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "cup": {
+      "decisionRef": "official-scope-19.1",
+      "basis": "FSHF art. 30. Preservar chaves originais, suprimir clubes externos e avançar o único inscrito em chaves sem adversário. Nenhum placar ou vencedor antecipado.",
+      "first": {
+        "C16": [
+          "c_d26875f546b30feb",
+          "c_0b9128ca3965a84b"
+        ]
+      },
+      "singleEntrants": {
+        "C1": "c_a41f9f7d9e4599d1",
+        "C2": "c_2002bd6df6593d93",
+        "C3": "c_4273a1e5b941f279",
+        "C4": "c_17bb7f5cd083105c",
+        "C5": "c_291392b85fa0353a",
+        "C6": "c_e1fd02f058b40b13",
+        "C7": "c_1e67c941213c6cc8",
+        "C8": "c_739fa86ce638aee5",
+        "C9": "c_4faf3b98a8f7f1dd",
+        "C10": "c_7558a3d3a8eae5e0",
+        "C12": "c_41ebaba154d3ac64",
+        "C15": "c_0861fe4718e7eb5c"
+      },
+      "second": {
+        "D1": [
+          "C1",
+          "C16"
+        ],
+        "D2": [
+          "C2",
+          "C15"
+        ],
+        "D3": [
+          "C3"
+        ],
+        "D4": [
+          "C4"
+        ],
+        "D5": [
+          "C5",
+          "C12"
+        ],
+        "D6": [
+          "C6"
+        ],
+        "D7": [
+          "C7",
+          "C10"
+        ],
+        "D8": [
+          "C8",
+          "C9"
+        ]
+      },
+      "r16": {
+        "E1": [
+          "c_0fa665ea348e218c",
+          "D8"
+        ],
+        "E2": [
+          "c_e9f8f97de49545fb",
+          "D7"
+        ],
+        "E3": [
+          "c_c1de11829486063f",
+          "D6"
+        ],
+        "E4": [
+          "c_041c0b88ae3aff81",
+          "D5"
+        ],
+        "E5": [
+          "c_6315e7b60d566396",
+          "D4"
+        ],
+        "E6": [
+          "c_d80ed43e92c3b54b",
+          "D3"
+        ],
+        "E7": [
+          "c_2b88041c9c8a5182",
+          "D2"
+        ],
+        "E8": [
+          "c_92bb6d67924cd807",
+          "D1"
+        ]
+      },
+      "qf": {
+        "pots": [
+          [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          [
+            "E5",
+            "E6",
+            "E7",
+            "E8"
+          ]
+        ],
+        "firstLegHostPot": 2
+      },
+      "sf": {
+        "draw": "open"
+      },
+      "final": {
+        "venue": "FSHF"
+      },
+      "twoLegTie": {
+        "criterion": "match_points",
+        "awayGoals": false,
+        "drawAfterSecondLeg": [
+          "2x15",
+          "penalties"
+        ],
+        "article": "31.4"
+      }
+    },
+    "superCup": {
+      "host": "league_champion",
+      "visitor": "cup_champion",
+      "doubleWinnerReplacement": "league_runner_up",
+      "drawAfter90": "penalties",
+      "article": "33"
+    },
+    "europe": {
+      "integrationTask": "CON-001",
+      "source": {
+        "url": "https://documents.uefa.com/r/Regulations-of-the-UEFA-Conference-League-2026/27/Article-3-Entries-for-the-competition-Online",
+        "edition": "2026/27",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "nationalArticle": "19",
+      "championsLeague": [
+        1
+      ],
+      "conferenceLeague": [
+        2,
+        "cup_winner",
+        "european_playoff_winner"
+      ],
+      "cupWinnerAlreadyQualified": "next_eligible_league_club",
+      "semisByCupWinnerPosition": {
+        "4": [
+          [
+            3,
+            7
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "5": [
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "6": [
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "7": [
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "8": [
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "1-3": [
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "9-10_or_lower_tier": [
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      "semis": {
+        "venue": "higher_rank",
+        "drawAfter90": "higher_rank"
+      },
+      "final": {
+        "venue": "FSHF",
+        "drawAfter90": [
+          "2x15",
+          "penalties"
+        ]
+      },
+      "cupWinnerEighth": {
+        "origin": "Lucas · 29/12/2026",
+        "reason": "O oitavo campeão da copa conserva a vaga direta. O sexto o substitui na semifinal contra o terceiro. Adaptação expressa ao art. 19.7."
+      }
+    },
+    "officialChampionAwards": {
+      "currency": "ALL",
+      "unit": "lek",
+      "sourceArticle": "12",
+      "league": 10000000,
+      "secondTier": 3000000,
+      "cup": 5000000,
+      "superCup": null,
+      "postToGameLedger": false
+    },
+    "gameAwards": [
+      {
+        "sourceDivisionRecordId": "d_14287862b24bb4bf",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 610000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 1820000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 36320000
+          }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 4540000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 10590000
+          }
+        }
+      },
+      {
+        "sourceDivisionRecordId": "d_f32a2132c0b76839",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 260000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 770000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 15420000
+          }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 1930000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 4500000
+          }
+        }
+      }
+    ],
+    "movement": {
+      "basis": "Edição 2025/26 somente para quotas e repescagens compatíveis com o tamanho fixo. A tabela anual aqui é a ordem final dos grupos, sem somar os pontos anteriores ao corte.",
+      "source": [
+        {
+          "url": "https://fshf.org/app/uploads/2024/08/Rregullore-e-Aktivitetit-Abissnet-Superiore-2025-2026.pdf#page=26",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://fshf.org/app/uploads/2025/09/Rregullore-e-veprimtarise-futbollistike-%E2%80%93-Kategoria-e-Dyte-2025-2026.pdf#page=25",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "direct": {
+        "upFromSecond": [
+          1,
+          2
+        ],
+        "downFromTop": [
+          9,
+          10
+        ]
+      },
+      "playoff": {
+        "hostRank": 8,
+        "challenger": "alb-pare.final.winner",
+        "sameClubReserveReplacement": "alb-pare.final.runner_up",
+        "legs": 1,
+        "tiedAfter90": [
+          "2x15",
+          "penalties"
+        ],
+        "winnerTier": 1,
+        "loserTier": 2
+      },
+      "decision": "Lucas · 29/12/2026 · dois acessos diretos e vencedor do playoff contra o 8º da elite."
+    },
+    "contractScope": "Complemento declarativo de DAT-001. Não ativar só a parte v1. Considerar as rotas, entradas por fase, pontos, prêmios e exceções deste bloco antes de gerar uma edição."
+  }
 }

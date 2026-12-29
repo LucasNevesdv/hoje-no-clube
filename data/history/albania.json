@@ -592,6 +592,12 @@
             "edition": "1933",
             "consultedAt": "2026-12-29",
             "confidence": "medium"
+          },
+          {
+            "url": "https://fshf.org/wp-content/uploads/2018/08/STATISTIKAT.pdf#page=10",
+            "edition": "2018 · retrospecto",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
           }
         ]
       }
@@ -614,6 +620,12 @@
             "edition": "2010/11",
             "consultedAt": "2026-12-29",
             "confidence": "medium"
+          },
+          {
+            "url": "https://fshf.org/wp-content/uploads/2018/08/STATISTIKAT.pdf#page=10",
+            "edition": "2018 · retrospecto",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
           }
         ]
       }
@@ -636,6 +648,12 @@
             "edition": "2011/12",
             "consultedAt": "2026-12-29",
             "confidence": "medium"
+          },
+          {
+            "url": "https://fshf.org/wp-content/uploads/2018/08/STATISTIKAT.pdf#page=10",
+            "edition": "2018 · retrospecto",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
           }
         ]
       }
@@ -658,6 +676,12 @@
             "edition": "2012/13",
             "consultedAt": "2026-12-29",
             "confidence": "medium"
+          },
+          {
+            "url": "https://fshf.org/wp-content/uploads/2018/08/STATISTIKAT.pdf#page=10",
+            "edition": "2018 · retrospecto",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
           }
         ]
       }
@@ -680,6 +704,12 @@
             "edition": "2013/14",
             "consultedAt": "2026-12-29",
             "confidence": "medium"
+          },
+          {
+            "url": "https://fshf.org/wp-content/uploads/2018/08/STATISTIKAT.pdf#page=10",
+            "edition": "2018 · retrospecto",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
           }
         ]
       }
@@ -702,6 +732,12 @@
             "edition": "2014/15",
             "consultedAt": "2026-12-29",
             "confidence": "medium"
+          },
+          {
+            "url": "https://fshf.org/wp-content/uploads/2018/08/STATISTIKAT.pdf#page=10",
+            "edition": "2018 · retrospecto",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
           }
         ]
       }
@@ -724,6 +760,12 @@
             "edition": "2015/16",
             "consultedAt": "2026-12-29",
             "confidence": "medium"
+          },
+          {
+            "url": "https://fshf.org/wp-content/uploads/2018/08/STATISTIKAT.pdf#page=10",
+            "edition": "2018 · retrospecto",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
           }
         ]
       }
@@ -746,6 +788,12 @@
             "edition": "2017/18",
             "consultedAt": "2026-12-29",
             "confidence": "medium"
+          },
+          {
+            "url": "https://fshf.org/wp-content/uploads/2018/08/STATISTIKAT.pdf#page=10",
+            "edition": "2018 · retrospecto",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
           }
         ]
       }
@@ -4115,6 +4163,1042 @@
           }
         ]
       }
+    },
+    {
+      "id": "alb-kupa-1939-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1939",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1939",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://fshf.org/sq/egnatia-tirana-do-te-jete-finalja-e-kupes-se-shqiperise-per-edicionin-2022-2023/",
+            "edition": "2022/23 · total histórico",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1959-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_92bb6d67924cd807"
+      },
+      "metric": "title",
+      "seasonLabel": "1959",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba59.html",
+            "edition": "1959",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1959",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1961-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_92bb6d67924cd807"
+      },
+      "metric": "title",
+      "seasonLabel": "1961",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba61.html",
+            "edition": "1961",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1961",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1962-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "1962",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba62.html",
+            "edition": "1962",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1962",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1963-64-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_291392b85fa0353a"
+      },
+      "metric": "title",
+      "seasonLabel": "1963/64",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba64.html",
+            "edition": "1963/64",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1963/64",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1975-76-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "1975/76",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba76.html",
+            "edition": "1975/76",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1975/76",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1977-78-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_1e67c941213c6cc8"
+      },
+      "metric": "title",
+      "seasonLabel": "1977/78",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba78.html",
+            "edition": "1977/78",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1977/78",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1979-80-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d26875f546b30feb"
+      },
+      "metric": "title",
+      "seasonLabel": "1979/80",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba80.html",
+            "edition": "1979/80",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1979/80",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1980-81-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4faf3b98a8f7f1dd"
+      },
+      "metric": "title",
+      "seasonLabel": "1980/81",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba81.html",
+            "edition": "1980/81",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1980/81",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1982-83-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4faf3b98a8f7f1dd"
+      },
+      "metric": "title",
+      "seasonLabel": "1982/83",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba83.html",
+            "edition": "1982/83",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1982/83",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1983-84-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d26875f546b30feb"
+      },
+      "metric": "title",
+      "seasonLabel": "1983/84",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba84.html",
+            "edition": "1983/84",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1983/84",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1985-86-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_1e67c941213c6cc8"
+      },
+      "metric": "title",
+      "seasonLabel": "1985/86",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba86.html",
+            "edition": "1985/86",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1985/86",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1986-87-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d26875f546b30feb"
+      },
+      "metric": "title",
+      "seasonLabel": "1986/87",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba87.html",
+            "edition": "1986/87",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1986/87",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1990-91-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_291392b85fa0353a"
+      },
+      "metric": "title",
+      "seasonLabel": "1990/91",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba91.html",
+            "edition": "1990/91",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1990/91",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1991-92-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0b9128ca3965a84b"
+      },
+      "metric": "title",
+      "seasonLabel": "1991/92",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba92.html",
+            "edition": "1991/92",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1991/92",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1992-93-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d26875f546b30feb"
+      },
+      "metric": "title",
+      "seasonLabel": "1992/93",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba93.html",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1994-95-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_739fa86ce638aee5"
+      },
+      "metric": "title",
+      "seasonLabel": "1994/95",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba95.html",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1997-98-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4faf3b98a8f7f1dd"
+      },
+      "metric": "title",
+      "seasonLabel": "1997/98",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba98.html",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-1999-00-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d26875f546b30feb"
+      },
+      "metric": "title",
+      "seasonLabel": "1999/00",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba00.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2000-01-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "2000/01",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba01.html",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2002-03-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fa665ea348e218c"
+      },
+      "metric": "title",
+      "seasonLabel": "2002/03",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba03.html",
+            "edition": "2002/03",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "2002/03",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2003-04-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4273a1e5b941f279"
+      },
+      "metric": "title",
+      "seasonLabel": "2003/04",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba04.html",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2004-05-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "2004/05",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba05.html",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2005-06-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2002bd6df6593d93"
+      },
+      "metric": "title",
+      "seasonLabel": "2005/06",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba06.html",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2006-07-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "2006/07",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba07.html",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2007-08-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a41f9f7d9e4599d1"
+      },
+      "metric": "title",
+      "seasonLabel": "2007/08",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba08.html",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2008-09-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4273a1e5b941f279"
+      },
+      "metric": "title",
+      "seasonLabel": "2008/09",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba09.html",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2009-10-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a41f9f7d9e4599d1"
+      },
+      "metric": "title",
+      "seasonLabel": "2009/10",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba2010.html",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2010-11-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_291392b85fa0353a"
+      },
+      "metric": "title",
+      "seasonLabel": "2010/11",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba2011.html",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.panorama.com.al/sport/luftetari-kampion-vendos-dhe-kuroren/",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2014-15-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a41f9f7d9e4599d1"
+      },
+      "metric": "title",
+      "seasonLabel": "2014/15",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://worldleague.football/albania/2014-2015-albanian-first-division",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.calciomondialeweb.it/eur/alb/AlbaniaDiv2Albo.htm",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2017-18-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2017/18",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba2018.html",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.calciomondialeweb.it/eur/alb/AlbaniaDiv2Albo.htm",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2018-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a41f9f7d9e4599d1"
+      },
+      "metric": "title",
+      "seasonLabel": "2018/19",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba2019.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.calciomondialeweb.it/eur/alb/AlbaniaDiv2Albo.htm",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2020-21-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fa665ea348e218c"
+      },
+      "metric": "title",
+      "seasonLabel": "2020/21",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba2021.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.calciomondialeweb.it/eur/alb/AlbaniaDiv2Albo.htm",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2021-22-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a41f9f7d9e4599d1"
+      },
+      "metric": "title",
+      "seasonLabel": "2021/22",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba2022.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.calciomondialeweb.it/eur/alb/AlbaniaDiv2Albo.htm",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2022-23-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "2022/23",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba2023.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.calciomondialeweb.it/eur/alb/AlbaniaDiv2Albo.htm",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2023-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_e9f8f97de49545fb"
+      },
+      "metric": "title",
+      "seasonLabel": "2023/24",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba2024.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.calciomondialeweb.it/eur/alb/AlbaniaDiv2Albo.htm",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2024-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2b88041c9c8a5182"
+      },
+      "metric": "title",
+      "seasonLabel": "2024/25",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/alba2025.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          },
+          {
+            "url": "https://www.calciomondialeweb.it/eur/alb/AlbaniaDiv2Albo.htm",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
     }
   ],
   "unlinked": [
@@ -4129,12 +5213,6 @@
       "club": "SK Elbasani",
       "seasonLabel": "2005/06",
       "url": "https://www.rsssf.org/tablesa/albachamp.html"
-    },
-    {
-      "competitionId": "alb-kupa",
-      "club": "Tirana",
-      "seasonLabel": "1939",
-      "url": "https://www.rsssf.org/tablesa/albacuphist.html"
     },
     {
       "competitionId": "alb-kupa",
@@ -4159,6 +5237,293 @@
       "club": "SK Elbasani",
       "seasonLabel": "1992",
       "url": "https://www.rsssf.org/tablesa/albasupcuphist.html"
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1930",
+      "club": "Muzaka Berat",
+      "url": "https://www.rsssf.org/tablesa/alba30.html",
+      "reason": "Panorama indica o vencedor. RSSSF só confirma promoção."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1932",
+      "club": "SK Kavaja",
+      "url": "https://www.rsssf.org/tablesa/alba32.html",
+      "reason": "Torneio demonstrativo, segundo a RSSSF."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1933",
+      "club": "Bashkimi Elbasanas",
+      "url": "https://www.rsssf.org/tablesa/alba33.html",
+      "reason": "Torneio demonstrativo, segundo a RSSSF."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1934",
+      "club": "Shqiponja Gjirokastër",
+      "url": "https://www.rsssf.org/tablesa/alba34.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1936",
+      "club": "Bardhyli Lezhë",
+      "url": "https://www.rsssf.org/tablesa/alba36.html",
+      "reason": "Temporada anual. Em 1937 não houve disputa."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1950",
+      "club": "Berati",
+      "url": "https://www.rsssf.org/tablesa/alba50.html",
+      "reason": "Berati venceu as três partidas da fase final. O Panorama lista ainda Puna Shijak, em desacordo com a RSSSF."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1951",
+      "club": "Dinamo Vlorë",
+      "url": "https://www.rsssf.org/tablesa/alba51.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1953",
+      "club": "Spartaku Tiranë",
+      "url": "https://www.rsssf.org/tablesa/alba53.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1954",
+      "club": "Dinamo Shkodër",
+      "url": "https://www.rsssf.org/tablesa/alba54.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1956",
+      "club": "Spartaku Tiranë",
+      "url": "https://www.rsssf.org/tablesa/alba56.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1957",
+      "club": "Puna Shkodër",
+      "url": "https://www.rsssf.org/tablesa/alba57.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1958",
+      "club": "Labinoti Elbasan",
+      "url": "https://www.rsssf.org/tablesa/alba58.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1960",
+      "club": "Lushnja",
+      "url": "https://www.rsssf.org/tablesa/alba60.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1968",
+      "club": "Tekstilisti Stalin",
+      "url": "https://www.rsssf.org/tablesa/alba68.html",
+      "reason": "Panorama indica Tekstilisti. A RSSSF registra a promoção do segundo do grupo após desistência de Erzeni e não indica campeão geral."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1962/63",
+      "club": "Luftëtari",
+      "url": "https://www.rsssf.org/tablesa/alba63.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1964/65",
+      "club": "Erzeni",
+      "url": "https://www.rsssf.org/tablesa/alba65.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1965/66",
+      "club": "Luftëtari",
+      "url": "https://www.rsssf.org/tablesa/alba66.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1966/67",
+      "club": "Apolonia",
+      "url": "https://www.rsssf.org/tablesa/alba67.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1969/70",
+      "club": "Tomori",
+      "url": "https://www.rsssf.org/tablesa/alba70.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1970/71",
+      "club": "Shkëndija Tiranë",
+      "url": "https://www.rsssf.org/tablesa/alba71.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1971/72",
+      "club": "Apolonia",
+      "url": "https://www.rsssf.org/tablesa/alba72.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1972/73",
+      "club": "Naftëtari",
+      "url": "https://www.rsssf.org/tablesa/alba73.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1973/74",
+      "club": "Albpetrol",
+      "url": "https://www.rsssf.org/tablesa/alba74.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1974/75",
+      "club": "Luftëtari",
+      "url": "https://www.rsssf.org/tablesa/alba75.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1976/77",
+      "club": "Tomori",
+      "url": "https://www.rsssf.org/tablesa/alba77.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1978/79",
+      "club": "Apolonia",
+      "url": "https://www.rsssf.org/tablesa/alba79.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1981/82",
+      "club": "Lushnja",
+      "url": "https://www.rsssf.org/tablesa/alba82.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1984/85",
+      "club": "Apolonia",
+      "url": "https://www.rsssf.org/tablesa/alba85.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1987/88",
+      "club": "Lushnja",
+      "url": "https://www.rsssf.org/tablesa/alba88.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1988/89",
+      "club": "Luftëtari",
+      "url": "https://www.rsssf.org/tablesa/alba89.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1989/90",
+      "club": "Lushnja",
+      "url": "https://www.rsssf.org/tablesa/alba90.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1993/94",
+      "club": "Luftëtari",
+      "url": "https://www.rsssf.org/tablesa/alba94.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1995/96",
+      "club": "Lushnja",
+      "url": "https://www.rsssf.org/tablesa/alba96.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "1998/99",
+      "club": "Luftëtari",
+      "url": "https://www.rsssf.org/tablesa/alba99.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "2001/02",
+      "club": "Elbasani",
+      "url": "https://www.rsssf.org/tablesa/alba02.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "2011/12",
+      "club": "Luftëtari",
+      "url": "https://www.rsssf.org/tablesa/alba2012.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "2012/13",
+      "club": "Lushnja",
+      "url": "https://www.rsssf.org/tablesa/alba2013.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "2013/14",
+      "club": "Elbasani",
+      "url": "https://www.rsssf.org/tablesa/alba2014.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "2015/16",
+      "club": "Luftëtari",
+      "url": "https://www.rsssf.org/tablesa/alba2016.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "2016/17",
+      "club": "Kamza",
+      "url": "https://www.rsssf.org/tablesa/alba2017.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
+    },
+    {
+      "competitionId": "alb-pare",
+      "seasonLabel": "2019/20",
+      "club": "Apolonia",
+      "url": "https://www.rsssf.org/tablesa/alba2020.html",
+      "reason": "Sem correspondência confirmada entre os 22 clubes."
     }
   ],
   "excludedFromSave": [
@@ -4184,5 +5549,21 @@
         ]
       }
     }
-  ]
+  ],
+  "coverage": {
+    "consultedAt": "2026-12-29",
+    "policy": "Atribuir apenas por edição e identidade comprovada. Ausência de registro não vale como zero. Excluir a edição jogável do histórico inicial.",
+    "secondTier1949": {
+      "names": [
+        "Lezha",
+        "Spartaku Pogradec"
+      ],
+      "reason": "Promoção documentada. Não transferir cotítulo a IDs modernos sem prova de continuidade.",
+      "urls": [
+        "https://www.rsssf.org/tablesa/alba49a.html",
+        "https://www.calciomondialeweb.it/eur/alb/AlbaniaDiv2Albo.htm"
+      ]
+    },
+    "formerElbasani": "https://rtsh.al/nga-stojku-te-dede-af-elbasani-nje-histori-suksesi/"
+  }
 }

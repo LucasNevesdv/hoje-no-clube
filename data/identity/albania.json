@@ -11,8 +11,20 @@
         "sourceId": "e_911d848ffe36e1c9",
         "name": "Elbasan Arena",
         "estimatedCapacity": 12800,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Elbasan Arena",
+          "evidence": "FSHF programou Dinamo como mandante contra Egnatia e Tirana. O guia FSHF sub-21 informa 12.509.",
+          "divergence": "Uso compartilhado com AF Elbasani. O guia da temporada lista 12.800.",
+          "sources": [
+            "https://fshf.org/sq/abissnet-superiore-java-e-8-te-luhet-te-shtunen-dhe-te-dielen/",
+            "https://fshf.org/sq/abissnet-superiore-te-merkuren-te-enjten-luhet-java-e-fundit-per-vitin-2026-teuta-egnatia-perballen-per-kreun-ne-niko-dovana/",
+            "https://under21.fshf.org/en/stadiums/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_Superiore"
+          ]
+        }
+      },
+      "effectiveOccurrences": 30
     },
     {
       "clubId": "c_0fa665ea348e218c",
@@ -23,8 +35,19 @@
         "sourceId": "e_9de4e114fe9217c4",
         "name": "Egnatia Arena",
         "estimatedCapacity": 4267,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Arena Egnatia",
+          "evidence": "FSHF programou Egnatia x Dinamo no estádio na rodada 17.",
+          "divergence": "Ordem do nome invertida. Europlan indica 4.000 em vez de 4.267.",
+          "sources": [
+            "https://fshf.org/sq/abissnet-superiore-pese-ndeshje-spektakolare-ne-program-ja-cfare-rezervon-java-e-17-te/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_Superiore",
+            "https://www.europlan-online.de/index.php?id=4&s=liga"
+          ]
+        }
+      },
+      "effectiveOccurrences": 30
     },
     {
       "clubId": "c_e9f8f97de49545fb",
@@ -35,8 +58,20 @@
         "sourceId": "e_911d848ffe36e1c9",
         "name": "Elbasan Arena",
         "estimatedCapacity": 12800,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Elbasan Arena",
+          "evidence": "FSHF programou Elbasani x Teuta e Elbasani x Skënderbeu. O guia sub-21 informa 12.509.",
+          "divergence": "Compartilhado com Dinamo. O guia da temporada lista 12.800.",
+          "sources": [
+            "https://fshf.org/sq/abissnet-superiore-pese-ndeshje-spektakolare-ne-program-ja-cfare-rezervon-java-e-17-te/",
+            "https://fshf.org/sq/java-e-16-te-e-abissnet-superiore-luhet-te-shtunen-te-dielen-egnatia-perballet-me-vllaznine-teuta-pret-dinamo-city/",
+            "https://under21.fshf.org/en/stadiums/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_Superiore"
+          ]
+        }
+      },
+      "effectiveOccurrences": 28
     },
     {
       "clubId": "c_4273a1e5b941f279",
@@ -47,8 +82,20 @@
         "sourceId": "e_5c72dfb56da944b0",
         "name": "Stadiumi Laçi",
         "estimatedCapacity": 2271,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Stadiumi Laçi",
+          "evidence": "FSHF programou Laçi x Vora e Laçi x Tirana na casa do Laçi.",
+          "divergence": "Europlan indica 2.300 em vez de 2.271.",
+          "sources": [
+            "https://fshf.org/sq/java-e-16-te-e-abissnet-superiore-luhet-te-shtunen-te-dielen-egnatia-perballet-me-vllaznine-teuta-pret-dinamo-city/",
+            "https://fshf.org/sq/abissnet-superiore-java-e-8-te-luhet-te-shtunen-dhe-te-dielen/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_Superiore",
+            "https://www.europlan-online.de/index.php?id=4&s=liga"
+          ]
+        }
+      },
+      "effectiveOccurrences": 20
     },
     {
       "clubId": "c_6315e7b60d566396",
@@ -59,8 +106,20 @@
         "sourceId": "e_3a5713ef798c008c",
         "name": "Arena e Demave",
         "estimatedCapacity": 3959,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Arena e Demave",
+          "evidence": "Guia FSHF sub-21 indica como casa do Partizani, 3.851 lugares.",
+          "divergence": "Guia da liga lista 3.959. Mandos alternativos em Vora na rodada 8 e Selman Stërmasi na 18.",
+          "sources": [
+            "https://under21.fshf.org/en/stadiums/",
+            "https://fshf.org/sq/abissnet-superiore-java-e-8-te-luhet-te-shtunen-dhe-te-dielen/",
+            "https://fshf.org/sq/abissnet-superiore-te-merkuren-te-enjten-luhet-java-e-fundit-per-vitin-2026-teuta-egnatia-perballen-per-kreun-ne-niko-dovana/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_Superiore"
+          ]
+        }
+      },
+      "effectiveOccurrences": 24
     },
     {
       "clubId": "c_17bb7f5cd083105c",
@@ -71,8 +130,20 @@
         "sourceId": "e_4db626956321639f",
         "name": "Stadiumi Skënderbeu",
         "estimatedCapacity": 5800,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Stadiumi Skënderbeu",
+          "evidence": "FSHF reconhece o estádio em Korçë e comunicou inversão de mandos contra Dinamo.",
+          "divergence": "Europlan aponta 12.343 contra 5.800. Uma partida em Elbasan não demonstra mudança permanente.",
+          "sources": [
+            "https://fshf.org/sq/abissnet-superiore-komisioni-i-ligave-dhe-garave-miraton-ndryshimin-e-programit-te-ndeshjes-skenderbeu-dinamo-city/",
+            "https://fshf.org/sq/abissnet-superiore-pese-ndeshje-spektakolare-ne-program-ja-cfare-rezervon-java-e-17-te/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_Superiore",
+            "https://www.europlan-online.de/index.php?id=4&s=liga"
+          ]
+        }
+      },
+      "effectiveOccurrences": 23
     },
     {
       "clubId": "c_92bb6d67924cd807",
@@ -83,8 +154,20 @@
         "sourceId": "e_4f55bcb90b61ef7c",
         "name": "Stadiumi Niko Dovana",
         "estimatedCapacity": 12040,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Stadiumi Niko Dovana",
+          "evidence": "FSHF marcou Teuta x Elbasani e Teuta x Egnatia no estádio. Europlan também indica 12.040.",
+          "divergence": "Sem divergência entre as referências de capacidade consultadas.",
+          "sources": [
+            "https://fshf.org/sq/abissnet-superiore-java-e-8-te-luhet-te-shtunen-dhe-te-dielen/",
+            "https://fshf.org/sq/abissnet-superiore-te-merkuren-te-enjten-luhet-java-e-fundit-per-vitin-2026-teuta-egnatia-perballen-per-kreun-ne-niko-dovana/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_Superiore",
+            "https://www.europlan-online.de/index.php?id=4&s=liga"
+          ]
+        }
+      },
+      "effectiveOccurrences": 22
     },
     {
       "clubId": "c_d80ed43e92c3b54b",
@@ -95,8 +178,20 @@
         "sourceId": "e_65224e72be0a14ec",
         "name": "Stadiumi Selman Stërmasi",
         "estimatedCapacity": 7308,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Stadiumi Selman Stërmasi",
+          "evidence": "FSHF marcou Tirana x Vllaznia no estádio, também usado pelo Partizani contra Elbasani.",
+          "divergence": "Europlan indica 9.500 em vez de 7.308. Compartilhamento pontual.",
+          "sources": [
+            "https://fshf.org/sq/abissnet-superiore-pese-ndeshje-spektakolare-ne-program-ja-cfare-rezervon-java-e-17-te/",
+            "https://fshf.org/sq/abissnet-superiore-te-merkuren-te-enjten-luhet-java-e-fundit-per-vitin-2026-teuta-egnatia-perballen-per-kreun-ne-niko-dovana/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_Superiore",
+            "https://www.europlan-online.de/index.php?id=4&s=liga"
+          ]
+        }
+      },
+      "effectiveOccurrences": 22
     },
     {
       "clubId": "c_c1de11829486063f",
@@ -107,8 +202,20 @@
         "sourceId": "e_3554eb6202e4d480",
         "name": "Stadiumi Loro Boriçi",
         "estimatedCapacity": 16022,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Stadiumi Loro Boriçi",
+          "evidence": "Vllaznia x Tirana e Vllaznia x Vora na programação da FSHF.",
+          "divergence": "Guia FSHF indica 16.022 após reforma, mas também informa 15.934 como capacidade atual.",
+          "sources": [
+            "https://fshf.org/sq/abissnet-superiore-java-e-8-te-luhet-te-shtunen-dhe-te-dielen/",
+            "https://fshf.org/sq/abissnet-superiore-te-merkuren-te-enjten-luhet-java-e-fundit-per-vitin-2026-teuta-egnatia-perballen-per-kreun-ne-niko-dovana/",
+            "https://under21.fshf.org/en/stadiums/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_Superiore"
+          ]
+        }
+      },
+      "effectiveOccurrences": 26
     },
     {
       "clubId": "c_2b88041c9c8a5182",
@@ -122,8 +229,20 @@
         "sourceId": "e_bc7f7fa2acd1ae55",
         "name": "Stadiumi Vora",
         "estimatedCapacity": 1436,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Stadiumi Vora",
+          "evidence": "FSHF marcou Vora x Laçi no estádio e Partizani x Skënderbeu no mesmo local.",
+          "divergence": "Europlan lista 2.000 em vez de 1.436. Uso pontual do Partizani.",
+          "sources": [
+            "https://fshf.org/sq/abissnet-superiore-pese-ndeshje-spektakolare-ne-program-ja-cfare-rezervon-java-e-17-te/",
+            "https://fshf.org/sq/abissnet-superiore-java-e-8-te-luhet-te-shtunen-dhe-te-dielen/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_Superiore",
+            "https://www.europlan-online.de/index.php?id=4&s=liga"
+          ]
+        }
+      },
+      "effectiveOccurrences": 20
     },
     {
       "clubId": "c_1e67c941213c6cc8",
@@ -134,8 +253,18 @@
         "sourceId": "e_a605ea5ee0fb72a5",
         "name": "Stadiumi Besa",
         "estimatedCapacity": 8000,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Fusha e Akademisë KF Besa",
+          "evidence": "Panorama anunciou Besa x Besëlidhja em 11/12/26 no campo da academia.",
+          "divergence": "Guia de temporada e notícia não confirmam Stadiumi Besa nem 8.000 para o local usado.",
+          "sources": [
+            "https://www.panorama.com.al/sport/beselidhja-e-joses-beson-te-triumfi-drejt-kavajes-me-lojtarin-e-12-te/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_e_Par%C3%AB"
+          ]
+        }
+      },
+      "effectiveOccurrences": 19
     },
     {
       "clubId": "c_d26875f546b30feb",
@@ -146,8 +275,18 @@
         "sourceId": "e_dd5ffe783e10e196",
         "name": "Stadiumi Brian Filipi",
         "estimatedCapacity": 5000,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Stadiumi Brian Filipi",
+          "evidence": "O clube identifica o estádio de Lezhë e seus 5.000 lugares, de propriedade pública.",
+          "divergence": "O guia da temporada usa Besëlidhja Stadium. Priorizar a denominação do clube.",
+          "sources": [
+            "https://www.kfbeselidhja.al/rreth-nesh",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_e_Par%C3%AB"
+          ]
+        }
+      },
+      "effectiveOccurrences": 16
     },
     {
       "clubId": "c_4faf3b98a8f7f1dd",
@@ -158,8 +297,18 @@
         "sourceId": "e_e0c92e9f95c5b5cd",
         "name": "Stadiumi Liri Ballabani",
         "estimatedCapacity": 3000,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Stadiumi Liri Ballabani",
+          "evidence": "Burreli x Kukësi de 24/10/26 registrado com 3.000 lugares.",
+          "divergence": "Convergência de fontes secundárias.",
+          "sources": [
+            "https://stadiro.com/matches/albania/kategoria-e-pare/2026-10-24/burreli-v-kukesi/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_e_Par%C3%AB"
+          ]
+        }
+      },
+      "effectiveOccurrences": 16
     },
     {
       "clubId": "c_a41f9f7d9e4599d1",
@@ -170,8 +319,18 @@
         "sourceId": "e_0b2c96def2a80066",
         "name": "Stadiumi Adush Muça",
         "estimatedCapacity": 5200,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Stadiumi Adush Muça",
+          "evidence": "Transfermarkt identifica Adush Muça, em Ballsh, com 1.770 lugares.",
+          "divergence": "Guia lista Adush Muçaj e 2.464. Nenhuma dessas fontes confirma 5.200.",
+          "sources": [
+            "https://www.transfermarkt.com/kf-bylis-ballsh/stadion/verein/21234",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_e_Par%C3%AB"
+          ]
+        }
+      },
+      "effectiveOccurrences": 20
     },
     {
       "clubId": "c_2002bd6df6593d93",
@@ -182,8 +341,18 @@
         "sourceId": "e_0726a1202bd3793a",
         "name": "Stadiumi Flamurtari",
         "estimatedCapacity": 8500,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Stadiumi Flamurtari",
+          "evidence": "Flamurtari x Sopoti em 10/10/26 no estádio de Vlorë com 8.800 lugares segundo Stadiro.",
+          "divergence": "Guia lista 9.500. Nenhuma das duas fontes confirma 8.500.",
+          "sources": [
+            "https://stadiro.com/matches/albania/kategoria-e-pare/2026-10-10/flamurtari-v-sopoti-librazhd/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_e_Par%C3%AB"
+          ]
+        }
+      },
+      "effectiveOccurrences": 18
     },
     {
       "clubId": "c_e1fd02f058b40b13",
@@ -194,8 +363,18 @@
         "sourceId": "e_ac1de98c9e5aefae",
         "name": "Stadiumi Redi Maloku",
         "estimatedCapacity": 3000,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Stadiumi Redi Maloku",
+          "evidence": "Football Ground Map indica uso por Iliria e Kastrioti e 3.000 lugares.",
+          "divergence": "Guia registra compartilhamento, mas atribui 1.000 lugares.",
+          "sources": [
+            "https://www.footballgroundmap.com/ground/stadiumi-redi-maloku/iliria-fushe-kruje",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_e_Par%C3%AB"
+          ]
+        }
+      },
+      "effectiveOccurrences": 24
     },
     {
       "clubId": "c_739fa86ce638aee5",
@@ -206,8 +385,18 @@
         "sourceId": "e_b41e7d4318d5534a",
         "name": "Stadiumi Kastrioti",
         "estimatedCapacity": 8400,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Stadiumi Redi Maloku",
+          "evidence": "Football Ground Map associa Iliria e Kastrioti ao mesmo estádio de 3.000 lugares.",
+          "divergence": "Guia indica 1.000. Mando divergente de Stadiumi Kastrioti com 8.400.",
+          "sources": [
+            "https://www.footballgroundmap.com/ground/stadiumi-redi-maloku/iliria-fushe-kruje",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_e_Par%C3%AB"
+          ]
+        }
+      },
+      "effectiveOccurrences": 17
     },
     {
       "clubId": "c_7558a3d3a8eae5e0",
@@ -218,8 +407,18 @@
         "sourceId": "e_588c4bf2170972cb",
         "name": "Stadiumi Korabi",
         "estimatedCapacity": 6000,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Stadiumi Korabi",
+          "evidence": "Korabi x Besëlidhja em 02/12/26 no Estádio Korabi, com 3.000 lugares segundo Stadiro.",
+          "divergence": "Guia da temporada indica 6.000.",
+          "sources": [
+            "https://stadiro.com/matches/albania/kategoria-e-pare/2026-12-02/korabi-peshkopi-v-beselidhja-lezha/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_e_Par%C3%AB"
+          ]
+        }
+      },
+      "effectiveOccurrences": 22
     },
     {
       "clubId": "c_41ebaba154d3ac64",
@@ -230,8 +429,19 @@
         "sourceId": "e_dcc7fb0b66460c06",
         "name": "Zeqir Ymeri Stadium",
         "estimatedCapacity": 5000,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Kukës Arena",
+          "evidence": "FSHF confirma a reabertura em 2022. OStadium vincula Kukësi e informa 6.322.",
+          "divergence": "Zeqir Ymeri é nome alternativo. O guia também indica 6.322 em vez de 5.000.",
+          "sources": [
+            "https://fshf.org/sq/merr-fund-pritja-stadiumi-kukesi-arena-hap-dyert-me-ndeshjen-inauguruese-kukesi-laci/",
+            "https://www.ostadium.com/stadium/5805/kukes-arena",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_e_Par%C3%AB"
+          ]
+        }
+      },
+      "effectiveOccurrences": 18
     },
     {
       "clubId": "c_0861fe4718e7eb5c",
@@ -242,8 +452,19 @@
         "sourceId": "e_73f968b293c8e0ff",
         "name": "Petro Ruci Stadium",
         "estimatedCapacity": 2000,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Fusha Sportive Orikum",
+          "evidence": "Football Ground Map identifica Petro Ruci como antigo campo. Stadiro registra Oriku x Flamurtari no campo de Orikum em 16/10/26, com 200 lugares.",
+          "divergence": "Guia lista Orikum Stadium e 2.000. Confirmar equivalência física antes de reunir registros.",
+          "sources": [
+            "https://www.footballgroundmap.com/team/oriku",
+            "https://stadiro.com/matches/albania/kategoria-e-pare/2026-10-16/oriku-v-flamurtari/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_e_Par%C3%AB"
+          ]
+        }
+      },
+      "effectiveOccurrences": 16
     },
     {
       "clubId": "c_291392b85fa0353a",
@@ -254,8 +475,18 @@
         "sourceId": "e_d600151458c61337",
         "name": "Gjorgji Kyçyku Stadium",
         "estimatedCapacity": 10000,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Stadiumi Gjorgji Kyçyku",
+          "evidence": "Pogradeci x Besëlidhja registrado em 07/11/26 nesse estádio, com 5.000 lugares segundo Stadiro.",
+          "divergence": "Guia da temporada indica 10.700. Nenhuma das duas fontes confirma 10.000.",
+          "sources": [
+            "https://stadiro.com/matches/albania/kategoria-e-pare/2026-11-07/pogradeci-v-beselidhja-lezha/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_e_Par%C3%AB"
+          ]
+        }
+      },
+      "effectiveOccurrences": 16
     },
     {
       "clubId": "c_0b9128ca3965a84b",
@@ -266,1502 +497,328 @@
         "sourceId": "e_5bc025d629c7cc61",
         "name": "Stadiumi Sopoti",
         "estimatedCapacity": 3000,
-        "verification": "pending"
-      }
+        "verification": {
+          "consultedAt": "2026-12-29",
+          "reportedVenue": "Stadiumi Sopoti",
+          "evidence": "Sopoti x Oriku registrado em 24/10/26 em Librazhd, 3.000 lugares.",
+          "divergence": "Convergência de fontes secundárias.",
+          "sources": [
+            "https://stadiro.com/matches/albania/kategoria-e-pare/2026-10-24/sopoti-librazhd-v-oriku/",
+            "https://en.wikipedia.org/wiki/2026%E2%80%9327_Kategoria_e_Par%C3%AB"
+          ]
+        }
+      },
+      "effectiveOccurrences": 16
     }
   ],
-  "decisions": [],
+  "decisions": [
+    {
+      "candidateId": "e273f82cfcb5db39e129105568f2e06323adb98696e20221da235d0bcc855cb9",
+      "decision": "same_person",
+      "justification": "Racing contratou Gueye do Partizani em 2024 e o identifica na relação de 2026. Preservar a ocorrência do Racing como vínculo efetivo.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.realracingclub.es",
+          "reference": "https://www.realracingclub.es/noticias/el-racing-acuerda-con-el-fk-partizani-el-traspaso-del-centrocampista-maguette-gueye",
+          "description": "Racing contratou Gueye do Partizani em 2024 e o identifica na relação de 2026. Preservar a ocorrência do Racing como vínculo efetivo.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.realracingclub.es",
+          "reference": "https://www.realracingclub.es/maguette-gueye-2026",
+          "description": "Racing contratou Gueye do Partizani em 2024 e o identifica na relação de 2026. Preservar a ocorrência do Racing como vínculo efetivo.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "Catálogo v2 · elenco 2026 · DAT-001 · 2026-12-29",
+      "validLinkOccurrenceId": "j_14ec742c0cbf1c04"
+    },
+    {
+      "candidateId": "e0a285d9c9868d9292679821682ac0a7917b7f3779a5d7a5ce06a938bda83097",
+      "decision": "same_person",
+      "justification": "O Rapid registrou a contratação a partir do Malisheva e o empréstimo ao Tirana em julho de 2026. Vínculo esportivo efetivo no Tirana.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.fcrapid.ro",
+          "reference": "https://www.fcrapid.ro/drilon-hazrollaj-jucatorul-rapidului-din-vara/",
+          "description": "O Rapid registrou a contratação a partir do Malisheva e o empréstimo ao Tirana em julho de 2026. Vínculo esportivo efetivo no Tirana.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.fcrapid.ro",
+          "reference": "https://www.fcrapid.ro/drilon-hazrollaj-imprumutat-la-fk-tirana/",
+          "description": "O Rapid registrou a contratação a partir do Malisheva e o empréstimo ao Tirana em julho de 2026. Vínculo esportivo efetivo no Tirana.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "fshf.org",
+          "reference": "https://fshf.org/sq/abissnet-superiore-drejtoria-teknike-e-fshf-se-perzgjedh-formacionin-me-te-mire-te-javes-se-13-te-miroslav-karoglan-trajneri-i-javes/",
+          "description": "O Rapid registrou a contratação a partir do Malisheva e o empréstimo ao Tirana em julho de 2026. Vínculo esportivo efetivo no Tirana.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "Catálogo v2 · elenco 2026 · DAT-001 · 2026-12-29",
+      "validLinkOccurrenceId": "j_a7464a00b14e285c"
+    },
+    {
+      "candidateId": "b485ec867f41f812d1dfcec3fbc36b9061f1ef7e588fe0fa104f255fe02673e3",
+      "decision": "incorrect_reference",
+      "justification": "Tomás Pais Neto Sarmento Castro, meio-campista do Bylis, não é o atacante Santiago Castro da referência 267861. Desvincular a referência somente na ocorrência albanesa.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.fcpf.pt",
+          "reference": "https://www.fcpf.pt/tomas-castro/",
+          "description": "Tomás Pais Neto Sarmento Castro, meio-campista do Bylis, não é o atacante Santiago Castro da referência 267861. Desvincular a referência somente na ocorrência albanesa.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.zerozero.pt",
+          "reference": "https://www.zerozero.pt/jogador/tomas-castro/166233?epoca_id=155",
+          "description": "Tomás Pais Neto Sarmento Castro, meio-campista do Bylis, não é o atacante Santiago Castro da referência 267861. Desvincular a referência somente na ocorrência albanesa.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.fut.gg",
+          "reference": "https://www.fut.gg/players/267861-santiago-castro/26-267861/",
+          "description": "Tomás Pais Neto Sarmento Castro, meio-campista do Bylis, não é o atacante Santiago Castro da referência 267861. Desvincular a referência somente na ocorrência albanesa.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.bolognafc.it",
+          "reference": "https://www.bolognafc.it/player/santiago-castro/",
+          "description": "Tomás Pais Neto Sarmento Castro, meio-campista do Bylis, não é o atacante Santiago Castro da referência 267861. Desvincular a referência somente na ocorrência albanesa.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "Catálogo v2 · elenco 2026 · DAT-001 · 2026-12-29",
+      "incorrectOccurrenceId": "j_29f6e8faff2e46c5"
+    },
+    {
+      "candidateId": "9394d4d9400a3bef566c29ee68a8668b1009b6df7e86cd4e047daa2cbe4a1ce3",
+      "decision": "incorrect_reference",
+      "justification": "O atacante Abdul Latif Yakubu do Iliria é diferente de Abdul-Aziz Yakubu da referência 248788. A decisão não atribui identidade aos registros externos.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.besoccer.com",
+          "reference": "https://www.besoccer.com/player/a-yakubu-3658239",
+          "description": "O atacante Abdul Latif Yakubu do Iliria é diferente de Abdul-Aziz Yakubu da referência 248788. A decisão não atribui identidade aos registros externos.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.livesoccertv.com",
+          "reference": "https://www.livesoccertv.com/player/abdul-yakubu/1050380/",
+          "description": "O atacante Abdul Latif Yakubu do Iliria é diferente de Abdul-Aziz Yakubu da referência 248788. A decisão não atribui identidade aos registros externos.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.fut.gg",
+          "reference": "https://www.fut.gg/players/248788-abdul-aziz-yakubu/26-248788/",
+          "description": "O atacante Abdul Latif Yakubu do Iliria é diferente de Abdul-Aziz Yakubu da referência 248788. A decisão não atribui identidade aos registros externos.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "Catálogo v2 · elenco 2026 · DAT-001 · 2026-12-29",
+      "incorrectOccurrenceId": "j_37633858547e53b8"
+    },
+    {
+      "candidateId": "8ee04a53bd424a93fcd54a17ca555334bcc556a433063dcbe2d506b11122fa2b",
+      "decision": "incorrect_reference",
+      "justification": "O atacante Abdul Latif Yakubu do Iliria é diferente de Abdul-Aziz Yakubu da referência 248788. A decisão não atribui identidade aos registros externos.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.besoccer.com",
+          "reference": "https://www.besoccer.com/player/a-yakubu-3658239",
+          "description": "O atacante Abdul Latif Yakubu do Iliria é diferente de Abdul-Aziz Yakubu da referência 248788. A decisão não atribui identidade aos registros externos.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.livesoccertv.com",
+          "reference": "https://www.livesoccertv.com/player/abdul-yakubu/1050380/",
+          "description": "O atacante Abdul Latif Yakubu do Iliria é diferente de Abdul-Aziz Yakubu da referência 248788. A decisão não atribui identidade aos registros externos.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.fut.gg",
+          "reference": "https://www.fut.gg/players/248788-abdul-aziz-yakubu/26-248788/",
+          "description": "O atacante Abdul Latif Yakubu do Iliria é diferente de Abdul-Aziz Yakubu da referência 248788. A decisão não atribui identidade aos registros externos.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "Catálogo v2 · elenco 2026 · DAT-001 · 2026-12-29",
+      "incorrectOccurrenceId": "j_37633858547e53b8"
+    },
+    {
+      "candidateId": "d24a3e6aebda0855146db2d6e8a098252d9451d83c8640cc1313c8d228a4639b",
+      "decision": "incorrect_reference",
+      "justification": "O atacante Abdul Latif Yakubu do Iliria é diferente de Abdul-Aziz Yakubu da referência 248788. A decisão não atribui identidade aos registros externos.",
+      "evidence": [
+        {
+          "category": "identity_record",
+          "source": "www.besoccer.com",
+          "reference": "https://www.besoccer.com/player/a-yakubu-3658239",
+          "description": "O atacante Abdul Latif Yakubu do Iliria é diferente de Abdul-Aziz Yakubu da referência 248788. A decisão não atribui identidade aos registros externos.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.livesoccertv.com",
+          "reference": "https://www.livesoccertv.com/player/abdul-yakubu/1050380/",
+          "description": "O atacante Abdul Latif Yakubu do Iliria é diferente de Abdul-Aziz Yakubu da referência 248788. A decisão não atribui identidade aos registros externos.",
+          "conclusive": true
+        },
+        {
+          "category": "identity_record",
+          "source": "www.fut.gg",
+          "reference": "https://www.fut.gg/players/248788-abdul-aziz-yakubu/26-248788/",
+          "description": "O atacante Abdul Latif Yakubu do Iliria é diferente de Abdul-Aziz Yakubu da referência 248788. A decisão não atribui identidade aos registros externos.",
+          "conclusive": true
+        }
+      ],
+      "linkReference": "Catálogo v2 · elenco 2026 · DAT-001 · 2026-12-29",
+      "incorrectOccurrenceId": "j_37633858547e53b8"
+    }
+  ],
   "screening": {
-    "method": "nome normalizado, sem fusão ou decisão de pessoa",
-    "pairs": [
-      {
-        "ids": [
-          "j_03eb23e3998293bf",
-          "j_4f1c2b20baf71017"
-        ],
-        "name": "Edmir Sali",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_9e44c5a228829fa7",
-          "j_4bb2b55a78f22fac"
-        ],
-        "name": "Erion Hoxhallari",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_33ede9b77bcfecdd",
-          "j_7d1194109948e249"
-        ],
-        "name": "Lorran",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CM"
-        ]
-      },
-      {
-        "ids": [
-          "j_7505501d4efed04a",
-          "j_df5564567aafb0c8"
-        ],
-        "name": "Faton Neziri",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CM"
-        ]
-      },
-      {
-        "ids": [
-          "j_7505501d4efed04a",
-          "j_331d88f203dc3d7c"
-        ],
-        "name": "Faton Neziri",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_7505501d4efed04a",
-          "j_f9f0c40b35a1f088"
-        ],
-        "name": "Faton Neziri",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CAM"
-        ]
-      },
-      {
-        "ids": [
-          "j_efaab8e154898eaf",
-          "j_5b82b9b98b27fccc"
-        ],
-        "name": "Ibrahim Alhassan",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CDM"
-        ]
-      },
-      {
-        "ids": [
-          "j_efaab8e154898eaf",
-          "j_d90604dd77e67f08"
-        ],
-        "name": "Ibrahim Alhassan",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_efaab8e154898eaf",
-          "j_6bb4d10d5cac4d3c"
-        ],
-        "name": "Ibrahim Alhassan",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "RB"
-        ]
-      },
-      {
-        "ids": [
-          "j_d6a1a1f7d64d13dc",
-          "j_1c2d88a5726725ef"
-        ],
-        "name": "Ibrahim Mustapha",
-        "sameBirthDate": false,
-        "positions": [
-          "CM",
-          "CF"
-        ]
-      },
-      {
-        "ids": [
-          "j_2ba97ce7b460628e",
-          "j_910c8e40b29d6629"
-        ],
-        "name": "Florenc Farruku",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "LB"
-        ]
-      },
-      {
-        "ids": [
-          "j_f89185dd5784b8e3",
-          "j_9ec42514d50da831"
-        ],
-        "name": "Hekuran Berisha",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "LW"
-        ]
-      },
-      {
-        "ids": [
-          "j_62f9a4ba809bfdb9",
-          "j_78fd10d92a78e136"
-        ],
-        "name": "Levan Tandilashvili",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_442ce5448a5d667e",
-          "j_dba60c508e0ff3c3"
-        ],
-        "name": "Bruno Puja",
-        "sameBirthDate": false,
-        "positions": [
-          "LB",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_8aff586889b0993d",
-          "j_5b3dbb4eb49a60c4"
-        ],
-        "name": "Eneo Bitri",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CAM"
-        ]
-      },
-      {
-        "ids": [
-          "j_79e101b660271873",
-          "j_e784dc6c947fb626"
-        ],
-        "name": "Numan Ajetovikj",
-        "sameBirthDate": false,
-        "positions": [
-          "CDM",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_616ea0983b7dbfb3",
-          "j_0380537e0cc06333"
-        ],
-        "name": "Edison Ndreca",
-        "sameBirthDate": false,
-        "positions": [
-          "CDM",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_301bd1838fefa6e1",
-          "j_51285c8035588fdc"
-        ],
-        "name": "Ledio Beqja",
-        "sameBirthDate": false,
-        "positions": [
-          "CDM",
-          "CM"
-        ]
-      },
-      {
-        "ids": [
-          "j_c1b3b43772303843",
-          "j_a08cc4c317702058"
-        ],
-        "name": "Ibrahim Diabate",
-        "sameBirthDate": false,
-        "positions": [
-          "CDM",
-          "RW"
-        ]
-      },
-      {
-        "ids": [
-          "j_b903de2d20790e1d",
-          "j_4ea3bb492232571a"
-        ],
-        "name": "Karim Loukili",
-        "sameBirthDate": false,
-        "positions": [
-          "CF",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_4e6c091a541a0567",
-          "j_15e3db125d8675f8"
-        ],
-        "name": "Igor Aleksovski",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CF"
-        ]
-      },
-      {
-        "ids": [
-          "j_4e6c091a541a0567",
-          "j_d5a90c50e94ef4bd"
-        ],
-        "name": "Igor Aleksovski",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_8cd7b7fc574ac2a5",
-          "j_d1f67b75b76d1ecf"
-        ],
-        "name": "Bruno Lulaj",
-        "sameBirthDate": false,
-        "positions": [
-          "LB",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_8cd7b7fc574ac2a5",
-          "j_a3b11e17cd2441ee"
-        ],
-        "name": "Bruno Lulaj",
-        "sameBirthDate": false,
-        "positions": [
-          "LB",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_5512de6148fdef3e",
-          "j_646ca970b4c9c806"
-        ],
-        "name": "Samuel Nongoh",
-        "sameBirthDate": false,
-        "positions": [
-          "RM",
-          "RW"
-        ]
-      },
-      {
-        "ids": [
-          "j_8791fff4c583c9fe",
-          "j_da0688068d90a608"
-        ],
-        "name": "Ardit Deliu",
-        "sameBirthDate": false,
-        "positions": [
-          "CM",
-          "RM"
-        ]
-      },
-      {
-        "ids": [
-          "j_a41f62bbb9a34e47",
-          "j_886105b4936c9fd9"
-        ],
-        "name": "Atdhe Mazari",
-        "sameBirthDate": false,
-        "positions": [
-          "RM",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_a41f62bbb9a34e47",
-          "j_23c47b5770b4db38"
-        ],
-        "name": "Atdhe Mazari",
-        "sameBirthDate": false,
-        "positions": [
-          "RM",
-          "CM"
-        ]
-      },
-      {
-        "ids": [
-          "j_836ec703b3ea9a4f",
-          "j_d6f1b7f82cc98673"
-        ],
-        "name": "Ardit Nikaj",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "RM"
-        ]
-      },
-      {
-        "ids": [
-          "j_861750c143ccff3a",
-          "j_c3f11c67aeca375c"
-        ],
-        "name": "Mario Dajsinani",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_716fca901e24ed4d",
-          "j_8f4b4ca8d91a9c6e"
-        ],
-        "name": "Endri Dema",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "RB"
-        ]
-      },
-      {
-        "ids": [
-          "j_4f0eadc3ac8cf685",
-          "j_50c301b81b28dbe3"
-        ],
-        "name": "Ajdi Dajko",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_1ad89c1ce4a28e1e",
-          "j_5c27594e62596684"
-        ],
-        "name": "Paulo Buxhelaj",
-        "sameBirthDate": false,
-        "positions": [
-          "LB",
-          "LB"
-        ]
-      },
-      {
-        "ids": [
-          "j_9f3a9489f19ca1e2",
-          "j_a2295ef7038f028c"
-        ],
-        "name": "Klejdi Daci",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "RW"
-        ]
-      },
-      {
-        "ids": [
-          "j_b0e380d2ac0ae484",
-          "j_bddb6e50cb726c42"
-        ],
-        "name": "Ardit Krymi",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CDM"
-        ]
-      },
-      {
-        "ids": [
-          "j_12b8164c5b9100b0",
-          "j_84183ab347903702"
-        ],
-        "name": "Amadou Traoré",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "LM"
-        ]
-      },
-      {
-        "ids": [
-          "j_1dbb3eb6ac0e4388",
-          "j_143130e562d8d458"
-        ],
-        "name": "Agan Mjaki",
-        "sameBirthDate": false,
-        "positions": [
-          "LW",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_50e4df38f9554611",
-          "j_e4f64743ead28916"
-        ],
-        "name": "Altin Bytyçi",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "RB"
-        ]
-      },
-      {
-        "ids": [
-          "j_835381fc56b1ac0e",
-          "j_14ec742c0cbf1c04"
-        ],
-        "name": "Maguette Gueye",
-        "sameBirthDate": true,
-        "positions": [
-          "CDM",
-          "CDM"
-        ]
-      },
-      {
-        "ids": [
-          "j_a6a1f33b7692be25",
-          "j_23035e0469e18105"
-        ],
-        "name": "Arinaldo Rrapaj",
-        "sameBirthDate": false,
-        "positions": [
-          "LM",
-          "CF"
-        ]
-      },
-      {
-        "ids": [
-          "j_3f8002475362c87c",
-          "j_6a4ea8f00ba3cca6"
-        ],
-        "name": "Gjelbrim Taipi",
-        "sameBirthDate": false,
-        "positions": [
-          "CAM",
-          "CDM"
-        ]
-      },
-      {
-        "ids": [
-          "j_3f8002475362c87c",
-          "j_a2ca5abbc69d9ba9"
-        ],
-        "name": "Gjelbrim Taipi",
-        "sameBirthDate": false,
-        "positions": [
-          "CAM",
-          "CM"
-        ]
-      },
-      {
-        "ids": [
-          "j_3f8002475362c87c",
-          "j_feff2e4d1ca2aa52"
-        ],
-        "name": "Gjelbrim Taipi",
-        "sameBirthDate": false,
-        "positions": [
-          "CAM",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_d084b36accb58a1d",
-          "j_0b2f15b28979927d"
-        ],
-        "name": "Redon Ismaili",
-        "sameBirthDate": false,
-        "positions": [
-          "RM",
-          "CM"
-        ]
-      },
-      {
-        "ids": [
-          "j_da34a6950a9847d2",
-          "j_74f32167c5439786"
-        ],
-        "name": "Besar Gudjufi",
-        "sameBirthDate": false,
-        "positions": [
-          "RM",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_ada2d45ae55d6219",
-          "j_5bfcabf390f448d4"
-        ],
-        "name": "Mohanad Mando",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "LW"
-        ]
-      },
-      {
-        "ids": [
-          "j_0b624841338f7f8d",
-          "j_b6356a42bf643edc"
-        ],
-        "name": "Agim Zeka",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "LW"
-        ]
-      },
-      {
-        "ids": [
-          "j_0b624841338f7f8d",
-          "j_918ab2982cf64b3f"
-        ],
-        "name": "Agim Zeka",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "RW"
-        ]
-      },
-      {
-        "ids": [
-          "j_b3a594635494aecf",
-          "j_d116a20a88b69e1d"
-        ],
-        "name": "Elvis Prençi",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_7047aa0add2a9450",
-          "j_bc7a5fe97d985fc1"
-        ],
-        "name": "Dean Liço",
-        "sameBirthDate": false,
-        "positions": [
-          "CM",
-          "LB"
-        ]
-      },
-      {
-        "ids": [
-          "j_691913f42589c640",
-          "j_9b8734df28082bbe"
-        ],
-        "name": "Ermir Rashica",
-        "sameBirthDate": false,
-        "positions": [
-          "CM",
-          "CM"
-        ]
-      },
-      {
-        "ids": [
-          "j_691913f42589c640",
-          "j_196e1590ccc557e8"
-        ],
-        "name": "Ermir Rashica",
-        "sameBirthDate": false,
-        "positions": [
-          "CM",
-          "CF"
-        ]
-      },
-      {
-        "ids": [
-          "j_3ca625bf57585e45",
-          "j_0a905655018d2754"
-        ],
-        "name": "Bismark Charles",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "CF"
-        ]
-      },
-      {
-        "ids": [
-          "j_4510427b7d8e6caf",
-          "j_ea92c1db0e2f96f3"
-        ],
-        "name": "Angelo Tafas",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_4510427b7d8e6caf",
-          "j_881e4edab456b0a4"
-        ],
-        "name": "Angelo Tafas",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_5026bd071bd2b44d",
-          "j_931f582c65bf1d77"
-        ],
-        "name": "Gentian Selmani",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_5026bd071bd2b44d",
-          "j_99bef138319b3fd1"
-        ],
-        "name": "Gentian Selmani",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_db9d9bdd73bb29a3",
-          "j_719385afd22afa13"
-        ],
-        "name": "Blerim Kotobelli",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "LB"
-        ]
-      },
-      {
-        "ids": [
-          "j_db9d9bdd73bb29a3",
-          "j_df16725f5ba5fbec"
-        ],
-        "name": "Blerim Kotobelli",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_2039a9de7b79ba9e",
-          "j_f29e653df16016d5"
-        ],
-        "name": "Florjan Përgjoni",
-        "sameBirthDate": false,
-        "positions": [
-          "RB",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_a8cefc6fc8327fd5",
-          "j_b40b004bc7d52a9c"
-        ],
-        "name": "I. Kone",
-        "sameBirthDate": false,
-        "positions": [
-          "CAM",
-          "CM"
-        ]
-      },
-      {
-        "ids": [
-          "j_067723ac9db55383",
-          "j_9dbae7ba2631bef5"
-        ],
-        "name": "Ibrahima Dione",
-        "sameBirthDate": false,
-        "positions": [
-          "CDM",
-          "LW"
-        ]
-      },
-      {
-        "ids": [
-          "j_227480e29902e820",
-          "j_39884aa2b50130fc"
-        ],
-        "name": "Albano Aleksi",
-        "sameBirthDate": false,
-        "positions": [
-          "LM",
-          "CDM"
-        ]
-      },
-      {
-        "ids": [
-          "j_529ec222db1f483c",
-          "j_9f3a9489f19ca1e2"
-        ],
-        "name": "Klejdi Daci",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_529ec222db1f483c",
-          "j_a2295ef7038f028c"
-        ],
-        "name": "Klejdi Daci",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "RW"
-        ]
-      },
-      {
-        "ids": [
-          "j_931f582c65bf1d77",
-          "j_99bef138319b3fd1"
-        ],
-        "name": "Gentian Selmani",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_101b1a76b08ea81f",
-          "j_1e5346c737fe4ad4"
-        ],
-        "name": "Qëndrim Ismajli",
-        "sameBirthDate": false,
-        "positions": [
-          "CAM",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_f25f920e507f440a",
-          "j_a4bce220b7787e8d"
-        ],
-        "name": "regi Lushkja",
-        "sameBirthDate": false,
-        "positions": [
-          "CAM",
-          "RM"
-        ]
-      },
-      {
-        "ids": [
-          "j_86e6eb992aad1944",
-          "j_0fd5f8b90f30efed"
-        ],
-        "name": "Tomislav Kiš",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "CM"
-        ]
-      },
-      {
-        "ids": [
-          "j_a7464a00b14e285c",
-          "j_ecfbf79a13227c89"
-        ],
-        "name": "Drilon Hazrollaj",
-        "sameBirthDate": true,
-        "positions": [
-          "RW",
-          "RW"
-        ]
-      },
-      {
-        "ids": [
-          "j_4a7be3437a1dbbbc",
-          "j_bb9612c8fc15a4ea"
-        ],
-        "name": "Florent Hasani",
-        "sameBirthDate": false,
-        "positions": [
-          "RW",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_4a7be3437a1dbbbc",
-          "j_42c629f5fc095942"
-        ],
-        "name": "Florent Hasani",
-        "sameBirthDate": false,
-        "positions": [
-          "RW",
-          "LW"
-        ]
-      },
-      {
-        "ids": [
-          "j_a33ee4cd4a4327b9",
-          "j_fe6188fafc8fe316"
-        ],
-        "name": "Kristal Abazaj",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_6a6a8773a1a59259",
-          "j_9ef2da1aae387eb5"
-        ],
-        "name": "Jasmin Čeliković",
-        "sameBirthDate": false,
-        "positions": [
-          "RB",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_ac75cd4f58f46754",
-          "j_acc053ed248b7d99"
-        ],
-        "name": "Geralb Smajli",
-        "sameBirthDate": false,
-        "positions": [
-          "RB",
-          "LB"
-        ]
-      },
-      {
-        "ids": [
-          "j_8a7211a42bda69fc",
-          "j_423904683e3ce5fb"
-        ],
-        "name": "Cristian Dros",
-        "sameBirthDate": false,
-        "positions": [
-          "CDM",
-          "CM"
-        ]
-      },
-      {
-        "ids": [
-          "j_952345d68d8d4827",
-          "j_fb92ca1701fa5e62"
-        ],
-        "name": "Sherif Kallaku",
-        "sameBirthDate": false,
-        "positions": [
-          "RM",
-          "RM"
-        ]
-      },
-      {
-        "ids": [
-          "j_87fc6c37195a71f0",
-          "j_9cd2aa30280528d1"
-        ],
-        "name": "Valentino Murataj",
-        "sameBirthDate": false,
-        "positions": [
-          "CM",
-          "LM"
-        ]
-      },
-      {
-        "ids": [
-          "j_04307187d7c4b0a8",
-          "j_e27f5fa5f8e8b4b0"
-        ],
-        "name": "Rrok Toma",
-        "sameBirthDate": false,
-        "positions": [
-          "RW",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_1d38eaf13a1c71ed",
-          "j_49cf81d82979149d"
-        ],
-        "name": "Shkëlzen Ruçi",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_50ec4fcbfa12fe57",
-          "j_c94ff3362e55d4e5"
-        ],
-        "name": "Klajdi Kuka",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_5c56d2518b8a8ae2",
-          "j_998d6efb7a78239c"
-        ],
-        "name": "Sodiq Atanda",
-        "sameBirthDate": false,
-        "positions": [
-          "RB",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_cd7079f7b62d7c0c",
-          "j_80f41e6a3bed1d21"
-        ],
-        "name": "Serjan Repaj",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_0bd7e7158ad0371f",
-          "j_8fd433461de6daec"
-        ],
-        "name": "Klevis Lushaku",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CM"
-        ]
-      },
-      {
-        "ids": [
-          "j_4c6671a939668e6d",
-          "j_d264deb20bb8a8ff"
-        ],
-        "name": "Dajan Shehi",
-        "sameBirthDate": false,
-        "positions": [
-          "CAM",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_0f3b266c4577b64c",
-          "j_67a268cd0a8f3bec"
-        ],
-        "name": "Franci Lala",
-        "sameBirthDate": false,
-        "positions": [
-          "RW",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_1a157bead254e510",
-          "j_f6181e1ad053d027"
-        ],
-        "name": "Xheis Bardhi",
-        "sameBirthDate": false,
-        "positions": [
-          "CF",
-          "RW"
-        ]
-      },
-      {
-        "ids": [
-          "j_5d8ec86358b0a6d6",
-          "j_cfc7c46b8b492791"
-        ],
-        "name": "Mustafe Abdullahu",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "LB"
-        ]
-      },
-      {
-        "ids": [
-          "j_565e6745d64355e1",
-          "j_716fca901e24ed4d"
-        ],
-        "name": "Endri Dema",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_565e6745d64355e1",
-          "j_8f4b4ca8d91a9c6e"
-        ],
-        "name": "Endri Dema",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "RB"
-        ]
-      },
-      {
-        "ids": [
-          "j_9a4458cef586ed08",
-          "j_7aab8488e98f8790"
-        ],
-        "name": "Indrit Prodani",
-        "sameBirthDate": false,
-        "positions": [
-          "LM",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_9976009dda23b7f1",
-          "j_d6a30fde7765235b"
-        ],
-        "name": "Redon Dragoshi",
-        "sameBirthDate": false,
-        "positions": [
-          "LM",
-          "RB"
-        ]
-      },
-      {
-        "ids": [
-          "j_60e2b58d57d84032",
-          "j_aabbac15cfe0526e"
-        ],
-        "name": "Erald Hyseni",
-        "sameBirthDate": false,
-        "positions": [
-          "CM",
-          "LM"
-        ]
-      },
-      {
-        "ids": [
-          "j_a65e4ae1816d316e",
-          "j_5ba30d4c592da7aa"
-        ],
-        "name": "Oniks Grezda",
-        "sameBirthDate": false,
-        "positions": [
-          "LM",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_9a26c241e4ec8626",
-          "j_aa6bc078dabcc973"
-        ],
-        "name": "Ruben Danaj",
-        "sameBirthDate": false,
-        "positions": [
-          "RW",
-          "CM"
-        ]
-      },
-      {
-        "ids": [
-          "j_4459326f292905e8",
-          "j_446182b83c506546"
-        ],
-        "name": "Aldrit Oshafi",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_ffbc0b58369ebb2d",
-          "j_88b6c20787e85366"
-        ],
-        "name": "Ardit Topalaj",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "RB"
-        ]
-      },
-      {
-        "ids": [
-          "j_3ac2512b63b99af2",
-          "j_7cf37dd1bf614743"
-        ],
-        "name": "Aleks Dedgjonaj",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_53968f6203412026",
-          "j_9c7f21d1dc29ccc7"
-        ],
-        "name": "Matteo",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_9646ca85254c28dd",
-          "j_fc9688341074215d"
-        ],
-        "name": "Redon Danaj",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_cd449531239c5bf9",
-          "j_1eb4a029ce85ae16"
-        ],
-        "name": "Milisav Vuksanović",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_098d1dd59c4e6bfa",
-          "j_1a157bead254e510"
-        ],
-        "name": "Xheis Bardhi",
-        "sameBirthDate": false,
-        "positions": [
-          "RB",
-          "CF"
-        ]
-      },
-      {
-        "ids": [
-          "j_098d1dd59c4e6bfa",
-          "j_f6181e1ad053d027"
-        ],
-        "name": "Xheis Bardhi",
-        "sameBirthDate": false,
-        "positions": [
-          "RB",
-          "RW"
-        ]
-      },
-      {
-        "ids": [
-          "j_5552b1c76dc6a9ce",
-          "j_3228026c59cc515c"
-        ],
-        "name": "Xhonatan Lajthia",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "RW"
-        ]
-      },
-      {
-        "ids": [
-          "j_d660999f556cc994",
-          "j_81409e7cb8e008d4"
-        ],
-        "name": "Roberts Ozols",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_a3b11e17cd2441ee",
-          "j_d1f67b75b76d1ecf"
-        ],
-        "name": "Bruno Lulaj",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_29f6e8faff2e46c5",
-          "j_ed4ea185f6fd26a4"
-        ],
-        "name": "Tomás Castro",
-        "sameBirthDate": true,
-        "positions": [
-          "ST",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_6f1c106610623ca9",
-          "j_396f4a038127b80c"
-        ],
-        "name": "Arli Përgjoni",
-        "sameBirthDate": false,
-        "positions": [
-          "RM",
-          "CDM"
-        ]
-      },
-      {
-        "ids": [
-          "j_7fbf398f97c3ffbc",
-          "j_e605ab9998b32160"
-        ],
-        "name": "Faisal Charwetey",
-        "sameBirthDate": false,
-        "positions": [
-          "LW",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_57577eb1ead2e20a",
-          "j_b0d75913beff6f3e"
-        ],
-        "name": "Stivi Frashëri",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_314f7ebaceb3c6e5",
-          "j_987aed5a8441d1f1"
-        ],
-        "name": "Alessandro Kacbufi",
-        "sameBirthDate": false,
-        "positions": [
-          "RB",
-          "CDM"
-        ]
-      },
-      {
-        "ids": [
-          "j_0221e55c04fd5bbe",
-          "j_18a84d3db64d3d67"
-        ],
-        "name": "Skerdi Xhixho",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_9b2998e2cf2e9800",
-          "j_7d02108903dc0a0e"
-        ],
-        "name": "Irgi Kasalla",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_ea92c1db0e2f96f3",
-          "j_881e4edab456b0a4"
-        ],
-        "name": "Angelo Tafas",
-        "sameBirthDate": false,
-        "positions": [
-          "GK",
-          "GK"
-        ]
-      },
-      {
-        "ids": [
-          "j_1014999279988b8a",
-          "j_db9d9bdd73bb29a3"
-        ],
-        "name": "Blerim Kotobelli",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_1014999279988b8a",
-          "j_719385afd22afa13"
-        ],
-        "name": "Blerim Kotobelli",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "LB"
-        ]
-      },
-      {
-        "ids": [
-          "j_1014999279988b8a",
-          "j_df16725f5ba5fbec"
-        ],
-        "name": "Blerim Kotobelli",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "CB"
-        ]
-      },
-      {
-        "ids": [
-          "j_1d7ff9f0106ce5c5",
-          "j_ecd73b82e464e900"
-        ],
-        "name": "Kleandro Lleshi",
-        "sameBirthDate": false,
-        "positions": [
-          "CDM",
-          "CDM"
-        ]
-      },
-      {
-        "ids": [
-          "j_20bf57db466e479c",
-          "j_5b5db31e4ac948f4"
-        ],
-        "name": "Mmesoma Umejiego",
-        "sameBirthDate": false,
-        "positions": [
-          "LW",
-          "ST"
-        ]
-      },
-      {
-        "ids": [
-          "j_753a8b934fc028d0",
-          "j_6d0f405ec4a45135"
-        ],
-        "name": "Ardit Hoxhaj",
-        "sameBirthDate": false,
-        "positions": [
-          "RB",
-          "RW"
-        ]
-      },
-      {
-        "ids": [
-          "j_f669fa89ad529153",
-          "j_664a739a9e7e5285"
-        ],
-        "name": "Vangjel Zguro",
-        "sameBirthDate": false,
-        "positions": [
-          "CB",
-          "LB"
-        ]
-      },
-      {
-        "ids": [
-          "j_21b896f17cc1ef40",
-          "j_9e2c8e4084a7f99c"
-        ],
-        "name": "Festim Krasniqi",
-        "sameBirthDate": false,
-        "positions": [
-          "RW",
-          "CM"
-        ]
-      },
-      {
-        "ids": [
-          "j_21b896f17cc1ef40",
-          "j_62b0a2101cab7a51"
-        ],
-        "name": "Festim Krasniqi",
-        "sameBirthDate": false,
-        "positions": [
-          "RW",
-          "RM"
-        ]
-      },
-      {
-        "ids": [
-          "j_73d2aa928819f5a6",
-          "j_c3ea59d5d1416ae6"
-        ],
-        "name": "Edison",
-        "sameBirthDate": false,
-        "positions": [
-          "ST",
-          "CM"
-        ]
-      }
+    "consultedAt": "2026-12-29",
+    "source": "TASK-006 · 2264 grupos da auditoria original e nomes normalizados",
+    "candidateCount": 126,
+    "policy": "Diretriz 09/12/2026. Preservar ocorrências sem evidência adicional. Nenhuma decisão por nome isolado.",
+    "nameOnlyCandidateIds": [
+      "5541026c9e4950885785291daddd4896278fb352ef5cb2cf145a47c0eacbaf34",
+      "839558b4f66e3369a385a2fddffbc068fbab57dc30bbcfadb6be172c0bf27f43",
+      "bbf78aebc035f6fbfee1ec12b997ae7fe7f22966c5d8aec97104aece3a782d73",
+      "7930613524a296d0fdbb2fe1c78f72682a2e4be354b7822e30f3c9bbc03cf9c0",
+      "22f033a3e66f1fe6c869579ea20ea889913f62ff735a6d14ae56175a9ad55e55",
+      "0e68145127f053bd3408c78de0834a0f869fb985e8871fedb31488a96ebc63f8",
+      "44c9c2fda13ed74131c3092da49abc061b29a815a592590a36adfe2cbe96da0f",
+      "75cb83c185b131b557ddc4354bade9c54340edbf6aafe30669075c4e3fb659a7",
+      "ba7d746bbc78ab53084beee530ae5c25e0e49d524c11da3c73d8f1d5ae52b6a4",
+      "ca3795c89adc25e4b3042aa0111dcff80669204262d1465cb3a611382b3c95d8",
+      "32841d5cd23ff6947c46fbc46cd4d62a75ff347fefcbe45cc6568d953095c3e1",
+      "220db7e9260393b98370d0acfccdded43ebcef4f9fd5a9f8caa85205c35684b7",
+      "0258bc129d776612a37717d051b1ada6d35ff0eff41df7e290a0377b472beb96",
+      "df8323c0c112ab0a1f8af33996969abeb98318d2081a16a0f8195b93e7de3954",
+      "903b5f203f2527b43f734dd7a93a0e50987f535739351cc1338a88ef0ec6d349",
+      "19683a2626448469ae6e7241895a754e0acd1a9478147858478664f7e222e79c",
+      "8d2cc31af4ebaef2dabd1746d7e1f8525a5adb69b138dc6032be17e56ab3e7dc",
+      "ef88cb9812f1ff376734013404c86db1b48e83ac87c9c36c19fd8d38528ec073",
+      "6e855b908c7c96c2a2d60558f24c5ce6da9b126c6deb44c60840cd215ce3c961",
+      "7fdc54c1d51e31bfcab032ee57092dadb765189a9dc4b8f7bb6cebf14506e930",
+      "cbe47f4fb5c16fd1e0329941cd6772a8d208fa5cb108123ee8aa749dddcefd52",
+      "df4bee1938b9dccee8ee974eb806e77d3856d8ad52312e0ddc867bcaa9a05453",
+      "0bd448833343202a203e8e3af349938eb4bc0458761444fb03485fa4eabdb0d1",
+      "5d905395993f6bb4b7152d231237aa2a5a8d3c8a9e1b7fe16b313a2c7310e15d",
+      "2b6b13c259936b920336f18088e8ed05a3ddebe76ff9cf3e05698148dee9349c",
+      "97886475086e58d9409645df66b1bff2d4fbd8b45c55ab58ae2aabc9652ae156",
+      "355d9a5443ed61e702a2621efda1bd37522dea35c347bcda4836ecd297e3a7d0",
+      "a0468eca07f8e3f35db4742732096ef32b90b8d8a2e5ca0933bf1c04e5b27e0f",
+      "fd1d08bb6050025f187c9115f2a1553f8c7cd880154d3e631e73a56f541672de",
+      "03ee5805785fc0ac74dcfbe303caa69890526930f8ffe5cac8a86582e5171733",
+      "c8a5be1d8a89fd75755bfaa425ee8aeef20562b438ba40e9a9d527e921004947",
+      "53bc2a75dd2c18c32a33fe74eea271eccf1889454ebee65714073cd9c05fbfa2",
+      "258cae4d81c8521b4679a0ee7f02e84a6ab2a5f1303f48a4c6c8ed5b5c1b61fe",
+      "9a43e4c68d40a472f83a8a967829683e9166570620311e0376b19edf0ddbebb4",
+      "c5ae1f4d8622e3a5fcc9f34839afa36baa13b012a7b1c3296096e8ef08dfc561",
+      "48c01d94b76dd5da04320ea985432a6867ac1d91080082378a3264e9fd00f018",
+      "62869652cd9751f0ec513b2d107ecdc0e9a7a68a6ea4238ef8d3390e77b392fd",
+      "3a19220ea7bfdff493753ba4e17595192b23e87d13b56cbc3c9de0347192b1ee",
+      "d9c6c84bb747de554e46854b696cb5917408eebbbfd9e6d1e31d2613a20834d3",
+      "a8e0f4cb1b024ca787765bc3bf018f7ca812a0b3aeb4cd04f353b458583dd2e7",
+      "f80a333ab0f8948240999343298a9fec339af0966a3906beca958eda96cf0ff0",
+      "a8ab3bfe95134437bed459c19d5a5b85d60721b1046faef4890ae567b83fb221",
+      "7565a0f4e66b32e9e57c7610edb234f2f87f866557e25a0bb0650502c268af69",
+      "093315ed8ac60f4b44752ecdbc329009fffe825db83fd6ccb4849d20b4a406c2",
+      "e9cc10b65338362c20207c40542d9ef16ddcf8295ca245d252ef9847f0401283",
+      "2ef2e14aa220fa704434dc7f3986a05fd229cda941b7f29e88aa39c9610d6735",
+      "82604ffcd187fb191dc863fca96b5660f1d6656ed72a6d0e9a27a1ae898edf98",
+      "f461a94b61e32165207f39eb95c0c215bfa4a26f79a64eabd0ffae3bd373f0e1",
+      "b694fbdd92e5b94c33ae74f1b3f2cfbc92fdd1bd1e6f7a2b0e2303fc6fa7d763",
+      "7eb420b43726281f816b9ec5a3582c248cdcc634f73bd733cd5bca2456ddb5ac",
+      "cea5a1784a9f37dcc1d8f894b4b49f6b30140dc5ac088ac2ed8b9c40cd905fc3",
+      "646049a91a3e0b367b6c521113dbaeb27d5ced686a408cae68ddf56f97b10004",
+      "77b73664626591898446e7e364ebc5e090148342c81f85aaa1307a5477ffdd5b",
+      "4af74dacce1602a94a742e6fd1b2e6a24d0ea06fff7065f814f93d893df21271",
+      "f31051de335bda1f679821a4de9ba8442bbe5fb44f07a5aea960dc6c69a56687",
+      "78fc09b2591d43904d194b9630a1c152000c6bce1827e69c46c37f2541d5fa8d",
+      "d8d6d7b45a6beebaac9dab994affff01e50c30ee98fb9c22dc82aba13e2bec11",
+      "4fe20e97c73221544fc7099fcd70d83495878431ecf49f0629067e87eff4cf88",
+      "8e67e4ad36be9c50d3428cf1db50f985b8e73179c62f431735c64feac83af466",
+      "811c7373295560d2fa08500934cdaabc7817667f3db0ae45a23bdf7d69d49554",
+      "d889b25da81ddfc3663373fe3083a2b3781f9a0a42ddfee0bfe5eedf4121769c",
+      "d803cc940a407ec7f7b8cbda372b029a830c20bf2cd549e4c6c63c252518cd40",
+      "71e187cb5021716c3548b64ab4dd4b74d1e4cef882847f78a79e0303633e8009",
+      "d24f1431fdb21063f3373e3d7f21b037d7092e6f7596446432032c3bc2720164",
+      "59e63392191aabc720c2fb2db5e6dd92a95f3aba96a32d00a0396f49859d8631",
+      "7c1044163b223801307d3ab443793890433c502957791aba9994c5fde7f6c9de",
+      "90542ea8936c6734239dfa84b6d000e84183374811471f698b70f73021a11fef",
+      "9686d1cb46d2823bae15115bb978d65d3ade193db2cd15ad7ade857e2ad2574e",
+      "4625b18486c3d2db79aa058dc341868483397aae824b479c0a5ac924f6e6860d",
+      "fc65f24b98062b43ba38df7c4ad3f9c91f34f88a540985ac7c5219680a02b911",
+      "895ee65c49f4d4d4719c80e69c5f681144bb72c219472aa3c18b17a7feec1205",
+      "e3dfa4ed856244bd3a4a3893a226694e665be4d49052b3e988b6148b082b7b03",
+      "8b9b60900786bed01bc384f17503b2670888cdabe1f19bbbfe0ce073c9950fe7",
+      "c29a3b38805532aab04aa5ea74368dee836221b1b06f38d977a3e1d379db755f",
+      "aceed0923bc19d68bd42450b7a24f6d5f61c0ffb3fce16116fc2cb291f459052",
+      "071bfc32c2bba8f7c32a9aab97000e7c8822411cf559037e44d45c89b6bbdffa",
+      "5e6b96bb3508ac43dab889df3bec674a00de2272023de8237e1b0d9cfa973db4",
+      "f2950ba62a003a1f07dcd6c8502540bac5aec796ed56169cb10fa088d93b060e",
+      "3996d954bea0ba9f79483dc96d95da4044a85302921cdd5604eaffa8c054b569",
+      "1414fa95290a5d609e0c64ce47436dd127cd98daba317fdaf525d4a50847f563",
+      "6e90879a09eb1e15e9674955747de3aa30a69bb201917276eb8c6956c44ee2e0",
+      "979266ec8c1029dcb7bb14082abafcf4ad12057ac46481896b21c277db619bd9",
+      "b577629f089b9384f6788f390d5d96b1ecba9c1e5b8221eceecc5e7a4e39a8dc",
+      "f0f3bdeaa4c62e497de4da9f925347562f4121e64442bb4154a7e3701bbe8106",
+      "128e4650627d88f008783d6edad32304d2563c73537fa7af45cdc07163a282ca",
+      "923a8cc1a34d6f70fe26e8ce5665e1c9bfcf31bd1524c397ef245855f1e8fbc7",
+      "fdeb56a2d7d24c8d8ddcc625c94cebb06dfcdaf15436164c6f91d1ddd0c23d72",
+      "a0a4efbd2cfdf007e4215d5fa1f716d417614b9cdbe2024e6373b195fc2ab338",
+      "38e84385dd47df0f90536046795a76648dbfcef56aad06f17588040a545765b8",
+      "9d0049dc1c6fbd86656587f870ad7c2e706289ea0b01715a6c1734be4c8210c4",
+      "96d23251a13ec37b00cca5b6eb299e3bae2bda81bff9ead8f27853b68426df1e",
+      "dfdfd008bc583b45917f46f932316cb4fdeda70fc4f99c8cbc837a1f9c212c06",
+      "628fc1a11d6e5683d297f3a3914119150aecb8509a1d8c859265b663dc9fc950",
+      "219b265fcad1a5ce25e06c847e51dbb4bd7d5df8a9534ba288c4a813802190cf",
+      "6e746714ac572836deaac9150ba8d69e3bcffc0fcbbc43d54232474afcc13d47",
+      "942a761bc6d2121c2f2ed11f40309d16c1217ad5790fbbd9f1cac5414995980c",
+      "77d5364e29521c131f270cda6168e7146ceb062c55458aff1956ee08ccb42456",
+      "e630e52eca4caf9cc7e9b9960fa8ae6e297a49dd541d92756ec7b88921249d15",
+      "e681e0c74d5ef3bc4e4bb0159a54e50a6866f29ed9109f6fd93f1f61664c14bc",
+      "cbdd452d7e09185b7c4163c71e9ac8db89d956d9aa6def26de0d7be4313fb6a3",
+      "5b2f7bb095ca522dcf09a46cd2756889a89ef6e7bd70b76ea38d5f186d80f402",
+      "6f03a609f6d139c085fb33314ac58217c481944a62d486982468c7ffe1d30790",
+      "8639082a024e1ada12aec1bab6e787286ad8cb3a6c8c75f8239ef2671234f1bc",
+      "173ddc854ee785fbeed9a25ec63bb96475545d30ed0a53163bce865605ac1688",
+      "8a6cfd150a77e2e75c1e7da2019982566b665d5876013984209af586b70e3984",
+      "623ffb4dc7dfcd3560f656dabea5a909cef372b8fd61aeea62689ac9c95aaa66",
+      "7327490f7a1ea81134c4ea56d34a536bf786f2ecb336bf5e02fd7aae3a5c7edb",
+      "7a737c5ee5cf1fd0a51bf959489236ba9e47640bda395b4e4739f3264a9cfcd6",
+      "3b8202405df75aa5586d00c15a6b1c77d223ced9b4e7b40ffa9dc674b995aca3",
+      "7e3690f27fb415103f73ad70ade62b85dc9f5ee0897605dbba69f7433137f5f8",
+      "0348440b0cae6b36b92f4e5d88dc15ed2575afa0df044262e30f1526cd57e395",
+      "896f833e133118c8b9cc8be0bbb375119d7a145fc1dd2fadd40a24c472cd2a35",
+      "1c9b7aa85d72b697148d55815728ac8551fb5e2e7c671a5759e956c9e84f2c39",
+      "3c8c2238ec7b5bba6f2824cf296affc8cef1ca875de7e253ce19dbba66b17816",
+      "b4f281d892502ae23ad6b4e81e327719408a37aeac134e2fb7093126240bf258",
+      "5d266cb018659fb5102669504e0abf94facf99b3a0ca0b12171c65a95d7266fb",
+      "ff9106a90e90e78b3a587102b127014a55ccaa3a3f7cc30d96b2dbdf26e279e8",
+      "7b7eaa295022c5dc700ffbb585f50656bd99814be3cc95b70e69fb48d72465a8",
+      "edeaeaf6f246375bd776eeac35ac6634aeff23b4d1f53b0f0cfdb4ef1cbe1faf",
+      "7026e2c49b702a60d8bfef5bf5175924142fdbd8f4307b7c7a03f32d918b9759"
     ]
   },
   "playerHistory": {
@@ -1777,10 +834,9 @@
       "related": [
         "j_14ec742c0cbf1c04"
       ],
-      "status": "pending",
-      "evidence": [
-        "Racing registra a chegada do Partizani em 22/08/2024. Verificar vínculo global antes da ativação.",
-        "https://www.realracingclub.es/maguette-gueye-2026"
+      "status": "same_person",
+      "candidateIds": [
+        "e273f82cfcb5db39e129105568f2e06323adb98696e20221da235d0bcc855cb9"
       ]
     },
     {
@@ -1790,10 +846,9 @@
       "related": [
         "j_ecfbf79a13227c89"
       ],
-      "status": "pending",
-      "evidence": [
-        "Malisheva antecedeu o Rapid. Empréstimo ao Tirana em 2026. Conferir corte global.",
-        "https://agerpres.ro/sport/2026/07/26/x--1579399"
+      "status": "same_person",
+      "candidateIds": [
+        "e0a285d9c9868d9292679821682ac0a7917b7f3779a5d7a5ce06a938bda83097"
       ]
     },
     {
@@ -1803,11 +858,18 @@
       "related": [
         "j_ed4ea185f6fd26a4"
       ],
-      "status": "pending",
-      "evidence": [
-        "Bylis 2025/26 indica Tomás Pais Neto Sarmento Castro, 13/03/1999. A referência recebida aponta 18/09/2004. Não reutilizar automaticamente.",
-        "https://www.zerozero.pt/jogador/tomas-castro/166233?epoca_id=155"
-      ]
+      "status": "incorrect_reference",
+      "candidateIds": [
+        "b485ec867f41f812d1dfcec3fbc36b9061f1ef7e588fe0fa104f255fe02673e3"
+      ],
+      "correction": {
+        "externalId": null,
+        "fullName": "Tomás Pais Neto Sarmento Castro",
+        "birthDate": "1999-03-13",
+        "positionGroup": "midfield",
+        "sourceBirthDate": "2004-09-18",
+        "sourcePosition": "ST"
+      }
     },
     {
       "occurrenceId": "j_37633858547e53b8",
@@ -1818,11 +880,20 @@
         "j_08304a7c7e31fedd",
         "j_1a65d8668ed18212"
       ],
-      "status": "pending",
-      "evidence": [
-        "Iliria tem registro como Abdul Yakubu. A referência 248788 também ocorre como Abdul-Aziz Yakubu na China e Abdul Aziz em dois clubes da Indonésia. Identidade não confirmada.",
-        "https://www.flashscore.com/player/yakubu-abdul/foYJPctp/"
-      ]
+      "status": "incorrect_reference",
+      "candidateIds": [
+        "9394d4d9400a3bef566c29ee68a8668b1009b6df7e86cd4e047daa2cbe4a1ce3",
+        "8ee04a53bd424a93fcd54a17ca555334bcc556a433063dcbe2d506b11122fa2b",
+        "d24a3e6aebda0855146db2d6e8a098252d9451d83c8640cc1313c8d228a4639b"
+      ],
+      "correction": {
+        "externalId": null,
+        "fullName": "Abdul Latif Yakubu",
+        "birthDate": "2005-12-28",
+        "positionGroup": "forward",
+        "sourceBirthDate": "1998-11-10",
+        "sourcePosition": "ST"
+      }
     }
   ]
 }

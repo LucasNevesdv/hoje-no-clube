@@ -307,3 +307,7 @@ Todos os 16 IDs autorizados têm um caso antes e depois, com código, evidência
 ## DAT-001 · Albânia · 29/12/2026
 
 [Checkpoint](../../entregas/DAT-001.md). Validação local do contrato, controle negativo de ID e conservação de 10 + 12 clubes nas duas saídas da repescagem passaram. Resultado real da Supercopa 2026 isolado para evitar crédito duplo. Quatro referências FC em investigação. Integração PostgreSQL e virada no motor pendentes.
+
+### DAT-001 · Validação final em 29/12/2026
+
+[Relatório](../../entregas/DAT-001.md). PostgreSQL 18.6, catálogo nacional e catálogo com histórico válidos. Seis decisões aplicadas uma vez, seis repetições idempotentes. Verificados o 8º contra o vencedor do playoff e o 6º na repescagem europeia quando o 8º ganha a copa. Complemento nationalRules conferido estaticamente, sem execução do motor ou simulação de partidas. Sem aceite pessoal registrado.
