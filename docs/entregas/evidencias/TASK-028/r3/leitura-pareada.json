@@ -1,0 +1,305 @@
+{
+  "protocol": "Um par de aquecimento excluído. Oito pares alternados no mesmo pool de uma conexão e no mesmo save oficial, ordenação invertida a cada par. Respostas reconciliadas após excluir o novo atributo legKind.",
+  "medians": {
+    "R2": {
+      "summary": 9.1,
+      "calendar": 10.8,
+      "monthHome": 9.8
+    },
+    "R3": {
+      "summary": 9.2,
+      "calendar": 10.8,
+      "monthHome": 9.4
+    }
+  },
+  "draws": [
+    {
+      "pair": 0,
+      "version": "R2",
+      "name": "summary",
+      "ms": 11.5
+    },
+    {
+      "pair": 0,
+      "version": "R2",
+      "name": "calendar",
+      "ms": 12.2
+    },
+    {
+      "pair": 0,
+      "version": "R2",
+      "name": "monthHome",
+      "ms": 10.8
+    },
+    {
+      "pair": 0,
+      "version": "R3",
+      "name": "summary",
+      "ms": 10.2
+    },
+    {
+      "pair": 0,
+      "version": "R3",
+      "name": "calendar",
+      "ms": 12
+    },
+    {
+      "pair": 0,
+      "version": "R3",
+      "name": "monthHome",
+      "ms": 11.4
+    },
+    {
+      "pair": 1,
+      "version": "R3",
+      "name": "summary",
+      "ms": 9.5
+    },
+    {
+      "pair": 1,
+      "version": "R3",
+      "name": "calendar",
+      "ms": 12.2
+    },
+    {
+      "pair": 1,
+      "version": "R3",
+      "name": "monthHome",
+      "ms": 9.1
+    },
+    {
+      "pair": 1,
+      "version": "R2",
+      "name": "summary",
+      "ms": 10.8
+    },
+    {
+      "pair": 1,
+      "version": "R2",
+      "name": "calendar",
+      "ms": 10.7
+    },
+    {
+      "pair": 1,
+      "version": "R2",
+      "name": "monthHome",
+      "ms": 8.9
+    },
+    {
+      "pair": 2,
+      "version": "R2",
+      "name": "summary",
+      "ms": 8.5
+    },
+    {
+      "pair": 2,
+      "version": "R2",
+      "name": "calendar",
+      "ms": 10.6
+    },
+    {
+      "pair": 2,
+      "version": "R2",
+      "name": "monthHome",
+      "ms": 9.8
+    },
+    {
+      "pair": 2,
+      "version": "R3",
+      "name": "summary",
+      "ms": 9.6
+    },
+    {
+      "pair": 2,
+      "version": "R3",
+      "name": "calendar",
+      "ms": 11.1
+    },
+    {
+      "pair": 2,
+      "version": "R3",
+      "name": "monthHome",
+      "ms": 9.4
+    },
+    {
+      "pair": 3,
+      "version": "R3",
+      "name": "summary",
+      "ms": 8
+    },
+    {
+      "pair": 3,
+      "version": "R3",
+      "name": "calendar",
+      "ms": 9.7
+    },
+    {
+      "pair": 3,
+      "version": "R3",
+      "name": "monthHome",
+      "ms": 8.7
+    },
+    {
+      "pair": 3,
+      "version": "R2",
+      "name": "summary",
+      "ms": 8.6
+    },
+    {
+      "pair": 3,
+      "version": "R2",
+      "name": "calendar",
+      "ms": 10.9
+    },
+    {
+      "pair": 3,
+      "version": "R2",
+      "name": "monthHome",
+      "ms": 10.6
+    },
+    {
+      "pair": 4,
+      "version": "R2",
+      "name": "summary",
+      "ms": 9.3
+    },
+    {
+      "pair": 4,
+      "version": "R2",
+      "name": "calendar",
+      "ms": 10
+    },
+    {
+      "pair": 4,
+      "version": "R2",
+      "name": "monthHome",
+      "ms": 9.8
+    },
+    {
+      "pair": 4,
+      "version": "R3",
+      "name": "summary",
+      "ms": 8.6
+    },
+    {
+      "pair": 4,
+      "version": "R3",
+      "name": "calendar",
+      "ms": 10.3
+    },
+    {
+      "pair": 4,
+      "version": "R3",
+      "name": "monthHome",
+      "ms": 8.8
+    },
+    {
+      "pair": 5,
+      "version": "R3",
+      "name": "summary",
+      "ms": 7.7
+    },
+    {
+      "pair": 5,
+      "version": "R3",
+      "name": "calendar",
+      "ms": 10.5
+    },
+    {
+      "pair": 5,
+      "version": "R3",
+      "name": "monthHome",
+      "ms": 9.3
+    },
+    {
+      "pair": 5,
+      "version": "R2",
+      "name": "summary",
+      "ms": 8.2
+    },
+    {
+      "pair": 5,
+      "version": "R2",
+      "name": "calendar",
+      "ms": 12.5
+    },
+    {
+      "pair": 5,
+      "version": "R2",
+      "name": "monthHome",
+      "ms": 10.5
+    },
+    {
+      "pair": 6,
+      "version": "R2",
+      "name": "summary",
+      "ms": 10.3
+    },
+    {
+      "pair": 6,
+      "version": "R2",
+      "name": "calendar",
+      "ms": 9.4
+    },
+    {
+      "pair": 6,
+      "version": "R2",
+      "name": "monthHome",
+      "ms": 9.4
+    },
+    {
+      "pair": 6,
+      "version": "R3",
+      "name": "summary",
+      "ms": 8.8
+    },
+    {
+      "pair": 6,
+      "version": "R3",
+      "name": "calendar",
+      "ms": 11
+    },
+    {
+      "pair": 6,
+      "version": "R3",
+      "name": "monthHome",
+      "ms": 9.8
+    },
+    {
+      "pair": 7,
+      "version": "R3",
+      "name": "summary",
+      "ms": 10.3
+    },
+    {
+      "pair": 7,
+      "version": "R3",
+      "name": "calendar",
+      "ms": 8.7
+    },
+    {
+      "pair": 7,
+      "version": "R3",
+      "name": "monthHome",
+      "ms": 9.7
+    },
+    {
+      "pair": 7,
+      "version": "R2",
+      "name": "summary",
+      "ms": 8.8
+    },
+    {
+      "pair": 7,
+      "version": "R2",
+      "name": "calendar",
+      "ms": 10.9
+    },
+    {
+      "pair": 7,
+      "version": "R2",
+      "name": "monthHome",
+      "ms": 8.6
+    }
+  ]
+}

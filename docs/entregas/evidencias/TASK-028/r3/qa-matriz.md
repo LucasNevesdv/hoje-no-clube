@@ -20,3 +20,17 @@ As provas usam a fixture de Testland e Atlântida persistida em PostgreSQL 18.7.
 - [Alcance intercontinental em 844 × 390](ui/r06-intercontinental-844x390.png) e [edição após giro em 740 × 360](ui/r06-intercontinental-740x360.png).
 
 As cinco capturas de desktop têm 1440 × 900. No telefone, o Chromium usou `isMobile` e `hasTouch`. A conferência visual identificou o rótulo completo na ficha, as duas pernas e a decisão na segunda captura da copa e a aba Continentais com a edição secundária selecionada no diretório.
+
+## Execução e integridade
+
+O produto está em `9d82e1a`. Os testes finais integram a candidata `7a8a4cd891c6b14883e377d83fc63289c518c739`. Os dois últimos cenários de exploração confirmaram que a edição sem alcance apresenta seu próprio título e nenhuma aba pressionada e que uma resposta continental retida de A pode ser liberada após B abrir a liga nacional, preservando título, opções e rota de B.
+
+| Comando | Aprovados | Falhos | Pulados | Tempo |
+| --- | ---: | ---: | ---: | ---: |
+| `npm test -- task028-sports-qa task028-sports-ties competition-calendar` | 58 em 7 arquivos | 0 | 0 | 20,36 s |
+| `npm run test:e2e -- task028-sports.spec.ts` | 21 | 0 | 0 | 45,7 s |
+| `npm run test:e2e -- --grep 'SOL-028\|TASK-017.1\|F06\|P03'` | 7 | 0 | 0 | 2,7 min |
+
+O filtro de regressão inclui dois casos SOL também presentes entre os 21. A TASK-017.1 passou em 2,1 minutos. Os dois processos Playwright usaram um worker cada e relataram zero 5xx do backend. O C14 injetou um 503 no navegador e uma interrupção da conexão para conferir a recuperação. Nenhum erro inesperado foi registrado.
+
+Depois das execuções em 55437, a conferência SQL retornou 84 migrations, uma conta e três saves sintéticos retidos pela campanha de escudos, sem outros clientes ativos. O cluster começou vazio, sem restauração. O banco foi preservado e nenhum processo desta campanha se conectou aos bancos pessoais. A reprodução e o reteste usaram o catálogo sintético para os torneios internacionais. Desempenho com carga oficial e revisão independente são tratados pelo coordenador.
