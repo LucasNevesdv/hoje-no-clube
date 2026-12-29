@@ -1,0 +1,25 @@
+{
+  "profile": "confirmation",
+  "n": 100000,
+  "start": 1010000,
+  "version": 3,
+  "seed": "qaSeed(start + index), paired across scenarios",
+  "head": "596400cab3f07683e987648f047c33f7a325b08d",
+  "worktreeChanges": [],
+  "node": "v26.14.0",
+  "pending": "Cartões naturais, expulsões e contusões aguardam geração da TASK-030.",
+  "rows": [
+    {
+      "name": "85-35",
+      "n": 100000,
+      "outcomes": [
+        92201,
+        6008,
+        1791
+      ],
+      "maxMargin": 13,
+      "distinct": 61
+    }
+  ],
+  "failures": []
+}

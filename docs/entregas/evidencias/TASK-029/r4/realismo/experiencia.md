@@ -10,6 +10,8 @@ No catálogo oficial, o Mirassol venceu 17,96% dos 10.000 confrontos neutros com
 
 **Goleadas.** Na matriz 85 × 35, a maior margem foi 11 gols. Houve vinte margens de dez gols ou mais. A referência V2 teve 290 por 10 mil. Os JSON por confronto registram o placar parcial reconstruível, os autores, os minutos dos gols e as probabilidades por etapa no extremo. O recorte empírico de cinco ligas europeias contém outra mistura de forças; ele não permite estimar diretamente a taxa real de um duelo sintético extremo.
 
+Em uma família adicional reservada para as caudas, foram 100.000 jogos: 92.201 vitórias do favorito, 6.008 empates e 1.791 vitórias do clube inferior (1,79%, intervalo de Wilson de 95% de 1,71% a 1,88%). A maior margem foi 13; houve 178 margens de dez ou mais e nenhum 20 × 0. Para esse confronto, o limite unilateral de 95% para um 20 × 0 em qualquer sentido é 0,0030%. [Prova de 100 mil jogos](cauda-100mil/85-35.json)
+
 **Autoria.** Contra o Bayern, dez jogadores distintos do Mirassol marcaram ao longo do experimento. Os três mais produtivos responderam por 65,66% dos gols. O equivalente a 4,26 artilheiros igualmente produtivos expressa essa concentração. A seleção dos atletas depende de quem estava em campo e da jogada, e um placar pode se repetir com outros autores. Cartões e lesões naturais aguardam a TASK-030.
 
 [Metodologia e comandos](metodo.md) · [Eventos dos dez jogos consecutivos, atletas e extremos de 85 × 35](matriz/85-35.json) · [Confirmação em sementes reservadas](confirmacao/85-35.json) · [Confronto oficial](matriz/bayern-mirassol.json)
