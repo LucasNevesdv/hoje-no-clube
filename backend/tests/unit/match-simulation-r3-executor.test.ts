@@ -28,13 +28,13 @@ function wire(blocks: MatchDayBlockResult[]) {
 }
 
 describe("executor técnico do dia", () => {
-  it("entrega o gestor antes do restante do preparo e reaproveita seu resultado na saída", async () => {
+  it("calcula o gestor durante o preparo e libera uma única cronologia após validar o snapshot", async () => {
     const day = fixtureDay(true);
     let finishWorld!: (prepared: PreparedMatchDay) => void;
     const rest = new Promise<PreparedMatchDay>(resolve => { finishWorld = resolve; });
     const preparer: MatchDayPreparer = {
       prepare(_request, options) {
-        options?.onManagerPrepared?.({ ...day, fixtures: day.fixtures.slice(-1) });
+        options?.onManagerPrepared?.({ ...day, fixtures: day.fixtures.slice(-1) }, day.fixtures);
         return rest;
       },
       async revalidate() {}
@@ -43,11 +43,15 @@ describe("executor técnico do dia", () => {
     const submit = vi.fn(direct.submit);
     const dispatched = startMatchDay(preparer, { scope: day.scope, date: day.date, expectedSaveRevision: day.saveRevision,
       expectedCalendarRevision: day.calendarRevision }, { attempts: attemptsFor(day), blockSize: 2 }, { parallelism: 1, submit });
-    const manager = await dispatched.manager;
+    let delivered = false;
+    const managerResult = dispatched.manager.then(block => { delivered = true; return block; });
+    await vi.waitFor(() => expect(submit).toHaveBeenCalledTimes(1));
+    expect(submit.mock.calls[0]?.[0].manager).toBe(true);
+    expect(delivered).toBe(false);
+    finishWorld(day);
+    const manager = await managerResult;
     expect(manager?.manager).toBe(true);
     expect(manager?.summaries.map(item => item.matchId)).toEqual([day.fixtures.at(-1)!.matchId]);
-    expect(submit).toHaveBeenCalledTimes(1);
-    finishWorld(day);
     const all = await collect(dispatched.blocks);
     expect(all[0]).toBe(manager);
     expect(submit.mock.calls.filter(([request]) => request.manager)).toHaveLength(1);

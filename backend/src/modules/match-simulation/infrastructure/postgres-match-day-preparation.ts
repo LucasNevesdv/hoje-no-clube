@@ -280,7 +280,7 @@ export function createPostgresMatchDayPreparation(pool: Pool) {
           if (subject) {
             priority = await readMatchRosterSnapshot(reader, day.scope, [subject]);
             options.signal?.throwIfAborted();
-            options.onManagerPrepared({ ...day, roster: priority, fixtures: [subject], pending: [] });
+            options.onManagerPrepared({ ...day, roster: priority, fixtures: [subject], pending: [] }, day.fixtures);
           }
         }
         const other = await readMatchRosterSnapshot(reader, day.scope, subject ? day.fixtures.filter(fixture => fixture !== subject) : day.fixtures);

@@ -18,14 +18,17 @@ export function trackTimelineParticipants(legacy: boolean, input?: MatchInput) {
   const changes = chronologicalChanges(input?.changes ?? []);
   let nextChange = 0;
   const sideByAthlete = new Map<string, Side>();
+  const inferredStarters = { home: 0, away: 0 };
   const removed = new Set<string>();
   const remaining = { home: 11, away: 11 };
   const takers: Record<Side, string[]> = { home: [], away: [] };
   const observedKeepers: Partial<Record<Side, string>> = {};
   const observedOutfield = new Set<string>();
-  const inferSide = (id: string, side: Side): boolean => {
+  const possibleKeeperRemoval: Partial<Record<Side, number>> = {};
+  const inferSide = (id: string, side: Side, starting = true): boolean => {
     const prior = sideByAthlete.get(id);
     if (prior !== undefined) return prior === side;
+    if (starting && ++inferredStarters[side] > 11) return false;
     sideByAthlete.set(id, side);
     return true;
   };
@@ -73,16 +76,20 @@ export function trackTimelineParticipants(legacy: boolean, input?: MatchInput) {
             return team.active.size >= 7;
           }
           removed.add(outOccurrenceId);
-          if (observedKeepers[side] === outOccurrenceId) observedKeepers[side] = inOccurrenceId;
+          const knownKeeper = observedKeepers[side];
+          if (inOccurrenceId === undefined && (knownKeeper === outOccurrenceId ||
+              (knownKeeper === undefined && !observedOutfield.has(outOccurrenceId)))) possibleKeeperRemoval[side] = event.minute;
+          if (knownKeeper === outOccurrenceId) observedKeepers[side] = inOccurrenceId;
           if (inOccurrenceId !== undefined && observedOutfield.has(outOccurrenceId)) observedOutfield.add(inOccurrenceId);
           // A replacement cannot have appeared before its first entrance, even if the initial line-up is absent.
           return inOccurrenceId === undefined ? --remaining[side] >= 7 :
-            !sideByAthlete.has(inOccurrenceId) && inferSide(inOccurrenceId, side);
+            !sideByAthlete.has(inOccurrenceId) && inferSide(inOccurrenceId, side, false);
         }
         case "keeper_reassigned": {
           if (!active(event.playerId, event.side)) return false;
           if (!roster) {
-            if (observedKeepers[event.side] !== undefined) return false;
+            if (observedKeepers[event.side] !== undefined || possibleKeeperRemoval[event.side] !== event.minute) return false;
+            delete possibleKeeperRemoval[event.side];
             observedKeepers[event.side] = event.playerId;
             observedOutfield.delete(event.playerId);
             return true;

@@ -1,11 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
 import { generateSeededMatchEvents, simulateMatchBatch, simulateSeededMatch } from "../../src/modules/match-simulation/application/index.js";
+import { createDirectMatchBlockExecutor, startMatchDay, type DayMatchAttempt } from "../../src/modules/match-simulation/application/match-day-execution.js";
+import type { PreparedMatchDay } from "../../src/modules/match-simulation/application/match-day-preparation.js";
 import { consolidateMatch, createMatchRandom, decodeMatchTimeline, encodeMatchTimeline, generateMatchEvents,
-  simulateMatch, toCalendarResult, type CompactMatchTimeline, type MatchInput, type MatchTeam }
+  simulateMatch, toCalendarResult, type CompactMatchTimeline, type MatchEvent, type MatchInput, type MatchTeam }
   from "../../src/modules/match-simulation/domain/index.js";
 import type { EvidenceClaim, KnockoutFormat } from "../../src/modules/competition-catalog/domain/model.js";
 import { formations } from "../../src/modules/tactics/domain/lineup.js";
+import { calendarMatchKey } from "../../src/modules/competition-catalog/domain/calendar/model.js";
 import { knockout, qaSample, qaMatch, qaSeed, qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
+import { syntheticDay } from "../qa/match-simulation-r3-qa-publication-wire.js";
 
 const seed = "2b8e84382adf4b236446142276cc1d1a";
 
@@ -331,4 +335,76 @@ it("rejects a replacement keeper inferred from shot data without a corresponding
   expect(decodeMatchTimeline(encodeMatchTimeline(input, timeline))).toEqual(timeline);
   expect(() => decodeMatchTimeline(encodeMatchTimeline(input, { ...timeline, events })))
     .toThrow(expect.objectContaining({ code: "match_timeline_invalid" }));
+});
+
+it("rejects a twelfth inferred starter and a keeper reassignment without a compatible departure", () => {
+  const input: MatchInput = { ...qaMatch(), engineVersion: 2, parametersVersion: 2 };
+  const timeline = generateSeededMatchEvents({ input, seedHex: qaSeed(43000) });
+  const firstTurnover = timeline.events.find(event => event.type === "turnover")!;
+  const withExtra = timeline.events.map(event => event.sequence === firstTurnover.sequence ?
+    { ...firstTurnover, recoveredById: "extra-athlete" } : event);
+  const [opening, ...tail] = timeline.events;
+  const fakeReassignment: MatchEvent = { type: "keeper_reassigned", side: "home", playerId: input.home.starters[0]!.occurrenceId!,
+    minute: 1, second: 0, sequence: 2, period: "first_half" };
+  const withoutExit = [opening!, fakeReassignment, ...tail.map(event => ({ ...event, sequence: event.sequence + 1,
+    ...(event.type === "shot" && { chanceSequence: event.chanceSequence + 1 }) }))];
+  for (const events of [withExtra, withoutExit]) {
+    expect(() => decodeMatchTimeline(encodeMatchTimeline(input, { ...timeline, events })))
+      .toThrow(expect.objectContaining({ code: "match_timeline_invalid" }));
+  }
+  expect(decodeMatchTimeline(encodeMatchTimeline(input, timeline))).toEqual(timeline);
+});
+
+function dayWithManager() {
+  const day = syntheticDay(8, 0, { account: "00000000-0000-4000-a000-000000002901", save: "00000000-0000-4000-a000-000000002902",
+    request: "qa-astra-day", revision: 24, target: "2027-07-29", engine: 2, params: 2, packet: 2 }, true);
+  const request = { scope: day.scope, date: day.date, expectedSaveRevision: day.saveRevision, expectedCalendarRevision: day.calendarRevision };
+  const attempts = new Map<string, DayMatchAttempt>(day.fixtures.map((fixture, index) => [calendarMatchKey(fixture),
+    { attemptId: "qa-attempt-" + index, seedHex: qaSeed(index) }]));
+  return { day, request, attempts };
+}
+
+it.each(["missing", "additional", "duplicate-id", "bad-versions", "bad-seed"])(
+  "rejects the %s day attempt before dispatching even the manager", async problem => {
+    const { day, request, attempts } = dayWithManager();
+    const fixtureKey = calendarMatchKey(day.fixtures[0]!);
+    const attempt = attempts.get(fixtureKey)!;
+    if (problem === "missing") attempts.delete(fixtureKey);
+    if (problem === "additional") attempts.set("extra", { ...attempt, attemptId: "extra" });
+    if (problem === "duplicate-id") attempts.set(fixtureKey, { ...attempt, attemptId: attempts.get(calendarMatchKey(day.fixtures[1]!))!.attemptId });
+    if (problem === "bad-versions") attempts.set(fixtureKey, { ...attempt, versions: { engineVersion: 1, parametersVersion: 2 } });
+    if (problem === "bad-seed") attempts.set(fixtureKey, { ...attempt, seedHex: "" });
+    const submit = vi.fn(createDirectMatchBlockExecutor().submit);
+    const started = startMatchDay({
+      async prepare(_request, options) {
+        options?.onManagerPrepared?.({ ...day, fixtures: day.fixtures.slice(-1) }, day.fixtures);
+        return day;
+      },
+      async revalidate() {}
+    }, request, { attempts }, { parallelism: 1, submit });
+    const code = problem === "bad-seed" ? "match_seed_invalid" : problem === "bad-versions" ? "match_version_unsupported" : "match_day_attempts_invalid";
+    await expect(started.manager).rejects.toMatchObject({ code });
+    await expect(started.blocks[Symbol.asyncIterator]().next()).rejects.toMatchObject({ code });
+    expect(submit).not.toHaveBeenCalled();
+  }
+);
+
+it("discards the calculated manager timeline when the same snapshot later fails", async () => {
+  const { day, request, attempts } = dayWithManager();
+  let failReading!: (error: Error) => void;
+  const reading = new Promise<PreparedMatchDay>((_resolve, reject) => { failReading = reject; });
+  const submit = vi.fn(createDirectMatchBlockExecutor().submit);
+  const started = startMatchDay({
+    prepare(_request, options) {
+      options?.onManagerPrepared?.({ ...day, fixtures: day.fixtures.slice(-1) }, day.fixtures);
+      return reading;
+    },
+    async revalidate() {}
+  }, request, { attempts }, { parallelism: 1, submit });
+  expect(submit).toHaveBeenCalledTimes(1);
+  expect((await submit.mock.results[0]?.value)?.manager).toBe(true);
+  failReading(new Error("restante do snapshot indisponível"));
+  await expect(started.manager).rejects.toThrow("restante do snapshot indisponível");
+  await expect(started.blocks[Symbol.asyncIterator]().next()).rejects.toThrow("restante do snapshot indisponível");
+  expect(submit.mock.calls[0]?.[1]?.aborted).toBe(true);
 });

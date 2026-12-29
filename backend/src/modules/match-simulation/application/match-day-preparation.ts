@@ -32,7 +32,7 @@ export interface PreparedMatchDay extends MatchDayIdentity {
 
 export interface MatchDayPreparationOptions {
   readonly signal?: AbortSignal;
-  readonly onManagerPrepared?: (managed: PreparedMatchDay) => void;
+  readonly onManagerPrepared?: (managed: PreparedMatchDay, authorizedFixtures?: readonly MatchFixture[]) => void;
 }
 
 export interface MatchDayPreparer {

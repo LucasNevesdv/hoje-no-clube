@@ -1,14 +1,15 @@
 import { calendarMatchKey } from "../../competition-catalog/domain/calendar/model.js";
 import type { ConfirmedLineup } from "../../tactics/application/ports.js";
 import type { WorldMatchClubData } from "../../world-initialization/application/world-state-reader.js";
-import { MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, MatchSimulationError,
+import { MATCH_ENGINE_VERSION, MATCH_PARAMETERS_VERSION, MatchSimulationError, supportedMatchVersions,
   type MatchFixture, type MatchInput, type MatchResult } from "../domain/model.js";
 import { assertMatchSeed } from "../domain/random.js";
 import { encodeMatchTimeline } from "../domain/timeline-codec.js";
-import { buildMatchTeams, matchParticipantIds, type MatchRosterSnapshot } from "./load-tactics-match-input.js";
+import { buildMatchTeams, createMatchEligibility, type MatchRosterSnapshot } from "./load-tactics-match-input.js";
 import { simulateSeededMatch } from "./match-execution.js";
 import type { MatchDayIdentity, MatchDayPreparer, MatchDayRequest, PreparedMatchDay } from "./match-day-preparation.js";
 import { MatchLineupCache, type MatchLineupCacheMetrics } from "./match-lineup-cache.js";
+import { validateMatchFixture } from "../domain/validate-input.js";
 
 export interface DayMatchAttempt {
   readonly attemptId: string;
@@ -57,6 +58,7 @@ export function runMatchDayBlock(request: MatchDayBlockRequest, cache: MatchLine
   let preparationMs = 0, simulationMs = 0, packingMs = 0, eventCount = 0;
   const summaries: MatchDayResult[] = [];
   const packed: string[] = [];
+  const evaluate = createMatchEligibility(request.roster.origin);
   let characters = 0;
   for (const job of request.jobs) {
     const { fixture } = job;
@@ -64,7 +66,7 @@ export function runMatchDayBlock(request: MatchDayBlockRequest, cache: MatchLine
     const versions = attempt?.versions ?? defaultVersions;
     const t0 = performance.now();
     const selection = cache.selector(request.day, `${versions.engineVersion}/${versions.parametersVersion}`, counts);
-    const teams = buildMatchTeams(request.roster, fixture, selection);
+    const teams = buildMatchTeams(request.roster, fixture, selection, evaluate);
     const t1 = performance.now();
     preparationMs += t1 - t0;
     if (!attempt) continue;
@@ -102,7 +104,12 @@ interface MatchDayExecutionOptions {
 
 function blockRoster(roster: MatchRosterSnapshot, jobs: readonly { readonly fixture: MatchFixture }[]): MatchRosterSnapshot {
   const clubs = new Map<string, WorldMatchClubData>(), confirmed = new Map<string, ConfirmedLineup>();
-  for (const id of matchParticipantIds(jobs.map(job => job.fixture))) {
+  const ids = new Set<string>();
+  for (const { fixture } of jobs) {
+    ids.add(fixture.homeClubId);
+    ids.add(fixture.awayClubId);
+  }
+  for (const id of ids) {
     const club = roster.clubs.get(id);
     if (!club) throw new MatchSimulationError("match_team_invalid", "Clube ausente na preparação do lote.", id);
     clubs.set(id, club);
@@ -112,11 +119,12 @@ function blockRoster(roster: MatchRosterSnapshot, jobs: readonly { readonly fixt
   return { worldDate: roster.worldDate, origin: roster.origin, clubs, confirmed };
 }
 
-/** Delivers independently completed blocks. Pausing the consumer also stops submitting new blocks. */
-async function* executePreparedMatchDay(prepared: PreparedMatchDay, options: MatchDayExecutionOptions,
-  executor: MatchBlockExecutor, startedManager?: Promise<MatchDayBlockResult>): AsyncGenerator<MatchDayBlockResult> {
-  const { roster, fixtures, scope, date, worldDate, catalogVersion, saveRevision, calendarRevision, managerClubId } = prepared;
-  const day = { scope, date, worldDate, catalogVersion, saveRevision, calendarRevision, managerClubId };
+function identityOf({ scope, date, worldDate, catalogVersion, saveRevision, calendarRevision, managerClubId }: MatchDayIdentity): MatchDayIdentity {
+  return { scope, date, worldDate, catalogVersion, saveRevision, calendarRevision, managerClubId };
+}
+
+function executionPlan(day: MatchDayIdentity, fixtures: readonly MatchFixture[], options: MatchDayExecutionOptions,
+  executor: MatchBlockExecutor) {
   const blockSize = options.blockSize ?? 32;
   if (!Number.isSafeInteger(blockSize) || blockSize < 1 || blockSize > 64 ||
       !Number.isSafeInteger(executor.parallelism) || executor.parallelism < 1 || executor.parallelism > 4) {
@@ -127,22 +135,50 @@ async function* executePreparedMatchDay(prepared: PreparedMatchDay, options: Mat
   const world: DayBlockJob[] = [];
   let managed: DayBlockJob | undefined;
   for (const fixture of fixtures) {
+    validateMatchFixture(fixture);
     const key = calendarMatchKey(fixture);
     const attempt = options.attempts.get(key);
-    if (expected.has(key) || !attempt || !attempt.attemptId || attemptIds.has(attempt.attemptId)) {
+    if (fixture.date !== day.date || expected.has(key) || !attempt || typeof attempt.attemptId !== "string" ||
+        attempt.attemptId.length === 0 || attempt.attemptId.length > 200 || attempt.attemptId.trim() !== attempt.attemptId ||
+        attemptIds.has(attempt.attemptId)) {
       throw new MatchSimulationError("match_day_attempts_invalid", "Cada confronto exige uma tentativa única.", key);
     }
     expected.add(key);
     attemptIds.add(attempt.attemptId);
     assertMatchSeed(attempt.seedHex);
-    const job = { fixture, attempt: structuredClone(attempt) };
+    const versions = attempt.versions ?? defaultVersions;
+    if (!supportedMatchVersions(versions.engineVersion, versions.parametersVersion)) {
+      throw new MatchSimulationError("match_version_unsupported", "A tentativa exige versões conhecidas do motor e dos parâmetros.", key);
+    }
+    const job = { fixture: structuredClone(fixture), attempt: structuredClone(attempt) };
     if (fixture.homeClubId === day.managerClubId || fixture.awayClubId === day.managerClubId) {
       if (managed) throw new MatchSimulationError("match_day_manager_conflict", "Mais de um confronto do gestor está liberado para a data.");
       managed = job;
     } else world.push(job);
   }
-  if (options.attempts.size !== expected.size || (expected.size !== 0 && !roster)) {
+  if (options.attempts.size !== expected.size) {
     throw new MatchSimulationError("match_day_attempts_invalid", "O conjunto de tentativas diverge dos confrontos liberados.");
+  }
+  return { blockSize, managed, world };
+}
+
+function verifyBlock(block: MatchDayBlockResult, jobs: readonly DayBlockJob[], manager: boolean): MatchDayBlockResult {
+  if (block.manager !== manager || block.summaries.length !== jobs.length || block.summaries.some((summary, index) => {
+    const job = jobs[index]!;
+    return summary.attemptId !== job.attempt.attemptId || summary.editionId !== job.fixture.editionId || summary.matchId !== job.fixture.matchId;
+  })) throw new MatchSimulationError("match_day_worker_protocol", "Os resultados do worker divergem dos confrontos do bloco.");
+  return block;
+}
+
+/** Delivers independently completed blocks. Pausing the consumer also stops submitting new blocks. */
+async function* executePreparedMatchDay(prepared: PreparedMatchDay, options: MatchDayExecutionOptions,
+  executor: MatchBlockExecutor, plan = executionPlan(prepared, prepared.fixtures, options, executor),
+  startedManager?: Promise<MatchDayBlockResult>): AsyncGenerator<MatchDayBlockResult> {
+  const { roster } = prepared;
+  const day = identityOf(prepared);
+  const { blockSize, managed, world } = plan;
+  if (!roster && (managed || world.length > 0)) {
+    throw new MatchSimulationError("match_day_attempts_invalid", "Elencos indisponíveis para os confrontos autorizados.");
   }
   if (!roster) return;
   const abort = new AbortController();
@@ -152,13 +188,7 @@ async function* executePreparedMatchDay(prepared: PreparedMatchDay, options: Mat
   const queue = (jobs: DayBlockJob[], manager: boolean) => {
     const id = ++sequence;
     const promise = (manager && startedManager ? startedManager : executor.submit({ day, manager, jobs, roster: blockRoster(roster, jobs) }, signal))
-      .then(block => {
-        if (block.manager !== manager || block.summaries.length !== jobs.length || block.summaries.some((summary, index) => {
-          const job = jobs[index]!;
-          return summary.attemptId !== job.attempt.attemptId || summary.editionId !== job.fixture.editionId || summary.matchId !== job.fixture.matchId;
-        })) throw new MatchSimulationError("match_day_worker_protocol", "Os resultados do worker divergem dos confrontos do bloco.");
-        return { id, block };
-      });
+      .then(block => ({ id, block: verifyBlock(block, jobs, manager) }));
     // Another block can fail while the consumer is persisting the current one.
     void promise.catch(() => undefined);
     active.set(id, promise);
@@ -214,23 +244,52 @@ export function startMatchDay(preparer: MatchDayPreparer, request: MatchDayReque
   });
   void manager.catch(() => undefined);
   let startedManager: Promise<MatchDayBlockResult> | undefined;
+  let plan: ReturnType<typeof executionPlan> | undefined;
+  let initialSchedule: string | undefined;
+  let initialIdentity: MatchDayIdentity | undefined;
+  const confirmed = (day: PreparedMatchDay, job: DayBlockJob): Promise<MatchDayBlockResult> => {
+    if (!day.roster) throw new MatchSimulationError("match_day_attempts_invalid", "Elenco indisponível para o confronto do gestor.");
+    return executor.submit({ day: identityOf(day), manager: true, jobs: [job], roster: blockRoster(day.roster, [job]) }, signal)
+      .then(block => verifyBlock(block, [job], true));
+  };
+  const batchOptions = { ...options, attempts, signal };
   const prepared = preparer.prepare(request, {
     signal,
-    onManagerPrepared(day) {
-      const fixture = day.fixtures[0]!;
-      const key = calendarMatchKey(fixture);
-      const attempt = attempts.get(key);
-      const match = executePreparedMatchDay(day, { ...options, signal, attempts: new Map(attempt ? [[key, attempt]] : []) }, executor);
-      startedManager = match.next().then(result => {
-        if (!result.value) throw new MatchSimulationError("match_day_attempts_invalid", "Tentativa do gestor não produzida.");
-        return result.value;
-      }).finally(() => match.return(undefined));
-      startedManager.then(resolveManager, rejectManager);
+    onManagerPrepared(day, authorizedFixtures) {
+      if (!authorizedFixtures) return;
+      if (plan) throw new MatchSimulationError("match_day_worker_protocol", "O preparo do gestor foi repetido no mesmo lote.");
+      plan = executionPlan(day, authorizedFixtures, batchOptions, executor);
+      if (!plan.managed || day.fixtures.length !== 1 || JSON.stringify(day.fixtures[0]) !== JSON.stringify(plan.managed.fixture)) {
+        throw new MatchSimulationError("match_day_worker_protocol", "O preparo antecipado diverge da agenda autorizada.");
+      }
+      initialSchedule = JSON.stringify(authorizedFixtures);
+      initialIdentity = structuredClone(identityOf(day));
+      startedManager = confirmed(day, plan.managed);
+      void startedManager.catch(() => undefined);
     }
+  }).then(day => {
+    signal.throwIfAborted();
+    if (initialIdentity && (initialSchedule !== JSON.stringify(day.fixtures) || initialIdentity.scope.accountId !== day.scope.accountId ||
+        initialIdentity.scope.saveId !== day.scope.saveId || initialIdentity.date !== day.date || initialIdentity.worldDate !== day.worldDate ||
+        initialIdentity.saveRevision !== day.saveRevision || initialIdentity.calendarRevision !== day.calendarRevision ||
+        initialIdentity.catalogVersion !== day.catalogVersion || initialIdentity.managerClubId !== day.managerClubId)) {
+      throw new MatchSimulationError("match_day_revision_conflict", "A revisão do save ou da agenda mudou durante a preparação.");
+    }
+    plan ??= executionPlan(day, day.fixtures, batchOptions, executor);
+    if (!day.roster && (plan.managed || plan.world.length > 0)) {
+      throw new MatchSimulationError("match_day_attempts_invalid", "Elencos indisponíveis para os confrontos autorizados.");
+    }
+    if (!startedManager && plan.managed) startedManager = confirmed(day, plan.managed);
+    if (startedManager) startedManager.then(resolveManager, rejectManager);
+    else resolveManager(null);
+    return day;
+  }).catch(error => {
+    abort.abort(error);
+    rejectManager(error);
+    throw error;
   });
   const execution = prepared.then(day => {
-    if (!startedManager) resolveManager(null);
-    const blocks = executePreparedMatchDay(day, { ...options, attempts, signal }, executor, startedManager);
+    const blocks = executePreparedMatchDay(day, batchOptions, executor, plan!, startedManager);
     const first = blocks.next();
     void first.catch(() => undefined);
     return { blocks, first };
