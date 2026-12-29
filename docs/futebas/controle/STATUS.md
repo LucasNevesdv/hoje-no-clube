@@ -120,7 +120,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | DAT-003 | APROVADA | [Armênia](../../entregas/DAT-003.md) | 12 + 14, 109 títulos, 67 decisões e 180 pares preservados. Sem descenso à liga amadora. |
 | DAT-004 | APROVADA | [Áustria](../../entregas/DAT-004.md) | 12 + 16, 274 títulos, Copa com 64 clubes, 85 novas decisões, quatro reutilizadas e 31 pares preservados. |
 | DAT-005 | APROVADA | [Azerbaijão](../../entregas/DAT-005.md) | 12 + 10, Copa com 34 clubes, 71 títulos vinculados e um histórico separado, 65 novas decisões, duas reutilizadas e 52 pares preservados. |
-| DAT-006 | EM_ANDAMENTO | — | — |
+| DAT-006 | PRONTA_PARA_REVISAO | [Bélgica](../../entregas/DAT-006.md) | 18 + 15, 257 títulos, 128 decisões novas, cinco reutilizadas e 62 pares preservados. |
 | DAT-007 | NAO_INICIADA | — | — |
 | DAT-008 | NAO_INICIADA | — | — |
 | DAT-009 | NAO_INICIADA | — | — |

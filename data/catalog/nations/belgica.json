@@ -1,0 +1,2406 @@
+{
+  "schemaVersion": "futebas-sports-catalog-v1",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "confederations": [
+    {
+      "id": "uefa",
+      "name": "UEFA",
+      "evidence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BEL/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "associations": [
+    {
+      "id": "rbfa",
+      "name": "Royal Belgian Football Association",
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BEL/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "memberCountryIds": {
+        "status": "confirmed",
+        "value": [
+          "p_c9d48615f2ca3591"
+        ],
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BEL/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://inside.fifa.com/associations/BEL/snapshot",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "countryAssociationMappings": [
+    {
+      "countryId": "p_c9d48615f2ca3591",
+      "associationId": {
+        "status": "confirmed",
+        "value": "rbfa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BEL/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "competitions": [
+    {
+      "id": "be-jpl",
+      "name": "Jupiler Pro League",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_c9d48615f2ca3591",
+      "associationId": {
+        "status": "confirmed",
+        "value": "rbfa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BEL/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BEL/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.proleague.be/nieuws/qanda-wat-verandert-er-aan-het-competitieformat",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl",
+      "name": "Challenger Pro League",
+      "kind": "league",
+      "scope": "national",
+      "countryId": "p_c9d48615f2ca3591",
+      "associationId": {
+        "status": "confirmed",
+        "value": "rbfa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BEL/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BEL/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.proleague.be/nieuws/challenger-pro-league-heeft-nieuw-format-zonder-quota-voor-u23",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup",
+      "name": "Croky Cup",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_c9d48615f2ca3591",
+      "associationId": {
+        "status": "confirmed",
+        "value": "rbfa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BEL/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BEL/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.proleague.be/nieuws/croky-cup-krijgt-prominente-plaats-in-kalender-van-2026-2027",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup",
+      "name": "Belgian Super Cup",
+      "kind": "super_cup",
+      "scope": "national",
+      "countryId": "p_c9d48615f2ca3591",
+      "associationId": {
+        "status": "confirmed",
+        "value": "rbfa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BEL/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BEL/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.proleague.be/wedstrijden/seizoen-2026-2027-belgian-super-cup-1-club-brugge-vs-royale-union-saint-gilloise-595",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-league-cup",
+      "name": "Coupe de la Ligue",
+      "kind": "national_cup",
+      "scope": "national",
+      "countryId": "p_c9d48615f2ca3591",
+      "associationId": {
+        "status": "confirmed",
+        "value": "rbfa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BEL/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://inside.fifa.com/associations/BEL/snapshot",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Belgian_League_Cup",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    }
+  ],
+  "editions": [
+    {
+      "id": "be-jpl-2026",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-08-07",
+          "sources": [
+            {
+              "url": "https://www.proleague.be/nieuws/qanda-wat-verandert-er-aan-het-competitieformat",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-23",
+          "sources": [
+            {
+              "url": "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-06-17",
+              "endDate": "2026-09-03"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-02",
+              "endDate": "2027-02-03"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://inside.fifa.com/associations/BEL/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2026-08-07",
+                "endDate": "2027-05-23"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.proleague.be/nieuws/qanda-wat-verandert-er-aan-het-competitieformat",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "divisionLevel": {
+        "countryId": "p_c9d48615f2ca3591",
+        "pyramidLevel": 1,
+        "sourceDivisionRecordIds": [
+          "d_f47c84a14e74f845"
+        ]
+      },
+      "participantRoutes": [
+        {
+          "id": "be-jpl-entry",
+          "slots": 18,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_f47c84a14e74f845"
+          }
+        }
+      ],
+      "format": "round_robin",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Jupiler Pro League",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "table",
+              "name": "Jupiler Pro League",
+              "sourceDivisionRecordIds": [
+                "d_f47c84a14e74f845"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "wins",
+              "goal_difference",
+              "goals_for",
+              "other_configured",
+              "away_goals",
+              "red_cards",
+              "yellow_cards",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "relegation",
+          "from": {
+            "countryId": "p_c9d48615f2ca3591",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_f47c84a14e74f845"
+            ]
+          },
+          "to": {
+            "countryId": "p_c9d48615f2ca3591",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_f4eb3dcaccd603ab"
+            ]
+          },
+          "count": 2,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              17,
+              18
+            ]
+          },
+          "evidence": {
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://www.proleague.be/nieuws/qanda-wat-verandert-er-aan-het-competitieformat",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "decisionRef": "DAT-006-2026-12-29",
+        "rationale": "Parâmetro de jogo. Janela adicional apenas em prorrogação.",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.proleague.be/nieuws/qanda-wat-verandert-er-aan-het-competitieformat",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://inside.fifa.com/associations/BEL/snapshot",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 724380000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 701960000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 678940000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 655260000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 630860000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 605670000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 579580000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 552500000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 524280000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 494760000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 463730000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 430890000
+              }
+            },
+            {
+              "position": 13,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 395870000
+              }
+            },
+            {
+              "position": 14,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 358100000
+              }
+            },
+            {
+              "position": 15,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 316740000
+              }
+            },
+            {
+              "position": 16,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 270380000
+              }
+            },
+            {
+              "position": 17,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 216340000
+              }
+            },
+            {
+              "position": 18,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 147760000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "be-cpl-2026",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-08-14",
+          "sources": [
+            {
+              "url": "https://www.proleague.be/nieuws/challenger-pro-league-heeft-nieuw-format-zonder-quota-voor-u23",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-22",
+          "sources": [
+            {
+              "url": "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-06-17",
+              "endDate": "2026-09-03"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-02",
+              "endDate": "2027-02-03"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://inside.fifa.com/associations/BEL/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "regular",
+              "period": {
+                "startDate": "2026-08-14",
+                "endDate": "2027-05-02"
+              }
+            },
+            {
+              "phaseId": "psf",
+              "period": {
+                "startDate": "2027-05-06",
+                "endDate": "2027-05-09"
+              }
+            },
+            {
+              "phaseId": "pf",
+              "period": {
+                "startDate": "2027-05-15",
+                "endDate": "2027-05-22"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.proleague.be/nieuws/challenger-pro-league-heeft-nieuw-format-zonder-quota-voor-u23",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "divisionLevel": {
+        "countryId": "p_c9d48615f2ca3591",
+        "pyramidLevel": 2,
+        "sourceDivisionRecordIds": [
+          "d_f4eb3dcaccd603ab"
+        ]
+      },
+      "participantRoutes": [
+        {
+          "id": "be-cpl-entry",
+          "slots": 15,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_f4eb3dcaccd603ab"
+          }
+        }
+      ],
+      "format": "mixed",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Challenger Pro League",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "table",
+              "name": "Challenger Pro League",
+              "sourceDivisionRecordIds": [
+                "d_f4eb3dcaccd603ab"
+              ]
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "wins",
+              "goal_difference",
+              "goals_for",
+              "other_configured",
+              "away_goals",
+              "red_cards",
+              "yellow_cards",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "reverse",
+            "headToHeadPolicy": "all_tied_clubs",
+            "incompleteHeadToHead": "share_position_after_preceding"
+          }
+        },
+        {
+          "id": "psf",
+          "name": "Semifinais de acesso",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "psf-g",
+              "name": "Semifinais de acesso"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Empate no agregado após a volta.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Após prorrogação.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "pf",
+          "name": "Final de acesso",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "pf-g",
+              "name": "Final de acesso"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Empate no agregado após a volta.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Após prorrogação.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Sem gol qualificado.",
+              "value": false
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "regular",
+          "toPhaseId": "psf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "table_positions",
+            "positions": [
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "fromPhaseId": "psf",
+          "toPhaseId": "pf",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "promotion",
+          "from": {
+            "countryId": "p_c9d48615f2ca3591",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_f4eb3dcaccd603ab"
+            ]
+          },
+          "to": {
+            "countryId": "p_c9d48615f2ca3591",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_f47c84a14e74f845"
+            ]
+          },
+          "count": 1,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              1
+            ]
+          },
+          "evidence": {
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://www.proleague.be/nieuws/challenger-pro-league-heeft-nieuw-format-zonder-quota-voor-u23",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
+          }
+        }
+      ],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "decisionRef": "DAT-006-2026-12-29",
+        "rationale": "Parâmetro de jogo. Janela adicional apenas em prorrogação.",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.proleague.be/nieuws/challenger-pro-league-heeft-nieuw-format-zonder-quota-voor-u23",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://inside.fifa.com/associations/BEL/snapshot",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "confirmed",
+          "value": [
+            {
+              "position": 1,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 194860000
+              }
+            },
+            {
+              "position": 2,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 187600000
+              }
+            },
+            {
+              "position": 3,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 180110000
+              }
+            },
+            {
+              "position": 4,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 172350000
+              }
+            },
+            {
+              "position": 5,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 164300000
+              }
+            },
+            {
+              "position": 6,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 155910000
+              }
+            },
+            {
+              "position": 7,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 147130000
+              }
+            },
+            {
+              "position": 8,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 137900000
+              }
+            },
+            {
+              "position": 9,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 128140000
+              }
+            },
+            {
+              "position": 10,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 117720000
+              }
+            },
+            {
+              "position": 11,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 106490000
+              }
+            },
+            {
+              "position": 12,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 94190000
+              }
+            },
+            {
+              "position": 13,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 80410000
+              }
+            },
+            {
+              "position": 14,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 64330000
+              }
+            },
+            {
+              "position": 15,
+              "amount": {
+                "currency": "BRL_JOGO",
+                "minorUnits": 43940000
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "be-cup-2026",
+      "competitionId": "be-cup",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "adapted",
+          "decisionRef": "DAT-006-2026-12-29",
+          "rationale": "Entrada jogável na sexta rodada.",
+          "value": "2026-09-26"
+        },
+        "officialEnd": {
+          "status": "adapted",
+          "decisionRef": "DAT-006-2026-12-29",
+          "rationale": "Limite da janela de planejamento após a liga, sem fixar data oficial.",
+          "value": "2027-05-31"
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-06-17",
+              "endDate": "2026-09-03"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-02",
+              "endDate": "2027-02-03"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://inside.fifa.com/associations/BEL/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "adapted",
+          "decisionRef": "DAT-006-2026-12-29",
+          "rationale": "Final móvel após a liga.",
+          "value": [
+            {
+              "phaseId": "r64",
+              "period": {
+                "startDate": "2026-09-26",
+                "endDate": "2026-09-28"
+              }
+            },
+            {
+              "phaseId": "r32",
+              "period": {
+                "startDate": "2026-10-16",
+                "endDate": "2026-10-18"
+              }
+            },
+            {
+              "phaseId": "r16",
+              "period": {
+                "startDate": "2026-12-04",
+                "endDate": "2026-12-06"
+              }
+            },
+            {
+              "phaseId": "qf",
+              "period": {
+                "startDate": "2027-02-02",
+                "endDate": "2027-02-04"
+              }
+            },
+            {
+              "phaseId": "sf",
+              "period": {
+                "startDate": "2027-03-02",
+                "endDate": "2027-04-22"
+              }
+            },
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2027-05-24",
+                "endDate": "2027-05-31"
+              }
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "be-cup-entry",
+          "slots": "all",
+          "source": {
+            "kind": "all_country_catalog_clubs",
+            "countryId": "p_c9d48615f2ca3591",
+            "approvalRef": "official-scope-19.1"
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "r64",
+          "name": "Sexta rodada",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r64-g",
+              "name": "Sexta rodada"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "r32",
+          "name": "Dezesseis avos",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r32-g",
+              "name": "Dezesseis avos"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "r16",
+          "name": "Oitavas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r16-g",
+              "name": "Oitavas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "qf",
+          "name": "Quartas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "qf-g",
+              "name": "Quartas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": false
+            }
+          }
+        },
+        {
+          "id": "sf",
+          "name": "Semifinais",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "sf-g",
+              "name": "Semifinais"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.proleague.be/nieuws/croky-cup-uitdoelpunten-niet-meer-van-tel",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.proleague.be/nieuws/croky-cup-uitdoelpunten-niet-meer-van-tel",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.proleague.be/nieuws/croky-cup-uitdoelpunten-niet-meer-van-tel",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": true
+            },
+            "penalties": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": true
+            },
+            "awayGoals": {
+              "status": "adapted",
+              "decisionRef": "DAT-006-2026-12-29",
+              "rationale": "Regra de jogo para eliminatória em partida única.",
+              "value": false
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "r64",
+          "toPhaseId": "r32",
+          "advancingEntrants": 16,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r32",
+          "toPhaseId": "r16",
+          "advancingEntrants": 16,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r16",
+          "toPhaseId": "qf",
+          "advancingEntrants": 8,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "qf",
+          "toPhaseId": "sf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "sf",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "decisionRef": "DAT-006-2026-12-29",
+        "rationale": "Parâmetro de jogo. Janela adicional apenas em prorrogação.",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 1,
+          "extraTimeWindow": true
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.proleague.be/nieuws/croky-cup-krijgt-prominente-plaats-in-kalender-van-2026-2027",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://inside.fifa.com/associations/BEL/snapshot",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.voetbalprimeur.be/nieuws/2126643/croky-cup-affiches-ronde-6-bekend.html",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        }
+      }
+    },
+    {
+      "id": "be-supercup-2026",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-07-31",
+          "sources": [
+            {
+              "url": "https://www.proleague.be/wedstrijden/seizoen-2026-2027-belgian-super-cup-1-club-brugge-vs-royale-union-saint-gilloise-595",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2026-07-31",
+          "sources": [
+            {
+              "url": "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-06-17",
+              "endDate": "2026-09-03"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-02",
+              "endDate": "2027-02-03"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://inside.fifa.com/associations/BEL/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "confirmed",
+          "value": [
+            {
+              "phaseId": "final",
+              "period": {
+                "startDate": "2026-07-31",
+                "endDate": "2026-07-31"
+              }
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://www.proleague.be/wedstrijden/seizoen-2026-2027-belgian-super-cup-1-club-brugge-vs-royale-union-saint-gilloise-595",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            },
+            {
+              "url": "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "be-super-entry",
+          "slots": 2,
+          "source": {
+            "kind": "club_ids",
+            "clubIds": [
+              "c_b2db38047a52d6e7",
+              "c_d87ee95397bda56e"
+            ]
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "final",
+          "name": "Supercopa",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Supercopa"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.proleague.be/nieuws/royal-antwerp-fc-verovert-allereerste-supercup",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://www.proleague.be/nieuws/royal-antwerp-fc-verovert-allereerste-supercup",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://www.proleague.be/nieuws/royal-antwerp-fc-verovert-allereerste-supercup",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "adapted",
+        "decisionRef": "DAT-006-2026-12-29",
+        "rationale": "Parâmetro de jogo. Janela adicional apenas em prorrogação.",
+        "value": {
+          "regularTimeSubstitutions": 5,
+          "regularTimeWindows": 3,
+          "extraTimeSubstitutions": 0,
+          "extraTimeWindow": false
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.proleague.be/wedstrijden/seizoen-2026-2027-belgian-super-cup-1-club-brugge-vs-royale-union-saint-gilloise-595",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://inside.fifa.com/associations/BEL/snapshot",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "cupAwards": {
+        "perWin": {
+          "status": "unknown",
+          "reason": "Sem valor nacional único neste campo. Usar gameAwards por divisão de origem. Não somar uma segunda vez."
+        },
+        "byPhaseAdvance": {
+          "status": "unknown",
+          "reason": "Final única. O catálogo fornece participação e título."
+        }
+      }
+    }
+  ],
+  "history": [],
+  "nationalRules": {
+    "task": "DAT-006",
+    "countryId": "p_c9d48615f2ca3591",
+    "referenceSeason": "2026/27",
+    "fixedDivisionSizes": [
+      18,
+      15
+    ],
+    "consultedAt": "2026-12-29",
+    "binding": "Complemento v1 obrigatório para filtro dos sub-23, segunda vaga de acesso pela final, fronteira amadora e entradas da Copa. Disciplina D01 do jogo. As datas das janelas não representam resultados.",
+    "schedule": {
+      "timeZone": "Europe/Brussels",
+      "rounds": [
+        34,
+        30
+      ],
+      "leagueGames": [
+        306,
+        210
+      ],
+      "gamesPerClub": [
+        34,
+        28
+      ],
+      "byesPerClub": [
+        0,
+        2
+      ],
+      "winterBreakJPL": [
+        "2026-12-28",
+        "2027-01-14"
+      ],
+      "promotionPlayoffs": [
+        "2027-05-06",
+        "2027-05-09",
+        "2027-05-15",
+        "2027-05-22"
+      ],
+      "sharedVenues": [
+        {
+          "venue": "Jan Breydelstadion",
+          "clubIds": [
+            "c_b2db38047a52d6e7",
+            "c_6151e776ab20d475"
+          ]
+        }
+      ],
+      "exclusiveResources": [
+        "clubId",
+        "physicalVenue"
+      ],
+      "source": {
+        "url": "https://www.proleague.be/nieuws/dit-zijn-de-krijtlijnen-van-de-kalender-in-2026-2027-latere-start-geen-midweekvoetbal-en-croky-cup-finale-na-de-competitie",
+        "edition": "2026/27",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      }
+    },
+    "ranking": {
+      "other_configured": [
+        "away_wins",
+        "away_goal_difference"
+      ],
+      "source": {
+        "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_in_Belgian_football",
+        "edition": "2026/27",
+        "consultedAt": "2026-12-29",
+        "confidence": "medium"
+      },
+      "adaptation": "Após gols fora, menos vermelhos, menos amarelos e sorteio sem jogo adicional."
+    },
+    "movement": {
+      "reserves": [
+        {
+          "clubId": "c_47072cc945feb456",
+          "parentClubId": "c_b2db38047a52d6e7"
+        },
+        {
+          "clubId": "c_c8d6b8d2ec1136eb",
+          "parentClubId": "c_3323c66512c94ce1"
+        },
+        {
+          "clubId": "c_ef75d17bef20a0cd",
+          "parentClubId": "c_5c14610a15ec7741"
+        },
+        {
+          "clubId": "c_217b1c66b449d426",
+          "parentClubId": "c_28fe7d962ae06b5c"
+        }
+      ],
+      "automaticRelegation": [
+        17,
+        18
+      ],
+      "promotion": "Ordenar os elegíveis sem sub-23. Primeiro sobe. Do segundo ao quinto, cruzar 2 × 5 e 3 × 4. Semifinais e final em ida e volta com melhor classificado recebendo a volta. Vencedor da final sobe sem barragem adicional.",
+      "border": {
+        "out": [
+          14,
+          15
+        ],
+        "in": [
+          "vv",
+          "acff"
+        ],
+        "rule": "Um promovido por série, primeiro elegível. Sub-23 sem proteção e sem acesso à elite. Se o principal cair, computar a reserva entre os dois descensos e completar pelos piores restantes. Excluir da subida reservas com principal na segunda. Repor o grupo externo de origem geográfica e manter dois acessos."
+      },
+      "sources": [
+        {
+          "url": "https://www.proleague.be/nieuws/qanda-wat-verandert-er-aan-het-competitieformat",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.proleague.be/nieuws/challenger-pro-league-heeft-nieuw-format-zonder-quota-voor-u23",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "cup": {
+      "decisionRef": "DAT-006-2026-12-29",
+      "includeAllCatalogClubs": true,
+      "externalGroups": [
+        {
+          "id": "vv",
+          "level": 3,
+          "source": {
+            "url": "https://www.voetbalkrant.com/belgie/1e-nationale-vv/stand",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          "clubs": [
+            {
+              "name": "SK Roeselare",
+              "key": "be-vv-1"
+            },
+            {
+              "name": "FC Mandel United",
+              "key": "be-vv-2"
+            },
+            {
+              "name": "OH Leuven U23",
+              "key": "be-vv-3",
+              "parentClubId": "c_30dbf9ee7550d067"
+            },
+            {
+              "name": "Thes Sport Tessenderlo",
+              "key": "be-vv-4"
+            },
+            {
+              "name": "Belisia Bilzen",
+              "key": "be-vv-5"
+            },
+            {
+              "name": "KFC Houtvenne",
+              "key": "be-vv-6"
+            },
+            {
+              "name": "Hoogstraten VV",
+              "key": "be-vv-7"
+            },
+            {
+              "name": "Dessel Sport",
+              "key": "be-vv-8"
+            },
+            {
+              "name": "KSK Heist",
+              "key": "be-vv-9"
+            },
+            {
+              "name": "KFC Merelbeke",
+              "key": "be-vv-10"
+            },
+            {
+              "name": "KVV Zelzate",
+              "key": "be-vv-11"
+            },
+            {
+              "name": "Lyra-Lierse",
+              "key": "be-vv-12"
+            },
+            {
+              "name": "R Knokke FC",
+              "key": "be-vv-13"
+            },
+            {
+              "name": "KVK Tienen",
+              "key": "be-vv-14"
+            },
+            {
+              "name": "Cercle Brugge U23",
+              "key": "be-vv-15",
+              "parentClubId": "c_6151e776ab20d475"
+            },
+            {
+              "name": "KRC Harelbeke",
+              "key": "be-vv-16"
+            }
+          ]
+        },
+        {
+          "id": "acff",
+          "level": 3,
+          "source": {
+            "url": "https://www.walfoot.be/belgique/division-1-acff/classement",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          "clubs": [
+            {
+              "name": "RAEC Mons",
+              "key": "be-acff-1"
+            },
+            {
+              "name": "Union Rochefortoise",
+              "key": "be-acff-2"
+            },
+            {
+              "name": "Tubize-Braine",
+              "key": "be-acff-3"
+            },
+            {
+              "name": "Meux",
+              "key": "be-acff-4"
+            },
+            {
+              "name": "RWDM Brussels",
+              "key": "be-acff-5"
+            },
+            {
+              "name": "Union SG U23",
+              "key": "be-acff-6",
+              "parentClubId": "c_d87ee95397bda56e"
+            },
+            {
+              "name": "Olympic Charleroi",
+              "key": "be-acff-7"
+            },
+            {
+              "name": "RSC Habay La Neuve",
+              "key": "be-acff-8"
+            },
+            {
+              "name": "Onhaye",
+              "key": "be-acff-9"
+            },
+            {
+              "name": "Charleroi U23",
+              "key": "be-acff-10",
+              "parentClubId": "c_721ed390d9e2b99e"
+            },
+            {
+              "name": "SL16 FC",
+              "key": "be-acff-11",
+              "parentClubId": "c_5036a76153ddb9e3"
+            },
+            {
+              "name": "FC Flénu",
+              "key": "be-acff-12"
+            }
+          ]
+        },
+        {
+          "id": "cup-only",
+          "level": 4,
+          "source": {
+            "url": "https://www.voetbalprimeur.be/nieuws/2126643/croky-cup-affiches-ronde-6-bekend.html",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          },
+          "clubs": [
+            {
+              "name": "KFC Nijlen",
+              "key": "be-ext-1"
+            },
+            {
+              "name": "K Rupel Boom FC",
+              "key": "be-ext-2"
+            },
+            {
+              "name": "K Diegem Sport",
+              "key": "be-ext-3"
+            },
+            {
+              "name": "KV Diksmuide Oostende",
+              "key": "be-ext-4"
+            },
+            {
+              "name": "K Londerzeel SK",
+              "key": "be-ext-5"
+            },
+            {
+              "name": "KVK Wellen",
+              "key": "be-ext-6"
+            },
+            {
+              "name": "KVCSV Oostkamp",
+              "key": "be-ext-7"
+            },
+            {
+              "name": "Crossing Schaerbeek",
+              "key": "be-ext-8"
+            }
+          ]
+        }
+      ],
+      "externalClubKeys": [
+        "be-vv-10",
+        "be-vv-6",
+        "be-ext-3",
+        "be-vv-1",
+        "be-acff-7",
+        "be-acff-8",
+        "be-ext-4",
+        "be-vv-9",
+        "be-vv-13",
+        "be-vv-7",
+        "be-ext-6",
+        "be-acff-2",
+        "be-ext-7",
+        "be-ext-8",
+        "be-vv-2"
+      ],
+      "source": {
+        "url": "https://www.voetbalprimeur.be/nieuws/2126643/croky-cup-affiches-ronde-6-bekend.html",
+        "edition": "2026/27",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "publishedRoundSix": [
+        [
+          "be-vv-10",
+          "c_4e17d3b736d84b97"
+        ],
+        [
+          "be-ext-1",
+          "be-ext-2"
+        ],
+        [
+          "be-vv-6",
+          "c_9ee7ca1d0bafbbbe"
+        ],
+        [
+          "be-ext-3",
+          "c_5cb4fbc64c5c0cdc"
+        ],
+        [
+          "be-vv-1",
+          "c_ee348a874ab3e9dd"
+        ],
+        [
+          "be-acff-7",
+          "be-acff-8"
+        ],
+        [
+          "be-ext-4",
+          "c_ae8612f185642060"
+        ],
+        [
+          "be-ext-5",
+          "be-acff-1"
+        ],
+        [
+          "be-vv-9",
+          "c_12d8c0b9bff56dc8"
+        ],
+        [
+          "be-vv-13",
+          "c_62fad157a45680bb"
+        ],
+        [
+          "be-vv-7",
+          "c_7fdac2f19e031ce3"
+        ],
+        [
+          "be-ext-6",
+          "c_a7537c718e44fd82"
+        ],
+        [
+          "be-acff-2",
+          "c_ca912a957cadf48d"
+        ],
+        [
+          "be-ext-7",
+          "c_70a27f48587ba6e3"
+        ],
+        [
+          "be-ext-8",
+          "c_b3d3f1ef15d0aa41"
+        ],
+        [
+          "be-vv-2",
+          "c_cae4171e093f7560"
+        ]
+      ],
+      "roundSix": [
+        [
+          "be-vv-10",
+          "c_4e17d3b736d84b97"
+        ],
+        [
+          "be-vv-6",
+          "c_9ee7ca1d0bafbbbe"
+        ],
+        [
+          "be-ext-3",
+          "c_5cb4fbc64c5c0cdc"
+        ],
+        [
+          "be-vv-1",
+          "c_ee348a874ab3e9dd"
+        ],
+        [
+          "be-acff-7",
+          "be-acff-8"
+        ],
+        [
+          "be-ext-4",
+          "c_ae8612f185642060"
+        ],
+        [
+          "be-vv-9",
+          "c_12d8c0b9bff56dc8"
+        ],
+        [
+          "be-vv-13",
+          "c_62fad157a45680bb"
+        ],
+        [
+          "be-vv-7",
+          "c_7fdac2f19e031ce3"
+        ],
+        [
+          "be-ext-6",
+          "c_a7537c718e44fd82"
+        ],
+        [
+          "be-acff-2",
+          "c_ca912a957cadf48d"
+        ],
+        [
+          "be-ext-7",
+          "c_70a27f48587ba6e3"
+        ],
+        [
+          "be-ext-8",
+          "c_b3d3f1ef15d0aa41"
+        ],
+        [
+          "be-vv-2",
+          "c_cae4171e093f7560"
+        ]
+      ],
+      "drawPool": [
+        "c_47072cc945feb456",
+        "c_c8d6b8d2ec1136eb",
+        "c_ef75d17bef20a0cd",
+        "c_217b1c66b449d426"
+      ],
+      "drawTieCount": 2,
+      "directToRoundOf32": [
+        "c_5c14610a15ec7741",
+        "c_b2db38047a52d6e7",
+        "c_d87ee95397bda56e",
+        "c_3323c66512c94ce1",
+        "c_4c2a674885ffb2c9",
+        "c_28fe7d962ae06b5c",
+        "c_5036a76153ddb9e3",
+        "c_8018b602cec65201",
+        "c_6151e776ab20d475",
+        "c_721ed390d9e2b99e",
+        "c_981ebb863fbbf5fb",
+        "c_8339b231639f1b5b",
+        "c_30dbf9ee7550d067",
+        "c_9559c442489af8be",
+        "c_58811ec24362551c",
+        "c_e2463f5b02e5c6e6"
+      ],
+      "adaptation": "Manter os confrontos dos 13 profissionais e o duelo entre dois clubes da D1 ACFF. Os quatro sub-23 ocupam os demais lugares por sorteio, sem pré-definir mandos.",
+      "rules": "Sorteio na fase de 32 entre os 16 protegidos e os 16 vencedores. Sorteio livre nas oitavas, quartas e semifinais. Mandante sorteado, com inversão na volta da semifinal. Final em campo neutro. Empate após jogo único ou agregado sem gol qualificado leva a prorrogação e pênaltis.",
+      "semifinals": [
+        "2027-03-02",
+        "2027-03-04",
+        "2027-04-20",
+        "2027-04-22"
+      ],
+      "final": "Primeira data livre após a liga, observando descanso e Europa. Limite de planejamento flexível.",
+      "laterEditions": "Reservar 16 isenções aos melhores da elite anterior ainda na elite e preencher pela classificação de acesso. Usar as equipes ativas das duas divisões e 15 externos elegíveis sem duplicação. Sortear confrontos iniciais.",
+      "sources": [
+        {
+          "url": "https://www.voetbalprimeur.be/nieuws/2126643/croky-cup-affiches-ronde-6-bekend.html",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.proleague.be/nieuws/croky-cup-krijgt-prominente-plaats-in-kalender-van-2026-2027",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.proleague.be/nieuws/croky-cup-uitdoelpunten-niet-meer-van-tel",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.proleague.be/nieuws/weg-naar-de-croky-cup-finale-ligt-vast",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ],
+      "excludedFromRoundSix": [
+        "be-ext-1",
+        "be-ext-2",
+        "be-ext-5",
+        "be-acff-1"
+      ],
+      "finalVenue": "neutral",
+      "semifinalDraw": "Definir cruzamentos das semifinais no sorteio das quartas."
+    },
+    "superCup": {
+      "active": true,
+      "host": "c_b2db38047a52d6e7",
+      "challenger": "c_d87ee95397bda56e",
+      "laterEditions": "Campeão da liga recebe campeão da Copa. Em dobradinha chamar o vice da Copa. Empate após 90 minutos leva a pênaltis.",
+      "sources": [
+        {
+          "url": "https://www.proleague.be/wedstrijden/seizoen-2026-2027-belgian-super-cup-1-club-brugge-vs-royale-union-saint-gilloise-595",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://www.proleague.be/nieuws/royal-antwerp-fc-verovert-allereerste-supercup",
+          "edition": "2023",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    "europe": {
+      "provisional2027_28": {
+        "league": [
+          "UCL-league",
+          "UCL-Q3",
+          "UEL-Q2",
+          "UECL-Q2"
+        ],
+        "cup": "UEL-PO",
+        "source": {
+          "url": "https://www.voetbalprimeur.be/nieuws/2167227/beker-van-belgie-welk-europees-ticket-krijgt-de-winnaar.html",
+          "edition": "2027/28",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        "order": "Distribuir UCL primeiro, depois UEL-PO da Copa (ou primeiro da liga ainda livre), UEL-Q2 e UECL-Q2 pela liga sem repetir."
+      },
+      "distinctSlots": 5,
+      "base": [
+        "UCL",
+        "UCL",
+        "UEL",
+        "UECL"
+      ],
+      "cup": "UEL",
+      "cascade": "Se o campeão tiver vaga superior ou for inelegível, redistribuir pela liga. Se ocupar vaga inferior, promover à vaga da Copa. Preencher pela ordem da tabela sem duplicar clubes e sem reservas.",
+      "integrationTask": "CON-001",
+      "source": {
+        "url": "https://www.proleague.be/nieuws/qanda-wat-verandert-er-aan-het-competitieformat",
+        "edition": "2026/27",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "scope": "Posições 1–4 e Copa. Rodadas de entrada e redistribuições UEFA externas pertencem à CON-001."
+    },
+    "gameAwards": [
+      {
+        "sourceDivisionRecordId": "d_f47c84a14e74f845",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 10800000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 32400000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 648000000
+          }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 81000000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 189000000
+          }
+        }
+      },
+      {
+        "sourceDivisionRecordId": "d_f4eb3dcaccd603ab",
+        "cup": {
+          "perWin": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 2930000
+          },
+          "advance": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 8780000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 175590000
+          }
+        },
+        "superCup": {
+          "participation": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 21950000
+          },
+          "title": {
+            "currency": "BRL_JOGO",
+            "minorUnits": 51210000
+          }
+        }
+      }
+    ],
+    "financeSource": {
+      "url": "https://github.com/LucasNevesdv/hoje-no-clube/blob/43b6634cfdf69b672685ca1afb3c02007f4627f8/data/source/futebas_base_completa.json.gz",
+      "edition": "2026",
+      "consultedAt": "2026-12-29",
+      "confidence": "high"
+    },
+    "adaptations": {
+      "decisionRef": "DAT-006-2026-12-29",
+      "origin": "Configuração proposta na DAT-006 para revisão, sem atribuição de aceite ao usuário.",
+      "items": [
+        "Entrada das reservas na Copa e sorteio entre elas",
+        "Repasse pela liga se o campeão da Copa for inelegível",
+        "Descenso de reserva dentro da cota se houver conflito com a equipe principal",
+        "Final móvel após a liga",
+        "Substituições e desempate dos playoffs",
+        "Preenchimento das vagas por ordem de elegibilidade"
+      ]
+    }
+  }
+}

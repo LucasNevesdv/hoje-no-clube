@@ -341,3 +341,9 @@ A validação usou PostgreSQL isolado com a base integral de 96 países, 200 div
 O validador esportivo aceitou o catálogo nacional, o catálogo com histórico e a união dos cinco países com 988 títulos vinculados e uma UEFA. O controle negativo rejeitou clube histórico inexistente com reference.club. Verificações locais cobriram IDs por divisão, limites de elenco após reposição prevista, goleiros, 34 entradas únicas da Copa, encadeamento dos 33 confrontos, 39 partidas, turnos, compartilhamentos, vagas europeias sem duplicação, exclusão do título do Şəfa atual, ausência de filtro de licença e sorteio do mando da ida nas semifinais.
 
 Validação de dados. O contrato v1 não executa as extensões nacionais, o histórico de clubes antigos, os ajustes de perfil, a conciliação complementar ou as promoções. Sem simulação de carreira, placares ou transferências. Sem alterações de produto, CI, E2E ou suíte global nesta entrega.
+
+### DAT-006 · Bélgica · 29/12/2026
+
+[Relatório](../../entregas/DAT-006.md). A base mundial em PostgreSQL isolado contém 96 países, 200 divisões/grupos, 3.326 clubes e 78.405 ocorrências. A conferência dos 593 registros belgas resultou em 492 vínculos efetivos, 42 reposições necessárias em 19 clubes e pelo menos um goleiro por equipe. Testados 133 pares decididos com 110 vínculos distintos selecionados nos grupos unidos. A repetição reconheceu as 128 decisões novas. Outros 62 pares não foram unidos.
+
+A TASK-007 aceitou o catálogo belga, o conjunto com histórico e os seis países com 1.245 títulos. O ID histórico inválido retornou reference.club. Conferidos IDs de divisão, premiações por colocação, contagem de jogos das ligas, recintos e unicidade das entradas da Copa. As adaptações estão identificadas no relatório. Não foram executados sorteios, jogos, carreiras, CI ou E2E. A execução das extensões nacionais cabe ao motor.

@@ -1,0 +1,7396 @@
+{
+  "countryId": "p_c9d48615f2ca3591",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "historicalClubs": [
+    {
+      "name": "Racing Brussel",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1896/97",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1896/97",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Racing Brussel",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1899/00",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1899/00",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Racing Brussel",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1900/01",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1900/01",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Racing Brussel",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1901/02",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1901/02",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Racing Brussel",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1902/03",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1902/03",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Racing Brussel",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1907/08",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1907/08",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Daring CB",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1911/12",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1911/12",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Daring CB",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1913/14",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1913/14",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Daring CB",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1920/21",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1920/21",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Lierse SK",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1931/32",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1931/32",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Daring CB",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1935/36",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1935/36",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Daring CB",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1936/37",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1936/37",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Lierse SK",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1941/42",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1941/42",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Lierse SK",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1959/60",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1959/60",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RWDM",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1974/75",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1974/75",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "SK Beveren",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1978/79",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1978/79",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "SK Beveren",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1983/84",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1983/84",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Lierse SK",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1996/97",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+        "edition": "1996/97",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Racing CB",
+      "competitionId": "be-cup",
+      "seasonLabel": "1911/12",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "1911/12",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Daring CB",
+      "competitionId": "be-cup",
+      "seasonLabel": "1934/35",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "1934/35",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RC Tournai",
+      "competitionId": "be-cup",
+      "seasonLabel": "1955/56",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "1955/56",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Lierse",
+      "competitionId": "be-cup",
+      "seasonLabel": "1968/69",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "1968/69",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Waregem",
+      "competitionId": "be-cup",
+      "seasonLabel": "1973/74",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "1973/74",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Beveren",
+      "competitionId": "be-cup",
+      "seasonLabel": "1977/78",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "1977/78",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Waterschei",
+      "competitionId": "be-cup",
+      "seasonLabel": "1979/80",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "1979/80",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Waterschei",
+      "competitionId": "be-cup",
+      "seasonLabel": "1981/82",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "1981/82",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Beveren",
+      "competitionId": "be-cup",
+      "seasonLabel": "1982/83",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "1982/83",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Germinal Ekeren",
+      "competitionId": "be-cup",
+      "seasonLabel": "1996/97",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "1996/97",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Lierse",
+      "competitionId": "be-cup",
+      "seasonLabel": "1998/99",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "1998/99",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "La Louvière",
+      "competitionId": "be-cup",
+      "seasonLabel": "2002/03",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "2002/03",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Germinal Beerschot",
+      "competitionId": "be-cup",
+      "seasonLabel": "2004/05",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "2004/05",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Lokeren",
+      "competitionId": "be-cup",
+      "seasonLabel": "2011/12",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "2011/12",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Lokeren",
+      "competitionId": "be-cup",
+      "seasonLabel": "2013/14",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "2013/14",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Beveren",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1979",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+        "edition": "1979",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Waregem",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1982",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+        "edition": "1982",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Beveren",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1984",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+        "edition": "1984",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Lierse SK",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1997",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+        "edition": "1997",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Lierse",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1999",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+        "edition": "1999",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Union Saint-Gilloise (II)",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1905/06",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1905/06",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RC de Gand",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1907/08",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1907/08",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RC de Malines",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1909/10",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1909/10",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Uccle Sport",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1910/11",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1910/11",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Uccle Sport",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1913/14",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1913/14",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Tilleur FC",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1919/20",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1919/20",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Uccle Sport",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1921/22",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1921/22",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "White Star AC",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1923/24",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1923/24",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "R Tilleur FC",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1924/25",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1924/25",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "CS Verviétois",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1924/25",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1924/25",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RC de Bruxelles",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1925/26",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1925/26",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "R Liersche SK",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1926/27",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1926/27",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RC Montegnée",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1929/30",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1929/30",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RRC Gand",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1930/31",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1930/31",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "TSV Lyra",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1931/32",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1931/32",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RRC de Bruxelles",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1931/32",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1931/32",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Belgica FC Edegem",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1932/33",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1932/33",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "R Tilleur FC",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1932/33",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1932/33",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "White Star AC",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1933/34",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1933/34",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "R Berchem Sport",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1933/34",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1933/34",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "FC Turnhout",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1935/36",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1935/36",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RC Tirlemont",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1936/37",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1936/37",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "OC Charleroi",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1936/37",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1936/37",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Boom FC",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1937/38",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1937/38",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "SC Eendracht Aalst",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1938/39",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1938/39",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "R Tilleur FC",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1938/39",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1938/39",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "CS La Forestoise",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1941/42",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1941/42",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RC de Bruxelles",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1941/42",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1941/42",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "K Lyra",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1942/43",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1942/43",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "R Berchem Sport",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1942/43",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1942/43",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "K Sint-Niklaasche SK",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1943/44",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1943/44",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "K Lyra",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1945/46",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1945/46",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "R Uccle Sport",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1946/47",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1946/47",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KRC Mechelen",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1947/48",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1947/48",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "R Tilleur FC",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1947/48",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1947/48",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "K Stade Leuven",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1948/49",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1948/49",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "Daring Club de Bruxelles SR",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1949/50",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1949/50",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "R Beeringen FC",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1949/50",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1949/50",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RUS Tournaisienne",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1950/51",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1950/51",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RRC de Gand",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1951/52",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1951/52",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "FC Beringen",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1951/52",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1951/52",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "K Lyra",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1952/53",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1952/53",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KSV Waterschei Thor",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1953/54",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1953/54",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "R Daring Club de Bruxelles",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1954/55",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1954/55",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RCS Verviétois",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1955/56",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1955/56",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KSV Waterschei Thor",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1956/57",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1956/57",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "K Beringen FC",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1957/58",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1957/58",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "R Daring Club de Bruxelles",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1958/59",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1958/59",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KSC Eendracht Aalst",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1959/60",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1959/60",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KFC Diest",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1960/61",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1960/61",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "R Berchem Sport",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1961/62",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1961/62",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "R Racing White",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1964/65",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1964/65",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KSV Waregem",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1965/66",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1965/66",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "SK Beveren",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1966/67",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1966/67",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "AS Oostende KM",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1968/69",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1968/69",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KFC Diest",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1969/70",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1969/70",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "K Berchem Sport",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1971/72",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1971/72",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "SK Beveren",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1972/73",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1972/73",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "ROC Montignies-sur-Sambre",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1973/74",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1973/74",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KRC Mechelen",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1974/75",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1974/75",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "K Boom FC",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1976/77",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1976/77",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KSV Waterschei Thor",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1977/78",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1977/78",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KSK Tongeren",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1980/81",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1980/81",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RFC Sérésien",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1981/82",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1981/82",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "K Sint-Niklase SK",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1983/84",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1983/84",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "R White Daring Molenbeek",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1984/85",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1984/85",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "K Berchem Sport",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1985/86",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1985/86",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KRC Mechelen",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1987/88",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1987/88",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KFC Germinal Ekeren",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1988/89",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1988/89",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "R White Daring Molenbeek",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1989/90",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1989/90",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KSK Beveren",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1990/91",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1990/91",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KFC Lommelse SK",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1991/92",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1991/92",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RFC Sérésien",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1992/93",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1992/93",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KSV Waregem",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1994/95",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1994/95",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KSC Lokeren",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1995/96",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1995/96",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KSK Beveren",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1996/97",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1996/97",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KV Oostende",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1997/98",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "1997/98",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KFC Lommelse SK",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2000/01",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "2000/01",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "FC Molenbeek Brussels Strombeek",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2003/04",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "2003/04",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RAEC Mons",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2005/06",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "2005/06",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "K Lierse SK",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2009/10",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "2009/10",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "KV Oostende",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2012/13",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+        "edition": "2012/13",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "White Star Brussels",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2015/16",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://nos.nl/artikel/2103553-kampioen-white-star-brussels-raakt-licentie-kwijt",
+        "edition": "2015/16",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "RWDM Brussels",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2022/23",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://www.ogol.com.br/edicao/challenger-pro-league-fase-regular-2025-26/202588/vencedores",
+        "edition": "2022/23",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    },
+    {
+      "name": "SK Lommel",
+      "competitionId": "be-league-cup",
+      "seasonLabel": "1997/98",
+      "metric": "title",
+      "value": 1,
+      "source": {
+        "url": "https://rsssf.org/tablesb/belgcuphist.html",
+        "edition": "1997/98",
+        "consultedAt": "2026-12-29",
+        "confidence": "high"
+      },
+      "linkToCurrentClub": false
+    }
+  ],
+  "coverage": {
+    "scope": "Campeões da elite, segunda divisão (incluindo campeões de séries), Copa, Supercopa até 2025 e Copa da Liga. RSSSF, Marc Andries e Hans Schöggl. Supercopa de 2026 pertence ao jogo.",
+    "lineage": "Matrícula 13 recuperada pelo Beerschot, separada da 3530. Preservar separadamente os antigos Beveren (2300), Lierse e Lokeren. Winterslag e Genk compartilham a matrícula 322.",
+    "sources": [
+      "https://www.stamnummer25.be/tegenstanders/k-beerschot-vac/",
+      "https://www.beerschot.be/nl/palmares.php",
+      "https://www.skbeveren.be/2026/07/terugblik-bart/",
+      "https://www.stamnummer25.be/wp-content/upLoads/wedstrijdblad-KVM-Lierse-beker-2025-2026.pdf",
+      "https://starsporttv.be/content/challenger-pro-league-ban-opgeheven-lokeren-mag-opnieuw-transfers-registreren",
+      "https://www.stamnummer25.be/wp-content/upLoads/wedstrijdblad-Genk-KVM-2025-2026.pdf"
+    ]
+  },
+  "history": [
+    {
+      "id": "be-jpl-1895-96-title-c_a7537c718e44fd82",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a7537c718e44fd82"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1895/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1895/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1897-98-title-c_a7537c718e44fd82",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a7537c718e44fd82"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1897/98",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1897/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1898-99-title-c_a7537c718e44fd82",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a7537c718e44fd82"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1898/99",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1898/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1903-04-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1903/04",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1903/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1904-05-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1904/05",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1904/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1905-06-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1905/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1905/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1906-07-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1906/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1906/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1908-09-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1908/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1908/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1909-10-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1909/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1909/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1910-11-title-c_6151e776ab20d475",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6151e776ab20d475"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1910/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1910/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1912-13-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1912/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1912/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1919-20-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1919/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1919/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1921-22-title-c_b3d3f1ef15d0aa41",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b3d3f1ef15d0aa41"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1921/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1921/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1922-23-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1922/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1922/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1923-24-title-c_b3d3f1ef15d0aa41",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b3d3f1ef15d0aa41"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1923/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1923/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1924-25-title-c_b3d3f1ef15d0aa41",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b3d3f1ef15d0aa41"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1924/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1924/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1925-26-title-c_b3d3f1ef15d0aa41",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b3d3f1ef15d0aa41"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1925/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1925/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1926-27-title-c_6151e776ab20d475",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6151e776ab20d475"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1926/27",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1926/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1927-28-title-c_b3d3f1ef15d0aa41",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b3d3f1ef15d0aa41"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1927/28",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1927/28",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1928-29-title-c_4c2a674885ffb2c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c2a674885ffb2c9"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1928/29",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1928/29",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1929-30-title-c_6151e776ab20d475",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6151e776ab20d475"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1929/30",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1929/30",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1930-31-title-c_4c2a674885ffb2c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c2a674885ffb2c9"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1930/31",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1930/31",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1932-33-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1932/33",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1932/33",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1933-34-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1933/34",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1933/34",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1934-35-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1934/35",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1934/35",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1937-38-title-c_b3d3f1ef15d0aa41",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b3d3f1ef15d0aa41"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1937/38",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1937/38",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1938-39-title-c_b3d3f1ef15d0aa41",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b3d3f1ef15d0aa41"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1938/39",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1938/39",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1942-43-title-c_8018b602cec65201",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8018b602cec65201"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1942/43",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1942/43",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1943-44-title-c_4c2a674885ffb2c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c2a674885ffb2c9"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1943/44",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1943/44",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1945-46-title-c_8018b602cec65201",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8018b602cec65201"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1945/46",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1945/46",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1946-47-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1946/47",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1946/47",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1947-48-title-c_8018b602cec65201",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8018b602cec65201"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1947/48",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1947/48",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1948-49-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1948/49",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1948/49",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1949-50-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1949/50",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1949/50",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1950-51-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1950/51",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1950/51",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1951-52-title-c_a7537c718e44fd82",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a7537c718e44fd82"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1951/52",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1951/52",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1952-53-title-c_a7537c718e44fd82",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a7537c718e44fd82"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1952/53",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1952/53",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1953-54-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1953/54",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1953/54",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1954-55-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1954/55",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1954/55",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1955-56-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1955/56",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1955/56",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1956-57-title-c_4c2a674885ffb2c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c2a674885ffb2c9"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1956/57",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1956/57",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1957-58-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1957/58",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1957/58",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1958-59-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1958/59",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1958/59",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1960-61-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1960/61",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1960/61",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1961-62-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1961/62",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1961/62",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1962-63-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1962/63",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1962/63",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1963-64-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1963/64",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1963/64",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1964-65-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1964/65",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1964/65",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1965-66-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1965/66",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1965/66",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1966-67-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1966/67",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1966/67",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1967-68-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1967/68",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1967/68",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1968-69-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1968/69",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1968/69",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1969-70-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1969/70",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1969/70",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1970-71-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1970/71",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1970/71",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1971-72-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1971/72",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1971/72",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1972-73-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1972/73",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1972/73",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1973-74-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1973/74",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1973/74",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1975-76-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1975/76",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1975/76",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1976-77-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1976/77",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1976/77",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1977-78-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1977/78",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1977/78",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1979-80-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1979/80",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1979/80",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1980-81-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1980/81",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1980/81",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1981-82-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1981/82",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1981/82",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1982-83-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1982/83",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1982/83",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1984-85-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1984/85",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1984/85",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1985-86-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1985/86",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1985/86",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1986-87-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1986/87",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1986/87",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1987-88-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1987/88",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1987/88",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1988-89-title-c_8018b602cec65201",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8018b602cec65201"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1988/89",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1988/89",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1989-90-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1989/90",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1989/90",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1990-91-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1990/91",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1990/91",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1991-92-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1991/92",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1991/92",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1992-93-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1992/93",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1993-94-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1993/94",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1994-95-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1995-96-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1995/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1997-98-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1997/98",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1998-99-title-c_3323c66512c94ce1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3323c66512c94ce1"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1998/99",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-1999-00-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2000-01-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2000/01",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2001-02-title-c_3323c66512c94ce1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3323c66512c94ce1"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2001/02",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2002-03-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2002/03",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2002/03",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2003-04-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2003/04",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2004-05-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2004/05",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2005-06-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2005/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2006-07-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2006/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2007-08-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2007/08",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2008-09-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2008/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2009-10-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2010-11-title-c_3323c66512c94ce1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3323c66512c94ce1"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2011-12-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2011/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2012-13-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2013-14-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2014-15-title-c_28fe7d962ae06b5c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_28fe7d962ae06b5c"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2015-16-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2016-17-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2017-18-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2018-19-title-c_3323c66512c94ce1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3323c66512c94ce1"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2019-20-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2019/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2020-21-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2021-22-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2022-23-title-c_4c2a674885ffb2c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c2a674885ffb2c9"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2023-24-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2024-25-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgchamp.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-jpl-2025-26-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-jpl",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.proleague.be/nieuws/club-brugge-na-ijzersterke-play-offs-voor-de-twintigste-keer-landskampioen",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1912-13-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1912/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1912/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1913-14-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1913/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1913/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1926-27-title-c_6151e776ab20d475",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6151e776ab20d475"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1926/27",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1926/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1953-54-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1953/54",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1953/54",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1954-55-title-c_4c2a674885ffb2c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c2a674885ffb2c9"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1954/55",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1954/55",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1963-64-title-c_28fe7d962ae06b5c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_28fe7d962ae06b5c"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1963/64",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1963/64",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1964-65-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1964/65",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1964/65",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1965-66-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1965/66",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1965/66",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1966-67-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1966/67",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1966/67",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1967-68-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1967/68",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1967/68",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1969-70-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1969/70",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1969/70",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1970-71-title-c_b3d3f1ef15d0aa41",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b3d3f1ef15d0aa41"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1970/71",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1970/71",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1971-72-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1971/72",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1971/72",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1972-73-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1972/73",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1972/73",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1974-75-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1974/75",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1974/75",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1975-76-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1975/76",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1975/76",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1976-77-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1976/77",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1976/77",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1978-79-title-c_b3d3f1ef15d0aa41",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b3d3f1ef15d0aa41"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1978/79",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1978/79",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1980-81-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1980/81",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1980/81",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1983-84-title-c_28fe7d962ae06b5c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_28fe7d962ae06b5c"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1983/84",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1983/84",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1984-85-title-c_6151e776ab20d475",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6151e776ab20d475"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1984/85",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1984/85",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1985-86-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1985/86",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1985/86",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1986-87-title-c_8018b602cec65201",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8018b602cec65201"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1986/87",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1986/87",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1987-88-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1987/88",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1987/88",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1988-89-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1988/89",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1988/89",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1989-90-title-c_a7537c718e44fd82",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a7537c718e44fd82"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1989/90",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1989/90",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1990-91-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1990/91",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1990/91",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1991-92-title-c_4c2a674885ffb2c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c2a674885ffb2c9"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1991/92",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1991/92",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1992-93-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1992/93",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1993-94-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1993/94",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1994-95-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1994/95",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1995-96-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1995/96",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1997-98-title-c_3323c66512c94ce1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3323c66512c94ce1"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1997/98",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-1999-00-title-c_3323c66512c94ce1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3323c66512c94ce1"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2000-01-title-c_981ebb863fbbf5fb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_981ebb863fbbf5fb"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2000/01",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2001-02-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2001/02",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2003-04-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2003/04",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2005-06-title-c_9559c442489af8be",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9559c442489af8be"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2005/06",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2006-07-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2006/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2007-08-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2007/08",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2008-09-title-c_3323c66512c94ce1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3323c66512c94ce1"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2008/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2009-10-title-c_28fe7d962ae06b5c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_28fe7d962ae06b5c"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2009/10",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2010-11-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2012-13-title-c_3323c66512c94ce1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3323c66512c94ce1"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2012/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2014-15-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2015-16-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2015/16",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2016-17-title-c_9559c442489af8be",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9559c442489af8be"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2017-18-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2018-19-title-c_8018b602cec65201",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8018b602cec65201"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2019-20-title-c_4c2a674885ffb2c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c2a674885ffb2c9"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2019/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2020-21-title-c_3323c66512c94ce1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3323c66512c94ce1"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2021-22-title-c_28fe7d962ae06b5c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_28fe7d962ae06b5c"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2022-23-title-c_4c2a674885ffb2c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c2a674885ffb2c9"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2022/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2023-24-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2024-25-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cup-2025-26-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-cup",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.proleague.be/fr/informations/lunion-sg-remporte-sa-quatrieme-croky-cup-apres-un-passionnant-derby-bruxellois",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-1980-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1980",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "1980",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-1981-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1981",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "1981",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-1983-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1983",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "1983",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-1985-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1985",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "1985",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-1986-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1986",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "1986",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-1987-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1987",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "1987",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-1988-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1988",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "1988",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-1990-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1990",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "1990",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-1991-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1991",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "1991",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-1992-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1992",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "1992",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-1993-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1993",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "1993",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-1994-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1994",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "1994",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-1995-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1995",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "1995",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-1996-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1996",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "1996",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-1998-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "1998",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "1998",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2000-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2000",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2000",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2001-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2001",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2001",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2002-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2002",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2003-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2003",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2004-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2004",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2005-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2005",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2006-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2006",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2007-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2007",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2008-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2008",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2008",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2009-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2009",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2010-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2010",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2011-title-c_3323c66512c94ce1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3323c66512c94ce1"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2011",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2012-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2012",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2012",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2013-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2013",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2014-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2014",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2015-title-c_28fe7d962ae06b5c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_28fe7d962ae06b5c"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2015",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2016-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2016",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2017-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2017",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2017",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2018-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2018",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2018",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2019-title-c_3323c66512c94ce1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3323c66512c94ce1"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2019",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2019",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2021-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2021",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2021",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2022-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2022",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2022",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2023-title-c_4c2a674885ffb2c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c2a674885ffb2c9"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2023",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2023",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2024-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2024",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2024",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-supercup-2025-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-supercup",
+      "seasonLabel": "2025",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belgsupcuphist.html",
+            "edition": "2025",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1906-07-title-c_b3d3f1ef15d0aa41",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b3d3f1ef15d0aa41"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1906/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1906/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1908-09-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1908/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1908/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1911-12-title-c_a7537c718e44fd82",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a7537c718e44fd82"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1911/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1911/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1912-13-title-c_28fe7d962ae06b5c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_28fe7d962ae06b5c"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1912/13",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1912/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1920-21-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1920/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1920/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1922-23-title-c_a7537c718e44fd82",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a7537c718e44fd82"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1922/23",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1922/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1923-24-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1923/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1923/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1925-26-title-c_8018b602cec65201",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8018b602cec65201"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1925/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1925/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1927-28-title-c_8018b602cec65201",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8018b602cec65201"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1927/28",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1927/28",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1928-29-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1928/29",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1928/29",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1934-35-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1934/35",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1934/35",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1934-35-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1934/35",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1934/35",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1935-36-title-c_28fe7d962ae06b5c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_28fe7d962ae06b5c"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1935/36",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1935/36",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1937-38-title-c_6151e776ab20d475",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6151e776ab20d475"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1937/38",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1937/38",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1943-44-title-c_a7537c718e44fd82",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a7537c718e44fd82"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1943/44",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1943/44",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1945-46-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1945/46",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1945/46",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1946-47-title-c_721ed390d9e2b99e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_721ed390d9e2b99e"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1946/47",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1946/47",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1948-49-title-c_b2db38047a52d6e7",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b2db38047a52d6e7"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1948/49",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1948/49",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1950-51-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1950/51",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1950/51",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1962-63-title-c_8018b602cec65201",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8018b602cec65201"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1962/63",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1962/63",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1963-64-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1963/64",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1963/64",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1967-68-title-c_28fe7d962ae06b5c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_28fe7d962ae06b5c"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1967/68",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1967/68",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1970-71-title-c_6151e776ab20d475",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6151e776ab20d475"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1970/71",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1970/71",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1975-76-title-c_3323c66512c94ce1",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_3323c66512c94ce1"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1975/76",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1975/76",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1978-79-title-c_6151e776ab20d475",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6151e776ab20d475"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1978/79",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1978/79",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1979-80-title-c_28fe7d962ae06b5c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_28fe7d962ae06b5c"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1979/80",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1979/80",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1982-83-title-c_8018b602cec65201",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8018b602cec65201"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1982/83",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1982/83",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1986-87-title-c_8339b231639f1b5b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8339b231639f1b5b"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1986/87",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1986/87",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1993-94-title-c_8339b231639f1b5b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8339b231639f1b5b"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1993/94",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1998-99-title-c_8018b602cec65201",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8018b602cec65201"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1998/99",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-1999-00-title-c_4c2a674885ffb2c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c2a674885ffb2c9"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2001-02-title-c_8018b602cec65201",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8018b602cec65201"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2001/02",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2002-03-title-c_6151e776ab20d475",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6151e776ab20d475"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2002/03",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "2002/03",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2004-05-title-c_9559c442489af8be",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9559c442489af8be"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2004/05",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2006-07-title-c_7fdac2f19e031ce3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_7fdac2f19e031ce3"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2006/07",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2007-08-title-c_12d8c0b9bff56dc8",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_12d8c0b9bff56dc8"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2007/08",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2008-09-title-c_8339b231639f1b5b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8339b231639f1b5b"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2008/09",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2010-11-title-c_30dbf9ee7550d067",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_30dbf9ee7550d067"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2010/11",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2011-12-title-c_721ed390d9e2b99e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_721ed390d9e2b99e"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2011/12",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2013-14-title-c_981ebb863fbbf5fb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_981ebb863fbbf5fb"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2013/14",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2014-15-title-c_8339b231639f1b5b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8339b231639f1b5b"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2014/15",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesb/belg2champ.html",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2016-17-title-c_4c2a674885ffb2c9",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4c2a674885ffb2c9"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2016/17",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.ogol.com.br/edicao/challenger-pro-league-fase-regular-2025-26/202588/vencedores",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2017-18-title-c_6151e776ab20d475",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6151e776ab20d475"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2017/18",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.ogol.com.br/edicao/challenger-pro-league-fase-regular-2025-26/202588/vencedores",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2018-19-title-c_8018b602cec65201",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8018b602cec65201"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2018/19",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.ogol.com.br/edicao/challenger-pro-league-fase-regular-2025-26/202588/vencedores",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2019-20-title-c_b3d3f1ef15d0aa41",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b3d3f1ef15d0aa41"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2019/20",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.ogol.com.br/edicao/challenger-pro-league-fase-regular-2025-26/202588/vencedores",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2020-21-title-c_d87ee95397bda56e",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d87ee95397bda56e"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2020/21",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.ogol.com.br/edicao/challenger-pro-league-fase-regular-2025-26/202588/vencedores",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2021-22-title-c_981ebb863fbbf5fb",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_981ebb863fbbf5fb"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2021/22",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.ogol.com.br/edicao/challenger-pro-league-fase-regular-2025-26/202588/vencedores",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2023-24-title-c_b3d3f1ef15d0aa41",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_b3d3f1ef15d0aa41"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2023/24",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.proleague.be/nieuws/beerschot-viert-na-promotie-ook-titel-in-challenger-pro-league",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2024-25-title-c_9559c442489af8be",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_9559c442489af8be"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2024/25",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.proleague.be/nieuws/cruciale-goal-in-titelmatch-maakt-vossen-topschutter-rwdm-pakt-resterende-individuele-prijzen",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-cpl-2025-26-title-c_58811ec24362551c",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_58811ec24362551c"
+      },
+      "metric": "title",
+      "competitionId": "be-cpl",
+      "seasonLabel": "2025/26",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.skbeveren.be/2026/03/praktisch-skbrfcl/",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-league-cup-1972-73-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-league-cup",
+      "seasonLabel": "1972/73",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Belgian_League_Cup",
+            "edition": "1972/73",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-league-cup-1973-74-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-league-cup",
+      "seasonLabel": "1973/74",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Belgian_League_Cup",
+            "edition": "1973/74",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-league-cup-1974-75-title-c_5036a76153ddb9e3",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5036a76153ddb9e3"
+      },
+      "metric": "title",
+      "competitionId": "be-league-cup",
+      "seasonLabel": "1974/75",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Belgian_League_Cup",
+            "edition": "1974/75",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-league-cup-1985-86-title-c_a7537c718e44fd82",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_a7537c718e44fd82"
+      },
+      "metric": "title",
+      "competitionId": "be-league-cup",
+      "seasonLabel": "1985/86",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Belgian_League_Cup",
+            "edition": "1985/86",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-league-cup-1998-99-title-c_8339b231639f1b5b",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_8339b231639f1b5b"
+      },
+      "metric": "title",
+      "competitionId": "be-league-cup",
+      "seasonLabel": "1998/99",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be-league-cup-1999-00-title-c_5c14610a15ec7741",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_5c14610a15ec7741"
+      },
+      "metric": "title",
+      "competitionId": "be-league-cup",
+      "seasonLabel": "1999/00",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://rsssf.org/tablesb/belgcuphist.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    }
+  ]
+}
