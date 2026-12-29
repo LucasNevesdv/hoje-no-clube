@@ -1,0 +1,4188 @@
+{
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "countryId": "p_b4da9da75f4e782f",
+  "history": [
+    {
+      "id": "alb-superiore-1930-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1930",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1930",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1931-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1931",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1931",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1932-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1932",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1932",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1934-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1934",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1934",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1936-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1936",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1936",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1937-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1937",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1937",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1964-65-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1964/65",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1964/65",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1965-66-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1965/66",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1965/66",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1968-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1968",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1968",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1969-70-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1969/70",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1969/70",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1981-82-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1981/82",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1981/82",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1984-85-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1984/85",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1984/85",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1987-88-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1987/88",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1987/88",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1988-89-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1988/89",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1988/89",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1994-95-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1994/95",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1995-96-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1995/96",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1996-97-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1996/97",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1998-99-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1998/99",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1999-00-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1999/00",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2002-03-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2002/03",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2002/03",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2003-04-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2003/04",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2004-05-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2004/05",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2006-07-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2006/07",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2008-09-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2008/09",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2019-20-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2019/20",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2021-22-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2021/22",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1933-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "1933",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1933",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2010-11-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "2010/11",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2011-12-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "2011/12",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2012-13-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "2012/13",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2013-14-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "2013/14",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2014-15-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "2014/15",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2015-16-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "2015/16",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2017-18-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "2017/18",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1945-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "1945",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1945",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1946-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "1946",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1946",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1971-72-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "1971/72",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1971/72",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1973-74-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "1973/74",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1973/74",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1977-78-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "1977/78",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1977/78",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1982-83-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "1982/83",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1982/83",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1991-92-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "1991/92",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1991/92",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1997-98-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "1997/98",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1997/98",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2000-01-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "2000/01",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1947-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1947",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1947",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1948-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1948",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1948",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1949-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1949",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1949",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1954-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1954",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1954",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1957-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1957",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1957",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1958-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1958",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1958",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1959-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1959",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1959",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1961-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1961",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1961",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1962-63-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1962/63",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1962/63",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1963-64-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1963/64",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1963/64",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1970-71-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1970/71",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1970/71",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1978-79-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1978/79",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1978/79",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1980-81-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1980/81",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1980/81",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1986-87-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1986/87",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1986/87",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1992-93-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1992/93",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2018-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "2018/19",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2022-23-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "2022/23",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1950-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1950",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1950",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1951-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1951",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1951",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1952-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1952",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1952",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1953-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1953",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1953",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1955-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1955",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1955",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1956-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1956",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1956",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1960-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1960",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1960",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1966-67-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1966/67",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1966/67",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1972-73-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1972/73",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1972/73",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1974-75-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1974/75",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1974/75",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1975-76-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1975/76",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1975/76",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1976-77-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1976/77",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1976/77",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1979-80-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1979/80",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1979/80",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1985-86-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1985/86",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1985/86",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1989-90-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1989/90",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1989/90",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2001-02-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "2001/02",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2007-08-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "2007/08",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2009-10-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "2009/10",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1990-91-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2002bd6df6593d93"
+      },
+      "metric": "title",
+      "seasonLabel": "1990/91",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1990/91",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-1993-94-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_92bb6d67924cd807"
+      },
+      "metric": "title",
+      "seasonLabel": "1993/94",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2020-21-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_92bb6d67924cd807"
+      },
+      "metric": "title",
+      "seasonLabel": "2020/21",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2016-17-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_41ebaba154d3ac64"
+      },
+      "metric": "title",
+      "seasonLabel": "2016/17",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2023-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fa665ea348e218c"
+      },
+      "metric": "title",
+      "seasonLabel": "2023/24",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2024-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fa665ea348e218c"
+      },
+      "metric": "title",
+      "seasonLabel": "2024/25",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superiore-2025-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fa665ea348e218c"
+      },
+      "metric": "title",
+      "seasonLabel": "2025/26",
+      "competitionId": "alb-superiore",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albachamp.html",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1948-49-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1948/49",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1948/49",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1949-50-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1949/50",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1949/50",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1957-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1957",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1957",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1958-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1958",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1958",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1961-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1961",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1961",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1963-64-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1963/64",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1963/64",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1965-66-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1965/66",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1965/66",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1967-68-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1967/68",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1967/68",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1969-70-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1969/70",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1969/70",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1972-73-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1972/73",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1972/73",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1979-80-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1979/80",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1979/80",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1990-91-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1990/91",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1990/91",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1992-93-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1992/93",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1992/93",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1996-97-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "1996/97",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1996/97",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2003-04-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "2003/04",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2003/04",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1950-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1950",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1950",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1951-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1951",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1951",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1952-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1952",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1952",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1953-54-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1953/54",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1953/54",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1954-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1954",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1954",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1960-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1960",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1960",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1970-71-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1970/71",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1970/71",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1973-74-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1973/74",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1973/74",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1977-78-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1977/78",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1977/78",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1981-82-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1981/82",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1981/82",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1988-89-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1988/89",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1988/89",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1989-90-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1989/90",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1989/90",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2002-03-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "2002/03",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2002/03",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2024-25-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "2024/25",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2024/25",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2025-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "2025/26",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1962-63-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1962/63",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1962/63",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1975-76-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1975/76",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1975/76",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1976-77-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1976/77",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1976/77",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1982-83-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1982/83",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1982/83",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1983-84-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1983/84",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1983/84",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1985-86-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1985/86",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1985/86",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1993-94-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1993/94",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1993/94",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1995-96-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1995/96",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1995/96",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1998-99-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1998/99",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1998/99",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2000-01-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2000/01",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2000/01",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2001-02-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2001/02",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2001/02",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2005-06-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2005/06",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2005/06",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2010-11-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2010/11",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2010/11",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2011-12-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2011/12",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2011/12",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2016-17-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2016/17",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2016/17",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1964-65-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "1964/65",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1964/65",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1971-72-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "1971/72",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1971/72",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1978-79-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "1978/79",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1978/79",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1980-81-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "1980/81",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1980/81",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1986-87-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "1986/87",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1986/87",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2007-08-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "2007/08",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2007/08",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2020-21-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "2020/21",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2020/21",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2021-22-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "2021/22",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2021/22",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1984-85-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2002bd6df6593d93"
+      },
+      "metric": "title",
+      "seasonLabel": "1984/85",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1984/85",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1987-88-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2002bd6df6593d93"
+      },
+      "metric": "title",
+      "seasonLabel": "1987/88",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1987/88",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2008-09-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2002bd6df6593d93"
+      },
+      "metric": "title",
+      "seasonLabel": "2008/09",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2008/09",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2013-14-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2002bd6df6593d93"
+      },
+      "metric": "title",
+      "seasonLabel": "2013/14",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2013/14",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1994-95-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_92bb6d67924cd807"
+      },
+      "metric": "title",
+      "seasonLabel": "1994/95",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1994/95",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-1999-00-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_92bb6d67924cd807"
+      },
+      "metric": "title",
+      "seasonLabel": "1999/00",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "1999/00",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2004-05-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_92bb6d67924cd807"
+      },
+      "metric": "title",
+      "seasonLabel": "2004/05",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2004/05",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2019-20-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_92bb6d67924cd807"
+      },
+      "metric": "title",
+      "seasonLabel": "2019/20",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2019/20",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2006-07-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_1e67c941213c6cc8"
+      },
+      "metric": "title",
+      "seasonLabel": "2006/07",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2006/07",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2009-10-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_1e67c941213c6cc8"
+      },
+      "metric": "title",
+      "seasonLabel": "2009/10",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2009/10",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2012-13-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4273a1e5b941f279"
+      },
+      "metric": "title",
+      "seasonLabel": "2012/13",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2012/13",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2014-15-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4273a1e5b941f279"
+      },
+      "metric": "title",
+      "seasonLabel": "2014/15",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2014/15",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2015-16-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_41ebaba154d3ac64"
+      },
+      "metric": "title",
+      "seasonLabel": "2015/16",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2015/16",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2018-19-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_41ebaba154d3ac64"
+      },
+      "metric": "title",
+      "seasonLabel": "2018/19",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2018/19",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2017-18-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "2017/18",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2017/18",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2022-23-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fa665ea348e218c"
+      },
+      "metric": "title",
+      "seasonLabel": "2022/23",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2022/23",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa-2023-24-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fa665ea348e218c"
+      },
+      "metric": "title",
+      "seasonLabel": "2023/24",
+      "competitionId": "alb-kupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albacuphist.html",
+            "edition": "2023/24",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-1989-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "1989",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "1989",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2008-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "2008",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2008",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2025-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "2025",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2025",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-1990-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2002bd6df6593d93"
+      },
+      "metric": "title",
+      "seasonLabel": "1990",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "1990",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-1991-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_2002bd6df6593d93"
+      },
+      "metric": "title",
+      "seasonLabel": "1991",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "1991",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-1994-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "1994",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "1994",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2000-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2000",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2000",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2002-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2002",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2002",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2003-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2003",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2003",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2005-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2005",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2005",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2006-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2006",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2006",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2007-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2007",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2007",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2009-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2009",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2009",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2011-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2011",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2011",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2012-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2012",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2012",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2017-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2017",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2017",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2022-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_d80ed43e92c3b54b"
+      },
+      "metric": "title",
+      "seasonLabel": "2022",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2022",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-1998-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "1998",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "1998",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2001-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_c1de11829486063f"
+      },
+      "metric": "title",
+      "seasonLabel": "2001",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2001",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2004-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "2004",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2004",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2019-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "2019",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2019",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2023-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_6315e7b60d566396"
+      },
+      "metric": "title",
+      "seasonLabel": "2023",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2023",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2010-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_1e67c941213c6cc8"
+      },
+      "metric": "title",
+      "seasonLabel": "2010",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2010",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2013-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "2013",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2013",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2014-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "2014",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2014",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2018-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_17bb7f5cd083105c"
+      },
+      "metric": "title",
+      "seasonLabel": "2018",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2018",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2015-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4273a1e5b941f279"
+      },
+      "metric": "title",
+      "seasonLabel": "2015",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2015",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2016-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_41ebaba154d3ac64"
+      },
+      "metric": "title",
+      "seasonLabel": "2016",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2016",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2020-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_92bb6d67924cd807"
+      },
+      "metric": "title",
+      "seasonLabel": "2020",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2020",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2021-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_92bb6d67924cd807"
+      },
+      "metric": "title",
+      "seasonLabel": "2021",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2021",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa-2024-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_0fa665ea348e218c"
+      },
+      "metric": "title",
+      "seasonLabel": "2024",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://www.rsssf.org/tablesa/albasupcuphist.html",
+            "edition": "2024",
+            "consultedAt": "2026-12-29",
+            "confidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare-2025-26-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_4273a1e5b941f279"
+      },
+      "metric": "title",
+      "seasonLabel": "2025/26",
+      "competitionId": "alb-pare",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://fshf.org/sq/kategoria-e-pare-laci-shpallet-kampion-vendos-goli-i-minutave-shtese-ne-korce/",
+            "edition": "2025/26",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "unlinked": [
+    {
+      "competitionId": "alb-superiore",
+      "club": "SK Elbasani",
+      "seasonLabel": "1983/84",
+      "url": "https://www.rsssf.org/tablesa/albachamp.html"
+    },
+    {
+      "competitionId": "alb-superiore",
+      "club": "SK Elbasani",
+      "seasonLabel": "2005/06",
+      "url": "https://www.rsssf.org/tablesa/albachamp.html"
+    },
+    {
+      "competitionId": "alb-kupa",
+      "club": "Tirana",
+      "seasonLabel": "1939",
+      "url": "https://www.rsssf.org/tablesa/albacuphist.html"
+    },
+    {
+      "competitionId": "alb-kupa",
+      "club": "SK Elbasani",
+      "seasonLabel": "1974/75",
+      "url": "https://www.rsssf.org/tablesa/albacuphist.html"
+    },
+    {
+      "competitionId": "alb-kupa",
+      "club": "SK Elbasani",
+      "seasonLabel": "1991/92",
+      "url": "https://www.rsssf.org/tablesa/albacuphist.html"
+    },
+    {
+      "competitionId": "alb-kupa",
+      "club": "Apolonia",
+      "seasonLabel": "1997/98",
+      "url": "https://www.rsssf.org/tablesa/albacuphist.html"
+    },
+    {
+      "competitionId": "alb-superkupa",
+      "club": "SK Elbasani",
+      "seasonLabel": "1992",
+      "url": "https://www.rsssf.org/tablesa/albasupcuphist.html"
+    }
+  ],
+  "excludedFromSave": [
+    {
+      "id": "alb-superkupa-2026-title",
+      "subject": {
+        "kind": "club",
+        "clubId": "c_041c0b88ae3aff81"
+      },
+      "metric": "title",
+      "seasonLabel": "2026",
+      "competitionId": "alb-superkupa",
+      "fact": {
+        "status": "known",
+        "value": 1,
+        "sources": [
+          {
+            "url": "https://fshf.org/sq/dinamo-city-triumfon-ne-superkupen-e-shqiperise-mposht-egnatian-3-2-ne-finale/",
+            "edition": "2026",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ]
+}

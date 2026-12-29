@@ -1,0 +1,1828 @@
+{
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "countryId": "p_b4da9da75f4e782f",
+  "clubs": [
+    {
+      "clubId": "c_041c0b88ae3aff81",
+      "name": "dinamo city",
+      "divisionId": "d_14287862b24bb4bf",
+      "occurrences": 30,
+      "stadium": {
+        "sourceId": "e_911d848ffe36e1c9",
+        "name": "Elbasan Arena",
+        "estimatedCapacity": 12800,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_0fa665ea348e218c",
+      "name": "kf egnatia",
+      "divisionId": "d_14287862b24bb4bf",
+      "occurrences": 30,
+      "stadium": {
+        "sourceId": "e_9de4e114fe9217c4",
+        "name": "Egnatia Arena",
+        "estimatedCapacity": 4267,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_e9f8f97de49545fb",
+      "name": "af elbasani",
+      "divisionId": "d_14287862b24bb4bf",
+      "occurrences": 28,
+      "stadium": {
+        "sourceId": "e_911d848ffe36e1c9",
+        "name": "Elbasan Arena",
+        "estimatedCapacity": 12800,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_4273a1e5b941f279",
+      "name": "kf laci",
+      "divisionId": "d_14287862b24bb4bf",
+      "occurrences": 20,
+      "stadium": {
+        "sourceId": "e_5c72dfb56da944b0",
+        "name": "Stadiumi Laçi",
+        "estimatedCapacity": 2271,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_6315e7b60d566396",
+      "name": "fk partizani",
+      "divisionId": "d_14287862b24bb4bf",
+      "occurrences": 25,
+      "stadium": {
+        "sourceId": "e_3a5713ef798c008c",
+        "name": "Arena e Demave",
+        "estimatedCapacity": 3959,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_17bb7f5cd083105c",
+      "name": "kf skenderbeu",
+      "divisionId": "d_14287862b24bb4bf",
+      "occurrences": 23,
+      "stadium": {
+        "sourceId": "e_4db626956321639f",
+        "name": "Stadiumi Skënderbeu",
+        "estimatedCapacity": 5800,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_92bb6d67924cd807",
+      "name": "kf teuta",
+      "divisionId": "d_14287862b24bb4bf",
+      "occurrences": 22,
+      "stadium": {
+        "sourceId": "e_4f55bcb90b61ef7c",
+        "name": "Stadiumi Niko Dovana",
+        "estimatedCapacity": 12040,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_d80ed43e92c3b54b",
+      "name": "kf tirana",
+      "divisionId": "d_14287862b24bb4bf",
+      "occurrences": 22,
+      "stadium": {
+        "sourceId": "e_65224e72be0a14ec",
+        "name": "Stadiumi Selman Stërmasi",
+        "estimatedCapacity": 7308,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_c1de11829486063f",
+      "name": "kf vllaznia",
+      "divisionId": "d_14287862b24bb4bf",
+      "occurrences": 26,
+      "stadium": {
+        "sourceId": "e_3554eb6202e4d480",
+        "name": "Stadiumi Loro Boriçi",
+        "estimatedCapacity": 16022,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_2b88041c9c8a5182",
+      "name": "kf vora",
+      "divisionId": "d_14287862b24bb4bf",
+      "aliases": [
+        "FK Vora"
+      ],
+      "occurrences": 20,
+      "stadium": {
+        "sourceId": "e_bc7f7fa2acd1ae55",
+        "name": "Stadiumi Vora",
+        "estimatedCapacity": 1436,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_1e67c941213c6cc8",
+      "name": "ks besa",
+      "divisionId": "d_f32a2132c0b76839",
+      "occurrences": 19,
+      "stadium": {
+        "sourceId": "e_a605ea5ee0fb72a5",
+        "name": "Stadiumi Besa",
+        "estimatedCapacity": 8000,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_d26875f546b30feb",
+      "name": "ks beselidhja",
+      "divisionId": "d_f32a2132c0b76839",
+      "occurrences": 16,
+      "stadium": {
+        "sourceId": "e_dd5ffe783e10e196",
+        "name": "Stadiumi Brian Filipi",
+        "estimatedCapacity": 5000,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_4faf3b98a8f7f1dd",
+      "name": "ks burreli",
+      "divisionId": "d_f32a2132c0b76839",
+      "occurrences": 16,
+      "stadium": {
+        "sourceId": "e_e0c92e9f95c5b5cd",
+        "name": "Stadiumi Liri Ballabani",
+        "estimatedCapacity": 3000,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_a41f9f7d9e4599d1",
+      "name": "kf bylis",
+      "divisionId": "d_f32a2132c0b76839",
+      "occurrences": 20,
+      "stadium": {
+        "sourceId": "e_0b2c96def2a80066",
+        "name": "Stadiumi Adush Muça",
+        "estimatedCapacity": 5200,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_2002bd6df6593d93",
+      "name": "flamurtari",
+      "divisionId": "d_f32a2132c0b76839",
+      "occurrences": 18,
+      "stadium": {
+        "sourceId": "e_0726a1202bd3793a",
+        "name": "Stadiumi Flamurtari",
+        "estimatedCapacity": 8500,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_e1fd02f058b40b13",
+      "name": "kf iliria",
+      "divisionId": "d_f32a2132c0b76839",
+      "occurrences": 24,
+      "stadium": {
+        "sourceId": "e_ac1de98c9e5aefae",
+        "name": "Stadiumi Redi Maloku",
+        "estimatedCapacity": 3000,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_739fa86ce638aee5",
+      "name": "kastrioti",
+      "divisionId": "d_f32a2132c0b76839",
+      "occurrences": 17,
+      "stadium": {
+        "sourceId": "e_b41e7d4318d5534a",
+        "name": "Stadiumi Kastrioti",
+        "estimatedCapacity": 8400,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_7558a3d3a8eae5e0",
+      "name": "ks korabi",
+      "divisionId": "d_f32a2132c0b76839",
+      "occurrences": 22,
+      "stadium": {
+        "sourceId": "e_588c4bf2170972cb",
+        "name": "Stadiumi Korabi",
+        "estimatedCapacity": 6000,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_41ebaba154d3ac64",
+      "name": "fk kukesi",
+      "divisionId": "d_f32a2132c0b76839",
+      "occurrences": 18,
+      "stadium": {
+        "sourceId": "e_dcc7fb0b66460c06",
+        "name": "Zeqir Ymeri Stadium",
+        "estimatedCapacity": 5000,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_0861fe4718e7eb5c",
+      "name": "kf oriku",
+      "divisionId": "d_f32a2132c0b76839",
+      "occurrences": 16,
+      "stadium": {
+        "sourceId": "e_73f968b293c8e0ff",
+        "name": "Petro Ruci Stadium",
+        "estimatedCapacity": 2000,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_291392b85fa0353a",
+      "name": "ks pogradeci",
+      "divisionId": "d_f32a2132c0b76839",
+      "occurrences": 16,
+      "stadium": {
+        "sourceId": "e_d600151458c61337",
+        "name": "Gjorgji Kyçyku Stadium",
+        "estimatedCapacity": 10000,
+        "verification": "pending"
+      }
+    },
+    {
+      "clubId": "c_0b9128ca3965a84b",
+      "name": "kf sopoti",
+      "divisionId": "d_f32a2132c0b76839",
+      "occurrences": 16,
+      "stadium": {
+        "sourceId": "e_5bc025d629c7cc61",
+        "name": "Stadiumi Sopoti",
+        "estimatedCapacity": 3000,
+        "verification": "pending"
+      }
+    }
+  ],
+  "decisions": [],
+  "screening": {
+    "method": "nome normalizado, sem fusão ou decisão de pessoa",
+    "pairs": [
+      {
+        "ids": [
+          "j_03eb23e3998293bf",
+          "j_4f1c2b20baf71017"
+        ],
+        "name": "Edmir Sali",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_9e44c5a228829fa7",
+          "j_4bb2b55a78f22fac"
+        ],
+        "name": "Erion Hoxhallari",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_33ede9b77bcfecdd",
+          "j_7d1194109948e249"
+        ],
+        "name": "Lorran",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CM"
+        ]
+      },
+      {
+        "ids": [
+          "j_7505501d4efed04a",
+          "j_df5564567aafb0c8"
+        ],
+        "name": "Faton Neziri",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CM"
+        ]
+      },
+      {
+        "ids": [
+          "j_7505501d4efed04a",
+          "j_331d88f203dc3d7c"
+        ],
+        "name": "Faton Neziri",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_7505501d4efed04a",
+          "j_f9f0c40b35a1f088"
+        ],
+        "name": "Faton Neziri",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CAM"
+        ]
+      },
+      {
+        "ids": [
+          "j_efaab8e154898eaf",
+          "j_5b82b9b98b27fccc"
+        ],
+        "name": "Ibrahim Alhassan",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CDM"
+        ]
+      },
+      {
+        "ids": [
+          "j_efaab8e154898eaf",
+          "j_d90604dd77e67f08"
+        ],
+        "name": "Ibrahim Alhassan",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_efaab8e154898eaf",
+          "j_6bb4d10d5cac4d3c"
+        ],
+        "name": "Ibrahim Alhassan",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "RB"
+        ]
+      },
+      {
+        "ids": [
+          "j_d6a1a1f7d64d13dc",
+          "j_1c2d88a5726725ef"
+        ],
+        "name": "Ibrahim Mustapha",
+        "sameBirthDate": false,
+        "positions": [
+          "CM",
+          "CF"
+        ]
+      },
+      {
+        "ids": [
+          "j_2ba97ce7b460628e",
+          "j_910c8e40b29d6629"
+        ],
+        "name": "Florenc Farruku",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "LB"
+        ]
+      },
+      {
+        "ids": [
+          "j_f89185dd5784b8e3",
+          "j_9ec42514d50da831"
+        ],
+        "name": "Hekuran Berisha",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "LW"
+        ]
+      },
+      {
+        "ids": [
+          "j_62f9a4ba809bfdb9",
+          "j_78fd10d92a78e136"
+        ],
+        "name": "Levan Tandilashvili",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_442ce5448a5d667e",
+          "j_dba60c508e0ff3c3"
+        ],
+        "name": "Bruno Puja",
+        "sameBirthDate": false,
+        "positions": [
+          "LB",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_8aff586889b0993d",
+          "j_5b3dbb4eb49a60c4"
+        ],
+        "name": "Eneo Bitri",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CAM"
+        ]
+      },
+      {
+        "ids": [
+          "j_79e101b660271873",
+          "j_e784dc6c947fb626"
+        ],
+        "name": "Numan Ajetovikj",
+        "sameBirthDate": false,
+        "positions": [
+          "CDM",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_616ea0983b7dbfb3",
+          "j_0380537e0cc06333"
+        ],
+        "name": "Edison Ndreca",
+        "sameBirthDate": false,
+        "positions": [
+          "CDM",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_301bd1838fefa6e1",
+          "j_51285c8035588fdc"
+        ],
+        "name": "Ledio Beqja",
+        "sameBirthDate": false,
+        "positions": [
+          "CDM",
+          "CM"
+        ]
+      },
+      {
+        "ids": [
+          "j_c1b3b43772303843",
+          "j_a08cc4c317702058"
+        ],
+        "name": "Ibrahim Diabate",
+        "sameBirthDate": false,
+        "positions": [
+          "CDM",
+          "RW"
+        ]
+      },
+      {
+        "ids": [
+          "j_b903de2d20790e1d",
+          "j_4ea3bb492232571a"
+        ],
+        "name": "Karim Loukili",
+        "sameBirthDate": false,
+        "positions": [
+          "CF",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_4e6c091a541a0567",
+          "j_15e3db125d8675f8"
+        ],
+        "name": "Igor Aleksovski",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CF"
+        ]
+      },
+      {
+        "ids": [
+          "j_4e6c091a541a0567",
+          "j_d5a90c50e94ef4bd"
+        ],
+        "name": "Igor Aleksovski",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_8cd7b7fc574ac2a5",
+          "j_d1f67b75b76d1ecf"
+        ],
+        "name": "Bruno Lulaj",
+        "sameBirthDate": false,
+        "positions": [
+          "LB",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_8cd7b7fc574ac2a5",
+          "j_a3b11e17cd2441ee"
+        ],
+        "name": "Bruno Lulaj",
+        "sameBirthDate": false,
+        "positions": [
+          "LB",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_5512de6148fdef3e",
+          "j_646ca970b4c9c806"
+        ],
+        "name": "Samuel Nongoh",
+        "sameBirthDate": false,
+        "positions": [
+          "RM",
+          "RW"
+        ]
+      },
+      {
+        "ids": [
+          "j_8791fff4c583c9fe",
+          "j_da0688068d90a608"
+        ],
+        "name": "Ardit Deliu",
+        "sameBirthDate": false,
+        "positions": [
+          "CM",
+          "RM"
+        ]
+      },
+      {
+        "ids": [
+          "j_a41f62bbb9a34e47",
+          "j_886105b4936c9fd9"
+        ],
+        "name": "Atdhe Mazari",
+        "sameBirthDate": false,
+        "positions": [
+          "RM",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_a41f62bbb9a34e47",
+          "j_23c47b5770b4db38"
+        ],
+        "name": "Atdhe Mazari",
+        "sameBirthDate": false,
+        "positions": [
+          "RM",
+          "CM"
+        ]
+      },
+      {
+        "ids": [
+          "j_836ec703b3ea9a4f",
+          "j_d6f1b7f82cc98673"
+        ],
+        "name": "Ardit Nikaj",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "RM"
+        ]
+      },
+      {
+        "ids": [
+          "j_861750c143ccff3a",
+          "j_c3f11c67aeca375c"
+        ],
+        "name": "Mario Dajsinani",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_716fca901e24ed4d",
+          "j_8f4b4ca8d91a9c6e"
+        ],
+        "name": "Endri Dema",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "RB"
+        ]
+      },
+      {
+        "ids": [
+          "j_4f0eadc3ac8cf685",
+          "j_50c301b81b28dbe3"
+        ],
+        "name": "Ajdi Dajko",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_1ad89c1ce4a28e1e",
+          "j_5c27594e62596684"
+        ],
+        "name": "Paulo Buxhelaj",
+        "sameBirthDate": false,
+        "positions": [
+          "LB",
+          "LB"
+        ]
+      },
+      {
+        "ids": [
+          "j_9f3a9489f19ca1e2",
+          "j_a2295ef7038f028c"
+        ],
+        "name": "Klejdi Daci",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "RW"
+        ]
+      },
+      {
+        "ids": [
+          "j_b0e380d2ac0ae484",
+          "j_bddb6e50cb726c42"
+        ],
+        "name": "Ardit Krymi",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CDM"
+        ]
+      },
+      {
+        "ids": [
+          "j_12b8164c5b9100b0",
+          "j_84183ab347903702"
+        ],
+        "name": "Amadou Traoré",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "LM"
+        ]
+      },
+      {
+        "ids": [
+          "j_1dbb3eb6ac0e4388",
+          "j_143130e562d8d458"
+        ],
+        "name": "Agan Mjaki",
+        "sameBirthDate": false,
+        "positions": [
+          "LW",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_50e4df38f9554611",
+          "j_e4f64743ead28916"
+        ],
+        "name": "Altin Bytyçi",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "RB"
+        ]
+      },
+      {
+        "ids": [
+          "j_835381fc56b1ac0e",
+          "j_14ec742c0cbf1c04"
+        ],
+        "name": "Maguette Gueye",
+        "sameBirthDate": true,
+        "positions": [
+          "CDM",
+          "CDM"
+        ]
+      },
+      {
+        "ids": [
+          "j_a6a1f33b7692be25",
+          "j_23035e0469e18105"
+        ],
+        "name": "Arinaldo Rrapaj",
+        "sameBirthDate": false,
+        "positions": [
+          "LM",
+          "CF"
+        ]
+      },
+      {
+        "ids": [
+          "j_3f8002475362c87c",
+          "j_6a4ea8f00ba3cca6"
+        ],
+        "name": "Gjelbrim Taipi",
+        "sameBirthDate": false,
+        "positions": [
+          "CAM",
+          "CDM"
+        ]
+      },
+      {
+        "ids": [
+          "j_3f8002475362c87c",
+          "j_a2ca5abbc69d9ba9"
+        ],
+        "name": "Gjelbrim Taipi",
+        "sameBirthDate": false,
+        "positions": [
+          "CAM",
+          "CM"
+        ]
+      },
+      {
+        "ids": [
+          "j_3f8002475362c87c",
+          "j_feff2e4d1ca2aa52"
+        ],
+        "name": "Gjelbrim Taipi",
+        "sameBirthDate": false,
+        "positions": [
+          "CAM",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_d084b36accb58a1d",
+          "j_0b2f15b28979927d"
+        ],
+        "name": "Redon Ismaili",
+        "sameBirthDate": false,
+        "positions": [
+          "RM",
+          "CM"
+        ]
+      },
+      {
+        "ids": [
+          "j_da34a6950a9847d2",
+          "j_74f32167c5439786"
+        ],
+        "name": "Besar Gudjufi",
+        "sameBirthDate": false,
+        "positions": [
+          "RM",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_ada2d45ae55d6219",
+          "j_5bfcabf390f448d4"
+        ],
+        "name": "Mohanad Mando",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "LW"
+        ]
+      },
+      {
+        "ids": [
+          "j_0b624841338f7f8d",
+          "j_b6356a42bf643edc"
+        ],
+        "name": "Agim Zeka",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "LW"
+        ]
+      },
+      {
+        "ids": [
+          "j_0b624841338f7f8d",
+          "j_918ab2982cf64b3f"
+        ],
+        "name": "Agim Zeka",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "RW"
+        ]
+      },
+      {
+        "ids": [
+          "j_b3a594635494aecf",
+          "j_d116a20a88b69e1d"
+        ],
+        "name": "Elvis Prençi",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_7047aa0add2a9450",
+          "j_bc7a5fe97d985fc1"
+        ],
+        "name": "Dean Liço",
+        "sameBirthDate": false,
+        "positions": [
+          "CM",
+          "LB"
+        ]
+      },
+      {
+        "ids": [
+          "j_691913f42589c640",
+          "j_9b8734df28082bbe"
+        ],
+        "name": "Ermir Rashica",
+        "sameBirthDate": false,
+        "positions": [
+          "CM",
+          "CM"
+        ]
+      },
+      {
+        "ids": [
+          "j_691913f42589c640",
+          "j_196e1590ccc557e8"
+        ],
+        "name": "Ermir Rashica",
+        "sameBirthDate": false,
+        "positions": [
+          "CM",
+          "CF"
+        ]
+      },
+      {
+        "ids": [
+          "j_3ca625bf57585e45",
+          "j_0a905655018d2754"
+        ],
+        "name": "Bismark Charles",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "CF"
+        ]
+      },
+      {
+        "ids": [
+          "j_4510427b7d8e6caf",
+          "j_ea92c1db0e2f96f3"
+        ],
+        "name": "Angelo Tafas",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_4510427b7d8e6caf",
+          "j_881e4edab456b0a4"
+        ],
+        "name": "Angelo Tafas",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_5026bd071bd2b44d",
+          "j_931f582c65bf1d77"
+        ],
+        "name": "Gentian Selmani",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_5026bd071bd2b44d",
+          "j_99bef138319b3fd1"
+        ],
+        "name": "Gentian Selmani",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_db9d9bdd73bb29a3",
+          "j_719385afd22afa13"
+        ],
+        "name": "Blerim Kotobelli",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "LB"
+        ]
+      },
+      {
+        "ids": [
+          "j_db9d9bdd73bb29a3",
+          "j_df16725f5ba5fbec"
+        ],
+        "name": "Blerim Kotobelli",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_2039a9de7b79ba9e",
+          "j_f29e653df16016d5"
+        ],
+        "name": "Florjan Përgjoni",
+        "sameBirthDate": false,
+        "positions": [
+          "RB",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_a8cefc6fc8327fd5",
+          "j_b40b004bc7d52a9c"
+        ],
+        "name": "I. Kone",
+        "sameBirthDate": false,
+        "positions": [
+          "CAM",
+          "CM"
+        ]
+      },
+      {
+        "ids": [
+          "j_067723ac9db55383",
+          "j_9dbae7ba2631bef5"
+        ],
+        "name": "Ibrahima Dione",
+        "sameBirthDate": false,
+        "positions": [
+          "CDM",
+          "LW"
+        ]
+      },
+      {
+        "ids": [
+          "j_227480e29902e820",
+          "j_39884aa2b50130fc"
+        ],
+        "name": "Albano Aleksi",
+        "sameBirthDate": false,
+        "positions": [
+          "LM",
+          "CDM"
+        ]
+      },
+      {
+        "ids": [
+          "j_529ec222db1f483c",
+          "j_9f3a9489f19ca1e2"
+        ],
+        "name": "Klejdi Daci",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_529ec222db1f483c",
+          "j_a2295ef7038f028c"
+        ],
+        "name": "Klejdi Daci",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "RW"
+        ]
+      },
+      {
+        "ids": [
+          "j_931f582c65bf1d77",
+          "j_99bef138319b3fd1"
+        ],
+        "name": "Gentian Selmani",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_101b1a76b08ea81f",
+          "j_1e5346c737fe4ad4"
+        ],
+        "name": "Qëndrim Ismajli",
+        "sameBirthDate": false,
+        "positions": [
+          "CAM",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_f25f920e507f440a",
+          "j_a4bce220b7787e8d"
+        ],
+        "name": "regi Lushkja",
+        "sameBirthDate": false,
+        "positions": [
+          "CAM",
+          "RM"
+        ]
+      },
+      {
+        "ids": [
+          "j_86e6eb992aad1944",
+          "j_0fd5f8b90f30efed"
+        ],
+        "name": "Tomislav Kiš",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "CM"
+        ]
+      },
+      {
+        "ids": [
+          "j_a7464a00b14e285c",
+          "j_ecfbf79a13227c89"
+        ],
+        "name": "Drilon Hazrollaj",
+        "sameBirthDate": true,
+        "positions": [
+          "RW",
+          "RW"
+        ]
+      },
+      {
+        "ids": [
+          "j_4a7be3437a1dbbbc",
+          "j_bb9612c8fc15a4ea"
+        ],
+        "name": "Florent Hasani",
+        "sameBirthDate": false,
+        "positions": [
+          "RW",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_4a7be3437a1dbbbc",
+          "j_42c629f5fc095942"
+        ],
+        "name": "Florent Hasani",
+        "sameBirthDate": false,
+        "positions": [
+          "RW",
+          "LW"
+        ]
+      },
+      {
+        "ids": [
+          "j_a33ee4cd4a4327b9",
+          "j_fe6188fafc8fe316"
+        ],
+        "name": "Kristal Abazaj",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_6a6a8773a1a59259",
+          "j_9ef2da1aae387eb5"
+        ],
+        "name": "Jasmin Čeliković",
+        "sameBirthDate": false,
+        "positions": [
+          "RB",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_ac75cd4f58f46754",
+          "j_acc053ed248b7d99"
+        ],
+        "name": "Geralb Smajli",
+        "sameBirthDate": false,
+        "positions": [
+          "RB",
+          "LB"
+        ]
+      },
+      {
+        "ids": [
+          "j_8a7211a42bda69fc",
+          "j_423904683e3ce5fb"
+        ],
+        "name": "Cristian Dros",
+        "sameBirthDate": false,
+        "positions": [
+          "CDM",
+          "CM"
+        ]
+      },
+      {
+        "ids": [
+          "j_952345d68d8d4827",
+          "j_fb92ca1701fa5e62"
+        ],
+        "name": "Sherif Kallaku",
+        "sameBirthDate": false,
+        "positions": [
+          "RM",
+          "RM"
+        ]
+      },
+      {
+        "ids": [
+          "j_87fc6c37195a71f0",
+          "j_9cd2aa30280528d1"
+        ],
+        "name": "Valentino Murataj",
+        "sameBirthDate": false,
+        "positions": [
+          "CM",
+          "LM"
+        ]
+      },
+      {
+        "ids": [
+          "j_04307187d7c4b0a8",
+          "j_e27f5fa5f8e8b4b0"
+        ],
+        "name": "Rrok Toma",
+        "sameBirthDate": false,
+        "positions": [
+          "RW",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_1d38eaf13a1c71ed",
+          "j_49cf81d82979149d"
+        ],
+        "name": "Shkëlzen Ruçi",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_50ec4fcbfa12fe57",
+          "j_c94ff3362e55d4e5"
+        ],
+        "name": "Klajdi Kuka",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_5c56d2518b8a8ae2",
+          "j_998d6efb7a78239c"
+        ],
+        "name": "Sodiq Atanda",
+        "sameBirthDate": false,
+        "positions": [
+          "RB",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_cd7079f7b62d7c0c",
+          "j_80f41e6a3bed1d21"
+        ],
+        "name": "Serjan Repaj",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_0bd7e7158ad0371f",
+          "j_8fd433461de6daec"
+        ],
+        "name": "Klevis Lushaku",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CM"
+        ]
+      },
+      {
+        "ids": [
+          "j_4c6671a939668e6d",
+          "j_d264deb20bb8a8ff"
+        ],
+        "name": "Dajan Shehi",
+        "sameBirthDate": false,
+        "positions": [
+          "CAM",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_0f3b266c4577b64c",
+          "j_67a268cd0a8f3bec"
+        ],
+        "name": "Franci Lala",
+        "sameBirthDate": false,
+        "positions": [
+          "RW",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_1a157bead254e510",
+          "j_f6181e1ad053d027"
+        ],
+        "name": "Xheis Bardhi",
+        "sameBirthDate": false,
+        "positions": [
+          "CF",
+          "RW"
+        ]
+      },
+      {
+        "ids": [
+          "j_5d8ec86358b0a6d6",
+          "j_cfc7c46b8b492791"
+        ],
+        "name": "Mustafe Abdullahu",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "LB"
+        ]
+      },
+      {
+        "ids": [
+          "j_565e6745d64355e1",
+          "j_716fca901e24ed4d"
+        ],
+        "name": "Endri Dema",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_565e6745d64355e1",
+          "j_8f4b4ca8d91a9c6e"
+        ],
+        "name": "Endri Dema",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "RB"
+        ]
+      },
+      {
+        "ids": [
+          "j_9a4458cef586ed08",
+          "j_7aab8488e98f8790"
+        ],
+        "name": "Indrit Prodani",
+        "sameBirthDate": false,
+        "positions": [
+          "LM",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_9976009dda23b7f1",
+          "j_d6a30fde7765235b"
+        ],
+        "name": "Redon Dragoshi",
+        "sameBirthDate": false,
+        "positions": [
+          "LM",
+          "RB"
+        ]
+      },
+      {
+        "ids": [
+          "j_60e2b58d57d84032",
+          "j_aabbac15cfe0526e"
+        ],
+        "name": "Erald Hyseni",
+        "sameBirthDate": false,
+        "positions": [
+          "CM",
+          "LM"
+        ]
+      },
+      {
+        "ids": [
+          "j_a65e4ae1816d316e",
+          "j_5ba30d4c592da7aa"
+        ],
+        "name": "Oniks Grezda",
+        "sameBirthDate": false,
+        "positions": [
+          "LM",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_9a26c241e4ec8626",
+          "j_aa6bc078dabcc973"
+        ],
+        "name": "Ruben Danaj",
+        "sameBirthDate": false,
+        "positions": [
+          "RW",
+          "CM"
+        ]
+      },
+      {
+        "ids": [
+          "j_4459326f292905e8",
+          "j_446182b83c506546"
+        ],
+        "name": "Aldrit Oshafi",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_ffbc0b58369ebb2d",
+          "j_88b6c20787e85366"
+        ],
+        "name": "Ardit Topalaj",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "RB"
+        ]
+      },
+      {
+        "ids": [
+          "j_3ac2512b63b99af2",
+          "j_7cf37dd1bf614743"
+        ],
+        "name": "Aleks Dedgjonaj",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_53968f6203412026",
+          "j_9c7f21d1dc29ccc7"
+        ],
+        "name": "Matteo",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_9646ca85254c28dd",
+          "j_fc9688341074215d"
+        ],
+        "name": "Redon Danaj",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_cd449531239c5bf9",
+          "j_1eb4a029ce85ae16"
+        ],
+        "name": "Milisav Vuksanović",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_098d1dd59c4e6bfa",
+          "j_1a157bead254e510"
+        ],
+        "name": "Xheis Bardhi",
+        "sameBirthDate": false,
+        "positions": [
+          "RB",
+          "CF"
+        ]
+      },
+      {
+        "ids": [
+          "j_098d1dd59c4e6bfa",
+          "j_f6181e1ad053d027"
+        ],
+        "name": "Xheis Bardhi",
+        "sameBirthDate": false,
+        "positions": [
+          "RB",
+          "RW"
+        ]
+      },
+      {
+        "ids": [
+          "j_5552b1c76dc6a9ce",
+          "j_3228026c59cc515c"
+        ],
+        "name": "Xhonatan Lajthia",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "RW"
+        ]
+      },
+      {
+        "ids": [
+          "j_d660999f556cc994",
+          "j_81409e7cb8e008d4"
+        ],
+        "name": "Roberts Ozols",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_a3b11e17cd2441ee",
+          "j_d1f67b75b76d1ecf"
+        ],
+        "name": "Bruno Lulaj",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_29f6e8faff2e46c5",
+          "j_ed4ea185f6fd26a4"
+        ],
+        "name": "Tomás Castro",
+        "sameBirthDate": true,
+        "positions": [
+          "ST",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_6f1c106610623ca9",
+          "j_396f4a038127b80c"
+        ],
+        "name": "Arli Përgjoni",
+        "sameBirthDate": false,
+        "positions": [
+          "RM",
+          "CDM"
+        ]
+      },
+      {
+        "ids": [
+          "j_7fbf398f97c3ffbc",
+          "j_e605ab9998b32160"
+        ],
+        "name": "Faisal Charwetey",
+        "sameBirthDate": false,
+        "positions": [
+          "LW",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_57577eb1ead2e20a",
+          "j_b0d75913beff6f3e"
+        ],
+        "name": "Stivi Frashëri",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_314f7ebaceb3c6e5",
+          "j_987aed5a8441d1f1"
+        ],
+        "name": "Alessandro Kacbufi",
+        "sameBirthDate": false,
+        "positions": [
+          "RB",
+          "CDM"
+        ]
+      },
+      {
+        "ids": [
+          "j_0221e55c04fd5bbe",
+          "j_18a84d3db64d3d67"
+        ],
+        "name": "Skerdi Xhixho",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_9b2998e2cf2e9800",
+          "j_7d02108903dc0a0e"
+        ],
+        "name": "Irgi Kasalla",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_ea92c1db0e2f96f3",
+          "j_881e4edab456b0a4"
+        ],
+        "name": "Angelo Tafas",
+        "sameBirthDate": false,
+        "positions": [
+          "GK",
+          "GK"
+        ]
+      },
+      {
+        "ids": [
+          "j_1014999279988b8a",
+          "j_db9d9bdd73bb29a3"
+        ],
+        "name": "Blerim Kotobelli",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_1014999279988b8a",
+          "j_719385afd22afa13"
+        ],
+        "name": "Blerim Kotobelli",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "LB"
+        ]
+      },
+      {
+        "ids": [
+          "j_1014999279988b8a",
+          "j_df16725f5ba5fbec"
+        ],
+        "name": "Blerim Kotobelli",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "CB"
+        ]
+      },
+      {
+        "ids": [
+          "j_1d7ff9f0106ce5c5",
+          "j_ecd73b82e464e900"
+        ],
+        "name": "Kleandro Lleshi",
+        "sameBirthDate": false,
+        "positions": [
+          "CDM",
+          "CDM"
+        ]
+      },
+      {
+        "ids": [
+          "j_20bf57db466e479c",
+          "j_5b5db31e4ac948f4"
+        ],
+        "name": "Mmesoma Umejiego",
+        "sameBirthDate": false,
+        "positions": [
+          "LW",
+          "ST"
+        ]
+      },
+      {
+        "ids": [
+          "j_753a8b934fc028d0",
+          "j_6d0f405ec4a45135"
+        ],
+        "name": "Ardit Hoxhaj",
+        "sameBirthDate": false,
+        "positions": [
+          "RB",
+          "RW"
+        ]
+      },
+      {
+        "ids": [
+          "j_f669fa89ad529153",
+          "j_664a739a9e7e5285"
+        ],
+        "name": "Vangjel Zguro",
+        "sameBirthDate": false,
+        "positions": [
+          "CB",
+          "LB"
+        ]
+      },
+      {
+        "ids": [
+          "j_21b896f17cc1ef40",
+          "j_9e2c8e4084a7f99c"
+        ],
+        "name": "Festim Krasniqi",
+        "sameBirthDate": false,
+        "positions": [
+          "RW",
+          "CM"
+        ]
+      },
+      {
+        "ids": [
+          "j_21b896f17cc1ef40",
+          "j_62b0a2101cab7a51"
+        ],
+        "name": "Festim Krasniqi",
+        "sameBirthDate": false,
+        "positions": [
+          "RW",
+          "RM"
+        ]
+      },
+      {
+        "ids": [
+          "j_73d2aa928819f5a6",
+          "j_c3ea59d5d1416ae6"
+        ],
+        "name": "Edison",
+        "sameBirthDate": false,
+        "positions": [
+          "ST",
+          "CM"
+        ]
+      }
+    ]
+  },
+  "playerHistory": {
+    "coverage": 464,
+    "statistics": null,
+    "reason": "Sem série individual verificada anterior ao save."
+  },
+  "externalReferenceReview": [
+    {
+      "occurrenceId": "j_835381fc56b1ac0e",
+      "player": "Maguette Gueye",
+      "externalId": "74881",
+      "related": [
+        "j_14ec742c0cbf1c04"
+      ],
+      "status": "pending",
+      "evidence": [
+        "Racing registra a chegada do Partizani em 22/08/2024. Verificar vínculo global antes da ativação.",
+        "https://www.realracingclub.es/maguette-gueye-2026"
+      ]
+    },
+    {
+      "occurrenceId": "j_a7464a00b14e285c",
+      "player": "Drilon Hazrollaj",
+      "externalId": "78778",
+      "related": [
+        "j_ecfbf79a13227c89"
+      ],
+      "status": "pending",
+      "evidence": [
+        "Malisheva antecedeu o Rapid. Empréstimo ao Tirana em 2026. Conferir corte global.",
+        "https://agerpres.ro/sport/2026/07/26/x--1579399"
+      ]
+    },
+    {
+      "occurrenceId": "j_29f6e8faff2e46c5",
+      "player": "Tomás Castro",
+      "externalId": "267861",
+      "related": [
+        "j_ed4ea185f6fd26a4"
+      ],
+      "status": "pending",
+      "evidence": [
+        "Bylis 2025/26 indica Tomás Pais Neto Sarmento Castro, 13/03/1999. A referência recebida aponta 18/09/2004. Não reutilizar automaticamente.",
+        "https://www.zerozero.pt/jogador/tomas-castro/166233?epoca_id=155"
+      ]
+    },
+    {
+      "occurrenceId": "j_37633858547e53b8",
+      "player": "Abdul Yakubu",
+      "externalId": "248788",
+      "related": [
+        "j_f7c587d80acd20da",
+        "j_08304a7c7e31fedd",
+        "j_1a65d8668ed18212"
+      ],
+      "status": "pending",
+      "evidence": [
+        "Iliria tem registro como Abdul Yakubu. A referência 248788 também ocorre como Abdul-Aziz Yakubu na China e Abdul Aziz em dois clubes da Indonésia. Identidade não confirmada.",
+        "https://www.flashscore.com/player/yakubu-abdul/foYJPctp/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1415 @@
+{
+  "schemaVersion": "futebas-sports-catalog-v1",
+  "sourceCatalogSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "confederations": [
+    {
+      "id": "uefa",
+      "name": "UEFA",
+      "evidence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/nationalassociations/alb/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "associations": [
+    {
+      "id": "fshf",
+      "name": "Federata Shqiptare e Futbollit",
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/nationalassociations/alb/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "memberCountryIds": {
+        "status": "confirmed",
+        "value": [
+          "p_b4da9da75f4e782f"
+        ],
+        "sources": [
+          {
+            "url": "https://www.uefa.com/nationalassociations/alb/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.uefa.com/nationalassociations/alb/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "countryAssociationMappings": [
+    {
+      "countryId": "p_b4da9da75f4e782f",
+      "associationId": {
+        "status": "confirmed",
+        "value": "fshf",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/nationalassociations/alb/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "competitions": [
+    {
+      "id": "alb-superiore",
+      "name": "Abissnet Superiore",
+      "scope": "national",
+      "kind": "league",
+      "countryId": "p_b4da9da75f4e782f",
+      "associationId": {
+        "status": "confirmed",
+        "value": "fshf",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/nationalassociations/alb/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/nationalassociations/alb/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-pare",
+      "name": "Kategoria e Parë",
+      "scope": "national",
+      "kind": "league",
+      "countryId": "p_b4da9da75f4e782f",
+      "associationId": {
+        "status": "confirmed",
+        "value": "fshf",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/nationalassociations/alb/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/nationalassociations/alb/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://fshf.org/app/uploads/2025/08/Rregullore-e-Veprimtarise-Sportive-Kategoria-e-Pare-2026-2027-OK.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-kupa",
+      "name": "Kupa e Shqipërisë",
+      "scope": "national",
+      "kind": "national_cup",
+      "countryId": "p_b4da9da75f4e782f",
+      "associationId": {
+        "status": "confirmed",
+        "value": "fshf",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/nationalassociations/alb/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/nationalassociations/alb/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "alb-superkupa",
+      "name": "Superkupa e Shqipërisë",
+      "scope": "national",
+      "kind": "super_cup",
+      "countryId": "p_b4da9da75f4e782f",
+      "associationId": {
+        "status": "confirmed",
+        "value": "fshf",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/nationalassociations/alb/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "confederationId": {
+        "status": "confirmed",
+        "value": "uefa",
+        "sources": [
+          {
+            "url": "https://www.uefa.com/nationalassociations/alb/",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      },
+      "existence": {
+        "status": "confirmed",
+        "value": "real",
+        "sources": [
+          {
+            "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+            "edition": "2026/27",
+            "consultedAt": "2026-12-29",
+            "confidence": "high"
+          }
+        ]
+      }
+    }
+  ],
+  "editions": [
+    {
+      "id": "alb-superiore-2026",
+      "competitionId": "alb-superiore",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-08-22",
+          "sources": [
+            {
+              "url": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-09",
+          "sources": [
+            {
+              "url": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-07-01",
+              "endDate": "2026-08-31"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-01",
+              "endDate": "2027-02-01"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://legal.fifa.com/en/associations/ALB/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "pending",
+          "ownerTask": "DAT-001",
+          "missing": "Conferir datas por fase e remarcações"
+        }
+      },
+      "divisionLevel": {
+        "countryId": "p_b4da9da75f4e782f",
+        "pyramidLevel": 1,
+        "sourceDivisionRecordIds": [
+          "d_14287862b24bb4bf"
+        ]
+      },
+      "participantRoutes": [
+        {
+          "id": "alb-superiore-entrada",
+          "slots": 10,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_14287862b24bb4bf"
+          }
+        }
+      ],
+      "format": "round_robin",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Fase regular",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "regular-g",
+              "name": "Fase regular"
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 3,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "goal_difference",
+              "goals_for",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "as_published"
+          }
+        },
+        {
+          "id": "top",
+          "name": "Play-off",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "top-g",
+              "name": "Play-off"
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 2,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "goal_difference",
+              "head_to_head_goals_for",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "as_published"
+          }
+        },
+        {
+          "id": "bottom",
+          "name": "Play-out",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "bottom-g",
+              "name": "Play-out"
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 3,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "goal_difference",
+              "head_to_head_goals_for",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "as_published"
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "regular",
+          "toPhaseId": "top",
+          "advancingEntrants": 6,
+          "selection": {
+            "kind": "table_positions",
+            "positions": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "fromPhaseId": "regular",
+          "toPhaseId": "bottom",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "table_positions",
+            "positions": [
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "relegation",
+          "from": {
+            "countryId": "p_b4da9da75f4e782f",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_14287862b24bb4bf"
+            ]
+          },
+          "to": {
+            "countryId": "p_b4da9da75f4e782f",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_f32a2132c0b76839"
+            ]
+          },
+          "count": 2,
+          "selector": {
+            "kind": "annual_aggregate_places",
+            "places": [
+              9,
+              10
+            ]
+          },
+          "evidence": {
+            "status": "pending",
+            "ownerTask": "DAT-001",
+            "missing": "Confirmar leitura das posições finais do grupo de permanência como 9º e 10º nacionais. Preservar 10/12 conforme decisão de Lucas de 29/12/2026. Modelo de referência FSHF 2025/26."
+          }
+        }
+      ],
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "pending",
+          "ownerTask": "DAT-001",
+          "missing": "Calibração econômica e conversão monetária"
+        }
+      },
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "pending",
+        "ownerTask": "DAT-001",
+        "missing": "Validar janelas e exceções por etapa"
+      },
+      "sources": [
+        {
+          "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://fshf.org/wp-content/uploads/2024/08/Rregullore-e-Aktivitetit-Abissnet-Superiore-2025-2026.pdf#page=26",
+          "edition": "2025/26",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "alb-pare-2026",
+      "competitionId": "alb-pare",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-09-05",
+          "sources": [
+            {
+              "url": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-02",
+          "sources": [
+            {
+              "url": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-07-01",
+              "endDate": "2026-08-31"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-01",
+              "endDate": "2027-02-01"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://legal.fifa.com/en/associations/ALB/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "pending",
+          "ownerTask": "DAT-001",
+          "missing": "Conferir datas por fase e remarcações"
+        }
+      },
+      "divisionLevel": {
+        "countryId": "p_b4da9da75f4e782f",
+        "pyramidLevel": 2,
+        "sourceDivisionRecordIds": [
+          "d_f32a2132c0b76839"
+        ]
+      },
+      "participantRoutes": [
+        {
+          "id": "alb-pare-entrada",
+          "slots": 12,
+          "source": {
+            "kind": "catalog_division",
+            "sourceDivisionRecordId": "d_f32a2132c0b76839"
+          }
+        }
+      ],
+      "format": "mixed",
+      "phases": [
+        {
+          "id": "regular",
+          "name": "Fase regular",
+          "format": "round_robin",
+          "groups": [
+            {
+              "id": "regular-g",
+              "name": "Fase regular"
+            }
+          ],
+          "roundRobin": {
+            "legsPerPairing": 3,
+            "pointsForWin": 3,
+            "pointsForDraw": 1,
+            "pointsForLoss": 0,
+            "tiebreakers": [
+              "head_to_head_points",
+              "head_to_head_goal_difference",
+              "goal_difference",
+              "goals_for",
+              "draw_lots"
+            ],
+            "returnHomePolicy": "as_published"
+          }
+        },
+        {
+          "id": "semi",
+          "name": "Semifinais de acesso",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "semi-g",
+              "name": "Semifinais de acesso"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Rregullore-e-Veprimtarise-Sportive-Kategoria-e-Pare-2026-2027-OK.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Rregullore-e-Veprimtarise-Sportive-Kategoria-e-Pare-2026-2027-OK.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Rregullore-e-Veprimtarise-Sportive-Kategoria-e-Pare-2026-2027-OK.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Final de acesso",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final de acesso"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Rregullore-e-Veprimtarise-Sportive-Kategoria-e-Pare-2026-2027-OK.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Rregullore-e-Veprimtarise-Sportive-Kategoria-e-Pare-2026-2027-OK.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Rregullore-e-Veprimtarise-Sportive-Kategoria-e-Pare-2026-2027-OK.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "regular",
+          "toPhaseId": "semi",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "table_positions",
+            "positions": [
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "fromPhaseId": "semi",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [
+        {
+          "direction": "promotion",
+          "from": {
+            "countryId": "p_b4da9da75f4e782f",
+            "pyramidLevel": 2,
+            "sourceDivisionRecordIds": [
+              "d_f32a2132c0b76839"
+            ]
+          },
+          "to": {
+            "countryId": "p_b4da9da75f4e782f",
+            "pyramidLevel": 1,
+            "sourceDivisionRecordIds": [
+              "d_14287862b24bb4bf"
+            ]
+          },
+          "count": 2,
+          "selector": {
+            "kind": "regular_table_places",
+            "places": [
+              1,
+              2
+            ]
+          },
+          "evidence": {
+            "status": "confirmed",
+            "sources": [
+              {
+                "url": "https://fshf.org/app/uploads/2025/08/Rregullore-e-Veprimtarise-Sportive-Kategoria-e-Pare-2026-2027-OK.pdf",
+                "edition": "2026/27",
+                "consultedAt": "2026-12-29",
+                "confidence": "high"
+              }
+            ]
+          }
+        }
+      ],
+      "leagueAwards": {
+        "paymentTiming": "edition_end",
+        "byFinalPosition": {
+          "status": "pending",
+          "ownerTask": "DAT-001",
+          "missing": "Calibração econômica e conversão monetária"
+        }
+      },
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "pending",
+        "ownerTask": "DAT-001",
+        "missing": "Validar janelas e exceções por etapa"
+      },
+      "sources": [
+        {
+          "url": "https://fshf.org/app/uploads/2025/08/Rregullore-e-Veprimtarise-Sportive-Kategoria-e-Pare-2026-2027-OK.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "alb-kupa-2026",
+      "competitionId": "alb-kupa",
+      "seasonLabel": "2026/27",
+      "calendar": {
+        "kind": "cross_year",
+        "startYear": 2026,
+        "endYear": 2027,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-09-16",
+          "sources": [
+            {
+              "url": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2027-05-12",
+          "sources": [
+            {
+              "url": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-07-01",
+              "endDate": "2026-08-31"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-01",
+              "endDate": "2027-02-01"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://legal.fifa.com/en/associations/ALB/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "pending",
+          "ownerTask": "DAT-001",
+          "missing": "Conferir datas por fase e remarcações"
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "alb-kupa-entrada",
+          "slots": "all",
+          "source": {
+            "kind": "all_country_catalog_clubs",
+            "countryId": "p_b4da9da75f4e782f",
+            "approvalRef": "official-scope-19.1"
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "first",
+          "name": "Primeira fase do jogo",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "first-g",
+              "name": "Primeira fase do jogo"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "r16",
+          "name": "Oitavas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "r16-g",
+              "name": "Oitavas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "qf",
+          "name": "Quartas",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "qf-g",
+              "name": "Quartas"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sf",
+          "name": "Semifinais",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "sf-g",
+              "name": "Semifinais"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 2,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [
+        {
+          "fromPhaseId": "first",
+          "toPhaseId": "r16",
+          "advancingEntrants": 6,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "r16",
+          "toPhaseId": "qf",
+          "advancingEntrants": 8,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "qf",
+          "toPhaseId": "sf",
+          "advancingEntrants": 4,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        },
+        {
+          "fromPhaseId": "sf",
+          "toPhaseId": "final",
+          "advancingEntrants": 2,
+          "selection": {
+            "kind": "phase_winners"
+          }
+        }
+      ],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "cupAwards": {
+        "perWin": {
+          "status": "pending",
+          "ownerTask": "DAT-001",
+          "missing": "Calibração econômica e conversão monetária"
+        },
+        "byPhaseAdvance": {
+          "status": "pending",
+          "ownerTask": "DAT-001",
+          "missing": "Calibração econômica e conversão monetária"
+        }
+      },
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "pending",
+        "ownerTask": "DAT-001",
+        "missing": "Validar janelas e exceções por etapa"
+      },
+      "sources": [
+        {
+          "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-miraton-datat-e-nisjes-se-aktiviteteve-kombetare-per-sezonin-futbollistik-2026-2027/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "id": "alb-superkupa-2026",
+      "competitionId": "alb-superkupa",
+      "seasonLabel": "2026",
+      "calendar": {
+        "kind": "annual",
+        "startYear": 2026,
+        "endYear": 2026,
+        "officialStart": {
+          "status": "confirmed",
+          "value": "2026-12-27",
+          "sources": [
+            {
+              "url": "https://fshf.org/sq/dinamo-city-triumfon-ne-superkupen-e-shqiperise-mposht-egnatian-3-2-ne-finale/",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "officialEnd": {
+          "status": "confirmed",
+          "value": "2026-12-27",
+          "sources": [
+            {
+              "url": "https://fshf.org/sq/dinamo-city-triumfon-ne-superkupen-e-shqiperise-mposht-egnatian-3-2-ne-finale/",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "transferWindows": {
+          "status": "confirmed",
+          "value": [
+            {
+              "name": "Verão",
+              "startDate": "2026-07-01",
+              "endDate": "2026-08-31"
+            },
+            {
+              "name": "Inverno",
+              "startDate": "2027-01-01",
+              "endDate": "2027-02-01"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://legal.fifa.com/en/associations/ALB/snapshot",
+              "edition": "2026/27",
+              "consultedAt": "2026-12-29",
+              "confidence": "high"
+            }
+          ]
+        },
+        "phasePeriods": {
+          "status": "pending",
+          "ownerTask": "DAT-001",
+          "missing": "Conferir datas por fase e remarcações"
+        }
+      },
+      "participantRoutes": [
+        {
+          "id": "alb-superkupa-entrada",
+          "slots": 2,
+          "source": {
+            "kind": "club_ids",
+            "clubIds": [
+              "c_0fa665ea348e218c",
+              "c_041c0b88ae3aff81"
+            ]
+          }
+        }
+      ],
+      "format": "knockout",
+      "phases": [
+        {
+          "id": "final",
+          "name": "Final",
+          "format": "knockout",
+          "groups": [
+            {
+              "id": "final-g",
+              "name": "Final"
+            }
+          ],
+          "knockout": {
+            "legsPerTie": 1,
+            "extraTime": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "penalties": {
+              "status": "confirmed",
+              "value": true,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            },
+            "awayGoals": {
+              "status": "confirmed",
+              "value": false,
+              "sources": [
+                {
+                  "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+                  "edition": "2026/27",
+                  "consultedAt": "2026-12-29",
+                  "confidence": "high"
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "transitions": [],
+      "qualifications": [],
+      "promotionRelegation": [],
+      "cupAwards": {
+        "perWin": {
+          "status": "pending",
+          "ownerTask": "DAT-001",
+          "missing": "Calibração econômica e conversão monetária"
+        },
+        "byPhaseAdvance": {
+          "status": "pending",
+          "ownerTask": "DAT-001",
+          "missing": "Calibração econômica e conversão monetária"
+        }
+      },
+      "discipline": {
+        "yellowCardsForSuspension": 3,
+        "redCardSuspensionMatches": 1,
+        "secondYellowDismissalSuspensionMatches": 1,
+        "suspensionCompetitionScope": "same_competition",
+        "secondYellowDismissalCountsTowardAggregate": false,
+        "secondYellowDismissalPreservesPriorBalance": true,
+        "directRedPreservesPriorYellowBalance": true,
+        "resetYellowCountWhenThresholdReached": true,
+        "resetAtEditionStart": true,
+        "resetAtPhaseChange": false,
+        "approvedBy": "D01"
+      },
+      "substitutions": {
+        "status": "pending",
+        "ownerTask": "DAT-001",
+        "missing": "Validar janelas e exceções por etapa"
+      },
+      "sources": [
+        {
+          "url": "https://fshf.org/app/uploads/2025/08/Abisnet-Superiore-Rregullore-e-Veprimtarise-Sportive-2026-2027.pdf",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        },
+        {
+          "url": "https://fshf.org/sq/dinamo-city-triumfon-ne-superkupen-e-shqiperise-mposht-egnatian-3-2-ne-finale/",
+          "edition": "2026/27",
+          "consultedAt": "2026-12-29",
+          "confidence": "high"
+        }
+      ]
+    }
+  ],
+  "history": []
+}

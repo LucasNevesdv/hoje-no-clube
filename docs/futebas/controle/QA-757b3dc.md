@@ -303,3 +303,7 @@ Todos os 16 IDs autorizados têm um caso antes e depois, com código, evidência
 - **Cobertura do catálogo.** A Série A e a Bundesliga foram consultadas em carreiras oficiais descartáveis. Os cenários de copa externa, competição secundária e intercontinental foram verificados com fixture persistida. A ausência de dados dessas edições nos saves oficiais da amostra permanece registrada. [Relatório](../../entregas/TASK-028.md)
 
 - **Revisão final em 5ced10b.** O segundo parecer independente foi favorável após 16 cenários Chromium. A CI #126, no SHA exato, passou 538 testes Vitest e 46 Chromium, incluindo os dois achados do Sol e o fallback de escudos. O navegador registrou zero 5xx inesperado. As duas suítes ordinárias locais passaram 46 cenários cada. [Parecer final](../../entregas/evidencias/TASK-028/sol-rodada2.md) · [Actions #126](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52377899981)
+
+## DAT-001 · Albânia · 29/12/2026
+
+[Checkpoint](../../entregas/DAT-001.md). Validação local do contrato, controle negativo de ID e conservação de 10 + 12 clubes nas duas saídas da repescagem passaram. Resultado real da Supercopa 2026 isolado para evitar crédito duplo. Quatro referências FC em investigação. Integração PostgreSQL e virada no motor pendentes.

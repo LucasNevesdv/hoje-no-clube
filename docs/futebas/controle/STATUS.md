@@ -115,7 +115,7 @@ TASK-017 (entrega funcional de elenco e ficha) e TASK-018.1 receberam aceite exp
 | TASK-074 | NAO_INICIADA | — | — |
 | TASK-075 | NAO_INICIADA | — | — |
 | TASK-076 | NAO_INICIADA | — | — |
-| DAT-001 | NAO_INICIADA | — | — |
+| DAT-001 | EM_ANDAMENTO | [Albânia](../../entregas/DAT-001.md) | 10 + 12 clubes preservados. Integração pendente. |
 | DAT-002 | NAO_INICIADA | — | — |
 | DAT-003 | NAO_INICIADA | — | — |
 | DAT-004 | NAO_INICIADA | — | — |
