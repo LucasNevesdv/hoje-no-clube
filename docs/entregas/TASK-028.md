@@ -48,6 +48,14 @@ O código e as evidências da candidata `5ced10b809d818a9ef12ad72e183f67512a98b2
 
 O **revisor independente GPT-6.2 Sol**, modelo `gpt-6.2-sol`, emitiu [parecer favorável vinculado ao mesmo SHA](evidencias/TASK-028/sol-rodada2.md). Além das provas da equipe, reconciliou classificação e copa com consultas próprias, conferiu escudos oficiais após reordenar 20 clubes, validou avanço com GET esportivo retido e passou 16 cenários Chromium no reteste. A primeira rodada bloqueou a entrega por dois defeitos de navegação e pela premissa do teste de escudos. Os reparos passaram na repetição independente e na CI #126.
 
+## Revisão corretiva R3 · PC T, 29/12/2026
+
+A revisão externa encontrou uma divergência entre a janela de uma partida adiada e o filtro do calendário, uma final única rotulada como ida e uma ficha de copa que levava ao diretório nacional. O QA reproduziu os três casos no SHA publicado da R2. O quarto achado era a orientação de iniciar um worker adicional. O supervisor já inicia os três componentes.
+
+A R3 aplica a interseção da janela antes da paginação, deriva o rótulo da regra da fase e navega com os dados da edição recebida do backend. O jogador pode voltar à origem ou abrir diretamente o torneio. As provas incluem liga oficial, copas sintéticas persistidas pelo agendador, banco local isolado e Chromium.
+
+[Reprodução anterior](evidencias/TASK-028/r3/reproducao.md) · [Matriz de regressão e capturas](evidencias/TASK-028/r3/qa-matriz.md) · [Supervisor e comparação de desempenho](evidencias/TASK-028/r3/supervisor-e-desempenho.md)
+
 ## Como experimentar no PC T
 
 Abra `C:\w\t028r3` no VS Code. Com a configuração de desenvolvimento local do [guia de ambiente](../ambiente-local.md), rode `npm run dev` nesse diretório e acesse `http://127.0.0.1:5173`. O supervisor inicia a API, o frontend e o worker que processa a criação da carreira e o avanço do dia. Para encerrar os três processos, pressione Ctrl+C nesse terminal. A TASK-028 utiliza a migration 0084 da R4.
@@ -55,5 +63,5 @@ Abra `C:\w\t028r3` no VS Code. Com a configuração de desenvolvimento local do 
 Na R2, os QAs de prova foram isolados e o checkout original em `C:\Pj\FUTEBAS`, a árvore da R4 e os saves pessoais foram preservados.
 
 - TASK-027 `APROVADA`, com aceite pessoal no commit documental separado `077668c27e7fb54ff7157e6c3798adb0a79e4ffd`.
-- TASK-028 `PRONTA_PARA_REVISAO`, com aceite pessoal em aberto.
+- TASK-028 R3 `EM_ANDAMENTO`, com aceite pessoal em aberto.
 - TASK-029 `NAO_INICIADA`.

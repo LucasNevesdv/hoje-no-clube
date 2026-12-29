@@ -1,0 +1,410 @@
+{
+  "baseline": "a2bd022",
+  "candidateProduct": "9d82e1a",
+  "database": {
+    "version": "18.7",
+    "port": 55428,
+    "cluster": "7724405684746170900",
+    "clubs": 3326,
+    "players": 78405,
+    "baseMatches": 8232
+  },
+  "clock": [
+    {
+      "order": "R2→R3",
+      "R2": [
+        {
+          "date": "2027-07-30",
+          "cashCents": "18442900000",
+          "revision": "60",
+          "backendJobToCommitMs": 169,
+          "atomicMs": 60.3,
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "commitMs": 0.5,
+          "clickToUsableMs": 396.1,
+          "clickToPreviewsMs": 446.5,
+          "summaryRequests": 1
+        },
+        {
+          "date": "2027-07-31",
+          "cashCents": "19522865000",
+          "revision": "699",
+          "backendJobToCommitMs": 3068,
+          "atomicMs": 2947.7,
+          "readMs": 1688.3,
+          "calculationMs": 517.1,
+          "writeMs": 665.1,
+          "commitMs": 53.2,
+          "clickToUsableMs": 3283.3,
+          "clickToPreviewsMs": 3311.6,
+          "summaryRequests": 1
+        },
+        {
+          "date": "2027-08-01",
+          "cashCents": "19522865000",
+          "revision": "701",
+          "backendJobToCommitMs": 175,
+          "atomicMs": 31.4,
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "commitMs": 0.5,
+          "clickToUsableMs": 380.7,
+          "clickToPreviewsMs": 420.2,
+          "summaryRequests": 1
+        }
+      ],
+      "R3": [
+        {
+          "date": "2027-07-30",
+          "cashCents": "18442900000",
+          "revision": "60",
+          "backendJobToCommitMs": 276,
+          "atomicMs": 91,
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "commitMs": 0.5,
+          "clickToUsableMs": 540.5,
+          "clickToPreviewsMs": 611.2,
+          "summaryRequests": 1
+        },
+        {
+          "date": "2027-07-31",
+          "cashCents": "19522865000",
+          "revision": "699",
+          "backendJobToCommitMs": 4395,
+          "atomicMs": 4198.7,
+          "readMs": 2446.5,
+          "calculationMs": 873.6,
+          "writeMs": 735.7,
+          "commitMs": 103.6,
+          "clickToUsableMs": 4607.6,
+          "clickToPreviewsMs": 4613.4,
+          "summaryRequests": 1
+        },
+        {
+          "date": "2027-08-01",
+          "cashCents": "19522865000",
+          "revision": "701",
+          "backendJobToCommitMs": 345,
+          "atomicMs": 37.7,
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "commitMs": 0.5,
+          "clickToUsableMs": 592.8,
+          "clickToPreviewsMs": 647.6,
+          "summaryRequests": 1
+        }
+      ]
+    },
+    {
+      "order": "R3→R2",
+      "R2": [
+        {
+          "date": "2027-07-30",
+          "cashCents": "18442900000",
+          "revision": "60",
+          "backendJobToCommitMs": 352,
+          "atomicMs": 88,
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "commitMs": 0.5,
+          "clickToUsableMs": 594.9,
+          "clickToPreviewsMs": 653.2,
+          "summaryRequests": 1
+        },
+        {
+          "date": "2027-07-31",
+          "cashCents": "19522865000",
+          "revision": "699",
+          "backendJobToCommitMs": 3682,
+          "atomicMs": 3512.5,
+          "readMs": 2081.2,
+          "calculationMs": 654.5,
+          "writeMs": 655.2,
+          "commitMs": 87.6,
+          "clickToUsableMs": 3814.5,
+          "clickToPreviewsMs": 3866.9,
+          "summaryRequests": 1
+        },
+        {
+          "date": "2027-08-01",
+          "cashCents": "19522865000",
+          "revision": "701",
+          "backendJobToCommitMs": 303,
+          "atomicMs": 31.5,
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "commitMs": 0.5,
+          "clickToUsableMs": 533.8,
+          "clickToPreviewsMs": 573.3,
+          "summaryRequests": 1
+        }
+      ],
+      "R3": [
+        {
+          "date": "2027-07-30",
+          "cashCents": "18442900000",
+          "revision": "60",
+          "backendJobToCommitMs": 422,
+          "atomicMs": 85.3,
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "commitMs": 0.8,
+          "clickToUsableMs": 711.3,
+          "clickToPreviewsMs": 768.6,
+          "summaryRequests": 1
+        },
+        {
+          "date": "2027-07-31",
+          "cashCents": "19522865000",
+          "revision": "699",
+          "backendJobToCommitMs": 3524,
+          "atomicMs": 3416.1,
+          "readMs": 1973.3,
+          "calculationMs": 672.2,
+          "writeMs": 644.9,
+          "commitMs": 87.7,
+          "clickToUsableMs": 3814,
+          "clickToPreviewsMs": 3856.3,
+          "summaryRequests": 1
+        },
+        {
+          "date": "2027-08-01",
+          "cashCents": "19522865000",
+          "revision": "701",
+          "backendJobToCommitMs": 132,
+          "atomicMs": 32.7,
+          "readMs": 0,
+          "calculationMs": 0,
+          "writeMs": 0,
+          "commitMs": 0.5,
+          "clickToUsableMs": 274,
+          "clickToPreviewsMs": 319.1,
+          "summaryRequests": 1
+        }
+      ]
+    }
+  ],
+  "reads": {
+    "R2": {
+      "summary": {
+        "selects": 8,
+        "transactionCalls": 10,
+        "wallMs": 66.26,
+        "clubLookupBatchSizes": [
+          6
+        ]
+      },
+      "calendar-page-1": {
+        "selects": 5,
+        "transactionCalls": 7,
+        "wallMs": 13.82,
+        "total": 15,
+        "items": 1,
+        "clubLookupBatchSizes": [
+          2
+        ]
+      },
+      "calendar-page-20": {
+        "selects": 5,
+        "transactionCalls": 7,
+        "wallMs": 11.17,
+        "total": 15,
+        "items": 15,
+        "clubLookupBatchSizes": [
+          16
+        ]
+      },
+      "calendar-page-50": {
+        "selects": 5,
+        "transactionCalls": 7,
+        "wallMs": 14.66,
+        "total": 15,
+        "items": 15,
+        "clubLookupBatchSizes": [
+          16
+        ]
+      },
+      "calendar-filtered": {
+        "selects": 5,
+        "transactionCalls": 7,
+        "wallMs": 16.64,
+        "total": 1,
+        "items": 1,
+        "clubLookupBatchSizes": [
+          2
+        ]
+      },
+      "league-reference-1": {
+        "selects": 8,
+        "transactionCalls": 10,
+        "wallMs": 29.34,
+        "total": 306,
+        "items": 1,
+        "clubLookupBatchSizes": [
+          18
+        ]
+      },
+      "league-reference-20": {
+        "selects": 8,
+        "transactionCalls": 10,
+        "wallMs": 20.92,
+        "total": 306,
+        "items": 20,
+        "clubLookupBatchSizes": [
+          18
+        ]
+      },
+      "league-reference-50": {
+        "selects": 8,
+        "transactionCalls": 10,
+        "wallMs": 21.68,
+        "total": 306,
+        "items": 50,
+        "clubLookupBatchSizes": [
+          18
+        ]
+      },
+      "competition-index-1": {
+        "selects": 4,
+        "transactionCalls": 6,
+        "wallMs": 7.15,
+        "clubLookupBatchSizes": []
+      },
+      "competition-index-20": {
+        "selects": 4,
+        "transactionCalls": 6,
+        "wallMs": 5.48,
+        "clubLookupBatchSizes": []
+      },
+      "competition-index-50": {
+        "selects": 4,
+        "transactionCalls": 6,
+        "wallMs": 5.18,
+        "clubLookupBatchSizes": []
+      },
+      "match-detail": {
+        "selects": 5,
+        "transactionCalls": 7,
+        "wallMs": 8.61,
+        "clubLookupBatchSizes": [
+          2
+        ]
+      }
+    },
+    "R3": {
+      "summary": {
+        "selects": 8,
+        "transactionCalls": 10,
+        "wallMs": 92.73,
+        "clubLookupBatchSizes": [
+          6
+        ]
+      },
+      "calendar-page-1": {
+        "selects": 5,
+        "transactionCalls": 7,
+        "wallMs": 15.88,
+        "total": 15,
+        "items": 1,
+        "clubLookupBatchSizes": [
+          2
+        ]
+      },
+      "calendar-page-20": {
+        "selects": 5,
+        "transactionCalls": 7,
+        "wallMs": 20.56,
+        "total": 15,
+        "items": 15,
+        "clubLookupBatchSizes": [
+          16
+        ]
+      },
+      "calendar-page-50": {
+        "selects": 5,
+        "transactionCalls": 7,
+        "wallMs": 24.12,
+        "total": 15,
+        "items": 15,
+        "clubLookupBatchSizes": [
+          16
+        ]
+      },
+      "calendar-filtered": {
+        "selects": 5,
+        "transactionCalls": 7,
+        "wallMs": 20.69,
+        "total": 1,
+        "items": 1,
+        "clubLookupBatchSizes": [
+          2
+        ]
+      },
+      "league-reference-1": {
+        "selects": 8,
+        "transactionCalls": 10,
+        "wallMs": 30.67,
+        "total": 306,
+        "items": 1,
+        "clubLookupBatchSizes": [
+          18
+        ]
+      },
+      "league-reference-20": {
+        "selects": 8,
+        "transactionCalls": 10,
+        "wallMs": 33.37,
+        "total": 306,
+        "items": 20,
+        "clubLookupBatchSizes": [
+          18
+        ]
+      },
+      "league-reference-50": {
+        "selects": 8,
+        "transactionCalls": 10,
+        "wallMs": 34.28,
+        "total": 306,
+        "items": 50,
+        "clubLookupBatchSizes": [
+          18
+        ]
+      },
+      "competition-index-1": {
+        "selects": 4,
+        "transactionCalls": 6,
+        "wallMs": 14.4,
+        "clubLookupBatchSizes": []
+      },
+      "competition-index-20": {
+        "selects": 4,
+        "transactionCalls": 6,
+        "wallMs": 9.29,
+        "clubLookupBatchSizes": []
+      },
+      "competition-index-50": {
+        "selects": 4,
+        "transactionCalls": 6,
+        "wallMs": 11.58,
+        "clubLookupBatchSizes": []
+      },
+      "match-detail": {
+        "selects": 5,
+        "transactionCalls": 7,
+        "wallMs": 17.83,
+        "clubLookupBatchSizes": [
+          2
+        ]
+      }
+    }
+  }
+}

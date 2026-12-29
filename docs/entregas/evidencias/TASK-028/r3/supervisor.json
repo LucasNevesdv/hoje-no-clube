@@ -1,0 +1,130 @@
+{
+  "command": "npm run dev",
+  "devDatabasePort": 55438,
+  "cluster": "7724680913300882920",
+  "pgVersion": "18.7",
+  "listeners": [
+    {
+      "LocalPort": 5173,
+      "OwningProcess": 9056
+    },
+    {
+      "LocalPort": 3000,
+      "OwningProcess": 13868
+    }
+  ],
+  "tree": [
+    {
+      "pid": 5488,
+      "parent": 9360,
+      "name": "node.exe",
+      "role": "launcher"
+    },
+    {
+      "pid": 21644,
+      "parent": 5488,
+      "name": "cmd.exe",
+      "role": "launcher"
+    },
+    {
+      "pid": 18040,
+      "parent": 5488,
+      "name": "cmd.exe",
+      "role": "launcher"
+    },
+    {
+      "pid": 3044,
+      "parent": 5488,
+      "name": "node.exe",
+      "role": "worker"
+    },
+    {
+      "pid": 16492,
+      "parent": 21644,
+      "name": "node.exe",
+      "role": "launcher"
+    },
+    {
+      "pid": 11700,
+      "parent": 18040,
+      "name": "node.exe",
+      "role": "launcher"
+    },
+    {
+      "pid": 20308,
+      "parent": 3044,
+      "name": "conhost.exe",
+      "role": "launcher"
+    },
+    {
+      "pid": 17728,
+      "parent": 16492,
+      "name": "conhost.exe",
+      "role": "launcher"
+    },
+    {
+      "pid": 20048,
+      "parent": 16492,
+      "name": "cmd.exe",
+      "role": "API"
+    },
+    {
+      "pid": 18736,
+      "parent": 11700,
+      "name": "conhost.exe",
+      "role": "launcher"
+    },
+    {
+      "pid": 3408,
+      "parent": 11700,
+      "name": "cmd.exe",
+      "role": "launcher"
+    },
+    {
+      "pid": 13868,
+      "parent": 20048,
+      "name": "node.exe",
+      "role": "API"
+    },
+    {
+      "pid": 19796,
+      "parent": 3408,
+      "name": "node.exe",
+      "role": "launcher"
+    },
+    {
+      "pid": 13072,
+      "parent": 13868,
+      "name": "esbuild.exe",
+      "role": "launcher"
+    },
+    {
+      "pid": 8204,
+      "parent": 19796,
+      "name": "cmd.exe",
+      "role": "frontend"
+    },
+    {
+      "pid": 9056,
+      "parent": 8204,
+      "name": "node.exe",
+      "role": "frontend"
+    }
+  ],
+  "firstRun": {
+    "before": "1 de janeiro de 2027",
+    "after": "2 de janeiro de 2027",
+    "previousFinancePreviewDate": "2027-01-01",
+    "status": 202,
+    "errors": []
+  },
+  "afterCtrlC": {
+    "listeners": 0,
+    "originalProcessesAlive": 0
+  },
+  "restart": {
+    "healthz": "ok",
+    "frontendHTTP": 200,
+    "afterSecondCtrlC": "Backend, frontend e worker encerrados."
+  }
+}
