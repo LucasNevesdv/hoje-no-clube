@@ -1,6 +1,8 @@
 # TASK-029 · Núcleo probabilístico da partida
 
-**Revisão corretiva R3 em andamento.** A rodada cobre goleiro emergencial, integridade da cronologia, sensibilidade do motor, independência das partidas e preparo agrupado com prioridade ao gestor. O aditivo mede o orçamento conjunto do avanço e a projeção de QA em PostgreSQL. [Correções esportivas](evidencias/TASK-029/r3/qa-candidata.md) · [Medição do avanço e carga simultânea](evidencias/TASK-029/r3/aditivo/carga-chromium.md) · [Fronteira de publicação testada](evidencias/TASK-029/r3/qa-aditivo/qa-astra-wire.md) · [Limites da integração](../decisoes/2026-12-29-task029-mundo-durante-a-partida.md)
+**Revisão corretiva R3 em andamento.** A rodada cobre goleiro emergencial, integridade da cronologia, sensibilidade do motor, independência das partidas e preparo agrupado com prioridade ao gestor. Na candidata agregada, o estresse de 1.663 partidas chegou ao commit e à releitura em até 1.461,1 ms na projeção de QA. O fechamento financeiro combinado com jogos permanece acima de 1.500 ms na prova pelo navegador. [Resultado consolidado no PC T](evidencias/TASK-029/r3/relatorio-pc-t.md) · [Medição do avanço e carga simultânea](evidencias/TASK-029/r3/aditivo/agregacao-ia.md) · [Limites da integração](../decisoes/2026-12-29-task029-mundo-durante-a-partida.md)
+
+O executor entrega cronologia integral na partida do gestor e resultado agregado nas partidas da IA. O formato agregado mantém placar, decisão e autoria de gols e recebe os fatos de cartões e lesões quando a regra esportiva correspondente os produzir. Os dois caminhos usam o mesmo núcleo e a mesma sequência de sorteios. [Contrato e dados da agregação](evidencias/TASK-029/r3/aditivo/agregacao-ia.md)
 
 Para executar uma demonstração técnica no checkout da entrega, use:
 

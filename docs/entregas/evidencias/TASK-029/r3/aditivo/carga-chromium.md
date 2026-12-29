@@ -17,3 +17,19 @@ O controle comparável da virada na referência `ae00d0d` mediu 325,5–515,2 ms
 A releitura confirmou os 15 avanços concluídos no PostgreSQL. Da criação do job ao evento de início, o maior intervalo foi de 292,4 ms no próprio relógio do banco. A amostra contém a espera na fila e o início do trabalho anterior ao evento.
 
 O Astra encontrou posteriormente uma lacuna de validação do conteúdo **antes** da confirmação na projeção deste SHA. Este registro mede a execução realizada e serve de comparação. A aceitação do custo da projeção exige repetir o clique com a validação prévia corrigida. [Amostras sanitizadas da candidata](avanco-combinado-022f210.json) · [Parecer do Astra](../astra-rodada-2.md)
+
+## Repetição com validação prévia e fechamento sob carga
+
+Em `07eca3f`, com a validação do conteúdo corrigida e testemunhada, a central e a projeção da virada ficaram prontas em 355,3–934,9 ms. O dia comum levou 393,5–564,1 ms e o fechamento sem partidas devidas levou 2.457,2–2.675,5 ms. Os 15 avanços foram confirmados diretamente no PostgreSQL, com zero HTTP 5xx. [Amostras sanitizadas](avanco-combinado-07eca3f.json)
+
+Em `6d94075`, cinco novas carreiras equivalentes repetiram os 15 cliques. Na virada civil observaram-se os dez jogos realmente devidos na agenda da fonte. Em 31/07/2027, a agenda oficial observada tinha zero jogos devidos. Para medir competição por CPU e banco, o mesmo conjunto de dez jogos de 01/08 rodou em paralelo ao fechamento real em uma projeção de QA separada, com a carga marcada como `qa-finance-overlap`. O catálogo, a data esportiva e a carreira ativa foram preservados. O navegador observou a central e o retorno da releitura durável no mesmo relógio de clique. Na primeira amostra de cada tipo de carga, a inicialização do cliente de QA ficou dentro do cronômetro.
+
+| Ação observada | Mínimo | Mediana | Pior | Violações |
+| --- | ---: | ---: | ---: | --- |
+| Dia comum sem jogos | 284,4 ms | 329,8 ms | 529,0 ms | 0/5 acima de 1.500 ms |
+| Virada civil e dez confrontos da agenda nativa em projeção QA | 360,2 ms | 523,6 ms | 654,9 ms | 0/5 acima de 1.500 ms |
+| Fechamento e dez jogos sobrepostos no ensaio contrafactual | 2.527,5 ms | 2.776,7 ms | 3.340,7 ms | 5/5 acima de 1.500 ms |
+
+O fechamento chegou à central em 2.527,5–3.340,7 ms sob carga. A prova esportiva chegou ao navegador antes da central nas cinco amostras, em 327,3–1.258,0 ms. A maior transação financeira foi de 2.930,5 ms incluindo 101,6 ms de commit. A leitura financeira ocupou 1.263,7–1.831,5 ms dentro da transação. O fechamento respeitou o teto histórico de 5.000 ms e a ação combinada excedeu o limite de 1.500 ms nas cinco amostras. Os 15 jobs fecharam uma etapa na data esperada e toda a carga atestada passou pelo PostgreSQL. Não houve HTTP 5xx. [Amostras com correlação de API, worker e commit](avanco-combinado-6d94075.json)
+
+Para reproduzir a sobreposição, prepare novas carreiras de QA e execute o spec de referência com `FUTEBAS_TASK029_FINANCIAL_LOAD=1` e o manifesto da projeção validada. O teste mantém separados a confirmação do avanço real e os resultados da projeção técnica de outra carreira. A publicação oficial na mesma revisão, o botão Jogar e a saída com classificação pertencem à integração posterior.

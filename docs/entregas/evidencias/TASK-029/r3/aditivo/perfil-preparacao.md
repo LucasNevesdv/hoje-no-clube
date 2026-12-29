@@ -26,3 +26,14 @@ O protótipo do aditivo também foi executado em `022f210`, com perfis sintétic
 ### Custo observado da primeira impressão de elenco
 
 Em `e8a684a`, o vínculo entre a saída do worker e o elenco autorizado introduziu uma impressão recursiva em JavaScript. Vinte pares com quatro workers e blocos de 32 mediram 2.904,7 ms de mediana e 3.693,2 ms no máximo em 1.663 jogos com recálculo das escalações. Com os 3.326 acertos no cache, a mediana ainda foi 2.461,9 ms e o máximo 2.922,3 ms. A série tornou visível a regressão em relação aos pilotos anteriores. O requisito de autenticar o elenco continua valendo na otimização seguinte. [Vinte pares](executor-qualified-20-e8a684a.json) · [Matriz de tamanhos](executor-size-matrix-e8a684a.json)
+
+### Custo da serialização dos elencos no PostgreSQL
+
+A consulta de `catalog_base_v2` agora devolve as sete colunas esportivas diretamente. A aplicação recompõe o objeto e aplica as sobrescritas do save por último. Foram preservados os filtros, a ordenação, a validação do contrato, a elegibilidade e o caminho legado `snapshot_v1`. O PostgreSQL deixou de construir um objeto JSONB por atleta para envolver valores que já eram armazenados em colunas próprias.
+
+| Passagem em leitura somente | Consulta e montagem antes | Consulta e montagem depois | Mesmo conteúdo |
+| --- | ---: | ---: | --- |
+| Piloto em 78.348 atletas dos 3.326 clubes oficiais | 2.010,0–2.150,8 ms | 1.344,3–1.362,0 ms | Digest igual nos três pares |
+| Comparação entre as duas classes publicadas no mesmo snapshot | 2.552,4–2.562,7 ms | 1.618,5–1.797,1 ms | Mesmo digest nos três pares |
+
+No piloto, a consulta de maior volume caiu de 1.822,2–1.855,6 ms para 1.146,2–1.167,4 ms. A comparação entre as classes publicadas ocorreu enquanto rodavam verificações funcionais no PC T. Isso explica a separação dos dois conjuntos de tempos. O digest `ab5dcb5bd9e89edcf97f6deaaa00427e50a576ceec3a8401754d64e5bb4434b6` abrange a mesma ordem e todo o objeto esportivo devolvido para cada atleta. O Astra acrescentou contraprovas com campos nulos, campos preenchidos, conta e revisões divergentes. [Piloto](leitura-elencos-colunas-pilot.json) · [Comparação com os dois SHAs](leitura-elencos-colunas-paired.json) · [Parecer](../astra-rodadas-6-7.md)

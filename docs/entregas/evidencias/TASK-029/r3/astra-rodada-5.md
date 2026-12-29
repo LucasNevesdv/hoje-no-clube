@@ -1,0 +1,11 @@
+# TASK-029 R3 · Quinta revisão independente
+
+O GPT-6.3 Astra conferiu o checkout separado e `origin/homologação` em `ad68ebcd72c43292b6b289f122b6fe6e5cd32026`. Passaram 81 testes focados. A rodada bloqueou a publicação técnica por um erro de typecheck no harness. [GitHub Actions #162](https://github.com/LucasNevesdv/hoje-no-clube/actions/runs/52543847410)
+
+- **R3-ASTRA-10 e 11 corrigidos.** Injetar `home`, `away` e `changes` no envelope de versões preservou a saída autorizada byte a byte. Worker e replay rejeitaram elenco ou semente divergentes. Os três pontos de cancelamento retornaram `AbortError`.
+- **R3-ASTRA-12 · S1 reproduzido na CI.** Em `backend/tests/qa/match-simulation-r3-qa-publication.ts`, o objeto `versions` da contraprova foi inferido com campos `number` e provocou sete erros a partir da linha 470. Preservar os tipos literais em `07eca3f` corrigiu a inferência sem alterar o JavaScript executado. A execução #162 pulou arquitetura, suíte, Chromium e build após a falha.
+- **Cache e dependências.** Uma passagem fria recalculou 10 escalações e a seguinte aproveitou 10 acertos. Suspender um atleta invalidou somente o clube afetado e produziu os mesmos bytes da recomputação integral. Uma volta com intervalo regulamentar de três dias ficou pendente com ida sem confirmação ou prazo insuficiente. Ao liberar a volta, a preparação recuperou o placar de 3 × 2. O revisor usou respostas controladas para isolar as dependências da agenda.
+- **Gravador lento.** Em 74 ms de espera induzida havia duas submissões, uma escrita iniciada e zero commits simulados. A prova terminou com cinco blocos e cinco commits simulados.
+- **Goleiro, cronologia e V1.** Retirada do goleiro visitante aos 37 minutos em 38 sementes produziu 121 chutes no alvo, 65 defesas e 56 gols, todos com goleiro responsável. A adulteração do substituto gerou `match_timeline_invalid`. Sem a retirada, foram 23 vitórias mandantes, 11 empates e quatro vitórias visitantes. O replay V1 de `qaBatchJob(32129)` trouxe 316 eventos com digest idêntico à referência `ae00d0d`.
+
+As sondas dessa rodada foram curtas e independentes do perfil de carga. O replay em PostgreSQL feito nas rodadas anteriores e o ensaio integrado da candidata são registrados em separado.

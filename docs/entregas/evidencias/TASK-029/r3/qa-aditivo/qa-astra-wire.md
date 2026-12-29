@@ -143,3 +143,20 @@ O corpus sintético passou a carregar a mesma projeção esportiva de `WorldMatc
 | 33 | 1.386 | 1.087.347 bytes | 830.621 bytes | 10.104 |
 
 A contraprova usou o mesmo executor direto e as mesmas sementes para os dois formatos, com casos sem gestor, gestor mandante e gestor visitante. Os resumos e cada cronologia compacta coincidiam byte a byte. A série com 33 partidas preservou o digest `fcc3978c87b463e2c265937fee6a407d3d8ad2837607d4803e3aa3ef71e45db9` e reduziu os bytes serializados em 23,6%. Esta sonda mede volume em memória. A série anterior de PostgreSQL permanece registrada com o corpus usado na época.
+
+## Qualificação do L2 na candidata publicada 07eca3f
+
+Worktree com a revisão `07eca3f1e9c96e561dedf151cae41d2725ea0ed4`. A segunda medição integrou a projeção esportiva do elenco, a prova do elenco autorizado e as restrições de runtime corrigidas. Foram cinco pares alternados com blocos de 32, quatro threads, dois gravadores e compressão LZ4 exclusiva na coluna da projeção descartável. Os pares tiveram o mesmo digest entre estratégias de escrita.
+
+| Confrontos × método | Mediana durável | Pior durável | Mediana da verificação no coordenador | Pior até releitura auditada |
+| --- | ---: | ---: | ---: | ---: |
+| 500 × UNNEST | 654,3 ms | 875,6 ms | 123,2 ms | 1.089,4 ms |
+| 500 × VALUES | 628,9 ms | 674,8 ms | 120,8 ms | 910,9 ms |
+| 1.663 × UNNEST | 1.978,0 ms | 2.089,5 ms | 422,7 ms | 2.746,6 ms |
+| 1.663 × VALUES | 2.007,7 ms | 2.055,0 ms | 423,2 ms | 2.761,0 ms |
+
+Em 500 jogos, os dez commits ficaram dentro de 1.500 ms. Em 1.663, os dez commits excederam esse valor, entre 1.914,0 e 2.089,5 ms. A carga de estresse entregou 680 blocos com atestado e zero pelo decoder no consumidor. O RSS máximo observado nos limites dos blocos foi 1.032,2 MiB e o WAL ficou entre 11.663.840 e 12.527.440 bytes para 1.663 partidas. Os tempos incluem execução, validação e gravação na projeção de QA. A ação no Chromium e o tempo do calendário têm medição separada.
+
+No recorte oficial de 01/08/2027, foram cinco pares alternados com 10 confrontos entre 20 clubes. A revisão 699 da carreira em 31/07, a origem somente leitura 55458 e o catálogo oficial coincidiram com o ensaio anterior. A preparação executou 13 consultas e a revalidação executou 6. O commit foi de 255,1 ms na primeira execução e 73,0–89,2 ms nas seguintes. A releitura auditada levou 263,0 ms na primeira execução e 77,7–94,7 ms nas seguintes. Os 20 blocos oficiais passaram pelo caminho atestado.
+
+A projeção foi gravada exclusivamente na instância QA 55450, com `fsync`, `synchronous_commit` e `full_page_writes` ativos. A conferência posterior encontrou zero contas, saves, escopos, resultados e publicações no banco de teste. A origem oficial operou somente em leitura. Os dados brutos estão em `qa-L2-07eca3f-pareado.json` e `qa-L2-07eca3f-oficial.json`.

@@ -1,0 +1,61 @@
+{
+    "mode":  "pilot",
+    "baseline":  "07eca3f1e9c96e561dedf151cae41d2725ea0ed4",
+    "candidate":  "6d940759622ff086ce25c24f7a4d9a126c3794e1",
+    "clubs":  3326,
+    "players":  78348,
+    "clusterPort":  55458,
+    "postgres":  "18.7",
+    "readOnly":  true,
+    "concurrentFunctionalTest":  false,
+    "samples":  [
+                    {
+                        "variant":  "base",
+                        "wallMs":  2010.03,
+                        "sqlMs":  1845.2613999999999,
+                        "rss":  206163968,
+                        "players":  78348,
+                        "digest":  "ab5dcb5bd9e89edcf97f6deaaa00427e50a576ceec3a8401754d64e5bb4434b6"
+                    },
+                    {
+                        "variant":  "columns",
+                        "wallMs":  1362.0207999999998,
+                        "sqlMs":  1167.4180999999999,
+                        "rss":  308875264,
+                        "players":  78348,
+                        "digest":  "ab5dcb5bd9e89edcf97f6deaaa00427e50a576ceec3a8401754d64e5bb4434b6"
+                    },
+                    {
+                        "variant":  "columns",
+                        "wallMs":  1344.3307000000004,
+                        "sqlMs":  1146.1802000000002,
+                        "rss":  339398656,
+                        "players":  78348,
+                        "digest":  "ab5dcb5bd9e89edcf97f6deaaa00427e50a576ceec3a8401754d64e5bb4434b6"
+                    },
+                    {
+                        "variant":  "base",
+                        "wallMs":  2014.2709999999997,
+                        "sqlMs":  1822.1590999999999,
+                        "rss":  340373504,
+                        "players":  78348,
+                        "digest":  "ab5dcb5bd9e89edcf97f6deaaa00427e50a576ceec3a8401754d64e5bb4434b6"
+                    },
+                    {
+                        "variant":  "base",
+                        "wallMs":  2150.7702,
+                        "sqlMs":  1855.5861999999997,
+                        "rss":  339791872,
+                        "players":  78348,
+                        "digest":  "ab5dcb5bd9e89edcf97f6deaaa00427e50a576ceec3a8401754d64e5bb4434b6"
+                    },
+                    {
+                        "variant":  "columns",
+                        "wallMs":  1361.3652000000002,
+                        "sqlMs":  1157.0849999999991,
+                        "rss":  344563712,
+                        "players":  78348,
+                        "digest":  "ab5dcb5bd9e89edcf97f6deaaa00427e50a576ceec3a8401754d64e5bb4434b6"
+                    }
+                ]
+}

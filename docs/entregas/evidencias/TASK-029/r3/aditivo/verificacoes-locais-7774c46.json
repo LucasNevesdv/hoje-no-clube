@@ -1,0 +1,61 @@
+{
+  "sha": "7774c4654de527109b000a45fa309724029e0d51",
+  "node": "v26.14.0",
+  "postgres": "18.7",
+  "tests": [
+    {
+      "mode": "vitest-fresh",
+      "inventory": {
+        "accounts": 0,
+        "saves": 0,
+        "catalogs": 0,
+        "projections": 0,
+        "migrations": 84
+      },
+      "passed": 668,
+      "skipped": 0,
+      "filesPassed": 90
+    },
+    {
+      "mode": "vitest-reuse",
+      "inventory": {
+        "accounts": 0,
+        "saves": 0,
+        "catalogs": 17,
+        "projections": 18,
+        "migrations": 84
+      },
+      "passed": 668,
+      "skipped": 0,
+      "filesPassed": 90
+    },
+    {
+      "mode": "browser-fresh",
+      "inventory": {
+        "accounts": 0,
+        "saves": 0,
+        "catalogs": 0,
+        "projections": 0,
+        "migrations": 84
+      },
+      "passed": 53,
+      "skipped": 2,
+      "httpExpected": 1,
+      "httpUnexpected": 0
+    },
+    {
+      "mode": "browser-reuse",
+      "inventory": {
+        "accounts": 15,
+        "saves": 30,
+        "catalogs": 6,
+        "projections": 7,
+        "migrations": 84
+      },
+      "passed": 53,
+      "skipped": 2,
+      "httpExpected": 1,
+      "httpUnexpected": 0
+    }
+  ]
+}
