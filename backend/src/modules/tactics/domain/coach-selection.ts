@@ -20,21 +20,21 @@ function assignment(scores:number[][]):number[] {
   const result=Array(n).fill(-1) as number[];for(let j=1;j<=m;j++)if(p[j])result[p[j]-1]=j-1;return result;
 }
 
-type AssessPosition = (player: AssessmentPlayer, position: Position) => ReturnType<typeof adaptation>;
+export type AssessPosition = (player: AssessmentPlayer, position: Position) => Pick<ReturnType<typeof adaptation>, "projectedOverall" | "role">;
 
-function cachedAssessment(): AssessPosition {
-  const byPlayer = new Map<AssessmentPlayer, Partial<Record<Position, ReturnType<typeof adaptation>>>>();
+function cachedAssessment(assess: AssessPosition): AssessPosition {
+  const byPlayer = new Map<AssessmentPlayer, Partial<Record<Position, ReturnType<AssessPosition>>>>();
   return (player, position) => {
     let row = byPlayer.get(player);
     if (!row) {
       row = {};
       byPlayer.set(player, row);
     }
-    return row[position] ??= adaptation(player, position);
+    return row[position] ??= assess(player, position);
   };
 }
 
-function score(player:AssessmentPlayer,assessed:ReturnType<typeof adaptation>,index:number):number {
+function score(player:AssessmentPlayer,assessed:ReturnType<AssessPosition>,index:number):number {
   const role=assessed.role==="primary"?9000:assessed.role==="secondary"?3500:0;
   const condition=object(player.initialState).condicao_fisica;
   const fitness=typeof condition==="number"&&Number.isFinite(condition)?Math.max(0,Math.min(100,condition)):60;
@@ -71,11 +71,12 @@ function bench(players:AssessmentPlayer[],chosen:Set<string>,assess:AssessPositi
   })].slice(0,15);
 }
 
-export function recommendLineup(input:{players:AssessmentPlayer[];rosterOrder:string[];preferredFormation:string|null;preferredStyle:string|null}):Lineup {
+export function recommendLineup(input:{players:AssessmentPlayer[];rosterOrder:string[];preferredFormation:string|null;preferredStyle:string|null},
+  assessPosition: AssessPosition = adaptation):Lineup {
   const available=input.players.filter(player=>player.clubId!==null&&player.contract!==null)
     .sort((a,b)=>a.occurrenceId.localeCompare(b.occurrenceId));
   const hasKeeper=available.some(player=>player.primaryPosition==="GK"||player.secondaryPositions.includes("GK"));
-  const assess = cachedAssessment();
+  const assess = cachedAssessment(assessPosition);
   const scores: Partial<Record<Position, number[]>> = {};
   const scoresFor = (position: Position, slots: number) => {
     const row = scores[position] ??= available.map((player, index) => player.occurrenceId.startsWith("\u0000empty-") ?

@@ -5,7 +5,7 @@ import type { SaveContext } from "../../../save-context/domain/model.js";
 import {
   WorldQueryError, type WorldClubProfile, type WorldClubSearchFilters, type WorldClubSummary,
   type WorldPage, type WorldPlayerContract, type WorldPlayerProfile, type WorldPlayerSearchFilters, type WorldPlayerSummary,
-  type WorldMatchPreparationData, type WorldPotentialEstimate, type WorldRosterPlayer, type WorldRosterResult,
+  type WorldMatchPreparationData, type WorldMatchRosterPlayer, type WorldPotentialEstimate, type WorldRosterPlayer, type WorldRosterResult,
   type WorldStandingsResult, type WorldStateReader
 } from "../../application/world-state-reader.js";
 import { assignChosenClubContracts } from "../../domain/initial-contracts.js";
@@ -30,11 +30,20 @@ interface WorldHeader {
   save_rules_version: number;
 }
 
-type RosterClubs = string | null | string[];
+interface MatchRosterIdentityRow {
+  occurrence_id: string;
+  name: string;
+}
 
-function clubFilter(column: string, clubs: RosterClubs, parameter: number): string {
-  if (clubs === null) return `${column} IS NULL`;
-  return Array.isArray(clubs) ? `${column}=ANY($${parameter}::text[])` : `${column}=$${parameter}`;
+function matchRosterPlayer(row: MatchRosterIdentityRow, state: Record<string, unknown>, clubId: string | null,
+  contract: WorldMatchRosterPlayer["contract"]): WorldMatchRosterPlayer {
+  return {
+    occurrenceId: row.occurrence_id, name: row.name, clubId, overall: Number(state.overall),
+    primaryPosition: String(state.primaryPosition ?? ""),
+    secondaryPositions: Array.isArray(state.secondaryPositions) ? state.secondaryPositions.map(String) : [],
+    attributes: state.attributes, overallByPosition: state.overallByPosition,
+    initialState: state.initialState, contractData: state.contractData, contract
+  };
 }
 
 export class PostgresWorldStateReader implements WorldStateReader {
@@ -90,12 +99,86 @@ export class PostgresWorldStateReader implements WorldStateReader {
        WHERE club.source_sha256=$1 AND club.id=ANY($2::text[])`, [header.source_sha256, clubIds]);
     const clubs = new Map(rows.map(row => [row.id, {
       id: row.id, name: row.name, coachStyle: row.coach_name === null ? null : String(row.coach_style),
-      coachFormation: row.coach_name === null ? null : String(row.coach_formation), players: [] as WorldRosterPlayer[]
+      coachFormation: row.coach_name === null ? null : String(row.coach_formation), players: [] as WorldMatchRosterPlayer[]
     }]));
     if (clubIds.some(id => !clubs.has(id))) throw new WorldQueryError("CLUB_NOT_FOUND_IN_CATALOG");
-    const players = await this.readRosterPlayers(context, clubIds, header, origin);
+    const players = header.storage_model === "catalog_base_v2" ?
+      await this.readPreparedMatchPlayers(context, clubIds, header) : await this.readSnapshotMatchPlayers(context, clubIds);
     for (const player of players) clubs.get(player.clubId!)!.players.push(player);
     return { worldDate: header.world_date, origin, clubs };
+  }
+
+  private async readSnapshotMatchPlayers(context: SaveContext, clubIds: string[]): Promise<WorldMatchRosterPlayer[]> {
+    const { rows } = await this.pool.query<MatchRosterIdentityRow & {
+      club_id: string; profile: Record<string, unknown>; contract_years: number | null;
+      salary_cents: string | null; assignment_kind: string | null;
+    }>(`SELECT p.occurrence_id,c.name,p.club_id,k.years_remaining AS contract_years,
+         k.monthly_salary_cents::text AS salary_cents,k.assignment_kind,
+         jsonb_build_object('overall',p.base_state->'overall','primaryPosition',p.base_state->'primaryPosition',
+           'secondaryPositions',p.base_state->'secondaryPositions','attributes',p.base_state->'attributes',
+           'overallByPosition',p.base_state->'overallByPosition','initialState',p.base_state->'initialState',
+           'contractData',p.base_state->'contractData') AS profile
+       FROM save_world_players p
+       JOIN catalog_players c ON c.source_sha256=p.source_sha256 AND c.id=p.occurrence_id
+       LEFT JOIN save_world_player_contracts k ON k.account_id=p.account_id AND k.save_id=p.save_id AND k.occurrence_id=p.occurrence_id
+       WHERE p.account_id=$1 AND p.save_id=$2 AND p.club_id=ANY($3::text[]) ORDER BY p.occurrence_id`,
+    [context.accountId, context.saveId, clubIds]);
+    return rows.map(row => {
+      requireContractSalary(row.salary_cents);
+      return matchRosterPlayer(row, row.profile, row.club_id, {
+        yearsRemaining: requireContractNumber(row.contract_years), assignmentKind: requireAssignmentKind(row.assignment_kind)
+      });
+    });
+  }
+
+  private async readPreparedMatchPlayers(context: SaveContext, clubIds: string[], header: WorldHeader): Promise<WorldMatchRosterPlayer[]> {
+    const source = header.source_sha256;
+    const version = header.world_base_version ?? 0;
+    const seed = header.random_seed.toString("hex");
+    const chosenRows = await this.pool.query<{ occurrence_id: string }>(
+      `SELECT occurrence_id FROM catalog_world_player_base WHERE source_sha256=$1 AND projection_version=$2
+       AND original_club_id=$3 ORDER BY occurrence_id`, [source, version, header.selected_club_id]
+    );
+    const chosenAssignments = new Map(assignChosenClubContracts(seed, header.selected_club_id, chosenRows.rows.map(row => row.occurrence_id))
+      .map(assignment => [assignment.occurrenceId, assignment]));
+    const { rows } = await this.pool.query<MatchRosterIdentityRow & {
+      original_club_id: string | null; club_id: string; profile: Record<string, unknown>; state_overrides: Record<string, unknown> | null;
+      initial_monthly_salary: string | null; contract_state: "active" | "released" | null; contract_club_id: string | null;
+      contract_years: number | null; contract_salary: string | null;
+    }>(`WITH roster_candidates AS MATERIALIZED (
+         SELECT occurrence_id FROM catalog_world_player_base
+           WHERE source_sha256=$3 AND projection_version=$4 AND original_club_id=ANY($5::text[])
+         UNION
+         SELECT occurrence_id FROM save_world_player_overrides
+           WHERE account_id=$1 AND save_id=$2 AND club_override_present AND club_id=ANY($5::text[])
+       )
+       SELECT base.occurrence_id,base.original_club_id,p.name,
+         CASE WHEN COALESCE(o.club_override_present,false) THEN o.club_id ELSE base.original_club_id END AS club_id,
+         jsonb_build_object('overall',p.overall,'primaryPosition',p.primary_position,'secondaryPositions',p.secondary_positions,
+           'attributes',p.attributes,'overallByPosition',p.overall_by_position,'initialState',p.initial_state,'contractData',p.contract_data) AS profile,
+         p.financial_data->>'salario_mensal' AS initial_monthly_salary,o.state_overrides,
+         co.state AS contract_state,co.club_id AS contract_club_id,co.years_remaining AS contract_years,co.monthly_salary_cents::text AS contract_salary
+       FROM catalog_world_player_base base
+       JOIN roster_candidates candidates ON candidates.occurrence_id=base.occurrence_id
+       JOIN catalog_players p ON p.source_sha256=base.source_sha256 AND p.id=base.occurrence_id
+       LEFT JOIN save_world_player_overrides o ON o.account_id=$1 AND o.save_id=$2 AND o.occurrence_id=base.occurrence_id
+       LEFT JOIN save_world_player_contract_overrides co ON co.account_id=$1 AND co.save_id=$2 AND co.occurrence_id=base.occurrence_id
+       WHERE base.source_sha256=$3 AND base.projection_version=$4
+         AND CASE WHEN COALESCE(o.club_override_present,false) THEN o.club_id=ANY($5::text[]) ELSE base.original_club_id=ANY($5::text[]) END
+       ORDER BY base.occurrence_id`, [context.accountId, context.saveId, source, version, clubIds]);
+    return rows.map(row => {
+      const contract = resolvePlayerContract({
+        seed, selectedClubId: header.selected_club_id, occurrenceId: row.occurrence_id,
+        originalClubId: row.original_club_id, currentClubId: row.club_id,
+        initialMonthlySalaryCents: moneyCents(row.initial_monthly_salary), selectedClubAssignment: chosenAssignments.get(row.occurrence_id),
+        override: row.contract_state ? { state: row.contract_state, clubId: row.contract_club_id,
+          yearsRemaining: row.contract_years, monthlySalaryCents: row.contract_salary } : null
+      });
+      if (contract?.clubId !== row.club_id) throw new WorldQueryError("ROSTER_CONTRACT_STATE_INVALID");
+      return matchRosterPlayer(row, { ...row.profile, ...row.state_overrides }, row.club_id, {
+        yearsRemaining: contract.yearsRemaining, assignmentKind: contract.assignmentKind
+      });
+    });
   }
 
   async getFreeAgents(context: SaveContext): Promise<WorldRosterResult> {
@@ -428,12 +511,12 @@ export class PostgresWorldStateReader implements WorldStateReader {
     return result.rows[0]!.original_club_id;
   }
 
-  private readRosterPlayers(context: SaveContext, clubs: RosterClubs, header: WorldHeader, origin: CareerOrigin | null) {
-    return header.storage_model === "catalog_base_v2" ? this.readPreparedRoster(context, clubs, header, origin) :
-      this.readSnapshotRoster(context, clubs, header, origin);
+  private readRosterPlayers(context: SaveContext, clubId: string | null, header: WorldHeader, origin: CareerOrigin | null) {
+    return header.storage_model === "catalog_base_v2" ? this.readPreparedRoster(context, clubId, header, origin) :
+      this.readSnapshotRoster(context, clubId, header, origin);
   }
 
-  private async readSnapshotRoster(context: SaveContext, clubs: RosterClubs, header: WorldHeader,
+  private async readSnapshotRoster(context: SaveContext, clubId: string | null, header: WorldHeader,
     careerOrigin: CareerOrigin | null): Promise<WorldRosterPlayer[]> {
     const rows = await this.pool.query<{
       occurrence_id: string; person_id: string; name: string; birth_date: string | null; base_age_2026: number | null;
@@ -447,8 +530,8 @@ export class PostgresWorldStateReader implements WorldStateReader {
        FROM save_world_players p
        JOIN catalog_players c ON c.source_sha256=p.source_sha256 AND c.id=p.occurrence_id
        LEFT JOIN save_world_player_contracts k ON k.account_id=p.account_id AND k.save_id=p.save_id AND k.occurrence_id=p.occurrence_id
-       WHERE p.account_id=$1 AND p.save_id=$2 AND ${clubFilter("p.club_id", clubs, 3)} ORDER BY p.occurrence_id`,
-      clubs === null ? [context.accountId, context.saveId] : [context.accountId, context.saveId, clubs]
+       WHERE p.account_id=$1 AND p.save_id=$2 AND p.club_id IS NOT DISTINCT FROM $3 ORDER BY p.occurrence_id`,
+      [context.accountId, context.saveId, clubId]
     );
     return rows.rows.map((row) => {
       const age = calculatePlayerAgeAtWorldDate(row.birth_date, row.base_age_2026, header.world_date);
@@ -470,7 +553,7 @@ export class PostgresWorldStateReader implements WorldStateReader {
     });
   }
 
-  private async readPreparedRoster(context: SaveContext, clubs: RosterClubs, header: WorldHeader,
+  private async readPreparedRoster(context: SaveContext, clubId: string | null, header: WorldHeader,
     careerOrigin: CareerOrigin | null): Promise<WorldRosterPlayer[]> {
     const worldBaseVersion = header.world_base_version ?? 0;
     const source = header.source_sha256;
@@ -493,11 +576,11 @@ export class PostgresWorldStateReader implements WorldStateReader {
       `WITH roster_candidates AS MATERIALIZED (
          SELECT occurrence_id FROM catalog_world_player_base
           WHERE source_sha256=$3 AND projection_version=$4
-            AND ${clubFilter("original_club_id", clubs, 5)}
+            AND ${clubId === null ? "original_club_id IS NULL" : "original_club_id=$5"}
          UNION
          SELECT occurrence_id FROM save_world_player_overrides
           WHERE account_id=$1 AND save_id=$2 AND club_override_present
-            AND ${clubFilter("club_id", clubs, 5)}
+            AND ${clubId === null ? "club_id IS NULL" : "club_id=$5"}
        )
        SELECT base.occurrence_id,base.person_id::text,base.original_club_id,p.name,p.birth_date::text,p.base_age_2026,
         p.overall,p.primary_position,p.secondary_positions,p.attributes,p.summary_attributes,p.overall_by_position,p.potential,
@@ -511,12 +594,10 @@ export class PostgresWorldStateReader implements WorldStateReader {
        LEFT JOIN save_world_player_overrides o ON o.account_id=$1 AND o.save_id=$2 AND o.occurrence_id=base.occurrence_id
        LEFT JOIN save_world_player_contract_overrides co ON co.account_id=$1 AND co.save_id=$2 AND co.occurrence_id=base.occurrence_id
        WHERE base.source_sha256=$3 AND base.projection_version=$4
-         AND ${clubFilter("(CASE WHEN COALESCE(o.club_override_present,false) THEN o.club_id ELSE base.original_club_id END)", clubs, 5)}
+         AND CASE WHEN COALESCE(o.club_override_present,false) THEN o.club_id IS NOT DISTINCT FROM $5 ELSE base.original_club_id IS NOT DISTINCT FROM $5 END
        ORDER BY base.occurrence_id`,
-      clubs === null ? [context.accountId, context.saveId, source, worldBaseVersion] :
-        [context.accountId, context.saveId, source, worldBaseVersion, clubs]
+      [context.accountId, context.saveId, source, worldBaseVersion, clubId]
     );
-    const requested = Array.isArray(clubs) ? new Set<string | null>(clubs) : new Set([clubs]);
     return result.rows.map((row): WorldRosterPlayer => {
       const initialSalary = moneyCents(row.initial_monthly_salary);
       const initialState = {
@@ -545,7 +626,7 @@ export class PostgresWorldStateReader implements WorldStateReader {
         initialMonthlySalaryCents: initialSalary,
         selectedClubAssignment: chosenAssignments.get(row.occurrence_id), override: contractOverride
       });
-      if ((contract?.clubId ?? null) !== currentState.clubId || !requested.has(currentState.clubId as string | null)) {
+      if ((contract?.clubId ?? null) !== currentState.clubId || currentState.clubId !== clubId) {
         throw new WorldQueryError("ROSTER_CONTRACT_STATE_INVALID");
       }
       return {

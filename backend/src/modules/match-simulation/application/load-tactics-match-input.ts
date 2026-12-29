@@ -5,7 +5,7 @@ import { recommendLineup } from "../../tactics/domain/coach-selection.js";
 import type { CareerOrigin } from "../../tactics/domain/contract-dates.js";
 import { normalizeLineupRoles, object, positions, validateLineup } from "../../tactics/domain/lineup.js";
 import { eligibility, type MatchContext } from "../../tactics/domain/player-assessment.js";
-import type { WorldMatchClubData, WorldMatchPreparationData, WorldRosterPlayer } from "../../world-initialization/application/world-state-reader.js";
+import type { WorldMatchClubData, WorldMatchPreparationData, WorldMatchRosterPlayer } from "../../world-initialization/application/world-state-reader.js";
 import { MatchSimulationError, type MatchFixture, type MatchPlayer, type MatchTeam } from "../domain/model.js";
 import { MATCH_ATTRIBUTE_KEYS } from "../domain/profiles.js";
 import { validateMatchFixture } from "../domain/validate-input.js";
@@ -20,7 +20,7 @@ function ratings(value: unknown, keys: readonly string[], occurrenceId: string):
   }));
 }
 
-function playerProfile(player: WorldRosterPlayer, eligible: boolean): MatchPlayer {
+function playerProfile(player: WorldMatchRosterPlayer, eligible: boolean): MatchPlayer {
   if (player.clubId === null) {
     throw new MatchSimulationError("match_player_club_invalid", "A ocorrência escalada não possui vínculo com o clube.", player.occurrenceId);
   }
@@ -37,8 +37,10 @@ function playerProfile(player: WorldRosterPlayer, eligible: boolean): MatchPlaye
   };
 }
 
+export type MatchLineupSelector = (input: Parameters<typeof recommendLineup>[0], clubId: string) => ReturnType<typeof recommendLineup>;
+
 function buildSide(fixture: MatchFixture, origin: CareerOrigin | null, worldDate: string, club: WorldMatchClubData,
-  opponentClubId: string, confirmed: ConfirmedLineup | null): MatchTeam {
+  opponentClubId: string, confirmed: ConfirmedLineup | null, select: MatchLineupSelector = input => recommendLineup(input)): MatchTeam {
   const match: MatchContext = {
     matchId: fixture.matchId, editionId: fixture.editionId, competitionId: fixture.competitionId,
     date: fixture.date, opponentClubId
@@ -50,10 +52,10 @@ function buildSide(fixture: MatchFixture, origin: CareerOrigin | null, worldDate
   // Legacy lineups can omit role IDs. Normalize the attempt copy and validate the stored selections before filtering eligibility.
   const stored = confirmed ? normalizeLineupRoles(confirmed.lineup) : undefined;
   if (stored) validateLineup(stored);
-  const raw = stored ?? recommendLineup({
+  const raw = stored ?? select({
     players: available, rosterOrder: available.map(player => player.occurrenceId),
     preferredFormation: club.coachFormation, preferredStyle: club.coachStyle
-  });
+  }, club.id);
   const lineup = resolveLineup(raw, checked, new Map());
   const selected = new Set([...lineup.starters.map(slot => slot.occurrenceId), ...lineup.reserves]);
   return {
@@ -92,25 +94,44 @@ export interface MatchPreparationReader {
   readMany(context: SaveContext, clubIds: readonly string[]): Promise<ReadonlyMap<string, ConfirmedLineup>>;
 }
 
-/** Fixtures share the caller's save snapshot. The original order is kept in the output. */
-export async function loadTacticsMatchInputs(reader: MatchPreparationReader, context: SaveContext, fixtures: readonly MatchFixture[]) {
-  if (fixtures.length === 0) return [];
+export interface MatchRosterSnapshot extends WorldMatchPreparationData {
+  readonly confirmed: ReadonlyMap<string, ConfirmedLineup>;
+}
+
+export function matchParticipantIds(fixtures: readonly MatchFixture[]): string[] {
   const ids = new Set<string>();
   for (const fixture of fixtures) {
     validateMatchFixture(fixture);
     ids.add(fixture.homeClubId);
     ids.add(fixture.awayClubId);
   }
-  const clubIds = [...ids];
-  const { worldDate, origin, clubs } = await reader.getMatchPreparationData(context, clubIds);
+  return [...ids];
+}
+
+export async function readMatchRosterSnapshot(reader: MatchPreparationReader, context: SaveContext,
+  fixtures: readonly MatchFixture[]): Promise<MatchRosterSnapshot | null> {
+  const clubIds = matchParticipantIds(fixtures);
+  if (clubIds.length === 0) return null;
+  const world = await reader.getMatchPreparationData(context, clubIds);
   const confirmed = await reader.readMany(context, clubIds);
+  return { ...world, confirmed };
+}
+
+export function buildMatchTeams(snapshot: MatchRosterSnapshot, fixture: MatchFixture, select?: MatchLineupSelector) {
+  const { worldDate, origin, clubs, confirmed } = snapshot;
   const sideFor = (fixture: MatchFixture, clubId: string, otherClubId: string) => {
     const club = clubs.get(clubId);
     if (!club || club.id !== clubId) throw new MatchSimulationError("match_team_invalid", "Clube ausente na preparação do lote.", clubId);
-    return buildSide(fixture, origin, worldDate, club, otherClubId, confirmed.get(clubId) ?? null);
+    return buildSide(fixture, origin, worldDate, club, otherClubId, confirmed.get(clubId) ?? null, select);
   };
-  return fixtures.map(fixture => ({
+  return {
     home: sideFor(fixture, fixture.homeClubId, fixture.awayClubId),
     away: sideFor(fixture, fixture.awayClubId, fixture.homeClubId)
-  }));
+  };
+}
+
+/** Fixtures share the caller's save snapshot. The original order is kept in the output. */
+export async function loadTacticsMatchInputs(reader: MatchPreparationReader, context: SaveContext, fixtures: readonly MatchFixture[]) {
+  const snapshot = await readMatchRosterSnapshot(reader, context, fixtures);
+  return snapshot ? fixtures.map(fixture => buildMatchTeams(snapshot, fixture)) : [];
 }

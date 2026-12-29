@@ -1,4 +1,4 @@
-import {object,positionSector,type Position,type TacticalChoice} from "./lineup.js";
+import {object,positions,positionSector,type Position,type TacticalChoice} from "./lineup.js";
 import {calendarDate as date,hasInvalidExplicitContractDates,resolveContractDates,type CareerOrigin} from "./contract-dates.js";
 
 export interface AssessmentPlayer {
@@ -13,6 +13,14 @@ const relevant:Record<string,string[]>={
   midfield:["passe_curto","short_pass","passe_longo","visao","controle_bola"],
   attack:["finalizacao","posicionamento_ataque","drible","velocidade","cabeceio"]
 };
+const assessmentKeys = [...new Set(Object.values(relevant).flat())];
+
+/** The inputs read by adaptation, in stable order and without unrelated profile fields. */
+export function adaptationMaterial(player: AssessmentPlayer) {
+  const attributes = object(player.attributes), byPosition = object(player.overallByPosition);
+  return [player.overall, player.primaryPosition, player.secondaryPositions,
+    positions.map(position => byPosition[position]), assessmentKeys.map(key => attributes[key])];
+}
 const rating=(v:unknown):v is number=>typeof v==="number"&&Number.isFinite(v)&&v>=0&&v<=100;
 export function adaptation(player:AssessmentPlayer,position:Position) {
   const role=position===player.primaryPosition?"primary":player.secondaryPositions.includes(position)?"secondary":"improvised";

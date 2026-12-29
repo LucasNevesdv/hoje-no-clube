@@ -43,8 +43,13 @@ export interface WorldMatchClubData {
   readonly name: string;
   readonly coachStyle: string | null;
   readonly coachFormation: string | null;
-  readonly players: readonly WorldRosterPlayer[];
+  readonly players: readonly WorldMatchRosterPlayer[];
 }
+
+export type WorldMatchRosterPlayer = Pick<WorldRosterPlayer, "occurrenceId" | "name" | "clubId" | "overall" |
+  "primaryPosition" | "secondaryPositions" | "attributes" | "overallByPosition" | "initialState" | "contractData"> & {
+  contract: Pick<NonNullable<WorldRosterPlayer["contract"]>, "yearsRemaining" | "assignmentKind"> | null;
+};
 
 export interface WorldMatchPreparationData {
   readonly worldDate: string;
