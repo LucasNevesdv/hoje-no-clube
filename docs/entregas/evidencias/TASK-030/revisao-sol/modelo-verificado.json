@@ -1,0 +1,11 @@
+{
+  "agentPath": "/root/sol030",
+  "agentRole": "revisor",
+  "threadId": "01a2c768-f9a6-7071-8fb0-6268192e1749",
+  "parentThreadId": "01a27a19-8dff-72b3-bc90-da424b0f6d3f",
+  "model": "gpt-6.1-sol",
+  "provider": "openai",
+  "evidence": "session_meta and turn_context metadata from the reviewer rollout, inspected without publishing message contents",
+  "requestedByUser": true,
+  "candidate": "a7b4b2021c558b4af1ed81f29b377d7e566b55b0"
+}

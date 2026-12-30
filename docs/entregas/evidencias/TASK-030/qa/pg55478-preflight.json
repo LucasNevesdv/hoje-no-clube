@@ -1,0 +1,625 @@
+{
+  "identity": {
+    "current_user": "postgres",
+    "host": "127.0.0.1/32",
+    "port": 55478,
+    "data_directory": "C:/w/t030-runs/pg55478/data",
+    "version": "18.7",
+    "system_identifier": "7725132425213907052"
+  },
+  "sourceTree": "C:/w/q30ui",
+  "sourceMigrations": [
+    {
+      "version": "0001_persistence_core",
+      "checksum": "6737bfae34397efda6c8a6097c75d53b3c618c5531a400556dc2e8bebe590a24",
+      "bytes": 3015,
+      "crlf": false
+    },
+    {
+      "version": "0002_versioned_catalog",
+      "checksum": "4fda18dfa11fb4e2e7d7e158a4620c48f51c86f92941d62b0186af3ca487f2e2",
+      "bytes": 6812,
+      "crlf": false
+    },
+    {
+      "version": "0003_preserve_season_types",
+      "checksum": "d1af49238e2fd853909ce08d0701f0d4622089757f5b3a1b01f975be7857fcaf",
+      "bytes": 515,
+      "crlf": false
+    },
+    {
+      "version": "0004_identity_reconciliation",
+      "checksum": "029f405203673b1d33466adba5fee81421a854dd3f8e03db42395e6ef584fb65",
+      "bytes": 4895,
+      "crlf": false
+    },
+    {
+      "version": "0005_identity_reference_cascade",
+      "checksum": "0131c1819e3a78d6927fd10b64c17cae2aa048e11fd3df14a1eed9b84fbf10e1",
+      "bytes": 910,
+      "crlf": false
+    },
+    {
+      "version": "0006_identity_candidate_sources",
+      "checksum": "f44f7051d36e939782054343f5e7e7e5d13c3ced1d4be33338b06d7a4bd14bb8",
+      "bytes": 383,
+      "crlf": false
+    },
+    {
+      "version": "0007_server_authentication",
+      "checksum": "c8a70ce0f27cb9836082f5cf47dad181d3cf94fac45a437bbc264d6e5819b2ed",
+      "bytes": 1317,
+      "crlf": false
+    },
+    {
+      "version": "0008_save_lifecycle",
+      "checksum": "e2e55aa8c2ac329b3b25b21b15118c018a40c09e6ec88177babc28dcaf1caa2f",
+      "bytes": 2116,
+      "crlf": false
+    },
+    {
+      "version": "0009_world_initialization",
+      "checksum": "6cc26e327abbb8bdcf743c85a619b2013b24b65836670aa7581d7182a5f65eed",
+      "bytes": 6037,
+      "crlf": false
+    },
+    {
+      "version": "0010_world_initialization_cascade",
+      "checksum": "60444e45c4244ed82f3e6f9e17edc32ee613db2c65e5c21cb24d63cf5d3f9ac3",
+      "bytes": 632,
+      "crlf": false
+    },
+    {
+      "version": "0011_world_player_contracts_club_idx",
+      "checksum": "4e9dd0476fe36095dddb17ff99ff602c18c5a745ca8092b5609d55a89d067f90",
+      "bytes": 130,
+      "crlf": false
+    },
+    {
+      "version": "0012_pre_entry_alignment",
+      "checksum": "fd74aadd49277020f94fd9938dddfb34fddac9dc2a69e5bc850a447684c601f5",
+      "bytes": 4323,
+      "crlf": false
+    },
+    {
+      "version": "0013_save_format_recovery",
+      "checksum": "19ce77d1fc3b02e624546dba43369600b71a534cf2d523ec1e46ecf035894d20",
+      "bytes": 1044,
+      "crlf": false
+    },
+    {
+      "version": "0014_manager_name",
+      "checksum": "d4d3046e6dfdbdf3f09c4e982e2ba6ee081887d4b86c31a8c232bfb0264fe850",
+      "bytes": 521,
+      "crlf": false
+    },
+    {
+      "version": "0015_prepared_world_base",
+      "checksum": "9d47cf826bda1319ff3634cdb61949bb2f61253f16db81413332ae0d477107bc",
+      "bytes": 11063,
+      "crlf": false
+    },
+    {
+      "version": "0016_prepared_world_current_version",
+      "checksum": "111f099fd6a949af39e3d086543e5470c22e27a9767c1d1e1e2a0b678c345b9e",
+      "bytes": 1544,
+      "crlf": false
+    },
+    {
+      "version": "0017_pre_entry_match_discipline",
+      "checksum": "af1a10c162fdc8bb120f5fbff99f6b94df0cc7369d2fe980ff5046c18a91e4c6",
+      "bytes": 383,
+      "crlf": false
+    },
+    {
+      "version": "0018_world_player_directory_indexes",
+      "checksum": "520199b9c3cd63cadcb50b9d217ffe0aaf260890e8e5fb965d60013c4ab0e990",
+      "bytes": 330,
+      "crlf": false
+    },
+    {
+      "version": "0019_confirmed_tactics",
+      "checksum": "086823c5444f79953024cf984d345ae53944a8ccf4f2ce65aa1055d9263f17a8",
+      "bytes": 619,
+      "crlf": false
+    },
+    {
+      "version": "0020_finance_ledger",
+      "checksum": "3489300d2a667313f6656bd654a75ac7deba887dcb0d1cac6785f3540da08ddb",
+      "bytes": 11711,
+      "crlf": false
+    },
+    {
+      "version": "0021_tactics_choices_and_order",
+      "checksum": "1502d16e040e4ffe5c693e277722edb8ffbb2495c49b57c621210e3b76daf65c",
+      "bytes": 1015,
+      "crlf": false
+    },
+    {
+      "version": "0022_world_base_statement_invalidation",
+      "checksum": "57fc26d53f110bed473d4623ef5421f03c3cab5dc8f9b881ce4e394178bd4db8",
+      "bytes": 3002,
+      "crlf": false
+    },
+    {
+      "version": "0023_finance_obligations",
+      "checksum": "7b5d7b94f910b76f449ea67edd801b4a27dbc4dec3a363100335744a3b825aab",
+      "bytes": 27797,
+      "crlf": false
+    },
+    {
+      "version": "0024_validate_interclub_obligations",
+      "checksum": "9168412e3885617f5fe2d79bceac971775f5558e86abe772504e9ec6bd759ae7",
+      "bytes": 10787,
+      "crlf": false
+    },
+    {
+      "version": "0025_recurring_contract_terms",
+      "checksum": "ace12d8254f65213d6213828630e8229a6843496fa010db530955bafa9b98f11",
+      "bytes": 2581,
+      "crlf": false
+    },
+    {
+      "version": "0026_salary_term_overlap_guard",
+      "checksum": "93420f264376868d321c7b1bd982495f661e1111bee68ba7058d7c11c217fd31",
+      "bytes": 1008,
+      "crlf": false
+    },
+    {
+      "version": "0027_recurring_schedule_progress",
+      "checksum": "aa37b411b30327b72e97836ebfef6f2b9747805c8bd1d70cf6a7b6b606484ea5",
+      "bytes": 522,
+      "crlf": false
+    },
+    {
+      "version": "0028_world_advance",
+      "checksum": "5b577b9f77ff41a98201a3715b45f7d9c9f9de6915ad9ae3fea238664272001a",
+      "bytes": 1927,
+      "crlf": false
+    },
+    {
+      "version": "0029_finance_cascade_indexes",
+      "checksum": "09b8c4c345e229297f406c62560c60fb9a6dc0a76c522f4c56177f39c1977f05",
+      "bytes": 550,
+      "crlf": false
+    },
+    {
+      "version": "0030_world_time_lookup_indexes",
+      "checksum": "c5fcdcda180711ab644f9d570a1b036641c6a5daeab70a317f02b88af1cf31ed",
+      "bytes": 6517,
+      "crlf": false
+    },
+    {
+      "version": "0031_validate_finance_event_payload",
+      "checksum": "ab628f5c5f794ba8e217f38a3066f2dad39d92265693ce549a2ec49d2f580c4e",
+      "bytes": 6422,
+      "crlf": false
+    },
+    {
+      "version": "0032_finance_ledger_append_only",
+      "checksum": "2de7ad6a5fffa865c6a8c252bbeec7dbdeee61f7b326cf3eda3d71b1f44bf54c",
+      "bytes": 1373,
+      "crlf": false
+    },
+    {
+      "version": "0033_finance_read_indexes_and_fk_cleanup",
+      "checksum": "2d86212447e64181bf612ce7ef9b31c005e3dc00e783880a043f9450c81ec8fd",
+      "bytes": 2554,
+      "crlf": false
+    },
+    {
+      "version": "0034_finance_validation_batch",
+      "checksum": "b2a88c3d1bcdcbabdb4e5703f93d90df11dcaa319974a597dde3ffe2de43e118",
+      "bytes": 17643,
+      "crlf": false
+    },
+    {
+      "version": "0035_restore_obligation_save_cascade",
+      "checksum": "849dd9ba133903763ae19e938e126b45094982e0684470e4abe7dddff467c069",
+      "bytes": 570,
+      "crlf": false
+    },
+    {
+      "version": "0036_finance_validation_efficiency",
+      "checksum": "94d768bc4e0a7fc02643c862325d86cd1bbb8d4ab58c30720186b8daacfdf590",
+      "bytes": 18140,
+      "crlf": false
+    },
+    {
+      "version": "0037_restore_obligation_creation_revalidation",
+      "checksum": "fe764cc0ada75273cee7c4134ff2f6de8660dc68906c89b923c1854482db210d",
+      "bytes": 15183,
+      "crlf": false
+    },
+    {
+      "version": "0038_finance_validation_direct_queue",
+      "checksum": "076b37fa4df8acdef97c05661b75d95d78e4293806a7de602a4d7550109a7ae9",
+      "bytes": 14593,
+      "crlf": false
+    },
+    {
+      "version": "0039_finance_validation_set_based_tx_coverage",
+      "checksum": "2295b3f9a473ef012e84c24485a0e8c9ba7e8084a2fc87041288844477034147",
+      "bytes": 14746,
+      "crlf": false
+    },
+    {
+      "version": "0040_finance_validation_set_difference",
+      "checksum": "b65c1ef71eece5eb38f121a2d7bf59781853a4a1762c3445933ba90ee1a5a516",
+      "bytes": 14645,
+      "crlf": false
+    },
+    {
+      "version": "0041_ai_payroll_groups",
+      "checksum": "35d2222bc846451a7f27e19087654a8fbddf6e8b9770c8658bef59a9d2255291",
+      "bytes": 9920,
+      "crlf": false
+    },
+    {
+      "version": "0042_ai_payroll_header_lookup",
+      "checksum": "9b022783ed6037dae3495183031759846cafc85ac7c89a499e27dff2bd538507",
+      "bytes": 363,
+      "crlf": false
+    },
+    {
+      "version": "0043_ai_catalog_revenue_groups",
+      "checksum": "39fc4bbb681d7fc888e69d5ea2706877e500a2981feaa3e4a03690941f1793bf",
+      "bytes": 11082,
+      "crlf": false
+    },
+    {
+      "version": "0044_guard_ai_payroll_detail_cardinality",
+      "checksum": "9ab26224df8c3040ef1363679d3909950f4c9c1fc552ad9db91b840f909f8689",
+      "bytes": 2857,
+      "crlf": false
+    },
+    {
+      "version": "0045_ai_revenue_header_lookup",
+      "checksum": "9f9613d63a051ba7648c9fd3d63e8c16c5dbcdba299bfa49e25571ec55f87614",
+      "bytes": 3219,
+      "crlf": false
+    },
+    {
+      "version": "0046_ai_payroll_detail_integrity_without_fk",
+      "checksum": "af39050a2ee9ab3070affd35177f53d9c9683215c4de60a447e3f4f20cd882a8",
+      "bytes": 4838,
+      "crlf": false
+    },
+    {
+      "version": "0047_batch_ai_group_integrity",
+      "checksum": "134b88273b72b563a1e79f467c37e76bc5794bacc880a597bff7fba1d9f1ae36",
+      "bytes": 8981,
+      "crlf": false
+    },
+    {
+      "version": "0048_finance_cash_balance_lookup",
+      "checksum": "2226b62e179e656f9b855d241ef7c1a6c8bdd6526c22a530b27abbcf12485c9f",
+      "bytes": 346,
+      "crlf": false
+    },
+    {
+      "version": "0049_ai_group_validation_set_aggregate",
+      "checksum": "839b1a67de768cfcb206bc4de96cff533ec5f99180b7929f108d5e186b018f53",
+      "bytes": 6093,
+      "crlf": false
+    },
+    {
+      "version": "0050_ai_payroll_aggregate_details",
+      "checksum": "8d8ba6cd5a798cd83372cff63e797d79a1a68dc0a010e6aeb874f4b327feb107",
+      "bytes": 6390,
+      "crlf": false
+    },
+    {
+      "version": "0051_controlled_club_history",
+      "checksum": "8aaabb61fdbbc9afa9060e3497dc6583ac80f260e85846064239c34227e888c1",
+      "bytes": 12936,
+      "crlf": false
+    },
+    {
+      "version": "0052_recovery_chunked_snapshot",
+      "checksum": "b57818c9333fb5cb493241f7be34bfc67918e6df27c463702caefd9008423066",
+      "bytes": 1367,
+      "crlf": false
+    },
+    {
+      "version": "0053_recovery_chunk_limit",
+      "checksum": "6e5a2056cc323f8d341075dcfdd81cd866ba96a71f4254e94ed14bc8abdace04",
+      "bytes": 736,
+      "crlf": false
+    },
+    {
+      "version": "0054_finance_validation_insert_settlement_coverage",
+      "checksum": "bdb621ab39e34ad2481572e33cba8d13c7c407d4c11eb33f77ea1b88ac373954",
+      "bytes": 14764,
+      "crlf": false
+    },
+    {
+      "version": "0055_ai_revenue_group_detail_totals",
+      "checksum": "19dd01a936cf8eab46eab636a3323631417bc3354b99934830a793d9ababf5d1",
+      "bytes": 13030,
+      "crlf": false
+    },
+    {
+      "version": "0056_ai_revenue_detail_group_guard",
+      "checksum": "51243592101397d930c72d606ccabb5e9d7f21f8a90cee8bd829b15f2972dfde",
+      "bytes": 3129,
+      "crlf": false
+    },
+    {
+      "version": "0057_ai_payroll_group_detail_totals",
+      "checksum": "95a9ba00e0f21ed2805e163091191fce8acbaf7b5c25d2e2b3b6b64d80d1eb78",
+      "bytes": 13354,
+      "crlf": false
+    },
+    {
+      "version": "0058_ai_payroll_counter_and_legacy_guard",
+      "checksum": "a3800d984220f482dfd291428ec734479bd241789e0b119c74a58f058e0c0934",
+      "bytes": 3061,
+      "crlf": false
+    },
+    {
+      "version": "0059_ai_payroll_pending_projection",
+      "checksum": "1b9d79386ec46574d90a7ed0aede37ae4b74bd33b9c83eb5e53efcc0857937dc",
+      "bytes": 14969,
+      "crlf": false
+    },
+    {
+      "version": "0060_ai_payroll_pending_delete_guard",
+      "checksum": "9a1c4d99b4ee37b45cb01b81fae4b611ae79cc3e1747bc623cd8492a53e5ad07",
+      "bytes": 3272,
+      "crlf": false
+    },
+    {
+      "version": "0061_ai_payroll_input_epoch",
+      "checksum": "fbdb3c3fb8ef3db385cfece18c21f431dc7569286b254307c05debb765e11a5d",
+      "bytes": 3194,
+      "crlf": false
+    },
+    {
+      "version": "0062_ai_payroll_pending_activation",
+      "checksum": "ea39be9f413f5d1922d9f5859bb41b14c3f611b098fe7bb3e4da2cd6ed3d9117",
+      "bytes": 6820,
+      "crlf": false
+    },
+    {
+      "version": "0063_ai_payroll_aggregate_from_assumption",
+      "checksum": "4c4995034f851a9333c8c05e9f8da6359fdf554ea38d70b724deede3e2769f92",
+      "bytes": 5049,
+      "crlf": false
+    },
+    {
+      "version": "0064_ai_revenue_aggregate_without_details",
+      "checksum": "21de1d1c7d3c7ca238b1ba8995a72f874e75a69d431e87dd4a51da93d3bc782d",
+      "bytes": 4510,
+      "crlf": false
+    },
+    {
+      "version": "0065_ai_revenue_individual_guard_alias",
+      "checksum": "e1f6309141cc94144a9c3a1d2d5ffb94578eec80654701f0d18ad7ed70fe6932",
+      "bytes": 2072,
+      "crlf": false
+    },
+    {
+      "version": "0066_ai_aggregate_takeover_origin_guard",
+      "checksum": "ad71ed8870469130849272a86cb13fabd321dc4cf284310561b06d515a295058",
+      "bytes": 4810,
+      "crlf": false
+    },
+    {
+      "version": "0067_outbox_set_based_event_integrity",
+      "checksum": "53491846fc38bf2a0d8d5b4864671342426cc9bf1dede5d9c3876574b1497e04",
+      "bytes": 1986,
+      "crlf": false
+    },
+    {
+      "version": "0068_ai_daily_finance_aggregate",
+      "checksum": "073eb0e4135cbf80ab2c418b86fa2d66581811b97a4b3ad719ad0b98bff3903b",
+      "bytes": 10850,
+      "crlf": false
+    },
+    {
+      "version": "0069_ai_late_settlement_batch_sum",
+      "checksum": "64aa5095e24c620767b287f54cf98bc59756f830551d879f4f174ded2ed45568",
+      "bytes": 2963,
+      "crlf": false
+    },
+    {
+      "version": "0070_ai_late_settlement_guard_alias",
+      "checksum": "75408b4e41b849dc3551bee057034037f76db7c90964aec5b4298dbc81d6df97",
+      "bytes": 2676,
+      "crlf": false
+    },
+    {
+      "version": "0071_ai_posted_game_date",
+      "checksum": "96f5598098285026514f9ef55eb9c3d6d1e72c52c1f3cc54d37cd4a1592fb840",
+      "bytes": 2818,
+      "crlf": false
+    },
+    {
+      "version": "0072_ai_historical_control_guard",
+      "checksum": "d0220e375b4cdc68b709e708c320888ba2164462ac94f996b5c39ed9c8d3cf26",
+      "bytes": 2435,
+      "crlf": false
+    },
+    {
+      "version": "0073_historical_individual_origin_guard",
+      "checksum": "3f12e417482747c26084ab654ba8f76b2110ce7c84693d44dcf2b7d7b96943d3",
+      "bytes": 1069,
+      "crlf": false
+    },
+    {
+      "version": "0074_outbox_concurrent_identity_guard",
+      "checksum": "0a5e01548354e7b3949e6cc3ed05f0eaa81ffbbf398d022dbf64c8c59620288f",
+      "bytes": 1894,
+      "crlf": false
+    },
+    {
+      "version": "0075_ai_aggregate_journal_entries",
+      "checksum": "33349ca5b4eb7d45f3c83264cd0b4d2dbe6cd785f5b2e08ee0e32957deda1096",
+      "bytes": 7265,
+      "crlf": false
+    },
+    {
+      "version": "0076_ai_journal_catchup_date",
+      "checksum": "763460bca6c081a7c62fca8029b60f5c8ee6a8d3f7e7f2126d0a32195b5d1650",
+      "bytes": 950,
+      "crlf": false
+    },
+    {
+      "version": "0077_ai_journal_legacy_insert_guard",
+      "checksum": "85211b5b3545e65ccca10fd9ef534d7ea87caccc5cc95832027320fd7f2e0e72",
+      "bytes": 869,
+      "crlf": false
+    },
+    {
+      "version": "0078_ai_compact_payroll_settlements",
+      "checksum": "7e7bbf4263e66e913ddf8c2530d2ae8976e1193b05667bb044fb1dcef765b20e",
+      "bytes": 2715,
+      "crlf": false
+    },
+    {
+      "version": "0079_ai_inline_journal",
+      "checksum": "b92a081f04cd92775203738425db541bd3c7edc116afd1987391b165248b4f97",
+      "bytes": 2460,
+      "crlf": false
+    },
+    {
+      "version": "0080_ai_daily_virtual_paid_and_cash",
+      "checksum": "0cd09abe5c1afd37be4c8170341203d891f6c5affa515da3afa7ccc49b9d1816",
+      "bytes": 4985,
+      "crlf": false
+    },
+    {
+      "version": "0081_ai_daily_posting_catalog_identity",
+      "checksum": "1886e13fc2c3d8b4a435d18485d9d54cb21249657b705c399b38b38ba595d987",
+      "bytes": 842,
+      "crlf": false
+    },
+    {
+      "version": "0082_durable_competition_calendar",
+      "checksum": "93840cd1b933e4951cc39ba1b9a9bd6add67c5cb1cb2a3b1c2074bd08845ccbc",
+      "bytes": 3874,
+      "crlf": false
+    },
+    {
+      "version": "0083_indexed_world_calendar_dates",
+      "checksum": "61375c6d45f84c64ca1f240b2b23e6995e5b0333eecd1f2d2349bad3e4656833",
+      "bytes": 1640,
+      "crlf": false
+    },
+    {
+      "version": "0084_indexed_calendar_club_agenda",
+      "checksum": "5e5ba219f85f3222a3dd009f8f25664a55325d2b98e463a0032c4697ae4b358d",
+      "bytes": 1927,
+      "crlf": false
+    },
+    {
+      "version": "0085_catalog_initial_player_salary",
+      "checksum": "2cd3f473aba3de25eba5c107cc982b537dff9a83ee402a095913af3c6de2d881",
+      "bytes": 2903,
+      "crlf": false
+    },
+    {
+      "version": "0086_batch_ai_posting_event_and_control",
+      "checksum": "8214702ffc8c6e8a6a2793ffe2219bfd4469461b5985023d7495d93a32797765",
+      "bytes": 2889,
+      "crlf": false
+    },
+    {
+      "version": "0087_catalog_monthly_payroll_projection",
+      "checksum": "dea232647b2eb75b3727f85fa18cbc886509fca54d9f94aa61297da140b84f01",
+      "bytes": 5807,
+      "crlf": false
+    },
+    {
+      "version": "0088_payroll_projection_planner_statistics",
+      "checksum": "23dc92c63e64d29b6e9b21999b392a57519b508173c6bd2b4f616b2fbc2a86b0",
+      "bytes": 2433,
+      "crlf": false
+    },
+    {
+      "version": "0089_player_health_and_discipline",
+      "checksum": "92b893323b540e00f17f8621ce2e8d8b1553a705407cd60a49fc2bf6253dc940",
+      "bytes": 3578,
+      "crlf": false
+    },
+    {
+      "version": "0090_strict_player_consequences",
+      "checksum": "5c66eddd00dec2e7db0f8d0370e7a0cee9f73eb1c39918aad6583496a66586d5",
+      "bytes": 5727,
+      "crlf": false
+    },
+    {
+      "version": "0091_preserve_player_effect_origins",
+      "checksum": "62839566889315d8b9f34a8ebf1a0258f31e8c9b20c54baae8bcc69543166b80",
+      "bytes": 153,
+      "crlf": false
+    }
+  ],
+  "initialNonSystemDatabases": [],
+  "databases": [
+    {
+      "datname": "gestor_futebol_dev",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:development"
+    },
+    {
+      "datname": "gestor_futebol_test",
+      "owner": "futebas_migrator",
+      "marker": "futebas:task-004:test"
+    }
+  ],
+  "inventories": [
+    {
+      "database": "gestor_futebol_dev",
+      "current_user": "futebas_migrator",
+      "accounts": 0,
+      "saves": 0,
+      "tables": 86,
+      "migrations": 91,
+      "allChecksumsMatch": true,
+      "activities": [
+        {
+          "usename": "futebas_migrator",
+          "state": "active",
+          "sessions": 1
+        }
+      ],
+      "runtime": {
+        "current_user": "futebas_app",
+        "database": "gestor_futebol_dev",
+        "rolsuper": false,
+        "rolcreatedb": false,
+        "rolcreaterole": false
+      }
+    },
+    {
+      "database": "gestor_futebol_test",
+      "current_user": "futebas_migrator",
+      "accounts": 0,
+      "saves": 0,
+      "tables": 86,
+      "migrations": 91,
+      "allChecksumsMatch": true,
+      "activities": [
+        {
+          "usename": "futebas_migrator",
+          "state": "active",
+          "sessions": 1
+        }
+      ],
+      "runtime": {
+        "current_user": "futebas_app",
+        "database": "gestor_futebol_test",
+        "rolsuper": false,
+        "rolcreatedb": false,
+        "rolcreaterole": false
+      }
+    }
+  ],
+  "migrations": {
+    "development": "Migrations aplicadas: 0001_persistence_core, 0002_versioned_catalog, 0003_preserve_season_types, 0004_identity_reconciliation, 0005_identity_reference_cascade, 0006_identity_candidate_sources, 0007_server_authentication, 0008_save_lifecycle, 0009_world_initialization, 0010_world_initialization_cascade, 0011_world_player_contracts_club_idx, 0012_pre_entry_alignment, 0013_save_format_recovery, 0014_manager_name, 0015_prepared_world_base, 0016_prepared_world_current_version, 0017_pre_entry_match_discipline, 0018_world_player_directory_indexes, 0019_confirmed_tactics, 0020_finance_ledger, 0021_tactics_choices_and_order, 0022_world_base_statement_invalidation, 0023_finance_obligations, 0024_validate_interclub_obligations, 0025_recurring_contract_terms, 0026_salary_term_overlap_guard, 0027_recurring_schedule_progress, 0028_world_advance, 0029_finance_cascade_indexes, 0030_world_time_lookup_indexes, 0031_validate_finance_event_payload, 0032_finance_ledger_append_only, 0033_finance_read_indexes_and_fk_cleanup, 0034_finance_validation_batch, 0035_restore_obligation_save_cascade, 0036_finance_validation_efficiency, 0037_restore_obligation_creation_revalidation, 0038_finance_validation_direct_queue, 0039_finance_validation_set_based_tx_coverage, 0040_finance_validation_set_difference, 0041_ai_payroll_groups, 0042_ai_payroll_header_lookup, 0043_ai_catalog_revenue_groups, 0044_guard_ai_payroll_detail_cardinality, 0045_ai_revenue_header_lookup, 0046_ai_payroll_detail_integrity_without_fk, 0047_batch_ai_group_integrity, 0048_finance_cash_balance_lookup, 0049_ai_group_validation_set_aggregate, 0050_ai_payroll_aggregate_details, 0051_controlled_club_history, 0052_recovery_chunked_snapshot, 0053_recovery_chunk_limit, 0054_finance_validation_insert_settlement_coverage, 0055_ai_revenue_group_detail_totals, 0056_ai_revenue_detail_group_guard, 0057_ai_payroll_group_detail_totals, 0058_ai_payroll_counter_and_legacy_guard, 0059_ai_payroll_pending_projection, 0060_ai_payroll_pending_delete_guard, 0061_ai_payroll_input_epoch, 0062_ai_payroll_pending_activation, 0063_ai_payroll_aggregate_from_assumption, 0064_ai_revenue_aggregate_without_details, 0065_ai_revenue_individual_guard_alias, 0066_ai_aggregate_takeover_origin_guard, 0067_outbox_set_based_event_integrity, 0068_ai_daily_finance_aggregate, 0069_ai_late_settlement_batch_sum, 0070_ai_late_settlement_guard_alias, 0071_ai_posted_game_date, 0072_ai_historical_control_guard, 0073_historical_individual_origin_guard, 0074_outbox_concurrent_identity_guard, 0075_ai_aggregate_journal_entries, 0076_ai_journal_catchup_date, 0077_ai_journal_legacy_insert_guard, 0078_ai_compact_payroll_settlements, 0079_ai_inline_journal, 0080_ai_daily_virtual_paid_and_cash, 0081_ai_daily_posting_catalog_identity, 0082_durable_competition_calendar, 0083_indexed_world_calendar_dates, 0084_indexed_calendar_club_agenda, 0085_catalog_initial_player_salary, 0086_batch_ai_posting_event_and_control, 0087_catalog_monthly_payroll_projection, 0088_payroll_projection_planner_statistics, 0089_player_health_and_discipline, 0090_strict_player_consequences, 0091_preserve_player_effect_origins\n",
+    "test": "Migrations aplicadas: 0001_persistence_core, 0002_versioned_catalog, 0003_preserve_season_types, 0004_identity_reconciliation, 0005_identity_reference_cascade, 0006_identity_candidate_sources, 0007_server_authentication, 0008_save_lifecycle, 0009_world_initialization, 0010_world_initialization_cascade, 0011_world_player_contracts_club_idx, 0012_pre_entry_alignment, 0013_save_format_recovery, 0014_manager_name, 0015_prepared_world_base, 0016_prepared_world_current_version, 0017_pre_entry_match_discipline, 0018_world_player_directory_indexes, 0019_confirmed_tactics, 0020_finance_ledger, 0021_tactics_choices_and_order, 0022_world_base_statement_invalidation, 0023_finance_obligations, 0024_validate_interclub_obligations, 0025_recurring_contract_terms, 0026_salary_term_overlap_guard, 0027_recurring_schedule_progress, 0028_world_advance, 0029_finance_cascade_indexes, 0030_world_time_lookup_indexes, 0031_validate_finance_event_payload, 0032_finance_ledger_append_only, 0033_finance_read_indexes_and_fk_cleanup, 0034_finance_validation_batch, 0035_restore_obligation_save_cascade, 0036_finance_validation_efficiency, 0037_restore_obligation_creation_revalidation, 0038_finance_validation_direct_queue, 0039_finance_validation_set_based_tx_coverage, 0040_finance_validation_set_difference, 0041_ai_payroll_groups, 0042_ai_payroll_header_lookup, 0043_ai_catalog_revenue_groups, 0044_guard_ai_payroll_detail_cardinality, 0045_ai_revenue_header_lookup, 0046_ai_payroll_detail_integrity_without_fk, 0047_batch_ai_group_integrity, 0048_finance_cash_balance_lookup, 0049_ai_group_validation_set_aggregate, 0050_ai_payroll_aggregate_details, 0051_controlled_club_history, 0052_recovery_chunked_snapshot, 0053_recovery_chunk_limit, 0054_finance_validation_insert_settlement_coverage, 0055_ai_revenue_group_detail_totals, 0056_ai_revenue_detail_group_guard, 0057_ai_payroll_group_detail_totals, 0058_ai_payroll_counter_and_legacy_guard, 0059_ai_payroll_pending_projection, 0060_ai_payroll_pending_delete_guard, 0061_ai_payroll_input_epoch, 0062_ai_payroll_pending_activation, 0063_ai_payroll_aggregate_from_assumption, 0064_ai_revenue_aggregate_without_details, 0065_ai_revenue_individual_guard_alias, 0066_ai_aggregate_takeover_origin_guard, 0067_outbox_set_based_event_integrity, 0068_ai_daily_finance_aggregate, 0069_ai_late_settlement_batch_sum, 0070_ai_late_settlement_guard_alias, 0071_ai_posted_game_date, 0072_ai_historical_control_guard, 0073_historical_individual_origin_guard, 0074_outbox_concurrent_identity_guard, 0075_ai_aggregate_journal_entries, 0076_ai_journal_catchup_date, 0077_ai_journal_legacy_insert_guard, 0078_ai_compact_payroll_settlements, 0079_ai_inline_journal, 0080_ai_daily_virtual_paid_and_cash, 0081_ai_daily_posting_catalog_identity, 0082_durable_competition_calendar, 0083_indexed_world_calendar_dates, 0084_indexed_calendar_club_agenda, 0085_catalog_initial_player_salary, 0086_batch_ai_posting_event_and_control, 0087_catalog_monthly_payroll_projection, 0088_payroll_projection_planner_statistics, 0089_player_health_and_discipline, 0090_strict_player_consequences, 0091_preserve_player_effect_origins\n"
+  },
+  "preservation": "Escopo exclusivo deste provisionador: cluster novo e vazio55478; sem conexão a5432 ou55475. O incidente operacional5432 registrado separadamente impede afirmar preservação global. Não existiam saves neste destino novo; backup inicial não aplicável."
+}

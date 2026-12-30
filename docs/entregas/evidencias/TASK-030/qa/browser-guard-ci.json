@@ -1,0 +1,122 @@
+{
+  "scope": "pure target guard; no PostgreSQL connection or write",
+  "counts": {
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0
+  },
+  "rows": [
+    {
+      "id": "isolated-Windows-explicit",
+      "status": "passed"
+    },
+    {
+      "id": "isolated-Linux-explicit",
+      "status": "passed"
+    },
+    {
+      "id": "ephemeral-hosted-Linux-explicit",
+      "status": "passed"
+    },
+    {
+      "id": "Windows5432-rejected-even-with-CI-flags",
+      "status": "passed"
+    },
+    {
+      "id": "CI-missing-GITHUB_ACTIONS-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "CI-missing-RUNNER_ENVIRONMENT-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "CI-missing-TASK030_EPHEMERAL_GITHUB_QA-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "CI-missing-TASK030_QA_CLUSTER_ID-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "self-hosted5432-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "local-port-5432-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "local-port-5433-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "local-port-55474-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "local-port-55500-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "local-port-empty-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "divergent-DATABASE_ADMIN_URL-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "missing-DATABASE_ADMIN_URL-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "divergent-DATABASE_URL-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "missing-DATABASE_URL-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "divergent-MIGRATOR_DATABASE_URL-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "missing-MIGRATOR_DATABASE_URL-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "divergent-TEST_DATABASE_URL-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "missing-TEST_DATABASE_URL-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "divergent-TEST_MIGRATOR_DATABASE_URL-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "missing-TEST_MIGRATOR_DATABASE_URL-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "missing-systemid-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "invalid-systemid-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "localhost-host-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "non-test-database-rejected",
+      "status": "passed"
+    }
+  ]
+}

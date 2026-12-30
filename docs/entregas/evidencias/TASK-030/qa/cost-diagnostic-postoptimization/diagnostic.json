@@ -1,0 +1,512 @@
+{
+  "kind": "ONE isolated domain cost diagnostic, not E2E or release latency qualification",
+  "order": "V3 fresh process then V4 fresh process; each performs32aggregate warmups, then1/100/500/1000/1663 once",
+  "outputPolicy": "simulateSeededMatchAggregate in both arms; no full IA timeline;52 roster effects per fixture may be emitted by V4",
+  "limitations": "No database/worker transport/browser. One pass per size, host noise/JIT/GC remain. Same registered seeds and fixture identities across versions, never rate-adjusted.",
+  "outputs": [
+    {
+      "version": 3,
+      "provenance": {
+        "head": "07dd706b2f7a4244ad82d1cefce666d5c24b30ff",
+        "diffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourceTreeSha256": "b2b4d2c202f802d2e08833efe28ddd2c457ed4d50ba275b2fd8190cfa4668ec4",
+        "sourceStableDuringRun": true
+      },
+      "node": "v26.14.0",
+      "rows": [
+        {
+          "size": 1,
+          "preparationMs": 0.050199999999989586,
+          "simulationMs": 0.5374000000000194,
+          "serializationMs": 0.004799999999988813,
+          "cpuMicroseconds": {
+            "user": 0,
+            "system": 0
+          },
+          "memoryBefore": {
+            "rss": 69054464,
+            "heapTotal": 20058112,
+            "heapUsed": 9597688,
+            "external": 4187922,
+            "arrayBuffers": 1192979
+          },
+          "memoryAfterSimulation": {
+            "rss": 68374528,
+            "heapTotal": 20058112,
+            "heapUsed": 10008040,
+            "external": 4024879,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSerialization": {
+            "rss": 68374528,
+            "heapTotal": 20058112,
+            "heapUsed": 10013424,
+            "external": 4024879,
+            "arrayBuffers": 1192995
+          },
+          "maxRssKiB": 68336,
+          "bytes": 103,
+          "resultsSha256": "8dafd9d938f92707691c86964c0f8d6140bfeca8818892e54210174ecfb022b5",
+          "facts": {
+            "homeGoals": 0,
+            "awayGoals": 0,
+            "cards": 0,
+            "injuries": 0,
+            "physicalEffects": 0,
+            "participatingEffects": 0,
+            "participationSeconds": 0
+          }
+        },
+        {
+          "size": 100,
+          "preparationMs": 1.5548000000000002,
+          "simulationMs": 33.99250000000001,
+          "serializationMs": 0.05449999999999022,
+          "cpuMicroseconds": {
+            "user": 32000,
+            "system": 0
+          },
+          "memoryBefore": {
+            "rss": 68497408,
+            "heapTotal": 19271680,
+            "heapUsed": 12089872,
+            "external": 4024879,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSimulation": {
+            "rss": 71921664,
+            "heapTotal": 22417408,
+            "heapUsed": 14828080,
+            "external": 4024879,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSerialization": {
+            "rss": 71929856,
+            "heapTotal": 22679552,
+            "heapUsed": 15062416,
+            "external": 4024879,
+            "arrayBuffers": 1192995
+          },
+          "maxRssKiB": 71144,
+          "bytes": 15325,
+          "resultsSha256": "e2cd272d8cb1f2b9692f2be9fefe89f92f2578d4a2de210545228aed0da283d5",
+          "facts": {
+            "homeGoals": 141,
+            "awayGoals": 150,
+            "cards": 0,
+            "injuries": 0,
+            "physicalEffects": 0,
+            "participatingEffects": 0,
+            "participationSeconds": 0
+          }
+        },
+        {
+          "size": 500,
+          "preparationMs": 13.136899999999969,
+          "simulationMs": 235.71709999999996,
+          "serializationMs": 0.42480000000000473,
+          "cpuMicroseconds": {
+            "user": 250000,
+            "system": 0
+          },
+          "memoryBefore": {
+            "rss": 87236608,
+            "heapTotal": 37097472,
+            "heapUsed": 22483512,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSimulation": {
+            "rss": 112320512,
+            "heapTotal": 61214720,
+            "heapUsed": 39106224,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSerialization": {
+            "rss": 112332800,
+            "heapTotal": 61214720,
+            "heapUsed": 39272904,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "maxRssKiB": 113648,
+          "bytes": 77599,
+          "resultsSha256": "c0da421fefb53adc460bbf9306c5e48e017b3bd9e8fb8a573f3bcf4d387db431",
+          "facts": {
+            "homeGoals": 813,
+            "awayGoals": 622,
+            "cards": 0,
+            "injuries": 0,
+            "physicalEffects": 0,
+            "participatingEffects": 0,
+            "participationSeconds": 0
+          }
+        },
+        {
+          "size": 1000,
+          "preparationMs": 21.40969999999993,
+          "simulationMs": 244.88389999999993,
+          "serializationMs": 0.7610999999999422,
+          "cpuMicroseconds": {
+            "user": 375000,
+            "system": 0
+          },
+          "memoryBefore": {
+            "rss": 122470400,
+            "heapTotal": 60690432,
+            "heapUsed": 35445544,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSimulation": {
+            "rss": 165437440,
+            "heapTotal": 111546368,
+            "heapUsed": 52657728,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSerialization": {
+            "rss": 165679104,
+            "heapTotal": 111702016,
+            "heapUsed": 52990312,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "maxRssKiB": 165852,
+          "bytes": 155413,
+          "resultsSha256": "50ef345b62265319ccc5cb2569044c12e43c2f09d1bec7db1f787be9c790ef09",
+          "facts": {
+            "homeGoals": 1663,
+            "awayGoals": 1202,
+            "cards": 0,
+            "injuries": 0,
+            "physicalEffects": 0,
+            "participatingEffects": 0,
+            "participationSeconds": 0
+          }
+        },
+        {
+          "size": 1663,
+          "preparationMs": 34.99969999999996,
+          "simulationMs": 341.43129999999996,
+          "serializationMs": 1.8286000000000513,
+          "cpuMicroseconds": {
+            "user": 454000,
+            "system": 0
+          },
+          "memoryBefore": {
+            "rss": 175624192,
+            "heapTotal": 122449920,
+            "heapUsed": 52562552,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSimulation": {
+            "rss": 211058688,
+            "heapTotal": 151810048,
+            "heapUsed": 71884360,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSerialization": {
+            "rss": 210006016,
+            "heapTotal": 152072192,
+            "heapUsed": 72479160,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "maxRssKiB": 208472,
+          "bytes": 259939,
+          "resultsSha256": "f4d0124a3ea425e5459cd2fdf8141d728d766a21add678b79752d1d431e1b911",
+          "facts": {
+            "homeGoals": 2787,
+            "awayGoals": 1961,
+            "cards": 0,
+            "injuries": 0,
+            "physicalEffects": 0,
+            "participatingEffects": 0,
+            "participationSeconds": 0
+          }
+        }
+      ],
+      "parity": {
+        "reverseOrderAggregates": 100,
+        "individualDetailedComparisons": 10,
+        "passed": true
+      }
+    },
+    {
+      "version": 4,
+      "provenance": {
+        "head": "94499c0d0eb17a7481674662dbf8ce73e24e4204",
+        "diffSha256": "ceb978e19cf288d9c972f23fc12da7ddb081e6d94340ab09d0a752cdd74ecedb",
+        "sourceTreeSha256": "0027419d2bc356fa5ebbb33a10784651500424bc9bdc38ac0c4673ff12ceaf53",
+        "sourceStableDuringRun": true
+      },
+      "node": "v26.14.0",
+      "rows": [
+        {
+          "size": 1,
+          "preparationMs": 0.06409999999999627,
+          "simulationMs": 1.354299999999995,
+          "serializationMs": 0.03190000000000737,
+          "packedMeasurement": {
+            "packMs": 0.12189999999998236,
+            "serializationMs": 0.011099999999999,
+            "unpackMs": 0.4194999999999993,
+            "bytes": 1774,
+            "resultsSha256": "e7878a9df2e4efc7637d974f7f0a37e6acdddba7cb89649483986e8e2aad31eb",
+            "losslessComparisons": 1
+          },
+          "cpuMicroseconds": {
+            "user": 0,
+            "system": 0
+          },
+          "memoryBefore": {
+            "rss": 69349376,
+            "heapTotal": 20582400,
+            "heapUsed": 9838824,
+            "external": 4187922,
+            "arrayBuffers": 1192979
+          },
+          "memoryAfterSimulation": {
+            "rss": 69677056,
+            "heapTotal": 20582400,
+            "heapUsed": 10752320,
+            "external": 4024879,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSerialization": {
+            "rss": 69500928,
+            "heapTotal": 20582400,
+            "heapUsed": 11051848,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "maxRssKiB": 69648,
+          "bytes": 5056,
+          "resultsSha256": "755923817ff536ff5c1ffdfb45c01b03053976d6a3be627d7a130a8b0af912f3",
+          "facts": {
+            "homeGoals": 1,
+            "awayGoals": 0,
+            "cards": 1,
+            "injuries": 1,
+            "physicalEffects": 22,
+            "participatingEffects": 22,
+            "participationSeconds": 118320
+          }
+        },
+        {
+          "size": 100,
+          "preparationMs": 1.6384000000000185,
+          "simulationMs": 67.03370000000001,
+          "serializationMs": 1.3614000000000033,
+          "packedMeasurement": {
+            "packMs": 0.48720000000002983,
+            "serializationMs": 0.7101000000000113,
+            "unpackMs": 2.2818000000000325,
+            "bytes": 192923,
+            "resultsSha256": "68e6e7aa3df30f908be80d08c0234cd4a0bd81b92ecbd504ef6352a7553898e3",
+            "losslessComparisons": 100
+          },
+          "cpuMicroseconds": {
+            "user": 63000,
+            "system": 16000
+          },
+          "memoryBefore": {
+            "rss": 69611520,
+            "heapTotal": 20058112,
+            "heapUsed": 12414568,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSimulation": {
+            "rss": 81252352,
+            "heapTotal": 31592448,
+            "heapUsed": 20630240,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSerialization": {
+            "rss": 81948672,
+            "heapTotal": 32575488,
+            "heapUsed": 16941432,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "maxRssKiB": 81008,
+          "bytes": 522904,
+          "resultsSha256": "695464dd05f4175d6299c926f1fded1afa85f316d0351566f4b8269bf51d6c67",
+          "facts": {
+            "homeGoals": 121,
+            "awayGoals": 119,
+            "cards": 329,
+            "injuries": 79,
+            "physicalEffects": 2200,
+            "participatingEffects": 2200,
+            "participationSeconds": 11652383
+          }
+        },
+        {
+          "size": 500,
+          "preparationMs": 11.31170000000003,
+          "simulationMs": 253.14299999999997,
+          "serializationMs": 7.086900000000014,
+          "packedMeasurement": {
+            "packMs": 2.193499999999972,
+            "serializationMs": 3.689000000000078,
+            "unpackMs": 6.841200000000072,
+            "bytes": 941699,
+            "resultsSha256": "0bb02e63564eb6ee2150d361d69bef6e47d7df64986796ac5be78b5cf7dec649",
+            "losslessComparisons": 500
+          },
+          "cpuMicroseconds": {
+            "user": 313000,
+            "system": 16000
+          },
+          "memoryBefore": {
+            "rss": 88866816,
+            "heapTotal": 38866944,
+            "heapUsed": 24655768,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSimulation": {
+            "rss": 116645888,
+            "heapTotal": 64032768,
+            "heapUsed": 37495632,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSerialization": {
+            "rss": 119693312,
+            "heapTotal": 68624384,
+            "heapUsed": 40339600,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "maxRssKiB": 117840,
+          "bytes": 2600727,
+          "resultsSha256": "de0aa2ab425ad2f4dc6c6988b3a83b7222215455caf938888a5ea20886c0adff",
+          "facts": {
+            "homeGoals": 663,
+            "awayGoals": 588,
+            "cards": 1563,
+            "injuries": 334,
+            "physicalEffects": 11000,
+            "participatingEffects": 11000,
+            "participationSeconds": 58335421
+          }
+        },
+        {
+          "size": 1000,
+          "preparationMs": 21.221200000000067,
+          "simulationMs": 395.6521,
+          "serializationMs": 13.551500000000033,
+          "packedMeasurement": {
+            "packMs": 3.4558999999999287,
+            "serializationMs": 6.514499999999998,
+            "unpackMs": 10.977899999999863,
+            "bytes": 1884786,
+            "resultsSha256": "1b193377e206cbbc47f104fc980d9cc76e953e78bd9c970a285c514afc92da98",
+            "losslessComparisons": 1000
+          },
+          "cpuMicroseconds": {
+            "user": 594000,
+            "system": 0
+          },
+          "memoryBefore": {
+            "rss": 147476480,
+            "heapTotal": 95952896,
+            "heapUsed": 44949752,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSimulation": {
+            "rss": 183058432,
+            "heapTotal": 129507328,
+            "heapUsed": 80204992,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSerialization": {
+            "rss": 190394368,
+            "heapTotal": 136601600,
+            "heapUsed": 78626232,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "maxRssKiB": 189784,
+          "bytes": 5205291,
+          "resultsSha256": "57e30dc7cee0ba0385687ed1c96179e5599aa3f0d93e2ff6f6c284ac04bb19a6",
+          "facts": {
+            "homeGoals": 1396,
+            "awayGoals": 1151,
+            "cards": 3079,
+            "injuries": 671,
+            "physicalEffects": 22000,
+            "participatingEffects": 22000,
+            "participationSeconds": 116671162
+          }
+        },
+        {
+          "size": 1663,
+          "preparationMs": 31.062400000000025,
+          "simulationMs": 585.4114999999999,
+          "serializationMs": 22.470399999999927,
+          "packedMeasurement": {
+            "packMs": 4.879500000000007,
+            "serializationMs": 11.584100000000035,
+            "unpackMs": 15.435600000000022,
+            "bytes": 3143751,
+            "resultsSha256": "d13dbfd847186db123e296cfb5c435d01cc198c373c5e311fcd14bce20cfec15",
+            "losslessComparisons": 1663
+          },
+          "cpuMicroseconds": {
+            "user": 812000,
+            "system": 46000
+          },
+          "memoryBefore": {
+            "rss": 197455872,
+            "heapTotal": 142757888,
+            "heapUsed": 71210912,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSimulation": {
+            "rss": 229986304,
+            "heapTotal": 173428736,
+            "heapUsed": 99721608,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "memoryAfterSerialization": {
+            "rss": 243138560,
+            "heapTotal": 185257984,
+            "heapUsed": 116900672,
+            "external": 4057316,
+            "arrayBuffers": 1192995
+          },
+          "maxRssKiB": 241008,
+          "bytes": 8681721,
+          "resultsSha256": "ca8baa0584ffae1caeee59c90e7405b59941757dbf67be1d2d9f8f53d234a87e",
+          "facts": {
+            "homeGoals": 2406,
+            "awayGoals": 1920,
+            "cards": 5092,
+            "injuries": 1091,
+            "physicalEffects": 36586,
+            "participatingEffects": 36586,
+            "participationSeconds": 194118627
+          }
+        }
+      ],
+      "parity": {
+        "reverseOrderAggregates": 100,
+        "individualDetailedComparisons": 10,
+        "passed": true
+      }
+    }
+  ]
+}

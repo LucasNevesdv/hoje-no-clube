@@ -1,5 +1,7 @@
 # Estado do projeto
 
+**TASK-030 em andamento, PC T, 30/12/2026.** Saúde, lesões e D01 estão na candidata `f9ce7fe`; a CI ordinária anterior `8d34500` passou. O QA de navegador aprovou os dois formatos, desktop e paisagem, com ausência e null distintos. A confirmação estatística e os contrastes causais estão registrados. O diagnóstico de 500 partidas com consequências persistidas e relidas levou 5.763,42 ms, acima de 1.500 ms; seguem otimizações de redundâncias comprovadas. O incidente no teste5432 teve exceção específica autorizada por Lucas e continua documentado. Sem aceite da TASK-030, sem início da TASK-031. [Relatório](../../entregas/TASK-030.md)
+
 **Aceite pessoal da TASK-029 R4 em 30/12/2026.** Lucas aprovou o produto `3ed9200` e o fechamento `07dd706`, autorizando a TASK-030 com revisão independente por GPT-6.1 Sol. [Decisão](../../decisoes/2026-12-30-aceite-task-029-r4.md)
 
 **TASK-029 R4 pronta para revisão de Lucas em 30/12/2026.** GPT-6.3 Astra concluiu a revisão independente do produto `3ed9200` sem bloqueio técnico. Os 69 avanços respeitaram os tetos. O dia frio de 1.663 jogos usou 1.380,5 ms dos 1.500 ms disponíveis. O primeiro preparo oficial, a atualização a partir da 0084 e os saldos dos 3.326 clubes foram conferidos no PC T. [Relatório](../../entregas/TASK-029.md) · [Parecer final](../../entregas/evidencias/TASK-029/r4/revisoes.md)

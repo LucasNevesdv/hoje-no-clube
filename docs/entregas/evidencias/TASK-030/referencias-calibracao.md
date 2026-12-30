@@ -15,3 +15,7 @@ O ensaio do motor deve dividir lesões naturais pela soma real das horas-atleta 
 Na revisão da fase de grupos da EURO 2024 publicada pela UEFA em 28/06/2024, os 36 jogos tiveram 808 faltas, 166 amarelos e três vermelhos. As médias informadas foram 22,4 faltas e 4,6 amarelos por jogo. A página descreve também a orientação de diálogo com capitães. [Balanço oficial da fase de grupos](https://www.uefa.com/uefaeuro/history/news/028e-1b3d98f65cc9-b1855a1aaae1-1000--positive-start-for-euro-2024-referees/)
 
 A matriz do FUTEBAS deve registrar separadamente amarelo simples, segundo amarelo e vermelho direto, com a exposição e a causa do lance. Os denominadores e os critérios de contagem precisam constar do relatório. A aplicação entre jogos segue a decisão D01 do projeto.
+
+## Insuficiência de atletas
+
+A Lei 3 da IFAB, edição 2025/26, estabelece sete jogadores como limite para iniciar ou continuar a partida. Essa referência sustenta o diagnóstico técnico de campo insuficiente. A regra de resultado administrativo e a retomada de uma partida interrompida dependem do contrato da competição no FUTEBAS. A seção 6.3 do roteiro da TASK-030 determina conservar um diagnóstico quando essa regra estiver ausente. [Lei 3, jogadores](https://theifab.com/laws/2025-26/the-players/)

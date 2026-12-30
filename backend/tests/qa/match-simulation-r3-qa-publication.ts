@@ -26,6 +26,8 @@ import {
   schema, type WireFact, type WriterMethod
 } from "./match-simulation-r3-qa-publication-store.js";
 import { aggregateFactCount, aggregatePacket, syntheticDay, wireFacts, type AggregatePacket } from "./match-simulation-r3-qa-publication-wire.js";
+import { readC20Profile, Task030C20Effects } from "./task030-c20-adapter.js";
+import { c20Source } from "./task030-c20-source.js";
 
 const [port, cluster, mode, target, samples, output, requestedBlockSize = "64", requestedWorldOutput = "aggregate"] = process.argv.slice(2);
 const startup = { importsFinishedMs: performance.now(), identityFinishedMs: 0, schemaFinishedMs: 0, firstReadyMs: 0 };
@@ -33,8 +35,9 @@ assert(requestedWorldOutput === "aggregate" || requestedWorldOutput === "timelin
 const benchmarkWorldOutput = requestedWorldOutput === "timeline" ? "timeline" : undefined;
 assert(["16", "32", "64"].includes(requestedBlockSize), "O tamanho do bloco de medição deve ser 16, 32 ou 64.");
 const benchmarkBlockSize = Number(requestedBlockSize);
+const c20Profile = process.env.FUTEBAS_QA_TASK030_PROFILE ? readC20Profile(process.env.FUTEBAS_QA_TASK030_PROFILE) : undefined;
 assert(port && /^[1-9][0-9]{3,4}$/.test(port) && port !== "5432");
-assert(cluster && /^futebas_t029r3qa[0-9]+$/.test(cluster));
+assert(cluster && (c20Profile ? cluster === c20Profile.cluster && port === c20Profile.port : /^futebas_t029r3qa[0-9]+$/.test(cluster)));
 
 const settings = readTestDatabaseSettings({
   ...process.env,
@@ -47,6 +50,17 @@ for (const url of [settings.migratorUrl, settings.runtimeUrl]) {
   assert.equal(new URL(url).host, "127.0.0.1:" + port);
 }
 const migrator = createPostgresPool(settings.migratorUrl, 5);
+const c20ReadOnlyUrl = c20Profile ? new URL(settings.runtimeUrl) : undefined;
+c20ReadOnlyUrl?.searchParams.set("options", "-c default_transaction_read_only=on");
+const c20ReadOnly = c20ReadOnlyUrl ? createPostgresPool(c20ReadOnlyUrl.toString(), 2) : undefined;
+const c20AdminUrl = c20Profile ? new URL(process.env.DATABASE_ADMIN_URL!) : undefined;
+if (c20AdminUrl) assert.equal(c20AdminUrl.host, "127.0.0.1:" + c20Profile!.port);
+const c20Admin = c20AdminUrl ? createPostgresPool(c20AdminUrl.toString(), 1) : undefined;
+const c20Effects = c20Profile ? new Task030C20Effects(migrator, c20Profile, c20ReadOnly, c20Admin) : undefined;
+let c20SourceQueries = 0;
+c20ReadOnly?.on("connect", client => { client.query = new Proxy(client.query, { apply(fn, receiver, args) {
+  c20SourceQueries++; return Reflect.apply(fn, receiver, args);
+} }); });
 const store = projectionStore(migrator);
 const owned: ProjectionScope[] = [];
 const child = promisify(execFile);
@@ -222,6 +236,11 @@ interface OfficialSource {
 async function pipeline(size: number, start: number, method: WriterMethod, executor: MatchBlockExecutor,
   hasManager: boolean | "away" = false, blockSize = 64, official?: OfficialSource, keepProjection = false,
   worldOutput?: "timeline", syntheticTarget?: string, databaseGate?: Promise<void>) {
+  const c20Case = c20Effects ? c20Effects.select((start - 61000) / 1700, syntheticTarget!) : undefined;
+  if (c20Case) {
+    assert(c20ReadOnly && c20Profile && !official);
+    official = c20Source(c20ReadOnly, c20Profile, c20Case, size, () => c20SourceQueries);
+  }
   const writerConcurrency = official ? 1 : Number(process.env.FUTEBAS_QA_MATCH_WRITERS ?? 1);
   assert(writerConcurrency === 1 || writerConcurrency === 2);
   const begin = performance.now();
@@ -238,7 +257,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
     return beforeWal;
   })();
   void database.catch(() => undefined);
-  if (!databaseGate) await database;
+  if (!databaseGate || c20Case) await database;
   const beforeAgenda = performance.now();
   const queriesBefore = official?.queryCount() ?? 0;
   const prepared = official ? await official.prepare() : syntheticDay(size, start, attempt, hasManager, originDate, true);
@@ -330,6 +349,9 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   await official?.revalidate(prepared);
   const sourceRevalidationMs = performance.now() - revalidateBegin;
   const sourceRevalidationQueries = (official?.queryCount() ?? 0) - beforeRevalidation;
+  // QA target is deliberately a separate career. Its UOW, COMMIT and independent
+  // reread all precede publication/worldReady and remain inside the click clock.
+  const playerConsequences = c20Case ? await c20Effects!.apply(c20Case, prepared, facts, attempts) : undefined;
   const publishBegin = performance.now();
   const publication = await store.publish(attempt);
   const publishMs = performance.now() - publishBegin;
@@ -340,7 +362,7 @@ async function pipeline(size: number, start: number, method: WriterMethod, execu
   const reread = await compareRound(attempt, fixtures, facts);
   const totalMs = performance.now() - begin;
   if (!keepProjection) await store.clear(attempt);
-  return { size: actualSize, date: prepared.date, worldOutput: worldOutput ?? "aggregate", pending: prepared.pending.length, clubs: prepared.roster?.clubs.size ?? 0, method, blockSize,
+  return { size: actualSize, date: prepared.date, playerConsequences, worldOutput: worldOutput ?? "aggregate", pending: prepared.pending.length, clubs: prepared.roster?.clubs.size ?? 0, method, blockSize,
     blockCount, preparedMs, bindingReadyMs, sourcePreparationMs, sourcePreparationQueries, sourceRevalidationMs, sourceRevalidationQueries,
     managerReadyMs, firstBlockReadyMs, lastBlockReadyMs, firstWriteMs, firstBlockDurableMs,
     writerConcurrency, stageMs, stageCommitMs, validationMs, verificationMs, witnessedBlocks, fallbackBlocks, rosterValidation,
@@ -950,7 +972,8 @@ function clockEvidence(result: Awaited<ReturnType<typeof pipeline>>, source: "of
     digest: result.digest, transportBytes: result.transportBytes, walBytes: result.walBytes, peakRss: result.peakRss,
     blockSize: result.blockSize, writerConcurrency: result.writerConcurrency, firstWriteMs: result.firstWriteMs,
     workerPreparationMs: result.workerPrepMs, workerSimulationMs: result.workerSimMs, workerPackingMs: result.workerPackMs,
-    queueMs: result.largestWorkerQueueMs, publishMs: result.publishMs, publishCommitMs: result.publishCommitMs };
+    queueMs: result.largestWorkerQueueMs, publishMs: result.publishMs, publishCommitMs: result.publishCommitMs,
+    playerConsequences: result.playerConsequences };
 }
 
 async function publishClockResult(result: Awaited<ReturnType<typeof pipeline>>, source: "official_read_only" | "synthetic_stress", clock: boolean) {
@@ -1049,7 +1072,10 @@ try {
     "inet_server_port()::text AS port, current_setting('fsync') AS fsync,current_setting('synchronous_commit') AS synchronous_commit, " +
     "current_setting('full_page_writes') AS full_page_writes,(SELECT count(*)::int FROM saves) AS saves, " +
     "(SELECT count(*)::int FROM accounts) AS accounts");
-  assert.deepEqual(identity, { cluster, port, fsync: "on", synchronous_commit: "on", full_page_writes: "on", saves: 0, accounts: 0 });
+  if (c20Effects) {
+    await c20Effects.verifyIdentity();
+    assert.deepEqual({ ...identity, saves: 0, accounts: 0 }, { cluster, port, fsync: "on", synchronous_commit: "on", full_page_writes: "on", saves: 0, accounts: 0 });
+  } else assert.deepEqual(identity, { cluster, port, fsync: "on", synchronous_commit: "on", full_page_writes: "on", saves: 0, accounts: 0 });
   startup.identityFinishedMs = performance.now();
   if (mode === "resume") {
     const supplied: ProjectionAttempt = JSON.parse(target!);
@@ -1071,7 +1097,8 @@ try {
     const clock = mode === "official-clock";
     const syntheticClock = mode === "synthetic-clock";
     const syntheticSession = mode === "synthetic-session";
-    const single = clock || syntheticClock || syntheticSession || mode === "official-once";
+    const task030Clock = mode === "task030-clock";
+    const single = clock || syntheticClock || syntheticSession || task030Clock || mode === "official-once";
     const checks = single ? null : await faults();
     const integrated = mode === "pipeline" || mode === "pipeline-world";
     const workerChecks = integrated || mode === "worker-faults" || mode === "witness-faults" ? await workerFaults() : null;
@@ -1135,6 +1162,18 @@ try {
       }
     }
     if (syntheticWorkers) await runSyntheticSession(syntheticWorkers, firstSynthetic);
+    if(task030Clock){
+      assert(c20Profile && c20Effects);
+      const sample=Number(samples);assert(Number.isSafeInteger(sample)&&sample>=0);
+      const candidates=c20Profile.cases.filter(item=>item.sample===sample);assert.equal(candidates.length,1);
+      const item=candidates[0]!;
+      const engine=createMatchWorkerPool({workers:2,reserveManagerWorker:false,retainSubmittedRoster:true});
+      try{
+        await waitForClockClick();
+        const result=await pipeline(0,61000+sample*1700,"values",engine,false,8,undefined,true,undefined,item.targetDate);
+        await publishClockResult(result,"official_read_only",true);
+      }finally{await engine.close();}
+    }
     let sourceIdentity: unknown;
     if (mode === "official-read" || mode === "official-once" || clock) {
       const manifest = JSON.parse(readFileSync(target!, "utf8")) as {
@@ -1207,5 +1246,5 @@ try {
   if (firstSynthetic) await Promise.allSettled([firstSynthetic.result]);
   await syntheticWorkers?.close();
   await Promise.all(owned.map(scope => store.clear(scope)));
-  await migrator.end();
+  await Promise.all([migrator.end(), c20ReadOnly?.end(), c20Admin?.end()]);
 }

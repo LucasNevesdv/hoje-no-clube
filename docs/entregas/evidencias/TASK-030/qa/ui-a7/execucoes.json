@@ -1,0 +1,268 @@
+{
+  "productSha": "a7b4b2021c558b4af1ed81f29b377d7e566b55b0",
+  "checkout": "C:/w/q30ui",
+  "port": 55477,
+  "apiPort": 4450,
+  "webPort": 5450,
+  "node": "v26.14.0",
+  "runs": [
+    {
+      "run": "first",
+      "passed": 0,
+      "failed": 4,
+      "skipped": 0,
+      "durationMs": 32827.447,
+      "http": {
+        "at": "2026-12-30T14:49:46.860Z",
+        "event": "backend-http-summary",
+        "expected": 0,
+        "unexpected": 0,
+        "byRoute": {}
+      }
+    },
+    {
+      "run": "second",
+      "passed": 0,
+      "failed": 4,
+      "skipped": 0,
+      "durationMs": 16551.787,
+      "http": {
+        "at": "2026-12-30T14:53:23.708Z",
+        "event": "backend-http-summary",
+        "expected": 0,
+        "unexpected": 0,
+        "byRoute": {}
+      }
+    },
+    {
+      "run": "third",
+      "passed": 0,
+      "failed": 4,
+      "skipped": 0,
+      "durationMs": 13956.161,
+      "http": {
+        "at": "2026-12-30T16:04:31.496Z",
+        "event": "backend-http-summary",
+        "expected": 0,
+        "unexpected": 0,
+        "byRoute": {}
+      }
+    },
+    {
+      "run": "fourth",
+      "passed": 0,
+      "failed": 4,
+      "skipped": 0,
+      "durationMs": 17567.843,
+      "http": {
+        "at": "2026-12-30T16:06:07.098Z",
+        "event": "backend-http-summary",
+        "expected": 0,
+        "unexpected": 0,
+        "byRoute": {}
+      }
+    },
+    {
+      "run": "fifth",
+      "passed": 0,
+      "failed": 4,
+      "skipped": 0,
+      "durationMs": 17355.729,
+      "http": {
+        "at": "2026-12-30T16:08:14.924Z",
+        "event": "backend-http-summary",
+        "expected": 0,
+        "unexpected": 0,
+        "byRoute": {}
+      }
+    },
+    {
+      "run": "sixth",
+      "passed": 0,
+      "failed": 4,
+      "skipped": 0,
+      "durationMs": 18304.966,
+      "http": {
+        "at": "2026-12-30T16:09:10.167Z",
+        "event": "backend-http-summary",
+        "expected": 0,
+        "unexpected": 0,
+        "byRoute": {}
+      }
+    },
+    {
+      "run": "seventh",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 24202.315000000002,
+      "http": {
+        "at": "2026-12-30T16:10:15.586Z",
+        "event": "backend-http-summary",
+        "expected": 0,
+        "unexpected": 0,
+        "byRoute": {}
+      }
+    },
+    {
+      "run": "evidence",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 22234.046,
+      "http": {
+        "at": "2026-12-30T16:12:24.446Z",
+        "event": "backend-http-summary",
+        "expected": 0,
+        "unexpected": 0,
+        "byRoute": {}
+      }
+    }
+  ],
+  "proofs": [
+    {
+      "file": "modelo-1-desktop-oraculos.json",
+      "model": 1,
+      "device": "desktop",
+      "chromium": "158.0.8127.18",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "hasTouch": false,
+      "isMobile": false,
+      "rejected": [
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "starter"
+        },
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "reserve"
+        },
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "starter"
+        },
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "reserve"
+        }
+      ],
+      "initialDate": "2027-01-04",
+      "finalDate": "2027-01-07"
+    },
+    {
+      "file": "modelo-1-paisagem-oraculos.json",
+      "model": 1,
+      "device": "paisagem",
+      "chromium": "158.0.8127.18",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "hasTouch": true,
+      "isMobile": true,
+      "rejected": [
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "starter"
+        },
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "reserve"
+        },
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "starter"
+        },
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "reserve"
+        }
+      ],
+      "initialDate": "2027-01-04",
+      "finalDate": "2027-01-07"
+    },
+    {
+      "file": "modelo-2-desktop-oraculos.json",
+      "model": 2,
+      "device": "desktop",
+      "chromium": "158.0.8127.18",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "hasTouch": false,
+      "isMobile": false,
+      "rejected": [
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "starter"
+        },
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "reserve"
+        },
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "starter"
+        },
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "reserve"
+        }
+      ],
+      "initialDate": "2027-01-04",
+      "finalDate": "2027-01-07"
+    },
+    {
+      "file": "modelo-2-paisagem-oraculos.json",
+      "model": 2,
+      "device": "paisagem",
+      "chromium": "158.0.8127.18",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "hasTouch": true,
+      "isMobile": true,
+      "rejected": [
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "starter"
+        },
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "reserve"
+        },
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "starter"
+        },
+        {
+          "status": 422,
+          "error": "players_ineligible",
+          "target": "reserve"
+        }
+      ],
+      "initialDate": "2027-01-04",
+      "finalDate": "2027-01-07"
+    }
+  ]
+}

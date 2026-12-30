@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "id": "independent-seeds",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "id": "reused-seed",
+      "expected": "detect",
+      "observed": "detect",
+      "reason": "semente nova reutilizada"
+    },
+    {
+      "id": "forced-alternation",
+      "expected": "detect",
+      "observed": "detect",
+      "reason": "excesso estrutural"
+    },
+    {
+      "id": "rerolled-consecutive-21",
+      "expected": "detect",
+      "observed": "detect",
+      "reason": "redução estrutural"
+    },
+    {
+      "id": "legitimate-favorite-underdog-repeat",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "id": "nominal-treatment-effect",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "id": "mando-ou-forca-ignorados",
+      "expected": "detect",
+      "observed": "detect",
+      "reason": "efeito controlado"
+    },
+    {
+      "id": "mando-ou-forca-duplicados",
+      "expected": "detect",
+      "observed": "detect",
+      "reason": "efeito controlado"
+    },
+    {
+      "id": "equivalent-scorers",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "id": "all-goals-first-attacker",
+      "expected": "detect",
+      "observed": "detect",
+      "reason": "artilharia artificial"
+    },
+    {
+      "id": "off-field-scorer",
+      "expected": "detect",
+      "observed": "detect",
+      "reason": "chute fora de campo"
+    },
+    {
+      "id": "aggregate-scorer-divergence",
+      "expected": "detect",
+      "observed": "detect",
+      "reason": "deep-equal"
+    },
+    {
+      "id": "shootout-counted-as-goals",
+      "expected": "detect",
+      "observed": "detect",
+      "reason": "2 !== 7"
+    },
+    {
+      "id": "legitimate-rare-scores",
+      "expected": "accept",
+      "observed": "accept"
+    },
+    {
+      "id": "truncated-routs",
+      "expected": "detect",
+      "observed": "detect",
+      "reason": "cauda de teste alterada"
+    },
+    {
+      "id": "amplified-routs",
+      "expected": "detect",
+      "observed": "detect",
+      "reason": "cauda de teste alterada"
+    }
+  ],
+  "future": "Geração natural de cartões, expulsões e contusões aguarda a TASK-030.",
+  "replay": {
+    "version": 4,
+    "ordering": 3,
+    "identityAndRosterOrder": true,
+    "removedAndSubstituted": true,
+    "events": 324,
+    "naturalDisciplineAndInjuries": "generated in shared causal core"
+  }
+}

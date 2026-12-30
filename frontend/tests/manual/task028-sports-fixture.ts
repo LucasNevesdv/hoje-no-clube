@@ -17,6 +17,7 @@ import { PostgresWorldBasePreparation } from "../../../backend/src/modules/world
 import { createBackendComposition } from "../../../backend/src/shared/composition.js";
 import { readTestDatabaseSettings } from "../../../backend/src/shared/config/database-config.js";
 import { alignmentDefinition } from "../../../backend/tests/fixtures/catalog/alignment-definition.js";
+import { formations } from "../../../backend/src/modules/tactics/domain/lineup.js";
 
 export const annualDivision = "fixture-division-annual";
 export const crossedDivision = "fixture-division-crossed";
@@ -105,6 +106,25 @@ type CatalogFixture = Record<string, unknown> & {
     }
   ];
 };
+
+/** Optional larger valid squad for consumers such as030; undefined preserves028 bytes. */
+export function expandSportsQaRoster(document: CatalogFixture, playersPerClub?: number): CatalogFixture {
+  if (playersPerClub === undefined) return document;
+  if (!Number.isInteger(playersPerClub) || playersPerClub < 16 || playersPerClub > 50) throw new Error("Massa QA exige entre 16 e 50 profissionais por clube.");
+  const slots = formations.find(formation => formation.id === "4-3-3")!.slots;
+  for (const country of document.paises) for (const division of country.divisoes) for (const club of division.clubes) {
+    const originals = club.jogadores as Record<string, unknown>[];
+    if (!Array.isArray(originals) || !originals.length) throw new Error("Clube QA sem modelo de atleta.");
+    club.jogadores = Array.from({ length: playersPerClub }, (_, index) => {
+      const position = slots[index % slots.length]!.position;
+      const template = originals.find(player => position === "GK" ? player.posicao === "GK" : player.posicao !== "GK") ?? originals[0]!;
+      return { ...structuredClone(template), id: `${String(club.id)}-professional-${index}`, clube_id: club.id,
+        indice_origem: index, nome: `Profissional QA ${String(club.id)} ${index}`, posicao: position,
+        posicoes_secundarias: [], overall: 60, overall_por_posicao: { [position]: 60 } };
+    });
+  }
+  return document;
+}
 
 const annualPairs = [
   [[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]],
@@ -226,7 +246,7 @@ export class SportsQaFixture {
     this.composition = createBackendComposition("test");
   }
 
-  static async prepare(rootMetadata: Record<string, unknown> = {}) {
+  static async prepare(rootMetadata: Record<string, unknown> = {}, playersPerClub?: number, amendCatalog?: (document: CatalogFixture) => void) {
     const settings = readTestDatabaseSettings();
     const pool = createPostgresPool(settings.migratorUrl, 2);
     const runtime = createPostgresPool(settings.runtimeUrl, 2);
@@ -235,6 +255,8 @@ export class SportsQaFixture {
       await verifyDatabaseIdentity(pool, "test", "futebas_migrator");
       await verifyDatabaseIdentity(runtime, "test", "futebas_app");
       const document = JSON.parse(await readFile("backend/tests/fixtures/catalog/catalog-alignment-v1.json", "utf8")) as CatalogFixture;
+      expandSportsQaRoster(document, playersPerClub);
+      amendCatalog?.(document);
       const [country] = document.paises;
       const crossed = country.divisoes.pop()!;
       for (const club of crossed.clubes) club.pais_id = foreignCountry;

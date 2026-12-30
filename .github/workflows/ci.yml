@@ -36,6 +36,8 @@ jobs:
       - run: npm run db:provision
       - run: npm run db:migrate:dev
       - run: npm run db:migrate:test
+      - name: Identify disposable PostgreSQL for TASK-030 browser tests
+        run: node backend/tests/qa/task030-ci-context.mjs
       - run: npx playwright install --with-deps chromium
       - run: npm run lint
       - run: npm run typecheck

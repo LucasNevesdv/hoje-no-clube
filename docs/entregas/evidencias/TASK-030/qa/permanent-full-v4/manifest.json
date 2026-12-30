@@ -1,0 +1,635 @@
+{
+  "profile": "full",
+  "n": 10000,
+  "start": 750000,
+  "version": 4,
+  "seed": "qaSeed(start + index), paired across scenarios",
+  "head": "8d34500cfdad86837c26af080a8c752aa53992c5",
+  "worktreeChanges": [],
+  "node": "v26.14.0",
+  "pending": "Full world publication and substitutions belong to TASK032/031; natural health and discipline enabled.",
+  "rows": [
+    {
+      "name": "85-35",
+      "n": 10000,
+      "outcomes": [
+        9039,
+        761,
+        199
+      ],
+      "maxMargin": 12,
+      "distinct": 47,
+      "attempted": 10000,
+      "completed": 9999,
+      "diagnostics": 1,
+      "status": "incomplete"
+    },
+    {
+      "name": "70-70",
+      "n": 10000,
+      "outcomes": [
+        3720,
+        2605,
+        3671
+      ],
+      "maxMargin": 8,
+      "distinct": 51,
+      "attempted": 10000,
+      "completed": 9996,
+      "diagnostics": 4,
+      "status": "incomplete"
+    },
+    {
+      "name": "70-70-home",
+      "n": 10000,
+      "outcomes": [
+        4040,
+        2571,
+        3386
+      ],
+      "maxMargin": 8,
+      "distinct": 49,
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3,
+      "status": "incomplete"
+    },
+    {
+      "name": "70-70-away",
+      "n": 10000,
+      "outcomes": [
+        4040,
+        2571,
+        3386
+      ],
+      "maxMargin": 8,
+      "distinct": 49,
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3,
+      "status": "incomplete"
+    },
+    {
+      "name": "75-70",
+      "n": 10000,
+      "outcomes": [
+        5461,
+        2316,
+        2222
+      ],
+      "maxMargin": 10,
+      "distinct": 50,
+      "attempted": 10000,
+      "completed": 9999,
+      "diagnostics": 1,
+      "status": "incomplete"
+    },
+    {
+      "name": "85-55",
+      "n": 10000,
+      "outcomes": [
+        8479,
+        1092,
+        427
+      ],
+      "maxMargin": 10,
+      "distinct": 51,
+      "attempted": 10000,
+      "completed": 9998,
+      "diagnostics": 2,
+      "status": "incomplete"
+    },
+    {
+      "name": "85-70",
+      "n": 10000,
+      "outcomes": [
+        7429,
+        1589,
+        981
+      ],
+      "maxMargin": 9,
+      "distinct": 50,
+      "attempted": 10000,
+      "completed": 9999,
+      "diagnostics": 1,
+      "status": "incomplete"
+    },
+    {
+      "name": "85-35-counter",
+      "n": 10000,
+      "outcomes": [
+        8660,
+        1007,
+        333
+      ],
+      "maxMargin": 12,
+      "distinct": 47,
+      "attempted": 10000,
+      "completed": 10000,
+      "diagnostics": 0,
+      "status": "completed"
+    },
+    {
+      "name": "80-65",
+      "n": 10000,
+      "outcomes": [
+        7338,
+        1674,
+        988
+      ],
+      "maxMargin": 9,
+      "distinct": 46,
+      "attempted": 10000,
+      "completed": 10000,
+      "diagnostics": 0,
+      "status": "completed"
+    },
+    {
+      "name": "65-80",
+      "n": 10000,
+      "outcomes": [
+        1038,
+        1635,
+        7324
+      ],
+      "maxMargin": 9,
+      "distinct": 51,
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3,
+      "status": "incomplete"
+    },
+    {
+      "name": "bayern-mirassol",
+      "n": 10000,
+      "outcomes": [
+        6253,
+        1950,
+        1795
+      ],
+      "maxMargin": 9,
+      "distinct": 55,
+      "attempted": 10000,
+      "completed": 9998,
+      "diagnostics": 2,
+      "status": "incomplete"
+    },
+    {
+      "name": "bayern-mirassol-home",
+      "n": 10000,
+      "outcomes": [
+        6689,
+        1791,
+        1519
+      ],
+      "maxMargin": 9,
+      "distinct": 58,
+      "attempted": 10000,
+      "completed": 9999,
+      "diagnostics": 1,
+      "status": "incomplete"
+    },
+    {
+      "name": "mirassol-bayern-home",
+      "n": 10000,
+      "outcomes": [
+        2090,
+        1986,
+        5922
+      ],
+      "maxMargin": 9,
+      "distinct": 58,
+      "attempted": 10000,
+      "completed": 9998,
+      "diagnostics": 2,
+      "status": "incomplete"
+    },
+    {
+      "name": "Guadalajara-Pachuca",
+      "n": 10000,
+      "outcomes": [
+        4608,
+        2050,
+        3340
+      ],
+      "maxMargin": 8,
+      "distinct": 66,
+      "attempted": 10000,
+      "completed": 9998,
+      "diagnostics": 2,
+      "status": "incomplete"
+    },
+    {
+      "name": "Inter Miami CF-Seattle Sounders FC",
+      "n": 10000,
+      "outcomes": [
+        4316,
+        2848,
+        2833
+      ],
+      "maxMargin": 7,
+      "distinct": 42,
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3,
+      "status": "incomplete"
+    },
+    {
+      "name": "Real Madrid-Real Madrid Castilla",
+      "n": 10000,
+      "outcomes": [
+        6835,
+        2262,
+        898
+      ],
+      "maxMargin": 9,
+      "distinct": 34,
+      "attempted": 10000,
+      "completed": 9995,
+      "diagnostics": 5,
+      "status": "incomplete"
+    },
+    {
+      "name": "Manchester City-Rotherham United",
+      "n": 10000,
+      "outcomes": [
+        6651,
+        2161,
+        1188
+      ],
+      "maxMargin": 9,
+      "distinct": 45,
+      "attempted": 10000,
+      "completed": 10000,
+      "diagnostics": 0,
+      "status": "completed"
+    },
+    {
+      "name": "knockout-single",
+      "n": 10000,
+      "outcomes": [
+        3720,
+        2602,
+        3671
+      ],
+      "maxMargin": 8,
+      "distinct": 51,
+      "attempted": 10000,
+      "completed": 9993,
+      "diagnostics": 7,
+      "status": "incomplete"
+    },
+    {
+      "name": "knockout-first-leg",
+      "n": 10000,
+      "outcomes": [
+        4040,
+        2571,
+        3386
+      ],
+      "maxMargin": 8,
+      "distinct": 49,
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3,
+      "status": "incomplete"
+    },
+    {
+      "name": "knockout-second-leg",
+      "n": 10000,
+      "outcomes": [
+        3591,
+        2617,
+        3787
+      ],
+      "maxMargin": 8,
+      "distinct": 51,
+      "attempted": 10000,
+      "completed": 9995,
+      "diagnostics": 5,
+      "status": "incomplete"
+    },
+    {
+      "name": "finishing",
+      "n": 10000,
+      "outcomes": [
+        4484,
+        2387,
+        3126
+      ],
+      "maxMargin": 7,
+      "distinct": 52,
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3,
+      "status": "incomplete"
+    },
+    {
+      "name": "keeper",
+      "n": 10000,
+      "outcomes": [
+        4088,
+        2730,
+        3177
+      ],
+      "maxMargin": 7,
+      "distinct": 45,
+      "attempted": 10000,
+      "completed": 9995,
+      "diagnostics": 5,
+      "status": "incomplete"
+    },
+    {
+      "name": "creation",
+      "n": 10000,
+      "outcomes": [
+        4132,
+        2521,
+        3344
+      ],
+      "maxMargin": 7,
+      "distinct": 50,
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3,
+      "status": "incomplete"
+    },
+    {
+      "name": "screen",
+      "n": 10000,
+      "outcomes": [
+        4429,
+        2774,
+        2793
+      ],
+      "maxMargin": 7,
+      "distinct": 42,
+      "attempted": 10000,
+      "completed": 9996,
+      "diagnostics": 4,
+      "status": "incomplete"
+    },
+    {
+      "name": "fast",
+      "n": 10000,
+      "outcomes": [
+        3575,
+        2604,
+        3815
+      ],
+      "maxMargin": 8,
+      "distinct": 47,
+      "attempted": 10000,
+      "completed": 9994,
+      "diagnostics": 6,
+      "status": "incomplete"
+    },
+    {
+      "name": "attacking",
+      "n": 10000,
+      "outcomes": [
+        3125,
+        2180,
+        4692
+      ],
+      "maxMargin": 9,
+      "distinct": 65,
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3,
+      "status": "incomplete"
+    },
+    {
+      "name": "vertical",
+      "n": 10000,
+      "outcomes": [
+        3515,
+        2221,
+        4261
+      ],
+      "maxMargin": 8,
+      "distinct": 64,
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3,
+      "status": "incomplete"
+    },
+    {
+      "name": "formation",
+      "n": 10000,
+      "outcomes": [
+        3716,
+        2611,
+        3671
+      ],
+      "maxMargin": 8,
+      "distinct": 51,
+      "attempted": 10000,
+      "completed": 9998,
+      "diagnostics": 2,
+      "status": "incomplete"
+    },
+    {
+      "name": "aligned-coach",
+      "n": 10000,
+      "outcomes": [
+        3902,
+        2584,
+        3510
+      ],
+      "maxMargin": 8,
+      "distinct": 49,
+      "attempted": 10000,
+      "completed": 9996,
+      "diagnostics": 4,
+      "status": "incomplete"
+    }
+  ],
+  "failures": [
+    "Amostra incompleta: 85-35 tem 1 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: 70-70 tem 4 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: 70-70-home tem 3 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: 70-70-away tem 3 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: 75-70 tem 1 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: 85-55 tem 2 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: 85-70 tem 1 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: 65-80 tem 3 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: bayern-mirassol tem 2 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: bayern-mirassol-home tem 1 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: mirassol-bayern-home tem 2 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: Guadalajara-Pachuca tem 2 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: Inter Miami CF-Seattle Sounders FC tem 3 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: Real Madrid-Real Madrid Castilla tem 5 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: knockout-single tem 7 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: knockout-first-leg tem 3 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: knockout-second-leg tem 5 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: finishing tem 3 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: keeper tem 5 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: creation tem 3 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: screen tem 4 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: fast tem 6 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: attacking tem 3 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: vertical tem 3 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: formation tem 2 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado.",
+    "Amostra incompleta: aligned-coach tem 4 diagnósticos de mínimo de atletas; investigar seeds registradas, sem placar imputado."
+  ],
+  "status": "incomplete",
+  "diagnosticScenarios": [
+    {
+      "name": "85-35",
+      "attempted": 10000,
+      "completed": 9999,
+      "diagnostics": 1
+    },
+    {
+      "name": "70-70",
+      "attempted": 10000,
+      "completed": 9996,
+      "diagnostics": 4
+    },
+    {
+      "name": "70-70-home",
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3
+    },
+    {
+      "name": "70-70-away",
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3
+    },
+    {
+      "name": "75-70",
+      "attempted": 10000,
+      "completed": 9999,
+      "diagnostics": 1
+    },
+    {
+      "name": "85-55",
+      "attempted": 10000,
+      "completed": 9998,
+      "diagnostics": 2
+    },
+    {
+      "name": "85-70",
+      "attempted": 10000,
+      "completed": 9999,
+      "diagnostics": 1
+    },
+    {
+      "name": "65-80",
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3
+    },
+    {
+      "name": "bayern-mirassol",
+      "attempted": 10000,
+      "completed": 9998,
+      "diagnostics": 2
+    },
+    {
+      "name": "bayern-mirassol-home",
+      "attempted": 10000,
+      "completed": 9999,
+      "diagnostics": 1
+    },
+    {
+      "name": "mirassol-bayern-home",
+      "attempted": 10000,
+      "completed": 9998,
+      "diagnostics": 2
+    },
+    {
+      "name": "Guadalajara-Pachuca",
+      "attempted": 10000,
+      "completed": 9998,
+      "diagnostics": 2
+    },
+    {
+      "name": "Inter Miami CF-Seattle Sounders FC",
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3
+    },
+    {
+      "name": "Real Madrid-Real Madrid Castilla",
+      "attempted": 10000,
+      "completed": 9995,
+      "diagnostics": 5
+    },
+    {
+      "name": "knockout-single",
+      "attempted": 10000,
+      "completed": 9993,
+      "diagnostics": 7
+    },
+    {
+      "name": "knockout-first-leg",
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3
+    },
+    {
+      "name": "knockout-second-leg",
+      "attempted": 10000,
+      "completed": 9995,
+      "diagnostics": 5
+    },
+    {
+      "name": "finishing",
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3
+    },
+    {
+      "name": "keeper",
+      "attempted": 10000,
+      "completed": 9995,
+      "diagnostics": 5
+    },
+    {
+      "name": "creation",
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3
+    },
+    {
+      "name": "screen",
+      "attempted": 10000,
+      "completed": 9996,
+      "diagnostics": 4
+    },
+    {
+      "name": "fast",
+      "attempted": 10000,
+      "completed": 9994,
+      "diagnostics": 6
+    },
+    {
+      "name": "attacking",
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3
+    },
+    {
+      "name": "vertical",
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3
+    },
+    {
+      "name": "formation",
+      "attempted": 10000,
+      "completed": 9998,
+      "diagnostics": 2
+    },
+    {
+      "name": "aligned-coach",
+      "attempted": 10000,
+      "completed": 9996,
+      "diagnostics": 4
+    }
+  ]
+}

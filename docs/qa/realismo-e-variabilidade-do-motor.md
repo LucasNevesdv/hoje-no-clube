@@ -31,7 +31,9 @@ Use adaptadores isolados de teste para repetir a semente, alternar vencedores ri
 
 ## Gatilhos de disciplina e saúde
 
-Na TASK-029, uma saída injetada verifica coerência de campo. Amarelos, vermelhos e contusões naturais **aguardam geração da TASK-030**. Na primeira candidata que os gerar, ative todos os testes correspondentes. Registre separadamente fato natural observado, natural ausente na amostra, apenas injetado e recurso ausente.
+Na TASK-029, uma saída injetada verifica coerência de campo. O motor V4 da TASK-030 gera faltas, cartões, expulsões e contusões naturais; os testes correspondentes estão ativos, enquanto V1/V2/V3 conservam sua semântica histórica. Registre separadamente fato natural observado, natural ausente na amostra, apenas injetado e recurso ausente. As amostras, planos, seeds e contrastes da ativação constam em [TASK-030](../entregas/evidencias/TASK-030/qa/statistical-analysis/resultado.md).
+
+Um diagnóstico não é um resultado esportivo. Abaixo do mínimo de jogadores, enquanto a regra de abandono não estiver definida, o harness registra tentativa, semente, contexto e denominadores sem fabricar placar ou exposição. Ele conserva o ledger completo, termina com estado `incomplete` e código diferente de zero, e não qualifica sequências ou pares atravessando lacunas. Erros de invariantes ou diagnósticos não classificados continuam fatais. Nenhum retry pode trocar a semente para completar a amostra.
 
 - Amarelos por atleta, equipe, jogo, posição, minuto e 90 minutos de exposição. Reconciliar origem e idempotência. Diferenciar expulsão direta e segundo amarelo, sem duplicar o afastamento. Testar três amarelos ou um vermelho pela mesma competição, combinações D01, cumprimento na liga/copa correta, última rodada e virada de temporada.
 - Lesões por mil horas-jogador, tempo ao evento, retirada, atendimento sem saída, gravidade, indisponibilidade, fisioterapia e reincidência conforme suporte real. Parear descanso e sobrecarga, calendário espaçado e congestionado. Separar risco e duração, verificar substituição e goleiro reassumido.

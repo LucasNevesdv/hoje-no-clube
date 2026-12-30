@@ -1,0 +1,220 @@
+{
+  "scope": "Independent codec/adversarial checkpoint; no database. Fixture selection for boundary coverage, not natural-rate inference. JSON transport deliberately separates shared event/effect object references.",
+  "fixture": {
+    "index": 4,
+    "seedHex": "4b56992fcd32077d903d17cac213a70b",
+    "version": 4
+  },
+  "counts": {
+    "passed": 34,
+    "failed": 0,
+    "blocked": 1,
+    "skipped": 0
+  },
+  "rows": [
+    {
+      "id": "valid-v4-roundtrip",
+      "status": "passed"
+    },
+    {
+      "id": "card-unknown-kind",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "card-cause-self",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "card-cause-missing",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "card-actor-opponent",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "card-second-without-first",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "card-frame-removed",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "injury-null",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "injury-unknown-severity",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "injury-invalid-date",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "injury-frame-removed",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "removal-frame-removed",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "ordinal-athlete-out-of-range",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "ordinal-athlete-negative",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "ordinal-frame-extra-field",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effects-absent",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effects-null",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effects-empty-with-input",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effects-duplicate",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effect-minutes-conflict",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effect-seconds-conflict",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effect-person-foreign",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effect-occurrence-foreign",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effect-side-conflict",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effect-injury-omitted",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effect-injury-disagrees",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effect-endurance-disagrees-input",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effect-intensity-disagrees-input",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effect-position-disagrees-input",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effect-position-unknown",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": true
+    },
+    {
+      "id": "effects-empty-without-input",
+      "status": "passed",
+      "code": "match_timeline_invalid",
+      "withInput": false
+    },
+    {
+      "id": "effect-injury-owner-without-input",
+      "status": "blocked",
+      "reason": "No frozen input or person mapping: ownership cannot be independently inferred from occurrence ID."
+    },
+    {
+      "id": "health-absent",
+      "status": "passed",
+      "observed": "accepted"
+    },
+    {
+      "id": "health-null",
+      "status": "passed",
+      "code": "match_player_health_invalid"
+    },
+    {
+      "id": "health-malformed",
+      "status": "passed",
+      "code": "match_player_health_invalid"
+    }
+  ]
+}

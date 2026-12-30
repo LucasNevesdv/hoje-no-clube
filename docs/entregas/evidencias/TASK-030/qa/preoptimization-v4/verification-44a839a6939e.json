@@ -1,0 +1,12 @@
+{
+  "mode": "verify",
+  "provenance": {
+    "head": "94499c0d0eb17a7481674662dbf8ce73e24e4204",
+    "diffSha256": "c7f13f8d75e803cc9c5a48f1fe62e4bb47a451eb16f78ef9f039975d7f685506",
+    "sourceTreeSha256": "44a839a6939e72d0a3678f93c9240a6d601ad41d8cfc9d7aa33360ffed221945"
+  },
+  "count": 1000,
+  "passed": 1000,
+  "failures": [],
+  "elapsedMs": 2319.9204
+}

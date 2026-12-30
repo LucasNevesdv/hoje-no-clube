@@ -1,0 +1,3791 @@
+{
+  "model": 1,
+  "device": "desktop",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "hasTouch": false,
+  "isMobile": false,
+  "chromium": "158.0.8127.18",
+  "clubId": "alignment-0-0",
+  "fixture": "Synthetic health/discipline via030store; real auth,calendar,worker,API,PostgreSQL; not official032publication",
+  "initialOracle": {
+    "world_date": "2027-01-04",
+    "revision": "10",
+    "health": [
+      {
+        "injury": {
+          "injuryId": "41ec0bb3-8355-4c7e-b4ca-f2d398e6c08b",
+          "severity": "minor",
+          "diagnosis": "contusion",
+          "startedOn": "2027-01-04",
+          "lastProgressOn": "2027-01-04",
+          "forecastReturnOn": "2027-01-06",
+          "recoveryUnitsRemaining": 2000
+        },
+        "personId": "f7c5acbb-c27b-050b-4a9c-e1a6d91c921f",
+        "revision": 1,
+        "assessedOn": "2027-01-04",
+        "loadBuckets": [
+          {
+            "date": "2027-01-04",
+            "load": 32
+          }
+        ],
+        "conditionBps": 9200,
+        "schemaVersion": 1
+      }
+    ],
+    "discipline": [
+      {
+        "revision": 1,
+        "editionId": "annual-2027",
+        "occurrenceId": "alignment-0-0-professional-10",
+        "competitionId": "annual",
+        "effectiveFrom": "2027-01-04",
+        "schemaVersion": 1,
+        "yellowBalance": 0,
+        "remainingMatches": 1
+      }
+    ],
+    "batches": 1
+  },
+  "recoveredOracle": {
+    "world_date": "2027-01-07",
+    "revision": "17",
+    "health": [
+      {
+        "injury": null,
+        "personId": "f7c5acbb-c27b-050b-4a9c-e1a6d91c921f",
+        "revision": 2,
+        "assessedOn": "2027-01-07",
+        "loadBuckets": [
+          {
+            "date": "2027-01-04",
+            "load": 32
+          }
+        ],
+        "conditionBps": 10000,
+        "schemaVersion": 1
+      }
+    ],
+    "discipline": [
+      {
+        "revision": 1,
+        "editionId": "annual-2027",
+        "occurrenceId": "alignment-0-0-professional-10",
+        "competitionId": "annual",
+        "effectiveFrom": "2027-01-04",
+        "schemaVersion": 1,
+        "yellowBalance": 0,
+        "remainingMatches": 1
+      }
+    ],
+    "batches": 2
+  },
+  "httpContexts": {
+    "base": [
+      {
+        "occurrenceId": "alignment-0-0-professional-1",
+        "name": "Profissional QA alignment-0-0 1",
+        "clubId": "alignment-0-0",
+        "overall": 60,
+        "primaryPosition": "LB",
+        "secondaryPositions": [],
+        "availability": {
+          "status": "ineligible",
+          "reasons": [
+            "injured"
+          ],
+          "date": "2027-01-04",
+          "competitionId": null,
+          "competitionName": null,
+          "editionId": null,
+          "returnDate": "2027-01-06",
+          "suspendedCompetitions": [],
+          "contract": {
+            "startsOn": "2027-01-01",
+            "endsOn": "2029-01-01",
+            "dateSource": "initial_duration_anchored",
+            "startsOnSource": "initialization_event",
+            "endsOnSource": "initial_duration",
+            "origin": {
+              "date": "2027-01-01",
+              "source": "initialization_event",
+              "referenceId": "6ba1e5be-59db-4c13-942f-cdc398619ebe"
+            }
+          }
+        },
+        "adaptation": [
+          {
+            "position": "GK",
+            "role": "improvised",
+            "projectedOverall": 12,
+            "generalOverall": 60,
+            "loss": 48,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "gk_reflexos",
+              "gk_elasticidade",
+              "gk_manejo",
+              "gk_posicionamento",
+              "gk_reposicao"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LB",
+            "role": "primary",
+            "projectedOverall": 60,
+            "generalOverall": 60,
+            "loss": 0,
+            "source": "effective_overall_by_position",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RWB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LWB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CDM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CAM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RW",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LW",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CF",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "ST",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          }
+        ]
+      },
+      {
+        "occurrenceId": "alignment-0-0-professional-10",
+        "name": "Profissional QA alignment-0-0 10",
+        "clubId": "alignment-0-0",
+        "overall": 60,
+        "primaryPosition": "RW",
+        "secondaryPositions": [],
+        "availability": {
+          "status": "ineligible",
+          "reasons": [
+            "suspended_pending_competition"
+          ],
+          "date": "2027-01-04",
+          "competitionId": null,
+          "competitionName": null,
+          "editionId": null,
+          "returnDate": null,
+          "suspendedCompetitions": [
+            {
+              "competitionId": "annual",
+              "editionId": "annual-2027",
+              "remainingMatches": 1,
+              "competitionName": "annual"
+            }
+          ],
+          "contract": {
+            "startsOn": "2027-01-01",
+            "endsOn": "2028-01-01",
+            "dateSource": "initial_duration_anchored",
+            "startsOnSource": "initialization_event",
+            "endsOnSource": "initial_duration",
+            "origin": {
+              "date": "2027-01-01",
+              "source": "initialization_event",
+              "referenceId": "6ba1e5be-59db-4c13-942f-cdc398619ebe"
+            }
+          }
+        },
+        "adaptation": [
+          {
+            "position": "GK",
+            "role": "improvised",
+            "projectedOverall": 12,
+            "generalOverall": 60,
+            "loss": 48,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "gk_reflexos",
+              "gk_elasticidade",
+              "gk_manejo",
+              "gk_posicionamento",
+              "gk_reposicao"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RWB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LWB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CDM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CAM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RW",
+            "role": "primary",
+            "projectedOverall": 60,
+            "generalOverall": 60,
+            "loss": 0,
+            "source": "effective_overall_by_position",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LW",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CF",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "ST",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          }
+        ]
+      },
+      {
+        "occurrenceId": "alignment-0-0-professional-13",
+        "name": "Profissional QA alignment-0-0 13",
+        "clubId": "alignment-0-0",
+        "overall": 60,
+        "primaryPosition": "CB",
+        "secondaryPositions": [],
+        "availability": {
+          "status": "eligibility_unknown",
+          "reasons": [
+            "health_condition_unknown"
+          ],
+          "date": "2027-01-04",
+          "competitionId": null,
+          "competitionName": null,
+          "editionId": null,
+          "returnDate": null,
+          "suspendedCompetitions": [],
+          "contract": {
+            "startsOn": "2027-01-01",
+            "endsOn": "2028-01-01",
+            "dateSource": "initial_duration_anchored",
+            "startsOnSource": "initialization_event",
+            "endsOnSource": "initial_duration",
+            "origin": {
+              "date": "2027-01-01",
+              "source": "initialization_event",
+              "referenceId": "6ba1e5be-59db-4c13-942f-cdc398619ebe"
+            }
+          }
+        },
+        "adaptation": [
+          {
+            "position": "GK",
+            "role": "improvised",
+            "projectedOverall": 12,
+            "generalOverall": 60,
+            "loss": 48,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "gk_reflexos",
+              "gk_elasticidade",
+              "gk_manejo",
+              "gk_posicionamento",
+              "gk_reposicao"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CB",
+            "role": "primary",
+            "projectedOverall": 60,
+            "generalOverall": 60,
+            "loss": 0,
+            "source": "effective_overall_by_position",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RWB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LWB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CDM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CAM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RW",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LW",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CF",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "ST",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          }
+        ]
+      }
+    ],
+    "league": {
+      "context": {
+        "status": "match_defined",
+        "match": {
+          "matchId": "qa028:annual:1/1",
+          "competitionId": "annual",
+          "competitionName": "annual",
+          "editionId": "annual-2027",
+          "date": "2027-01-10",
+          "opponentClubId": "alignment-0-1",
+          "opponentClubName": "União Atlética"
+        }
+      },
+      "players": [
+        {
+          "occurrenceId": "alignment-0-0-professional-1",
+          "name": "Profissional QA alignment-0-0 1",
+          "clubId": "alignment-0-0",
+          "overall": 60,
+          "primaryPosition": "LB",
+          "secondaryPositions": [],
+          "availability": {
+            "status": "eligible",
+            "reasons": [],
+            "date": "2027-01-10",
+            "competitionId": "annual",
+            "competitionName": "annual",
+            "editionId": "annual-2027",
+            "returnDate": "2027-01-06",
+            "suspendedCompetitions": [],
+            "contract": {
+              "startsOn": "2027-01-01",
+              "endsOn": "2029-01-01",
+              "dateSource": "initial_duration_anchored",
+              "startsOnSource": "initialization_event",
+              "endsOnSource": "initial_duration",
+              "origin": {
+                "date": "2027-01-01",
+                "source": "initialization_event",
+                "referenceId": "6ba1e5be-59db-4c13-942f-cdc398619ebe"
+              }
+            }
+          },
+          "adaptation": [
+            {
+              "position": "GK",
+              "role": "improvised",
+              "projectedOverall": 12,
+              "generalOverall": 60,
+              "loss": 48,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "gk_reflexos",
+                "gk_elasticidade",
+                "gk_manejo",
+                "gk_posicionamento",
+                "gk_reposicao"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LB",
+              "role": "primary",
+              "projectedOverall": 60,
+              "generalOverall": 60,
+              "loss": 0,
+              "source": "effective_overall_by_position",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RWB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LWB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CDM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CAM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RW",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LW",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CF",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "ST",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            }
+          ]
+        },
+        {
+          "occurrenceId": "alignment-0-0-professional-10",
+          "name": "Profissional QA alignment-0-0 10",
+          "clubId": "alignment-0-0",
+          "overall": 60,
+          "primaryPosition": "RW",
+          "secondaryPositions": [],
+          "availability": {
+            "status": "ineligible",
+            "reasons": [
+              "suspended_in_competition"
+            ],
+            "date": "2027-01-10",
+            "competitionId": "annual",
+            "competitionName": "annual",
+            "editionId": "annual-2027",
+            "returnDate": null,
+            "suspendedCompetitions": [
+              {
+                "competitionId": "annual",
+                "editionId": "annual-2027",
+                "remainingMatches": 1,
+                "competitionName": "annual"
+              }
+            ],
+            "contract": {
+              "startsOn": "2027-01-01",
+              "endsOn": "2028-01-01",
+              "dateSource": "initial_duration_anchored",
+              "startsOnSource": "initialization_event",
+              "endsOnSource": "initial_duration",
+              "origin": {
+                "date": "2027-01-01",
+                "source": "initialization_event",
+                "referenceId": "6ba1e5be-59db-4c13-942f-cdc398619ebe"
+              }
+            }
+          },
+          "adaptation": [
+            {
+              "position": "GK",
+              "role": "improvised",
+              "projectedOverall": 12,
+              "generalOverall": 60,
+              "loss": 48,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "gk_reflexos",
+                "gk_elasticidade",
+                "gk_manejo",
+                "gk_posicionamento",
+                "gk_reposicao"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RWB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LWB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CDM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CAM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RW",
+              "role": "primary",
+              "projectedOverall": 60,
+              "generalOverall": 60,
+              "loss": 0,
+              "source": "effective_overall_by_position",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LW",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CF",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "ST",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            }
+          ]
+        },
+        {
+          "occurrenceId": "alignment-0-0-professional-13",
+          "name": "Profissional QA alignment-0-0 13",
+          "clubId": "alignment-0-0",
+          "overall": 60,
+          "primaryPosition": "CB",
+          "secondaryPositions": [],
+          "availability": {
+            "status": "eligibility_unknown",
+            "reasons": [
+              "health_condition_unknown"
+            ],
+            "date": "2027-01-10",
+            "competitionId": "annual",
+            "competitionName": "annual",
+            "editionId": "annual-2027",
+            "returnDate": null,
+            "suspendedCompetitions": [],
+            "contract": {
+              "startsOn": "2027-01-01",
+              "endsOn": "2028-01-01",
+              "dateSource": "initial_duration_anchored",
+              "startsOnSource": "initialization_event",
+              "endsOnSource": "initial_duration",
+              "origin": {
+                "date": "2027-01-01",
+                "source": "initialization_event",
+                "referenceId": "6ba1e5be-59db-4c13-942f-cdc398619ebe"
+              }
+            }
+          },
+          "adaptation": [
+            {
+              "position": "GK",
+              "role": "improvised",
+              "projectedOverall": 12,
+              "generalOverall": 60,
+              "loss": 48,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "gk_reflexos",
+                "gk_elasticidade",
+                "gk_manejo",
+                "gk_posicionamento",
+                "gk_reposicao"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CB",
+              "role": "primary",
+              "projectedOverall": 60,
+              "generalOverall": 60,
+              "loss": 0,
+              "source": "effective_overall_by_position",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RWB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LWB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CDM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CAM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RW",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LW",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CF",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "ST",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            }
+          ]
+        }
+      ]
+    },
+    "cup": {
+      "context": {
+        "status": "match_defined",
+        "match": {
+          "matchId": "qa030:upcoming-cup",
+          "competitionId": "qa028-continental-main",
+          "competitionName": "qa028-continental-main",
+          "editionId": "qa:028/continental:2027",
+          "date": "2027-01-05",
+          "opponentClubId": "alignment-0-2",
+          "opponentClubName": "União Atlética"
+        }
+      },
+      "players": [
+        {
+          "occurrenceId": "alignment-0-0-professional-1",
+          "name": "Profissional QA alignment-0-0 1",
+          "clubId": "alignment-0-0",
+          "overall": 60,
+          "primaryPosition": "LB",
+          "secondaryPositions": [],
+          "availability": {
+            "status": "ineligible",
+            "reasons": [
+              "injured"
+            ],
+            "date": "2027-01-05",
+            "competitionId": "qa028-continental-main",
+            "competitionName": "qa028-continental-main",
+            "editionId": "qa:028/continental:2027",
+            "returnDate": "2027-01-06",
+            "suspendedCompetitions": [],
+            "contract": {
+              "startsOn": "2027-01-01",
+              "endsOn": "2029-01-01",
+              "dateSource": "initial_duration_anchored",
+              "startsOnSource": "initialization_event",
+              "endsOnSource": "initial_duration",
+              "origin": {
+                "date": "2027-01-01",
+                "source": "initialization_event",
+                "referenceId": "6ba1e5be-59db-4c13-942f-cdc398619ebe"
+              }
+            }
+          },
+          "adaptation": [
+            {
+              "position": "GK",
+              "role": "improvised",
+              "projectedOverall": 12,
+              "generalOverall": 60,
+              "loss": 48,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "gk_reflexos",
+                "gk_elasticidade",
+                "gk_manejo",
+                "gk_posicionamento",
+                "gk_reposicao"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LB",
+              "role": "primary",
+              "projectedOverall": 60,
+              "generalOverall": 60,
+              "loss": 0,
+              "source": "effective_overall_by_position",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RWB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LWB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CDM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CAM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RW",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LW",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CF",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "ST",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            }
+          ]
+        },
+        {
+          "occurrenceId": "alignment-0-0-professional-10",
+          "name": "Profissional QA alignment-0-0 10",
+          "clubId": "alignment-0-0",
+          "overall": 60,
+          "primaryPosition": "RW",
+          "secondaryPositions": [],
+          "availability": {
+            "status": "eligible",
+            "reasons": [],
+            "date": "2027-01-05",
+            "competitionId": "qa028-continental-main",
+            "competitionName": "qa028-continental-main",
+            "editionId": "qa:028/continental:2027",
+            "returnDate": null,
+            "suspendedCompetitions": [],
+            "contract": {
+              "startsOn": "2027-01-01",
+              "endsOn": "2028-01-01",
+              "dateSource": "initial_duration_anchored",
+              "startsOnSource": "initialization_event",
+              "endsOnSource": "initial_duration",
+              "origin": {
+                "date": "2027-01-01",
+                "source": "initialization_event",
+                "referenceId": "6ba1e5be-59db-4c13-942f-cdc398619ebe"
+              }
+            }
+          },
+          "adaptation": [
+            {
+              "position": "GK",
+              "role": "improvised",
+              "projectedOverall": 12,
+              "generalOverall": 60,
+              "loss": 48,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "gk_reflexos",
+                "gk_elasticidade",
+                "gk_manejo",
+                "gk_posicionamento",
+                "gk_reposicao"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RWB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LWB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CDM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CAM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RW",
+              "role": "primary",
+              "projectedOverall": 60,
+              "generalOverall": 60,
+              "loss": 0,
+              "source": "effective_overall_by_position",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LW",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CF",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "ST",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            }
+          ]
+        },
+        {
+          "occurrenceId": "alignment-0-0-professional-13",
+          "name": "Profissional QA alignment-0-0 13",
+          "clubId": "alignment-0-0",
+          "overall": 60,
+          "primaryPosition": "CB",
+          "secondaryPositions": [],
+          "availability": {
+            "status": "eligibility_unknown",
+            "reasons": [
+              "health_condition_unknown"
+            ],
+            "date": "2027-01-05",
+            "competitionId": "qa028-continental-main",
+            "competitionName": "qa028-continental-main",
+            "editionId": "qa:028/continental:2027",
+            "returnDate": null,
+            "suspendedCompetitions": [],
+            "contract": {
+              "startsOn": "2027-01-01",
+              "endsOn": "2028-01-01",
+              "dateSource": "initial_duration_anchored",
+              "startsOnSource": "initialization_event",
+              "endsOnSource": "initial_duration",
+              "origin": {
+                "date": "2027-01-01",
+                "source": "initialization_event",
+                "referenceId": "6ba1e5be-59db-4c13-942f-cdc398619ebe"
+              }
+            }
+          },
+          "adaptation": [
+            {
+              "position": "GK",
+              "role": "improvised",
+              "projectedOverall": 12,
+              "generalOverall": 60,
+              "loss": 48,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "gk_reflexos",
+                "gk_elasticidade",
+                "gk_manejo",
+                "gk_posicionamento",
+                "gk_reposicao"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CB",
+              "role": "primary",
+              "projectedOverall": 60,
+              "generalOverall": 60,
+              "loss": 0,
+              "source": "effective_overall_by_position",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RWB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LWB",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "marcacao",
+                "desarme",
+                "interceptacao",
+                "cabeceio",
+                "forca"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CDM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CAM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LM",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "effective_attributes_estimate",
+              "attributesUsed": [
+                "short_pass"
+              ],
+              "missingAttributes": [
+                "passe_curto",
+                "passe_longo",
+                "visao",
+                "controle_bola"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "RW",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "LW",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "CF",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            },
+            {
+              "position": "ST",
+              "role": "improvised",
+              "projectedOverall": 42,
+              "generalOverall": 60,
+              "loss": 18,
+              "source": "role_fallback_estimate",
+              "attributesUsed": [],
+              "missingAttributes": [
+                "finalizacao",
+                "posicionamento_ataque",
+                "drible",
+                "velocidade",
+                "cabeceio"
+              ],
+              "modelVersion": 1
+            }
+          ]
+        }
+      ]
+    },
+    "recovered": [
+      {
+        "occurrenceId": "alignment-0-0-professional-1",
+        "name": "Profissional QA alignment-0-0 1",
+        "clubId": "alignment-0-0",
+        "overall": 60,
+        "primaryPosition": "LB",
+        "secondaryPositions": [],
+        "availability": {
+          "status": "competition_pending",
+          "reasons": [],
+          "date": "2027-01-07",
+          "competitionId": null,
+          "competitionName": null,
+          "editionId": null,
+          "returnDate": null,
+          "suspendedCompetitions": [],
+          "contract": {
+            "startsOn": "2027-01-01",
+            "endsOn": "2029-01-01",
+            "dateSource": "initial_duration_anchored",
+            "startsOnSource": "initialization_event",
+            "endsOnSource": "initial_duration",
+            "origin": {
+              "date": "2027-01-01",
+              "source": "initialization_event",
+              "referenceId": "6ba1e5be-59db-4c13-942f-cdc398619ebe"
+            }
+          }
+        },
+        "adaptation": [
+          {
+            "position": "GK",
+            "role": "improvised",
+            "projectedOverall": 12,
+            "generalOverall": 60,
+            "loss": 48,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "gk_reflexos",
+              "gk_elasticidade",
+              "gk_manejo",
+              "gk_posicionamento",
+              "gk_reposicao"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LB",
+            "role": "primary",
+            "projectedOverall": 60,
+            "generalOverall": 60,
+            "loss": 0,
+            "source": "effective_overall_by_position",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RWB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LWB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CDM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CAM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RW",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LW",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CF",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "ST",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          }
+        ]
+      },
+      {
+        "occurrenceId": "alignment-0-0-professional-10",
+        "name": "Profissional QA alignment-0-0 10",
+        "clubId": "alignment-0-0",
+        "overall": 60,
+        "primaryPosition": "RW",
+        "secondaryPositions": [],
+        "availability": {
+          "status": "ineligible",
+          "reasons": [
+            "suspended_pending_competition"
+          ],
+          "date": "2027-01-07",
+          "competitionId": null,
+          "competitionName": null,
+          "editionId": null,
+          "returnDate": null,
+          "suspendedCompetitions": [
+            {
+              "competitionId": "annual",
+              "editionId": "annual-2027",
+              "remainingMatches": 1,
+              "competitionName": "annual"
+            }
+          ],
+          "contract": {
+            "startsOn": "2027-01-01",
+            "endsOn": "2028-01-01",
+            "dateSource": "initial_duration_anchored",
+            "startsOnSource": "initialization_event",
+            "endsOnSource": "initial_duration",
+            "origin": {
+              "date": "2027-01-01",
+              "source": "initialization_event",
+              "referenceId": "6ba1e5be-59db-4c13-942f-cdc398619ebe"
+            }
+          }
+        },
+        "adaptation": [
+          {
+            "position": "GK",
+            "role": "improvised",
+            "projectedOverall": 12,
+            "generalOverall": 60,
+            "loss": 48,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "gk_reflexos",
+              "gk_elasticidade",
+              "gk_manejo",
+              "gk_posicionamento",
+              "gk_reposicao"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RWB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LWB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CDM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CAM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RW",
+            "role": "primary",
+            "projectedOverall": 60,
+            "generalOverall": 60,
+            "loss": 0,
+            "source": "effective_overall_by_position",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LW",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CF",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "ST",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          }
+        ]
+      },
+      {
+        "occurrenceId": "alignment-0-0-professional-13",
+        "name": "Profissional QA alignment-0-0 13",
+        "clubId": "alignment-0-0",
+        "overall": 60,
+        "primaryPosition": "CB",
+        "secondaryPositions": [],
+        "availability": {
+          "status": "eligibility_unknown",
+          "reasons": [
+            "health_condition_unknown"
+          ],
+          "date": "2027-01-07",
+          "competitionId": null,
+          "competitionName": null,
+          "editionId": null,
+          "returnDate": null,
+          "suspendedCompetitions": [],
+          "contract": {
+            "startsOn": "2027-01-01",
+            "endsOn": "2028-01-01",
+            "dateSource": "initial_duration_anchored",
+            "startsOnSource": "initialization_event",
+            "endsOnSource": "initial_duration",
+            "origin": {
+              "date": "2027-01-01",
+              "source": "initialization_event",
+              "referenceId": "6ba1e5be-59db-4c13-942f-cdc398619ebe"
+            }
+          }
+        },
+        "adaptation": [
+          {
+            "position": "GK",
+            "role": "improvised",
+            "projectedOverall": 12,
+            "generalOverall": 60,
+            "loss": 48,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "gk_reflexos",
+              "gk_elasticidade",
+              "gk_manejo",
+              "gk_posicionamento",
+              "gk_reposicao"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CB",
+            "role": "primary",
+            "projectedOverall": 60,
+            "generalOverall": 60,
+            "loss": 0,
+            "source": "effective_overall_by_position",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RWB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LWB",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "marcacao",
+              "desarme",
+              "interceptacao",
+              "cabeceio",
+              "forca"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CDM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CAM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LM",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "effective_attributes_estimate",
+            "attributesUsed": [
+              "short_pass"
+            ],
+            "missingAttributes": [
+              "passe_curto",
+              "passe_longo",
+              "visao",
+              "controle_bola"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "RW",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "LW",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "CF",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          },
+          {
+            "position": "ST",
+            "role": "improvised",
+            "projectedOverall": 42,
+            "generalOverall": 60,
+            "loss": 18,
+            "source": "role_fallback_estimate",
+            "attributesUsed": [],
+            "missingAttributes": [
+              "finalizacao",
+              "posicionamento_ataque",
+              "drible",
+              "velocidade",
+              "cabeceio"
+            ],
+            "modelVersion": 1
+          }
+        ]
+      }
+    ]
+  },
+  "rejectedCommands": [
+    {
+      "target": "starter",
+      "playerId": "alignment-0-0-professional-1",
+      "matchId": null,
+      "status": 422,
+      "error": "players_ineligible",
+      "message": "A escalação inclui atleta impedido ou sem vínculo ativo. Confira os nomes e motivos antes de salvar.",
+      "details": [
+        {
+          "occurrenceId": "alignment-0-0-professional-1",
+          "name": "Profissional QA alignment-0-0 1",
+          "reasons": [
+            "injured"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "reserve",
+      "playerId": "alignment-0-0-professional-1",
+      "matchId": null,
+      "status": 422,
+      "error": "players_ineligible",
+      "message": "A escalação inclui atleta impedido ou sem vínculo ativo. Confira os nomes e motivos antes de salvar.",
+      "details": [
+        {
+          "occurrenceId": "alignment-0-0-professional-1",
+          "name": "Profissional QA alignment-0-0 1",
+          "reasons": [
+            "injured"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "starter",
+      "playerId": "alignment-0-0-professional-13",
+      "matchId": null,
+      "status": 422,
+      "error": "players_ineligible",
+      "message": "A escalação inclui atleta impedido ou sem vínculo ativo. Confira os nomes e motivos antes de salvar.",
+      "details": [
+        {
+          "occurrenceId": "alignment-0-0-professional-13",
+          "name": "Profissional QA alignment-0-0 13",
+          "reasons": [
+            "health_condition_unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "reserve",
+      "playerId": "alignment-0-0-professional-13",
+      "matchId": null,
+      "status": 422,
+      "error": "players_ineligible",
+      "message": "A escalação inclui atleta impedido ou sem vínculo ativo. Confira os nomes e motivos antes de salvar.",
+      "details": [
+        {
+          "occurrenceId": "alignment-0-0-professional-13",
+          "name": "Profissional QA alignment-0-0 13",
+          "reasons": [
+            "health_condition_unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "starter",
+      "playerId": "alignment-0-0-professional-10",
+      "matchId": "qa028:annual:1/1",
+      "status": 422,
+      "error": "players_ineligible",
+      "message": "A escalação inclui atleta impedido ou sem vínculo ativo. Confira os nomes e motivos antes de salvar.",
+      "details": [
+        {
+          "occurrenceId": "alignment-0-0-professional-10",
+          "name": "Profissional QA alignment-0-0 10",
+          "reasons": [
+            "suspended_in_competition"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "reserve",
+      "playerId": "alignment-0-0-professional-10",
+      "matchId": "qa028:annual:1/1",
+      "status": 422,
+      "error": "players_ineligible",
+      "message": "A escalação inclui atleta impedido ou sem vínculo ativo. Confira os nomes e motivos antes de salvar.",
+      "details": [
+        {
+          "occurrenceId": "alignment-0-0-professional-10",
+          "name": "Profissional QA alignment-0-0 10",
+          "reasons": [
+            "suspended_in_competition"
+          ]
+        }
+      ]
+    }
+  ],
+  "httpMonitor": {
+    "clientErrors": [
+      {
+        "context": 1,
+        "method": "GET",
+        "route": "/auth/session",
+        "status": 401,
+        "requestId": "req-2"
+      },
+      {
+        "context": 1,
+        "method": "GET",
+        "route": "/auth/session",
+        "status": 401,
+        "requestId": "req-3"
+      }
+    ],
+    "unexpectedServerErrors": []
+  }
+}

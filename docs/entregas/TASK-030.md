@@ -6,9 +6,19 @@ Lucas autorizou a implementação em 30/12/2026 e escolheu GPT-6.1 Sol para a re
 
 O roteiro desta execução é o documento fornecido por Lucas `FUTEBAS_TASK030_PC_T_CONDICAO_FISICA_LESOES_DISCIPLINA.md`. As decisões de produto continuam sob D01 e o escopo oficial. A autorização específica permite as adaptações de motor, elegibilidade, persistência e recuperação necessárias à tarefa.
 
+A primeira candidata de código foi publicada em `a7b4b2021c558b4af1ed81f29b377d7e566b55b0`. O motor 4 compartilha a geração esportiva entre detalhado e agregado, com faltas, cartões, retiradas, lesões e segundos de participação. A persistência de consequências é esparsa e transacional, com origens por competição, edição e partida. O modelo de recuperação inclui as tabelas novas. Os replays 1, 2 e 3 continuam disponíveis.
+
+O coordenador conferiu lint, tipagem, arquitetura, build e 187 testes focais em 18 arquivos no QA 55476. Depois, os 22 casos específicos de integração de consequências passaram em uma execução com destino explicitamente verificado. São verificações da primeira candidata, anteriores às correções da revisão independente. [Achados e gates em aberto](evidencias/TASK-030/achados.md)
+
+As correções da primeira revisão foram publicadas em `802fcff`: codec agregado estrito, instruções obsoletas com diagnóstico, retry com recibo para a chave alias, vigência contratual no cumprimento de suspensão, contexto de edição e mínimo de jogadores após mudanças injetadas. A rodada corretiva passou em 47 integrações, 35 unitários de backend e 18 de frontend. O Sol confirmou seus três defeitos corrigidos e executou outros 300 roundtrips independentes. [Logs e justificativas](evidencias/TASK-030/dev-assercoes-r2.md)
+
+A CI de `802fcff` revelou uma regressão adicional: uma condição legada ausente aparecia como 100% na interface. O Sol rejeitou alterar o teste antigo para fazê-lo passar. A correção `8d34500` preserva a ausência na consulta, distingue baseline interna estimada de condição conhecida e mantém a fixture e o oráculo existentes. Passaram 58 testes focais e oito testes do harness permanente; o QA repetiu quatro casos de Chromium com ausência e null, sem HTTP 5xx. A revisão e a CI finais ainda serão conferidas.
+
+A CI ordinária de `8d34500` ficou verde, incluindo o E2E antigo preservado. No primeiro diagnóstico C20 de 500 partidas, houve commit real das consequências, mas a consulta contratual posterior tentou recuperar saúde para uma data anterior. O ensaio não liberou worldReady e sua base ficou preservada. A correção focal `f9ce7fe` separa essa leitura contratual da projeção física, com falha anterior reproduzida nos dois modelos e 32 integrações aprovadas. A nova medição ainda é pendente. [Prova antes/depois](evidencias/TASK-030/dev-r2-logs/contract-membership-validation.md)
+
 ## Responsabilidades
 
-O engenheiro mapeou os contratos e propôs o estado canônico. O QA prepara oráculos independentes e congela os replays anteriores antes do patch. O desenvolvedor implementa as camadas de domínio, integração e persistência. O revisor GPT-6.1 Sol será convocado sobre a candidata publicada, após os testes pertinentes. O coordenador cuida dos controles, das fontes externas, da identidade dos ambientes e da publicação.
+O engenheiro mapeou os contratos e propôs o estado canônico. O QA prepara oráculos independentes e congela os replays anteriores antes do patch. O desenvolvedor implementa as camadas de domínio, integração e persistência. O revisor GPT-6.1 Sol audita as candidatas publicadas em checkout independente. O coordenador cuida dos controles, das fontes externas, da identidade dos ambientes e da publicação.
 
 ## Invariantes em implementação
 
@@ -21,7 +31,21 @@ O engenheiro mapeou os contratos e propôs o estado canônico. O QA prepara orá
 
 ## Validação pendente
 
+A descoberta estatística da versão 4 executou 80 mil tentativas, com 79.984 partidas completas e dezesseis diagnósticos de campo abaixo de sete atletas. As sementes e cronologias abortadas foram preservadas. A incidência de lesão com retirada ficou entre 17,99 e 19,61 por mil horas-atleta nos cenários medidos, com intervalos por reamostragem de jogos completos. [Resultados naturais e limitações](evidencias/TASK-030/qa/discovery-v4/resultado.md)
+
+A confirmação independente do QA executou mais 120 mil tentativas em doze cenários, incluindo recuperação em 0/1/3/7 dias. O coordenador acrescentou 260 mil tentativas causais em famílias pré-declaradas de descoberta e confirmação, com nove contrastes pareados, 9.999 reamostragens por contraste e bandas conservadoras para comparações múltiplas. Também executou 6.000 trajetórias sintéticas de doze jogos previstos: 70.961 dos 72.000 jogos foram concluídos, sem inventar resultados nas trajetórias interrompidas. Não se confundem com quatro temporadas globais ou IA de substituição.
+
+Na confirmação 85 × 35, o clube inferior venceu 184 de 9.995 partidas concluídas; com contra-ataque, 270 de 9.999. O jogo preserva a possibilidade de evolução e zebra, sem cota de vitórias. Carga e condição baixa elevaram o risco, resistência reduziu desgaste, descanso e fisioterapia vigente melhoraram o desempenho agregado nas amostras pareadas. Isso não fixa os resultados de uma partida. [Resultados, intervalos e limitações](evidencias/TASK-030/qa/statistical-analysis/resultado.md) · [Pré-registro do coordenador](evidencias/TASK-030/plano-causal-coordenador.md)
+
+O harness permanente também rodou o perfil `full` em `8d34500`, com ledgers e diagnósticos preservados. Terminou com código 1 e estado `incomplete` nos cenários com equipe abaixo de sete; não qualificou sequências atravessando essas lacunas. Não é uma suíte integralmente verde nem um placar de abandono definido. O núcleo e suas invariantes nos jogos concluídos permanecem verificáveis nos dados brutos.
+
+O segundo diagnóstico C20, com 500 partidas em `f9ce7fe`, confirmou commit, releitura e conservação de 11.000 estados de saúde e 1.459 estados disciplinares. Levou 5.763,42 ms entre execução e conclusão, fora do teto de 1.500 ms; não é prova de clique/API/financeiro completos. Quatro leituras contratuais transferiram 35,2 MB e a escrita de eventos recebeu um payload integral que não utilizava. Esses custos estão em correção medida; não houve aumento de timeout ou redução de fatos. [Baseline e fases](evidencias/TASK-030/qa/c20-smoke-500-sample2.md)
+
+O navegador real aprovou quatro casos no produto `a7b4b20`, cobrindo `snapshot_v1` e `catalog_base_v2`, desktop e telefone em paisagem. A rodada final durou 22,2 s e o monitor registrou zero HTTP 5xx. As tentativas anteriores expuseram problemas de preparação e oráculos do teste, descritos no relatório. A regressão no SHA final permanece como gate. [Capturas e oráculos de navegador](evidencias/TASK-030/qa/ui-a7/README.md)
+
 **Incidente operacional registrado.** Um filtro Vitest do coordenador carregou uma integração no banco de teste preservado da porta 5432. A execução aplicou migrations e criou suas fixtures. O inventário posterior tinha zero contas e saves. O coordenador informou o usuário, congelou a 0089 já aplicada e passou a exigir checkout QA sem `.env`, URLs explícitos e identidade verificada para os testes. A ausência de um inventário anterior impede afirmar preservação integral dessa base. [Registro completo e contenção](evidencias/TASK-030/incidente5432/registro.md)
+
+Depois da explicação, Lucas autorizou manter o estado atual da base de teste e continuar. A exceção refere-se ao incidente e o aceite da TASK-030 permanece aberto.
 
 O QA independente de domínio encontrou overflow ao incrementar a revisão disciplinar máxima. O desenvolvimento corrigiu o limite e a reexecução passou nos 37 oráculos. Os casos não substituem as provas de persistência ou de geração natural. [Falha preservada](evidencias/TASK-030/qa/domain-checkpoint-before.json) · [Reexecução](evidencias/TASK-030/qa/domain-after.json)
 

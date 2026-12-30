@@ -1,0 +1,205 @@
+{
+  "attempted": 80000,
+  "completed": 79984,
+  "diagnostics": 16,
+  "rows": [
+    {
+      "scenario": "70-70-away",
+      "attempted": 10000,
+      "completed": 9998,
+      "diagnostics": 2,
+      "codes": [
+        "match_abandonment_rule_missing"
+      ],
+      "WDL": [
+        4046,
+        2581,
+        3371
+      ],
+      "fouls": 131173,
+      "injuries": 6022,
+      "rate": 18.555605723065028,
+      "interval": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 18.09099454464584,
+        "high95": 19.004998192071834,
+        "seedText": "task030-bootstrap|discovery|70-70-away"
+      },
+      "hash": "df8e7aa26efbd914c28fe5ca3a91a20764eaf715cf32937b2def9ffa409399af"
+    },
+    {
+      "scenario": "70-70-home",
+      "attempted": 10000,
+      "completed": 9998,
+      "diagnostics": 2,
+      "codes": [
+        "match_abandonment_rule_missing"
+      ],
+      "WDL": [
+        4046,
+        2581,
+        3371
+      ],
+      "fouls": 131173,
+      "injuries": 6022,
+      "rate": 18.555605723065028,
+      "interval": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 18.09468924703423,
+        "high95": 19.028328917449187,
+        "seedText": "task030-bootstrap|discovery|70-70-home"
+      },
+      "hash": "df8e7aa26efbd914c28fe5ca3a91a20764eaf715cf32937b2def9ffa409399af"
+    },
+    {
+      "scenario": "70-70",
+      "attempted": 10000,
+      "completed": 9999,
+      "diagnostics": 1,
+      "codes": [
+        "match_abandonment_rule_missing"
+      ],
+      "WDL": [
+        3684,
+        2647,
+        3668
+      ],
+      "fouls": 131186,
+      "injuries": 6009,
+      "rate": 18.513230942065476,
+      "interval": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 18.034028882121383,
+        "high95": 18.988948279022928,
+        "seedText": "task030-bootstrap|discovery|70-70"
+      },
+      "hash": "df8e7aa26efbd914c28fe5ca3a91a20764eaf715cf32937b2def9ffa409399af"
+    },
+    {
+      "scenario": "80-65",
+      "attempted": 10000,
+      "completed": 10000,
+      "diagnostics": 0,
+      "codes": [],
+      "WDL": [
+        7418,
+        1648,
+        934
+      ],
+      "fouls": 130717,
+      "injuries": 5840,
+      "rate": 17.988978023792033,
+      "interval": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 17.52730988793594,
+        "high95": 18.46989645984929,
+        "seedText": "task030-bootstrap|discovery|80-65"
+      },
+      "hash": "df8e7aa26efbd914c28fe5ca3a91a20764eaf715cf32937b2def9ffa409399af"
+    },
+    {
+      "scenario": "85-35-counter",
+      "attempted": 10000,
+      "completed": 9998,
+      "diagnostics": 2,
+      "codes": [
+        "match_abandonment_rule_missing"
+      ],
+      "WDL": [
+        8639,
+        1011,
+        348
+      ],
+      "fouls": 130091,
+      "injuries": 6330,
+      "rate": 19.522218411281337,
+      "interval": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 19.042995122631623,
+        "high95": 20.008793100825024,
+        "seedText": "task030-bootstrap|discovery|85-35-counter"
+      },
+      "hash": "df8e7aa26efbd914c28fe5ca3a91a20764eaf715cf32937b2def9ffa409399af"
+    },
+    {
+      "scenario": "85-35",
+      "attempted": 10000,
+      "completed": 9998,
+      "diagnostics": 2,
+      "codes": [
+        "match_abandonment_rule_missing"
+      ],
+      "WDL": [
+        9021,
+        751,
+        226
+      ],
+      "fouls": 130408,
+      "injuries": 6359,
+      "rate": 19.611245446432882,
+      "interval": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 19.13234626374803,
+        "high95": 20.084041963252428,
+        "seedText": "task030-bootstrap|discovery|85-35"
+      },
+      "hash": "df8e7aa26efbd914c28fe5ca3a91a20764eaf715cf32937b2def9ffa409399af"
+    },
+    {
+      "scenario": "bayern-mirassol",
+      "attempted": 10000,
+      "completed": 9997,
+      "diagnostics": 3,
+      "codes": [
+        "match_abandonment_rule_missing"
+      ],
+      "WDL": [
+        6321,
+        1872,
+        1804
+      ],
+      "fouls": 130083,
+      "injuries": 6092,
+      "rate": 18.791197059675987,
+      "interval": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 18.33270737484721,
+        "high95": 19.293836365242438,
+        "seedText": "task030-bootstrap|discovery|bayern-mirassol"
+      },
+      "hash": "df8e7aa26efbd914c28fe5ca3a91a20764eaf715cf32937b2def9ffa409399af"
+    },
+    {
+      "scenario": "guadalajara-pachuca",
+      "attempted": 10000,
+      "completed": 9996,
+      "diagnostics": 4,
+      "codes": [
+        "match_abandonment_rule_missing"
+      ],
+      "WDL": [
+        4719,
+        1924,
+        3353
+      ],
+      "fouls": 140068,
+      "injuries": 6097,
+      "rate": 18.812236177376235,
+      "interval": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 18.34822789911639,
+        "high95": 19.29119649651706,
+        "seedText": "task030-bootstrap|discovery|guadalajara-pachuca"
+      },
+      "hash": "df8e7aa26efbd914c28fe5ca3a91a20764eaf715cf32937b2def9ffa409399af"
+    }
+  ]
+}

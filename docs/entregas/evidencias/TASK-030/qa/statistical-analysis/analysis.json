@@ -1,0 +1,3271 @@
+{
+  "confirmation": [
+    {
+      "scenario": "70-70",
+      "attempted": 10000,
+      "completed": 9998,
+      "diagnostics": 2,
+      "outcomes": [
+        {
+          "count": 3628,
+          "denominator": 9998,
+          "estimate": 0.36287257451490296,
+          "low95": 0.3535018962622883,
+          "high95": 0.3723485872422457
+        },
+        {
+          "count": 2611,
+          "denominator": 9998,
+          "estimate": 0.2611522304460892,
+          "low95": 0.25263487851923566,
+          "high95": 0.269853053361747
+        },
+        {
+          "count": 3759,
+          "denominator": 9998,
+          "estimate": 0.3759751950390078,
+          "low95": 0.366530034954204,
+          "high95": 0.3855156248164905
+        }
+      ],
+      "goals": {
+        "mean": 2.4601920384076816,
+        "median": 2,
+        "p95": 5,
+        "p99": 7,
+        "max": 10
+      },
+      "margins": {
+        "p95": 3,
+        "p99": 4,
+        "max": 7,
+        "tails": {
+          "4": {
+            "count": 318,
+            "denominator": 9998,
+            "estimate": 0.03180636127225445,
+            "low95": 0.028542373676464568,
+            "high95": 0.035429991957907046
+          },
+          "6": {
+            "count": 13,
+            "denominator": 9998,
+            "estimate": 0.001300260052010402,
+            "low95": 0.0007600639156790826,
+            "high95": 0.002223532549387531
+          },
+          "8": {
+            "count": 0,
+            "denominator": 9998,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.00038407515621099113
+          },
+          "10": {
+            "count": 0,
+            "denominator": 9998,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.00038407515621099113
+          },
+          "15": {
+            "count": 0,
+            "denominator": 9998,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.00038407515621099113
+          },
+          "20": {
+            "count": 0,
+            "denominator": 9998,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.00038407515621099113
+          }
+        }
+      },
+      "injuriesPer1000Hours": 18.475081370611893,
+      "injuryRateInterval95": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 17.996645478893697,
+        "high95": 18.963987251890448,
+        "seedText": "task030-bootstrap|confirm|70-70"
+      }
+    },
+    {
+      "scenario": "70-70-home",
+      "attempted": 10000,
+      "completed": 9999,
+      "diagnostics": 1,
+      "outcomes": [
+        {
+          "count": 4126,
+          "denominator": 9999,
+          "estimate": 0.41264126412641267,
+          "low95": 0.4030270402825315,
+          "high95": 0.42232258590199007
+        },
+        {
+          "count": 2522,
+          "denominator": 9999,
+          "estimate": 0.2522252225222522,
+          "low95": 0.24380912994785023,
+          "high95": 0.26083162434196333
+        },
+        {
+          "count": 3351,
+          "denominator": 9999,
+          "estimate": 0.3351335133513351,
+          "low95": 0.3259461680867443,
+          "high95": 0.34444748819852616
+        }
+      ],
+      "goals": {
+        "mean": 2.541754175417542,
+        "median": 2,
+        "p95": 5,
+        "p99": 7,
+        "max": 11
+      },
+      "margins": {
+        "p95": 3,
+        "p99": 4,
+        "max": 7,
+        "tails": {
+          "4": {
+            "count": 378,
+            "denominator": 9999,
+            "estimate": 0.037803780378037805,
+            "low95": 0.03423952834070927,
+            "high95": 0.041723033092337505
+          },
+          "6": {
+            "count": 18,
+            "denominator": 9999,
+            "estimate": 0.0018001800180018,
+            "low95": 0.0011390419249270244,
+            "high95": 0.0028439722000805434
+          },
+          "8": {
+            "count": 0,
+            "denominator": 9999,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.0003840367596056073
+          },
+          "10": {
+            "count": 0,
+            "denominator": 9999,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.0003840367596056073
+          },
+          "15": {
+            "count": 0,
+            "denominator": 9999,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.0003840367596056073
+          },
+          "20": {
+            "count": 0,
+            "denominator": 9999,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.0003840367596056073
+          }
+        }
+      },
+      "injuriesPer1000Hours": 18.421599931618687,
+      "injuryRateInterval95": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 17.9591476829471,
+        "high95": 18.899041604200136,
+        "seedText": "task030-bootstrap|confirm|70-70-home"
+      }
+    },
+    {
+      "scenario": "70-70-away",
+      "attempted": 10000,
+      "completed": 9999,
+      "diagnostics": 1,
+      "outcomes": [
+        {
+          "count": 4126,
+          "denominator": 9999,
+          "estimate": 0.41264126412641267,
+          "low95": 0.4030270402825315,
+          "high95": 0.42232258590199007
+        },
+        {
+          "count": 2522,
+          "denominator": 9999,
+          "estimate": 0.2522252225222522,
+          "low95": 0.24380912994785023,
+          "high95": 0.26083162434196333
+        },
+        {
+          "count": 3351,
+          "denominator": 9999,
+          "estimate": 0.3351335133513351,
+          "low95": 0.3259461680867443,
+          "high95": 0.34444748819852616
+        }
+      ],
+      "goals": {
+        "mean": 2.541754175417542,
+        "median": 2,
+        "p95": 5,
+        "p99": 7,
+        "max": 11
+      },
+      "margins": {
+        "p95": 3,
+        "p99": 4,
+        "max": 7,
+        "tails": {
+          "4": {
+            "count": 378,
+            "denominator": 9999,
+            "estimate": 0.037803780378037805,
+            "low95": 0.03423952834070927,
+            "high95": 0.041723033092337505
+          },
+          "6": {
+            "count": 18,
+            "denominator": 9999,
+            "estimate": 0.0018001800180018,
+            "low95": 0.0011390419249270244,
+            "high95": 0.0028439722000805434
+          },
+          "8": {
+            "count": 0,
+            "denominator": 9999,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.0003840367596056073
+          },
+          "10": {
+            "count": 0,
+            "denominator": 9999,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.0003840367596056073
+          },
+          "15": {
+            "count": 0,
+            "denominator": 9999,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.0003840367596056073
+          },
+          "20": {
+            "count": 0,
+            "denominator": 9999,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.0003840367596056073
+          }
+        }
+      },
+      "injuriesPer1000Hours": 18.421599931618687,
+      "injuryRateInterval95": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 17.941220292655856,
+        "high95": 18.890633429200708,
+        "seedText": "task030-bootstrap|confirm|70-70-away"
+      }
+    },
+    {
+      "scenario": "80-65",
+      "attempted": 10000,
+      "completed": 10000,
+      "diagnostics": 0,
+      "outcomes": [
+        {
+          "count": 7401,
+          "denominator": 10000,
+          "estimate": 0.7401,
+          "low95": 0.7314129575348286,
+          "high95": 0.7486026464475725
+        },
+        {
+          "count": 1657,
+          "denominator": 10000,
+          "estimate": 0.1657,
+          "low95": 0.15854127510072477,
+          "high95": 0.17311546620990956
+        },
+        {
+          "count": 942,
+          "denominator": 10000,
+          "estimate": 0.0942,
+          "low95": 0.08862961792177163,
+          "high95": 0.1000820351558695
+        }
+      ],
+      "goals": {
+        "mean": 2.9628,
+        "median": 3,
+        "p95": 6,
+        "p99": 7,
+        "max": 11
+      },
+      "margins": {
+        "p95": 5,
+        "p99": 6,
+        "max": 11,
+        "tails": {
+          "4": {
+            "count": 1494,
+            "denominator": 10000,
+            "estimate": 0.1494,
+            "low95": 0.14254774927324945,
+            "high95": 0.15652151038426895
+          },
+          "6": {
+            "count": 205,
+            "denominator": 10000,
+            "estimate": 0.0205,
+            "low95": 0.017901234098931535,
+            "high95": 0.023467020338547317
+          },
+          "8": {
+            "count": 15,
+            "denominator": 10000,
+            "estimate": 0.0015,
+            "low95": 0.0009092618255931228,
+            "high95": 0.002473584549971443
+          },
+          "10": {
+            "count": 2,
+            "denominator": 10000,
+            "estimate": 0.0002,
+            "low95": 0.00005484892732085777,
+            "high95": 0.0007289958440074673
+          },
+          "15": {
+            "count": 0,
+            "denominator": 10000,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.00038399837067659573
+          },
+          "20": {
+            "count": 0,
+            "denominator": 10000,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.00038399837067659573
+          }
+        }
+      },
+      "injuriesPer1000Hours": 18.036489722800557,
+      "injuryRateInterval95": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 17.56858772790359,
+        "high95": 18.481765658790604,
+        "seedText": "task030-bootstrap|confirm|80-65"
+      }
+    },
+    {
+      "scenario": "85-35",
+      "attempted": 10000,
+      "completed": 9995,
+      "diagnostics": 5,
+      "outcomes": [
+        {
+          "count": 9074,
+          "denominator": 9995,
+          "estimate": 0.9078539269634818,
+          "low95": 0.9020258960766949,
+          "high95": 0.9133685707300225
+        },
+        {
+          "count": 737,
+          "denominator": 9995,
+          "estimate": 0.0737368684342171,
+          "low95": 0.06877550787597209,
+          "high95": 0.07902576139177736
+        },
+        {
+          "count": 184,
+          "denominator": 9995,
+          "estimate": 0.018409204602301152,
+          "low95": 0.015952888253509136,
+          "high95": 0.021235566064132447
+        }
+      ],
+      "goals": {
+        "mean": 3.476338169084542,
+        "median": 3,
+        "p95": 7,
+        "p99": 9,
+        "max": 15
+      },
+      "margins": {
+        "p95": 6,
+        "p99": 8,
+        "max": 13,
+        "tails": {
+          "4": {
+            "count": 3422,
+            "denominator": 9995,
+            "estimate": 0.3423711855927964,
+            "low95": 0.33313091999401684,
+            "high95": 0.3517325701436052
+          },
+          "6": {
+            "count": 854,
+            "denominator": 9995,
+            "estimate": 0.08544272136068035,
+            "low95": 0.08012048746578239,
+            "high95": 0.09108349310244197
+          },
+          "8": {
+            "count": 124,
+            "denominator": 9995,
+            "estimate": 0.012406203101550776,
+            "low95": 0.010415848803794245,
+            "high95": 0.01477121510334739
+          },
+          "10": {
+            "count": 11,
+            "denominator": 9995,
+            "estimate": 0.0011005502751375688,
+            "low95": 0.0006146580367772787,
+            "high95": 0.0019697872639227857
+          },
+          "15": {
+            "count": 0,
+            "denominator": 9995,
+            "estimate": 0,
+            "low95": 2.710505431213761e-20,
+            "high95": 0.00038419039210840767
+          },
+          "20": {
+            "count": 0,
+            "denominator": 9995,
+            "estimate": 0,
+            "low95": 2.710505431213761e-20,
+            "high95": 0.00038419039210840767
+          }
+        }
+      },
+      "injuriesPer1000Hours": 19.286029785968523,
+      "injuryRateInterval95": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 18.816692175762007,
+        "high95": 19.75768229378028,
+        "seedText": "task030-bootstrap|confirm|85-35"
+      }
+    },
+    {
+      "scenario": "85-35-counter",
+      "attempted": 10000,
+      "completed": 9999,
+      "diagnostics": 1,
+      "outcomes": [
+        {
+          "count": 8683,
+          "denominator": 9999,
+          "estimate": 0.8683868386838683,
+          "low95": 0.8616187506149147,
+          "high95": 0.874871978577203
+        },
+        {
+          "count": 1046,
+          "denominator": 9999,
+          "estimate": 0.10461046104610461,
+          "low95": 0.09876274926347552,
+          "high95": 0.11076186106337733
+        },
+        {
+          "count": 270,
+          "denominator": 9999,
+          "estimate": 0.027002700270027002,
+          "low95": 0.02400268131578143,
+          "high95": 0.030366015924853575
+        }
+      ],
+      "goals": {
+        "mean": 3.1265126512651267,
+        "median": 3,
+        "p95": 6,
+        "p99": 8,
+        "max": 11
+      },
+      "margins": {
+        "p95": 6,
+        "p99": 7,
+        "max": 10,
+        "tails": {
+          "4": {
+            "count": 2639,
+            "denominator": 9999,
+            "estimate": 0.26392639263926393,
+            "low95": 0.25537907040348806,
+            "high95": 0.2726550367614382
+          },
+          "6": {
+            "count": 530,
+            "denominator": 9999,
+            "estimate": 0.05300530053005301,
+            "low95": 0.048783049318095476,
+            "high95": 0.05757087653390118
+          },
+          "8": {
+            "count": 66,
+            "denominator": 9999,
+            "estimate": 0.006600660066006601,
+            "low95": 0.005191998341621811,
+            "high95": 0.008388288757790983
+          },
+          "10": {
+            "count": 3,
+            "denominator": 9999,
+            "estimate": 0.00030003000300030005,
+            "low95": 0.00010204240417099154,
+            "high95": 0.0008818239163349425
+          },
+          "15": {
+            "count": 0,
+            "denominator": 9999,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.0003840367596056073
+          },
+          "20": {
+            "count": 0,
+            "denominator": 9999,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.0003840367596056073
+          }
+        }
+      },
+      "injuriesPer1000Hours": 19.14957761746434,
+      "injuryRateInterval95": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 18.678841643416785,
+        "high95": 19.586359155745864,
+        "seedText": "task030-bootstrap|confirm|85-35-counter"
+      }
+    },
+    {
+      "scenario": "bayern-mirassol",
+      "attempted": 10000,
+      "completed": 9999,
+      "diagnostics": 1,
+      "outcomes": [
+        {
+          "count": 6325,
+          "denominator": 9999,
+          "estimate": 0.6325632563256326,
+          "low95": 0.6230644321982329,
+          "high95": 0.641960262126228
+        },
+        {
+          "count": 1880,
+          "denominator": 9999,
+          "estimate": 0.18801880188018802,
+          "low95": 0.18048065251492712,
+          "high95": 0.19579657574221654
+        },
+        {
+          "count": 1794,
+          "denominator": 9999,
+          "estimate": 0.17941794179417941,
+          "low95": 0.17202069854257007,
+          "high95": 0.18706141563543088
+        }
+      ],
+      "goals": {
+        "mean": 3.2336233623362336,
+        "median": 3,
+        "p95": 6,
+        "p99": 8,
+        "max": 11
+      },
+      "margins": {
+        "p95": 4,
+        "p99": 6,
+        "max": 10,
+        "tails": {
+          "4": {
+            "count": 1110,
+            "denominator": 9999,
+            "estimate": 0.111011101110111,
+            "low95": 0.10500240332605432,
+            "high95": 0.11731857096667214
+          },
+          "6": {
+            "count": 153,
+            "denominator": 9999,
+            "estimate": 0.0153015301530153,
+            "low95": 0.013074980373883967,
+            "high95": 0.017900363991638295
+          },
+          "8": {
+            "count": 8,
+            "denominator": 9999,
+            "estimate": 0.0008000800080008001,
+            "low95": 0.0004054742727080085,
+            "high95": 0.0015781079826318032
+          },
+          "10": {
+            "count": 1,
+            "denominator": 9999,
+            "estimate": 0.00010001000100010001,
+            "low95": 0.000017654439066842485,
+            "high95": 0.0005663255075055403
+          },
+          "15": {
+            "count": 0,
+            "denominator": 9999,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.0003840367596056073
+          },
+          "20": {
+            "count": 0,
+            "denominator": 9999,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.0003840367596056073
+          }
+        }
+      },
+      "injuriesPer1000Hours": 19.43474157457417,
+      "injuryRateInterval95": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 18.931928691571585,
+        "high95": 19.9194281176206,
+        "seedText": "task030-bootstrap|confirm|bayern-mirassol"
+      }
+    },
+    {
+      "scenario": "guadalajara-pachuca",
+      "attempted": 10000,
+      "completed": 10000,
+      "diagnostics": 0,
+      "outcomes": [
+        {
+          "count": 4838,
+          "denominator": 10000,
+          "estimate": 0.4838,
+          "low95": 0.4740134247053324,
+          "high95": 0.4935990168418774
+        },
+        {
+          "count": 1932,
+          "denominator": 10000,
+          "estimate": 0.1932,
+          "low95": 0.18558029499853704,
+          "high95": 0.20105532640171012
+        },
+        {
+          "count": 3230,
+          "denominator": 10000,
+          "estimate": 0.323,
+          "low95": 0.31390423881317303,
+          "high95": 0.3322316966100464
+        }
+      ],
+      "goals": {
+        "mean": 3.7566,
+        "median": 4,
+        "p95": 7,
+        "p99": 9,
+        "max": 13
+      },
+      "margins": {
+        "p95": 4,
+        "p99": 5,
+        "max": 8,
+        "tails": {
+          "4": {
+            "count": 958,
+            "denominator": 10000,
+            "estimate": 0.0958,
+            "low95": 0.09018572898320541,
+            "high95": 0.10172469529964955
+          },
+          "6": {
+            "count": 82,
+            "denominator": 10000,
+            "estimate": 0.0082,
+            "low95": 0.006611596600786796,
+            "high95": 0.010166104196610706
+          },
+          "8": {
+            "count": 5,
+            "denominator": 10000,
+            "estimate": 0.0005,
+            "low95": 0.0002135884261638257,
+            "high95": 0.0011700259461420934
+          },
+          "10": {
+            "count": 0,
+            "denominator": 10000,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.00038399837067659573
+          },
+          "15": {
+            "count": 0,
+            "denominator": 10000,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.00038399837067659573
+          },
+          "20": {
+            "count": 0,
+            "denominator": 10000,
+            "estimate": 0,
+            "low95": 0,
+            "high95": 0.00038399837067659573
+          }
+        }
+      },
+      "injuriesPer1000Hours": 19.373129277168196,
+      "injuryRateInterval95": {
+        "method": "Percentile bootstrap of whole completed games, preserving injuries/exposure pair; not Bernoulli seconds",
+        "repetitions": 2000,
+        "low95": 18.908608444792225,
+        "high95": 19.86513664548434,
+        "seedText": "task030-bootstrap|confirm|guadalajara-pachuca"
+      }
+    }
+  ],
+  "recovery": [
+    {
+      "scenario": "70-70-recovery-0",
+      "completed": 9994,
+      "diagnostics": 6,
+      "outcomes": [
+        {
+          "count": 3014,
+          "denominator": 9994,
+          "estimate": 0.30158094856914147,
+          "low95": 0.2926607496797749,
+          "high95": 0.31065362409428027
+        },
+        {
+          "count": 2732,
+          "denominator": 9994,
+          "estimate": 0.2733640184110466,
+          "low95": 0.2647144338268506,
+          "high95": 0.28218776314654076
+        },
+        {
+          "count": 4248,
+          "denominator": 9994,
+          "estimate": 0.4250550330198119,
+          "low95": 0.4153936320519881,
+          "high95": 0.4347740260200075
+        }
+      ],
+      "injuriesPer1000Hours": 27.124549045617975
+    },
+    {
+      "scenario": "70-70-recovery-1",
+      "completed": 9994,
+      "diagnostics": 6,
+      "outcomes": [
+        {
+          "count": 3111,
+          "denominator": 9994,
+          "estimate": 0.31128677206323796,
+          "low95": 0.30228299093973354,
+          "high95": 0.3204355713083089
+        },
+        {
+          "count": 2716,
+          "denominator": 9994,
+          "estimate": 0.27176305783470084,
+          "low95": 0.2631301103773883,
+          "high95": 0.28057139571369594
+        },
+        {
+          "count": 4167,
+          "denominator": 9994,
+          "estimate": 0.41695017010206126,
+          "low95": 0.4073172940771559,
+          "high95": 0.42664686640315963
+        }
+      ],
+      "injuriesPer1000Hours": 27.038220385954812
+    },
+    {
+      "scenario": "70-70-recovery-3",
+      "completed": 9995,
+      "diagnostics": 5,
+      "outcomes": [
+        {
+          "count": 3295,
+          "denominator": 9995,
+          "estimate": 0.3296648324162081,
+          "low95": 0.32051588513388063,
+          "high95": 0.3389446619681832
+        },
+        {
+          "count": 2636,
+          "denominator": 9995,
+          "estimate": 0.2637318659329665,
+          "low95": 0.25518496927018386,
+          "high95": 0.27246030648988895
+        },
+        {
+          "count": 4064,
+          "denominator": 9995,
+          "estimate": 0.4066033016508254,
+          "low95": 0.3970112237234791,
+          "high95": 0.41626714380649243
+        }
+      ],
+      "injuriesPer1000Hours": 26.941881018043002
+    },
+    {
+      "scenario": "70-70-recovery-7",
+      "completed": 9998,
+      "diagnostics": 2,
+      "outcomes": [
+        {
+          "count": 3628,
+          "denominator": 9998,
+          "estimate": 0.36287257451490296,
+          "low95": 0.3535018962622883,
+          "high95": 0.3723485872422457
+        },
+        {
+          "count": 2611,
+          "denominator": 9998,
+          "estimate": 0.2611522304460892,
+          "low95": 0.25263487851923566,
+          "high95": 0.269853053361747
+        },
+        {
+          "count": 3759,
+          "denominator": 9998,
+          "estimate": 0.3759751950390078,
+          "low95": 0.366530034954204,
+          "high95": 0.3855156248164905
+        }
+      ],
+      "injuriesPer1000Hours": 18.475081370611893
+    }
+  ],
+  "causal": [
+    {
+      "family": "discovery",
+      "rows": [
+        {
+          "arm": "control",
+          "attempted": 10000,
+          "completed": 10000,
+          "diagnostics": 0,
+          "homeWin": 0.3684,
+          "homeGoalDifference": -0.0119,
+          "homeInjuriesPer1000Hours": 18.267891387818757,
+          "homeFouls": 6.491,
+          "homeWearBps": 1962.338863636318,
+          "homeConditionBps": 8037.661136364327,
+          "naturalInjuries": 5930,
+          "recoveryChecks": 23720,
+          "neutralRecoveryDays": 11.302023608768971,
+          "staffRecoveryDays": 8.518549747048905,
+          "bySeverity": {
+            "minor": {
+              "count": 4159,
+              "neutralDays": 18698,
+              "staffDays": 15251
+            },
+            "moderate": {
+              "count": 1488,
+              "neutralDays": 27423,
+              "staffDays": 20217
+            },
+            "severe": {
+              "count": 283,
+              "neutralDays": 20900,
+              "staffDays": 15047
+            }
+          }
+        },
+        {
+          "arm": "endurance25",
+          "attempted": 10000,
+          "completed": 10000,
+          "diagnostics": 0,
+          "homeWin": 0.3668,
+          "homeGoalDifference": -0.0246,
+          "homeInjuriesPer1000Hours": 22.923664189662013,
+          "homeFouls": 6.4925,
+          "homeWearBps": 2332.229545454697,
+          "homeConditionBps": 7667.770454544835,
+          "naturalInjuries": 6667,
+          "recoveryChecks": 26668,
+          "neutralRecoveryDays": 11.214489275536224,
+          "staffRecoveryDays": 8.455527223638818,
+          "bySeverity": {
+            "minor": {
+              "count": 4672,
+              "neutralDays": 20997,
+              "staffDays": 17123
+            },
+            "moderate": {
+              "count": 1688,
+              "neutralDays": 31123,
+              "staffDays": 22947
+            },
+            "severe": {
+              "count": 307,
+              "neutralDays": 22647,
+              "staffDays": 16303
+            }
+          }
+        },
+        {
+          "arm": "endurance90",
+          "attempted": 10000,
+          "completed": 10000,
+          "diagnostics": 0,
+          "homeWin": 0.3691,
+          "homeGoalDifference": -0.0081,
+          "homeInjuriesPer1000Hours": 16.365375310607593,
+          "homeFouls": 6.4879,
+          "homeWearBps": 1799.40840909113,
+          "homeConditionBps": 8200.591590909587,
+          "naturalInjuries": 5620,
+          "recoveryChecks": 22480,
+          "neutralRecoveryDays": 11.285053380782918,
+          "staffRecoveryDays": 8.50729537366548,
+          "bySeverity": {
+            "minor": {
+              "count": 3944,
+              "neutralDays": 17703,
+              "staffDays": 14444
+            },
+            "moderate": {
+              "count": 1408,
+              "neutralDays": 25977,
+              "staffDays": 19152
+            },
+            "severe": {
+              "count": 268,
+              "neutralDays": 19742,
+              "staffDays": 14215
+            }
+          }
+        },
+        {
+          "arm": "tempo-controlled",
+          "attempted": 10000,
+          "completed": 10000,
+          "diagnostics": 0,
+          "homeWin": 0.3744,
+          "homeGoalDifference": 0.0525,
+          "homeInjuriesPer1000Hours": 18.111767255263572,
+          "homeFouls": 2.7626,
+          "homeWearBps": 1471.6634090906812,
+          "homeConditionBps": 8528.336590910145,
+          "naturalInjuries": 5893,
+          "recoveryChecks": 23572,
+          "neutralRecoveryDays": 11.50789071780078,
+          "staffRecoveryDays": 8.663838452401153,
+          "bySeverity": {
+            "minor": {
+              "count": 4131,
+              "neutralDays": 18690,
+              "staffDays": 15214
+            },
+            "moderate": {
+              "count": 1465,
+              "neutralDays": 27206,
+              "staffDays": 20056
+            },
+            "severe": {
+              "count": 297,
+              "neutralDays": 21920,
+              "staffDays": 15786
+            }
+          }
+        },
+        {
+          "arm": "tempo-fast",
+          "attempted": 10000,
+          "completed": 9991,
+          "diagnostics": 9,
+          "homeWin": 0.36422780502452207,
+          "homeGoalDifference": -0.04944450005004504,
+          "homeInjuriesPer1000Hours": 18.259287656695687,
+          "homeFouls": 11.058852967670903,
+          "homeWearBps": 2420.3797053714175,
+          "homeConditionBps": 7579.620294628936,
+          "naturalInjuries": 5867,
+          "recoveryChecks": 23468,
+          "neutralRecoveryDays": 11.50639168229078,
+          "staffRecoveryDays": 8.669848304073632,
+          "bySeverity": {
+            "minor": {
+              "count": 4067,
+              "neutralDays": 18289,
+              "staffDays": 14922
+            },
+            "moderate": {
+              "count": 1518,
+              "neutralDays": 27941,
+              "staffDays": 20624
+            },
+            "severe": {
+              "count": 282,
+              "neutralDays": 21278,
+              "staffDays": 15320
+            }
+          }
+        },
+        {
+          "arm": "style-reactive",
+          "attempted": 10000,
+          "completed": 10000,
+          "diagnostics": 0,
+          "homeWin": 0.3954,
+          "homeGoalDifference": 0.1919,
+          "homeInjuriesPer1000Hours": 18.557907739006577,
+          "homeFouls": 8.1553,
+          "homeWearBps": 1957.5815909090552,
+          "homeConditionBps": 8042.4184090915505,
+          "naturalInjuries": 5924,
+          "recoveryChecks": 23696,
+          "neutralRecoveryDays": 11.146353814989872,
+          "staffRecoveryDays": 8.409858203916272,
+          "bySeverity": {
+            "minor": {
+              "count": 4138,
+              "neutralDays": 18706,
+              "staffDays": 15239
+            },
+            "moderate": {
+              "count": 1523,
+              "neutralDays": 28141,
+              "staffDays": 20762
+            },
+            "severe": {
+              "count": 263,
+              "neutralDays": 19184,
+              "staffDays": 13819
+            }
+          }
+        },
+        {
+          "arm": "overload",
+          "attempted": 10000,
+          "completed": 9986,
+          "diagnostics": 14,
+          "homeWin": 0.3067294211896655,
+          "homeGoalDifference": -0.25275385539755657,
+          "homeInjuriesPer1000Hours": 34.650886973140665,
+          "homeFouls": 6.514119767674744,
+          "homeWearBps": 1936.287848442341,
+          "homeConditionBps": 1563.7121515575664,
+          "naturalInjuries": 8465,
+          "recoveryChecks": 33860,
+          "neutralRecoveryDays": 11.105020673360897,
+          "staffRecoveryDays": 8.37767277023036,
+          "bySeverity": {
+            "minor": {
+              "count": 5974,
+              "neutralDays": 26828,
+              "staffDays": 21880
+            },
+            "moderate": {
+              "count": 2106,
+              "neutralDays": 38950,
+              "staffDays": 28713
+            },
+            "severe": {
+              "count": 385,
+              "neutralDays": 28226,
+              "staffDays": 20324
+            }
+          }
+        },
+        {
+          "arm": "recovery3-neutral",
+          "attempted": 10000,
+          "completed": 9989,
+          "diagnostics": 11,
+          "homeWin": 0.3312643908299129,
+          "homeGoalDifference": -0.15677244969466414,
+          "homeInjuriesPer1000Hours": 35.01090997090554,
+          "homeFouls": 6.5146661327460205,
+          "homeWearBps": 1935.9026747603912,
+          "homeConditionBps": 5014.097325240021,
+          "naturalInjuries": 8566,
+          "recoveryChecks": 34264,
+          "neutralRecoveryDays": 11.034905440112071,
+          "staffRecoveryDays": 8.328391314499182,
+          "bySeverity": {
+            "minor": {
+              "count": 6045,
+              "neutralDays": 27134,
+              "staffDays": 22141
+            },
+            "moderate": {
+              "count": 2136,
+              "neutralDays": 39413,
+              "staffDays": 29053
+            },
+            "severe": {
+              "count": 385,
+              "neutralDays": 27978,
+              "staffDays": 20147
+            }
+          }
+        },
+        {
+          "arm": "recovery3-physio",
+          "attempted": 10000,
+          "completed": 9989,
+          "diagnostics": 11,
+          "homeWin": 0.3428771648813695,
+          "homeGoalDifference": -0.11522674942436681,
+          "homeInjuriesPer1000Hours": 35.06330013065216,
+          "homeFouls": 6.523175493042347,
+          "homeWearBps": 1935.7773095859714,
+          "homeConditionBps": 6214.22269041449,
+          "naturalInjuries": 8578,
+          "recoveryChecks": 34312,
+          "neutralRecoveryDays": 11.030193518302635,
+          "staffRecoveryDays": 8.324201445558405,
+          "bySeverity": {
+            "minor": {
+              "count": 6051,
+              "neutralDays": 27167,
+              "staffDays": 22165
+            },
+            "moderate": {
+              "count": 2147,
+              "neutralDays": 39637,
+              "staffDays": 29213
+            },
+            "severe": {
+              "count": 380,
+              "neutralDays": 27813,
+              "staffDays": 20027
+            }
+          }
+        },
+        {
+          "arm": "remove-gk5",
+          "attempted": 10000,
+          "completed": 9982,
+          "diagnostics": 18,
+          "homeWin": 0.2820076137046684,
+          "homeGoalDifference": -0.49759567220997797,
+          "homeInjuriesPer1000Hours": 19.54220724306511,
+          "homeFouls": 6.587858144660388,
+          "homeWearBps": 1856.54177519519,
+          "homeConditionBps": 8143.458224805604,
+          "naturalInjuries": 5840,
+          "recoveryChecks": 23360,
+          "neutralRecoveryDays": 11.314897260273973,
+          "staffRecoveryDays": 8.530650684931507,
+          "bySeverity": {
+            "minor": {
+              "count": 4076,
+              "neutralDays": 18303,
+              "staffDays": 14931
+            },
+            "moderate": {
+              "count": 1496,
+              "neutralDays": 27767,
+              "staffDays": 20480
+            },
+            "severe": {
+              "count": 268,
+              "neutralDays": 20009,
+              "staffDays": 14408
+            }
+          }
+        },
+        {
+          "arm": "remove-gk85",
+          "attempted": 10000,
+          "completed": 9760,
+          "diagnostics": 240,
+          "homeWin": 0.3617827868852459,
+          "homeGoalDifference": -0.04334016393442623,
+          "homeInjuriesPer1000Hours": 16.62793708036965,
+          "homeFouls": 6.491188524590164,
+          "homeWearBps": 1957.086903874989,
+          "homeConditionBps": 8042.913096125701,
+          "naturalInjuries": 5510,
+          "recoveryChecks": 22040,
+          "neutralRecoveryDays": 11.332304900181489,
+          "staffRecoveryDays": 8.541016333938295,
+          "bySeverity": {
+            "minor": {
+              "count": 3863,
+              "neutralDays": 17374,
+              "staffDays": 14171
+            },
+            "moderate": {
+              "count": 1383,
+              "neutralDays": 25472,
+              "staffDays": 18784
+            },
+            "severe": {
+              "count": 264,
+              "neutralDays": 19595,
+              "staffDays": 14106
+            }
+          }
+        },
+        {
+          "arm": "remove-st5",
+          "attempted": 10000,
+          "completed": 9983,
+          "diagnostics": 17,
+          "homeWin": 0.3311629770610037,
+          "homeGoalDifference": -0.21746969848742864,
+          "homeInjuriesPer1000Hours": 19.61552281277855,
+          "homeFouls": 6.593308624661925,
+          "homeWearBps": 1782.4982014877835,
+          "homeConditionBps": 8217.501798512985,
+          "naturalInjuries": 5855,
+          "recoveryChecks": 23420,
+          "neutralRecoveryDays": 11.268146883005977,
+          "staffRecoveryDays": 8.496498719043553,
+          "bySeverity": {
+            "minor": {
+              "count": 4109,
+              "neutralDays": 18448,
+              "staffDays": 15048
+            },
+            "moderate": {
+              "count": 1475,
+              "neutralDays": 27417,
+              "staffDays": 20219
+            },
+            "severe": {
+              "count": 271,
+              "neutralDays": 20110,
+              "staffDays": 14480
+            }
+          }
+        },
+        {
+          "arm": "remove-st85",
+          "attempted": 10000,
+          "completed": 9677,
+          "diagnostics": 323,
+          "homeWin": 0.3658158520202542,
+          "homeGoalDifference": -0.02707450656195102,
+          "homeInjuriesPer1000Hours": 16.645418814664534,
+          "homeFouls": 6.470910406117598,
+          "homeWearBps": 1951.605728672446,
+          "homeConditionBps": 8048.394271327646,
+          "naturalInjuries": 5476,
+          "recoveryChecks": 21904,
+          "neutralRecoveryDays": 11.165631848064281,
+          "staffRecoveryDays": 8.420745069393718,
+          "bySeverity": {
+            "minor": {
+              "count": 3862,
+              "neutralDays": 17350,
+              "staffDays": 14147
+            },
+            "moderate": {
+              "count": 1360,
+              "neutralDays": 25074,
+              "staffDays": 18486
+            },
+            "severe": {
+              "count": 254,
+              "neutralDays": 18719,
+              "staffDays": 13479
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "a": "control",
+          "b": "overload",
+          "label": "Carga/condição baixa: risco",
+          "metric": "injuryRate",
+          "jointlyCompleted": 9986,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 14,
+          "differenceBMinusA": 16.469848495913105,
+          "low95": 15.678812376950276,
+          "high95": 17.23989293421289,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": 15.29803168908457,
+            "high": 17.618129335582584
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|discovery|control|overload|injuryRate",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "overload",
+          "b": "recovery3-neutral",
+          "label": "Três dias: desempenho",
+          "metric": "goalDifference",
+          "jointlyCompleted": 9985,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 15,
+          "differenceBMinusA": 0.0958437656484727,
+          "low95": 0.07831747621432149,
+          "high95": 0.11326990485728593,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": 0.07090635953930896,
+            "high": 0.12098147220831247
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|discovery|overload|recovery3-neutral|goalDifference",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "recovery3-neutral",
+          "b": "recovery3-physio",
+          "label": "Fisioterapia vigente: desempenho",
+          "metric": "goalDifference",
+          "jointlyCompleted": 9988,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 12,
+          "differenceBMinusA": 0.04175010012014417,
+          "low95": 0.02933520224269123,
+          "high95": 0.054565478574289145,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": 0.024128954745694833,
+            "high": 0.05897076491790148
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|discovery|recovery3-neutral|recovery3-physio|goalDifference",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "endurance25",
+          "b": "endurance90",
+          "label": "Resistência: risco",
+          "metric": "injuryRate",
+          "jointlyCompleted": 10000,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 0,
+          "differenceBMinusA": -6.55828887905442,
+          "low95": -6.981922449592167,
+          "high95": -6.156581994499181,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": -7.152521420409311,
+            "high": -5.972800179851372
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|discovery|endurance25|endurance90|injuryRate",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "endurance25",
+          "b": "endurance90",
+          "label": "Resistência: desgaste",
+          "metric": "wear",
+          "jointlyCompleted": 10000,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 0,
+          "differenceBMinusA": -532.8211363636485,
+          "low95": -533.6781818181962,
+          "high95": -531.9515909091032,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": -534.0472727272858,
+            "high": -531.6038636363787
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|discovery|endurance25|endurance90|wear",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "tempo-controlled",
+          "b": "tempo-fast",
+          "label": "Ritmo: faltas por jogo",
+          "metric": "fouls",
+          "jointlyCompleted": 9991,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 9,
+          "differenceBMinusA": 8.296967270543488,
+          "low95": 8.226003403062757,
+          "high95": 8.368631768591733,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": 8.19507556801121,
+            "high": 8.39925933340006
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|discovery|tempo-controlled|tempo-fast|fouls",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "control",
+          "b": "style-reactive",
+          "label": "Estilo reativo: faltas por jogo",
+          "metric": "fouls",
+          "jointlyCompleted": 10000,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 0,
+          "differenceBMinusA": 1.6643,
+          "low95": 1.6039,
+          "high95": 1.724,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": 1.5774,
+            "high": 1.7498
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|discovery|control|style-reactive|fouls",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "remove-gk5",
+          "b": "remove-gk85",
+          "label": "Goleiro: saída tardia versus cedo",
+          "metric": "goalDifference",
+          "jointlyCompleted": 9747,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 253,
+          "differenceBMinusA": 0.45675592489996925,
+          "low95": 0.4285421155227249,
+          "high95": 0.4843541602544373,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": 0.4152046783625731,
+            "high": 0.49522930132348414
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|discovery|remove-gk5|remove-gk85|goalDifference",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "remove-st5",
+          "b": "remove-st85",
+          "label": "Atacante: saída tardia versus cedo",
+          "metric": "goalDifference",
+          "jointlyCompleted": 9668,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 332,
+          "differenceBMinusA": 0.1910426148117501,
+          "low95": 0.1665287546545304,
+          "high95": 0.21586677699627638,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": 0.1565990897807199,
+            "high": 0.22631361191559785
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|discovery|remove-st5|remove-st85|goalDifference",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        }
+      ]
+    },
+    {
+      "family": "confirm",
+      "rows": [
+        {
+          "arm": "control",
+          "attempted": 10000,
+          "completed": 9998,
+          "diagnostics": 2,
+          "homeWin": 0.368373674734947,
+          "homeGoalDifference": 0.007901580316063212,
+          "homeInjuriesPer1000Hours": 18.751301253055757,
+          "homeFouls": 6.523504700940188,
+          "homeWearBps": 1961.0853988979218,
+          "homeConditionBps": 8038.914601102725,
+          "naturalInjuries": 6106,
+          "recoveryChecks": 24424,
+          "neutralRecoveryDays": 11.369800196528006,
+          "staffRecoveryDays": 8.565181788404848,
+          "bySeverity": {
+            "severe": {
+              "count": 285,
+              "neutralDays": 21979,
+              "staffDays": 15822
+            },
+            "minor": {
+              "count": 4307,
+              "neutralDays": 19336,
+              "staffDays": 15763
+            },
+            "moderate": {
+              "count": 1514,
+              "neutralDays": 28109,
+              "staffDays": 20714
+            }
+          }
+        },
+        {
+          "arm": "endurance25",
+          "attempted": 10000,
+          "completed": 9998,
+          "diagnostics": 2,
+          "homeWin": 0.3667733546709342,
+          "homeGoalDifference": -0.0007001400280056011,
+          "homeInjuriesPer1000Hours": 23.390964426257074,
+          "homeFouls": 6.534206841368274,
+          "homeWearBps": 2330.390168943024,
+          "homeConditionBps": 7669.609831056516,
+          "naturalInjuries": 6861,
+          "recoveryChecks": 27444,
+          "neutralRecoveryDays": 11.457950736044308,
+          "staffRecoveryDays": 8.629208570179275,
+          "bySeverity": {
+            "severe": {
+              "count": 325,
+              "neutralDays": 25385,
+              "staffDays": 18271
+            },
+            "minor": {
+              "count": 4846,
+              "neutralDays": 21788,
+              "staffDays": 17760
+            },
+            "moderate": {
+              "count": 1690,
+              "neutralDays": 31440,
+              "staffDays": 23174
+            }
+          }
+        },
+        {
+          "arm": "endurance90",
+          "attempted": 10000,
+          "completed": 9998,
+          "diagnostics": 2,
+          "homeWin": 0.3700740148029606,
+          "homeGoalDifference": 0.013902780556111223,
+          "homeInjuriesPer1000Hours": 16.578363896164834,
+          "homeFouls": 6.521504300860172,
+          "homeWearBps": 1798.672007128913,
+          "homeConditionBps": 8201.327992871793,
+          "naturalInjuries": 5762,
+          "recoveryChecks": 23048,
+          "neutralRecoveryDays": 11.430753210690732,
+          "staffRecoveryDays": 8.60829573064908,
+          "bySeverity": {
+            "severe": {
+              "count": 268,
+              "neutralDays": 21035,
+              "staffDays": 15141
+            },
+            "minor": {
+              "count": 4060,
+              "neutralDays": 18235,
+              "staffDays": 14861
+            },
+            "moderate": {
+              "count": 1434,
+              "neutralDays": 26594,
+              "staffDays": 19599
+            }
+          }
+        },
+        {
+          "arm": "tempo-controlled",
+          "attempted": 10000,
+          "completed": 10000,
+          "diagnostics": 0,
+          "homeWin": 0.368,
+          "homeGoalDifference": 0.0129,
+          "homeInjuriesPer1000Hours": 19.275097434506414,
+          "homeFouls": 2.7696,
+          "homeWearBps": 1470.4538636361392,
+          "homeConditionBps": 8529.546136364675,
+          "naturalInjuries": 6122,
+          "recoveryChecks": 24488,
+          "neutralRecoveryDays": 11.239300882064684,
+          "staffRecoveryDays": 8.469291081345965,
+          "bySeverity": {
+            "severe": {
+              "count": 288,
+              "neutralDays": 21828,
+              "staffDays": 15723
+            },
+            "minor": {
+              "count": 4345,
+              "neutralDays": 19485,
+              "staffDays": 15876
+            },
+            "moderate": {
+              "count": 1489,
+              "neutralDays": 27494,
+              "staffDays": 20250
+            }
+          }
+        },
+        {
+          "arm": "tempo-fast",
+          "attempted": 10000,
+          "completed": 9988,
+          "diagnostics": 12,
+          "homeWin": 0.3693432118542251,
+          "homeGoalDifference": -0.02683219863836604,
+          "homeInjuriesPer1000Hours": 18.548133548438233,
+          "homeFouls": 11.090008009611534,
+          "homeWearBps": 2420.040184585358,
+          "homeConditionBps": 7579.959815415005,
+          "naturalInjuries": 6074,
+          "recoveryChecks": 24296,
+          "neutralRecoveryDays": 11.51761606848864,
+          "staffRecoveryDays": 8.675996048732301,
+          "bySeverity": {
+            "severe": {
+              "count": 288,
+              "neutralDays": 22041,
+              "staffDays": 15869
+            },
+            "minor": {
+              "count": 4251,
+              "neutralDays": 19142,
+              "staffDays": 15607
+            },
+            "moderate": {
+              "count": 1535,
+              "neutralDays": 28775,
+              "staffDays": 21222
+            }
+          }
+        },
+        {
+          "arm": "style-reactive",
+          "attempted": 10000,
+          "completed": 9996,
+          "diagnostics": 4,
+          "homeWin": 0.39845938375350143,
+          "homeGoalDifference": 0.21268507402961184,
+          "homeInjuriesPer1000Hours": 18.737174339555402,
+          "homeFouls": 8.18107242897159,
+          "homeWearBps": 1957.6905762304605,
+          "homeConditionBps": 8042.309423770138,
+          "naturalInjuries": 6167,
+          "recoveryChecks": 24668,
+          "neutralRecoveryDays": 11.571266418031458,
+          "staffRecoveryDays": 8.711204799740555,
+          "bySeverity": {
+            "severe": {
+              "count": 302,
+              "neutralDays": 22992,
+              "staffDays": 16554
+            },
+            "minor": {
+              "count": 4315,
+              "neutralDays": 19456,
+              "staffDays": 15862
+            },
+            "moderate": {
+              "count": 1550,
+              "neutralDays": 28912,
+              "staffDays": 21306
+            }
+          }
+        },
+        {
+          "arm": "overload",
+          "attempted": 10000,
+          "completed": 9994,
+          "diagnostics": 6,
+          "homeWin": 0.30678407044226536,
+          "homeGoalDifference": -0.25985591354812887,
+          "homeInjuriesPer1000Hours": 35.51652497163806,
+          "homeFouls": 6.57254352611567,
+          "homeWearBps": 1934.3476540469542,
+          "homeConditionBps": 1565.6523459529617,
+          "naturalInjuries": 8769,
+          "recoveryChecks": 35076,
+          "neutralRecoveryDays": 11.544988026000684,
+          "staffRecoveryDays": 8.688447941612498,
+          "bySeverity": {
+            "minor": {
+              "count": 6162,
+              "neutralDays": 27873,
+              "staffDays": 22673
+            },
+            "severe": {
+              "count": 425,
+              "neutralDays": 33158,
+              "staffDays": 23868
+            },
+            "moderate": {
+              "count": 2182,
+              "neutralDays": 40207,
+              "staffDays": 29648
+            }
+          }
+        },
+        {
+          "arm": "recovery3-neutral",
+          "attempted": 10000,
+          "completed": 9994,
+          "diagnostics": 6,
+          "homeWin": 0.3308985391234741,
+          "homeGoalDifference": -0.15219131478887332,
+          "homeInjuriesPer1000Hours": 35.35661135333058,
+          "homeFouls": 6.5499299579747845,
+          "homeWearBps": 1934.5291265668302,
+          "homeConditionBps": 5015.470873433555,
+          "naturalInjuries": 8724,
+          "recoveryChecks": 34896,
+          "neutralRecoveryDays": 11.562242090784045,
+          "staffRecoveryDays": 8.69956441999083,
+          "bySeverity": {
+            "minor": {
+              "count": 6135,
+              "neutralDays": 27634,
+              "staffDays": 22491
+            },
+            "severe": {
+              "count": 427,
+              "neutralDays": 33223,
+              "staffDays": 23916
+            },
+            "moderate": {
+              "count": 2162,
+              "neutralDays": 40012,
+              "staffDays": 29488
+            }
+          }
+        },
+        {
+          "arm": "recovery3-physio",
+          "attempted": 10000,
+          "completed": 9993,
+          "diagnostics": 7,
+          "homeWin": 0.34213949764835383,
+          "homeGoalDifference": -0.10577404182928049,
+          "homeInjuriesPer1000Hours": 35.21441113869367,
+          "homeFouls": 6.558090663464425,
+          "homeWearBps": 1934.626511285151,
+          "homeConditionBps": 6215.373488715298,
+          "naturalInjuries": 8701,
+          "recoveryChecks": 34804,
+          "neutralRecoveryDays": 11.585679806918744,
+          "staffRecoveryDays": 8.717388805884381,
+          "bySeverity": {
+            "minor": {
+              "count": 6122,
+              "neutralDays": 27562,
+              "staffDays": 22437
+            },
+            "severe": {
+              "count": 427,
+              "neutralDays": 33313,
+              "staffDays": 23980
+            },
+            "moderate": {
+              "count": 2152,
+              "neutralDays": 39932,
+              "staffDays": 29433
+            }
+          }
+        },
+        {
+          "arm": "remove-gk5",
+          "attempted": 10000,
+          "completed": 9978,
+          "diagnostics": 22,
+          "homeWin": 0.28372419322509523,
+          "homeGoalDifference": -0.4778512728001604,
+          "homeInjuriesPer1000Hours": 20.27779884086942,
+          "homeFouls": 6.595009019843656,
+          "homeWearBps": 1855.6528909052806,
+          "homeConditionBps": 8144.3471090955,
+          "naturalInjuries": 6050,
+          "recoveryChecks": 24200,
+          "neutralRecoveryDays": 11.344297520661158,
+          "staffRecoveryDays": 8.54892561983471,
+          "bySeverity": {
+            "severe": {
+              "count": 287,
+              "neutralDays": 22086,
+              "staffDays": 15902
+            },
+            "minor": {
+              "count": 4285,
+              "neutralDays": 19183,
+              "staffDays": 15655
+            },
+            "moderate": {
+              "count": 1478,
+              "neutralDays": 27364,
+              "staffDays": 20164
+            }
+          }
+        },
+        {
+          "arm": "remove-gk85",
+          "attempted": 10000,
+          "completed": 9753,
+          "diagnostics": 247,
+          "homeWin": 0.36573362042448476,
+          "homeGoalDifference": -0.017430534194606787,
+          "homeInjuriesPer1000Hours": 17.220580913418917,
+          "homeFouls": 6.534092074233569,
+          "homeWearBps": 1955.9790460745714,
+          "homeConditionBps": 8044.020953926093,
+          "naturalInjuries": 5679,
+          "recoveryChecks": 22716,
+          "neutralRecoveryDays": 11.289487585842577,
+          "staffRecoveryDays": 8.509772847332277,
+          "bySeverity": {
+            "severe": {
+              "count": 257,
+              "neutralDays": 19941,
+              "staffDays": 14357
+            },
+            "minor": {
+              "count": 4012,
+              "neutralDays": 17959,
+              "staffDays": 14650
+            },
+            "moderate": {
+              "count": 1410,
+              "neutralDays": 26213,
+              "staffDays": 19320
+            }
+          }
+        },
+        {
+          "arm": "remove-st5",
+          "attempted": 10000,
+          "completed": 9967,
+          "diagnostics": 33,
+          "homeWin": 0.331092605598475,
+          "homeGoalDifference": -0.1984549011738738,
+          "homeInjuriesPer1000Hours": 20.230083200702182,
+          "homeFouls": 6.597973311929367,
+          "homeWearBps": 1781.8667511878118,
+          "homeConditionBps": 8218.13324881294,
+          "naturalInjuries": 6023,
+          "recoveryChecks": 24092,
+          "neutralRecoveryDays": 11.333720737174165,
+          "staffRecoveryDays": 8.539266146438651,
+          "bySeverity": {
+            "severe": {
+              "count": 283,
+              "neutralDays": 21616,
+              "staffDays": 15562
+            },
+            "minor": {
+              "count": 4254,
+              "neutralDays": 19136,
+              "staffDays": 15598
+            },
+            "moderate": {
+              "count": 1486,
+              "neutralDays": 27511,
+              "staffDays": 20272
+            }
+          }
+        },
+        {
+          "arm": "remove-st85",
+          "attempted": 10000,
+          "completed": 9650,
+          "diagnostics": 350,
+          "homeWin": 0.36911917098445596,
+          "homeGoalDifference": -0.000621761658031088,
+          "homeInjuriesPer1000Hours": 16.8749473259427,
+          "homeFouls": 6.507875647668394,
+          "homeWearBps": 1951.190296749849,
+          "homeConditionBps": 8048.809703250231,
+          "naturalInjuries": 5575,
+          "recoveryChecks": 22300,
+          "neutralRecoveryDays": 11.297578475336323,
+          "staffRecoveryDays": 8.513004484304933,
+          "bySeverity": {
+            "severe": {
+              "count": 255,
+              "neutralDays": 19607,
+              "staffDays": 14116
+            },
+            "minor": {
+              "count": 3937,
+              "neutralDays": 17715,
+              "staffDays": 14431
+            },
+            "moderate": {
+              "count": 1383,
+              "neutralDays": 25662,
+              "staffDays": 18913
+            }
+          }
+        }
+      ],
+      "effects": [
+        {
+          "a": "control",
+          "b": "overload",
+          "label": "Carga/condição baixa: risco",
+          "metric": "injuryRate",
+          "jointlyCompleted": 9992,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 8,
+          "differenceBMinusA": 16.76041121273225,
+          "low95": 15.99244817691405,
+          "high95": 17.544473838416387,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": 15.679675747180951,
+            "high": 17.87171986931163
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|confirm|control|overload|injuryRate",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "overload",
+          "b": "recovery3-neutral",
+          "label": "Três dias: desempenho",
+          "metric": "goalDifference",
+          "jointlyCompleted": 9992,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 8,
+          "differenceBMinusA": 0.10798638911128904,
+          "low95": 0.09027221777421937,
+          "high95": 0.12590072057646118,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": 0.08256605284227382,
+            "high": 0.13370696557245795
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|confirm|overload|recovery3-neutral|goalDifference",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "recovery3-neutral",
+          "b": "recovery3-physio",
+          "label": "Fisioterapia vigente: desempenho",
+          "metric": "goalDifference",
+          "jointlyCompleted": 9993,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 7,
+          "differenceBMinusA": 0.04603222255578905,
+          "low95": 0.032923046132292605,
+          "high95": 0.059541679175422794,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": 0.02731912338637046,
+            "high": 0.06464525167617333
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|confirm|recovery3-neutral|recovery3-physio|goalDifference",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "endurance25",
+          "b": "endurance90",
+          "label": "Resistência: risco",
+          "metric": "injuryRate",
+          "jointlyCompleted": 9997,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 3,
+          "differenceBMinusA": -6.794363487878812,
+          "low95": -7.227733966739951,
+          "high95": -6.370104876791114,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": -7.401774247635078,
+            "high": -6.202650758531284
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|confirm|endurance25|endurance90|injuryRate",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "endurance25",
+          "b": "endurance90",
+          "label": "Resistência: desgaste",
+          "metric": "wear",
+          "jointlyCompleted": 9997,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 3,
+          "differenceBMinusA": -531.7429319705142,
+          "low95": -532.6679822128594,
+          "high95": -530.8092427728453,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": -533.0408213373266,
+            "high": -530.4186710558735
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|confirm|endurance25|endurance90|wear",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "tempo-controlled",
+          "b": "tempo-fast",
+          "label": "Ritmo: faltas por jogo",
+          "metric": "fouls",
+          "jointlyCompleted": 9988,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 12,
+          "differenceBMinusA": 8.32088506207449,
+          "low95": 8.251101321585903,
+          "high95": 8.393071686023228,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": 8.224469363235883,
+            "high": 8.420905086103325
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|confirm|tempo-controlled|tempo-fast|fouls",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "control",
+          "b": "style-reactive",
+          "label": "Estilo reativo: faltas por jogo",
+          "metric": "fouls",
+          "jointlyCompleted": 9994,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 6,
+          "differenceBMinusA": 1.6590954572743646,
+          "low95": 1.598759255553332,
+          "high95": 1.7189313588152892,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": 1.5779467680608366,
+            "high": 1.7395437262357414
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|confirm|control|style-reactive|fouls",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "remove-gk5",
+          "b": "remove-gk85",
+          "label": "Goleiro: saída tardia versus cedo",
+          "metric": "goalDifference",
+          "jointlyCompleted": 9744,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 256,
+          "differenceBMinusA": 0.46007799671592775,
+          "low95": 0.43257389162561577,
+          "high95": 0.4885057471264368,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": 0.41933497536945813,
+            "high": 0.5001026272577996
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|confirm|remove-gk5|remove-gk85|goalDifference",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        },
+        {
+          "a": "remove-st5",
+          "b": "remove-st85",
+          "label": "Atacante: saída tardia versus cedo",
+          "metric": "goalDifference",
+          "jointlyCompleted": 9642,
+          "attempted": 10000,
+          "excludedDiagnosticPairs": 358,
+          "differenceBMinusA": 0.1946691557768098,
+          "low95": 0.16946691557768098,
+          "high95": 0.21904169259489734,
+          "bonferroniFamilyBand": {
+            "familySize": 9,
+            "nominalFamilyCoverage": 0.95,
+            "low": 0.15961418792781581,
+            "high": 0.23003526239369426
+          },
+          "bootstrap": {
+            "method": "Percentile bootstrap of paired whole completed matches; ratio of summed exposure for injury rate",
+            "repetitions": 9999,
+            "seed": "task030-root-report|confirm|remove-st5|remove-st85|goalDifference",
+            "limitation": "Conditional on jointly completed matches. Percentile Monte Carlo intervals are estimates, not exact finite-sample guarantees; diagnostic trajectories remain excluded explicitly."
+          }
+        }
+      ]
+    }
+  ],
+  "chains": [
+    {
+      "family": "discovery",
+      "spacing": 1,
+      "episodes": 1000,
+      "completed": 11625,
+      "maximum": 12000,
+      "stoppedEpisodes": 91,
+      "injuries": 11426,
+      "exposureHours": 373583.90027777775,
+      "injuriesPer1000Hours": 30.584829783896506,
+      "meanPostConditionBps": 4798.064907135875,
+      "servedSuspensions": 5363,
+      "servedWhileInjured": 62,
+      "rounds": [
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 615,
+          "exposureSeconds": 116831828,
+          "conditionBps": 176842525,
+          "players": 22000,
+          "ineligibleInjured": 0,
+          "suspended": 0,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 999,
+          "injuries": 827,
+          "exposureSeconds": 116084372,
+          "conditionBps": 159072275,
+          "players": 21978,
+          "ineligibleInjured": 615,
+          "suspended": 249,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 999,
+          "completed": 998,
+          "injuries": 946,
+          "exposureSeconds": 115603940,
+          "conditionBps": 142577350,
+          "players": 21956,
+          "ineligibleInjured": 1378,
+          "suspended": 245,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 998,
+          "completed": 994,
+          "injuries": 1006,
+          "exposureSeconds": 114805087,
+          "conditionBps": 127159450,
+          "players": 21868,
+          "ineligibleInjured": 2176,
+          "suspended": 341,
+          "servedWhileInjured": 2
+        },
+        {
+          "attempted": 994,
+          "completed": 991,
+          "injuries": 1034,
+          "exposureSeconds": 114468734,
+          "conditionBps": 113234825,
+          "players": 21802,
+          "ineligibleInjured": 2886,
+          "suspended": 401,
+          "servedWhileInjured": 3
+        },
+        {
+          "attempted": 991,
+          "completed": 985,
+          "injuries": 1049,
+          "exposureSeconds": 113761821,
+          "conditionBps": 100052675,
+          "players": 21670,
+          "ineligibleInjured": 3534,
+          "suspended": 437,
+          "servedWhileInjured": 6
+        },
+        {
+          "attempted": 985,
+          "completed": 974,
+          "injuries": 1055,
+          "exposureSeconds": 112425142,
+          "conditionBps": 88209250,
+          "players": 21428,
+          "ineligibleInjured": 4045,
+          "suspended": 561,
+          "servedWhileInjured": 4
+        },
+        {
+          "attempted": 974,
+          "completed": 960,
+          "injuries": 971,
+          "exposureSeconds": 110971771,
+          "conditionBps": 76562350,
+          "players": 21120,
+          "ineligibleInjured": 4429,
+          "suspended": 531,
+          "servedWhileInjured": 6
+        },
+        {
+          "attempted": 960,
+          "completed": 950,
+          "injuries": 999,
+          "exposureSeconds": 109696993,
+          "conditionBps": 66650325,
+          "players": 20900,
+          "ineligibleInjured": 4649,
+          "suspended": 619,
+          "servedWhileInjured": 7
+        },
+        {
+          "attempted": 950,
+          "completed": 940,
+          "injuries": 1039,
+          "exposureSeconds": 108350729,
+          "conditionBps": 60424525,
+          "players": 20680,
+          "ineligibleInjured": 4871,
+          "suspended": 600,
+          "servedWhileInjured": 12
+        },
+        {
+          "attempted": 940,
+          "completed": 925,
+          "injuries": 946,
+          "exposureSeconds": 106933575,
+          "conditionBps": 59404650,
+          "players": 20350,
+          "ineligibleInjured": 5152,
+          "suspended": 717,
+          "servedWhileInjured": 11
+        },
+        {
+          "attempted": 925,
+          "completed": 909,
+          "injuries": 939,
+          "exposureSeconds": 104968049,
+          "conditionBps": 56914900,
+          "players": 19998,
+          "ineligibleInjured": 5310,
+          "suspended": 723,
+          "servedWhileInjured": 11
+        }
+      ]
+    },
+    {
+      "family": "discovery",
+      "spacing": 3,
+      "episodes": 1000,
+      "completed": 11897,
+      "maximum": 12000,
+      "stoppedEpisodes": 21,
+      "injuries": 9776,
+      "exposureHours": 384084.4577777778,
+      "injuriesPer1000Hours": 25.452735204547544,
+      "meanPostConditionBps": 8048.494081777682,
+      "servedSuspensions": 5847,
+      "servedWhileInjured": 60,
+      "rounds": [
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 615,
+          "exposureSeconds": 116831828,
+          "conditionBps": 176842525,
+          "players": 22000,
+          "ineligibleInjured": 0,
+          "suspended": 0,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 752,
+          "exposureSeconds": 116418306,
+          "conditionBps": 176989150,
+          "players": 22000,
+          "ineligibleInjured": 486,
+          "suspended": 249,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 999,
+          "injuries": 870,
+          "exposureSeconds": 115994975,
+          "conditionBps": 176926125,
+          "players": 21978,
+          "ineligibleInjured": 883,
+          "suspended": 238,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 999,
+          "completed": 998,
+          "injuries": 810,
+          "exposureSeconds": 115927774,
+          "conditionBps": 176732525,
+          "players": 21956,
+          "ineligibleInjured": 1171,
+          "suspended": 326,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 998,
+          "completed": 997,
+          "injuries": 802,
+          "exposureSeconds": 115908122,
+          "conditionBps": 176519775,
+          "players": 21934,
+          "ineligibleInjured": 1363,
+          "suspended": 416,
+          "servedWhileInjured": 3
+        },
+        {
+          "attempted": 997,
+          "completed": 995,
+          "injuries": 887,
+          "exposureSeconds": 115520862,
+          "conditionBps": 176233475,
+          "players": 21890,
+          "ineligibleInjured": 1520,
+          "suspended": 457,
+          "servedWhileInjured": 7
+        },
+        {
+          "attempted": 995,
+          "completed": 991,
+          "injuries": 851,
+          "exposureSeconds": 115024628,
+          "conditionBps": 175528200,
+          "players": 21802,
+          "ineligibleInjured": 1737,
+          "suspended": 522,
+          "servedWhileInjured": 6
+        },
+        {
+          "attempted": 991,
+          "completed": 987,
+          "injuries": 834,
+          "exposureSeconds": 114660722,
+          "conditionBps": 174786950,
+          "players": 21714,
+          "ineligibleInjured": 1878,
+          "suspended": 606,
+          "servedWhileInjured": 6
+        },
+        {
+          "attempted": 987,
+          "completed": 986,
+          "injuries": 820,
+          "exposureSeconds": 114523943,
+          "conditionBps": 174617350,
+          "players": 21692,
+          "ineligibleInjured": 1943,
+          "suspended": 669,
+          "servedWhileInjured": 8
+        },
+        {
+          "attempted": 986,
+          "completed": 984,
+          "injuries": 867,
+          "exposureSeconds": 114177290,
+          "conditionBps": 174297925,
+          "players": 21648,
+          "ineligibleInjured": 2010,
+          "suspended": 714,
+          "servedWhileInjured": 6
+        },
+        {
+          "attempted": 984,
+          "completed": 981,
+          "injuries": 827,
+          "exposureSeconds": 114028840,
+          "conditionBps": 173704075,
+          "players": 21582,
+          "ineligibleInjured": 2015,
+          "suspended": 815,
+          "servedWhileInjured": 10
+        },
+        {
+          "attempted": 981,
+          "completed": 979,
+          "injuries": 841,
+          "exposureSeconds": 113686758,
+          "conditionBps": 173386475,
+          "players": 21538,
+          "ineligibleInjured": 2053,
+          "suspended": 841,
+          "servedWhileInjured": 14
+        }
+      ]
+    },
+    {
+      "family": "discovery",
+      "spacing": 7,
+      "episodes": 1000,
+      "completed": 11976,
+      "maximum": 12000,
+      "stoppedEpisodes": 4,
+      "injuries": 6975,
+      "exposureHours": 388826.91194444447,
+      "injuriesPer1000Hours": 17.938573143302865,
+      "meanPostConditionBps": 8037.217522165543,
+      "servedSuspensions": 6051,
+      "servedWhileInjured": 12,
+      "rounds": [
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 615,
+          "exposureSeconds": 116831828,
+          "conditionBps": 176842525,
+          "players": 22000,
+          "ineligibleInjured": 0,
+          "suspended": 0,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 616,
+          "exposureSeconds": 116793194,
+          "conditionBps": 176848075,
+          "players": 22000,
+          "ineligibleInjured": 204,
+          "suspended": 249,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 588,
+          "exposureSeconds": 116871882,
+          "conditionBps": 176817575,
+          "players": 22000,
+          "ineligibleInjured": 338,
+          "suspended": 242,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 998,
+          "injuries": 535,
+          "exposureSeconds": 116675934,
+          "conditionBps": 176453175,
+          "players": 21956,
+          "ineligibleInjured": 438,
+          "suspended": 325,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 998,
+          "completed": 998,
+          "injuries": 545,
+          "exposureSeconds": 116723402,
+          "conditionBps": 176435800,
+          "players": 21956,
+          "ineligibleInjured": 422,
+          "suspended": 411,
+          "servedWhileInjured": 1
+        },
+        {
+          "attempted": 998,
+          "completed": 998,
+          "injuries": 586,
+          "exposureSeconds": 116746269,
+          "conditionBps": 176433400,
+          "players": 21956,
+          "ineligibleInjured": 419,
+          "suspended": 457,
+          "servedWhileInjured": 1
+        },
+        {
+          "attempted": 998,
+          "completed": 998,
+          "injuries": 591,
+          "exposureSeconds": 116603279,
+          "conditionBps": 176479350,
+          "players": 21956,
+          "ineligibleInjured": 475,
+          "suspended": 529,
+          "servedWhileInjured": 1
+        },
+        {
+          "attempted": 998,
+          "completed": 997,
+          "injuries": 585,
+          "exposureSeconds": 116475685,
+          "conditionBps": 176308575,
+          "players": 21934,
+          "ineligibleInjured": 514,
+          "suspended": 619,
+          "servedWhileInjured": 1
+        },
+        {
+          "attempted": 997,
+          "completed": 997,
+          "injuries": 579,
+          "exposureSeconds": 116500762,
+          "conditionBps": 176300400,
+          "players": 21934,
+          "ineligibleInjured": 523,
+          "suspended": 732,
+          "servedWhileInjured": 3
+        },
+        {
+          "attempted": 997,
+          "completed": 997,
+          "injuries": 590,
+          "exposureSeconds": 116470304,
+          "conditionBps": 176308200,
+          "players": 21934,
+          "ineligibleInjured": 521,
+          "suspended": 781,
+          "servedWhileInjured": 1
+        },
+        {
+          "attempted": 997,
+          "completed": 997,
+          "injuries": 585,
+          "exposureSeconds": 116607970,
+          "conditionBps": 176266525,
+          "players": 21934,
+          "ineligibleInjured": 534,
+          "suspended": 837,
+          "servedWhileInjured": 1
+        },
+        {
+          "attempted": 997,
+          "completed": 996,
+          "injuries": 560,
+          "exposureSeconds": 116476374,
+          "conditionBps": 176088175,
+          "players": 21912,
+          "ineligibleInjured": 555,
+          "suspended": 869,
+          "servedWhileInjured": 3
+        }
+      ]
+    },
+    {
+      "family": "confirm",
+      "spacing": 1,
+      "episodes": 1000,
+      "completed": 11576,
+      "maximum": 12000,
+      "stoppedEpisodes": 90,
+      "injuries": 11422,
+      "exposureHours": 371956.29805555556,
+      "injuriesPer1000Hours": 30.70790858955695,
+      "meanPostConditionBps": 4804.789003109882,
+      "servedSuspensions": 5325,
+      "servedWhileInjured": 71,
+      "rounds": [
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 553,
+          "exposureSeconds": 116871434,
+          "conditionBps": 176825975,
+          "players": 22000,
+          "ineligibleInjured": 0,
+          "suspended": 0,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 806,
+          "exposureSeconds": 116269262,
+          "conditionBps": 159185650,
+          "players": 22000,
+          "ineligibleInjured": 553,
+          "suspended": 287,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 996,
+          "injuries": 984,
+          "exposureSeconds": 115344459,
+          "conditionBps": 142366750,
+          "players": 21912,
+          "ineligibleInjured": 1293,
+          "suspended": 281,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 996,
+          "completed": 993,
+          "injuries": 1075,
+          "exposureSeconds": 114575827,
+          "conditionBps": 127226875,
+          "players": 21846,
+          "ineligibleInjured": 2108,
+          "suspended": 307,
+          "servedWhileInjured": 1
+        },
+        {
+          "attempted": 993,
+          "completed": 988,
+          "injuries": 1046,
+          "exposureSeconds": 114082208,
+          "conditionBps": 113120725,
+          "players": 21736,
+          "ineligibleInjured": 2898,
+          "suspended": 371,
+          "servedWhileInjured": 1
+        },
+        {
+          "attempted": 988,
+          "completed": 976,
+          "injuries": 1036,
+          "exposureSeconds": 112784237,
+          "conditionBps": 99264300,
+          "players": 21472,
+          "ineligibleInjured": 3566,
+          "suspended": 419,
+          "servedWhileInjured": 5
+        },
+        {
+          "attempted": 976,
+          "completed": 964,
+          "injuries": 1006,
+          "exposureSeconds": 111242899,
+          "conditionBps": 87099700,
+          "players": 21208,
+          "ineligibleInjured": 4001,
+          "suspended": 473,
+          "servedWhileInjured": 13
+        },
+        {
+          "attempted": 964,
+          "completed": 953,
+          "injuries": 991,
+          "exposureSeconds": 110087592,
+          "conditionBps": 76219625,
+          "players": 20966,
+          "ineligibleInjured": 4373,
+          "suspended": 571,
+          "servedWhileInjured": 8
+        },
+        {
+          "attempted": 953,
+          "completed": 942,
+          "injuries": 1019,
+          "exposureSeconds": 108614161,
+          "conditionBps": 66056525,
+          "players": 20724,
+          "ineligibleInjured": 4636,
+          "suspended": 617,
+          "servedWhileInjured": 11
+        },
+        {
+          "attempted": 942,
+          "completed": 930,
+          "injuries": 989,
+          "exposureSeconds": 107363908,
+          "conditionBps": 60313550,
+          "players": 20460,
+          "ineligibleInjured": 4879,
+          "suspended": 646,
+          "servedWhileInjured": 10
+        },
+        {
+          "attempted": 930,
+          "completed": 924,
+          "injuries": 971,
+          "exposureSeconds": 106752737,
+          "conditionBps": 58996875,
+          "players": 20328,
+          "ineligibleInjured": 5072,
+          "suspended": 640,
+          "servedWhileInjured": 9
+        },
+        {
+          "attempted": 924,
+          "completed": 910,
+          "injuries": 946,
+          "exposureSeconds": 105053949,
+          "conditionBps": 56968675,
+          "players": 20020,
+          "ineligibleInjured": 5296,
+          "suspended": 748,
+          "servedWhileInjured": 13
+        }
+      ]
+    },
+    {
+      "family": "confirm",
+      "spacing": 3,
+      "episodes": 1000,
+      "completed": 11889,
+      "maximum": 12000,
+      "stoppedEpisodes": 24,
+      "injuries": 9932,
+      "exposureHours": 383679.31166666665,
+      "injuriesPer1000Hours": 25.886201569890048,
+      "meanPostConditionBps": 8049.287920843561,
+      "servedSuspensions": 5880,
+      "servedWhileInjured": 65,
+      "rounds": [
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 553,
+          "exposureSeconds": 116871434,
+          "conditionBps": 176825975,
+          "players": 22000,
+          "ineligibleInjured": 0,
+          "suspended": 0,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 734,
+          "exposureSeconds": 116491132,
+          "conditionBps": 176962750,
+          "players": 22000,
+          "ineligibleInjured": 424,
+          "suspended": 287,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 877,
+          "exposureSeconds": 116100659,
+          "conditionBps": 177115300,
+          "players": 22000,
+          "ineligibleInjured": 809,
+          "suspended": 269,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 896,
+          "exposureSeconds": 115973069,
+          "conditionBps": 177156250,
+          "players": 22000,
+          "ineligibleInjured": 1155,
+          "suspended": 318,
+          "servedWhileInjured": 2
+        },
+        {
+          "attempted": 1000,
+          "completed": 997,
+          "injuries": 880,
+          "exposureSeconds": 115746902,
+          "conditionBps": 176580450,
+          "players": 21934,
+          "ineligibleInjured": 1399,
+          "suspended": 392,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 997,
+          "completed": 992,
+          "injuries": 897,
+          "exposureSeconds": 115152640,
+          "conditionBps": 175706400,
+          "players": 21824,
+          "ineligibleInjured": 1581,
+          "suspended": 448,
+          "servedWhileInjured": 3
+        },
+        {
+          "attempted": 992,
+          "completed": 991,
+          "injuries": 878,
+          "exposureSeconds": 115033005,
+          "conditionBps": 175534050,
+          "players": 21802,
+          "ineligibleInjured": 1753,
+          "suspended": 547,
+          "servedWhileInjured": 9
+        },
+        {
+          "attempted": 991,
+          "completed": 989,
+          "injuries": 815,
+          "exposureSeconds": 114935336,
+          "conditionBps": 175124625,
+          "players": 21758,
+          "ineligibleInjured": 1909,
+          "suspended": 582,
+          "servedWhileInjured": 6
+        },
+        {
+          "attempted": 989,
+          "completed": 984,
+          "injuries": 869,
+          "exposureSeconds": 114066243,
+          "conditionBps": 174340850,
+          "players": 21648,
+          "ineligibleInjured": 1948,
+          "suspended": 708,
+          "servedWhileInjured": 7
+        },
+        {
+          "attempted": 984,
+          "completed": 981,
+          "injuries": 863,
+          "exposureSeconds": 113842551,
+          "conditionBps": 173769275,
+          "players": 21582,
+          "ineligibleInjured": 2047,
+          "suspended": 766,
+          "servedWhileInjured": 16
+        },
+        {
+          "attempted": 981,
+          "completed": 979,
+          "injuries": 832,
+          "exposureSeconds": 113719401,
+          "conditionBps": 173371475,
+          "players": 21538,
+          "ineligibleInjured": 2087,
+          "suspended": 754,
+          "servedWhileInjured": 12
+        },
+        {
+          "attempted": 979,
+          "completed": 976,
+          "injuries": 838,
+          "exposureSeconds": 113313150,
+          "conditionBps": 172868250,
+          "players": 21472,
+          "ineligibleInjured": 2101,
+          "suspended": 819,
+          "servedWhileInjured": 10
+        }
+      ]
+    },
+    {
+      "family": "confirm",
+      "spacing": 7,
+      "episodes": 1000,
+      "completed": 11998,
+      "maximum": 12000,
+      "stoppedEpisodes": 1,
+      "injuries": 7127,
+      "exposureHours": 389398.31166666665,
+      "injuriesPer1000Hours": 18.302596047465315,
+      "meanPostConditionBps": 8037.987202412523,
+      "servedSuspensions": 6150,
+      "servedWhileInjured": 17,
+      "rounds": [
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 553,
+          "exposureSeconds": 116871434,
+          "conditionBps": 176825975,
+          "players": 22000,
+          "ineligibleInjured": 0,
+          "suspended": 0,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 558,
+          "exposureSeconds": 116966570,
+          "conditionBps": 176783475,
+          "players": 22000,
+          "ineligibleInjured": 175,
+          "suspended": 287,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 601,
+          "exposureSeconds": 116874135,
+          "conditionBps": 176821950,
+          "players": 22000,
+          "ineligibleInjured": 280,
+          "suspended": 261,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 623,
+          "exposureSeconds": 116732971,
+          "conditionBps": 176873625,
+          "players": 22000,
+          "ineligibleInjured": 384,
+          "suspended": 318,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 596,
+          "exposureSeconds": 116881543,
+          "conditionBps": 176816875,
+          "players": 22000,
+          "ineligibleInjured": 421,
+          "suspended": 393,
+          "servedWhileInjured": 0
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 673,
+          "exposureSeconds": 116685252,
+          "conditionBps": 176896050,
+          "players": 22000,
+          "ineligibleInjured": 442,
+          "suspended": 440,
+          "servedWhileInjured": 2
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 598,
+          "exposureSeconds": 116851909,
+          "conditionBps": 176837900,
+          "players": 22000,
+          "ineligibleInjured": 509,
+          "suspended": 558,
+          "servedWhileInjured": 3
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 584,
+          "exposureSeconds": 116852511,
+          "conditionBps": 176831100,
+          "players": 22000,
+          "ineligibleInjured": 503,
+          "suspended": 640,
+          "servedWhileInjured": 1
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 596,
+          "exposureSeconds": 116783213,
+          "conditionBps": 176851950,
+          "players": 22000,
+          "ineligibleInjured": 527,
+          "suspended": 728,
+          "servedWhileInjured": 2
+        },
+        {
+          "attempted": 1000,
+          "completed": 1000,
+          "injuries": 597,
+          "exposureSeconds": 116801954,
+          "conditionBps": 176852650,
+          "players": 22000,
+          "ineligibleInjured": 548,
+          "suspended": 783,
+          "servedWhileInjured": 4
+        },
+        {
+          "attempted": 1000,
+          "completed": 999,
+          "injuries": 572,
+          "exposureSeconds": 116767601,
+          "conditionBps": 176637975,
+          "players": 21978,
+          "ineligibleInjured": 564,
+          "suspended": 804,
+          "servedWhileInjured": 3
+        },
+        {
+          "attempted": 999,
+          "completed": 999,
+          "injuries": 576,
+          "exposureSeconds": 116764829,
+          "conditionBps": 176645425,
+          "players": 21978,
+          "ineligibleInjured": 571,
+          "suspended": 940,
+          "servedWhileInjured": 2
+        }
+      ]
+    }
+  ],
+  "datasetCounts": [
+    {
+      "directory": "discovery-v4",
+      "files": 9
+    },
+    {
+      "directory": "recovery-discovery-v4",
+      "files": 4
+    },
+    {
+      "directory": "confirmation-v4",
+      "files": 12
+    },
+    {
+      "directory": "causal-discovery-v4",
+      "files": 13
+    },
+    {
+      "directory": "causal-confirm-v4",
+      "files": 13
+    },
+    {
+      "directory": "chain-discovery-v4",
+      "files": 3
+    },
+    {
+      "directory": "chain-confirm-v4",
+      "files": 3
+    }
+  ],
+  "files": [
+    {
+      "file": "confirmation-v4/70-70.json",
+      "sha256": "095f83f7d629b8c08962f672d9dee38028c83825a1c80d30258cd29ee7234348"
+    },
+    {
+      "file": "confirmation-v4/70-70-home.json",
+      "sha256": "93c36907a2ad6624725047dd60c08079484cbb6cfc06c3f2904032b486ac3249"
+    },
+    {
+      "file": "confirmation-v4/70-70-away.json",
+      "sha256": "b5065a69907ec8f7947b3172459b2ca1a2ec3ff95dee0c0aac004ed716311fd0"
+    },
+    {
+      "file": "confirmation-v4/80-65.json",
+      "sha256": "90866e89a2f9f12a26dfb2bd3df0b458fe93bb2b30745d188d6f2fc82d78b62c"
+    },
+    {
+      "file": "confirmation-v4/85-35.json",
+      "sha256": "007db1f320cabc9f282b577b9e80ce20807bbd6afd9ac78638469f28eaefe78a"
+    },
+    {
+      "file": "confirmation-v4/85-35-counter.json",
+      "sha256": "7509e87a08eb38d16651b5c2b71d9f7847e0a554858627531f4e5de46ac559b0"
+    },
+    {
+      "file": "confirmation-v4/bayern-mirassol.json",
+      "sha256": "8e37d715e97c011e99354500e5f5544a5bb5d011c6bf987ce1270b7f42406300"
+    },
+    {
+      "file": "confirmation-v4/guadalajara-pachuca.json",
+      "sha256": "d49ac8d012f520e701bfd00208a6c5a8ebc13d81a1c0940e3a5fb57c42b21d39"
+    },
+    {
+      "file": "confirmation-v4/70-70-recovery-0.json",
+      "sha256": "86f381a7c241e64bf2657d9abfa3c39ca926c07f436deeabdd8b0706285a1f0e"
+    },
+    {
+      "file": "confirmation-v4/70-70-recovery-1.json",
+      "sha256": "8809b37abdbb9608a04db6db1c5495692b22f525e87ad0d58790364ab7b1ea53"
+    },
+    {
+      "file": "confirmation-v4/70-70-recovery-3.json",
+      "sha256": "c3003d1f448f8b850e9de255dc9be01f785b1652b19fb9a75cf223fbad6ed9a8"
+    },
+    {
+      "file": "confirmation-v4/70-70-recovery-7.json",
+      "sha256": "824cdd8e61f16be4169dea5cfbd6cb69a4c68829947db6f113c3fe520922de59"
+    },
+    {
+      "file": "causal-discovery-v4/control.json",
+      "sha256": "4eab474bc78a3a17e737e4d403a3759bcb0616356d1e564d59c24963cb1b5ef2"
+    },
+    {
+      "file": "causal-discovery-v4/endurance25.json",
+      "sha256": "0c614bb89697d11cf1d03b2f10c25ac2ec2d907010e463827c82e8760d3e3d13"
+    },
+    {
+      "file": "causal-discovery-v4/endurance90.json",
+      "sha256": "815785e3908d1144eb60daf1ffc2206db90bd221fe5039a209fbae114e27f156"
+    },
+    {
+      "file": "causal-discovery-v4/tempo-controlled.json",
+      "sha256": "942440b39ee0eab23850382a90a3b02f6b4decb10ffe367f45c4ba6691441e82"
+    },
+    {
+      "file": "causal-discovery-v4/tempo-fast.json",
+      "sha256": "83620915f2b5acc047e4f96fa0f30877a527912b05ee17d387d47756afb39b68"
+    },
+    {
+      "file": "causal-discovery-v4/style-reactive.json",
+      "sha256": "7dc53f78b10d0debf414ccb2d67721d69d9ea56e5fa7b65b9fb6fe7ab6335e0e"
+    },
+    {
+      "file": "causal-discovery-v4/overload.json",
+      "sha256": "d7c0090cb992ea33c0f5b595e768973be51237dc3f619ccfb7815ee8b0a184fd"
+    },
+    {
+      "file": "causal-discovery-v4/recovery3-neutral.json",
+      "sha256": "688f0d91dc0c0c8f5d71f4c89345538b8f7e63493e7f2adfae0c5c1a6aeaf7c8"
+    },
+    {
+      "file": "causal-discovery-v4/recovery3-physio.json",
+      "sha256": "8e16cb8339f664490aa90f7adb0c8f232b8611e609c6e0cc62cebabc0547f94f"
+    },
+    {
+      "file": "causal-discovery-v4/remove-gk5.json",
+      "sha256": "43019833a51933b2104ee17576c51a214437d6f56df92c664a828e7c973582f5"
+    },
+    {
+      "file": "causal-discovery-v4/remove-gk85.json",
+      "sha256": "d044b21292d5f0b49e9a39edaf4e5c7813a6977c3b71bc7ad749c97352e6b08f"
+    },
+    {
+      "file": "causal-discovery-v4/remove-st5.json",
+      "sha256": "55628c859ab89df291aecedee62dab979a8a8d3c575fce3b8b0c8abbd7646cc0"
+    },
+    {
+      "file": "causal-discovery-v4/remove-st85.json",
+      "sha256": "77ef3d6ff0737b73a4517de072747bfb40db93a02ccdff3c035caf7f128f2316"
+    },
+    {
+      "file": "causal-confirm-v4/control.json",
+      "sha256": "2e26455a1f2fd45e507bf927541ccec7ffdb11ed76fb10a59245929bbc0d7498"
+    },
+    {
+      "file": "causal-confirm-v4/endurance25.json",
+      "sha256": "1278ffbb21c02dc23534034b25b5af6753ccef69f26b416c4ad99d6c760584e8"
+    },
+    {
+      "file": "causal-confirm-v4/endurance90.json",
+      "sha256": "2e6efc7cafd9e78a7daa781134522b209093a48bcb2f21c21f40fac27d05beec"
+    },
+    {
+      "file": "causal-confirm-v4/tempo-controlled.json",
+      "sha256": "af31e62182f0e0aeb84acd8728aa3756d9e40ab21b9af1e156a961b4950a3485"
+    },
+    {
+      "file": "causal-confirm-v4/tempo-fast.json",
+      "sha256": "ce4ebd21584dd83f08141ef9c64d63a47f24ebbf073ecd3a5b449b2c626b8ebd"
+    },
+    {
+      "file": "causal-confirm-v4/style-reactive.json",
+      "sha256": "260a23814ea6a6e0d3f439ad2b6e4f7f91228b49f43577117318af9a31b6c5fc"
+    },
+    {
+      "file": "causal-confirm-v4/overload.json",
+      "sha256": "a0395454d456d7930257d48e0029c4912d155ae7b26d40aee4e307ce7ec6eac0"
+    },
+    {
+      "file": "causal-confirm-v4/recovery3-neutral.json",
+      "sha256": "c8f81bc24f9c4892a5daffcca031be7dd6e59af0fb53ce5c0e79963e74e2f73c"
+    },
+    {
+      "file": "causal-confirm-v4/recovery3-physio.json",
+      "sha256": "efb1081a471917efb62ab1b21b61143836f66a3b80de9947d7ba104621f4e143"
+    },
+    {
+      "file": "causal-confirm-v4/remove-gk5.json",
+      "sha256": "0079e777060616d9235addd925bfc8b888fbbf555249d244ae9a4026ebeecb84"
+    },
+    {
+      "file": "causal-confirm-v4/remove-gk85.json",
+      "sha256": "2a3b2c1e6e622937f49bc4c2529a4a5ba4a9b5b3fb1b48819bc7f01fa0dddf26"
+    },
+    {
+      "file": "causal-confirm-v4/remove-st5.json",
+      "sha256": "fa9364693a6c820ba8a39eed0839f921db3200e6220ae0c548dca0606d9b398e"
+    },
+    {
+      "file": "causal-confirm-v4/remove-st85.json",
+      "sha256": "ca92ad1000ab6a126c45b385cb6f36def4aef9f85a80e6080287584e2c800974"
+    },
+    {
+      "file": "chain-discovery-v4/spacing-1.json",
+      "sha256": "65441733f41d445152bc41653c7a7a2dee320c9f307a4aea736e2f0ac4f039f1"
+    },
+    {
+      "file": "chain-discovery-v4/spacing-3.json",
+      "sha256": "38f68bd6e8ae70dcfb51f4e7346db9bb7d6a6c8094864e4e60c6720a2246f7a7"
+    },
+    {
+      "file": "chain-discovery-v4/spacing-7.json",
+      "sha256": "1434e1b56957a3ae6c6a385e8dca572753a766e50971bbfa2f17389a2d8d8a7e"
+    },
+    {
+      "file": "chain-confirm-v4/spacing-1.json",
+      "sha256": "38f94d545d4993c3058f6df53df3e0406d78cc41bf3d2fa182d454d96c21dca3"
+    },
+    {
+      "file": "chain-confirm-v4/spacing-3.json",
+      "sha256": "f3f54dfe71cf93857d99002a4025fa84b6e64b84f2a095cd14706904966c3f6e"
+    },
+    {
+      "file": "chain-confirm-v4/spacing-7.json",
+      "sha256": "8df9054ce0e5f565c36f002b3917625dd90102b25d72d618ec1ef8139071c66e"
+    }
+  ],
+  "limits": "Statistics are domain laboratory observations, not click latency. V4 diagnostics are retained; conditional estimates cannot establish a result for abandoned matches. No target percentages were tuned from confirmation."
+}

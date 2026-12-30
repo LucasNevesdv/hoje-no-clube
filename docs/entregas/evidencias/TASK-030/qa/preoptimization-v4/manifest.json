@@ -1,0 +1,16 @@
+{
+  "mode": "capture",
+  "provenance": {
+    "head": "94499c0d0eb17a7481674662dbf8ce73e24e4204",
+    "diffSha256": "51e427f2835e279ed64e0f483dbfe14912e3f172508976fe76714e86a0b1b85a",
+    "sourceTreeSha256": "3f2a54f17336cae9cab7e503aee903e5a74bc1630f247ae10418c777bad6616d"
+  },
+  "count": 1000,
+  "played": 1000,
+  "diagnostics": [],
+  "rawSha256": "bdda9fd2100130565794b0aa78d8030696500255452dcfeff0838c7275ad6dfb",
+  "elapsedMs": 4612.267199999999,
+  "normalization": "Only zero-second,zero-minute,no-injury roster effects may be omitted. Physical effects sorted by side/occurrence; every timeline event and other fact kept exactly.",
+  "seedFamily": "SHA256 UTF8 task030-qa-independent-20261230|discovery|league|index padded6; first32hex; indices0..999",
+  "scenarios": "250single-cup,250second-leg-cup,500league; every fifth includes away GK removal at minute36; varying identities/ratings"
+}

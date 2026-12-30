@@ -1,0 +1,48 @@
+{
+  "scope": "Independent domain service-universe proof, not PostgreSQL authorization/idempotency",
+  "counts": {
+    "passed": 8,
+    "failed": 0,
+    "blocked": 1,
+    "skipped": 0
+  },
+  "rows": [
+    {
+      "id": "C09-C11-serving-universe-both-clubs-injured-unlisted",
+      "status": "passed"
+    },
+    {
+      "id": "C10-unplayed-does-not-serve",
+      "status": "passed"
+    },
+    {
+      "id": "C10-phase-same-edition-serves",
+      "status": "passed"
+    },
+    {
+      "id": "C09-same-edition-different-competition-isolated",
+      "status": "passed"
+    },
+    {
+      "id": "C09-new-edition-does-not-consume-old",
+      "status": "passed"
+    },
+    {
+      "id": "C09-same-person-new-occurrence-not-auto-transferred",
+      "status": "passed"
+    },
+    {
+      "id": "C09-card-for-unaffiliated-occurrence-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "C09-card-for-other-club-rejected",
+      "status": "passed"
+    },
+    {
+      "id": "C09-expired-contract-with-stale-clubId",
+      "status": "blocked",
+      "message": "Membership contract has no effective contract interval/status; view0089 exposes club_id and initial_state only. Canonical expiry semantics must be reconciled before claiming whether this athlete serves. No automatic forgiveness/transfer rule invented."
+    }
+  ]
+}

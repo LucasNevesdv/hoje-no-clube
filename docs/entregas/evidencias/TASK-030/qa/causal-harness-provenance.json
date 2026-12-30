@@ -1,0 +1,6 @@
+{
+  "executedSha256": "d9f61f6a3ce0ee7b1ae57570be2510df80a10ef85023478de9cdd21cc96803a3",
+  "publishedSha256": "be60741d224b8cb87635621c5781d8835e58facb81a5504eb40d32665f3e49ae",
+  "change": "Explicit URL import for ESLint only; same Node global implementation, simulation and assertions unchanged",
+  "executedSource": "causal-executed-source.mjs.txt"
+}

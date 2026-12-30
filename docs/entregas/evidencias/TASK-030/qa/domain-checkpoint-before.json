@@ -1,0 +1,159 @@
+{
+  "scope": "Independent domain checkpoint only; persistence idempotency, scope authorization and natural generation not covered here",
+  "counts": {
+    "passed": 36,
+    "failed": 1,
+    "skipped": 0
+  },
+  "rows": [
+    {
+      "id": "D01-X2-Y1",
+      "status": "passed"
+    },
+    {
+      "id": "D01-third",
+      "status": "passed"
+    },
+    {
+      "id": "D01-double-preserves0",
+      "status": "passed"
+    },
+    {
+      "id": "D01-double-preserves1",
+      "status": "passed"
+    },
+    {
+      "id": "D01-double-preserves2",
+      "status": "passed"
+    },
+    {
+      "id": "D01-direct-preserves",
+      "status": "passed"
+    },
+    {
+      "id": "D01-third-plus-direct-single",
+      "status": "passed"
+    },
+    {
+      "id": "D01-first-plus-direct",
+      "status": "passed"
+    },
+    {
+      "id": "D01-different-competition-does-not-mutate",
+      "status": "passed"
+    },
+    {
+      "id": "D01-serving-even-without-participation",
+      "status": "passed"
+    },
+    {
+      "id": "D01-unplayed-no-consumption",
+      "status": "passed"
+    },
+    {
+      "id": "D01-new-edition-resets-and-preserves-old",
+      "status": "passed"
+    },
+    {
+      "id": "D01-reject-second_yellow",
+      "status": "passed"
+    },
+    {
+      "id": "D01-reject-yellow-yellow",
+      "status": "passed"
+    },
+    {
+      "id": "D01-reject-red-yellow",
+      "status": "passed"
+    },
+    {
+      "id": "D01-reject-yellow-second_yellow-red",
+      "status": "passed"
+    },
+    {
+      "id": "D01-reject-unknown",
+      "status": "passed"
+    },
+    {
+      "id": "D01-reject-match-date-2027-02-29",
+      "status": "passed"
+    },
+    {
+      "id": "D01-reject-match-date-2027-13-01",
+      "status": "passed"
+    },
+    {
+      "id": "D01-reject-match-date-bad-date",
+      "status": "passed"
+    },
+    {
+      "id": "D01-revision-overflow",
+      "status": "failed",
+      "message": "Missing expected exception."
+    },
+    {
+      "id": "C02-C03-composition-0-stafffalse",
+      "status": "passed"
+    },
+    {
+      "id": "C02-C03-composition-1-stafffalse",
+      "status": "passed"
+    },
+    {
+      "id": "C02-C03-composition-3-stafffalse",
+      "status": "passed"
+    },
+    {
+      "id": "C02-C03-composition-7-stafffalse",
+      "status": "passed"
+    },
+    {
+      "id": "C02-C03-composition-0-stafftrue",
+      "status": "passed"
+    },
+    {
+      "id": "C02-C03-composition-1-stafftrue",
+      "status": "passed"
+    },
+    {
+      "id": "C02-C03-composition-3-stafftrue",
+      "status": "passed"
+    },
+    {
+      "id": "C02-C03-composition-7-stafftrue",
+      "status": "passed"
+    },
+    {
+      "id": "C05-no-retroactive-staff",
+      "status": "passed"
+    },
+    {
+      "id": "C05-staff-nonworsening",
+      "status": "passed"
+    },
+    {
+      "id": "C06-forecast-not-recovery",
+      "status": "passed"
+    },
+    {
+      "id": "C01-zero-minutes-no-load",
+      "status": "passed"
+    },
+    {
+      "id": "C01-exposure-monotonic",
+      "status": "passed"
+    },
+    {
+      "id": "C06-injured-cannot-participate",
+      "status": "passed"
+    },
+    {
+      "id": "C18-health-invalid-values",
+      "status": "passed"
+    },
+    {
+      "id": "C18-retroactive-rejected",
+      "status": "passed"
+    }
+  ]
+}

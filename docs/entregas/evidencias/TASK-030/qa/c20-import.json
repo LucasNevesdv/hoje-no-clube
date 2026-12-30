@@ -1,0 +1,63 @@
+{
+  "purpose": "C20 setup only, not timed sports calculation",
+  "identity": {
+    "id": "7725132425213907052",
+    "port": 55478,
+    "directory": "C:/w/t030-runs/pg55478/data"
+  },
+  "sourceSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+  "counts": {
+    "countries": 96,
+    "divisions": 200,
+    "clubs": 3326,
+    "linkedPlayers": 78348,
+    "freePlayers": 57,
+    "playerOccurrences": 78405,
+    "stadiums": 3326,
+    "coaches": 3326,
+    "playerPositions": 140136
+  },
+  "imported": {
+    "sourceSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "counts": {
+      "countries": 96,
+      "divisions": 200,
+      "clubs": 3326,
+      "linkedPlayers": 78348,
+      "freePlayers": 57,
+      "playerOccurrences": 78405,
+      "stadiums": 3326,
+      "coaches": 3326,
+      "playerPositions": 140136
+    },
+    "alreadyImported": false
+  },
+  "alignments": {
+    "applied": 3,
+    "matched": true
+  },
+  "prepared": {
+    "sourceSha256": "d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987",
+    "projectionVersion": 1,
+    "rulesVersion": 3,
+    "reused": false,
+    "preparationMs": 6845,
+    "playerCount": 78405,
+    "clubCount": 3326,
+    "divisionCount": 200,
+    "calendarRowCount": 2400,
+    "editionCount": 24,
+    "matchCount": 8232,
+    "preparedBytes": 14902482
+  },
+  "before": {
+    "accounts": 0,
+    "saves": 0
+  },
+  "after": {
+    "accounts": 0,
+    "saves": 0,
+    "clubs": 3326,
+    "players": 78405
+  }
+}

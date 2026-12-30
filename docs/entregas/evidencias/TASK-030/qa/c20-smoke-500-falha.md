@@ -1,0 +1,15 @@
+# Primeiro diagnóstico C20 — falha de releitura após commit
+
+SHA `8d34500cfdad86837c26af080a8c752aa53992c5`, árvore isolada `C:/w/q30uf` sem `.env`, alterações locais apenas no harness QA. Banco descartável novo `55478`, system identifier `7725132425213907052`, catálogo oficial `d57a1f7585961cfac7444b9881f57eb3af210dd6c8150f5f47596d4696f31987`. O guard verificou identidade, diretório, URLs, papéis, owner, marcador e 91 checksums LF antes da execução. Janela de CPU exclusiva concedida pelo coordenador; nenhum outro teste pesado ativo.
+
+Uma execução de 500 jogos foi tentada, sem descarte ou troca de sementes. O runner utiliza `qaBatchAttempt(61000 + sample × 1700 + índice)`, amostra 1, índices 0–499, isto é, sementes dos índices 62700–63199. Clubes e pessoas são os IDs reais da fonte oficial antes do congelamento. Os três escopos são carreiras QA distintas no mesmo banco: fonte esportiva somente leitura, financeira e alvo da projeção de efeitos.
+
+**Reproduzido:** `applyMany` confirmou 500 lotes em uma transação. A releitura final falhou com `health_retroactive_date`: `PostgresPlayerConsequenceStore.readMany` consulta contratos pelo `PostgresWorldStateReader.getMatchPreparationData`; este tenta projetar a saúde recém-persistida de 30/07 para a data mundial do alvo, ainda 29/07. O erro ocorre em `recoverHealth`, chamado por `projectPhysicalState`. O adapter não publicou resultados QA nem enviou `worldReady`.
+
+O inventário SQL somente leitura está em `c20-smoke-500-after-failure.json`. Fonte e financeira continuam em 29/07, revisão 58, sem estados ou lotes de efeitos. O alvo está na revisão 59 e contém 10.999 estados físicos avaliados em 30/07, 1.489 estados disciplinares, 500 lotes e um recibo. A projeção de resultados QA ficou com zero scopes e zero publicados após a finalização do runner. Os dados confirmados do alvo foram preservados; não houve limpeza ou repetição silenciosa.
+
+Esta falha ainda exige decisão sobre compatibilidade da data do alvo QA e sobre o contrato do leitor. Não é apresentada como falha da publicação oficial futura da TASK-032. A transação de saúde e a publicação QA são separadas por desenho declarado; a prova não afirma atomicidade entre elas.
+
+O comando completo levou aproximadamente 9,7 s de parede, incluindo guard e importações. Como o runner falhou antes de devolver o cronômetro e não persistia ainda as métricas intermediárias, **não há latência C20 válida nesta passagem**. Esse tempo não deve ser comparado aos limites de 1.500 ms ou 5.000 ms. O harness foi ajustado para gravar proveniência e sementes antes de uma próxima tentativa e preservar resultado de falha. A próxima medição deve usar alvo próprio não consumido e registrar qualquer ajuste de data explicitamente, sem mudar o corpus.
+
+Outras falhas de montagem anteriores ao ensaio foram restritas ao harness: BOM no plano privado, consulta de dados pelo banco administrativo e comparação indevida dos UUID próprios da origem entre carreiras. Nenhuma criou efeitos esportivos; as três carreiras do setup foram retomadas pelo journal privado, sem recriação.

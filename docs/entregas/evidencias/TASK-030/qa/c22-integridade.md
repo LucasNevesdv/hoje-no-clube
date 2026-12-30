@@ -1,0 +1,15 @@
+# TASK-030 — C22 e limites da prova de preservação
+
+**C22 registra falha operacional da execução, com exceção posterior autorizada por Lucas.** Conforme o incidente publicado pelo coordenador em `85b9a9c`, um filtro `npm test -- match-simulation` no checkout principal carregou o ambiente de teste da porta 5432 e selecionou uma integração. Foram aplicadas migrations 0051–0088 e depois 0089 e executadas fixtures escopadas. O inventário posterior registrou zero contas, zero saves, onze catálogos e 89 migrations; não existe pré-inventário imediato que permita afirmar igualdade integral de todos os dados. Nenhum resultado verde posterior elimina esse incidente. [Registro publicado](../incidente5432/registro.md).
+
+Após receber a explicação do incidente, Lucas respondeu “nao tem problema nao”, conforme comunicado pelo coordenador nesta execução. A exceção autoriza especificamente manter o estado atual do banco de teste 5432 e continuar o QA isolado. Não constitui aceite da TASK-030, não transforma a falha inicial em preservação comprovada e não autoriza novos experimentos, limpeza ou escritas nos bancos originais.
+
+Esta agente QA não abriu conexão com a 5432 nem executou limpeza, reset ou reversão nela. A inspeção desta página usou exclusivamente o documento publicado. O incidente não permite concluir perda de carreira pessoal nem igualdade integral dos originais; ambos exigiriam evidência própria. O banco de desenvolvimento da 5432 não foi alvo do teste descrito no registro.
+
+O primeiro cluster QA criado nesta missão, 55475, permaneceu intocado após a descoberta de checksums históricos com LF/CRLF misturados. A correção não reescreveu migrations nem registros desse cluster. Em vez disso, a autorização posterior criou exclusivamente o cluster 55476 em diretório novo, com porta livre verificada, credenciais aleatórias privadas e fonte `C:/w/t030-candidate`, sem `.env`.
+
+O provisionamento da 55476 confirmou host `127.0.0.1`, porta `55476`, PostgreSQL `18.7`, diretório `C:/w/t030-runs/pg55476/data` e identificador `7725104752679114748`. Ambos os bancos começaram com zero contas e zero saves, 86 tabelas e 89 migrations; owner e marcadores foram conferidos, assim como os papéis migrador e runtime. Os 89 SQL estavam em LF e todos os SHA256 coincidiram com os dois registros após commit. A 0089 preservou `92b893323b540e00f17f8621ce2e8d8b1553a705407cd60a49fc2bf6253dc940`. [Preflight e todos os hashes](pg55476-preflight.json).
+
+O contexto privado `C:/w/t030-runs/ctx55476.ps1` foi entregue ao desenvolvedor. Seu Confirm-Targets compara as cinco URLs, host, porta, identificador, diretório, usuários, owners, marcadores e cada migration registrada com os bytes da candidata. Novas migrations pendentes precisam preservar os históricos; a validação não autoriza execução em qualquer outro destino.
+
+Risco residual para revisão independente: distinguir a exceção operacional autorizada da cobertura funcional posterior e não registrar C22 como preservação integral comprovada. Os testes atuais devem usar somente o cluster QA autorizado e checkout sem `.env`. O aceite da TASK-030 continua em aberto.
