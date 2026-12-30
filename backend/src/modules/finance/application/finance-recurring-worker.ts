@@ -1,7 +1,7 @@
 import type { UnitOfWork, IdGenerator, PayloadHasher } from "../../save-context/application/ports.js";
 import { executeIdempotentCommand } from "../../save-context/application/use-cases/execute-idempotent-command.js";
 import type { SaveContext, JsonValue } from "../../save-context/domain/model.js";
-import { resolveCareerOrigin } from "../../tactics/domain/contract-dates.js";
+import { calendarDate, resolveCareerOrigin } from "../../tactics/domain/contract-dates.js";
 import type { FinanceTransaction } from "./transaction.js";
 import type { FinanceCareer } from "./ports.js";
 import { FinanceObligationOriginConflictError, financeBeneficiarySortKey, type CreateFinanceObligationInput } from "../domain/obligations.js";
@@ -16,6 +16,23 @@ type RecurringTransaction = FinanceTransaction & QueryRows;
 interface Services { ids: IdGenerator; payloadHasher: PayloadHasher }
 interface ClubRow { [key: string]: unknown; id: string; name: string; financial_data: Record<string, unknown> }
 interface ProgressRow { [key: string]: unknown; competence: string; cursor_club_id: string | null; completed: boolean }
+type Progress = Pick<ProgressRow, "competence" | "completed">;
+interface Candidate extends Record<string, unknown> {
+  account_id: string; id: string; world_date: string;
+  first_event_date: string | null; effective_date: string | null;
+  schedule: Progress | null; due: Progress | null;
+}
+
+function nextRecurringStage(origin: string, schedule?: Progress | null, due?: Progress | null) {
+  const first = origin.slice(0, 7) + "-01";
+  const next = (row?: Progress | null) => row?.completed ? addCalendarMonths(row.competence, 1) : row?.competence ?? first;
+  const nextSchedule = next(schedule), nextDue = next(due);
+  const stage = nextSchedule <= nextDue ? "schedule" : "due";
+  const competence = stage === "schedule" ? nextSchedule : nextDue;
+  const month = competence.slice(0, 7);
+  const maturesOn = stage === "schedule" ? catalogRevenueDueDate(origin, month) : monthBounds(month).dueDate;
+  return { stage, competence, maturesOn } as const;
+}
 
 /** One transaction processes at most 16 clubs and advances a durable cursor. */
 export function createFinanceRecurringWorker(unitOfWork: UnitOfWork<RecurringTransaction>, services: Services) {
@@ -74,22 +91,30 @@ export function createFinanceRecurringWorker(unitOfWork: UnitOfWork<RecurringTra
       let cursorId: string | null = null;
       while (true) {
         const candidates = await unitOfWork.execute(async (tx) => {
-          const result = await tx.query<{ account_id: string; id: string; world_date: string }>(
-          `SELECT s.account_id,s.id,s.world_date::text AS world_date FROM saves s
+          const result = await tx.query<Candidate>(
+          `SELECT s.account_id,s.id,s.world_date::text AS world_date,
+               first_event.world_date AS first_event_date,first_event.effective_game_date::text AS effective_date,
+               CASE WHEN schedule.save_id IS NOT NULL THEN json_build_object('competence',schedule.competence,'completed',schedule.completed) END AS schedule,
+               CASE WHEN due.save_id IS NOT NULL THEN json_build_object('competence',due.competence,'completed',due.completed) END AS due
+             FROM saves s
              LEFT JOIN save_finance_recurring_schedule_progress schedule
                ON schedule.account_id=s.account_id AND schedule.save_id=s.id
              LEFT JOIN save_finance_recurring_progress due
                ON due.account_id=s.account_id AND due.save_id=s.id
              LEFT JOIN LATERAL (
+               SELECT e.payload->>'worldDate' AS world_date,e.effective_game_date FROM events e
+               WHERE e.account_id=s.account_id AND e.save_id=s.id
+                 AND e.event_type IN ('save.initialization-requested','save.initialization-completed')
+               ORDER BY e.aggregate_revision,e.event_index LIMIT 1
+             ) first_event ON true
+             LEFT JOIN LATERAL (
                SELECT COALESCE(
-                 (SELECT COALESCE((e.payload->>'worldDate')::date,e.effective_game_date) FROM events e
-                   WHERE e.account_id=s.account_id AND e.save_id=s.id
-                   AND e.event_type IN ('save.initialization-requested','save.initialization-completed')
-                   ORDER BY e.aggregate_revision,e.event_index LIMIT 1),
+                 CASE WHEN pg_input_is_valid(first_event.world_date,'date') THEN first_event.world_date::date END,
+                 first_event.effective_game_date,
                  (SELECT (r.result->>'worldDate')::date FROM command_receipts r
                    WHERE r.account_id=s.account_id AND r.save_id=s.id
                      AND r.command_type IN ('save.create','save.initialization-completed')
-                     AND r.result ? 'worldDate'
+                     AND r.result ? 'worldDate' AND pg_input_is_valid(r.result->>'worldDate','date')
                    ORDER BY r.expected_revision,r.recorded_at LIMIT 1)
                ) AS start_date
              ) origin ON true
@@ -119,8 +144,17 @@ export function createFinanceRecurringWorker(unitOfWork: UnitOfWork<RecurringTra
           cursorDate = candidate.world_date;
           cursorId = candidate.id;
           if ((failedUntil.get(candidate.id) ?? 0) > Date.now()) continue;
+          // Only a dated first initialization event proves the same origin without
+          // reading the rest of the history. Legacy receipts go through processOne.
           const context: SaveContext = { accountId: candidate.account_id, saveId: candidate.id };
           try {
+            const origin = calendarDate(candidate.first_event_date) ?? calendarDate(candidate.effective_date);
+            if (origin) {
+              const first = origin.slice(0, 7) + "-01";
+              if ((!candidate.schedule || candidate.schedule.competence >= first) &&
+                  (!candidate.due || candidate.due.competence >= first) &&
+                  nextRecurringStage(origin, candidate.schedule, candidate.due).maturesOn > candidate.world_date) continue;
+            }
             const result = await unitOfWork.execute(async (tx) => processOne(tx, context, services));
             failedUntil.delete(candidate.id);
             if (result.claimed) return { ...result, saveId: candidate.id, blocked };
@@ -173,17 +207,9 @@ async function processOne(tx: RecurringTransaction, context: SaveContext, servic
   const scheduleProgress = await tx.query<ProgressRow>(
     `SELECT competence::text,cursor_club_id,completed FROM save_finance_recurring_schedule_progress
       WHERE account_id=$1 AND save_id=$2 FOR UPDATE`, [context.accountId, context.saveId]);
-  const initialCompetence = `${origin.date.slice(0, 7)}-01`;
-  const next = (prior: ProgressRow | undefined) => prior?.completed
-    ? addCalendarMonths(prior.competence, 1) : prior?.competence ?? initialCompetence;
-  const nextSchedule = next(scheduleProgress.rows[0]);
-  const nextDue = next(dueProgress.rows[0]);
-  const stage: "schedule" | "due" = nextSchedule <= nextDue ? "schedule" : "due";
+  const { stage, competence, maturesOn } = nextRecurringStage(origin.date, scheduleProgress.rows[0], dueProgress.rows[0]);
   const prior = stage === "schedule" ? scheduleProgress.rows[0] : dueProgress.rows[0];
-  const competence = stage === "schedule" ? nextSchedule : nextDue;
-  const bounds = monthBounds(competence.slice(0, 7));
-  if ((stage === "schedule" ? catalogRevenueDueDate(origin.date, competence.slice(0, 7))
-    : bounds.dueDate) > career.worldDate) return { claimed: false };
+  if (maturesOn > career.worldDate) return { claimed: false };
   const clubs = await tx.query<ClubRow>(
     `SELECT id,name,financial_data FROM catalog_clubs WHERE source_sha256=$1 AND ($2::text IS NULL OR id COLLATE "C">$2 COLLATE "C")
       ORDER BY id COLLATE "C" LIMIT 16`, [career.catalogVersion, prior?.completed ? null : prior?.cursor_club_id ?? null]);
@@ -200,8 +226,7 @@ async function processOne(tx: RecurringTransaction, context: SaveContext, servic
     stage === 'due' ? [competence] : []));
   const existingRevenueGroupKeys = new Set(await tx.finance.readAiRevenueGroupKeys(context,
     stage === 'schedule' ? [competence] : []));
-  const dueDate=generated[0]?.dueDate ?? (stage==='due'?bounds.dueDate:
-    catalogRevenueDueDate(origin.date,competence.slice(0,7)));
+  const dueDate=generated[0]?.dueDate ?? maturesOn;
   if (generated.some(row=>row.dueDate!==dueDate))
     throw new Error('FINANCE_RECURRING_MIXED_DUE_DATES');
   const control=await tx.query<{club_id:string}>(

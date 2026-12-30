@@ -3,7 +3,7 @@ import { spawn, type ChildProcess } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import type { Pool } from "pg";
-import { afterAll, beforeAll, expect, it } from "vitest";
+import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import { createAuthApplication } from "../../src/modules/auth/application/index.js";
 import { PostgresAuthStore } from "../../src/modules/auth/infrastructure/postgres/postgres-auth-store.js";
 import { createNodeAuthCrypto, nodePasswordHasher } from "../../src/modules/auth/infrastructure/node-auth-crypto.js";
@@ -2096,6 +2096,13 @@ it("TASK-023 reuses scheduled and settled future installments by economic identi
  for(const [slot,mode] of [[1,"scheduled"],[2,"settled"],[3,"conflict"],[4,"partial"]] as const){
   const created=await saves.create(owner,randomUUID(),{managerName:"TASK023 economic reuse "+mode,catalogVersion:sourceSha256,clubId:clubA,slotNumber:slot});
   const context={accountId:owner,saveId:created.save.id};await runWorker(context.saveId);
+  if(mode==="scheduled"){
+   const scanned=vi.spyOn(recurringUow,"execute");
+   try {
+    expect((await recurring.runStep({saveId:context.saveId})).claimed).toBe(false);
+    expect(scanned.mock.calls.map(([,options])=>options?.readOnly)).toEqual([true]);
+   } finally { scanned.mockRestore(); }
+  }
   await adminPool.query(`INSERT INTO save_finance_salary_terms(account_id,save_id,term_id,kind,subject_id,subject_name,club_id,starts_on,ends_on,monthly_salary_cents,source_type,source_id)
     VALUES($1,$2,'existing-future','staff','existing-staff','Current staff label',$3,'2027-01-01','2027-02-01',100,'task023.test','future')`,[owner,context.saveId,clubA]);
   const originalProjection=(await finance.overview(context,clubA))!.projections;
