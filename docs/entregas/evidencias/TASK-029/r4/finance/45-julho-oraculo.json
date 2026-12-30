@@ -1,0 +1,12 @@
+{
+  "sha": "45cd915a4f680a0687590d2979258117b6a3f653",
+  "strictEqual": {
+    "facts": "f9a28ae2d14e6984a41504dc408e50f402d9a157aa8271ff07a30805233edcea",
+    "receipts": "200e987b57df1b19045642a177b5ef31a89be42ef97b4884df25e66ba2a79c47",
+    "openings": "4c0ba75d4df685a13cbf0810122ca3df043b6abd7067c1c2fc6b78c4d05642f6"
+  },
+  "trials": 1,
+  "clubs": 3326,
+  "receipts": 637,
+  "openings": 3326
+}

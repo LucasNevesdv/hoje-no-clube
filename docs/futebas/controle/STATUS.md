@@ -1,5 +1,7 @@
 # Estado do projeto
 
+**TASK-029 R4, passagem de 30/12 no PC T.** O fechamento de julho com dez partidas levou 1.040,5 ms no primeiro clique da candidata `45cd915`. As contas e os lan?amentos coincidiram com a R3 nos 3.326 clubes. No primeiro clique com 1.663 partidas em `8d36f59`, a central ficou dispon?vel em 348,5 ms e a proje??o confirmada e relida em 1.895,4 ms. O limite combinado ? 1.500 ms. [Medi??es e or?culos](../../entregas/evidencias/TASK-029/r4/finance/benchmarks-c5-c8.md)
+
 **TASK-029 R4 em andamento no PC T, 30/12/2026.** Foram registrados 50 cliques no Chromium da C6. O fechamento de julho com dez jogos chegou a 1.522,1 ms no executor compilado. Na série de estresse, o máximo com 1.663 jogos foi 1.665,3 ms. [Medições, configuração e limites](../../entregas/evidencias/TASK-029/r4/finance/medicoes-c6.md)
 
 **TASK-024 pronta para revisão, 27/12/2026.** Os dois runners mediram 984 avanços, com zero violações nos 952 dias comuns e 32 fechamentos. O pior dia comum foi 736,4 ms e o pior fechamento foi 3.647,0 ms. O Sol aprovou tecnicamente o SHA de produto `8ad75bdf24780aa437b71824ab0571a5cbb161a8` para a passagem à TASK-025. O aceite pessoal de Lucas permanece aberto. [Relatório e capturas](../../entregas/TASK-024.md) · [Parecer independente](../../entregas/evidencias/TASK-024/revisao-sol/rodada-3/parecer.md)

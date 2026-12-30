@@ -2,6 +2,8 @@
 
 ## R4 no PC T
 
+No primeiro clique sob a carga de dez partidas, o fechamento de julho em `45cd915` levou 1.040,5 ms. A reconcilia??o encontrou os mesmos valores dos 3.326 clubes, a mesma sequ?ncia dos 637 recibos e as mesmas 3.326 aberturas da R3. O primeiro clique com 1.663 partidas em `8d36f59` levou 1.895,4 ms, dos quais 348,5 ms at? a central ficar utiliz?vel. A confirma??o e a releitura esportiva determinaram o tempo total. [Resultados do Chromium](evidencias/TASK-029/r4/finance/benchmarks-c5-c8.md)
+
 O fechamento de julho da C6, com dez partidas simultâneas, teve mediana de 1.268,8 ms e máximo de 1.522,1 ms usando o executor compilado. O limite é 1.500 ms em cada clique. O estresse de 1.663 partidas também excedeu o limite na C6. [Tabela e dados por clique](evidencias/TASK-029/r4/finance/medicoes-c6.md)
 
 A TASK-029 segue em andamento. Na V3, o clube de força 35 venceu o de força 85 em 1.791 de 100.000 partidas neutras na amostra reservada. Nos ensaios pareados, reforçar o clube inferior ou mudar sua tática alterou as chances de vitória. A bateria contém 440.000 partidas contando a reprodução V2, a matriz V3 e as duas confirmações. Os replays de versões anteriores continuam reproduzíveis. Cartões e lesões naturais aguardam a TASK-030. [Experiência do jogador](evidencias/TASK-029/r4/realismo/experiencia.md) · [Revisões independentes](evidencias/TASK-029/r4/revisoes.md)

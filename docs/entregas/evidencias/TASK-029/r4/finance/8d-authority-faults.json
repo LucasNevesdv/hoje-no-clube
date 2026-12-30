@@ -1,0 +1,80 @@
+{
+    "identity":  {
+                     "cluster":  "futebas_t029r3qa55450",
+                     "port":  "55450",
+                     "fsync":  "on",
+                     "synchronous_commit":  "on",
+                     "full_page_writes":  "on",
+                     "saves":  0,
+                     "accounts":  0
+                 },
+    "checks":  {
+                   "corruptionRejected":  true,
+                   "wrongDateAndVersionRejected":  true,
+                   "incompleteReadInvisible":  true,
+                   "sqlAtomicBlock":  true,
+                   "sameBlockReplayed":  true,
+                   "staleRevisionRejected":  true,
+                   "foreignScopeRejected":  true,
+                   "replayFromNewProcess":  true,
+                   "lostResponseReplayed":  true,
+                   "doubleClickPublicationEffects":  1,
+                   "unresolvedDependencyRejected":  true,
+                   "stored":  {
+                                  "readMs":  1.7539000000000442,
+                                  "decodeMs":  2.549199999999928,
+                                  "bytes":  35227,
+                                  "events":  1228,
+                                  "timeline":  {
+                                                   "matches":  4,
+                                                   "events":  1228,
+                                                   "bytes":  35227
+                                               },
+                                  "aggregate":  {
+                                                    "matches":  0,
+                                                    "facts":  0,
+                                                    "bytes":  0,
+                                                    "goals":  0,
+                                                    "cards":  0,
+                                                    "injuries":  0
+                                                },
+                                  "digest":  "7bca0a454c0172d6f92b1f78282e7370288feacf26d872e1dee4ceef2e64935f"
+                              }
+               },
+    "worker":  null,
+    "wire":  null,
+    "aggregate":  null,
+    "witness":  null,
+    "authority":  {
+                      "cases":  {
+                                    "intruder":  {
+                                                     "rejected":  true,
+                                                     "staged":  0,
+                                                     "published":  0
+                                                 },
+                                    "wrongSeed":  {
+                                                      "rejected":  true,
+                                                      "staged":  0,
+                                                      "published":  0
+                                                  },
+                                    "trustedIntruder":  {
+                                                            "rejected":  true,
+                                                            "staged":  0,
+                                                            "published":  0
+                                                        },
+                                    "missingRoster":  {
+                                                          "rejected":  true,
+                                                          "staged":  0,
+                                                          "published":  0
+                                                      },
+                                    "missingSeed":  {
+                                                        "rejected":  true,
+                                                        "staged":  0,
+                                                        "published":  0
+                                                    }
+                                },
+                      "validReplayMatches":  1,
+                      "digest":  "5418d2f38eebfc0e74425a0e3b835ee7f7df4237d573ff20d26cdc0ef2fc8f18"
+                  },
+    "versions":  null
+}

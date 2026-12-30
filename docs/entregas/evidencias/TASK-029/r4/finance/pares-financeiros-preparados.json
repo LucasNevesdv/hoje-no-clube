@@ -1,0 +1,66 @@
+{
+  "mode": "Five pairs in each calendar and condition",
+  "beforeSha": "45cd915a4f680a0687590d2979258117b6a3f653",
+  "reports": [
+    {
+      "calendar": "anual",
+      "physical": [
+        "A1",
+        "B1",
+        "B2",
+        "A2",
+        "A3",
+        "B3",
+        "B4",
+        "A4",
+        "A5",
+        "B5"
+      ],
+      "prerunEquivalent": true,
+      "clubsPerSave": 3326,
+      "trialsPerArm": 5,
+      "baselineSha": "3a6044e26d4b622648159bb9659f04cda7724375",
+      "preparedCandidateSha": "45cd915a4f680a0687590d2979258117b6a3f653"
+    },
+    {
+      "calendar": "cruzado-carga",
+      "physical": [
+        "A1",
+        "B1",
+        "B2",
+        "A2",
+        "A3",
+        "B3",
+        "B4",
+        "A4",
+        "A5",
+        "B5"
+      ],
+      "prerunEquivalent": true,
+      "clubsPerSave": 3326,
+      "trialsPerArm": 5,
+      "baselineSha": "3a6044e26d4b622648159bb9659f04cda7724375",
+      "preparedCandidateSha": "45cd915a4f680a0687590d2979258117b6a3f653"
+    },
+    {
+      "calendar": "cruzado-controle",
+      "physical": [
+        "A1",
+        "B1",
+        "B2",
+        "A2",
+        "A3",
+        "B3",
+        "B4",
+        "A4",
+        "A5",
+        "B5"
+      ],
+      "prerunEquivalent": true,
+      "clubsPerSave": 3326,
+      "trialsPerArm": 5,
+      "baselineSha": "3a6044e26d4b622648159bb9659f04cda7724375",
+      "preparedCandidateSha": "45cd915a4f680a0687590d2979258117b6a3f653"
+    }
+  ]
+}
