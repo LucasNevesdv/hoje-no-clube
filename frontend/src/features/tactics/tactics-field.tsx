@@ -2,7 +2,7 @@ import {useLayoutEffect,useMemo,useRef,useState,type PointerEvent} from "react";
 import {PlayerPortrait} from "../player-portrait/player-portrait.js";
 import {positionGroup,positionName} from "../squad/position-presentation.js";
 import type {TacticsPlayer} from "../../api/tactics-api.js";
-import {allowed,type Slot} from "./lineup-draft.js";
+import {allowed,availabilityReason,type Slot} from "./lineup-draft.js";
 
 export const visualPoint=(x:number,y:number)=>({left:`${6+88*x}%`,top:`${8+84*(1-y)}%`});
 interface MarkerPlacement {dx:number;dy:number;width:number;height:number}
@@ -89,7 +89,7 @@ export function TacticsField({slots,players,selectedPlayerId,selectedSlotId,disa
         const targetHint=selectedPlayerId?previewValue:null;
         const origin=player?.primaryPosition??"unknown";
         const emptyCopy=slot.blockedPlayerId?`Vaga aberta · ${slot.label}`:`Escolher ${slot.label}`;
-        const blockerLabel=(slot.blockingReasons??[]).map(reason=>reason==="injured"?"Contundido":reason==="suspended_in_competition"?"Suspenso nesta competição":reason==="suspended_pending_competition"?"Suspensão pendente":reason==="insufficient_eligible_players"?"Sem atleta elegível para esta posição":"Sem vínculo ativo").join(" · ");
+        const blockerLabel=(slot.blockingReasons??[]).map(availabilityReason).join(" · ");
         const blocked=slot.blockedPlayerId?`${slot.blockedPlayerName??"Atleta transferido"} · ${blockerLabel}`:"";
         const openReason=!slot.blockedPlayerId?blockerLabel:"";
         const visual=placements.get(slot.id)??{dx:0,dy:0,width:defaultWidth,height:defaultHeight};

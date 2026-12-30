@@ -45,6 +45,18 @@ function readDecision(value: unknown): CupMatchDecision {
 
 type ScoreClaims = Omit<MatchTimeline, "events" | "diagnostics">;
 
+/** Shared score/decision validation for the detailed and compact aggregate codecs. */
+export function readMatchScoreSummary(value: unknown, input?: MatchInput): ScoreClaims {
+  if (!isRecord(value)) malformedTimeline();
+  const regulation = readScore(value.regulation);
+  const extraTime = value.extraTime === undefined ? undefined : readScore(value.extraTime);
+  const penalties = value.penalties === undefined ? undefined : readScore(value.penalties);
+  const decision = value.decision === undefined ? undefined : readDecision(value.decision);
+  const scores = { regulation, ...(extraTime && { extraTime }), ...(penalties && { penalties }), ...(decision && { decision }) };
+  checkDecision(scores, input);
+  return scores;
+}
+
 function checkDecision({ regulation, extraTime, penalties, decision }: ScoreClaims, input?: MatchInput): void {
   const regulationTied = decision?.regulation.homeGoals === decision?.regulation.awayGoals;
   const extraTimeTied = extraTime?.homeGoals === extraTime?.awayGoals;

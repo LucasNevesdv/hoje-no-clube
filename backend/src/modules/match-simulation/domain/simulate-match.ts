@@ -45,7 +45,8 @@ function playMatch(input: MatchInput, random: MatchRandom, emit: EmitMatchFact, 
     const field = fieldBySide[side];
     const slot = field.active.get(id)!.slot;
     field.active.delete(id);
-    assertMinimumPlayers(field.active.size);
+    assertMinimumPlayers(field.active.size, { attemptId: input.attemptId, matchId: input.fixture.matchId,
+      competitionId: input.fixture.competitionId, editionId: input.fixture.editionId, date: input.fixture.date, side, minute, second, activePlayers: field.active.size });
     if (slot.position === "GK") {
       const keeper = emergencyKeeper(field.active.keys(), field.players, slot);
       if (!keeper) throw new MatchSimulationError("match_keeper_unavailable", "Nenhum atleta em campo pode assumir o gol.");
@@ -65,10 +66,15 @@ function playMatch(input: MatchInput, random: MatchRandom, emit: EmitMatchFact, 
       let vacancies: Partial<Record<Side, MatchSlot>> | undefined;
       while (changes[changeIndex]?.minute === minute) {
         const change = changes[changeIndex++]!;
-        physical?.change(change.outOccurrenceId, change.inOccurrenceId, minute);
         const side = change.side;
         const { players, active } = fieldBySide[side];
-        const previousSlot = active.get(change.outOccurrenceId)!.slot;
+        const previous = active.get(change.outOccurrenceId);
+        if (!previous) throw new MatchSimulationError("match_change_stale", "O atleta da instrução já saiu de campo antes do momento programado.", {
+          attemptId: input.attemptId, matchId: input.fixture.matchId, competitionId: input.fixture.competitionId,
+          editionId: input.fixture.editionId, date: input.fixture.date, side, minute, outOccurrenceId: change.outOccurrenceId, reason: change.reason
+        });
+        physical?.change(change.outOccurrenceId, change.inOccurrenceId, minute);
+        const previousSlot = previous.slot;
         active.delete(change.outOccurrenceId);
         if (change.reason === "injected_substitution") {
           const player = players.get(change.inOccurrenceId)!;
@@ -76,6 +82,9 @@ function playMatch(input: MatchInput, random: MatchRandom, emit: EmitMatchFact, 
         } else if (!legacy && previousSlot.position === "GK") {
           (vacancies ??= {})[side] = previousSlot;
         }
+        if (physical) assertMinimumPlayers(active.size, { attemptId: input.attemptId, matchId: input.fixture.matchId,
+          competitionId: input.fixture.competitionId, editionId: input.fixture.editionId, date: input.fixture.date,
+          side, minute, second: 0, activePlayers: active.size, reason: change.reason });
         (changed ??= new Set()).add(side);
         append({ ...change, type: "field_change" }, 0);
       }

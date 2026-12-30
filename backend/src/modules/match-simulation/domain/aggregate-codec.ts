@@ -1,5 +1,7 @@
 import { exposureLoad, initialHealth, validateHealth, type PlayerInjury } from "../../player-health/domain/model.js";
 import { MatchSimulationError, supportedMatchVersions, type MatchAggregate, type MatchInput, type MatchPhysicalEffect } from "./model.js";
+import { checkAggregateFacts } from "./aggregate-integrity.js";
+import { isRecord } from "./timeline-integrity.js";
 
 type Versions = Pick<MatchInput, "engineVersion" | "parametersVersion">;
 type PhysicalRow = readonly [side: 0 | 1, occurrence: string, person: string | null, seconds: number,
@@ -19,13 +21,11 @@ export function encodeMatchAggregate(versions: Versions, aggregate: MatchAggrega
 }
 function invalid(): never { throw new MatchSimulationError("match_aggregate_invalid", "Agregado compacto inválido."); }
 /** No timeline is constructed; tuples expand once at the consumer boundary. */
-export function decodeMatchAggregate(value: CompactMatchAggregate): MatchAggregate {
-  if (!value || !supportedMatchVersions(value.engineVersion, value.parametersVersion) ||
-      value.schemaVersion !== (value.engineVersion < 4 ? 1 : 2) || !Array.isArray(value.cards) || !Array.isArray(value.injuries)) invalid();
+export function decodeMatchAggregate(value: unknown, input?: MatchInput): MatchAggregate {
+  if (!isRecord(value) || !supportedMatchVersions(value.engineVersion, value.parametersVersion) ||
+      value.schemaVersion !== (Number(value.engineVersion) < 4 ? 1 : 2) || !Array.isArray(value.cards) || !Array.isArray(value.injuries)) invalid();
   const { physical } = value;
-  const facts: Omit<MatchAggregate, "physicalEffects"> = { regulation: value.regulation, scorers: value.scorers, cards: value.cards, injuries: value.injuries,
-    ...(value.extraTime && { extraTime: value.extraTime }), ...(value.penalties && { penalties: value.penalties }), ...(value.decision && { decision: value.decision }) };
-  if (value.engineVersion < 4) { if (physical !== undefined) invalid(); return facts; }
+  if (Number(value.engineVersion) < 4) { if (physical !== undefined) invalid(); return checkAggregateFacts(value, Number(value.engineVersion), undefined, input); }
   if (!Array.isArray(physical)) invalid();
   const seen = new Set<string>();
   const physicalEffects = physical.map((row): MatchPhysicalEffect => {
@@ -43,5 +43,5 @@ export function decodeMatchAggregate(value: CompactMatchAggregate): MatchAggrega
     } catch { invalid(); }
     return effect;
   });
-  return { ...facts, physicalEffects };
+  return checkAggregateFacts(value, Number(value.engineVersion), physicalEffects, input);
 }

@@ -12,6 +12,7 @@ import { assignChosenClubContracts } from "../../domain/initial-contracts.js";
 import { legacyHealth, projectPhysicalState } from "../../../player-health/domain/legacy-health.js";
 import { recoverHealth, type HealthState } from "../../../player-health/domain/model.js";
 import { validateDiscipline, type DisciplineState } from "../../../discipline/domain/model.js";
+import { readDisciplineEditionContexts } from "../../../discipline/infrastructure/postgres-edition-contexts.js";
 import { calculatePlayerAgeAtWorldDate } from "../../domain/player-age.js";
 import { resolveCareerOrigin, resolveContractDates, contractRemaining, precontractTemporalEligibility, type CareerOrigin } from "../../../tactics/domain/contract-dates.js";
 import {
@@ -204,6 +205,18 @@ export class PostgresWorldStateReader implements WorldStateReader {
       GROUP BY p.occurrence_id,h.state`, [context.accountId, context.saveId,
       JSON.stringify(players.map(player => ({ occurrence_id: player.occurrenceId, person_id: player.personId })))]);
     const byOccurrence = new Map(rows.rows.map(row => [row.occurrence_id, row]));
+    const editionRequests = players.flatMap(player => {
+      const raw = player.initialState && typeof player.initialState === "object" && !Array.isArray(player.initialState) ? player.initialState as Record<string, unknown> : {};
+      const legacy = Array.isArray(raw.suspensions) ? raw.suspensions : [];
+      return [...legacy, ...byOccurrence.get(player.occurrenceId)?.discipline ?? []].flatMap(item => {
+        if (!item || typeof item !== "object") return [];
+        const state = item as Record<string, unknown>;
+        return typeof state.competitionId === "string" && typeof state.editionId === "string" && typeof state.remainingMatches === "number" && state.remainingMatches > 0
+          ? [{ competitionId: state.competitionId, editionId: state.editionId }] : [];
+      });
+    });
+    const editionContexts = await readDisciplineEditionContexts(this.pool, context, editionRequests, on);
+    const contextsByEdition = new Map(editionContexts.map(item => [JSON.stringify([item.competitionId, item.editionId]), item]));
     return players.map(player => {
       const stored = byOccurrence.get(player.occurrenceId);
       let health = stored?.health ?? undefined;
@@ -215,6 +228,14 @@ export class PostgresWorldStateReader implements WorldStateReader {
         health = recoverHealth(legacyHealth(player.personId, player.initialState, origin?.date ?? on), on);
       }
       const initialState = projectPhysicalState(player.initialState, health, on);
+      const relevantContexts = new Map((Array.isArray(raw.suspensions) ? raw.suspensions : []).concat(stored?.discipline ?? []).flatMap(item => {
+        if (!item || typeof item !== "object") return [];
+        const state = item as Record<string, unknown>;
+        const id = JSON.stringify([state.competitionId, state.editionId]);
+        const context = contextsByEdition.get(id);
+        return context ? [[id, context] as const] : [];
+      }));
+      if (relevantContexts.size) initialState.disciplineEditionContexts = [...relevantContexts.values()];
       if (stored?.discipline.length) {
         const authoritative = new Map(stored.discipline.map(state => { validateDiscipline(state); return [JSON.stringify([state.competitionId, state.editionId]), state] as const; }));
         const prior = Array.isArray(initialState.suspensions) ? initialState.suspensions.filter(item => {
@@ -222,7 +243,7 @@ export class PostgresWorldStateReader implements WorldStateReader {
           const state = item as Record<string, unknown>;
           return !authoritative.has(JSON.stringify([state.competitionId, state.editionId]));
         }) : [];
-        initialState.suspensions = [...prior, ...stored.discipline.map(state => ({ competitionId: state.competitionId, editionId: state.editionId,
+        if (initialState.suspensions === undefined || Array.isArray(initialState.suspensions)) initialState.suspensions = [...prior, ...stored.discipline.map(state => ({ competitionId: state.competitionId, editionId: state.editionId,
           remainingMatches: state.remainingMatches, effectiveFrom: state.effectiveFrom }))];
         initialState.discipline = stored.discipline;
       }

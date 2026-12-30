@@ -8,7 +8,8 @@ import { validateDiscipline, type DisciplineState } from "../../discipline/domai
 import { readDisciplineRecords } from "../../discipline/infrastructure/discipline-record.js";
 import { recoverHealth, validateHealth, type HealthState } from "../domain/model.js";
 import { legacyHealth } from "../domain/legacy-health.js";
-import type { PlayerConsequenceBatch, PlayerConsequenceMany, PlayerConsequenceRead, PlayerConsequenceSnapshot, PlayerConsequenceStore } from "../application/player-consequences.js";
+import { membershipActiveOn, type PlayerConsequenceBatch, type PlayerConsequenceMany, type PlayerConsequenceRead, type PlayerConsequenceSnapshot, type PlayerConsequenceStore } from "../application/player-consequences.js";
+import { PostgresWorldStateReader } from "../../world-initialization/infrastructure/postgres/postgres-world-state-reader.js";
 
 export class PlayerConsequenceError extends Error {
   constructor(readonly code: string) { super(code); }
@@ -64,7 +65,7 @@ export class PostgresPlayerConsequenceStore implements PlayerConsequenceStore {
     const known = new Set(discipline.map(state => key(state.competitionId, state.editionId, state.occurrenceId)));
     for (const row of identity.rows) {
       const raw = row.initial_state && typeof row.initial_state === "object" && !Array.isArray(row.initial_state) ? row.initial_state as Record<string, unknown> : {};
-      if (raw.suspensions === undefined || raw.suspensions === null) continue;
+      if (raw.suspensions === undefined) continue;
       const suspensions = raw.suspensions;
       if (!Array.isArray(suspensions)) throw new PlayerConsequenceError("player_effects_legacy_discipline_invalid");
       for (const item of suspensions) {
@@ -76,13 +77,20 @@ export class PostgresPlayerConsequenceStore implements PlayerConsequenceStore {
           competitionId: suspension.competitionId as string, editionId: suspension.editionId as string,
           yellowBalance: 0, remainingMatches: suspension.remainingMatches as number,
           effectiveFrom: typeof suspension.effectiveFrom === "string" ? suspension.effectiveFrom : saved.rows[0].origin_date, revision: 0 };
-        validateDiscipline(state);
+        try { validateDiscipline(state); } catch { throw new PlayerConsequenceError("player_effects_legacy_discipline_invalid"); }
         const identityKey = key(state.competitionId, state.editionId, state.occurrenceId);
         if (!known.has(identityKey)) { known.add(identityKey); discipline.push(state); }
       }
     }
-    return { health, discipline,
-      memberships: new Map(identity.rows.map(row => [row.occurrence_id, { personId: row.person_id, clubId: row.club_id, initialState: row.initial_state }])) };
+    const clubIds = [...new Set([...request.clubIds ?? [], ...identity.rows.flatMap(row => row.club_id === null ? [] : [row.club_id])])];
+    const prepared = clubIds.length ? await new PostgresWorldStateReader(this.tx).getMatchPreparationData(scope, clubIds) : null;
+    const contracts = new Map([...(prepared?.clubs.values() ?? [])].flatMap(club => club.players.map(player => [player.occurrenceId, player] as const)));
+    return { health, discipline, origin: prepared?.origin ?? null,
+      memberships: new Map(identity.rows.map(row => {
+        const effective = contracts.get(row.occurrence_id);
+        return [row.occurrence_id, { personId: row.person_id, clubId: row.club_id, initialState: row.initial_state,
+          contractData: effective?.contractData, contract: effective?.contract ?? null }];
+      })) };
   }
 
   applyBatch(scope: SaveContext, batch: PlayerConsequenceBatch): Promise<{ revision: bigint; replayed: boolean }> {
@@ -116,15 +124,24 @@ export class PostgresPlayerConsequenceStore implements PlayerConsequenceStore {
       if (prior && prior.payload_hash !== hash) fail("player_effects_payload_conflict");
       return !prior;
     });
-    if (!pending.length) return { revision: previous.rows.reduce((latest, row) => BigInt(row.applied_revision) > latest ? BigInt(row.applied_revision) : latest, 0n), replayed: true };
+    if (!pending.length) {
+      const revision = previous.rows.reduce((latest, row) => BigInt(row.applied_revision) > latest ? BigInt(row.applied_revision) : latest, 0n);
+      // Successful retries under another key bind that key without changing the immutable match origin.
+      await this.tx.query(`INSERT INTO command_receipts(command_id,account_id,save_id,idempotency_key,command_type,schema_version,expected_revision,payload_hash,result)
+        VALUES($1,$2,$3,$4,'player-consequences.apply',1,$5,$6,$7::jsonb)`,
+      [envelope.commandId, scope.accountId, scope.saveId, envelope.idempotencyKey, envelope.expectedSaveRevision.toString(), payloadHash,
+        JSON.stringify({ revision: revision.toString(), matches: 0, replayed: true, aliasOf: previous.rows.map(row => ({ competitionId: row.competition_id,
+          editionId: row.edition_id, matchId: row.match_id, appliedRevision: row.applied_revision })) })]);
+      return { revision, replayed: true };
+    }
     if (BigInt(saved.rows[0].revision) !== envelope.expectedSaveRevision) fail("player_effects_save_revision_conflict");
     const people = [...new Set(pending.flatMap(({ batch }) => batch.health.map(change => change.state.personId)))];
     const occurrences = [...new Set(pending.flatMap(({ batch }) => batch.discipline.map(change => change.state.occurrenceId)))];
     const existing = await this.readMany(scope, { personIds: people, occurrenceIds: occurrences });
-    const personClubs = new Map<string, Set<string>>();
+    const personMembers = new Map<string, PlayerConsequenceSnapshot["memberships"] extends ReadonlyMap<string, infer T> ? T[] : never>();
     for (const member of existing.memberships.values()) if (member.clubId !== null) {
-      const clubs = personClubs.get(member.personId) ?? new Set<string>();
-      clubs.add(member.clubId); personClubs.set(member.personId, clubs);
+      const members = personMembers.get(member.personId) ?? [];
+      members.push(member); personMembers.set(member.personId, members);
     }
     const health = new Map(existing.health);
     const discipline = new Map(existing.discipline.map(state => [key(state.competitionId, state.editionId, state.occurrenceId), state]));
@@ -135,8 +152,10 @@ export class PostgresPlayerConsequenceStore implements PlayerConsequenceStore {
       lastDate = batch.fixture.date;
       const { homeClubId, awayClubId } = batch.fixture;
       for (const change of batch.health) {
-        const clubs = personClubs.get(change.state.personId);
-        if (!clubs || (!clubs.has(homeClubId) && !clubs.has(awayClubId))) fail("player_effects_person_not_in_match");
+        const members = personMembers.get(change.state.personId);
+        const relevant = members?.filter(member => member.clubId === homeClubId || member.clubId === awayClubId);
+        if (!relevant?.length) fail("player_effects_person_not_in_match");
+        if (!relevant!.some(member => membershipActiveOn(member, batch.fixture.date, existing.origin))) fail("player_effects_contract_inactive");
         const before = health.get(change.state.personId);
         if (!before || before.revision !== change.expectedRevision || before.assessedOn > change.state.assessedOn) fail("player_effects_health_revision_conflict");
         health.set(change.state.personId, change.state); changedHealth.set(change.state.personId, change.state);
@@ -144,6 +163,7 @@ export class PostgresPlayerConsequenceStore implements PlayerConsequenceStore {
       for (const change of batch.discipline) {
         const club = existing.memberships.get(change.state.occurrenceId)?.clubId;
         if (club !== homeClubId && club !== awayClubId) fail("player_effects_occurrence_not_in_match");
+        if (!membershipActiveOn(existing.memberships.get(change.state.occurrenceId)!, batch.fixture.date, existing.origin)) fail("player_effects_contract_inactive");
         const id = key(change.state.competitionId, change.state.editionId, change.state.occurrenceId);
         const before = discipline.get(id);
         if ((before?.revision ?? 0) !== change.expectedRevision) fail("player_effects_discipline_revision_conflict");

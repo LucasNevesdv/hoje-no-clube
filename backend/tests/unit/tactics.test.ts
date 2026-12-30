@@ -99,7 +99,11 @@ describe("formation coordinates and player assessments",()=>{
     expect(eligibility(suspended,"club","2027-01-01",origin,match).reasons).toEqual(["suspended_in_competition"]);
     expect(eligibility(suspended,"club","2027-01-01",origin,{...match,competitionId:"cup"}).status).toBe("eligible");
     expect(eligibility(suspended,"club","2027-01-01",origin,{...match,editionId:"other-edition"}).status).toBe("eligible");
-    expect(eligibility(suspended,"club","2027-01-01",origin,null)).toMatchObject({status:"ineligible",reasons:["suspended_pending_competition"]});
+    expect(eligibility(suspended,"club","2027-01-01",origin,null)).toMatchObject({status:"eligibility_unknown",reasons:["discipline_edition_unknown"]});
+    expect(eligibility({...suspended,initialState:{...suspended.initialState,disciplineEditionContexts:[{competitionId:"league",editionId:"2027",status:"active"}]}},"club","2027-01-01",origin,null))
+      .toMatchObject({status:"ineligible",reasons:["suspended_pending_competition"]});
+    expect(eligibility({...suspended,initialState:{...suspended.initialState,disciplineEditionContexts:[{competitionId:"league",editionId:"2027",status:"closed"}]}},"club","2027-01-01",origin,null))
+      .toMatchObject({status:"competition_pending",reasons:[]});
     expect(eligibility(player,"club","2028-01-01",origin,null).reasons).toContain("contract_not_active_on_date");
     expect(eligibility({...player,initialState:{lesionado:true,injuryUntil:"2027-01-10"}},"club","2027-01-01",origin,{...match,date:"2027-01-15"}).reasons).toContain("injured");
     expect(eligibility({...player,initialState:{lesionado:true}},"club","2027-01-01",origin,match).reasons).toContain("injured");

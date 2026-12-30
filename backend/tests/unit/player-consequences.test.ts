@@ -9,10 +9,11 @@ describe("TASK030 batch consequences", () => {
   const effect: MatchPhysicalEffect = { side: "home", occurrenceId: "p", personId: "person", minutes: 35,
     participationSeconds: 2100, exposure: { minutes: 35, endurance: 70, intensityBps: 10000, position: "CM" } };
   const snapshot: PlayerConsequenceSnapshot = {
+    origin: null,
     memberships: new Map([
-      ["p", { personId: "person", clubId: fixture.homeClubId, initialState: {} }],
-      ["suspended", { personId: "injured-person", clubId: fixture.homeClubId, initialState: { lesionado: true } }],
-      ["unrelated", { personId: "other-person", clubId: "third-club", initialState: {} }]
+      ["p", { personId: "person", clubId: fixture.homeClubId, initialState: {}, contractData: { startsOn: "2026-01-01", endsOn: "2029-01-01" }, contract: { yearsRemaining: 3, assignmentKind: "qa" } }],
+      ["suspended", { personId: "injured-person", clubId: fixture.homeClubId, initialState: { lesionado: true }, contractData: { startsOn: "2026-01-01", endsOn: "2029-01-01" }, contract: { yearsRemaining: 3, assignmentKind: "qa" } }],
+      ["unrelated", { personId: "other-person", clubId: "third-club", initialState: {}, contractData: { startsOn: "2026-01-01", endsOn: "2029-01-01" }, contract: { yearsRemaining: 3, assignmentKind: "qa" } }]
     ]),
     health: new Map([["person", { ...initialHealth("person", fixture.date), conditionBps: 7000 }]]),
     discipline: ["suspended", "unrelated"].map(id => ({ ...beginDisciplineEdition(id, fixture.competitionId, fixture.editionId, fixture.date), remainingMatches: 1 }))
@@ -29,6 +30,14 @@ describe("TASK030 batch consequences", () => {
   });
   it("rejects foreign identities and an injured legacy athlete taking part", () => {
     expect(() => buildPlayerConsequences(snapshot, fixture, [{ ...effect, occurrenceId: "unrelated" }], [], true)).toThrow();
-    expect(() => buildPlayerConsequences({ ...snapshot, memberships: new Map([["p", { personId: "person", clubId: fixture.homeClubId, initialState: { lesionado: true } }]]) }, fixture, [effect], [], true)).toThrow();
+    expect(() => buildPlayerConsequences({ ...snapshot, memberships: new Map([["p", { ...snapshot.memberships.get("p")!, initialState: { lesionado: true } }]]) }, fixture, [effect], [], true)).toThrow();
+  });
+  it("preserves a suspension for an expired contract and diagnoses unknown contract dates", () => {
+    const memberships = new Map(snapshot.memberships);
+    memberships.set("suspended", { ...memberships.get("suspended")!, contractData: { startsOn: "2026-01-01", endsOn: fixture.date } });
+    expect(buildPlayerConsequences({ ...snapshot, memberships }, fixture, [], [], true).discipline).toEqual([]);
+    memberships.set("suspended", { ...memberships.get("suspended")!, contractData: { startsOn: "2026-01-01", endsOn: "bad-date" } });
+    expect(() => buildPlayerConsequences({ ...snapshot, memberships }, fixture, [], [], true)).toThrow("player_effects_contract_unknown");
+    expect(snapshot.discipline[0]!.remainingMatches).toBe(1);
   });
 });

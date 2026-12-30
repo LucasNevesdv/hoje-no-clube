@@ -20,7 +20,7 @@ export interface MatchWorkerRequest {
 export type MatchWorkerReply = { readonly id: number; readonly result: MatchDayBlockResult;
   readonly summariesInCompact?: boolean;
   readonly validatedDigest?: string; readonly rosterDigest?: string; readonly snapshotDigest?: string } |
-  { readonly id: number; readonly error: { code: string; message: string } };
+  { readonly id: number; readonly error: { code: string; message: string; details?: unknown } };
 
 const verifyLine: MatchDayLineVerifier = (line, input, summary, eventCount) => {
   const wire = JSON.parse(line) as Record<string, unknown>;
@@ -64,7 +64,8 @@ if (parentPort) {
     } catch (error) {
       port.postMessage({ id, error: {
         code: error instanceof MatchSimulationError ? error.code : "match_day_worker_error",
-        message: error instanceof Error ? error.message : "Erro na execução do bloco diário."
+        message: error instanceof Error ? error.message : "Erro na execução do bloco diário.",
+        ...(error instanceof MatchSimulationError && error.details !== undefined && { details: error.details })
       } } satisfies MatchWorkerReply);
     }
   });

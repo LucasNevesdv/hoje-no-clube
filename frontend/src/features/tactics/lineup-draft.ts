@@ -4,7 +4,13 @@ import {positionName} from "../squad/position-presentation.js";
 export const styles:Record<string,string>={reactive:"Reativo defensivo",counter_attack:"Contra-ataque",possession:"Posse e controle",vertical:"Jogo vertical",offensive_proposition:"Proposição ofensiva",balanced:"Equilibrado"};
 export const postures:Record<string,string>={defensive:"Defensiva",balanced:"Equilibrada",attacking:"Ofensiva"};
 export const tempos:Record<string,string>={controlled:"Controlado",balanced:"Equilibrado",fast:"Rápido"};
-export const reasons:Record<string,string>={injured:"Contundido",suspended_in_competition:"Suspenso nesta competição",suspended_pending_competition:"Suspensão pendente nesta competição",not_contracted_to_club:"Atleta transferido ou sem vínculo com o clube",contract_not_active_on_date:"Contrato fora da vigência",contract_dates_unknown:"Datas do contrato desconhecidas"};
+export const reasons:Record<string,string>={injured:"Contundido",suspended_in_competition:"Suspenso nesta competição",suspended_pending_competition:"Suspensão pendente nesta competição",not_contracted_to_club:"Atleta transferido ou sem vínculo com o clube",contract_not_active_on_date:"Contrato fora da vigência",contract_dates_unknown:"Datas do contrato desconhecidas",
+  health_state_unknown:"Estado de saúde desconhecido",health_state_invalid:"Estado de saúde não pôde ser confirmado",
+  health_condition_unknown:"Condição física desconhecida",health_condition_invalid:"Condição física não pôde ser confirmada",
+  health_injury_unknown:"Estado de lesão desconhecido",health_injury_invalid:"Estado de lesão não pôde ser confirmado",
+  discipline_state_unknown:"Situação disciplinar desconhecida",discipline_state_invalid:"Situação disciplinar não pôde ser confirmada",
+  discipline_edition_unknown:"Vigência da edição não confirmada",insufficient_eligible_players:"Sem atleta elegível para esta posição"};
+export const availabilityReason=(reason:string):string=>reasons[reason]??"Disponibilidade não confirmada";
 export interface Slot extends FormationSlot {occurrenceId:string|null;blockedPlayerId?:string|null;blockedPlayerName?:string|null;blockingReasons?:string[]}
 export interface Draft {formation:string;slots:Slot[];reserves:string[];rosterOrder:string[];tactic:Tactic}
 export const isEligible=(player:TacticsPlayer|undefined)=>!!player&&["eligible","competition_pending"].includes(player.availability.status)&&player.availability.reasons.length===0;

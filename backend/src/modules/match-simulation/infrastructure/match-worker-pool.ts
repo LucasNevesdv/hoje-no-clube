@@ -188,7 +188,7 @@ export function createMatchWorkerPool(options: MatchWorkerPoolOptions): MatchBlo
         return;
       }
       const ended = performance.now();
-      if ("error" in reply) job.reject(new MatchSimulationError(reply.error.code, reply.error.message));
+      if ("error" in reply) job.reject(new MatchSimulationError(reply.error.code, reply.error.message, reply.error.details));
       else {
         const { compact, manager, format, metrics } = reply.result;
         let summaries = reply.result.summaries;

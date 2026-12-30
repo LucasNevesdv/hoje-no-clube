@@ -92,16 +92,30 @@ export function eligibility(player:AssessmentPlayer,clubId:string,worldDate:stri
   if(Object.hasOwn(state,"lesionado") && state.lesionado===null)reasons.push("health_injury_unknown");
   else if(state.lesionado!==undefined&&typeof state.lesionado!=="boolean")reasons.push("health_injury_invalid");
   if(state.condicao_fisica!==undefined&&state.condicao_fisica!==null&&(typeof state.condicao_fisica!=="number"||!Number.isFinite(state.condicao_fisica)||state.condicao_fisica<0||state.condicao_fisica>100))reasons.push("health_condition_invalid");
-  const suspensions=Array.isArray(state.suspensions)?state.suspensions.map(object):[];
+  const rawSuspensions=state.suspensions;
+  if(rawSuspensions===null)reasons.push("discipline_state_unknown");
+  else if(rawSuspensions!==undefined&&!Array.isArray(rawSuspensions))reasons.push("discipline_state_invalid");
+  const suspensions=Array.isArray(rawSuspensions)?rawSuspensions.map(object):[];
+  const validSuspension=(s:Record<string,unknown>)=>typeof s.competitionId==="string"&&Boolean(s.competitionId.trim())&&typeof s.editionId==="string"&&Boolean(s.editionId.trim())&&
+    typeof s.remainingMatches==="number"&&Number.isInteger(s.remainingMatches)&&s.remainingMatches>=0&&s.remainingMatches<=1&&
+    (s.effectiveFrom===undefined||s.effectiveFrom!==null&&readDate(s.effectiveFrom)!==null);
+  if(suspensions.some(s=>!validSuspension(s)))reasons.push("discipline_state_invalid");
   const active=suspensions.filter(s=>{
+    if(!validSuspension(s))return false;
     if(typeof s.competitionId!=="string" || typeof s.editionId!=="string" || typeof s.remainingMatches!=="number" || !(s.remainingMatches>0))return false;
     const effective=readDate(s.effectiveFrom);
     return !effective||on>=effective;
   });
-  const relevant=match?active.filter(s=>s.competitionId===match.competitionId&&s.editionId===match.editionId):active;
+  const contexts=Array.isArray(state.disciplineEditionContexts)?state.disciplineEditionContexts.map(object):[];
+  const relevant=match?active.filter(s=>s.competitionId===match.competitionId&&s.editionId===match.editionId):active.filter(s=>{
+    const context=contexts.find(item=>item.competitionId===s.competitionId&&item.editionId===s.editionId);
+    if(context?.status==="closed")return false;
+    if(context?.status!=="active"){if(!reasons.includes("discipline_edition_unknown"))reasons.push("discipline_edition_unknown");return false;}
+    return true;
+  });
   if(relevant.length)reasons.push(match?"suspended_in_competition":"suspended_pending_competition");
   const suspendedCompetitions=relevant.map(s=>({competitionId:String(s.competitionId),editionId:String(s.editionId),remainingMatches:Number(s.remainingMatches)}));
-  const status=reasons.length?reasons.every(r=>r==="contract_dates_unknown"||r.startsWith("health_"))?"eligibility_unknown":"ineligible":match?"eligible":"competition_pending";
+  const status=reasons.length?reasons.every(r=>r==="contract_dates_unknown"||r.startsWith("health_")||r.startsWith("discipline_"))?"eligibility_unknown":"ineligible":match?"eligible":"competition_pending";
   return {status,reasons,date:on,competitionId:match?.competitionId??null,competitionName:match?.competitionName??null,editionId:match?.editionId??null,
     returnDate:typeof returnDate==="string"?returnDate:null,suspendedCompetitions,contract};
 }

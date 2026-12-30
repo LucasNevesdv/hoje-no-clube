@@ -3,10 +3,27 @@ import type { DisciplineSnapshot } from "../../discipline/application/ports.js";
 import { beginDisciplineEdition, foldDisciplineMatch, type DisciplineCard, type DisciplineState } from "../../discipline/domain/model.js";
 import type { MatchAggregateCard, MatchFixture, MatchPhysicalEffect } from "../../match-simulation/domain/model.js";
 import { applyHealthExposure, recoverHealth, type HealthState, type PhysiotherapyInterval } from "../domain/model.js";
+import { hasInvalidExplicitContractDates, resolveContractDates, type CareerOrigin } from "../../tactics/domain/contract-dates.js";
+
+export interface PlayerConsequenceMembership {
+  readonly personId: string;
+  readonly clubId: string | null;
+  readonly initialState: unknown;
+  readonly contractData: unknown;
+  readonly contract: { yearsRemaining: number; assignmentKind: string } | null;
+}
+/** Uses the same inclusive start/exclusive end and immutable origin as lineup eligibility. */
+export function membershipActiveOn(member: PlayerConsequenceMembership, on: string, origin: CareerOrigin | null): boolean {
+  if (member.clubId === null || member.contract === null) return false;
+  const dates = resolveContractDates(member.contractData, member.contract, origin);
+  if (hasInvalidExplicitContractDates(member.contractData) || dates.startsOn === null || dates.endsOn === null) throw new Error("player_effects_contract_unknown");
+  return dates.startsOn <= on && on < dates.endsOn;
+}
 
 export interface PlayerConsequenceSnapshot extends DisciplineSnapshot {
   readonly health: ReadonlyMap<string, HealthState>;
-  readonly memberships: ReadonlyMap<string, { personId: string; clubId: string | null; initialState: unknown }>;
+  readonly memberships: ReadonlyMap<string, PlayerConsequenceMembership>;
+  readonly origin: CareerOrigin | null;
 }
 export interface PlayerConsequenceRead {
   readonly personIds: readonly string[];
@@ -67,6 +84,7 @@ export function buildPlayerConsequences(snapshot: PlayerConsequenceSnapshot, fix
   for (const effect of effects) {
     const member = snapshot.memberships.get(effect.occurrenceId);
     if (!member || member.personId !== effect.personId || member.clubId === null || !clubs.has(member.clubId)) throw new Error("player_effects_membership_invalid");
+    if (!membershipActiveOn(member, fixture.date, snapshot.origin)) throw new Error("player_effects_contract_inactive");
     if (typeof member.initialState === "object" && member.initialState !== null && "lesionado" in member.initialState && member.initialState.lesionado === true && effect.participationSeconds > 0) throw new Error("player_effects_legacy_injured_participant");
     if (seenPeople.has(effect.personId)) throw new Error("player_effects_duplicate_person");
     seenPeople.add(effect.personId);
@@ -84,13 +102,15 @@ export function buildPlayerConsequences(snapshot: PlayerConsequenceSnapshot, fix
   }
   const existing = snapshot.discipline.filter(state => {
     const member = snapshot.memberships.get(state.occurrenceId);
-    return state.competitionId === fixture.competitionId && state.editionId === fixture.editionId && member?.clubId !== null && clubs.has(member?.clubId ?? "");
+    return state.competitionId === fixture.competitionId && state.editionId === fixture.editionId && member?.clubId !== null && clubs.has(member?.clubId ?? "") &&
+      membershipActiveOn(member!, fixture.date, snapshot.origin);
   });
   const existingByOccurrence = new Map(existing.map(state => [state.occurrenceId, state]));
   const affected = new Set([...byPlayer.keys(), ...existing.filter(state => state.remainingMatches > 0 && state.effectiveFrom <= fixture.date).map(state => state.occurrenceId)]);
   const discipline = [...affected].map(occurrenceId => {
     const member = snapshot.memberships.get(occurrenceId);
     if (!member || member.clubId === null || !clubs.has(member.clubId)) throw new Error("player_effects_membership_invalid");
+    if (!membershipActiveOn(member, fixture.date, snapshot.origin)) throw new Error("player_effects_contract_inactive");
     const before = existingByOccurrence.get(occurrenceId) ?? beginDisciplineEdition(occurrenceId, fixture.competitionId, fixture.editionId, fixture.date);
     return { expectedRevision: before.revision, state: foldDisciplineMatch(before, byPlayer.get(occurrenceId) ?? [], fixture.date, true) };
   });

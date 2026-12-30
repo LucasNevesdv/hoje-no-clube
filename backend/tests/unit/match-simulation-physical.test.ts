@@ -43,4 +43,41 @@ describe("TASK030 natural physical facts", () => {
     expect(result.physicalEffects!.find(effect => effect.occurrenceId === "home-s10")!.minutes).toBe(minutes);
     expect(result.physicalEffects!.find(effect => effect.occurrenceId === "home-b0")?.minutes ?? 0).toBe(90 - minutes);
   });
+  it("diagnoses the reviewer's natural injury before a scheduled substitution without resurrecting the athlete", () => {
+    const seedHex = "553a04a8622cd6c3d96ad90ec5b522cd";
+    const input: MatchInput = { ...qaMatch(qaTeam("alfa", 70, "4-3-3", 1), qaTeam("beta", 70)), engineVersion: 4, parametersVersion: 4 };
+    const original = simulateSeededMatch({ input, seedHex });
+    expect(original.events).toContainEqual(expect.objectContaining({ type: "injury", playerId: "alfa-s8", minute: 34 }));
+    const changed: MatchInput = { ...input, changes: [{ side: "home", minute: 85, reason: "injected_substitution", outOccurrenceId: "alfa-s8", inOccurrenceId: "alfa-b0" }] };
+    for (const simulate of [simulateSeededMatch, simulateSeededMatchAggregate]) expect(() => simulate({ input: changed, seedHex })).toThrow(expect.objectContaining({
+      code: "match_change_stale", details: expect.objectContaining({ attemptId: input.attemptId, matchId: input.fixture.matchId, outOccurrenceId: "alfa-s8", minute: 85 })
+    }));
+  });
+  it.each([
+    ["437a28aaeb5fa89569878085de18392c", "away", "beta-s6", 80, "second_yellow"],
+    ["326f84f8ac46578d167f8f1434865ce7", "home", "alfa-s0", 45, "injury"]
+  ] as const)("diagnoses a stale goalkeeper or sent-off removal in both modes (%s)", (seedHex, side, playerId, minute, reason) => {
+    // First matching boundaries in the declared SHA256 family task030/review-stale-boundaries/{0..255}.
+    // Search observed 36 attempts and zero diagnostics; this is a boundary fixture, not an incidence estimate.
+    const input: MatchInput = { ...qaMatch(qaTeam("alfa", 70, "4-3-3", 1), qaTeam("beta", 70, "4-3-3", 1)), engineVersion: 4, parametersVersion: 4 };
+    const original = simulateSeededMatch({ input, seedHex });
+    expect(original.events).toContainEqual(expect.objectContaining({ type: "player_removed", side, playerId, minute, reason }));
+    const changed: MatchInput = { ...input, changes: [{ side, minute: 90, reason: "injected_removal", outOccurrenceId: playerId }] };
+    for (const simulate of [simulateSeededMatch, simulateSeededMatchAggregate]) expect(() => simulate({ input: changed, seedHex })).toThrow(expect.objectContaining({
+      code: "match_change_stale", details: expect.objectContaining({ side, minute: 90, outOccurrenceId: playerId })
+    }));
+  });
+  it("diagnoses a fifth combined natural/injected loss instead of finalizing six active players", () => {
+    const seedHex = "8f77b089dd08549ab74513c64cf3a225";
+    const input: MatchInput = { ...qaMatch(qaTeam("alfa", 70), qaTeam("beta", 70)), engineVersion: 4, parametersVersion: 4, changes: [
+      { minute: 1, side: "home", reason: "injected_removal", outOccurrenceId: "alfa-s9" },
+      { minute: 2, side: "home", reason: "injected_removal", outOccurrenceId: "alfa-s10" }
+    ] };
+    const original = simulateSeededMatch({ input, seedHex });
+    expect(original.events.filter(event => event.type === "player_removed" && event.side === "home" && event.minute < 90)).toHaveLength(2);
+    const changed: MatchInput = { ...input, changes: [...input.changes!, { minute: 90, side: "home", reason: "injected_removal", outOccurrenceId: "alfa-s1" }] };
+    for (const simulate of [simulateSeededMatch, simulateSeededMatchAggregate]) expect(() => simulate({ input: changed, seedHex })).toThrow(expect.objectContaining({
+      code: "match_abandonment_rule_missing", details: expect.objectContaining({ side: "home", minute: 90, activePlayers: 6, reason: "injected_removal" })
+    }));
+  });
 });

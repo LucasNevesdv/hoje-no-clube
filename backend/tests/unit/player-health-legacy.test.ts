@@ -27,4 +27,10 @@ describe("TASK030 legacy compatibility", () => {
     expect(eligibility(player, "club", "2027-01-01", null, match).status).toBe("eligible");
     expect(eligibility({ ...player, initialState: { lesionado: true, injuryUntil: "2027-01-02" } }, "club", "2027-01-01", null, match).reasons).toContain("injured");
   });
+  it.each([null, "broken", [{ competitionId: "league", editionId: "2027", remainingMatches: "1" }], [{ competitionId: "league", editionId: "2027", remainingMatches: 1, effectiveFrom: "bad-date" }]])("does not treat malformed or unknown suspensions as absent: %j", suspensions => {
+    const player = { occurrenceId: "p", clubId: "club", overall: 70, primaryPosition: "CM", secondaryPositions: [], attributes: {}, overallByPosition: {},
+      initialState: { suspensions }, contractData: { startsOn: "2026-01-01", endsOn: "2028-01-01" }, contract: { yearsRemaining: 2, assignmentKind: "other-club-draw" } };
+    const result = eligibility(player, "club", "2027-01-01", null, { matchId: "m", competitionId: "league", editionId: "2027", date: "2027-01-01", opponentClubId: "away" });
+    expect(result.status).toBe("eligibility_unknown"); expect(result.reasons.some(reason => reason.startsWith("discipline_state_"))).toBe(true);
+  });
 });

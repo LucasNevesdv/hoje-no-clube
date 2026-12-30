@@ -132,7 +132,18 @@ it("resolves injuries, suspension edition and effective club independently witho
     expect((await confirm(id,revision,validLineup(),"league-match")).status).toBe(422);
     const cup=await confirm(id,revision,validLineup(),"cup-match");expect(cup.status).toBe(200);const saved=await cup.json();
     const league=await read(id,"?matchId=league-match");expect(league.players.find((p:{occurrenceId:string})=>p.occurrenceId===tacticPlayer(5)).availability.reasons).toContain("suspended_in_competition");
-    const roster=await api(`/saves/${id}/world/roster?clubId=${tacticsClub}`).then(r=>r.json());expect(roster.players.find((p:{occurrenceId:string})=>p.occurrenceId===tacticPlayer(5)).initialState).toEqual(state);
+    const rawStateSql=model===1?"SELECT base_state->'initialState' AS state FROM save_world_players WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3":
+      "SELECT state_overrides->'initialState' AS state FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3";
+    const rawBefore=await admin.query(rawStateSql,[account,id,tacticPlayer(5)]);
+    const roster=await api(`/saves/${id}/world/roster?clubId=${tacticsClub}`).then(r=>r.json());
+    const projected=roster.players.find((p:{occurrenceId:string})=>p.occurrenceId===tacticPlayer(5));
+    expect(projected.initialState).toEqual({...model===2?{moral:70}:{},...state,condicao_fisica:100,legacyLesionado:false,
+      health:{schemaVersion:1,personId:projected.personId,assessedOn:roster.worldDate,conditionBps:10000,injury:null,loadBuckets:[],revision:0},
+      disciplineEditionContexts:[{competitionId:"league",editionId:"league-2027",status:"active"}]});
+    expect((await admin.query(rawStateSql,[account,id,tacticPlayer(5)])).rows).toEqual(rawBefore.rows);
+    expect(rawBefore.rows[0].state).toEqual(state);
+    expect((await admin.query("SELECT revision::text FROM saves WHERE account_id=$1 AND id=$2",[account,id])).rows[0].revision).toBe(saved.revision);
+    expect((await admin.query("SELECT count(*)::integer AS count FROM save_player_health WHERE account_id=$1 AND save_id=$2",[account,id])).rows[0].count).toBe(0);
     await setState(id,model,{lesionado:true});expect((await confirm(id,saved.revision,validLineup(),"cup-match")).status).toBe(422);
     expect((await read(id)).confirmed).toEqual(saved.confirmed);
     await setState(id,model,{lesionado:false});

@@ -103,6 +103,6 @@ export function physicalMatch(input: MatchInput, random: MatchRandom,
   return { tick, contest, effects, change, condition };
 }
 
-export function assertMinimumPlayers(count: number): void {
-  if (count < 7) throw new MatchSimulationError("match_abandonment_rule_missing", "A equipe ficou abaixo de sete atletas; regra de abandono não definida.");
+export function assertMinimumPlayers(count: number, context?: unknown): void {
+  if (count < 7) throw new MatchSimulationError("match_abandonment_rule_missing", "A equipe ficou abaixo de sete atletas; regra de abandono não definida.", context);
 }

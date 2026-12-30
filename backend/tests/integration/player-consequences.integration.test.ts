@@ -18,6 +18,8 @@ import { tacticsClub } from "../fixtures/catalog/tactics-fixture.js";
 import { qaMatch, qaTeam } from "../fixtures/match-simulation-qa-fixture.js";
 import { simulateMatchBatch } from "../../src/modules/match-simulation/application/match-execution.js";
 import type { MatchInput } from "../../src/modules/match-simulation/domain/model.js";
+import { createPostgresMatchInputLoader } from "../../src/modules/match-simulation/infrastructure/postgres-match-inputs.js";
+import { alignmentDefinition } from "../fixtures/catalog/alignment-definition.js";
 
 const child = promisify(execFile);
 let admin: Pool, runtime: Pool, composition: ReturnType<typeof createBackendComposition>;
@@ -152,10 +154,19 @@ describe.each([0, 1])("TASK030 persisted consequences storage model %i", modelIn
       return { attemptId: `bulk-${i}`, engineVersion: 4, parametersVersion: 4, fixture: { ...batch.fixture, matchId: `bulk-${i}` },
         health: [{ expectedRevision, state: current }], discipline: [] };
     });
-    const before = await counts(scope); let calls = 0;
-    const result = await transaction(async (_store, tx) => new PostgresPlayerConsequenceStore({ query: (sql, values) => { calls++; return tx.query(sql, values); } })
+    const before = await counts(scope); let calls = 0, singleCalls = 0;
+    await expect(transaction(async (_store, tx) => {
+      const store = new PostgresPlayerConsequenceStore({ query: (sql, values) => { singleCalls++; return tx.query(sql, values); } });
+      await store.applyMany(scope, { commandId: randomUUID(), idempotencyKey: randomUUID(), expectedSaveRevision: batch.expectedSaveRevision, matches: [matches[0]!] });
+      throw new Error("single-query-budget-probe-rollback");
+    })).rejects.toThrow("single-query-budget-probe-rollback");
+    expect(await counts(scope)).toEqual(before);
+    const queries: string[] = [];
+    const result = await transaction(async (_store, tx) => new PostgresPlayerConsequenceStore({ query: (sql, values) => { calls++; queries.push(sql); return tx.query(sql, values); } })
       .applyMany(scope, { commandId: randomUUID(), idempotencyKey: randomUUID(), expectedSaveRevision: batch.expectedSaveRevision, matches }));
-    expect(result.revision).toBe(batch.expectedSaveRevision + 1n); expect(calls).toBe(13);
+    // Contract membership reuses the existing batched world reader: six/seven fixed reads, not one per match.
+    expect(result.revision).toBe(batch.expectedSaveRevision + 1n); expect(calls).toBe(modelIndex === 0 ? 19 : 20); expect(calls).toBe(singleCalls);
+    expect(queries.some(sql => sql.startsWith('SELECT wanted."competitionId"'))).toBe(false);
     const after = await counts(scope); expect(after.batches).toBe(before.batches + 128); expect(after.receipts).toBe(before.receipts + 1);
     expect(after.events).toBe(before.events + 128); expect(after.outbox).toBe(before.outbox + 128);
     const persisted = await new PostgresPlayerConsequenceStore(runtime).readMany(scope, { personIds: [personId] });
@@ -259,5 +270,143 @@ describe.each([0, 1])("TASK030 persisted consequences storage model %i", modelIn
     })).rejects.toMatchObject({ code: "match_abandonment_rule_missing" });
     expect(computed).toBe(1); expect(applied).toBe(0);
     expect(await counts(scope)).toEqual(before);
+  });
+  it("binds replay aliases atomically and rejects reusing the successful alias for different content", async () => {
+    const { scope, batch } = await prepare("alias-origin");
+    const original = await transaction(store => store.applyBatch(scope, batch));
+    const alias = { ...batch, commandId: randomUUID(), idempotencyKey: randomUUID() };
+    const before = await counts(scope);
+    const repeated = await Promise.all([transaction(store => store.applyBatch(scope, alias)), transaction(store => store.applyBatch(scope, alias))]);
+    expect(repeated).toEqual([{ ...original, replayed: true }, { ...original, replayed: true }]);
+    const after = await counts(scope);
+    expect(after).toEqual({ ...before, receipts: before.receipts + 1 });
+    await expect(transaction(store => store.applyBatch(scope, { ...alias, expectedSaveRevision: original.revision, fixture: { ...alias.fixture, matchId: "alias-different-match" } })))
+      .rejects.toMatchObject({ code: "player_effects_idempotency_conflict" });
+    expect(await counts(scope)).toEqual(after);
+    const origin = await runtime.query<{ command_id: string }>("SELECT command_id FROM save_player_effect_batches WHERE account_id=$1 AND save_id=$2 AND competition_id=$3 AND edition_id=$4 AND match_id=$5",
+      [scope.accountId, scope.saveId, batch.fixture.competitionId, batch.fixture.editionId, batch.fixture.matchId]);
+    expect(origin.rows[0]!.command_id).toBe(batch.commandId);
+    const rolledBack = { ...alias, commandId: randomUUID(), idempotencyKey: randomUUID() };
+    await expect(transaction(async store => { await store.applyBatch(scope, rolledBack); throw new Error("alias-rollback"); })).rejects.toThrow("alias-rollback");
+    expect(await counts(scope)).toEqual(after);
+    const recovery = new PostgresSaveRecovery(admin), destination = `task030-alias-${randomUUID()}`;
+    expect((await recovery.copy(scope.saveId, destination)).usable).toBe(true);
+    const snapshot = await recovery.loadCopy(destination);
+    expect(snapshot.tables.command_receipts!.find(row => row.idempotency_key === alias.idempotencyKey)?.result).toMatchObject({ revision: original.revision.toString(), replayed: true });
+  });
+  it("retains unknown discipline from PostgreSQL through roster, tactics and match freeze", async () => {
+    const { scope, batch } = await prepare("invalid-discipline");
+    const roster = await composition.worldStateReader.getRoster(scope, tacticsClub), player = roster.players[3]!;
+    const prior = modelIndex === 0
+      ? await admin.query<{ data: unknown }>("SELECT base_state->'initialState' AS data FROM save_world_players WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId])
+      : await admin.query<{ data: unknown }>("SELECT state_overrides AS data FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId]);
+    const before = await counts(scope);
+    try {
+      for (const suspensions of ["broken", null, [{ competitionId: batch.fixture.competitionId, editionId: batch.fixture.editionId, remainingMatches: "1" }]]) {
+        const initialState = { lesionado: false, condicao_fisica: 100, suspensions };
+        if (modelIndex === 0) await admin.query("UPDATE save_world_players SET base_state=jsonb_set(base_state,'{initialState}',$4::jsonb) WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId, JSON.stringify(initialState)]);
+        else await admin.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,state_overrides) VALUES($1,$2,$3,$4::jsonb)
+          ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET state_overrides=EXCLUDED.state_overrides`, [scope.accountId, scope.saveId, player.occurrenceId, JSON.stringify({ initialState })]);
+        const read = (await composition.worldStateReader.getRoster(scope, tacticsClub)).players.find(item => item.occurrenceId === player.occurrenceId)!;
+        expect(read.initialState).toMatchObject({ suspensions });
+        const tactics = await composition.tacticsApplication.read(scope);
+        expect(tactics.players.find(item => item.occurrenceId === player.occurrenceId)!.availability.status).toBe("eligibility_unknown");
+        const frozen = await createPostgresMatchInputLoader(runtime)(scope, [batch.fixture]);
+        expect(frozen[0]!.home.players.some(item => item.occurrenceId === player.occurrenceId)).toBe(false);
+        await expect(new PostgresPlayerConsequenceStore(runtime).readMany(scope, { personIds: [], clubIds: [tacticsClub] })).rejects.toThrow("player_effects_legacy_discipline_invalid");
+      }
+    } finally {
+      if (modelIndex === 0) await admin.query("UPDATE save_world_players SET base_state=jsonb_set(base_state,'{initialState}',$4::jsonb) WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId, JSON.stringify(prior.rows[0]!.data)]);
+      else if (!prior.rows.length) await admin.query("DELETE FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId]);
+      else await admin.query("UPDATE save_world_player_overrides SET state_overrides=$4::jsonb WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId, JSON.stringify(prior.rows[0]!.data)]);
+    }
+    expect(await counts(scope)).toEqual(before);
+  });
+  it("does not serve suspension under expired or unknown contract dates and validates the store independently", async () => {
+    const { scope, batch } = await prepare("contract-validity");
+    const personId = batch.health[0]!.state.personId;
+    const identity = await runtime.query<{ occurrence_id: string }>("SELECT occurrence_id FROM save_effective_player_identities WHERE account_id=$1 AND save_id=$2 AND person_id=$3 AND club_id=$4 LIMIT 1", [scope.accountId, scope.saveId, personId, tacticsClub]);
+    const occurrenceId = identity.rows[0]!.occurrence_id;
+    const prior = modelIndex === 0
+      ? await admin.query<{ data: unknown }>("SELECT base_state AS data FROM save_world_players WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, occurrenceId])
+      : await admin.query<{ data: unknown }>("SELECT state_overrides AS data FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, occurrenceId]);
+    const fixture = { ...batch.fixture, competitionId: "contract-league", editionId: "contract-edition" };
+    const before = await counts(scope);
+    const patch = async (endsOn: string) => {
+      const fields = { contractData: { startsOn: addHealthDays(fixture.date, -10), endsOn }, initialState: { lesionado: true, condicao_fisica: 100,
+        suspensions: [{ competitionId: fixture.competitionId, editionId: fixture.editionId, remainingMatches: 1, effectiveFrom: fixture.date }] } };
+      if (modelIndex === 0) await admin.query("UPDATE save_world_players SET base_state=base_state||$4::jsonb WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, occurrenceId, JSON.stringify(fields)]);
+      else await admin.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,state_overrides) VALUES($1,$2,$3,$4::jsonb)
+        ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET state_overrides=save_world_player_overrides.state_overrides||EXCLUDED.state_overrides`, [scope.accountId, scope.saveId, occurrenceId, JSON.stringify(fields)]);
+    };
+    try {
+      await patch(fixture.date);
+      const store = new PostgresPlayerConsequenceStore(runtime);
+      const expired = await store.readMany(scope, { personIds: [personId], clubIds: [tacticsClub, qaAwayClub], competitionId: fixture.competitionId, editionId: fixture.editionId });
+      expect(expired.memberships.get(occurrenceId)!.contractData).toEqual({ startsOn: addHealthDays(fixture.date, -10), endsOn: fixture.date });
+      expect(buildPlayerConsequences(expired, fixture, [], [], true).discipline).toEqual([]);
+      await expect(transaction(store => store.applyBatch(scope, { ...batch, fixture }))).rejects.toMatchObject({ code: "player_effects_contract_inactive" });
+      expect(await counts(scope)).toEqual(before);
+      await patch("bad-date");
+      const unknown = await store.readMany(scope, { personIds: [personId], clubIds: [tacticsClub, qaAwayClub], competitionId: fixture.competitionId, editionId: fixture.editionId });
+      expect(() => buildPlayerConsequences(unknown, fixture, [], [], true)).toThrow("player_effects_contract_unknown");
+      expect(unknown.discipline[0]!.remainingMatches).toBe(1);
+      expect(await counts(scope)).toEqual(before);
+    } finally {
+      if (modelIndex === 0) await admin.query("UPDATE save_world_players SET base_state=$4::jsonb WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, occurrenceId, JSON.stringify(prior.rows[0]!.data)]);
+      else if (!prior.rows.length) await admin.query("DELETE FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, occurrenceId]);
+      else await admin.query("UPDATE save_world_player_overrides SET state_overrides=$4::jsonb WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, occurrenceId, JSON.stringify(prior.rows[0]!.data)]);
+    }
+  });
+  it("resolves closed annual and active crossed editions without deleting history; pending fixtures/phases/conflicts remain unknown", async () => {
+    const { scope, batch } = await prepare("edition-lifecycle");
+    const roster = await composition.worldStateReader.getRoster(scope, tacticsClub), player = roster.players[5]!;
+    const oldId = `qa-old-${randomUUID()}`, crossedId = `qa-crossed-${randomUUID()}`, competitionId = "qa-lifecycle";
+    const old = alignmentDefinition("annual", 2026), crossed = alignmentDefinition("crossed", 2026);
+    old.edition.id = oldId; old.edition.competitionId = competitionId;
+    crossed.edition.id = crossedId; crossed.edition.competitionId = competitionId;
+    const source = await admin.query<{ source: string; division_id: string }>(`SELECT s.catalog_version_sha256 AS source,c.division_id FROM saves s
+      JOIN catalog_clubs c ON c.source_sha256=s.catalog_version_sha256 AND c.id=$3 WHERE s.account_id=$1 AND s.id=$2`, [scope.accountId, scope.saveId, tacticsClub]);
+    const priorState = modelIndex === 0
+      ? await admin.query<{ data: unknown }>("SELECT base_state->'initialState' AS data FROM save_world_players WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId])
+      : await admin.query<{ data: unknown }>("SELECT state_overrides AS data FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId]);
+    const priorPlan = await admin.query<{ plan: unknown }>("SELECT plan FROM save_calendar_publications WHERE account_id=$1 AND save_id=$2", [scope.accountId, scope.saveId]);
+    const suspension = (editionId: string) => ({ competitionId, editionId, remainingMatches: 1, effectiveFrom: addHealthDays(batch.fixture.date, -10) });
+    const set = async (editions: string[]) => {
+      const fields = { lesionado: false, condicao_fisica: 100, suspensions: editions.map(suspension) };
+      if (modelIndex === 0) await admin.query("UPDATE save_world_players SET base_state=jsonb_set(base_state,'{initialState}',$4::jsonb) WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId, JSON.stringify(fields)]);
+      else await admin.query(`INSERT INTO save_world_player_overrides(account_id,save_id,occurrence_id,state_overrides) VALUES($1,$2,$3,$4::jsonb)
+        ON CONFLICT(account_id,save_id,occurrence_id) DO UPDATE SET state_overrides=EXCLUDED.state_overrides`, [scope.accountId, scope.saveId, player.occurrenceId, JSON.stringify({ initialState: fields })]);
+    };
+    const view = async () => (await composition.tacticsApplication.read(scope, null)).players.find(item => item.occurrenceId === player.occurrenceId)!;
+    try {
+      for (const [id, definition] of [[oldId, old], [crossedId, crossed]] as const) await admin.query("INSERT INTO save_world_editions(account_id,save_id,edition_id,division_id,definition) VALUES($1,$2,$3,$4,$5::jsonb)", [scope.accountId, scope.saveId, id, source.rows[0]!.division_id, JSON.stringify(definition)]);
+      await set([oldId, crossedId]);
+      const both = await view(); expect(both.availability.suspendedCompetitions.map(item => item.editionId)).toEqual([crossedId]);
+      await set([oldId]);
+      expect((await view()).availability).toMatchObject({ status: "competition_pending", reasons: [] });
+      const legacy = (await composition.worldStateReader.getRoster(scope, tacticsClub)).players.find(item => item.occurrenceId === player.occurrenceId)!;
+      expect(legacy.initialState).toMatchObject({ suspensions: [suspension(oldId)] });
+      await admin.query(`INSERT INTO save_world_matches(account_id,save_id,match_id,edition_id,phase_id,group_id,round_number,match_date,home_club_id,away_club_id)
+        VALUES($1,$2,'qa-postponed',$3,'league','all',1,$4,$5,$6)`, [scope.accountId, scope.saveId, oldId, addHealthDays(batch.fixture.date, 1), tacticsClub, qaAwayClub]);
+      expect((await view()).availability).toMatchObject({ status: "eligibility_unknown", reasons: ["discipline_edition_unknown"] });
+      await admin.query("DELETE FROM save_world_matches WHERE account_id=$1 AND save_id=$2 AND edition_id=$3", [scope.accountId, scope.saveId, oldId]);
+      for (const diagnostic of [false, true]) {
+        const plan = { scope, catalogVersion: source.rows[0]!.source, worldDate: batch.fixture.date, policyVersion: "qa", policySource: "QA",
+          scheduled: [], pending: [], publishable: false,
+          waitingPhases: diagnostic ? [] : [{ editionId: oldId, phaseId: "next", predecessorPhaseIds: [] }],
+          diagnostics: diagnostic ? [{ code: "POSTPONED", matchKeys: [JSON.stringify([oldId, "qa-conflict"])], resources: [], period: null, policyVersion: "qa", detail: "Synthetic QA conflict" }] : [] };
+        await admin.query(`INSERT INTO save_calendar_publications(account_id,save_id,revision,format_version,source,overrides,plan)
+          VALUES($1,$2,1,1,'{}','[]',$3::jsonb) ON CONFLICT(account_id,save_id) DO UPDATE SET plan=EXCLUDED.plan`, [scope.accountId, scope.saveId, JSON.stringify(plan)]);
+        expect((await view()).availability).toMatchObject({ status: "eligibility_unknown", reasons: ["discipline_edition_unknown"] });
+      }
+    } finally {
+      if (priorPlan.rows.length) await admin.query("UPDATE save_calendar_publications SET plan=$3::jsonb WHERE account_id=$1 AND save_id=$2", [scope.accountId, scope.saveId, JSON.stringify(priorPlan.rows[0]!.plan)]);
+      else await admin.query("DELETE FROM save_calendar_publications WHERE account_id=$1 AND save_id=$2", [scope.accountId, scope.saveId]);
+      await admin.query("DELETE FROM save_world_editions WHERE account_id=$1 AND save_id=$2 AND edition_id=ANY($3::text[])", [scope.accountId, scope.saveId, [oldId, crossedId]]);
+      if (modelIndex === 0) await admin.query("UPDATE save_world_players SET base_state=jsonb_set(base_state,'{initialState}',$4::jsonb) WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId, JSON.stringify(priorState.rows[0]!.data)]);
+      else if (!priorState.rows.length) await admin.query("DELETE FROM save_world_player_overrides WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId]);
+      else await admin.query("UPDATE save_world_player_overrides SET state_overrides=$4::jsonb WHERE account_id=$1 AND save_id=$2 AND occurrence_id=$3", [scope.accountId, scope.saveId, player.occurrenceId, JSON.stringify(priorState.rows[0]!.data)]);
+    }
   });
 });
